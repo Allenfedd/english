@@ -484,8 +484,8 @@ window.DTCore = (() => {
       ? [primaryModel]
       : [primaryModel, ...MODELS.map(m => m.id).filter(id => id !== primaryModel)];
     const desiredLevel = opts.thinkingLevel || 'medium';
-    const timeoutMs = opts.timeoutMs || 120000;
-    const deadline = Date.now() + timeoutMs;
+    const timeoutMs = typeof opts.timeoutMs === 'number' && opts.timeoutMs > 0 ? opts.timeoutMs : 0;
+    const deadline = timeoutMs ? Date.now() + timeoutMs : 0;
 
     const runRequest = async (targetModel, withSearch, reqTimeoutMs) => {
       const generationConfig = withSearch ? {} : { responseMimeType: 'application/json' };
@@ -508,14 +508,14 @@ window.DTCore = (() => {
 
       const ac = new AbortController();
       let timedOut = false;
-      const timer = setTimeout(() => {
+      const timer = reqTimeoutMs > 0 ? setTimeout(() => {
         timedOut = true;
         ac.abort();
-      }, reqTimeoutMs);
+      }, reqTimeoutMs) : null;
       const onExternalAbort = () => ac.abort();
       if (opts.signal) {
         if (opts.signal.aborted) {
-          clearTimeout(timer);
+          if (timer) clearTimeout(timer);
           const abErr = new Error('已取消生成');
           abErr.aborted = true;
           throw abErr;
@@ -536,7 +536,7 @@ window.DTCore = (() => {
           throw abErr;
         }
         if (timedOut || fetchErr?.name === 'AbortError') {
-          const toErr = new Error(`連線逾時（超過 ${Math.round(timeoutMs / 1000)} 秒未回應）`);
+          const toErr = new Error(reqTimeoutMs > 0 ? `連線逾時（超過 ${Math.round(reqTimeoutMs / 1000)} 秒未回應）` : '連線逾時，請稍後再試');
           toErr.isTimeout = true;
           throw toErr;
         }
@@ -544,7 +544,7 @@ window.DTCore = (() => {
         netErr.isNetwork = true;
         throw netErr;
       } finally {
-        clearTimeout(timer);
+        if (timer) clearTimeout(timer);
         if (opts.signal) opts.signal.removeEventListener('abort', onExternalAbort);
       }
 
@@ -583,8 +583,8 @@ window.DTCore = (() => {
       let lastErr = null;
       for (let i = 0; i < modelChain.length; i++) {
         const targetModel = modelChain[i];
-        const rem = Math.max(8000, deadline - Date.now());
-        if (Date.now() >= deadline && i > 0) break;
+        const rem = deadline > 0 ? Math.max(8000, deadline - Date.now()) : 0;
+        if (deadline > 0 && Date.now() >= deadline && i > 0) break;
         if (opts.signal?.aborted) {
           const abErr = new Error('已取消生成');
           abErr.aborted = true;

@@ -383,8 +383,7 @@ Return strict JSON ONLY matching this exact schema:
     try {
       const data = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
-        signal: genAbortCtrl.signal,
-        timeoutMs: 120000
+        signal: genAbortCtrl.signal
       });
       if (genTimer) { clearInterval(genTimer); genTimer = null; }
       const wasAborted = genAbortCtrl?.signal?.aborted || extSignal?.aborted;
@@ -588,7 +587,7 @@ Return strict JSON ONLY matching this exact schema:
     }, 1000);
     render();
     try {
-      const entry = await V().upgradeMultiSpeakerAudio(spec, { signal: dramaTtsAbort.signal, timeoutMs: 55000 });
+      const entry = await V().upgradeMultiSpeakerAudio(spec, { signal: dramaTtsAbort.signal });
       if (dramaTtsTimer) { clearInterval(dramaTtsTimer); dramaTtsTimer = null; }
       const wasAborted = dramaTtsAbort?.signal?.aborted;
       dramaTtsAbort = null;

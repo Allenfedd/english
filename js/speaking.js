@@ -549,7 +549,9 @@ window.DTSpeaking = (() => {
           <!-- Grammar Lab & Daily Weak-Point Micro-Lesson Card -->
           ${(() => {
             const gStats = C().getGrammarMasteryStats ? C().getGrammarMasteryStats() : [];
-            const recTag = gStats.find(x => x.status === 'weak')?.tag
+            const mostFixes = [...gStats].filter(x => x.activeFixes > 0).sort((a, b) => b.activeFixes - a.activeFixes)[0];
+            const recTag = mostFixes?.tag
+              || gStats.find(x => x.status === 'weak')?.tag
               || gStats.find(x => !x.lessonRead)?.tag
               || '#詞性與語態';
             const preview = window.DTGrammar?.getHomePreview?.(recTag);

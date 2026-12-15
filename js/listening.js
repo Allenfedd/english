@@ -261,14 +261,24 @@ Return ONLY pure JSON:
   "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answer":"exact option","answer_seg_id":"s2"}],
   "ielts_notes": {"topic_heading":"","bullets":[{"b_id":"B1","prefix":"","blank_answer":"","accepted_variants":[""],"suffix":"","answer_seg_id":"s2"}]},
   "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"concise Traditional Chinese explanation"}],
+  "real_life_uses": [
+    {
+      "phrase": "practical idiom/collocation from the audio (e.g. take you up on that)",
+      "meaning_zh": "簡短繁中語意（3-8字）",
+      "prompt_en": "Short everyday/workplace A line",
+      "prompt_zh": "繁中翻譯",
+      "reply_en": "Natural B reply using the exact phrase",
+      "reply_zh": "繁中翻譯"
+    }
+  ],
   "connected_speech": [{"phrase":"should have / kind of","sound_hint":"/ʃʊdəv/ /kaɪndə/","tip_zh":"連音與弱讀解析（繁中）"}],
   "turning_points": [{"signal":"however / actually / might","explanation_zh":"轉折或語氣態度考點（繁中）"}]
-}`;
+}
+Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
         useGoogleSearch: useNews,
-        signal: genAbortCtrl.signal,
-        timeoutMs: 120000
+        signal: genAbortCtrl.signal
       });
       if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
       if (res._groundingSources) {
@@ -447,7 +457,7 @@ Return ONLY pure JSON:
     }, 1000);
     render();
     try {
-      const entry = await V().upgradeMultiSpeakerAudio(spec, { signal: ttsAbortCtrl.signal, timeoutMs: 55000 });
+      const entry = await V().upgradeMultiSpeakerAudio(spec, { signal: ttsAbortCtrl.signal });
       if (ttsTimerInt) { clearInterval(ttsTimerInt); ttsTimerInt = null; }
       const wasAborted = ttsAbortCtrl?.signal?.aborted;
       ttsAbortCtrl = null;
@@ -1155,13 +1165,56 @@ Return ONLY pure JSON:
             </div>
           </div>
 
-          ${teacherSegs.length ? `
-            <div class="p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs border" style="background:var(--warning-bg);border-color:var(--border-strong);">
-              <span style="color:var(--fg-soft);"><strong style="color:var(--warning);">👩‍🏫 老師畫重點：</strong>本篇有 <strong>${teacherSegs.length}</strong> 段含高頻替換或連音陷阱，建議收入 SRS 盲聽複習</span>
-              <button onclick="DTListening.saveAllTeacherPicks()" class="btn-press px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap"
-                style="background:var(--amber);color:#FFFFFF;">★ 一鍵全收重點句</button>
-            </div>
-          ` : ''}
+          ${(() => {
+            const uses = Array.isArray(pack.real_life_uses) ? pack.real_life_uses : [];
+            if (!uses.length) return '';
+            const highlightPhrase = (sentence, phrase) => {
+              const esc = C().escapeHtml(sentence || '');
+              if (!phrase) return esc;
+              const re = new RegExp(`(${C().escapeRegex(phrase)})`, 'gi');
+              return esc.replace(re, `<mark class="px-1.5 py-0.5 rounded font-semibold" style="background:rgba(255, 196, 107, 0.22);color:var(--warning);">$1</mark>`);
+            };
+            return `
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold" style="color:var(--warning);">生活裡這樣用（實戰接話）</span>
+                  <span class="text-[11px]" style="color:var(--muted);">聽懂後直接學起來怎麼接</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${uses.map((u, idx) => `
+                    <div class="v5-elevated p-3.5 space-y-2 border border-white/[0.06]">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <span class="font-en text-sm font-bold" style="color:var(--warning);">${C().escapeHtml(u.phrase)}</span>
+                          <span class="ml-2 text-xs font-zh" style="color:var(--muted);">${C().escapeHtml(u.meaning_zh || '')}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button onclick="DTListening.speakRealLifePair(${idx})" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-medium inline-flex items-center gap-1" style="background:var(--card);color:var(--accent);">
+                            ${C().icon('volume', 'w-3 h-3')}<span>聽對話</span>
+                          </button>
+                          <button onclick="DTListening.saveRealLifeToSRS(${idx})" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                            + 收詞庫
+                          </button>
+                        </div>
+                      </div>
+                      <div class="space-y-1.5 text-xs">
+                        <div class="p-2.5 rounded-xl" style="background:var(--card);">
+                          <div class="text-[10.5px] mb-0.5" style="color:var(--muted);">對方：</div>
+                          <div class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(u.prompt_en || '')}</div>
+                          <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.prompt_zh || '')}</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl" style="background:rgba(160, 143, 255, 0.08);">
+                          <div class="text-[10.5px] mb-0.5" style="color:var(--accent-hover);">你這樣接：</div>
+                          <div class="font-en font-medium" style="color:var(--fg);">${highlightPhrase(u.reply_en || '', u.phrase)}</div>
+                          <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.reply_zh || '')}</div>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          })()}
 
           ${(() => {
             const fullText = (pack.segments || []).map(s => s.text).join(' ');
@@ -1171,8 +1224,7 @@ Return ONLY pure JSON:
                 { re: /\bgoing to\b|\bgonna\b/i, phrase: 'going to / gonna', sound_hint: '/ˈɡənə/', tip_zh: '快語速常弱讀成 gonna，後面直接接原形動詞。' },
                 { re: /\bwant to\b|\bwanna\b/i, phrase: 'want to / wanna', sound_hint: '/ˈwɑnə/', tip_zh: 't 在鼻音 n 後常省略，聽起來像 wanna。' },
                 { re: /\bkind of\b|\bkinda\b/i, phrase: 'kind of / kinda', sound_hint: '/ˈkaɪndə/', tip_zh: 'of 弱讀為 /ə/，連成 kinda 表「有點」。' },
-                { re: /\b(would|could|should|might)'ve\b|\b(would|could|should|might) have\b/i, phrase: 'should/would/might have', sound_hint: '/-dəv/', tip_zh: '助動詞後接 have 常縮讀為 /əv/，極易漏聽過去推測語氣。' },
-                { re: /\bwe're\b|\bit's\b|\bthat's\b|\bdon't\b/i, phrase: "we're / that's / don't", sound_hint: '縮讀與尾音失去爆破', tip_zh: '英語母語者高頻縮讀，靠前後主詞與語氣判斷肯定／否定。' }
+                { re: /\b(would|could|should|might)'ve\b|\b(would|could|should|might) have\b/i, phrase: 'should/would/might have', sound_hint: '/-dəv/', tip_zh: '助動詞後接 have 常縮讀為 /əv/，極易漏聽過去推測語氣。' }
               ];
               cs = autoPatterns.filter(p => p.re.test(fullText)).slice(0, 2);
             }
@@ -1185,30 +1237,36 @@ Return ONLY pure JSON:
             }
             if (!cs.length && !tp.length) return '';
             return `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                ${cs.length ? `
-                  <div class="v5-elevated p-3.5 space-y-2 border" style="border-color:var(--border);">
-                    <div class="font-semibold" style="color:var(--accent);">🔊 連音與弱讀拆解（為何剛沒聽出來）</div>
-                    ${cs.map(c => `
-                      <div class="space-y-0.5">
-                        <div class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(c.phrase)} <span class="font-mono text-[11px]" style="color:var(--accent);">${C().escapeHtml(c.sound_hint || '')}</span></div>
-                        <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(c.tip_zh)}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-                ` : ''}
-                ${tp.length ? `
-                  <div class="v5-elevated p-3.5 space-y-2 border" style="border-color:var(--border);">
-                    <div class="font-semibold" style="color:var(--warning);">⚡ 轉折／語氣考點（聽力抓重點）</div>
-                    ${tp.map(t => `
-                      <div class="space-y-0.5">
-                        <div class="font-en font-semibold" style="color:var(--fg);">"${C().escapeHtml(t.signal)}"</div>
-                        <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(t.explanation_zh)}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-                ` : ''}
-              </div>
+              <details class="rounded-xl px-3.5 py-2.5 border border-white/[0.06]" style="background:rgba(28, 28, 40, 0.45);">
+                <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-medium select-none" style="color: var(--muted);">
+                  <span>進階語音與考點解析（連音／轉折）</span>
+                  <span>▾</span>
+                </summary>
+                <div class="pt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  ${cs.length ? `
+                    <div class="v5-elevated p-3 space-y-2 border" style="border-color:var(--border);">
+                      <div class="font-semibold" style="color:var(--accent);">連音與弱讀拆解</div>
+                      ${cs.map(c => `
+                        <div class="space-y-0.5">
+                          <div class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(c.phrase)} <span class="font-mono text-[11px]" style="color:var(--accent);">${C().escapeHtml(c.sound_hint || '')}</span></div>
+                          <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(c.tip_zh)}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                  ${tp.length ? `
+                    <div class="v5-elevated p-3 space-y-2 border" style="border-color:var(--border);">
+                      <div class="font-semibold" style="color:var(--warning);">轉折／語氣考點</div>
+                      ${tp.map(t => `
+                        <div class="space-y-0.5">
+                          <div class="font-en font-semibold" style="color:var(--fg);">"${C().escapeHtml(t.signal)}"</div>
+                          <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(t.explanation_zh)}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </details>
             `;
           })()}
 
@@ -1324,6 +1382,33 @@ Return ONLY pure JSON:
     return true;
   }
 
+  function speakRealLifePair(idx) {
+    const u = pack?.real_life_uses?.[idx];
+    if (!u) return;
+    V().playQueue([
+      { text: u.prompt_en, useGeminiTTS: false, speakerIndex: 0, accent: 'en-US', rate: 0.96, pauseAfterMs: 450 },
+      { text: u.reply_en, useGeminiTTS: false, speakerIndex: 1, accent: 'en-GB', rate: 0.96 }
+    ]);
+  }
+
+  function saveRealLifeToSRS(idx) {
+    const u = pack?.real_life_uses?.[idx];
+    if (!u) return;
+    C().addWordsWithDedup([{
+      word: u.phrase,
+      pos: 'phrase',
+      level: pack?.level || 'B2',
+      track: pack?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: '生活接話',
+      zhDef: u.meaning_zh || '實用生活表達',
+      enDef: u.prompt_en || '',
+      collocation: u.phrase,
+      exampleEn: u.reply_en || '',
+      exampleZh: u.reply_zh || ''
+    }]);
+    C().showToast(`已將「${u.phrase}」與生活例句收入詞庫`);
+  }
+
   function saveAllTeacherPicks() {
     if (!pack) return;
     const teacherSegIds = new Set(
@@ -1413,6 +1498,8 @@ Return ONLY pure JSON:
     togglePinRecent,
     deleteRecent,
     saveSegmentToSRS,
+    speakRealLifePair,
+    saveRealLifeToSRS,
     saveAllTeacherPicks,
     rerollCasting,
     restartPack,

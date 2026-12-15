@@ -1305,15 +1305,15 @@ window.DTVoice = (() => {
         ? attempts.filter(a => !quotaStats.models[a.model]?.exhausted)
         : attempts;
 
-      const timeoutMs = ttsOpts.timeoutMs || 25000;
+      const timeoutMs = typeof ttsOpts.timeoutMs === 'number' && ttsOpts.timeoutMs > 0 ? ttsOpts.timeoutMs : 0;
       const runAttempt = async (att) => {
         const ac = new AbortController();
         let timedOut = false;
-        const timer = setTimeout(() => { timedOut = true; ac.abort(); }, timeoutMs);
+        const timer = timeoutMs > 0 ? setTimeout(() => { timedOut = true; ac.abort(); }, timeoutMs) : null;
         const onExtAbort = () => ac.abort();
         if (ttsOpts.signal) {
           if (ttsOpts.signal.aborted) {
-            clearTimeout(timer);
+            if (timer) clearTimeout(timer);
             const abErr = new Error('已取消生成真人音檔');
             abErr.aborted = true;
             throw abErr;
@@ -1336,11 +1336,11 @@ window.DTVoice = (() => {
             throw abErr;
           }
           if (timedOut || fetchErr?.name === 'AbortError') {
-            throw new Error(`連線逾時（超過 ${Math.round(timeoutMs / 1000)} 秒）`);
+            throw new Error(timeoutMs > 0 ? `連線逾時（超過 ${Math.round(timeoutMs / 1000)} 秒）` : '連線逾時，請重試');
           }
           throw new Error('網路連線中斷');
         } finally {
-          clearTimeout(timer);
+          if (timer) clearTimeout(timer);
           if (ttsOpts.signal) ttsOpts.signal.removeEventListener('abort', onExtAbort);
         }
       };
@@ -1782,17 +1782,9 @@ window.DTVoice = (() => {
     return lastSpokenVoiceLabel;
   }
 
-  function getMultiSpeakerCacheKey(dialogueSpec = {}) {
-    const speakers = Array.isArray(dialogueSpec.speakers) ? dialogueSpec.speakers : [];
-    const turns = Array.isArray(dialogueSpec.turns) ? dialogueSpec.turns.filter(t => String(t.text || '').trim()) : [];
-    if (speakers.length !== 2 || turns.length < 2) return '';
-    const spkSig = speakers.map(s => `${s.alias}:${s.voiceName}:${s.style || ''}`).join(',');
-    const turnSig = turns.map(t => `${t.speaker}:${t.style || ''}:${String(t.text).trim()}`).join('|');
-    return `MULTI|${spkSig}|${turnSig}`;
-  }
-
   async function hasCachedMultiSpeaker(dialogueSpec = {}) {
-    const key = getMultiSpeakerCacheKey(dialogueSpec);
+    const parsed = getMultiSpeakerCacheKey(dialogueSpec);
+    const key = parsed?.key || '';
     if (!key) return false;
     if (geminiAudioCache.has(key)) return true;
     const hit = await idbGetAudio(key);
