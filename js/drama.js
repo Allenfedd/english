@@ -182,6 +182,7 @@ window.DTDrama = (() => {
         if (hit && episode === epSnap) {
           isGeminiCached = true;
           useGeminiAudio = true;
+          C().markRecentAudioCached?.('drama', episode.episode_title);
           render();
         }
       });
@@ -596,6 +597,7 @@ Return strict JSON ONLY matching this exact schema:
         useGeminiAudio = true;
         isUpgradingAudio = false;
         dramaTtsError = null;
+        C().markRecentAudioCached?.('drama', episode.episode_title);
         C().showToast('已升級為 Gemini 真人雙人廣播（重播 0 額度）');
         playSinglePass();
       } else {
@@ -1050,6 +1052,7 @@ Return strict JSON ONLY matching this exact schema:
                 <div class="flex items-center gap-1.5 text-[11px]" style="color:var(--muted);">
                   <span>${C().escapeHtml(rec.track || '單集')} · ${C().escapeHtml(rec.level || 'B2')}</span>
                   <span class="tabular-nums">${C().escapeHtml(rec.savedAt || '')}</span>
+                  ${rec.hasAudio ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--success-bg);color:var(--success);">真人音質</span>` : ''}
                 </div>
                 <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
               </button>

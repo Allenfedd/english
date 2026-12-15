@@ -18,6 +18,10 @@ window.DTVocab = (() => {
   let swipeIdx = 0;
   let swipeRevealed = false;
   let showRestockPanel = false;
+  let restockTopic = '';
+  let isRestocking = false;
+  let restockAbortCtrl = null;
+  let restockError = null;
 
   // Sprint-5 state
   let sprintItems = [];
@@ -220,16 +224,44 @@ window.DTVocab = (() => {
     render();
   }
 
+  function setRestockTopic(v) { restockTopic = String(v || ''); }
+
+  function cancelRestock() {
+    if (restockAbortCtrl) {
+      restockAbortCtrl.abort();
+      restockAbortCtrl = null;
+    }
+    isRestocking = false;
+    render();
+  }
+
+  function dismissBackupTip() {
+    C().dismissBackupReminder?.();
+    render();
+  }
+
   async function restockFromGemini() {
-    if (!C().getApiKey()) return C().showToast('請先點擊右上角 ☰ 設定 Gemini API Key');
-    const btn = document.getElementById('btn-ai-restock');
-    if (btn) { btn.disabled = true; btn.textContent = '✨ Gemini 4 補貨中...'; }
+    if (isRestocking) return;
+    if (!C().getApiKey()) {
+      restockError = new Error('NO_API_KEY');
+      render();
+      return;
+    }
+    const topicInp = document.getElementById('vocab-restock-topic');
+    if (topicInp) restockTopic = topicInp.value.trim();
+
+    restockError = null;
+    isRestocking = true;
+    restockAbortCtrl = new AbortController();
+    render();
 
     const s = C().getState();
     const existingSample = s.words.filter(w => w.type !== 'sentence_fix').slice(0, 120).map(w => w.word).join(', ');
     const trackBias = s.dayMode === 'toeic' ? 'mostly TOEIC 900 business/workplace' : 'mostly IELTS 7.0+ speaking/academic';
+    const topicLine = restockTopic ? `Focus specifically on vocabulary used in this domain/topic: "${restockTopic}".` : '';
 
     const prompt = `Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner aiming for TOEIC 900 + IELTS 7.5 (${trackBias}).
+${topicLine}
 Difficulty mix (70/20/10): 17 B1 practical words/phrasal verbs, 5 B2 high-frequency words, 3 C1 precise words.
 NEVER include basic A1-A2 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
 ${existingSample}
@@ -256,12 +288,21 @@ Return strict JSON ONLY:
 }`;
 
     try {
-      const data = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium' });
+      const data = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium', signal: restockAbortCtrl.signal });
+      const wasAborted = restockAbortCtrl?.signal?.aborted;
+      restockAbortCtrl = null;
+      isRestocking = false;
+      if (wasAborted) { render(); return; }
       const arr = Array.isArray(data) ? data : (data.words || []);
       const res = C().addWordsWithDedup(arr, s.dayNumber);
-      C().showToast(`✨ AI 補貨完成！新增 ${res.added.length} 字（自動過濾重複 ${res.duplicates.length}）`);
+      restockError = null;
+      C().showToast(`AI 補貨完成，新增 ${res.added.length} 字（略過重複 ${res.duplicates.length}）`);
     } catch (e) {
-      C().showToast('AI 補貨失敗：' + e.message);
+      const wasAborted = e?.aborted || restockAbortCtrl?.signal?.aborted;
+      restockAbortCtrl = null;
+      isRestocking = false;
+      if (wasAborted) C().showToast('已取消 AI 補貨');
+      else restockError = e;
     } finally {
       render();
     }
@@ -1063,6 +1104,16 @@ Return strict JSON ONLY:
             </div>
           ` : ''}
 
+          ${C().shouldRemindBackup?.() ? `
+            <div class="rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs border" style="background:rgba(160, 143, 255, 0.08);border-color:rgba(160, 143, 255, 0.22);">
+              <span style="color:var(--fg-soft);">學習資料僅存於本機瀏覽器，建議定期匯出一次備份。</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="DTApp.exportBackupJson()" class="btn-press px-2.5 py-1 rounded-lg font-semibold" style="background:var(--accent);color:var(--accent-fg);">立即匯出</button>
+                <button onclick="DTVocab.dismissBackupTip()" class="btn-press px-2 py-1 rounded-lg" style="color:var(--muted);">今天先不用</button>
+              </div>
+            </div>
+          ` : ''}
+
           ${showSearchBar || searchQuery ? `
             <input id="vocab-search-inp" type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)"
               placeholder="搜尋單字、搭配詞或中文釋義..." class="dt-field w-full px-3.5 text-sm outline-none" />
@@ -1144,11 +1195,27 @@ Return strict JSON ONLY:
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button onclick="DTVocab.restockFromReserve()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold"
-                  style="background:var(--elevated);color:var(--fg);">內建備用庫去重補貨 (+24 字)</button>
-                <button id="btn-ai-restock" onclick="DTVocab.restockFromGemini()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold"
-                  style="background:var(--accent);color:var(--accent-fg);">${C().icon('sparkles', 'w-3.5 h-3.5')}<span>AI 線上補貨 (+25 字)</span></button>
+              <div class="space-y-2.5">
+                <input id="vocab-restock-topic" type="text" value="${C().escapeAttr(restockTopic)}" oninput="DTVocab.setRestockTopic(this.value)"
+                  placeholder="指定 AI 補貨主題（選填，如：軟體業會議、旅遊飯店、財經新聞...）"
+                  class="dt-field w-full px-3 text-xs outline-none" />
+                ${restockError ? C().renderApiErrorBanner(restockError, { onRetry: 'DTVocab.restockFromGemini()' }) : ''}
+                ${isRestocking ? `
+                  <div class="rounded-xl p-3 flex items-center justify-between gap-2 border border-white/[0.08]" style="background:var(--elevated);">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full animate-pulse shrink-0" style="background:var(--accent);"></span>
+                      <span class="text-xs font-medium truncate" style="color:var(--fg);">正在生成 25 個單字並自動去重...</span>
+                    </div>
+                    <button onclick="DTVocab.cancelRestock()" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-semibold bg-white/[0.06]" style="color:var(--fg-soft);">取消</button>
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button onclick="DTVocab.restockFromReserve()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold"
+                      style="background:var(--elevated);color:var(--fg);">內建備用庫去重補貨 (+24 字)</button>
+                    <button id="btn-ai-restock" onclick="DTVocab.restockFromGemini()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                      style="background:var(--accent);color:var(--accent-fg);">${C().icon('sparkles', 'w-3.5 h-3.5')}<span>AI 線上補貨 (+25 字)</span></button>
+                  </div>
+                `}
               </div>
 
               <div class="space-y-2">
@@ -1244,6 +1311,9 @@ Return strict JSON ONLY:
     updateBaseVocab,
     restockFromReserve,
     restockFromGemini,
+    setRestockTopic,
+    cancelRestock,
+    dismissBackupTip,
     importManualJson,
     openSprint5Modal,
     closeSprint5Modal,

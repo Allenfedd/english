@@ -485,6 +485,7 @@
       <textarea id="custom-scenario-input" rows="3" placeholder="輸入今天想練習的任何情境，例如：跟外國客戶談延長交期、面試自我介紹..."
         class="w-full rounded-2xl p-3 text-sm outline-none" style="background:var(--elevated);color:var(--fg);"></textarea>
 
+      <div id="custom-scenario-error"></div>
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs">
           <span style="color:var(--muted);">目標難度：</span>
@@ -494,8 +495,11 @@
             <option value="C1">C1 精準</option>
           </select>
         </div>
-        <button id="btn-gen-custom" onclick="DTSpeaking.generateCustomScenario()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold"
-          style="background:var(--accent);color:var(--accent-fg);">✨ 生成 3 關劇本</button>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-cancel-custom" onclick="DTSpeaking.cancelCustomScenario()" class="hidden btn-press px-3 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg-soft);">取消</button>
+          <button id="btn-gen-custom" onclick="DTSpeaking.generateCustomScenario()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold"
+            style="background:var(--accent);color:var(--accent-fg);">生成 3 關劇本</button>
+        </div>
       </div>
     </div>
   </div>
@@ -768,7 +772,10 @@
       }
 
       function exportBackupJson() {
-        const data = JSON.stringify(C().getState(), null, 2);
+        const s = C().getState();
+        s.lastBackupAt = C().getTodayStr();
+        C().saveState();
+        const data = JSON.stringify(s, null, 2);
         const blob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -776,7 +783,8 @@
         a.download = `dual-track-english-os-backup-${C().getTodayStr()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        C().showToast('💾 已下載學習進度備份檔');
+        if (window.DTVocab?.render) window.DTVocab.render();
+        C().showToast('已下載學習進度備份檔');
       }
 
       function resetAllData() {

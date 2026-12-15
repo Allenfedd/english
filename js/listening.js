@@ -162,6 +162,7 @@ window.DTListening = (() => {
         if (hit && pack === data) {
           isGeminiCached = true;
           useGeminiAudio = true;
+          C().markRecentAudioCached?.('listening', data.title);
           if (stage === 1 || stage === 2 || stage === 3) render();
         }
       });
@@ -362,6 +363,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       },
       onReady: () => {
         isGeminiCached = true;
+        C().markRecentAudioCached?.('listening', pack.title);
         currentSegIdx = Math.max(1, currentSegIdx);
         const txt = document.getElementById('listen-seg-progress');
         if (txt) txt.textContent = speakerKeys.length === 2 && useGemini ? '播放中：✨ Gemini 真人雙人音檔' : `播放中：第 1 / ${totalSegs} 段`;
@@ -466,6 +468,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
         useGeminiAudio = true;
         isUpgradingAudio = false;
         ttsError = null;
+        C().markRecentAudioCached?.('listening', pack.title);
         C().showToast('已升級為 Gemini 真人雙人音軌（重播 0 額度）');
         if (stage === 2) {
           startStage2Playback(true);
@@ -579,6 +582,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                   <div class="flex items-center gap-1.5 text-[12px]" style="color:var(--muted);">
                     <span>${C().escapeHtml(rec.track)} · ${C().escapeHtml(rec.level)}</span>
                     <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
+                    ${rec.hasAudio ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--success-bg);color:var(--success);">真人音質</span>` : ''}
                   </div>
                   <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
                 </button>

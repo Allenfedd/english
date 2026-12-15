@@ -27,6 +27,28 @@ window.DTSpeaking = (() => {
   let s3FixesCollected = []; // collected fixes for settlement card
   let s3Settled = false;
   let s3SettlementData = null;
+  let s3HitTargets = new Set();
+  let customAbortCtrl = null;
+
+  function getS3LearnedTargets() {
+    const s = C().getState();
+    const today = C().getTodayStr();
+    const pool = [
+      ...(s.words || []).filter(w => w.type !== 'sentence_fix' && w.register === '生活接話'),
+      ...(s.words || []).filter(w => w.type !== 'sentence_fix' && w.addedDate === today),
+      ...(s.words || []).filter(w => w.type !== 'sentence_fix' && w.status === 'review')
+    ];
+    const out = [];
+    const seen = new Set();
+    for (const w of pool) {
+      if (!seen.has(w.normKey)) {
+        seen.add(w.normKey);
+        out.push(w);
+      }
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
 
   // One-click daily AI material preparation state
   let isPreparingToday = false;
@@ -907,9 +929,23 @@ window.DTSpeaking = (() => {
     ` : '';
 
     const locked = !!s3PendingFix;
+    const learnedTargets = getS3LearnedTargets();
+    const targetsBarHtml = (!s3Settled && learnedTargets.length) ? `
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span style="color:var(--muted);">試著用出今日所學：</span>
+        ${learnedTargets.map(w => {
+          const hit = s3HitTargets.has(w.normKey);
+          return `<span class="px-2 py-0.5 rounded-full font-en font-medium inline-flex items-center gap-1"
+            style="background:${hit ? 'var(--success-bg)' : 'var(--elevated)'};color:${hit ? 'var(--success)' : 'var(--fg-soft)'};">
+            ${hit ? C().icon('check', 'w-3 h-3') : ''}${C().escapeHtml(w.word)}
+          </span>`;
+        }).join('')}
+      </div>
+    ` : '';
+
     const inputHtml = !s3Settled ? `
       <div class="flex items-center gap-2 ${locked ? 'opacity-40 pointer-events-none' : ''}">
-        <button onclick="DTSpeaking.micStage3Input()" aria-label="語音輸入" class="btn-press v5-elevated p-3 shrink-0" style="color: var(--accent);">🎤</button>
+        <button onclick="DTSpeaking.micStage3Input()" aria-label="語音輸入" class="btn-press v5-elevated p-3 shrink-0 inline-flex items-center" style="color: var(--accent);">${C().icon('mic', 'w-4 h-4')}</button>
         <input id="s3-chat-input" type="text" ${locked ? 'disabled' : ''}
           placeholder="${locked ? '請先完成上方修正重說以解鎖...' : '用英文接話（卡詞可夾雜中文，例如 push back 這個報價）'}"
           onkeydown="if(event.key==='Enter') DTSpeaking.sendStage3()"
@@ -935,6 +971,7 @@ window.DTSpeaking = (() => {
       <div class="space-y-3">${chatHtml}</div>
       ${fixCardHtml}
       ${ideasHtml}
+      ${targetsBarHtml}
       ${inputHtml}
       ${settlementHtml}
     `;
@@ -1164,6 +1201,10 @@ window.DTSpeaking = (() => {
     const m = getActiveMission();
     s3Messages.push({ who: 'user', text: val });
     s3Ideas = [];
+    const lowVal = val.toLowerCase();
+    getS3LearnedTargets().forEach(w => {
+      if (lowVal.includes(w.word.toLowerCase())) s3HitTargets.add(w.normKey);
+    });
     C().incrementSpoken(1);
     const curTurn = s3Turn;
     const hasChinese = /[\u4e00-\u9fff]/.test(val);
@@ -1337,20 +1378,40 @@ Return ONLY pure JSON: {"reply":"","reply_zh":"","has_fix":true,"natural_version
     if (inp) inp.value = txt;
   }
 
+  function cancelCustomScenario() {
+    if (customAbortCtrl) {
+      customAbortCtrl.abort();
+      customAbortCtrl = null;
+    }
+    const btn = document.getElementById('btn-gen-custom');
+    const cBtn = document.getElementById('btn-cancel-custom');
+    if (btn) { btn.disabled = false; btn.textContent = '生成 3 關劇本'; }
+    if (cBtn) cBtn.classList.add('hidden');
+  }
+
   async function generateCustomScenario() {
     const topic = (document.getElementById('custom-scenario-input')?.value || '').trim();
     const level = document.getElementById('custom-scenario-level')?.value || 'B2';
+    const errEl = document.getElementById('custom-scenario-error');
+    if (errEl) errEl.innerHTML = '';
     if (!topic) { C().showToast('請輸入今天想練的情境！'); return; }
+    if (!C().getApiKey()) {
+      if (errEl) errEl.innerHTML = C().renderApiErrorBanner(new Error('NO_API_KEY'));
+      return;
+    }
 
     const btn = document.getElementById('btn-gen-custom');
+    const cBtn = document.getElementById('btn-cancel-custom');
     if (btn) { btn.disabled = true; btn.textContent = 'AI 生成專屬劇本中...'; }
+    if (cBtn) cBtn.classList.remove('hidden');
 
+    customAbortCtrl = new AbortController();
     const s = C().getState();
     let mission = null;
-    if (C().getApiKey()) {
-      try {
-        const personalizationBlock = C().buildPersonalizationBlock('speaking', 'auto', topic, false);
-        const prompt = `Create a 3-stage English speaking quest for topic: "${topic}", CEFR level: ${level}.
+    let genErr = null;
+    try {
+      const personalizationBlock = C().buildPersonalizationBlock('speaking', 'auto', topic, false);
+      const prompt = `Create a 3-stage English speaking quest for topic: "${topic}", CEFR level: ${level}.
 ${C().getAccentPromptInstruction()}
 ${personalizationBlock}
 Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words).
@@ -1387,53 +1448,30 @@ Return ONLY pure JSON:
     "fallbackFormal": "1 polished C1 business/formal version"
   }
 }`;
-        mission = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium' });
-      } catch (e) {
-        C().showToast('AI 生成失敗，改用離線萬用範本：' + e.message);
+      mission = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium', signal: customAbortCtrl.signal });
+    } catch (e) {
+      if (!(e?.aborted || customAbortCtrl?.signal?.aborted)) {
+        genErr = e;
+      }
+    } finally {
+      const wasAborted = customAbortCtrl?.signal?.aborted;
+      customAbortCtrl = null;
+      if (btn) { btn.disabled = false; btn.textContent = '生成 3 關劇本'; }
+      if (cBtn) cBtn.classList.add('hidden');
+      if (wasAborted) {
+        C().showToast('已取消生成');
+        return;
       }
     }
 
-    if (!mission) {
-      // Offline personalized template
-      mission = {
-        id: 'custom_offline_' + Date.now(),
-        title: `自訂情境：${topic}`,
-        track: 'TOEIC',
-        level,
-        chunks: ['figure out', 'work out', 'flexible'],
-        speaker: { name: 'Sam', accent: 'en-US', accent_label: '🇺🇸 美國' },
-        s1: {
-          title: `情境 A · ${topic}`,
-          parts: [
-            { type: 'pattern', text: "Honestly, I'm trying to" },
-            { type: 'chunk', text: 'figure out' },
-            { type: 'plain', text: 'the best way to handle this,' },
-            { type: 'pattern', text: "so I'm pretty" },
-            { type: 'chunk', text: 'flexible' },
-            { type: 'plain', text: 'on timing.' }
-          ],
-          fullEn: "Honestly, I'm trying to figure out the best way to handle this, so I'm pretty flexible on timing.",
-          zh: `關於「${topic}」，老實說我正在想出最好的處理方式，時間上我蠻彈性的。`
-        },
-        s2: {
-          title: '全新情境 B · 調整替代方案',
-          zhPrompt: '老實說，我們可以一起想出替代方案，確保一切順利解決。',
-          answer: ['Honestly, we can', 'figure out', 'a backup option', 'so everything', 'works out.'],
-          chips: ['a backup option', 'Furthermore,', 'figure out', 'works out.', 'Honestly, we can', 'so everything', 'very important']
-        },
-        s3: {
-          title: `真實應用 C · ${topic}`,
-          roleDesc: '自訂情境 2 回合演練',
-          turn1Ai: `Hey! Thanks for bringing this up about "${topic}". How's everything looking on your end right now?`,
-          turn1Zh: `嘿！謝啦提出關於「${topic}」的事。你那邊目前進度看起來怎麼樣？`,
-          turn2AiFallback: "Got it, makes total sense! What's the one thing we should lock in first so it works out smoothly?",
-          turn2ZhFallback: "了解，完全合理！我們最先該敲定哪一件事好讓它順利解決？",
-          ideas1: [{ zh: '正在想辦法搞定', en: "Honestly, I'm trying to figure out..." }, { zh: '時間蠻彈性的', en: "I'm pretty flexible if we..." }],
-          ideas2: [{ zh: '希望順利解決', en: 'Hopefully everything works out once...' }, { zh: '先敲定重點', en: "Let's lock in the top priority..." }],
-          fallbackSpoken: "Honestly, I'm trying to figure out the smoothest option here, and I'm totally flexible so everything works out.",
-          fallbackFormal: "We are evaluating the most viable approach to resolve this matter and remain flexible regarding scheduling."
-        }
-      };
+    if (genErr) {
+      if (errEl) errEl.innerHTML = C().renderApiErrorBanner(genErr, { onRetry: 'DTSpeaking.generateCustomScenario()' });
+      return;
+    }
+
+    if (!mission || !mission.s1) {
+      if (errEl) errEl.innerHTML = C().renderApiErrorBanner(new Error('劇本格式異常，請重試'), { onRetry: 'DTSpeaking.generateCustomScenario()' });
+      return;
     }
 
     s.customMission = mission;
@@ -1616,6 +1654,7 @@ Return ONLY pure JSON:
     openCustomModal,
     fillCustomPreset,
     generateCustomScenario,
+    cancelCustomScenario,
     clearCustomMission,
     switchDayMode,
     prepareAllToday,

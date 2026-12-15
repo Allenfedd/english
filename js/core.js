@@ -1000,6 +1000,7 @@ window.DTCore = (() => {
         : (data.track || 'IELTS'),
       level: data._level || data.level || 'B2',
       pinned: Boolean(existing?.pinned),
+      hasAudio: Boolean(existing?.hasAudio || data._hasGeminiAudio),
       data: JSON.parse(JSON.stringify(data))
     };
 
@@ -1031,6 +1032,37 @@ window.DTCore = (() => {
     s.recentHistory[kind] = next;
     saveState();
     return true;
+  }
+
+  function markRecentAudioCached(kind, title) {
+    if (!title || !['listening', 'drama'].includes(kind)) return;
+    const s = getState();
+    const list = s.recentHistory?.[kind] || [];
+    const key = String(title).trim();
+    const target = list.find(x => String(x.title || x.data?.title || x.data?.episode_title || '').trim() === key);
+    if (target && !target.hasAudio) {
+      target.hasAudio = true;
+      saveState();
+    }
+  }
+
+  function shouldRemindBackup() {
+    const s = getState();
+    const today = getTodayStr();
+    if (s.backupReminderDismissedAt === today) return false;
+    const histCount = ['listening', 'reading', 'drama', 'speaking']
+      .reduce((sum, k) => sum + (s.recentHistory?.[k]?.length || 0), 0);
+    if (histCount < 3 && (s.words || []).length < 15) return false;
+    if (!s.lastBackupAt) return true;
+    const lastTs = new Date(s.lastBackupAt + 'T12:00:00').getTime();
+    const nowTs = new Date(today + 'T12:00:00').getTime();
+    return (nowTs - lastTs) >= 7 * 86400000;
+  }
+
+  function dismissBackupReminder() {
+    const s = getState();
+    s.backupReminderDismissedAt = getTodayStr();
+    saveState();
   }
 
   function hasTodayHistory(kind) {
@@ -1226,6 +1258,9 @@ window.DTCore = (() => {
     pushRecentHistory,
     togglePinRecentHistory,
     deleteRecentHistory,
+    markRecentAudioCached,
+    shouldRemindBackup,
+    dismissBackupReminder,
     hasTodayHistory,
     pickBalancedTrack,
     buildPersonalizationBlock,
