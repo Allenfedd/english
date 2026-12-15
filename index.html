@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dual-Track English OS v6 · TOEIC 900 + IELTS 8.0</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1c19'/%3E%3Cpath d='M18 20h12c7 0 12 5 12 12s-5 12-12 12H18V20zm6 6v12h6c3.5 0 6-2.5 6-6s-2.5-6-6-6h-6z' fill='%23d4a373'/%3E%3Ccircle cx='46' cy='40' r='5' fill='%2384b392'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* ── Surfaces & Text ── */
+      --bg: #0A0A10;
+      --card: #14141D;
+      --elevated: #1C1C28;
+      --fg: #F4F3FA;
+      --fg-soft: #D8D6E8;
+      --muted: #A3A0BA;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(214, 208, 255, 0.14);
+      --card-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 1px 2px rgba(0, 0, 0, 0.45),
+        0 12px 32px -16px rgba(0, 0, 0, 0.72);
+
+      /* ── Brand ── */
+      --accent: #A08FFF;
+      --accent-hover: #C4B5FD;
+      --accent-fg: #0A0A10;
+      --accent-soft: rgba(160, 143, 255, 0.15);
+
+      /* ── Semantic ── */
+      --success: #5EDBA6;
+      --success-bg: rgba(94, 219, 166, 0.13);
+      --sage: #5EDBA6;
+      --chunk-soft: rgba(94, 219, 166, 0.13);
+      --chunk-fg: #7DE6B9;
+
+      --error: #FF7E8E;
+      --error-bg: rgba(255, 126, 142, 0.14);
+      --coral: #FF8C7A;
+
+      --warning: #FFC46B;
+      --warning-bg: rgba(255, 196, 107, 0.14);
+      --amber: #FFB955;
+      --amber-bg: rgba(255, 185, 85, 0.14);
+
+      --info: #6FC6FF;
+      --info-bg: rgba(111, 198, 255, 0.13);
+
+      /* ── Reading X-Ray ── */
+      --core-bg: rgba(160, 143, 255, 0.22);
+      --core-fg: #CEC4FF;
+      --mod-bg: rgba(111, 198, 255, 0.18);
+      --mod-fg: #9AD7FF;
+      --conn-bg: rgba(94, 219, 166, 0.18);
+      --conn-fg: #8CEBC2;
+
+      /* ── Internal tokens (non-JS) ── */
+      --radius-card: 16px;
+      --radius-elev: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 42%);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { overflow-x: clip; max-width: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      letter-spacing: -0.003em;
+      font-feature-settings: 'ss01', 'cv11';
+      text-autospace: normal;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 1024px) { body { padding-bottom: 48px; } }
+
+    /* Static ambient aurora (no animation, non-interactive) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 8% -5%, rgba(140, 112, 255, 0.16) 0%, transparent 70%),
+        radial-gradient(50% 40% at 100% 0%, rgba(64, 196, 210, 0.10) 0%, transparent 70%),
+        radial-gradient(55% 45% at 85% 105%, rgba(255, 120, 170, 0.07) 0%, transparent 70%);
+    }
+
+    ::selection { background: rgba(160, 143, 255, 0.35); color: var(--fg); }
+
+    /* ── Typography ── */
+    .font-en {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      letter-spacing: -0.006em;
+    }
+    .font-serif-zh, .font-zh {
+      font-family: 'Noto Sans TC', -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      font-feature-settings: 'palt' 0;
+    }
+    .font-reading {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      text-align: left;
+      line-height: 1.82;
+      letter-spacing: 0.002em;
+      font-feature-settings: 'kern', 'liga', 'onum';
+      hanging-punctuation: first;
+      color: var(--fg);
+    }
+    .font-mono {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-balance { text-wrap: balance; }
+
+    /* ── Surfaces (borderless fill + inner sheen + soft shadow) ── */
+    .v5-card {
+      background: var(--glass-sheen), rgba(255, 255, 255, 0.035);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    [id^="modal-"] .v5-card {
+      background: var(--glass-sheen), var(--card);
+    }
+    .v5-elevated {
+      background: rgba(255, 255, 255, 0.045);
+      border-radius: var(--radius-elev);
+      border: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .v5-divider { border-color: var(--border); }
+
+    .dt-field {
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 0;
+      color: var(--fg);
+      outline: none;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dt-field:focus, .dt-field:focus-visible {
+      outline: none;
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.5);
+    }
+
+    /* ── CEFR ── */
+    .cefr-pill, .cefr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-soft);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.035);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    /* ── Cloze ── */
+    .cloze-input {
+      background: var(--accent-soft);
+      border: none;
+      border-bottom: 2px solid var(--accent);
+      border-radius: 6px 6px 2px 2px;
+      color: var(--fg);
+      padding: 2px 8px;
+      min-width: 96px;
+      max-width: 150px;
+      outline: none;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cloze-input::placeholder { color: var(--muted); opacity: 0.75; font-weight: 400; }
+    .cloze-input:focus,
+    .cloze-input:focus-visible {
+      outline: none;
+      background: rgba(160, 143, 255, 0.24);
+      border-bottom-color: var(--accent-hover);
+      box-shadow: 0 0 0 3px rgba(160, 143, 255, 0.18);
+    }
+
+    /* ── Audio EQ ── */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bar {
+      width: 2.5px;
+      background: linear-gradient(180deg, var(--accent-hover), var(--accent));
+      border-radius: 2px;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+
+    /* ── Motion ── */
+    .fade-in { animation: fadeIn 0.28s var(--ease-out); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .evidence-pulse { animation: evidencePulse 1.3s var(--ease-out); }
+    @keyframes evidencePulse {
+      0% { box-shadow: 0 0 0 0 rgba(160, 143, 255, 0.5); background-color: rgba(160, 143, 255, 0.18); }
+      70% { box-shadow: 0 0 0 10px rgba(160, 143, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(160, 143, 255, 0); background-color: transparent; }
+    }
+
+    details .details-chevron { display: inline-block; transition: transform 0.24s var(--ease-out); }
+    details[open] .details-chevron { transform: rotate(180deg); }
+
+    /* ── Buttons ── */
+    .btn-press {
+      transition:
+        transform 0.14s var(--ease-out),
+        opacity 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+    }
+    @media (hover: hover) {
+      .btn-press:hover:not(:disabled) { filter: brightness(1.08) saturate(1.05); }
+      button:not(.btn-press):hover:not(:disabled) { opacity: 0.88; }
+    }
+    .btn-press:active:not(:disabled) { transform: scale(0.97); }
+
+    .btn-press:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn-press:disabled, button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    /* ── Scrollbars ── */
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    @media (hover: hover) {
+      ::-webkit-scrollbar-thumb:hover { background: rgba(214, 208, 255, 0.28); }
+    }
+
+    /* ── Accessibility ── */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .evidence-pulse, .eq-bar { animation: none; }
+      .btn-press, details .details-chevron, .cloze-input { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       Minimalist Sticky Header: 3 Core Positive Metrics + 4-Core Nav + Menu
+       ====================================================================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl" style="background: rgba(10, 10, 16, 0.88); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-top: max(12px, env(safe-area-inset-top));">
+    <div class="max-w-3xl mx-auto px-4 pt-1 pb-2.5 sm:pb-3 flex items-center justify-between gap-3">
+      <!-- 3 Positive Cumulative Metrics (no discouraging zeros) -->
+      <div class="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 text-[13px] font-medium overflow-x-auto no-scrollbar">
+        <span class="px-3 h-8 inline-flex items-center rounded-full shrink-0 whitespace-nowrap bg-white/[0.06]" style="color:var(--fg-soft);">
+          連續 <strong id="metric-streak" class="tabular-nums font-bold mx-1" style="color:var(--fg);">0</strong> 天
+        </span>
+        <span id="metric-countdown-pill" class="px-3 h-8 inline-flex items-center rounded-full shrink-0 whitespace-nowrap bg-white/[0.06]" style="color:var(--fg-soft);">
+          <span id="metric-countdown-label">距 1/31</span> <strong id="metric-countdown" class="tabular-nums font-bold mx-1" style="color:var(--accent-hover);">--</strong> 天
+        </span>
+        <span id="metric-activity-pill" class="px-3 h-8 inline-flex items-center rounded-full shrink-0 whitespace-nowrap bg-white/[0.06]" style="color:var(--fg-soft);">
+          <span id="metric-activity-text">詞彙 1,000</span>
+        </span>
+      </div>
+
+      <!-- Desktop 4-Core Nav (lg+) + Settings Drawer Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <nav class="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-white/[0.04]">
+          <button id="dnav-today" onclick="DTApp.switchTab('today')" class="px-3.5 h-9 rounded-xl text-[13px] font-semibold transition-colors">今日任務</button>
+          <button id="dnav-listening" onclick="DTApp.switchTab('listening')" class="px-3.5 h-9 rounded-xl text-[13px] font-semibold transition-colors">精聽</button>
+          <button id="dnav-reading" onclick="DTApp.switchTab('reading')" class="px-3.5 h-9 rounded-xl text-[13px] font-semibold transition-colors">精讀</button>
+          <button id="dnav-vocab" onclick="DTApp.switchTab('vocab')" class="px-3.5 h-9 rounded-xl text-[13px] font-semibold transition-colors">詞庫</button>
+        </nav>
+
+        <button onclick="DTApp.openDrawer()" class="btn-press size-11 rounded-xl flex items-center justify-center shrink-0 bg-white/[0.05] hover:bg-white/[0.09]"
+          style="color:var(--fg);" aria-label="開啟設定選單">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       Main 4-Core Views (Consistent max-w-3xl aligned with header)
+       ====================================================================== -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 pb-8">
+    <section id="view-today"></section>
+    <section id="view-listening" class="hidden"></section>
+    <section id="view-reading" class="hidden"></section>
+    <section id="view-vocab" class="hidden"></section>
+  </main>
+
+  <!-- ======================================================================
+       Mobile & Tablet Bottom Navigation (< lg) — Translucent blur + top fade
+       ====================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#0e0e15]/90 backdrop-blur-xl border-t border-white/5"
+    style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="pointer-events-none absolute -top-6 inset-x-0 h-6 bg-gradient-to-t from-[#0e0e15] to-transparent"></div>
+    <div class="max-w-3xl w-full mx-auto grid grid-cols-4 px-2 py-2 gap-1">
+      <button id="mnav-today" onclick="DTApp.switchTab('today')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span class="truncate">今日任務</span>
+      </button>
+      <button id="mnav-listening" onclick="DTApp.switchTab('listening')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+        <span class="truncate">精聽</span>
+      </button>
+      <button id="mnav-reading" onclick="DTApp.switchTab('reading')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="truncate">精讀</span>
+      </button>
+      <button id="mnav-vocab" onclick="DTApp.switchTab('vocab')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+        <span class="truncate">詞庫</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       Slide-out Settings & Control Drawer (#modal-drawer)
+       ====================================================================== -->
+  <div id="modal-drawer" class="hidden fixed inset-0 z-50 flex justify-end" style="background:rgba(0,0,0,0.62);" onclick="if(event.target===this) DTApp.closeDrawer()">
+    <div class="w-full max-w-sm h-full overflow-y-auto px-5 space-y-5"
+      style="background:var(--card); padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: calc(28px + env(safe-area-inset-bottom));">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold" style="color:var(--fg);">系統設定與 AI 引擎</h3>
+          <p class="text-[11px]" style="color:var(--muted);">Dual-Track OS v6 · 累計掌握 <span id="drawer-mastered" class="font-mono" style="color:var(--accent);">1,000</span> / 8,000</p>
+        </div>
+        <button onclick="DTApp.closeDrawer()" class="btn-press w-9 h-9 rounded-xl shrink-0 flex items-center justify-center" style="background:var(--elevated);color:var(--muted);" aria-label="關閉設定選單">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- 1. AI Coach Connection & Model Selector -->
+      <div class="p-4 rounded-2xl space-y-3" style="background:var(--elevated);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold" style="color:var(--accent);">AI 連線與模型</span>
+          <span id="api-key-badge" class="text-[10px] px-2 py-0.5 rounded-full" style="background:var(--card);color:var(--muted);">未設定</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[11px]" style="color:var(--muted);">Gemini API Key（僅存於本機）</label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[11px] underline underline-offset-2" style="color:var(--accent-hover);">申請免費 Key</a>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="drawer-api-key" type="password" placeholder="AIza..." class="flex-1 rounded-xl px-3 py-2 text-xs font-mono outline-none"
+              style="background:var(--card);color:var(--fg);" />
+            <button onclick="DTApp.saveApiKeyFromDrawer()" class="btn-press px-3 py-2 rounded-xl text-xs font-semibold"
+              style="background:var(--accent);color:var(--accent-fg);">儲存</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-[11px]" style="color:var(--muted);">首選模型（額度滿時自動降級備援）</label>
+          <select id="drawer-model-select" onchange="DTApp.onModelChange(this.value)"
+            class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);">
+          </select>
+        </div>
+
+        <button id="btn-test-api" onclick="DTApp.testGeminiConnection()" class="btn-press w-full py-2 rounded-xl text-xs font-medium"
+          style="background:var(--card);color:var(--fg);">測試 Gemini 連線</button>
+      </div>
+
+      <!-- 2. Smart Voice Router & Accent Strategy -->
+      <div class="p-4 rounded-2xl space-y-3" style="background:var(--elevated);">
+        <div class="text-xs font-bold" style="color:var(--accent);">口音分配策略</div>
+
+        <div class="space-y-1.5">
+          <select id="drawer-accent-strategy" onchange="DTApp.onAccentStrategyChange(this.value)"
+            class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
+            <option value="ai_random">AI 依情境隨機決定（預設）</option>
+            <option value="exam_pool">考試口音池（美／英／澳／加）</option>
+            <option value="global_pool">全球實戰池（含印度／愛爾蘭／南非）</option>
+            <option value="locked_single">鎖定單一口音</option>
+          </select>
+        </div>
+
+        <div id="locked-voice-wrap" class="space-y-1.5 hidden">
+          <label class="text-[11px]" style="color:var(--muted);">指定本機語音</label>
+          <select id="locked-voice-select" onchange="DTApp.onLockedVoiceChange(this.value)"
+            class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);"></select>
+        </div>
+
+        <details class="pt-0.5">
+          <summary class="text-[11px] cursor-pointer select-none" style="color:var(--muted);">進階語音測試</summary>
+          <div class="mt-2 space-y-1.5">
+            <button onclick="DTVoice.speak('Honestly, let us grab a quick coffee and iron out the timeline together.', {accent:'en-GB', rate:1.0})"
+              class="btn-press w-full py-2 rounded-xl text-xs" style="background:var(--card);color:var(--fg-soft);">試聽系統語音（英式示範）</button>
+            <div class="text-[10px] font-mono truncate" style="color:var(--muted);">目前語音：<span id="voice-diag-label">尚未播放</span></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. Storage & Cleanup -->
+      <div class="p-4 rounded-2xl space-y-2.5" style="background:var(--elevated);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold" style="color:var(--fg);">儲存空間與快取清理</span>
+          <span id="storage-usage-text" class="text-[11px] font-mono" style="color:var(--accent);">0 KB</span>
+        </div>
+        <div class="h-1.5 rounded-full overflow-hidden" style="background:var(--card);">
+          <div id="storage-usage-bar" class="h-full rounded-full transition-all" style="width:1%;background:var(--accent);"></div>
+        </div>
+        <div id="storage-breakdown" class="text-[11px] leading-relaxed" style="color:var(--muted);"></div>
+        <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
+          <button onclick="DTApp.cleanAllCachesAndArchives()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
+            style="background:var(--card);color:var(--fg);">一鍵清理快取與已歸檔資料（保留進度）</button>
+          <button onclick="DTApp.clearOfflineAudioCache()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
+            style="background:var(--card);color:var(--fg);">清空本機 AI 語音快取（IndexedDB）</button>
+        </div>
+      </div>
+
+      <!-- 4. Backup & Reset -->
+      <div class="space-y-2 pt-1">
+        <input id="import-backup-input" type="file" accept=".json,application/json" class="hidden" onchange="DTApp.importBackupJson(event)" />
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="DTApp.exportBackupJson()" class="btn-press py-2.5 rounded-xl text-xs font-medium"
+            style="background:var(--elevated);color:var(--fg);">匯出學習備份</button>
+          <button onclick="document.getElementById('import-backup-input').click()" class="btn-press py-2.5 rounded-xl text-xs font-medium"
+            style="background:var(--elevated);color:var(--fg);">匯入還原備份</button>
+        </div>
+        <button onclick="DTApp.resetAllData()" class="btn-press w-full py-2 rounded-xl text-xs"
+          style="background:var(--elevated);color:var(--coral);">重置所有學習資料</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Custom Speaking Scenario Generator (#modal-custom-scenario)
+       ====================================================================== -->
+  <div id="modal-custom-scenario" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="w-full max-w-md v5-card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold" style="color:var(--fg);">✨ 自訂今天想練的情境</h3>
+        <button onclick="document.getElementById('modal-custom-scenario').classList.add('hidden')" class="w-8 h-8 rounded-xl text-sm" style="background:var(--elevated);color:var(--muted);">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="DTSpeaking.fillCustomPreset('跟主管報進度並說明專案延遲')" class="btn-press px-2.5 py-1.5 rounded-xl text-xs" style="background:var(--elevated);color:var(--fg);">💼 跟主管報進度</button>
+        <button onclick="DTSpeaking.fillCustomPreset('飯店櫃檯要求免費換安靜房間')" class="btn-press px-2.5 py-1.5 rounded-xl text-xs" style="background:var(--elevated);color:var(--fg);">🏨 飯店櫃檯換房</button>
+        <button onclick="DTSpeaking.fillCustomPreset('跟外國同事輕鬆聊週末計畫與旅遊')" class="btn-press px-2.5 py-1.5 rounded-xl text-xs" style="background:var(--elevated);color:var(--fg);">☕ 聊週末計畫</button>
+      </div>
+
+      <textarea id="custom-scenario-input" rows="3" placeholder="輸入今天想練習的任何情境，例如：跟外國客戶談延長交期、面試自我介紹..."
+        class="w-full rounded-2xl p-3 text-sm outline-none" style="background:var(--elevated);color:var(--fg);"></textarea>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs">
+          <span style="color:var(--muted);">目標難度：</span>
+          <select id="custom-scenario-level" class="rounded-xl px-3 py-1.5 text-xs font-mono outline-none" style="background:var(--elevated);color:var(--fg);">
+            <option value="B1">B1 實用</option>
+            <option value="B2" selected>B2 高頻</option>
+            <option value="C1">C1 精準</option>
+          </select>
+        </div>
+        <button id="btn-gen-custom" onclick="DTSpeaking.generateCustomScenario()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold"
+          style="background:var(--accent);color:var(--accent-fg);">✨ 生成 3 關劇本</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Reading OS Tap-to-Lookup Dictionary (#modal-lookup)
+       ====================================================================== -->
+  <div id="modal-lookup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.68);" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="w-full max-w-sm v5-card p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold" style="color:var(--accent);">🔍 語境即點即查</span>
+        <button onclick="document.getElementById('modal-lookup').classList.add('hidden')" class="w-7 h-7 rounded-xl text-xs" style="background:var(--elevated);color:var(--muted);">✕</button>
+      </div>
+      <div id="lookup-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Vocab Micro-Drama (#modal-drama)
+       ====================================================================== -->
+  <div id="modal-drama" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4" style="background:rgba(0,0,0,0.74);" onclick="if(event.target===this) DTDrama.closeModal()">
+    <div class="w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden v5-card">
+      <div class="sticky top-0 z-20 shrink-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 border-b border-white/[0.06]"
+        style="background:rgba(20, 20, 29, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold truncate" style="color:var(--fg);">單字微短劇（廣播洗腦 × 演戲輸出）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">自動抓取今日待複習單字，目標字優先排在 Role B 台詞</p>
+        </div>
+        <button onclick="DTDrama.closeModal()" aria-label="關閉微短劇" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="drama-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: ⚡ 5-Question Rapid Sprint (#modal-sprint5)
+       ====================================================================== -->
+  <div id="modal-sprint5" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTVocab.closeSprint5Modal()">
+    <div class="w-full max-w-md v5-card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold" style="color:var(--fg);">⚡ 5 題碎片快刷</h3>
+        <button onclick="DTVocab.closeSprint5Modal()" class="w-8 h-8 rounded-xl text-sm" style="background:var(--elevated);color:var(--muted);">✕</button>
+      </div>
+      <div id="sprint5-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Vocab Quiz / Cloze Spelling (#modal-quiz)
+       ====================================================================== -->
+  <div id="modal-quiz" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTVocab.closeQuizModal()">
+    <div class="w-full max-w-md v5-card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold" style="color:var(--fg);">📝 單字小測驗</h3>
+        <button onclick="DTVocab.closeQuizModal()" class="w-8 h-8 rounded-xl text-sm" style="background:var(--elevated);color:var(--muted);">✕</button>
+      </div>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Grammar Lab (#modal-grammar)
+       ====================================================================== -->
+  <div id="modal-grammar" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTGrammar.close()">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto v5-card p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold" style="color:var(--fg);">📘 文法實驗室（雙軌微講義 · 秒殺 · 手術台 · 雷達）</h3>
+          <p class="text-[11px]" style="color:var(--muted);">打通 TOEIC 900 結構秒殺 × IELTS 8.0 句型多樣性 × 零 Chinglish</p>
+        </div>
+        <button onclick="DTGrammar.close()" class="w-8 h-8 rounded-xl text-sm shrink-0" style="background:var(--elevated);color:var(--muted);">✕</button>
+      </div>
+      <div id="grammar-lab-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl max-w-[90vw] text-center border"
+    style="background:var(--elevated);color:var(--fg);border-color:var(--border-strong);"></div>
+
+  <!-- ======================================================================
+       Modular Scripts (Zero-Build GitHub Pages Architecture)
+       ====================================================================== -->
+  <script src="./js/data.js?v=20261214b"></script>
+  <script src="./js/core.js?v=20261214m"></script>
+  <script src="./js/voice.js?v=20261214m"></script>
+  <script src="./js/speaking.js?v=20261214m"></script>
+  <script src="./js/reading.js?v=20261214m"></script>
+  <script src="./js/listening.js?v=20261214m"></script>
+  <script src="./js/drama.js?v=20261214m"></script>
+  <script src="./js/vocab.js?v=20261214b"></script>
+  <script src="./js/grammar.js?v=20261214b"></script>
+
+  <script>
+    window.DTApp = (() => {
+      const C = () => window.DTCore;
+      const V = () => window.DTVoice;
+      const TABS = ['today', 'listening', 'reading', 'vocab'];
+
+      function stopAllModulesAudio() {
+        V().stopAll();
+        V().stopMic();
+        if (window.DTListening && window.DTListening.clearAllTimers) window.DTListening.clearAllTimers();
+        if (window.DTDrama && window.DTDrama.stopPlayback) window.DTDrama.stopPlayback();
+      }
+
+      function switchTab(tab) {
+        if (!TABS.includes(tab)) tab = 'today';
+        stopAllModulesAudio();
+        const s = C().getState();
+        s.activeTab = tab;
+        C().saveState();
+
+        TABS.forEach(t => {
+          const sec = document.getElementById('view-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tab);
+
+          const dn = document.getElementById('dnav-' + t);
+          if (dn) {
+            dn.style.background = t === tab ? 'var(--accent-soft)' : 'transparent';
+            dn.style.color = t === tab ? 'var(--accent-hover)' : 'var(--muted)';
+          }
+          const mn = document.getElementById('mnav-' + t);
+          if (mn) {
+            mn.style.background = t === tab ? 'var(--accent-soft)' : 'transparent';
+            mn.style.color = t === tab ? 'var(--accent)' : 'var(--muted)';
+          }
+        });
+
+        if (tab === 'today') window.DTSpeaking.render();
+        else if (tab === 'listening') window.DTListening.render();
+        else if (tab === 'reading') window.DTReading.render();
+        else if (tab === 'vocab') window.DTVocab.render();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function syncDrawerUI() {
+        const s = C().getState();
+        const key = C().getApiKey();
+        const badge = document.getElementById('api-key-badge');
+        const keyInp = document.getElementById('drawer-api-key');
+        if (badge) {
+          badge.textContent = key ? '已連線' : '未設定';
+          badge.style.color = key ? 'var(--sage)' : 'var(--muted)';
+        }
+        if (keyInp) keyInp.value = key;
+
+        const mSel = document.getElementById('drawer-model-select');
+        const curModel = C().getSelectedModel();
+        if (mSel) {
+          mSel.innerHTML = C().MODELS.map(m =>
+            `<option value="${m.id}" ${m.id === curModel ? 'selected' : ''}>${m.label}</option>`
+          ).join('');
+        }
+
+        const aSel = document.getElementById('drawer-accent-strategy');
+        if (aSel) aSel.value = s.accentStrategy || 'ai_random';
+        const lockWrap = document.getElementById('locked-voice-wrap');
+        if (lockWrap) lockWrap.classList.toggle('hidden', s.accentStrategy !== 'locked_single');
+        V().populateLockedVoiceSelect();
+
+        const st = C().getStorageStats();
+        const stTxt = document.getElementById('storage-usage-text');
+        const stBar = document.getElementById('storage-usage-bar');
+        const stBrk = document.getElementById('storage-breakdown');
+        if (stTxt) stTxt.textContent = `${st.totalKB} KB / 5,120 KB (${st.pctOf5MB}%)`;
+        if (stBar) {
+          stBar.style.width = Math.max(2, st.pctOf5MB) + '%';
+          stBar.style.background = st.pctOf5MB > 75 ? 'var(--coral)' : 'var(--accent)';
+        }
+        if (stBrk) {
+          stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已歸檔熟字 ${st.archivedWords} 字 · 已畢業錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆` + (st.legacyKB > 0 ? ` · 舊版殘留 ${st.legacyKB} KB` : '');
+        }
+      }
+
+      function openDrawer() {
+        const el = document.getElementById('modal-drawer');
+        if (el) {
+          el.classList.remove('hidden');
+          el.style.display = 'flex';
+        }
+        try { syncDrawerUI(); } catch (e) { console.error('syncDrawerUI error:', e); }
+      }
+
+      function closeDrawer() {
+        const el = document.getElementById('modal-drawer');
+        if (el) {
+          el.classList.add('hidden');
+          el.style.display = '';
+        }
+      }
+
+      function saveApiKeyFromDrawer() {
+        const val = (document.getElementById('drawer-api-key')?.value || '').trim();
+        C().saveApiKey(val);
+        syncDrawerUI();
+        C().showToast(val ? '✅ Gemini API Key 已儲存於本機' : '已清除 API Key');
+      }
+
+      function onModelChange(val) {
+        C().saveSelectedModel(val);
+        C().showToast(`已切換模型：${val}`);
+      }
+
+      async function testGeminiConnection() {
+        const btn = document.getElementById('btn-test-api');
+        if (!C().getApiKey()) return C().showToast('請先輸入並儲存 Gemini API Key');
+        if (btn) { btn.disabled = true; btn.textContent = '測試連線中...'; }
+        try {
+          const res = await C().callGeminiJSON('Return JSON {"ok": true, "greeting": "Hey there, ready to crush it!"}', { thinkingLevel: 'low' });
+          C().showToast(`${C().getSelectedModel()} 連線成功！${res.greeting || ''}`);
+        } catch (e) {
+          C().showToast('連線失敗：' + e.message);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '測試 Gemini 連線'; }
+        }
+      }
+
+      function onAccentStrategyChange(val) {
+        const s = C().getState();
+        s.accentStrategy = val;
+        C().saveState();
+        syncDrawerUI();
+        C().showToast('已更新口音分配策略');
+      }
+
+      function onLockedVoiceChange(val) {
+        const s = C().getState();
+        s.lockedVoiceName = val;
+        C().saveState();
+        C().showToast('已鎖定指定語音');
+      }
+
+      function cleanAllCachesAndArchives() {
+        const res = C().cleanupLegacyAndCache();
+        const wordsCount = C().pruneArchivedWords();
+        const fixesCount = C().pruneArchivedFixes();
+        syncDrawerUI();
+        if (window.DTVocab) window.DTVocab.render();
+        C().showToast(`已清理 ${res.clearedLookup} 筆查字快取、${wordsCount} 個熟字與 ${fixesCount} 筆歸檔錯句`);
+      }
+
+      function importBackupJson(event) {
+        const file = event?.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.words)) {
+              throw new Error('備份檔格式不正確');
+            }
+            if (!confirm('確定要匯入這份學習備份並覆蓋目前本機進度嗎？')) return;
+            localStorage.setItem('dual_track_english_os_v6', JSON.stringify(parsed));
+            C().showToast('備份匯入成功，即將重新載入');
+            setTimeout(() => location.reload(), 600);
+          } catch (e) {
+            C().showToast('匯入失敗：' + (e.message || '檔案格式錯誤'));
+          } finally {
+            if (event.target) event.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function exportBackupJson() {
+        const data = JSON.stringify(C().getState(), null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dual-track-english-os-backup-${C().getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        C().showToast('💾 已下載學習進度備份檔');
+      }
+
+      function resetAllData() {
+        if (!confirm('確定要清空所有學習進度、單字狀態與錯句本並恢復初始狀態嗎？')) return;
+        ['dual_track_english_os_v6', 'dual_track_english_os_v5', 'dual_track_english_os_v3', 'dual_track_english_os_v2']
+          .forEach(k => localStorage.removeItem(k));
+        location.reload();
+      }
+
+      function renderTtsQuotaPanel() {}
+
+      async function clearOfflineAudioCache() {
+        await V().clearAudioCache?.();
+        C().showToast('已清空本機離線 AI 語音快取');
+      }
+
+      function init() {
+        const s = C().loadState();
+        C().renderGlobalMetrics();
+        try { syncDrawerUI(); } catch (e) { console.error('init syncDrawerUI error:', e); }
+        switchTab(s.activeTab || 'today');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+      return {
+        switchTab,
+        openDrawer,
+        closeDrawer,
+        saveApiKeyFromDrawer,
+        onModelChange,
+        testGeminiConnection,
+        onAccentStrategyChange,
+        onLockedVoiceChange,
+        renderTtsQuotaPanel,
+        cleanAllCachesAndArchives,
+        clearOfflineAudioCache,
+        exportBackupJson,
+        importBackupJson,
+        resetAllData
+      };
+    })();
+  </script>
+</body>
+</html>

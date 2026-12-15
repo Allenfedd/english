@@ -1,0 +1,1386 @@
+/* ============================================================================
+   Dual-Track English OS v6 — Module 3: Exam Long Listening Endurance Mode (精聽)
+   Features:
+   - Supports TOEIC Part 3-4 (3 MC Qs) & IELTS Sec 3-4 (4-5 Bullet Note Blanks)
+   - Stage 1: Forced Pre-Read Countdown (15s TOEIC / 25s IELTS + Skip) with clickable stem highlights
+   - Stage 2: One-Take Segmented Playback (NO pause/replay, "第 X / Y 段" progress, ❓ Blind Accent,
+              Early Submit, + 10s post-audio buffer countdown before auto-submit)
+   - Stage 3: Signpost & Trap X-Ray Review (reveals real accents, per-segment 🔊 replay,
+              3-color toggleable highlights: 🚧 Signpost / ⚠️ Trap / 🔄 Paraphrase + fallback cards)
+   ============================================================================ */
+window.DTListening = (() => {
+  const C = () => window.DTCore;
+  const V = () => window.DTVoice;
+  const D = () => window.DTData;
+
+  let setupMode = null; // 'quick' | 'ai' (auto-defaults based on API key on first render)
+  let examTrack = 'TOEIC'; // 'TOEIC' | 'IELTS' | 'CASUAL'
+  let examLevel = 'B2';
+  let casualLength = 'medium'; // 'short' (~30s) | 'medium' (~60s) | 'long' (~2m)
+  let topicPref = 'auto'; // 'auto' | 'news' | 'tech_biz' | 'psych_life' | 'society_trend' | 'travel_culture'
+  let customKeyword = '';
+  let practicePauseMode = false; // false = exam one-take (allows 1 emergency pause on IELTS), true = practice mode (free pause)
+  let pack = null; // current listening test JSON
+  let stage = 0; // 0=setup, 1=pre-read countdown, 2=one-take playback, 3=X-ray review
+
+  // Stage 1 state
+  let preCountdown = 15;
+  let preTotalSec = 15;
+  let preTimerInt = null;
+  let highlightedStems = {}; // { "q1_3": true }
+
+  // Stage 2 state
+  let currentSegIdx = 0;
+  let totalSegs = 0;
+  let userAnswers = {}; // q_id or b_id -> value
+  let postBufferSec = 0;
+  let postBufferInt = null;
+  let isPaused = false;
+  let pauseUsedCount = 0;
+
+  // Stage 3 X-ray toggles & audio sync
+  let showSignpost = true;
+  let showTrap = true;
+  let showParaphrase = true;
+  let playingSegId = null;
+
+  // On-demand Gemini TTS track upgrade state (0-quota system voice by default)
+  let useGeminiAudio = false;
+  let isGeminiCached = false;
+  let isUpgradingAudio = false;
+  let ttsError = null;
+  let ttsAbortCtrl = null;
+  let ttsTimerInt = null;
+  let ttsElapsedSec = 0;
+
+  // AI content generation state
+  let isGenerating = false;
+  let genError = null;
+  let genAbortCtrl = null;
+  let genTimerInt = null;
+  let genElapsedSec = 0;
+
+  function buildDialogueSpec(targetPack) {
+    const p = targetPack || pack;
+    if (!p) return null;
+    const speakers = p.speakers || {};
+    const speakerKeys = Object.keys(speakers);
+    if (speakerKeys.length !== 2 || (p.segments || []).length < 2) return null;
+    const pace = getPaceSpec();
+    const msSpeakers = speakerKeys.map((k, idx) => {
+      const spk = speakers[k] || {};
+      const cast = spk.casting || {};
+      return {
+        alias: k,
+        voiceName: cast.voiceName || (idx % 2 === 0 ? 'Kore' : 'Puck'),
+        accent: cast.accent || spk.accent || 'en-US',
+        style: cast.styleBase ? `${cast.styleBase}, ${pace.styleHint}` : pace.styleHint
+      };
+    });
+    const msTurns = p.segments.map(seg => ({
+      speaker: seg.speaker,
+      text: seg.text
+    }));
+    return {
+      module: 'listening',
+      speakers: msSpeakers,
+      turns: msTurns,
+      playbackRate: pace.rate
+    };
+  }
+
+  function getPaceSpec() {
+    const pace = C().getState().listeningPace || 'normal';
+    if (pace === 'slow') return { id: 'slow', label: '清晰偏慢', rate: 0.88, styleHint: 'overall slow and clear speed' };
+    if (pace === 'fast') return { id: 'fast', label: '實戰微快', rate: 1.09, styleHint: 'overall fast native speed' };
+    return { id: 'normal', label: '自然常速', rate: 0.98, styleHint: 'overall natural speed' };
+  }
+
+  function assignSmartCasting(data, forceReroll = false) {
+    const s = C().getState();
+    const strategy = s.accentStrategy || 'ai_random';
+    const track = ['TOEIC', 'IELTS', 'CASUAL'].includes(data.track) ? data.track : 'TOEIC';
+    const speakers = data.speakers || {};
+    const keys = Object.keys(speakers);
+    const usedNationalities = new Set();
+    const usedRoles = new Set();
+    const usedVoices = new Set();
+
+    keys.forEach((k, idx) => {
+      const spk = speakers[k];
+      if (spk.casting && !forceReroll) {
+        spk.casting = V().sanitizePersona(spk.casting, track);
+        if (spk.casting.nationalityId) usedNationalities.add(spk.casting.nationalityId);
+        if (spk.casting.role) usedRoles.add(spk.casting.role);
+        if (spk.casting.voiceName) usedVoices.add(spk.casting.voiceName);
+        return;
+      }
+
+      spk.casting = V().rollSequentialPersona({
+        strategy,
+        track,
+        preferredAccent: spk.accent,
+        speakerName: spk.name,
+        speakerIndex: idx,
+        forceReroll,
+        usedNationalities,
+        usedRoles,
+        usedVoices
+      });
+    });
+  }
+
+  function clearAllTimers() {
+    if (preTimerInt) { clearInterval(preTimerInt); preTimerInt = null; }
+    if (postBufferInt) { clearInterval(postBufferInt); postBufferInt = null; }
+    isPaused = false;
+    playingSegId = null;
+    V().stopAll();
+  }
+
+  function loadPack(data, skipHistory = false) {
+    V().unlockAudio?.();
+    clearAllTimers();
+    assignSmartCasting(data);
+    if (!skipHistory) C().pushRecentHistory('listening', data);
+    pack = data;
+    stage = 1;
+    highlightedStems = {};
+    userAnswers = {};
+    currentSegIdx = 0;
+    totalSegs = (data.segments || []).length;
+    postBufferSec = 0;
+    isPaused = false;
+    pauseUsedCount = 0;
+    useGeminiAudio = false;
+    isGeminiCached = false;
+    isUpgradingAudio = false;
+
+    const spec = buildDialogueSpec(data);
+    if (spec && V().hasCachedMultiSpeaker) {
+      V().hasCachedMultiSpeaker(spec).then((hit) => {
+        if (hit && pack === data) {
+          isGeminiCached = true;
+          useGeminiAudio = true;
+          if (stage === 1 || stage === 2 || stage === 3) render();
+        }
+      });
+    }
+
+    preTotalSec = data.track === 'IELTS' ? 25 : (data.track === 'CASUAL' ? 12 : 15);
+    preCountdown = preTotalSec;
+    render();
+    preTimerInt = setInterval(() => {
+      preCountdown--;
+      const el = document.getElementById('pre-read-sec');
+      const bar = document.getElementById('pre-read-bar');
+      if (el) el.textContent = preCountdown;
+      if (bar) bar.style.width = Math.max(0, Math.round((preCountdown / Math.max(1, preTotalSec)) * 100)) + '%';
+      if (preCountdown <= 0) {
+        clearInterval(preTimerInt);
+        preTimerInt = null;
+        startStage2Playback();
+      }
+    }, 1000);
+  }
+
+  function scrollToHistory() {
+    const el = document.getElementById('listen-history-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function cancelGeneration() {
+    if (genAbortCtrl) {
+      genAbortCtrl.abort();
+      genAbortCtrl = null;
+    }
+    if (genTimerInt) {
+      clearInterval(genTimerInt);
+      genTimerInt = null;
+    }
+    isGenerating = false;
+    genElapsedSec = 0;
+    render();
+  }
+
+  async function generateExamListening(extSignal = null) {
+    if (!C().getApiKey()) {
+      genError = new Error('NO_API_KEY');
+      render();
+      return { ok: false, error: genError };
+    }
+    if (isGenerating) return { ok: false, busy: true };
+    genError = null;
+    isGenerating = true;
+    genElapsedSec = 0;
+    genAbortCtrl = new AbortController();
+    const onExtAbort = () => cancelGeneration();
+    if (extSignal) {
+      if (extSignal.aborted) { cancelGeneration(); return { ok: false, aborted: true }; }
+      extSignal.addEventListener('abort', onExtAbort, { once: true });
+    }
+    genTimerInt = setInterval(() => {
+      genElapsedSec++;
+      const msgEl = document.getElementById('listen-gen-wait-text');
+      if (msgEl) msgEl.textContent = C().getWaitingStageText(genElapsedSec, 'listening');
+      const secEl = document.getElementById('listen-gen-elapsed');
+      if (secEl) secEl.textContent = `${genElapsedSec}s`;
+    }, 1000);
+    render();
+
+    try {
+      const casualSpec = casualLength === 'short'
+        ? '2-3 short lively segments (~35-45 words each, ~30s total) with 3 dictation blanks'
+        : casualLength === 'long'
+          ? '5-6 engaging podcast segments (~60-75 words each, ~2 min total) with 5 dictation blanks'
+          : '4 natural podcast/cafe segments (~45-55 words each, ~60s total) with 4 dictation blanks';
+
+      const formatRule = examTrack === 'TOEIC'
+        ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.'
+        : examTrack === 'IELTS'
+          ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
+          : `Format: Authentic 30-year-old native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions (I'm, we're, gonna, kinda), phrasal verbs (wind down, figure out, pan out, push back), and fillers (Honestly, Right?, To be fair). ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`;
+
+      const kwInput = document.getElementById('listen-topic-kw');
+      if (kwInput) customKeyword = kwInput.value.trim();
+      const useNews = topicPref === 'news';
+      const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
+
+      const prompt = `Generate a realistic ${examTrack} listening practice pack (${examLevel} level).
+${C().getAccentPromptInstruction()}
+${personalBlock}
+${formatRule}
+CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
+Return ONLY pure JSON:
+{
+  "title": "",
+  "track": "${examTrack}",
+  "level": "${examLevel}",
+  "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
+  "segments": [{"seg_id":"s1","speaker":"A","text":""}],
+  "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answer":"exact option","answer_seg_id":"s2"}],
+  "ielts_notes": {"topic_heading":"","bullets":[{"b_id":"B1","prefix":"","blank_answer":"","accepted_variants":[""],"suffix":"","answer_seg_id":"s2"}]},
+  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"concise Traditional Chinese explanation"}],
+  "connected_speech": [{"phrase":"should have / kind of","sound_hint":"/ʃʊdəv/ /kaɪndə/","tip_zh":"連音與弱讀解析（繁中）"}],
+  "turning_points": [{"signal":"however / actually / might","explanation_zh":"轉折或語氣態度考點（繁中）"}]
+}`;
+      const res = await C().callGeminiJSON(prompt, {
+        thinkingLevel: 'medium',
+        useGoogleSearch: useNews,
+        signal: genAbortCtrl.signal,
+        timeoutMs: 55000
+      });
+      if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
+      if (res._groundingSources) {
+        res.sources = res._groundingSources;
+        delete res._groundingSources;
+      }
+      genError = null;
+      isGenerating = false;
+      if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
+      genAbortCtrl = null;
+      if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+      loadPack(res);
+      return { ok: true };
+    } catch (e) {
+      if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
+      const wasAborted = e?.aborted || genAbortCtrl?.signal?.aborted || extSignal?.aborted;
+      genAbortCtrl = null;
+      if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+      isGenerating = false;
+      genElapsedSec = 0;
+      genError = wasAborted ? null : e;
+      if (wasAborted) C().showToast('已取消 AI 出題');
+      render();
+      return { ok: false, aborted: Boolean(wasAborted), error: genError };
+    }
+  }
+
+  function hasPreparedToday() {
+    return Boolean(pack) || C().hasTodayHistory('listening');
+  }
+
+  async function prepareForToday(extSignal = null) {
+    if (hasPreparedToday()) return { ok: true, skipped: true };
+    examTrack = C().pickBalancedTrack('listening', ['TOEIC', 'IELTS', 'CASUAL']) || 'TOEIC';
+    topicPref = 'auto';
+    customKeyword = '';
+    return await generateExamListening(extSignal);
+  }
+
+  function startStage2Playback(forceGemini) {
+    if (typeof forceGemini === 'boolean') useGeminiAudio = forceGemini;
+    clearAllTimers();
+    stage = 2;
+    currentSegIdx = 0;
+    postBufferSec = 0;
+    isPaused = false;
+    render();
+
+    const speakers = pack.speakers || {};
+    const speakerKeys = Object.keys(speakers);
+    const pace = getPaceSpec();
+    const useGemini = Boolean(useGeminiAudio && V().isGeminiTTSEnabled('listening'));
+
+    const items = pack.segments.map((seg) => {
+      const spk = speakers[seg.speaker] || { accent: 'en-US' };
+      const spkIdx = Math.max(0, speakerKeys.indexOf(seg.speaker));
+      const cast = spk.casting || {};
+      const combinedRate = Math.max(0.75, Math.min(1.25, pace.rate + (cast.rateDelta || 0)));
+      return {
+        module: 'listening',
+        text: seg.text,
+        accent: cast.accent || spk.accent || 'en-US',
+        speakerIndex: spkIdx,
+        gender: cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
+        rate: combinedRate,
+        playbackRate: combinedRate,
+        pauseAfterMs: 550,
+        useGeminiTTS: useGemini,
+        voiceName: cast.voiceName || (spkIdx % 2 === 0 ? 'Kore' : 'Puck'),
+        stylePrompt: cast.styleBase ? `${cast.styleBase}, ${pace.styleHint}` : pace.styleHint
+      };
+    });
+
+    const callbacks = {
+      pauseMs: 550,
+      forceSystem: !useGemini,
+      fallbackItems: items,
+      onPreparing: () => {
+        const txt = document.getElementById('listen-seg-progress');
+        if (txt) txt.textContent = '✨ AI 雙人合併配音生成中（僅 1 次額度）...';
+      },
+      onReady: () => {
+        isGeminiCached = true;
+        currentSegIdx = Math.max(1, currentSegIdx);
+        const txt = document.getElementById('listen-seg-progress');
+        if (txt) txt.textContent = speakerKeys.length === 2 && useGemini ? '播放中：✨ Gemini 真人雙人音檔' : `播放中：第 1 / ${totalSegs} 段`;
+      },
+      onProgress: (pct) => {
+        const bar = document.getElementById('listen-seg-bar');
+        if (bar) bar.style.width = Math.max(4, pct) + '%';
+      },
+      onBlocked: () => {
+        const txt = document.getElementById('listen-seg-progress');
+        if (txt) txt.textContent = '⚠️ 瀏覽器阻擋自動播放，請點「沒聲音點此」';
+        C().showToast('瀏覽器阻擋自動播放，請點擊「沒聲音點此」啟動語音');
+      },
+      onItemStart: (idx) => {
+        currentSegIdx = idx + 1;
+        const txt = document.getElementById('listen-seg-progress');
+        const bar = document.getElementById('listen-seg-bar');
+        if (txt) txt.textContent = `播放中：第 ${currentSegIdx} / ${totalSegs} 段`;
+        if (bar) bar.style.width = Math.round((currentSegIdx / totalSegs) * 100) + '%';
+      },
+      onComplete: () => {
+        if (stage !== 2) return;
+        // 10-second post-audio buffer before auto-submit!
+        postBufferSec = 10;
+        const statusEl = document.getElementById('listen-seg-progress');
+        if (statusEl) statusEl.textContent = `播畢 · ${postBufferSec} 秒後自動交卷`;
+        postBufferInt = setInterval(() => {
+          postBufferSec--;
+          const el = document.getElementById('listen-seg-progress');
+          if (el) el.textContent = `播畢 · ${postBufferSec} 秒後自動交卷`;
+          if (postBufferSec <= 0) {
+            clearInterval(postBufferInt);
+            postBufferInt = null;
+            submitStage2();
+          }
+        }, 1000);
+      }
+    };
+
+    if (useGemini && speakerKeys.length === 2 && pack.segments.length >= 2 && V().playMultiSpeakerDialogue) {
+      const spec = buildDialogueSpec(pack);
+      ttsError = '';
+      V().playMultiSpeakerDialogue(spec, {
+        ...callbacks,
+        timeoutMs: 25000,
+        onSynthesisError: (errMsg) => {
+          ttsError = errMsg || '真人語音合成失敗，請重試或改用系統語音';
+          useGeminiAudio = false;
+          render();
+        }
+      });
+    } else {
+      V().playQueue(items, callbacks);
+    }
+  }
+
+  function cancelTtsUpgrade() {
+    if (ttsAbortCtrl) {
+      ttsAbortCtrl.abort();
+      ttsAbortCtrl = null;
+    }
+    if (ttsTimerInt) {
+      clearInterval(ttsTimerInt);
+      ttsTimerInt = null;
+    }
+    isUpgradingAudio = false;
+    ttsElapsedSec = 0;
+    render();
+  }
+
+  async function upgradeToGeminiAudio() {
+    V().unlockAudio?.();
+    if (!pack || isUpgradingAudio) return;
+    if (!V().isGeminiTTSEnabled('listening')) {
+      ttsError = new Error(!C().getApiKey() ? 'NO_API_KEY' : '429 quota exceeded');
+      render();
+      return;
+    }
+    const spec = buildDialogueSpec(pack);
+    if (!spec) {
+      ttsError = new Error('此篇對話格式不支援雙人合併升級');
+      render();
+      return;
+    }
+    ttsError = null;
+    isUpgradingAudio = true;
+    ttsElapsedSec = 0;
+    ttsAbortCtrl = new AbortController();
+    ttsTimerInt = setInterval(() => {
+      ttsElapsedSec++;
+      const btn = document.getElementById('btn-listen-tts-upgrade');
+      if (btn) btn.textContent = `生成真人音軌中... ${ttsElapsedSec}s`;
+    }, 1000);
+    render();
+    try {
+      const entry = await V().upgradeMultiSpeakerAudio(spec, { signal: ttsAbortCtrl.signal, timeoutMs: 55000 });
+      if (ttsTimerInt) { clearInterval(ttsTimerInt); ttsTimerInt = null; }
+      const wasAborted = ttsAbortCtrl?.signal?.aborted;
+      ttsAbortCtrl = null;
+      if (entry && (entry.audioBuf || entry.wavBuf)) {
+        isGeminiCached = true;
+        useGeminiAudio = true;
+        isUpgradingAudio = false;
+        ttsError = null;
+        C().showToast('已升級為 Gemini 真人雙人音軌（重播 0 額度）');
+        if (stage === 2) {
+          startStage2Playback(true);
+        } else {
+          render();
+        }
+      } else {
+        isUpgradingAudio = false;
+        if (!wasAborted) {
+          ttsError = new Error(V().getLastTtsError?.() || '真人音軌生成未成功');
+        }
+        render();
+      }
+    } catch (e) {
+      if (ttsTimerInt) { clearInterval(ttsTimerInt); ttsTimerInt = null; }
+      const wasAborted = e?.aborted || ttsAbortCtrl?.signal?.aborted;
+      ttsAbortCtrl = null;
+      isUpgradingAudio = false;
+      if (!wasAborted) ttsError = e;
+      render();
+    }
+  }
+
+  function togglePauseStage2() {
+    if (stage !== 2) return;
+    if (!isPaused) {
+      if (!practicePauseMode && pauseUsedCount >= 1) {
+        C().showToast('實戰模式僅提供 1 次緩衝暫停');
+        return;
+      }
+      if (V().pauseCurrent()) {
+        isPaused = true;
+        pauseUsedCount++;
+        const btn = document.getElementById('btn-listen-pause');
+        if (btn) btn.textContent = '▶ 繼續播放';
+        C().showToast('已暫停，準備好再按繼續');
+      }
+    } else {
+      if (V().resumeCurrent()) {
+        isPaused = false;
+        const btn = document.getElementById('btn-listen-pause');
+        if (btn) btn.textContent = practicePauseMode ? '⏸ 暫停' : '⏸ 暫停 (已用完)';
+      }
+    }
+  }
+
+  function submitStage2() {
+    clearAllTimers();
+    stage = 3;
+    const s = C().getState();
+    const qCount = pack.track === 'TOEIC' ? (pack.toeic_questions?.length || 3) : (pack.ielts_notes?.bullets?.length || 4);
+    s.examDrillCount += qCount;
+    if (currentSegIdx >= 1 || Object.keys(userAnswers).length > 0) {
+      C().markDailyTaskDone('listening');
+    }
+    C().saveState();
+    C().renderGlobalMetrics();
+    render();
+  }
+
+  function backToSetup() {
+    clearAllTimers();
+    pack = null;
+    stage = 0;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function render() {
+    const root = document.getElementById('view-listening');
+    if (!root) return;
+
+    if (!pack || stage === 0) {
+      if (!setupMode) setupMode = C().getApiKey() ? 'ai' : 'quick';
+      const curPace = C().getState().listeningPace || 'normal';
+      const geminiTtsOn = V().isGeminiTTSEnabled();
+      const paceRowHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+          <div class="flex items-center gap-2">
+            <span style="color: var(--muted);">語速偏好</span>
+            <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+              ${[
+                { id: 'slow', lbl: '清晰偏慢' },
+                { id: 'normal', lbl: '自然常速' },
+                { id: 'fast', lbl: '實戰微快' }
+              ].map(p => `
+                <button onclick="DTListening.setPace('${p.id}')" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap"
+                  style="${curPace === p.id ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">${p.lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+          <span class="px-3 h-8 inline-flex items-center rounded-full text-[12px] font-medium whitespace-nowrap"
+            style="${geminiTtsOn ? 'background:var(--chunk-soft);color:var(--chunk-fg);' : 'background:rgba(255,255,255,0.06);color:var(--muted);'}">
+            ${geminiTtsOn ? '✨ Gemini 3.8 真人多國口音' : '系統語音（設定 API Key 解鎖真人音質）'}
+          </span>
+        </div>
+      `;
+
+      const recentList = C().getRecentHistory('listening');
+      const recentHtml = recentList.length ? `
+        <div id="listen-history-section" class="v5-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-[13px]">
+            <span class="font-semibold inline-flex items-center gap-1.5" style="color:var(--fg-soft);">
+              ${C().icon('history', 'w-4 h-4')}
+              <span>精聽歷史紀錄（共 ${recentList.length} 篇）</span>
+            </span>
+            <span style="color:var(--muted);">已快取音檔不扣額度</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+            ${recentList.map(rec => `
+              <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] transition px-3 py-2 flex items-center justify-between gap-2 ${rec.pinned ? 'ring-1 ring-amber-400/35' : ''}">
+                <button onclick="DTListening.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-0.5 py-1 hover:opacity-95">
+                  <div class="flex items-center gap-1.5 text-[12px]" style="color:var(--muted);">
+                    <span>${C().escapeHtml(rec.track)} · ${C().escapeHtml(rec.level)}</span>
+                    <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
+                  </div>
+                  <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
+                </button>
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button onclick="DTListening.togglePinRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-10 grid place-items-center rounded-xl"
+                    style="color:${rec.pinned ? 'var(--warning)' : 'var(--muted)'};" title="${rec.pinned ? '取消置頂' : '置頂保留'}" aria-label="${rec.pinned ? '取消置頂' : '置頂保留'}">
+                    ${rec.pinned ? C().icon('starFilled', 'w-4 h-4') : C().icon('star', 'w-4 h-4')}
+                  </button>
+                  <button onclick="DTListening.deleteRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-10 grid place-items-center rounded-xl"
+                    style="color:var(--muted);" title="刪除此紀錄" aria-label="刪除此紀錄">${C().icon('trash', 'w-4 h-4')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      root.innerHTML = `
+        <div class="space-y-4">
+          <div class="v5-card p-5 sm:p-6 space-y-5">
+            <div class="space-y-1">
+              <div class="text-[13px] font-medium" style="color: var(--muted);">多口音精聽 · 實戰與日常</div>
+              <h2 class="text-xl font-bold text-balance">選擇今天的聽力練習</h2>
+              <p class="text-[13px] sm:text-sm" style="color: var(--muted);">
+                先看題 15 秒劃重點 → 一鏡到底實戰 → X 光逐字稿與選角揭曉
+              </p>
+            </div>
+
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[13px]">
+                  <button onclick="DTListening.setTrack('TOEIC')" class="btn-press p-3.5 rounded-xl text-left space-y-1 transition"
+                    style="${examTrack === 'TOEIC' ? 'background:var(--accent-soft);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.4);' : 'background:rgba(255,255,255,0.04);color:var(--muted);'}">
+                    <div class="font-bold text-sm" style="color:${examTrack === 'TOEIC' ? 'var(--accent-hover)' : 'var(--fg)'};">TOEIC Part 3–4</div>
+                    <div>約 1 分鐘 · 看題 15 秒 · 3 題選擇</div>
+                  </button>
+                  <button onclick="DTListening.setTrack('IELTS')" class="btn-press p-3.5 rounded-xl text-left space-y-1 transition"
+                    style="${examTrack === 'IELTS' ? 'background:var(--accent-soft);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.4);' : 'background:rgba(255,255,255,0.04);color:var(--muted);'}">
+                    <div class="font-bold text-sm" style="color:${examTrack === 'IELTS' ? 'var(--accent-hover)' : 'var(--fg)'};">IELTS Sec 3–4</div>
+                    <div>3–4 分鐘 · 看題 25 秒 · 筆記填空</div>
+                  </button>
+                  <button onclick="DTListening.setTrack('CASUAL')" class="btn-press p-3.5 rounded-xl text-left space-y-1 transition"
+                    style="${examTrack === 'CASUAL' ? 'background:var(--accent-soft);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.4);' : 'background:rgba(255,255,255,0.04);color:var(--muted);'}">
+                    <div class="font-bold text-sm" style="color:${examTrack === 'CASUAL' ? 'var(--accent-hover)' : 'var(--fg)'};">一般口語／Podcast</div>
+                    <div>短中長自選 · 連音與片語聽寫</div>
+                  </button>
+                </div>
+
+                ${examTrack === 'CASUAL' ? `
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                    <span style="color: var(--muted);">口語對話長度</span>
+                    <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                      ${[
+                        { id: 'short', lbl: '短 (~30s)' },
+                        { id: 'medium', lbl: '中 (~60s)' },
+                        { id: 'long', lbl: '長 (~2分)' }
+                      ].map(len => `
+                        <button onclick="DTListening.setCasualLength('${len.id}')" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium"
+                          style="${casualLength === len.id ? 'background:var(--card);color:var(--accent-hover);' : 'color:var(--muted);'}">${len.lbl}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div class="flex flex-wrap items-center justify-between gap-3 text-[13px]">
+                  <div class="flex items-center gap-2">
+                    <span style="color: var(--muted);">難度</span>
+                    <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                      ${['B1','B2','C1'].map(l => `
+                        <button onclick="DTListening.setLevel('${l}')" class="btn-press h-9 px-3.5 rounded-full text-[13px] font-medium"
+                          style="${examLevel === l ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">${l}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <button onclick="DTListening.togglePracticeMode()" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-medium"
+                    style="${practicePauseMode ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                    ${practicePauseMode ? '✓ 練習模式（可隨時暫停）' : '實戰模式（允許暫停 1 次）'}
+                  </button>
+                </div>
+
+                ${(() => {
+                  const hasKey = Boolean(C().getApiKey());
+                  return `
+                    ${!hasKey ? `
+                      <div class="rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-[12px]" style="background:var(--warning-bg);color:var(--warning);">
+                        <span>🔒 尚未設定 Gemini API Key：主題與關鍵字客製出題需連線 AI 才能生成，請先設定 Key 或切回「快速開始」。</span>
+                        <button onclick="DTApp.openDrawer()" class="btn-press h-8 px-3 rounded-lg font-semibold whitespace-nowrap" style="background:var(--card);color:var(--fg);">⚙ 前往設定</button>
+                      </div>
+                    ` : ''}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ${!hasKey ? 'opacity-50' : ''}">
+                      <label class="block">
+                        <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">主題偏好</span>
+                        <select onchange="DTListening.setTopicPref(this.value)" ${!hasKey ? 'disabled' : ''} class="dt-field w-full px-3.5 text-sm outline-none">
+                          <option value="auto" ${topicPref === 'auto' ? 'selected' : ''}>🎲 多領域智慧輪替（避開重複）</option>
+                          <option value="news" ${topicPref === 'news' ? 'selected' : ''}>📰 結合近期真實新聞（連網搜尋）</option>
+                          <option value="tech_biz" ${topicPref === 'tech_biz' ? 'selected' : ''}>💼 科技與商業實戰</option>
+                          <option value="psych_life" ${topicPref === 'psych_life' ? 'selected' : ''}>🧠 心理與生活習慣</option>
+                          <option value="society_trend" ${topicPref === 'society_trend' ? 'selected' : ''}>🌍 社會與城市趨勢</option>
+                          <option value="travel_culture" ${topicPref === 'travel_culture' ? 'selected' : ''}>✈️ 旅遊與跨文化</option>
+                        </select>
+                      </label>
+                      <label class="block">
+                        <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">指定關鍵字（選填）</span>
+                        <input id="listen-topic-kw" type="text" ${!hasKey ? 'disabled' : ''} value="${C().escapeAttr(customKeyword)}" oninput="DTListening.setCustomKeyword(this.value)"
+                          placeholder="${!hasKey ? '需設定 API Key 才可使用關鍵字出題' : (topicPref === 'news' ? '如：AI、日圓、航空（留空自動抓熱點）' : '如：面試、咖啡廳、SaaS...')}"
+                          class="dt-field w-full px-3.5 text-sm outline-none" />
+                      </label>
+                    </div>
+
+                    ${paceRowHtml}
+
+                    ${genError ? C().renderApiErrorBanner(genError, {
+                      onRetry: 'DTListening.generateExamListening()',
+                      onHistory: recentList.length ? 'DTListening.scrollToHistory()' : ''
+                    }) : ''}
+
+                    ${hasKey ? (isGenerating ? `
+                      <div class="rounded-2xl p-4 space-y-3 border border-white/[0.08]" style="background:var(--elevated);">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-2 h-2 rounded-full animate-pulse shrink-0" style="background:var(--accent);"></span>
+                            <span id="listen-gen-wait-text" class="text-sm font-medium truncate" style="color:var(--fg);">${C().escapeHtml(C().getWaitingStageText(genElapsedSec, 'listening'))}</span>
+                          </div>
+                          <span id="listen-gen-elapsed" class="text-xs font-mono tabular-nums shrink-0" style="color:var(--muted);">${genElapsedSec}s</span>
+                        </div>
+                        <div class="flex items-center justify-end">
+                          <button id="btn-cancel-gen-listen" onclick="DTListening.cancelGeneration()"
+                            class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+                            style="color: var(--fg-soft);">
+                            ${C().icon('close', 'w-3.5 h-3.5')}
+                            <span>取消生成</span>
+                          </button>
+                        </div>
+                      </div>
+                    ` : `
+                      <button id="btn-gen-long-listen" onclick="DTListening.generateExamListening()"
+                        class="btn-press w-full h-12 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
+                        style="background: var(--accent); color: var(--accent-fg);">
+                        ${C().icon('sparkles', 'w-4 h-4')}
+                        <span>生成全新聽力對話與測驗</span>
+                      </button>
+                    `) : `
+                      <button onclick="DTApp.openDrawer()"
+                        class="btn-press w-full h-12 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
+                        style="background: rgba(255,255,255,0.08); color: var(--fg);">
+                        ${C().icon('key', 'w-4 h-4')}
+                        <span>設定 Gemini API Key 後解鎖 AI 客製出題</span>
+                      </button>
+                    `}
+                  `;
+                })()}
+              </div>
+          </div>
+          ${recentHtml}
+        </div>
+      `;
+      return;
+    }
+
+    const topBar = `
+      <div class="flex flex-wrap items-center justify-between gap-2.5 text-[13px] mb-4">
+        <div class="flex items-center gap-2">
+          <button onclick="DTListening.backToSetup()" class="btn-press h-10 px-3.5 rounded-xl font-semibold bg-white/[0.06] hover:bg-white/[0.1]"
+            style="color: var(--fg);">← 返回選單</button>
+          <button onclick="DTListening.restartPack()" class="btn-press h-10 px-3.5 rounded-xl font-medium bg-white/[0.04] hover:bg-white/[0.08]"
+            style="color: var(--fg-soft);">重聽這篇</button>
+        </div>
+        <span class="px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
+          ${pack.track === 'CASUAL' ? '一般口語' : C().escapeHtml(pack.track)} · ${C().escapeHtml(pack.level)}
+        </span>
+      </div>
+    `;
+
+    if (stage === 1) {
+      root.innerHTML = topBar + renderStage1PreRead();
+    } else if (stage === 2) {
+      root.innerHTML = topBar + renderStage2OneTake();
+    } else {
+      root.innerHTML = topBar + renderStage3Xray();
+    }
+  }
+
+  function renderClickableStem(prefixKey, text, allowClick = true) {
+    return text.split(/(\s+)/).map((tok, i) => {
+      if (/^\s+$/.test(tok)) return tok;
+      const k = `${prefixKey}_${i}`;
+      const on = !!highlightedStems[k];
+      if (!allowClick && !on) return C().escapeHtml(tok);
+      return `<span ${allowClick ? `onclick="DTListening.toggleStemWord('${k}')"` : ''} class="${allowClick ? 'cursor-pointer' : ''} rounded px-0.5 transition-colors"
+        style="${on ? 'background: var(--accent-soft); color: var(--accent); font-weight: 600;' : ''}">${C().escapeHtml(tok)}</span>`;
+    }).join('');
+  }
+
+  /* Flat, high-contrast question block (preserves pre-read highlights during Stage 2 playback!) */
+  function renderQuestionsBlock(interactiveAnswer, allowHighlight) {
+    if (pack.track === 'TOEIC') {
+      return (pack.toeic_questions || []).map(q => `
+        <div class="py-4 border-b last:border-b-0 space-y-2.5 text-left" style="border-color: var(--border);">
+          <div class="font-en text-base md:text-[1.0625rem] font-semibold leading-[1.6] text-left" style="color: var(--fg);">
+            <span class="tabular-nums mr-1.5 font-bold" style="color: var(--muted);">${C().escapeHtml(q.q_id)}</span>
+            ${renderClickableStem(q.q_id, q.question, allowHighlight)}
+          </div>
+          <div class="divide-y" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            ${q.options.map(opt => {
+              const sel = userAnswers[q.q_id] === opt;
+              return `<button ${interactiveAnswer ? '' : 'disabled'} onclick="DTListening.setAns('${C().escapeAttr(q.q_id)}','${C().escapeAttr(opt)}')"
+                class="btn-press w-full text-left px-3 py-3 font-en text-[0.95rem] md:text-base leading-snug transition-colors"
+                style="border-color: var(--border); ${sel ? 'background: var(--accent-soft); color: var(--accent); font-weight: 600;' : 'background: transparent; color: var(--fg-soft);'}">
+                ${C().escapeHtml(opt)}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const notes = pack.ielts_notes || { topic_heading: pack.title, bullets: [] };
+    return `
+      <div class="py-2 space-y-4 text-left">
+        <div class="font-en text-base md:text-[1.0625rem] font-bold" style="color: var(--fg);">${C().escapeHtml(notes.topic_heading)}</div>
+        <ul class="space-y-4 text-base md:text-[1.0625rem] font-en leading-[1.7]" style="color: var(--fg-soft);">
+          ${notes.bullets.map(b => `
+            <li class="flex flex-wrap items-baseline gap-1.5">
+              <span class="text-sm mr-1" style="color:var(--muted);">•</span>
+              <span>${renderClickableStem(b.b_id + '_p', b.prefix, allowHighlight)}</span>
+              ${interactiveAnswer
+                ? `<input type="text" value="${C().escapeAttr(userAnswers[b.b_id] || '')}" oninput="DTListening.setAns('${C().escapeAttr(b.b_id)}', this.value)"
+                     placeholder="${C().escapeAttr(b.b_id)}" class="cloze-input font-en text-[0.9375rem] md:text-base mx-1" />`
+                : `<span class="px-2 py-0.5 rounded-md text-sm mx-1 border" style="border-color:var(--border-strong);color:var(--fg);">[ ${C().escapeHtml(b.b_id)} ]</span>`
+              }
+              <span>${renderClickableStem(b.b_id + '_s', b.suffix, allowHighlight)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  function getRemainingTtsCount() {
+    return V().getRemainingTtsCount ? V().getRemainingTtsCount() : 0;
+  }
+
+  function renderUpgradeAudioBtn() {
+    const speakerKeys = Object.keys(pack?.speakers || {});
+    if (speakerKeys.length !== 2 || (pack?.segments || []).length < 2) return '';
+    if (isGeminiCached) {
+      return `<span class="px-3 h-9 inline-flex items-center rounded-xl text-[12px] font-semibold whitespace-nowrap" style="background:var(--success-bg);color:var(--success);">✓ 真人音質已就緒（重播 0 額度）</span>`;
+    }
+    if (!C().getApiKey()) return '';
+    if (!V().isGeminiTTSEnabled('listening')) {
+      return `<span class="px-3 h-9 inline-flex items-center rounded-xl text-[12px] font-medium whitespace-nowrap" style="background:rgba(255,255,255,0.05);color:var(--muted);">今日真人額度已用盡（系統語音）</span>`;
+    }
+    const rem = getRemainingTtsCount();
+    return `
+      <div class="inline-flex items-center gap-1.5">
+        <button id="btn-listen-tts-upgrade" onclick="DTListening.upgradeToGeminiAudio()" ${isUpgradingAudio ? 'disabled' : ''}
+          class="btn-press h-9 px-3 rounded-xl text-[12px] font-semibold whitespace-nowrap"
+          style="background:var(--accent-soft);color:var(--accent-hover);">
+          ${isUpgradingAudio ? `✨ 生成真人音軌中... ${ttsElapsedSec}s` : `✨ 升級真人語音（剩 ${rem} 次）`}
+        </button>
+        ${isUpgradingAudio ? `
+          <button id="btn-listen-tts-cancel" onclick="DTListening.cancelTtsUpgrade()"
+            class="btn-press h-9 px-2.5 rounded-xl text-[12px] font-semibold whitespace-nowrap ${ttsElapsedSec >= 5 ? '' : 'hidden'}"
+            style="background:var(--error-bg);color:var(--error);">✕ 取消</button>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderTtsErrorBanner() {
+    if (!ttsError) return '';
+    return C().renderApiErrorBanner(ttsError, {
+      onRetry: 'DTListening.upgradeToGeminiAudio()',
+      onFallback: 'DTListening.startStage2Playback(false)',
+      fallbackLabel: '改用系統語音'
+    });
+  }
+
+  function renderStage1PreRead() {
+    const pct = Math.max(0, Math.round((preCountdown / Math.max(1, preTotalSec)) * 100));
+    const canGemini = V().isGeminiTTSEnabled('listening');
+    const rem = getRemainingTtsCount();
+    const castPreview = Object.values(pack.speakers || {}).map(sp => sp.casting?.accent_label || sp.accent_label || '🌐').join(' × ');
+    return `
+      <div class="space-y-4">
+        <div class="v5-card overflow-hidden">
+          <!-- Thin shrinking countdown progress bar -->
+          <div class="w-full h-1" style="background: var(--elevated);">
+            <div id="pre-read-bar" class="h-full transition-all duration-1000 ease-linear" style="width: ${pct}%; background: var(--accent);"></div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="text-[13px]" style="color: var(--muted);">
+                  先看題 · 剩餘 <span id="pre-read-sec" class="tabular-nums font-semibold" style="color: var(--fg);">${preCountdown}</span> 秒（點擊單字可劃重點）
+                  ${castPreview ? ` · <span style="color:var(--fg-soft);">${C().escapeHtml(castPreview)}</span>` : ''}
+                </div>
+                <h2 class="font-en text-xl font-bold text-left text-balance" style="color: var(--fg);">${C().escapeHtml(pack.title)}</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="DTListening.startStage2Playback(false)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold bg-white/[0.06] hover:bg-white/[0.1]"
+                  style="color: var(--fg);">▶ 系統語音開始（0 額度）</button>
+                ${isGeminiCached ? `
+                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold"
+                    style="background: var(--accent); color: var(--accent-fg);">✨ 播放已快取真人版（0 額度）</button>
+                ` : (canGemini ? `
+                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold"
+                    style="background: var(--accent); color: var(--accent-fg);">✨ 真人多口音開始（1 次 · 剩 ${rem}）</button>
+                ` : '')}
+              </div>
+            </div>
+            <div>${renderQuestionsBlock(false, true)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStage2OneTake() {
+    const canPause = practicePauseMode || pauseUsedCount < 1 || isPaused;
+    return `
+      <div class="space-y-4">
+        <div class="v5-card p-5 sm:p-6 space-y-4">
+          <!-- Playback Status Bar -->
+          <div class="space-y-2.5 pb-3 border-b v5-divider">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <div class="flex items-center gap-2">
+                <span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+                <span id="listen-seg-progress" class="tabular-nums font-semibold" style="color: var(--fg);">
+                  播放中：第 ${currentSegIdx || 1} / ${totalSegs} 段
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${renderUpgradeAudioBtn()}
+                <button id="btn-listen-pause" onclick="DTListening.togglePauseStage2()" ${canPause ? '' : 'disabled'}
+                  class="btn-press h-9 px-3 rounded-xl text-[12px] font-medium bg-white/[0.05]"
+                  style="color: var(--fg-soft);">
+                  ${isPaused ? '▶ 繼續播放' : (practicePauseMode ? '⏸ 暫停' : '⏸ 暫停 (1次)')}
+                </button>
+                <button onclick="DTListening.startStage2Playback()" class="btn-press h-9 px-3 rounded-xl text-[12px] bg-white/[0.05]"
+                  style="color: var(--muted);">沒聲音點此</button>
+                <button onclick="DTListening.submitStage2()" class="btn-press h-9 px-3.5 rounded-xl text-[12px] font-semibold"
+                  style="background: var(--accent); color: var(--accent-fg);">交卷對答案</button>
+              </div>
+            </div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.06);">
+              <div id="listen-seg-bar" class="h-full rounded-full transition-all duration-300" style="width: ${Math.round(((currentSegIdx || 1) / Math.max(1, totalSegs)) * 100)}%; background: var(--accent);"></div>
+            </div>
+          </div>
+
+          ${renderTtsErrorBanner()}
+
+          <div>${renderQuestionsBlock(true, false)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function isNoteAnswerCorrect(bullet, userVal) {
+    const u = C().normalizeKey(userVal);
+    if (!u) return false;
+    const base = C().normalizeKey(bullet.blank_answer);
+    const variants = (bullet.accepted_variants || []).map(v => C().normalizeKey(v));
+    const allAccepted = new Set([base, ...variants]);
+    if (allAccepted.has(u)) return true;
+    // Singular / plural tolerance
+    if (allAccepted.has(u + 's') || (u.endsWith('s') && allAccepted.has(u.slice(0, -1)))) return true;
+    return false;
+  }
+
+  function renderStage3Xray() {
+    const speakers = pack.speakers || {};
+    const pace = getPaceSpec();
+    const showGeminiCast = Boolean((useGeminiAudio || isGeminiCached) && V().isGeminiTTSEnabled('listening'));
+    const speakerBadges = Object.values(speakers).map(sp => {
+      const cast = sp.casting;
+      if (!showGeminiCast || !cast) {
+        return `
+          <div class="v5-elevated px-3 py-2 text-xs space-y-1 flex-1 min-w-[200px]">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-bold" style="color:var(--fg);">${C().escapeHtml(sp.accent_label || '🌐')} · ${C().escapeHtml(sp.name)}</span>
+              <span class="text-[11px]" style="color:var(--muted);">系統語音 (${C().escapeHtml(sp.accent || 'en-US')})</span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="v5-elevated px-3 py-2 text-xs space-y-1 flex-1 min-w-[200px]">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-bold" style="color:var(--fg);">${C().escapeHtml(cast.accent_label)} · ${C().escapeHtml(sp.name)}</span>
+            <span class="text-[11px]" style="color:var(--accent);">${cast.age}歲 · ${C().escapeHtml(cast.genderLabel || '')} · ${C().escapeHtml(cast.role)}</span>
+          </div>
+          <div class="flex flex-wrap gap-1 text-[11px]" style="color:var(--muted);">
+            <span class="px-1.5 py-0.5 rounded font-mono" style="background:var(--card);">${C().escapeHtml(cast.voiceName || '')}${cast.textureLabel ? ` (${C().escapeHtml(cast.textureLabel)})` : ''}</span>
+            <span class="px-1.5 py-0.5 rounded" style="background:var(--card);">語速：${C().escapeHtml(cast.paceLabel)}</span>
+            <span class="px-1.5 py-0.5 rounded" style="background:var(--card);">咬字：${C().escapeHtml(cast.clarityLabel)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Score calculation
+    let correct = 0, total = 0, resultsHtml = '';
+    if (pack.track === 'TOEIC') {
+      const qs = pack.toeic_questions || [];
+      total = qs.length;
+      resultsHtml = qs.map(q => {
+        const ok = userAnswers[q.q_id] === q.answer;
+        if (ok) correct++;
+        return `
+          <div class="v5-elevated p-3 space-y-1 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-en font-semibold">${C().escapeHtml(q.q_id)}. ${C().escapeHtml(q.question)}</span>
+              <span class="font-bold shrink-0" style="color: ${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>
+            </div>
+            <div class="font-en" style="color: var(--muted);">你的答案：${C().escapeHtml(userAnswers[q.q_id] || '未作答')} ｜ 正解：<strong style="color:var(--success);">${C().escapeHtml(q.answer)}</strong></div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      const bullets = pack.ielts_notes?.bullets || [];
+      total = bullets.length;
+      resultsHtml = bullets.map(b => {
+        const ok = isNoteAnswerCorrect(b, userAnswers[b.b_id]);
+        if (ok) correct++;
+        return `
+          <div class="v5-elevated p-3 space-y-1 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-semibold">${C().escapeHtml(b.b_id)}</span>
+              <span class="font-bold" style="color: ${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>
+            </div>
+            <div class="font-en">${C().escapeHtml(b.prefix)}<strong style="color:${ok ? 'var(--success)' : 'var(--error)'};">[${C().escapeHtml(userAnswers[b.b_id] || '空白')} → ${C().escapeHtml(b.blank_answer)}]</strong>${C().escapeHtml(b.suffix)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const highlights = pack.xray_highlights || [];
+    const speakerKeys = Object.keys(speakers);
+    const signpostCount = highlights.filter(h => h.type === 'signpost').length;
+    const trapCount = highlights.filter(h => h.type === 'trap').length;
+    const paraphraseCount = highlights.filter(h => h.type === 'paraphrase').length;
+
+    const savedNormKeys = new Set((C().getState().words || []).map(w => w.normKey));
+    const teacherSegIds = new Set(
+      highlights
+        .filter(h => h.type === 'paraphrase' || h.type === 'trap')
+        .map(h => h.seg_id)
+    );
+    const teacherSegs = (pack.segments || []).filter(seg => teacherSegIds.has(seg.seg_id));
+
+    const segmentsHtml = (pack.segments || []).map((seg) => {
+      const spk = speakers[seg.speaker] || { name: seg.speaker, accent: 'en-US', accent_label: '🇺🇸' };
+      const segAccentLabel = (showGeminiCast && spk.casting?.accent_label) ? spk.casting.accent_label : (spk.accent_label || '');
+      const isPlayingThis = playingSegId === seg.seg_id;
+      const isTeacherPick = teacherSegIds.has(seg.seg_id);
+      const isSaved = savedNormKeys.has(C().normalizeKey(seg.text));
+      let segHtml = C().escapeHtml(seg.text);
+      const segHls = highlights.filter(h => h.seg_id === seg.seg_id);
+      const fallbackCards = [];
+
+      segHls.forEach(h => {
+        if (h.type === 'signpost' && !showSignpost) return;
+        if (h.type === 'trap' && !showTrap) return;
+        if (h.type === 'paraphrase' && !showParaphrase) return;
+        const styleMap = {
+          signpost: 'background: var(--warning-bg); border-bottom: 2px solid var(--warning);',
+          trap: 'background: var(--error-bg); border-bottom: 2px solid var(--error);',
+          paraphrase: 'background: var(--success-bg); border-bottom: 2px solid var(--success);'
+        };
+        const escQ = C().escapeHtml(h.exact_quote || '');
+        if (escQ && segHtml.includes(escQ)) {
+          segHtml = segHtml.replace(escQ, `<mark class="px-1 rounded" style="${styleMap[h.type] || ''} color: var(--fg);">${escQ}</mark>`);
+        }
+        fallbackCards.push(h);
+      });
+
+      return `
+        <div data-seg-id="${C().escapeAttr(seg.seg_id)}" data-teacher-pick="${isTeacherPick ? '1' : '0'}" class="v5-elevated p-4 sm:p-5 space-y-3 transition-colors"
+          style="${isPlayingThis ? 'border-left: 3px solid var(--accent); background: var(--card);' : (isTeacherPick ? 'border-left: 3px solid var(--warning);' : 'border-left: 3px solid transparent;')}">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[0.84375rem]">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="font-semibold truncate">${C().escapeHtml(segAccentLabel)} ${C().escapeHtml(spk.name)}</span>
+              ${isTeacherPick ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap" style="background:var(--warning-bg);color:var(--warning);">👩‍🏫 老師畫重點</span>` : ''}
+              <span class="seg-playing-badge inline-flex items-center gap-1 text-xs font-medium ${isPlayingThis ? '' : 'hidden'}" style="color:var(--accent);"><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>播放中</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="DTListening.saveSegmentToSRS('${C().escapeAttr(seg.seg_id)}')"
+                class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"
+                style="${isSaved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--card);color:var(--fg-soft);'}">
+                ${isSaved ? '✓ 已收複習' : '+ 收這句'}
+              </button>
+              <button onclick="DTListening.replaySegment('${C().escapeAttr(seg.seg_id)}')"
+                class="seg-replay-btn btn-press px-3 py-1.5 rounded-lg text-[0.8125rem] font-medium whitespace-nowrap inline-flex items-center gap-1.5"
+                style="${isPlayingThis ? 'background: var(--accent); color: var(--accent-fg);' : 'background: var(--card); color: var(--accent);'}">
+                ${isPlayingThis ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>` : `${C().icon('volume', 'w-3.5 h-3.5')}<span>重播此段</span>`}
+              </button>
+            </div>
+          </div>
+          <p class="font-en text-base md:text-[1.0625rem] leading-[1.7]">${segHtml}</p>
+          ${fallbackCards.length ? `
+            <div class="space-y-1.5 pt-2 border-t v5-divider text-[0.84375rem] leading-relaxed">
+              ${fallbackCards.map(fc => `<div class="font-zh" style="color: var(--muted);">${C().escapeHtml(fc.note_zh)}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="v5-card p-5 space-y-4 lg:col-span-5 lg:sticky lg:top-20">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase" style="color: var(--success);">STAGE 3 · 路標與陷阱 X 光複盤</div>
+              <h2 class="text-base font-bold mt-0.5">答對 ${correct} / ${total} 題 · ${showGeminiCast ? '口音揭曉' : '角色與解答'}</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${renderUpgradeAudioBtn()}
+              ${showGeminiCast ? `<button onclick="DTListening.rerollCasting()" class="btn-press h-9 px-3 rounded-xl text-[12px] font-semibold bg-white/[0.05] inline-flex items-center gap-1.5" style="color: var(--fg-soft);">${C().icon('shuffle', 'w-3.5 h-3.5')}<span>重骰選角</span></button>` : ''}
+              <button onclick="DTListening.restartPack()" class="btn-press h-9 px-3 rounded-xl text-[12px] font-semibold inline-flex items-center gap-1.5"
+                style="background: var(--accent-soft); color: var(--accent-hover);">${C().icon('refresh', 'w-3.5 h-3.5')}<span>重聽一遍</span></button>
+              <button onclick="DTListening.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-[12px] bg-white/[0.05]">換一篇</button>
+            </div>
+          </div>
+
+          ${renderTtsErrorBanner()}
+
+          <div class="flex flex-wrap gap-1.5">${speakerBadges}</div>
+          ${(pack.sources || []).length ? `
+            <div class="text-[11px] flex flex-wrap items-center gap-1.5" style="color:var(--muted);">
+              <span>📰 取材新聞：</span>
+              ${pack.sources.map(src => `<a href="${C().escapeAttr(src.uri)}" target="_blank" rel="noopener" class="underline hover:opacity-80 truncate max-w-[220px]" style="color:var(--accent);">${C().escapeHtml(src.title)}</a>`).join(' · ')}
+            </div>
+          ` : ''}
+          <div class="space-y-2">${resultsHtml}</div>
+          <button onclick="DTListening.backToSetup()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
+            style="background: var(--accent); color: var(--accent-fg);">← 返回精聽選單・生成新對話</button>
+        </div>
+
+        <div class="v5-card p-5 space-y-4 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">逐段 X 光逐字稿</h3>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="DTListening.toggleHl('signpost')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
+                style="${showSignpost ? 'background:var(--warning-bg);color:var(--warning);' : 'background:var(--elevated);color:var(--muted);'}">🚧 路標詞 ${signpostCount}</button>
+              <button onclick="DTListening.toggleHl('trap')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
+                style="${showTrap ? 'background:var(--error-bg);color:var(--error);' : 'background:var(--elevated);color:var(--muted);'}">⚠️ 改口／連音 ${trapCount}</button>
+              <button onclick="DTListening.toggleHl('paraphrase')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
+                style="${showParaphrase ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--elevated);color:var(--muted);'}">🔄 替換／慣用語 ${paraphraseCount}</button>
+            </div>
+          </div>
+
+          ${teacherSegs.length ? `
+            <div class="p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs border" style="background:var(--warning-bg);border-color:var(--border-strong);">
+              <span style="color:var(--fg-soft);"><strong style="color:var(--warning);">👩‍🏫 老師畫重點：</strong>本篇有 <strong>${teacherSegs.length}</strong> 段含高頻替換或連音陷阱，建議收入 SRS 盲聽複習</span>
+              <button onclick="DTListening.saveAllTeacherPicks()" class="btn-press px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap"
+                style="background:var(--amber);color:#FFFFFF;">★ 一鍵全收重點句</button>
+            </div>
+          ` : ''}
+
+          ${(() => {
+            const fullText = (pack.segments || []).map(s => s.text).join(' ');
+            let cs = Array.isArray(pack.connected_speech) && pack.connected_speech.length ? pack.connected_speech : [];
+            if (!cs.length) {
+              const autoPatterns = [
+                { re: /\bgoing to\b|\bgonna\b/i, phrase: 'going to / gonna', sound_hint: '/ˈɡənə/', tip_zh: '快語速常弱讀成 gonna，後面直接接原形動詞。' },
+                { re: /\bwant to\b|\bwanna\b/i, phrase: 'want to / wanna', sound_hint: '/ˈwɑnə/', tip_zh: 't 在鼻音 n 後常省略，聽起來像 wanna。' },
+                { re: /\bkind of\b|\bkinda\b/i, phrase: 'kind of / kinda', sound_hint: '/ˈkaɪndə/', tip_zh: 'of 弱讀為 /ə/，連成 kinda 表「有點」。' },
+                { re: /\b(would|could|should|might)'ve\b|\b(would|could|should|might) have\b/i, phrase: 'should/would/might have', sound_hint: '/-dəv/', tip_zh: '助動詞後接 have 常縮讀為 /əv/，極易漏聽過去推測語氣。' },
+                { re: /\bwe're\b|\bit's\b|\bthat's\b|\bdon't\b/i, phrase: "we're / that's / don't", sound_hint: '縮讀與尾音失去爆破', tip_zh: '英語母語者高頻縮讀，靠前後主詞與語氣判斷肯定／否定。' }
+              ];
+              cs = autoPatterns.filter(p => p.re.test(fullText)).slice(0, 2);
+            }
+            let tp = Array.isArray(pack.turning_points) && pack.turning_points.length ? pack.turning_points : [];
+            if (!tp.length) {
+              tp = highlights.filter(h => h.type === 'signpost' || h.type === 'trap').slice(0, 2).map(h => ({
+                signal: h.exact_quote,
+                explanation_zh: h.note_zh
+              }));
+            }
+            if (!cs.length && !tp.length) return '';
+            return `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                ${cs.length ? `
+                  <div class="v5-elevated p-3.5 space-y-2 border" style="border-color:var(--border);">
+                    <div class="font-semibold" style="color:var(--accent);">🔊 連音與弱讀拆解（為何剛沒聽出來）</div>
+                    ${cs.map(c => `
+                      <div class="space-y-0.5">
+                        <div class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(c.phrase)} <span class="font-mono text-[11px]" style="color:var(--accent);">${C().escapeHtml(c.sound_hint || '')}</span></div>
+                        <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(c.tip_zh)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                ${tp.length ? `
+                  <div class="v5-elevated p-3.5 space-y-2 border" style="border-color:var(--border);">
+                    <div class="font-semibold" style="color:var(--warning);">⚡ 轉折／語氣考點（聽力抓重點）</div>
+                    ${tp.map(t => `
+                      <div class="space-y-0.5">
+                        <div class="font-en font-semibold" style="color:var(--fg);">"${C().escapeHtml(t.signal)}"</div>
+                        <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(t.explanation_zh)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          })()}
+
+          <div class="space-y-3">${segmentsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function updateReplaySegmentUI() {
+    document.querySelectorAll('[data-seg-id]').forEach(card => {
+      const id = card.getAttribute('data-seg-id');
+      const isPlayingThis = playingSegId === id;
+      const isTeacher = card.getAttribute('data-teacher-pick') === '1';
+      card.style.borderLeft = isPlayingThis
+        ? '3px solid var(--accent)'
+        : (isTeacher ? '3px solid var(--warning)' : '3px solid transparent');
+      card.style.background = isPlayingThis ? 'var(--card)' : '';
+      const badge = card.querySelector('.seg-playing-badge');
+      if (badge) badge.classList.toggle('hidden', !isPlayingThis);
+      const btn = card.querySelector('.seg-replay-btn');
+      if (btn) {
+        btn.style.background = isPlayingThis ? 'var(--accent)' : 'var(--card)';
+        btn.style.color = isPlayingThis ? 'var(--accent-fg)' : 'var(--accent)';
+        btn.innerHTML = isPlayingThis
+          ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>`
+          : `${C().icon('volume', 'w-3.5 h-3.5')}<span>重播此段</span>`;
+      }
+    });
+  }
+
+  function replaySegment(segId) {
+    if (!pack) return;
+    if (playingSegId === segId) {
+      playingSegId = null;
+      V().stopAll();
+      updateReplaySegmentUI();
+      return;
+    }
+    const seg = (pack.segments || []).find(s => s.seg_id === segId);
+    if (!seg) return;
+    const speakers = pack.speakers || {};
+    const speakerKeys = Object.keys(speakers);
+    const spk = speakers[seg.speaker] || { accent: 'en-US' };
+    const spkIdx = Math.max(0, speakerKeys.indexOf(seg.speaker));
+    const cast = spk.casting || {};
+    const pace = getPaceSpec();
+
+    const combinedRate = Math.max(0.75, Math.min(1.25, pace.rate + (cast.rateDelta || 0)));
+    playingSegId = segId;
+    updateReplaySegmentUI();
+    V().speak(seg.text, {
+      module: 'listening',
+      useGeminiTTS: Boolean(useGeminiAudio && V().isGeminiTTSEnabled('listening')),
+      voiceName: cast.voiceName || (spkIdx % 2 === 0 ? 'Kore' : 'Puck'),
+      stylePrompt: cast.styleBase ? `${cast.styleBase}, ${pace.styleHint}` : pace.styleHint,
+      accent: (useGeminiAudio && cast.accent) ? cast.accent : spk.accent,
+      speakerIndex: spkIdx,
+      gender: cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
+      rate: combinedRate,
+      playbackRate: combinedRate,
+      onEnd: () => {
+        if (playingSegId === segId) {
+          playingSegId = null;
+          updateReplaySegmentUI();
+        }
+      }
+    });
+  }
+
+  function saveSegmentToSRS(segId, silent = false) {
+    if (!pack) return false;
+    const seg = (pack.segments || []).find(s => s.seg_id === segId);
+    if (!seg) return false;
+    const speakers = pack.speakers || {};
+    const spk = speakers[seg.speaker] || { accent: 'en-US' };
+    const cast = spk.casting || {};
+    const pace = getPaceSpec();
+    const hls = (pack.xray_highlights || []).filter(h => h.seg_id === segId);
+    const tipText = hls.length ? hls.map(h => h.note_zh).join(' ｜ ') : `來自精聽《${pack.title}》`;
+    const isTeacher = hls.some(h => h.type === 'paraphrase' || h.type === 'trap');
+
+    C().addSentenceFix({
+      subtype: isTeacher ? 'teacher' : 'listening',
+      natural: seg.text,
+      tip: tipText,
+      track: pack.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      level: pack.level || 'B2',
+      register: '精聽',
+      voiceMeta: {
+        voiceName: cast.voiceName || 'Kore',
+        accent: cast.accent || spk.accent || 'en-US',
+        stylePrompt: cast.styleBase ? `${cast.styleBase}, ${pace.styleHint}` : pace.styleHint
+      }
+    });
+    if (!silent) {
+      C().showToast('🎧 已收入 SRS 複習池（含原口音設定，可在詞庫盲聽）');
+      render();
+    }
+    return true;
+  }
+
+  function saveAllTeacherPicks() {
+    if (!pack) return;
+    const teacherSegIds = new Set(
+      (pack.xray_highlights || []).filter(h => h.type === 'paraphrase' || h.type === 'trap').map(h => h.seg_id)
+    );
+    let cnt = 0;
+    (pack.segments || []).forEach(seg => {
+      if (teacherSegIds.has(seg.seg_id) && saveSegmentToSRS(seg.seg_id, true)) cnt++;
+    });
+    C().showToast(`👩‍🏫 已一鍵收藏 ${cnt} 句老師畫重點到 SRS 複習池！`);
+    render();
+  }
+
+  function loadRecent(id) {
+    const list = C().getRecentHistory('listening');
+    const rec = list.find(x => x.id === id);
+    if (!rec || !rec.data) return;
+    loadPack(JSON.parse(JSON.stringify(rec.data)), true);
+    C().showToast(`🕒 已載入重溫：${rec.title}`);
+  }
+
+  function togglePinRecent(id) {
+    const pinned = C().togglePinRecentHistory('listening', id);
+    C().showToast(pinned ? '⭐ 已置頂精聽紀錄' : '已取消置頂');
+    render();
+  }
+
+  function deleteRecent(id) {
+    if (C().deleteRecentHistory('listening', id)) {
+      render();
+      C().showToast('🗑️ 已刪除該筆精聽紀錄');
+    }
+  }
+
+  function rerollCasting() {
+    if (!pack) return;
+    assignSmartCasting(pack, true);
+    loadPack(pack, true);
+    C().showToast('🎲 已重新隨機配對國籍、年齡、身分、語速與咬字清晰度！');
+  }
+
+  function restartPack() {
+    if (!pack) return;
+    loadPack(pack, true);
+    C().showToast('🔄 已重設本篇聽力，重新預讀並重聽一鏡到底');
+  }
+  function setSetupMode(m) { setupMode = m; render(); }
+  function setTrack(t) { examTrack = t; render(); }
+  function setLevel(l) { examLevel = l; render(); }
+  function setCasualLength(len) { casualLength = len; render(); }
+  function setTopicPref(p) { topicPref = p; render(); }
+  function setCustomKeyword(kw) { customKeyword = kw; }
+  function setPace(p) {
+    const s = C().getState();
+    s.listeningPace = p;
+    C().saveState();
+    render();
+  }
+  function togglePracticeMode() { practicePauseMode = !practicePauseMode; render(); }
+  function toggleStemWord(k) { highlightedStems[k] = !highlightedStems[k]; render(); }
+  function setAns(id, val) { userAnswers[id] = val; if (pack?.track === 'TOEIC') render(); }
+  function toggleHl(t) {
+    if (t === 'signpost') showSignpost = !showSignpost;
+    if (t === 'trap') showTrap = !showTrap;
+    if (t === 'paraphrase') showParaphrase = !showParaphrase;
+    render();
+  }
+
+  return {
+    render,
+    clearAllTimers,
+    setSetupMode,
+    setTrack,
+    setLevel,
+    setCasualLength,
+    setTopicPref,
+    setCustomKeyword,
+    setPace,
+    togglePracticeMode,
+    togglePauseStage2,
+    generateExamListening,
+    hasPreparedToday,
+    prepareForToday,
+    cancelGeneration,
+    scrollToHistory,
+    loadRecent,
+    togglePinRecent,
+    deleteRecent,
+    saveSegmentToSRS,
+    saveAllTeacherPicks,
+    rerollCasting,
+    restartPack,
+    upgradeToGeminiAudio,
+    cancelTtsUpgrade,
+    startStage2Playback,
+    submitStage2,
+    backToSetup,
+    toggleStemWord,
+    setAns,
+    toggleHl,
+    replaySegment
+  };
+})();

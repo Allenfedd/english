@@ -1,0 +1,15 @@
+{
+  "name": "Dual-Track English OS v6 (TOEIC 900 + IELTS 8.0)",
+  "short_name": "Dual-Track OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#131211",
+  "theme_color": "#131211",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2742%27 fill=%27%23d4a373%27/%3E%3Ctext x=%2796%27 y=%27122%27 font-family=%27system-ui,sans-serif%27 font-size=%2780%27 font-weight=%27800%27 fill=%27%23131211%27 text-anchor=%27middle%27%3EDT%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

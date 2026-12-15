@@ -1,0 +1,1184 @@
+/* ============================================================================
+   Dual-Track English OS v6 — Module 2: Immersive Reading OS (精讀)
+   Features:
+   - Dual Entry: AI Daily Dual-Track Article (TOEIC/IELTS + B1/B2/C1) OR Custom Paste (Keep/Simplify B2)
+   - Stage 1: Timed Blind Read (pure text, 180 WPM target, records avg WPM)
+   - Stage 2: TOEIC/IELTS 3 Qs (with TFNG + 📍 Evidence Locator + Paraphrase Bridge) OR Daily Read-to-Speak
+   - Stage 3: X-Ray Deep Reading (Tap-to-lookup word + Collocation highlight + 🔍 X-Ray sentence dissection)
+   ============================================================================ */
+window.DTReading = (() => {
+  const C = () => window.DTCore;
+  const V = () => window.DTVoice;
+  const D = () => window.DTData;
+
+  let entryMode = 'ai'; // 'ai' | 'custom'
+  let aiTrack = 'IELTS';
+  let aiLevel = 'B2';
+  let topicPref = 'auto';
+  let customKeyword = '';
+  let customSimplify = false;
+  let article = null; // loaded article JSON
+  let isDailyCustom = false;
+
+  // Stage state: 0 = setup/landing, 1 = blind read, 2 = check/R2S, 3 = X-ray
+  let stage = 0;
+  let readStartTs = 0;
+  let readTimerInt = null;
+  let elapsedSec = 0;
+  let lastWPM = 0;
+
+  // Stage 2 quiz state
+  let userAnswers = {};
+  let quizSubmitted = false;
+  let activeEvidence = null; // { p_id, quote, q_id, isCorrect }
+  let r2sFeedback = null;
+
+  // Stage 3 X-ray state
+  let pureReadingMode = false;
+  let highlightCollocations = true;
+  let xrayModeOn = true;
+  let expandedXrayKey = 0; // index in xray_sentences (shown in sticky right-hand inspector)
+  let xrayImitation = {}; // { [idx]: { text, feedback } }
+
+  // AI generation state
+  let isGenerating = false;
+  let genError = null;
+  let genAbortCtrl = null;
+  let genTimerInt = null;
+  let genElapsedSec = 0;
+
+  function stopReadTimer() {
+    if (readTimerInt) { clearInterval(readTimerInt); readTimerInt = null; }
+  }
+
+  function loadArticle(data, dailyMode = false, skipHistory = false) {
+    stopReadTimer();
+    if (!skipHistory) C().pushRecentHistory('reading', data);
+    article = data;
+    isDailyCustom = dailyMode;
+    stage = 1;
+    elapsedSec = 0;
+    lastWPM = 0;
+    userAnswers = {};
+    quizSubmitted = false;
+    activeEvidence = null;
+    r2sFeedback = null;
+    pureReadingMode = false;
+    expandedXrayKey = (data.xray_sentences && data.xray_sentences.length) ? 0 : null;
+    readStartTs = Date.now();
+    readTimerInt = setInterval(() => {
+      elapsedSec = Math.floor((Date.now() - readStartTs) / 1000);
+      const el = document.getElementById('read-timer-clock');
+      if (el) el.textContent = formatSec(elapsedSec);
+    }, 500);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function formatSec(sec) {
+    return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  }
+
+  function scrollToHistory() {
+    const el = document.getElementById('read-history-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function cancelGeneration() {
+    if (genAbortCtrl) {
+      genAbortCtrl.abort();
+      genAbortCtrl = null;
+    }
+    if (genTimerInt) {
+      clearInterval(genTimerInt);
+      genTimerInt = null;
+    }
+    isGenerating = false;
+    genElapsedSec = 0;
+    render();
+  }
+
+  async function generateAIArticle(extSignal = null) {
+    if (!C().getApiKey()) {
+      genError = new Error('NO_API_KEY');
+      render();
+      return { ok: false, error: genError };
+    }
+    if (isGenerating) return { ok: false, busy: true };
+    genError = null;
+    isGenerating = true;
+    genElapsedSec = 0;
+    genAbortCtrl = new AbortController();
+    const onExtAbort = () => cancelGeneration();
+    if (extSignal) {
+      if (extSignal.aborted) { cancelGeneration(); return { ok: false, aborted: true }; }
+      extSignal.addEventListener('abort', onExtAbort, { once: true });
+    }
+    genTimerInt = setInterval(() => {
+      genElapsedSec++;
+      const msgEl = document.getElementById('read-gen-wait-text');
+      if (msgEl) msgEl.textContent = C().getWaitingStageText(genElapsedSec, 'reading');
+      const secEl = document.getElementById('read-gen-elapsed');
+      if (secEl) secEl.textContent = `${genElapsedSec}s`;
+    }, 1000);
+    render();
+
+    try {
+      const kwInput = document.getElementById('read-topic-kw');
+      if (kwInput) customKeyword = kwInput.value.trim();
+      const useNews = topicPref === 'news';
+      const personalizationBlock = C().buildPersonalizationBlock('reading', topicPref, customKeyword, useNews);
+
+      const isDaily = aiTrack === 'DAILY';
+      const topicRule = aiTrack === 'IELTS'
+        ? 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions MUST include at least 1 TFNG (TRUE/FALSE/NOT GIVEN) question and paraphrase traps.'
+        : aiTrack === 'TOEIC'
+          ? 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
+          : 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Return an empty "questions": [] array because Stage 2 uses Read-to-Speak oral summary.';
+
+      const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, 250-380 words, 3 paragraphs) with full comprehension & X-ray grammar dissection.
+${topicRule}
+${personalizationBlock}
+CRITICAL: "evidence_quote" and "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
+Return ONLY pure JSON:
+{
+  "title": "",
+  "track": "${aiTrack}",
+  "level": "${aiLevel}",
+  "word_count": 300,
+  "paragraphs": [{"p_id":"p1","text":""},{"p_id":"p2","text":""},{"p_id":"p3","text":""}],
+  "collocations": ["phrase1","phrase2","phrase3","phrase4"],
+  "read_to_speak_prompt_zh": "Traditional Chinese oral summary question",
+  "questions": [
+    {"q_id":"Q1","type":"TFNG or MC","question":"","options":["..."],"answer":"exact option text","evidence_p_id":"p1","evidence_quote":"exact substring from p1","paraphrase_pairs":["question term ↔ text term"],"logic_explanation_zh":"concise explanation in Traditional Chinese"}
+  ],
+  "xray_sentences": [
+    {"p_id":"p2","original_sentence":"exact sentence from p2","grammar_tag":"#分詞構句","core_trunk_en":"","core_trunk_zh":"","chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],"grammar_tip_zh":""}
+  ]
+}`;
+      const res = await C().callGeminiJSON(prompt, {
+        thinkingLevel: 'medium',
+        useGoogleSearch: useNews,
+        signal: genAbortCtrl.signal,
+        timeoutMs: 55000
+      });
+      if (!res || !Array.isArray(res.paragraphs) || !res.paragraphs.length) throw new Error('短文格式異常，請重試');
+      if (!res.word_count) {
+        res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
+      }
+      if (res._groundingSources) {
+        res.sources = res._groundingSources;
+        delete res._groundingSources;
+      }
+      genError = null;
+      isGenerating = false;
+      if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
+      genAbortCtrl = null;
+      if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+      loadArticle(res, isDaily);
+      return { ok: true };
+    } catch (e) {
+      if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
+      const wasAborted = e?.aborted || genAbortCtrl?.signal?.aborted || extSignal?.aborted;
+      genAbortCtrl = null;
+      if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+      isGenerating = false;
+      genElapsedSec = 0;
+      genError = wasAborted ? null : e;
+      if (wasAborted) C().showToast('已取消 AI 生成');
+      render();
+      return { ok: false, aborted: Boolean(wasAborted), error: genError };
+    }
+  }
+
+  function hasPreparedToday() {
+    return Boolean(article) || C().hasTodayHistory('reading');
+  }
+
+  async function prepareForToday(extSignal = null) {
+    if (hasPreparedToday()) return { ok: true, skipped: true };
+    aiTrack = C().pickBalancedTrack('reading', ['IELTS', 'TOEIC', 'DAILY']) || 'IELTS';
+    topicPref = 'auto';
+    customKeyword = '';
+    return await generateAIArticle(extSignal);
+  }
+
+  async function processCustomArticle() {
+    const raw = (document.getElementById('custom-article-input')?.value || '').trim();
+    if (raw.length < 40) { C().showToast('請貼上至少一段英文文章（40 字以上）'); return; }
+    const btn = document.getElementById('btn-proc-custom');
+
+    if (C().getApiKey()) {
+      if (btn) { btn.disabled = true; btn.textContent = 'AI 解析文章與長難句中...'; }
+      try {
+        const prompt = `Analyze this English article for a Taiwanese learner (${customSimplify ? 'SIMPLIFY the paragraphs to clear B2 English while preserving all meaning' : 'KEEP the original paragraph text verbatim without rewriting'}).
+Return ONLY pure JSON:
+{
+  "title": "Concise title",
+  "track": "DAILY",
+  "level": "${customSimplify ? 'B2' : 'ORIG'}",
+  "word_count": 250,
+  "paragraphs": [{"p_id":"p1","text":""}],
+  "collocations": ["3 to 5 useful collocations from text"],
+  "read_to_speak_prompt_zh": "1 engaging Traditional Chinese Read-to-Speak oral summary prompt",
+  "questions": [],
+  "xray_sentences": [{"p_id":"p1","original_sentence":"exact sentence from paragraph","core_trunk_en":"","core_trunk_zh":"","chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],"grammar_tip_zh":""}]
+}
+Article:\n${raw}`;
+        const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium' });
+        if (res && Array.isArray(res.paragraphs) && res.paragraphs.length) {
+          res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
+          loadArticle(res, true);
+          return;
+        }
+      } catch (e) {
+        C().showToast('AI 解析失敗，改用離線原樣閱讀模式：' + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '進入日常精讀閉環'; }
+      }
+    }
+
+    // Offline fallback for custom pasted article
+    const paras = raw.split(/\n+/).map(t => t.trim()).filter(Boolean).map((text, i) => ({ p_id: 'p' + (i + 1), text }));
+    const wc = paras.map(p => p.text).join(' ').split(/\s+/).length;
+    loadArticle({
+      title: '自訂外媒精讀練習',
+      track: 'DAILY',
+      level: customSimplify ? 'B2' : 'ORIG',
+      word_count: wc,
+      paragraphs: paras,
+      collocations: [],
+      read_to_speak_prompt_zh: '讀完這段文章後，用 2–3 句自然口語英文講出它最核心的觀點以及你的看法。',
+      questions: [],
+      xray_sentences: []
+    }, true);
+  }
+
+  function finishBlindRead() {
+    stopReadTimer();
+    const secs = Math.max(5, Math.round((Date.now() - readStartTs) / 1000));
+    elapsedSec = secs;
+    const wc = article.word_count || article.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
+    lastWPM = Math.round((wc / secs) * 60);
+    C().recordWPM(lastWPM);
+    stage = 2;
+    C().showToast(`盲讀完成！本次字速 ${lastWPM} WPM，請完成驗收後進入精讀`);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setStage(n) {
+    if (n !== 1) stopReadTimer();
+    stage = n;
+    if (n === 3 && lastWPM > 0) {
+      C().markDailyTaskDone('reading');
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function render() {
+    const root = document.getElementById('view-reading');
+    if (!root) return;
+
+    if (!article || stage === 0) {
+      root.innerHTML = renderLanding();
+      return;
+    }
+
+    const stepBtns = [
+      { n: 1, label: '1. 限時盲讀' },
+      { n: 2, label: isDailyCustom ? '2. 讀轉說驗收' : '2. 雙軌題組驗收' },
+      { n: 3, label: '3. 長難句精讀' }
+    ];
+
+    root.innerHTML = `
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 text-[13px]">
+          <div class="flex items-center gap-2">
+            <button onclick="DTReading.backToLanding()" class="btn-press h-10 px-3.5 rounded-xl font-semibold bg-white/[0.06] hover:bg-white/[0.1]" style="color: var(--fg);">← 返回選單</button>
+            <button onclick="DTReading.restartArticle()" class="btn-press h-10 px-3.5 rounded-xl font-medium bg-white/[0.04] hover:bg-white/[0.08]" style="color: var(--fg-soft);">重練這篇</button>
+          </div>
+          <span class="tabular-nums px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
+            ${article.track === 'DAILY' ? '日常專欄' : C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)} · ${article.word_count} 字
+            ${lastWPM ? `· <strong class="ml-1" style="color:var(--accent-hover);">${lastWPM} WPM</strong>` : ''}
+          </span>
+        </div>
+
+        <div class="inline-flex rounded-full bg-white/[0.05] p-1 w-full sm:w-auto overflow-x-auto no-scrollbar">
+          ${stepBtns.map(b => `
+            <button onclick="DTReading.setStage(${b.n})" class="btn-press h-9 px-4 rounded-full text-sm font-medium whitespace-nowrap flex-1 sm:flex-initial"
+              style="${stage === b.n ? 'background:var(--accent);color:var(--accent-fg);font-weight:600;' : 'color:var(--muted);'}">
+              ${b.label}
+            </button>
+          `).join('')}
+        </div>
+
+        ${stage === 1 ? renderStage1() : (stage === 2 ? renderStage2() : renderStage3())}
+      </div>
+    `;
+  }
+
+  function renderLanding() {
+    const recentList = C().getRecentHistory('reading');
+    const recentHtml = recentList.length ? `
+      <div id="read-history-section" class="v5-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-[13px]">
+          <span class="font-semibold inline-flex items-center gap-1.5" style="color:var(--fg-soft);">
+            ${C().icon('history', 'w-4 h-4')}
+            <span>精讀歷史紀錄（共 ${recentList.length} 篇）</span>
+          </span>
+          <span style="color:var(--muted);">點擊立即重讀</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+          ${recentList.map(rec => `
+            <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] transition px-3 py-2 flex items-center justify-between gap-2 ${rec.pinned ? 'ring-1 ring-amber-400/35' : ''}">
+              <button onclick="DTReading.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-0.5 py-1 hover:opacity-95">
+                <div class="flex items-center gap-1.5 text-[12px]" style="color:var(--muted);">
+                  <span>${C().escapeHtml(rec.track === 'DAILY' ? '專欄' : rec.track)} · ${C().escapeHtml(rec.level)}</span>
+                  <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
+                </div>
+                <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
+              </button>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button onclick="DTReading.togglePinRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-10 grid place-items-center rounded-xl"
+                  style="color:${rec.pinned ? 'var(--warning)' : 'var(--muted)'};" title="${rec.pinned ? '取消置頂' : '置頂保留'}" aria-label="${rec.pinned ? '取消置頂' : '置頂保留'}">
+                  ${rec.pinned ? C().icon('starFilled', 'w-4 h-4') : C().icon('star', 'w-4 h-4')}
+                </button>
+                <button onclick="DTReading.deleteRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-10 grid place-items-center rounded-xl"
+                  style="color:var(--muted);" title="刪除此紀錄" aria-label="刪除此紀錄">${C().icon('trash', 'w-4 h-4')}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="space-y-4">
+        <div class="v5-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[13px] font-medium" style="color: var(--muted);">三階段精讀</div>
+              <h2 class="text-xl font-bold mt-0.5 text-balance">盲讀計速 → 檢核理解 → 長難句拆解</h2>
+            </div>
+            <div class="inline-flex rounded-full bg-white/[0.05] p-1 self-start sm:self-auto shrink-0">
+              <button onclick="DTReading.setEntryMode('ai')" class="btn-press h-10 px-4 rounded-full text-sm font-medium whitespace-nowrap"
+                style="${entryMode === 'ai' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">AI 生成短文</button>
+              <button onclick="DTReading.setEntryMode('custom')" class="btn-press h-10 px-4 rounded-full text-sm font-medium whitespace-nowrap"
+                style="${entryMode === 'custom' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">貼上外媒文章</button>
+            </div>
+          </div>
+
+          ${entryMode === 'ai' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">閱讀軌道</span>
+                <select onchange="DTReading.setAITrack(this.value)" class="dt-field w-full px-3.5 text-sm outline-none">
+                  <option value="IELTS" ${aiTrack === 'IELTS' ? 'selected' : ''}>IELTS 思辨（含 TFNG）</option>
+                  <option value="TOEIC" ${aiTrack === 'TOEIC' ? 'selected' : ''}>TOEIC 職場公告／郵件</option>
+                  <option value="DAILY" ${aiTrack === 'DAILY' ? 'selected' : ''}>日常專欄／外媒生活（讀轉說）</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">難度分級</span>
+                <select onchange="DTReading.setAILevel(this.value)" class="dt-field w-full px-3.5 text-sm outline-none">
+                  <option value="B1" ${aiLevel === 'B1' ? 'selected' : ''}>B1 進階基礎</option>
+                  <option value="B2" ${aiLevel === 'B2' ? 'selected' : ''}>B2 流利職場</option>
+                  <option value="C1" ${aiLevel === 'C1' ? 'selected' : ''}>C1 高分學術</option>
+                </select>
+              </label>
+              <label class="block ${!C().getApiKey() ? 'opacity-50' : ''}">
+                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">主題偏好</span>
+                <select onchange="DTReading.setTopicPref(this.value)" ${!C().getApiKey() ? 'disabled' : ''} class="dt-field w-full px-3.5 text-sm outline-none">
+                  <option value="auto" ${topicPref === 'auto' ? 'selected' : ''}>🎲 多領域智慧輪替（避開重複）</option>
+                  <option value="news" ${topicPref === 'news' ? 'selected' : ''}>📰 結合近期真實新聞（連網搜尋）</option>
+                  <option value="tech_biz" ${topicPref === 'tech_biz' ? 'selected' : ''}>💼 科技與商業趨勢</option>
+                  <option value="psych_life" ${topicPref === 'psych_life' ? 'selected' : ''}>🧠 心理與生活習慣</option>
+                  <option value="society_trend" ${topicPref === 'society_trend' ? 'selected' : ''}>🌍 社會與城市觀察</option>
+                  <option value="travel_culture" ${topicPref === 'travel_culture' ? 'selected' : ''}>✈️ 旅遊與跨文化</option>
+                </select>
+              </label>
+              <label class="block ${!C().getApiKey() ? 'opacity-50' : ''}">
+                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">指定關鍵字（選填）</span>
+                <input id="read-topic-kw" type="text" ${!C().getApiKey() ? 'disabled' : ''} value="${C().escapeAttr(customKeyword)}" oninput="DTReading.setCustomKeyword(this.value)"
+                  placeholder="${!C().getApiKey() ? '需設定 API Key 才可使用關鍵字出題' : (topicPref === 'news' ? '如：AI、半導體、氣候（留空自動抓熱點）' : '如：遠距工作、睡眠、SaaS...')}"
+                  class="dt-field w-full px-3.5 text-sm outline-none" />
+              </label>
+            </div>
+            ${!C().getApiKey() ? `
+              <div class="rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-[12px]" style="background:var(--warning-bg);color:var(--warning);">
+                <span>尚未設定 Gemini API Key：AI 客製短文需連線才能生成，請先至設定填入。</span>
+                <button onclick="DTApp.openDrawer()" class="btn-press h-8 px-3 rounded-lg font-semibold whitespace-nowrap inline-flex items-center gap-1.5" style="background:var(--card);color:var(--fg);">
+                  ${C().icon('key', 'w-3.5 h-3.5')}
+                  <span>前往設定</span>
+                </button>
+              </div>
+            ` : ''}
+            ${genError ? C().renderApiErrorBanner(genError, {
+              onRetry: 'DTReading.generateAIArticle()',
+              onHistory: recentList.length ? 'DTReading.scrollToHistory()' : ''
+            }) : ''}
+            <div class="space-y-3.5">
+              ${C().getApiKey() ? (isGenerating ? `
+                <div class="rounded-2xl p-4 space-y-3 border border-white/[0.08]" style="background:var(--elevated);">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-2 h-2 rounded-full animate-pulse shrink-0" style="background:var(--accent);"></span>
+                      <span id="read-gen-wait-text" class="text-sm font-medium truncate" style="color:var(--fg);">${C().escapeHtml(C().getWaitingStageText(genElapsedSec, 'reading'))}</span>
+                    </div>
+                    <span id="read-gen-elapsed" class="text-xs font-mono tabular-nums shrink-0" style="color:var(--muted);">${genElapsedSec}s</span>
+                  </div>
+                  <div class="flex items-center justify-end">
+                    <button id="btn-cancel-gen-reading" onclick="DTReading.cancelGeneration()"
+                      class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+                      style="color: var(--fg-soft);">
+                      ${C().icon('close', 'w-3.5 h-3.5')}
+                      <span>取消生成</span>
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <button id="btn-gen-reading" onclick="DTReading.generateAIArticle()"
+                  class="btn-press w-full h-12 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
+                  style="background: var(--accent); color: var(--accent-fg);">
+                  ${C().icon('sparkles', 'w-4 h-4')}
+                  <span>生成今日精讀短文（250–450 字）</span>
+                </button>
+              `) : `
+                <button onclick="DTApp.openDrawer()"
+                  class="btn-press w-full h-12 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
+                  style="background: rgba(255,255,255,0.08); color: var(--fg);">
+                  ${C().icon('key', 'w-4 h-4')}
+                  <span>設定 Gemini API Key 後解鎖 AI 生成</span>
+                </button>
+              `}
+            </div>
+          ` : `
+            <div class="space-y-3.5">
+              <textarea id="custom-article-input" rows="5" placeholder="貼上你想讀的英文新聞、Newsletter 或工作郵件段落..."
+                class="w-full rounded-xl bg-white/[0.05] border-0 p-3.5 font-en text-sm outline-none focus:bg-white/[0.07] focus:ring-2 focus:ring-violet-400/50" style="color: var(--fg);"></textarea>
+              <div class="flex items-center justify-between text-[13px]">
+                <span style="color: var(--muted);">文章處理方式：</span>
+                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                  <button onclick="DTReading.setCustomSimplify(false)" class="btn-press h-9 px-3.5 rounded-full text-sm font-medium"
+                    style="${!customSimplify ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">保留原文</button>
+                  <button onclick="DTReading.setCustomSimplify(true)" class="btn-press h-9 px-3.5 rounded-full text-sm font-medium"
+                    style="${customSimplify ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">AI 簡化為 B2</button>
+                </div>
+              </div>
+              <button id="btn-proc-custom" onclick="DTReading.processCustomArticle()"
+                class="btn-press w-full h-12 rounded-xl text-sm font-semibold"
+                style="background: var(--accent); color: var(--accent-fg);">
+                進入日常精讀閉環（含讀轉說）
+              </button>
+            </div>
+          `}
+        </div>
+        ${recentHtml}
+      </div>
+    `;
+  }
+
+  function renderStage1() {
+    return `
+      <div class="v5-card p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2 mb-6">
+          <span class="text-[13px]" style="color: var(--muted);">純英文盲讀（目標字速 180 WPM）</span>
+          <span id="read-timer-clock" class="text-base font-semibold tabular-nums" style="color: var(--accent-hover);">${formatSec(elapsedSec)}</span>
+        </div>
+
+        <h2 class="font-reading text-xl md:text-2xl font-bold leading-snug text-balance max-w-[68ch] mx-auto" style="color: var(--fg);">${C().escapeHtml(article.title)}</h2>
+        ${article.sources?.length ? `
+          <div class="flex flex-wrap items-center gap-1.5 text-[12px] max-w-[68ch] mx-auto" style="color:var(--muted);">
+            <span>📰 取材新聞：</span>
+            ${article.sources.map(src => `<a href="${C().escapeAttr(src.uri)}" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80" style="color:var(--accent);">${C().escapeHtml(src.title)}</a>`).join(' · ')}
+          </div>
+        ` : ''}
+        <div class="max-w-[68ch] mx-auto [&>p+p]:mt-6 font-reading text-[18px] md:text-[19px] leading-[1.78]" style="color: var(--fg-soft);">
+          ${article.paragraphs.map(p => `<p>${C().escapeHtml(p.text)}</p>`).join('')}
+        </div>
+
+        <button onclick="DTReading.finishBlindRead()"
+          class="btn-press w-full h-12 rounded-xl text-sm font-semibold"
+          style="background: var(--accent); color: var(--accent-fg);">
+          我讀完了 · 計算字速並進入驗收 →
+        </button>
+      </div>
+    `;
+  }
+
+  function renderParagraphWithEvidence(p) {
+    let html = C().escapeHtml(p.text);
+    const ev = activeEvidence;
+    let isParaFallback = false;
+    if (ev && ev.p_id === p.p_id) {
+      const colorBg = ev.isCorrect ? 'var(--success-bg)' : 'var(--error-bg)';
+      const colorFg = ev.isCorrect ? 'var(--success)' : 'var(--error)';
+      const escapedQuote = C().escapeHtml(ev.quote || '');
+      if (escapedQuote && html.includes(escapedQuote)) {
+        html = html.replace(
+          escapedQuote,
+          `<mark class="evidence-pulse px-1.5 py-0.5 rounded-md font-medium" style="background:${colorBg};color:var(--fg);border-bottom:2px solid ${colorFg};"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold mr-1.5 align-middle whitespace-nowrap" style="background:${colorFg};color:var(--accent-fg);">${C().escapeHtml(ev.q_id)} 證據</span>${escapedQuote}</mark>`
+        );
+      } else {
+        isParaFallback = true;
+      }
+    }
+    return `
+      <p id="rd-para-${p.p_id}" class="font-reading text-[18px] md:text-[19px] leading-[1.75] transition-all rounded-xl ${isParaFallback ? 'p-3 evidence-pulse' : ''}"
+        style="color: var(--fg-soft); ${isParaFallback ? 'background: var(--accent-soft);' : ''}">
+        ${isParaFallback ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold mr-1.5 align-middle whitespace-nowrap" style="background:var(--accent);color:var(--accent-fg);">${C().escapeHtml(ev.q_id)} 段落證據</span>` : ''}
+        ${html}
+      </p>
+    `;
+  }
+
+  function renderStage2() {
+    if (isDailyCustom || !article.questions || !article.questions.length) {
+      // Read-to-Speak Mode
+      return `
+        <div class="v5-card p-5 sm:p-6 space-y-4 max-w-3xl mx-auto">
+          <div class="text-xs font-medium" style="color: var(--muted);">讀轉說輸出</div>
+          <h3 class="font-zh text-base font-semibold leading-relaxed">${C().escapeHtml(article.read_to_speak_prompt_zh)}</h3>
+          ${article.sources?.length ? `
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]" style="color:var(--muted);">
+              <span>📰 取材新聞：</span>
+              ${article.sources.map(src => `<a href="${C().escapeAttr(src.uri)}" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80" style="color:var(--accent);">${C().escapeHtml(src.title)}</a>`).join(' · ')}
+            </div>
+          ` : ''}
+          <div class="flex gap-2">
+            <button onclick="DTReading.micR2S()" class="btn-press v5-elevated px-3.5 py-2.5 text-sm shrink-0" style="color:var(--accent);">🎤</button>
+            <textarea id="r2s-input" rows="3" placeholder="用 2–3 句自然口語英文總結文章並講出你的觀點..."
+              class="v5-elevated flex-1 p-3 text-sm outline-none" style="color:var(--fg);"></textarea>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-r2s-submit" onclick="DTReading.submitR2S()" class="btn-press flex-1 py-3 rounded-2xl text-sm font-semibold"
+              style="background: var(--accent); color: var(--accent-fg);">送出並取得口說修正</button>
+            <button onclick="DTReading.setStage(3)" class="btn-press v5-elevated px-4 py-3 text-xs font-semibold">進入長難句精讀 →</button>
+          </div>
+          ${r2sFeedback ? `
+            <div class="v5-elevated p-4 space-y-2.5 text-xs fade-in">
+              <div class="flex items-center justify-between">
+                <span class="font-bold" style="color: var(--accent);">讀轉說自然改寫</span>
+                <button onclick="DTReading.saveR2SToSRS()" class="px-2.5 py-1 rounded-lg font-semibold" style="background:var(--card);color:var(--accent);">+ 收入錯句本</button>
+              </div>
+              <div class="font-en text-sm font-semibold">${C().escapeHtml(r2sFeedback.natural)}</div>
+              <div class="font-zh" style="color: var(--muted);">${C().escapeHtml(r2sFeedback.tip)}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // TOEIC / IELTS Exam Questions + Evidence Locator (Side-by-side on PC, flat option rows)
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Article Reference Box (Scroll target for Evidence Locator) -->
+        <div class="v5-card p-5 sm:p-6 space-y-4 lg:col-span-7 lg:sticky lg:top-20">
+          <div class="space-y-2 pb-3 border-b v5-divider">
+            <h3 class="font-reading text-lg sm:text-xl font-bold leading-snug text-balance" style="color: var(--fg);">${C().escapeHtml(article.title)}</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded-md border whitespace-nowrap shrink-0" style="border-color:var(--border-strong);color:var(--muted);">${C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)}</span>
+              <span class="tabular-nums whitespace-nowrap shrink-0" style="color:var(--muted);">${article.word_count} 字</span>
+              ${lastWPM ? `<span class="tabular-nums px-2 py-0.5 rounded-md font-semibold whitespace-nowrap shrink-0" style="background:var(--accent-soft);color:var(--accent);">${lastWPM} WPM</span>` : ''}
+            </div>
+          </div>
+          <div class="space-y-[1.15em]">
+            ${article.paragraphs.map(p => renderParagraphWithEvidence(p)).join('')}
+          </div>
+        </div>
+
+        <!-- Questions -->
+        <div class="v5-card p-5 space-y-5 lg:col-span-5">
+          ${article.questions.map((q) => {
+            const chosen = userAnswers[q.q_id];
+            const isCorrect = quizSubmitted && chosen === q.answer;
+            return `
+              <div class="space-y-3 pb-4 border-b v5-divider last:border-0 last:pb-0 text-left">
+                <div class="font-en text-base font-semibold leading-relaxed" style="color: var(--fg);">
+                  <span class="tabular-nums mr-1.5 font-bold" style="color:var(--muted);">${C().escapeHtml(q.q_id)}</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded mr-1 border" style="border-color:var(--border-strong);color:var(--muted);">${C().escapeHtml(q.type)}</span>
+                  ${C().escapeHtml(q.question)}
+                </div>
+                <div class="divide-y" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+                  ${q.options.map(opt => {
+                    let style = 'background: transparent; color: var(--fg-soft);';
+                    if (quizSubmitted) {
+                      if (opt === q.answer) style = 'background: var(--success-bg); color: var(--success); font-weight: 600;';
+                      else if (opt === chosen) style = 'background: var(--error-bg); color: var(--error);';
+                    } else if (opt === chosen) {
+                      style = 'background: var(--accent-soft); color: var(--accent); font-weight: 600;';
+                    }
+                    return `<button ${quizSubmitted ? 'disabled' : ''} onclick="DTReading.pickAnswer('${C().escapeAttr(q.q_id)}', '${C().escapeAttr(opt)}')"
+                      class="btn-press w-full text-left px-3 py-3 font-en text-[0.95rem] leading-snug" style="border-color: var(--border); ${style}">
+                      ${C().escapeHtml(opt)}
+                    </button>`;
+                  }).join('')}
+                </div>
+
+                ${quizSubmitted ? `
+                  <div class="v5-elevated p-3.5 space-y-2.5 text-xs sm:text-[0.84375rem] fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
+                        ${isCorrect ? '✓ 答對' : `✕ 正解：${C().escapeHtml(q.answer)}`}
+                      </span>
+                      <button onclick="DTReading.locateEvidence('${C().escapeAttr(q.q_id)}')"
+                        class="btn-press px-2.5 py-1.5 rounded-lg font-semibold text-xs" style="background:var(--card);color:var(--accent);">
+                        定位原文證據
+                      </button>
+                    </div>
+                    ${(q.paraphrase_pairs || []).length ? `
+                      <div class="flex flex-wrap gap-1.5">
+                        ${q.paraphrase_pairs.map(pp => `<span class="px-2 py-0.5 rounded font-en text-xs border" style="border-color:var(--border-strong);color:var(--fg-soft);">${C().escapeHtml(pp)}</span>`).join('')}
+                      </div>
+                    ` : ''}
+                    <div class="font-zh leading-relaxed" style="color: var(--muted);">${C().escapeHtml(q.logic_explanation_zh)}</div>
+                    ${q.evidence_quote ? `<div class="font-reading text-[0.875rem] italic opacity-85">原文證據："${C().escapeHtml(q.evidence_quote)}"</div>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+
+          ${!quizSubmitted ? `
+            <button onclick="DTReading.submitReadingQuiz()" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold"
+              style="background: var(--accent); color: var(--accent-fg);">交卷並檢討證據</button>
+          ` : `
+            <button onclick="DTReading.setStage(3)" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold"
+              style="background: var(--accent); color: var(--accent-fg);">進入長難句精讀 →</button>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStage3() {
+    const xrays = article.xray_sentences || [];
+    const colls = article.collocations || [];
+    const showCollsNow = !pureReadingMode && highlightCollocations;
+    const showXrayNow = !pureReadingMode && xrayModeOn;
+
+    const renderClickableParagraph = (p) => {
+      // Find matching X-ray sentences in this paragraph
+      const paraXrays = xrays.map((x, idx) => ({ ...x, idx })).filter(x => x.p_id === p.p_id);
+
+      // Wrap individual words for tap-to-lookup with wider mobile tap hitbox
+      const tokenizeInteractive = (text) => {
+        return text.split(/(\s+)/).map(tok => {
+          if (/^\s+$/.test(tok)) return tok;
+          const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
+          if (clean.length < 2) return C().escapeHtml(tok);
+          return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(p.text.slice(0, 220))}')" class="cursor-pointer inline-block px-0.5 py-0.5 rounded transition-colors hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
+        }).join('');
+      };
+
+      let paraHtml = tokenizeInteractive(p.text);
+
+      // Highlight collocations if enabled (simple safe text replacement on plain words outside tags)
+      if (showCollsNow && colls.length) {
+        let raw = p.text;
+        colls.forEach(c => {
+          if (!c) return;
+          raw = raw.replace(new RegExp(C().escapeRegex(c), 'gi'), '§§CS§§$&§§CE§§');
+        });
+        paraHtml = raw.split(/(§§CS§§[\s\S]*?§§CE§§)/).map(seg => {
+          if (seg.startsWith('§§CS§§')) {
+            const inner = seg.slice(6, -6);
+            return `<span class="px-1 rounded font-medium" style="background: var(--chunk-soft); color: var(--chunk-fg);">${tokenizeInteractive(inner)}</span>`;
+          }
+          return tokenizeInteractive(seg);
+        }).join('');
+      }
+
+      // Compact X-ray trigger pills below paragraph (dissection renders in right-hand Inspector)
+      const xrayButtons = showXrayNow && paraXrays.length ? `
+        <div class="flex flex-wrap gap-2 pt-1.5">
+          ${paraXrays.map(x => `
+            <button onclick="DTReading.selectXray(${x.idx})" class="btn-press px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap"
+              style="${expandedXrayKey === x.idx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--accent-soft);color:var(--accent);'}">
+              🔍 拆解長難句 #${x.idx + 1}
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <div class="space-y-2 pb-5 border-b v5-divider last:border-0 last:pb-0">
+          <p class="font-reading text-[18px] md:text-[19px] leading-[1.78]" style="color: var(--fg-soft);">${paraHtml}</p>
+          ${xrayButtons}
+        </div>
+      `;
+    };
+
+    const activeXray = xrays.length
+      ? (expandedXrayKey !== null && xrays[expandedXrayKey] ? { ...xrays[expandedXrayKey], idx: expandedXrayKey } : { ...xrays[0], idx: 0 })
+      : null;
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="v5-card p-5 sm:p-6 space-y-5 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6">
+            <div>
+              <div class="text-[13px] font-medium" style="color: var(--muted);">第 3 階段 · 長難句精讀</div>
+              <div class="text-[13px] sm:text-sm mt-0.5" style="color: var(--fg-soft);">點擊文中任意單字可即點即查並加入詞庫</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[13px]">
+              <!-- Pure Reading <-> Annotated Mode Switch -->
+              <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                <button onclick="DTReading.setPureReading(true)" class="btn-press h-9 px-3.5 rounded-full text-sm font-medium whitespace-nowrap"
+                  style="${pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">純淨閱讀</button>
+                <button onclick="DTReading.setPureReading(false)" class="btn-press h-9 px-3.5 rounded-full text-sm font-medium whitespace-nowrap"
+                  style="${!pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">精讀標註</button>
+              </div>
+              ${!pureReadingMode ? `
+                <button onclick="DTReading.toggleCollocations()" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap"
+                  style="${highlightCollocations ? 'background:var(--chunk-soft);color:var(--chunk-fg);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                  高頻語塊
+                </button>
+                <button onclick="DTReading.toggleXrayMode()" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap"
+                  style="${xrayModeOn ? 'background:var(--accent-soft);color:var(--accent);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                  🔍 句型標記
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            ${article.paragraphs.map(p => renderClickableParagraph(p)).join('')}
+          </div>
+        </div>
+
+        <!-- Sticky Right-Hand Inspector: X-Ray Dissection + Collocations -->
+        <div id="rd-xray-inspector" class="space-y-4 lg:col-span-5 lg:sticky lg:top-20">
+          ${xrays.length ? `
+            <div class="v5-card p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold" style="color: var(--accent);">🔍 長難句 X 光檢視欄</span>
+                <div class="flex items-center gap-1">
+                  ${xrays.map((_, idx) => `
+                    <button onclick="DTReading.selectXray(${idx})" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums"
+                      style="${(activeXray && activeXray.idx === idx) ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--muted);'}">
+                      #${idx + 1}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              ${activeXray ? renderXrayDissectionCard(activeXray) : ''}
+            </div>
+          ` : `
+            <div class="v5-card p-4 text-[0.84375rem] space-y-1.5" style="color:var(--muted);">
+              <div class="font-semibold" style="color:var(--fg);">💡 X 光精讀小技巧</div>
+              <p>點擊左側文章中任意生字，即可查詞並存入 SRS 單字庫。</p>
+            </div>
+          `}
+
+          ${colls.length ? `
+            <div class="v5-card p-4 sm:p-5 space-y-3 text-[0.84375rem]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold" style="color: var(--warning);">👩‍🏫 老師畫重點 · 高頻搭配詞</span>
+                <button onclick="DTReading.saveAllCollocationsToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
+                  style="background: var(--warning-bg); color: var(--warning);">★ 一鍵全收</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${colls.map(c => `<button onclick="DTReading.lookupWord('${C().escapeAttr(c)}', '${C().escapeAttr(article.title)}')" class="btn-press px-2.5 py-1.5 rounded-lg font-en font-medium" style="background:var(--elevated);color:var(--fg);">+ ${C().escapeHtml(c)}</button>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <button onclick="DTReading.backToLanding()" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold"
+            style="background: var(--accent); color: var(--accent-fg);">← 完成精讀・返回生成新文章</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderXrayDissectionCard(x) {
+    const roleStyles = {
+      core: 'background: var(--core-bg); color: var(--core-fg);',
+      modifier: 'background: var(--mod-bg); color: var(--mod-fg);',
+      connector: 'background: var(--conn-bg); color: var(--conn-fg);'
+    };
+    const gTag = x.grammar_tag || C().inferGrammarTag(x.grammar_tip_zh, x.original_sentence);
+    const isSaved = (C().getState().words || []).some(w => w.normKey === C().normalizeKey(x.original_sentence));
+    const imit = xrayImitation[x.idx] || null;
+    return `
+      <div class="space-y-3.5 fade-in">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent);">${C().escapeHtml(gTag)}</span>
+        </div>
+        <div class="font-reading text-[0.9rem] opacity-85 italic leading-relaxed p-3 rounded-xl" style="background: var(--elevated);">"${C().escapeHtml(x.original_sentence)}"</div>
+
+        <!-- 1. Core Trunk -->
+        <div class="p-3.5 rounded-xl space-y-1 border" style="background: var(--elevated); border-color: var(--border);">
+          <div class="text-xs font-semibold" style="color: var(--accent);">1. 主幹剝離（先抓骨架）</div>
+          <div class="font-en text-[1rem] font-bold leading-snug" style="color: var(--fg);">${C().escapeHtml(x.core_trunk_en)}</div>
+          <div class="font-zh text-xs sm:text-[0.84375rem]" style="color: var(--muted);">${C().escapeHtml(x.core_trunk_zh)}</div>
+        </div>
+
+        <!-- 2. Sequential Chunks -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+            <span class="font-semibold" style="color: var(--fg);">2. 順讀意群色塊</span>
+            <span class="text-[11px]" style="color: var(--muted);">琥珀=主幹 · 灰藍=修飾 · 抹茶=連接</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${(x.chunks || []).map(ch => `
+              <div class="px-2.5 py-1.5 rounded-xl space-y-0.5" style="${roleStyles[ch.role] || roleStyles.modifier}">
+                <div class="font-en text-xs sm:text-[0.875rem] font-semibold leading-snug">${C().escapeHtml(ch.en)}</div>
+                <div class="font-zh text-[0.78rem] opacity-90">${C().escapeHtml(ch.zh)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 3. One-line grammar tip -->
+        <div class="font-zh text-xs sm:text-[0.84375rem] leading-relaxed pt-2.5 border-t v5-divider" style="color: var(--muted);">
+          <strong style="color: var(--fg);">3. 語法關鍵：</strong>${C().escapeHtml(x.grammar_tip_zh)}
+        </div>
+
+        <!-- 4. Imitate & Output -->
+        <div class="p-3.5 rounded-xl space-y-2 border text-xs" style="background: var(--elevated); border-color: var(--border);">
+          <div class="font-semibold" style="color: var(--fg);">✍️ 4. 套用這句型造 1 句（輸入轉輸出）</div>
+          <div class="flex gap-1.5">
+            <input id="xray-imit-input-${x.idx}" type="text" value="${C().escapeAttr(imit?.text || '')}"
+              placeholder="模仿上方結構寫 1 句英文（例：工作或生活情境）..."
+              class="flex-1 min-w-0 rounded-xl px-3 py-2 text-xs outline-none font-en" style="background:var(--card);color:var(--fg);" />
+            <button id="btn-xray-imit-${x.idx}" onclick="DTReading.submitXrayImitation(${x.idx})"
+              class="btn-press px-3 py-2 rounded-xl font-semibold shrink-0"
+              style="background:var(--accent);color:var(--accent-fg);">檢查</button>
+          </div>
+          ${imit?.feedback ? `
+            <div class="p-2.5 rounded-xl space-y-1.5" style="background:var(--card);">
+              <div class="font-en font-semibold" style="color:var(--success);">${C().escapeHtml(imit.feedback.natural)}</div>
+              <div style="color:var(--muted);">${C().escapeHtml(imit.feedback.tip)}</div>
+              <button onclick="DTReading.saveImitationToSRS(${x.idx})" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
+                style="background:var(--accent-soft);color:var(--accent);">+ 收入錯句本（進 SRS）</button>
+            </div>
+          ` : ''}
+        </div>
+
+        <button onclick="DTReading.saveXrayToSRS(${x.idx})" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
+          style="${isSaved ? 'background:var(--chunk-soft);color:var(--success);' : 'background:var(--elevated);color:var(--accent);'}">
+          ${isSaved ? '✓ 已收藏此長難句到 SRS' : '+ 收藏此長難句進 SRS 複習'}
+        </button>
+      </div>
+    `;
+  }
+
+  /* ---- Interactive Actions ---- */
+  function pickAnswer(qid, opt) { userAnswers[qid] = opt; render(); }
+  function submitReadingQuiz() {
+    quizSubmitted = true;
+    C().touchStreakToday();
+    render();
+  }
+  function locateEvidence(qid) {
+    const q = (article.questions || []).find(x => x.q_id === qid);
+    if (!q) return;
+    activeEvidence = { p_id: q.evidence_p_id, quote: q.evidence_quote, q_id: q.q_id, isCorrect: userAnswers[q.q_id] === q.answer };
+    render();
+    setTimeout(() => {
+      const el = document.getElementById('rd-para-' + q.evidence_p_id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  }
+
+  function micR2S() {
+    V().startMic({
+      onStart: () => C().showToast('請用英文總結這篇文章...'),
+      onResult: (t) => { const ta = document.getElementById('r2s-input'); if (ta) ta.value = (ta.value ? ta.value.trim() + ' ' : '') + t; }
+    });
+  }
+
+  async function submitR2S() {
+    const val = (document.getElementById('r2s-input')?.value || '').trim();
+    if (!val) { C().showToast('請先講或輸入你的英文總結'); return; }
+    C().incrementSpoken(1);
+    const btn = document.getElementById('btn-r2s-submit');
+    let res = { original: val, natural: "Honestly, the main takeaway for me is that balancing speed with real quality takes clear boundaries.", tip: "把重點濃縮成一句自然口語，先用 Honestly 起手更有母語節奏。" };
+    if (C().getApiKey()) {
+      if (btn) { btn.disabled = true; btn.textContent = 'AI 批改中...'; }
+      try {
+        const ai = await C().callGeminiJSON(
+          `The user read "${article.title}" and gave this spoken summary: "${val}". Rewrite it into 1 natural native conversational English sentence ("natural") and give 1 concise Traditional Chinese tip ("tip"). Return pure JSON: {"natural":"","tip":""}`,
+          { thinkingLevel: 'low' }
+        );
+        if (ai.natural) res = { original: val, natural: ai.natural, tip: ai.tip || '' };
+      } catch (e) {}
+      if (btn) { btn.disabled = false; btn.textContent = '送出並取得口說修正'; }
+    }
+    r2sFeedback = res;
+    render();
+  }
+
+  function saveR2SToSRS() {
+    if (!r2sFeedback) return;
+    C().addSentenceFix({ original: r2sFeedback.original, natural: r2sFeedback.natural, tip: r2sFeedback.tip, track: article.track || 'IELTS', level: article.level || 'B2' });
+    C().showToast('已收入錯句本（進 SRS 複習池）');
+  }
+
+  /* ---- Tap-to-Lookup Popover (Local Cache -> Gemini low thinkingLevel) ---- */
+  async function lookupWord(word, contextSnippet) {
+    const modal = document.getElementById('modal-lookup');
+    const body = document.getElementById('lookup-body');
+    if (!modal || !body) return;
+    modal.classList.remove('hidden');
+
+    const key = C().normalizeKey(word);
+    const s = C().getState();
+    const existing = s.words.find(w => w.type !== 'sentence_fix' && w.normKey === key)
+      || D().RESERVE_POOL.find(w => C().normalizeKey(w.word) === key);
+
+    if (existing) {
+      renderLookupBody({ word: existing.word, pos: existing.pos, level: existing.level, zhDef: existing.zhDef, enDef: existing.enDef, collocation: existing.collocation, exampleEn: existing.exampleEn, exampleZh: existing.exampleZh });
+      return;
+    }
+    if (s.lookupCache[key]) {
+      renderLookupBody(s.lookupCache[key]);
+      return;
+    }
+
+    body.innerHTML = `<div class="py-4 text-center text-xs" style="color:var(--muted);">查詢「${C().escapeHtml(word)}」語境釋義中...</div>`;
+    if (C().getApiKey()) {
+      try {
+        const res = await C().callGeminiJSON(
+          `Explain the English word/phrase "${word}" in this context: "${contextSnippet}". Return ONLY pure JSON: {"word":"${word}","pos":"n./v./adj./phr.","level":"B1|B2|C1","zhDef":"concise Traditional Chinese meaning in this context","enDef":"short English definition","collocation":"1 natural collocation","exampleEn":"1 natural native sentence","exampleZh":"Traditional Chinese translation"}`,
+          { thinkingLevel: 'low' }
+        );
+        s.lookupCache[key] = res;
+        C().saveState();
+        renderLookupBody(res);
+        return;
+      } catch (e) {}
+    }
+
+    renderLookupBody({
+      word, pos: 'vocab', level: 'B2',
+      zhDef: '',
+      isOfflineFallback: true,
+      enDef: contextSnippet.slice(0, 90) + (contextSnippet.length > 90 ? '...' : ''),
+      collocation: word,
+      exampleEn: contextSnippet,
+      exampleZh: ''
+    });
+  }
+
+  let currentLookupItem = null;
+  function renderLookupBody(item) {
+    currentLookupItem = item;
+    const body = document.getElementById('lookup-body');
+    body.innerHTML = `
+      <div class="space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 space-y-1">
+            <div class="font-en text-xl font-bold leading-snug break-words" style="color:var(--fg);">${C().escapeHtml(item.word)}</div>
+            <div class="flex items-center gap-1.5">
+              <span class="cefr-badge whitespace-nowrap" style="color:var(--accent);">${C().escapeHtml(item.level || 'B2')}</span>
+              <span class="font-mono text-xs whitespace-nowrap" style="color:var(--muted);">${C().escapeHtml(item.pos || '')}</span>
+            </div>
+          </div>
+          <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}')" class="btn-press v5-elevated px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0" style="color:var(--accent);">🔊 發音</button>
+        </div>
+
+        ${item.isOfflineFallback ? `
+          <div class="v5-elevated p-3 space-y-2 text-xs">
+            <div style="color:var(--muted);">離線模式：尚未設定 Gemini API Key，無法即時生成語境釋義。可先自填筆記或直接加入詞庫。</div>
+            <input id="lookup-offline-zh" type="text" placeholder="選填：輸入簡短中文釋義（留空則標記待補）"
+              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);" />
+          </div>
+        ` : `
+          <div class="font-zh text-base font-semibold" style="color:var(--fg);">${C().escapeHtml(item.zhDef)}</div>
+        `}
+
+        ${item.enDef ? `<div class="font-en text-xs leading-relaxed" style="color:var(--muted);">${C().escapeHtml(item.enDef)}</div>` : ''}
+        ${item.collocation ? `<div class="text-xs" style="color:var(--muted);">搭配詞：<span class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(item.collocation)}</span></div>` : ''}
+        <button onclick="DTReading.addLookupToVocab()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
+          style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫（進 SRS 複習）</button>
+      </div>
+    `;
+  }
+
+  function addLookupToVocab() {
+    if (!currentLookupItem) return;
+    let finalZhDef = currentLookupItem.zhDef || '';
+    if (currentLookupItem.isOfflineFallback) {
+      const customNote = (document.getElementById('lookup-offline-zh')?.value || '').trim();
+      finalZhDef = customNote || '（待補釋義）';
+    }
+    const { isOfflineFallback, ...cleanItem } = currentLookupItem;
+    const res = C().addWordsWithDedup([{ ...cleanItem, zhDef: finalZhDef, track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS', register: '通用' }]);
+    C().showToast(res.added.length ? `已加入「${currentLookupItem.word}」到單字庫！` : '詞庫裡已經有這個字囉');
+    document.getElementById('modal-lookup').classList.add('hidden');
+  }
+
+  function saveXrayToSRS(idx) {
+    const x = (article?.xray_sentences || [])[idx];
+    if (!x) return;
+    C().addSentenceFix({
+      subtype: 'reading',
+      grammarTag: x.grammar_tag || C().inferGrammarTag(x.grammar_tip_zh, x.original_sentence),
+      original: x.core_trunk_en ? `主幹：${x.core_trunk_en}（${x.core_trunk_zh || ''}）` : '',
+      natural: x.original_sentence,
+      tip: x.grammar_tip_zh || '精讀長難句拆解',
+      track: article.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      level: article.level || 'B2',
+      register: '精讀'
+    });
+    C().showToast('📖 已收藏此長難句進 SRS 複習池！');
+    render();
+  }
+
+  async function submitXrayImitation(idx) {
+    const x = (article?.xray_sentences || [])[idx];
+    const inp = document.getElementById(`xray-imit-input-${idx}`);
+    const text = (inp?.value || '').trim();
+    if (!x || text.length < 6) {
+      C().showToast('請輸入至少一個完整英文句子');
+      return;
+    }
+    const btn = document.getElementById(`btn-xray-imit-${idx}`);
+    if (btn) { btn.disabled = true; btn.textContent = '檢查中...'; }
+    const gTag = x.grammar_tag || C().inferGrammarTag(x.grammar_tip_zh, x.original_sentence);
+    let fb = null;
+    if (C().getApiKey()) {
+      try {
+        const prompt = `A Taiwanese learner imitated this sentence structure:
+Target pattern (${gTag}): "${x.original_sentence}"
+Grammar tip: "${x.grammar_tip_zh}"
+Learner sentence: "${text}"
+Return ONLY pure JSON:
+{"natural":"polished natural English sentence keeping their meaning and applying the target structure","tip":"1 concise Traditional Chinese feedback tip"}`;
+        fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      } catch (e) {}
+    }
+    if (!fb || !fb.natural) {
+      fb = {
+        natural: text,
+        tip: `✅ 已記錄你的仿寫句（${gTag}）！離線模式保留原句，可收入錯句本隨時複習。`
+      };
+    }
+    xrayImitation[idx] = { text, feedback: fb, grammarTag: gTag };
+    C().incrementSpoken(1);
+    render();
+  }
+
+  function saveImitationToSRS(idx) {
+    const imit = xrayImitation[idx];
+    if (!imit?.feedback?.natural) return;
+    C().addSentenceFix({
+      subtype: 'reading',
+      grammarTag: imit.grammarTag || '#分詞構句',
+      original: imit.text,
+      natural: imit.feedback.natural,
+      tip: imit.feedback.tip,
+      track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      level: article?.level || 'B2',
+      register: '句型仿寫'
+    });
+    C().showToast('✍️ 已將你的仿寫句收入 SRS 複習池！');
+    render();
+  }
+
+  function saveAllCollocationsToSRS() {
+    const colls = article?.collocations || [];
+    if (!colls.length) return;
+    const items = colls.map(c => ({
+      word: c,
+      pos: 'phr.',
+      level: article.level || 'B2',
+      track: article.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: '高頻搭配',
+      zhDef: `（來自精讀《${article.title}》老師畫重點）`,
+      enDef: '',
+      collocation: c,
+      exampleEn: '',
+      exampleZh: ''
+    }));
+    const res = C().addWordsWithDedup(items);
+    C().showToast(res.added.length ? `👩‍🏫 已一鍵收藏 ${res.added.length} 個老師畫重點搭配詞！` : '這些搭配詞都已經在詞庫裡囉');
+  }
+
+  function loadRecent(id) {
+    const list = C().getState().recentHistory?.reading || [];
+    const rec = list.find(x => x.id === id);
+    if (!rec || !rec.data) return;
+    const isDaily = rec.data.track === 'DAILY';
+    loadArticle(JSON.parse(JSON.stringify(rec.data)), isDaily, true);
+    C().showToast(`🕒 已載入重溫：${rec.title}`);
+  }
+
+  function backToLanding() {
+    stopReadTimer();
+    article = null;
+    stage = 0;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function restartArticle() {
+    if (!article) return;
+    loadArticle(article, isDailyCustom, true);
+    C().showToast('🔄 已重設本篇文章，重新開始計時盲讀');
+  }
+  function setEntryMode(m) { entryMode = m; render(); }
+  function setAITrack(t) { aiTrack = t; }
+  function setAILevel(l) { aiLevel = l; }
+  function setTopicPref(p) { topicPref = p; render(); }
+  function setCustomKeyword(kw) { customKeyword = kw; }
+  function togglePinRecent(id) { C().togglePinRecentHistory('reading', id); render(); }
+  function deleteRecent(id) { if (C().deleteRecentHistory('reading', id)) { render(); C().showToast('🗑️ 已刪除該筆精讀紀錄'); } }
+  function setCustomSimplify(v) { customSimplify = v; render(); }
+  function setPureReading(v) { pureReadingMode = !!v; render(); }
+  function toggleCollocations() { highlightCollocations = !highlightCollocations; render(); }
+  function toggleXrayMode() { xrayModeOn = !xrayModeOn; render(); }
+  function selectXray(idx) {
+    expandedXrayKey = idx;
+    render();
+    if (window.innerWidth < 1024) {
+      setTimeout(() => {
+        document.getElementById('rd-xray-inspector')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
+  }
+  function toggleXray(idx) { selectXray(idx); }
+
+  return {
+    render,
+    setEntryMode,
+    setAITrack,
+    setAILevel,
+    setTopicPref,
+    setCustomKeyword,
+    togglePinRecent,
+    deleteRecent,
+    setCustomSimplify,
+    setPureReading,
+    generateAIArticle,
+    hasPreparedToday,
+    prepareForToday,
+    cancelGeneration,
+    scrollToHistory,
+    processCustomArticle,
+    loadRecent,
+    finishBlindRead,
+    setStage,
+    backToLanding,
+    restartArticle,
+    pickAnswer,
+    submitReadingQuiz,
+    locateEvidence,
+    micR2S,
+    submitR2S,
+    saveR2SToSRS,
+    saveXrayToSRS,
+    submitXrayImitation,
+    saveImitationToSRS,
+    saveAllCollocationsToSRS,
+    lookupWord,
+    addLookupToVocab,
+    toggleCollocations,
+    toggleXrayMode,
+    selectXray,
+    toggleXray
+  };
+})();

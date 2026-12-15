@@ -1,0 +1,1031 @@
+/* ============================================================================
+   Dual-Track English OS v6 — Grammar Lab (8 Micro-Lessons, Drills, Error Surgery,
+   Sentence Combining & 8-Category Mastery Radar)
+   ============================================================================ */
+window.DTGrammar = (() => {
+  const C = () => window.DTCore;
+  const D = () => window.DTData;
+
+  let activeTab = 'lessons'; // 'lessons' | 'drill' | 'surgery' | 'radar'
+  let selectedTag = '#詞性與語態';
+  let lessonQuizState = {}; // `${tag}_${idx}` -> { picked, correct }
+  let customLessons = {}; // tag -> { ieltsUpgrade, chinglishTrap, checks }
+
+  // Focused Drill state
+  let drillItems = [];
+  let drillIdx = 0;
+  let drillPicked = null;
+  let drillTimed = true;
+  let drillSec = 15;
+  let drillTimer = null;
+  let drillScore = 0;
+  let drillHintShown = false;
+
+  // Surgery / Combining state
+  let surgeryMode = 'spot'; // 'spot' | 'combine'
+  let surgeryIdx = 0;
+  let surgeryInput = '';
+  let surgeryResult = null;
+  let surgeryHintShown = false;
+  let customSurgeryList = { spot: [], combine: [] };
+
+  const LESSONS = {
+    '#詞性與語態': {
+      title: '詞性位置與主被動語態',
+      formula: '冠詞/所有格 + [副詞] + [形容詞] + 名詞 ｜ S + be + V-ed (by...)',
+      toeicEye: '先看空格前後詞性！空格在「介係詞/冠詞/所有格」後且後方無名詞 → 填名詞；修飾動詞或形容詞 → 填副詞 -ly；人當主詞表「感到…」用 -ed，事物表「令人…」用 -ing。',
+      ieltsUpgrade: 'Band 6: The new policy affects employees. → Band 8: Employees are disproportionately affected by the newly enacted policy.（善用被動語態把焦點放在受影響對象）',
+      chinglishTrap: '❌ The report is very satisfy. / The meeting was happened yesterday.\n✅ The report is very satisfactory. / The meeting happened yesterday.（happen/occur 為不及物動詞，絕無被動）',
+      checks: [
+        {
+          q: 'All regional managers are required to submit their _____ projections before Friday.',
+          opts: ['finance', 'financial', 'financially', 'finances'],
+          ans: 'financial',
+          tip: '空格後有名詞 projections，前面需要形容詞修飾，故選 financial。'
+        },
+        {
+          q: 'Several unexpected technical issues _____ during the live software migration.',
+          opts: ['were occurred', 'occurred', 'occurring', 'have been occurred'],
+          ans: 'occurred',
+          tip: 'occur 為不及物動詞，不能用被動語態 (were occurred)，直接用主動過去式 occurred。'
+        }
+      ]
+    },
+    '#轉折連接': {
+      title: '轉折語氣：介係詞 vs 連接詞',
+      formula: 'Although / Even though + [完整子句 S+V] ｜ Despite / In spite of + [名詞/V-ing]',
+      toeicEye: '看到空格後面「只有名詞片語（沒有動詞）」直接秒選 Despite / Due to / Because of；若後面有「主詞＋動詞」則選 Although / Because / Whereas。',
+      ieltsUpgrade: 'Band 6: Although it is expensive, but it works well. → Band 8: Costly though it may be, the system delivers measurable returns.（絕不連用 although + but）',
+      chinglishTrap: '❌ Although the budget was tight, but we launched on time.\n✅ Although the budget was tight, we launched on time.（英文「雖然…但是…」二擇一）',
+      checks: [
+        {
+          q: '_____ the heavy rainfall in the southern district, the outdoor expo proceeded as scheduled.',
+          opts: ['Although', 'Despite', 'Even though', 'However'],
+          ans: 'Despite',
+          tip: '空格後只有名詞片語 the heavy rainfall（無動詞），必須選介係詞 Despite。'
+        },
+        {
+          q: 'Sales in Europe dipped slightly; _____, demand across Asia-Pacific surged by 22%.',
+          opts: ['despite', 'although', 'however', 'whereas'],
+          ans: 'however',
+          tip: '分號 (;) 與逗號 (,) 之間需要副詞連接詞 however；although/whereas 不能單獨夾在分號與逗號之間。'
+        }
+      ]
+    },
+    '#時態完成式': {
+      title: '時態一致性與完成式家族',
+      formula: 'since + 過去時間點 → 現在完成式 (have/has V-ed) ｜ by + 未來時間 → 未來完成式 (will have V-ed)',
+      toeicEye: '看到「by the time + 現在式」或「by next quarter」，主句常考未來完成式 will have + V-ed；看到「since + 過去年份/子句」，主句必用 have/has + V-ed。',
+      ieltsUpgrade: 'Band 6: I work here for 3 years. → Band 8: I have been overseeing regional operations here for the past three years.（用現在完成進行式展現持續感）',
+      chinglishTrap: '❌ By the time you arrive tomorrow, I will finish the deck.\n✅ By the time you arrive tomorrow, I will have finished the deck.（強調在未來某時間點「已經完成」）',
+      checks: [
+        {
+          q: 'Since the new inventory tracker was installed in March, warehouse errors _____ by 40%.',
+          opts: ['drop', 'dropped', 'have dropped', 'will drop'],
+          ans: 'have dropped',
+          tip: 'Since + 過去時間子句，表示「從三月一路持續至今的結果」，主句用現在完成式 have dropped。'
+        },
+        {
+          q: 'By the end of next month, the engineering team _____ the server migration.',
+          opts: ['completes', 'completed', 'will have completed', 'has completed'],
+          ans: 'will have completed',
+          tip: 'By + 未來時間 (the end of next month) 表示「到那時為止已經完成」，選未來完成式 will have completed。'
+        }
+      ]
+    },
+    '#假設與語氣': {
+      title: '條件假設與正式倒裝語氣',
+      formula: '與現在相反：If S + V-ed/were, S + would V ｜ 與過去相反：If S + had V-ed, S + would have V-ed',
+      toeicEye: 'TOEIC 最愛考「省略 If 的倒裝」：看到句首是 Should / Were / Had + 主詞，立刻判斷這是條件句，對應後面主句時態！',
+      ieltsUpgrade: 'Band 6: If the government does not act, pollution will worsen. → Band 8: Were the government to delay intervention, urban air quality would deteriorate sharply.',
+      chinglishTrap: '❌ If I would have known earlier, I would help you.\n✅ Had I known earlier, I would have helped you.（if 子句內不放 would）',
+      checks: [
+        {
+          q: '_____ any unexpected shipping delays occur, please notify our client liaison team immediately.',
+          opts: ['If', 'Should', 'Were', 'Had'],
+          ans: 'Should',
+          tip: '動詞 occur 是原形，代表省略 If 的未來假設倒裝：Should + S + V（= If any delays should occur）。'
+        },
+        {
+          q: '_____ the team tested the backup generator earlier, the outage would not have disrupted service.',
+          opts: ['If', 'Had', 'Were', 'Should'],
+          ans: 'Had',
+          tip: '後面主句是 would not have disrupted（與過去事實相反），前面條件句沒有 if，故選倒裝 Had（= If the team had tested）。'
+        }
+      ]
+    },
+    '#關係子句': {
+      title: '關係代名詞、介係詞+which 與逗號限定',
+      formula: '先行詞 + who/which/that (缺主/受詞) ｜ 先行詞 + 介係詞 + which/whom ｜ , which (修飾整件事)',
+      toeicEye: '「逗號後面」絕對不能用 that；「介係詞後面」絕對不能用 that 或 who（只能用 which / whom）；空格後缺「所有格」時（如 ___ employees），秒選 whose。',
+      ieltsUpgrade: 'Band 6: The plan failed. This surprised everyone. → Band 8: The proposal fell through, which caught the entire committee off guard.（用「, which」串接整句評論）',
+      chinglishTrap: '❌ The client which we met yesterday wants a discount. / The hotel where we stayed at was clean.\n✅ The client whom/that we met... / The hotel where we stayed (or which we stayed at)...',
+      checks: [
+        {
+          q: 'The vendor _____ proposal offered the shortest turnaround time was awarded the contract.',
+          opts: ['who', 'which', 'whose', 'that'],
+          ans: 'whose',
+          tip: '空格後接名詞 proposal（供應商「的」提案），需要關係所有格，故選 whose。'
+        },
+        {
+          q: 'The quarterly audit revealed several discrepancies, _____ prompted an immediate policy review.',
+          opts: ['that', 'which', 'what', 'who'],
+          ans: 'which',
+          tip: '逗號後面不能用 that，此處為非限定用法修飾前面整件事，故選 which。'
+        }
+      ]
+    },
+    '#分詞構句': {
+      title: '分詞構句與簡化修飾（V-ing / V-ed）',
+      formula: '[V-ing / V-ed...], S + V... （前後主詞必須一致！）',
+      toeicEye: '句首考 V-ing 還是 V-ed，直接看「逗號後的主詞」是主動執行動作還是被動承受！主詞若是人主動「審查」選 Reviewing；主詞若是「報告」被審查選 Reviewed。',
+      ieltsUpgrade: 'Band 6: Because the firm lacked funding, it scaled back R&D. → Band 8: Facing severe budget constraints, the firm scaled back its R&D initiatives.',
+      chinglishTrap: '❌ Walking into the office, the phone started ringing.（電話自己走進辦公室？）\n✅ Walking into the office, I heard the phone start ringing.（主詞必須是同一個人）',
+      checks: [
+        {
+          q: '_____ in downtown Taipei for over two decades, the bookstore has become a cultural landmark.',
+          opts: ['Locating', 'Located', 'To locate', 'Locate'],
+          ans: 'Located',
+          tip: '逗號後的主詞是 the bookstore（書店「被坐落/位於」市中心），被動語意選過去分詞 Located。'
+        },
+        {
+          q: '_____ the revised terms carefully, the supplier agreed to sign the three-year agreement.',
+          opts: ['Review', 'Reviewed', 'Having reviewed', 'To be reviewed'],
+          ans: 'Having reviewed',
+          tip: '主詞 the supplier 主動「審閱完畢」條款後才簽約，選主動完成分詞構句 Having reviewed。'
+        }
+      ]
+    },
+    '#介係詞與搭配': {
+      title: '高頻介係詞與固定動詞搭配',
+      formula: 'look forward to + V-ing ｜ be dedicated to + N/V-ing ｜ comply with / adhere to + N',
+      toeicEye: '「to」不一定後接原形動詞！看到 look forward to / be committed to / be subject to / prior to / object to，後面全部要接「名詞或 V-ing」。',
+      ieltsUpgrade: 'Band 6: We need to discuss about the issue and solve it. → Band 8: We must address the underlying issue and adhere to strict timelines.（去掉多餘介係詞）',
+      chinglishTrap: '❌ discuss about the plan / emphasize on quality / marry with him\n✅ discuss the plan / emphasize quality / marry him（及物動詞直接加受詞，不加介係詞）',
+      checks: [
+        {
+          q: 'We are committed to _____ transparent communication with all stakeholders.',
+          opts: ['maintain', 'maintaining', 'maintained', 'maintenance of'],
+          ans: 'maintaining',
+          tip: 'be committed to 中的 to 是介係詞，後面有受詞 communication，故選動名詞 maintaining。'
+        },
+        {
+          q: 'All temporary passes are subject _____ verification at the main security desk.',
+          opts: ['for', 'with', 'to', 'by'],
+          ans: 'to',
+          tip: '固定高頻搭配：be subject to + N（須經……、受……規範）。'
+        }
+      ]
+    },
+    '#Chinglish矯正': {
+      title: '中式英文（Chinglish）地雷總整理',
+      formula: '去冗詞 ｜ 換掉萬用動詞 (do/make/very) ｜ 主詞改為人或具體事物',
+      toeicEye: 'TOEIC / IELTS 常考「語意重複」或「不及物動詞誤用」，例如：return back (多餘 back)、afford to buy（不能說 I am affordable）。',
+      ieltsUpgrade: 'Band 6: The price is very cheap and my English is poor. → Band 8: The pricing is highly competitive, and I am working on refining my spoken fluency.',
+      chinglishTrap: '❌ I very like coffee. / There are many people wait in line. / The price is very cheap.\n✅ I really like coffee. / There are many people waiting in line. / The price is very low (or The item is inexpensive).',
+      checks: [
+        {
+          q: 'There are several experienced candidates _____ for the senior analyst position.',
+          opts: ['apply', 'applied', 'applying', 'are applying'],
+          ans: 'applying',
+          tip: 'There are + N 已有主要動詞 are，後面不可再放原形 apply 或 are applying，需改用分詞 applying 修飾 candidates。'
+        },
+        {
+          q: 'Ms. Chen _____ that we postpone the product launch until the QA audit concludes.',
+          opts: ['suggested us to', 'suggested', 'recommended us', 'told that'],
+          ans: 'suggested',
+          tip: '英文沒有 suggest someone to do！正確用法為 suggest that + S + (should) V。'
+        }
+      ]
+    }
+  };
+
+  const SURGERY_BANK = {
+    spot: [
+      {
+        tag: '#轉折連接',
+        sentence: 'Although the prototype passed all initial safety tests, but the board postponed the launch.',
+        errorPart: 'but',
+        fixPart: '(刪除 but)',
+        corrected: 'Although the prototype passed all initial safety tests, the board postponed the launch.',
+        tip: '英文雖然 (Although) 與但是 (but) 只能二選一，不可同時出現。'
+      },
+      {
+        tag: '#Chinglish矯正',
+        sentence: 'There are over thirty international delegates attend the sustainability summit today.',
+        errorPart: 'attend',
+        fixPart: 'attending',
+        corrected: 'There are over thirty international delegates attending the sustainability summit today.',
+        tip: '一句話只能有一個主要動詞 (are)，後面修飾 delegates 的動作必須用分詞 attending。'
+      },
+      {
+        tag: '#Chinglish矯正',
+        sentence: 'The marketing director suggested us to revise the campaign slogan before Monday.',
+        errorPart: 'suggested us to revise',
+        fixPart: 'suggested that we revise',
+        corrected: 'The marketing director suggested that we revise the campaign slogan before Monday.',
+        tip: 'suggest 不能接 sb to do，必須用 suggest that sb (should) V 或 suggest + V-ing。'
+      },
+      {
+        tag: '#介係詞與搭配',
+        sentence: 'Our team looks forward to meet your regional representatives next Tuesday morning.',
+        errorPart: 'meet',
+        fixPart: 'meeting',
+        corrected: 'Our team looks forward to meeting your regional representatives next Tuesday morning.',
+        tip: 'look forward to 的 to 是介係詞，後方動詞須改為動名詞 meeting。'
+      },
+      {
+        tag: '#分詞構句',
+        sentence: 'Walking into the conference room, the projector was already displaying our quarterly slides.',
+        errorPart: 'the projector was',
+        fixPart: 'we saw the projector',
+        corrected: 'Walking into the conference room, we saw the projector already displaying our quarterly slides.',
+        tip: '分詞構句前後主詞必須一致，不能讓「投影機」自己走進會議室。'
+      },
+      {
+        tag: '#詞性與語態',
+        sentence: 'A minor power outage was occurred in the east wing right before the keynote.',
+        errorPart: 'was occurred',
+        fixPart: 'occurred',
+        corrected: 'A minor power outage occurred in the east wing right before the keynote.',
+        tip: 'occur / happen 皆為不及物動詞，沒有被動語態。'
+      },
+      {
+        tag: '#關係子句',
+        sentence: 'The keynote speaker, that has published four books on AI ethics, arrived early.',
+        errorPart: 'that',
+        fixPart: 'who',
+        corrected: 'The keynote speaker, who has published four books on AI ethics, arrived early.',
+        tip: '逗號後的非限定關係子句絕不可使用 that，先行詞為人應改用 who。'
+      },
+      {
+        tag: '#時態完成式',
+        sentence: 'Since the company relocated to Hsinchu in 2022, productivity increased steadily.',
+        errorPart: 'increased',
+        fixPart: 'has increased',
+        corrected: 'Since the company relocated to Hsinchu in 2022, productivity has increased steadily.',
+        tip: 'Since + 過去時間點，主句表達持續至今的趨勢，應使用現在完成式 has increased。'
+      }
+    ],
+    combine: [
+      {
+        tag: '#關係子句',
+        s1: 'The new billing software reduced processing errors by 35%.',
+        s2: 'This impressed the finance committee.',
+        promptHint: '請用非限定關係子句（, which）合併成 1 句：',
+        sample: 'The new billing software reduced processing errors by 35%, which impressed the finance committee.',
+        keywords: [', which'],
+        tip: '用「, which」直接指代前面整件事，是 IELTS 寫作最實用的加分句型。'
+      },
+      {
+        tag: '#分詞構句',
+        s1: 'The logistics team anticipated severe port congestion.',
+        s2: 'They rerouted two cargo shipments a week early.',
+        promptHint: '請用現在分詞構句（Anticipating...）合併成 1 句：',
+        sample: 'Anticipating severe port congestion, the logistics team rerouted two cargo shipments a week early.',
+        keywords: ['anticipating'],
+        tip: '前後主詞都是 the logistics team，將第一句動詞改為 Anticipating 放句首即可。'
+      },
+      {
+        tag: '#轉折連接',
+        s1: 'The downtown office has higher rent.',
+        s2: 'It offers unmatched access to public transit.',
+        promptHint: '請用 Although 或 Despite 合併成 1 句對比句：',
+        sample: 'Although the downtown office has higher rent, it offers unmatched access to public transit.',
+        keywords: ['although', 'despite', 'even though'],
+        tip: '用 Although + 子句，或 Despite the higher rent, the downtown office offers...（注意絕不加 but）。'
+      },
+      {
+        tag: '#假設與語氣',
+        s1: 'We did not automate our inventory checks last year.',
+        s2: 'We spent hundreds of extra hours on manual audits.',
+        promptHint: '請用過去假設倒裝（Had we...）改寫成 1 句：',
+        sample: 'Had we automated our inventory checks last year, we would not have spent hundreds of extra hours on manual audits.',
+        keywords: ['had we', 'would'],
+        tip: '與過去事實相反：Had + S + V-ed, S + would (not) have + V-ed。'
+      }
+    ]
+  };
+
+  function open(tab = 'lessons', focusTag = null) {
+    activeTab = tab;
+    if (focusTag && LESSONS[focusTag]) selectedTag = focusTag;
+    if (tab === 'drill' && !drillItems.length) startDrill(focusTag || 'ALL', false);
+    const modal = document.getElementById('modal-grammar');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    render();
+  }
+
+  function close() {
+    clearDrillTimer();
+    const modal = document.getElementById('modal-grammar');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.style.display = '';
+    }
+    if (C().getState().activeTab === 'today') window.DTSpeaking?.render?.();
+  }
+
+  function setTab(tab) {
+    clearDrillTimer();
+    activeTab = tab;
+    if (tab === 'drill' && !drillItems.length) startDrill(selectedTag, true);
+    render();
+  }
+
+  function selectTag(tag) {
+    selectedTag = tag;
+    C().markGrammarLessonRead(tag);
+    render();
+  }
+
+  function getActiveLesson(tag) {
+    const base = LESSONS[tag] || LESSONS['#詞性與語態'];
+    const custom = customLessons[tag];
+    return custom ? { ...base, ...custom, isCustom: true } : base;
+  }
+
+  function speakExample(text) {
+    const clean = String(text || '').trim();
+    if (!clean) return;
+    window.DTVoice?.speak?.(clean, { useGeminiTTS: false, rate: 0.96 });
+  }
+
+  async function generateAILessonRefresh() {
+    if (!C().getApiKey()) return C().showToast('請先設定 Gemini API Key 才能使用 AI 換新例句');
+    const tag = selectedTag;
+    const base = LESSONS[tag] || LESSONS['#詞性與語態'];
+    const btn = document.getElementById('btn-gr-lesson-ai');
+    if (btn) { btn.disabled = true; btn.textContent = '✨ 生成中...'; }
+    try {
+      const prompt = `Create a fresh set of examples and 2 micro-check questions for the grammar category "${tag}" (${base.title}).
+Return strict JSON:
+{
+  "ieltsUpgrade": "Band 6: <simple sentence> → Band 8: <high-scoring natural sentence>",
+  "chinglishTrap": "❌ <common Taiwanese Chinglish mistake>\\n✅ <natural corrected English + 1 short Chinese note>",
+  "checks": [
+    {
+      "q": "Realistic TOEIC/IELTS sentence with _____ blank",
+      "opts": ["opt1", "opt2", "opt3", "opt4"],
+      "ans": "exact matching option",
+      "tip": "Concise Traditional Chinese explanation (1 sentence)"
+    },
+    {
+      "q": "Second distinct sentence with _____ blank",
+      "opts": ["opt1", "opt2", "opt3", "opt4"],
+      "ans": "exact matching option",
+      "tip": "Concise Traditional Chinese explanation (1 sentence)"
+    }
+  ]
+}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      if (!res || !Array.isArray(res.checks) || !res.checks.length) throw new Error('格式無效');
+      customLessons[tag] = {
+        ieltsUpgrade: res.ieltsUpgrade || base.ieltsUpgrade,
+        chinglishTrap: res.chinglishTrap || base.chinglishTrap,
+        checks: res.checks
+      };
+      delete lessonQuizState[`${tag}_0`];
+      delete lessonQuizState[`${tag}_1`];
+      render();
+      C().showToast(`✨ 已為「${tag}」換上一組全新例句與檢核！`);
+    } catch (e) {
+      C().showToast('AI 換例句失敗：' + e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '✨ AI 換新例句'; }
+    }
+  }
+
+  function resetLessonToDefault() {
+    delete customLessons[selectedTag];
+    delete lessonQuizState[`${selectedTag}_0`];
+    delete lessonQuizState[`${selectedTag}_1`];
+    render();
+    C().showToast('已恢復內建精選例句');
+  }
+
+  function answerLessonCheck(tag, qIdx, pickedOpt) {
+    const lesson = getActiveLesson(tag);
+    if (!lesson || !lesson.checks[qIdx]) return;
+    const key = `${tag}_${qIdx}`;
+    if (lessonQuizState[key]) return;
+    const chk = lesson.checks[qIdx];
+    const ok = pickedOpt === chk.ans;
+    lessonQuizState[key] = { picked: pickedOpt, correct: ok };
+    C().recordGrammarAttempt(tag, ok);
+    C().markGrammarLessonRead(tag);
+    render();
+  }
+
+  function saveLessonCheckToSRS(tag, qIdx) {
+    const lesson = getActiveLesson(tag);
+    const chk = lesson?.checks?.[qIdx];
+    if (!chk) return;
+    C().addSentenceFix({
+      subtype: 'part5',
+      grammarTag: tag,
+      original: chk.q,
+      natural: chk.q.replace('_____', chk.ans),
+      tip: chk.tip || '',
+      track: 'TOEIC',
+      level: 'B2',
+      register: '微講義檢核'
+    });
+    C().showToast('📝 已收入 SRS 錯句本');
+  }
+
+  function toggleDrillHint() { drillHintShown = !drillHintShown; render(); }
+  function toggleSurgeryHint() { surgeryHintShown = !surgeryHintShown; render(); }
+
+  function clearDrillTimer() {
+    if (drillTimer) { clearInterval(drillTimer); drillTimer = null; }
+  }
+
+  function buildOfflineDrillPool(tagFilter = 'ALL') {
+    const part5 = (D().TOEIC_PART5_BANK || []).map(q => ({ ...q, source: 'part5' }));
+    const lessonQs = [];
+    Object.entries(LESSONS).forEach(([tag, l]) => {
+      (l.checks || []).forEach(c => {
+        lessonQs.push({
+          grammarTag: tag,
+          question: c.q,
+          options: c.opts,
+          answer: c.ans,
+          tip_zh: c.tip,
+          source: 'lesson'
+        });
+      });
+    });
+    const combined = [...part5, ...lessonQs];
+    const filtered = tagFilter && tagFilter !== 'ALL'
+      ? combined.filter(x => x.grammarTag === tagFilter)
+      : combined;
+    return C().pickRandom(filtered.length ? filtered : combined, Math.min(5, filtered.length || combined.length));
+  }
+
+  function startDrill(tagFilter = selectedTag, useSavedTag = true) {
+    clearDrillTimer();
+    const filter = useSavedTag ? selectedTag : tagFilter;
+    drillItems = buildOfflineDrillPool(filter);
+    drillIdx = 0;
+    drillPicked = null;
+    drillScore = 0;
+    drillHintShown = false;
+    startQuestionTimer();
+    render();
+  }
+
+  async function generateAIDrill() {
+    if (!C().getApiKey()) {
+      C().showToast('未設定 API Key，改載入內建專項題庫');
+      startDrill(selectedTag, true);
+      return;
+    }
+    const btn = document.getElementById('btn-grammar-ai-drill');
+    if (btn) { btn.disabled = true; btn.textContent = '✨ AI 出題中...'; }
+    try {
+      const prompt = `Generate 3 high-precision TOEIC Part 5 / IELTS grammar multiple-choice questions focusing specifically on "${selectedTag}".
+Return strict JSON:
+{
+  "questions": [
+    {
+      "grammarTag": "${selectedTag}",
+      "question": "Sentence with _____ blank",
+      "options": ["opt1", "opt2", "opt3", "opt4"],
+      "answer": "exact matching option",
+      "tip_zh": "Concise Traditional Chinese grammar explanation (1-2 sentences)"
+    }
+  ]
+}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      const qs = Array.isArray(res?.questions) ? res.questions.filter(q => q.question && Array.isArray(q.options) && q.answer) : [];
+      if (!qs.length) throw new Error('題目格式無效');
+      clearDrillTimer();
+      drillItems = qs;
+      drillIdx = 0;
+      drillPicked = null;
+      drillScore = 0;
+      drillHintShown = false;
+      startQuestionTimer();
+      render();
+      C().showToast(`✨ 已生成 3 題「${selectedTag}」專項訓練`);
+    } catch (e) {
+      C().showToast('AI 出題失敗，改用內建題庫：' + e.message);
+      startDrill(selectedTag, true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '✨ AI 專項出 3 題'; }
+    }
+  }
+
+  function startQuestionTimer() {
+    clearDrillTimer();
+    if (!drillTimed || drillIdx >= drillItems.length || drillPicked !== null) return;
+    drillSec = 15;
+    drillTimer = setInterval(() => {
+      drillSec--;
+      const el = document.getElementById('gr-drill-timer');
+      if (el) el.textContent = `${Math.max(0, drillSec)}s`;
+      if (drillSec <= 0) {
+        clearDrillTimer();
+        if (drillPicked === null) pickDrillAnswer('__TIMEOUT__');
+      }
+    }, 1000);
+  }
+
+  function toggleDrillTimed() {
+    drillTimed = !drillTimed;
+    if (drillTimed) startQuestionTimer();
+    else clearDrillTimer();
+    render();
+  }
+
+  function pickDrillAnswer(opt) {
+    if (drillPicked !== null) return;
+    clearDrillTimer();
+    const item = drillItems[drillIdx];
+    if (!item) return;
+    drillPicked = opt;
+    const ok = opt === item.answer;
+    if (ok) drillScore++;
+    C().recordGrammarAttempt(item.grammarTag || selectedTag, ok);
+    render();
+  }
+
+  function nextDrill() {
+    drillIdx++;
+    drillPicked = null;
+    drillHintShown = false;
+    if (drillIdx < drillItems.length) startQuestionTimer();
+    else C().markDailyTaskDone('quiz');
+    render();
+  }
+
+  function saveDrillToSRS() {
+    const item = drillItems[drillIdx];
+    if (!item) return;
+    C().addSentenceFix({
+      subtype: 'part5',
+      grammarTag: item.grammarTag || selectedTag,
+      original: item.question,
+      natural: item.question.replace('_____', item.answer),
+      tip: item.tip_zh || '',
+      track: 'TOEIC',
+      level: 'B2',
+      register: '文法實驗室'
+    });
+    C().showToast('📝 已將這題文法考點收入錯句本');
+  }
+
+  function setSurgeryMode(mode) {
+    surgeryMode = mode;
+    surgeryIdx = 0;
+    surgeryInput = '';
+    surgeryResult = null;
+    surgeryHintShown = false;
+    render();
+  }
+
+  function nextSurgery() {
+    const list = getSurgeryList();
+    surgeryIdx = (surgeryIdx + 1) % Math.max(1, list.length);
+    surgeryInput = '';
+    surgeryResult = null;
+    surgeryHintShown = false;
+    render();
+  }
+
+  function getSurgeryList() {
+    return [...(customSurgeryList[surgeryMode] || []), ...(SURGERY_BANK[surgeryMode] || [])];
+  }
+
+  async function submitSurgery() {
+    const list = getSurgeryList();
+    const item = list[surgeryIdx];
+    if (!item) return;
+    const val = (document.getElementById('gr-surgery-input')?.value || surgeryInput || '').trim();
+    if (!val) return C().showToast('請先輸入你的修改或合併句子');
+    surgeryInput = val;
+
+    if (C().getApiKey()) {
+      const btn = document.getElementById('btn-gr-surgery-submit');
+      if (btn) { btn.disabled = true; btn.textContent = 'AI 批改中...'; }
+      try {
+        const prompt = surgeryMode === 'spot'
+          ? `Original buggy sentence (${item.tag}): "${item.sentence}"
+Reference fix: "${item.corrected}"
+Learner's fixed sentence: "${val}"
+Evaluate if the learner correctly fixed the grammar error while keeping natural English.
+Return JSON: {"passed": true|false, "feedback_zh": "1-2 sentences in Traditional Chinese", "better_version": "clean natural sentence"}`
+          : `Combine these two sentences using "${item.tag}":
+S1: "${item.s1}"
+S2: "${item.s2}"
+Reference: "${item.sample}"
+Learner's combined sentence: "${val}"
+Evaluate grammar accuracy and whether the target structure was applied naturally.
+Return JSON: {"passed": true|false, "feedback_zh": "1-2 sentences in Traditional Chinese", "better_version": "C1 natural version"}`;
+        const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+        surgeryResult = {
+          passed: Boolean(res?.passed),
+          feedback: res?.feedback_zh || item.tip,
+          better: res?.better_version || (surgeryMode === 'spot' ? item.corrected : item.sample)
+        };
+        C().recordGrammarAttempt(item.tag, surgeryResult.passed);
+        render();
+        return;
+      } catch (e) {
+        // Fallback to local rule check
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '檢核送出'; }
+      }
+    }
+
+    // Offline heuristic evaluation
+    const norm = val.toLowerCase();
+    let passed = false;
+    if (surgeryMode === 'spot') {
+      const errLow = String(item.errorPart || '').toLowerCase();
+      const fixLow = String(item.fixPart || '').toLowerCase();
+      if (fixLow.includes('刪除')) {
+        passed = !norm.includes(` ${errLow} `) && norm.length > 15;
+      } else {
+        passed = norm.includes(fixLow) && (errLow === fixLow || !norm.includes(errLow) || fixLow.includes(errLow));
+      }
+    } else {
+      passed = (item.keywords || []).some(kw => norm.includes(kw)) && val.split(/\s+/).length >= 8;
+    }
+    surgeryResult = {
+      passed,
+      feedback: passed ? `寫得很好！${item.tip}` : `再檢查看看：${item.tip}`,
+      better: surgeryMode === 'spot' ? item.corrected : item.sample
+    };
+    C().recordGrammarAttempt(item.tag, passed);
+    render();
+  }
+
+  function saveSurgeryToSRS() {
+    const list = getSurgeryList();
+    const item = list[surgeryIdx];
+    if (!item) return;
+    C().addSentenceFix({
+      subtype: 'reading',
+      grammarTag: item.tag,
+      original: surgeryMode === 'spot' ? item.sentence : `${item.s1} ${item.s2}`,
+      natural: surgeryResult?.better || (surgeryMode === 'spot' ? item.corrected : item.sample),
+      tip: item.tip,
+      track: surgeryMode === 'spot' ? 'TOEIC' : 'IELTS',
+      level: 'B2',
+      register: surgeryMode === 'spot' ? '句子手術台' : '句型合併'
+    });
+    C().showToast('📝 已收入 SRS 錯句本');
+  }
+
+  async function generateAISurgery() {
+    if (!C().getApiKey()) return C().showToast('請先設定 Gemini API Key 才能使用 AI 出題');
+    const btn = document.getElementById('btn-gr-surgery-ai');
+    if (btn) { btn.disabled = true; btn.textContent = '✨ 生成中...'; }
+    try {
+      const prompt = surgeryMode === 'spot'
+        ? `Create 1 realistic TOEIC/IELTS sentence containing exactly ONE subtle grammar error on "${selectedTag}".
+Return JSON: {"tag":"${selectedTag}","sentence":"buggy sentence","errorPart":"wrong phrase","fixPart":"corrected phrase","corrected":"full corrected sentence","tip":"1-sentence Traditional Chinese explanation"}`
+        : `Create 2 simple B1 sentences that can be combined into 1 Band 8 C1 sentence using "${selectedTag}".
+Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","promptHint":"Traditional Chinese instruction","sample":"C1 combined sentence","keywords":["key_marker"],"tip":"1-sentence Traditional Chinese tip"}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      if (res && (res.sentence || res.s1)) {
+        customSurgeryList[surgeryMode].unshift(res);
+        surgeryIdx = 0;
+        surgeryInput = '';
+        surgeryResult = null;
+        render();
+        C().showToast('✨ 已生成全新練習題');
+      }
+    } catch (e) {
+      C().showToast('AI 生成失敗：' + e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '✨ AI 出新題'; }
+    }
+  }
+
+  function render() {
+    const body = document.getElementById('grammar-lab-body');
+    if (!body) return;
+    const tags = D().GRAMMAR_TAGS || Object.keys(LESSONS);
+
+    const tabsHtml = `
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl border text-xs" style="background:var(--elevated);border-color:var(--border);">
+        ${[
+          { id: 'lessons', lbl: '📘 8大微講義' },
+          { id: 'drill', lbl: '⚡ 專項秒殺' },
+          { id: 'surgery', lbl: '🩺 手術/合併' },
+          { id: 'radar', lbl: '📊 弱點雷達' }
+        ].map(t => `
+          <button onclick="DTGrammar.setTab('${t.id}')" class="btn-press py-2 px-1 rounded-xl font-semibold truncate"
+            style="${activeTab === t.id ? 'background:var(--accent);color:var(--accent-fg);' : 'color:var(--muted);'}">${t.lbl}</button>
+        `).join('')}
+      </div>
+    `;
+
+    let contentHtml = '';
+
+    if (activeTab === 'lessons') {
+      const lesson = getActiveLesson(selectedTag);
+      contentHtml = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-1.5">
+            ${tags.map(t => `
+              <button onclick="DTGrammar.selectTag('${C().escapeAttr(t)}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium border"
+                style="${selectedTag === t ? 'background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700;' : 'background:var(--elevated);border-color:var(--border);color:var(--muted);'}">
+                ${C().escapeHtml(t)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="v5-elevated p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-base" style="color:var(--fg);">${C().escapeHtml(lesson.title)}</h4>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${lesson.isCustom ? `
+                  <button onclick="DTGrammar.resetLessonToDefault()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] border"
+                    style="background:var(--card);border-color:var(--border);color:var(--muted);">恢復內建</button>
+                ` : ''}
+                <button id="btn-gr-lesson-ai" onclick="DTGrammar.generateAILessonRefresh()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                  style="background:var(--accent-soft);color:var(--accent);">✨ AI 換新例句</button>
+                <button onclick="DTGrammar.open('drill', '${C().escapeAttr(selectedTag)}')" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                  style="background:var(--accent);color:var(--accent-fg);">專項刷題 →</button>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl font-en text-xs font-semibold" style="background:var(--card);border:1px solid var(--border);color:var(--accent);">
+              📐 公式：${C().escapeHtml(lesson.formula)}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl space-y-1" style="background:var(--info-bg);">
+                <div class="font-bold" style="color:var(--info);">⚡ TOEIC 3 秒秒殺眼</div>
+                <div class="leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(lesson.toeicEye)}</div>
+              </div>
+              <div class="p-3 rounded-xl space-y-1" style="background:var(--success-bg);">
+                <div class="font-bold" style="color:var(--success);">🎯 IELTS / 口說高分升級</div>
+                <div class="leading-relaxed font-en" style="color:var(--fg-soft);">${C().escapeHtml(lesson.ieltsUpgrade)}</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl text-xs whitespace-pre-line leading-relaxed" style="background:var(--error-bg);color:var(--fg-soft);">
+              <span class="font-bold" style="color:var(--error);">🚨 常見中式英文地雷：</span>\n${C().escapeHtml(lesson.chinglishTrap)}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold" style="color:var(--fg-soft);">✍️ 看完立刻 2 題微檢核</div>
+            ${(lesson.checks || []).map((chk, idx) => {
+              const st = lessonQuizState[`${selectedTag}_${idx}`];
+              const completedSentence = chk.q.replace('_____', chk.ans);
+              return `
+                <div class="v5-elevated p-3.5 space-y-2 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-en font-medium text-sm" style="color:var(--fg);">${idx + 1}. ${C().escapeHtml(chk.q)}</div>
+                    ${st ? `<button onclick="DTGrammar.speakExample('${C().escapeAttr(completedSentence)}')" class="shrink-0 px-2 py-0.5 rounded-lg text-xs" style="background:var(--card);color:var(--accent);" title="系統語音朗讀">🔊</button>` : ''}
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    ${chk.opts.map(opt => {
+                      let sty = 'background:var(--card);border-color:var(--border);color:var(--fg-soft);';
+                      if (st) {
+                        if (opt === chk.ans) sty = 'background:var(--success-bg);border-color:var(--success);color:var(--success);font-weight:700;';
+                        else if (opt === st.picked) sty = 'background:var(--error-bg);border-color:var(--error);color:var(--error);';
+                      }
+                      return `<button onclick="DTGrammar.answerLessonCheck('${C().escapeAttr(selectedTag)}', ${idx}, '${C().escapeAttr(opt)}')" ${st ? 'disabled' : ''}
+                        class="btn-press px-2.5 py-2 rounded-xl border text-left font-en" style="${sty}">${C().escapeHtml(opt)}</button>`;
+                    }).join('')}
+                  </div>
+                  ${st ? `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                      <div class="text-[11px] leading-relaxed flex-1 min-w-[180px]" style="color:${st.correct ? 'var(--success)' : 'var(--warning)'};">${st.correct ? '✓ 正確！' : '✗ 解析：'}${C().escapeHtml(chk.tip)}</div>
+                      <button onclick="DTGrammar.saveLessonCheckToSRS('${C().escapeAttr(selectedTag)}', ${idx})" class="btn-press px-2 py-1 rounded-lg text-[10.5px] shrink-0" style="background:var(--card);color:var(--accent);">📝 收入錯句本</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeTab === 'drill') {
+      const done = drillIdx >= drillItems.length;
+      const cur = drillItems[drillIdx];
+      const curTag = cur?.grammarTag || selectedTag;
+      const curHint = LESSONS[curTag]?.toeicEye || '觀察空格前後詞性、時態訊號與固定介係詞搭配。';
+      contentHtml = `
+        <div class="space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <select onchange="DTGrammar.selectTag(this.value);DTGrammar.startDrill(this.value, false)" class="v5-elevated px-2.5 py-1.5 text-xs outline-none" style="color:var(--fg);">
+                <option value="ALL">全部 8 大文法</option>
+                ${tags.map(t => `<option value="${C().escapeAttr(t)}" ${selectedTag === t ? 'selected' : ''}>${C().escapeHtml(t)}</option>`).join('')}
+              </select>
+              <button onclick="DTGrammar.toggleDrillTimed()" class="btn-press px-2.5 py-1.5 rounded-xl border text-[11px]"
+                style="${drillTimed ? 'background:var(--warning-bg);border-color:var(--warning);color:var(--warning);' : 'background:var(--elevated);border-color:var(--border);color:var(--muted);'}">
+                ⏱️ ${drillTimed ? '15s 限時開' : '不限時'}
+              </button>
+            </div>
+            <button id="btn-grammar-ai-drill" onclick="DTGrammar.generateAIDrill()" class="btn-press px-3 py-1.5 rounded-xl text-[11px] font-semibold"
+              style="background:var(--accent-soft);color:var(--accent);">✨ AI 專項出 3 題</button>
+          </div>
+
+          ${done ? `
+            <div class="v5-elevated p-6 text-center space-y-3">
+              <div class="text-2xl font-bold" style="color:var(--accent);">🏆 本輪完成：${drillScore} / ${drillItems.length}</div>
+              <p class="text-xs" style="color:var(--muted);">答題紀錄已自動寫入「弱點雷達」熟練度統計。</p>
+              <button onclick="DTGrammar.startDrill('${C().escapeAttr(selectedTag)}', false)" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold"
+                style="background:var(--accent);color:var(--accent-fg);">再刷一輪</button>
+            </div>
+          ` : cur ? `
+            <div class="v5-elevated p-4 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2 py-0.5 rounded-full font-semibold" style="background:var(--info-bg);color:var(--info);">${C().escapeHtml(curTag)}</span>
+                <div class="flex items-center gap-2 font-mono">
+                  ${drillPicked === null ? `<button onclick="DTGrammar.toggleDrillHint()" class="px-2 py-0.5 rounded-lg border text-[10.5px] font-sans" style="background:var(--card);border-color:var(--border);color:var(--muted);">💡 ${drillHintShown ? '收起提示' : '看提示'}</button>` : ''}
+                  ${drillTimed && drillPicked === null ? `<span id="gr-drill-timer" style="color:var(--warning);">${drillSec}s</span>` : ''}
+                  <span style="color:var(--muted);">${drillIdx + 1} / ${drillItems.length}</span>
+                </div>
+              </div>
+              ${drillHintShown && drillPicked === null ? `
+                <div class="p-2.5 rounded-xl text-[11px] leading-relaxed" style="background:var(--info-bg);color:var(--fg-soft);">
+                  💡 <strong style="color:var(--info);">解題提示：</strong>${C().escapeHtml(curHint)}
+                </div>
+              ` : ''}
+              <div class="font-en text-base font-medium leading-relaxed" style="color:var(--fg);">${C().escapeHtml(cur.question)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                ${(cur.options || []).map(opt => {
+                  let sty = 'background:var(--card);border-color:var(--border);color:var(--fg-soft);';
+                  if (drillPicked !== null) {
+                    if (opt === cur.answer) sty = 'background:var(--success-bg);border-color:var(--success);color:var(--success);font-weight:700;';
+                    else if (opt === drillPicked) sty = 'background:var(--error-bg);border-color:var(--error);color:var(--error);';
+                  }
+                  return `<button onclick="DTGrammar.pickDrillAnswer('${C().escapeAttr(opt)}')" ${drillPicked !== null ? 'disabled' : ''}
+                    class="btn-press p-3 rounded-xl border text-left font-en" style="${sty}">${C().escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${drillPicked !== null ? `
+                <div class="p-3 rounded-xl text-xs space-y-2" style="background:var(--card);border:1px solid var(--border);">
+                  <div class="flex items-center justify-between gap-2">
+                    <div style="color:${drillPicked === cur.answer ? 'var(--success)' : 'var(--error)'};font-weight:700;">
+                      ${drillPicked === cur.answer ? '✓ 答對！' : (drillPicked === '__TIMEOUT__' ? `⏰ 時間到！正解：${cur.answer}` : `✗ 正解：${cur.answer}`)}
+                    </div>
+                    <button onclick="DTGrammar.speakExample('${C().escapeAttr(cur.question.replace('_____', cur.answer))}')" class="px-2 py-0.5 rounded-lg text-xs" style="background:var(--elevated);color:var(--accent);" title="系統語音朗讀">🔊</button>
+                  </div>
+                  <div style="color:var(--fg-soft);">${C().escapeHtml(cur.tip_zh || '')}</div>
+                  <div class="flex items-center justify-between pt-1">
+                    <button onclick="DTGrammar.saveDrillToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--accent);">📝 收入錯句本</button>
+                    <button onclick="DTGrammar.nextDrill()" class="btn-press px-3.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">下一題 →</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else if (activeTab === 'surgery') {
+      const list = getSurgeryList();
+      const cur = list[surgeryIdx];
+      contentHtml = `
+        <div class="space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="inline-flex p-0.5 rounded-xl border" style="background:var(--elevated);border-color:var(--border);">
+              <button onclick="DTGrammar.setSurgeryMode('spot')" class="px-3 py-1 rounded-lg font-medium"
+                style="${surgeryMode === 'spot' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">🩺 句子手術台 (揪錯)</button>
+              <button onclick="DTGrammar.setSurgeryMode('combine')" class="px-3 py-1 rounded-lg font-medium"
+                style="${surgeryMode === 'combine' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">🧱 句型合併 (IELTS)</button>
+            </div>
+            <button id="btn-gr-surgery-ai" onclick="DTGrammar.generateAISurgery()" class="btn-press px-3 py-1.5 rounded-xl text-[11px] font-semibold"
+              style="background:var(--accent-soft);color:var(--accent);">✨ AI 出新題</button>
+          </div>
+
+          ${cur ? `
+            <div class="v5-elevated p-4 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2 py-0.5 rounded-full font-semibold" style="background:var(--info-bg);color:var(--info);">${C().escapeHtml(cur.tag)}</span>
+                <div class="flex items-center gap-2">
+                  ${!surgeryResult ? `<button onclick="DTGrammar.toggleSurgeryHint()" class="px-2 py-0.5 rounded-lg border text-[10.5px]" style="background:var(--card);border-color:var(--border);color:var(--muted);">💡 ${surgeryHintShown ? '收起提示' : '看提示'}</button>` : ''}
+                  <span class="font-mono" style="color:var(--muted);">${surgeryIdx + 1} / ${list.length}</span>
+                </div>
+              </div>
+
+              ${surgeryHintShown && !surgeryResult ? `
+                <div class="p-2.5 rounded-xl text-[11px]" style="background:var(--info-bg);color:var(--fg-soft);">
+                  💡 <strong style="color:var(--info);">線索：</strong>${surgeryMode === 'spot' ? `留意「${C().escapeHtml(cur.errorPart || cur.tag)}」附近的結構。` : `試著使用「${C().escapeHtml((cur.keywords || [cur.tag])[0])}」來連接兩句。`}
+                </div>
+              ` : ''}
+
+              ${surgeryMode === 'spot' ? `
+                <div class="text-xs" style="color:var(--muted);">以下句子藏有 <strong>1 個文法錯誤</strong>，請直接打字改寫成正確的完整英文句子：</div>
+                <div class="p-3 rounded-xl font-en text-sm leading-relaxed" style="background:var(--card);border:1px solid var(--border);color:var(--fg);">
+                  ${C().escapeHtml(cur.sentence)}
+                </div>
+              ` : `
+                <div class="text-xs" style="color:var(--muted);">${C().escapeHtml(cur.promptHint)}</div>
+                <div class="p-3 rounded-xl font-en text-sm space-y-1" style="background:var(--card);border:1px solid var(--border);color:var(--fg);">
+                  <div>① ${C().escapeHtml(cur.s1)}</div>
+                  <div>② ${C().escapeHtml(cur.s2)}</div>
+                </div>
+              `}
+
+              <textarea id="gr-surgery-input" rows="2" oninput="DTGrammar.setSurgeryInput(this.value)" placeholder="輸入你的完整英文句子..."
+                class="w-full rounded-xl p-3 font-en text-sm outline-none border"
+                style="background:var(--card);border-color:var(--border-strong);color:var(--fg);">${C().escapeHtml(surgeryInput)}</textarea>
+
+              <div class="flex items-center justify-between gap-2">
+                <button onclick="DTGrammar.nextSurgery()" class="btn-press px-3 py-1.5 rounded-xl text-xs" style="background:var(--card);color:var(--muted);">換一題 →</button>
+                <button id="btn-gr-surgery-submit" onclick="DTGrammar.submitSurgery()" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold"
+                  style="background:var(--accent);color:var(--accent-fg);">檢核送出</button>
+              </div>
+
+              ${surgeryResult ? `
+                <div class="p-3 rounded-xl text-xs space-y-1.5" style="background:${surgeryResult.passed ? 'var(--success-bg)' : 'var(--warning-bg)'};">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-bold" style="color:${surgeryResult.passed ? 'var(--success)' : 'var(--warning)'};">
+                      ${surgeryResult.passed ? '✓ 結構正確！' : '💡 參考建議'}
+                    </div>
+                    <button onclick="DTGrammar.speakExample('${C().escapeAttr(surgeryResult.better)}')" class="px-2 py-0.5 rounded-lg text-xs" style="background:var(--card);color:var(--accent);" title="系統語音朗讀">🔊</button>
+                  </div>
+                  <div style="color:var(--fg-soft);">${C().escapeHtml(surgeryResult.feedback)}</div>
+                  <div class="font-en font-semibold pt-1" style="color:var(--fg);">示範句：${C().escapeHtml(surgeryResult.better)}</div>
+                  <div class="pt-1">
+                    <button onclick="DTGrammar.saveSurgeryToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--card);color:var(--accent);">📝 收入 SRS 錯句本</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else if (activeTab === 'radar') {
+      const stats = C().getGrammarMasteryStats();
+      const statusMeta = {
+        weak: { lbl: '🔴 急需補強', bg: 'var(--error-bg)', fg: 'var(--error)' },
+        practicing: { lbl: '🟡 鞏固中', bg: 'var(--warning-bg)', fg: 'var(--warning)' },
+        mastered: { lbl: '🟢 已內化', bg: 'var(--success-bg)', fg: 'var(--success)' },
+        unstarted: { lbl: '⚪ 待檢測', bg: 'var(--card)', fg: 'var(--muted)' }
+      };
+      contentHtml = `
+        <div class="space-y-3">
+          <div class="text-xs" style="color:var(--muted);">彙整「專項快刷 + 手術台 + 錯句本待複習」自動計算 8 大文法掌握度：</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            ${stats.map(st => {
+              const sm = statusMeta[st.status] || statusMeta.unstarted;
+              const pct = st.accuracy !== null ? st.accuracy : 0;
+              return `
+                <div class="v5-elevated p-3.5 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold" style="color:var(--fg);">${C().escapeHtml(st.tag)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${sm.bg};color:${sm.fg};">${sm.lbl}</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--card);">
+                    <div class="h-full rounded-full" style="width:${st.accuracy !== null ? Math.max(8, pct) : 4}%;background:${sm.fg};"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px]" style="color:var(--muted);">
+                    <span>${st.accuracy !== null ? `正確率 ${pct}% (${st.correct}對/${st.wrong}錯)` : '尚未測驗'} ${st.activeFixes > 0 ? `· 錯句 ${st.activeFixes}` : ''}</span>
+                    <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(st.tag)}')" class="font-semibold underline" style="color:var(--accent);">去補強 →</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    body.innerHTML = `${tabsHtml}${contentHtml}`;
+  }
+
+  function setSurgeryInput(v) { surgeryInput = v; }
+
+  return {
+    LESSONS,
+    open,
+    close,
+    setTab,
+    selectTag,
+    generateAILessonRefresh,
+    resetLessonToDefault,
+    answerLessonCheck,
+    saveLessonCheckToSRS,
+    speakExample,
+    toggleDrillHint,
+    toggleSurgeryHint,
+    startDrill,
+    generateAIDrill,
+    toggleDrillTimed,
+    pickDrillAnswer,
+    nextDrill,
+    saveDrillToSRS,
+    setSurgeryMode,
+    setSurgeryInput,
+    nextSurgery,
+    submitSurgery,
+    saveSurgeryToSRS,
+    generateAISurgery,
+    render
+  };
+})();

@@ -1,0 +1,1522 @@
+/* ============================================================================
+   Dual-Track English OS v6 — Vocab Micro-Drama (Single Episode & Vocab Sitcom)
+   Broadcast 3-Round Commute Loop + Role B Interactive Acting Mode (L1 / L2 / L3)
+   ============================================================================ */
+window.DTDrama = (() => {
+  const C = () => window.DTCore;
+  const V = () => window.DTVoice;
+
+  const SCENE_TAGS = [
+    { id: '茶水間吐槽', label: '茶水間吐槽', desc: '輕鬆職場抱怨與八卦' },
+    { id: '週末閒聊', label: '週末閒聊', desc: '朋友聚餐聊生活與趨勢' },
+    { id: '職場談判', label: '職場談判', desc: '跨部門溝通與資源協調' },
+    { id: '美劇輕喜劇', label: '美劇輕喜劇', desc: '快節奏幽默反轉日常' }
+  ];
+
+  const LEVEL_SPECS = {
+    B1: { wordCount: 3, turns: '6', wordsRange: '80-110', durationLabel: '30–40 秒' },
+    B2: { wordCount: 4, turns: '8', wordsRange: '130-170', durationLabel: '50–70 秒' },
+    C1: { wordCount: 5, turns: '8-10', wordsRange: '180-250', durationLabel: '75–100 秒' }
+  };
+
+  let dramaMode = 'single'; // 'single' | 'sitcom'
+  let selectedScene = SCENE_TAGS[0].id;
+  let selectedLevel = 'B2';
+  let practiceMode = 'broadcast'; // 'broadcast' | 'acting'
+
+  let episode = null;
+  let episodeByMode = { single: null, sitcom: null };
+  let condExpanded = { single: true, sitcom: true };
+  let showZh = true;
+
+  // Generation state
+  let isGenerating = false;
+  let genElapsedSec = 0;
+  let genTimer = null;
+  let genAbortCtrl = null;
+  let genError = null;
+
+  // Broadcast state
+  let isPlaying = false;
+  let isPaused = false;
+  let playMode = ''; // '' | 'commute' | 'single'
+  let playRoundLabel = '';
+  let playProgressPct = 0;
+  let playLineCounter = '';
+  let activeTurnIdx = -1;
+  let useGeminiAudio = false;
+  let isGeminiCached = false;
+  let isUpgradingAudio = false;
+
+  // Acting state
+  let actingTier = 'L1'; // 'L1' | 'L2' | 'L3'
+  let actingIdx = 0; // index into episode.dialogue; === dialogue.length means bonus_improv_line
+  let waitingForUser = false;
+  let actingComplete = false;
+  let actingPeek = false;
+  let hitTargetWords = new Set();
+  let actingLog = []; // [{ turn, userText, matchedWords }]
+  let customTargets = []; // User-editable/swappable target words for next generation
+  let targetCursor = 0;
+
+  function getVocabPool() {
+    const s = C().getState();
+    const vocab = (s.words || []).filter(w => w.type !== 'sentence_fix');
+    const review = vocab.filter(w => w.status === 'review');
+    const unreviewed = vocab.filter(w => w.status === 'unreviewed');
+    const rawPool = [...review, ...unreviewed, ...vocab];
+    const unique = [];
+    const seen = new Set();
+    for (const w of rawPool) {
+      if (!seen.has(w.normKey)) {
+        seen.add(w.normKey);
+        unique.push(w);
+      }
+    }
+    return unique;
+  }
+
+  function pickTargetWords(level) {
+    const spec = LEVEL_SPECS[level] || LEVEL_SPECS.B2;
+    const pool = getVocabPool();
+    const byKey = new Map(pool.map(w => [w.normKey, w]));
+
+    // Keep still-valid chosen targets
+    const kept = [];
+    const used = new Set();
+    for (const ct of customTargets) {
+      const fresh = byKey.get(ct.normKey);
+      if (fresh && !used.has(fresh.normKey)) {
+        kept.push(fresh);
+        used.add(fresh.normKey);
+      }
+      if (kept.length >= spec.wordCount) break;
+    }
+
+    // Fill remaining slots without resetting user's existing picks
+    if (kept.length < spec.wordCount && pool.length) {
+      for (let i = 0; i < pool.length && kept.length < spec.wordCount; i++) {
+        const w = pool[(targetCursor + i) % pool.length];
+        if (!used.has(w.normKey)) {
+          kept.push(w);
+          used.add(w.normKey);
+        }
+      }
+    }
+
+    customTargets = kept;
+    return kept;
+  }
+
+  function rerollTargetWords() {
+    const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
+    const pool = getVocabPool();
+    if (pool.length <= spec.wordCount) {
+      C().showToast(`詞庫目前共 ${pool.length} 個單字，已全部納入`);
+      return;
+    }
+    targetCursor = (targetCursor + spec.wordCount) % pool.length;
+    customTargets = [];
+    pickTargetWords(selectedLevel);
+    render();
+  }
+
+  function swapTargetWord(idx) {
+    const pool = getVocabPool();
+    const current = pickTargetWords(selectedLevel);
+    const target = current[idx];
+    if (!target) return;
+    if (pool.length <= current.length) {
+      C().showToast('詞庫目前沒有其他可替換的單字了');
+      return;
+    }
+    const used = new Set(current.map(w => w.normKey));
+    const startIdx = Math.max(0, pool.findIndex(w => w.normKey === target.normKey));
+    for (let step = 1; step <= pool.length; step++) {
+      const cand = pool[(startIdx + step) % pool.length];
+      if (!used.has(cand.normKey)) {
+        customTargets[idx] = cand;
+        render();
+        return;
+      }
+    }
+  }
+
+  function stopPlayback() {
+    isPlaying = false;
+    isPaused = false;
+    playMode = '';
+    playProgressPct = 0;
+    playLineCounter = '';
+    playRoundLabel = '';
+    activeTurnIdx = -1;
+    V().stopAll();
+    V().stopMic();
+  }
+
+  function togglePausePlayback() {
+    if (!isPlaying) return;
+    if (!isPaused) {
+      V().pauseCurrent();
+      isPaused = true;
+    } else {
+      V().resumeCurrent();
+      isPaused = false;
+    }
+    render();
+  }
+
+  function resetPlayback() {
+    stopPlayback();
+    render();
+  }
+
+  function checkDramaAudioCache() {
+    useGeminiAudio = false;
+    isGeminiCached = false;
+    isUpgradingAudio = false;
+    const epSnap = episode;
+    const spec = buildDramaMultiSpec(0.98);
+    if (spec && V().hasCachedMultiSpeaker) {
+      V().hasCachedMultiSpeaker(spec).then((hit) => {
+        if (hit && episode === epSnap) {
+          isGeminiCached = true;
+          useGeminiAudio = true;
+          render();
+        }
+      });
+    }
+  }
+
+  function openModal() {
+    const modal = document.getElementById('modal-drama');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    if (!episode) {
+      condExpanded[dramaMode] = true;
+    }
+    render();
+  }
+
+  function closeModal() {
+    stopPlayback();
+    cancelGeneration(true);
+    const modal = document.getElementById('modal-drama');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function setDramaMode(m) {
+    if (m === dramaMode) return;
+    stopPlayback();
+    episodeByMode[dramaMode] = episode;
+    dramaMode = m;
+    episode = episodeByMode[m] || null;
+    if (!episode) condExpanded[m] = true;
+    genError = null;
+    resetActingState();
+    checkDramaAudioCache();
+    render();
+  }
+
+  function toggleCondExpanded() {
+    condExpanded[dramaMode] = !condExpanded[dramaMode];
+    render();
+  }
+
+  function setScene(sceneId) {
+    selectedScene = sceneId;
+    render();
+  }
+
+  function setLevel(lv) {
+    selectedLevel = lv;
+    render();
+  }
+
+  function setPracticeMode(pm) {
+    stopPlayback();
+    practiceMode = pm;
+    if (pm === 'acting') resetActingState();
+    render();
+  }
+
+  function toggleZh() {
+    showZh = !showZh;
+    render();
+  }
+
+  function resetSeason() {
+    const s = C().getState();
+    s.sitcomHistory = [];
+    C().saveState();
+    C().showToast('已開啟全新一季，Alex & Maya 故事線已重置');
+    render();
+  }
+
+  function scrollToHistory() {
+    const el = document.getElementById('drama-history-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function loadRecent(id) {
+    const rec = C().getRecentHistory('drama').find(x => x.id === id);
+    if (!rec || !rec.data) return;
+    stopPlayback();
+    episode = JSON.parse(JSON.stringify(rec.data));
+    episode._isPreset = false;
+    dramaMode = episode.mode === 'sitcom' ? 'sitcom' : 'single';
+    episodeByMode[dramaMode] = episode;
+    condExpanded[dramaMode] = false;
+    genError = null;
+    resetActingState();
+    checkDramaAudioCache();
+    C().showToast(`已載入歷史劇本：${rec.title}`);
+    render();
+  }
+
+  function togglePinRecent(id) {
+    const pinned = C().togglePinRecentHistory('drama', id);
+    C().showToast(pinned ? '已置頂保留此劇本' : '已取消置頂');
+    render();
+  }
+
+  function deleteRecent(id) {
+    C().deleteRecentHistory('drama', id);
+    C().showToast('已刪除此微短劇紀錄');
+    render();
+  }
+
+  function cancelGeneration(silent = false) {
+    if (genTimer) {
+      clearInterval(genTimer);
+      genTimer = null;
+    }
+    if (genAbortCtrl) {
+      genAbortCtrl.abort();
+      genAbortCtrl = null;
+    }
+    isGenerating = false;
+    genElapsedSec = 0;
+    if (!silent) render();
+  }
+
+  async function generateEpisode(extSignal = null) {
+    if (isGenerating) return { ok: false, busy: true };
+    if (!C().getApiKey()) {
+      genError = new Error('NO_API_KEY');
+      render();
+      return { ok: false, error: genError };
+    }
+    stopPlayback();
+    genError = null;
+    isGenerating = true;
+    genElapsedSec = 0;
+    genAbortCtrl = new AbortController();
+    const onExtAbort = () => cancelGeneration();
+    if (extSignal) {
+      if (extSignal.aborted) { cancelGeneration(); return { ok: false, aborted: true }; }
+      extSignal.addEventListener('abort', onExtAbort, { once: true });
+    }
+    if (genTimer) clearInterval(genTimer);
+    genTimer = setInterval(() => {
+      genElapsedSec++;
+      const msgEl = document.getElementById('drama-gen-wait-text');
+      if (msgEl) msgEl.textContent = C().getWaitingStageText(genElapsedSec, 'drama');
+      const secEl = document.getElementById('drama-gen-elapsed');
+      if (secEl) secEl.textContent = `${genElapsedSec}s`;
+    }, 1000);
+    render();
+
+    const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
+    const targets = pickTargetWords(selectedLevel);
+    const targetList = targets.map(w => `${w.word} (${w.zhDef})`).join(', ');
+    const targetRaw = targets.map(w => w.word);
+    const s = C().getState();
+    const epNum = (s.sitcomHistory?.length || 0) + 1;
+
+    const modeBlock = dramaMode === 'sitcom'
+      ? `Mode: "sitcom" (Vocab Sitcom Episode ${epNum}). Fixed recurring characters: Speaker A = "Alex", Speaker B = "Maya".
+Previous episodes summary (continue naturally from this continuity, or start fresh if empty):
+${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP ${i + 1}: ${h}`).join('\n') : 'None yet — this is Season Premiere Episode 1!'}`
+      : `Mode: "single" (Standalone Short Episode). Scene vibe: ${selectedScene}. Pick two natural first names for Speaker A and Speaker B.`;
+
+    const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
+${modeBlock}
+Target vocabulary words to weave in naturally: ${targetList}
+Target word exact strings: ${JSON.stringify(targetRaw)}
+
+CRITICAL REQUIREMENTS:
+1. ANTI-TEXTBOOK RULE: 100% authentic 30-year-old native spoken English (contractions like I'm/we're/gonna/kinda, phrasal verbs, natural fillers like "Honestly,", "Wait,", "To be fair,"). NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
+3. ROLE B PRIORITY: You MUST place ALL (or almost all) of the target vocabulary words inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" array.
+4. ${C().getAccentPromptInstruction()}
+5. Include a "bonus_improv_line" spoken by Speaker A at the very end that throws an unexpected fun twist / follow-up question for Speaker B to improvise.
+6. "episode_summary" must be under 90 Chinese characters summarizing what happened for future sitcom continuity.
+
+Return strict JSON ONLY matching this exact schema:
+{
+  "episode_title": "string (catchy short title)",
+  "mode": "${dramaMode}",
+  "episode_summary": "string (under 90 Chinese chars)",
+  "speakers": {
+    "A": { "name": "string", "gender": "M|F", "accent": "en-US", "accent_label": "🇺🇸 美國" },
+    "B": { "name": "string", "gender": "M|F", "accent": "en-GB", "accent_label": "🇬🇧 英國" }
+  },
+  "target_words": ${JSON.stringify(targetRaw)},
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "emotion_zh": "2-6字情緒動作提示",
+      "en": "Natural English line",
+      "zh": "自然繁中翻譯",
+      "used_target_words": []
+    }
+  ],
+  "bonus_improv_line": {
+    "speaker": "A",
+    "en": "Unexpected follow-up line from A",
+    "zh": "自然繁中翻譯"
+  }
+}`;
+
+    try {
+      const data = await C().callGeminiJSON(prompt, {
+        thinkingLevel: 'medium',
+        signal: genAbortCtrl.signal,
+        timeoutMs: 55000
+      });
+      if (genTimer) { clearInterval(genTimer); genTimer = null; }
+      const wasAborted = genAbortCtrl?.signal?.aborted || extSignal?.aborted;
+      genAbortCtrl = null;
+      if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+      isGenerating = false;
+      genElapsedSec = 0;
+      if (wasAborted) {
+        render();
+        return { ok: false, aborted: true };
+      }
+      if (!data || !Array.isArray(data.dialogue) || data.dialogue.length < 4) {
+        throw new Error('劇本格式異常，請再試一次');
+      }
+      data._isPreset = false;
+      data._scene = dramaMode === 'sitcom' ? '連續劇 Sitcom' : selectedScene;
+      data._level = selectedLevel;
+      if (dramaMode === 'sitcom') data._epNum = epNum;
+      episode = data;
+      episodeByMode[dramaMode] = data;
+      condExpanded[dramaMode] = false;
+      genError = null;
+      if (dramaMode === 'sitcom' && data.episode_summary) {
+        s.sitcomHistory = [...(s.sitcomHistory || []), String(data.episode_summary).slice(0, 100)].slice(-3);
+        C().saveState();
+      }
+      C().pushRecentHistory('drama', data);
+      resetActingState();
+      checkDramaAudioCache();
+      C().showToast(`已生成微短劇：${data.episode_title}`);
+      render();
+      return { ok: true };
+    } catch (e) {
+      if (genTimer) { clearInterval(genTimer); genTimer = null; }
+      const wasAborted = e?.aborted || genAbortCtrl?.signal?.aborted || extSignal?.aborted;
+      genAbortCtrl = null;
+      if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+      isGenerating = false;
+      genElapsedSec = 0;
+      if (!wasAborted) {
+        genError = e;
+      }
+      render();
+      return { ok: false, aborted: Boolean(wasAborted), error: genError };
+    }
+  }
+
+  function hasPreparedToday() {
+    return Boolean(episode) || C().hasTodayHistory('drama');
+  }
+
+  async function prepareForToday(extSignal = null) {
+    if (hasPreparedToday()) return { ok: true, skipped: true };
+    const recent = C().getRecentHistory('drama');
+    const lastWasSitcom = recent[0]?.data?.mode === 'sitcom';
+    const hasSitcom = (C().getState().sitcomHistory?.length || 0) > 0;
+    if (hasSitcom && !lastWasSitcom) {
+      dramaMode = 'sitcom';
+    } else {
+      dramaMode = 'single';
+      const scenes = SCENE_TAGS.map(sc => sc.id);
+      selectedScene = C().pickBalancedTrack('drama', scenes) || SCENE_TAGS[0].id;
+    }
+    return await generateEpisode(extSignal);
+  }
+
+  /* ---- Broadcast Mode: Single Play & 3-Round Commute Loop ---- */
+  function speakerIndexOf(spkKey) {
+    return spkKey === 'B' ? 1 : 0;
+  }
+
+  function accentOf(spkKey) {
+    return episode?.speakers?.[spkKey]?.accent || (spkKey === 'B' ? 'en-GB' : 'en-US');
+  }
+
+  function highlightBroadcastLine(turnIdx, roundText, progressPct = null, lineCounter = '') {
+    activeTurnIdx = turnIdx;
+    playRoundLabel = roundText || '';
+    if (progressPct !== null) playProgressPct = progressPct;
+    if (lineCounter) playLineCounter = lineCounter;
+    const statusEl = document.getElementById('drama-broadcast-status');
+    if (statusEl) statusEl.textContent = playRoundLabel;
+    const counterEl = document.getElementById('drama-player-counter');
+    if (counterEl && playLineCounter) counterEl.textContent = playLineCounter;
+    const modeEl = document.getElementById('drama-player-mode');
+    if (modeEl && playRoundLabel) modeEl.textContent = playRoundLabel;
+    const progEl = document.getElementById('drama-player-progress');
+    if (progEl && progressPct !== null) progEl.style.width = `${Math.max(4, Math.min(100, progressPct))}%`;
+    document.querySelectorAll('.drama-line-card').forEach(el => {
+      const idx = parseInt(el.dataset.idx, 10);
+      if (idx === turnIdx) {
+        el.style.background = 'var(--accent-soft)';
+        el.style.outline = '1.5px solid var(--accent)';
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        el.style.background = 'var(--elevated)';
+        el.style.outline = 'none';
+      }
+    });
+  }
+
+  function dramaVoiceOpts(spkKey, emotionZh = '', rate = 0.98) {
+    const accent = accentOf(spkKey);
+    const spkIdx = speakerIndexOf(spkKey);
+    const spkObj = episode?.speakers?.[spkKey] || {};
+    const spkName = spkObj.name || spkKey;
+    const explicitGender = spkObj.gender === 'M' || spkObj.gender === 'F' ? spkObj.gender : null;
+    const gender = explicitGender || (V().inferGenderFromName ? V().inferGenderFromName(spkName, spkIdx) : (spkIdx % 2 === 0 ? 'M' : 'F'));
+    if (episode) {
+      if (!episode._routedVoices) episode._routedVoices = {};
+      if (!episode._routedVoices[spkKey]) {
+        const used = new Set(Object.values(episode._routedVoices));
+        const vObj = V().routeVoiceName ? V().routeVoiceName({ gender, ageId: 'adult', texture: spkIdx % 2 === 0 ? 'warm' : 'bright', exclude: used }) : { name: gender === 'F' ? 'Kore' : 'Puck' };
+        episode._routedVoices[spkKey] = vObj.name;
+      }
+    }
+    const voiceName = episode?._routedVoices?.[spkKey] || (gender === 'F' ? 'Kore' : 'Puck');
+    const accentPrompt = V().accentToStylePrompt ? V().accentToStylePrompt(accent) : '';
+    const stylePrompt = emotionZh
+      ? `${accentPrompt ? accentPrompt + ', ' : ''}lively 30-year-old sitcom dialogue with natural connected speech, expressive delivery (${emotionZh})`
+      : `${accentPrompt ? accentPrompt + ', ' : ''}lively 30-year-old sitcom dialogue with natural connected speech, expressive and natural`;
+    return {
+      module: 'drama',
+      useGeminiTTS: Boolean(useGeminiAudio && V().isGeminiTTSEnabled('drama')),
+      voiceName,
+      gender,
+      stylePrompt,
+      playbackRate: rate,
+      accent,
+      speakerIndex: spkIdx,
+      rate
+    };
+  }
+
+  function buildDramaMultiSpec(rate = 0.98) {
+    const spkKeys = Object.keys(episode?.speakers || {});
+    if (spkKeys.length !== 2 || !(episode?.dialogue?.length >= 2)) return null;
+    const speakers = spkKeys.map(k => {
+      const opts = dramaVoiceOpts(k, '', rate);
+      return {
+        alias: k,
+        voiceName: opts.voiceName,
+        accent: opts.accent,
+        style: opts.stylePrompt
+      };
+    });
+    const turns = episode.dialogue.map(line => ({
+      speaker: line.speaker,
+      text: line.en,
+      style: line.emotion_zh ? `expressive delivery (${line.emotion_zh})` : ''
+    }));
+    return { module: 'drama', speakers, turns, playbackRate: rate };
+  }
+
+  let dramaTtsError = null;
+  let dramaTtsAbort = null;
+  let dramaTtsTimer = null;
+  let dramaTtsElapsed = 0;
+
+  function cancelTtsUpgrade() {
+    if (dramaTtsAbort) {
+      dramaTtsAbort.abort();
+      dramaTtsAbort = null;
+    }
+    if (dramaTtsTimer) {
+      clearInterval(dramaTtsTimer);
+      dramaTtsTimer = null;
+    }
+    isUpgradingAudio = false;
+    dramaTtsElapsed = 0;
+    render();
+  }
+
+  async function upgradeToGeminiAudio() {
+    V().unlockAudio?.();
+    if (!episode || isUpgradingAudio) return;
+    if (!C().getApiKey()) {
+      dramaTtsError = new Error('NO_API_KEY');
+      render();
+      return;
+    }
+    if (!V().isGeminiTTSEnabled('drama')) {
+      dramaTtsError = new Error('429 quota exceeded');
+      render();
+      return;
+    }
+    const spec = buildDramaMultiSpec(0.98);
+    if (!spec) {
+      dramaTtsError = new Error('此集劇本不支援雙人合併升級');
+      render();
+      return;
+    }
+    dramaTtsError = null;
+    isUpgradingAudio = true;
+    dramaTtsElapsed = 0;
+    dramaTtsAbort = new AbortController();
+    dramaTtsTimer = setInterval(() => {
+      dramaTtsElapsed++;
+      const lbl = document.getElementById('drama-tts-upgrade-label');
+      if (lbl) lbl.textContent = `生成真人廣播中 ${dramaTtsElapsed}s`;
+    }, 1000);
+    render();
+    try {
+      const entry = await V().upgradeMultiSpeakerAudio(spec, { signal: dramaTtsAbort.signal, timeoutMs: 55000 });
+      if (dramaTtsTimer) { clearInterval(dramaTtsTimer); dramaTtsTimer = null; }
+      const wasAborted = dramaTtsAbort?.signal?.aborted;
+      dramaTtsAbort = null;
+      if (entry && (entry.audioBuf || entry.wavBuf)) {
+        isGeminiCached = true;
+        useGeminiAudio = true;
+        isUpgradingAudio = false;
+        dramaTtsError = null;
+        C().showToast('已升級為 Gemini 真人雙人廣播（重播 0 額度）');
+        playSinglePass();
+      } else {
+        isUpgradingAudio = false;
+        if (!wasAborted) {
+          dramaTtsError = new Error(V().getLastTtsError?.() || '真人音軌生成失敗');
+        }
+        render();
+      }
+    } catch (e) {
+      if (dramaTtsTimer) { clearInterval(dramaTtsTimer); dramaTtsTimer = null; }
+      const wasAborted = e?.aborted || dramaTtsAbort?.signal?.aborted;
+      dramaTtsAbort = null;
+      isUpgradingAudio = false;
+      if (!wasAborted) dramaTtsError = e;
+      render();
+    }
+  }
+
+  function playSinglePass() {
+    V().unlockAudio?.();
+    if (!episode?.dialogue?.length) return;
+    stopPlayback();
+    isPlaying = true;
+    isPaused = false;
+    playMode = 'single';
+    playProgressPct = Math.round((1 / episode.dialogue.length) * 100);
+    playLineCounter = `第 1 / ${episode.dialogue.length} 句`;
+    const queue = episode.dialogue.map((line, idx) => ({
+      text: line.en,
+      ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.98),
+      pauseAfterMs: 600,
+      turnIdx: idx,
+      lineCounter: `第 ${idx + 1} / ${episode.dialogue.length} 句`,
+      roundText: '單次播放 · 播放中'
+    }));
+    const msSpec = buildDramaMultiSpec(0.98);
+    if (useGeminiAudio && msSpec && V().isGeminiTTSEnabled('drama') && V().playMultiSpeakerDialogue) {
+      playRoundLabel = '單次播放 · 真人音質';
+      render();
+      V().playMultiSpeakerDialogue(msSpec, {
+        fallbackItems: queue,
+        onReady: () => {
+          isGeminiCached = true;
+          playRoundLabel = '單次播放 · 真人音質';
+          const lbl = document.getElementById('drama-player-mode');
+          if (lbl) lbl.textContent = playRoundLabel;
+        },
+        onBlocked: () => {
+          isPlaying = false;
+          isPaused = false;
+          playRoundLabel = '瀏覽器阻擋自動播放，請再點一次播放';
+          render();
+        },
+        onItemStart: (qIdx, item) => highlightBroadcastLine(item.turnIdx, item.roundText, Math.round(((qIdx + 1) / queue.length) * 100), item.lineCounter),
+        onComplete: () => {
+          isPlaying = false;
+          isPaused = false;
+          playMode = '';
+          playProgressPct = 0;
+          activeTurnIdx = -1;
+          playRoundLabel = '播放完畢';
+          C().markDailyTaskDone('drama');
+          render();
+        }
+      });
+      return;
+    }
+
+    playRoundLabel = '單次播放 · 播放中';
+    render();
+    V().playQueue(queue, {
+      onItemStart: (qIdx, item) => highlightBroadcastLine(item.turnIdx, item.roundText, Math.round(((qIdx + 1) / queue.length) * 100), item.lineCounter),
+      onComplete: () => {
+        isPlaying = false;
+        isPaused = false;
+        playMode = '';
+        playProgressPct = 0;
+        activeTurnIdx = -1;
+        playRoundLabel = '播放完畢';
+        C().markDailyTaskDone('drama');
+        render();
+      }
+    });
+  }
+
+  function playCommute3Rounds() {
+    if (!episode?.dialogue?.length) return;
+    stopPlayback();
+    isPlaying = true;
+    isPaused = false;
+    playMode = 'commute';
+    const totalLines = episode.dialogue.length;
+    playLineCounter = `第 1 / ${totalLines} 句`;
+    const queue = [];
+
+    // Round 1: 0.85x slow with 1.5s inter-sentence pause
+    episode.dialogue.forEach((line, idx) => {
+      queue.push({
+        text: line.en,
+        ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.85),
+        pauseAfterMs: 1500,
+        turnIdx: idx,
+        lineCounter: `第 ${idx + 1} / ${totalLines} 句`,
+        roundText: '通勤三輪洗腦 · 第 1/3 輪 (0.85x)'
+      });
+    });
+
+    // Round 2: 1.05x natural speed with 600ms pause
+    episode.dialogue.forEach((line, idx) => {
+      queue.push({
+        text: line.en,
+        ...dramaVoiceOpts(line.speaker, line.emotion_zh, 1.05),
+        pauseAfterMs: 600,
+        turnIdx: idx,
+        lineCounter: `第 ${idx + 1} / ${totalLines} 句`,
+        roundText: '通勤三輪洗腦 · 第 2/3 輪 (1.05x)'
+      });
+    });
+
+    // Round 3: Repeat sentences containing target words TWICE
+    const targetLines = episode.dialogue
+      .map((line, idx) => ({ line, idx }))
+      .filter(({ line }) => (line.used_target_words && line.used_target_words.length > 0) || line.speaker === 'B');
+    const r3Lines = targetLines.length ? targetLines : episode.dialogue.map((line, idx) => ({ line, idx }));
+
+    r3Lines.forEach(({ line, idx }) => {
+      for (let rep = 1; rep <= 2; rep++) {
+        queue.push({
+          text: line.en,
+          ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.98),
+          pauseAfterMs: 750,
+          turnIdx: idx,
+          lineCounter: `第 ${idx + 1} / ${totalLines} 句`,
+          roundText: `通勤三輪洗腦 · 第 3/3 輪 (第 ${rep}/2 遍)`
+        });
+      }
+    });
+
+    playProgressPct = Math.round((1 / queue.length) * 100);
+    const msSlow = buildDramaMultiSpec(0.85);
+    const msFast = buildDramaMultiSpec(1.05);
+    if (useGeminiAudio && msSlow && msFast && V().isGeminiTTSEnabled('drama') && V().playMultiSpeakerDialogue) {
+      playRoundLabel = '通勤三輪洗腦 · 播放中';
+      render();
+      V().playMultiSpeakerDialogue(msSlow, {
+        fallbackItems: queue,
+        onReady: () => {
+          isGeminiCached = true;
+          playRoundLabel = '通勤三輪洗腦 · 第 1/2 輪 (0.85x)';
+          const lbl = document.getElementById('drama-player-mode');
+          if (lbl) lbl.textContent = playRoundLabel;
+        },
+        onItemStart: (qIdx, item) => highlightBroadcastLine(item.turnIdx, item.roundText, Math.round(((qIdx + 1) / queue.length) * 100), item.lineCounter),
+        onComplete: () => {
+          if (!isPlaying) return;
+          V().playMultiSpeakerDialogue(msFast, {
+            fallbackItems: [],
+            onReady: () => {
+              playRoundLabel = '通勤三輪洗腦 · 第 2/2 輪 (1.05x)';
+              const lbl = document.getElementById('drama-player-mode');
+              if (lbl) lbl.textContent = playRoundLabel;
+            },
+            onComplete: () => {
+              isPlaying = false;
+              isPaused = false;
+              playMode = '';
+              playProgressPct = 0;
+              activeTurnIdx = -1;
+              playRoundLabel = '通勤洗腦循環完成';
+              C().markDailyTaskDone('drama');
+              C().showToast('通勤洗腦循環完成');
+              render();
+            }
+          });
+        }
+      });
+      return;
+    }
+
+    playRoundLabel = '通勤三輪洗腦 · 第 1/3 輪 (0.85x)';
+    render();
+    V().playQueue(queue, {
+      onItemStart: (qIdx, item) => highlightBroadcastLine(item.turnIdx, item.roundText, Math.round(((qIdx + 1) / queue.length) * 100), item.lineCounter),
+      onComplete: () => {
+        isPlaying = false;
+        isPaused = false;
+        playMode = '';
+        playProgressPct = 0;
+        activeTurnIdx = -1;
+        playRoundLabel = '三輪通勤洗腦循環完成';
+        C().markDailyTaskDone('drama');
+        C().showToast('三輪洗腦循環完成');
+        render();
+      }
+    });
+  }
+
+  function speakLine(idx) {
+    const line = episode?.dialogue?.[idx];
+    if (!line) return;
+    stopPlayback();
+    V().speak(line.en, { ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.96), useGeminiTTS: false });
+  }
+
+  /* ---- Acting Mode (You Play Role B, L1 / L2 / L3 + Auto-Handover) ---- */
+  function resetActingState() {
+    actingIdx = 0;
+    waitingForUser = false;
+    actingComplete = false;
+    actingPeek = false;
+    hitTargetWords = new Set();
+    actingLog = [];
+  }
+
+  function setActingTier(tier) {
+    stopPlayback();
+    actingTier = tier;
+    actingPeek = false;
+    if (tier === 'L3' && episode?.bonus_improv_line) {
+      // Jump straight to bonus improv line if user selects L3 directly
+      actingIdx = episode.dialogue.length;
+      actingComplete = false;
+      waitingForUser = false;
+      render();
+      playCurrentRoleATurn();
+      return;
+    }
+    resetActingState();
+    render();
+  }
+
+  function startActing() {
+    if (!episode?.dialogue?.length) return;
+    stopPlayback();
+    resetActingState();
+    if (actingTier === 'L3' && episode.bonus_improv_line) {
+      actingIdx = episode.dialogue.length;
+    }
+    render();
+    playCurrentRoleATurn();
+  }
+
+  function playCurrentRoleATurn() {
+    if (!episode) return;
+    const total = episode.dialogue.length;
+
+    // Bonus improv turn (L3 or post-dialogue finale)
+    if (actingIdx >= total) {
+      if (episode.bonus_improv_line && !actingComplete) {
+        waitingForUser = false;
+        render();
+        V().speak(episode.bonus_improv_line.en, {
+          ...dramaVoiceOpts(episode.bonus_improv_line.speaker || 'A', 'playful twist', 0.96),
+          onEnd: () => {
+            waitingForUser = true;
+            render();
+          }
+        });
+      } else {
+        actingComplete = true;
+        waitingForUser = false;
+        render();
+      }
+      return;
+    }
+
+    const line = episode.dialogue[actingIdx];
+    if (line.speaker === 'A') {
+      waitingForUser = false;
+      render();
+      V().speak(line.en, {
+        ...dramaVoiceOpts('A', line.emotion_zh, 0.96),
+        onEnd: () => {
+          // Auto-handover: advance to Role B line if next is B, otherwise stay ready
+          if (actingIdx + 1 < total && episode.dialogue[actingIdx + 1].speaker === 'B') {
+            actingIdx++;
+            waitingForUser = true;
+            actingPeek = false;
+            render();
+          } else {
+            actingIdx++;
+            playCurrentRoleATurn();
+          }
+        }
+      });
+    } else {
+      // Already on Role B
+      waitingForUser = true;
+      render();
+    }
+  }
+
+  function replayLastRoleA() {
+    if (!episode) return;
+    if (actingIdx >= episode.dialogue.length && episode.bonus_improv_line) {
+      V().speak(episode.bonus_improv_line.en, { accent: accentOf('A'), speakerIndex: 0, rate: 0.95 });
+      return;
+    }
+    for (let i = actingIdx - 1; i >= 0; i--) {
+      if (episode.dialogue[i].speaker === 'A') {
+        V().speak(episode.dialogue[i].en, { accent: accentOf('A'), speakerIndex: 0, rate: 0.95 });
+        return;
+      }
+    }
+  }
+
+  function toggleActingPeek() {
+    actingPeek = !actingPeek;
+    render();
+  }
+
+  function recordHitWords(userText) {
+    const norm = C().normalizeKey(userText);
+    const matched = [];
+    (episode?.target_words || []).forEach(tw => {
+      const ntw = C().normalizeKey(tw);
+      const stem = ntw.length > 4 ? ntw.slice(0, ntw.length - 1) : ntw;
+      if (norm.includes(ntw) || (stem.length >= 4 && norm.includes(stem))) {
+        hitTargetWords.add(tw);
+        matched.push(tw);
+      }
+    });
+    return matched;
+  }
+
+  function handleRoleBSubmission(rawText) {
+    const text = String(rawText || '').trim();
+    if (!text) return C().showToast('請先唸出或輸入你的台詞');
+    const matched = recordHitWords(text);
+    C().incrementSpoken(1);
+
+    const total = episode.dialogue.length;
+    if (actingIdx >= total) {
+      actingLog.push({ turn: '加戲', userText: text, matchedWords: matched });
+      actingComplete = true;
+      waitingForUser = false;
+      C().markDailyTaskDone('drama');
+      C().showToast('🎉 臨場加戲殺青！今日開口 +1');
+      render();
+      return;
+    }
+
+    actingLog.push({ turn: episode.dialogue[actingIdx].turn, userText: text, matchedWords: matched });
+    C().showToast(matched.length ? `✅ 命中目標字：${matched.join(', ')}（今日開口 +1）` : '🎬 台詞完成！（今日開口 +1）');
+
+    actingIdx++;
+    waitingForUser = false;
+    actingPeek = false;
+
+    if (actingIdx >= total) {
+      if (episode.bonus_improv_line) {
+        // Trigger L3 Bonus Improv automatically as a fun climax!
+        render();
+        setTimeout(() => playCurrentRoleATurn(), 450);
+      } else {
+        actingComplete = true;
+        C().markDailyTaskDone('drama');
+        render();
+      }
+    } else {
+      render();
+      setTimeout(() => playCurrentRoleATurn(), 450);
+    }
+  }
+
+  function micRoleB() {
+    const btn = document.getElementById('btn-acting-mic');
+    V().startMic({
+      onStart: () => { if (btn) btn.textContent = '🔴 聆聽你的台詞...'; },
+      onResult: (transcript) => {
+        const inp = document.getElementById('acting-input');
+        if (inp) inp.value = transcript;
+        handleRoleBSubmission(transcript);
+      },
+      onEnd: () => { if (btn) btn.textContent = '🎤 按住開演（唸出 Role B 台詞）'; }
+    });
+  }
+
+  function submitRoleBInput() {
+    const inp = document.getElementById('acting-input');
+    const val = (inp?.value || '').trim();
+    handleRoleBSubmission(val);
+  }
+
+  function skipBonusImprov() {
+    stopPlayback();
+    actingComplete = true;
+    waitingForUser = false;
+    C().markDailyTaskDone('drama');
+    render();
+  }
+
+  function highlightWordsInText(text, words) {
+    let html = C().escapeHtml(text || '');
+    (words || []).forEach(w => {
+      if (!w) return;
+      const re = new RegExp(`(${C().escapeRegex(w)})`, 'gi');
+      html = html.replace(re, `<mark class="px-1 rounded font-semibold" style="background:var(--accent-soft);color:var(--accent);">$1</mark>`);
+    });
+    return html;
+  }
+
+  function render() {
+    const body = document.getElementById('drama-body');
+    if (!body) return;
+    const s = C().getState();
+    const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
+    const previewTargets = pickTargetWords(selectedLevel);
+    const spkA = episode?.speakers?.A || { name: 'Alex', accent_label: '🇺🇸 美國' };
+    const spkB = episode?.speakers?.B || { name: 'Maya', accent_label: '🇬🇧 英國' };
+    const nextEpNum = (s.sitcomHistory?.length || 0) + 1;
+    const recentList = C().getRecentHistory('drama');
+    const sitcomRecent = recentList.filter(r => r.data && r.data.mode === 'sitcom');
+    const recentHtml = recentList.length ? `
+      <hr style="border-color:var(--elevated);" />
+      <div id="drama-history-section" class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-[12px]">
+          <span class="font-semibold inline-flex items-center gap-1.5" style="color:var(--fg-soft);">
+            ${C().icon('history', 'w-3.5 h-3.5')}
+            <span>微短劇歷史紀錄（共 ${recentList.length} 集）</span>
+          </span>
+          <span style="color:var(--muted);">點擊重開 · 已升級音檔 0 額度</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px]">
+          ${recentList.map(rec => `
+            <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] transition px-3 py-2 flex items-center justify-between gap-2 ${rec.pinned ? 'ring-1 ring-amber-400/35' : ''}">
+              <button onclick="DTDrama.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-0.5 py-0.5 hover:opacity-95">
+                <div class="flex items-center gap-1.5 text-[11px]" style="color:var(--muted);">
+                  <span>${C().escapeHtml(rec.track || '單集')} · ${C().escapeHtml(rec.level || 'B2')}</span>
+                  <span class="tabular-nums">${C().escapeHtml(rec.savedAt || '')}</span>
+                </div>
+                <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
+              </button>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button onclick="DTDrama.togglePinRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-9 grid place-items-center rounded-xl"
+                  style="color:${rec.pinned ? 'var(--warning)' : 'var(--muted)'};" title="${rec.pinned ? '取消置頂' : '置頂保留'}" aria-label="${rec.pinned ? '取消置頂' : '置頂保留'}">
+                  ${rec.pinned ? C().icon('starFilled', 'w-4 h-4') : C().icon('star', 'w-4 h-4')}
+                </button>
+                <button onclick="DTDrama.deleteRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-9 grid place-items-center rounded-xl"
+                  style="color:var(--muted);" title="刪除此紀錄" aria-label="刪除此紀錄">${C().icon('trash', 'w-4 h-4')}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const playedSitcomCount = s.sitcomHistory?.length || 0;
+    const isCondOpen = !episode || Boolean(condExpanded[dramaMode]) || isGenerating;
+    const primaryOnPlayer = Boolean(episode) && !isCondOpen;
+    const currentSceneLabel = (SCENE_TAGS.find(sc => sc.id === selectedScene) || SCENE_TAGS[0]).label;
+    const collapsedSummary = dramaMode === 'single'
+      ? `${currentSceneLabel} · ${selectedLevel} · ${previewTargets.length}字`
+      : `Alex & Maya · 第 ${playedSitcomCount > 0 ? playedSitcomCount : 1} 集`;
+
+    const waitingCardHtml = isGenerating ? `
+      <div class="rounded-2xl p-3.5 space-y-2.5 border border-white/[0.08]" style="background:var(--elevated);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full animate-pulse shrink-0" style="background:var(--accent);"></span>
+            <span id="drama-gen-wait-text" class="text-xs font-medium truncate" style="color:var(--fg);">${C().escapeHtml(C().getWaitingStageText(genElapsedSec, 'drama'))}</span>
+          </div>
+          <span id="drama-gen-elapsed" class="text-xs font-mono tabular-nums shrink-0" style="color:var(--muted);">${genElapsedSec}s</span>
+        </div>
+        <div class="flex items-center justify-end">
+          <button onclick="DTDrama.cancelGeneration()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]" style="color:var(--fg-soft);">
+            ${C().icon('close', 'w-3.5 h-3.5')}
+            <span>取消生成</span>
+          </button>
+        </div>
+      </div>
+    ` : '';
+
+    body.innerHTML = `
+      <div class="space-y-4">
+        <!-- Layer 1: Always-visible Segmented Control -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl" style="background:var(--elevated);">
+          <button onclick="DTDrama.setDramaMode('single')" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold transition-colors truncate"
+            style="background:${dramaMode === 'single' ? 'var(--card)' : 'transparent'};color:${dramaMode === 'single' ? 'var(--fg)' : 'var(--muted)'};box-shadow:${dramaMode === 'single' ? '0 1px 2px rgba(0,0,0,0.35)' : 'none'};">
+            單集快刷
+          </button>
+          <button onclick="DTDrama.setDramaMode('sitcom')" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold transition-colors truncate"
+            style="background:${dramaMode === 'sitcom' ? 'var(--card)' : 'transparent'};color:${dramaMode === 'sitcom' ? 'var(--fg)' : 'var(--muted)'};box-shadow:${dramaMode === 'sitcom' ? '0 1px 2px rgba(0,0,0,0.35)' : 'none'};">
+            連續劇 · 已播 ${playedSitcomCount} 集
+          </button>
+        </div>
+
+        <!-- Layer 2: Collapsible Condition Panel -->
+        ${!isCondOpen ? `
+          <button onclick="DTDrama.toggleCondExpanded()" class="btn-press w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left border border-white/[0.06]"
+            style="background:var(--elevated);">
+            <span class="text-xs font-medium truncate" style="color:var(--fg-soft);">${C().escapeHtml(collapsedSummary)}</span>
+            <span class="text-xs font-semibold inline-flex items-center gap-1 shrink-0" style="color:var(--accent-hover);">
+              <span>${dramaMode === 'single' ? '換主題' : '寫下一集'}</span>
+              ${C().icon('chevronDown', 'w-3.5 h-3.5')}
+            </span>
+          </button>
+        ` : `
+          <div class="rounded-2xl p-3.5 space-y-3 border border-white/[0.06]" style="background:rgba(28, 28, 40, 0.55);">
+            ${episode ? `
+              <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
+                <span class="text-[11px] font-medium" style="color:var(--muted);">${dramaMode === 'single' ? '設定新單集條件' : '設定下一集條件'}</span>
+                <button onclick="DTDrama.toggleCondExpanded()" class="btn-press text-[11px] font-semibold inline-flex items-center gap-1" style="color:var(--muted);">
+                  <span>收合</span>
+                  ${C().icon('chevronUp', 'w-3.5 h-3.5')}
+                </button>
+              </div>
+            ` : ''}
+
+            ${dramaMode === 'single' ? `
+              <div class="grid grid-cols-2 gap-2">
+                ${SCENE_TAGS.map(sc => `
+                  <button onclick="DTDrama.setScene('${C().escapeAttr(sc.id)}')" class="btn-press h-10 px-3 rounded-xl text-xs font-medium text-center truncate"
+                    style="${selectedScene === sc.id ? 'background:var(--accent-soft);color:var(--accent-hover);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.45);' : 'background:var(--elevated);color:var(--fg-soft);'}">
+                    ${C().escapeHtml(sc.label)}
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="p-3 rounded-xl space-y-2" style="background:var(--elevated);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold" style="color:var(--accent-hover);">Alex & Maya 季播記憶（保留近 3 集）</span>
+                  <button onclick="DTDrama.resetSeason()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] inline-flex items-center gap-1" style="background:var(--card);color:var(--muted);">
+                    ${C().icon('refresh', 'w-3 h-3')}
+                    <span>新一季</span>
+                  </button>
+                </div>
+                ${s.sitcomHistory && s.sitcomHistory.length ? `
+                  <ul class="space-y-1 text-[11px] font-serif-zh" style="color:var(--muted);">
+                    ${s.sitcomHistory.map((h, i) => `<li>• 前情 ${i + 1}：${C().escapeHtml(h)}</li>`).join('')}
+                  </ul>
+                ` : `<p class="text-[11px] font-serif-zh" style="color:var(--muted);">尚無前情紀錄，點下方生成按鈕開播第 1 集。</p>`}
+                ${sitcomRecent.length ? `
+                  <div class="pt-1.5 border-t border-white/[0.06] flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px]" style="color:var(--muted);">切換舊集數：</span>
+                    ${sitcomRecent.slice(0, 4).map(rec => `
+                      <button onclick="DTDrama.loadRecent('${C().escapeAttr(rec.id)}')" class="btn-press px-2 py-0.5 rounded-md text-[11px] bg-white/[0.06] hover:bg-white/[0.1] truncate max-w-[140px]" style="color:var(--fg-soft);">
+                        ${C().escapeHtml(rec.title)}
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span style="color:var(--muted);">難度：</span>
+                ${['B1', 'B2', 'C1'].map(lv => `
+                  <button onclick="DTDrama.setLevel('${lv}')" class="btn-press h-8 px-3 rounded-xl font-mono font-semibold"
+                    style="${selectedLevel === lv ? 'background:var(--accent-soft);color:var(--accent-hover);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.45);' : 'background:var(--elevated);color:var(--muted);'}">${lv}</button>
+                `).join('')}
+                <span class="text-[11px] ml-1" style="color:var(--muted);">${spec.wordCount}字 · ${spec.turns}回合</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                <span style="color:var(--muted);">本集目標字（點擊單字可替換）：</span>
+                <button onclick="DTDrama.rerollTargetWords()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.05] hover:bg-white/[0.09] inline-flex items-center gap-1"
+                  style="color:var(--accent-hover);">
+                  ${C().icon('shuffle', 'w-3 h-3')}
+                  <span>換一批</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${previewTargets.map((w, idx) => `
+                  <button onclick="DTDrama.swapTargetWord(${idx})" title="點擊替換「${C().escapeAttr(w.word)}」"
+                    class="btn-press px-2.5 py-1 rounded-full text-xs font-en font-semibold bg-white/[0.06] hover:bg-violet-400/15 inline-flex items-center gap-1"
+                    style="color:var(--fg);">
+                    <span>${C().escapeHtml(w.word)}</span>
+                    ${C().icon('refresh', 'w-3 h-3 opacity-60')}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${genError ? C().renderApiErrorBanner(genError, {
+              onRetry: 'DTDrama.generateEpisode()',
+              onHistory: recentList.length ? 'DTDrama.scrollToHistory()' : ''
+            }) : ''}
+
+            ${isGenerating ? waitingCardHtml : `
+              <button id="btn-gen-drama" onclick="DTDrama.generateEpisode()" ${isGenerating ? 'disabled' : ''}
+                class="btn-press w-full h-11 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                style="background:var(--accent);color:var(--accent-fg);">
+                ${C().icon('sparkles', 'w-4 h-4')}
+                <span>${dramaMode === 'sitcom' ? `生成第 ${nextEpNum} 集` : '生成獨立短劇'}</span>
+              </button>
+            `}
+          </div>
+        `}
+
+        ${episode ? `
+          <hr style="border-color:var(--elevated);" />
+
+          <!-- Episode Header & Practice Mode Switch -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-en text-base font-bold" style="color:var(--fg);">${C().escapeHtml(episode.episode_title)}</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap"
+                    style="background:var(--accent-soft);color:var(--accent-hover);">
+                    ${episode.mode === 'sitcom' && episode._epNum ? `EP ${episode._epNum}` : (episode._scene ? C().escapeHtml(episode._scene) : 'AI 短劇')}${episode._level ? ` · ${C().escapeHtml(episode._level)}` : ''}
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px]" style="color:var(--muted);">
+                  <span>A: ${C().escapeHtml(spkA.name)} (${C().escapeHtml(spkA.accent_label || '美國')})</span>
+                  <span>·</span>
+                  <span>B (你演): ${C().escapeHtml(spkB.name)} (${C().escapeHtml(spkB.accent_label || '英國')})</span>
+                </div>
+              </div>
+              <div class="inline-flex items-center gap-1 p-1 rounded-xl shrink-0" style="background:var(--elevated);">
+                <button onclick="DTDrama.setPracticeMode('broadcast')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+                  style="background:${practiceMode === 'broadcast' ? 'var(--accent-soft)' : 'transparent'};color:${practiceMode === 'broadcast' ? 'var(--accent-hover)' : 'var(--muted)'};">
+                  ${C().icon('volume', 'w-3.5 h-3.5')}
+                  <span>廣播模式</span>
+                </button>
+                <button onclick="DTDrama.setPracticeMode('acting')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+                  style="background:${practiceMode === 'acting' ? 'var(--accent-soft)' : 'transparent'};color:${practiceMode === 'acting' ? 'var(--accent-hover)' : 'var(--muted)'};">
+                  ${C().icon('mic', 'w-3.5 h-3.5')}
+                  <span>演戲模式</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Target Word Badges -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px]" style="color:var(--muted);">目標字：</span>
+              ${(episode.target_words || []).map(tw => {
+                const hit = hitTargetWords.has(tw);
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold transition-all inline-flex items-center gap-1"
+                  style="background:${hit ? 'var(--success-bg)' : 'var(--elevated)'};color:${hit ? 'var(--success)' : 'var(--accent)'};outline:${hit ? '1px solid var(--success)' : 'none'};">
+                  ${hit ? C().icon('check', 'w-3 h-3') : ''}${C().escapeHtml(tw)}
+                </span>`;
+              }).join('')}
+            </div>
+
+            ${practiceMode === 'broadcast' ? renderBroadcastView(spkA, spkB, primaryOnPlayer) : renderActingView(spkA, spkB)}
+          </div>
+        ` : ''}
+        ${recentHtml}
+      </div>
+    `;
+  }
+
+  function renderDramaUpgradeBtn() {
+    if (isGeminiCached) {
+      return `<span class="inline-flex items-center gap-1.5 text-[12px] font-semibold whitespace-nowrap" style="color:var(--success);">${C().icon('check', 'w-3.5 h-3.5')}<span>真人音質已就緒（重播 0 額度）</span></span>`;
+    }
+    if (!C().getApiKey()) return '';
+    if (!V().isGeminiTTSEnabled('drama')) {
+      return `<span class="text-[12px] font-medium whitespace-nowrap" style="color:var(--muted);">今日真人額度已用盡（系統語音）</span>`;
+    }
+    const rem = V().getRemainingTtsCount ? V().getRemainingTtsCount() : 0;
+    if (isUpgradingAudio) {
+      return `
+        <div class="inline-flex items-center gap-2">
+          <span id="drama-tts-upgrade-label" class="text-[12px] font-medium whitespace-nowrap" style="color:var(--accent-hover);">生成真人廣播中 ${dramaTtsElapsed}s</span>
+          <button onclick="DTDrama.cancelTtsUpgrade()" class="btn-press text-[12px] font-semibold whitespace-nowrap hover:underline" style="color:var(--error);">取消</button>
+        </div>
+      `;
+    }
+    return `
+      <button id="btn-drama-tts-upgrade" onclick="DTDrama.upgradeToGeminiAudio()"
+        class="btn-press h-8 px-2 rounded-lg text-[12px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 hover:bg-white/[0.06] transition-colors"
+        style="color:var(--accent-hover);">
+        ${C().icon('sparkles', 'w-3.5 h-3.5')}
+        <span>升級真人雙人廣播 (剩 ${rem} 次)</span>
+      </button>
+    `;
+  }
+
+  function renderBroadcastView(spkA, spkB, primaryOnPlayer = true) {
+    const primaryBg = primaryOnPlayer ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--card);color:var(--fg);border:1px solid rgba(255,255,255,0.12);';
+    return `
+      <div class="space-y-3">
+        <!-- Scheme B Playback Control Card (Zero-shift fixed min-height) -->
+        <div class="rounded-2xl overflow-hidden border border-white/[0.06]" style="background:var(--elevated);">
+          <div class="relative min-h-[68px] px-3.5 py-3 flex items-center justify-between gap-2.5">
+            ${!isPlaying ? `
+              <button onclick="DTDrama.playCommute3Rounds()" class="btn-press flex-1 h-10 px-3.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                style="${primaryBg}">
+                ${C().icon('play', 'w-3.5 h-3.5')}
+                <span>通勤三輪洗腦</span>
+              </button>
+              <button onclick="DTDrama.playSinglePass()" class="btn-press h-10 px-3.5 rounded-xl text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap border border-white/10"
+                style="background:var(--card);color:var(--fg);">
+                ${C().icon('play', 'w-3.5 h-3.5')}
+                <span>單次播放</span>
+              </button>
+            ` : `
+              <div class="min-w-0 flex-1 flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isPaused ? '' : 'animate-pulse'}"
+                  style="background:${isPaused ? 'var(--muted)' : 'var(--accent)'};"></span>
+                <div class="min-w-0">
+                  <div id="drama-player-counter" class="text-xs font-semibold truncate" style="color:var(--fg);">
+                    ${isPaused ? `已暫停 · ${C().escapeHtml(playLineCounter || '第 1 句')}` : C().escapeHtml(playLineCounter || '準備播放...')}
+                  </div>
+                  <div id="drama-player-mode" class="text-[11px] truncate" style="color:var(--muted);">
+                    ${C().escapeHtml(playRoundLabel || (playMode === 'commute' ? '通勤三輪洗腦 · 播放中' : '單次播放 · 播放中'))}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="DTDrama.togglePausePlayback()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+                  style="${isPaused && primaryOnPlayer ? 'background:var(--accent);color:var(--accent-fg);' : (isPaused ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--fg);border:1px solid rgba(255,255,255,0.1);')}">
+                  ${isPaused ? C().icon('play', 'w-3.5 h-3.5') : C().icon('pause', 'w-3.5 h-3.5')}
+                  <span>${isPaused ? '繼續' : '暫停'}</span>
+                </button>
+                <button onclick="DTDrama.resetPlayback()" title="重頭來過" aria-label="重頭來過"
+                  class="btn-press w-9 h-9 rounded-xl inline-flex items-center justify-center bg-white/[0.05] hover:bg-white/[0.1]"
+                  style="color:var(--muted);">
+                  ${C().icon('reset', 'w-4 h-4')}
+                </button>
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/[0.06]">
+                <div id="drama-player-progress" class="h-full transition-all duration-300" style="width:${Math.max(4, playProgressPct)}%;background:var(--accent);"></div>
+              </div>
+            `}
+          </div>
+
+          <!-- Lower Auxiliary Toolbar -->
+          <div class="px-3.5 py-2 flex items-center justify-between gap-2" style="border-top: 1px solid rgba(255,255,255,0.06);">
+            <button onclick="DTDrama.toggleZh()" class="btn-press h-8 px-2 rounded-lg text-[12px] font-medium inline-flex items-center gap-1.5 hover:bg-white/[0.06] transition-colors whitespace-nowrap"
+              style="color:var(--muted);">
+              ${showZh ? C().icon('eyeOff', 'w-3.5 h-3.5') : C().icon('eye', 'w-3.5 h-3.5')}
+              <span>${showZh ? '隱藏中文' : '顯示中文'}</span>
+            </button>
+            ${renderDramaUpgradeBtn()}
+          </div>
+        </div>
+
+        ${dramaTtsError ? C().renderApiErrorBanner(dramaTtsError, {
+          onRetry: 'DTDrama.upgradeToGeminiAudio()',
+          onFallback: 'DTDrama.playSinglePass()',
+          fallbackLabel: '改用系統語音'
+        }) : ''}
+
+        <div id="drama-broadcast-status" class="text-xs font-medium px-1" style="color:var(--muted);">
+          ${!isPlaying ? '三輪節奏：① 0.85x 慢速（停頓 1.5 秒）→ ② 1.05x 原速 → ③ 目標字句雙倍洗腦' : C().escapeHtml(playRoundLabel)}
+        </div>
+
+        <div class="space-y-2 max-h-[42vh] overflow-y-auto pr-1">
+          ${episode.dialogue.map((line, idx) => {
+            const isB = line.speaker === 'B';
+            const spk = isB ? spkB : spkA;
+            const active = idx === activeTurnIdx;
+            return `
+              <div data-idx="${idx}" class="drama-line-card p-3 rounded-2xl transition-all"
+                style="background:${active ? 'var(--accent-soft)' : 'var(--elevated)'};outline:${active ? '1.5px solid var(--accent)' : 'none'};">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="font-semibold" style="color:${isB ? 'var(--accent)' : 'var(--sage)'};">${C().escapeHtml(spk.name)} ${isB ? '(Role B)' : ''}</span>
+                    <span class="px-1.5 py-0.5 rounded" style="background:var(--card);color:var(--muted);">${C().escapeHtml(line.emotion_zh || '')}</span>
+                  </div>
+                  <button onclick="DTDrama.speakLine(${idx})" class="text-xs px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">🔊</button>
+                </div>
+                <p class="font-en text-sm leading-relaxed" style="color:var(--fg);">${highlightWordsInText(line.en, episode.target_words)}</p>
+                ${showZh ? `<p class="font-serif-zh text-xs mt-1" style="color:var(--muted);">${C().escapeHtml(line.zh)}</p>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderActingView(spkA, spkB) {
+    const total = episode.dialogue.length;
+    const isBonus = actingIdx >= total && !actingComplete;
+    const curLine = actingIdx < total ? episode.dialogue[actingIdx] : null;
+    const prevLine = actingIdx > 0 && actingIdx <= total ? episode.dialogue[actingIdx - 1] : null;
+
+    return `
+      <div class="space-y-3">
+        <!-- 3-Tier Scaffold Switcher -->
+        <div class="grid grid-cols-3 gap-1.5">
+          ${[
+            { id: 'L1', title: 'L1 照稿唸', sub: '含情緒提示' },
+            { id: 'L2', title: 'L2 看中文接戲', sub: '遮英文留目標字' },
+            { id: 'L3', title: 'L3 臨場加戲', sub: 'A 拋突襲題' }
+          ].map(t => `
+            <button onclick="DTDrama.setActingTier('${t.id}')" class="btn-press p-2 rounded-xl text-left"
+              style="background:${actingTier === t.id ? 'var(--accent-soft)' : 'var(--elevated)'};outline:${actingTier === t.id ? '1.5px solid var(--accent)' : 'none'};">
+              <div class="text-xs font-semibold" style="color:${actingTier === t.id ? 'var(--accent)' : 'var(--fg)'};">${t.title}</div>
+              <div class="text-[10px]" style="color:var(--muted);">${t.sub}</div>
+            </button>
+          `).join('')}
+        </div>
+
+        ${actingComplete ? `
+          <div class="p-4 rounded-2xl space-y-3 text-center" style="background:var(--success-bg);">
+            <div class="text-lg font-bold" style="color:var(--sage);">🎬 殺青！角色 B 演出完成</div>
+            <p class="text-xs font-serif-zh" style="color:var(--fg);">
+              你點亮了 <strong>${hitTargetWords.size} / ${(episode.target_words || []).length}</strong> 個目標單字，並完成 ${actingLog.length} 句高頻開口輸出！
+            </p>
+            <div class="flex justify-center gap-2">
+              <button onclick="DTDrama.setActingTier('L2'); DTDrama.startActing();" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold"
+                style="background:var(--accent);color:var(--accent-fg);">升級 L2 再演一次</button>
+              <button onclick="DTDrama.startActing()" class="btn-press px-3.5 py-2 rounded-xl text-xs"
+                style="background:var(--elevated);color:var(--fg);">重頭開演</button>
+            </div>
+          </div>
+        ` : `
+          ${actingIdx === 0 && !waitingForUser && actingLog.length === 0 ? `
+            <div class="p-4 rounded-2xl text-center space-y-2" style="background:var(--elevated);">
+              <p class="text-xs font-serif-zh" style="color:var(--muted);">系統會先播 ${C().escapeHtml(spkA.name)} 的台詞，播畢後自動接棒提示你唸出 ${C().escapeHtml(spkB.name)}（Role B）！</p>
+              <button onclick="DTDrama.startActing()" class="btn-press px-5 py-2.5 rounded-2xl text-sm font-semibold"
+                style="background:var(--accent);color:var(--accent-fg);">🎬 Action！開始對戲</button>
+            </div>
+          ` : `
+            <!-- Role A Cue Bubble -->
+            ${isBonus && episode.bonus_improv_line ? `
+              <div class="p-3.5 rounded-2xl space-y-1.5" style="background:var(--elevated);border-left:3px solid var(--coral);">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold" style="color:var(--coral);">🔥 L3 臨場加戲 · ${C().escapeHtml(spkA.name)} 突然拋球！</span>
+                  <button onclick="DTDrama.replayLastRoleA()" class="px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">🔊 重聽</button>
+                </div>
+                <p class="font-en text-sm font-semibold" style="color:var(--fg);">${C().escapeHtml(episode.bonus_improv_line.en)}</p>
+                <p class="font-serif-zh text-xs" style="color:var(--muted);">${C().escapeHtml(episode.bonus_improv_line.zh)}</p>
+              </div>
+            ` : (prevLine && prevLine.speaker === 'A') || (curLine && curLine.speaker === 'A') ? `
+              ${(() => {
+                const aLine = (curLine && curLine.speaker === 'A') ? curLine : prevLine;
+                return `
+                  <div class="p-3.5 rounded-2xl space-y-1" style="background:var(--elevated);border-left:3px solid var(--sage);">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold" style="color:var(--sage);">${C().escapeHtml(spkA.name)} (${C().escapeHtml(aLine.emotion_zh || '')})</span>
+                      <button onclick="DTDrama.replayLastRoleA()" class="px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">🔊 重聽</button>
+                    </div>
+                    <p class="font-en text-sm" style="color:var(--fg);">${C().escapeHtml(aLine.en)}</p>
+                    <p class="font-serif-zh text-xs" style="color:var(--muted);">${C().escapeHtml(aLine.zh)}</p>
+                  </div>
+                `;
+              })()}
+            ` : ''}
+
+            <!-- Role B Prompt & Auto-Handover -->
+            ${waitingForUser ? `
+              <div class="p-4 rounded-2xl space-y-3" style="background:var(--accent-soft);outline:1.5px solid var(--accent);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold" style="color:var(--accent);">🎤 輪到你接演 ${C().escapeHtml(spkB.name)}（Role B）！</span>
+                  ${curLine ? `<span class="text-[11px] px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">情緒：${C().escapeHtml(curLine.emotion_zh || '自然回應')}</span>` : ''}
+                </div>
+
+                ${isBonus ? `
+                  <p class="text-xs font-serif-zh" style="color:var(--fg);">即興用 1–2 句自然英文接招，試著塞入至少 1 個上方目標字！</p>
+                ` : actingTier === 'L1' || actingPeek ? `
+                  <div class="p-3 rounded-xl space-y-1" style="background:var(--card);">
+                    <p class="font-en text-sm font-semibold leading-relaxed" style="color:var(--fg);">${highlightWordsInText(curLine.en, episode.target_words)}</p>
+                    <p class="font-serif-zh text-xs" style="color:var(--muted);">${C().escapeHtml(curLine.zh)}</p>
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl space-y-1.5" style="background:var(--card);">
+                    <div class="text-xs font-serif-zh" style="color:var(--fg);">中文意思：${C().escapeHtml(curLine.zh)}</div>
+                    ${curLine.used_target_words?.length ? `<div class="text-xs">必用目標字：${curLine.used_target_words.map(w => `<span class="font-en font-bold mx-0.5" style="color:var(--accent);">${C().escapeHtml(w)}</span>`).join('、')}</div>` : ''}
+                    <button onclick="DTDrama.toggleActingPeek()" class="text-[11px] underline" style="color:var(--muted);">偷看原台詞</button>
+                  </div>
+                `}
+
+                <button id="btn-acting-mic" onclick="DTDrama.micRoleB()" class="btn-press w-full py-3 rounded-xl text-xs font-bold"
+                  style="background:var(--accent);color:var(--accent-fg);">🎤 按住開演（唸出 Role B 台詞）</button>
+
+                <div class="flex gap-2">
+                  <input id="acting-input" type="text" placeholder="或直接輸入你的英文台詞..." onkeydown="if(event.key==='Enter') DTDrama.submitRoleBInput()"
+                    class="flex-1 rounded-xl px-3 py-2 text-xs font-en outline-none" style="background:var(--card);color:var(--fg);" />
+                  <button onclick="DTDrama.submitRoleBInput()" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold"
+                    style="background:var(--card);color:var(--accent);">送出</button>
+                </div>
+                ${isBonus ? `<div class="text-right"><button onclick="DTDrama.skipBonusImprov()" class="text-[11px] underline" style="color:var(--muted);">略過加戲直接殺青</button></div>` : ''}
+              </div>
+            ` : `
+              <div class="p-3 rounded-2xl text-center text-xs" style="background:var(--elevated);color:var(--muted);">
+                🔊 ${C().escapeHtml(spkA.name)} 正在說台詞，說完將自動輪到你...
+              </div>
+            `}
+          `}
+        `}
+      </div>
+    `;
+  }
+
+  return {
+    openModal,
+    closeModal,
+    stopPlayback,
+    setDramaMode,
+    toggleCondExpanded,
+    setScene,
+    setLevel,
+    setPracticeMode,
+    toggleZh,
+    resetSeason,
+    scrollToHistory,
+    rerollTargetWords,
+    swapTargetWord,
+    loadRecent,
+    togglePinRecent,
+    deleteRecent,
+    generateEpisode,
+    hasPreparedToday,
+    prepareForToday,
+    cancelGeneration,
+    playSinglePass,
+    playCommute3Rounds,
+    togglePausePlayback,
+    resetPlayback,
+    upgradeToGeminiAudio,
+    cancelTtsUpgrade,
+    speakLine,
+    setActingTier,
+    startActing,
+    replayLastRoleA,
+    toggleActingPeek,
+    micRoleB,
+    submitRoleBInput,
+    skipBonusImprov,
+    render
+  };
+})();
