@@ -911,20 +911,20 @@ Return ONLY pure JSON:
         <div class="v5-card p-5 sm:p-6 space-y-4">
           <!-- Scheme B Two-Layer Playback Control Card (Zero-shift fixed min-height) -->
           <div class="rounded-2xl overflow-hidden border border-white/[0.06]" style="background:var(--elevated);">
-            <div class="relative min-h-[68px] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5">
-              <div class="min-w-0 flex-1 flex items-center gap-2.5">
+            <div class="relative min-h-[68px] px-3.5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="min-w-0 flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isPaused ? '' : 'animate-pulse'}"
                   style="background:${isPaused ? 'var(--muted)' : 'var(--accent)'};"></span>
-                <div class="min-w-0">
+                <div class="min-w-0 flex-1">
                   <div id="listen-seg-progress" class="tabular-nums text-xs font-semibold truncate" style="color: var(--fg);">
-                    ${isPaused ? `已暫停 · 第 ${currentSegIdx || 1} / ${totalSegs} 段` : `第 ${currentSegIdx || 1} / ${totalSegs} 段`}
+                    ${isPaused ? `已暫停 · 第 ${currentSegIdx || 1} / ${totalSegs} 段` : `播放中：第 ${currentSegIdx || 1} / ${totalSegs} 段`}
                   </div>
                   <div class="text-[11px] truncate" style="color:var(--muted);">
                     ${useGeminiAudio ? '真人雙人音檔' : '系統語音'} · ${practicePauseMode ? '練習模式' : '實戰模式'}
                   </div>
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center justify-end gap-1.5 shrink-0">
                 <button id="btn-listen-pause" onclick="DTListening.togglePauseStage2()" ${canPause ? '' : 'disabled'}
                   class="btn-press h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap disabled:opacity-40"
                   style="${isPaused ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--fg);border:1px solid rgba(255,255,255,0.1);'}">
@@ -1248,7 +1248,8 @@ Return ONLY pure JSON:
       updateReplaySegmentUI();
       return;
     }
-    const seg = (pack.segments || []).find(s => s.seg_id === segId);
+    const segIdx = (pack.segments || []).findIndex(s => s.seg_id === segId);
+    const seg = segIdx >= 0 ? pack.segments[segIdx] : null;
     if (!seg) return;
     const speakers = pack.speakers || {};
     const speakerKeys = Object.keys(speakers);
@@ -1260,20 +1261,35 @@ Return ONLY pure JSON:
     const combinedRate = Math.max(0.75, Math.min(1.25, pace.rate + (cast.rateDelta || 0)));
     playingSegId = segId;
     updateReplaySegmentUI();
-    V().speak(seg.text, {
-      module: 'listening',
-      useGeminiTTS: false,
-      accent: spk.accent,
-      speakerIndex: spkIdx,
-      gender: cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
-      rate: combinedRate,
-      onEnd: () => {
-        if (playingSegId === segId) {
-          playingSegId = null;
-          updateReplaySegmentUI();
-        }
+
+    const finishReplay = () => {
+      if (playingSegId === segId) {
+        playingSegId = null;
+        updateReplaySegmentUI();
       }
-    });
+    };
+    const playFallbackSystem = () => {
+      V().speak(seg.text, {
+        module: 'listening',
+        useGeminiTTS: false,
+        accent: spk.accent,
+        speakerIndex: spkIdx,
+        gender: cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
+        rate: combinedRate,
+        onEnd: finishReplay
+      });
+    };
+
+    const msSpec = (isGeminiCached || useGeminiAudio) ? buildDialogueSpec(pack) : null;
+    if (msSpec && V().playMultiSpeakerSegment) {
+      V().playMultiSpeakerSegment(msSpec, segIdx, {
+        playbackRate: pace.rate,
+        onEnd: finishReplay,
+        onFallback: playFallbackSystem
+      });
+      return;
+    }
+    playFallbackSystem();
   }
 
   function saveSegmentToSRS(segId, silent = false) {

@@ -287,7 +287,110 @@ window.DTVoice = (() => {
       let sc = 0;
       if (ageId && v.ageIds.includes(ageId)) sc += 3;
       if (texture && v.texture === texture) sc += 2;
-      return { v, sc };
+      function findNearestSilenceSec(audioBuf, targetSec, searchRadiusSec = 1.2) {
+    const sr = audioBuf.sampleRate;
+    const ch = audioBuf.getChannelData(0);
+    const winSamples = Math.max(1, Math.floor(sr * 0.03)); // 30ms RMS window
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sr));
+    const maxSample = Math.min(ch.length - winSamples, Math.floor((targetSec + searchRadiusSec) * sr));
+    if (maxSample <= minSample) return Math.max(0, Math.min(audioBuf.duration, targetSec));
+
+    let bestSample = Math.floor(targetSec * sr);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const v = ch[i + j];
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      // Slight bias toward targetSec so we don't jump too far across unrelated silence
+      const distSec = Math.abs((i / sr) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sr;
+  }
+
+  async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
+    unlockIOSAudio();
+    stopAll();
+    queueCancelled = false;
+    const parsedSpec = getMultiSpeakerCacheKey(dialogueSpec);
+    if (!parsedSpec || segIdx < 0 || segIdx >= parsedSpec.turns.length) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const { key, turns } = parsedSpec;
+    let entry = geminiAudioCache.get(key);
+    if (!entry) {
+      const idbHit = await idbGetAudio(key);
+      if (idbHit && idbHit.wavBuf) {
+        entry = { wavBuf: idbHit.wavBuf, audioBuf: null, model: (idbHit.model || 'cached') + ' (快取)' };
+        geminiAudioCache.set(key, entry);
+      }
+    }
+    if (queueCancelled) return false;
+    if (!entry || (!entry.audioBuf && !entry.wavBuf)) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const ctx = ensureAudioContext();
+    if (!ctx) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (!entry.audioBuf && entry.wavBuf) {
+        entry.audioBuf = await ctx.decodeAudioData(entry.wavBuf.slice(0));
+      }
+      if (!entry.audioBuf || queueCancelled) {
+        if (!queueCancelled && opts.onFallback) opts.onFallback();
+        return false;
+      }
+      const dur = entry.audioBuf.duration;
+      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      const bounds = weights.map(w => {
+        const s = acc / totalWeight;
+        acc += w;
+        return { start: s, end: acc / totalWeight };
+      });
+      const b = bounds[segIdx];
+      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
+      const playDur = Math.max(0.4, endSec - startSec);
+
+      const src = ctx.createBufferSource();
+      src.buffer = entry.audioBuf;
+      src.playbackRate.value = opts.playbackRate || 1.0;
+      src.connect(ctx.destination);
+      activeSource = src;
+      activeAudioPaused = false;
+      updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+      src.onended = () => {
+        if (activeSource === src) {
+          activeSource = null;
+          activeAudioPaused = false;
+        }
+        if (!queueCancelled && opts.onEnd) opts.onEnd();
+      };
+      src.start(0, startSec, playDur);
+      return true;
+    } catch (e) {
+      if (activeSource) activeSource = null;
+      if (!queueCancelled && opts.onFallback) opts.onFallback();
+      return false;
+    }
+  }
+
+  return { v, sc };
     }).sort((a, b) => b.sc - a.sc);
 
     const bestScore = scored[0]?.sc ?? 0;
@@ -484,7 +587,110 @@ window.DTVoice = (() => {
     if (desiredGender === 'M' || desiredGender === 'F') {
       const anyGender = pickFromPool(allEnglishVoices, hasExcl);
       if (anyGender && inferWebSpeechGender(anyGender) === desiredGender) {
-        return { voice: anyGender, pitch: 1.0 };
+        function findNearestSilenceSec(audioBuf, targetSec, searchRadiusSec = 1.2) {
+    const sr = audioBuf.sampleRate;
+    const ch = audioBuf.getChannelData(0);
+    const winSamples = Math.max(1, Math.floor(sr * 0.03)); // 30ms RMS window
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sr));
+    const maxSample = Math.min(ch.length - winSamples, Math.floor((targetSec + searchRadiusSec) * sr));
+    if (maxSample <= minSample) return Math.max(0, Math.min(audioBuf.duration, targetSec));
+
+    let bestSample = Math.floor(targetSec * sr);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const v = ch[i + j];
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      // Slight bias toward targetSec so we don't jump too far across unrelated silence
+      const distSec = Math.abs((i / sr) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sr;
+  }
+
+  async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
+    unlockIOSAudio();
+    stopAll();
+    queueCancelled = false;
+    const parsedSpec = getMultiSpeakerCacheKey(dialogueSpec);
+    if (!parsedSpec || segIdx < 0 || segIdx >= parsedSpec.turns.length) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const { key, turns } = parsedSpec;
+    let entry = geminiAudioCache.get(key);
+    if (!entry) {
+      const idbHit = await idbGetAudio(key);
+      if (idbHit && idbHit.wavBuf) {
+        entry = { wavBuf: idbHit.wavBuf, audioBuf: null, model: (idbHit.model || 'cached') + ' (快取)' };
+        geminiAudioCache.set(key, entry);
+      }
+    }
+    if (queueCancelled) return false;
+    if (!entry || (!entry.audioBuf && !entry.wavBuf)) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const ctx = ensureAudioContext();
+    if (!ctx) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (!entry.audioBuf && entry.wavBuf) {
+        entry.audioBuf = await ctx.decodeAudioData(entry.wavBuf.slice(0));
+      }
+      if (!entry.audioBuf || queueCancelled) {
+        if (!queueCancelled && opts.onFallback) opts.onFallback();
+        return false;
+      }
+      const dur = entry.audioBuf.duration;
+      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      const bounds = weights.map(w => {
+        const s = acc / totalWeight;
+        acc += w;
+        return { start: s, end: acc / totalWeight };
+      });
+      const b = bounds[segIdx];
+      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
+      const playDur = Math.max(0.4, endSec - startSec);
+
+      const src = ctx.createBufferSource();
+      src.buffer = entry.audioBuf;
+      src.playbackRate.value = opts.playbackRate || 1.0;
+      src.connect(ctx.destination);
+      activeSource = src;
+      activeAudioPaused = false;
+      updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+      src.onended = () => {
+        if (activeSource === src) {
+          activeSource = null;
+          activeAudioPaused = false;
+        }
+        if (!queueCancelled && opts.onEnd) opts.onEnd();
+      };
+      src.start(0, startSec, playDur);
+      return true;
+    } catch (e) {
+      if (activeSource) activeSource = null;
+      if (!queueCancelled && opts.onFallback) opts.onFallback();
+      return false;
+    }
+  }
+
+  return { voice: anyGender, pitch: 1.0 };
       }
     }
 
@@ -502,7 +708,110 @@ window.DTVoice = (() => {
     }
 
     const anyNonExcl = pickFromPool(allEnglishVoices, false);
-    return { voice: anyNonExcl || allEnglishVoices[0] || null, pitch: 1.0 };
+    function findNearestSilenceSec(audioBuf, targetSec, searchRadiusSec = 1.2) {
+    const sr = audioBuf.sampleRate;
+    const ch = audioBuf.getChannelData(0);
+    const winSamples = Math.max(1, Math.floor(sr * 0.03)); // 30ms RMS window
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sr));
+    const maxSample = Math.min(ch.length - winSamples, Math.floor((targetSec + searchRadiusSec) * sr));
+    if (maxSample <= minSample) return Math.max(0, Math.min(audioBuf.duration, targetSec));
+
+    let bestSample = Math.floor(targetSec * sr);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const v = ch[i + j];
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      // Slight bias toward targetSec so we don't jump too far across unrelated silence
+      const distSec = Math.abs((i / sr) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sr;
+  }
+
+  async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
+    unlockIOSAudio();
+    stopAll();
+    queueCancelled = false;
+    const parsedSpec = getMultiSpeakerCacheKey(dialogueSpec);
+    if (!parsedSpec || segIdx < 0 || segIdx >= parsedSpec.turns.length) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const { key, turns } = parsedSpec;
+    let entry = geminiAudioCache.get(key);
+    if (!entry) {
+      const idbHit = await idbGetAudio(key);
+      if (idbHit && idbHit.wavBuf) {
+        entry = { wavBuf: idbHit.wavBuf, audioBuf: null, model: (idbHit.model || 'cached') + ' (快取)' };
+        geminiAudioCache.set(key, entry);
+      }
+    }
+    if (queueCancelled) return false;
+    if (!entry || (!entry.audioBuf && !entry.wavBuf)) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const ctx = ensureAudioContext();
+    if (!ctx) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (!entry.audioBuf && entry.wavBuf) {
+        entry.audioBuf = await ctx.decodeAudioData(entry.wavBuf.slice(0));
+      }
+      if (!entry.audioBuf || queueCancelled) {
+        if (!queueCancelled && opts.onFallback) opts.onFallback();
+        return false;
+      }
+      const dur = entry.audioBuf.duration;
+      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      const bounds = weights.map(w => {
+        const s = acc / totalWeight;
+        acc += w;
+        return { start: s, end: acc / totalWeight };
+      });
+      const b = bounds[segIdx];
+      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
+      const playDur = Math.max(0.4, endSec - startSec);
+
+      const src = ctx.createBufferSource();
+      src.buffer = entry.audioBuf;
+      src.playbackRate.value = opts.playbackRate || 1.0;
+      src.connect(ctx.destination);
+      activeSource = src;
+      activeAudioPaused = false;
+      updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+      src.onended = () => {
+        if (activeSource === src) {
+          activeSource = null;
+          activeAudioPaused = false;
+        }
+        if (!queueCancelled && opts.onEnd) opts.onEnd();
+      };
+      src.start(0, startSec, playDur);
+      return true;
+    } catch (e) {
+      if (activeSource) activeSource = null;
+      if (!queueCancelled && opts.onFallback) opts.onFallback();
+      return false;
+    }
+  }
+
+  return { voice: anyNonExcl || allEnglishVoices[0] || null, pitch: 1.0 };
   }
 
   function clearQueueTimers() {
@@ -879,6 +1188,15 @@ window.DTVoice = (() => {
     }
   }
 
+  function getMultiSpeakerCacheKey(dialogueSpec = {}) {
+    const speakers = Array.isArray(dialogueSpec.speakers) ? dialogueSpec.speakers : [];
+    const turns = Array.isArray(dialogueSpec.turns) ? dialogueSpec.turns.filter(t => String(t.text || '').trim()) : [];
+    if (speakers.length !== 2 || turns.length < 2) return null;
+    const spkSig = speakers.map(s => `${s.alias}:${s.voiceName}:${s.style || ''}`).join(',');
+    const turnSig = turns.map(t => `${t.speaker}:${t.style || ''}:${String(t.text).trim()}`).join('|');
+    return { key: `MULTI|${spkSig}|${turnSig}`, speakers, turns };
+  }
+
   async function synthesizeMultiSpeakerTTS(dialogueSpec = {}, ttsOpts = {}) {
     if (Date.now() < geminiTtsCooldownUntil) {
       lastTtsError = 'Gemini TTS 429 冷卻中（請稍候或至設定重置）';
@@ -891,16 +1209,12 @@ window.DTVoice = (() => {
       return null;
     }
 
-    const speakers = Array.isArray(dialogueSpec.speakers) ? dialogueSpec.speakers : [];
-    const turns = Array.isArray(dialogueSpec.turns) ? dialogueSpec.turns.filter(t => String(t.text || '').trim()) : [];
-    if (speakers.length !== 2 || turns.length < 2) {
+    const parsedSpec = getMultiSpeakerCacheKey(dialogueSpec);
+    if (!parsedSpec) {
       lastTtsError = '對話格式不支援雙人合成';
       return null;
     }
-
-    const spkSig = speakers.map(s => `${s.alias}:${s.voiceName}:${s.style || ''}`).join(',');
-    const turnSig = turns.map(t => `${t.speaker}:${t.style || ''}:${String(t.text).trim()}`).join('|');
-    const key = `MULTI|${spkSig}|${turnSig}`;
+    const { key, speakers, turns } = parsedSpec;
 
     if (geminiAudioCache.has(key)) return geminiAudioCache.get(key);
     if (geminiInflight.has(key)) return geminiInflight.get(key);
@@ -1528,7 +1842,110 @@ window.DTVoice = (() => {
         const turnBounds = weights.map(w => {
           const start = acc / totalWeight;
           acc += w;
-          return { start, end: acc / totalWeight };
+          function findNearestSilenceSec(audioBuf, targetSec, searchRadiusSec = 1.2) {
+    const sr = audioBuf.sampleRate;
+    const ch = audioBuf.getChannelData(0);
+    const winSamples = Math.max(1, Math.floor(sr * 0.03)); // 30ms RMS window
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sr));
+    const maxSample = Math.min(ch.length - winSamples, Math.floor((targetSec + searchRadiusSec) * sr));
+    if (maxSample <= minSample) return Math.max(0, Math.min(audioBuf.duration, targetSec));
+
+    let bestSample = Math.floor(targetSec * sr);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const v = ch[i + j];
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      // Slight bias toward targetSec so we don't jump too far across unrelated silence
+      const distSec = Math.abs((i / sr) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sr;
+  }
+
+  async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
+    unlockIOSAudio();
+    stopAll();
+    queueCancelled = false;
+    const parsedSpec = getMultiSpeakerCacheKey(dialogueSpec);
+    if (!parsedSpec || segIdx < 0 || segIdx >= parsedSpec.turns.length) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const { key, turns } = parsedSpec;
+    let entry = geminiAudioCache.get(key);
+    if (!entry) {
+      const idbHit = await idbGetAudio(key);
+      if (idbHit && idbHit.wavBuf) {
+        entry = { wavBuf: idbHit.wavBuf, audioBuf: null, model: (idbHit.model || 'cached') + ' (快取)' };
+        geminiAudioCache.set(key, entry);
+      }
+    }
+    if (queueCancelled) return false;
+    if (!entry || (!entry.audioBuf && !entry.wavBuf)) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const ctx = ensureAudioContext();
+    if (!ctx) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (!entry.audioBuf && entry.wavBuf) {
+        entry.audioBuf = await ctx.decodeAudioData(entry.wavBuf.slice(0));
+      }
+      if (!entry.audioBuf || queueCancelled) {
+        if (!queueCancelled && opts.onFallback) opts.onFallback();
+        return false;
+      }
+      const dur = entry.audioBuf.duration;
+      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      const bounds = weights.map(w => {
+        const s = acc / totalWeight;
+        acc += w;
+        return { start: s, end: acc / totalWeight };
+      });
+      const b = bounds[segIdx];
+      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
+      const playDur = Math.max(0.4, endSec - startSec);
+
+      const src = ctx.createBufferSource();
+      src.buffer = entry.audioBuf;
+      src.playbackRate.value = opts.playbackRate || 1.0;
+      src.connect(ctx.destination);
+      activeSource = src;
+      activeAudioPaused = false;
+      updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+      src.onended = () => {
+        if (activeSource === src) {
+          activeSource = null;
+          activeAudioPaused = false;
+        }
+        if (!queueCancelled && opts.onEnd) opts.onEnd();
+      };
+      src.start(0, startSec, playDur);
+      return true;
+    } catch (e) {
+      if (activeSource) activeSource = null;
+      if (!queueCancelled && opts.onFallback) opts.onFallback();
+      return false;
+    }
+  }
+
+  return { start, end: acc / totalWeight };
         });
         let lastTurnIdx = -1;
 
@@ -1593,6 +2010,109 @@ window.DTVoice = (() => {
     });
   }
 
+  function findNearestSilenceSec(audioBuf, targetSec, searchRadiusSec = 1.2) {
+    const sr = audioBuf.sampleRate;
+    const ch = audioBuf.getChannelData(0);
+    const winSamples = Math.max(1, Math.floor(sr * 0.03)); // 30ms RMS window
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sr));
+    const maxSample = Math.min(ch.length - winSamples, Math.floor((targetSec + searchRadiusSec) * sr));
+    if (maxSample <= minSample) return Math.max(0, Math.min(audioBuf.duration, targetSec));
+
+    let bestSample = Math.floor(targetSec * sr);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const v = ch[i + j];
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      // Slight bias toward targetSec so we don't jump too far across unrelated silence
+      const distSec = Math.abs((i / sr) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sr;
+  }
+
+  async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
+    unlockIOSAudio();
+    stopAll();
+    queueCancelled = false;
+    const parsedSpec = getMultiSpeakerCacheKey(dialogueSpec);
+    if (!parsedSpec || segIdx < 0 || segIdx >= parsedSpec.turns.length) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const { key, turns } = parsedSpec;
+    let entry = geminiAudioCache.get(key);
+    if (!entry) {
+      const idbHit = await idbGetAudio(key);
+      if (idbHit && idbHit.wavBuf) {
+        entry = { wavBuf: idbHit.wavBuf, audioBuf: null, model: (idbHit.model || 'cached') + ' (快取)' };
+        geminiAudioCache.set(key, entry);
+      }
+    }
+    if (queueCancelled) return false;
+    if (!entry || (!entry.audioBuf && !entry.wavBuf)) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const ctx = ensureAudioContext();
+    if (!ctx) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (!entry.audioBuf && entry.wavBuf) {
+        entry.audioBuf = await ctx.decodeAudioData(entry.wavBuf.slice(0));
+      }
+      if (!entry.audioBuf || queueCancelled) {
+        if (!queueCancelled && opts.onFallback) opts.onFallback();
+        return false;
+      }
+      const dur = entry.audioBuf.duration;
+      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      const bounds = weights.map(w => {
+        const s = acc / totalWeight;
+        acc += w;
+        return { start: s, end: acc / totalWeight };
+      });
+      const b = bounds[segIdx];
+      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
+      const playDur = Math.max(0.4, endSec - startSec);
+
+      const src = ctx.createBufferSource();
+      src.buffer = entry.audioBuf;
+      src.playbackRate.value = opts.playbackRate || 1.0;
+      src.connect(ctx.destination);
+      activeSource = src;
+      activeAudioPaused = false;
+      updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+      src.onended = () => {
+        if (activeSource === src) {
+          activeSource = null;
+          activeAudioPaused = false;
+        }
+        if (!queueCancelled && opts.onEnd) opts.onEnd();
+      };
+      src.start(0, startSec, playDur);
+      return true;
+    } catch (e) {
+      if (activeSource) activeSource = null;
+      if (!queueCancelled && opts.onFallback) opts.onFallback();
+      return false;
+    }
+  }
+
   return {
     TTS_MODELS,
     GEMINI_VOICES,
@@ -1618,6 +2138,7 @@ window.DTVoice = (() => {
     speak,
     playQueue,
     playMultiSpeakerDialogue,
+    playMultiSpeakerSegment,
     stopAll,
     startMic,
     stopMic

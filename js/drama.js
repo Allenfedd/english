@@ -816,7 +816,13 @@ Return strict JSON ONLY matching this exact schema:
     const line = episode?.dialogue?.[idx];
     if (!line) return;
     stopPlayback();
-    V().speak(line.en, { ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.96), useGeminiTTS: false });
+    const fallbackSys = () => V().speak(line.en, { ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.96), useGeminiTTS: false });
+    const msSpec = (isGeminiCached || useGeminiAudio) ? buildDramaMultiSpec(0.98) : null;
+    if (msSpec && V().playMultiSpeakerSegment) {
+      V().playMultiSpeakerSegment(msSpec, idx, { playbackRate: 0.98, onFallback: fallbackSys });
+      return;
+    }
+    fallbackSys();
   }
 
   /* ---- Acting Mode (You Play Role B, L1 / L2 / L3 + Auto-Handover) ---- */
