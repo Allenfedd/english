@@ -1588,8 +1588,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
   function playSegRate(segId, rate) {
     segLastRate[segId] = rate;
-    replaySegment(segId, rate);
     render();
+    replaySegment(segId, rate);
   }
 
   function markSegUnderstood(segId) {
@@ -1601,7 +1601,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     }
     segDiagDone[segId] = 'understood';
     revealedSegs.add(segId);
-    C().toast(rate < 0.95 ? '已標記：弱讀/連音造成卡關，慢速後聽懂' : '已標記：1.0x 原速聽懂 ✓');
+    C().showToast(rate < 0.95 ? '已標記：弱讀/連音造成卡關，慢速後聽懂' : '已標記：1.0x 原速聽懂 ✓');
     render();
   }
 

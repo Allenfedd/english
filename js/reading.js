@@ -55,6 +55,8 @@ window.DTReading = (() => {
   let microWriteText = '';
   let microWriteFeedback = null;
   let microWriteLoading = false;
+  let paraZhHelp = new Set();
+  let zhHelpCount = 0;
 
   // AI generation state
   let isGenerating = false;
@@ -619,11 +621,15 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               <p class="font-reading text-[18px] md:text-[19px] leading-[1.78]" style="color: var(--fg-soft);">
                 ${chunkPacerMode ? renderPacerPara(p) : tokenizeInteractive(p.text, p.text.slice(0, 220))}
               </p>
-              ${showStage1Zh && p.zh ? `
+              ${(showStage1Zh || paraZhHelp.has(p.p_id)) && p.zh ? `
                 <p class="font-serif-zh text-[13.5px] leading-relaxed pl-3 border-l-2" style="border-color:var(--accent-soft);color:var(--muted);">
                   ${C().escapeHtml(p.zh)}
                 </p>
-              ` : ''}
+              ` : (p.zh ? `
+                <button onclick="DTReading.revealParaZh('${C().escapeAttr(p.p_id)}')" class="text-[11px] opacity-70 hover:opacity-100 underline" style="color:var(--muted);">
+                  這段卡住？點此求救中文${zhHelpCount > 0 ? `（已求救 ${zhHelpCount} 次）` : ''}
+                </button>
+              ` : '')}
             </div>
           `).join('')}
         </div>
@@ -1413,10 +1419,21 @@ Return ONLY pure JSON:
   function toggleChunkPacer() {
     chunkPacerMode = !chunkPacerMode;
     pacerIdx = 0;
+    if (chunkPacerMode) {
+      pacerWpm = Math.min(260, Math.max(150, Math.round((lastWPM || 165) * 1.1)));
+    }
     if (!chunkPacerMode && pacerTimerInt) {
       clearInterval(pacerTimerInt);
       pacerTimerInt = null;
       pacerRunning = false;
+    }
+    render();
+  }
+
+  function revealParaZh(pId) {
+    if (!paraZhHelp.has(pId)) {
+      paraZhHelp.add(pId);
+      zhHelpCount += 1;
     }
     render();
   }
@@ -1546,6 +1563,7 @@ Return pure JSON ONLY:
     selectXray,
     toggleXray,
     toggleChunkPacer,
+    revealParaZh,
     setPacerWpm,
     stepPacer,
     toggleEvidenceFirst,

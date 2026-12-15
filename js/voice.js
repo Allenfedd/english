@@ -17,6 +17,7 @@ window.DTVoice = (() => {
   let lastTtsErrorNotified = false;
   let preferredTtsModel = null;
   let geminiTtsCooldownUntil = 0;
+  let lastSynthCancelTs = 0;
   const geminiAudioCache = new Map(); // cacheKey -> { wavBuf, audioBuf, model }
   const geminiInflight = new Map();   // cacheKey -> Promise<ArrayBuffer|null>
 
@@ -363,9 +364,10 @@ window.DTVoice = (() => {
         return { start: s, end: acc / totalWeight };
       });
       const b = bounds[segIdx];
-      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
-      const playDur = Math.max(0.4, endSec - startSec);
+      const playDur = Math.max(0.5, endSec - startSec);
 
       const src = ctx.createBufferSource();
       src.buffer = entry.audioBuf;
@@ -663,9 +665,10 @@ window.DTVoice = (() => {
         return { start: s, end: acc / totalWeight };
       });
       const b = bounds[segIdx];
-      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
-      const playDur = Math.max(0.4, endSec - startSec);
+      const playDur = Math.max(0.5, endSec - startSec);
 
       const src = ctx.createBufferSource();
       src.buffer = entry.audioBuf;
@@ -784,9 +787,10 @@ window.DTVoice = (() => {
         return { start: s, end: acc / totalWeight };
       });
       const b = bounds[segIdx];
-      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
-      const playDur = Math.max(0.4, endSec - startSec);
+      const playDur = Math.max(0.5, endSec - startSec);
 
       const src = ctx.createBufferSource();
       src.buffer = entry.audioBuf;
@@ -855,7 +859,10 @@ window.DTVoice = (() => {
     clearQueueTimers();
     stopActiveAudio();
     if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try {
+        window.speechSynthesis.cancel();
+        lastSynthCancelTs = Date.now();
+      } catch (e) {}
     }
   }
 
@@ -1590,8 +1597,10 @@ window.DTVoice = (() => {
       playChunk(false);
     };
 
-    // Delay after mic release (180ms) or speechSynthesis.cancel() (80ms) so browser doesn't drop the new utterance
-    const delayMs = hadMic ? 180 : (cancelledNow ? 80 : 0);
+    // Delay after mic release (180ms) or speechSynthesis.cancel() (120ms) so browser doesn't drop the new utterance
+    const sinceCancel = Date.now() - lastSynthCancelTs;
+    const cancelDelay = cancelledNow || sinceCancel < 120 ? Math.max(90, 120 - sinceCancel) : 0;
+    const delayMs = hadMic ? 180 : cancelDelay;
     if (delayMs > 0) {
       const t = setTimeout(speakChunksSequentially, delayMs);
       queueTimers.push(t);
@@ -1732,9 +1741,10 @@ window.DTVoice = (() => {
       return;
     }
 
-    // Only delay 80ms if we actually cancelled active speech; otherwise run synchronously to preserve user gesture
-    if (wasBusy) {
-      const startTimer = setTimeout(runNext, 80);
+    // Delay after speechSynthesis.cancel() so browser doesn't drop the first utterance
+    const sinceCancel = Date.now() - lastSynthCancelTs;
+    if (wasBusy || sinceCancel < 120) {
+      const startTimer = setTimeout(runNext, Math.max(90, 120 - sinceCancel));
       queueTimers.push(startTimer);
     } else {
       runNext();
@@ -1915,9 +1925,10 @@ window.DTVoice = (() => {
         return { start: s, end: acc / totalWeight };
       });
       const b = bounds[segIdx];
-      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
-      const playDur = Math.max(0.4, endSec - startSec);
+      const playDur = Math.max(0.5, endSec - startSec);
 
       const src = ctx.createBufferSource();
       src.buffer = entry.audioBuf;
@@ -2083,9 +2094,10 @@ window.DTVoice = (() => {
         return { start: s, end: acc / totalWeight };
       });
       const b = bounds[segIdx];
-      const startSec = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
+      const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
-      const playDur = Math.max(0.4, endSec - startSec);
+      const playDur = Math.max(0.5, endSec - startSec);
 
       const src = ctx.createBufferSource();
       src.buffer = entry.audioBuf;
