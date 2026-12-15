@@ -154,6 +154,14 @@ window.DTCore = (() => {
       sitcomHistory: [],
       // Local word lookup cache
       lookupCache: {},
+      // Pedagogical KPI metrics (v6 review)
+      learningMetrics: {
+        latenciesMs: [],
+        errorStats: { weak_form: 0, paraphrase: 0, trap: 0, vocab: 0 },
+        dictationStats: { missedFunc: 0, totalFunc: 0 },
+        part5Matrix: { fastOk: 0, slowOk: 0, fastWrong: 0, slowWrong: 0 },
+        effectiveWpmHistory: []
+      },
       // Vocabulary + sentence_fix items
       words: window.DTData.INITIAL_TODAY_WORDS.map((w, i) => makeWordRecord(w, i, 1))
     };
@@ -400,10 +408,13 @@ window.DTCore = (() => {
     return { added, duplicates };
   }
 
-  function markItemStatus(id, status) {
+  function markItemStatus(id, status, opts = {}) {
     const item = state.words.find(w => w.id === id);
     if (!item) return;
     const today = getTodayStr();
+    const modeMap = { recognition: 0, recall: 1, output: 2, spontaneous: 3 };
+    const reqMode = typeof opts.mode === 'string' && modeMap[opts.mode] !== undefined ? modeMap[opts.mode] : 0;
+
     if (status === 'unarchived') {
       item.status = 'unreviewed';
       item.srsBox = 0;
@@ -411,29 +422,166 @@ window.DTCore = (() => {
     } else if (status === 'archived') {
       item.status = 'archived';
       item.srsBox = 4;
+      item.modeLevel = Math.max(item.modeLevel || 0, 2);
       item.nextReviewDate = addDays(today, 90);
     } else if (status === 'learned') {
+      item.modeLevel = Math.max(item.modeLevel || 0, reqMode);
       if (item.type === 'sentence_fix') {
-        // Sentence fix SRS: 1 -> 3 -> 7 days -> archived
         const fixIntervals = [1, 3, 7, 30];
-        item.srsBox = Math.min(3, item.srsBox + 1);
-        item.status = item.srsBox >= 3 ? 'archived' : 'learned';
+        const maxBox = item.modeLevel >= 2 ? 3 : 2;
+        item.srsBox = Math.min(maxBox, (item.srsBox || 0) + 1);
+        item.status = (item.srsBox >= 3 && item.modeLevel >= 2) ? 'archived' : 'learned';
         item.nextReviewDate = addDays(today, fixIntervals[item.srsBox]);
       } else {
-        item.srsBox = Math.min(4, Math.max(1, item.srsBox + 1));
+        // Only output/spontaneous (modeLevel >= 2) can unlock Box 3 (21d) & Box 4 (90d)
+        const maxBox = item.modeLevel >= 2 ? 4 : 2;
+        item.srsBox = Math.min(maxBox, Math.max(1, (item.srsBox || 0) + 1));
         item.status = 'learned';
         item.nextReviewDate = addDays(today, SRS_INTERVALS[item.srsBox]);
       }
+      if (!Array.isArray(item.reviews)) item.reviews = [];
+      item.reviews.push({ date: today, mode: opts.mode || 'recognition', ok: true, latencyMs: opts.latencyMs || null });
+      if (item.reviews.length > 10) item.reviews = item.reviews.slice(-10);
       incrementDailyCount('reviewed', 1);
     } else {
       item.status = 'review';
-      item.srsBox = 0;
+      item.srsBox = Math.min(1, item.srsBox || 0);
+      item.lapses = (item.lapses || 0) + 1;
+      item.modeLevel = Math.max(0, (item.modeLevel || 0) - 1);
+      if (item.lapses >= 3) item.isLeech = true;
       item.nextReviewDate = addDays(today, 1);
+      if (!Array.isArray(item.reviews)) item.reviews = [];
+      item.reviews.push({ date: today, mode: opts.mode || 'recognition', ok: false, latencyMs: opts.latencyMs || null });
+      if (item.reviews.length > 10) item.reviews = item.reviews.slice(-10);
       incrementDailyCount('reviewed', 1);
     }
     touchStreakToday();
     saveState();
     renderGlobalMetrics();
+  }
+
+  function markWordSpontaneousHit(wordOrKey, latencyMs = null) {
+    const k = normalizeKey(wordOrKey);
+    if (!k) return;
+    const item = state.words.find(w => w.type !== 'sentence_fix' && w.normKey === k);
+    if (!item) return;
+    markItemStatus(item.id, 'learned', { mode: 'spontaneous', latencyMs });
+  }
+
+  function ensureLearningMetrics() {
+    if (!state.learningMetrics || typeof state.learningMetrics !== 'object') {
+      state.learningMetrics = {
+        latenciesMs: [],
+        errorStats: { weak_form: 0, paraphrase: 0, trap: 0, vocab: 0 },
+        dictationStats: { missedFunc: 0, totalFunc: 0 },
+        part5Matrix: { fastOk: 0, slowOk: 0, fastWrong: 0, slowWrong: 0 },
+        effectiveWpmHistory: []
+      };
+    }
+    return state.learningMetrics;
+  }
+
+  function recordLatency(ms) {
+    if (typeof ms !== 'number' || ms <= 0 || ms > 60000) return;
+    const lm = ensureLearningMetrics();
+    lm.latenciesMs.push(Math.round(ms));
+    if (lm.latenciesMs.length > 50) lm.latenciesMs = lm.latenciesMs.slice(-50);
+    saveState();
+  }
+
+  function recordErrorStat(errType) {
+    const lm = ensureLearningMetrics();
+    if (!lm.errorStats) lm.errorStats = { weak_form: 0, paraphrase: 0, trap: 0, vocab: 0 };
+    if (lm.errorStats[errType] !== undefined) {
+      lm.errorStats[errType]++;
+      saveState();
+    }
+  }
+
+  function recordDictationDiff(missedFunc, totalFunc) {
+    if (!totalFunc) return;
+    const lm = ensureLearningMetrics();
+    if (!lm.dictationStats) lm.dictationStats = { missedFunc: 0, totalFunc: 0 };
+    lm.dictationStats.missedFunc += missedFunc;
+    lm.dictationStats.totalFunc += totalFunc;
+    saveState();
+  }
+
+  function recordPart5Matrix(sec, ok) {
+    const lm = ensureLearningMetrics();
+    if (!lm.part5Matrix) lm.part5Matrix = { fastOk: 0, slowOk: 0, fastWrong: 0, slowWrong: 0 };
+    const fast = sec <= 10;
+    if (ok && fast) lm.part5Matrix.fastOk++;
+    else if (ok && !fast) lm.part5Matrix.slowOk++;
+    else if (!ok && fast) lm.part5Matrix.fastWrong++;
+    else lm.part5Matrix.slowWrong++;
+    saveState();
+  }
+
+  function recordEffectiveWpm(wpm, accPct) {
+    if (!wpm || wpm < 20) return;
+    const lm = ensureLearningMetrics();
+    if (!Array.isArray(lm.effectiveWpmHistory)) lm.effectiveWpmHistory = [];
+    const eff = Math.round(wpm * (Math.max(0, Math.min(100, accPct)) / 100));
+    lm.effectiveWpmHistory.push({ date: getTodayStr(), wpm: Math.round(wpm), acc: Math.round(accPct), effectiveWpm: eff });
+    if (lm.effectiveWpmHistory.length > 20) lm.effectiveWpmHistory = lm.effectiveWpmHistory.slice(-20);
+    saveState();
+  }
+
+  function getLearningDashboardStats() {
+    const lm = ensureLearningMetrics();
+    const lats = [...(lm.latenciesMs || [])].sort((a, b) => a - b);
+    const medianLatencyMs = lats.length ? lats[Math.floor(lats.length / 2)] : null;
+    const funcMissPct = lm.dictationStats?.totalFunc
+      ? Math.round((lm.dictationStats.missedFunc / lm.dictationStats.totalFunc) * 100)
+      : null;
+    const effHist = lm.effectiveWpmHistory || [];
+    const latestEffWpm = effHist.length ? effHist[effHist.length - 1].effectiveWpm : null;
+    const day7Eligible = state.words.filter(w => w.type !== 'sentence_fix' && (w.srsBox || 0) >= 2);
+    const day7Passed = day7Eligible.filter(w => (w.modeLevel || 0) >= 2);
+    const day7OutputPct = day7Eligible.length ? Math.round((day7Passed.length / day7Eligible.length) * 100) : null;
+    return {
+      medianLatencyMs,
+      funcMissPct,
+      latestEffWpm,
+      day7OutputPct,
+      errorStats: lm.errorStats || {},
+      part5Matrix: lm.part5Matrix || { fastOk: 0, slowOk: 0, fastWrong: 0, slowWrong: 0 }
+    };
+  }
+
+  function extractChineseGaps(userText, naturalText, contextTitle = '') {
+    const matches = String(userText || '').match(/[\u4e00-\u9fff]+/g);
+    if (!matches || !matches.length || !naturalText) return null;
+    const zhChunk = matches.join(' ');
+    const res = addSentenceFix({
+      subtype: 'speaking',
+      grammarTag: '#Chinglish矯正',
+      original: `你那時想說「${zhChunk}」`,
+      natural: naturalText,
+      tip: `中文缺口紀錄（${contextTitle || '口說實戰'}）：下次直接說這句自然英文`,
+      track: 'TOEIC',
+      level: 'B2',
+      register: '中文缺口'
+    });
+    if (res?.record) {
+      res.record.gapContext = `你那時想說「${zhChunk}」`;
+      saveState();
+    }
+    return zhChunk;
+  }
+
+  function getDueItemsForModule(limit = 4) {
+    const due = getDueCounts();
+    return [...(due.dueWords || []), ...(due.dueFixes || [])].slice(0, limit);
+  }
+
+  function getDailyPrimaryModule() {
+    const dow = new Date().getDay();
+    if (dow === 0) return { id: 'mock', label: '週末 20 分鐘微模考', desc: '計時實戰檢測本週弱點' };
+    if (dow === 1 || dow === 4) return { id: 'listening', label: '今日主戰場：多口音精聽', desc: '先看題 → 一鏡到底 → 診斷階梯' };
+    if (dow === 2 || dow === 5) return { id: 'reading', label: '今日主戰場：精讀與意群掃讀', desc: '意群配速 → 證據先行 → 長難句先切' };
+    return { id: 'drama', label: '今日主戰場：微短劇問答留白', desc: '詞庫單字情境對話＋L3 即興接招' };
   }
 
   function getDueCounts() {
@@ -1253,6 +1401,16 @@ window.DTCore = (() => {
     addSentenceFix,
     addWordsWithDedup,
     markItemStatus,
+    markWordSpontaneousHit,
+    recordLatency,
+    recordErrorStat,
+    recordDictationDiff,
+    recordPart5Matrix,
+    recordEffectiveWpm,
+    getLearningDashboardStats,
+    extractChineseGaps,
+    getDueItemsForModule,
+    getDailyPrimaryModule,
     getDueCounts,
     getRecentHistory,
     pushRecentHistory,

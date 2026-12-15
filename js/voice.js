@@ -1763,9 +1763,14 @@ window.DTVoice = (() => {
     rec.maxAlternatives = 1;
     activeRecognition = rec;
     if (opts.onStart) opts.onStart();
+    rec.onspeechstart = () => {
+      if (opts.onSpeechStart) opts.onSpeechStart();
+    };
     rec.onresult = (e) => {
-      const transcript = e.results?.[0]?.[0]?.transcript || '';
-      if (opts.onResult) opts.onResult(transcript);
+      const res0 = e.results?.[0]?.[0];
+      const transcript = res0?.transcript || '';
+      const confidence = typeof res0?.confidence === 'number' ? res0.confidence : null;
+      if (opts.onResult) opts.onResult(transcript, confidence);
     };
     rec.onerror = () => {
       window.DTCore.showToast('未辨識到語音，可再試一次或直接打字');

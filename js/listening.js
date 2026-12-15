@@ -44,6 +44,16 @@ window.DTListening = (() => {
   let showParaphrase = true;
   let playingSegId = null;
 
+  // P0/P1: Recall-first & diagnostic ladder + dictation + Stage 1 predictions
+  let stage1Predictions = {}; // tag -> boolean
+  let revealedSegs = new Set();
+  let segLastRate = {}; // seg_id -> number (e.g. 1.0, 0.8)
+  let segDiagDone = {}; // seg_id -> 'understood' | 'revealed'
+  let realLifeRevealed = new Set();
+  let dictationSegIdx = 0;
+  let dictationInput = '';
+  let dictationResult = null; // { targetTokens, missedFunc, totalFunc, accuracyPct, html }
+
   // On-demand Gemini TTS track upgrade state (0-quota system voice by default)
   let useGeminiAudio = false;
   let isGeminiCached = false;
@@ -910,7 +920,17 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                 `}
               </div>
             </div>
-            <div>${renderQuestionsBlock(false, true)}</div>
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                <span class="text-[11px] font-medium mr-1" style="color:var(--muted);">考點預判：</span>
+                ${['人/身分', '時間/數字', '原因/動作', '轉折結果'].map(tag => {
+                  const on = !!stage1Predictions[tag];
+                  return `<button onclick="DTListening.togglePrediction('${C().escapeAttr(tag)}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors"
+                    style="${on ? 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);' : 'background:var(--elevated);color:var(--muted);border:1px solid transparent;'}">${C().escapeHtml(tag)}</button>`;
+                }).join('')}
+              </div>
+              ${renderQuestionsBlock(false, true)}
+            </div>
           </div>
         </div>
       </div>
@@ -1093,6 +1113,10 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
         fallbackCards.push(h);
       });
 
+      const isRevealed = revealedSegs.has(seg.seg_id);
+      const diagDone = segDiagDone[seg.seg_id];
+      const segLast = segLastRate[seg.seg_id];
+
       return `
         <div data-seg-id="${C().escapeAttr(seg.seg_id)}" data-teacher-pick="${isTeacherPick ? '1' : '0'}" class="v5-elevated p-4 sm:p-5 space-y-3 transition-colors"
           style="${isPlayingThis ? 'border-left: 3px solid var(--accent); background: var(--card);' : (isTeacherPick ? 'border-left: 3px solid var(--warning);' : 'border-left: 3px solid transparent;')}">
@@ -1100,6 +1124,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
             <div class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="font-semibold truncate">${C().escapeHtml(segAccentLabel)} ${C().escapeHtml(spk.name)}</span>
               ${isTeacherPick ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap" style="background:var(--warning-bg);color:var(--warning);">👩‍🏫 老師畫重點</span>` : ''}
+              ${diagDone ? `<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold whitespace-nowrap" style="background:${diagDone === 'understood' ? 'var(--success-bg)' : 'var(--accent-soft)'};color:${diagDone === 'understood' ? 'var(--success)' : 'var(--accent-hover)'};">${diagDone === 'understood' ? '✓ 已聽懂' : '已記錄弱項'}</span>` : ''}
               <span class="seg-playing-badge inline-flex items-center gap-1 text-xs font-medium ${isPlayingThis ? '' : 'hidden'}" style="color:var(--accent);"><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>播放中</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1111,16 +1136,37 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               <button onclick="DTListening.replaySegment('${C().escapeAttr(seg.seg_id)}')"
                 class="seg-replay-btn btn-press px-3 py-1.5 rounded-lg text-[0.8125rem] font-medium whitespace-nowrap inline-flex items-center gap-1.5"
                 style="${isPlayingThis ? 'background: var(--accent); color: var(--accent-fg);' : 'background: var(--card); color: var(--accent);'}">
-                ${isPlayingThis ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>` : `${C().icon('volume', 'w-3.5 h-3.5')}<span>重播此段</span>`}
+                ${isPlayingThis ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>` : `${C().icon('volume', 'w-3.5 h-3.5')}<span>1.0x 重播</span>`}
               </button>
             </div>
           </div>
-          <p class="font-en text-base md:text-[1.0625rem] leading-[1.7]">${segHtml}</p>
-          ${fallbackCards.length ? `
-            <div class="space-y-1.5 pt-2 border-t v5-divider text-[0.84375rem] leading-relaxed">
-              ${fallbackCards.map(fc => `<div class="font-zh" style="color: var(--muted);">${C().escapeHtml(fc.note_zh)}</div>`).join('')}
+          ${isRevealed ? `
+            <p class="font-en text-base md:text-[1.0625rem] leading-[1.7]">${segHtml}</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 0.8)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--fg-soft);">0.8x 慢速</button>
+              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 1.15)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--accent-hover);">1.15x 加速</button>
+              <button onclick="DTListening.revealSegment('${C().escapeAttr(seg.seg_id)}', true)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.04]" style="color:var(--muted);">收合逐字稿</button>
             </div>
-          ` : ''}
+            ${fallbackCards.length ? `
+              <div class="space-y-1.5 pt-2 border-t v5-divider text-[0.84375rem] leading-relaxed">
+                ${fallbackCards.map(fc => `<div class="font-zh" style="color: var(--muted);">${C().escapeHtml(fc.note_zh)}</div>`).join('')}
+              </div>
+            ` : ''}
+          ` : `
+            <div class="rounded-xl p-3 space-y-2.5 border border-dashed border-white/[0.12]" style="background:rgba(255,255,255,0.02);">
+              <div class="text-xs flex flex-wrap items-center justify-between gap-2" style="color:var(--muted);">
+                <span>診斷階梯：先盲聽重播，靠自己耳朵抓出細節再揭曉逐字稿</span>
+                ${segLast ? `<span class="font-mono text-[11px]" style="color:var(--accent);">上次 ${segLast}x</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 1.0)" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--fg);">1.0x 盲聽</button>
+                <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 0.8)" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--warning);">0.8x 慢速</button>
+                <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 1.15)" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--accent-hover);">1.15x 加速</button>
+                <button onclick="DTListening.markSegUnderstood('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--success-bg);color:var(--success);">✓ 我聽懂了</button>
+                <button onclick="DTListening.revealSegment('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold ml-auto" style="background:var(--accent-soft);color:var(--accent-hover);">揭曉逐字稿</button>
+              </div>
+            </div>
+          `}
         </div>
       `;
     }).join('');
@@ -1158,7 +1204,12 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
         <div class="v5-card p-5 space-y-4 lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">逐段 X 光逐字稿</h3>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold">逐段 X 光逐字稿</h3>
+              <button onclick="DTListening.toggleAllSegs()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--fg-soft);">
+                ${revealedSegs.size >= (pack.segments || []).length ? '全部遮蔽' : '全部揭曉'}
+              </button>
+            </div>
             <div class="flex flex-wrap gap-1.5 text-xs">
               <button onclick="DTListening.toggleHl('signpost')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
                 style="${showSignpost ? 'background:var(--warning-bg);color:var(--warning);' : 'background:var(--elevated);color:var(--muted);'}">🚧 路標詞 ${signpostCount}</button>
@@ -1207,11 +1258,19 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                           <div class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(u.prompt_en || '')}</div>
                           <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.prompt_zh || '')}</div>
                         </div>
-                        <div class="p-2.5 rounded-xl" style="background:rgba(160, 143, 255, 0.08);">
-                          <div class="text-[10.5px] mb-0.5" style="color:var(--accent-hover);">你這樣接：</div>
-                          <div class="font-en font-medium" style="color:var(--fg);">${highlightPhrase(u.reply_en || '', u.phrase)}</div>
-                          <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.reply_zh || '')}</div>
-                        </div>
+                        ${realLifeRevealed.has(idx) ? `
+                          <div class="p-2.5 rounded-xl" style="background:rgba(160, 143, 255, 0.08);">
+                            <div class="text-[10.5px] mb-0.5" style="color:var(--accent-hover);">你這樣接：</div>
+                            <div class="font-en font-medium" style="color:var(--fg);">${highlightPhrase(u.reply_en || '', u.phrase)}</div>
+                            <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.reply_zh || '')}</div>
+                          </div>
+                        ` : `
+                          <button onclick="DTListening.revealRealLife(${idx})" class="btn-press w-full p-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between"
+                            style="background:rgba(160, 143, 255, 0.08);color:var(--accent-hover);border:1px dashed rgba(160, 143, 255, 0.3);">
+                            <span>先自己試著接話（點此揭曉母語者接法）</span>
+                            <span>揭曉 →</span>
+                          </button>
+                        `}
                       </div>
                     </div>
                   `).join('')}
@@ -1274,6 +1333,46 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
             `;
           })()}
 
+          ${(() => {
+            const segs = pack.segments || [];
+            if (!segs.length) return '';
+            const safeIdx = Math.min(dictationSegIdx, segs.length - 1);
+            const dSeg = segs[safeIdx];
+            return `
+              <div class="v5-elevated p-4 space-y-3 border border-white/[0.08]">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold" style="color:var(--accent-hover);">一句精聽聽寫（抓功能詞漏聽）</div>
+                    <div class="text-[11px]" style="color:var(--muted);">聽第 ${safeIdx + 1} 段，直接打出聽到的英文，檢視 a/the/to/of/have 等功能詞是否漏聽</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="DTListening.playSegRate('${C().escapeAttr(dSeg.seg_id)}', 1.0)" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--fg);">1.0x</button>
+                    <button onclick="DTListening.playSegRate('${C().escapeAttr(dSeg.seg_id)}', 0.8)" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--warning);">0.8x</button>
+                    <select onchange="DTListening.setDictationSeg(Number(this.value))" class="dt-field h-8 px-2 text-xs rounded-lg outline-none">
+                      ${segs.map((s, i) => `<option value="${i}" ${i === safeIdx ? 'selected' : ''}>第 ${i + 1} 段</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <textarea rows="2" oninput="DTListening.setDictationInput(this.value)" placeholder="輸入你聽到的這一句英文..."
+                  class="w-full rounded-xl px-3 py-2 text-sm font-en outline-none border border-white/[0.08]"
+                  style="background:var(--card);color:var(--fg);">${C().escapeHtml(dictationInput)}</textarea>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px]" style="color:var(--muted);">寫完後核對，會自動記錄功能詞漏聽率</span>
+                  <button onclick="DTListening.checkDictation()" class="btn-press h-8 px-3.5 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">核對聽寫</button>
+                </div>
+                ${dictationResult ? `
+                  <div class="p-3 rounded-xl space-y-1.5 border border-white/[0.06]" style="background:var(--card);">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                      <span style="color:var(--fg);">功能詞命中率：${dictationResult.totalFunc > 0 ? Math.round(((dictationResult.totalFunc - dictationResult.missedFunc) / dictationResult.totalFunc) * 100) : 100}%（漏 ${dictationResult.missedFunc} / ${dictationResult.totalFunc} 個）</span>
+                      <span style="color:var(--muted);">紅底 = 漏聽或拼錯</span>
+                    </div>
+                    <div class="font-en text-sm leading-relaxed">${dictationResult.html}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          })()}
+
           <div class="space-y-3">${segmentsHtml}</div>
         </div>
       </div>
@@ -1302,9 +1401,9 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     });
   }
 
-  function replaySegment(segId) {
+  function replaySegment(segId, customRate) {
     if (!pack) return;
-    if (playingSegId === segId) {
+    if (playingSegId === segId && !customRate) {
       playingSegId = null;
       V().stopAll();
       updateReplaySegmentUI();
@@ -1320,7 +1419,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     const cast = spk.casting || {};
     const pace = getPaceSpec();
 
-    const combinedRate = Math.max(0.75, Math.min(1.25, pace.rate + (cast.rateDelta || 0)));
+    const targetRate = typeof customRate === 'number' ? customRate : pace.rate;
+    const combinedRate = Math.max(0.65, Math.min(1.3, targetRate + (cast.rateDelta || 0)));
     playingSegId = segId;
     updateReplaySegmentUI();
 
@@ -1345,7 +1445,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     const msSpec = (isGeminiCached || useGeminiAudio) ? buildDialogueSpec(pack) : null;
     if (msSpec && V().playMultiSpeakerSegment) {
       V().playMultiSpeakerSegment(msSpec, segIdx, {
-        playbackRate: pace.rate,
+        playbackRate: targetRate,
         onEnd: finishReplay,
         onFallback: playFallbackSystem
       });
@@ -1481,6 +1581,100 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     render();
   }
 
+  function togglePrediction(tag) {
+    stage1Predictions[tag] = !stage1Predictions[tag];
+    render();
+  }
+
+  function playSegRate(segId, rate) {
+    segLastRate[segId] = rate;
+    replaySegment(segId, rate);
+    render();
+  }
+
+  function markSegUnderstood(segId) {
+    const rate = segLastRate[segId] || 1.0;
+    if (rate < 0.95) {
+      C().recordErrorStat?.('weak_form');
+    } else {
+      C().recordErrorStat?.('paraphrase');
+    }
+    segDiagDone[segId] = 'understood';
+    revealedSegs.add(segId);
+    C().toast(rate < 0.95 ? '已標記：弱讀/連音造成卡關，慢速後聽懂' : '已標記：1.0x 原速聽懂 ✓');
+    render();
+  }
+
+  function revealSegment(segId, collapse) {
+    if (collapse) {
+      revealedSegs.delete(segId);
+      render();
+      return;
+    }
+    if (!segDiagDone[segId]) {
+      const hls = (pack?.xray_highlights || []).filter(h => h.seg_id === segId);
+      const errType = hls.some(h => h.type === 'trap') ? 'trap' : (segLastRate[segId] && segLastRate[segId] < 0.95 ? 'vocab' : 'weak_form');
+      C().recordErrorStat?.(errType);
+      segDiagDone[segId] = 'revealed';
+    }
+    revealedSegs.add(segId);
+    render();
+  }
+
+  function toggleAllSegs() {
+    const segs = pack?.segments || [];
+    if (revealedSegs.size >= segs.length) {
+      revealedSegs.clear();
+    } else {
+      segs.forEach(s => revealedSegs.add(s.seg_id));
+    }
+    render();
+  }
+
+  function revealRealLife(idx) {
+    realLifeRevealed.add(idx);
+    render();
+  }
+
+  function setDictationSeg(idx) {
+    dictationSegIdx = idx;
+    dictationResult = null;
+    render();
+  }
+
+  function setDictationInput(val) {
+    dictationInput = val;
+  }
+
+  function checkDictation() {
+    const segs = pack?.segments || [];
+    const safeIdx = Math.min(dictationSegIdx, Math.max(0, segs.length - 1));
+    const seg = segs[safeIdx];
+    if (!seg) return;
+    const FUNC = new Set(['a','an','the','to','of','in','on','at','for','with','by','is','are','was','were','have','has','had','will','would','can','could','that','which','if','but','and','or']);
+    const norm = w => String(w || '').toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+    const targetWords = String(seg.text || '').split(/\s+/).filter(Boolean);
+    const userWords = String(dictationInput || '').split(/\s+/).map(norm).filter(Boolean);
+    const userBag = [...userWords];
+    let totalFunc = 0;
+    let missedFunc = 0;
+    const html = targetWords.map(raw => {
+      const w = norm(raw);
+      const isFunc = FUNC.has(w);
+      if (isFunc) totalFunc += 1;
+      const pos = userBag.indexOf(w);
+      if (pos !== -1) {
+        userBag.splice(pos, 1);
+        return `<span style="color:var(--success);">${C().escapeHtml(raw)}</span>`;
+      }
+      if (isFunc) missedFunc += 1;
+      return `<span class="px-1 rounded font-semibold underline" style="background:var(--error-bg);color:var(--error);">${C().escapeHtml(raw)}</span>`;
+    }).join(' ');
+    dictationResult = { missedFunc, totalFunc, html };
+    C().recordDictationDiff?.(missedFunc, totalFunc);
+    render();
+  }
+
   return {
     render,
     clearAllTimers,
@@ -1515,6 +1709,15 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     toggleStemWord,
     setAns,
     toggleHl,
+    togglePrediction,
+    playSegRate,
+    markSegUnderstood,
+    revealSegment,
+    toggleAllSegs,
+    revealRealLife,
+    setDictationSeg,
+    setDictationInput,
+    checkDictation,
     replaySegment
   };
 })();

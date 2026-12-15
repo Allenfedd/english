@@ -42,6 +42,20 @@ window.DTReading = (() => {
   let expandedXrayKey = 0; // index in xray_sentences (shown in sticky right-hand inspector)
   let xrayImitation = {}; // { [idx]: { text, feedback } }
 
+  // P0-P3: Chunk pacer, evidence-first lock, recall-before-reveal X-ray, IELTS micro-writing
+  let chunkPacerMode = false;
+  let pacerRunning = false;
+  let pacerIdx = 0;
+  let pacerTimerInt = null;
+  let pacerWpm = 180;
+  let evidenceFirstMode = false;
+  let clickedParas = new Set();
+  let xrayRevealed = new Set();
+  let microWriteOpen = false;
+  let microWriteText = '';
+  let microWriteFeedback = null;
+  let microWriteLoading = false;
+
   // AI generation state
   let isGenerating = false;
   let genError = null;
@@ -51,6 +65,7 @@ window.DTReading = (() => {
 
   function stopReadTimer() {
     if (readTimerInt) { clearInterval(readTimerInt); readTimerInt = null; }
+    if (pacerTimerInt) { clearInterval(pacerTimerInt); pacerTimerInt = null; pacerRunning = false; }
   }
 
   function loadArticle(data, dailyMode = false, skipHistory = false) {
@@ -522,6 +537,24 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     render();
   }
 
+  function splitIntoSenseChunks(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return [];
+    const clauses = raw.split(/(?<=[,;:.!?])\s+/).filter(Boolean);
+    const out = [];
+    clauses.forEach(cl => {
+      const words = cl.split(/\s+/).filter(Boolean);
+      if (words.length <= 6) {
+        out.push(cl);
+      } else {
+        for (let i = 0; i < words.length; i += 5) {
+          out.push(words.slice(i, i + 5).join(' '));
+        }
+      }
+    });
+    return out;
+  }
+
   function renderStage1() {
     const tokenizeInteractive = (text, ctxText) => {
       return String(text || '').split(/(\s+)/).map(tok => {
@@ -532,18 +565,45 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       }).join('');
     };
 
+    let globalChunkOffset = 0;
+    const renderPacerPara = (p) => {
+      const chunks = splitIntoSenseChunks(p.text);
+      const html = chunks.map((ch, i) => {
+        const idx = globalChunkOffset + i;
+        const isCur = idx === pacerIdx;
+        const isPast = idx < pacerIdx;
+        return `<span class="inline px-1 py-0.5 rounded transition-opacity duration-200" style="${isCur ? 'background:var(--accent-soft);color:var(--fg);font-weight:600;' : (isPast ? 'opacity:0.35;color:var(--muted);' : 'color:var(--fg-soft);')}">${C().escapeHtml(ch)}</span> <span style="color:var(--muted);opacity:0.45;">/</span> `;
+      }).join('');
+      globalChunkOffset += chunks.length;
+      return html;
+    };
+
     return `
       <div class="v5-card p-5 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[13px]" style="color: var(--muted);">沉浸閱讀（點擊任意生字可即查）</span>
+            <span class="text-[13px]" style="color: var(--muted);">${chunkPacerMode ? '意群配速器（讀過的意群淡出，防回視）' : '沉浸閱讀（點擊任意生字可即查）'}</span>
             <span id="read-timer-clock" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-md bg-white/[0.05]" style="color: var(--accent-hover);">${formatSec(elapsedSec)}</span>
           </div>
-          <button onclick="DTReading.toggleStage1Zh()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
-            style="color: ${showStage1Zh ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
-            ${showStage1Zh ? C().icon('eyeOff', 'w-3.5 h-3.5') : C().icon('eye', 'w-3.5 h-3.5')}
-            <span>${stage1ZhLoading ? '載入翻譯中...' : (showStage1Zh ? '隱藏中文對照' : '顯示中文對照')}</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="DTReading.toggleChunkPacer()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+              style="${chunkPacerMode ? 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);' : 'background:rgba(255,255,255,0.06);color:var(--fg-soft);'}">
+              <span>${chunkPacerMode ? '關閉配速器' : '意群配速器'}</span>
+            </button>
+            ${chunkPacerMode ? `
+              <select onchange="DTReading.setPacerWpm(Number(this.value))" class="dt-field h-8 px-2 text-xs rounded-lg outline-none">
+                ${[150, 180, 210, 240].map(w => `<option value="${w}" ${pacerWpm === w ? 'selected' : ''}>${w} WPM</option>`).join('')}
+              </select>
+              <button onclick="DTReading.stepPacer(0)" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">
+                ${pacerRunning ? '暫停' : '啟動'}
+              </button>
+            ` : ''}
+            <button onclick="DTReading.toggleStage1Zh()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+              style="color: ${showStage1Zh ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
+              ${showStage1Zh ? C().icon('eyeOff', 'w-3.5 h-3.5') : C().icon('eye', 'w-3.5 h-3.5')}
+              <span>${stage1ZhLoading ? '載入翻譯中...' : (showStage1Zh ? '隱藏中文對照' : '顯示中文對照')}</span>
+            </button>
+          </div>
         </div>
 
         <h2 class="font-reading text-xl md:text-2xl font-bold leading-snug text-balance max-w-[68ch] mx-auto" style="color: var(--fg);">${C().escapeHtml(article.title)}</h2>
@@ -557,7 +617,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           ${article.paragraphs.map(p => `
             <div class="space-y-2">
               <p class="font-reading text-[18px] md:text-[19px] leading-[1.78]" style="color: var(--fg-soft);">
-                ${tokenizeInteractive(p.text, p.text.slice(0, 220))}
+                ${chunkPacerMode ? renderPacerPara(p) : tokenizeInteractive(p.text, p.text.slice(0, 220))}
               </p>
               ${showStage1Zh && p.zh ? `
                 <p class="font-serif-zh text-[13.5px] leading-relaxed pl-3 border-l-2" style="border-color:var(--accent-soft);color:var(--muted);">
@@ -594,9 +654,12 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         isParaFallback = true;
       }
     }
+    const isMarkedEv = evidenceFirstMode && clickedParas.has(p.p_id);
     return `
-      <p id="rd-para-${p.p_id}" class="font-reading text-[18px] md:text-[19px] leading-[1.75] transition-all rounded-xl ${isParaFallback ? 'p-3 evidence-pulse' : ''}"
-        style="color: var(--fg-soft); ${isParaFallback ? 'background: var(--accent-soft);' : ''}">
+      <p id="rd-para-${p.p_id}" onclick="${evidenceFirstMode && !quizSubmitted ? `DTReading.markParaEvidence('${C().escapeAttr(p.p_id)}')` : ''}"
+        class="font-reading text-[18px] md:text-[19px] leading-[1.75] transition-all rounded-xl ${evidenceFirstMode && !quizSubmitted ? 'cursor-pointer hover:bg-white/[0.04] p-2' : ''} ${isParaFallback ? 'p-3 evidence-pulse' : ''}"
+        style="color: var(--fg-soft); ${isParaFallback ? 'background: var(--accent-soft);' : (isMarkedEv ? 'background: rgba(160,143,255,0.09); border-left: 3px solid var(--accent);' : '')}">
+        ${isMarkedEv && !isParaFallback ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10.5px] font-bold mr-1.5 align-middle whitespace-nowrap" style="background:var(--accent-soft);color:var(--accent-hover);">✓ 已標記證據段</span>` : ''}
         ${isParaFallback ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold mr-1.5 align-middle whitespace-nowrap" style="background:var(--accent);color:var(--accent-fg);">${C().escapeHtml(ev.q_id)} 段落證據</span>` : ''}
         ${html}
       </p>
@@ -664,9 +727,22 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
 
         <!-- Questions -->
         <div class="v5-card p-5 space-y-5 lg:col-span-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b v5-divider">
+            <span class="text-xs font-semibold" style="color:var(--muted);">理解檢核（${article.questions.length} 題）</span>
+            <button onclick="DTReading.toggleEvidenceFirst()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+              style="${evidenceFirstMode ? 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);' : 'background:var(--elevated);color:var(--muted);'}">
+              ${evidenceFirstMode ? '✓ 先點原文證據鎖定中' : '開啟：先點原文證據'}
+            </button>
+          </div>
+          ${evidenceFirstMode && !quizSubmitted && clickedParas.size === 0 ? `
+            <div class="rounded-xl p-3 text-xs font-medium" style="background:var(--warning-bg);color:var(--warning);">
+              請先點擊左側任何一個原文段落標記「證據位置」，才會解鎖選項作答。
+            </div>
+          ` : ''}
           ${article.questions.map((q) => {
             const chosen = userAnswers[q.q_id];
             const isCorrect = quizSubmitted && chosen === q.answer;
+            const lockedByEv = evidenceFirstMode && !quizSubmitted && clickedParas.size === 0;
             return `
               <div class="space-y-3 pb-4 border-b v5-divider last:border-0 last:pb-0 text-left">
                 <div class="font-en text-base font-semibold leading-relaxed" style="color: var(--fg);">
@@ -674,7 +750,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                   <span class="text-[11px] px-1.5 py-0.5 rounded mr-1 border" style="border-color:var(--border-strong);color:var(--muted);">${C().escapeHtml(q.type)}</span>
                   ${C().escapeHtml(q.question)}
                 </div>
-                <div class="divide-y" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+                <div class="divide-y ${lockedByEv ? 'opacity-45 pointer-events-none' : ''}" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
                   ${q.options.map(opt => {
                     let style = 'background: transparent; color: var(--fg-soft);';
                     if (quizSubmitted) {
@@ -683,7 +759,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                     } else if (opt === chosen) {
                       style = 'background: var(--accent-soft); color: var(--accent); font-weight: 600;';
                     }
-                    return `<button ${quizSubmitted ? 'disabled' : ''} onclick="DTReading.pickAnswer('${C().escapeAttr(q.q_id)}', '${C().escapeAttr(opt)}')"
+                    return `<button ${quizSubmitted || lockedByEv ? 'disabled' : ''} onclick="DTReading.pickAnswer('${C().escapeAttr(q.q_id)}', '${C().escapeAttr(opt)}')"
                       class="btn-press w-full text-left px-3 py-3 font-en text-[0.95rem] leading-snug" style="border-color: var(--border); ${style}">
                       ${C().escapeHtml(opt)}
                     </button>`;
@@ -867,6 +943,55 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             </div>
           ` : ''}
 
+          <!-- 10-Min IELTS Micro-Writing Challenge -->
+          <div class="v5-elevated p-4 space-y-3 border border-white/[0.08]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold" style="color:var(--accent-hover);">10 分鐘 IELTS 微寫作（80–120 字實戰段）</div>
+                <div class="text-[11px]" style="color:var(--muted);">延伸本篇主題寫一段論證（Topic + Reason + Example），由 AI 依 TR/CC/LR/GRA 批改</div>
+              </div>
+              <button onclick="DTReading.toggleMicroWrite()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold"
+                style="${microWriteOpen ? 'background:var(--card);color:var(--muted);' : 'background:var(--accent-soft);color:var(--accent-hover);'}">
+                ${microWriteOpen ? '收合寫作區' : '展開微寫作'}
+              </button>
+            </div>
+            ${microWriteOpen ? (() => {
+              const wc = String(microWriteText || '').trim().split(/\s+/).filter(Boolean).length;
+              return `
+                <div class="space-y-2.5 pt-2 border-t v5-divider">
+                  <div class="p-2.5 rounded-xl text-xs font-en" style="background:var(--card);color:var(--fg-soft);">
+                    Prompt: In relation to "<strong>${C().escapeHtml(article.title)}</strong>", discuss one major challenge and explain how individuals or organizations can respond effectively. (80–120 words)
+                  </div>
+                  <textarea rows="5" oninput="DTReading.setMicroWriteText(this.value)" placeholder="Write your 80–120 word IELTS body paragraph here..."
+                    class="w-full rounded-xl p-3 text-sm font-reading outline-none border border-white/[0.08]"
+                    style="background:var(--card);color:var(--fg);">${C().escapeHtml(microWriteText)}</textarea>
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="tabular-nums font-mono" style="color:${wc >= 75 && wc <= 140 ? 'var(--success)' : 'var(--muted)'};">目前字數：${wc} words</span>
+                    <button onclick="DTReading.submitMicroWrite()" ${microWriteLoading ? 'disabled' : ''} class="btn-press h-9 px-4 rounded-xl text-xs font-semibold disabled:opacity-50"
+                      style="background:var(--accent);color:var(--accent-fg);">
+                      ${microWriteLoading ? '批改中...' : '送出 IELTS 批改'}
+                    </button>
+                  </div>
+                  ${microWriteFeedback ? `
+                    <div class="p-3.5 rounded-xl space-y-2 text-xs border border-white/[0.06]" style="background:var(--card);">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold" style="color:var(--success);">預估分數：Band ${C().escapeHtml(String(microWriteFeedback.band || '6.5'))}</span>
+                        <span class="font-mono text-[11px]" style="color:var(--muted);">TR ${C().escapeHtml(String(microWriteFeedback.tr || '-'))} · CC ${C().escapeHtml(String(microWriteFeedback.cc || '-'))} · LR ${C().escapeHtml(String(microWriteFeedback.lr || '-'))} · GRA ${C().escapeHtml(String(microWriteFeedback.gra || '-'))}</span>
+                      </div>
+                      <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(microWriteFeedback.comment_zh || '')}</div>
+                      ${microWriteFeedback.upgraded_sentence ? `
+                        <div class="p-2.5 rounded-lg space-y-1" style="background:var(--elevated);">
+                          <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">高分改寫示範：</div>
+                          <div class="font-en" style="color:var(--fg);">${C().escapeHtml(microWriteFeedback.upgraded_sentence)}</div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            })() : ''}
+          </div>
+
           <button onclick="DTReading.backToLanding()" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold"
             style="background: var(--accent); color: var(--accent-fg);">← 完成精讀・返回生成新文章</button>
         </div>
@@ -884,6 +1009,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     const isSaved = (C().getState().words || []).some(w => w.normKey === C().normalizeKey(x.original_sentence));
     const imit = xrayImitation[x.idx] || null;
     const examples = Array.isArray(x.real_life_examples) ? x.real_life_examples : [];
+    const isXrayRevealed = xrayRevealed.has(x.idx);
     return `
       <div class="space-y-3.5 fade-in">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -894,29 +1020,42 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         </div>
         <div class="font-reading text-[0.9rem] opacity-85 italic leading-relaxed p-3 rounded-xl" style="background: var(--elevated);">"${C().escapeHtml(x.original_sentence)}"</div>
 
-        <!-- 1. Core Trunk & Formula -->
-        <div class="p-3.5 rounded-xl space-y-1.5 border" style="background: var(--elevated); border-color: var(--border);">
-          <div class="text-xs font-semibold" style="color: var(--accent);">1. 主幹骨架${x.formula ? ' ＋ 公式' : ''}</div>
-          ${x.formula ? `<div class="font-mono text-[11.5px] px-2.5 py-1 rounded-lg" style="background:var(--card);color:var(--accent-hover);">${C().escapeHtml(x.formula)}</div>` : ''}
-          <div class="font-en text-[1rem] font-bold leading-snug" style="color: var(--fg);">${C().escapeHtml(x.core_trunk_en)}</div>
-          <div class="font-zh text-xs sm:text-[0.84375rem]" style="color: var(--muted);">${C().escapeHtml(x.core_trunk_zh)}</div>
-        </div>
+        ${!isXrayRevealed ? `
+          <div class="p-4 rounded-xl space-y-2.5 border border-dashed border-white/[0.15]" style="background:rgba(160,143,255,0.05);">
+            <div class="text-xs font-semibold" style="color:var(--accent-hover);">先自己抓主幹與斷句，再揭曉色塊拆解</div>
+            <div class="text-[11.5px] font-zh leading-relaxed" style="color:var(--muted);">問自己兩個問題：誰做什麼（Core）？哪裡是修飾語（Modifier）？想完後再點揭曉。</div>
+            <button onclick="DTReading.revealXray(${x.idx})" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">
+              揭曉主幹骨架與色塊 →
+            </button>
+          </div>
+        ` : `
+          <!-- 1. Core Trunk & Formula -->
+          <div class="p-3.5 rounded-xl space-y-1.5 border" style="background: var(--elevated); border-color: var(--border);">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold" style="color: var(--accent);">1. 主幹骨架${x.formula ? ' ＋ 公式' : ''}</div>
+              <button onclick="DTReading.revealXray(${x.idx}, true)" class="text-[11px]" style="color:var(--muted);">收合</button>
+            </div>
+            ${x.formula ? `<div class="font-mono text-[11.5px] px-2.5 py-1 rounded-lg" style="background:var(--card);color:var(--accent-hover);">${C().escapeHtml(x.formula)}</div>` : ''}
+            <div class="font-en text-[1rem] font-bold leading-snug" style="color: var(--fg);">${C().escapeHtml(x.core_trunk_en)}</div>
+            <div class="font-zh text-xs sm:text-[0.84375rem]" style="color: var(--muted);">${C().escapeHtml(x.core_trunk_zh)}</div>
+          </div>
 
-        <!-- 2. Sequential Chunks -->
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
-            <span class="font-semibold" style="color: var(--fg);">2. 順讀意群色塊</span>
-            <span class="text-[11px]" style="color: var(--muted);">紫=主幹 · 藍=修飾 · 綠=連接</span>
+          <!-- 2. Sequential Chunks -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+              <span class="font-semibold" style="color: var(--fg);">2. 順讀意群色塊</span>
+              <span class="text-[11px]" style="color: var(--muted);">紫=主幹 · 藍=修飾 · 綠=連接</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(x.chunks || []).map(ch => `
+                <div class="px-2.5 py-1.5 rounded-xl space-y-0.5" style="${roleStyles[ch.role] || roleStyles.modifier}">
+                  <div class="font-en text-xs sm:text-[0.875rem] font-semibold leading-snug">${C().escapeHtml(ch.en)}</div>
+                  <div class="font-zh text-[0.78rem] opacity-90">${C().escapeHtml(ch.zh)}</div>
+                </div>
+              `).join('')}
+            </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${(x.chunks || []).map(ch => `
-              <div class="px-2.5 py-1.5 rounded-xl space-y-0.5" style="${roleStyles[ch.role] || roleStyles.modifier}">
-                <div class="font-en text-xs sm:text-[0.875rem] font-semibold leading-snug">${C().escapeHtml(ch.en)}</div>
-                <div class="font-zh text-[0.78rem] opacity-90">${C().escapeHtml(ch.zh)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+        `}
 
         <!-- 3. Why Used & Cross-Scenario Examples -->
         <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background: var(--elevated); border-color: var(--border);">
@@ -978,6 +1117,11 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
   function pickAnswer(qid, opt) { userAnswers[qid] = opt; render(); }
   function submitReadingQuiz() {
     quizSubmitted = true;
+    const qs = article?.questions || [];
+    const total = qs.length;
+    const correct = qs.filter(q => userAnswers[q.q_id] === q.answer).length;
+    const accPct = total > 0 ? Math.round((correct / total) * 100) : 100;
+    if (lastWPM > 0) C().recordEffectiveWpm?.(lastWPM, accPct);
     C().touchStreakToday();
     render();
   }
@@ -1266,6 +1410,100 @@ Return ONLY pure JSON:
   }
   function toggleXray(idx) { selectXray(idx); }
 
+  function toggleChunkPacer() {
+    chunkPacerMode = !chunkPacerMode;
+    pacerIdx = 0;
+    if (!chunkPacerMode && pacerTimerInt) {
+      clearInterval(pacerTimerInt);
+      pacerTimerInt = null;
+      pacerRunning = false;
+    }
+    render();
+  }
+
+  function setPacerWpm(wpm) {
+    pacerWpm = Number(wpm) || 180;
+    if (pacerRunning) {
+      stepPacer(0);
+      stepPacer(0);
+    } else {
+      render();
+    }
+  }
+
+  function stepPacer() {
+    if (pacerRunning) {
+      clearInterval(pacerTimerInt);
+      pacerTimerInt = null;
+      pacerRunning = false;
+      render();
+      return;
+    }
+    const totalChunks = (article?.paragraphs || []).reduce((acc, p) => acc + splitIntoSenseChunks(p.text).length, 0);
+    if (!totalChunks) return;
+    pacerRunning = true;
+    const msPerChunk = Math.max(450, Math.round((5 / (pacerWpm / 60)) * 1000));
+    pacerTimerInt = setInterval(() => {
+      if (pacerIdx >= totalChunks - 1) {
+        clearInterval(pacerTimerInt);
+        pacerTimerInt = null;
+        pacerRunning = false;
+      } else {
+        pacerIdx += 1;
+      }
+      render();
+    }, msPerChunk);
+    render();
+  }
+
+  function toggleEvidenceFirst() {
+    evidenceFirstMode = !evidenceFirstMode;
+    clickedParas.clear();
+    render();
+  }
+
+  function markParaEvidence(pId) {
+    clickedParas.add(pId);
+    render();
+  }
+
+  function revealXray(idx, collapse) {
+    if (collapse) xrayRevealed.delete(idx);
+    else xrayRevealed.add(idx);
+    render();
+  }
+
+  function toggleMicroWrite() {
+    microWriteOpen = !microWriteOpen;
+    render();
+  }
+
+  function setMicroWriteText(val) {
+    microWriteText = val;
+  }
+
+  async function submitMicroWrite() {
+    const text = (microWriteText || '').trim();
+    if (!text) return C().showToast('請先輸入你的英文段落');
+    if (!C().getApiKey()) return C().showToast('請先在設定中輸入 Gemini API Key');
+    microWriteLoading = true;
+    render();
+    try {
+      const prompt = `Grade this IELTS Task 2 micro-paragraph (topic: "${article?.title || 'General'}").
+Student writing: "${text}"
+Return pure JSON ONLY:
+{"band":"6.5","tr":"6.5","cc":"6.5","lr":"6.5","gra":"6.0","comment_zh":"具體點出優點與1個最值得改進的邏輯/文法問題（繁體中文80字內）","upgraded_sentence":"Pick their weakest sentence and rewrite it into a natural Band 7.5+ version"}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      microWriteFeedback = res;
+      C().incrementSpoken(1);
+    } catch (e) {
+      C().showToast('批改失敗：' + (C().mapApiError?.(e)?.title || e.message));
+    } finally {
+      microWriteLoading = false;
+      render();
+    }
+  }
+
   return {
     render,
     setEntryMode,
@@ -1306,6 +1544,15 @@ Return ONLY pure JSON:
     toggleCollocations,
     toggleXrayMode,
     selectXray,
-    toggleXray
+    toggleXray,
+    toggleChunkPacer,
+    setPacerWpm,
+    stepPacer,
+    toggleEvidenceFirst,
+    markParaEvidence,
+    revealXray,
+    toggleMicroWrite,
+    setMicroWriteText,
+    submitMicroWrite
   };
 })();

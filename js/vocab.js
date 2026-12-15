@@ -456,7 +456,7 @@ Return strict JSON ONLY:
   function answerSprint(knewIt) {
     const item = sprintItems[sprintIdx];
     if (item && item.type !== 'part5') {
-      C().markItemStatus(item.id, knewIt ? 'learned' : 'review');
+      C().markItemStatus(item.id, knewIt ? 'learned' : 'review', { mode: sprintFixPassed ? 'output' : 'recognition' });
       if (knewIt) sprintScore++;
     }
     sprintIdx++;
@@ -688,10 +688,10 @@ Return strict JSON ONLY:
     quizAnswered = true;
     if (ok) {
       quizScore++;
-      C().markItemStatus(item.id, 'learned');
-      quizFeedback = `✅ 正確！${item.word} = ${item.zhDef}`;
+      C().markItemStatus(item.id, 'learned', { mode: 'recognition' });
+      quizFeedback = `✅ 正確！${item.word} = ${item.zhDef}（認讀最高升至 Box 2）`;
     } else {
-      C().markItemStatus(item.id, 'review');
+      C().markItemStatus(item.id, 'review', { mode: 'recognition' });
       quizFeedback = `❌ 正解是「${item.zhDef}」（已標記需複習）`;
     }
     V().speak(item.word, { rate: 0.94 });
@@ -708,10 +708,10 @@ Return strict JSON ONLY:
     quizAnswered = true;
     if (ok) {
       quizScore++;
-      C().markItemStatus(item.id, 'learned');
-      quizFeedback = `✅ 拼寫完全正確！`;
+      C().markItemStatus(item.id, 'learned', { mode: 'output' });
+      quizFeedback = `✅ 拼寫完全正確！（主動產出已記錄）`;
     } else {
-      C().markItemStatus(item.id, 'review');
+      C().markItemStatus(item.id, 'review', { mode: 'output' });
       quizFeedback = `❌ 正確拼法是「${item.word}」（已標記需複習）`;
     }
     V().speak(item.word, { rate: 0.94 });
@@ -881,6 +881,8 @@ Return strict JSON ONLY:
             ${C().escapeHtml(item.track)} · ${C().escapeHtml(item.level)} · ${C().escapeHtml(item.pos)}${item.register && item.register !== '通用' ? ' · ' + C().escapeHtml(item.register) : ''}
           </span>
           <div class="flex items-center gap-1.5 shrink-0">
+            ${(item.isLeech || (item.lapses || 0) >= 3) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">🐢 頑固字×${item.lapses || 3}</span>` : ''}
+            ${item.srsBox ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background:var(--elevated);color:var(--muted);">B${item.srsBox}</span>` : ''}
             ${statusBadge.txt ? `<span class="text-[11px] whitespace-nowrap" style="color:${statusBadge.col};">${statusBadge.txt}</span>` : ''}
             <div class="relative">
               <button onclick="DTVocab.toggleCardMenu('${item.id}')" class="btn-press w-7 h-7 rounded-lg flex items-center justify-center text-sm leading-none"
@@ -1187,11 +1189,11 @@ Return strict JSON ONLY:
                 <div class="flex justify-between text-[10px] tabular-nums" style="color:var(--muted);">
                   <span>0</span><span>2k (B1)</span><span>4k (B2)</span><span>6k (TOEIC 900)</span><span>8k (IELTS 8.0)</span>
                 </div>
-                <div class="flex items-center gap-2 text-xs pt-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
                   <span style="color:var(--muted);">個人基底詞彙量：</span>
                   <input type="number" value="${s.baseVocab}" onchange="DTVocab.updateBaseVocab(this.value)"
                     class="w-24 rounded-lg px-2 py-1 text-xs tabular-nums outline-none" style="background:var(--elevated);color:var(--fg);" />
-                  <span class="text-[11px]" style="color:var(--muted);">+ 已學會 ${learnedCount} 字</span>
+                  <span class="text-[11px]" style="color:var(--muted);">+ 已學會 ${learnedCount} 字 · 每日建議新字 ≤ ${C().DAILY_LIMITS?.newWords || 5} 字</span>
                 </div>
               </div>
 

@@ -30,6 +30,24 @@ window.DTSpeaking = (() => {
   let s3HitTargets = new Set();
   let customAbortCtrl = null;
 
+  // P0-P3: Recall-first focus word, Stage 1 progressive fade, Stage 3 latency + 3s ring, Rapid-fire & 4/3/2 drills
+  let focusWordRevealed = false;
+  let s1PassCount = 0;
+  let s3AiEndedAt = 0;
+  let s3LastLatencyMs = null;
+  let s3RingLeft = 0;
+  let s3RingTimer = null;
+
+  let drillModalMode = null; // null | 'rapid' | '432'
+  let rapidIdx = 0;
+  let rapidAnswers = []; // { q, ans, ms }
+  let rapidStartTs = 0;
+  let fluencyRound = 1; // 1=4m, 2=3m, 3=2m
+  let fluencySecLeft = 240;
+  let fluencyRunning = false;
+  let fluencyTimerInt = null;
+  let fluencyTopic = 'Describe a challenge you solved recently and what you learned from it.';
+
   function getS3LearnedTargets() {
     const s = C().getState();
     const today = C().getTodayStr();
@@ -212,6 +230,7 @@ window.DTSpeaking = (() => {
 
   function closeQuest() {
     V().stopAll();
+    if (s3RingTimer) { clearInterval(s3RingTimer); s3RingTimer = null; }
     activeQuestOpen = false;
     render();
   }
@@ -384,11 +403,14 @@ window.DTSpeaking = (() => {
                 }).join('')}
               </div>
               ${selectedFocusMeta ? `
-                <div class="px-3 py-2 rounded-xl text-xs flex flex-wrap items-center justify-between gap-2" style="background:var(--elevated);">
-                  <div class="min-w-0">
+                <div class="px-3 py-2.5 rounded-xl text-xs flex flex-wrap items-center justify-between gap-2" style="background:var(--elevated);">
+                  <div class="min-w-0 flex-1">
                     <span class="font-en font-bold" style="color:var(--accent-hover);">${C().escapeHtml(selectedFocusMeta.word)}</span>
                     ${selectedFocusMeta.pos ? `<span class="ml-1.5 text-[11px]" style="color:var(--muted);">${C().escapeHtml(selectedFocusMeta.pos)}</span>` : ''}
-                    <span class="ml-2 font-zh" style="color:var(--fg-soft);">${C().escapeHtml(selectedFocusMeta.zhDef || '')}</span>
+                    ${focusWordRevealed
+                      ? `<span class="ml-2 font-zh" style="color:var(--fg-soft);">${C().escapeHtml(selectedFocusMeta.zhDef || '')}</span>`
+                      : `<button onclick="DTSpeaking.revealFocusWord()" class="btn-press ml-2 px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">先回想意思 → 揭曉釋義</button>`
+                    }
                   </div>
                   <button onclick="DTApp.switchTab('vocab')" class="text-[11px] shrink-0" style="color:var(--muted);">詞庫管理 ›</button>
                 </div>
@@ -404,6 +426,11 @@ window.DTSpeaking = (() => {
                   <span class="px-3 h-7 inline-flex items-center rounded-full font-semibold tabular-nums bg-white/[0.06]" style="color: var(--fg-soft);">
                     Day ${s.dayNumber} · ${C().escapeHtml(m.track)} ${C().escapeHtml(m.level || 'B2')}
                   </span>
+                  ${(() => {
+                    const pm = C().getDailyPrimaryModule ? C().getDailyPrimaryModule() : null;
+                    if (!pm) return '';
+                    return `<span class="px-2.5 h-7 inline-flex items-center rounded-full text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">今日主線：${C().escapeHtml(pm.label)}</span>`;
+                  })()}
                   <span style="color: var(--muted);">${C().escapeHtml(m.speaker?.name || 'Alex')}</span>
                   ${s.customMission ? `<button onclick="DTSpeaking.clearCustomMission()" class="underline" style="color: var(--muted);">切回每日主題</button>` : ''}
                 </div>
@@ -539,13 +566,55 @@ window.DTSpeaking = (() => {
                   </button>
                 `;
               })()}
-              <div class="text-center">
-                <button onclick="DTSpeaking.openCustomModal()" class="text-[13px] py-2 transition-opacity hover:opacity-100 opacity-85" style="color: var(--muted);">
-                  想換個主題？自訂今天想練的情境 →
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button onclick="DTSpeaking.openCustomModal()" class="text-[13px] py-1.5 transition-opacity hover:opacity-100 opacity-85" style="color: var(--muted);">
+                  自訂情境 →
+                </button>
+                <span style="color:var(--border-strong);">·</span>
+                <button onclick="DTSpeaking.openDrill('rapid')" class="text-[13px] py-1.5 font-semibold" style="color: var(--accent-hover);">
+                  ⚡ 10 題快問快答
+                </button>
+                <span style="color:var(--border-strong);">·</span>
+                <button onclick="DTSpeaking.openDrill('432')" class="text-[13px] py-1.5 font-semibold" style="color: var(--success);">
+                  ⏱ 4/3/2 流暢度訓練
                 </button>
               </div>
             </div>
           </div>
+
+          ${drillModalMode ? renderDrillPanel() : ''}
+
+          <!-- Pedagogical KPI Dashboard -->
+          ${(() => {
+            const kpi = C().getLearningDashboardStats ? C().getLearningDashboardStats() : null;
+            if (!kpi) return '';
+            return `
+              <div class="v5-card px-5 py-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold" style="color:var(--fg-soft);">學習真實指標（KPI 儀表板）</span>
+                  <span class="text-[11px]" style="color:var(--muted);">反映真實輸出速度與聽讀品質</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div class="v5-elevated p-2.5 space-y-0.5">
+                    <div class="text-[10.5px]" style="color:var(--muted);">起口延遲中位數</div>
+                    <div class="font-mono font-bold text-sm" style="color:${kpi.medianLatencyMs && kpi.medianLatencyMs <= 3000 ? 'var(--success)' : 'var(--accent-hover)'};">${kpi.medianLatencyMs ? `${kpi.medianLatencyMs} ms` : '--'}</div>
+                  </div>
+                  <div class="v5-elevated p-2.5 space-y-0.5">
+                    <div class="text-[10.5px]" style="color:var(--muted);">功能詞漏聽率</div>
+                    <div class="font-mono font-bold text-sm" style="color:var(--warning);">${kpi.funcMissPct !== null ? `${kpi.funcMissPct}%` : '--'}</div>
+                  </div>
+                  <div class="v5-elevated p-2.5 space-y-0.5">
+                    <div class="text-[10.5px]" style="color:var(--muted);">閱讀有效 WPM</div>
+                    <div class="font-mono font-bold text-sm" style="color:var(--fg);">${kpi.latestEffWpm ? `${kpi.latestEffWpm} WPM` : '--'}</div>
+                  </div>
+                  <div class="v5-elevated p-2.5 space-y-0.5">
+                    <div class="text-[10.5px]" style="color:var(--muted);">詞庫主動產出率</div>
+                    <div class="font-mono font-bold text-sm" style="color:var(--success);">${kpi.day7OutputPct !== null ? `${kpi.day7OutputPct}%` : '--'}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })()}
 
           <!-- Smart Due Review Bar (collapses to 1 quiet line when 0 due) -->
           ${dueTotal === 0 ? `
@@ -766,9 +835,13 @@ window.DTSpeaking = (() => {
     const accent = m.speaker?.accent || 'en-US';
     if (currentStage === 1) {
       const partsHtml = (m.s1.parts || []).map(pt => {
-        if (pt.type === 'pattern') return `<span class="px-1.5 py-0.5 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">${C().escapeHtml(pt.text)}</span>`;
-        if (pt.type === 'chunk') return `<span class="px-1.5 py-0.5 rounded-lg mx-0.5" style="background: var(--chunk-soft); color: var(--chunk-fg);">${C().escapeHtml(pt.text)}</span>`;
-        return `<span>${C().escapeHtml(pt.text)}</span>`;
+        if (pt.type === 'pattern') {
+          return `<span class="px-1.5 py-0.5 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">${s1PassCount >= 2 ? '___' : C().escapeHtml(pt.text)}</span>`;
+        }
+        if (pt.type === 'chunk') {
+          return `<span class="px-1.5 py-0.5 rounded-lg mx-0.5" style="background: var(--chunk-soft); color: var(--chunk-fg);">${s1PassCount >= 2 ? '___' : C().escapeHtml(pt.text)}</span>`;
+        }
+        return `<span>${s1PassCount >= 1 ? '···' : C().escapeHtml(pt.text)}</span>`;
       }).join(' ');
       const isS1Saved = (C().getState().words || []).some(w => w.normKey === C().normalizeKey(m.s1.fullEn));
       return `
@@ -776,13 +849,15 @@ window.DTSpeaking = (() => {
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-medium" style="color: var(--muted);">第 1 關 · ${C().escapeHtml(m.s1.title)}</span>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">👩‍🏫 老師畫重點 · 高頻骨架</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">漸進遮蔽：${s1PassCount === 0 ? '全句顯示' : (s1PassCount === 1 ? '僅留語塊' : '僅留中文')}</span>
             </div>
-            <h2 class="text-base font-bold">跟讀暖身，記住萬用句型骨架</h2>
+            <h2 class="text-base font-bold">跟讀暖身，邊唸邊把文字遮起來</h2>
           </div>
-          <button onclick="DTSpeaking.saveTeacherPick()" class="btn-press px-2.5 py-1.5 rounded-xl text-xs font-semibold shrink-0 whitespace-nowrap"
-            style="${isS1Saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">
-            ${isS1Saved ? '✓ 已收藏' : '★ 收藏必背句'}
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${s1PassCount > 0 ? `<button onclick="DTSpeaking.resetS1Pass()" class="btn-press px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white/[0.06]" style="color:var(--muted);">顯示全文</button>` : ''}
+            <button onclick="DTSpeaking.saveTeacherPick()" class="btn-press px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+              style="${isS1Saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">
+              ${isS1Saved ? '✓ 已收藏' : '★ 收藏必背句'}
           </button>
         </div>
         <div class="space-y-3">
@@ -846,7 +921,10 @@ window.DTSpeaking = (() => {
       }
       return `
         <div class="space-y-1">
-          <div class="text-xs font-medium" style="color: var(--muted);">第 2 關 · ${C().escapeHtml(m.s2.title)}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-medium" style="color: var(--muted);">第 2 關 · ${C().escapeHtml(m.s2.title)}</div>
+            <button onclick="DTSpeaking.micStage2OralFirst()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎤 先口說試講 → 再拼積木驗證</button>
+          </div>
           <h2 class="font-zh text-base font-semibold leading-relaxed">${C().escapeHtml(m.s2.zhPrompt)}</h2>
         </div>
         <div class="v5-elevated p-4 min-h-[84px] flex flex-wrap gap-2 items-start content-start">${builtHtml}</div>
@@ -943,7 +1021,23 @@ window.DTSpeaking = (() => {
       </div>
     ` : '';
 
+    const fillerChips = ['Well, to be honest...', "That's a good point...", 'Let me think for a second...'];
+    const ringHtml = !s3Settled ? `
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono font-semibold"
+            style="background:${s3RingLeft > 0 ? 'var(--warning-bg)' : 'var(--elevated)'};color:${s3RingLeft > 0 ? 'var(--warning)' : 'var(--muted)'};">
+            ${s3RingLeft > 0 ? `⏱ 3秒內起口：${s3RingLeft}s` : (s3LastLatencyMs ? `⚡ 上次反應：${s3LastLatencyMs} ms` : '⏱ 聽完立刻接話')}
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1">
+          ${fillerChips.map(fc => `<button onclick="DTSpeaking.insertStarter('${C().escapeAttr(fc)}')" class="btn-press px-2 py-0.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] font-en" style="color:var(--fg-soft);">${C().escapeHtml(fc)}</button>`).join('')}
+        </div>
+      </div>
+    ` : '';
+
     const inputHtml = !s3Settled ? `
+      ${ringHtml}
       <div class="flex items-center gap-2 ${locked ? 'opacity-40 pointer-events-none' : ''}">
         <button onclick="DTSpeaking.micStage3Input()" aria-label="語音輸入" class="btn-press v5-elevated p-3 shrink-0 inline-flex items-center" style="color: var(--accent);">${C().icon('mic', 'w-4 h-4')}</button>
         <input id="s3-chat-input" type="text" ${locked ? 'disabled' : ''}
@@ -1044,11 +1138,14 @@ window.DTSpeaking = (() => {
       onStart: () => C().showToast('請跟著大聲唸一遍...'),
       onResult: (transcript) => {
         const ratio = C().calcKeywordOverlap(transcript, m.s1.fullEn);
+        s1PassCount = Math.min(2, s1PassCount + 1);
         if (ratio >= 0.45) {
-          C().showToast('唸得很順！已解鎖 Stage 2');
-          completeStage1();
+          C().showToast(s1PassCount >= 2 ? '唸得很順！已解鎖 Stage 2' : '過關！文字再遮一層，挑戰再唸一次或點「唸完了 ✓」');
+          if (s1PassCount >= 2) completeStage1();
+          else render();
         } else {
           C().showToast(`辨識到："${transcript}"，可再唸一次或點「唸完了 ✓」`);
+          render();
         }
       }
     });
@@ -1074,7 +1171,24 @@ window.DTSpeaking = (() => {
   }
   function s2Remove(pos) { s2Selected.splice(pos, 1); render(); }
 
-  function speakStage3Line(text, rate = 0.98) {
+  function startStage3Countdown() {
+    if (s3RingTimer) { clearInterval(s3RingTimer); s3RingTimer = null; }
+    s3AiEndedAt = performance.now();
+    s3RingLeft = 3;
+    render();
+    s3RingTimer = setInterval(() => {
+      if (s3RingLeft > 1) {
+        s3RingLeft -= 1;
+      } else {
+        s3RingLeft = 0;
+        clearInterval(s3RingTimer);
+        s3RingTimer = null;
+      }
+      if (activeQuestOpen && currentStage === 3) render();
+    }, 1000);
+  }
+
+  function speakStage3Line(text, rate = 0.98, triggerCountdown = false) {
     const m = getActiveMission();
     const accent = m.speaker?.accent || 'en-US';
     // Live Stage 3 turn-by-turn uses instant free browser voice (0 TTS quota); full human replay is 1 batched call at settlement
@@ -1082,7 +1196,10 @@ window.DTSpeaking = (() => {
       useGeminiTTS: false,
       accent,
       playbackRate: rate,
-      rate
+      rate,
+      onEnd: () => {
+        if (triggerCountdown && currentStage === 3 && !s3Settled) startStage3Countdown();
+      }
     });
   }
 
@@ -1187,6 +1304,16 @@ window.DTSpeaking = (() => {
   function micStage3Input() {
     V().startMic({
       onStart: () => C().showToast('請講出你的回覆...'),
+      onSpeechStart: () => {
+        if (s3AiEndedAt > 0) {
+          const ms = Math.round(performance.now() - s3AiEndedAt);
+          s3LastLatencyMs = ms;
+          C().recordLatency?.(ms);
+          s3AiEndedAt = 0;
+          s3RingLeft = 0;
+          if (s3RingTimer) { clearInterval(s3RingTimer); s3RingTimer = null; }
+        }
+      },
       onResult: (t) => {
         const inp = document.getElementById('s3-chat-input');
         if (inp) inp.value = (inp.value ? inp.value.trim() + ' ' : '') + t;
@@ -1203,7 +1330,10 @@ window.DTSpeaking = (() => {
     s3Ideas = [];
     const lowVal = val.toLowerCase();
     getS3LearnedTargets().forEach(w => {
-      if (lowVal.includes(w.word.toLowerCase())) s3HitTargets.add(w.normKey);
+      if (lowVal.includes(w.word.toLowerCase())) {
+        s3HitTargets.add(w.normKey);
+        C().markWordSpontaneousHit?.(w.word, s3LastLatencyMs);
+      }
     });
     C().incrementSpoken(1);
     const curTurn = s3Turn;
@@ -1243,7 +1373,11 @@ Return ONLY pure JSON: {"reply":"","reply_zh":"","has_fix":true,"natural_version
     }
 
     s3Messages.push({ who: 'ai', text: resp.reply, zh: resp.reply_zh || '', showZh: false });
-    speakStage3Line(resp.reply, 0.98);
+    speakStage3Line(resp.reply, 0.98, curTurn === 1);
+
+    if (hasChinese && resp.natural_version) {
+      C().extractChineseGaps?.(val, resp.natural_version, m.s3.title);
+    }
 
     if (resp.has_fix && resp.natural_version) {
       const fixObj = { original: val, natural: resp.natural_version, tip: resp.tip_zh || '', grammarTag: resp.grammar_tag || '', saved: false, afterTurn: curTurn };
@@ -1497,7 +1631,182 @@ Return ONLY pure JSON:
 
   function previewFocusWord(word) {
     activeFocusWord = (activeFocusWord === word ? null : word);
+    focusWordRevealed = false;
     V().speak(word, { useGeminiTTS: false, rate: 0.94 });
+    render();
+  }
+
+  function revealFocusWord() {
+    focusWordRevealed = true;
+    render();
+  }
+
+  function resetS1Pass() {
+    s1PassCount = 0;
+    render();
+  }
+
+  function micStage2OralFirst() {
+    const m = getActiveMission();
+    V().startMic({
+      onStart: () => C().showToast('先看中文提示直接用英文說一遍...'),
+      onResult: (t) => {
+        C().showToast(`已辨識："${t}" — 現在拼積木核對語序！`);
+      }
+    });
+  }
+
+  const RAPID_PROMPTS = [
+    'What is one decision you made this week that saved you time?',
+    'Would you rather work remotely or in an office? Give one reason.',
+    'Tell me about a skill you are currently trying to improve.',
+    'What makes a meeting productive in your opinion?',
+    'How do you usually handle tight deadlines?',
+    'Describe your favorite place to unwind after work.',
+    'Why is lifelong learning important in your field?',
+    'What is one small habit that keeps you focused?',
+    'If you could change one thing about daily commuting, what would it be?',
+    'What advice would you give someone starting in your role?'
+  ];
+
+  function renderDrillPanel() {
+    if (drillModalMode === 'rapid') {
+      const done = rapidIdx >= RAPID_PROMPTS.length;
+      const avgMs = rapidAnswers.length ? Math.round(rapidAnswers.reduce((a, b) => a + b.ms, 0) / rapidAnswers.length) : 0;
+      return `
+        <div class="v5-card p-5 space-y-4 border border-white/[0.1]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold" style="color:var(--accent-hover);">⚡ 10 題批次快問快答（Rapid-Fire Fluency）</div>
+              <div class="text-[11px]" style="color:var(--muted);">零翻譯、不檢討文法，目標是每題 3 秒內開口接住</div>
+            </div>
+            <button onclick="DTSpeaking.closeDrill()" class="btn-press px-2.5 py-1 rounded-lg text-xs bg-white/[0.06]" style="color:var(--muted);">關閉</button>
+          </div>
+          ${done ? `
+            <div class="p-4 rounded-xl space-y-2" style="background:var(--elevated);">
+              <div class="text-sm font-bold" style="color:var(--success);">完成 10 題快問快答！平均起口反應：${avgMs} ms</div>
+              <button onclick="DTSpeaking.openDrill('rapid')" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">再刷一輪</button>
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl space-y-3" style="background:var(--elevated);">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-mono font-bold" style="color:var(--accent);">Q ${rapidIdx + 1} / ${RAPID_PROMPTS.length}</span>
+                <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(RAPID_PROMPTS[rapidIdx])}', 1.0)" class="btn-press px-2 py-0.5 rounded bg-white/[0.06] text-[11px]" style="color:var(--fg-soft);">🔊 朗讀題目</button>
+              </div>
+              <div class="font-en text-base font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(RAPID_PROMPTS[rapidIdx])}</div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="DTSpeaking.micRapidAnswer()" class="btn-press flex-1 h-10 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">🎤 立刻開口作答（計時）</button>
+                <button onclick="DTSpeaking.nextRapidQuestion(0)" class="btn-press h-10 px-3.5 rounded-xl text-xs font-medium bg-white/[0.06]" style="color:var(--fg-soft);">下一題 →</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+    if (drillModalMode === '432') {
+      const roundLabel = fluencyRound === 1 ? '第 1 輪 · 4 分鐘（建立想法）' : (fluencyRound === 2 ? '第 2 輪 · 3 分鐘（加速不卡詞）' : '第 3 輪 · 2 分鐘（極限自動化）');
+      return `
+        <div class="v5-card p-5 space-y-4 border border-white/[0.1]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold" style="color:var(--success);">⏱ 4 / 3 / 2 口說流暢度訓練</div>
+              <div class="text-[11px]" style="color:var(--muted);">同一主題連講三次、時間遞減，強迫大腦從「想字」切換到「自動提取」</div>
+            </div>
+            <button onclick="DTSpeaking.closeDrill()" class="btn-press px-2.5 py-1 rounded-lg text-xs bg-white/[0.06]" style="color:var(--muted);">關閉</button>
+          </div>
+          <div class="p-4 rounded-xl space-y-3" style="background:var(--elevated);">
+            <div class="text-xs font-semibold" style="color:var(--accent-hover);">${roundLabel}</div>
+            <div class="font-en text-sm font-medium" style="color:var(--fg);">${C().escapeHtml(fluencyTopic)}</div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="text-2xl font-mono font-bold tabular-nums" style="color:var(--fg);">${formatTimer(fluencySecLeft)}</div>
+              <div class="flex items-center gap-2">
+                <button onclick="DTSpeaking.toggleFluencyTimer()" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">${fluencyRunning ? '暫停' : '開始計時'}</button>
+                <button onclick="DTSpeaking.nextFluencyRound()" class="btn-press h-9 px-3 rounded-xl text-xs font-medium bg-white/[0.06]" style="color:var(--fg-soft);">進入下一輪 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function openDrill(mode) {
+    drillModalMode = mode;
+    if (mode === 'rapid') {
+      rapidIdx = 0;
+      rapidAnswers = [];
+      rapidStartTs = performance.now();
+      speakStage3Line(RAPID_PROMPTS[0], 1.0);
+    } else if (mode === '432') {
+      fluencyRound = 1;
+      fluencySecLeft = 240;
+      fluencyRunning = false;
+      if (fluencyTimerInt) { clearInterval(fluencyTimerInt); fluencyTimerInt = null; }
+    }
+    render();
+  }
+
+  function closeDrill() {
+    drillModalMode = null;
+    fluencyRunning = false;
+    if (fluencyTimerInt) { clearInterval(fluencyTimerInt); fluencyTimerInt = null; }
+    V().stopAll();
+    render();
+  }
+
+  function micRapidAnswer() {
+    const startTs = performance.now();
+    V().startMic({
+      onStart: () => C().showToast('直接講 1-2 句即可...'),
+      onSpeechStart: () => {
+        const ms = Math.round(performance.now() - startTs);
+        C().recordLatency?.(ms);
+        rapidAnswers.push({ q: RAPID_PROMPTS[rapidIdx], ms });
+      },
+      onResult: () => {
+        C().incrementSpoken(1);
+        nextRapidQuestion();
+      }
+    });
+  }
+
+  function nextRapidQuestion() {
+    rapidIdx += 1;
+    if (rapidIdx < RAPID_PROMPTS.length) {
+      speakStage3Line(RAPID_PROMPTS[rapidIdx], 1.0);
+    }
+    render();
+  }
+
+  function toggleFluencyTimer() {
+    if (fluencyRunning) {
+      fluencyRunning = false;
+      if (fluencyTimerInt) { clearInterval(fluencyTimerInt); fluencyTimerInt = null; }
+      render();
+      return;
+    }
+    fluencyRunning = true;
+    fluencyTimerInt = setInterval(() => {
+      if (fluencySecLeft > 0) {
+        fluencySecLeft -= 1;
+      } else {
+        clearInterval(fluencyTimerInt);
+        fluencyTimerInt = null;
+        fluencyRunning = false;
+        C().incrementSpoken(1);
+        C().showToast('本輪時間到！點「進入下一輪」縮短時間再講一次');
+      }
+      if (drillModalMode === '432') render();
+    }, 1000);
+    render();
+  }
+
+  function nextFluencyRound() {
+    if (fluencyTimerInt) { clearInterval(fluencyTimerInt); fluencyTimerInt = null; }
+    fluencyRunning = false;
+    fluencyRound = fluencyRound >= 3 ? 1 : fluencyRound + 1;
+    fluencySecLeft = fluencyRound === 1 ? 240 : (fluencyRound === 2 ? 180 : 120);
     render();
   }
 
@@ -1623,6 +1932,15 @@ Return ONLY pure JSON:
     render,
     previewChunk,
     previewFocusWord,
+    revealFocusWord,
+    resetS1Pass,
+    micStage2OralFirst,
+    openDrill,
+    closeDrill,
+    micRapidAnswer,
+    nextRapidQuestion,
+    toggleFluencyTimer,
+    nextFluencyRound,
     pickHomeGrammarCheck,
     closeChunkPreview,
     saveTeacherPick,

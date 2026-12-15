@@ -725,24 +725,46 @@ Return strict JSON ONLY matching this exact schema:
       });
     });
 
-    // Round 3: Repeat sentences containing target words TWICE
+    // Round 3: Pimsleur Q&A 3-second pause-and-speak loop
     const targetLines = episode.dialogue
       .map((line, idx) => ({ line, idx }))
       .filter(({ line }) => (line.used_target_words && line.used_target_words.length > 0) || line.speaker === 'B');
     const r3Lines = targetLines.length ? targetLines : episode.dialogue.map((line, idx) => ({ line, idx }));
 
     r3Lines.forEach(({ line, idx }) => {
-      for (let rep = 1; rep <= 2; rep++) {
+      const prevLine = idx > 0 ? episode.dialogue[idx - 1] : null;
+      if (prevLine) {
         queue.push({
-          text: line.en,
-          ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.98),
-          pauseAfterMs: 750,
-          turnIdx: idx,
-          lineCounter: `第 ${idx + 1} / ${totalLines} 句`,
-          roundText: `通勤三輪洗腦 · 第 3/3 輪 (第 ${rep}/2 遍)`
+          text: prevLine.en,
+          ...dramaVoiceOpts(prevLine.speaker, prevLine.emotion_zh, 0.98),
+          pauseAfterMs: 3200,
+          turnIdx: idx - 1,
+          lineCounter: `第 ${idx} / ${totalLines} 句`,
+          roundText: '第 3/3 輪 · 停頓 3 秒輪你接話 (Pimsleur)'
         });
       }
+      queue.push({
+        text: line.en,
+        ...dramaVoiceOpts(line.speaker, line.emotion_zh, 0.98),
+        pauseAfterMs: 1200,
+        turnIdx: idx,
+        lineCounter: `第 ${idx + 1} / ${totalLines} 句`,
+        roundText: '第 3/3 輪 · 示範核對'
+      });
     });
+
+    if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: episode.title || '單字微短劇通勤循環',
+          artist: 'Dual-Track English OS',
+          album: 'Pimsleur 3-Round Commute Loop'
+        });
+        navigator.mediaSession.setActionHandler('play', () => { if (isPaused) togglePause(); });
+        navigator.mediaSession.setActionHandler('pause', () => { if (!isPaused) togglePause(); });
+        navigator.mediaSession.setActionHandler('stop', () => { stopPlayback(); });
+      } catch (e) {}
+    }
 
     playProgressPct = Math.round((1 / queue.length) * 100);
     const msSlow = buildDramaMultiSpec(0.85);

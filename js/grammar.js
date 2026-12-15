@@ -735,8 +735,11 @@ Return strict JSON:
     }
   }
 
+  let drillQuestionStartTs = Date.now();
+
   function startQuestionTimer() {
     clearDrillTimer();
+    drillQuestionStartTs = Date.now();
     if (!drillTimed || drillIdx >= drillItems.length || drillPicked !== null) return;
     drillSec = 15;
     drillTimer = setInterval(() => {
@@ -765,6 +768,8 @@ Return strict JSON:
     drillPicked = opt;
     const ok = opt === item.answer;
     if (ok) drillScore++;
+    const elapsedSec = drillTimed ? Math.max(1, 15 - drillSec) : Math.max(1, Math.round((Date.now() - drillQuestionStartTs) / 1000));
+    C().recordPart5Matrix?.(elapsedSec, ok);
     C().recordGrammarAttempt(item.grammarTag || selectedTag, ok);
     render();
   }
@@ -1367,8 +1372,34 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
         mastered: { lbl: '🟢 已內化', bg: 'var(--success-bg)', fg: 'var(--success)' },
         unstarted: { lbl: '⚪ 待檢測', bg: 'var(--card)', fg: 'var(--muted)' }
       };
+      const p5 = C().getLearningDashboardStats ? C().getLearningDashboardStats().part5Matrix : { fastOk: 0, slowOk: 0, fastErr: 0, slowErr: 0 };
       contentHtml = `
-        <div class="space-y-3">
+        <div class="space-y-4">
+          <div class="v5-elevated p-3.5 space-y-2 border border-white/[0.06]">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold" style="color:var(--fg);">Part 5 速度 × 準確率四象限（10 秒門檻）</span>
+              <span class="text-[11px]" style="color:var(--muted);">快錯＝粗心 / 慢錯＝文法缺口</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl" style="background:var(--success-bg);">
+                <div class="text-[10.5px]" style="color:var(--success);">快且對 (≤10s)</div>
+                <div class="font-mono font-bold text-base" style="color:var(--success);">${p5.fastOk || 0}</div>
+              </div>
+              <div class="p-2.5 rounded-xl" style="background:var(--info-bg);">
+                <div class="text-[10.5px]" style="color:var(--info);">慢但對 (>10s)</div>
+                <div class="font-mono font-bold text-base" style="color:var(--info);">${p5.slowOk || 0}</div>
+              </div>
+              <div class="p-2.5 rounded-xl" style="background:var(--warning-bg);">
+                <div class="text-[10.5px]" style="color:var(--warning);">快卻錯 (≤10s)</div>
+                <div class="font-mono font-bold text-base" style="color:var(--warning);">${p5.fastErr || 0}</div>
+              </div>
+              <div class="p-2.5 rounded-xl" style="background:var(--error-bg);">
+                <div class="text-[10.5px]" style="color:var(--error);">慢且錯 (>10s)</div>
+                <div class="font-mono font-bold text-base" style="color:var(--error);">${p5.slowErr || 0}</div>
+              </div>
+            </div>
+          </div>
+
           <div class="text-xs" style="color:var(--muted);">彙整「專項快刷 + 手術台 + 錯句本待複習」自動計算 8 大文法掌握度：</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             ${stats.map(st => {
