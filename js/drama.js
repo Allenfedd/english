@@ -384,7 +384,7 @@ Return strict JSON ONLY matching this exact schema:
       const data = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
         signal: genAbortCtrl.signal,
-        timeoutMs: 55000
+        timeoutMs: 120000
       });
       if (genTimer) { clearInterval(genTimer); genTimer = null; }
       const wasAborted = genAbortCtrl?.signal?.aborted || extSignal?.aborted;
@@ -651,7 +651,14 @@ Return strict JSON ONLY matching this exact schema:
           playRoundLabel = '瀏覽器阻擋自動播放，請再點一次播放';
           render();
         },
-        onItemStart: (qIdx, item) => highlightBroadcastLine(item.turnIdx, item.roundText, Math.round(((qIdx + 1) / queue.length) * 100), item.lineCounter),
+        onItemStart: (qIdx, item) => {
+          const totalLines = episode.dialogue.length;
+          const tIdx = item?.turnIdx ?? qIdx;
+          const cnt = item?.lineCounter || `第 ${tIdx + 1} / ${totalLines} 句`;
+          const rTxt = item?.roundText || '單次播放 · 真人音質';
+          const pct = item?.lineCounter ? Math.round(((qIdx + 1) / queue.length) * 100) : Math.round(((tIdx + 1) / totalLines) * 100);
+          highlightBroadcastLine(tIdx, rTxt, pct, cnt);
+        },
         onComplete: () => {
           isPlaying = false;
           isPaused = false;
@@ -750,7 +757,13 @@ Return strict JSON ONLY matching this exact schema:
           const lbl = document.getElementById('drama-player-mode');
           if (lbl) lbl.textContent = playRoundLabel;
         },
-        onItemStart: (qIdx, item) => highlightBroadcastLine(item.turnIdx, item.roundText, Math.round(((qIdx + 1) / queue.length) * 100), item.lineCounter),
+        onItemStart: (qIdx, item) => {
+          const tIdx = item?.turnIdx ?? qIdx;
+          const cnt = item?.lineCounter || `第 ${tIdx + 1} / ${totalLines} 句`;
+          const rTxt = item?.roundText || '通勤三輪洗腦 · 第 1/2 輪 (0.85x)';
+          const pct = item?.lineCounter ? Math.round(((qIdx + 1) / queue.length) * 100) : Math.round(((tIdx + 1) / totalLines) * 50);
+          highlightBroadcastLine(tIdx, rTxt, pct, cnt);
+        },
         onComplete: () => {
           if (!isPlaying) return;
           V().playMultiSpeakerDialogue(msFast, {
@@ -759,6 +772,10 @@ Return strict JSON ONLY matching this exact schema:
               playRoundLabel = '通勤三輪洗腦 · 第 2/2 輪 (1.05x)';
               const lbl = document.getElementById('drama-player-mode');
               if (lbl) lbl.textContent = playRoundLabel;
+            },
+            onItemStart: (qIdx, item) => {
+              const tIdx = item?.turnIdx ?? qIdx;
+              highlightBroadcastLine(tIdx, '通勤三輪洗腦 · 第 2/2 輪 (1.05x)', 50 + Math.round(((tIdx + 1) / totalLines) * 50), `第 ${tIdx + 1} / ${totalLines} 句`);
             },
             onComplete: () => {
               isPlaying = false;
@@ -1353,9 +1370,8 @@ Return strict JSON ONLY matching this exact schema:
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-2 text-[11px]">
                     <span class="font-semibold" style="color:${isB ? 'var(--accent)' : 'var(--sage)'};">${C().escapeHtml(spk.name)} ${isB ? '(Role B)' : ''}</span>
-                    <span class="px-1.5 py-0.5 rounded" style="background:var(--card);color:var(--muted);">${C().escapeHtml(line.emotion_zh || '')}</span>
                   </div>
-                  <button onclick="DTDrama.speakLine(${idx})" class="text-xs px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">🔊</button>
+                  <button onclick="DTDrama.speakLine(${idx})" class="px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--muted);" aria-label="播放此句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                 </div>
                 <p class="font-en text-sm leading-relaxed" style="color:var(--fg);">${highlightWordsInText(line.en, episode.target_words)}</p>
                 ${showZh ? `<p class="font-serif-zh text-xs mt-1" style="color:var(--muted);">${C().escapeHtml(line.zh)}</p>` : ''}
@@ -1427,8 +1443,8 @@ Return strict JSON ONLY matching this exact schema:
                 return `
                   <div class="p-3.5 rounded-2xl space-y-1" style="background:var(--elevated);border-left:3px solid var(--sage);">
                     <div class="flex items-center justify-between text-xs">
-                      <span class="font-semibold" style="color:var(--sage);">${C().escapeHtml(spkA.name)} (${C().escapeHtml(aLine.emotion_zh || '')})</span>
-                      <button onclick="DTDrama.replayLastRoleA()" class="px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">🔊 重聽</button>
+                      <span class="font-semibold" style="color:var(--sage);">${C().escapeHtml(spkA.name)}</span>
+                      <button onclick="DTDrama.replayLastRoleA()" class="px-2 py-0.5 rounded-lg inline-flex items-center gap-1" style="background:var(--card);color:var(--muted);">${C().icon('volume', 'w-3 h-3')}<span>重聽</span></button>
                     </div>
                     <p class="font-en text-sm" style="color:var(--fg);">${C().escapeHtml(aLine.en)}</p>
                     <p class="font-serif-zh text-xs" style="color:var(--muted);">${C().escapeHtml(aLine.zh)}</p>
@@ -1441,8 +1457,7 @@ Return strict JSON ONLY matching this exact schema:
             ${waitingForUser ? `
               <div class="p-4 rounded-2xl space-y-3" style="background:var(--accent-soft);outline:1.5px solid var(--accent);">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold" style="color:var(--accent);">🎤 輪到你接演 ${C().escapeHtml(spkB.name)}（Role B）！</span>
-                  ${curLine ? `<span class="text-[11px] px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--muted);">情緒：${C().escapeHtml(curLine.emotion_zh || '自然回應')}</span>` : ''}
+                  <span class="text-xs font-bold inline-flex items-center gap-1.5" style="color:var(--accent);">${C().icon('mic', 'w-3.5 h-3.5')}<span>輪到你接演 ${C().escapeHtml(spkB.name)}（Role B）</span></span>
                 </div>
 
                 ${isBonus ? `

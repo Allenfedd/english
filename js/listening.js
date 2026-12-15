@@ -268,7 +268,7 @@ Return ONLY pure JSON:
         thinkingLevel: 'medium',
         useGoogleSearch: useNews,
         signal: genAbortCtrl.signal,
-        timeoutMs: 55000
+        timeoutMs: 120000
       });
       if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
       if (res._groundingSources) {
@@ -489,15 +489,13 @@ Return ONLY pure JSON:
       if (V().pauseCurrent()) {
         isPaused = true;
         pauseUsedCount++;
-        const btn = document.getElementById('btn-listen-pause');
-        if (btn) btn.textContent = '▶ 繼續播放';
+        render();
         C().showToast('已暫停，準備好再按繼續');
       }
     } else {
       if (V().resumeCurrent()) {
         isPaused = false;
-        const btn = document.getElementById('btn-listen-pause');
-        if (btn) btn.textContent = practicePauseMode ? '⏸ 暫停' : '⏸ 暫停 (已用完)';
+        render();
       }
     }
   }
@@ -817,26 +815,30 @@ Return ONLY pure JSON:
     const speakerKeys = Object.keys(pack?.speakers || {});
     if (speakerKeys.length !== 2 || (pack?.segments || []).length < 2) return '';
     if (isGeminiCached) {
-      return `<span class="px-3 h-9 inline-flex items-center rounded-xl text-[12px] font-semibold whitespace-nowrap" style="background:var(--success-bg);color:var(--success);">✓ 真人音質已就緒（重播 0 額度）</span>`;
+      return `<span class="inline-flex items-center gap-1.5 text-[12px] font-semibold whitespace-nowrap" style="color:var(--success);">${C().icon('check', 'w-3.5 h-3.5')}<span>真人音質已就緒（重播 0 額度）</span></span>`;
     }
     if (!C().getApiKey()) return '';
     if (!V().isGeminiTTSEnabled('listening')) {
-      return `<span class="px-3 h-9 inline-flex items-center rounded-xl text-[12px] font-medium whitespace-nowrap" style="background:rgba(255,255,255,0.05);color:var(--muted);">今日真人額度已用盡（系統語音）</span>`;
+      return `<span class="text-[12px] font-medium whitespace-nowrap" style="color:var(--muted);">今日真人額度已用盡（系統語音）</span>`;
     }
     const rem = getRemainingTtsCount();
-    return `
-      <div class="inline-flex items-center gap-1.5">
-        <button id="btn-listen-tts-upgrade" onclick="DTListening.upgradeToGeminiAudio()" ${isUpgradingAudio ? 'disabled' : ''}
-          class="btn-press h-9 px-3 rounded-xl text-[12px] font-semibold whitespace-nowrap"
-          style="background:var(--accent-soft);color:var(--accent-hover);">
-          ${isUpgradingAudio ? `✨ 生成真人音軌中... ${ttsElapsedSec}s` : `✨ 升級真人語音（剩 ${rem} 次）`}
-        </button>
-        ${isUpgradingAudio ? `
+    if (isUpgradingAudio) {
+      return `
+        <div class="inline-flex items-center gap-2">
+          <span id="btn-listen-tts-upgrade" class="text-[12px] font-medium whitespace-nowrap" style="color:var(--accent-hover);">生成真人音軌中 ${ttsElapsedSec}s</span>
           <button id="btn-listen-tts-cancel" onclick="DTListening.cancelTtsUpgrade()"
-            class="btn-press h-9 px-2.5 rounded-xl text-[12px] font-semibold whitespace-nowrap ${ttsElapsedSec >= 5 ? '' : 'hidden'}"
-            style="background:var(--error-bg);color:var(--error);">✕ 取消</button>
-        ` : ''}
-      </div>
+            class="btn-press text-[12px] font-semibold whitespace-nowrap hover:underline"
+            style="color:var(--error);">取消</button>
+        </div>
+      `;
+    }
+    return `
+      <button id="btn-listen-tts-upgrade" onclick="DTListening.upgradeToGeminiAudio()"
+        class="btn-press h-8 px-2 rounded-lg text-[12px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 hover:bg-white/[0.06] transition-colors"
+        style="color:var(--accent-hover);">
+        ${C().icon('sparkles', 'w-3.5 h-3.5')}
+        <span>升級真人語音 (剩 ${rem} 次)</span>
+      </button>
     `;
   }
 
@@ -872,15 +874,26 @@ Return ONLY pure JSON:
                 <h2 class="font-en text-xl font-bold text-left text-balance" style="color: var(--fg);">${C().escapeHtml(pack.title)}</h2>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button onclick="DTListening.startStage2Playback(false)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold bg-white/[0.06] hover:bg-white/[0.1]"
-                  style="color: var(--fg);">▶ 系統語音開始（0 額度）</button>
                 ${isGeminiCached ? `
-                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold"
-                    style="background: var(--accent); color: var(--accent-fg);">✨ 播放已快取真人版（0 額度）</button>
-                ` : (canGemini ? `
-                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold"
-                    style="background: var(--accent); color: var(--accent-fg);">✨ 真人多口音開始（1 次 · 剩 ${rem}）</button>
-                ` : '')}
+                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5"
+                    style="background: var(--accent); color: var(--accent-fg);">
+                    ${C().icon('play', 'w-3.5 h-3.5')}
+                    <span>播放已快取真人版（0 額度）</span>
+                  </button>
+                ` : `
+                  <button onclick="DTListening.startStage2Playback(false)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+                    style="color: var(--fg);">
+                    ${C().icon('play', 'w-3.5 h-3.5')}
+                    <span>系統語音開始（0 額度）</span>
+                  </button>
+                  ${canGemini ? `
+                    <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5"
+                      style="background: var(--accent); color: var(--accent-fg);">
+                      ${C().icon('sparkles', 'w-3.5 h-3.5')}
+                      <span>真人多口音開始（1 次 · 剩 ${rem}）</span>
+                    </button>
+                  ` : ''}
+                `}
               </div>
             </div>
             <div>${renderQuestionsBlock(false, true)}</div>
@@ -892,33 +905,50 @@ Return ONLY pure JSON:
 
   function renderStage2OneTake() {
     const canPause = practicePauseMode || pauseUsedCount < 1 || isPaused;
+    const pct = Math.max(4, Math.round(((currentSegIdx || 1) / Math.max(1, totalSegs)) * 100));
     return `
       <div class="space-y-4">
         <div class="v5-card p-5 sm:p-6 space-y-4">
-          <!-- Playback Status Bar -->
-          <div class="space-y-2.5 pb-3 border-b v5-divider">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-              <div class="flex items-center gap-2">
-                <span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
-                <span id="listen-seg-progress" class="tabular-nums font-semibold" style="color: var(--fg);">
-                  播放中：第 ${currentSegIdx || 1} / ${totalSegs} 段
-                </span>
+          <!-- Scheme B Two-Layer Playback Control Card (Zero-shift fixed min-height) -->
+          <div class="rounded-2xl overflow-hidden border border-white/[0.06]" style="background:var(--elevated);">
+            <div class="relative min-h-[68px] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="min-w-0 flex-1 flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isPaused ? '' : 'animate-pulse'}"
+                  style="background:${isPaused ? 'var(--muted)' : 'var(--accent)'};"></span>
+                <div class="min-w-0">
+                  <div id="listen-seg-progress" class="tabular-nums text-xs font-semibold truncate" style="color: var(--fg);">
+                    ${isPaused ? `已暫停 · 第 ${currentSegIdx || 1} / ${totalSegs} 段` : `第 ${currentSegIdx || 1} / ${totalSegs} 段`}
+                  </div>
+                  <div class="text-[11px] truncate" style="color:var(--muted);">
+                    ${useGeminiAudio ? '真人雙人音檔' : '系統語音'} · ${practicePauseMode ? '練習模式' : '實戰模式'}
+                  </div>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${renderUpgradeAudioBtn()}
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button id="btn-listen-pause" onclick="DTListening.togglePauseStage2()" ${canPause ? '' : 'disabled'}
-                  class="btn-press h-9 px-3 rounded-xl text-[12px] font-medium bg-white/[0.05]"
-                  style="color: var(--fg-soft);">
-                  ${isPaused ? '▶ 繼續播放' : (practicePauseMode ? '⏸ 暫停' : '⏸ 暫停 (1次)')}
+                  class="btn-press h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap disabled:opacity-40"
+                  style="${isPaused ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--fg);border:1px solid rgba(255,255,255,0.1);'}">
+                  ${isPaused
+                    ? `${C().icon('play', 'w-3.5 h-3.5')}<span>繼續</span>`
+                    : `${C().icon('pause', 'w-3.5 h-3.5')}<span>${practicePauseMode ? '暫停' : '暫停 (1次)'}</span>`}
                 </button>
-                <button onclick="DTListening.startStage2Playback()" class="btn-press h-9 px-3 rounded-xl text-[12px] bg-white/[0.05]"
-                  style="color: var(--muted);">沒聲音點此</button>
-                <button onclick="DTListening.submitStage2()" class="btn-press h-9 px-3.5 rounded-xl text-[12px] font-semibold"
+                <button onclick="DTListening.startStage2Playback()" title="重頭來過" aria-label="重頭來過"
+                  class="btn-press w-9 h-9 rounded-xl inline-flex items-center justify-center bg-white/[0.05] hover:bg-white/[0.1]"
+                  style="color: var(--muted);">
+                  ${C().icon('reset', 'w-4 h-4')}
+                </button>
+                <button onclick="DTListening.submitStage2()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
                   style="background: var(--accent); color: var(--accent-fg);">交卷對答案</button>
               </div>
+              <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/[0.06]">
+                <div id="listen-seg-bar" class="h-full transition-all duration-300" style="width: ${pct}%; background: var(--accent);"></div>
+              </div>
             </div>
-            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.06);">
-              <div id="listen-seg-bar" class="h-full rounded-full transition-all duration-300" style="width: ${Math.round(((currentSegIdx || 1) / Math.max(1, totalSegs)) * 100)}%; background: var(--accent);"></div>
+
+            <!-- Lower Auxiliary Toolbar -->
+            <div class="px-3.5 py-2 flex items-center justify-between gap-2" style="border-top: 1px solid rgba(255,255,255,0.06);">
+              <span class="text-[11px]" style="color:var(--muted);">一鏡到底作答中</span>
+              ${renderUpgradeAudioBtn()}
             </div>
           </div>
 
@@ -1121,7 +1151,7 @@ Return ONLY pure JSON:
               <button onclick="DTListening.toggleHl('trap')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
                 style="${showTrap ? 'background:var(--error-bg);color:var(--error);' : 'background:var(--elevated);color:var(--muted);'}">⚠️ 改口／連音 ${trapCount}</button>
               <button onclick="DTListening.toggleHl('paraphrase')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
-                style="${showParaphrase ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--elevated);color:var(--muted);'}">🔄 替換／慣用語 ${paraphraseCount}</button>
+                style="${showParaphrase ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--elevated);color:var(--muted);'}">替換／慣用語 ${paraphraseCount}</button>
             </div>
           </div>
 
@@ -1232,14 +1262,11 @@ Return ONLY pure JSON:
     updateReplaySegmentUI();
     V().speak(seg.text, {
       module: 'listening',
-      useGeminiTTS: Boolean(useGeminiAudio && V().isGeminiTTSEnabled('listening')),
-      voiceName: cast.voiceName || (spkIdx % 2 === 0 ? 'Kore' : 'Puck'),
-      stylePrompt: cast.styleBase ? `${cast.styleBase}, ${pace.styleHint}` : pace.styleHint,
-      accent: (useGeminiAudio && cast.accent) ? cast.accent : spk.accent,
+      useGeminiTTS: false,
+      accent: spk.accent,
       speakerIndex: spkIdx,
       gender: cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
       rate: combinedRate,
-      playbackRate: combinedRate,
       onEnd: () => {
         if (playingSegId === segId) {
           playingSegId = null;

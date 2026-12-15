@@ -1521,13 +1521,47 @@ window.DTVoice = (() => {
         if (callbacks.onReady) callbacks.onReady(entry);
 
         let progTimer = null;
-        if (callbacks.onProgress && entry.audioBuf?.duration) {
-          const totalMs = (entry.audioBuf.duration / rate) * 1000;
-          const startedAt = Date.now();
+        const turns = dialogueSpec.turns || [];
+        const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+        const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+        let acc = 0;
+        const turnBounds = weights.map(w => {
+          const start = acc / totalWeight;
+          acc += w;
+          return { start, end: acc / totalWeight };
+        });
+        let lastTurnIdx = -1;
+
+        const wavDurSec = (entry.wavBuf && entry.wavBuf.byteLength > 44)
+          ? (entry.wavBuf.byteLength - 44) / (24000 * 2)
+          : 0;
+        const estTotalMs = ((entry.audioBuf?.duration || wavDurSec || turns.length * 3.5) / rate) * 1000;
+
+        if ((callbacks.onProgress || callbacks.onItemStart) && estTotalMs > 0) {
+          let elapsedMs = 0;
+          let lastTick = Date.now();
+          if (callbacks.onItemStart && turns.length) {
+            lastTurnIdx = 0;
+            callbacks.onItemStart(0, { turnIdx: 0 });
+          }
           progTimer = setInterval(() => {
             if (queueCancelled) { clearInterval(progTimer); return; }
-            const pct = Math.min(99, Math.round(((Date.now() - startedAt) / Math.max(1, totalMs)) * 100));
-            callbacks.onProgress(pct);
+            const now = Date.now();
+            if (!queuePaused) elapsedMs += (now - lastTick);
+            lastTick = now;
+            let frac = Math.min(0.99, elapsedMs / Math.max(1, estTotalMs));
+            if (activeHtmlAudio && activeHtmlAudio.duration > 0 && !isNaN(activeHtmlAudio.duration)) {
+              frac = Math.min(0.99, activeHtmlAudio.currentTime / activeHtmlAudio.duration);
+            }
+            if (callbacks.onProgress) callbacks.onProgress(Math.min(99, Math.round(frac * 100)));
+            if (callbacks.onItemStart && turns.length) {
+              const found = turnBounds.findIndex(b => frac >= b.start && frac < b.end);
+              const tIdx = found >= 0 ? found : turns.length - 1;
+              if (tIdx !== lastTurnIdx) {
+                lastTurnIdx = tIdx;
+                callbacks.onItemStart(tIdx, { turnIdx: tIdx });
+              }
+            }
           }, 250);
           queueTimers.push(progTimer);
         }

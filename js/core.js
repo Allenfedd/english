@@ -484,7 +484,7 @@ window.DTCore = (() => {
       ? [primaryModel]
       : [primaryModel, ...MODELS.map(m => m.id).filter(id => id !== primaryModel)];
     const desiredLevel = opts.thinkingLevel || 'medium';
-    const timeoutMs = opts.timeoutMs || 55000;
+    const timeoutMs = opts.timeoutMs || 120000;
     const deadline = Date.now() + timeoutMs;
 
     const runRequest = async (targetModel, withSearch, reqTimeoutMs) => {
@@ -599,13 +599,14 @@ window.DTCore = (() => {
         } catch (err) {
           lastErr = err;
           if (err?.aborted || opts.signal?.aborted) throw err;
+          if (err?.isTimeout) throw err;
           const msg = String(err?.message || '').toLowerCase();
           const isQuotaOrBusy =
             err?.status === 429 ||
             err?.status === 503 ||
             /429|quota|resource_exhausted|rate limit|high demand|overloaded|unavailable/.test(msg);
           const hasNext = i < modelChain.length - 1;
-          if (isQuotaOrBusy && hasNext && !err?.isTimeout) {
+          if (isQuotaOrBusy && hasNext) {
             if (opts.onRetry) opts.onRetry(targetModel);
             continue;
           }

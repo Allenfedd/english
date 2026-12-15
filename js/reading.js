@@ -160,7 +160,7 @@ Return ONLY pure JSON:
         thinkingLevel: 'medium',
         useGoogleSearch: useNews,
         signal: genAbortCtrl.signal,
-        timeoutMs: 55000
+        timeoutMs: 120000
       });
       if (!res || !Array.isArray(res.paragraphs) || !res.paragraphs.length) throw new Error('短文格式異常，請重試');
       if (!res.word_count) {
@@ -978,7 +978,7 @@ Article:\n${raw}`;
               <span class="font-mono text-xs whitespace-nowrap" style="color:var(--muted);">${C().escapeHtml(item.pos || '')}</span>
             </div>
           </div>
-          <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}')" class="btn-press v5-elevated px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0" style="color:var(--accent);">🔊 發音</button>
+          <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}')" class="btn-press v5-elevated px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1" style="color:var(--accent);">${C().icon('volume', 'w-3.5 h-3.5')}<span>發音</span></button>
         </div>
 
         ${item.isOfflineFallback ? `

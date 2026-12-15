@@ -522,7 +522,7 @@ Return strict JSON ONLY:
             <div class="p-4 rounded-2xl space-y-2" style="background:var(--success-bg);outline:1px solid var(--success);">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold" style="color:var(--sage);">🗣️ 原句／自然示範</span>
-                <button onclick="DTVocab.speakSentenceFix('${C().escapeAttr(item.natural)}', 0.95, '${C().escapeAttr(item.id)}')" class="text-xs px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--fg);">🔊 聽示範</button>
+                <button onclick="DTVocab.speakSentenceFix('${C().escapeAttr(item.natural)}', 0.95, '${C().escapeAttr(item.id)}')" class="text-xs px-2 py-0.5 rounded-lg inline-flex items-center gap-1" style="background:var(--card);color:var(--fg);">${C().icon('volume', 'w-3 h-3')}<span>聽示範</span></button>
               </div>
               <p class="font-en text-sm font-semibold" style="color:var(--fg);">${C().escapeHtml(item.natural)}</p>
               ${item.formal ? `<p class="font-en text-xs pt-1" style="color:var(--muted);">✍️ 正式版：${C().escapeHtml(item.formal)}</p>` : ''}
@@ -576,11 +576,11 @@ Return strict JSON ONLY:
 
           ${hideEn ? `
             <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="btn-press px-5 py-3 rounded-2xl text-sm font-semibold"
-              style="background:var(--card);color:var(--accent);">🔊 點擊聽發音辨義</button>
+              style="background:var(--card);color:var(--accent);">${C().icon('volume', 'w-3.5 h-3.5')}<span>點擊聽發音辨義</span></button>
           ` : `
             <div class="flex items-center justify-center gap-2">
               <span class="font-en text-2xl font-bold" style="color:var(--fg);">${C().escapeHtml(item.word)}</span>
-              <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="p-1.5 rounded-lg text-sm" style="background:var(--card);color:var(--accent);">🔊</button>
+              <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="p-1.5 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--accent);" aria-label="播放發音">${C().icon('volume', 'w-3.5 h-3.5')}</button>
             </div>
           `}
 
@@ -742,7 +742,7 @@ Return strict JSON ONLY:
         <div class="p-4 rounded-2xl space-y-2" style="background:var(--elevated);">
           <div class="flex items-center justify-between">
             <span class="cefr-pill">${C().escapeHtml(item.level)} · ${C().escapeHtml(item.track)}</span>
-            <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="text-xs px-2 py-0.5 rounded-lg" style="background:var(--card);color:var(--accent);">🔊 聽發音</button>
+            <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="text-xs px-2 py-0.5 rounded-lg inline-flex items-center gap-1" style="background:var(--card);color:var(--accent);">${C().icon('volume', 'w-3 h-3')}<span>聽發音</span></button>
           </div>
           ${quizMode === 'mc' ? `
             <div class="font-en text-2xl font-bold pt-1" style="color:var(--fg);">${C().escapeHtml(item.word)}</div>
@@ -812,7 +812,7 @@ Return strict JSON ONLY:
           <div class="flex items-start justify-between gap-2">
             <div class="font-en text-base font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(item.natural)}</div>
             <button onclick="DTVocab.speakSentenceFix('${C().escapeAttr(item.natural)}', 0.94, '${C().escapeAttr(item.id)}')" class="btn-press p-2 rounded-xl text-sm shrink-0"
-              style="background:var(--elevated);color:var(--accent);" aria-label="播放發音">🔊</button>
+              style="background:var(--elevated);color:var(--accent);" aria-label="播放發音">${C().icon('volume', 'w-4 h-4')}</button>
           </div>
 
           ${item.formal ? `<div class="font-en text-xs" style="color:var(--muted);">正式寫作版：${C().escapeHtml(item.formal)}</div>` : ''}
@@ -861,13 +861,13 @@ Return strict JSON ONLY:
           ${hideEn ? `
             <div class="flex items-center gap-2">
               <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="btn-press px-3 py-1.5 rounded-xl text-xs font-semibold"
-                style="background:var(--accent-soft);color:var(--accent);">🔊 聽音辨字</button>
+                style="background:var(--accent-soft);color:var(--accent);">${C().icon('volume', 'w-3.5 h-3.5')}<span>聽音辨字</span></button>
               <button onclick="DTVocab.cycleCardMask('${item.id}', 'mask-en')" class="text-xs underline" style="color:var(--muted);">看拼字</button>
             </div>
           ` : `
             <h3 class="font-en text-[22px] font-bold tracking-tight leading-snug" style="color:var(--fg);">${C().escapeHtml(item.word)}</h3>
             <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.92})" class="btn-press p-2 rounded-xl text-xs shrink-0"
-              style="background:var(--elevated);color:var(--accent);" aria-label="發音">🔊</button>
+              style="background:var(--elevated);color:var(--accent);" aria-label="發音">${C().icon('volume', 'w-4 h-4')}</button>
           `}
         </div>
 
@@ -882,7 +882,7 @@ Return strict JSON ONLY:
             <div class="pt-2 border-t space-y-1" style="border-color:var(--border);">
               <div class="flex items-start justify-between gap-2">
                 <p class="font-en text-[13.5px] leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(item.exampleEn)}</p>
-                <button onclick="DTVoice.speak('${C().escapeAttr(item.exampleEn)}', {rate:0.95})" class="text-xs shrink-0 opacity-75 hover:opacity-100" style="color:var(--muted);" aria-label="播放例句">🔊</button>
+                <button onclick="DTVoice.speak('${C().escapeAttr(item.exampleEn)}', {rate:0.95})" class="text-xs shrink-0 opacity-75 hover:opacity-100 inline-flex items-center" style="color:var(--muted);" aria-label="播放例句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
               </div>
               <p class="font-zh text-xs" style="color:var(--muted);">${C().escapeHtml(item.exampleZh)}</p>
             </div>
@@ -937,7 +937,7 @@ Return strict JSON ONLY:
             ${C().escapeHtml(isFix ? item.natural : item.word)}
           </div>
           <button onclick="${isFix ? `DTVocab.speakSentenceFix('${C().escapeAttr(item.natural)}', 0.94)` : `DTVoice.speak('${C().escapeAttr(item.word)}', {rate:0.93})`}"
-            class="btn-press px-4 py-1.5 rounded-full text-xs font-semibold" style="background:var(--elevated);color:var(--accent);">🔊 播放發音</button>
+            class="btn-press px-4 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5" style="background:var(--elevated);color:var(--accent);">${C().icon('volume', 'w-3.5 h-3.5')}<span>播放發音</span></button>
 
           ${swipeRevealed ? `
             <div class="pt-4 space-y-2 text-left border-t" style="border-color:var(--border);">
@@ -1148,7 +1148,7 @@ Return strict JSON ONLY:
                 <button onclick="DTVocab.restockFromReserve()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold"
                   style="background:var(--elevated);color:var(--fg);">內建備用庫去重補貨 (+24 字)</button>
                 <button id="btn-ai-restock" onclick="DTVocab.restockFromGemini()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold"
-                  style="background:var(--accent);color:var(--accent-fg);">✨ AI 線上補貨 (+25 字)</button>
+                  style="background:var(--accent);color:var(--accent-fg);">${C().icon('sparkles', 'w-3.5 h-3.5')}<span>AI 線上補貨 (+25 字)</span></button>
               </div>
 
               <div class="space-y-2">

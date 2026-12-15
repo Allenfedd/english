@@ -17,6 +17,7 @@ window.DTSpeaking = (() => {
   let activeQuestOpen = false;
   let activeChunkPreview = null;
   let activeFocusWord = null;
+  let homeGrammarPick = null; // { tag, picked, correct }
   let currentStage = 1;
   let s2Selected = [];
   let s3Turn = 1;
@@ -121,6 +122,9 @@ window.DTSpeaking = (() => {
           break;
         }
         completedCount++;
+        if (C().getState().activeTab !== 'today') {
+          C().showToast(`背景已備妥：${t.label} (${completedCount}/${tasks.length})`);
+        }
       }
     } finally {
       if (prepTimer) { clearInterval(prepTimer); prepTimer = null; }
@@ -485,7 +489,7 @@ window.DTSpeaking = (() => {
                         <span id="today-prep-elapsed" class="text-xs font-mono tabular-nums shrink-0" style="color:var(--muted);">${prepElapsedSec}s</span>
                       </div>
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px]" style="color:var(--muted);">每篇完成即自動存檔，請保持畫面開啟</span>
+                        <span class="text-[11px]" style="color:var(--muted);">背景依序生成中，可先切去其他分頁練習，每篇完成即自動存檔</span>
                         <button onclick="DTSpeaking.cancelPrepareAllToday()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1 bg-white/[0.06] hover:bg-white/[0.1] shrink-0" style="color:var(--fg-soft);">
                           ${C().icon('close', 'w-3.5 h-3.5')}
                           <span>取消</span>
@@ -548,23 +552,61 @@ window.DTSpeaking = (() => {
             const recTag = gStats.find(x => x.status === 'weak')?.tag
               || gStats.find(x => !x.lessonRead)?.tag
               || '#詞性與語態';
+            const preview = window.DTGrammar?.getHomePreview?.(recTag);
+            const q = preview?.quickCheck;
+            const pickedState = homeGrammarPick && homeGrammarPick.tag === recTag ? homeGrammarPick : null;
             return `
-              <div class="v5-card px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-                <div class="space-y-1 min-w-0">
-                  <div class="text-[15px] font-semibold flex items-center gap-2 flex-wrap" style="color: var(--fg);">
-                    <span>📘 文法實驗室</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background:var(--info-bg);color:var(--info);">推薦：${C().escapeHtml(recTag)}</span>
+              <div class="v5-card px-5 py-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="space-y-1 min-w-0 flex-1">
+                    <div class="text-[15px] font-semibold flex items-center gap-2 flex-wrap" style="color: var(--fg);">
+                      <span>文法實驗室</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background:var(--info-bg);color:var(--info);">推薦：${C().escapeHtml(recTag)}</span>
+                      ${preview?.realFixCount ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">${preview.realFixCount} 筆錯句待練</span>` : ''}
+                    </div>
+                    ${preview?.formula ? `
+                      <div class="font-en text-xs font-medium truncate" style="color: var(--accent-hover);">
+                        核心公式：${C().escapeHtml(preview.formula)}
+                      </div>
+                    ` : ''}
                   </div>
-                  <div class="text-[13px] leading-5" style="color: var(--muted);">8 大微講義 · 限時秒殺 · 句子手術台 & 句型合併 · 弱點雷達</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(recTag)}')"
+                      class="btn-press px-3.5 h-9 rounded-xl text-[13px] font-semibold"
+                      style="background: var(--accent-soft); color: var(--accent-hover);">開啟講義</button>
+                    <button onclick="DTGrammar.open('surgery', '${C().escapeAttr(recTag)}')"
+                      class="btn-press px-3.5 h-9 rounded-xl text-[13px] font-medium bg-white/[0.05] hover:bg-white/[0.09]"
+                      style="color: var(--fg-soft);">手術台</button>
+                  </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(recTag)}')"
-                    class="btn-press px-3.5 h-10 rounded-xl text-[13px] font-semibold"
-                    style="background: var(--accent-soft); color: var(--accent-hover);">開啟講義</button>
-                  <button onclick="DTGrammar.open('surgery', '${C().escapeAttr(recTag)}')"
-                    class="btn-press px-3.5 h-10 rounded-xl text-[13px] font-medium bg-white/[0.05] hover:bg-white/[0.09]"
-                    style="color: var(--fg-soft);">手術台</button>
-                </div>
+
+                ${q ? `
+                  <details class="rounded-xl px-3.5 py-2.5 border border-white/[0.06]" style="background:rgba(28, 28, 40, 0.55);" ${pickedState ? 'open' : ''}>
+                    <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-medium select-none" style="color: var(--fg-soft);">
+                      <span>今日 1 題秒測（點擊展開作答）</span>
+                      <span style="color:var(--muted);">▾</span>
+                    </summary>
+                    <div class="pt-2.5 space-y-2 text-xs">
+                      <div class="font-en font-medium text-[13px]" style="color:var(--fg);">${C().escapeHtml(q.q)}</div>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        ${(q.opts || []).map(opt => {
+                          let sty = 'background:var(--card);border-color:var(--border);color:var(--fg-soft);';
+                          if (pickedState) {
+                            if (opt === q.ans) sty = 'background:var(--success-bg);border-color:var(--success);color:var(--success);font-weight:700;';
+                            else if (opt === pickedState.picked) sty = 'background:var(--error-bg);border-color:var(--error);color:var(--error);';
+                          }
+                          return `<button onclick="DTSpeaking.pickHomeGrammarCheck('${C().escapeAttr(recTag)}', '${C().escapeAttr(opt)}', '${C().escapeAttr(q.ans)}')" ${pickedState ? 'disabled' : ''}
+                            class="btn-press px-2.5 py-1.5 rounded-lg border text-left font-en" style="${sty}">${C().escapeHtml(opt)}</button>`;
+                        }).join('')}
+                      </div>
+                      ${pickedState ? `
+                        <div class="text-[11px] leading-relaxed" style="color:${pickedState.correct ? 'var(--success)' : 'var(--warning)'};">
+                          ${pickedState.correct ? '✓ 正確：' : '解析：'}${C().escapeHtml(q.tip || '')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </details>
+                ` : ''}
               </div>
             `;
           })()}
@@ -591,10 +633,10 @@ window.DTSpeaking = (() => {
                       <div class="flex items-center shrink-0">
                         <button onclick="DTSpeaking.togglePinRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-11 grid place-items-center rounded-xl hover:bg-white/[0.06] text-base"
                           style="color:${rec.pinned ? 'var(--warning)' : 'var(--muted)'};" title="${rec.pinned ? '取消置頂' : '置頂保留'}">
-                          ${rec.pinned ? '⭐' : '☆'}
+                          ${rec.pinned ? C().icon('starFilled', 'w-4 h-4') : C().icon('star', 'w-4 h-4')}
                         </button>
                         <button onclick="DTSpeaking.deleteRecent('${C().escapeAttr(rec.id)}')" class="btn-press size-11 grid place-items-center rounded-xl hover:bg-white/[0.06] text-sm"
-                          style="color:var(--muted);" title="刪除此紀錄" aria-label="刪除此紀錄">🗑️</button>
+                          style="color:var(--muted);" title="刪除此紀錄" aria-label="刪除此紀錄">${C().icon('trash', 'w-4 h-4')}</button>
                       </div>
                     </div>
                   `).join('')}
@@ -730,7 +772,7 @@ window.DTSpeaking = (() => {
         <div class="space-y-2.5 pt-1">
           <div class="flex gap-2">
             <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(m.s1.fullEn)}', 0.98)"
-              class="btn-press v5-elevated flex-1 py-3.5 text-sm font-semibold">▶ 播放示範 (1.0x)</button>
+              class="btn-press v5-elevated flex-1 py-3.5 text-sm font-semibold inline-flex items-center justify-center gap-1.5">${C().icon('play', 'w-4 h-4')}<span>播放示範 (1.0x)</span></button>
             <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(m.s1.fullEn)}', 0.8)"
               class="btn-press v5-elevated px-4 py-3.5 text-sm font-mono" style="color: var(--muted);">0.8x</button>
           </div>
@@ -797,7 +839,7 @@ window.DTSpeaking = (() => {
           <div class="font-en text-[15px] leading-relaxed">${C().escapeHtml(msg.text)}</div>
           ${msg.who === 'ai' ? `
             <div class="flex items-center gap-3 text-[11px] opacity-80">
-              <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(msg.text)}')">🔊 重聽</button>
+              <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(msg.text)}')" class="inline-flex items-center gap-1">${C().icon('volume', 'w-3 h-3')}<span>重聽</span></button>
               ${msg.zh ? `<button onclick="DTSpeaking.toggleMsgZh(${idx})">${msg.showZh ? '隱藏翻譯' : '顯示翻譯'}</button>` : ''}
             </div>
             ${msg.showZh && msg.zh ? `<div class="font-zh text-xs pt-1 border-t v5-divider" style="color: var(--muted);">${C().escapeHtml(msg.zh)}</div>` : ''}
@@ -820,7 +862,7 @@ window.DTSpeaking = (() => {
           <div style="color: var(--muted);">原句：<span class="line-through font-en">${C().escapeHtml(s3PendingFix.original)}</span></div>
           <div class="flex items-start justify-between gap-2">
             <div class="font-en text-[15px] font-bold leading-relaxed">${C().escapeHtml(s3PendingFix.natural)}</div>
-            <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(s3PendingFix.natural)}', 0.92)" class="shrink-0 px-2 py-1 rounded-lg" style="background:var(--card);color:var(--accent);">🔊</button>
+            <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(s3PendingFix.natural)}', 0.92)" class="shrink-0 px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3.5 h-3.5')}</button>
           </div>
           ${s3PendingFix.tip ? `<div class="font-zh" style="color: var(--muted);">${C().escapeHtml(s3PendingFix.tip)}</div>` : ''}
         </div>
@@ -931,7 +973,7 @@ window.DTSpeaking = (() => {
                   ${fx.original ? `<div style="color: var(--muted);">我的原句：<span class="font-en">${C().escapeHtml(fx.original)}</span></div>` : ''}
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-en text-sm font-semibold" style="color: var(--fg);">${C().escapeHtml(fx.natural)}</span>
-                    <button type="button" onclick="event.preventDefault(); DTSpeaking.speakStage3Line('${C().escapeAttr(fx.natural)}')" style="color:var(--accent);">🔊</button>
+                    <button type="button" onclick="event.preventDefault(); DTSpeaking.speakStage3Line('${C().escapeAttr(fx.natural)}')" class="inline-flex items-center" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                   </div>
                   ${fx.formal ? `<div class="font-en text-[11px]" style="color:var(--muted);">正式寫作版：${C().escapeHtml(fx.formal)}</div>` : ''}
                 </div>
@@ -1406,6 +1448,13 @@ Return ONLY pure JSON:
     C().showToast(`已載入專屬情境：「${mission.title}」`);
   }
 
+  function pickHomeGrammarCheck(tag, picked, ans) {
+    const correct = picked === ans;
+    homeGrammarPick = { tag, picked, correct };
+    C().recordGrammarAttempt?.(tag, correct);
+    render();
+  }
+
   function previewFocusWord(word) {
     activeFocusWord = (activeFocusWord === word ? null : word);
     V().speak(word, { useGeminiTTS: false, rate: 0.94 });
@@ -1534,6 +1583,7 @@ Return ONLY pure JSON:
     render,
     previewChunk,
     previewFocusWord,
+    pickHomeGrammarCheck,
     closeChunkPreview,
     saveTeacherPick,
     loadRecent,

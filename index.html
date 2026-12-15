@@ -561,16 +561,19 @@
   <!-- ======================================================================
        Modal: Grammar Lab (#modal-grammar)
        ====================================================================== -->
-  <div id="modal-grammar" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTGrammar.close()">
-    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto v5-card p-5 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 class="text-base font-bold" style="color:var(--fg);">📘 文法實驗室（雙軌微講義 · 秒殺 · 手術台 · 雷達）</h3>
-          <p class="text-[11px]" style="color:var(--muted);">打通 TOEIC 900 結構秒殺 × IELTS 8.0 句型多樣性 × 零 Chinglish</p>
+  <div id="modal-grammar" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4" style="background:rgba(0,0,0,0.74);" onclick="if(event.target===this) DTGrammar.close()">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden v5-card">
+      <div class="sticky top-0 z-20 shrink-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 border-b border-white/[0.06]"
+        style="background:rgba(20, 20, 29, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold truncate" style="color:var(--fg);">文法實驗室（雙軌微講義 · 秒殺 · 手術台 · 雷達）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">真實錯句連動 × TOEIC 秒殺 × IELTS 高分句型</p>
         </div>
-        <button onclick="DTGrammar.close()" class="w-8 h-8 rounded-xl text-sm shrink-0" style="background:var(--elevated);color:var(--muted);">✕</button>
+        <button onclick="DTGrammar.close()" aria-label="關閉文法實驗室" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div id="grammar-lab-body" class="space-y-4"></div>
+      <div id="grammar-lab-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
     </div>
   </div>
 
