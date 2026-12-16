@@ -650,7 +650,7 @@ Return strict JSON:
       level: 'B2',
       register: '微講義檢核'
     });
-    C().showToast('📝 已收入 SRS 錯句本');
+    C().showToast('📝 已收入錯句本');
   }
 
   function toggleDrillHint() { drillHintShown = !drillHintShown; render(); }
@@ -985,7 +985,7 @@ Return JSON: {"passed": true|false, "rule_diagnosis_zh": "1 concise sentence dia
       level: 'B2',
       register: surgeryMode === 'spot' ? '句子手術台' : '句型合併'
     });
-    C().showToast('📝 已收入 SRS 錯句本');
+    C().showToast('📝 已收入錯句本');
   }
 
   async function generateAISurgery() {
@@ -1391,7 +1391,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                   ${surgeryResult.anti_literal_register_zh ? `<div style="color:var(--fg-soft);">🛡️ <strong>防直譯與語氣：</strong>${C().escapeHtml(surgeryResult.anti_literal_register_zh)}</div>` : ''}
                   <div class="font-en font-semibold pt-1" style="color:var(--fg);">✨ 母語者示範：${C().escapeHtml(surgeryResult.better)}</div>
                   <div class="pt-1">
-                    <button onclick="DTGrammar.saveSurgeryToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--card);color:var(--accent);">收入 SRS 錯句本</button>
+                    <button onclick="DTGrammar.saveSurgeryToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--card);color:var(--accent);">收入錯句本</button>
                   </div>
                 </div>
               ` : ''}
@@ -1475,6 +1475,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
       return;
     }
     const lesson = getActiveLesson(tag);
+    close();
     window.DTDrama.generateFromExternal({
       targetGrammar: `${tag}（${lesson?.title || ''}）`,
       sourceLabel: `文法弱點雷達 · ${tag}`

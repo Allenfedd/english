@@ -123,23 +123,7 @@ window.DTReading = (() => {
     if (!C().getApiKey()) {
       genError = new Error('NO_API_KEY');
       render();
-      function sendCollocationsToDrama() {
-    const colls = (article?.collocations || []).slice(0, 4);
-    if (!colls.length) {
-      C().showToast('本篇暫無可連動的搭配詞');
-      return;
-    }
-    if (!window.DTDrama?.generateFromExternal) {
-      C().showToast('微短劇模組尚未就緒');
-      return;
-    }
-    window.DTDrama.generateFromExternal({
-      targetWords: colls,
-      sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
-    });
-  }
-
-  return { ok: false, error: genError };
+      return { ok: false, error: genError };
     }
     if (isGenerating) return { ok: false, busy: true };
     genError = null;
@@ -229,23 +213,7 @@ Return ONLY pure JSON:
       genAbortCtrl = null;
       if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
       loadArticle(res, isDaily);
-      function sendCollocationsToDrama() {
-    const colls = (article?.collocations || []).slice(0, 4);
-    if (!colls.length) {
-      C().showToast('本篇暫無可連動的搭配詞');
-      return;
-    }
-    if (!window.DTDrama?.generateFromExternal) {
-      C().showToast('微短劇模組尚未就緒');
-      return;
-    }
-    window.DTDrama.generateFromExternal({
-      targetWords: colls,
-      sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
-    });
-  }
-
-  return { ok: true };
+      return { ok: true };
     } catch (e) {
       if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
       const wasAborted = e?.aborted || genAbortCtrl?.signal?.aborted || extSignal?.aborted;
@@ -376,8 +344,8 @@ Article:\n${raw}`;
     }
 
     const stepBtns = [
-      { n: 1, label: '1. 限時盲讀' },
-      { n: 2, label: isDailyCustom ? '2. 讀轉說驗收' : '2. 雙軌題組驗收' },
+      { n: 1, label: '1. 限時閱讀' },
+      { n: 2, label: isDailyCustom ? '2. 讀轉說驗收' : '2. 閱讀理解測驗' },
       { n: 3, label: '3. 長難句精讀' }
     ];
 
@@ -899,21 +867,11 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       // Find matching X-ray sentences in this paragraph
       const paraXrays = xrays.map((x, idx) => ({ ...x, idx })).filter(x => x.p_id === p.p_id);
 
-      // Wrap individual words for tap-to-lookup with wider mobile tap hitbox
-      const tokenizeInteractive = (text) => {
-        return text.split(/(\s+)/).map(tok => {
-          if (/^\s+$/.test(tok)) return tok;
-          const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
-          if (clean.length < 2) return C().escapeHtml(tok);
-          return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(p.text.slice(0, 220))}')" class="cursor-pointer inline-block px-0.5 py-0.5 rounded transition-colors hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
-        }).join('');
-      };
+      let paraHtml = C().escapeHtml(p.text || '');
 
-      let paraHtml = tokenizeInteractive(p.text);
-
-      // Highlight collocations if enabled (simple safe text replacement on plain words outside tags)
+      // Highlight collocations if enabled (simple safe text replacement on plain words)
       if (showCollsNow && colls.length) {
-        let raw = p.text;
+        let raw = p.text || '';
         colls.forEach(c => {
           if (!c) return;
           raw = raw.replace(new RegExp(C().escapeRegex(c), 'gi'), '§§CS§§$&§§CE§§');
@@ -921,9 +879,9 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         paraHtml = raw.split(/(§§CS§§[\s\S]*?§§CE§§)/).map(seg => {
           if (seg.startsWith('§§CS§§')) {
             const inner = seg.slice(6, -6);
-            return `<span class="px-1 rounded font-medium" style="background: var(--chunk-soft); color: var(--chunk-fg);">${tokenizeInteractive(inner)}</span>`;
+            return `<span class="px-1 rounded font-medium" style="background: var(--chunk-soft); color: var(--chunk-fg);">${C().escapeHtml(inner)}</span>`;
           }
-          return tokenizeInteractive(seg);
+          return C().escapeHtml(seg);
         }).join('');
       }
 
@@ -957,7 +915,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6">
             <div>
               <div class="text-[13px] font-medium" style="color: var(--muted);">第 3 階段 · 長難句精讀</div>
-              <div class="text-[13px] sm:text-sm mt-0.5" style="color: var(--fg-soft);">點擊文中任意單字可即點即查並加入詞庫</div>
+              <div class="text-[13px] sm:text-sm mt-0.5" style="color: var(--fg-soft);">專注拆解長難句結構與高頻語塊套用</div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[13px]">
               <!-- Pure Reading <-> Annotated Mode Switch -->
@@ -990,7 +948,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           ${xrays.length ? `
             <div class="v5-card p-4 sm:p-5 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold" style="color: var(--accent);">🔍 長難句 X 光檢視欄</span>
+                <span class="text-xs font-bold" style="color: var(--accent);">🔍 長難句拆解</span>
                 <div class="flex items-center gap-1">
                   ${xrays.map((_, idx) => `
                     <button onclick="DTReading.selectXray(${idx})" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums"
@@ -1004,15 +962,15 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             </div>
           ` : `
             <div class="v5-card p-4 text-[0.84375rem] space-y-1.5" style="color:var(--muted);">
-              <div class="font-semibold" style="color:var(--fg);">💡 X 光精讀小技巧</div>
-              <p>點擊左側文章中任意生字，即可查詞並存入 SRS 單字庫。</p>
+              <div class="font-semibold" style="color:var(--fg);">💡 精讀小技巧</div>
+              <p>點擊右側長難句卡片或搭配詞，即可深入拆解與套用。</p>
             </div>
           `}
 
           ${colls.length ? `
             <div class="v5-card p-4 sm:p-5 space-y-3 text-[0.84375rem]">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-semibold" style="color: var(--warning);">👩‍🏫 老師畫重點 · 高頻搭配詞</span>
+                <span class="font-semibold" style="color: var(--warning);">✨ 核心搭配詞</span>
                 <div class="flex items-center gap-1.5">
                   <button onclick="DTReading.sendCollocationsToDrama()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
                     style="background: var(--accent-soft); color: var(--accent-hover);">🎬 用搭配詞生成微短劇</button>
@@ -1185,14 +1143,14 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               ${imit.feedback.anti_literal_fix_zh ? `<div class="font-zh" style="color:var(--fg-soft);">🛡️ 防直譯修正：${C().escapeHtml(imit.feedback.anti_literal_fix_zh)}</div>` : ''}
               ${imit.feedback.tip ? `<div style="color:var(--muted);">${C().escapeHtml(imit.feedback.tip)}</div>` : ''}
               <button onclick="DTReading.saveImitationToSRS(${x.idx})" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
-                style="background:var(--accent-soft);color:var(--accent);">+ 收入錯句本（進 SRS）</button>
+                style="background:var(--accent-soft);color:var(--accent);">+ 收入錯句本</button>
             </div>
           ` : ''}
         </div>
 
         <button onclick="DTReading.saveXrayToSRS(${x.idx})" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
           style="${isSaved ? 'background:var(--chunk-soft);color:var(--success);' : 'background:var(--elevated);color:var(--accent);'}">
-          ${isSaved ? '✓ 已收藏此長難句到 SRS' : '+ 收藏此長難句進 SRS 複習'}
+          ${isSaved ? '✓ 已收藏此長難句' : '+ 收藏此長難句複習'}
         </button>
       </div>
     `;
@@ -1269,7 +1227,7 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
   function saveR2SToSRS() {
     if (!r2sFeedback) return;
     C().addSentenceFix({ original: r2sFeedback.original, natural: r2sFeedback.natural, tip: r2sFeedback.tip, track: article.track || 'IELTS', level: article.level || 'B2' });
-    C().showToast('已收入錯句本（進 SRS 複習池）');
+    C().showToast('已收入錯句本');
   }
 
   /* ---- Tap-to-Lookup Popover (Local Cache -> Gemini low thinkingLevel) ---- */
@@ -1349,7 +1307,7 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
         ${item.casual_alt ? `<div class="text-xs px-2.5 py-1.5 rounded-lg" style="background:var(--elevated);color:var(--sage);">💬 日常口語平替：<span class="font-en font-semibold">${C().escapeHtml(item.casual_alt)}</span></div>` : ''}
         ${item.collocation ? `<div class="text-xs" style="color:var(--muted);">搭配詞：<span class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(item.collocation)}</span></div>` : ''}
         <button onclick="DTReading.addLookupToVocab()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
-          style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫（進 SRS 複習）</button>
+          style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫</button>
       </div>
     `;
   }
@@ -1380,7 +1338,7 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
       level: article.level || 'B2',
       register: '精讀'
     });
-    C().showToast('📖 已收藏此長難句進 SRS 複習池！');
+    C().showToast('📖 已收藏此長難句進複習池！');
     render();
   }
 
@@ -1438,7 +1396,7 @@ Return ONLY pure JSON:
       level: article?.level || 'B2',
       register: '句型仿寫'
     });
-    C().showToast('✍️ 已將你的仿寫句收入 SRS 複習池！');
+    C().showToast('✍️ 已將你的仿寫句收入複習池！');
     render();
   }
 
@@ -1451,14 +1409,14 @@ Return ONLY pure JSON:
       level: article.level || 'B2',
       track: article.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
       register: '高頻搭配',
-      zhDef: `（來自精讀《${article.title}》老師畫重點）`,
+      zhDef: `（來自精讀《${article.title}》核心搭配詞）`,
       enDef: '',
       collocation: c,
       exampleEn: '',
       exampleZh: ''
     }));
     const res = C().addWordsWithDedup(items);
-    C().showToast(res.added.length ? `👩‍🏫 已一鍵收藏 ${res.added.length} 個老師畫重點搭配詞！` : '這些搭配詞都已經在詞庫裡囉');
+    C().showToast(res.added.length ? `✨ 已一鍵收藏 ${res.added.length} 個核心搭配詞！` : '這些搭配詞都已經在詞庫裡囉');
   }
 
   function loadRecent(id) {

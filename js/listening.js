@@ -639,7 +639,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               <div class="text-[13px] font-medium" style="color: var(--muted);">多口音精聽 · 實戰與日常</div>
               <h2 class="text-xl font-bold text-balance">選擇今天的聽力練習</h2>
               <p class="text-[13px] sm:text-sm" style="color: var(--muted);">
-                先看題 15 秒劃重點 → 一鏡到底實戰 → X 光逐字稿與選角揭曉
+                先看題 15 秒劃重點 → 一鏡到底實戰 → 逐段語感解析與選角揭曉
               </p>
             </div>
 
@@ -1153,7 +1153,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
           <div class="flex flex-wrap items-center justify-between gap-2 text-[0.84375rem]">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="font-semibold truncate">${C().escapeHtml(segAccentLabel)} ${C().escapeHtml(spk.name)}</span>
-              ${isTeacherPick ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap" style="background:var(--warning-bg);color:var(--warning);">👩‍🏫 老師畫重點</span>` : ''}
+              ${isTeacherPick ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap" style="background:var(--warning-bg);color:var(--warning);">✨ 語感亮點</span>` : ''}
               ${diagDone ? `<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold whitespace-nowrap" style="background:${diagDone === 'understood' ? 'var(--success-bg)' : 'var(--accent-soft)'};color:${diagDone === 'understood' ? 'var(--success)' : 'var(--accent-hover)'};">${diagDone === 'understood' ? '✓ 已聽懂' : '已記錄弱項'}</span>` : ''}
               <span class="seg-playing-badge inline-flex items-center gap-1 text-xs font-medium ${isPlayingThis ? '' : 'hidden'}" style="color:var(--accent);"><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>播放中</span>
             </div>
@@ -1257,7 +1257,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
         <div class="v5-card p-5 space-y-4 lg:col-span-5 lg:sticky lg:top-20">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-mono uppercase" style="color: var(--success);">STAGE 3 · 路標與陷阱 X 光複盤</div>
+              <div class="text-xs font-mono uppercase" style="color: var(--success);">STAGE 3 · 路標與陷阱複盤</div>
               <h2 class="text-base font-bold mt-0.5">答對 ${correct} / ${total} 題 · ${showGeminiCast ? '口音揭曉' : '角色與解答'}</h2>
               ${pack.register_tone ? `
                 <div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium"
@@ -1314,7 +1314,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-bold">逐段 X 光逐字稿</h3>
+                  <h3 class="text-sm font-bold">逐段語感解析</h3>
                   <button onclick="DTListening.toggleAllSegs()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--fg-soft);">
                     ${revealedSegs.size >= (pack.segments || []).length ? '全部遮蔽' : '全部揭曉'}
                   </button>
@@ -1600,7 +1600,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       }
     });
     if (!silent) {
-      C().showToast('🎧 已收入 SRS 複習池（含原口音設定，可在詞庫盲聽）');
+      C().showToast('🎧 已收入複習池（含原口音設定，可在詞庫盲聽）');
       render();
     }
     return true;
@@ -1642,7 +1642,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     (pack.segments || []).forEach(seg => {
       if (teacherSegIds.has(seg.seg_id) && saveSegmentToSRS(seg.seg_id, true)) cnt++;
     });
-    C().showToast(`👩‍🏫 已一鍵收藏 ${cnt} 句老師畫重點到 SRS 複習池！`);
+    C().showToast(`✨ 已一鍵收藏 ${cnt} 句語感亮點到複習池！`);
     render();
   }
 
@@ -1793,6 +1793,12 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
         if (m && !tpl.includes(`{{${m[0]}}}`)) {
           tpl = tpl.replace(re, `{{${m[0]}}}`);
           count++;
+        }
+      }
+      if (count === 0) {
+        const wordMatch = tpl.match(/\b([a-zA-Z]{3,})\b/);
+        if (wordMatch) {
+          tpl = tpl.replace(/\b([a-zA-Z]{3,})\b/, `{{$1}}`);
         }
       }
     }

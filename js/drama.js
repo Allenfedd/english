@@ -932,6 +932,7 @@ Return strict JSON ONLY matching this exact schema:
     hitTargetWords = new Set();
     actingLog = [];
     l3Feedback = null;
+    activeBonusIdiom = null;
     if (isMicActive) {
       V().stopMic?.();
       isMicActive = false;

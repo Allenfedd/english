@@ -403,7 +403,7 @@ Return strict JSON ONLY:
       level: 'B2',
       register: 'Part 5 文法'
     });
-    C().showToast('📝 已將這題文法考點收入錯句本（進 SRS 複習）');
+    C().showToast('📝 已將這題文法考點收入錯句本');
   }
 
   function sprintSpeakWordBonus() {
@@ -479,7 +479,7 @@ Return strict JSON ONLY:
         <div class="text-center py-6 space-y-3">
           <div class="text-3xl">⚡</div>
           <h4 class="text-lg font-bold" style="color:var(--fg);">5 題碎片快刷完成！</h4>
-          <p class="text-sm font-serif-zh" style="color:var(--muted);">本輪答對／熟記 <strong style="color:var(--sage);">${sprintScore} / ${sprintItems.length}</strong> 題，SRS 與每日任務進度已更新。</p>
+          <p class="text-sm font-serif-zh" style="color:var(--muted);">本輪答對／熟記 <strong style="color:var(--sage);">${sprintScore} / ${sprintItems.length}</strong> 題，複習排程與每日任務進度已更新。</p>
           <div class="flex justify-center gap-2 pt-2">
             <button onclick="DTVocab.openSprint5Modal()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold"
               style="background:var(--accent);color:var(--accent-fg);">再刷 5 題</button>
@@ -536,7 +536,7 @@ Return strict JSON ONLY:
       speaking: { label: '🎯 口說錯句回流', bg: 'var(--accent-soft)', fg: 'var(--accent)' },
       listening: { label: '🎧 聽力盲點句', bg: 'var(--success-bg)', fg: 'var(--success)' },
       reading: { label: '📖 精讀長難句', bg: 'var(--info-bg)', fg: 'var(--info)' },
-      teacher: { label: '👩‍🏫 老師畫重點', bg: 'var(--warning-bg)', fg: 'var(--warning)' },
+      teacher: { label: '✨ 語感亮點', bg: 'var(--warning-bg)', fg: 'var(--warning)' },
       part5: { label: '⚡ Part 5 文法考點', bg: 'var(--info-bg)', fg: 'var(--info)' }
     };
 
@@ -833,7 +833,7 @@ Return strict JSON ONLY:
         speaking: { txt: '🎯 口說錯句', border: 'var(--accent)' },
         listening: { txt: '🎧 聽力盲點', border: 'var(--sage)' },
         reading: { txt: '📖 精讀難句', border: 'var(--info)' },
-        teacher: { txt: '👩‍🏫 老師畫重點', border: 'var(--warning)' },
+        teacher: { txt: '✨ 語感亮點', border: 'var(--warning)' },
         part5: { txt: '⚡ Part 5 文法', border: 'var(--info)' }
       };
       const st = subtypeLabels[item.subtype] || subtypeLabels.speaking;

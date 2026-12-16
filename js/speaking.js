@@ -90,7 +90,7 @@ window.DTSpeaking = (() => {
     if (!readDone && !(window.DTReading?.hasPreparedToday?.())) {
       list.push({
         id: 'reading',
-        label: 'X 光精讀',
+        label: '深度精讀',
         run: (sig) => window.DTReading.prepareForToday(sig)
       });
     }
@@ -185,8 +185,8 @@ window.DTSpeaking = (() => {
   const SPRINT_PLANS = {
     '2h': [
       { id: '2h_1', mins: 30, title: '清倉到期字與錯句 ＋ 滑卡自測', desc: '先用 5 題快刷清錯句，再刷今日新字。' },
-      { id: '2h_2', mins: 40, title: '精聽長篇耐力模式 ＋ 單段跟讀', desc: '切換到「精聽」跑完 1 回 TOEIC/IELTS 長聽與 X 光複盤。' },
-      { id: '2h_3', mins: 30, title: '精讀 1 篇雙軌短文 ＋ 讀轉說', desc: '完成盲讀計時 WPM、證據定位與長難句 X 光。' },
+      { id: '2h_2', mins: 40, title: '精聽長篇耐力模式 ＋ 單段跟讀', desc: '切換到「精聽」跑完 1 回 TOEIC/IELTS 長聽與逐段語感解析。' },
+      { id: '2h_3', mins: 30, title: '深度精讀 1 篇 ＋ 讀轉說', desc: '完成閱讀計時 WPM、證據定位與長難句拆解。' },
       { id: '2h_4', mins: 20, title: '微短劇演戲收尾', desc: '挑 1 集微短劇演角色 B，累積今日開口句數。' }
     ],
     '5h': [
@@ -318,14 +318,14 @@ window.DTSpeaking = (() => {
         {
           done: readDone,
           icon: icons.read,
-          title: 'X 光精讀 1 篇',
-          sub: readDone ? '已完成今日精讀' : '盲讀計速 → 檢核 → 長難句仿寫',
+          title: '深度精讀 1 篇',
+          sub: readDone ? '已完成今日精讀' : '限時閱讀計速 → 測驗 → 長難句仿寫',
           action: `DTApp.switchTab('reading')`
         },
         {
           done: vocabDone,
           icon: icons.sprint,
-          title: '5 題快刷（SRS＋Part 5 文法）',
+          title: '弱點文法 × 5',
           sub: vocabDone ? '已完成今日快刷' : (dueTotal > 0 ? `${dueTotal} 筆到期 · 混入高頻文法題` : '刷 5 題詞庫＋TOEIC Part 5 秒殺文法'),
           action: `DTVocab.openSprint5Modal()`
         },
@@ -858,7 +858,8 @@ window.DTSpeaking = (() => {
             <button onclick="DTSpeaking.saveTeacherPick()" class="btn-press px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap"
               style="${isS1Saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">
               ${isS1Saved ? '✓ 已收藏' : '★ 收藏必背句'}
-          </button>
+            </button>
+          </div>
         </div>
         <div class="space-y-3">
           <p class="font-en text-[20px] sm:text-[22px] font-bold leading-[1.65]">${partsHtml || C().escapeHtml(m.s1.fullEn)}</p>
@@ -1097,7 +1098,7 @@ window.DTSpeaking = (() => {
 
         <!-- Pre-checked Fixes to Save into SRS -->
         <div class="space-y-2 pt-1">
-          <div class="text-xs font-semibold" style="color: var(--muted);">精選高分修正句（預設勾選，一鍵存入 SRS 錯句本）：</div>
+          <div class="text-xs font-semibold" style="color: var(--muted);">精選高分修正句（預設勾選，一鍵存入錯句本）：</div>
           ${data.fixes.map((fx, i) => `
             <label class="block p-3 rounded-xl space-y-1 cursor-pointer border" style="background: var(--card); border-color: var(--border);">
               <div class="flex items-start gap-2">
@@ -1122,7 +1123,7 @@ window.DTSpeaking = (() => {
           </button>
           <div class="flex flex-wrap gap-2">
             <button onclick="DTSpeaking.saveSelectedSettlementFixes()" class="btn-press flex-1 py-2.5 rounded-xl text-xs font-semibold"
-              style="background: var(--accent); color: var(--accent-fg);">一鍵存入 SRS 錯句本</button>
+              style="background: var(--accent); color: var(--accent-fg);">一鍵存入錯句本</button>
             <button onclick="DTSpeaking.closeQuest()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold border"
               style="background: var(--card); border-color: var(--border); color: var(--fg);">回今日任務 →</button>
           </div>
@@ -1414,7 +1415,7 @@ Return ONLY pure JSON: {"reply":"","reply_zh":"","has_fix":true,"natural_version
       level: m.level
     });
     s3PendingFix.saved = true;
-    C().showToast('已收入 SRS 錯句本（1→3→7 天複習）');
+    C().showToast('已收入錯句本（1→3→7 天複習）');
     render();
   }
 
@@ -1498,7 +1499,7 @@ Return ONLY pure JSON: {"reply":"","reply_zh":"","has_fix":true,"natural_version
         cnt++;
       }
     });
-    C().showToast(`已將 ${cnt} 句精選錯句存入 SRS 複習池！`);
+    C().showToast(`已將 ${cnt} 句精選錯句存入複習池！`);
   }
 
   function restartStage3() { resetStage3(); render(); }
@@ -1889,14 +1890,14 @@ Return ONLY pure JSON:
       tip: `${m.s1.zh || ''}（今日必背萬用骨架）`,
       track: m.track || 'IELTS',
       level: m.level || 'B2',
-      register: '老師畫重點',
+      register: '語感亮點',
       voiceMeta: {
         voiceName: (m.speaker?.accent || '').toLowerCase().startsWith('en-gb') ? 'Kore' : 'Puck',
         accent: m.speaker?.accent || 'en-US',
         stylePrompt: 'friendly 30-year-old native speaker having a natural casual conversation, warm and relaxed'
       }
     });
-    C().showToast('👩‍🏫 已收藏這句老師畫重點到 SRS 複習池！');
+    C().showToast('✨ 已收藏這句語感亮點到複習池！');
     render();
   }
 
