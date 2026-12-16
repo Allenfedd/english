@@ -317,6 +317,64 @@ window.DTVoice = (() => {
     return bestSample / sr;
   }
 
+  function findNearestSilenceWavSec(wavBuf, targetSec, searchRadiusSec = 1.2) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return targetSec;
+    const view = new DataView(wavBuf);
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const blockAlign = view.getUint16(32, true) || 2;
+    const totalSamples = Math.floor((wavBuf.byteLength - 44) / blockAlign);
+    const dur = totalSamples / sampleRate;
+    const winSamples = Math.max(1, Math.floor(sampleRate * 0.03));
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sampleRate));
+    const maxSample = Math.min(totalSamples - winSamples, Math.floor((targetSec + searchRadiusSec) * sampleRate));
+    if (maxSample <= minSample) return Math.max(0, Math.min(dur, targetSec));
+
+    let bestSample = Math.floor(targetSec * sampleRate);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const byteOffset = 44 + (i + j) * blockAlign;
+        if (byteOffset + 1 >= wavBuf.byteLength) break;
+        const v = view.getInt16(byteOffset, true) / 32768;
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      const distSec = Math.abs((i / sampleRate) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sampleRate;
+  }
+
+  function sliceWavBuffer(wavBuf, startSec, endSec) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return null;
+    const view = new DataView(wavBuf);
+    const numChannels = view.getUint16(22, true) || 1;
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const bitsPerSample = view.getUint16(34, true) || 16;
+    const blockAlign = view.getUint16(32, true) || (numChannels * (bitsPerSample / 8));
+    const byteRate = view.getUint32(28, true) || (sampleRate * blockAlign);
+    const totalDataBytes = wavBuf.byteLength - 44;
+
+    const startByte = Math.max(0, Math.min(totalDataBytes, Math.floor((startSec * byteRate) / blockAlign) * blockAlign));
+    const endByte = Math.max(startByte + blockAlign, Math.min(totalDataBytes, Math.floor((endSec * byteRate) / blockAlign) * blockAlign));
+    const sliceLen = endByte - startByte;
+
+    const out = new ArrayBuffer(44 + sliceLen);
+    const outBytes = new Uint8Array(out);
+    outBytes.set(new Uint8Array(wavBuf, 0, 44), 0);
+    outBytes.set(new Uint8Array(wavBuf, 44 + startByte, sliceLen), 44);
+    const outView = new DataView(out);
+    outView.setUint32(4, 36 + sliceLen, true);
+    outView.setUint32(40, sliceLen, true);
+    return out;
+  }
+
   async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
     unlockIOSAudio();
     stopAll();
@@ -340,6 +398,40 @@ window.DTVoice = (() => {
       if (opts.onFallback) opts.onFallback();
       return false;
     }
+
+    const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const bounds = weights.map(w => {
+      const s = acc / totalWeight;
+      acc += w;
+      return { start: s, end: acc / totalWeight };
+    });
+    const b = bounds[segIdx];
+
+    // Prefer slicing WAV + HTMLAudioElement (plays through media channel on iOS/mobile even when muted)
+    if (entry.wavBuf && entry.wavBuf.byteLength > 44) {
+      try {
+        const view = new DataView(entry.wavBuf);
+        const byteRate = view.getUint32(28, true) || (24000 * 2);
+        const dur = (entry.wavBuf.byteLength - 44) / byteRate;
+        const rawStart = segIdx === 0 ? 0 : findNearestSilenceWavSec(entry.wavBuf, b.start * dur, 1.2);
+        const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
+        const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceWavSec(entry.wavBuf, b.end * dur, 1.2);
+        const segWav = sliceWavBuffer(entry.wavBuf, startSec, Math.max(startSec + 0.5, endSec));
+        if (segWav) {
+          updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+          await playWavEntry({ wavBuf: segWav, model: entry.model }, {
+            playbackRate: opts.playbackRate || 1.0,
+            onEnd: () => { if (!queueCancelled && opts.onEnd) opts.onEnd(); },
+            onBlocked: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); },
+            onError: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); }
+          });
+          return true;
+        }
+      } catch (e) {}
+    }
+
     const ctx = ensureAudioContext();
     if (!ctx) {
       if (opts.onFallback) opts.onFallback();
@@ -355,15 +447,6 @@ window.DTVoice = (() => {
         return false;
       }
       const dur = entry.audioBuf.duration;
-      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
-      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0;
-      const bounds = weights.map(w => {
-        const s = acc / totalWeight;
-        acc += w;
-        return { start: s, end: acc / totalWeight };
-      });
-      const b = bounds[segIdx];
       const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
       const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
@@ -618,6 +701,64 @@ window.DTVoice = (() => {
     return bestSample / sr;
   }
 
+  function findNearestSilenceWavSec(wavBuf, targetSec, searchRadiusSec = 1.2) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return targetSec;
+    const view = new DataView(wavBuf);
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const blockAlign = view.getUint16(32, true) || 2;
+    const totalSamples = Math.floor((wavBuf.byteLength - 44) / blockAlign);
+    const dur = totalSamples / sampleRate;
+    const winSamples = Math.max(1, Math.floor(sampleRate * 0.03));
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sampleRate));
+    const maxSample = Math.min(totalSamples - winSamples, Math.floor((targetSec + searchRadiusSec) * sampleRate));
+    if (maxSample <= minSample) return Math.max(0, Math.min(dur, targetSec));
+
+    let bestSample = Math.floor(targetSec * sampleRate);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const byteOffset = 44 + (i + j) * blockAlign;
+        if (byteOffset + 1 >= wavBuf.byteLength) break;
+        const v = view.getInt16(byteOffset, true) / 32768;
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      const distSec = Math.abs((i / sampleRate) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sampleRate;
+  }
+
+  function sliceWavBuffer(wavBuf, startSec, endSec) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return null;
+    const view = new DataView(wavBuf);
+    const numChannels = view.getUint16(22, true) || 1;
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const bitsPerSample = view.getUint16(34, true) || 16;
+    const blockAlign = view.getUint16(32, true) || (numChannels * (bitsPerSample / 8));
+    const byteRate = view.getUint32(28, true) || (sampleRate * blockAlign);
+    const totalDataBytes = wavBuf.byteLength - 44;
+
+    const startByte = Math.max(0, Math.min(totalDataBytes, Math.floor((startSec * byteRate) / blockAlign) * blockAlign));
+    const endByte = Math.max(startByte + blockAlign, Math.min(totalDataBytes, Math.floor((endSec * byteRate) / blockAlign) * blockAlign));
+    const sliceLen = endByte - startByte;
+
+    const out = new ArrayBuffer(44 + sliceLen);
+    const outBytes = new Uint8Array(out);
+    outBytes.set(new Uint8Array(wavBuf, 0, 44), 0);
+    outBytes.set(new Uint8Array(wavBuf, 44 + startByte, sliceLen), 44);
+    const outView = new DataView(out);
+    outView.setUint32(4, 36 + sliceLen, true);
+    outView.setUint32(40, sliceLen, true);
+    return out;
+  }
+
   async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
     unlockIOSAudio();
     stopAll();
@@ -641,6 +782,40 @@ window.DTVoice = (() => {
       if (opts.onFallback) opts.onFallback();
       return false;
     }
+
+    const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const bounds = weights.map(w => {
+      const s = acc / totalWeight;
+      acc += w;
+      return { start: s, end: acc / totalWeight };
+    });
+    const b = bounds[segIdx];
+
+    // Prefer slicing WAV + HTMLAudioElement (plays through media channel on iOS/mobile even when muted)
+    if (entry.wavBuf && entry.wavBuf.byteLength > 44) {
+      try {
+        const view = new DataView(entry.wavBuf);
+        const byteRate = view.getUint32(28, true) || (24000 * 2);
+        const dur = (entry.wavBuf.byteLength - 44) / byteRate;
+        const rawStart = segIdx === 0 ? 0 : findNearestSilenceWavSec(entry.wavBuf, b.start * dur, 1.2);
+        const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
+        const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceWavSec(entry.wavBuf, b.end * dur, 1.2);
+        const segWav = sliceWavBuffer(entry.wavBuf, startSec, Math.max(startSec + 0.5, endSec));
+        if (segWav) {
+          updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+          await playWavEntry({ wavBuf: segWav, model: entry.model }, {
+            playbackRate: opts.playbackRate || 1.0,
+            onEnd: () => { if (!queueCancelled && opts.onEnd) opts.onEnd(); },
+            onBlocked: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); },
+            onError: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); }
+          });
+          return true;
+        }
+      } catch (e) {}
+    }
+
     const ctx = ensureAudioContext();
     if (!ctx) {
       if (opts.onFallback) opts.onFallback();
@@ -656,15 +831,6 @@ window.DTVoice = (() => {
         return false;
       }
       const dur = entry.audioBuf.duration;
-      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
-      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0;
-      const bounds = weights.map(w => {
-        const s = acc / totalWeight;
-        acc += w;
-        return { start: s, end: acc / totalWeight };
-      });
-      const b = bounds[segIdx];
       const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
       const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
@@ -740,6 +906,64 @@ window.DTVoice = (() => {
     return bestSample / sr;
   }
 
+  function findNearestSilenceWavSec(wavBuf, targetSec, searchRadiusSec = 1.2) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return targetSec;
+    const view = new DataView(wavBuf);
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const blockAlign = view.getUint16(32, true) || 2;
+    const totalSamples = Math.floor((wavBuf.byteLength - 44) / blockAlign);
+    const dur = totalSamples / sampleRate;
+    const winSamples = Math.max(1, Math.floor(sampleRate * 0.03));
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sampleRate));
+    const maxSample = Math.min(totalSamples - winSamples, Math.floor((targetSec + searchRadiusSec) * sampleRate));
+    if (maxSample <= minSample) return Math.max(0, Math.min(dur, targetSec));
+
+    let bestSample = Math.floor(targetSec * sampleRate);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const byteOffset = 44 + (i + j) * blockAlign;
+        if (byteOffset + 1 >= wavBuf.byteLength) break;
+        const v = view.getInt16(byteOffset, true) / 32768;
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      const distSec = Math.abs((i / sampleRate) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sampleRate;
+  }
+
+  function sliceWavBuffer(wavBuf, startSec, endSec) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return null;
+    const view = new DataView(wavBuf);
+    const numChannels = view.getUint16(22, true) || 1;
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const bitsPerSample = view.getUint16(34, true) || 16;
+    const blockAlign = view.getUint16(32, true) || (numChannels * (bitsPerSample / 8));
+    const byteRate = view.getUint32(28, true) || (sampleRate * blockAlign);
+    const totalDataBytes = wavBuf.byteLength - 44;
+
+    const startByte = Math.max(0, Math.min(totalDataBytes, Math.floor((startSec * byteRate) / blockAlign) * blockAlign));
+    const endByte = Math.max(startByte + blockAlign, Math.min(totalDataBytes, Math.floor((endSec * byteRate) / blockAlign) * blockAlign));
+    const sliceLen = endByte - startByte;
+
+    const out = new ArrayBuffer(44 + sliceLen);
+    const outBytes = new Uint8Array(out);
+    outBytes.set(new Uint8Array(wavBuf, 0, 44), 0);
+    outBytes.set(new Uint8Array(wavBuf, 44 + startByte, sliceLen), 44);
+    const outView = new DataView(out);
+    outView.setUint32(4, 36 + sliceLen, true);
+    outView.setUint32(40, sliceLen, true);
+    return out;
+  }
+
   async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
     unlockIOSAudio();
     stopAll();
@@ -763,6 +987,40 @@ window.DTVoice = (() => {
       if (opts.onFallback) opts.onFallback();
       return false;
     }
+
+    const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const bounds = weights.map(w => {
+      const s = acc / totalWeight;
+      acc += w;
+      return { start: s, end: acc / totalWeight };
+    });
+    const b = bounds[segIdx];
+
+    // Prefer slicing WAV + HTMLAudioElement (plays through media channel on iOS/mobile even when muted)
+    if (entry.wavBuf && entry.wavBuf.byteLength > 44) {
+      try {
+        const view = new DataView(entry.wavBuf);
+        const byteRate = view.getUint32(28, true) || (24000 * 2);
+        const dur = (entry.wavBuf.byteLength - 44) / byteRate;
+        const rawStart = segIdx === 0 ? 0 : findNearestSilenceWavSec(entry.wavBuf, b.start * dur, 1.2);
+        const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
+        const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceWavSec(entry.wavBuf, b.end * dur, 1.2);
+        const segWav = sliceWavBuffer(entry.wavBuf, startSec, Math.max(startSec + 0.5, endSec));
+        if (segWav) {
+          updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+          await playWavEntry({ wavBuf: segWav, model: entry.model }, {
+            playbackRate: opts.playbackRate || 1.0,
+            onEnd: () => { if (!queueCancelled && opts.onEnd) opts.onEnd(); },
+            onBlocked: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); },
+            onError: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); }
+          });
+          return true;
+        }
+      } catch (e) {}
+    }
+
     const ctx = ensureAudioContext();
     if (!ctx) {
       if (opts.onFallback) opts.onFallback();
@@ -778,15 +1036,6 @@ window.DTVoice = (() => {
         return false;
       }
       const dur = entry.audioBuf.duration;
-      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
-      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0;
-      const bounds = weights.map(w => {
-        const s = acc / totalWeight;
-        acc += w;
-        return { start: s, end: acc / totalWeight };
-      });
-      const b = bounds[segIdx];
       const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
       const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
@@ -1878,6 +2127,64 @@ window.DTVoice = (() => {
     return bestSample / sr;
   }
 
+  function findNearestSilenceWavSec(wavBuf, targetSec, searchRadiusSec = 1.2) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return targetSec;
+    const view = new DataView(wavBuf);
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const blockAlign = view.getUint16(32, true) || 2;
+    const totalSamples = Math.floor((wavBuf.byteLength - 44) / blockAlign);
+    const dur = totalSamples / sampleRate;
+    const winSamples = Math.max(1, Math.floor(sampleRate * 0.03));
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sampleRate));
+    const maxSample = Math.min(totalSamples - winSamples, Math.floor((targetSec + searchRadiusSec) * sampleRate));
+    if (maxSample <= minSample) return Math.max(0, Math.min(dur, targetSec));
+
+    let bestSample = Math.floor(targetSec * sampleRate);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const byteOffset = 44 + (i + j) * blockAlign;
+        if (byteOffset + 1 >= wavBuf.byteLength) break;
+        const v = view.getInt16(byteOffset, true) / 32768;
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      const distSec = Math.abs((i / sampleRate) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sampleRate;
+  }
+
+  function sliceWavBuffer(wavBuf, startSec, endSec) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return null;
+    const view = new DataView(wavBuf);
+    const numChannels = view.getUint16(22, true) || 1;
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const bitsPerSample = view.getUint16(34, true) || 16;
+    const blockAlign = view.getUint16(32, true) || (numChannels * (bitsPerSample / 8));
+    const byteRate = view.getUint32(28, true) || (sampleRate * blockAlign);
+    const totalDataBytes = wavBuf.byteLength - 44;
+
+    const startByte = Math.max(0, Math.min(totalDataBytes, Math.floor((startSec * byteRate) / blockAlign) * blockAlign));
+    const endByte = Math.max(startByte + blockAlign, Math.min(totalDataBytes, Math.floor((endSec * byteRate) / blockAlign) * blockAlign));
+    const sliceLen = endByte - startByte;
+
+    const out = new ArrayBuffer(44 + sliceLen);
+    const outBytes = new Uint8Array(out);
+    outBytes.set(new Uint8Array(wavBuf, 0, 44), 0);
+    outBytes.set(new Uint8Array(wavBuf, 44 + startByte, sliceLen), 44);
+    const outView = new DataView(out);
+    outView.setUint32(4, 36 + sliceLen, true);
+    outView.setUint32(40, sliceLen, true);
+    return out;
+  }
+
   async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
     unlockIOSAudio();
     stopAll();
@@ -1901,6 +2208,40 @@ window.DTVoice = (() => {
       if (opts.onFallback) opts.onFallback();
       return false;
     }
+
+    const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const bounds = weights.map(w => {
+      const s = acc / totalWeight;
+      acc += w;
+      return { start: s, end: acc / totalWeight };
+    });
+    const b = bounds[segIdx];
+
+    // Prefer slicing WAV + HTMLAudioElement (plays through media channel on iOS/mobile even when muted)
+    if (entry.wavBuf && entry.wavBuf.byteLength > 44) {
+      try {
+        const view = new DataView(entry.wavBuf);
+        const byteRate = view.getUint32(28, true) || (24000 * 2);
+        const dur = (entry.wavBuf.byteLength - 44) / byteRate;
+        const rawStart = segIdx === 0 ? 0 : findNearestSilenceWavSec(entry.wavBuf, b.start * dur, 1.2);
+        const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
+        const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceWavSec(entry.wavBuf, b.end * dur, 1.2);
+        const segWav = sliceWavBuffer(entry.wavBuf, startSec, Math.max(startSec + 0.5, endSec));
+        if (segWav) {
+          updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+          await playWavEntry({ wavBuf: segWav, model: entry.model }, {
+            playbackRate: opts.playbackRate || 1.0,
+            onEnd: () => { if (!queueCancelled && opts.onEnd) opts.onEnd(); },
+            onBlocked: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); },
+            onError: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); }
+          });
+          return true;
+        }
+      } catch (e) {}
+    }
+
     const ctx = ensureAudioContext();
     if (!ctx) {
       if (opts.onFallback) opts.onFallback();
@@ -1916,15 +2257,6 @@ window.DTVoice = (() => {
         return false;
       }
       const dur = entry.audioBuf.duration;
-      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
-      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0;
-      const bounds = weights.map(w => {
-        const s = acc / totalWeight;
-        acc += w;
-        return { start: s, end: acc / totalWeight };
-      });
-      const b = bounds[segIdx];
       const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
       const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
@@ -2047,6 +2379,64 @@ window.DTVoice = (() => {
     return bestSample / sr;
   }
 
+  function findNearestSilenceWavSec(wavBuf, targetSec, searchRadiusSec = 1.2) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return targetSec;
+    const view = new DataView(wavBuf);
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const blockAlign = view.getUint16(32, true) || 2;
+    const totalSamples = Math.floor((wavBuf.byteLength - 44) / blockAlign);
+    const dur = totalSamples / sampleRate;
+    const winSamples = Math.max(1, Math.floor(sampleRate * 0.03));
+    const minSample = Math.max(0, Math.floor((targetSec - searchRadiusSec) * sampleRate));
+    const maxSample = Math.min(totalSamples - winSamples, Math.floor((targetSec + searchRadiusSec) * sampleRate));
+    if (maxSample <= minSample) return Math.max(0, Math.min(dur, targetSec));
+
+    let bestSample = Math.floor(targetSec * sampleRate);
+    let bestScore = Infinity;
+    const step = Math.max(1, Math.floor(winSamples / 2));
+    for (let i = minSample; i <= maxSample; i += step) {
+      let sum = 0;
+      for (let j = 0; j < winSamples; j++) {
+        const byteOffset = 44 + (i + j) * blockAlign;
+        if (byteOffset + 1 >= wavBuf.byteLength) break;
+        const v = view.getInt16(byteOffset, true) / 32768;
+        sum += v * v;
+      }
+      const rms = sum / winSamples;
+      const distSec = Math.abs((i / sampleRate) - targetSec);
+      const score = rms + distSec * 0.0002;
+      if (score < bestScore) {
+        bestScore = score;
+        bestSample = i + Math.floor(winSamples / 2);
+      }
+    }
+    return bestSample / sampleRate;
+  }
+
+  function sliceWavBuffer(wavBuf, startSec, endSec) {
+    if (!wavBuf || wavBuf.byteLength <= 44) return null;
+    const view = new DataView(wavBuf);
+    const numChannels = view.getUint16(22, true) || 1;
+    const sampleRate = view.getUint32(24, true) || 24000;
+    const bitsPerSample = view.getUint16(34, true) || 16;
+    const blockAlign = view.getUint16(32, true) || (numChannels * (bitsPerSample / 8));
+    const byteRate = view.getUint32(28, true) || (sampleRate * blockAlign);
+    const totalDataBytes = wavBuf.byteLength - 44;
+
+    const startByte = Math.max(0, Math.min(totalDataBytes, Math.floor((startSec * byteRate) / blockAlign) * blockAlign));
+    const endByte = Math.max(startByte + blockAlign, Math.min(totalDataBytes, Math.floor((endSec * byteRate) / blockAlign) * blockAlign));
+    const sliceLen = endByte - startByte;
+
+    const out = new ArrayBuffer(44 + sliceLen);
+    const outBytes = new Uint8Array(out);
+    outBytes.set(new Uint8Array(wavBuf, 0, 44), 0);
+    outBytes.set(new Uint8Array(wavBuf, 44 + startByte, sliceLen), 44);
+    const outView = new DataView(out);
+    outView.setUint32(4, 36 + sliceLen, true);
+    outView.setUint32(40, sliceLen, true);
+    return out;
+  }
+
   async function playMultiSpeakerSegment(dialogueSpec, segIdx, opts = {}) {
     unlockIOSAudio();
     stopAll();
@@ -2070,6 +2460,40 @@ window.DTVoice = (() => {
       if (opts.onFallback) opts.onFallback();
       return false;
     }
+
+    const weights = turns.map(t => Math.max(8, String(t.text || '').length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const bounds = weights.map(w => {
+      const s = acc / totalWeight;
+      acc += w;
+      return { start: s, end: acc / totalWeight };
+    });
+    const b = bounds[segIdx];
+
+    // Prefer slicing WAV + HTMLAudioElement (plays through media channel on iOS/mobile even when muted)
+    if (entry.wavBuf && entry.wavBuf.byteLength > 44) {
+      try {
+        const view = new DataView(entry.wavBuf);
+        const byteRate = view.getUint32(28, true) || (24000 * 2);
+        const dur = (entry.wavBuf.byteLength - 44) / byteRate;
+        const rawStart = segIdx === 0 ? 0 : findNearestSilenceWavSec(entry.wavBuf, b.start * dur, 1.2);
+        const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
+        const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceWavSec(entry.wavBuf, b.end * dur, 1.2);
+        const segWav = sliceWavBuffer(entry.wavBuf, startSec, Math.max(startSec + 0.5, endSec));
+        if (segWav) {
+          updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${turns.length}`);
+          await playWavEntry({ wavBuf: segWav, model: entry.model }, {
+            playbackRate: opts.playbackRate || 1.0,
+            onEnd: () => { if (!queueCancelled && opts.onEnd) opts.onEnd(); },
+            onBlocked: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); },
+            onError: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); }
+          });
+          return true;
+        }
+      } catch (e) {}
+    }
+
     const ctx = ensureAudioContext();
     if (!ctx) {
       if (opts.onFallback) opts.onFallback();
@@ -2085,15 +2509,6 @@ window.DTVoice = (() => {
         return false;
       }
       const dur = entry.audioBuf.duration;
-      const weights = turns.map(t => Math.max(8, String(t.text || '').length));
-      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0;
-      const bounds = weights.map(w => {
-        const s = acc / totalWeight;
-        acc += w;
-        return { start: s, end: acc / totalWeight };
-      });
-      const b = bounds[segIdx];
       const rawStart = segIdx === 0 ? 0 : findNearestSilenceSec(entry.audioBuf, b.start * dur, 1.2);
       const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
       const endSec = segIdx === turns.length - 1 ? dur : findNearestSilenceSec(entry.audioBuf, b.end * dur, 1.2);
