@@ -1214,9 +1214,16 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                 </div>
               ` : ''}
               ${domVocab.length ? `
-                <div class="space-y-1.5">
+                <div class="space-y-2">
                   <div class="font-bold" style="color:var(--accent-hover);">📚 高階／專業詞彙拆解</div>
-                  ${domVocab.map(v => `
+                  ${domVocab.map(v => C().renderVocabCard ? C().renderVocabCard({
+                    word: v.word,
+                    pos: v.pos || '',
+                    level: v.level || pack.level || 'B2',
+                    zh_def: v.meaning_zh || v.zh_def || '',
+                    register_contrast: v.casual_alt ? `日常口語平替：${v.casual_alt}` : (v.register_contrast || ''),
+                    collocation_chunk: v.collocation_chunk || ''
+                  }, { compact: true }) : `
                     <div class="pl-2 border-l-2 border-purple-400/50 space-y-0.5">
                       <div><span class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(v.word || '')}</span> — <span class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(v.meaning_zh || '')}</span></div>
                       ${v.casual_alt ? `<div class="text-[11px]" style="color:var(--muted);">💬 日常口語平替：<span class="font-en" style="color:var(--sage);">${C().escapeHtml(v.casual_alt)}</span></div>` : ''}
@@ -1225,17 +1232,16 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                 </div>
               ` : ''}
               ${pracPatterns.length ? `
-                <div class="space-y-1.5">
+                <div class="space-y-2">
                   <div class="font-bold" style="color:var(--sage);">🔧 實用替換與延伸</div>
-                  ${pracPatterns.map(p => `
+                  ${pracPatterns.map(p => C().renderGrammarPatternCard ? C().renderGrammarPatternCard({
+                    formula: p.pattern || '',
+                    why_used_zh: p.why_used_zh || '',
+                    anti_literal_tip_zh: p.anti_literal_tip_zh || '',
+                    portable_examples: p.examples || []
+                  }) : `
                     <div class="pl-2 border-l-2 border-emerald-400/50 space-y-1">
                       <div class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(p.pattern || '')}</div>
-                      ${(p.examples || []).map(ex => `
-                        <div class="text-[11px] space-y-0.5">
-                          <div class="font-en" style="color:var(--fg-soft);">[${C().escapeHtml(ex.scene || '實用')}] ${C().escapeHtml(ex.en || '')}</div>
-                          <div class="font-zh" style="color:var(--muted);">${C().escapeHtml(ex.zh || '')}</div>
-                        </div>
-                      `).join('')}
                     </div>
                   `).join('')}
                 </div>

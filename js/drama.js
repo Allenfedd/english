@@ -1522,17 +1522,25 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
               ` : ''}
             </div>
 
-            ${activeBonusIdiom ? `
+            ${activeBonusIdiom ? (C().renderVocabCard ? C().renderVocabCard({
+              word: activeBonusIdiom.phrase,
+              pos: 'idiom',
+              level: episode._level || 'B2',
+              zh_def: activeBonusIdiom.nuance_zh || '',
+              register_contrast: activeBonusIdiom.plain_alt ? `普通平替：${activeBonusIdiom.plain_alt}` : ''
+            }, {
+              compact: true,
+              headerRightHtml: `<button onclick="DTDrama.closeBonusPopover()" class="px-2 py-0.5 rounded-lg text-[11px] shrink-0" style="background:var(--elevated);color:var(--muted);">關閉</button>`
+            }) : `
               <div class="p-3 rounded-xl flex items-start justify-between gap-2 text-xs"
                 style="background:var(--elevated);border:1px solid rgba(251,191,36,0.35);">
                 <div class="space-y-1">
                   <div class="font-en font-bold text-amber-300">✨ 順便偷學：${C().escapeHtml(activeBonusIdiom.phrase)}</div>
                   <div class="font-serif-zh" style="color:var(--fg);">${C().escapeHtml(activeBonusIdiom.nuance_zh || '')}</div>
-                  ${activeBonusIdiom.plain_alt ? `<div class="text-[11px]" style="color:var(--muted);">普通平替：<span class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(activeBonusIdiom.plain_alt)}</span></div>` : ''}
                 </div>
                 <button onclick="DTDrama.closeBonusPopover()" class="px-2 py-0.5 rounded-lg text-[11px] shrink-0" style="background:var(--card);color:var(--muted);">關閉</button>
               </div>
-            ` : ''}
+            `) : ''}
 
             ${practiceMode === 'broadcast' ? renderBroadcastView(spkA, spkB, primaryOnPlayer) : renderActingView(spkA, spkB)}
           </div>

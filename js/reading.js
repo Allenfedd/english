@@ -73,6 +73,7 @@ window.DTReading = (() => {
   function loadArticle(data, dailyMode = false, skipHistory = false) {
     stopReadTimer();
     if (!skipHistory) C().pushRecentHistory('reading', data);
+    if (Array.isArray(data?.vocab_glossary)) C().cacheVocabGlossary?.(data.vocab_glossary);
     article = data;
     isDailyCustom = dailyMode;
     stage = 1;
@@ -170,6 +171,17 @@ Return ONLY pure JSON:
   "word_count": 300,
   "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p2","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p3","text":"","zh":"此段自然繁中翻譯"}],
   "collocations": ["phrase1","phrase2","phrase3","phrase4"],
+  "vocab_glossary": [
+    {
+      "word": "exact word from passage (pick 8-12 B2/C1/idiomatic words)",
+      "lemma": "base form",
+      "pos": "n./v./adj./adv./phr.",
+      "level": "B2|C1",
+      "zh_def": "自然台灣口語情境釋義（40字內）",
+      "register_contrast": "語感與口語平替（如：偏書面新聞，口語常說 huge / pricey）",
+      "collocation_chunk": "1個最道地的高頻搭配語塊"
+    }
+  ],
   "read_to_speak_prompt_zh": "Traditional Chinese oral summary prompt",
   "read_to_speak_starter": "Optional short English starter phrase (e.g. What stood out to me is that...)",
   "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese reminding learner not to translate Chinese word-by-word",
@@ -185,11 +197,12 @@ Return ONLY pure JSON:
       "core_trunk_en":"",
       "core_trunk_zh":"",
       "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
-      "why_used_zh":"Why the author chose this structure (tone/emphasis in Traditional Chinese)",
+      "why_used_zh":"Why the author chose this structure (tone/emphasis in Traditional Chinese, under 40 chars)",
+      "anti_literal_tip_zh":"1 concise Taiwanese Chinglish anti-literal warning (under 40 chars)",
       "grammar_tip_zh":"",
-      "real_life_examples":[
-        {"scene":"職場","en":"Natural workplace sentence applying this formula","zh":"繁中翻譯"},
-        {"scene":"日常","en":"Natural everyday sentence applying this formula","zh":"繁中翻譯"}
+      "portable_examples":[
+        {"scene":"職場","en":"Natural workplace sentence applying this formula","zh":"自然繁中翻譯"},
+        {"scene":"日常","en":"Natural everyday sentence applying this formula","zh":"自然繁中翻譯"}
       ]
     }
   ]
@@ -259,6 +272,17 @@ Return ONLY pure JSON:
   "word_count": 250,
   "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然台灣口語繁中翻譯"}],
   "collocations": ["3 to 5 useful collocations from text"],
+  "vocab_glossary": [
+    {
+      "word": "exact word from passage (pick 8-12 B2/C1/idiomatic words)",
+      "lemma": "base form",
+      "pos": "n./v./adj./adv./phr.",
+      "level": "B2|C1",
+      "zh_def": "自然台灣口語情境釋義（40字內）",
+      "register_contrast": "語感與口語平替（如：偏書面，口語常說 huge / pricey）",
+      "collocation_chunk": "1個最道地的高頻搭配語塊"
+    }
+  ],
   "read_to_speak_prompt_zh": "1 engaging Traditional Chinese Read-to-Speak oral summary prompt",
   "read_to_speak_starter": "Optional short English starter phrase (e.g. What stood out to me is that...)",
   "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese reminding learner not to translate Chinese word-by-word",
@@ -1098,31 +1122,18 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           </div>
         `}
 
-        <!-- 3. Why Used & Cross-Scenario Examples -->
-        <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background: var(--elevated); border-color: var(--border);">
-          <div class="space-y-1">
-            <div class="font-semibold" style="color: var(--fg);">3. 為什麼這樣寫</div>
+        <!-- 3. Unified Grammar Pattern Card -->
+        ${C().renderGrammarPatternCard ? C().renderGrammarPatternCard({
+          grammar_tag: gTag,
+          formula: x.formula || '',
+          why_used_zh: x.why_used_zh || x.grammar_tip_zh || '',
+          anti_literal_tip_zh: x.anti_literal_tip_zh || x.grammar_tip_zh || '',
+          portable_examples: (Array.isArray(x.portable_examples) && x.portable_examples.length) ? x.portable_examples : examples
+        }) : `
+          <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background: var(--elevated); border-color: var(--border);">
             <div class="font-zh leading-relaxed" style="color: var(--fg-soft);">${C().escapeHtml(x.why_used_zh || x.grammar_tip_zh || '')}</div>
-            ${x.why_used_zh && x.grammar_tip_zh ? `<div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(x.grammar_tip_zh)}</div>` : ''}
           </div>
-          ${examples.length ? `
-            <div class="pt-2 border-t v5-divider space-y-2">
-              <div class="font-semibold" style="color: var(--warning);">不同場景這樣套用</div>
-              ${examples.map(ex => `
-                <div class="p-2.5 rounded-xl space-y-1" style="background:var(--card);">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10.5px] font-semibold px-1.5 py-0.5 rounded" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(ex.scene || '應用')}</span>
-                    <button onclick="DTReading.speakText('${C().escapeAttr(ex.en)}')" class="btn-press px-2 py-0.5 rounded-md inline-flex items-center gap-1 text-[11px]" style="color:var(--accent);" aria-label="朗讀例句">
-                      ${C().icon('volume', 'w-3 h-3')}<span>朗讀</span>
-                    </button>
-                  </div>
-                  <div class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(ex.en)}</div>
-                  <div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(ex.zh || '')}</div>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
+        `}
 
         <!-- 4. Imitate & Output (Text + Mic) -->
         <div class="p-3.5 rounded-xl space-y-2 border text-xs" style="background: var(--elevated); border-color: var(--border);">
@@ -1230,97 +1241,195 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
     C().showToast('已收入錯句本');
   }
 
-  /* ---- Tap-to-Lookup Popover (Local Cache -> Gemini low thinkingLevel) ---- */
-  async function lookupWord(word, contextSnippet) {
+  /* ---- 4-Layer Funnel Tap-to-Lookup (Glossary -> dt_word_cache/Pool -> Free Dict -> On-Demand AI) ---- */
+  let currentLookupItem = null;
+  let currentLookupCtx = '';
+  let isEnhancingLookup = false;
+
+  async function lookupWord(word, contextSnippet = '') {
     const modal = document.getElementById('modal-lookup');
     const body = document.getElementById('lookup-body');
     if (!modal || !body) return;
     modal.classList.remove('hidden');
+    currentLookupCtx = String(contextSnippet || '');
+    isEnhancingLookup = false;
 
-    const key = C().normalizeKey(word);
+    const cleanRaw = String(word || '').trim();
+    const low = cleanRaw.toLowerCase();
+    const lemma = C().lemmatizeWord ? C().lemmatizeWord(cleanRaw) : low;
+
+    // Layer 1: Pre-bundled article.vocab_glossary (0 extra request)
+    const glossary = Array.isArray(article?.vocab_glossary) ? article.vocab_glossary : [];
+    const glossHit = glossary.find(g => {
+      const gw = String(g.word || '').toLowerCase();
+      const gl = String(g.lemma || '').toLowerCase();
+      return gw === low || gl === low || (lemma && (gw === lemma || gl === lemma));
+    });
+    if (glossHit) {
+      C().setWordCacheItem?.(glossHit);
+      renderLookupBody({ ...glossHit, sourceLayer: '預包詞表 (0 額度)' });
+      return;
+    }
+
+    // Layer 2: Cross-article dt_word_cache (localStorage) & local vocab pool (0 extra request)
+    const cached = C().getWordCacheItem?.(cleanRaw);
+    if (cached) {
+      renderLookupBody({ ...cached, sourceLayer: '跨篇快取 (0 額度)' });
+      return;
+    }
+
+    const key = C().normalizeKey(cleanRaw);
     const s = C().getState();
-    const existing = s.words.find(w => w.type !== 'sentence_fix' && w.normKey === key)
-      || D().RESERVE_POOL.find(w => C().normalizeKey(w.word) === key);
+    const existing = s.words.find(w => w.type !== 'sentence_fix' && (w.normKey === key || (lemma && w.normKey === C().normalizeKey(lemma))))
+      || D().RESERVE_POOL.find(w => C().normalizeKey(w.word) === key || (lemma && C().normalizeKey(w.word) === C().normalizeKey(lemma)));
 
     if (existing) {
-      renderLookupBody({ word: existing.word, pos: existing.pos, level: existing.level, zhDef: existing.zhDef, enDef: existing.enDef, collocation: existing.collocation, exampleEn: existing.exampleEn, exampleZh: existing.exampleZh });
-      return;
-    }
-    if (s.lookupCache[key]) {
-      renderLookupBody(s.lookupCache[key]);
+      renderLookupBody({
+        word: existing.word,
+        lemma: lemma || existing.word.toLowerCase(),
+        pos: existing.pos,
+        level: existing.level,
+        zh_def: existing.zhDef,
+        en_def: existing.enDef,
+        register_contrast: existing.register_contrast || '',
+        collocation_chunk: existing.collocation || '',
+        sourceLayer: '本地詞庫 (0 額度)'
+      });
       return;
     }
 
-    body.innerHTML = `<div class="py-4 text-center text-xs" style="color:var(--muted);">查詢「${C().escapeHtml(word)}」語境釋義中...</div>`;
-    if (C().getApiKey()) {
-      try {
-        const res = await C().callGeminiJSON(
-          `Explain the English word/phrase "${word}" in this context: "${contextSnippet}". Return ONLY pure JSON: {"word":"${word}","pos":"n./v./adj./phr.","level":"B1|B2|C1","zhDef":"concise Traditional Chinese meaning in this context","casual_alt":"1-2 everyday casual spoken equivalents (e.g. for hefty -> huge / pricey; for penalise -> is unfair to / costs extra for)","enDef":"short English definition","collocation":"1 natural collocation","exampleEn":"1 natural native sentence","exampleZh":"Traditional Chinese translation"}`,
-          { thinkingLevel: 'low' }
-        );
-        s.lookupCache[key] = res;
-        C().saveState();
-        renderLookupBody(res);
+    // Layer 3: Free public dictionary API fallback (0 Gemini Token)
+    body.innerHTML = `<div class="py-4 text-center text-xs" style="color:var(--muted);">查詢免費字典「${C().escapeHtml(cleanRaw)}」中...</div>`;
+    const tryDict = async (q) => {
+      const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`);
+      if (!resp.ok) return null;
+      const arr = await resp.json();
+      const entry = Array.isArray(arr) ? arr[0] : null;
+      if (!entry) return null;
+      const phonetic = entry.phonetic || (entry.phonetics || []).find(p => p.text)?.text || '';
+      const meaning = (entry.meanings || [])[0] || {};
+      const defObj = (meaning.definitions || [])[0] || {};
+      return {
+        word: entry.word || cleanRaw,
+        lemma: lemma || cleanRaw.toLowerCase(),
+        phonetic,
+        pos: meaning.partOfSpeech || '',
+        level: 'B2',
+        zh_def: '',
+        en_def: defObj.definition || '',
+        register_contrast: '',
+        collocation_chunk: '',
+        needsAIEnhance: true,
+        sourceLayer: '免費字典 (0 Token)'
+      };
+    };
+
+    try {
+      let dictItem = await tryDict(low);
+      if (!dictItem && lemma && lemma !== low) dictItem = await tryDict(lemma);
+      if (dictItem) {
+        renderLookupBody(dictItem);
         return;
-      } catch (e) {}
-    }
+      }
+    } catch (e) {}
 
+    // Offline / unfound fallback
     renderLookupBody({
-      word, pos: 'vocab', level: 'B2',
-      zhDef: '',
+      word: cleanRaw,
+      lemma: lemma || cleanRaw.toLowerCase(),
+      pos: 'vocab',
+      level: 'B2',
+      zh_def: '',
       isOfflineFallback: true,
-      enDef: contextSnippet.slice(0, 90) + (contextSnippet.length > 90 ? '...' : ''),
-      collocation: word,
-      exampleEn: contextSnippet,
-      exampleZh: ''
+      needsAIEnhance: Boolean(C().getApiKey()),
+      en_def: currentLookupCtx ? currentLookupCtx.slice(0, 90) + (currentLookupCtx.length > 90 ? '...' : '') : '',
+      collocation_chunk: ''
     });
   }
 
-  let currentLookupItem = null;
+  // Layer 4: On-demand lightweight Gemini enhancement (skipGlobalCoach + thinkingBudget: 0 + maxOutputTokens: 100)
+  async function enhanceLookupWithAI() {
+    if (isEnhancingLookup || !currentLookupItem) return;
+    if (!C().getApiKey()) {
+      C().showToast('請先在設定中輸入 Gemini API Key');
+      return;
+    }
+    isEnhancingLookup = true;
+    renderLookupBody(currentLookupItem);
+    try {
+      const targetWord = currentLookupItem.word;
+      const res = await C().callGeminiJSON(
+        `Word: "${targetWord}". Context: "${currentLookupCtx.slice(0, 140)}". Return JSON ONLY: {"zh_def":"精簡台灣繁中釋義(15字內)","casual_alt":"日常口語平替(如 huge / pricey)"}`,
+        {
+          skipGlobalCoach: true,
+          thinkingBudget: 0,
+          maxOutputTokens: 100
+        }
+      );
+      const updated = {
+        ...currentLookupItem,
+        zh_def: res?.zh_def || currentLookupItem.zh_def || '',
+        register_contrast: res?.casual_alt ? `日常口語常說 ${res.casual_alt}` : (currentLookupItem.register_contrast || ''),
+        needsAIEnhance: false,
+        isOfflineFallback: false,
+        sourceLayer: 'AI 語境補全 (已快取)'
+      };
+      C().setWordCacheItem?.(updated);
+      isEnhancingLookup = false;
+      renderLookupBody(updated);
+    } catch (e) {
+      isEnhancingLookup = false;
+      C().showToast('補查失敗：' + (C().mapApiError?.(e)?.title || e.message));
+      renderLookupBody(currentLookupItem);
+    }
+  }
+
   function renderLookupBody(item) {
     currentLookupItem = item;
     const body = document.getElementById('lookup-body');
-    body.innerHTML = `
-      <div class="space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div class="min-w-0 space-y-1">
-            <div class="font-en text-xl font-bold leading-snug break-words" style="color:var(--fg);">${C().escapeHtml(item.word)}</div>
-            <div class="flex items-center gap-1.5">
-              <span class="cefr-badge whitespace-nowrap" style="color:var(--accent);">${C().escapeHtml(item.level || 'B2')}</span>
-              <span class="font-mono text-xs whitespace-nowrap" style="color:var(--muted);">${C().escapeHtml(item.pos || '')}</span>
-            </div>
-          </div>
-          <button onclick="DTVoice.speak('${C().escapeAttr(item.word)}')" class="btn-press v5-elevated px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1" style="color:var(--accent);">${C().icon('volume', 'w-3.5 h-3.5')}<span>發音</span></button>
+    if (!body) return;
+    const extraHtml = `
+      ${item.sourceLayer ? `<div class="text-[10.5px]" style="color:var(--muted);">來源：${C().escapeHtml(item.sourceLayer)}</div>` : ''}
+      ${item.isOfflineFallback && !item.zh_def ? `
+        <div class="v5-elevated p-2.5 space-y-1.5 text-xs">
+          <div style="color:var(--muted);">可選填簡短中文筆記後加入詞庫：</div>
+          <input id="lookup-offline-zh" type="text" placeholder="選填：輸入簡短中文釋義"
+            class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);" />
         </div>
-
-        ${item.isOfflineFallback ? `
-          <div class="v5-elevated p-3 space-y-2 text-xs">
-            <div style="color:var(--muted);">離線模式：尚未設定 Gemini API Key，無法即時生成語境釋義。可先自填筆記或直接加入詞庫。</div>
-            <input id="lookup-offline-zh" type="text" placeholder="選填：輸入簡短中文釋義（留空則標記待補）"
-              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);" />
-          </div>
-        ` : `
-          <div class="font-zh text-base font-semibold" style="color:var(--fg);">${C().escapeHtml(item.zhDef)}</div>
-        `}
-
-        ${item.enDef ? `<div class="font-en text-xs leading-relaxed" style="color:var(--muted);">${C().escapeHtml(item.enDef)}</div>` : ''}
-        ${item.casual_alt ? `<div class="text-xs px-2.5 py-1.5 rounded-lg" style="background:var(--elevated);color:var(--sage);">💬 日常口語平替：<span class="font-en font-semibold">${C().escapeHtml(item.casual_alt)}</span></div>` : ''}
-        ${item.collocation ? `<div class="text-xs" style="color:var(--muted);">搭配詞：<span class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(item.collocation)}</span></div>` : ''}
-        <button onclick="DTReading.addLookupToVocab()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
-          style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫</button>
-      </div>
+      ` : ''}
+      ${item.needsAIEnhance ? `
+        <button onclick="DTReading.enhanceLookupWithAI()" ${isEnhancingLookup ? 'disabled' : ''}
+          class="btn-press w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
+          style="background:var(--accent-soft);color:var(--accent-hover);">
+          ${isEnhancingLookup ? '✨ 正在補查語境與口語平替...' : '✨ AI 語境與口語平替'}
+        </button>
+      ` : ''}
+      <button onclick="DTReading.addLookupToVocab()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
+        style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫</button>
     `;
+    body.innerHTML = C().renderVocabCard
+      ? C().renderVocabCard(item, { extraHtml })
+      : `<div class="space-y-3"><div class="font-en text-xl font-bold">${C().escapeHtml(item.word)}</div>${extraHtml}</div>`;
   }
 
   function addLookupToVocab() {
     if (!currentLookupItem) return;
-    let finalZhDef = currentLookupItem.zhDef || '';
-    if (currentLookupItem.isOfflineFallback) {
+    let finalZhDef = currentLookupItem.zh_def || currentLookupItem.zhDef || '';
+    if (!finalZhDef) {
       const customNote = (document.getElementById('lookup-offline-zh')?.value || '').trim();
       finalZhDef = customNote || '（待補釋義）';
     }
-    const { isOfflineFallback, ...cleanItem } = currentLookupItem;
-    const res = C().addWordsWithDedup([{ ...cleanItem, zhDef: finalZhDef, track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS', register: '通用' }]);
+    const res = C().addWordsWithDedup([{
+      word: currentLookupItem.word,
+      pos: currentLookupItem.pos || 'vocab',
+      level: currentLookupItem.level || 'B2',
+      zhDef: finalZhDef,
+      enDef: currentLookupItem.en_def || currentLookupItem.enDef || '',
+      collocation: currentLookupItem.collocation_chunk || currentLookupItem.collocation || '',
+      register_contrast: currentLookupItem.register_contrast || '',
+      track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: '通用'
+    }]);
     C().showToast(res.added.length ? `已加入「${currentLookupItem.word}」到單字庫！` : '詞庫裡已經有這個字囉');
     document.getElementById('modal-lookup').classList.add('hidden');
   }
@@ -1636,6 +1745,7 @@ Return pure JSON ONLY:
     saveAllCollocationsToSRS,
     sendCollocationsToDrama,
     lookupWord,
+    enhanceLookupWithAI,
     addLookupToVocab,
     toggleCollocations,
     toggleXrayMode,

@@ -646,6 +646,195 @@ window.DTCore = (() => {
     return ext ? `${base}\n\n[MODULE SPECIFIC INSTRUCTION]\n${ext}` : base;
   }
 
+  const WORD_CACHE_KEY = 'dt_word_cache';
+  const WORD_CACHE_MAX = 500;
+
+  function lemmatizeWord(raw) {
+    let w = String(raw || '').toLowerCase().replace(/^[^a-z]+|[^a-z'-]+$/g, '');
+    if (!w || w.length < 3) return w;
+    if (w.endsWith('ies') && w.length > 4) return w.slice(0, -3) + 'y';
+    if (w.endsWith('ied') && w.length > 4) return w.slice(0, -3) + 'y';
+    if (w.endsWith('ves') && w.length > 4) return w.slice(0, -3) + 'f';
+    if (w.endsWith('ing') && w.length > 5) {
+      const stem = w.slice(0, -3);
+      if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) return stem.slice(0, -1);
+      return stem;
+    }
+    if (w.endsWith('ed') && w.length > 4) {
+      const stem = w.slice(0, -2);
+      if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) return stem.slice(0, -1);
+      return stem;
+    }
+    if ((w.endsWith('ses') || w.endsWith('xes') || w.endsWith('zes') || w.endsWith('ches') || w.endsWith('shes')) && w.length > 4) {
+      return w.slice(0, -2);
+    }
+    if (w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is') && w.length > 3) {
+      return w.slice(0, -1);
+    }
+    return w;
+  }
+
+  function loadWordCacheMap() {
+    try {
+      const raw = localStorage.getItem(WORD_CACHE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveWordCacheMap(map) {
+    try {
+      const keys = Object.keys(map);
+      if (keys.length > WORD_CACHE_MAX) {
+        keys.sort((a, b) => (map[a]?._ts || 0) - (map[b]?._ts || 0));
+        const drop = keys.length - WORD_CACHE_MAX;
+        for (let i = 0; i < drop; i++) delete map[keys[i]];
+      }
+      localStorage.setItem(WORD_CACHE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function normalizeVocabItem(item) {
+    if (!item || typeof item !== 'object') return null;
+    const word = String(item.word || item.phrase || '').trim();
+    if (!word) return null;
+    const lemma = String(item.lemma || lemmatizeWord(word) || word.toLowerCase()).trim();
+    return {
+      ...item,
+      word,
+      lemma,
+      pos: String(item.pos || '').trim(),
+      level: String(item.level || 'B2').trim(),
+      zh_def: String(item.zh_def || item.zhDef || item.meaning_zh || '').trim(),
+      register_contrast: String(item.register_contrast || item.casual_alt || item.plain_alt || item.nuance_zh || '').trim(),
+      collocation_chunk: String(item.collocation_chunk || item.collocation || '').trim()
+    };
+  }
+
+  function getWordCacheItem(word) {
+    const raw = String(word || '').trim().toLowerCase();
+    if (!raw) return null;
+    const lem = lemmatizeWord(raw);
+    const map = loadWordCacheMap();
+    return map[raw] || map[lem] || null;
+  }
+
+  function setWordCacheItem(item) {
+    const norm = normalizeVocabItem(item);
+    if (!norm) return null;
+    const map = loadWordCacheMap();
+    const kWord = norm.word.toLowerCase();
+    const kLem = norm.lemma.toLowerCase();
+    const stamped = { ...norm, _ts: Date.now() };
+    map[kWord] = stamped;
+    if (kLem && kLem !== kWord) map[kLem] = stamped;
+    saveWordCacheMap(map);
+    return stamped;
+  }
+
+  function cacheVocabGlossary(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    const map = loadWordCacheMap();
+    const now = Date.now();
+    list.forEach((raw) => {
+      const norm = normalizeVocabItem(raw);
+      if (!norm) return;
+      const stamped = { ...norm, _ts: now };
+      map[norm.word.toLowerCase()] = stamped;
+      if (norm.lemma) map[norm.lemma.toLowerCase()] = stamped;
+    });
+    saveWordCacheMap(map);
+  }
+
+  function renderVocabCard(rawItem, opts = {}) {
+    const item = normalizeVocabItem(rawItem);
+    if (!item) return '';
+    const compact = Boolean(opts.compact);
+    const showSpeak = opts.showSpeak !== false;
+    const phonetic = rawItem.phonetic ? `<span class="font-mono text-[11px]" style="color:var(--muted);">${escapeHtml(rawItem.phonetic)}</span>` : '';
+    const enDef = rawItem.en_def || rawItem.enDef || '';
+    const extraHtml = opts.extraHtml || '';
+
+    return `
+      <div class="${compact ? 'p-3 rounded-xl' : 'space-y-3'} text-xs" style="${compact ? 'background:var(--card);border:1px solid rgba(255,255,255,0.08);' : ''}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="font-en ${compact ? 'text-sm' : 'text-xl'} font-bold leading-snug break-words" style="color:var(--fg);">${escapeHtml(item.word)}</span>
+              ${item.lemma && item.lemma.toLowerCase() !== item.word.toLowerCase() ? `<span class="font-en text-[11px]" style="color:var(--muted);">(${escapeHtml(item.lemma)})</span>` : ''}
+              ${phonetic}
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${item.level ? `<span class="cefr-badge whitespace-nowrap" style="color:var(--accent);">${escapeHtml(item.level)}</span>` : ''}
+              ${item.pos ? `<span class="font-mono text-[11px] whitespace-nowrap" style="color:var(--muted);">${escapeHtml(item.pos)}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${showSpeak ? `<button type="button" onclick="DTVoice.speak('${escapeAttr(item.word)}')" class="btn-press v5-elevated px-2.5 py-1 text-[11px] font-medium whitespace-nowrap inline-flex items-center gap-1" style="color:var(--accent);">${icon('volume', 'w-3.5 h-3.5')}<span>發音</span></button>` : ''}
+            ${opts.headerRightHtml || ''}
+          </div>
+        </div>
+        ${item.zh_def ? `<div class="font-zh ${compact ? 'text-xs' : 'text-base'} font-semibold" style="color:var(--fg);">${escapeHtml(item.zh_def)}</div>` : ''}
+        ${enDef ? `<div class="font-en text-xs leading-relaxed" style="color:var(--muted);">${escapeHtml(enDef)}</div>` : ''}
+        ${item.register_contrast ? `
+          <div class="px-2.5 py-1.5 rounded-lg text-xs" style="background:var(--elevated);color:var(--sage);">
+            💬 語感與口語平替：<span class="font-medium">${escapeHtml(item.register_contrast)}</span>
+          </div>
+        ` : ''}
+        ${item.collocation_chunk ? `
+          <div class="text-xs" style="color:var(--muted);">
+            搭配語塊：<span class="font-en font-medium" style="color:var(--fg);">${escapeHtml(item.collocation_chunk)}</span>
+          </div>
+        ` : ''}
+        ${extraHtml}
+      </div>
+    `;
+  }
+
+  function renderGrammarPatternCard(rawItem, opts = {}) {
+    if (!rawItem || typeof rawItem !== 'object') return '';
+    const tag = String(rawItem.grammar_tag || '').trim();
+    const formula = String(rawItem.formula || rawItem.pattern || '').trim();
+    const whyUsed = String(rawItem.why_used_zh || '').trim();
+    const antiLiteral = String(rawItem.anti_literal_tip_zh || rawItem.grammar_tip_zh || '').trim();
+    const examples = Array.isArray(rawItem.portable_examples) && rawItem.portable_examples.length
+      ? rawItem.portable_examples
+      : (Array.isArray(rawItem.real_life_examples) ? rawItem.real_life_examples : (Array.isArray(rawItem.examples) ? rawItem.examples : []));
+
+    return `
+      <div class="p-3 rounded-xl space-y-2 text-xs border border-white/[0.08]" style="background:var(--card);">
+        ${(tag || formula) ? `
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${tag ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">${escapeHtml(tag)}</span>` : ''}
+            ${formula ? `<span class="font-en font-semibold" style="color:var(--fg);">${escapeHtml(formula)}</span>` : ''}
+          </div>
+        ` : ''}
+        ${whyUsed ? `<div class="font-zh" style="color:var(--fg-soft);">🎯 <strong>語氣與功能：</strong>${escapeHtml(whyUsed)}</div>` : ''}
+        ${antiLiteral ? `<div class="font-zh" style="color:var(--warning);">🛡️ <strong>防直譯提醒：</strong>${escapeHtml(antiLiteral)}</div>` : ''}
+        ${examples.length ? `
+          <div class="space-y-1.5 pt-1 border-t border-white/[0.06]">
+            ${examples.map(ex => {
+              const sc = String(ex.scene || '實用');
+              const scBadge = sc.includes('職') ? '💼 職場' : (sc.includes('日') ? '💬 日常' : sc);
+              return `
+                <div class="space-y-0.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-en" style="color:var(--fg);"><span class="text-[11px] mr-1" style="color:var(--accent-hover);">[${escapeHtml(scBadge)}]</span>${escapeHtml(ex.en || '')}</div>
+                    ${ex.en ? `<button type="button" onclick="DTVoice.speak('${escapeAttr(ex.en)}')" class="px-1.5 py-0.5 rounded shrink-0" style="color:var(--accent);" aria-label="朗讀">${icon('volume', 'w-3 h-3')}</button>` : ''}
+                  </div>
+                  ${ex.zh ? `<div class="font-zh text-[11px]" style="color:var(--muted);">${escapeHtml(ex.zh)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
   async function callGeminiJSON(promptText, opts = {}) {
     const key = getApiKey();
     if (!key) throw new Error('NO_API_KEY');
@@ -659,7 +848,12 @@ window.DTCore = (() => {
 
     const runRequest = async (targetModel, withSearch, reqTimeoutMs) => {
       const generationConfig = withSearch ? {} : { responseMimeType: 'application/json' };
-      if (targetModel === 'gemini-4-hydrogen' || targetModel === 'gemini-3.8-flash') {
+      if (typeof opts.maxOutputTokens === 'number' && opts.maxOutputTokens > 0) {
+        generationConfig.maxOutputTokens = opts.maxOutputTokens;
+      }
+      if (typeof opts.thinkingBudget === 'number') {
+        generationConfig.thinkingConfig = { thinkingBudget: opts.thinkingBudget };
+      } else if (targetModel === 'gemini-4-hydrogen' || targetModel === 'gemini-3.8-flash') {
         generationConfig.thinkingConfig = { thinkingLevel: desiredLevel };
       } else if (targetModel === 'gemini-3.5-flash-lite') {
         generationConfig.thinkingConfig = { thinkingLevel: desiredLevel === 'low' ? 'minimal' : 'low' };
@@ -1454,6 +1648,12 @@ window.DTCore = (() => {
     getAccentPromptInstruction,
     GLOBAL_COACH_SYSTEM_PROMPT,
     buildCoachSystemInstruction,
+    lemmatizeWord,
+    getWordCacheItem,
+    setWordCacheItem,
+    cacheVocabGlossary,
+    renderVocabCard,
+    renderGrammarPatternCard,
     callGeminiJSON,
     icon,
     mapApiError,
