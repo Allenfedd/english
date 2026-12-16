@@ -53,6 +53,7 @@ window.DTListening = (() => {
   let dictationSegIdx = 0;
   let dictationInput = '';
   let dictationResult = null; // { targetTokens, missedFunc, totalFunc, accuracyPct, html }
+  let stage3SubTab = 'segments'; // 'segments' | 'dictation' | 'reallife'
 
   // On-demand Gemini TTS track upgrade state (0-quota system voice by default)
   let useGeminiAudio = false;
@@ -1203,83 +1204,105 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
         </div>
 
         <div class="v5-card p-5 space-y-4 lg:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <h3 class="text-sm font-bold">逐段 X 光逐字稿</h3>
-              <button onclick="DTListening.toggleAllSegs()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--fg-soft);">
-                ${revealedSegs.size >= (pack.segments || []).length ? '全部遮蔽' : '全部揭曉'}
-              </button>
-            </div>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <button onclick="DTListening.toggleHl('signpost')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
-                style="${showSignpost ? 'background:var(--warning-bg);color:var(--warning);' : 'background:var(--elevated);color:var(--muted);'}">🚧 路標詞 ${signpostCount}</button>
-              <button onclick="DTListening.toggleHl('trap')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
-                style="${showTrap ? 'background:var(--error-bg);color:var(--error);' : 'background:var(--elevated);color:var(--muted);'}">⚠️ 改口／連音 ${trapCount}</button>
-              <button onclick="DTListening.toggleHl('paraphrase')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
-                style="${showParaphrase ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--elevated);color:var(--muted);'}">替換／慣用語 ${paraphraseCount}</button>
-            </div>
-          </div>
-
           ${(() => {
-            const uses = Array.isArray(pack.real_life_uses) ? pack.real_life_uses : [];
-            if (!uses.length) return '';
-            const highlightPhrase = (sentence, phrase) => {
-              const esc = C().escapeHtml(sentence || '');
-              if (!phrase) return esc;
-              const re = new RegExp(`(${C().escapeRegex(phrase)})`, 'gi');
-              return esc.replace(re, `<mark class="px-1.5 py-0.5 rounded font-semibold" style="background:rgba(255, 196, 107, 0.22);color:var(--warning);">$1</mark>`);
-            };
+            const usesCount = Array.isArray(pack.real_life_uses) ? pack.real_life_uses.length : 0;
+            const segsCount = (pack.segments || []).length;
+            const s3Tabs = [
+              { id: 'segments', lbl: `逐段診斷 (${segsCount})` },
+              { id: 'dictation', lbl: '一句聽寫' },
+              { id: 'reallife', lbl: `實戰接話${usesCount ? ` (${usesCount})` : ''}` }
+            ];
             return `
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold" style="color:var(--warning);">生活裡這樣用（實戰接話）</span>
-                  <span class="text-[11px]" style="color:var(--muted);">聽懂後直接學起來怎麼接</span>
-                </div>
-                <div class="space-y-2.5">
-                  ${uses.map((u, idx) => `
-                    <div class="v5-elevated p-3.5 space-y-2 border border-white/[0.06]">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="min-w-0">
-                          <span class="font-en text-sm font-bold" style="color:var(--warning);">${C().escapeHtml(u.phrase)}</span>
-                          <span class="ml-2 text-xs font-zh" style="color:var(--muted);">${C().escapeHtml(u.meaning_zh || '')}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          <button onclick="DTListening.speakRealLifePair(${idx})" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-medium inline-flex items-center gap-1" style="background:var(--card);color:var(--accent);">
-                            ${C().icon('volume', 'w-3 h-3')}<span>聽對話</span>
-                          </button>
-                          <button onclick="DTListening.saveRealLifeToSRS(${idx})" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                            + 收詞庫
-                          </button>
-                        </div>
-                      </div>
-                      <div class="space-y-1.5 text-xs">
-                        <div class="p-2.5 rounded-xl" style="background:var(--card);">
-                          <div class="text-[10.5px] mb-0.5" style="color:var(--muted);">對方：</div>
-                          <div class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(u.prompt_en || '')}</div>
-                          <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.prompt_zh || '')}</div>
-                        </div>
-                        ${realLifeRevealed.has(idx) ? `
-                          <div class="p-2.5 rounded-xl" style="background:rgba(160, 143, 255, 0.08);">
-                            <div class="text-[10.5px] mb-0.5" style="color:var(--accent-hover);">你這樣接：</div>
-                            <div class="font-en font-medium" style="color:var(--fg);">${highlightPhrase(u.reply_en || '', u.phrase)}</div>
-                            <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.reply_zh || '')}</div>
-                          </div>
-                        ` : `
-                          <button onclick="DTListening.revealRealLife(${idx})" class="btn-press w-full p-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between"
-                            style="background:rgba(160, 143, 255, 0.08);color:var(--accent-hover);border:1px dashed rgba(160, 143, 255, 0.3);">
-                            <span>先自己試著接話（點此揭曉母語者接法）</span>
-                            <span>揭曉 →</span>
-                          </button>
-                        `}
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl" style="background:var(--elevated);">
+                ${s3Tabs.map(tb => `
+                  <button onclick="DTListening.setStage3SubTab('${tb.id}')" class="btn-press py-2 px-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap"
+                    style="${stage3SubTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+                    ${tb.lbl}
+                  </button>
+                `).join('')}
               </div>
             `;
           })()}
 
-          ${(() => {
+          ${stage3SubTab === 'segments' ? `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold">逐段 X 光逐字稿</h3>
+                <button onclick="DTListening.toggleAllSegs()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--fg-soft);">
+                  ${revealedSegs.size >= (pack.segments || []).length ? '全部遮蔽' : '全部揭曉'}
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button onclick="DTListening.toggleHl('signpost')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
+                  style="${showSignpost ? 'background:var(--warning-bg);color:var(--warning);' : 'background:var(--elevated);color:var(--muted);'}">🚧 路標詞 ${signpostCount}</button>
+                <button onclick="DTListening.toggleHl('trap')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
+                  style="${showTrap ? 'background:var(--error-bg);color:var(--error);' : 'background:var(--elevated);color:var(--muted);'}">⚠️ 改口／連音 ${trapCount}</button>
+                <button onclick="DTListening.toggleHl('paraphrase')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
+                  style="${showParaphrase ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--elevated);color:var(--muted);'}">替換／慣用語 ${paraphraseCount}</button>
+              </div>
+            </div>
+            <div class="space-y-3">${segmentsHtml}</div>
+          ` : ''}
+
+          ${stage3SubTab === 'reallife' ? (() => {
+            const uses = Array.isArray(pack.real_life_uses) ? pack.real_life_uses : [];
+            const usesHtml = uses.length ? (() => {
+              const highlightPhrase = (sentence, phrase) => {
+                const esc = C().escapeHtml(sentence || '');
+                if (!phrase) return esc;
+                const re = new RegExp(`(${C().escapeRegex(phrase)})`, 'gi');
+                return esc.replace(re, `<mark class="px-1.5 py-0.5 rounded font-semibold" style="background:rgba(255, 196, 107, 0.22);color:var(--warning);">$1</mark>`);
+              };
+              return `
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold" style="color:var(--warning);">生活裡這樣用（實戰接話）</span>
+                    <span class="text-[11px]" style="color:var(--muted);">聽懂後直接學起來怎麼接</span>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${uses.map((u, idx) => `
+                      <div class="v5-elevated p-3.5 space-y-2 border border-white/[0.06]">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <span class="font-en text-sm font-bold" style="color:var(--warning);">${C().escapeHtml(u.phrase)}</span>
+                            <span class="ml-2 text-xs font-zh" style="color:var(--muted);">${C().escapeHtml(u.meaning_zh || '')}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="DTListening.speakRealLifePair(${idx})" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-medium inline-flex items-center gap-1" style="background:var(--card);color:var(--accent);">
+                              ${C().icon('volume', 'w-3 h-3')}<span>聽對話</span>
+                            </button>
+                            <button onclick="DTListening.saveRealLifeToSRS(${idx})" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                              + 收詞庫
+                            </button>
+                          </div>
+                        </div>
+                        <div class="space-y-1.5 text-xs">
+                          <div class="p-2.5 rounded-xl" style="background:var(--card);">
+                            <div class="text-[10.5px] mb-0.5" style="color:var(--muted);">對方：</div>
+                            <div class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(u.prompt_en || '')}</div>
+                            <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.prompt_zh || '')}</div>
+                          </div>
+                          ${realLifeRevealed.has(idx) ? `
+                            <div class="p-2.5 rounded-xl" style="background:rgba(160, 143, 255, 0.08);">
+                              <div class="text-[10.5px] mb-0.5" style="color:var(--accent-hover);">你這樣接：</div>
+                              <div class="font-en font-medium" style="color:var(--fg);">${highlightPhrase(u.reply_en || '', u.phrase)}</div>
+                              <div class="font-zh text-[11px] mt-0.5" style="color:var(--muted);">${C().escapeHtml(u.reply_zh || '')}</div>
+                            </div>
+                          ` : `
+                            <button onclick="DTListening.revealRealLife(${idx})" class="btn-press w-full p-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between"
+                              style="background:rgba(160, 143, 255, 0.08);color:var(--accent-hover);border:1px dashed rgba(160, 143, 255, 0.3);">
+                              <span>先自己試著接話（點此揭曉母語者接法）</span>
+                              <span>揭曉 →</span>
+                            </button>
+                          `}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            })() : `<div class="text-xs py-4 text-center" style="color:var(--muted);">本篇暫無實戰接話卡片</div>`;
+
             const fullText = (pack.segments || []).map(s => s.text).join(' ');
             let cs = Array.isArray(pack.connected_speech) && pack.connected_speech.length ? pack.connected_speech : [];
             if (!cs.length) {
@@ -1298,14 +1321,10 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                 explanation_zh: h.note_zh
               }));
             }
-            if (!cs.length && !tp.length) return '';
-            return `
-              <details class="rounded-xl px-3.5 py-2.5 border border-white/[0.06]" style="background:rgba(28, 28, 40, 0.45);">
-                <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-medium select-none" style="color: var(--muted);">
-                  <span>進階語音與考點解析（連音／轉折）</span>
-                  <span>▾</span>
-                </summary>
-                <div class="pt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            const advHtml = (cs.length || tp.length) ? `
+              <div class="space-y-2.5 pt-2 border-t v5-divider text-xs">
+                <div class="font-bold" style="color: var(--fg-soft);">進階語音與考點解析（連音／轉折）</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   ${cs.length ? `
                     <div class="v5-elevated p-3 space-y-2 border" style="border-color:var(--border);">
                       <div class="font-semibold" style="color:var(--accent);">連音與弱讀拆解</div>
@@ -1329,11 +1348,12 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                     </div>
                   ` : ''}
                 </div>
-              </details>
-            `;
-          })()}
+              </div>
+            ` : '';
+            return usesHtml + advHtml;
+          })() : ''}
 
-          ${(() => {
+          ${stage3SubTab === 'dictation' ? (() => {
             const segs = pack.segments || [];
             if (!segs.length) return '';
             const safeIdx = Math.min(dictationSegIdx, segs.length - 1);
@@ -1371,9 +1391,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                 ` : ''}
               </div>
             `;
-          })()}
-
-          <div class="space-y-3">${segmentsHtml}</div>
+          })() : ''}
         </div>
       </div>
     `;
@@ -1646,6 +1664,11 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     dictationInput = val;
   }
 
+  function setStage3SubTab(tab) {
+    stage3SubTab = tab || 'segments';
+    render();
+  }
+
   function checkDictation() {
     const segs = pack?.segments || [];
     const safeIdx = Math.min(dictationSegIdx, Math.max(0, segs.length - 1));
@@ -1717,6 +1740,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     revealRealLife,
     setDictationSeg,
     setDictationInput,
+    setStage3SubTab,
     checkDictation,
     replaySegment
   };
