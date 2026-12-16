@@ -222,9 +222,14 @@ window.DTReading = (() => {
           ? 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
           : 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.';
 
+      const familiarGrammar = C().pickFamiliarGrammarItem ? C().pickFamiliarGrammarItem() : null;
+      const familiarBlock = familiarGrammar
+        ? `\nFAMILIAR REAPPEARANCE (熟面孔重現): Naturally incorporate this previously saved grammar structure "${familiarGrammar.formula || familiarGrammar.original_sentence}" (${familiarGrammar.tag}) into one paragraph, include it in "xray_sentences", and set "is_familiar_reappearance": true on that item.`
+        : '';
+
       const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, 250-380 words, 3 paragraphs) with Traditional Chinese paragraph translations, comprehension questions, and deep X-ray grammar dissection.
 ${topicRule}
-${personalizationBlock}
+${personalizationBlock}${familiarBlock}
 CRITICAL: "evidence_quote" and "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
 CRITICAL: Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
@@ -1204,7 +1209,8 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       connector: 'background: var(--conn-bg); color: var(--conn-fg);'
     };
     const gTag = x.grammar_tag || C().inferGrammarTag(x.grammar_tip_zh, x.original_sentence);
-    const isSaved = (C().getState().words || []).some(w => w.normKey === C().normalizeKey(x.original_sentence));
+    const isSaved = (C().hasGrammarVaultItem && C().hasGrammarVaultItem(x.original_sentence))
+      || (C().getState().words || []).some(w => w.normKey === C().normalizeKey(x.original_sentence));
     const imit = xrayImitation[x.idx] || null;
     const examples = (Array.isArray(x.portable_examples) && x.portable_examples.length)
       ? x.portable_examples
@@ -1218,6 +1224,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent);">${C().escapeHtml(gTag)}</span>
+            ${x.is_familiar_reappearance ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 熟面孔重現</span>` : ''}
             ${x.formula ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md" style="background:var(--elevated);color:var(--accent-hover);">${C().escapeHtml(x.formula)}</span>` : ''}
           </div>
           <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(gTag)}')" class="btn-press text-[11px] font-semibold hover:underline" style="color:var(--accent-hover);">
@@ -1307,9 +1314,12 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                   <div class="p-2.5 rounded-xl space-y-1" style="background:var(--card);">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10.5px] font-semibold px-1.5 py-0.5 rounded" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(scBadge)}</span>
-                      <button onclick="DTReading.speakText('${C().escapeAttr(ex.en)}')" class="btn-press px-2 py-0.5 rounded-md inline-flex items-center gap-1 text-[11px]" style="color:var(--accent);" aria-label="朗讀例句">
-                        ${C().icon('volume', 'w-3 h-3')}<span>朗讀</span>
-                      </button>
+                      <div class="flex items-center gap-1">
+                        <button onclick="DTReading.speakText('${C().escapeAttr(ex.en)}')" class="btn-press px-2 py-0.5 rounded-md inline-flex items-center gap-1 text-[11px]" style="color:var(--accent);" aria-label="朗讀例句">
+                          ${C().icon('volume', 'w-3 h-3')}<span>朗讀</span>
+                        </button>
+                        <button type="button" onclick="DTCore.shadowCheckSentence(this, '${C().escapeAttr(ex.en)}')" class="btn-press px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--elevated);color:var(--fg-soft);">🎙️ 跟讀</button>
+                      </div>
                     </div>
                     <div class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(ex.en)}</div>
                     <div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(ex.zh || '')}</div>
@@ -1585,8 +1595,14 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
           ${isEnhancingLookup ? '✨ 正在補查語境與口語平替...' : '✨ AI 語境與口語平替'}
         </button>
       ` : ''}
-      <button onclick="DTReading.addLookupToVocab()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
-        style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫</button>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="DTReading.addLookupToVocab()" class="btn-press py-2.5 rounded-xl text-xs font-semibold"
+          style="background: var(--accent); color: var(--accent-fg);">+ 加入高階單字</button>
+        <button onclick="DTReading.saveLookupToIdiomVault()" class="btn-press py-2.5 rounded-xl text-xs font-semibold"
+          style="${C().hasIdiomVaultItem?.(item.word) ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">
+          ${C().hasIdiomVaultItem?.(item.word) ? '✓ 已收口語慣用' : '+ 收藏至口語慣用'}
+        </button>
+      </div>
     `;
     body.innerHTML = C().renderVocabCard
       ? C().renderVocabCard(item, { extraHtml })
@@ -1615,9 +1631,35 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
     document.getElementById('modal-lookup').classList.add('hidden');
   }
 
+  function saveLookupToIdiomVault() {
+    if (!currentLookupItem || !C().addIdiomVaultItem) return;
+    const res = C().addIdiomVaultItem({
+      word: currentLookupItem.word,
+      lemma: currentLookupItem.lemma,
+      pos: currentLookupItem.pos || 'phr.',
+      level: currentLookupItem.level || article?.level || 'B2',
+      zh_def: currentLookupItem.zh_def || currentLookupItem.zhDef || '',
+      register_contrast: currentLookupItem.register_contrast || '',
+      collocation_chunk: currentLookupItem.collocation_chunk || currentLookupItem.collocation || '',
+      source: `精讀 · ${article?.title || ''}`
+    });
+    C().showToast(res.added ? `✨ 已將「${currentLookupItem.word}」收藏至口語慣用庫！` : '此語塊已在口語慣用庫中');
+    renderLookupBody(currentLookupItem);
+  }
+
   function saveXrayToSRS(idx) {
     const x = (article?.xray_sentences || [])[idx];
     if (!x) return;
+    C().addGrammarVaultItem?.({
+      tag: x.grammar_tag,
+      formula: x.formula || '',
+      original_sentence: x.original_sentence,
+      basic_version: x.sentence_evolution?.basic_version || x.core_trunk_en || '',
+      why_used_zh: x.why_used_zh || x.grammar_tip_zh || '',
+      anti_literal_tip_zh: x.anti_literal_tip_zh || x.grammar_tip_zh || '',
+      portable_examples: x.portable_examples || x.real_life_examples || [],
+      source: `精讀 · ${article?.title || ''}`
+    });
     C().addSentenceFix({
       subtype: 'reading',
       grammarTag: x.grammar_tag || C().inferGrammarTag(x.grammar_tip_zh, x.original_sentence),
@@ -1628,7 +1670,7 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
       level: article.level || 'B2',
       register: '精讀'
     });
-    C().showToast('📖 已收藏此長難句進複習池！');
+    C().showToast('📖 已收藏至「文法與邏輯骨架」庫！');
     render();
   }
 
@@ -1938,6 +1980,7 @@ Return pure JSON ONLY:
     lookupWord,
     enhanceLookupWithAI,
     addLookupToVocab,
+    saveLookupToIdiomVault,
     toggleCollocations,
     focusGlossaryWord,
     toggleXrayMode,

@@ -270,10 +270,15 @@ window.DTListening = (() => {
       const useNews = topicPref === 'news';
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
 
+      const familiarIdiom = C().pickFamiliarIdiomItem ? C().pickFamiliarIdiomItem() : null;
+      const familiarBlock = familiarIdiom
+        ? `\nFAMILIAR REAPPEARANCE (熟面孔重現): Naturally weave this previously saved idiom/chunk "${familiarIdiom.word}" into one segment of the dialogue, include it in that segment's "segment_vocab", and set "is_familiar_reappearance": true on it.`
+        : '';
+
       const prompt = `Generate a realistic ${examTrack} listening practice pack (${examLevel} level).
 ${C().getAccentPromptInstruction()}
 ${personalBlock}
-${formatRule}
+${formatRule}${familiarBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
 CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
@@ -1248,19 +1253,28 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               ${segVocabList.length ? `
                 <div class="space-y-2">
                   <div class="font-bold" style="color:var(--accent-hover);">💎 道地詞彙與平替對照</div>
-                  ${segVocabList.map((v, vIdx) => `
-                    <div class="rounded-xl transition-all" style="${vIdx === activeVocabIdx ? 'outline:1.5px solid var(--accent);' : ''}">
-                      ${C().renderVocabCard ? C().renderVocabCard(v, { compact: true }) : `<div class="p-2">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def)}</div>`}
-                    </div>
-                  `).join('')}
+                  ${segVocabList.map((v, vIdx) => {
+                    const savedIdiom = C().hasIdiomVaultItem?.(v.word);
+                    const famBadge = v.is_familiar_reappearance ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 熟面孔重現</span>` : '';
+                    const saveBtn = `<button type="button" onclick="DTListening.saveSegVocabToIdiomVault('${C().escapeAttr(seg.seg_id)}', ${vIdx})" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold whitespace-nowrap" style="${savedIdiom ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${savedIdiom ? '✓ 已收慣用' : '+ 收藏至口語慣用'}</button>`;
+                    return `
+                      <div class="rounded-xl transition-all" style="${vIdx === activeVocabIdx ? 'outline:1.5px solid var(--accent);' : ''}">
+                        ${C().renderVocabCard ? C().renderVocabCard(v, { compact: true, headerRightHtml: `${famBadge}${saveBtn}` }) : `<div class="p-2">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def)}</div>`}
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               ` : ''}
-              ${portablePat ? `
-                <div class="space-y-2">
-                  <div class="font-bold" style="color:var(--sage);">🗣️ 萬用口說句型遷移</div>
-                  ${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(portablePat) : `<div class="font-en">${C().escapeHtml(portablePat.formula || '')}</div>`}
-                </div>
-              ` : ''}
+              ${portablePat ? (() => {
+                const patSaved = C().hasGrammarVaultItem?.(portablePat.formula || seg.text);
+                const patBtn = `<button type="button" onclick="DTListening.savePatternToGrammarVault('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold whitespace-nowrap" style="${patSaved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--accent-soft);color:var(--accent-hover);'}">${patSaved ? '✓ 已收句型' : '+ 收藏此句型'}</button>`;
+                return `
+                  <div class="space-y-2">
+                    <div class="font-bold" style="color:var(--sage);">🗣️ 萬用口說句型遷移</div>
+                    ${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(portablePat, { headerRightHtml: patBtn }) : `<div class="font-en">${C().escapeHtml(portablePat.formula || '')}</div>`}
+                  </div>
+                `;
+              })() : ''}
               ${!pronBreakdown && !segVocabList.length && !portablePat ? `
                 ${colNuances.length ? `
                   <div class="space-y-1.5">
@@ -1833,6 +1847,36 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     render();
   }
 
+  function saveSegVocabToIdiomVault(segId, vIdx) {
+    const seg = (pack?.segments || []).find(s => s.seg_id === segId);
+    const v = seg?.segment_vocab?.[vIdx];
+    if (!v || !C().addIdiomVaultItem) return;
+    const res = C().addIdiomVaultItem({
+      ...v,
+      portable_examples: seg.portable_pattern?.portable_examples || [],
+      source: `精聽 · ${pack?.title || ''}`
+    });
+    C().showToast(res.added ? `✨ 已將「${v.word}」收藏至口語慣用庫！` : '此語塊已在口語慣用庫中');
+    render();
+  }
+
+  function savePatternToGrammarVault(segId) {
+    const seg = (pack?.segments || []).find(s => s.seg_id === segId);
+    const pat = seg?.portable_pattern;
+    if (!pat || !C().addGrammarVaultItem) return;
+    const res = C().addGrammarVaultItem({
+      tag: pat.grammar_tag,
+      formula: pat.formula || '',
+      original_sentence: seg.text || '',
+      why_used_zh: pat.why_used_zh || '',
+      anti_literal_tip_zh: pat.anti_literal_tip_zh || '',
+      portable_examples: pat.portable_examples || [],
+      source: `精聽 · ${pack?.title || ''}`
+    });
+    C().showToast(res.added ? '🧩 已收藏至「文法與邏輯骨架」庫！' : '此句型已在文法骨架庫中');
+    render();
+  }
+
   function parseSmartCloze(seg) {
     const rawText = String(seg?.text || '');
     let tpl = String(seg?.cloze_template || '').trim();
@@ -1993,6 +2037,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     setStage3SubTab,
     toggleSegInsight,
     selectSegVocab,
+    saveSegVocabToIdiomVault,
+    savePatternToGrammarVault,
     setClozeInput,
     checkSmartCloze,
     checkDictation,

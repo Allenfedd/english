@@ -55,6 +55,7 @@ window.DTDrama = (() => {
   let actingComplete = false;
   let actingPeek = false;
   let hitTargetWords = new Set();
+  let hitTargetIdioms = new Set();
   let actingLog = []; // [{ turn, userText, matchedWords }]
   let customTargets = []; // User-editable/swappable target words for next generation
   let targetCursor = 0;
@@ -379,7 +380,12 @@ window.DTDrama = (() => {
     const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
     const extWords = externalConfig?.targetWords?.length ? externalConfig.targetWords : null;
     const extGrammar = externalConfig?.targetGrammar ? externalConfig.targetGrammar : '';
-    const targets = extWords ? extWords.map(w => ({ word: w, zhDef: '' })) : pickTargetWords(selectedLevel);
+    const targets = extWords
+      ? extWords.map(w => ({ word: w, zhDef: '' }))
+      : pickTargetWords(selectedLevel).slice(0, 2);
+    const dueIdioms = (!extWords && !extGrammar && C().pickDueIdiomItems) ? C().pickDueIdiomItems(2) : [];
+    const targetIdiomsRaw = dueIdioms.map(x => x.word);
+    const targetIdiomsList = dueIdioms.map(x => `${x.word} (${x.zh_def || ''})`).join(', ');
     const targetList = targets.length
       ? targets.map(w => w.zhDef ? `${w.word} (${w.zhDef})` : w.word).join(', ')
       : '(No fixed target vocabulary; focus on the required grammar structure below)';
@@ -396,18 +402,21 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
     const grammarBlock = extGrammar
       ? `\nREQUIRED GRAMMAR FOCUS: Speaker B MUST naturally use the grammar structure "${extGrammar}" at least twice in their lines.`
       : '';
+    const idiomBlock = targetIdiomsRaw.length
+      ? `\nTarget spoken idioms/chunks to weave naturally into Speaker B's lines: ${targetIdiomsList}\nTarget idiom exact strings: ${JSON.stringify(targetIdiomsRaw)} (put matched strings in each Role B turn's "used_target_idioms" array).`
+      : '';
 
     const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
 ${modeBlock}
 Target vocabulary words to weave in naturally: ${targetList}
-Target word exact strings: ${JSON.stringify(targetRaw)}${grammarBlock}
+Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 CRITICAL REQUIREMENTS:
 1. ANTI-TEXTBOOK RULE: 100% authentic 30-year-old native spoken English (contractions like I'm/we're/gonna/kinda, phrasal verbs, natural fillers like "Honestly,", "Wait,", "To be fair,"). NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
-3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" array.
+3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" and "used_target_idioms" arrays.
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
-5. BONUS IDIOMS: Pick 1-2 high-value authentic colloquialisms or workplace idioms appearing in the dialogue (Role A or B). Each "bonus_idioms[].phrase" MUST match "dialogue[].en" verbatim (including exact casing) and MUST NOT overlap with "target_words", so frontend highlighting and dashed underlines never collide.
+5. CORE IDIOM & BONUS IDIOMS: Pick 1 core spoken reaction/idiom from Role B as "core_idiom" (for saving into the user's Idiom Vault), AND 1-2 additional high-value colloquialisms in "bonus_idioms". Each "bonus_idioms[].phrase" MUST match "dialogue[].en" verbatim (including exact casing) and MUST NOT overlap with "target_words" or "target_idioms".
 6. ACTING & ANTI-LITERAL SCAFFOLDING:
    - Role A lines: fill "emotion_zh" only, and set "acting_cue_zh" and "l2_anti_literal_hint" to "".
    - Role B lines: fill "acting_cue_zh" (concrete emotion, pace, and stressed words, e.g. "😩 無奈嘆氣、語速偏快，重音放在 dumped 和 massive") and "l2_anti_literal_hint" (1 short line pairing an authentic chunk with Chinglish to avoid, e.g. "dump [工作] on me = 把工作甩給我（避免直譯 gave me a big presentation）").
@@ -426,6 +435,13 @@ Return strict JSON ONLY matching this exact schema:
     "B": { "name": "string", "gender": "M|F", "accent": "en-GB", "accent_label": "🇬🇧 英國" }
   },
   "target_words": ${JSON.stringify(targetRaw)},
+  "target_idioms": ${JSON.stringify(targetIdiomsRaw)},
+  "core_idiom": {
+    "phrase": "1 core spoken reaction or idiom from Role B",
+    "zh_def": "自然台灣口語釋義（20字內）",
+    "register_contrast": "普通平替：...",
+    "collocation_chunk": "1個常見搭配語塊"
+  },
   "bonus_idioms": [
     {
       "phrase": "exact verbatim idiom/slang from dialogue",
@@ -443,7 +459,8 @@ Return strict JSON ONLY matching this exact schema:
       "l2_anti_literal_hint": "語感加分詞與防直譯骨架提示（Role B 必填）",
       "en": "Natural English line",
       "zh": "自然台灣口語繁中翻譯",
-      "used_target_words": []
+      "used_target_words": [],
+      "used_target_idioms": []
     }
   ],
   "bonus_improv_line": {
@@ -941,6 +958,7 @@ Return strict JSON ONLY matching this exact schema:
     actingComplete = false;
     actingPeek = false;
     hitTargetWords = new Set();
+    hitTargetIdioms = new Set();
     actingLog = [];
     l3Feedback = null;
     activeBonusIdiom = null;
@@ -1056,6 +1074,13 @@ Return strict JSON ONLY matching this exact schema:
       if (norm.includes(ntw) || (stem.length >= 4 && norm.includes(stem))) {
         hitTargetWords.add(tw);
         matched.push(tw);
+      }
+    });
+    (episode?.target_idioms || []).forEach(ti => {
+      const nti = C().normalizeKey(ti);
+      if (nti && norm.includes(nti)) {
+        hitTargetIdioms.add(ti);
+        matched.push(ti);
       }
     });
     return matched;
@@ -1233,6 +1258,29 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
   function speakText(text, speaker = 'B') {
     if (!text) return;
     V().speak(text, { ...dramaVoiceOpts(speaker, '', 0.96), useGeminiTTS: false });
+  }
+
+  function saveCoreIdiomToVault() {
+    const ci = episode?.core_idiom;
+    const fallback = episode?.bonus_idioms?.[0];
+    const target = ci?.phrase ? ci : (fallback?.phrase ? {
+      phrase: fallback.phrase,
+      zh_def: fallback.nuance_zh || '',
+      register_contrast: fallback.plain_alt ? `普通平替：${fallback.plain_alt}` : '',
+      collocation_chunk: fallback.collocation_chunk || ''
+    } : null);
+    if (!target || !C().addIdiomVaultItem) return;
+    const res = C().addIdiomVaultItem({
+      word: target.phrase,
+      pos: 'phr.',
+      level: episode?._level || 'B2',
+      zh_def: target.zh_def || '',
+      register_contrast: target.register_contrast || '',
+      collocation_chunk: target.collocation_chunk || '',
+      source: `微短劇 · ${episode?.episode_title || ''}`
+    });
+    C().showToast(res.added ? `✨ 已將「${target.phrase}」收藏至口語慣用庫！` : '此語塊已在口語慣用庫中');
+    render();
   }
 
   function submitRoleBInput() {
@@ -1510,10 +1558,10 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
               </div>
             </div>
 
-            <!-- Target Word / Grammar Focus Badges -->
+            <!-- Target Word / Idiom / Grammar Focus Badges -->
             <div class="flex flex-wrap items-center gap-1.5">
               ${(episode.target_words && episode.target_words.length) ? `
-                <span class="text-[11px]" style="color:var(--muted);">目標字：</span>
+                <span class="text-[11px]" style="color:var(--muted);">🎯 目標單字：</span>
                 ${episode.target_words.map(tw => {
                   const hit = hitTargetWords.has(tw);
                   return `<span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold transition-all inline-flex items-center gap-1"
@@ -1528,9 +1576,22 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                   ${C().escapeHtml(episode._targetGrammar)}
                 </span>
               ` : '')}
-              ${(episode.bonus_idioms && episode.bonus_idioms.length) ? `
-                <span class="text-[10px] ml-1" style="color:var(--muted);">· 點擊<span class="border-b border-dashed border-amber-400/80 mx-0.5">虛線詞</span>偷學語感</span>
+              ${(episode.target_idioms && episode.target_idioms.length) ? `
+                <span class="text-[11px] ml-1" style="color:var(--muted);">🎯 目標慣用語：</span>
+                ${episode.target_idioms.map(ti => {
+                  const hit = hitTargetIdioms.has(ti);
+                  return `<span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold transition-all inline-flex items-center gap-1"
+                    style="background:${hit ? 'var(--success-bg)' : 'var(--warning-bg)'};color:${hit ? 'var(--success)' : 'var(--warning)'};outline:${hit ? '1px solid var(--success)' : 'none'};">
+                    ${hit ? C().icon('check', 'w-3 h-3') : ''}${C().escapeHtml(ti)}
+                  </span>`;
+                }).join('')}
               ` : ''}
+              ${(() => {
+                const ciPhrase = episode.core_idiom?.phrase || episode.bonus_idioms?.[0]?.phrase || '';
+                if (!ciPhrase) return '';
+                const saved = C().hasIdiomVaultItem?.(ciPhrase);
+                return `<button onclick="DTDrama.saveCoreIdiomToVault()" class="btn-press px-2.5 py-0.5 rounded-full text-[11px] font-semibold ml-auto" style="${saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${saved ? `✓ 已收慣用 (${C().escapeHtml(ciPhrase)})` : `+ 收藏至口語慣用：${C().escapeHtml(ciPhrase)}`}</button>`;
+              })()}
             </div>
 
             ${activeBonusIdiom ? (C().renderVocabCard ? C().renderVocabCard({
@@ -1795,6 +1856,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                   <div class="p-3 rounded-xl space-y-1.5" style="background:var(--card);">
                     <div class="text-xs font-serif-zh" style="color:var(--fg);">中文意思：${C().escapeHtml(curLine.zh)}</div>
                     ${curLine.used_target_words?.length ? `<div class="text-xs">必用目標字：${curLine.used_target_words.map(w => `<span class="font-en font-bold mx-0.5" style="color:var(--accent);">${C().escapeHtml(w)}</span>`).join('、')}</div>` : ''}
+                    ${curLine.used_target_idioms?.length ? `<div class="text-xs font-semibold" style="color:var(--warning);">🎯 請套用目標慣用語回答：${curLine.used_target_idioms.map(w => `<span class="font-en font-bold mx-0.5">${C().escapeHtml(w)}</span>`).join('、')}</div>` : ''}
                     ${curLine.l2_anti_literal_hint ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg" style="background:var(--elevated);color:var(--fg-soft);">💡 語感加分詞與骨架：${C().escapeHtml(curLine.l2_anti_literal_hint)}</div>` : ''}
                     <button onclick="DTDrama.toggleActingPeek()" class="text-[11px] underline" style="color:var(--muted);">偷看原台詞</button>
                   </div>
@@ -1862,6 +1924,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
     toggleBonusPopover,
     closeBonusPopover,
     speakText,
+    saveCoreIdiomToVault,
     render
   };
 })();

@@ -801,7 +801,7 @@ window.DTCore = (() => {
 
   function renderGrammarPatternCard(rawItem, opts = {}) {
     if (!rawItem || typeof rawItem !== 'object') return '';
-    const tag = String(rawItem.grammar_tag || '').trim();
+    const tag = String(rawItem.grammar_tag || rawItem.tag || '').trim();
     const formula = String(rawItem.formula || rawItem.pattern || '').trim();
     const whyUsed = String(rawItem.why_used_zh || '').trim();
     const antiLiteral = String(rawItem.anti_literal_tip_zh || rawItem.grammar_tip_zh || '').trim();
@@ -811,12 +811,16 @@ window.DTCore = (() => {
 
     return `
       <div class="p-3 rounded-xl space-y-2 text-xs border border-white/[0.08]" style="background:var(--card);">
-        ${(tag || formula) ? `
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${tag ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">${escapeHtml(tag)}</span>` : ''}
-            ${formula ? `<span class="font-en font-semibold" style="color:var(--fg);">${escapeHtml(formula)}</span>` : ''}
+        ${(tag || formula || opts.headerRightHtml) ? `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              ${tag ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">${escapeHtml(tag)}</span>` : ''}
+              ${formula ? `<span class="font-en font-semibold" style="color:var(--fg);">${escapeHtml(formula)}</span>` : ''}
+            </div>
+            ${opts.headerRightHtml || ''}
           </div>
         ` : ''}
+        ${rawItem.basic_version ? `<div class="font-en text-[11px]" style="color:var(--muted);">Lv.1 基礎句：${escapeHtml(rawItem.basic_version)}</div>` : ''}
         ${whyUsed ? `<div class="font-zh" style="color:var(--fg-soft);">🎯 <strong>語氣與功能：</strong>${escapeHtml(whyUsed)}</div>` : ''}
         ${antiLiteral ? `<div class="font-zh" style="color:var(--warning);">🛡️ <strong>防直譯提醒：</strong>${escapeHtml(antiLiteral)}</div>` : ''}
         ${examples.length ? `
@@ -828,7 +832,12 @@ window.DTCore = (() => {
                 <div class="space-y-0.5">
                   <div class="flex items-start justify-between gap-2">
                     <div class="font-en" style="color:var(--fg);"><span class="text-[11px] mr-1" style="color:var(--accent-hover);">[${escapeHtml(scBadge)}]</span>${escapeHtml(ex.en || '')}</div>
-                    ${ex.en ? `<button type="button" onclick="DTVoice.speak('${escapeAttr(ex.en)}')" class="px-1.5 py-0.5 rounded shrink-0" style="color:var(--accent);" aria-label="朗讀">${icon('volume', 'w-3 h-3')}</button>` : ''}
+                    ${ex.en ? `
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="DTVoice.speak('${escapeAttr(ex.en)}')" class="btn-press px-1.5 py-0.5 rounded" style="color:var(--accent);" title="朗讀" aria-label="朗讀">${icon('volume', 'w-3 h-3')}</button>
+                        <button type="button" onclick="DTCore.shadowCheckSentence(this, '${escapeAttr(ex.en)}')" class="btn-press px-1.5 py-0.5 rounded text-[10.5px] font-semibold" style="background:var(--elevated);color:var(--fg-soft);" title="零成本語音跟讀檢核">🎙️ 跟讀</button>
+                      </div>
+                    ` : ''}
                   </div>
                   ${ex.zh ? `<div class="font-zh text-[11px]" style="color:var(--muted);">${escapeHtml(ex.zh)}</div>` : ''}
                 </div>
@@ -836,8 +845,260 @@ window.DTCore = (() => {
             }).join('')}
           </div>
         ` : ''}
+        ${opts.extraHtml || ''}
       </div>
     `;
+  }
+
+  /* ---- Dual Vaults (dt_grammar_vault + dt_idiom_vault) & Zero-Cost Shadowing ---- */
+  const GRAMMAR_VAULT_KEY = 'dt_grammar_vault';
+  const IDIOM_VAULT_KEY = 'dt_idiom_vault';
+
+  const GRAMMAR_VAULT_TAGS = [
+    '#轉折與對比',
+    '#因果與條件假設',
+    '#分詞與名詞化精簡',
+    '#語氣與情態分寸',
+    '#時態與完成式時間軸',
+    '#強調與平行結構'
+  ];
+
+  const IDIOM_VAULT_TAGS = [
+    '#高頻動詞片語',
+    '#立場與接話反應',
+    '#習慣用語與比喻',
+    '#程度與狀態形容語塊',
+    '#介係詞固定搭配'
+  ];
+
+  function inferGrammarVaultTag(rawTag, text = '') {
+    const t = String(rawTag || '').trim();
+    if (GRAMMAR_VAULT_TAGS.includes(t)) return t;
+    const all = `${t} ${text}`.toLowerCase();
+    if (/轉折|對比|讓步|while|although|though|despite|whereas|however/.test(all)) return '#轉折與對比';
+    if (/因果|條件|假設|if |were |had |unless|because|since |due to|result/.test(all)) return '#因果與條件假設';
+    if (/分詞|名詞化|v-ing|p\.p\.|having |關係|which|who/.test(all)) return '#分詞與名詞化精簡';
+    if (/語氣|情態|禮貌|委婉|would|could|might|should|to be fair/.test(all)) return '#語氣與情態分寸';
+    if (/時態|完成|have |had |will have|since|for the past|by the time/.test(all)) return '#時態與完成式時間軸';
+    if (/強調|平行|倒裝|not only|neither|what |it is .* that/.test(all)) return '#強調與平行結構';
+    return '#轉折與對比';
+  }
+
+  function inferIdiomVaultTag(rawTag, text = '', pos = '') {
+    const t = String(rawTag || '').trim();
+    if (IDIOM_VAULT_TAGS.includes(t)) return t;
+    const all = `${t} ${text} ${pos}`.toLowerCase();
+    if (/phr\.?\s*v|up|out|off|down|on|away|back|over|pan out|cater|dump|bail|figure|catch|throw|track|come down/.test(all)) return '#高頻動詞片語';
+    if (/反應|立場|接話|to be fair|honestly|no way|good catch|i reckon|take you up/.test(all)) return '#立場與接話反應';
+    if (/idiom|比喻|慣用|double-edged|toll|runaround|nightmare|trade-off|elephant/.test(all)) return '#習慣用語與比喻';
+    if (/adj|程度|狀態|knackered|swamped|hefty|unscrupulous|wrecked|exhausted|pricey/.test(all)) return '#程度與狀態形容語塊';
+    if (/介係詞|搭配|in |at |on |for |with |by |from |to /.test(all)) return '#介係詞固定搭配';
+    return '#高頻動詞片語';
+  }
+
+  function loadVault(storageKey) {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveVault(storageKey, list) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function getGrammarVault() {
+    return loadVault(GRAMMAR_VAULT_KEY);
+  }
+
+  function hasGrammarVaultItem(keyText) {
+    const nk = normalizeKey(keyText);
+    if (!nk) return false;
+    return getGrammarVault().some(x => normalizeKey(x.original_sentence || x.formula) === nk);
+  }
+
+  function addGrammarVaultItem(raw) {
+    if (!raw || typeof raw !== 'object') return { added: false };
+    const list = getGrammarVault();
+    const keyText = raw.original_sentence || raw.formula || raw.pattern || '';
+    const nk = normalizeKey(keyText);
+    if (!nk) return { added: false };
+    if (list.some(x => normalizeKey(x.original_sentence || x.formula) === nk)) {
+      return { added: false, duplicate: true };
+    }
+    const today = getTodayStr();
+    const item = {
+      id: 'gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      tag: inferGrammarVaultTag(raw.tag || raw.grammar_tag, `${raw.formula || ''} ${raw.original_sentence || ''}`),
+      formula: String(raw.formula || raw.pattern || '').trim(),
+      original_sentence: String(raw.original_sentence || '').trim(),
+      basic_version: String(raw.basic_version || raw.core_trunk_en || '').trim(),
+      why_used_zh: String(raw.why_used_zh || raw.grammar_tip_zh || '').trim(),
+      anti_literal_tip_zh: String(raw.anti_literal_tip_zh || raw.grammar_tip_zh || '').trim(),
+      portable_examples: Array.isArray(raw.portable_examples) && raw.portable_examples.length
+        ? raw.portable_examples
+        : (Array.isArray(raw.real_life_examples) ? raw.real_life_examples : (Array.isArray(raw.examples) ? raw.examples : [])),
+      source: String(raw.source || '精讀').trim(),
+      srsBox: 0,
+      nextReview: addDays(today, 1),
+      createdAt: today
+    };
+    list.unshift(item);
+    saveVault(GRAMMAR_VAULT_KEY, list);
+    return { added: true, item };
+  }
+
+  function reviewGrammarVaultItem(id, passed) {
+    const list = getGrammarVault();
+    const item = list.find(x => x.id === id);
+    if (!item) return null;
+    const today = getTodayStr();
+    if (passed) {
+      item.srsBox = Math.min(4, (item.srsBox || 0) + 1);
+      item.nextReview = addDays(today, SRS_INTERVALS[item.srsBox] || 7);
+    } else {
+      item.srsBox = 0;
+      item.nextReview = today;
+    }
+    saveVault(GRAMMAR_VAULT_KEY, list);
+    return item;
+  }
+
+  function removeGrammarVaultItem(id) {
+    const list = getGrammarVault().filter(x => x.id !== id);
+    saveVault(GRAMMAR_VAULT_KEY, list);
+  }
+
+  function pickFamiliarGrammarItem() {
+    const list = getGrammarVault();
+    if (!list.length) return null;
+    const today = getTodayStr();
+    const due = list.filter(x => !x.nextReview || x.nextReview <= today);
+    return pickRandom(due.length ? due : list, 1)[0] || null;
+  }
+
+  function getIdiomVault() {
+    return loadVault(IDIOM_VAULT_KEY);
+  }
+
+  function hasIdiomVaultItem(phrase) {
+    const nk = normalizeKey(phrase);
+    if (!nk) return false;
+    return getIdiomVault().some(x => normalizeKey(x.word || x.phrase) === nk);
+  }
+
+  function addIdiomVaultItem(raw) {
+    if (!raw || typeof raw !== 'object') return { added: false };
+    const word = String(raw.word || raw.phrase || '').trim();
+    const nk = normalizeKey(word);
+    if (!nk) return { added: false };
+    const list = getIdiomVault();
+    if (list.some(x => normalizeKey(x.word || x.phrase) === nk)) {
+      return { added: false, duplicate: true };
+    }
+    const today = getTodayStr();
+    const item = {
+      id: 'iv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      word,
+      lemma: String(raw.lemma || lemmatizeWord(word) || word.toLowerCase()).trim(),
+      pos: String(raw.pos || 'phr.').trim(),
+      level: String(raw.level || 'B2').trim(),
+      tag: inferIdiomVaultTag(raw.tag, `${word} ${raw.zh_def || ''}`, raw.pos || ''),
+      zh_def: String(raw.zh_def || raw.zhDef || raw.meaning_zh || raw.nuance_zh || '').trim(),
+      register_contrast: String(raw.register_contrast || raw.casual_alt || raw.plain_alt || '').trim(),
+      collocation_chunk: String(raw.collocation_chunk || raw.collocation || '').trim(),
+      anti_literal_tip_zh: String(raw.anti_literal_tip_zh || '').trim(),
+      portable_examples: Array.isArray(raw.portable_examples) ? raw.portable_examples : [],
+      source: String(raw.source || '精讀').trim(),
+      srsBox: 0,
+      nextReview: addDays(today, 1),
+      createdAt: today
+    };
+    list.unshift(item);
+    saveVault(IDIOM_VAULT_KEY, list);
+    return { added: true, item };
+  }
+
+  function reviewIdiomVaultItem(id, passed) {
+    const list = getIdiomVault();
+    const item = list.find(x => x.id === id);
+    if (!item) return null;
+    const today = getTodayStr();
+    if (passed) {
+      item.srsBox = Math.min(4, (item.srsBox || 0) + 1);
+      item.nextReview = addDays(today, SRS_INTERVALS[item.srsBox] || 7);
+    } else {
+      item.srsBox = 0;
+      item.nextReview = today;
+    }
+    saveVault(IDIOM_VAULT_KEY, list);
+    return item;
+  }
+
+  function removeIdiomVaultItem(id) {
+    const list = getIdiomVault().filter(x => x.id !== id);
+    saveVault(IDIOM_VAULT_KEY, list);
+  }
+
+  function pickDueIdiomItems(count = 2) {
+    const list = getIdiomVault();
+    if (!list.length) return [];
+    const today = getTodayStr();
+    const due = list.filter(x => !x.nextReview || x.nextReview <= today);
+    const pool = due.length >= count ? due : [...due, ...list.filter(x => !due.includes(x))];
+    return pickRandom(pool, Math.min(count, pool.length));
+  }
+
+  function pickFamiliarIdiomItem() {
+    const items = pickDueIdiomItems(1);
+    return items[0] || null;
+  }
+
+  function shadowCheckSentence(btnEl, targetEn) {
+    const target = String(targetEn || '').trim();
+    if (!target || !window.DTVoice?.startMic) {
+      showToast('瀏覽器不支援語音辨識');
+      return;
+    }
+    if (btnEl) {
+      btnEl.textContent = '🔴 聆聽...';
+      btnEl.style.color = 'var(--error)';
+    }
+    window.DTVoice.startMic({
+      onStart: () => {
+        if (btnEl) btnEl.textContent = '🔴 請跟讀...';
+      },
+      onResult: (transcript) => {
+        const score = calcKeywordOverlap(transcript, target);
+        if (score >= 0.5) {
+          incrementSpoken(1);
+          if (btnEl) {
+            btnEl.textContent = '✓ 跟讀通過';
+            btnEl.style.background = 'var(--success-bg)';
+            btnEl.style.color = 'var(--success)';
+          }
+          showToast(`🎙️ 跟讀通過（關鍵字吻合 ${Math.round(score * 100)}%，開口 +1）`);
+        } else {
+          if (btnEl) {
+            btnEl.textContent = '🎙️ 再試一次';
+            btnEl.style.color = 'var(--warning)';
+          }
+          showToast(`辨識到：「${String(transcript).slice(0, 36)}」可再對照朗讀試一次`);
+        }
+      },
+      onEnd: () => {
+        if (btnEl && btnEl.textContent.includes('聆聽') || btnEl?.textContent?.includes('請跟讀')) {
+          btnEl.textContent = '🎙️ 跟讀';
+          btnEl.style.color = 'var(--fg-soft)';
+        }
+      }
+    });
   }
 
   async function callGeminiJSON(promptText, opts = {}) {
@@ -1668,6 +1929,24 @@ window.DTCore = (() => {
     cacheVocabGlossary,
     renderVocabCard,
     renderGrammarPatternCard,
+    GRAMMAR_VAULT_TAGS,
+    IDIOM_VAULT_TAGS,
+    inferGrammarVaultTag,
+    inferIdiomVaultTag,
+    getGrammarVault,
+    hasGrammarVaultItem,
+    addGrammarVaultItem,
+    reviewGrammarVaultItem,
+    removeGrammarVaultItem,
+    pickFamiliarGrammarItem,
+    getIdiomVault,
+    hasIdiomVaultItem,
+    addIdiomVaultItem,
+    reviewIdiomVaultItem,
+    removeIdiomVaultItem,
+    pickDueIdiomItems,
+    pickFamiliarIdiomItem,
+    shadowCheckSentence,
     callGeminiJSON,
     icon,
     mapApiError,

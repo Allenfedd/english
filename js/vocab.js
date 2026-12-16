@@ -6,6 +6,9 @@ window.DTVocab = (() => {
   const C = () => window.DTCore;
   const V = () => window.DTVoice;
 
+  let vaultTab = 'words'; // 'words' | 'idiom' | 'grammar'
+  let idiomTagFilter = 'ALL';
+  let grammarVaultTagFilter = 'ALL';
   let vocabFilter = 'today'; // today | review | sentence_fix | due | all
   let levelFilter = 'ALL'; // ALL | B1 | B2 | C1
   let grammarTagFilter = 'ALL'; // ALL | #關係子句 | ...
@@ -1052,8 +1055,142 @@ Return strict JSON ONLY:
       { id: 'all', label: '全部', count: s.words.length }
     ];
 
+    const idiomList = C().getIdiomVault ? C().getIdiomVault() : [];
+    const grammarList = C().getGrammarVault ? C().getGrammarVault() : [];
+
+    const vaultTabsHtml = `
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-white/[0.06]" style="background:var(--elevated);">
+        ${[
+          { id: 'words', label: `高階單字 (${s.words.length})` },
+          { id: 'idiom', label: `口語慣用與語塊 (${idiomList.length})` },
+          { id: 'grammar', label: `文法與邏輯骨架 (${grammarList.length})` }
+        ].map(tb => `
+          <button onclick="DTVocab.setVaultTab('${tb.id}')" class="btn-press py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap"
+            style="${vaultTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,0.28);' : 'color:var(--muted);'}">
+            ${tb.label}
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    if (vaultTab === 'idiom') {
+      const iTags = C().IDIOM_VAULT_TAGS || [];
+      const qLow = searchQuery.trim().toLowerCase();
+      const filtered = idiomList.filter(it => {
+        if (idiomTagFilter !== 'ALL' && it.tag !== idiomTagFilter) return false;
+        if (qLow && !`${it.word} ${it.zh_def} ${it.register_contrast} ${it.collocation_chunk}`.toLowerCase().includes(qLow)) return false;
+        return true;
+      });
+      root.innerHTML = `
+        <div class="space-y-3.5">
+          ${vaultTabsHtml}
+          <section class="v5-card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold" style="color:var(--accent-hover);">💬 口語慣用與語塊（${filtered.length} 筆）</span>
+              <input type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)" placeholder="搜尋片語、平替或中文..." class="dt-field h-8 px-3 text-xs outline-none w-48" />
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="DTVocab.setIdiomTagFilter('ALL')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium"
+                style="${idiomTagFilter === 'ALL' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--muted);'}">全部</button>
+              ${iTags.map(t => `
+                <button onclick="DTVocab.setIdiomTagFilter('${C().escapeAttr(t)}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium"
+                  style="${idiomTagFilter === t ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--muted);'}">${C().escapeHtml(t)}</button>
+              `).join('')}
+            </div>
+          </section>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+            ${filtered.length ? filtered.map(it => {
+              const exs = Array.isArray(it.portable_examples) ? it.portable_examples : [];
+              const exHtml = `
+                ${it.anti_literal_tip_zh ? `<div class="font-zh text-[11px]" style="color:var(--warning);">🛡️ ${C().escapeHtml(it.anti_literal_tip_zh)}</div>` : ''}
+                ${exs.length ? `
+                  <div class="space-y-1 pt-1 border-t border-white/[0.06]">
+                    ${exs.map(ex => `
+                      <div class="flex items-start justify-between gap-2 text-[11px]">
+                        <span class="font-en" style="color:var(--fg-soft);">[${C().escapeHtml(ex.scene || '口語')}] ${C().escapeHtml(ex.en || '')}</span>
+                        ${ex.en ? `
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="DTVoice.speak('${C().escapeAttr(ex.en)}')" class="px-1.5 py-0.5 rounded" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3 h-3')}</button>
+                            <button type="button" onclick="DTCore.shadowCheckSentence(this, '${C().escapeAttr(ex.en)}')" class="px-1.5 py-0.5 rounded font-semibold" style="background:var(--elevated);color:var(--fg-soft);">🎙️ 跟讀</button>
+                          </div>
+                        ` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-[11px]">
+                  <span style="color:var(--muted);">Box ${it.srsBox || 0} · 下次 ${C().escapeHtml(it.nextReview || '今日')}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="DTVocab.reviewVaultItem('idiom','${C().escapeAttr(it.id)}',false)" class="px-2 py-0.5 rounded-lg" style="background:var(--elevated);color:var(--warning);">再複習</button>
+                    <button onclick="DTVocab.reviewVaultItem('idiom','${C().escapeAttr(it.id)}',true)" class="px-2 py-0.5 rounded-lg font-semibold" style="background:var(--success-bg);color:var(--success);">✓ 熟練</button>
+                    <button onclick="DTVocab.deleteVaultItem('idiom','${C().escapeAttr(it.id)}')" class="px-1.5 py-0.5 rounded-lg" style="color:var(--muted);">✕</button>
+                  </div>
+                </div>
+              `;
+              return `<div class="v5-card p-3.5">${C().renderVocabCard ? C().renderVocabCard(it, { compact: false, headerRightHtml: `<span class="px-2 py-0.5 rounded-full text-[10.5px]" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(it.tag || '')}</span>`, extraHtml: exHtml }) : C().escapeHtml(it.word)}</div>`;
+            }).join('') : `
+              <div class="v5-card p-8 text-center text-sm lg:col-span-2" style="color:var(--muted);">
+                尚未收藏口語慣用與語塊。在精讀搭配詞、精聽詞彙卡或微短劇點選「+ 收藏至口語慣用」即可累積！
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (vaultTab === 'grammar') {
+      const gTags = C().GRAMMAR_VAULT_TAGS || [];
+      const qLow = searchQuery.trim().toLowerCase();
+      const filtered = grammarList.filter(it => {
+        if (grammarVaultTagFilter !== 'ALL' && it.tag !== grammarVaultTagFilter) return false;
+        if (qLow && !`${it.formula} ${it.original_sentence} ${it.why_used_zh} ${it.anti_literal_tip_zh}`.toLowerCase().includes(qLow)) return false;
+        return true;
+      });
+      root.innerHTML = `
+        <div class="space-y-3.5">
+          ${vaultTabsHtml}
+          <section class="v5-card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold" style="color:var(--accent-hover);">🧩 文法與邏輯骨架（${filtered.length} 筆）</span>
+              <input type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)" placeholder="搜尋公式、原句或防直譯..." class="dt-field h-8 px-3 text-xs outline-none w-48" />
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="DTVocab.setGrammarVaultTagFilter('ALL')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium"
+                style="${grammarVaultTagFilter === 'ALL' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--muted);'}">全部</button>
+              ${gTags.map(t => `
+                <button onclick="DTVocab.setGrammarVaultTagFilter('${C().escapeAttr(t)}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium"
+                  style="${grammarVaultTagFilter === t ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--muted);'}">${C().escapeHtml(t)}</button>
+              `).join('')}
+            </div>
+          </section>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+            ${filtered.length ? filtered.map(it => {
+              const footHtml = `
+                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-[11px]">
+                  <span style="color:var(--muted);">Box ${it.srsBox || 0} · 下次 ${C().escapeHtml(it.nextReview || '今日')}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="DTVocab.reviewVaultItem('grammar','${C().escapeAttr(it.id)}',false)" class="px-2 py-0.5 rounded-lg" style="background:var(--elevated);color:var(--warning);">再複習</button>
+                    <button onclick="DTVocab.reviewVaultItem('grammar','${C().escapeAttr(it.id)}',true)" class="px-2 py-0.5 rounded-lg font-semibold" style="background:var(--success-bg);color:var(--success);">✓ 熟練</button>
+                    <button onclick="DTVocab.deleteVaultItem('grammar','${C().escapeAttr(it.id)}')" class="px-1.5 py-0.5 rounded-lg" style="color:var(--muted);">✕</button>
+                  </div>
+                </div>
+              `;
+              return `<div class="v5-card p-3.5 space-y-2">${it.original_sentence ? `<div class="font-en text-xs italic opacity-85" style="color:var(--fg-soft);">"${C().escapeHtml(it.original_sentence)}"</div>` : ''}${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(it, { extraHtml: footHtml }) : C().escapeHtml(it.formula)}</div>`;
+            }).join('') : `
+              <div class="v5-card p-8 text-center text-sm lg:col-span-2" style="color:var(--muted);">
+                尚未收藏文法與邏輯骨架。在精讀「+ 收藏此長難句複習」或精聽「+ 收藏此句型」即可累積！
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     root.innerHTML = `
       <div class="space-y-3.5">
+        ${vaultTabsHtml}
         <!-- Two-Tier Converged Vocab Toolbar -->
         <section class="v5-card p-4 sm:p-5 space-y-3.5">
           <!-- Tier 1: Due Status + Core Review Actions -->
@@ -1290,8 +1427,29 @@ Return strict JSON ONLY:
     render();
   }
 
+  function setVaultTab(t) { vaultTab = t || 'words'; render(); }
+  function setIdiomTagFilter(t) { idiomTagFilter = t || 'ALL'; render(); }
+  function setGrammarVaultTagFilter(t) { grammarVaultTagFilter = t || 'ALL'; render(); }
+  function reviewVaultItem(kind, id, passed) {
+    if (kind === 'idiom') C().reviewIdiomVaultItem?.(id, passed);
+    else C().reviewGrammarVaultItem?.(id, passed);
+    C().showToast(passed ? '✓ 已推進間隔複習排程' : '已排入今日重新複習');
+    render();
+  }
+  function deleteVaultItem(kind, id) {
+    if (kind === 'idiom') C().removeIdiomVaultItem?.(id);
+    else C().removeGrammarVaultItem?.(id);
+    C().showToast('已從資產庫移除');
+    render();
+  }
+
   return {
     render,
+    setVaultTab,
+    setIdiomTagFilter,
+    setGrammarVaultTagFilter,
+    reviewVaultItem,
+    deleteVaultItem,
     speakSentenceFix,
     setVocabView,
     setGlobalMask,
