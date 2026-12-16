@@ -41,6 +41,7 @@ window.DTReading = (() => {
   let xrayModeOn = true;
   let expandedXrayKey = 0; // index in xray_sentences (shown in sticky right-hand inspector)
   let xrayImitation = {}; // { [idx]: { text, feedback } }
+  let activeGlossaryIdx = null; // highlighted glossary card index in Stage 3
 
   // P0-P3: Chunk pacer, evidence-first lock, recall-before-reveal X-ray, IELTS micro-writing
   let chunkPacerMode = false;
@@ -107,7 +108,8 @@ window.DTReading = (() => {
               },
               sentence_vocab: [
                 { word: 'cater effortlessly to', lemma: 'cater to', pos: 'phr. v.', level: 'B2', zh_def: '毫不費力地迎合需求', register_contrast: '日常口語平替：easily suit', collocation_chunk: 'cater effortlessly to single diners' },
-                { word: 'penalises', lemma: 'penalise', pos: 'v.', level: 'C1', zh_def: '變相懲罰、使吃虧', register_contrast: '日常口語平替：is unfair to', collocation_chunk: 'penalises those travelling alone' }
+                { word: 'penalises', lemma: 'penalise', pos: 'v.', level: 'C1', zh_def: '變相懲罰、使吃虧', register_contrast: '日常口語平替：is unfair to', collocation_chunk: 'penalises those travelling alone' },
+                { word: 'rural inns', lemma: 'rural inn', pos: 'n. phr.', level: 'B2', zh_def: '鄉間傳統旅宿', register_contrast: '日常口語平替：countryside hotels', collocation_chunk: 'traditional rural inns' }
               ],
               anti_literal_tip_zh: '❌ While big cities are convenient, but rural inns charge extra. / ✅ 拿掉 but，英文 While 放句首已自帶轉折。'
             };
@@ -121,7 +123,7 @@ window.DTReading = (() => {
                 '② 詞彙精準化：選用新聞評論高頻動詞與搭配語塊取代基礎用字。'
               ]
             },
-            sentence_vocab: data.vocab_glossary.slice(2, 4),
+            sentence_vocab: data.vocab_glossary.slice(3, 6),
             anti_literal_tip_zh: x.anti_literal_tip_zh || '❌ 避免逐字直譯中文「雖然…但是… / 因為…所以…」雙連接詞。 / ✅ 英文每句只需保留一個連接詞。'
           };
         });
@@ -147,7 +149,8 @@ window.DTReading = (() => {
     showStage1Zh = false;
     stage1ZhLoading = false;
     pureReadingMode = false;
-    expandedXrayKey = (data.xray_sentences && data.xray_sentences.length) ? 0 : null;
+    activeGlossaryIdx = null;
+    expandedXrayKey = (upgraded.xray_sentences && upgraded.xray_sentences.length) ? 0 : null;
     readStartTs = Date.now();
     readTimerInt = setInterval(() => {
       elapsedSec = Math.floor((Date.now() - readStartTs) / 1000);
@@ -264,7 +267,7 @@ Return ONLY pure JSON:
       },
       "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
       "sentence_vocab":[
-        {"word":"exact word/phrase in sentence","lemma":"base form","pos":"v./adj./phr.","level":"B2|C1","zh_def":"精準台灣口語釋義","register_contrast":"口語平替：...","collocation_chunk":"高頻搭配"}
+        {"word":"3-4 high-level verbs, precise noun phrases, or idioms ONLY (STRICTLY NO function words like 'the very', 'a', 'of')","lemma":"base form","pos":"v./n. phr./idiom","level":"B2|C1","zh_def":"精準台灣口語釋義","register_contrast":"口語平替：...","collocation_chunk":"高頻搭配"}
       ],
       "why_used_zh":"Why the author chose this structure (tone/tension in Traditional Chinese, under 40 chars)",
       "anti_literal_tip_zh":"Blindspot + ❌ 中式直譯 / ✅ 道地修正 contrast (under 40 chars)",
@@ -955,29 +958,72 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
   function renderStage3() {
     const xrays = article.xray_sentences || [];
     const colls = article.collocations || [];
+    const glossary = Array.isArray(article.vocab_glossary) ? article.vocab_glossary : [];
     const showCollsNow = !pureReadingMode && highlightCollocations;
     const showXrayNow = !pureReadingMode && xrayModeOn;
+    const activeXrayIdx = xrays.length ? (expandedXrayKey !== null && xrays[expandedXrayKey] ? expandedXrayKey : 0) : -1;
+
+    const glossaryLookup = new Map();
+    glossary.forEach((g, idx) => {
+      const gw = String(g.word || '').toLowerCase().trim();
+      const gl = String(g.lemma || '').toLowerCase().trim();
+      if (gw && !glossaryLookup.has(gw)) glossaryLookup.set(gw, idx);
+      if (gl && !glossaryLookup.has(gl)) glossaryLookup.set(gl, idx);
+    });
+
+    const decoratePlainWithGlossary = (text) => {
+      if (pureReadingMode || !glossaryLookup.size) return C().escapeHtml(text);
+      return String(text || '').split(/(\s+)/).map(tok => {
+        if (/^\s+$/.test(tok)) return tok;
+        const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '').toLowerCase();
+        if (clean.length < 3) return C().escapeHtml(tok);
+        const lem = C().lemmatizeWord ? C().lemmatizeWord(clean) : clean;
+        const gIdx = glossaryLookup.has(clean) ? glossaryLookup.get(clean) : (glossaryLookup.has(lem) ? glossaryLookup.get(lem) : undefined);
+        if (gIdx === undefined) return C().escapeHtml(tok);
+        return `<button type="button" onclick="event.stopPropagation(); DTReading.focusGlossaryWord(${gIdx})" class="border-b border-dashed border-purple-400/80 hover:text-purple-300 cursor-pointer transition-colors">${C().escapeHtml(tok)}</button>`;
+      }).join('');
+    };
+
+    const decorateCollsAndGlossary = (text) => {
+      if (!showCollsNow || !colls.length) return decoratePlainWithGlossary(text);
+      let raw = text || '';
+      colls.forEach(c => {
+        if (!c) return;
+        raw = raw.replace(new RegExp(C().escapeRegex(c), 'gi'), '§§CS§§$&§§CE§§');
+      });
+      return raw.split(/(§§CS§§[\s\S]*?§§CE§§)/).map(seg => {
+        if (seg.startsWith('§§CS§§')) {
+          const inner = seg.slice(6, -6);
+          return `<span class="px-1 rounded font-medium" style="background: var(--chunk-soft); color: var(--chunk-fg);">${decoratePlainWithGlossary(inner)}</span>`;
+        }
+        return decoratePlainWithGlossary(seg);
+      }).join('');
+    };
 
     const renderClickableParagraph = (p) => {
-      // Find matching X-ray sentences in this paragraph
       const paraXrays = xrays.map((x, idx) => ({ ...x, idx })).filter(x => x.p_id === p.p_id);
+      let paraHtml = '';
 
-      let paraHtml = C().escapeHtml(p.text || '');
-
-      // Highlight collocations if enabled (simple safe text replacement on plain words)
-      if (showCollsNow && colls.length) {
+      if (showXrayNow && paraXrays.length) {
         let raw = p.text || '';
-        colls.forEach(c => {
-          if (!c) return;
-          raw = raw.replace(new RegExp(C().escapeRegex(c), 'gi'), '§§CS§§$&§§CE§§');
-        });
-        paraHtml = raw.split(/(§§CS§§[\s\S]*?§§CE§§)/).map(seg => {
-          if (seg.startsWith('§§CS§§')) {
-            const inner = seg.slice(6, -6);
-            return `<span class="px-1 rounded font-medium" style="background: var(--chunk-soft); color: var(--chunk-fg);">${C().escapeHtml(inner)}</span>`;
+        paraXrays.forEach(x => {
+          const sent = String(x.original_sentence || '').trim();
+          if (sent && raw.includes(sent)) {
+            raw = raw.replace(sent, `§§XS:${x.idx}§§${sent}§§XE§§`);
           }
-          return C().escapeHtml(seg);
+        });
+        paraHtml = raw.split(/(§§XS:\d+§§[\s\S]*?§§XE§§)/).map(part => {
+          const m = part.match(/^§§XS:(\d+)§§([\s\S]*?)§§XE§§$/);
+          if (m) {
+            const xIdx = Number(m[1]);
+            const inner = m[2];
+            const isSel = xIdx === activeXrayIdx;
+            return `<span onclick="DTReading.selectXray(${xIdx})" class="cursor-pointer rounded-md px-1 py-0.5 transition-colors" title="點擊切換右側長難句 #${xIdx + 1}" style="background:${isSel ? 'rgba(167,139,250,0.22)' : 'rgba(167,139,250,0.08)'};outline:${isSel ? '1px solid rgba(167,139,250,0.45)' : 'none'};">${decorateCollsAndGlossary(inner)}</span>`;
+          }
+          return decorateCollsAndGlossary(part);
         }).join('');
+      } else {
+        paraHtml = decorateCollsAndGlossary(p.text || '');
       }
 
       // Compact X-ray trigger pills below paragraph (dissection renders in right-hand Inspector)
@@ -1044,7 +1090,11 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                 <span class="text-[11px]" style="color: var(--muted);">書面精準度 × 口語平替對照</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                ${article.vocab_glossary.map(v => C().renderVocabCard ? C().renderVocabCard(v, { compact: true }) : `<div class="p-2.5 rounded-xl text-xs" style="background:var(--elevated);">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def || '')}</div>`).join('')}
+                ${article.vocab_glossary.map((v, gIdx) => `
+                  <div id="rd-glossary-card-${gIdx}" class="rounded-xl transition-all" style="${activeGlossaryIdx === gIdx ? 'outline:1.5px solid var(--accent);' : ''}">
+                    ${C().renderVocabCard ? C().renderVocabCard(v, { compact: true }) : `<div class="p-2.5 rounded-xl text-xs" style="background:var(--elevated);">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def || '')}</div>`}
+                  </div>
+                `).join('')}
               </div>
             </div>
           ` : ''}
@@ -1706,6 +1756,15 @@ Return ONLY pure JSON:
   }
 
   function setPureReading(v) { pureReadingMode = !!v; render(); }
+  function focusGlossaryWord(idx) {
+    activeGlossaryIdx = idx;
+    render();
+    setTimeout(() => {
+      const el = document.getElementById(`rd-glossary-card-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 50);
+  }
+
   function toggleCollocations() { highlightCollocations = !highlightCollocations; render(); }
   function toggleXrayMode() { xrayModeOn = !xrayModeOn; render(); }
   function selectXray(idx) {
@@ -1880,6 +1939,7 @@ Return pure JSON ONLY:
     enhanceLookupWithAI,
     addLookupToVocab,
     toggleCollocations,
+    focusGlossaryWord,
     toggleXrayMode,
     selectXray,
     toggleXray,
