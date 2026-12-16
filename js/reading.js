@@ -123,7 +123,23 @@ window.DTReading = (() => {
     if (!C().getApiKey()) {
       genError = new Error('NO_API_KEY');
       render();
-      return { ok: false, error: genError };
+      function sendCollocationsToDrama() {
+    const colls = (article?.collocations || []).slice(0, 4);
+    if (!colls.length) {
+      C().showToast('本篇暫無可連動的搭配詞');
+      return;
+    }
+    if (!window.DTDrama?.generateFromExternal) {
+      C().showToast('微短劇模組尚未就緒');
+      return;
+    }
+    window.DTDrama.generateFromExternal({
+      targetWords: colls,
+      sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
+    });
+  }
+
+  return { ok: false, error: genError };
     }
     if (isGenerating) return { ok: false, busy: true };
     genError = null;
@@ -166,11 +182,13 @@ Return ONLY pure JSON:
   "title": "",
   "track": "${aiTrack}",
   "level": "${aiLevel}",
+  "register_tone": "簡短體裁與語氣定位（如：📰 深度專題評論 ｜ 半正式書面語，適合 IELTS 寫作借鑑）",
   "word_count": 300,
   "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p2","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p3","text":"","zh":"此段自然繁中翻譯"}],
   "collocations": ["phrase1","phrase2","phrase3","phrase4"],
   "read_to_speak_prompt_zh": "Traditional Chinese oral summary prompt",
   "read_to_speak_starter": "Optional short English starter phrase (e.g. What stood out to me is that...)",
+  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese reminding learner not to translate Chinese word-by-word",
   "questions": [
     {"q_id":"Q1","type":"TFNG or MC","question":"","options":["..."],"answer":"exact option text","evidence_p_id":"p1","evidence_quote":"exact substring from p1","paraphrase_pairs":["question term ↔ text term"],"logic_explanation_zh":"concise explanation in Traditional Chinese"}
   ],
@@ -211,7 +229,23 @@ Return ONLY pure JSON:
       genAbortCtrl = null;
       if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
       loadArticle(res, isDaily);
-      return { ok: true };
+      function sendCollocationsToDrama() {
+    const colls = (article?.collocations || []).slice(0, 4);
+    if (!colls.length) {
+      C().showToast('本篇暫無可連動的搭配詞');
+      return;
+    }
+    if (!window.DTDrama?.generateFromExternal) {
+      C().showToast('微短劇模組尚未就緒');
+      return;
+    }
+    window.DTDrama.generateFromExternal({
+      targetWords: colls,
+      sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
+    });
+  }
+
+  return { ok: true };
     } catch (e) {
       if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
       const wasAborted = e?.aborted || genAbortCtrl?.signal?.aborted || extSignal?.aborted;
@@ -247,17 +281,37 @@ Return ONLY pure JSON:
       if (btn) { btn.disabled = true; btn.textContent = 'AI 解析文章與長難句中...'; }
       try {
         const prompt = `Analyze this English article for a Taiwanese learner (${customSimplify ? 'SIMPLIFY the paragraphs to clear B2 English while preserving all meaning' : 'KEEP the original paragraph text verbatim without rewriting'}).
+CRITICAL: "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
 Return ONLY pure JSON:
 {
   "title": "Concise title",
   "track": "DAILY",
   "level": "${customSimplify ? 'B2' : 'ORIG'}",
+  "register_tone": "簡短體裁與語氣定位（如：📰 深度專題評論 ｜ 半正式書面語，適合寫作借鑑）",
   "word_count": 250,
-  "paragraphs": [{"p_id":"p1","text":""}],
+  "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然台灣口語繁中翻譯"}],
   "collocations": ["3 to 5 useful collocations from text"],
   "read_to_speak_prompt_zh": "1 engaging Traditional Chinese Read-to-Speak oral summary prompt",
+  "read_to_speak_starter": "Optional short English starter phrase (e.g. What stood out to me is that...)",
+  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese reminding learner not to translate Chinese word-by-word",
   "questions": [],
-  "xray_sentences": [{"p_id":"p1","original_sentence":"exact sentence from paragraph","core_trunk_en":"","core_trunk_zh":"","chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],"grammar_tip_zh":""}]
+  "xray_sentences": [
+    {
+      "p_id":"p1",
+      "original_sentence":"exact sentence from paragraph",
+      "grammar_tag":"#分詞構句",
+      "formula":"Core grammar formula (e.g. While + S + V, S + V)",
+      "core_trunk_en":"",
+      "core_trunk_zh":"",
+      "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
+      "why_used_zh":"Why the author chose this structure (tone/emphasis in Traditional Chinese)",
+      "grammar_tip_zh":"",
+      "real_life_examples":[
+        {"scene":"職場","en":"Natural workplace sentence applying this formula","zh":"自然繁中翻譯"},
+        {"scene":"日常","en":"Natural everyday sentence applying this formula","zh":"自然繁中翻譯"}
+      ]
+    }
+  ]
 }
 Article:\n${raw}`;
         const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium' });
@@ -334,10 +388,17 @@ Article:\n${raw}`;
             <button onclick="DTReading.backToLanding()" class="btn-press h-10 px-3.5 rounded-xl font-semibold bg-white/[0.06] hover:bg-white/[0.1]" style="color: var(--fg);">← 返回選單</button>
             <button onclick="DTReading.restartArticle()" class="btn-press h-10 px-3.5 rounded-xl font-medium bg-white/[0.04] hover:bg-white/[0.08]" style="color: var(--fg-soft);">重練這篇</button>
           </div>
-          <span class="tabular-nums px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
-            ${article.track === 'DAILY' ? '日常專欄' : C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)} · ${article.word_count} 字
-            ${lastWPM ? `· <strong class="ml-1" style="color:var(--accent-hover);">${lastWPM} WPM</strong>` : ''}
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="tabular-nums px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
+              ${article.track === 'DAILY' ? '日常專欄' : C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)} · ${article.word_count} 字
+              ${lastWPM ? `· <strong class="ml-1" style="color:var(--accent-hover);">${lastWPM} WPM</strong>` : ''}
+            </span>
+            ${article.register_tone ? `
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium" style="background:var(--accent-soft);color:var(--accent-hover);">
+                ${C().escapeHtml(article.register_tone)}
+              </span>
+            ` : ''}
+          </div>
         </div>
 
         <div class="inline-flex rounded-full bg-white/[0.05] p-1 w-full sm:w-auto overflow-x-auto no-scrollbar">
@@ -673,9 +734,20 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
   }
 
   function renderStage2() {
+    const coreChunks = (article.collocations || []).slice(0, 2);
+    const antiLiteralGuide = article.read_to_speak_anti_literal_zh || '避免逐字翻譯中文邏輯，試著用自己的話改寫文章核心概念。';
     const r2sBoxHtml = `
       <div class="space-y-3 text-xs">
         <div class="font-zh text-sm font-medium leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(article.read_to_speak_prompt_zh || '試著用 1–2 句英文總結這篇文章的核心重點。')}</div>
+        ${coreChunks.length ? `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px]" style="color:var(--muted);">核心語塊提示：</span>
+            ${coreChunks.map(c => `<span class="px-2 py-0.5 rounded-full font-en text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(c)}</span>`).join('')}
+          </div>
+        ` : ''}
+        <div class="px-3 py-2 rounded-lg text-[11px]" style="background:var(--card);color:var(--muted);">
+          💡 防直譯引導：${C().escapeHtml(antiLiteralGuide)}
+        </div>
         ${article.read_to_speak_starter ? `
           <div class="px-3 py-2 rounded-lg font-en text-[12px]" style="background:var(--card);color:var(--accent-hover);">
             開頭提示：${C().escapeHtml(article.read_to_speak_starter)}
@@ -691,11 +763,12 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         ${r2sFeedback ? `
           <div class="v5-elevated p-3.5 space-y-2 text-xs fade-in">
             <div class="flex items-center justify-between">
-              <span class="font-bold" style="color: var(--accent);">讀轉說自然改寫</span>
+              <span class="font-bold" style="color: var(--accent);">母語者道地改寫示範</span>
               <button onclick="DTReading.saveR2SToSRS()" class="px-2.5 py-1 rounded-lg font-semibold" style="background:var(--card);color:var(--accent);">+ 收入錯句本</button>
             </div>
             <div class="font-en text-sm font-semibold">${C().escapeHtml(r2sFeedback.natural)}</div>
-            <div class="font-zh" style="color: var(--muted);">${C().escapeHtml(r2sFeedback.tip)}</div>
+            ${r2sFeedback.anti_literal_diagnosis ? `<div class="font-zh" style="color:var(--fg-soft);">🔍 防直譯診斷：${C().escapeHtml(r2sFeedback.anti_literal_diagnosis)}</div>` : ''}
+            ${r2sFeedback.tip ? `<div class="font-zh" style="color: var(--muted);">${C().escapeHtml(r2sFeedback.tip)}</div>` : ''}
           </div>
         ` : ''}
       </div>
@@ -938,10 +1011,14 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
 
           ${colls.length ? `
             <div class="v5-card p-4 sm:p-5 space-y-3 text-[0.84375rem]">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-semibold" style="color: var(--warning);">👩‍🏫 老師畫重點 · 高頻搭配詞</span>
-                <button onclick="DTReading.saveAllCollocationsToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
-                  style="background: var(--warning-bg); color: var(--warning);">★ 一鍵全收</button>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="DTReading.sendCollocationsToDrama()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
+                    style="background: var(--accent-soft); color: var(--accent-hover);">🎬 用搭配詞生成微短劇</button>
+                  <button onclick="DTReading.saveAllCollocationsToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
+                    style="background: var(--warning-bg); color: var(--warning);">★ 一鍵全收</button>
+                </div>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${colls.map(c => `<button onclick="DTReading.lookupWord('${C().escapeAttr(c)}', '${C().escapeAttr(article.title)}')" class="btn-press px-2.5 py-1.5 rounded-lg font-en font-medium" style="background:var(--elevated);color:var(--fg);">+ ${C().escapeHtml(c)}</button>`).join('')}
@@ -1103,8 +1180,10 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           </div>
           ${imit?.feedback ? `
             <div class="p-2.5 rounded-xl space-y-1.5" style="background:var(--card);">
-              <div class="font-en font-semibold" style="color:var(--success);">${C().escapeHtml(imit.feedback.natural)}</div>
-              <div style="color:var(--muted);">${C().escapeHtml(imit.feedback.tip)}</div>
+              <div class="font-en font-semibold" style="color:var(--success);">✨ 母語者高分潤飾：${C().escapeHtml(imit.feedback.natural)}</div>
+              ${imit.feedback.contrast_tension_zh ? `<div class="font-zh" style="color:var(--fg-soft);">⚖️ 邏輯對比張力：${C().escapeHtml(imit.feedback.contrast_tension_zh)}</div>` : ''}
+              ${imit.feedback.anti_literal_fix_zh ? `<div class="font-zh" style="color:var(--fg-soft);">🛡️ 防直譯修正：${C().escapeHtml(imit.feedback.anti_literal_fix_zh)}</div>` : ''}
+              ${imit.feedback.tip ? `<div style="color:var(--muted);">${C().escapeHtml(imit.feedback.tip)}</div>` : ''}
               <button onclick="DTReading.saveImitationToSRS(${x.idx})" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
                 style="background:var(--accent-soft);color:var(--accent);">+ 收入錯句本（進 SRS）</button>
             </div>
@@ -1154,15 +1233,32 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     if (!val) { C().showToast('請先講或輸入你的英文總結'); return; }
     C().incrementSpoken(1);
     const btn = document.getElementById('btn-r2s-submit');
-    let res = { original: val, natural: "Honestly, the main takeaway for me is that balancing speed with real quality takes clear boundaries.", tip: "把重點濃縮成一句自然口語，先用 Honestly 起手更有母語節奏。" };
+    let res = {
+      original: val,
+      anti_literal_diagnosis: '已將核心重點濃縮為自然口語表達，避免逐字直譯。',
+      natural: "Honestly, the main takeaway for me is that balancing speed with real quality takes clear boundaries.",
+      tip: "先用 Honestly 起手更有母語節奏。"
+    };
     if (C().getApiKey()) {
       if (btn) { btn.disabled = true; btn.textContent = 'AI 批改中...'; }
       try {
         const ai = await C().callGeminiJSON(
-          `The user read "${article.title}" and gave this spoken summary: "${val}". Rewrite it into 1 natural native conversational English sentence ("natural") and give 1 concise Traditional Chinese tip ("tip"). Return pure JSON: {"natural":"","tip":""}`,
+          `The user read "${article.title}" and gave this spoken summary: "${val}".
+Evaluate with Anti-Literal Thinking:
+1. "anti_literal_diagnosis": 1 concise Traditional Chinese note diagnosing any literal Chinese-logic phrasing (or praising natural phrasing).
+2. "natural": 1 ultra-natural native speaker rewrite of their summary.
+3. "tip": 1 short actionable Traditional Chinese tip.
+Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
           { thinkingLevel: 'low' }
         );
-        if (ai.natural) res = { original: val, natural: ai.natural, tip: ai.tip || '' };
+        if (ai.natural) {
+          res = {
+            original: val,
+            anti_literal_diagnosis: ai.anti_literal_diagnosis || '',
+            natural: ai.natural,
+            tip: ai.tip || ''
+          };
+        }
       } catch (e) {}
       if (btn) { btn.disabled = false; btn.textContent = '送出並取得口說修正'; }
     }
@@ -1201,7 +1297,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     if (C().getApiKey()) {
       try {
         const res = await C().callGeminiJSON(
-          `Explain the English word/phrase "${word}" in this context: "${contextSnippet}". Return ONLY pure JSON: {"word":"${word}","pos":"n./v./adj./phr.","level":"B1|B2|C1","zhDef":"concise Traditional Chinese meaning in this context","enDef":"short English definition","collocation":"1 natural collocation","exampleEn":"1 natural native sentence","exampleZh":"Traditional Chinese translation"}`,
+          `Explain the English word/phrase "${word}" in this context: "${contextSnippet}". Return ONLY pure JSON: {"word":"${word}","pos":"n./v./adj./phr.","level":"B1|B2|C1","zhDef":"concise Traditional Chinese meaning in this context","casual_alt":"1-2 everyday casual spoken equivalents (e.g. for hefty -> huge / pricey; for penalise -> is unfair to / costs extra for)","enDef":"short English definition","collocation":"1 natural collocation","exampleEn":"1 natural native sentence","exampleZh":"Traditional Chinese translation"}`,
           { thinkingLevel: 'low' }
         );
         s.lookupCache[key] = res;
@@ -1250,6 +1346,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         `}
 
         ${item.enDef ? `<div class="font-en text-xs leading-relaxed" style="color:var(--muted);">${C().escapeHtml(item.enDef)}</div>` : ''}
+        ${item.casual_alt ? `<div class="text-xs px-2.5 py-1.5 rounded-lg" style="background:var(--elevated);color:var(--sage);">💬 日常口語平替：<span class="font-en font-semibold">${C().escapeHtml(item.casual_alt)}</span></div>` : ''}
         ${item.collocation ? `<div class="text-xs" style="color:var(--muted);">搭配詞：<span class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(item.collocation)}</span></div>` : ''}
         <button onclick="DTReading.addLookupToVocab()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
           style="background: var(--accent); color: var(--accent-fg);">+ 加入單字庫（進 SRS 複習）</button>
@@ -1303,15 +1400,22 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       try {
         const prompt = `A Taiwanese learner imitated this sentence structure:
 Target pattern (${gTag}): "${x.original_sentence}"
+Formula: "${x.formula || ''}"
 Grammar tip: "${x.grammar_tip_zh}"
 Learner sentence: "${text}"
+Evaluate 3 aspects concisely in natural Taiwanese Mandarin:
+1. "contrast_tension_zh": Check logical contrast/tension (e.g. if using While/Although, confirm real contrast rather than flat parallel facts; or check structural logic).
+2. "anti_literal_fix_zh": Diagnose and fix any literal Chinglish translation.
+3. "natural": One high-scoring native-level polished version keeping their meaning.
 Return ONLY pure JSON:
-{"natural":"polished natural English sentence keeping their meaning and applying the target structure","tip":"1 concise Traditional Chinese feedback tip"}`;
+{"contrast_tension_zh":"","anti_literal_fix_zh":"","natural":"","tip":"1 concise summary tip"}`;
         fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
       } catch (e) {}
     }
     if (!fb || !fb.natural) {
       fb = {
+        contrast_tension_zh: '',
+        anti_literal_fix_zh: '',
         natural: text,
         tip: `✅ 已記錄你的仿寫句（${gTag}）！離線模式保留原句，可收入錯句本隨時複習。`
       };
@@ -1521,6 +1625,22 @@ Return pure JSON ONLY:
     }
   }
 
+  function sendCollocationsToDrama() {
+    const colls = (article?.collocations || []).slice(0, 4);
+    if (!colls.length) {
+      C().showToast('本篇暫無可連動的搭配詞');
+      return;
+    }
+    if (!window.DTDrama?.generateFromExternal) {
+      C().showToast('微短劇模組尚未就緒');
+      return;
+    }
+    window.DTDrama.generateFromExternal({
+      targetWords: colls,
+      sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
+    });
+  }
+
   return {
     render,
     setEntryMode,
@@ -1556,6 +1676,7 @@ Return pure JSON ONLY:
     submitXrayImitation,
     saveImitationToSRS,
     saveAllCollocationsToSRS,
+    sendCollocationsToDrama,
     lookupWord,
     addLookupToVocab,
     toggleCollocations,

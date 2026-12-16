@@ -90,7 +90,14 @@
       -moz-osx-font-smoothing: grayscale;
       padding-bottom: calc(104px + env(safe-area-inset-bottom));
     }
-    @media (min-width: 1024px) { body { padding-bottom: 48px; } }
+    @media (min-width: 1024px) {
+      html { font-size: 17.5px; }
+      body { font-size: 16.5px; padding-bottom: 48px; }
+    }
+    @media (min-width: 1280px) {
+      html { font-size: 18.5px; }
+      body { font-size: 17.5px; }
+    }
 
     /* Static ambient aurora (no animation, non-interactive) */
     body::before {

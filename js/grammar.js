@@ -126,6 +126,8 @@ window.DTGrammar = (() => {
       toeicEye: '先看空格前後詞性！空格在「介係詞/冠詞/所有格」後且後方無名詞 → 填名詞；修飾動詞或形容詞 → 填副詞 -ly；人當主詞表「感到…」用 -ed，事物表「令人…」用 -ing。',
       ieltsUpgrade: 'Band 6: The new policy affects employees. → Band 8: Employees are disproportionately affected by the newly enacted policy.（善用被動語態把焦點放在受影響對象）',
       chinglishTrap: '❌ The report is very satisfy. / The meeting was happened yesterday.\n✅ The report is very satisfactory. / The meeting happened yesterday.（happen/occur 為不及物動詞，絕無被動）',
+      register_tone: '💼 商業書信、TOEIC Part 5 與 IELTS 正式報告高頻',
+      chinglishBlindspot: '中文「感到滿意／發生了」沒有詞性與及物/不及物標記，導致台灣學習者常把名詞或動詞直接當形容詞，或對不及物動詞誤加 be + p.p.。',
       checks: [
         {
           q: 'All regional managers are required to submit their _____ projections before Friday.',
@@ -147,6 +149,8 @@ window.DTGrammar = (() => {
       toeicEye: '看到空格後面「只有名詞片語（沒有動詞）」直接秒選 Despite / Due to / Because of；若後面有「主詞＋動詞」則選 Although / Because / Whereas。',
       ieltsUpgrade: 'Band 6: Although it is expensive, but it works well. → Band 8: Costly though it may be, the system delivers measurable returns.（絕不連用 although + but）',
       chinglishTrap: '❌ Although the budget was tight, but we launched on time.\n✅ Although the budget was tight, we launched on time.（英文「雖然…但是…」二擇一）',
+      register_tone: '📰 議論文轉折、跨部門立場表達與 IELTS Task 2 必備',
+      chinglishBlindspot: '中文習慣「雖然…但是…」成對出現，直譯進英文就會犯 although + but 雙重連接詞的大忌。',
       checks: [
         {
           q: '_____ the heavy rainfall in the southern district, the outdoor expo proceeded as scheduled.',
@@ -168,6 +172,8 @@ window.DTGrammar = (() => {
       toeicEye: '看到「by the time + 現在式」或「by next quarter」，主句常考未來完成式 will have + V-ed；看到「since + 過去年份/子句」，主句必用 have/has + V-ed。',
       ieltsUpgrade: 'Band 6: I work here for 3 years. → Band 8: I have been overseeing regional operations here for the past three years.（用現在完成進行式展現持續感）',
       chinglishTrap: '❌ By the time you arrive tomorrow, I will finish the deck.\n✅ By the time you arrive tomorrow, I will have finished the deck.（強調在未來某時間點「已經完成」）',
+      register_tone: '📅 專案進度追蹤、職場交期承諾與履歷成果描述',
+      chinglishBlindspot: '中文只用「已經／了」表達完成，不靠動詞型態區分時間軸，常讓人忽略英文必須用完成式交代「動作到某時間點為止的累積或完成」。',
       checks: [
         {
           q: 'Since the new inventory tracker was installed in March, warehouse errors _____ by 40%.',
@@ -189,6 +195,8 @@ window.DTGrammar = (() => {
       toeicEye: 'TOEIC 最愛考「省略 If 的倒裝」：看到句首是 Should / Were / Had + 主詞，立刻判斷這是條件句，對應後面主句時態！',
       ieltsUpgrade: 'Band 6: If the government does not act, pollution will worsen. → Band 8: Were the government to delay intervention, urban air quality would deteriorate sharply.',
       chinglishTrap: '❌ If I would have known earlier, I would help you.\n✅ Had I known earlier, I would have helped you.（if 子句內不放 would）',
+      register_tone: '🤝 職場委婉提案、風險假設與高階談判語氣',
+      chinglishBlindspot: '中文「如果我早知道就會…」前後都像假設，容易把兩邊都塞進 would，忘記英文條件子句本身已經負責表達假設。',
       checks: [
         {
           q: '_____ any unexpected shipping delays occur, please notify our client liaison team immediately.',
@@ -210,6 +218,8 @@ window.DTGrammar = (() => {
       toeicEye: '「逗號後面」絕對不能用 that；「介係詞後面」絕對不能用 that 或 who（只能用 which / whom）；空格後缺「所有格」時（如 ___ employees），秒選 whose。',
       ieltsUpgrade: 'Band 6: The plan failed. This surprised everyone. → Band 8: The proposal fell through, which caught the entire committee off guard.（用「, which」串接整句評論）',
       chinglishTrap: '❌ The client which we met yesterday wants a discount. / The hotel where we stayed at was clean.\n✅ The client whom/that we met... / The hotel where we stayed (or which we stayed at)...',
+      register_tone: '💼 商業書信與 IELTS 寫作核心句型（精準補充說明）',
+      chinglishBlindspot: '中文習慣說「我們昨天見的那個客戶」，直接把「的」翻成萬用 which，而忽略英文指人只能用 who/whom/that，或重複保留介係詞。',
       checks: [
         {
           q: 'The vendor _____ proposal offered the shortest turnaround time was awarded the contract.',
@@ -231,6 +241,8 @@ window.DTGrammar = (() => {
       toeicEye: '句首考 V-ing 還是 V-ed，直接看「逗號後的主詞」是主動執行動作還是被動承受！主詞若是人主動「審查」選 Reviewing；主詞若是「報告」被審查選 Reviewed。',
       ieltsUpgrade: 'Band 6: Because the firm lacked funding, it scaled back R&D. → Band 8: Facing severe budget constraints, the firm scaled back its R&D initiatives.',
       chinglishTrap: '❌ Walking into the office, the phone started ringing.（電話自己走進辦公室？）\n✅ Walking into the office, I heard the phone start ringing.（主詞必須是同一個人）',
+      register_tone: '📄 精簡報告敘事、新聞評論與 C1 寫作加分句構',
+      chinglishBlindspot: '中文常省略主詞（「走進辦公室，電話就響了」），直譯成英文分詞構句時就會出現「電話自己走進辦公室」的懸垂修飾語。',
       checks: [
         {
           q: '_____ in downtown Taipei for over two decades, the bookstore has become a cultural landmark.',
@@ -252,6 +264,8 @@ window.DTGrammar = (() => {
       toeicEye: '「to」不一定後接原形動詞！看到 look forward to / be committed to / be subject to / prior to / object to，後面全部要接「名詞或 V-ing」。',
       ieltsUpgrade: 'Band 6: We need to discuss about the issue and solve it. → Band 8: We must address the underlying issue and adhere to strict timelines.（去掉多餘介係詞）',
       chinglishTrap: '❌ discuss about the plan / emphasize on quality / marry with him\n✅ discuss the plan / emphasize quality / marry him（及物動詞直接加受詞，不加介係詞）',
+      register_tone: '🗣️ 職場會議討論、正式 Email 動詞搭配精準度',
+      chinglishBlindspot: '受中文「討論『關於』…／強調『在』…」影響，常在英文及物動詞後面多補一個無意義的 about 或 on。',
       checks: [
         {
           q: 'We are committed to _____ transparent communication with all stakeholders.',
@@ -273,6 +287,8 @@ window.DTGrammar = (() => {
       toeicEye: 'TOEIC / IELTS 常考「語意重複」或「不及物動詞誤用」，例如：return back (多餘 back)、afford to buy（不能說 I am affordable）。',
       ieltsUpgrade: 'Band 6: The price is very cheap and my English is poor. → Band 8: The pricing is highly competitive, and I am working on refining my spoken fluency.',
       chinglishTrap: '❌ I very like coffee. / There are many people wait in line. / The price is very cheap.\n✅ I really like coffee. / There are many people waiting in line. / The price is very low (or The item is inexpensive).',
+      register_tone: '💬 日常口說與跨文化溝通必除直譯地雷',
+      chinglishBlindspot: '中文習慣「很喜歡／價格很便宜／有很多人排隊」，逐字對應成 very + 動詞、price + cheap 或一串雙動詞句。',
       checks: [
         {
           q: 'There are several experienced candidates _____ for the senior analyst position.',
@@ -533,8 +549,10 @@ window.DTGrammar = (() => {
 ${vocabHint}
 Return strict JSON:
 {
+  "register_tone": "語境與場合定位標籤（如：💼 商業書信與 IELTS 寫作核心句型）",
   "ieltsUpgrade": "Band 6: <simple sentence> → Band 8: <high-scoring natural sentence>",
-  "chinglishTrap": "錯誤：<common Taiwanese Chinglish mistake>\\n正確：<natural corrected English + 1 short Chinese note>",
+  "chinglishTrap": "❌ <common Taiwanese Chinglish mistake>\\n✅ <natural corrected English + 1 short Chinese note>",
+  "chinglishBlindspot": "💡 1 concise Traditional Chinese sentence explaining WHY Taiwanese learners make this literal translation mistake",
   "contrastPair": {
     "labelA": "用法 A（3-8字繁中標籤）",
     "enA": "Example sentence A",
@@ -572,8 +590,10 @@ Return strict JSON:
       const s = C().getState();
       if (!s.grammarCustomLessons) s.grammarCustomLessons = {};
       s.grammarCustomLessons[tag] = {
+        register_tone: res.register_tone || base.register_tone,
         ieltsUpgrade: res.ieltsUpgrade || base.ieltsUpgrade,
         chinglishTrap: res.chinglishTrap || base.chinglishTrap,
+        chinglishBlindspot: res.chinglishBlindspot || base.chinglishBlindspot,
         contrastPair: (res.contrastPair && res.contrastPair.enA && res.contrastPair.enB) ? res.contrastPair : undefined,
         checks: res.checks
       };
@@ -703,7 +723,8 @@ Return strict JSON:
       "question": "Sentence with _____ blank",
       "options": ["opt1", "opt2", "opt3", "opt4"],
       "answer": "exact matching option",
-      "tip_zh": "Concise Traditional Chinese grammar explanation (1-2 sentences)"
+      "tip_zh": "Concise Traditional Chinese grammar explanation (1-2 sentences)",
+      "casual_spoken_alt": "How a native speaker would say the same idea naturally in casual workplace/daily speech (e.g. The vendor with the fastest turnaround got the job)"
     }
   ]
 }`;
@@ -899,18 +920,20 @@ Return strict JSON:
 Reference fix: "${item.corrected}"
 Learner's fixed sentence: "${val}"
 Evaluate if the learner correctly fixed the grammar error while keeping natural English.
-Return JSON: {"passed": true|false, "feedback_zh": "1-2 sentences in Traditional Chinese", "better_version": "clean natural sentence"}`
+Return JSON: {"passed": true|false, "rule_diagnosis_zh": "1 concise sentence diagnosing grammar rule/punctuation", "anti_literal_register_zh": "1 concise sentence checking anti-literal phrasing & formal/semi-formal register fit", "better_version": "clean natural high-scoring sentence"}`
           : `Combine these two sentences using "${item.tag}":
 S1: "${item.s1}"
 S2: "${item.s2}"
 Reference: "${item.sample}"
 Learner's combined sentence: "${val}"
-Evaluate grammar accuracy and whether the target structure was applied naturally.
-Return JSON: {"passed": true|false, "feedback_zh": "1-2 sentences in Traditional Chinese", "better_version": "C1 natural version"}`;
+Evaluate grammar accuracy, anti-literal naturalness, and register fit.
+Return JSON: {"passed": true|false, "rule_diagnosis_zh": "1 concise sentence diagnosing grammar structure/punctuation", "anti_literal_register_zh": "1 concise sentence checking anti-literal phrasing & formal/semi-formal register fit", "better_version": "C1 natural version"}`;
         const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
         surgeryResult = {
           passed: Boolean(res?.passed),
-          feedback: res?.feedback_zh || item.tip,
+          rule_diagnosis_zh: res?.rule_diagnosis_zh || res?.feedback_zh || item.tip,
+          anti_literal_register_zh: res?.anti_literal_register_zh || '',
+          feedback: res?.rule_diagnosis_zh || res?.feedback_zh || item.tip,
           better: res?.better_version || (surgeryMode === 'spot' ? item.corrected : item.sample)
         };
         C().recordGrammarAttempt(item.tag, surgeryResult.passed);
@@ -939,6 +962,8 @@ Return JSON: {"passed": true|false, "feedback_zh": "1-2 sentences in Traditional
     }
     surgeryResult = {
       passed,
+      rule_diagnosis_zh: passed ? `結構正確！${item.tip}` : `文法規則檢核：${item.tip}`,
+      anti_literal_register_zh: '離線模式：建議對照下方母語者高分示範，檢查語氣與用字精簡度。',
       feedback: passed ? `寫得很好！${item.tip}` : `再檢查看看：${item.tip}`,
       better: surgeryMode === 'spot' ? item.corrected : item.sample
     };
@@ -1063,7 +1088,10 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
 
           <div class="v5-elevated p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="font-bold text-base" style="color:var(--fg);">${C().escapeHtml(lesson.title)}</h4>
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <h4 class="font-bold text-base" style="color:var(--fg);">${C().escapeHtml(lesson.title)}</h4>
+                ${lesson.register_tone ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(lesson.register_tone)}</span>` : ''}
+              </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 ${lesson.isCustom ? `
                   <button onclick="DTGrammar.resetLessonToDefault()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] border"
@@ -1095,8 +1123,9 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
               </div>
             </div>
 
-            <div class="p-3 rounded-xl text-xs whitespace-pre-line leading-relaxed" style="background:var(--error-bg);color:var(--fg-soft);">
-              <span class="font-bold" style="color:var(--error);">常見中式英文地雷：</span>\n${C().escapeHtml(lesson.chinglishTrap)}
+            <div class="p-3 rounded-xl text-xs whitespace-pre-line leading-relaxed space-y-1.5" style="background:var(--error-bg);color:var(--fg-soft);">
+              <div><span class="font-bold" style="color:var(--error);">常見中式英文地雷：</span>\n${C().escapeHtml(lesson.chinglishTrap)}</div>
+              ${lesson.chinglishBlindspot ? `<div class="pt-1.5 border-t border-white/[0.08] text-[11px]" style="color:var(--fg);">💡 <strong style="color:var(--warning);">中式思維盲點解析：</strong>${C().escapeHtml(lesson.chinglishBlindspot)}</div>` : ''}
             </div>
 
             ${lesson.contrastPair ? (() => {
@@ -1266,6 +1295,11 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                     <button onclick="DTGrammar.speakExample('${C().escapeAttr(cur.question.replace('_____', cur.answer))}')" class="px-2 py-0.5 rounded-lg text-xs" style="background:var(--elevated);color:var(--accent);" title="系統語音朗讀">🔊</button>
                   </div>
                   <div style="color:var(--fg-soft);">${C().escapeHtml(cur.tip_zh || '')}</div>
+                  ${cur.casual_spoken_alt ? `
+                    <div class="px-2.5 py-1.5 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--sage);">
+                      💬 真實職場／日常口語平替：<span class="font-en font-semibold">${C().escapeHtml(cur.casual_spoken_alt)}</span>
+                    </div>
+                  ` : ''}
                   <div class="flex items-center justify-between pt-1">
                     <button onclick="DTGrammar.saveDrillToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--accent);">📝 收入錯句本</button>
                     <button onclick="DTGrammar.nextDrill()" class="btn-press px-3.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">下一題 →</button>
@@ -1353,8 +1387,9 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                     </div>
                     <button onclick="DTGrammar.speakExample('${C().escapeAttr(surgeryResult.better)}')" class="px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--accent);" title="系統語音朗讀" aria-label="朗讀">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                   </div>
-                  <div style="color:var(--fg-soft);">${C().escapeHtml(surgeryResult.feedback)}</div>
-                  <div class="font-en font-semibold pt-1" style="color:var(--fg);">示範句：${C().escapeHtml(surgeryResult.better)}</div>
+                  <div style="color:var(--fg-soft);">📐 <strong>規則診斷：</strong>${C().escapeHtml(surgeryResult.rule_diagnosis_zh || surgeryResult.feedback || '')}</div>
+                  ${surgeryResult.anti_literal_register_zh ? `<div style="color:var(--fg-soft);">🛡️ <strong>防直譯與語氣：</strong>${C().escapeHtml(surgeryResult.anti_literal_register_zh)}</div>` : ''}
+                  <div class="font-en font-semibold pt-1" style="color:var(--fg);">✨ 母語者示範：${C().escapeHtml(surgeryResult.better)}</div>
                   <div class="pt-1">
                     <button onclick="DTGrammar.saveSurgeryToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--card);color:var(--accent);">收入 SRS 錯句本</button>
                   </div>
@@ -1414,9 +1449,12 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                   <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--card);">
                     <div class="h-full rounded-full" style="width:${st.accuracy !== null ? Math.max(8, pct) : 4}%;background:${sm.fg};"></div>
                   </div>
-                  <div class="flex items-center justify-between text-[11px]" style="color:var(--muted);">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color:var(--muted);">
                     <span>${st.accuracy !== null ? `正確率 ${pct}% (${st.correct}對/${st.wrong}錯)` : '尚未測驗'} ${st.activeFixes > 0 ? `· 錯句 ${st.activeFixes}` : ''}</span>
-                    <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(st.tag)}')" class="font-semibold underline" style="color:var(--accent);">去補強 →</button>
+                    <div class="flex items-center gap-2">
+                      ${st.status === 'weak' ? `<button onclick="DTGrammar.sendWeaknessToDrama('${C().escapeAttr(st.tag)}')" class="px-2 py-0.5 rounded-lg font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎬 生成弱點情境微短劇</button>` : ''}
+                      <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(st.tag)}')" class="font-semibold underline" style="color:var(--accent);">去補強 →</button>
+                    </div>
                   </div>
                 </div>
               `;
@@ -1430,6 +1468,18 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
   }
 
   function setSurgeryInput(v) { surgeryInput = v; }
+
+  function sendWeaknessToDrama(tag) {
+    if (!window.DTDrama?.generateFromExternal) {
+      C().showToast('微短劇模組尚未就緒');
+      return;
+    }
+    const lesson = getActiveLesson(tag);
+    window.DTDrama.generateFromExternal({
+      targetGrammar: `${tag}（${lesson?.title || ''}）`,
+      sourceLabel: `文法弱點雷達 · ${tag}`
+    });
+  }
 
   return {
     LESSONS,
@@ -1462,6 +1512,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     submitSurgery,
     saveSurgeryToSRS,
     generateAISurgery,
+    sendWeaknessToDrama,
     render
   };
 })();

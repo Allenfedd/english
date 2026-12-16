@@ -59,6 +59,13 @@ window.DTDrama = (() => {
   let customTargets = []; // User-editable/swappable target words for next generation
   let targetCursor = 0;
 
+  // Batch 1 upgrades: external cross-module config, bonus idiom popover, L3 feedback, mic toggle & Space hold
+  let externalConfig = null; // { targetWords: string[], targetGrammar: string, sourceLabel: string, sceneHint?: string }
+  let activeBonusIdiom = null; // { phrase, nuance_zh, plain_alt } | null
+  let isMicActive = false;
+  let spaceHoldActive = false;
+  let l3Feedback = null; // { loading, target_word_check, register_check, native_rewrite, userText } | null
+
   function getVocabPool() {
     const s = C().getState();
     const vocab = (s.words || []).filter(w => w.type !== 'sentence_fix');
@@ -196,14 +203,55 @@ window.DTDrama = (() => {
     if (!episode) {
       condExpanded[dramaMode] = true;
     }
+    bindDramaSpaceKey();
     render();
   }
 
   function closeModal() {
     stopPlayback();
+    if (isMicActive) {
+      V().stopMic?.();
+      isMicActive = false;
+    }
+    spaceHoldActive = false;
+    activeBonusIdiom = null;
+    unbindDramaSpaceKey();
     cancelGeneration(true);
     const modal = document.getElementById('modal-drama');
     if (modal) modal.classList.add('hidden');
+  }
+
+  function clearExternalConfig() {
+    externalConfig = null;
+    if (episode && episode._externalSource) {
+      delete episode._externalSource;
+    }
+    C().showToast('已切回日常隨機詞庫模式');
+    render();
+  }
+
+  async function generateFromExternal(opts = {}) {
+    const targetWords = Array.isArray(opts.targetWords)
+      ? opts.targetWords.map(w => String(w || '').trim()).filter(Boolean)
+      : [];
+    const targetGrammar = String(opts.targetGrammar || '').trim();
+    const sourceLabel = String(opts.sourceLabel || '跨模組連動').trim();
+    if (!targetWords.length && !targetGrammar) {
+      C().showToast('缺少目標詞彙或文法參數');
+      return { ok: false };
+    }
+    externalConfig = {
+      targetWords,
+      targetGrammar,
+      sourceLabel,
+      sceneHint: opts.sceneHint || ''
+    };
+    dramaMode = 'single';
+    if (opts.sceneHint && SCENE_TAGS.some(t => t.id === opts.sceneHint)) {
+      selectedScene = opts.sceneHint;
+    }
+    openModal();
+    return await generateEpisode();
   }
 
   function setDramaMode(m) {
@@ -329,8 +377,12 @@ window.DTDrama = (() => {
     render();
 
     const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
-    const targets = pickTargetWords(selectedLevel);
-    const targetList = targets.map(w => `${w.word} (${w.zhDef})`).join(', ');
+    const extWords = externalConfig?.targetWords?.length ? externalConfig.targetWords : null;
+    const extGrammar = externalConfig?.targetGrammar ? externalConfig.targetGrammar : '';
+    const targets = extWords ? extWords.map(w => ({ word: w, zhDef: '' })) : pickTargetWords(selectedLevel);
+    const targetList = targets.length
+      ? targets.map(w => w.zhDef ? `${w.word} (${w.zhDef})` : w.word).join(', ')
+      : '(No fixed target vocabulary; focus on the required grammar structure below)';
     const targetRaw = targets.map(w => w.word);
     const s = C().getState();
     const epNum = (s.sitcomHistory?.length || 0) + 1;
@@ -339,45 +391,64 @@ window.DTDrama = (() => {
       ? `Mode: "sitcom" (Vocab Sitcom Episode ${epNum}). Fixed recurring characters: Speaker A = "Alex", Speaker B = "Maya".
 Previous episodes summary (continue naturally from this continuity, or start fresh if empty):
 ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP ${i + 1}: ${h}`).join('\n') : 'None yet — this is Season Premiere Episode 1!'}`
-      : `Mode: "single" (Standalone Short Episode). Scene vibe: ${selectedScene}. Pick two natural first names for Speaker A and Speaker B.`;
+      : `Mode: "single" (Standalone Short Episode). Scene vibe: ${externalConfig?.sceneHint || selectedScene}. Pick two natural first names for Speaker A and Speaker B.`;
+
+    const grammarBlock = extGrammar
+      ? `\nREQUIRED GRAMMAR FOCUS: Speaker B MUST naturally use the grammar structure "${extGrammar}" at least twice in their lines.`
+      : '';
 
     const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
 ${modeBlock}
 Target vocabulary words to weave in naturally: ${targetList}
-Target word exact strings: ${JSON.stringify(targetRaw)}
+Target word exact strings: ${JSON.stringify(targetRaw)}${grammarBlock}
 
 CRITICAL REQUIREMENTS:
 1. ANTI-TEXTBOOK RULE: 100% authentic 30-year-old native spoken English (contractions like I'm/we're/gonna/kinda, phrasal verbs, natural fillers like "Honestly,", "Wait,", "To be fair,"). NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
-3. ROLE B PRIORITY: You MUST place ALL (or almost all) of the target vocabulary words inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" array.
-4. ${C().getAccentPromptInstruction()}
-5. Include a "bonus_improv_line" spoken by Speaker A at the very end that throws an unexpected fun twist / follow-up question for Speaker B to improvise.
-6. "episode_summary" must be under 90 Chinese characters summarizing what happened for future sitcom continuity.
+3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" array.
+4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
+5. BONUS IDIOMS: Pick 1-2 high-value authentic colloquialisms or workplace idioms appearing in the dialogue (Role A or B). Each "bonus_idioms[].phrase" MUST match "dialogue[].en" verbatim (including exact casing) and MUST NOT overlap with "target_words", so frontend highlighting and dashed underlines never collide.
+6. ACTING & ANTI-LITERAL SCAFFOLDING:
+   - Role A lines: fill "emotion_zh" only, and set "acting_cue_zh" and "l2_anti_literal_hint" to "".
+   - Role B lines: fill "acting_cue_zh" (concrete emotion, pace, and stressed words, e.g. "😩 無奈嘆氣、語速偏快，重音放在 dumped 和 massive") and "l2_anti_literal_hint" (1 short line pairing an authentic chunk with Chinglish to avoid, e.g. "dump [工作] on me = 把工作甩給我（避免直譯 gave me a big presentation）").
+7. ${C().getAccentPromptInstruction()}
+8. Include a "bonus_improv_line" spoken by Speaker A at the very end that throws an unexpected fun twist / follow-up question for Speaker B to improvise.
+9. "episode_summary" must be under 90 Chinese characters summarizing what happened for future sitcom continuity.
 
 Return strict JSON ONLY matching this exact schema:
 {
   "episode_title": "string (catchy short title)",
   "mode": "${dramaMode}",
+  "register_tone": "string (簡短場合與語氣定位，如：同事間隨性非正式口語)",
   "episode_summary": "string (under 90 Chinese chars)",
   "speakers": {
     "A": { "name": "string", "gender": "M|F", "accent": "en-US", "accent_label": "🇺🇸 美國" },
     "B": { "name": "string", "gender": "M|F", "accent": "en-GB", "accent_label": "🇬🇧 英國" }
   },
   "target_words": ${JSON.stringify(targetRaw)},
+  "bonus_idioms": [
+    {
+      "phrase": "exact verbatim idiom/slang from dialogue",
+      "nuance_zh": "母語語感與自然台灣口語解釋（1句）",
+      "plain_alt": "普通平替說法（如 extremely busy）"
+    }
+  ],
   "dialogue": [
     {
       "turn": 1,
       "speaker": "A",
       "emotion_zh": "2-6字情緒動作提示",
+      "acting_cue_zh": "具體表演、語速與重音提示（Role B 必填）",
+      "l2_anti_literal_hint": "語感加分詞與防直譯骨架提示（Role B 必填）",
       "en": "Natural English line",
-      "zh": "自然繁中翻譯",
+      "zh": "自然台灣口語繁中翻譯",
       "used_target_words": []
     }
   ],
   "bonus_improv_line": {
     "speaker": "A",
     "en": "Unexpected follow-up line from A",
-    "zh": "自然繁中翻譯"
+    "zh": "自然台灣口語繁中翻譯"
   }
 }`;
 
@@ -400,8 +471,12 @@ Return strict JSON ONLY matching this exact schema:
         throw new Error('劇本格式異常，請再試一次');
       }
       data._isPreset = false;
-      data._scene = dramaMode === 'sitcom' ? '連續劇 Sitcom' : selectedScene;
+      data._scene = dramaMode === 'sitcom' ? '連續劇 Sitcom' : (externalConfig?.sceneHint || selectedScene);
       data._level = selectedLevel;
+      if (externalConfig) {
+        data._externalSource = externalConfig.sourceLabel;
+        if (externalConfig.targetGrammar) data._targetGrammar = externalConfig.targetGrammar;
+      }
       if (dramaMode === 'sitcom') data._epNum = epNum;
       episode = data;
       episodeByMode[dramaMode] = data;
@@ -856,6 +931,11 @@ Return strict JSON ONLY matching this exact schema:
     actingPeek = false;
     hitTargetWords = new Set();
     actingLog = [];
+    l3Feedback = null;
+    if (isMicActive) {
+      V().stopMic?.();
+      isMicActive = false;
+    }
   }
 
   function setActingTier(tier) {
@@ -969,6 +1049,43 @@ Return strict JSON ONLY matching this exact schema:
     return matched;
   }
 
+  async function evaluateL3Improv(userText, matchedWords) {
+    if (!C().getApiKey() || !episode) return;
+    l3Feedback = { loading: true, userText };
+    render();
+    try {
+      const prompt = `Evaluate the learner's Role B improvisation line in this micro-drama.
+Scene / Register: ${episode.register_tone || episode._scene || '隨性非正式口語'}
+Speaker A's unexpected line: "${episode.bonus_improv_line?.en || ''}"
+Target words to weave in: ${JSON.stringify(episode.target_words || [])}
+Target grammar focus (if any): ${episode._targetGrammar || 'None'}
+Learner's improvised Role B reply: "${userText}"
+
+Evaluate 3 things concisely in natural Taiwanese Mandarin:
+1. target_word_check: Did they naturally weave in target words (or target grammar)? Praise or gently point out.
+2. register_check: Does the tone match "${episode.register_tone || '隨性非正式口語'}" without sounding overly formal/textbook?
+3. native_rewrite: One ultra-natural native speaker rewrite of what the learner tried to say.
+Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 short sentence","native_rewrite":"natural English sentence"}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      l3Feedback = {
+        loading: false,
+        userText,
+        target_word_check: res?.target_word_check || (matchedWords.length ? `自然融入了：${matchedWords.join(', ')}` : '可再試著塞入一個目標字會更完整！'),
+        register_check: res?.register_check || '語氣符合本劇口語節奏。',
+        native_rewrite: res?.native_rewrite || ''
+      };
+    } catch (e) {
+      l3Feedback = {
+        loading: false,
+        userText,
+        target_word_check: matchedWords.length ? `已命中目標字：${matchedWords.join(', ')}` : '可試著融入上方目標字。',
+        register_check: '已完成即興輸出！',
+        native_rewrite: ''
+      };
+    }
+    render();
+  }
+
   function handleRoleBSubmission(rawText) {
     const text = String(rawText || '').trim();
     if (!text) return C().showToast('請先唸出或輸入你的台詞');
@@ -983,6 +1100,7 @@ Return strict JSON ONLY matching this exact schema:
       C().markDailyTaskDone('drama');
       C().showToast('🎉 臨場加戲殺青！今日開口 +1');
       render();
+      evaluateL3Improv(text, matched);
       return;
     }
 
@@ -1009,17 +1127,100 @@ Return strict JSON ONLY matching this exact schema:
     }
   }
 
-  function micRoleB() {
-    const btn = document.getElementById('btn-acting-mic');
+  function startRoleBMic() {
+    if (isMicActive) return;
+    isMicActive = true;
+    render();
     V().startMic({
-      onStart: () => { if (btn) btn.textContent = '🔴 聆聽你的台詞...'; },
+      onStart: () => {
+        isMicActive = true;
+        const btn = document.getElementById('btn-acting-mic');
+        if (btn) btn.textContent = '🔴 錄音中…點擊結束（或放開 Space）';
+      },
       onResult: (transcript) => {
+        isMicActive = false;
         const inp = document.getElementById('acting-input');
         if (inp) inp.value = transcript;
         handleRoleBSubmission(transcript);
       },
-      onEnd: () => { if (btn) btn.textContent = '🎤 按住開演（唸出 Role B 台詞）'; }
+      onEnd: () => {
+        isMicActive = false;
+        const btn = document.getElementById('btn-acting-mic');
+        if (btn) btn.textContent = '🎤 點擊開始錄音（或按住 Space 說話）';
+      }
     });
+  }
+
+  function stopRoleBMic() {
+    if (!isMicActive) return;
+    isMicActive = false;
+    V().stopMic?.();
+    const btn = document.getElementById('btn-acting-mic');
+    if (btn) btn.textContent = '🎤 點擊開始錄音（或按住 Space 說話）';
+  }
+
+  function micRoleB() {
+    if (isMicActive) {
+      stopRoleBMic();
+    } else {
+      startRoleBMic();
+    }
+  }
+
+  function isEditableFocused() {
+    const el = document.activeElement;
+    if (!el) return false;
+    const tag = (el.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+  }
+
+  function onDramaKeyDown(e) {
+    if (e.code !== 'Space' || e.repeat) return;
+    const modal = document.getElementById('modal-drama');
+    if (!modal || modal.classList.contains('hidden')) return;
+    if (practiceMode !== 'acting' || !waitingForUser || actingComplete) return;
+    if (isEditableFocused()) return;
+    e.preventDefault();
+    spaceHoldActive = true;
+    startRoleBMic();
+  }
+
+  function onDramaKeyUp(e) {
+    if (e.code !== 'Space' || !spaceHoldActive) return;
+    spaceHoldActive = false;
+    e.preventDefault();
+    stopRoleBMic();
+  }
+
+  function bindDramaSpaceKey() {
+    window.addEventListener('keydown', onDramaKeyDown);
+    window.addEventListener('keyup', onDramaKeyUp);
+  }
+
+  function unbindDramaSpaceKey() {
+    window.removeEventListener('keydown', onDramaKeyDown);
+    window.removeEventListener('keyup', onDramaKeyUp);
+  }
+
+  function toggleBonusPopover(idx) {
+    const item = episode?.bonus_idioms?.[idx];
+    if (!item) return;
+    if (activeBonusIdiom && activeBonusIdiom.phrase === item.phrase) {
+      activeBonusIdiom = null;
+    } else {
+      activeBonusIdiom = item;
+    }
+    render();
+  }
+
+  function closeBonusPopover() {
+    activeBonusIdiom = null;
+    render();
+  }
+
+  function speakText(text, speaker = 'B') {
+    if (!text) return;
+    V().speak(text, { ...dramaVoiceOpts(speaker, '', 0.96), useGeminiTTS: false });
   }
 
   function submitRoleBInput() {
@@ -1036,14 +1237,30 @@ Return strict JSON ONLY matching this exact schema:
     render();
   }
 
-  function highlightWordsInText(text, words) {
-    let html = C().escapeHtml(text || '');
+  function highlightWordsInText(text, words, bonusIdioms = []) {
+    const src = String(text || '');
+    const tokens = [];
     (words || []).forEach(w => {
-      if (!w) return;
-      const re = new RegExp(`(${C().escapeRegex(w)})`, 'gi');
-      html = html.replace(re, `<mark class="px-1 rounded font-semibold" style="background:var(--accent-soft);color:var(--accent);">$1</mark>`);
+      if (w) tokens.push({ type: 'target', phrase: String(w) });
     });
-    return html;
+    (bonusIdioms || []).forEach((b, idx) => {
+      if (b?.phrase) tokens.push({ type: 'bonus', phrase: String(b.phrase), idx });
+    });
+    if (!tokens.length) return C().escapeHtml(src);
+
+    // Sort longest first so multi-word idioms match before single words
+    tokens.sort((a, b) => b.phrase.length - a.phrase.length);
+    const re = new RegExp(`(${tokens.map(t => C().escapeRegex(t.phrase)).join('|')})`, 'gi');
+    const parts = src.split(re);
+    return parts.map((part, i) => {
+      if (i % 2 === 0) return C().escapeHtml(part);
+      const low = part.toLowerCase();
+      const match = tokens.find(t => t.phrase.toLowerCase() === low);
+      if (match?.type === 'bonus') {
+        return `<button type="button" onclick="DTDrama.toggleBonusPopover(${match.idx})" class="font-semibold border-b border-dashed border-amber-400/80 hover:text-amber-300 transition-colors cursor-pointer" style="color:var(--fg);">${C().escapeHtml(part)}</button>`;
+      }
+      return `<mark class="px-1 rounded font-semibold" style="background:var(--accent-soft);color:var(--accent);">${C().escapeHtml(part)}</mark>`;
+    }).join('');
   }
 
   function render() {
@@ -1251,7 +1468,16 @@ Return strict JSON ONLY matching this exact schema:
                     style="background:var(--accent-soft);color:var(--accent-hover);">
                     ${episode.mode === 'sitcom' && episode._epNum ? `EP ${episode._epNum}` : (episode._scene ? C().escapeHtml(episode._scene) : 'AI 短劇')}${episode._level ? ` · ${C().escapeHtml(episode._level)}` : ''}
                   </span>
+                  ${episode.register_tone ? `<span class="text-[11px] font-medium" style="color:var(--muted);">｜ ${C().escapeHtml(episode.register_tone)}</span>` : ''}
                 </div>
+                ${(externalConfig || episode._externalSource) ? `
+                  <div class="mt-1.5 px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px]"
+                    style="background:var(--accent-soft);border:1px solid rgba(167,139,250,0.3);">
+                    <span style="color:var(--accent-hover);">🎯 特訓模式（來源：${C().escapeHtml(externalConfig?.sourceLabel || episode._externalSource)}）</span>
+                    <button onclick="DTDrama.clearExternalConfig()" class="px-2 py-0.5 rounded-lg font-semibold hover:opacity-90"
+                      style="background:var(--card);color:var(--fg);">切回日常隨機詞庫</button>
+                  </div>
+                ` : ''}
                 <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px]" style="color:var(--muted);">
                   <span>A: ${C().escapeHtml(spkA.name)} (${C().escapeHtml(spkA.accent_label || '美國')})</span>
                   <span>·</span>
@@ -1272,17 +1498,40 @@ Return strict JSON ONLY matching this exact schema:
               </div>
             </div>
 
-            <!-- Target Word Badges -->
+            <!-- Target Word / Grammar Focus Badges -->
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px]" style="color:var(--muted);">目標字：</span>
-              ${(episode.target_words || []).map(tw => {
-                const hit = hitTargetWords.has(tw);
-                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold transition-all inline-flex items-center gap-1"
-                  style="background:${hit ? 'var(--success-bg)' : 'var(--elevated)'};color:${hit ? 'var(--success)' : 'var(--accent)'};outline:${hit ? '1px solid var(--success)' : 'none'};">
-                  ${hit ? C().icon('check', 'w-3 h-3') : ''}${C().escapeHtml(tw)}
-                </span>`;
-              }).join('')}
+              ${(episode.target_words && episode.target_words.length) ? `
+                <span class="text-[11px]" style="color:var(--muted);">目標字：</span>
+                ${episode.target_words.map(tw => {
+                  const hit = hitTargetWords.has(tw);
+                  return `<span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold transition-all inline-flex items-center gap-1"
+                    style="background:${hit ? 'var(--success-bg)' : 'var(--elevated)'};color:${hit ? 'var(--success)' : 'var(--accent)'};outline:${hit ? '1px solid var(--success)' : 'none'};">
+                    ${hit ? C().icon('check', 'w-3 h-3') : ''}${C().escapeHtml(tw)}
+                  </span>`;
+                }).join('')}
+              ` : (episode._targetGrammar ? `
+                <span class="text-[11px]" style="color:var(--muted);">🎯 特訓文法：</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold inline-flex items-center gap-1"
+                  style="background:var(--accent-soft);color:var(--accent-hover);">
+                  ${C().escapeHtml(episode._targetGrammar)}
+                </span>
+              ` : '')}
+              ${(episode.bonus_idioms && episode.bonus_idioms.length) ? `
+                <span class="text-[10px] ml-1" style="color:var(--muted);">· 點擊<span class="border-b border-dashed border-amber-400/80 mx-0.5">虛線詞</span>偷學語感</span>
+              ` : ''}
             </div>
+
+            ${activeBonusIdiom ? `
+              <div class="p-3 rounded-xl flex items-start justify-between gap-2 text-xs"
+                style="background:var(--elevated);border:1px solid rgba(251,191,36,0.35);">
+                <div class="space-y-1">
+                  <div class="font-en font-bold text-amber-300">✨ 順便偷學：${C().escapeHtml(activeBonusIdiom.phrase)}</div>
+                  <div class="font-serif-zh" style="color:var(--fg);">${C().escapeHtml(activeBonusIdiom.nuance_zh || '')}</div>
+                  ${activeBonusIdiom.plain_alt ? `<div class="text-[11px]" style="color:var(--muted);">普通平替：<span class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(activeBonusIdiom.plain_alt)}</span></div>` : ''}
+                </div>
+                <button onclick="DTDrama.closeBonusPopover()" class="px-2 py-0.5 rounded-lg text-[11px] shrink-0" style="background:var(--card);color:var(--muted);">關閉</button>
+              </div>
+            ` : ''}
 
             ${practiceMode === 'broadcast' ? renderBroadcastView(spkA, spkB, primaryOnPlayer) : renderActingView(spkA, spkB)}
           </div>
@@ -1403,7 +1652,7 @@ Return strict JSON ONLY matching this exact schema:
                   </div>
                   <button onclick="DTDrama.speakLine(${idx})" class="px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--muted);" aria-label="播放此句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                 </div>
-                <p class="font-en text-sm leading-relaxed" style="color:var(--fg);">${highlightWordsInText(line.en, episode.target_words)}</p>
+                <p class="font-en text-sm leading-relaxed" style="color:var(--fg);">${highlightWordsInText(line.en, episode.target_words, episode.bonus_idioms)}</p>
                 ${showZh ? `<p class="font-serif-zh text-xs mt-1" style="color:var(--muted);">${C().escapeHtml(line.zh)}</p>` : ''}
               </div>
             `;
@@ -1442,6 +1691,26 @@ Return strict JSON ONLY matching this exact schema:
             <p class="text-xs font-serif-zh" style="color:var(--fg);">
               你點亮了 <strong>${hitTargetWords.size} / ${(episode.target_words || []).length}</strong> 個目標單字，並完成 ${actingLog.length} 句高頻開口輸出！
             </p>
+            ${l3Feedback ? `
+              <div class="p-3.5 rounded-xl text-left space-y-2 text-xs" style="background:var(--card);">
+                <div class="font-bold" style="color:var(--accent-hover);">🎙️ L3 臨場加戲 · AI 教練回饋</div>
+                ${l3Feedback.loading ? `
+                  <div style="color:var(--muted);">AI 教練正在檢核目標字與語氣契合度...</div>
+                ` : `
+                  <div><span class="font-semibold" style="color:var(--fg);">🎯 目標字檢核：</span><span style="color:var(--fg-soft);">${C().escapeHtml(l3Feedback.target_word_check || '')}</span></div>
+                  <div><span class="font-semibold" style="color:var(--fg);">🎭 語氣契合度：</span><span style="color:var(--fg-soft);">${C().escapeHtml(l3Feedback.register_check || '')}</span></div>
+                  ${l3Feedback.native_rewrite ? `
+                    <div class="pt-1 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                      <div>
+                        <span class="font-semibold" style="color:var(--sage);">✨ 母語者道地示範：</span>
+                        <span class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(l3Feedback.native_rewrite)}</span>
+                      </div>
+                      <button onclick="DTDrama.speakText('${C().escapeAttr(l3Feedback.native_rewrite)}', 'B')" class="px-2 py-1 rounded-lg shrink-0" style="background:var(--elevated);color:var(--fg);" aria-label="播放示範">🔊</button>
+                    </div>
+                  ` : ''}
+                `}
+              </div>
+            ` : ''}
             <div class="flex justify-center gap-2">
               <button onclick="DTDrama.setActingTier('L2'); DTDrama.startActing();" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold"
                 style="background:var(--accent);color:var(--accent-fg);">升級 L2 再演一次</button>
@@ -1493,20 +1762,24 @@ Return strict JSON ONLY matching this exact schema:
                 ${isBonus ? `
                   <p class="text-xs font-serif-zh" style="color:var(--fg);">即興用 1–2 句自然英文接招，試著塞入至少 1 個上方目標字！</p>
                 ` : actingTier === 'L1' || actingPeek ? `
-                  <div class="p-3 rounded-xl space-y-1" style="background:var(--card);">
-                    <p class="font-en text-sm font-semibold leading-relaxed" style="color:var(--fg);">${highlightWordsInText(curLine.en, episode.target_words)}</p>
+                  <div class="p-3 rounded-xl space-y-1.5" style="background:var(--card);">
+                    ${(curLine?.acting_cue_zh || curLine?.emotion_zh) ? `
+                      <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">🎭 情緒提示：${C().escapeHtml(curLine.acting_cue_zh || curLine.emotion_zh)}</div>
+                    ` : ''}
+                    <p class="font-en text-sm font-semibold leading-relaxed" style="color:var(--fg);">${highlightWordsInText(curLine.en, episode.target_words, episode.bonus_idioms)}</p>
                     <p class="font-serif-zh text-xs" style="color:var(--muted);">${C().escapeHtml(curLine.zh)}</p>
                   </div>
                 ` : `
                   <div class="p-3 rounded-xl space-y-1.5" style="background:var(--card);">
                     <div class="text-xs font-serif-zh" style="color:var(--fg);">中文意思：${C().escapeHtml(curLine.zh)}</div>
                     ${curLine.used_target_words?.length ? `<div class="text-xs">必用目標字：${curLine.used_target_words.map(w => `<span class="font-en font-bold mx-0.5" style="color:var(--accent);">${C().escapeHtml(w)}</span>`).join('、')}</div>` : ''}
+                    ${curLine.l2_anti_literal_hint ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg" style="background:var(--elevated);color:var(--fg-soft);">💡 語感加分詞與骨架：${C().escapeHtml(curLine.l2_anti_literal_hint)}</div>` : ''}
                     <button onclick="DTDrama.toggleActingPeek()" class="text-[11px] underline" style="color:var(--muted);">偷看原台詞</button>
                   </div>
                 `}
 
                 <button id="btn-acting-mic" onclick="DTDrama.micRoleB()" class="btn-press w-full py-3 rounded-xl text-xs font-bold"
-                  style="background:var(--accent);color:var(--accent-fg);">🎤 按住開演（唸出 Role B 台詞）</button>
+                  style="background:${isMicActive ? 'var(--error)' : 'var(--accent)'};color:var(--accent-fg);">${isMicActive ? '🔴 錄音中…點擊結束（或放開 Space）' : '🎤 點擊開始錄音（或按住 Space 說話）'}</button>
 
                 <div class="flex gap-2">
                   <input id="acting-input" type="text" placeholder="或直接輸入你的英文台詞..." onkeydown="if(event.key==='Enter') DTDrama.submitRoleBInput()"
@@ -1562,6 +1835,11 @@ Return strict JSON ONLY matching this exact schema:
     micRoleB,
     submitRoleBInput,
     skipBonusImprov,
+    generateFromExternal,
+    clearExternalConfig,
+    toggleBonusPopover,
+    closeBonusPopover,
+    speakText,
     render
   };
 })();
