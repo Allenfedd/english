@@ -678,7 +678,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
             </span>
             <span style="color:var(--muted);">已快取音檔不扣額度</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+          <div class="grid grid-cols-1 gap-2 text-[13px]">
             ${recentList.map(rec => `
               <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] transition px-3 py-2 flex items-center justify-between gap-2 ${rec.pinned ? 'ring-1 ring-amber-400/35' : ''}">
                 <button onclick="DTListening.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-0.5 py-1 hover:opacity-95">
@@ -704,8 +704,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       ` : '';
 
       root.innerHTML = `
-        <div class="space-y-4">
-          <div class="v5-card p-5 sm:p-6 space-y-5">
+        <div class="${recentList.length ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start' : 'max-w-3xl mx-auto'}">
+          <div class="v5-card p-5 sm:p-6 space-y-5 ${recentList.length ? 'lg:col-span-7' : ''}">
             <div class="space-y-1">
               <div class="text-[13px] font-medium" style="color: var(--muted);">多口音精聽 · 實戰與日常</div>
               <h2 class="text-xl font-bold text-balance">選擇今天的聽力練習</h2>
@@ -820,7 +820,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                 })()}
               </div>
           </div>
-          ${recentHtml}
+          ${recentList.length ? `<div class="lg:col-span-5">${recentHtml}</div>` : ''}
         </div>
       `;
       return;

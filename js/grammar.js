@@ -1224,26 +1224,31 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${list.map(n => {
                 const st = mapState[n.id] || { status: 'unseen', blindspot: false };
-                const sm = statusMeta[st.status] || statusMeta.unseen;
                 const isSel = activeNode && activeNode.id === n.id;
+                let ledCls = 'bg-white/15';
+                let stLbl = '未解鎖';
+                if (st.blindspot) { ledCls = 'bg-rose-500 animate-pulse'; stLbl = '🔥 盲區'; }
+                else if (st.status === 'output') { ledCls = 'bg-emerald-400'; stLbl = '已內化'; }
+                else if (st.status === 'input') { ledCls = 'bg-purple-400'; stLbl = '實戰中'; }
+                else if (st.status === 'concept') { ledCls = 'bg-sky-400'; stLbl = '概念'; }
+                const cardStyle = isSel
+                  ? 'background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.45);box-shadow:0 0 18px rgba(139,92,246,0.16);'
+                  : 'background:var(--elevated);border:1px solid rgba(255,255,255,0.06);';
                 return `
                   <button type="button" onclick="DTGrammar.selectMapNode('${n.id}')"
-                          class="btn-press text-left rounded-xl p-2.5 space-y-1.5 transition-all"
-                          style="background:${isSel ? 'rgba(139,92,246,0.14)' : 'var(--elevated)'};border:1px solid ${isSel ? 'var(--accent)' : 'var(--border)'};">
+                          class="btn-press text-left rounded-xl p-2.5 space-y-1.5 transition-all hover:bg-white/[0.04]"
+                          style="${cardStyle}">
                     <div class="flex items-center justify-between gap-1.5">
-                      <span class="text-[10.5px] font-bold font-mono" style="color:${isSel ? 'var(--accent-hover)' : 'var(--muted)'};">${n.id}</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full shrink-0 ${ledCls}"></span>
+                        <span class="text-[10.5px] font-bold font-mono" style="color:${isSel ? 'var(--accent-hover)' : 'var(--muted)'};">${n.id}</span>
+                      </div>
                       <div class="flex items-center gap-1">
-                        ${n.examTags.slice(0, 2).map(t => `<span class="text-[9.5px] px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.06);color:var(--fg-soft);">${C().escapeHtml(t)}</span>`).join('')}
-                        ${st.blindspot ? `<span class="w-2 h-2 rounded-full shrink-0" style="background:var(--error);" title="實戰盲區"></span>` : ''}
+                        ${n.examTags.slice(0, 1).map(t => `<span class="text-[9.5px] px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.06);color:var(--fg-soft);">${C().escapeHtml(t)}</span>`).join('')}
+                        <span class="text-[9.5px]" style="color:${st.blindspot ? '#fda4af' : 'var(--muted)'};">${stLbl}</span>
                       </div>
                     </div>
-                    <div class="text-xs font-semibold leading-snug font-zh" style="color:var(--fg);">${C().escapeHtml(n.title)}</div>
-                    <div class="flex items-center justify-between gap-2 pt-0.5">
-                      <div class="flex-1 h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06);">
-                        <div class="h-full rounded-full" style="width:${st.status === 'output' ? 100 : st.status === 'input' ? 70 : st.status === 'concept' ? 38 : 12}%;background:${sm.bar};"></div>
-                      </div>
-                      <span class="text-[10px]" style="color:${sm.color};">${sm.label}</span>
-                    </div>
+                    <div class="text-xs font-semibold leading-snug font-zh truncate" style="color:var(--fg);">${C().escapeHtml(n.title)}</div>
                   </button>
                 `;
               }).join('')}

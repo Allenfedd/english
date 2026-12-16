@@ -544,7 +544,7 @@ Article:\n${raw}`;
           </span>
           <span style="color:var(--muted);">點擊立即重讀</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+        <div class="grid grid-cols-1 gap-2 text-[13px]">
           ${recentList.map(rec => `
             <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] transition px-3 py-2 flex items-center justify-between gap-2 ${rec.pinned ? 'ring-1 ring-amber-400/35' : ''}">
               <button onclick="DTReading.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-0.5 py-1 hover:opacity-95">
@@ -569,8 +569,8 @@ Article:\n${raw}`;
     ` : '';
 
     return `
-      <div class="space-y-4">
-        <div class="v5-card p-5 sm:p-6 space-y-5">
+      <div class="${recentList.length ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start' : 'max-w-3xl mx-auto'}">
+        <div class="v5-card p-5 sm:p-6 space-y-5 ${recentList.length ? 'lg:col-span-7' : ''}">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="text-[13px] font-medium" style="color: var(--muted);">三階段精讀</div>
@@ -689,7 +689,7 @@ Article:\n${raw}`;
             </div>
           `}
         </div>
-        ${recentHtml}
+        ${recentList.length ? `<div class="lg:col-span-5">${recentHtml}</div>` : ''}
       </div>
     `;
   }
