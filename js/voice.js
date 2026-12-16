@@ -629,6 +629,21 @@ window.DTVoice = (() => {
     return null;
   }
 
+  function normalizeLocale(raw) {
+    const s = String(raw || '').trim().toLowerCase().replace('_', '-');
+    if (!s) return 'en-US';
+    if (s === 'en-uk' || s === 'uk' || s.startsWith('en-gb')) return 'en-GB';
+    if (s === 'au' || s.startsWith('en-au')) return 'en-AU';
+    if (s === 'ca' || s.startsWith('en-ca')) return 'en-CA';
+    if (s === 'nz' || s.startsWith('en-nz')) return 'en-NZ';
+    if (s === 'ie' || s.startsWith('en-ie')) return 'en-IE';
+    if (s === 'in' || s.startsWith('en-in')) return 'en-IN';
+    if (s === 'za' || s.startsWith('en-za')) return 'en-ZA';
+    if (s === 'sg' || s.startsWith('en-sg')) return 'en-SG';
+    if (s === 'us' || s.startsWith('en-us')) return 'en-US';
+    return /^en-[a-z]{2}$/.test(s) ? `en-${s.slice(3).toUpperCase()}` : 'en-US';
+  }
+
   function pickVoiceForAccent(targetAccent, speakerIndex = 0, desiredGender = null, excludeVoiceNames = null) {
     if (!allEnglishVoices.length) refreshVoices();
     const state = window.DTCore.getState();
@@ -638,7 +653,7 @@ window.DTVoice = (() => {
       if (locked) return { voice: locked, pitch: 1.0 };
     }
 
-    const norm = (s) => String(s || 'en-US').toLowerCase().replace('_', '-');
+    const norm = (s) => normalizeLocale(s).toLowerCase();
     const want = norm(targetAccent);
     const hasExcl = excludeVoiceNames && excludeVoiceNames.size > 0;
     const filterExcl = (pool) => {
@@ -2545,6 +2560,7 @@ window.DTVoice = (() => {
     sanitizePersona,
     rollSequentialPersona,
     accentToStylePrompt,
+    normalizeLocale,
     refreshVoices,
     populateLockedVoiceSelect,
     pickVoiceForAccent,

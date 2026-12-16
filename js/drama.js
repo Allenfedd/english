@@ -244,6 +244,7 @@ window.DTDrama = (() => {
     externalConfig = {
       targetWords,
       targetGrammar,
+      targetGrammarNodeId: opts.targetGrammarNodeId || '',
       sourceLabel,
       sceneHint: opts.sceneHint || ''
     };
@@ -252,7 +253,7 @@ window.DTDrama = (() => {
       selectedScene = opts.sceneHint;
     }
     openModal();
-    return await generateEpisode();
+    return await generateEpisode({ fromMission: Boolean(opts.targetGrammarNodeId) });
   }
 
   function setDramaMode(m) {
@@ -350,7 +351,12 @@ window.DTDrama = (() => {
     if (!silent) render();
   }
 
-  async function generateEpisode(extSignal = null) {
+  async function generateEpisode(extSignalOrOpts = null) {
+    const isFromMission = Boolean(extSignalOrOpts && typeof extSignalOrOpts === 'object' && extSignalOrOpts.fromMission);
+    const extSignal = (extSignalOrOpts && typeof extSignalOrOpts.aborted === 'boolean') ? extSignalOrOpts : (extSignalOrOpts?.signal || null);
+    if (!isFromMission) {
+      C().clearActiveGrammarMission?.();
+    }
     if (isGenerating) return { ok: false, busy: true };
     if (!C().getApiKey()) {
       genError = new Error('NO_API_KEY');
@@ -399,15 +405,22 @@ Previous episodes summary (continue naturally from this continuity, or start fre
 ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP ${i + 1}: ${h}`).join('\n') : 'None yet — this is Season Premiere Episode 1!'}`
       : `Mode: "single" (Standalone Short Episode). Scene vibe: ${externalConfig?.sceneHint || selectedScene}. Pick two natural first names for Speaker A and Speaker B.`;
 
-    const grammarBlock = extGrammar
-      ? `\nREQUIRED GRAMMAR FOCUS: Speaker B MUST naturally use the grammar structure "${extGrammar}" at least twice in their lines.`
+    const activeMission = C().getActiveGrammarMission ? C().getActiveGrammarMission() : null;
+    const effectiveGrammar = extGrammar || (activeMission ? `[${activeMission.nodeId}] ${activeMission.title} (${activeMission.formula})` : '');
+    const grammarBlock = effectiveGrammar
+      ? `\nREQUIRED GRAMMAR FOCUS: Speaker B MUST naturally use the grammar structure "${effectiveGrammar}" at least twice in their lines, and set "has_target_grammar": true on those Role B lines.`
       : '';
     const idiomBlock = targetIdiomsRaw.length
       ? `\nTarget spoken idioms/chunks to weave naturally into Speaker B's lines: ${targetIdiomsList}\nTarget idiom exact strings: ${JSON.stringify(targetIdiomsRaw)} (put matched strings in each Role B turn's "used_target_idioms" array).`
       : '';
+    const flipMeta = (extSignalOrOpts && typeof extSignalOrOpts === 'object') ? extSignalOrOpts.flipFromMeta : null;
+    const div = C().buildDiversityDirective
+      ? C().buildDiversityDirective('drama', { isSitcom: dramaMode === 'sitcom', flipFromMeta: flipMeta || null })
+      : { promptBlock: '', pickedSeed: { locales: ['en-US', 'en-GB'] } };
 
     const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
 ${modeBlock}
+${div.promptBlock}
 Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
@@ -436,6 +449,7 @@ Return strict JSON ONLY matching this exact schema:
   },
   "target_words": ${JSON.stringify(targetRaw)},
   "target_idioms": ${JSON.stringify(targetIdiomsRaw)},
+  "grammar_ids": ${JSON.stringify(activeMission ? [activeMission.nodeId] : [])},
   "core_idiom": {
     "phrase": "1 core spoken reaction or idiom from Role B",
     "zh_def": "自然台灣口語釋義（20字內）",
@@ -460,13 +474,40 @@ Return strict JSON ONLY matching this exact schema:
       "en": "Natural English line",
       "zh": "自然台灣口語繁中翻譯",
       "used_target_words": [],
-      "used_target_idioms": []
+      "used_target_idioms": [],
+      "has_target_grammar": false
     }
   ],
   "bonus_improv_line": {
     "speaker": "A",
     "en": "Unexpected follow-up line from A",
     "zh": "自然台灣口語繁中翻譯"
+  },
+  "curated_picks": [
+    {
+      "target_vault": "word|idiom|grammar",
+      "expr": "B1+-C1 high-value word, idiom/chunk, or grammar formula (NO basic words or function words)",
+      "zh": "自然繁中釋義",
+      "casual_alt": "口語平替",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "tag": "optional vault tag",
+      "grammar_node_id": "G12 (required when target_vault is grammar)",
+      "example_en": "exact sentence or natural example",
+      "why_used_zh": "40字內語氣/用法說明",
+      "is_regional_slang": false,
+      "region_badge": "optional e.g. 🇬🇧 英式慣用|🇦🇺 澳式口語|🇺🇸 美式道地"
+    }
+  ],
+  "meta_tags": {
+    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'us_gb'}",
+    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-US', 'en-GB'])},
+    "persona_dynamic": "",
+    "topic": "",
+    "conflict_type": "",
+    "vibe": "${div.pickedSeed?.vibe || ''}",
+    "characters": [],
+    "regional_idioms": [],
+    "grammar_ids": []
   }
 }`;
 
@@ -488,6 +529,17 @@ Return strict JSON ONLY matching this exact schema:
       if (!data || !Array.isArray(data.dialogue) || data.dialogue.length < 4) {
         throw new Error('劇本格式異常，請再試一次');
       }
+      if (!data.meta_tags || typeof data.meta_tags !== 'object') data.meta_tags = {};
+      const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
+      if (data.speakers?.A) data.speakers.A.accent = normLoc(data.speakers.A.accent || data.meta_tags.voice_locales?.[0] || div.pickedSeed?.locales?.[0]);
+      if (data.speakers?.B) data.speakers.B.accent = normLoc(data.speakers.B.accent || data.meta_tags.voice_locales?.[1] || div.pickedSeed?.locales?.[1]);
+      if (!Array.isArray(data.meta_tags.voice_locales) || !data.meta_tags.voice_locales.length) {
+        data.meta_tags.voice_locales = [data.speakers?.A?.accent || 'en-US', data.speakers?.B?.accent || 'en-GB'];
+      }
+      if (!Array.isArray(data.grammar_ids) || !data.grammar_ids.length) {
+        data.meta_tags.grammar_ids = C().normalizeGrammarIds ? C().normalizeGrammarIds(data.meta_tags.grammar_ids) : [];
+      }
+      C().recordGenHistory?.('drama', { ...data.meta_tags, grammar_ids: data.grammar_ids || data.meta_tags.grammar_ids });
       data._isPreset = false;
       data._scene = dramaMode === 'sitcom' ? '連續劇 Sitcom' : (externalConfig?.sceneHint || selectedScene);
       data._level = selectedLevel;
@@ -1141,8 +1193,17 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
       return;
     }
 
-    actingLog.push({ turn: episode.dialogue[actingIdx].turn, userText: text, matchedWords: matched });
-    C().showToast(matched.length ? `✅ 命中目標字：${matched.join(', ')}（今日開口 +1）` : '🎬 台詞完成！（今日開口 +1）');
+    const curTurn = episode.dialogue[actingIdx];
+    actingLog.push({ turn: curTurn.turn, userText: text, matchedWords: matched });
+    const activeM = C().getActiveGrammarMission?.();
+    const missionNodeId = activeM?.nodeId || externalConfig?.targetGrammarNodeId || '';
+    const overlapScore = curTurn?.en ? C().calcKeywordOverlap(text, curTurn.en) : 0;
+    if (missionNodeId && (curTurn?.has_target_grammar || overlapScore >= 0.45)) {
+      C().recordGrammarNodeOutput?.(missionNodeId, 1);
+      C().showToast(`🎯 口說內化達標！文法地圖 [${missionNodeId}] 已升為「輸出內化」綠燈！（今日開口 +1）`);
+    } else {
+      C().showToast(matched.length ? `✅ 命中目標字：${matched.join(', ')}（今日開口 +1）` : '🎬 台詞完成！（今日開口 +1）');
+    }
 
     actingIdx++;
     waitingForUser = false;
@@ -1499,6 +1560,8 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
               </div>
             </div>
 
+            ${C().renderDiversityControls ? C().renderDiversityControls('drama') : ''}
+
             ${genError ? C().renderApiErrorBanner(genError, {
               onRetry: 'DTDrama.generateEpisode()',
               onHistory: recentList.length ? 'DTDrama.scrollToHistory()' : ''
@@ -1520,6 +1583,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
 
           <!-- Episode Header & Practice Mode Switch -->
           <div class="space-y-3">
+            ${C().renderGrammarMissionBar ? C().renderGrammarMissionBar('DTDrama.clearGrammarMission()') : ''}
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
@@ -1569,13 +1633,14 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                     ${hit ? C().icon('check', 'w-3 h-3') : ''}${C().escapeHtml(tw)}
                   </span>`;
                 }).join('')}
-              ` : (episode._targetGrammar ? `
-                <span class="text-[11px]" style="color:var(--muted);">🎯 特訓文法：</span>
+              ` : ''}
+              ${episode._targetGrammar ? `
+                <span class="text-[11px]" style="color:var(--muted);">🎯 目標文法：</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold inline-flex items-center gap-1"
                   style="background:var(--accent-soft);color:var(--accent-hover);">
                   ${C().escapeHtml(episode._targetGrammar)}
                 </span>
-              ` : '')}
+              ` : ''}
               ${(episode.target_idioms && episode.target_idioms.length) ? `
                 <span class="text-[11px] ml-1" style="color:var(--muted);">🎯 目標慣用語：</span>
                 ${episode.target_idioms.map(ti => {
@@ -1794,12 +1859,15 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                 `}
               </div>
             ` : ''}
-            <div class="flex justify-center gap-2">
+            <div class="flex flex-wrap justify-center gap-2">
               <button onclick="DTDrama.setActingTier('L2'); DTDrama.startActing();" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold"
                 style="background:var(--accent);color:var(--accent-fg);">升級 L2 再演一次</button>
+              <button onclick="DTDrama.flipPerspectiveReplay()" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold"
+                style="background:var(--accent-soft);color:var(--accent-hover);">🔄 同主題換立場再練一次</button>
               <button onclick="DTDrama.startActing()" class="btn-press px-3.5 py-2 rounded-xl text-xs"
                 style="background:var(--elevated);color:var(--fg);">重頭開演</button>
             </div>
+            ${C().renderCoachPicksBox ? C().renderCoachPicksBox(episode.curated_picks, { boxId: 'drama_' + (episode.id || 'cur'), sourceLabel: '微短劇' }) : ''}
           </div>
         ` : `
           ${actingIdx === 0 && !waitingForUser && actingLog.length === 0 ? `
@@ -1857,6 +1925,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                     <div class="text-xs font-serif-zh" style="color:var(--fg);">中文意思：${C().escapeHtml(curLine.zh)}</div>
                     ${curLine.used_target_words?.length ? `<div class="text-xs">必用目標字：${curLine.used_target_words.map(w => `<span class="font-en font-bold mx-0.5" style="color:var(--accent);">${C().escapeHtml(w)}</span>`).join('、')}</div>` : ''}
                     ${curLine.used_target_idioms?.length ? `<div class="text-xs font-semibold" style="color:var(--warning);">🎯 請套用目標慣用語回答：${curLine.used_target_idioms.map(w => `<span class="font-en font-bold mx-0.5">${C().escapeHtml(w)}</span>`).join('、')}</div>` : ''}
+                    ${(() => { const m = C().getActiveGrammarMission?.(); return (m && (curLine.has_target_grammar || episode._targetGrammar)) ? `<div class="text-xs font-semibold" style="color:var(--accent-hover);">💡 請套用 [${C().escapeHtml(m.nodeId)} ${C().escapeHtml(m.title)}] 結構回答</div>` : ''; })()}
                     ${curLine.l2_anti_literal_hint ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg" style="background:var(--elevated);color:var(--fg-soft);">💡 語感加分詞與骨架：${C().escapeHtml(curLine.l2_anti_literal_hint)}</div>` : ''}
                     <button onclick="DTDrama.toggleActingPeek()" class="text-[11px] underline" style="color:var(--muted);">偷看原台詞</button>
                   </div>
@@ -1884,7 +1953,21 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
     `;
   }
 
+  function flipPerspectiveReplay() {
+    if (!episode) return;
+    stopPlayback();
+    const fallbackMeta = {
+      topic: episode.episode_title || episode._scene || '',
+      persona_dynamic: episode._scene || '',
+      regional_idioms: (episode.bonus_idioms || []).map(b => b.phrase).filter(Boolean)
+    };
+    const meta = (episode.meta_tags && episode.meta_tags.topic) ? episode.meta_tags : fallbackMeta;
+    generateEpisode({ flipFromMeta: meta });
+  }
+
   return {
+    clearGrammarMission: () => { C().clearActiveGrammarMission?.(); render(); },
+    flipPerspectiveReplay,
     openModal,
     closeModal,
     stopPlayback,

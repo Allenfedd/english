@@ -9,6 +9,7 @@ window.DTVocab = (() => {
   let vaultTab = 'words'; // 'words' | 'idiom' | 'grammar'
   let idiomTagFilter = 'ALL';
   let grammarVaultTagFilter = 'ALL';
+  let grammarExamFilter = 'ALL'; // 'ALL' | 'TOEIC' | 'IELTS'
   let vocabFilter = 'today'; // today | review | sentence_fix | due | all
   let levelFilter = 'ALL'; // ALL | B1 | B2 | C1
   let grammarTagFilter = 'ALL'; // ALL | #關係子句 | ...
@@ -1129,8 +1130,12 @@ Return strict JSON ONLY:
               `;
               return `<div class="v5-card p-3.5">${C().renderVocabCard ? C().renderVocabCard(it, { compact: false, headerRightHtml: `<span class="px-2 py-0.5 rounded-full text-[10.5px]" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(it.tag || '')}</span>`, extraHtml: exHtml }) : C().escapeHtml(it.word)}</div>`;
             }).join('') : `
-              <div class="v5-card p-8 text-center text-sm lg:col-span-2" style="color:var(--muted);">
-                尚未收藏口語慣用與語塊。在精讀搭配詞、精聽詞彙卡或微短劇點選「+ 收藏至口語慣用」即可累積！
+              <div class="v5-card p-8 text-center text-sm lg:col-span-2 space-y-3" style="color:var(--muted);">
+                <div>尚未收藏口語慣用與語塊。在精讀搭配詞、精聽詞彙卡或微短劇點選「+ 收藏至口語慣用」即可累積！</div>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                  <button type="button" onclick="DTApp.switchTab('listening')" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎧 前往精聽打撈語塊</button>
+                  <button type="button" onclick="DTApp.switchTab('reading')" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold" style="background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);">📖 前往精讀打撈語塊</button>
+                </div>
               </div>
             `}
           </div>
@@ -1144,7 +1149,15 @@ Return strict JSON ONLY:
       const qLow = searchQuery.trim().toLowerCase();
       const filtered = grammarList.filter(it => {
         if (grammarVaultTagFilter !== 'ALL' && it.tag !== grammarVaultTagFilter) return false;
-        if (qLow && !`${it.formula} ${it.original_sentence} ${it.why_used_zh} ${it.anti_literal_tip_zh}`.toLowerCase().includes(qLow)) return false;
+        if (grammarExamFilter !== 'ALL') {
+          const node = it.grammar_node_id ? C().getGrammarNode?.(it.grammar_node_id) : null;
+          if (grammarExamFilter === 'TOEIC') {
+            if (!(node ? node.isToeic : (it.source || '').includes('多益') || ['#轉折與對比', '#強調與平行結構', '#因果與條件假設'].includes(it.tag))) return false;
+          } else if (grammarExamFilter === 'IELTS') {
+            if (!(node ? node.isIelts : (it.source || '').includes('雅思') || ['#分詞與名詞化精簡', '#語氣與情態分寸', '#時態與完成式時間軸'].includes(it.tag))) return false;
+          }
+        }
+        if (qLow && !`${it.formula} ${it.original_sentence} ${it.why_used_zh} ${it.anti_literal_tip_zh} ${it.grammar_node_id || ''}`.toLowerCase().includes(qLow)) return false;
         return true;
       });
       root.innerHTML = `
@@ -1152,20 +1165,31 @@ Return strict JSON ONLY:
           ${vaultTabsHtml}
           <section class="v5-card p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold" style="color:var(--accent-hover);">🧩 文法與邏輯骨架（${filtered.length} 筆）</span>
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-bold" style="color:var(--accent-hover);">🧩 文法與邏輯骨架（${filtered.length} 筆）</span>
+                <button type="button" onclick="window.DTGrammar?.open('map')" class="btn-press text-[11px] font-semibold hover:underline" style="color:var(--muted);">🗺️ 查看 24 節點文法地圖 →</button>
+              </div>
               <input type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)" placeholder="搜尋公式、原句或防直譯..." class="dt-field h-8 px-3 text-xs outline-none w-48" />
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button onclick="DTVocab.setGrammarVaultTagFilter('ALL')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium"
                 style="${grammarVaultTagFilter === 'ALL' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--muted);'}">全部</button>
               ${gTags.map(t => `
                 <button onclick="DTVocab.setGrammarVaultTagFilter('${C().escapeAttr(t)}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium"
                   style="${grammarVaultTagFilter === t ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--muted);'}">${C().escapeHtml(t)}</button>
               `).join('')}
+              <span class="mx-1 opacity-30">|</span>
+              <button onclick="DTVocab.setGrammarExamFilter('${grammarExamFilter === 'TOEIC' ? 'ALL' : 'TOEIC'}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                style="${grammarExamFilter === 'TOEIC' ? 'background:var(--info-bg);color:var(--info);border:1px solid var(--info);' : 'background:var(--elevated);color:var(--muted);'}">🎯 多益</button>
+              <button onclick="DTVocab.setGrammarExamFilter('${grammarExamFilter === 'IELTS' ? 'ALL' : 'IELTS'}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                style="${grammarExamFilter === 'IELTS' ? 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);' : 'background:var(--elevated);color:var(--muted);'}">🏆 雅思</button>
             </div>
           </section>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
             ${filtered.length ? filtered.map(it => {
+              const nodeBadge = it.grammar_node_id && C().renderGrammarNodeBadges
+                ? C().renderGrammarNodeBadges([it.grammar_node_id])
+                : '';
               const footHtml = `
                 <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-[11px]">
                   <span style="color:var(--muted);">Box ${it.srsBox || 0} · 下次 ${C().escapeHtml(it.nextReview || '今日')}</span>
@@ -1176,10 +1200,11 @@ Return strict JSON ONLY:
                   </div>
                 </div>
               `;
-              return `<div class="v5-card p-3.5 space-y-2">${it.original_sentence ? `<div class="font-en text-xs italic opacity-85" style="color:var(--fg-soft);">"${C().escapeHtml(it.original_sentence)}"</div>` : ''}${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(it, { extraHtml: footHtml }) : C().escapeHtml(it.formula)}</div>`;
+              return `<div class="v5-card p-3.5 space-y-2">${nodeBadge}${it.original_sentence ? `<div class="font-en text-xs italic opacity-85" style="color:var(--fg-soft);">"${C().escapeHtml(it.original_sentence)}"</div>` : ''}${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(it, { extraHtml: footHtml }) : C().escapeHtml(it.formula)}</div>`;
             }).join('') : `
-              <div class="v5-card p-8 text-center text-sm lg:col-span-2" style="color:var(--muted);">
-                尚未收藏文法與邏輯骨架。在精讀「+ 收藏此長難句複習」或精聽「+ 收藏此句型」即可累積！
+              <div class="v5-card p-8 text-center text-sm lg:col-span-2 space-y-3" style="color:var(--muted);">
+                <div>尚未收藏文法與邏輯骨架。在精讀「+ 收藏此長難句複習」或精聽「+ 收藏此句型」即可累積！</div>
+                <button type="button" onclick="window.DTGrammar?.open('map')" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--accent);">🗺️ 前往 24 節點文法總地圖開啟特訓</button>
               </div>
             `}
           </div>
@@ -1430,6 +1455,7 @@ Return strict JSON ONLY:
   function setVaultTab(t) { vaultTab = t || 'words'; render(); }
   function setIdiomTagFilter(t) { idiomTagFilter = t || 'ALL'; render(); }
   function setGrammarVaultTagFilter(t) { grammarVaultTagFilter = t || 'ALL'; render(); }
+  function setGrammarExamFilter(e) { grammarExamFilter = e || 'ALL'; render(); }
   function reviewVaultItem(kind, id, passed) {
     if (kind === 'idiom') C().reviewIdiomVaultItem?.(id, passed);
     else C().reviewGrammarVaultItem?.(id, passed);
@@ -1448,6 +1474,7 @@ Return strict JSON ONLY:
     setVaultTab,
     setIdiomTagFilter,
     setGrammarVaultTagFilter,
+    setGrammarExamFilter,
     reviewVaultItem,
     deleteVaultItem,
     speakSentenceFix,

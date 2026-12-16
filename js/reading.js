@@ -184,7 +184,12 @@ window.DTReading = (() => {
     render();
   }
 
-  async function generateAIArticle(extSignal = null) {
+  async function generateAIArticle(extSignalOrOpts = null) {
+    const isFromMission = Boolean(extSignalOrOpts && typeof extSignalOrOpts === 'object' && extSignalOrOpts.fromMission);
+    const extSignal = (extSignalOrOpts && typeof extSignalOrOpts.aborted === 'boolean') ? extSignalOrOpts : (extSignalOrOpts?.signal || null);
+    if (!isFromMission) {
+      C().clearActiveGrammarMission?.();
+    }
     if (!C().getApiKey()) {
       genError = new Error('NO_API_KEY');
       render();
@@ -222,14 +227,14 @@ window.DTReading = (() => {
           ? 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
           : 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.';
 
-      const familiarGrammar = C().pickFamiliarGrammarItem ? C().pickFamiliarGrammarItem() : null;
-      const familiarBlock = familiarGrammar
-        ? `\nFAMILIAR REAPPEARANCE (熟面孔重現): Naturally incorporate this previously saved grammar structure "${familiarGrammar.formula || familiarGrammar.original_sentence}" (${familiarGrammar.tag}) into one paragraph, include it in "xray_sentences", and set "is_familiar_reappearance": true on that item.`
-        : '';
+      const div = C().buildDiversityDirective
+        ? C().buildDiversityDirective('reading', { useNews, customTopic: customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '' })
+        : { promptBlock: '', pickedSeed: { locales: ['en-US'] } };
 
       const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, 250-380 words, 3 paragraphs) with Traditional Chinese paragraph translations, comprehension questions, and deep X-ray grammar dissection.
 ${topicRule}
-${personalizationBlock}${familiarBlock}
+${personalizationBlock}
+${div.promptBlock}
 CRITICAL: "evidence_quote" and "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
 CRITICAL: Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
@@ -239,6 +244,7 @@ Return ONLY pure JSON:
   "level": "${aiLevel}",
   "register_tone": "簡短體裁與語氣定位（如：📰 深度專題評論 ｜ 半正式書面語，適合 IELTS 寫作借鑑）",
   "word_count": 300,
+  "grammar_ids": ["G12", "G17"],
   "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p2","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p3","text":"","zh":"此段自然繁中翻譯"}],
   "collocations": ["phrase1","phrase2","phrase3","phrase4"],
   "vocab_glossary": [
@@ -282,7 +288,33 @@ Return ONLY pure JSON:
         {"scene":"日常","en":"Natural everyday sentence applying this formula","zh":"自然繁中翻譯"}
       ]
     }
-  ]
+  ],
+  "curated_picks": [
+    {
+      "target_vault": "word|idiom|grammar",
+      "expr": "B1+-C1 high-value word, collocation/idiom, or grammar formula (NO basic words or function words like 'the very', 'such as', 'however')",
+      "zh": "自然繁中釋義",
+      "casual_alt": "口語平替",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "tag": "optional vault tag",
+      "grammar_node_id": "G12 (required when target_vault is grammar, from G01-G24)",
+      "example_en": "exact sentence or natural example",
+      "why_used_zh": "40字內語氣/用法說明",
+      "is_regional_slang": false,
+      "region_badge": "optional e.g. 🇬🇧 英式慣用|🇺🇸 美式道地|🇦🇺 澳式口語"
+    }
+  ],
+  "meta_tags": {
+    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'gb_us'}",
+    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-US'])},
+    "persona_dynamic": "",
+    "topic": "",
+    "conflict_type": "",
+    "vibe": "${div.pickedSeed?.vibe || ''}",
+    "characters": [],
+    "regional_idioms": [],
+    "grammar_ids": []
+  }
 }`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
@@ -293,6 +325,14 @@ Return ONLY pure JSON:
       if (!res.word_count) {
         res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
       }
+      if (!res.meta_tags || typeof res.meta_tags !== 'object') res.meta_tags = {};
+      if (!Array.isArray(res.meta_tags.voice_locales) || !res.meta_tags.voice_locales.length) {
+        res.meta_tags.voice_locales = div.pickedSeed?.locales || ['en-US'];
+      }
+      if (!Array.isArray(res.grammar_ids) || !res.grammar_ids.length) {
+        res.grammar_ids = C().normalizeGrammarIds ? C().normalizeGrammarIds(res.meta_tags.grammar_ids) : [];
+      }
+      C().recordGenHistory?.('reading', { ...res.meta_tags, grammar_ids: res.grammar_ids });
       res.schemaVersion = 2;
       if (res._groundingSources) {
         res.sources = res._groundingSources;
@@ -430,8 +470,16 @@ Article:\n${raw}`;
   function setStage(n) {
     if (n !== 1) stopReadTimer();
     stage = n;
-    if (n === 3 && lastWPM > 0) {
-      C().markDailyTaskDone('reading');
+    if (n === 3) {
+      if (lastWPM > 0) C().markDailyTaskDone('reading');
+      if (article && !article._mapInputRecorded) {
+        const gids = C().normalizeGrammarIds ? C().normalizeGrammarIds(article.grammar_ids) : [];
+        if (gids.length) {
+          gids.forEach(id => C().recordGrammarNodeInput?.(id, 1));
+          article._mapInputRecorded = true;
+          C().showToast(`🗺️ 已為文法地圖 [${gids.join('、')}] 累計實戰輸入 +1`);
+        }
+      }
     }
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -454,6 +502,7 @@ Article:\n${raw}`;
 
     root.innerHTML = `
       <div class="space-y-5">
+        ${C().renderGrammarMissionBar ? C().renderGrammarMissionBar('DTReading.clearGrammarMission()') : ''}
         <div class="flex flex-wrap items-center justify-between gap-2.5 text-[13px]">
           <div class="flex items-center gap-2">
             <button onclick="DTReading.backToLanding()" class="btn-press h-10 px-3.5 rounded-xl font-semibold bg-white/[0.06] hover:bg-white/[0.1]" style="color: var(--fg);">← 返回選單</button>
@@ -573,6 +622,7 @@ Article:\n${raw}`;
                   class="dt-field w-full px-3.5 text-sm outline-none" />
               </label>
             </div>
+            ${C().renderDiversityControls ? C().renderDiversityControls('reading') : ''}
             ${!C().getApiKey() ? `
               <div class="rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-[12px]" style="background:var(--warning-bg);color:var(--warning);">
                 <span>尚未設定 Gemini API Key：AI 客製短文需連線才能生成，請先至設定填入。</span>
@@ -1147,10 +1197,11 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           ` : ''}
 
           <!-- 10-Min IELTS Micro-Writing Challenge -->
+          ${C().renderCoachPicksBox ? C().renderCoachPicksBox(article.curated_picks, { boxId: 'reading_' + (article.id || 'cur'), sourceLabel: '精讀' }) : ''}
           <div class="v5-elevated p-4 space-y-3 border border-white/[0.08]">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold" style="color:var(--accent-hover);">10 分鐘 IELTS 微寫作（80–120 字實戰段）</div>
+                <div class="text-xs font-bold" style="color:var(--accent-hover);">10 分鐘 IELTS 微寫作（80–120 字實戰段）${(() => { const m = C().getActiveGrammarMission?.(); return m ? ` · 🎯 指定套用 [${C().escapeHtml(m.nodeId)}]` : ''; })()}</div>
                 <div class="text-[11px]" style="color:var(--muted);">延伸本篇主題寫一段論證（Topic + Reason + Example），由 AI 依 TR/CC/LR/GRA 批改</div>
               </div>
               <button onclick="DTReading.toggleMicroWrite()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold"
@@ -1226,6 +1277,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent);">${C().escapeHtml(gTag)}</span>
             ${x.is_familiar_reappearance ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 熟面孔重現</span>` : ''}
             ${x.formula ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md" style="background:var(--elevated);color:var(--accent-hover);">${C().escapeHtml(x.formula)}</span>` : ''}
+            ${C().renderGrammarNodeBadges ? C().renderGrammarNodeBadges(x.grammar_node_id ? [x.grammar_node_id] : (article?.grammar_ids || []).slice(0, 2)) : ''}
           </div>
           <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(gTag)}')" class="btn-press text-[11px] font-semibold hover:underline" style="color:var(--accent-hover);">
             去文法實驗室深造 →
@@ -1713,6 +1765,11 @@ Return ONLY pure JSON:
     }
     xrayImitation[idx] = { text, feedback: fb, grammarTag: gTag };
     C().incrementSpoken(1);
+    const activeM = C().getActiveGrammarMission?.();
+    if (activeM && fb) {
+      C().recordGrammarNodeOutput?.(activeM.nodeId, 1);
+      C().showToast(`🎯 造句驗收完成！文法地圖 [${activeM.nodeId}] 已升為「輸出內化」綠燈！`);
+    }
     render();
   }
 
@@ -1783,7 +1840,9 @@ Return ONLY pure JSON:
   function setCustomSimplify(v) { customSimplify = v; render(); }
   function speakText(txt) {
     if (!txt) return;
-    V().speak(txt, { useGeminiTTS: false, rate: 0.96 });
+    const rawLoc = article?.meta_tags?.voice_locales?.[0] || 'en-US';
+    const accent = V().normalizeLocale ? V().normalizeLocale(rawLoc) : rawLoc;
+    V().speak(txt, { useGeminiTTS: false, accent, rate: 0.96 });
   }
 
   function micXrayImitation(idx) {
@@ -1910,13 +1969,19 @@ Return ONLY pure JSON:
     microWriteLoading = true;
     render();
     try {
-      const prompt = `Grade this IELTS Task 2 micro-paragraph (topic: "${article?.title || 'General'}").
+      const m = C().getActiveGrammarMission ? C().getActiveGrammarMission() : null;
+      const missionCond = m ? `\nTarget grammar mission: [${m.nodeId}] ${m.title} (${m.formula}). Check if the student applied it.` : '';
+      const prompt = `Grade this IELTS Task 2 micro-paragraph (topic: "${article?.title || 'General'}").${missionCond}
 Student writing: "${text}"
 Return pure JSON ONLY:
 {"band":"6.5","tr":"6.5","cc":"6.5","lr":"6.5","gra":"6.0","comment_zh":"具體點出優點與1個最值得改進的邏輯/文法問題（繁體中文80字內）","upgraded_sentence":"Pick their weakest sentence and rewrite it into a natural Band 7.5+ version"}`;
       const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
       microWriteFeedback = res;
       C().incrementSpoken(1);
+      if (m) {
+        C().recordGrammarNodeOutput?.(m.nodeId, 1);
+        C().showToast(`🎯 微寫作批改完成！文法地圖 [${m.nodeId}] 已升為「輸出內化」綠燈！`);
+      }
     } catch (e) {
       C().showToast('批改失敗：' + (C().mapApiError?.(e)?.title || e.message));
     } finally {
@@ -1941,7 +2006,13 @@ Return pure JSON ONLY:
     });
   }
 
+  function clearGrammarMission() {
+    C().clearActiveGrammarMission?.();
+    render();
+  }
+
   return {
+    clearGrammarMission,
     render,
     setEntryMode,
     setAITrack,

@@ -43,6 +43,7 @@ window.DTListening = (() => {
   let showTrap = true;
   let showParaphrase = true;
   let playingSegId = null;
+  let part5MicroQuizState = {}; // segId -> { picked, correct }
 
   // P0/P1: Recall-first & diagnostic ladder + dictation + Stage 1 predictions
   let stage1Predictions = {}; // tag -> boolean
@@ -227,7 +228,12 @@ window.DTListening = (() => {
     render();
   }
 
-  async function generateExamListening(extSignal = null) {
+  async function generateExamListening(extSignalOrOpts = null) {
+    const isFromMission = Boolean(extSignalOrOpts && typeof extSignalOrOpts === 'object' && extSignalOrOpts.fromMission);
+    const extSignal = (extSignalOrOpts && typeof extSignalOrOpts.aborted === 'boolean') ? extSignalOrOpts : (extSignalOrOpts?.signal || null);
+    if (!isFromMission) {
+      C().clearActiveGrammarMission?.();
+    }
     if (!C().getApiKey()) {
       genError = new Error('NO_API_KEY');
       render();
@@ -270,15 +276,15 @@ window.DTListening = (() => {
       const useNews = topicPref === 'news';
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
 
-      const familiarIdiom = C().pickFamiliarIdiomItem ? C().pickFamiliarIdiomItem() : null;
-      const familiarBlock = familiarIdiom
-        ? `\nFAMILIAR REAPPEARANCE (熟面孔重現): Naturally weave this previously saved idiom/chunk "${familiarIdiom.word}" into one segment of the dialogue, include it in that segment's "segment_vocab", and set "is_familiar_reappearance": true on it.`
-        : '';
+      const div = C().buildDiversityDirective
+        ? C().buildDiversityDirective('listening', { useNews, customTopic: customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '' })
+        : { promptBlock: '', pickedSeed: { locales: ['en-GB', 'en-AU'] } };
 
       const prompt = `Generate a realistic ${examTrack} listening practice pack (${examLevel} level).
 ${C().getAccentPromptInstruction()}
 ${personalBlock}
-${formatRule}${familiarBlock}
+${formatRule}
+${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
 CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
@@ -288,6 +294,7 @@ Return ONLY pure JSON:
   "track": "${examTrack}",
   "level": "${examLevel}",
   "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
+  "grammar_ids": ["G11", "G12"],
   "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
   "segments": [
     {
@@ -301,6 +308,7 @@ Return ONLY pure JSON:
       ],
       "portable_pattern":{
         "grammar_tag":"#句型標籤",
+        "grammar_node_id":"G12",
         "formula":"Core spoken skeleton formula",
         "why_used_zh":"母語者為何這樣說（40字內）",
         "anti_literal_tip_zh":"防直譯提醒（40字內）",
@@ -308,6 +316,12 @@ Return ONLY pure JSON:
           {"scene":"職場","en":"Reusable workplace example","zh":"自然繁中翻譯"},
           {"scene":"日常","en":"Reusable everyday example","zh":"自然繁中翻譯"}
         ]
+      },
+      "part5_quiz":{
+        "question":"Optional TOEIC Part 5 4-choice sentence testing this segment's grammar",
+        "options":["optA","optB","optC","optD"],
+        "answer":"exact winning option",
+        "tip":"25字內繁中解題關鍵"
       }
     }
   ],
@@ -327,7 +341,33 @@ Return ONLY pure JSON:
     }
   ],
   "connected_speech": [{"phrase":"should have / kind of","sound_hint":"/ʃʊdəv/ /kaɪndə/","tip_zh":"連音與弱讀解析（繁中）"}],
-  "turning_points": [{"signal":"however / actually / might","explanation_zh":"轉折或語氣態度考點（繁中）"}]
+  "turning_points": [{"signal":"however / actually / might","explanation_zh":"轉折或語氣態度考點（繁中）"}],
+  "curated_picks": [
+    {
+      "target_vault": "word|idiom|grammar",
+      "expr": "B1+-C1 high-value word, idiom/chunk, or grammar formula (NO basic words or function words)",
+      "zh": "自然繁中釋義",
+      "casual_alt": "口語平替",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "tag": "optional vault tag",
+      "grammar_node_id": "G12 (required when target_vault is grammar)",
+      "example_en": "exact sentence or natural example",
+      "why_used_zh": "40字內語氣/用法說明",
+      "is_regional_slang": false,
+      "region_badge": "optional e.g. 🇬🇧 英式慣用|🇦🇺 澳式口語|🇺🇸 美式道地"
+    }
+  ],
+  "meta_tags": {
+    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'gb_au'}",
+    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-GB', 'en-AU'])},
+    "persona_dynamic": "",
+    "topic": "",
+    "conflict_type": "",
+    "vibe": "${div.pickedSeed?.vibe || ''}",
+    "characters": [],
+    "regional_idioms": [],
+    "grammar_ids": []
+  }
 }
 Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
       const res = await C().callGeminiJSON(prompt, {
@@ -336,6 +376,17 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
         signal: genAbortCtrl.signal
       });
       if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
+      if (!res.meta_tags || typeof res.meta_tags !== 'object') res.meta_tags = {};
+      const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
+      if (res.speakers?.A) res.speakers.A.accent = normLoc(res.speakers.A.accent || res.meta_tags.voice_locales?.[0] || div.pickedSeed?.locales?.[0]);
+      if (res.speakers?.B) res.speakers.B.accent = normLoc(res.speakers.B.accent || res.meta_tags.voice_locales?.[1] || div.pickedSeed?.locales?.[1]);
+      if (!Array.isArray(res.meta_tags.voice_locales) || !res.meta_tags.voice_locales.length) {
+        res.meta_tags.voice_locales = [res.speakers?.A?.accent || 'en-GB', res.speakers?.B?.accent || 'en-AU'];
+      }
+      if (!Array.isArray(res.grammar_ids) || !res.grammar_ids.length) {
+        res.grammar_ids = C().normalizeGrammarIds ? C().normalizeGrammarIds(res.meta_tags.grammar_ids) : [];
+      }
+      C().recordGenHistory?.('listening', { ...res.meta_tags, grammar_ids: res.grammar_ids });
       if (res._groundingSources) {
         res.sources = res._groundingSources;
         delete res._groundingSources;
@@ -747,6 +798,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                     </div>
 
                     ${paceRowHtml}
+                    ${C().renderDiversityControls ? C().renderDiversityControls('listening') : ''}
 
                     ${genError ? C().renderApiErrorBanner(genError, {
                       onRetry: 'DTListening.generateExamListening()',
@@ -822,7 +874,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     } else if (stage === 2) {
       root.innerHTML = topBar + renderStage2OneTake();
     } else {
-      root.innerHTML = topBar + renderStage3Xray();
+      const missionBarHtml = C().renderGrammarMissionBar ? C().renderGrammarMissionBar('DTListening.clearGrammarMission()') : '';
+      root.innerHTML = (missionBarHtml ? `<div class="mb-3">${missionBarHtml}</div>` : '') + topBar + renderStage3Xray();
     }
   }
 
@@ -1268,10 +1321,37 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               ${portablePat ? (() => {
                 const patSaved = C().hasGrammarVaultItem?.(portablePat.formula || seg.text);
                 const patBtn = `<button type="button" onclick="DTListening.savePatternToGrammarVault('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold whitespace-nowrap" style="${patSaved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--accent-soft);color:var(--accent-hover);'}">${patSaved ? '✓ 已收句型' : '+ 收藏此句型'}</button>`;
+                const segNodeId = portablePat.grammar_node_id || (pack.grammar_ids || [])[0] || '';
+                const nodeBadges = segNodeId && C().renderGrammarNodeBadges ? C().renderGrammarNodeBadges([segNodeId]) : '';
+                const p5Quiz = seg.part5_quiz && Array.isArray(seg.part5_quiz.options) ? seg.part5_quiz : null;
+                const p5St = part5MicroQuizState[seg.seg_id] || null;
                 return `
                   <div class="space-y-2">
-                    <div class="font-bold" style="color:var(--sage);">🗣️ 萬用口說句型遷移</div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <div class="font-bold" style="color:var(--sage);">🗣️ 萬用口說句型遷移</div>
+                      ${nodeBadges}
+                    </div>
                     ${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(portablePat, { headerRightHtml: patBtn }) : `<div class="font-en">${C().escapeHtml(portablePat.formula || '')}</div>`}
+                    ${p5Quiz ? `
+                      <div class="rounded-xl p-3 space-y-2 text-xs" style="background:var(--card);border:1px solid var(--border);">
+                        <div class="font-semibold" style="color:var(--info);">🎯 多益 Part 5 風格微測驗</div>
+                        <div class="font-en" style="color:var(--fg-soft);">${C().escapeHtml(p5Quiz.question)}</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                          ${p5Quiz.options.map(opt => {
+                            const answered = Boolean(p5St);
+                            const isPicked = p5St?.picked === opt;
+                            const isAns = opt === p5Quiz.answer;
+                            let st = 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);';
+                            if (answered) {
+                              if (isAns) st = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);';
+                              else if (isPicked) st = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
+                            }
+                            return `<button type="button" onclick="DTListening.answerPart5MicroQuiz('${C().escapeAttr(seg.seg_id)}','${C().escapeAttr(opt)}','${C().escapeAttr(p5Quiz.answer)}','${C().escapeAttr(segNodeId)}')" class="btn-press py-1.5 px-2.5 rounded-lg font-en text-left text-xs" style="${st}">${C().escapeHtml(opt)}</button>`;
+                          }).join('')}
+                        </div>
+                        ${p5St ? `<div class="font-zh text-[11px]" style="color:${p5St.correct ? 'var(--success)' : 'var(--error)'};">${p5St.correct ? '✓ 答對！已推進文法地圖實戰輸入。' : '✕ 答錯，已標記為 🔥 實戰盲區。'}${C().escapeHtml(p5Quiz.tip || '')}</div>` : ''}
+                      </div>
+                    ` : ''}
                   </div>
                 `;
               })() : ''}
@@ -1560,6 +1640,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               </div>
             `;
           })() : ''}
+          ${C().renderCoachPicksBox ? C().renderCoachPicksBox(pack.curated_picks, { boxId: 'listening_' + (pack.id || 'cur'), sourceLabel: '精聽' }) : ''}
         </div>
       </div>
     `;
@@ -1992,7 +2073,24 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     render();
   }
 
+  function clearGrammarMission() {
+    C().clearActiveGrammarMission?.();
+    render();
+  }
+
+  function answerPart5MicroQuiz(segId, picked, ans, nodeId) {
+    const correct = picked === ans;
+    part5MicroQuizState[segId] = { picked, correct };
+    if (nodeId) {
+      if (correct) C().recordGrammarNodeInput?.(nodeId, 1);
+      else C().setGrammarNodeBlindspot?.(nodeId, true);
+    }
+    render();
+  }
+
   return {
+    clearGrammarMission,
+    answerPart5MicroQuiz,
     render,
     clearAllTimers,
     setSetupMode,

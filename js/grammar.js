@@ -7,7 +7,10 @@ window.DTGrammar = (() => {
   const D = () => window.DTData;
   const V = () => window.DTVoice;
 
-  let activeTab = 'lessons'; // 'lessons' | 'drill' | 'surgery' | 'radar'
+  let activeTab = 'map'; // 'map' | 'lessons' | 'drill' | 'surgery' | 'radar'
+  let mapFilter = 'ALL'; // 'ALL' | 'lv1' | 'toeic' | 'ielts' | 'blindspot'
+  let selectedNodeId = 'G01';
+  let nodeQuizState = {}; // nodeId -> { picked, correct }
   let selectedTag = '#詞性與語態';
   let lessonQuizState = {}; // `${tag}_${idx}` -> { picked, correct }
 
@@ -413,10 +416,17 @@ window.DTGrammar = (() => {
     ]
   };
 
-  function open(tab = 'lessons', focusTag = null) {
-    activeTab = tab;
-    if (focusTag && LESSONS[focusTag]) selectedTag = focusTag;
-    if (tab === 'drill' && !drillItems.length) startDrill(focusTag || 'ALL', false);
+  function open(tab = 'map', focusTag = null) {
+    activeTab = tab || 'map';
+    if (focusTag && /^G(0[1-9]|1[0-9]|2[0-4])$/i.test(String(focusTag).trim())) {
+      const nid = String(focusTag).trim().toUpperCase();
+      activeTab = 'map';
+      selectedNodeId = nid;
+      C().markGrammarNodeConcept?.(nid);
+    } else if (focusTag && LESSONS[focusTag]) {
+      selectedTag = focusTag;
+    }
+    if (activeTab === 'drill' && !drillItems.length) startDrill(focusTag || 'ALL', false);
     const modal = document.getElementById('modal-grammar');
     if (modal) {
       modal.classList.remove('hidden');
@@ -1056,8 +1066,9 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     `;
 
     const tabsHtml = `
-      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl border text-xs" style="background:var(--elevated);border-color:var(--border);">
+      <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl border text-xs" style="background:var(--elevated);border-color:var(--border);">
         ${[
+          { id: 'map', lbl: '24節點總地圖' },
           { id: 'lessons', lbl: '8大微講義' },
           { id: 'drill', lbl: '專項秒殺' },
           { id: 'surgery', lbl: '手術/合併' },
@@ -1072,7 +1083,178 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
 
     let contentHtml = '';
 
-    if (activeTab === 'lessons') {
+    if (activeTab === 'map') {
+      const nodes = C().GRAMMAR_MASTER_NODES || [];
+      const mapState = C().getGrammarMapState ? C().getGrammarMapState() : {};
+      const sum = C().getGrammarMapSummary ? C().getGrammarMapSummary() : { total: 24, output: 0, input: 0, concept: 0, unseen: 24, blindspot: 0 };
+
+      const filteredNodes = nodes.filter(n => {
+        const st = mapState[n.id] || { status: 'unseen', blindspot: false };
+        if (mapFilter === 'lv1') return n.level === 1;
+        if (mapFilter === 'toeic') return n.isToeic;
+        if (mapFilter === 'ielts') return n.isIelts;
+        if (mapFilter === 'blindspot') return Boolean(st.blindspot);
+        return true;
+      });
+
+      const activeNode = C().getGrammarNode?.(selectedNodeId) || filteredNodes[0] || nodes[0];
+      const activeSt = activeNode && C().getGrammarNodeState ? C().getGrammarNodeState(activeNode.id) : { status: 'unseen', inputCount: 0, outputCount: 0, blindspot: false };
+      const qState = activeNode ? nodeQuizState[activeNode.id] : null;
+
+      const statusMeta = {
+        unseen: { label: '未解鎖', color: 'var(--muted)', bar: 'rgba(255,255,255,0.12)' },
+        concept: { label: '概念理解', color: 'var(--info)', bar: 'var(--info)' },
+        input: { label: '實戰輸入', color: 'var(--warning)', bar: 'var(--warning)' },
+        output: { label: '輸出內化', color: 'var(--success)', bar: 'var(--success)' }
+      };
+
+      const levels = [
+        { lv: 1, title: 'Lv.1 英文總文法骨架（G01–G08）' },
+        { lv: 2, title: 'Lv.2 多益精準考點（G09–G16）' },
+        { lv: 3, title: 'Lv.3 雅思高分結構（G17–G24）' }
+      ];
+
+      const gridHtml = levels.map(sec => {
+        const list = filteredNodes.filter(n => n.level === sec.lv);
+        if (!list.length) return '';
+        return `
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold tracking-wide" style="color:var(--muted);">${sec.title}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${list.map(n => {
+                const st = mapState[n.id] || { status: 'unseen', blindspot: false };
+                const sm = statusMeta[st.status] || statusMeta.unseen;
+                const isSel = activeNode && activeNode.id === n.id;
+                return `
+                  <button type="button" onclick="DTGrammar.selectMapNode('${n.id}')"
+                          class="btn-press text-left rounded-xl p-2.5 space-y-1.5 transition-all"
+                          style="background:${isSel ? 'rgba(139,92,246,0.14)' : 'var(--elevated)'};border:1px solid ${isSel ? 'var(--accent)' : 'var(--border)'};">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-[10.5px] font-bold font-mono" style="color:${isSel ? 'var(--accent-hover)' : 'var(--muted)'};">${n.id}</span>
+                      <div class="flex items-center gap-1">
+                        ${n.examTags.slice(0, 2).map(t => `<span class="text-[9.5px] px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.06);color:var(--fg-soft);">${C().escapeHtml(t)}</span>`).join('')}
+                        ${st.blindspot ? `<span class="w-2 h-2 rounded-full shrink-0" style="background:var(--error);" title="實戰盲區"></span>` : ''}
+                      </div>
+                    </div>
+                    <div class="text-xs font-semibold leading-snug font-zh" style="color:var(--fg);">${C().escapeHtml(n.title)}</div>
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                      <div class="flex-1 h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06);">
+                        <div class="h-full rounded-full" style="width:${st.status === 'output' ? 100 : st.status === 'input' ? 70 : st.status === 'concept' ? 38 : 12}%;background:${sm.bar};"></div>
+                      </div>
+                      <span class="text-[10px]" style="color:${sm.color};">${sm.label}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('') || `<div class="v5-elevated p-6 text-center text-xs" style="color:var(--muted);">目前篩選條件下無文法節點（${mapFilter === 'blindspot' ? '太棒了，目前沒有實戰盲區！' : '請切換其他篩選'}）</div>`;
+
+      const diagPanelHtml = activeNode ? `
+        <div class="v5-elevated p-4 space-y-3.5 sticky top-0">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
+                <span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-soft);color:var(--accent-hover);">${activeNode.id} · ${C().escapeHtml(activeNode.levelLabel)}</span>
+                <span class="px-2 py-0.5 rounded-full" style="background:var(--card);color:var(--muted);">${C().escapeHtml(activeNode.vaultTag)}</span>
+                ${activeSt.blindspot ? `<span class="px-2 py-0.5 rounded-full font-semibold" style="background:rgba(248,113,113,0.16);color:var(--error);">🔥 實戰盲區</span>` : ''}
+              </div>
+              <h4 class="text-base font-bold font-zh" style="color:var(--fg);">${C().escapeHtml(activeNode.title)}</h4>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:var(--card);color:${(statusMeta[activeSt.status] || statusMeta.unseen).color};">
+              ${(statusMeta[activeSt.status] || statusMeta.unseen).label}
+            </span>
+          </div>
+
+          <div class="rounded-xl p-3 space-y-1.5 text-xs" style="background:var(--card);border:1px solid var(--border);">
+            <div class="font-semibold" style="color:var(--accent-hover);">💡 母語核心邏輯</div>
+            <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(activeNode.logicZh)}</div>
+            <div class="pt-1 font-en text-[12px] font-semibold" style="color:var(--fg);">公式：${C().escapeHtml(activeNode.formula)}</div>
+          </div>
+
+          <div class="rounded-xl p-3 space-y-1.5 text-xs" style="background:var(--card);border:1px solid var(--border);">
+            <div class="font-en" style="color:var(--error);">❌ ${C().escapeHtml(activeNode.wrongEn)}</div>
+            <div class="font-en font-medium" style="color:var(--success);">✅ ${C().escapeHtml(activeNode.rightEn)}</div>
+            <div class="pt-1 font-zh text-[11.5px] leading-relaxed" style="color:var(--warning);">🛡️ 考試微盲點：${C().escapeHtml(activeNode.trapNoteZh)}</div>
+          </div>
+
+          ${activeNode.quiz ? `
+            <div class="rounded-xl p-3 space-y-2 text-xs" style="background:var(--card);border:1px solid var(--border);">
+              <div class="font-semibold" style="color:var(--fg);">⚡ 即時概念檢測微題</div>
+              <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(activeNode.quiz.q)}</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${activeNode.quiz.opts.map(opt => {
+                  const answered = Boolean(qState);
+                  const isPicked = qState?.picked === opt;
+                  const isAns = opt === activeNode.quiz.ans;
+                  let st = 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);';
+                  if (answered) {
+                    if (isAns) st = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);';
+                    else if (isPicked) st = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
+                  }
+                  return `<button type="button" onclick="DTGrammar.answerMapNodeQuiz('${activeNode.id}','${C().escapeAttr(opt)}')" class="btn-press py-1.5 px-2.5 rounded-lg font-en text-left text-xs font-medium" style="${st}">${C().escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${qState ? `
+                <div class="pt-1 text-[11.5px] font-zh leading-relaxed" style="color:${qState.correct ? 'var(--success)' : 'var(--error)'};">
+                  ${qState.correct ? '✓ 答對！已解除盲區標記。' : '✕ 答錯，已標記為 🔥 實戰盲區。'}${C().escapeHtml(activeNode.quiz.tip)}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="rounded-xl p-3 space-y-2" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.28);">
+            <div class="text-xs font-bold" style="color:var(--accent-hover);">🚀 帶著這個文法去實戰</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','reading')" class="btn-press py-2 px-2.5 rounded-xl text-[11.5px] font-semibold text-center" style="background:var(--card);color:var(--fg);border:1px solid var(--border);">📖 去精讀感受</button>
+              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','listening')" class="btn-press py-2 px-2.5 rounded-xl text-[11.5px] font-semibold text-center" style="background:var(--card);color:var(--fg);border:1px solid var(--border);">🎧 去精聽感受</button>
+              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','drama')" class="btn-press py-2 px-2.5 rounded-xl text-[11.5px] font-semibold text-center" style="background:var(--accent);color:var(--accent-fg);">🎭 微短劇開口用</button>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      contentHtml = `
+        <div class="space-y-3.5">
+          <div class="v5-elevated p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold" style="color:var(--fg);">24 節點文法總進度</span>
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span style="color:var(--success);">已掌握 ${sum.output}</span>
+                <span style="color:var(--warning);">實戰中 ${sum.input}</span>
+                <span style="color:var(--info);">概念 ${sum.concept}</span>
+                <span style="color:var(--muted);">未解鎖 ${sum.unseen}</span>
+                <span style="color:var(--error);">🔥 盲區 ${sum.blindspot}</span>
+              </div>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden flex" style="background:var(--card);">
+              <div style="width:${(sum.output / sum.total) * 100}%;background:var(--success);"></div>
+              <div style="width:${(sum.input / sum.total) * 100}%;background:var(--warning);"></div>
+              <div style="width:${(sum.concept / sum.total) * 100}%;background:var(--info);"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+              { id: 'ALL', lbl: `全部 (${nodes.length})` },
+              { id: 'lv1', lbl: 'Lv.1 總文法' },
+              { id: 'toeic', lbl: '🎯 多益考點' },
+              { id: 'ielts', lbl: '🏆 雅思高分' },
+              { id: 'blindspot', lbl: `🔥 實戰盲區 (${sum.blindspot})` }
+            ].map(f => `
+              <button type="button" onclick="DTGrammar.setMapFilter('${f.id}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                style="${mapFilter === f.id ? 'background:var(--accent-soft);border-color:var(--accent);color:var(--accent-hover);' : 'background:var(--elevated);border-color:var(--border);color:var(--muted);'}">${f.lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+            <div class="lg:col-span-7 space-y-3.5">${gridHtml}</div>
+            <div class="lg:col-span-5">${diagPanelHtml}</div>
+          </div>
+        </div>
+      `;
+    } else if (activeTab === 'lessons') {
       const lesson = getActiveLesson(selectedTag);
       const realFixes = getRealFixesForTag(selectedTag);
       contentHtml = `
@@ -1467,6 +1649,56 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     body.innerHTML = `${tabsHtml}${contentHtml}`;
   }
 
+  function setMapFilter(f) {
+    mapFilter = f || 'ALL';
+    render();
+  }
+
+  function selectMapNode(nodeId) {
+    selectedNodeId = nodeId;
+    C().markGrammarNodeConcept?.(nodeId);
+    render();
+  }
+
+  function answerMapNodeQuiz(nodeId, picked) {
+    const node = C().getGrammarNode?.(nodeId);
+    if (!node || !node.quiz) return;
+    const correct = picked === node.quiz.ans;
+    nodeQuizState[nodeId] = { picked, correct };
+    C().setGrammarNodeBlindspot?.(nodeId, !correct);
+    render();
+  }
+
+  function launchMissionToModule(nodeId, targetModule) {
+    const node = C().getGrammarNode?.(nodeId);
+    if (!node) return;
+    C().markGrammarNodeConcept?.(node.id);
+    C().setActiveGrammarMission?.({
+      nodeId: node.id,
+      title: node.title,
+      formula: node.formula,
+      targetModule
+    });
+    close();
+    if (targetModule === 'reading') {
+      window.DTApp?.switchTab?.('reading');
+      setTimeout(() => window.DTReading?.generateAIArticle?.({ fromMission: true }), 80);
+    } else if (targetModule === 'listening') {
+      window.DTApp?.switchTab?.('listening');
+      setTimeout(() => window.DTListening?.generateExamListening?.({ fromMission: true }), 80);
+    } else if (targetModule === 'drama') {
+      if (window.DTDrama?.generateFromExternal) {
+        window.DTDrama.generateFromExternal({
+          targetGrammar: `[${node.id}] ${node.title} (${node.formula})`,
+          targetGrammarNodeId: node.id,
+          sourceLabel: `文法總地圖 · ${node.id}`
+        });
+      } else {
+        C().showToast('微短劇模組尚未就緒');
+      }
+    }
+  }
+
   function setSurgeryInput(v) { surgeryInput = v; }
 
   function sendWeaknessToDrama(tag) {
@@ -1486,6 +1718,10 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     LESSONS,
     open,
     close,
+    setMapFilter,
+    selectMapNode,
+    answerMapNodeQuiz,
+    launchMissionToModule,
     getHomePreview,
     cancelAI,
     retryLastAI,

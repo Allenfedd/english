@@ -141,6 +141,7 @@ window.DTCore = (() => {
       ttsQuotaStats: { datePT: '', models: {} },
       grammarStats: {}, // tag -> { correct, wrong, lastPracticed }
       grammarLessonRead: {}, // tag -> true
+      activeGrammarMission: null, // { nodeId, title, formula, targetModule }
       examDrillCount: 0,
       weekendMockDone: false,
       sprintPlan: '2h',
@@ -223,6 +224,9 @@ window.DTCore = (() => {
         state.ttsQuotaStats = { datePT: '', models: {} };
       }
       if (!['today', 'listening', 'reading', 'vocab'].includes(state.activeTab)) state.activeTab = 'today';
+      if (!state.activeGrammarMission || typeof state.activeGrammarMission !== 'object' || !state.activeGrammarMission.nodeId) {
+        state.activeGrammarMission = null;
+      }
     } else {
       state = base;
     }
@@ -944,9 +948,12 @@ window.DTCore = (() => {
       return { added: false, duplicate: true };
     }
     const today = getTodayStr();
+    const rawNodeId = String(raw.grammar_node_id || raw.grammarNodeId || '').trim().toUpperCase();
+    const validNodeId = /^G(0[1-9]|1[0-9]|2[0-4])$/.test(rawNodeId) ? rawNodeId : '';
     const item = {
       id: 'gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       tag: inferGrammarVaultTag(raw.tag || raw.grammar_tag, `${raw.formula || ''} ${raw.original_sentence || ''}`),
+      grammar_node_id: validNodeId,
       formula: String(raw.formula || raw.pattern || '').trim(),
       original_sentence: String(raw.original_sentence || '').trim(),
       basic_version: String(raw.basic_version || raw.core_trunk_en || '').trim(),
@@ -1874,6 +1881,1086 @@ window.DTCore = (() => {
     });
   }
 
+  /* ============================================================================
+     24-Node Grammar Master Map (GRAMMAR_MASTER_NODES), Quick Drawer & Coach Picks
+     ============================================================================ */
+  const GRAMMAR_MAP_STATE_KEY = 'dt_grammar_map_state';
+
+  const GRAMMAR_MASTER_NODES = [
+    {
+      id: 'G01', level: 1, levelLabel: 'Lv.1 總文法', title: '五大基本骨架與受詞補語',
+      examTags: ['基礎核心'], isToeic: false, isIelts: false, vaultTag: '#強調與平行結構',
+      formula: 'S + V + O + OC (V-ing / adj. / p.p.)',
+      logicZh: '英文一句只能有一個核心動詞。想表達「讓某人／某物保持某種狀態」，直接用 leave / keep / find + 受詞 + 形容詞或分詞當補語，不要連用兩個動詞。',
+      wrongEn: 'The noise made me cannot focus.',
+      rightEn: 'The noise left me unable to focus.',
+      trapNoteZh: '避免中式連用兩個動詞（make me cannot）；leave / keep / find 後常接 adj. 或 V-ing 描述持續狀態。',
+      quiz: { q: 'We found the new onboarding manual surprisingly _____.', opts: ['help', 'helpful', 'helpfully', 'helped'], ans: 'helpful', tip: 'find + O + OC（形容詞），描述手冊的狀態用 helpful。' }
+    },
+    {
+      id: 'G02', level: 1, levelLabel: 'Lv.1 總文法', title: '基礎時態與進行式畫面感',
+      examTags: ['基礎核心'], isToeic: false, isIelts: false, vaultTag: '#時態與完成式時間軸',
+      formula: '常態事實 V / V-s ｜ 當下畫面 be + V-ing',
+      logicZh: '現在簡單式表達長期事實與習慣；進行式則把鏡頭拉近到「此刻正在發生的畫面」。但表認知、擁有、感受的狀態動詞不放進行式。',
+      wrongEn: 'I am knowing the answer to this question.',
+      rightEn: 'I know the answer to this question.',
+      trapNoteZh: '狀態動詞（know, belong, understand, consist）極少用進行式；若用進行式往往帶有「暫時性」特殊語氣。',
+      quiz: { q: 'This heritage building _____ to the city council since 1985.', opts: ['is belonging', 'belongs', 'has belonged', 'was belong'], ans: 'has belonged', tip: 'belong 為狀態動詞不用進行式，且搭配 since 1985 需用完成式 has belonged。' }
+    },
+    {
+      id: 'G03', level: 1, levelLabel: 'Lv.1 總文法', title: '完成式時間軸 (have/had + p.p.)',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#時態與完成式時間軸',
+      formula: 'have/has + p.p.（累積至今） ｜ had + p.p.（過去的過去）',
+      logicZh: '現在完成式不是「過去做過」，而是把「過去累積到現在的影響」綁在一起；過去完成式則是替兩個過去動作排出先後順序。',
+      wrongEn: 'Remote work became a norm in the past decade.',
+      rightEn: 'Remote work has emerged as a norm over the past decade.',
+      trapNoteZh: '看到 over the past decade / since + 過去時間點，務必優先用現在完成式而非單純過去式。',
+      quiz: { q: 'By the time the CEO arrived, the board _____ the merger terms.', opts: ['already approved', 'had already approved', 'has already approved', 'was approving'], ans: 'had already approved', tip: 'arrived 為過去時間點，在這之前已發生的動作須用過去完成式 had already approved。' }
+    },
+    {
+      id: 'G04', level: 1, levelLabel: 'Lv.1 總文法', title: '主動 vs. 被動語態與焦點轉換',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#語氣與情態分寸',
+      formula: 'S(受影響者) + be + p.p. (by 執行者)',
+      logicZh: '英文靠主詞決定資訊焦點：當執行者不重要、顯而易見或想客觀報告結果時，就把受影響的對象推到主詞位置改用被動。',
+      wrongEn: 'A power outage was happened during the live stream.',
+      rightEn: 'A power outage occurred during the live stream.',
+      trapNoteZh: '微盲點：不及物動詞（happen, occur, arrive, consist of, belong to）沒有受詞，絕對不能寫成被動語態！',
+      quiz: { q: 'Unexpected server downtime _____ right after the midnight update.', opts: ['was occurred', 'occurred', 'has been occurred', 'occurring'], ans: 'occurred', tip: 'occur 為不及物動詞，沒有被動語態，故選主動 occurred。' }
+    },
+    {
+      id: 'G05', level: 1, levelLabel: 'Lv.1 總文法', title: '基本關係子句 (who / which / that)',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#分詞與名詞化精簡',
+      formula: 'N + who/which/that + 子句 ｜ N, who/which + 補充說明',
+      logicZh: '關係子句就像名詞後方的「即時標籤」：沒逗號用來縮小範圍（限定），有逗號則是順便補充背景資訊（非限定，不可用 that）。',
+      wrongEn: 'My manager, that works in Tokyo, will visit tomorrow.',
+      rightEn: 'My manager, who works in Tokyo, will visit tomorrow.',
+      trapNoteZh: '逗號後的非限定關係子句絕對不能用 that，人固定用 who，事物固定用 which。',
+      quiz: { q: 'The quarterly audit, _____ took three weeks to complete, revealed no discrepancies.', opts: ['that', 'what', 'which', 'who'], ans: 'which', tip: '逗號後非限定修飾事物 audit，不可用 that 或 what，應選 which。' }
+    },
+    {
+      id: 'G06', level: 1, levelLabel: 'Lv.1 總文法', title: '名詞子句 (that / what / whether)',
+      examTags: ['🎯 多益'], isToeic: true, isIelts: false, vaultTag: '#分詞與名詞化精簡',
+      formula: 'that + [完整句] ｜ what + [缺主詞或受詞的殘缺句]',
+      logicZh: '把整件事包裝成一個大名詞當主詞或受詞。關鍵判斷：that 後面句子結構完整；what 自帶先行詞（= the thing that），後面必缺主詞或受詞。',
+      wrongEn: 'That matters most is how quickly we adapt.',
+      rightEn: 'What matters most is how quickly we adapt.',
+      trapNoteZh: '破題秒判：空格前面沒名詞，後面又缺主詞／受詞（如 ___ matters / ___ he said），直接選 what。',
+      quiz: { q: '_____ the client requested during the call has been added to the contract.', opts: ['That', 'What', 'Which', 'Whether'], ans: 'What', tip: 'requested 後面缺少受詞，且句首無先行詞，應選自帶先行詞的 What。' }
+    },
+    {
+      id: 'G07', level: 1, levelLabel: 'Lv.1 總文法', title: '不定詞 (to V) vs. 動名詞 (V-ing)',
+      examTags: ['🎯 多益'], isToeic: true, isIelts: false, vaultTag: '#分詞與名詞化精簡',
+      formula: 'V + to V（未來目的） ｜ V + V-ing（已發生／抽象經驗）',
+      logicZh: 'to V 指向「還沒發生的未來目的或意圖」；V-ing 則像把動作拍成一張靜態照片當名詞用，常搭配避開、考慮、承認等動詞。',
+      wrongEn: 'We should avoid to make hasty promises to clients.',
+      rightEn: 'We should avoid making hasty promises to clients.',
+      trapNoteZh: '多益高頻固定接 V-ing 動詞：avoid, consider, suggest, postpone, admit, appreciate, look forward to。',
+      quiz: { q: 'The committee is considering _____ the submission deadline by one week.', opts: ['extend', 'to extend', 'extending', 'extended'], ans: 'extending', tip: 'consider 後方習慣接動名詞 V-ing 作受詞，故選 extending。' }
+    },
+    {
+      id: 'G08', level: 1, levelLabel: 'Lv.1 總文法', title: '情態助動詞與語氣分寸',
+      examTags: ['🏆 雅思', '口說必備'], isToeic: false, isIelts: true, vaultTag: '#語氣與情態分寸',
+      formula: 'could / might / would / should + 原形動詞',
+      logicZh: '英文的禮貌與說服力不靠敬語，而靠「拉開距離」：用過去式形態的 could / might / would 軟化請求、提出建議或保留推測空間。',
+      wrongEn: 'You must send me the file right now.',
+      rightEn: 'Could you possibly send over the file when you get a chance?',
+      trapNoteZh: '口說與寫作過度使用 must / will 會顯得武斷；改用 could / might / would 能瞬間提升專業度與語氣分寸。',
+      quiz: { q: 'Given the tight budget, we _____ want to scale back the initial rollout.', opts: ['must', 'might', 'ought', 'shall'], ans: 'might', tip: '提出委婉、保留彈性的專業建議時，用 might want to 最自然得體。' }
+    },
+    {
+      id: 'G09', level: 2, levelLabel: 'Lv.2 多益專攻', title: '詞性位置秒判（名／動／形／副）',
+      examTags: ['🎯 多益必考'], isToeic: true, isIelts: false, vaultTag: '#強調與平行結構',
+      formula: '限定詞 + [副詞] + [形容詞] + 名詞 ｜ 連綴動詞 + 形容詞',
+      logicZh: '多益 Part 5 最快得分題：先看空格前後 2 個字判斷詞性需求。名詞前放形容詞，動詞或形容詞前放副詞；連綴動詞後接形容詞而非副詞。',
+      wrongEn: 'The new workflow remains stably after the update.',
+      rightEn: 'The new workflow remains stable after the update.',
+      trapNoteZh: '連綴動詞（remain, seem, appear, become, feel）後面直接接形容詞當主詞補語，不可誤選 -ly 副詞；注意複合名詞（如 safety regulations）。',
+      quiz: { q: 'Customer retention rates remained _____ high despite the price adjustment.', opts: ['remark', 'remarkable', 'remarkably', 'remarked'], ans: 'remarkably', tip: '空格修飾後方的形容詞 high，修飾形容詞需用副詞 remarkably。' }
+    },
+    {
+      id: 'G10', level: 2, levelLabel: 'Lv.2 多益專攻', title: '長修飾語下的主詞動詞一致',
+      examTags: ['🎯 多益高頻'], isToeic: true, isIelts: false, vaultTag: '#強調與平行結構',
+      formula: '真主詞 + [介係詞片語 / 關係子句] + 對應單複數動詞',
+      logicZh: '長句常在主詞後面塞滿介係詞片語干擾視線。把 of / in / with 開頭的修飾語括號刪掉，就能瞬間鎖定真主詞決定單複數。',
+      wrongEn: 'The number of remote applicants have surged this year.',
+      rightEn: 'The number of remote applicants has surged this year.',
+      trapNoteZh: '微盲點：the number of + 複數名詞接「單數」動詞；a number of + 複數名詞（＝許多）接「複數」動詞；each / every / anyone 恆單數。',
+      quiz: { q: 'A growing number of commuters _____ switching to electric scooters.', opts: ['is', 'are', 'has', 'was'], ans: 'are', tip: 'a number of 意為「許多」，主詞為複數 commuters，故動詞選複數 are。' }
+    },
+    {
+      id: 'G11', level: 2, levelLabel: 'Lv.2 多益專攻', title: '介係詞 vs. 連接詞陷阱',
+      examTags: ['🎯 多益必考'], isToeic: true, isIelts: false, vaultTag: '#轉折與對比',
+      formula: 'Although / While / Because + [S + V] ｜ Despite / During / Because of + [N / V-ing]',
+      logicZh: '中文都翻成「雖然／因為／在…期間」，但英文嚴格區分後方接「完整子句（有主詞動詞）」還是「名詞片語」。看懂空格後方有沒有動詞就秒解。',
+      wrongEn: 'Despite the budget was cut, the team delivered.',
+      rightEn: 'Despite the budget cut, the team delivered.',
+      trapNoteZh: '高頻對照組：despite / in spite of vs. although；during vs. while；due to / because of vs. because / since。',
+      quiz: { q: '_____ several minor delays, the construction wrapped up ahead of schedule.', opts: ['Although', 'Even though', 'Despite', 'Whereas'], ans: 'Despite', tip: '空格後方為名詞片語 several minor delays（無動詞），須選介係詞 Despite。' }
+    },
+    {
+      id: 'G12', level: 2, levelLabel: 'Lv.2 多益專攻', title: '讓步與對比結構 (While / Whereas)',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#轉折與對比',
+      formula: 'While / Whereas + 子句 A, 子句 B（絕不加 but）',
+      logicZh: '想在同一句內呈現「兩邊張力或反差」，用 While 或 Whereas 放在句首或句中，比單調的 but 更有說服力與寫作層次。',
+      wrongEn: 'Although the interface looks sleek, but it crashes often.',
+      rightEn: 'While the interface looks sleek, it crashes under heavy load.',
+      trapNoteZh: '鐵律：英文一句只能有一個連接詞，嚴禁 Although / While ..., but ... 連用！',
+      quiz: { q: 'Eastern branches saw flat sales, _____ western outlets posted a 20% gain.', opts: ['despite', 'whereas', 'however', 'during'], ans: 'whereas', tip: '前後皆為完整子句且中間僅有逗號，須用對比連接詞 whereas（however 無法單獨連接兩子句）。' }
+    },
+    {
+      id: 'G13', level: 2, levelLabel: 'Lv.2 多益專攻', title: '條件句與商務假設省略',
+      examTags: ['🎯 多益必考'], isToeic: true, isIelts: false, vaultTag: '#因果與條件假設',
+      formula: 'Should you need... (= If you should need...) ｜ recommend/require that S + (should) + V原形',
+      logicZh: '商務書信常把 If 拿掉並將 should 提前倒裝，語氣立刻變正式；另外在「建議／要求」類動詞後的 that 子句，動詞必須保持原形。',
+      wrongEn: 'HR requires that every intern submits a weekly log.',
+      rightEn: 'HR requires that every intern submit a weekly log.',
+      trapNoteZh: '微盲點：require / recommend / suggest / insist that S + V原形（省略 should，第三人稱單數也不加 -s）。',
+      quiz: { q: '_____ you require any further assistance, please contact our support desk.', opts: ['If', 'Should', 'Were', 'Had'], ans: 'Should', tip: '後方條件句用原形動詞 require 且為真實未來條件，If you should require 省略 if 倒裝為 Should you require。' }
+    },
+    {
+      id: 'G14', level: 2, levelLabel: 'Lv.2 多益專攻', title: '比較級、倍數與程度修飾',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#強調與平行結構',
+      formula: 'much / far / significantly + 比較級 ｜ The + 比較級..., the + 比較級...',
+      logicZh: '想強調「好得多／快得多」，不能用 very 修飾比較級，必須換成 much / far / considerably / significantly；表達「越…越…」則用雙重比較級對稱。',
+      wrongEn: 'This workflow is very faster than the old one.',
+      rightEn: 'This workflow is significantly faster than the old one.',
+      trapNoteZh: 'very 只能修飾原級形容詞（very fast），修飾比較級（faster）一定要用 much / far / even / significantly。',
+      quiz: { q: 'The revised proposal is _____ more cost-effective than our initial draft.', opts: ['very', 'so', 'considerably', 'too'], ans: 'considerably', tip: '修飾比較級 more cost-effective 需用程度副詞 considerably，不可用 very/so/too。' }
+    },
+    {
+      id: 'G15', level: 2, levelLabel: 'Lv.2 多益專攻', title: '分詞形容詞與使役動詞',
+      examTags: ['🎯 多益高頻'], isToeic: true, isIelts: false, vaultTag: '#因果與條件假設',
+      formula: 'V-ing（令人…） vs. V-ed（感到…） ｜ make/have/get + O + V / p.p.',
+      logicZh: 'V-ing 與 V-ed 的本質是「主動發出影響」vs.「被動接受感受」；使役動詞則看受詞與動作的關係：主動執行用原形（get 用 to V），被動被處理用 p.p.。',
+      wrongEn: 'I need to get my laptop repair before the trip.',
+      rightEn: 'I need to get my laptop repaired before the trip.',
+      trapNoteZh: 'laptop 是「被修理」，因此 make / have / get + 物體受詞時，後方一律用過去分詞 p.p.。',
+      quiz: { q: 'We should have the legal team _____ the NDA before signing.', opts: ['review', 'to review', 'reviewed', 'reviewing'], ans: 'review', tip: 'the legal team 主動審閱文件，且使役動詞 have + 人 + 原形動詞，故選 review。' }
+    },
+    {
+      id: 'G16', level: 2, levelLabel: 'Lv.2 多益專攻', title: '平行結構與對等連接詞',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#強調與平行結構',
+      formula: 'not only A but also B ｜ both A and B ｜ A rather than B（A、B 詞性對稱）',
+      logicZh: '對等連接詞就像天平兩端：左邊放名詞、右邊就得放名詞；左邊是 V-ing、右邊也要是 V-ing，對稱齊整句子才有力道。',
+      wrongEn: 'The app focuses on speed, security, and to save battery.',
+      rightEn: 'The app focuses on speed, security, and battery efficiency.',
+      trapNoteZh: '檢查清單：看到 and / or / rather than / not only... but also，立刻回頭核對前後詞性與不定詞/動名詞是否一致。',
+      quiz: { q: 'The workshop aims to boost confidence rather than _____ grammar rules.', opts: ['memorize', 'memorizing', 'memorized', 'to memorizing'], ans: 'memorize', tip: 'rather than 連接前後對稱動詞，前方為 to boost（不定詞），後方對稱省略 to 用原形 memorize。' }
+    },
+    {
+      id: 'G17', level: 3, levelLabel: 'Lv.3 雅思高分', title: '動名詞片語當主詞與名詞化',
+      examTags: ['🏆 雅思 7.0+'], isToeic: false, isIelts: true, vaultTag: '#分詞與名詞化精簡',
+      formula: '[V-ing + O] + 單數動詞 ｜ 抽象名詞化主詞（如 The proliferation of...）',
+      logicZh: '雅思 GRA 7.0+ 關鍵：少用冗長的 If you... 或 People who...，直接把動作打包成 V-ing 主詞或名詞化片語，句子立刻變得緊湊又有學術重量。',
+      wrongEn: 'If you haul half your living room on a trip, it is exhausting.',
+      rightEn: 'Hauling half your living room on a trip drains your energy.',
+      trapNoteZh: '微盲點：動名詞片語當主詞接單數動詞；泛指複數可數名詞（如 commuters）不加 the，不可數抽象名詞（information, traffic）不可加 a/an 或 -s。',
+      quiz: { q: '_____ public transit subsidies often encourages commuters to leave cars at home.', opts: ['Expand', 'Expanding', 'Expanded', 'To expanding'], ans: 'Expanding', tip: '句子需要名詞化的主詞片語，用動名詞 Expanding 當主詞接單數動詞 encourages。' }
+    },
+    {
+      id: 'G18', level: 3, levelLabel: 'Lv.3 雅思高分', title: '分詞構句與關係子句簡化',
+      examTags: ['🏆 雅思 7.0+'], isToeic: false, isIelts: true, vaultTag: '#分詞與名詞化精簡',
+      formula: 'V-ing / p.p. + ..., S + V ｜ N + V-ing / p.p.（省略 who/which is）',
+      logicZh: '把重複的主詞與關代拆掉，留下最精煉的 V-ing（主動／造成結果）或 p.p.（被動／背景驅動），能大幅拉高長句資訊密度。',
+      wrongEn: 'Because the market was driven by AI, it grew rapidly.',
+      rightEn: 'Driven largely by AI adoption, the market expanded rapidly.',
+      trapNoteZh: '使用句首分詞構句時，後方主要子句的主詞必須就是該分詞動作的發出者或承受者，避免懸垂分詞錯位。',
+      quiz: { q: '_____ in downtown Taipei, the coworking space attracts freelancers from across Asia.', opts: ['Locating', 'Located', 'To locate', 'Locate'], ans: 'Located', tip: '主詞 the coworking space 與 locate 為被動關係（座落於），故用過去分詞 Located。' }
+    },
+    {
+      id: 'G19', level: 3, levelLabel: 'Lv.3 雅思高分', title: '非真實假設與遺憾語氣',
+      examTags: ['🏆 雅思 7.0+', '口說高分'], isToeic: false, isIelts: true, vaultTag: '#因果與條件假設',
+      formula: 'If S + had + p.p., S + would have + p.p. ｜ I wish S + had + p.p.',
+      logicZh: '用「時態往後退一格」向聽者發出訊號：這不是真實發生過的事，而是腦中的反思、後悔或假想情境。',
+      wrongEn: 'I wish I listened to your advice last month.',
+      rightEn: "I wish I'd listened to your advice last month.",
+      trapNoteZh: '對「過去」的遺憾要用 had + p.p.（I wish I had known / Had I checked earlier...），不能只用過去簡單式。',
+      quiz: { q: 'If the team _____ the backup earlier, we wouldn’t have lost the client logs.', opts: ['tested', 'had tested', 'has tested', 'would test'], ans: 'had tested', tip: '與過去事實相反的第三類條件句（結果句為 wouldn\'t have lost），條件子句須用 had tested。' }
+    },
+    {
+      id: 'G20', level: 3, levelLabel: 'Lv.3 雅思高分', title: '學術與職場委婉語氣 (Hedging)',
+      examTags: ['🏆 雅思 7.0+'], isToeic: false, isIelts: true, vaultTag: '#語氣與情態分寸',
+      formula: 'tend to / is likely to / arguably / to some extent',
+      logicZh: '高分寫作與成熟職場溝通忌諱「絕對化（always / proves that）」。用 Hedging 留出合理餘地，反而顯得論證嚴謹可信。',
+      wrongEn: 'Social media definitely destroys everyone’s attention span.',
+      rightEn: 'Heavy social media use tends to erode attention spans to some extent.',
+      trapNoteZh: '把 always / everyone / definitely 換成 tends to / arguably / is likely to / in many cases，立馬符合雅思論說文語域。',
+      quiz: { q: 'Urban greenery _____ improve mental well-being, though results vary by neighborhood.', opts: ['must always', 'tends to', 'forces to', 'never fails to'], ans: 'tends to', tip: '後方有 though results vary 保留彈性，前方用 tends to 表「往往傾向於…」最精準。' }
+    },
+    {
+      id: 'G21', level: 3, levelLabel: 'Lv.3 雅思高分', title: '強調句與修辭焦點',
+      examTags: ['🏆 雅思 7.0+'], isToeic: false, isIelts: true, vaultTag: '#強調與平行結構',
+      formula: 'It is [焦點] that... ｜ What [主詞做的事] is... ｜ the very + N',
+      logicZh: '把真正想打臉、反駁或強調的核心資訊放進 It is ... that 或 What ... is 框架裡，就像打上一盞聚光燈，製造強烈說服力。',
+      wrongEn: 'Lack of trust caused the deal to collapse, not price.',
+      rightEn: 'It was a lack of trust, rather than price, that sank the deal.',
+      trapNoteZh: 'It is / was + 被強調部分 + that ...：即使強調時間或地點，連接詞仍常用 that（而非 when/where）。',
+      quiz: { q: 'What most first-time founders underestimate _____ the cost of customer acquisition.', opts: ['are', 'is', 'were', 'being'], ans: 'is', tip: 'What 引導的名詞子句當主詞時，視為單數概念，動詞用 is。' }
+    },
+    {
+      id: 'G22', level: 3, levelLabel: 'Lv.3 雅思高分', title: '否定副詞與強調倒裝',
+      examTags: ['🏆 雅思 7.5+'], isToeic: false, isIelts: true, vaultTag: '#強調與平行結構',
+      formula: 'Not only / Rarely / Seldom / Under no circumstances + 助動詞 + S + V',
+      logicZh: '把否定或極端頻率副詞搬到句首，後面立刻像問句一樣把助動詞（do/did/have/should）提到主詞前，在寫作中適度使用 1 句即可拉高句型多樣性。',
+      wrongEn: 'Rarely we see such a decisive shift in consumer habits.',
+      rightEn: 'Rarely do we see such a decisive shift in consumer habits.',
+      trapNoteZh: '注意時態與助動詞一致：一般動詞現在式要補 do/does，過去式補 did，後方動詞必須還原成原形。',
+      quiz: { q: 'Under no circumstances _____ confidential client data be shared externally.', opts: ['should', 'must to', 'does', 'are'], ans: 'should', tip: '否定片語 Under no circumstances 置句首須倒裝，搭配被動原形 be shared 選情態助動詞 should。' }
+    },
+    {
+      id: 'G23', level: 3, levelLabel: 'Lv.3 雅思高分', title: '進階關係詞與長句銜接',
+      examTags: ['🏆 雅思 7.5+'], isToeic: false, isIelts: true, vaultTag: '#轉折與對比',
+      formula: 'whereby / in which ｜ 數量詞 + of which / of whom',
+      logicZh: '用「介係詞 + 關代」或「數量詞 + of which/whom」把兩個相關句子優雅縫合，徹底根除中式英文最常犯的「逗號直接連兩句（Comma Splice）」。',
+      wrongEn: 'The city built 12 parks, most of them are near schools.',
+      rightEn: 'The city built 12 parks, most of which are near schools.',
+      trapNoteZh: '微盲點：逗號後面若直接寫 most of them are... 會造成兩句相撞；把 them 換成關代 which（人用 whom）才合法。',
+      quiz: { q: 'The company runs a mentorship program, _____ new hires shadow senior leads.', opts: ['whereby', 'which', 'that', 'whom'], ans: 'whereby', tip: '表「藉此機制／系統…」連接完整子句說明制度運作方式，選關係副詞 whereby（= by which）。' }
+    },
+    {
+      id: 'G24', level: 3, levelLabel: 'Lv.3 雅思口說', title: '口語自然省略與話語標記',
+      examTags: ['🏆 雅思口說', '母語語感'], isToeic: false, isIelts: true, vaultTag: '#語氣與情態分寸',
+      formula: 'Not that I mind... / Mind you, ... / Come to think of it, ...',
+      logicZh: '真實母語對話不會每句都主詞動詞齊全。善用話語標記（Discourse Markers）與自然省略轉折，能讓口說流暢度與互動感瞬間逼近母語者。',
+      wrongEn: 'Although I do not care about it, I still want to say that...',
+      rightEn: 'Not that I mind, mind you—come to think of it, we should double-check.',
+      trapNoteZh: '口說流暢關鍵在於「邊想邊銜接」：用 Come to think of it（話說回來）、Mind you（不過話說回來）爭取思考時間而不冷場。',
+      quiz: { q: 'The café was pricey. _____, the espresso was worth every cent.', opts: ['Mind you', 'Whereby', 'Despite', 'In order that'], ans: 'Mind you', tip: '口語中用來補充「不過說真的／話雖如此」的轉折話語標記，選 Mind you 最道地。' }
+    }
+  ];
+
+  function getGrammarNode(nodeId) {
+    const id = String(nodeId || '').trim().toUpperCase();
+    return GRAMMAR_MASTER_NODES.find(n => n.id === id) || null;
+  }
+
+  function normalizeGrammarIds(rawIds) {
+    if (!Array.isArray(rawIds)) return [];
+    const seen = new Set();
+    const out = [];
+    rawIds.forEach(raw => {
+      const id = String(raw || '').trim().toUpperCase();
+      if (/^G(0[1-9]|1[0-9]|2[0-4])$/.test(id) && !seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    });
+    return out;
+  }
+
+  function getGrammarMapState() {
+    try {
+      const raw = localStorage.getItem(GRAMMAR_MAP_STATE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveGrammarMapState(mapObj) {
+    try {
+      localStorage.setItem(GRAMMAR_MAP_STATE_KEY, JSON.stringify(mapObj || {}));
+    } catch (e) {}
+  }
+
+  function getGrammarNodeState(nodeId) {
+    const map = getGrammarMapState();
+    const rec = map[nodeId];
+    return {
+      status: rec && ['unseen', 'concept', 'input', 'output'].includes(rec.status) ? rec.status : 'unseen',
+      inputCount: Number(rec?.inputCount) || 0,
+      outputCount: Number(rec?.outputCount) || 0,
+      blindspot: Boolean(rec?.blindspot),
+      lastPracticed: Number(rec?.lastPracticed) || 0
+    };
+  }
+
+  function markGrammarNodeConcept(nodeId) {
+    if (!getGrammarNode(nodeId)) return null;
+    const map = getGrammarMapState();
+    const cur = getGrammarNodeState(nodeId);
+    if (cur.status === 'unseen') cur.status = 'concept';
+    cur.lastPracticed = Date.now();
+    map[nodeId] = cur;
+    saveGrammarMapState(map);
+    return cur;
+  }
+
+  function recordGrammarNodeInput(nodeId, delta = 1) {
+    if (!getGrammarNode(nodeId)) return null;
+    const map = getGrammarMapState();
+    const cur = getGrammarNodeState(nodeId);
+    cur.inputCount = Math.max(0, cur.inputCount + delta);
+    if (cur.status === 'unseen' || cur.status === 'concept') cur.status = 'input';
+    cur.lastPracticed = Date.now();
+    map[nodeId] = cur;
+    saveGrammarMapState(map);
+    return cur;
+  }
+
+  function recordGrammarNodeOutput(nodeId, delta = 1) {
+    if (!getGrammarNode(nodeId)) return null;
+    const map = getGrammarMapState();
+    const cur = getGrammarNodeState(nodeId);
+    cur.outputCount = Math.max(0, cur.outputCount + delta);
+    cur.status = 'output';
+    cur.blindspot = false;
+    cur.lastPracticed = Date.now();
+    map[nodeId] = cur;
+    saveGrammarMapState(map);
+    return cur;
+  }
+
+  function setGrammarNodeBlindspot(nodeId, isBlindspot) {
+    if (!getGrammarNode(nodeId)) return null;
+    const map = getGrammarMapState();
+    const cur = getGrammarNodeState(nodeId);
+    cur.blindspot = Boolean(isBlindspot);
+    if (cur.status === 'unseen') cur.status = 'concept';
+    cur.lastPracticed = Date.now();
+    map[nodeId] = cur;
+    saveGrammarMapState(map);
+    return cur;
+  }
+
+  function getGrammarMapSummary() {
+    const counts = { total: GRAMMAR_MASTER_NODES.length, output: 0, input: 0, concept: 0, unseen: 0, blindspot: 0 };
+    GRAMMAR_MASTER_NODES.forEach(n => {
+      const st = getGrammarNodeState(n.id);
+      counts[st.status] = (counts[st.status] || 0) + 1;
+      if (st.blindspot) counts.blindspot += 1;
+    });
+    return counts;
+  }
+
+  function getActiveGrammarMission() {
+    const s = getState();
+    return s.activeGrammarMission && s.activeGrammarMission.nodeId ? s.activeGrammarMission : null;
+  }
+
+  function setActiveGrammarMission(mission) {
+    const s = getState();
+    if (!mission || !mission.nodeId) {
+      s.activeGrammarMission = null;
+    } else {
+      const node = getGrammarNode(mission.nodeId);
+      s.activeGrammarMission = {
+        nodeId: node ? node.id : mission.nodeId,
+        title: mission.title || node?.title || '',
+        formula: mission.formula || node?.formula || '',
+        targetModule: mission.targetModule || ''
+      };
+    }
+    saveState();
+    return s.activeGrammarMission;
+  }
+
+  function clearActiveGrammarMission() {
+    const s = getState();
+    if (!s.activeGrammarMission) return;
+    s.activeGrammarMission = null;
+    saveState();
+  }
+
+  function renderGrammarMissionBar(clearFnExpr = 'DTCore.clearActiveGrammarMission()') {
+    const m = getActiveGrammarMission();
+    if (!m) return '';
+    return `
+      <div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs"
+           style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.34);">
+        <div class="min-w-0 flex-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-semibold" style="color:var(--accent-hover);">🎯 本次特訓目標：[${escapeHtml(m.nodeId)} ${escapeHtml(m.title)}]</span>
+          <span class="font-en text-[11px] truncate" style="color:var(--fg-soft);">${escapeHtml(m.formula)}</span>
+          <span class="text-[11px]" style="color:var(--muted);">｜ 完成復盤或造句即可推進地圖熟練度</span>
+        </div>
+        <button type="button" onclick="${clearFnExpr}" class="btn-press shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium"
+                style="background:var(--elevated);color:var(--muted);border:1px solid var(--border);">× 結束特訓</button>
+      </div>
+    `;
+  }
+
+  function renderGrammarNodeBadges(rawIds, opts = {}) {
+    const ids = normalizeGrammarIds(rawIds);
+    if (!ids.length) return '';
+    const mapState = getGrammarMapState();
+    return `<div class="flex flex-wrap items-center gap-1.5 ${opts.className || ''}">` + ids.map(id => {
+      const node = getGrammarNode(id);
+      if (!node) return '';
+      const st = mapState[id] || { status: 'unseen', blindspot: false };
+      const examTag = node.examTags[0] || '';
+      const isBlind = Boolean(st.blindspot);
+      const pillStyle = isBlind
+        ? 'background:rgba(248,113,113,0.14);color:var(--error);border:1px solid rgba(248,113,113,0.35);'
+        : 'background:rgba(139,92,246,0.12);color:var(--accent-hover);border:1px solid rgba(139,92,246,0.28);';
+      return `<button type="button" onclick="DTCore.openGrammarQuickDrawer('${escapeAttr(id)}')" class="btn-press inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold" style="${pillStyle}" title="點擊開啟快速文法復習">${isBlind ? '🔥 ' : ''}${escapeHtml(id)} ${escapeHtml(node.title)}${examTag ? ` · ${escapeHtml(examTag)}` : ''}</button>`;
+    }).join('') + `</div>`;
+  }
+
+  function closeGrammarQuickDrawer() {
+    const el = document.getElementById('dt-grammar-quick-drawer');
+    if (el) el.remove();
+  }
+
+  function openGrammarQuickDrawer(nodeId) {
+    const node = getGrammarNode(nodeId);
+    if (!node) return;
+    markGrammarNodeConcept(node.id);
+    const st = getGrammarNodeState(node.id);
+    const statusLabels = {
+      unseen: { text: '未解鎖', pct: 10, color: 'var(--muted)' },
+      concept: { text: '概念理解', pct: 35, color: 'var(--info)' },
+      input: { text: `實戰輸入 (${st.inputCount}次)`, pct: 70, color: 'var(--warning)' },
+      output: { text: `輸出內化 (${st.outputCount}次)`, pct: 100, color: 'var(--success)' }
+    };
+    const meta = statusLabels[st.status] || statusLabels.concept;
+
+    closeGrammarQuickDrawer();
+    const wrap = document.createElement('div');
+    wrap.id = 'dt-grammar-quick-drawer';
+    wrap.className = 'fixed inset-0 z-50 flex justify-end';
+    wrap.style.background = 'rgba(0,0,0,0.58)';
+    wrap.onclick = (e) => { if (e.target === wrap) closeGrammarQuickDrawer(); };
+    wrap.innerHTML = `
+      <aside class="w-full max-w-md h-full overflow-y-auto p-5 space-y-4 flex flex-col justify-between"
+             style="background:var(--card);border-left:1px solid var(--border);box-shadow:-12px 0 36px rgba(0,0,0,0.45);">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
+                <span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-soft);color:var(--accent-hover);">${escapeHtml(node.id)} · ${escapeHtml(node.levelLabel)}</span>
+                ${node.examTags.map(t => `<span class="px-2 py-0.5 rounded-full" style="background:var(--elevated);color:var(--fg-soft);">${escapeHtml(t)}</span>`).join('')}
+                ${st.blindspot ? `<span class="px-2 py-0.5 rounded-full font-semibold" style="background:rgba(248,113,113,0.16);color:var(--error);">🔥 實戰盲區</span>` : ''}
+              </div>
+              <h3 class="text-base font-bold font-zh" style="color:var(--fg);">${escapeHtml(node.title)}</h3>
+            </div>
+            <button type="button" onclick="DTCore.closeGrammarQuickDrawer()" class="btn-press w-8 h-8 rounded-xl text-sm shrink-0" style="background:var(--elevated);color:var(--muted);">✕</button>
+          </div>
+
+          <div class="rounded-xl p-3 space-y-1.5" style="background:var(--elevated);border:1px solid var(--border);">
+            <div class="flex items-center justify-between text-[11px]">
+              <span style="color:var(--muted);">4 階熟練度</span>
+              <span class="font-semibold" style="color:${meta.color};">${meta.text}</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08);">
+              <div class="h-full rounded-full transition-all" style="width:${meta.pct}%;background:${meta.color};"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-3.5 space-y-2 text-xs leading-relaxed" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="font-semibold" style="color:var(--accent-hover);">💡 核心母語邏輯</div>
+            <div class="font-zh" style="color:var(--fg-soft);">${escapeHtml(node.logicZh)}</div>
+            <div class="pt-1 font-en text-[12px] font-semibold" style="color:var(--fg);">${escapeHtml(node.formula)}</div>
+          </div>
+
+          <div class="rounded-xl p-3.5 space-y-2 text-xs" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="font-en" style="color:var(--error);">❌ ${escapeHtml(node.wrongEn)}</div>
+            <div class="font-en font-medium" style="color:var(--success);">✅ ${escapeHtml(node.rightEn)}</div>
+            <div class="pt-1 font-zh text-[11.5px] leading-relaxed" style="color:var(--warning);">🛡️ ${escapeHtml(node.trapNoteZh)}</div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color:var(--border);">
+          <button type="button" onclick="DTCore.closeGrammarQuickDrawer()" class="btn-press px-3 py-2 rounded-xl text-xs font-medium" style="background:var(--elevated);color:var(--muted);">繼續目前學習</button>
+          <button type="button" onclick="DTCore.closeGrammarQuickDrawer();window.DTGrammar?.open('map','${escapeAttr(node.id)}')" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--accent);">進入完整文法實驗室 →</button>
+        </div>
+      </aside>
+    `;
+    document.body.appendChild(wrap);
+  }
+
+  /* ---- Coach Picks Box (3-layer filter + map weighting + Regional Slang Split + Atomic Triage) ---- */
+  const COACH_PICK_BLACKLIST = new Set([
+    'the very', 'such as', 'however', 'therefore', 'moreover', 'in addition',
+    'for example', 'for instance', 'a lot of', 'lots of', 'kind of', 'sort of',
+    'because of', 'in fact', 'of course', 'as well', 'and so on'
+  ]);
+
+  const _coachPicksRegistry = {};
+
+  function _normalizePickTarget(pick) {
+    const t = String(pick?.target_vault || '').toLowerCase().trim();
+    if (t === 'word' || t === 'idiom' || t === 'grammar') return t;
+    const badge = String(pick?.reason_badge || '');
+    if (badge.includes('句型') || badge.includes('文法') || pick?.grammar_node_id || pick?.formula) return 'grammar';
+    if (badge.includes('搭配') || badge.includes('口頭禪') || badge.includes('慣用')) return 'idiom';
+    return 'word';
+  }
+
+  function _filterAndWeightCoachPicks(rawPicks) {
+    if (!Array.isArray(rawPicks) || !rawPicks.length) return [];
+    const s = getState();
+    const existingWords = new Set((s.words || []).filter(w => w.type !== 'sentence_fix').map(w => normalizeKey(w.word)));
+    const mapState = getGrammarMapState();
+    const seenKeys = new Set();
+    const processed = [];
+
+    rawPicks.forEach((raw, idx) => {
+      if (!raw || typeof raw !== 'object') return;
+      const expr = String(raw.expr || raw.word || raw.phrase || raw.formula || '').trim();
+      const nk = normalizeKey(expr);
+      if (!nk || COACH_PICK_BLACKLIST.has(nk) || window.DTData?.A1_A2_BLOCKLIST?.has(nk)) return;
+      if (seenKeys.has(nk)) return;
+
+      const target = _normalizePickTarget(raw);
+      if (target === 'word' && existingWords.has(nk)) return;
+      if (target === 'idiom' && hasIdiomVaultItem(expr)) return;
+      if (target === 'grammar' && hasGrammarVaultItem(raw.original_sentence || expr, raw.formula || expr)) return;
+
+      seenKeys.add(nk);
+      const nodeIdRaw = String(raw.grammar_node_id || '').trim().toUpperCase();
+      const nodeId = /^G(0[1-9]|1[0-9]|2[0-4])$/.test(nodeIdRaw) ? nodeIdRaw : '';
+      const nodeSt = nodeId ? (mapState[nodeId] || { status: 'unseen', blindspot: false }) : null;
+
+      let priority = 2;
+      let mapBadge = '';
+      if (target === 'grammar' && nodeId) {
+        if (nodeSt?.blindspot) {
+          priority = 0;
+          mapBadge = `🔥 補齊盲區 ${nodeId}`;
+        } else if (!nodeSt || nodeSt.status === 'unseen') {
+          priority = 1;
+          mapBadge = `🆕 解鎖 ${nodeId}`;
+        }
+      }
+
+      const isRegionalSlang = Boolean(raw.is_regional_slang);
+      const regionBadge = String(raw.region_badge || '').trim();
+
+      processed.push({
+        _idx: idx,
+        target,
+        expr,
+        formula: String(raw.formula || (target === 'grammar' ? expr : '')).trim(),
+        zh: String(raw.zh || raw.zh_def || raw.meaning_zh || '').trim(),
+        casual_alt: String(raw.casual_alt || raw.register_contrast || '').trim(),
+        reason_badge: String(raw.reason_badge || (target === 'word' ? '✨ 替換平庸詞' : target === 'idiom' ? '💬 母語口頭禪' : '📐 句型升級公式')).trim(),
+        tag: String(raw.tag || '').trim(),
+        grammar_node_id: nodeId,
+        example_en: String(raw.example_en || raw.original_sentence || '').trim(),
+        why_used_zh: String(raw.why_used_zh || raw.tip || '').trim(),
+        anti_literal_tip_zh: String(raw.anti_literal_tip_zh || '').trim(),
+        isRegionalSlang,
+        regionBadge,
+        mapBadge,
+        priority,
+        selected: !isRegionalSlang
+      });
+    });
+
+    processed.sort((a, b) => a.priority - b.priority);
+    return processed.slice(0, 8);
+  }
+
+  function renderCoachPicksBox(rawPicks, context = {}) {
+    const boxId = String(context.boxId || ('cp_' + Math.random().toString(36).slice(2, 8)));
+    const items = _filterAndWeightCoachPicks(rawPicks);
+    if (!items.length) return '';
+
+    _coachPicksRegistry[boxId] = {
+      items,
+      sourceLabel: String(context.sourceLabel || '實戰').trim(),
+      doneSummary: null
+    };
+
+    return `<div id="coach-picks-${escapeAttr(boxId)}" class="rounded-2xl p-4 space-y-3" style="background:var(--elevated);border:1px solid var(--border);">${_buildCoachPicksInnerHtml(boxId)}</div>`;
+  }
+
+  function _buildCoachPicksInnerHtml(boxId) {
+    const entry = _coachPicksRegistry[boxId];
+    if (!entry) return '';
+    if (entry.doneSummary) {
+      return `
+        <div class="flex items-center justify-between gap-2 text-xs font-medium" style="color:var(--success);">
+          <span>${escapeHtml(entry.doneSummary)}</span>
+        </div>
+      `;
+    }
+    const items = entry.items;
+    const selectedCount = items.filter(x => x.selected).length;
+    const groups = [
+      { key: 'word', label: '高階單字' },
+      { key: 'idiom', label: '口語慣用與語塊' },
+      { key: 'grammar', label: '文法與邏輯骨架' }
+    ];
+
+    const groupsHtml = groups.map(g => {
+      const list = items.filter(x => x.target === g.key);
+      if (!list.length) return '';
+      return `
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-semibold" style="color:var(--muted);">${g.label}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${list.map(it => {
+              const active = it.selected;
+              const style = active
+                ? 'background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.45);color:var(--fg);'
+                : 'background:var(--card);border:1px solid var(--border);color:var(--muted);opacity:0.75;';
+              return `
+                <button type="button" onclick="DTCore.toggleCoachPick('${escapeAttr(boxId)}', ${it._idx})"
+                        class="btn-press text-left px-2.5 py-1.5 rounded-xl text-[11.5px] flex flex-wrap items-center gap-1.5 transition-all" style="${style}">
+                  <span style="color:${active ? 'var(--accent-hover)' : 'var(--muted)'};">${active ? '✓' : '☐'}</span>
+                  <span class="font-en font-semibold">${escapeHtml(it.expr)}</span>
+                  ${it.zh ? `<span class="font-zh text-[11px]" style="color:var(--fg-soft);">· ${escapeHtml(it.zh)}</span>` : ''}
+                  ${it.regionBadge ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.06);color:var(--fg-soft);">${escapeHtml(it.regionBadge)}</span>` : ''}
+                  ${it.isRegionalSlang ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full" style="background:rgba(251,191,36,0.12);color:var(--warning);">👂 聽懂辨識</span>` : `<span class="text-[10px] px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.06);color:var(--muted);">${escapeHtml(it.reason_badge)}</span>`}
+                  ${it.mapBadge ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full font-semibold" style="background:rgba(248,113,113,0.16);color:var(--warning);">${escapeHtml(it.mapBadge)}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-bold" style="color:var(--fg);">⚡ 教練精選推薦匣 <span class="font-normal text-[11px]" style="color:var(--muted);">（純地區俚語預設不自動勾選，避免混入日常輸出庫）</span></div>
+      </div>
+      <div class="space-y-2.5">${groupsHtml}</div>
+      <div class="pt-1 flex justify-end">
+        <button type="button" onclick="DTCore.collectCoachPicks('${escapeAttr(boxId)}')" ${selectedCount === 0 ? 'disabled' : ''}
+                class="btn-press px-4 py-2 rounded-xl text-xs font-semibold text-white transition-all ${selectedCount === 0 ? 'opacity-40 cursor-not-allowed' : ''}"
+                style="background:var(--accent);">⚡ 一鍵全收已選（${selectedCount} 項）</button>
+      </div>
+    `;
+  }
+
+  function toggleCoachPick(boxId, itemIdx) {
+    const entry = _coachPicksRegistry[boxId];
+    if (!entry || entry.doneSummary) return;
+    const item = entry.items.find(x => x._idx === itemIdx);
+    if (!item) return;
+    item.selected = !item.selected;
+    const el = document.getElementById(`coach-picks-${boxId}`);
+    if (el) el.innerHTML = _buildCoachPicksInnerHtml(boxId);
+  }
+
+  function collectCoachPicks(boxId) {
+    const entry = _coachPicksRegistry[boxId];
+    if (!entry || entry.doneSummary) return;
+    const chosen = entry.items.filter(x => x.selected);
+    if (!chosen.length) return;
+
+    const wordCandidates = [];
+    let idiomCount = 0;
+    let grammarCount = 0;
+    const advancedNodes = [];
+
+    chosen.forEach(it => {
+      if (it.target === 'word') {
+        wordCandidates.push({
+          word: it.expr,
+          zhDef: it.zh || '高階實戰詞彙',
+          collocation: it.casual_alt || it.expr,
+          exampleEn: it.example_en || '',
+          level: 'B2',
+          track: getState().dayMode === 'toeic' ? 'TOEIC' : 'IELTS'
+        });
+      } else if (it.target === 'idiom') {
+        const res = addIdiomVaultItem({
+          word: it.expr,
+          zh_def: it.zh,
+          register_contrast: it.casual_alt,
+          tag: it.tag,
+          anti_literal_tip_zh: it.anti_literal_tip_zh,
+          portable_examples: it.example_en ? [{ en: it.example_en, zh: it.zh }] : [],
+          source: entry.sourceLabel
+        });
+        if (res.added) idiomCount += 1;
+      } else if (it.target === 'grammar') {
+        const res = addGrammarVaultItem({
+          tag: it.tag,
+          grammar_node_id: it.grammar_node_id,
+          formula: it.formula || it.expr,
+          original_sentence: it.example_en || it.expr,
+          why_used_zh: it.why_used_zh || it.zh,
+          anti_literal_tip_zh: it.anti_literal_tip_zh,
+          source: entry.sourceLabel
+        });
+        if (res.added) grammarCount += 1;
+        if (it.grammar_node_id) {
+          recordGrammarNodeInput(it.grammar_node_id, 1);
+          if (!advancedNodes.includes(it.grammar_node_id)) advancedNodes.push(it.grammar_node_id);
+        }
+      }
+    });
+
+    let wordCount = 0;
+    if (wordCandidates.length) {
+      const wRes = addWordsWithDedup(wordCandidates);
+      wordCount = wRes.added.length;
+    }
+
+    const parts = [];
+    if (wordCount) parts.push(`${wordCount} 單字`);
+    if (idiomCount) parts.push(`${idiomCount} 口語慣用`);
+    if (grammarCount) parts.push(`${grammarCount} 文法骨架`);
+    const nodeNote = advancedNodes.length ? `，並推進文法地圖 [${advancedNodes.join('、')}]` : '';
+    entry.doneSummary = `✓ 已分流存入 ${parts.length ? parts.join('、') : '已選項目'}${nodeNote}！`;
+
+    const el = document.getElementById(`coach-picks-${boxId}`);
+    if (el) el.innerHTML = _buildCoachPicksInnerHtml(boxId);
+    showToast(entry.doneSummary);
+    renderGlobalMetrics();
+  }
+
+  /* ============================================================================
+     Multi-Cultural Diversity Engine (DIVERSITY_MATRIX + dt_gen_history)
+     ============================================================================ */
+  const GEN_HISTORY_KEY = 'dt_gen_history';
+
+  const DIVERSITY_MATRIX = {
+    ACCENT_CULTURE_PAIRS: [
+      { id: 'gb_au', locales: ['en-GB', 'en-AU'], label: '🇬🇧 英式冷幽默 × 🇦🇺 澳式直率', examSafe: true, slangHints: 'British (knackered, dodgy, sort out, cheeky) vs Australian (no worries, flat out, reckon, heaps)' },
+      { id: 'us_ca', locales: ['en-US', 'en-CA'], label: '🇺🇸 美式快節奏 × 🇨🇦 加式委婉', examSafe: true, slangHints: 'American (ballpark, rain check, cut corners, touch base) vs Canadian (fair enough, no doubt, sorry to bug you)' },
+      { id: 'gb_us', locales: ['en-GB', 'en-US'], label: '🇬🇧 英式講究 × 🇺🇸 美式務實', examSafe: true, slangHints: 'British (faff around, gutted, spot on) vs American (wing it, bail on, heads up)' },
+      { id: 'nz_au', locales: ['en-NZ', 'en-AU'], label: '🇳🇿 紐西蘭生活感 × 🇦🇺 澳式直白', examSafe: false, slangHints: 'New Zealand (sweet as, chuffed, keen) vs Australian (flat out, reckon, suss out)' },
+      { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭敘事感 × 🇬🇧 倫敦都會', examSafe: false, slangHints: 'Irish (grand, craic, fierce) vs British (chuffed, dodgy, blimey)' },
+      { id: 'us_gb', locales: ['en-US', 'en-GB'], label: '🇺🇸 紐約急驚風 × 🇬🇧 牛津慢條斯理', examSafe: true, slangHints: 'American (swamped, on the same page, ballpark) vs British (swamped, quite keen, sort out)' },
+      { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 雪梨戶外派 × 🇨🇦 多倫多科技圈', examSafe: true, slangHints: 'Australian (heaps, reckon, no dramas) vs Canadian (low-key, touch base, fair enough)' }
+    ],
+    PERSONA_DYNAMICS: [
+      '繞彎子的英式房東 vs. 有話直說的澳洲租客',
+      '厭世資深設計師 vs. 過度樂觀的新創 PM',
+      '隨性說走就走的背包客 vs. 極度焦慮的細節控旅伴',
+      '冷靜數據派分析師 vs. 感性故事派行銷總監',
+      '厭世咖啡師 vs. 剛搬來城市的數位遊牧民族',
+      '精打細算的自由接案者 vs. 臨時改需求的甲方窗口',
+      '愛吐槽的急診室護理師 vs. 堅持照表操課的實習生',
+      '熱衷極簡主義的室友 vs. 囤積癖網購達人',
+      '嘴硬心軟的獨立書店老闆 vs. 只看演算法推薦的年輕讀者',
+      '熬夜趕論文的博士生 vs. 早起晨跑的室友',
+      '想提早下班的資深工程師 vs. 週五下午突然開會的主管',
+      '對美食極度挑剔的在地人 vs. 只看網紅打卡的觀光客',
+      '怕衝突的和事佬同事 vs. 愛當場拆台的直白業務',
+      '剛離職準備 Gap Year 的朋友 vs. 勸人考公職/求穩的親友',
+      '講究儀式感的茶道/手沖愛好者 vs. 只喝超商冰美式的效率派',
+      '容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問'
+    ],
+    NAME_POOL: [
+      'Callum', 'Freya', 'Lachlan', 'Sienna', 'Declan', 'Maeve', 'Toby', 'Imogen',
+      'Liam', 'Chloe', 'Alistair', 'Gemma', 'Mateo', 'Nadia', 'Kieran', 'Zoe',
+      'Owen', 'Priya', 'Rowan', 'Hannah', 'Marcus', 'Clara', 'Theo', 'Pippa',
+      'Caleb', 'Sora', 'Gideon', 'Tessa', 'Hugo', 'Mina', 'Connor', 'Ruby',
+      'Julian', 'Elena', 'Nolan', 'Phoebe', 'finn', 'Iris', 'Sam', 'Maya'
+    ],
+    TOPIC_DOMAINS: {
+      slang: [
+        '合租公寓的暖氣與水電分攤摩擦',
+        '朋友聚餐各自點餐卻遇到 AA 制尷尬',
+        '二手市集議價與買到瑕疵品的交涉',
+        '臨時被放鴿子後的週末備案',
+        '健身房或社區瑜伽課的微妙社交規則'
+      ],
+      workplace: [
+        '跨時區遠端會議的時間喬不攏',
+        '客戶臨時加需求但預算不變的委婉推託',
+        '新舊系統切換出包時的現場救火',
+        '年度績效面談中的加薪與職責談判',
+        '外包廠商延誤交件後的責任釐清'
+      ],
+      culture: [
+        '看似省錢的訂閱制與隱形成本悖論',
+        '城市咖啡廳限時與筆電禁令的雙面拉鋸',
+        '旅遊稅與觀光客過載引發的在地反彈',
+        '短影音演算法對專注力與審美疲勞的影響',
+        '不同世代對「準時」與「已讀不回」的文化認知差異'
+      ]
+    },
+    NARRATIVE_CONFLICTS: {
+      reading: [
+        '反直覺悖論（看似省錢或有效率，實則代價高昂）',
+        '世代或跨文化對同一現象的逆向解讀',
+        '雙面利弊拉鋸（沒有絕對好壞的真實兩難）',
+        '冷門生活現象背後的行為經濟學溯源'
+      ],
+      listening: [
+        '資訊落差與誤會（聊到一半才發現雙方理解完全不同）',
+        '突發危機現場救火（時間緊迫下的優先序爭執）',
+        '資源有限下的立場談判（禮貌不同意 Agree to disagree）',
+        '熟人私下吐槽與高情商委婉拒絕'
+      ],
+      drama: [
+        '高情商委婉拒絕與禮貌推託（話中有話但不撕破臉）',
+        '聽到離譜決定時的驚訝反問與勸退',
+        '現場議價與客訴交涉（最後各自退一步或保留立場）',
+        '自嘲打圓場化解尷尬（帶點幽默但沒達成完美共識）'
+      ]
+    },
+    VIBE_FILTERS: [
+      { id: 'witty_banter', label: '快節奏鬥嘴 (Witty Banter)' },
+      { id: 'heartfelt', label: '走心深聊 (Heartfelt & Candid)' },
+      { id: 'investigative', label: '犀利剖析 (Investigative)' },
+      { id: 'urgent', label: '突發緊急 (Urgent Triage)' },
+      { id: 'dry_humor', label: '英式冷幽默 (Dry Humor)' }
+    ],
+    INSPIRATION_CHIPS: [
+      '🇦🇺 澳洲合租摩擦', '🇬🇧 英式冷幽默客訴', '反直覺消費心理',
+      '☕ 咖啡廳筆電禁令', '✈️ 廉航改票驚魂', '💼 週五臨時加需求',
+      '🏠 二手家具議價', '🧠 演算法疲勞戒斷', '🍜 異國點餐小費尷尬',
+      '⏳ 跨時區會議地獄', '📦 網購退貨羅生門', '🎤 朋友婚禮致詞焦慮'
+    ],
+    SOFT_MOOD_CAPSULES: [
+      { id: 'random', label: '🎲 全隨機（預設）' },
+      { id: 'slang', label: '🗣️ 道地口語與俚語' },
+      { id: 'workplace', label: '💼 職場與交涉實戰' },
+      { id: 'culture', label: '🧠 文化與深度觀點' }
+    ]
+  };
+
+  function getGenHistory(module) {
+    try {
+      const raw = localStorage.getItem(GEN_HISTORY_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      const list = parsed && Array.isArray(parsed[module]) ? parsed[module] : [];
+      return list;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function recordGenHistory(module, metaTags = {}) {
+    if (!module || !metaTags || typeof metaTags !== 'object') return;
+    try {
+      const raw = localStorage.getItem(GEN_HISTORY_KEY);
+      const all = (raw && typeof JSON.parse(raw) === 'object') ? JSON.parse(raw) : {};
+      const list = Array.isArray(all[module]) ? all[module] : [];
+      const entry = {
+        module,
+        accent_pair: String(metaTags.accent_pair || '').trim(),
+        voice_locales: Array.isArray(metaTags.voice_locales) ? metaTags.voice_locales.filter(Boolean) : [],
+        persona_dynamic: String(metaTags.persona_dynamic || '').trim(),
+        topic: String(metaTags.topic || '').trim(),
+        conflict_type: String(metaTags.conflict_type || '').trim(),
+        vibe: String(metaTags.vibe || '').trim(),
+        characters: Array.isArray(metaTags.characters) ? metaTags.characters.filter(Boolean) : [],
+        regional_idioms: Array.isArray(metaTags.regional_idioms) ? metaTags.regional_idioms.filter(Boolean) : [],
+        grammar_ids: normalizeGrammarIds(metaTags.grammar_ids || []),
+        ts: Date.now()
+      };
+      all[module] = [entry, ...list].slice(0, 20);
+      localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  const _divUiState = {
+    reading: { open: false, mood: 'random', customTopic: '', chipOffset: 0 },
+    listening: { open: false, mood: 'random', customTopic: '', chipOffset: 0 },
+    drama: { open: false, mood: 'random', customTopic: '', chipOffset: 0 }
+  };
+
+  function getDiversityOptions(module) {
+    const st = _divUiState[module] || { mood: 'random', customTopic: '' };
+    return { mood: st.mood || 'random', customTopic: String(st.customTopic || '').trim() };
+  }
+
+  function _rerenderModule(module) {
+    if (module === 'reading') window.DTReading?.render?.();
+    else if (module === 'listening') window.DTListening?.render?.();
+    else if (module === 'drama') window.DTDrama?.render?.();
+  }
+
+  function toggleDiversityPanel(module) {
+    if (!_divUiState[module]) return;
+    _divUiState[module].open = !_divUiState[module].open;
+    _rerenderModule(module);
+  }
+
+  function setDiversityMood(module, mood) {
+    if (!_divUiState[module]) return;
+    _divUiState[module].mood = mood || 'random';
+    _rerenderModule(module);
+  }
+
+  function setDiversityTopic(module, val) {
+    if (!_divUiState[module]) return;
+    _divUiState[module].customTopic = String(val || '');
+  }
+
+  function rerollDiversityChips(module) {
+    if (!_divUiState[module]) return;
+    _divUiState[module].chipOffset = (_divUiState[module].chipOffset + 3) % DIVERSITY_MATRIX.INSPIRATION_CHIPS.length;
+    _rerenderModule(module);
+  }
+
+  function pickDiversityChip(module, chipText) {
+    if (!_divUiState[module]) return;
+    _divUiState[module].customTopic = String(chipText || '').trim();
+    _rerenderModule(module);
+  }
+
+  function renderDiversityControls(module) {
+    const st = _divUiState[module] || { open: false, mood: 'random', customTopic: '', chipOffset: 0 };
+    const chips = DIVERSITY_MATRIX.INSPIRATION_CHIPS;
+    const shownChips = [0, 1, 2].map(i => chips[(st.chipOffset + i) % chips.length]);
+    const hasCustom = Boolean(st.customTopic.trim() || st.mood !== 'random');
+
+    return `
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="DTCore.toggleDiversityPanel('${escapeAttr(module)}')"
+                  class="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors"
+                  style="background:${st.open || hasCustom ? 'var(--accent-soft)' : 'var(--elevated)'};color:${st.open || hasCustom ? 'var(--accent-hover)' : 'var(--muted)'};border:1px solid var(--border);">
+            <span>✨ 自訂靈感／換口味</span>
+            ${hasCustom ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent);"></span>` : ''}
+            <span class="text-[10px]">${st.open ? '▲' : '▼'}</span>
+          </button>
+          ${hasCustom && !st.open ? `<span class="text-[11px] truncate" style="color:var(--fg-soft);">${escapeHtml(st.customTopic.trim() || DIVERSITY_MATRIX.SOFT_MOOD_CAPSULES.find(c => c.id === st.mood)?.label || '')}</span>` : ''}
+        </div>
+
+        ${st.open ? `
+          <div class="rounded-2xl p-3.5 space-y-3" style="background:var(--elevated);border:1px solid var(--border);">
+            <div class="flex flex-wrap gap-1.5">
+              ${DIVERSITY_MATRIX.SOFT_MOOD_CAPSULES.map(c => `
+                <button type="button" onclick="DTCore.setDiversityMood('${escapeAttr(module)}','${escapeAttr(c.id)}')"
+                        class="btn-press px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors"
+                        style="${st.mood === c.id ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--card);color:var(--muted);'}">${escapeHtml(c.label)}</button>
+              `).join('')}
+            </div>
+
+            <input type="text" value="${escapeAttr(st.customTopic)}"
+                   oninput="DTCore.setDiversityTopic('${escapeAttr(module)}', this.value)"
+                   placeholder="輸入任何想聊的主題、國籍或情境，留空則全隨機…"
+                   class="dt-field w-full h-9 px-3 text-xs outline-none" />
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px]" style="color:var(--muted);">靈感：</span>
+              ${shownChips.map(ch => `
+                <button type="button" onclick="DTCore.pickDiversityChip('${escapeAttr(module)}','${escapeAttr(ch)}')"
+                        class="btn-press px-2 py-0.5 rounded-lg text-[11px] font-medium"
+                        style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">${escapeHtml(ch)}</button>
+              `).join('')}
+              <button type="button" onclick="DTCore.rerollDiversityChips('${escapeAttr(module)}')"
+                      class="btn-press px-2 py-0.5 rounded-lg text-[11px]"
+                      style="background:var(--card);color:var(--accent-hover);" title="換一批靈感">🔄</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function buildDiversityDirective(module, options = {}) {
+    const mod = ['reading', 'listening', 'drama'].includes(module) ? module : 'listening';
+    const history = getGenHistory(mod);
+    const recent8 = history.slice(0, 8);
+    const s = getState();
+
+    // 1. Respect state.accentStrategy when picking accent pair
+    const strat = s.accentStrategy || 'ai_random';
+    let accentPool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
+    if (strat === 'exam_pool') {
+      accentPool = accentPool.filter(p => p.examSafe);
+    } else if (strat === 'locked_single') {
+      accentPool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音', examSafe: true, slangHints: 'Natural American English' }];
+    }
+    const recentAccents = new Set(recent8.map(h => h.accent_pair).filter(Boolean));
+    const freshAccents = accentPool.filter(p => !recentAccents.has(p.id));
+    const pickedAccent = pickRandom(freshAccents.length ? freshAccents : accentPool, 1)[0] || accentPool[0];
+
+    // 2. Pick persona, names, topic, conflict, vibe (or flip from previous meta_tags)
+    const flip = options.flipFromMeta && typeof options.flipFromMeta === 'object' ? options.flipFromMeta : null;
+    const recentTopics = recent8.map(h => h.topic).filter(Boolean);
+    const recentChars = [...new Set(recent8.flatMap(h => h.characters || []).filter(Boolean))];
+    const recentIdioms = [...new Set(recent8.flatMap(h => h.regional_idioms || []).filter(Boolean))];
+
+    const mood = options.softMood || getDiversityOptions(mod).mood || 'random';
+    const customTopic = String(options.customTopic ?? getDiversityOptions(mod).customTopic ?? '').trim();
+
+    let topicSeed = '';
+    if (flip && flip.topic) {
+      topicSeed = `SAME TOPIC, FLIPPED PERSPECTIVE: Keep the core topic "${flip.topic}" and weave in some of these expressions (${(flip.regional_idioms || []).join(', ') || 'natural situational phrasing'}), but COMPLETELY FLIP the perspective!`;
+    } else if (options.useNews) {
+      topicSeed = customTopic
+        ? `Search recent real-world news (last 7-14 days) about "${customTopic}" and ground the content in a real event.`
+        : `Search recent real-world international news (last 7-14 days) on tech, economy, lifestyle, or culture.`;
+    } else if (customTopic) {
+      topicSeed = `USER INSPIRATION SEED (HIGHEST PRIORITY): "${customTopic}". Build an authentic scenario around this.`;
+    } else {
+      const domainKeys = mood === 'random' ? ['slang', 'workplace', 'culture'] : [mood];
+      const pool = domainKeys.flatMap(k => DIVERSITY_MATRIX.TOPIC_DOMAINS[k] || []);
+      const freshTopics = pool.filter(t => !recentTopics.includes(t));
+      topicSeed = pickRandom(freshTopics.length ? freshTopics : pool, 1)[0];
+    }
+
+    let personaSeed = '';
+    if (flip && flip.persona_dynamic) {
+      personaSeed = `FLIPPED PERSONA DYNAMIC: Reverse the roles/stances from "${flip.persona_dynamic}" so Speaker B now holds the opposite side of the situation!`;
+    } else {
+      const freshPersonas = DIVERSITY_MATRIX.PERSONA_DYNAMICS.filter(p => !recent8.some(h => h.persona_dynamic === p));
+      personaSeed = pickRandom(freshPersonas.length ? freshPersonas : DIVERSITY_MATRIX.PERSONA_DYNAMICS, 1)[0];
+    }
+
+    const freshNames = DIVERSITY_MATRIX.NAME_POOL.filter(n => !recentChars.includes(n));
+    const names = options.isSitcom
+      ? ['Alex', 'Maya']
+      : pickRandom(freshNames.length >= 2 ? freshNames : DIVERSITY_MATRIX.NAME_POOL, 2);
+
+    const conflictPool = DIVERSITY_MATRIX.NARRATIVE_CONFLICTS[mod] || DIVERSITY_MATRIX.NARRATIVE_CONFLICTS.listening;
+    const conflict = pickRandom(conflictPool, 1)[0];
+    const vibe = pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
+
+    // 3. Constraint Budget = 1 (Grammar Mission OR 1 Map Blindspot/Unseen OR 1 Vault Familiar Item)
+    let targetConstraintLine = '';
+    const activeMission = getActiveGrammarMission();
+    if (activeMission) {
+      targetConstraintLine = `LANGUAGE TARGET (Constraint Budget = 1): Naturally weave [${activeMission.nodeId}] ${activeMission.title} (${activeMission.formula}) into the content${mod === 'drama' ? ' (especially Speaker B lines, with has_target_grammar: true)' : ''}, and include "${activeMission.nodeId}" in "grammar_ids".`;
+    } else if (history.length % 2 === 0) {
+      // Even turn: pick 1 blindspot or unseen grammar node from dt_grammar_map_state
+      const mapSt = getGrammarMapState();
+      const blindNodes = GRAMMAR_MASTER_NODES.filter(n => mapSt[n.id]?.blindspot);
+      const unseenNodes = GRAMMAR_MASTER_NODES.filter(n => !mapSt[n.id] || mapSt[n.id].status === 'unseen');
+      const pool = blindNodes.length ? blindNodes : (unseenNodes.length ? unseenNodes : GRAMMAR_MASTER_NODES);
+      const pickedNode = pickRandom(pool, 1)[0];
+      if (pickedNode) {
+        targetConstraintLine = `BACKGROUND GRAMMAR NOURISHMENT (Constraint Budget = 1): Naturally incorporate [${pickedNode.id}] ${pickedNode.title} (${pickedNode.formula}) into one natural moment without forcing textbook stiffness, and include "${pickedNode.id}" in "grammar_ids".`;
+      }
+    } else {
+      // Odd turn: pick 1 familiar item from dt_idiom_vault or dt_grammar_vault
+      const famIdiom = mod !== 'reading' ? pickFamiliarIdiomItem() : null;
+      const famGrammar = mod === 'reading' ? pickFamiliarGrammarItem() : null;
+      if (famIdiom) {
+        targetConstraintLine = `FAMILIAR REAPPEARANCE (Constraint Budget = 1): Naturally weave previously saved idiom "${famIdiom.word}" into one line and mark "is_familiar_reappearance": true.`;
+      } else if (famGrammar) {
+        targetConstraintLine = `FAMILIAR REAPPEARANCE (Constraint Budget = 1): Naturally weave previously saved structure "${famGrammar.formula || famGrammar.original_sentence}" into one paragraph and mark "is_familiar_reappearance": true.`;
+      }
+    }
+
+    const avoidLines = [];
+    if (recentTopics.length) avoidLines.push(`Recent topics: ${recentTopics.slice(0, 6).join(' | ')}`);
+    if (!options.isSitcom && recentChars.length) avoidLines.push(`Recent names: ${recentChars.slice(0, 10).join(', ')}`);
+    if (recentIdioms.length) avoidLines.push(`Recent idioms: ${recentIdioms.slice(0, 10).join(', ')}`);
+
+    const promptBlock = [
+      `[MULTI-CULTURAL DIVERSITY SEED]`,
+      `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: ${pickedAccent.slangHints}`,
+      `- Persona Dynamic: ${personaSeed}`,
+      `- Character Names: ${names.join(' & ')}`,
+      `- Topic / Scenario: ${topicSeed}`,
+      `- Narrative Conflict (Break A-asks/B-solves cliché): ${conflict}`,
+      `- Vibe Filter: ${vibe.label}`,
+      targetConstraintLine ? `- ${targetConstraintLine}` : '',
+      avoidLines.length ? `- STRICTLY AVOID repeating: ${avoidLines.join(' ; ')}` : '',
+      `- Return a compact "meta_tags" object: {"accent_pair":"${pickedAccent.id}","voice_locales":${JSON.stringify(pickedAccent.locales)},"persona_dynamic":"...","topic":"short topic label","conflict_type":"...","vibe":"${vibe.id}","characters":${JSON.stringify(names)},"regional_idioms":["..."],"grammar_ids":["..."]}`
+    ].filter(Boolean).join('\n');
+
+    return {
+      promptBlock,
+      pickedSeed: {
+        accentPair: pickedAccent,
+        locales: pickedAccent.locales,
+        persona: personaSeed,
+        names,
+        topic: topicSeed,
+        conflict,
+        vibe: vibe.id
+      }
+    };
+  }
+
   return {
     MODELS,
     DAILY_LIMITS,
@@ -1940,6 +3027,37 @@ window.DTCore = (() => {
     cacheVocabGlossary,
     renderVocabCard,
     renderGrammarPatternCard,
+    GRAMMAR_MASTER_NODES,
+    getGrammarNode,
+    normalizeGrammarIds,
+    getGrammarMapState,
+    getGrammarNodeState,
+    markGrammarNodeConcept,
+    recordGrammarNodeInput,
+    recordGrammarNodeOutput,
+    setGrammarNodeBlindspot,
+    getGrammarMapSummary,
+    getActiveGrammarMission,
+    setActiveGrammarMission,
+    clearActiveGrammarMission,
+    renderGrammarMissionBar,
+    renderGrammarNodeBadges,
+    openGrammarQuickDrawer,
+    closeGrammarQuickDrawer,
+    renderCoachPicksBox,
+    toggleCoachPick,
+    collectCoachPicks,
+    DIVERSITY_MATRIX,
+    getGenHistory,
+    recordGenHistory,
+    getDiversityOptions,
+    toggleDiversityPanel,
+    setDiversityMood,
+    setDiversityTopic,
+    rerollDiversityChips,
+    pickDiversityChip,
+    renderDiversityControls,
+    buildDiversityDirective,
     GRAMMAR_VAULT_TAGS,
     IDIOM_VAULT_TAGS,
     inferGrammarVaultTag,
