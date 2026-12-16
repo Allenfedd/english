@@ -331,7 +331,7 @@
        Main 4-Core Views (Consistent max-w-3xl aligned with header)
        ====================================================================== -->
   <main class="max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-8">
-    <section id="view-today" class="max-w-3xl mx-auto"></section>
+    <section id="view-today"></section>
     <section id="view-listening" class="hidden"></section>
     <section id="view-reading" class="hidden"></section>
     <section id="view-vocab" class="hidden"></section>
@@ -766,7 +766,7 @@
               throw new Error('備份檔格式不正確');
             }
             if (!confirm('確定要匯入這份學習備份並覆蓋目前本機進度嗎？')) return;
-            localStorage.setItem('dual_track_english_os_v6', JSON.stringify(parsed));
+            C().restoreBackupPayload(parsed);
             C().showToast('備份匯入成功，即將重新載入');
             setTimeout(() => location.reload(), 600);
           } catch (e) {
@@ -779,10 +779,8 @@
       }
 
       function exportBackupJson() {
-        const s = C().getState();
-        s.lastBackupAt = C().getTodayStr();
-        C().saveState();
-        const data = JSON.stringify(s, null, 2);
+        const payload = C().buildBackupPayload();
+        const data = JSON.stringify(payload, null, 2);
         const blob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

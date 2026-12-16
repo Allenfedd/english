@@ -215,8 +215,6 @@ window.DTReading = (() => {
     render();
 
     try {
-      const kwInput = document.getElementById('read-topic-kw');
-      if (kwInput) customKeyword = kwInput.value.trim();
       const useNews = topicPref === 'news';
       const personalizationBlock = C().buildPersonalizationBlock('reading', topicPref, customKeyword, useNews);
 
@@ -587,40 +585,39 @@ Article:\n${raw}`;
           </div>
 
           ${entryMode === 'ai' ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label class="block">
-                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">閱讀軌道</span>
-                <select onchange="DTReading.setAITrack(this.value)" class="dt-field w-full px-3.5 text-sm outline-none">
-                  <option value="IELTS" ${aiTrack === 'IELTS' ? 'selected' : ''}>IELTS 思辨（含 TFNG）</option>
-                  <option value="TOEIC" ${aiTrack === 'TOEIC' ? 'selected' : ''}>TOEIC 職場公告／郵件</option>
-                  <option value="DAILY" ${aiTrack === 'DAILY' ? 'selected' : ''}>日常專欄／外媒生活（讀轉說）</option>
-                </select>
-              </label>
-              <label class="block">
-                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">難度分級</span>
-                <select onchange="DTReading.setAILevel(this.value)" class="dt-field w-full px-3.5 text-sm outline-none">
-                  <option value="B1" ${aiLevel === 'B1' ? 'selected' : ''}>B1 進階基礎</option>
-                  <option value="B2" ${aiLevel === 'B2' ? 'selected' : ''}>B2 流利職場</option>
-                  <option value="C1" ${aiLevel === 'C1' ? 'selected' : ''}>C1 高分學術</option>
-                </select>
-              </label>
-              <label class="block ${!C().getApiKey() ? 'opacity-50' : ''}">
-                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">主題偏好</span>
-                <select onchange="DTReading.setTopicPref(this.value)" ${!C().getApiKey() ? 'disabled' : ''} class="dt-field w-full px-3.5 text-sm outline-none">
-                  <option value="auto" ${topicPref === 'auto' ? 'selected' : ''}>🎲 多領域智慧輪替（避開重複）</option>
-                  <option value="news" ${topicPref === 'news' ? 'selected' : ''}>📰 結合近期真實新聞（連網搜尋）</option>
-                  <option value="tech_biz" ${topicPref === 'tech_biz' ? 'selected' : ''}>💼 科技與商業趨勢</option>
-                  <option value="psych_life" ${topicPref === 'psych_life' ? 'selected' : ''}>🧠 心理與生活習慣</option>
-                  <option value="society_trend" ${topicPref === 'society_trend' ? 'selected' : ''}>🌍 社會與城市觀察</option>
-                  <option value="travel_culture" ${topicPref === 'travel_culture' ? 'selected' : ''}>✈️ 旅遊與跨文化</option>
-                </select>
-              </label>
-              <label class="block ${!C().getApiKey() ? 'opacity-50' : ''}">
-                <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">指定關鍵字（選填）</span>
-                <input id="read-topic-kw" type="text" ${!C().getApiKey() ? 'disabled' : ''} value="${C().escapeAttr(customKeyword)}" oninput="DTReading.setCustomKeyword(this.value)"
-                  placeholder="${!C().getApiKey() ? '需設定 API Key 才可使用關鍵字出題' : (topicPref === 'news' ? '如：AI、半導體、氣候（留空自動抓熱點）' : '如：遠距工作、睡眠、SaaS...')}"
-                  class="dt-field w-full px-3.5 text-sm outline-none" />
-              </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[13px]">
+              ${[
+                { id: 'IELTS', title: 'IELTS 思辨', sub: '學術評論 · 含 TFNG 陷阱' },
+                { id: 'TOEIC', title: 'TOEIC 職場', sub: '商務公告 · 郵件推論' },
+                { id: 'DAILY', title: '日常專欄／外媒', sub: '生活文化 · 讀轉說驗收' }
+              ].map(tr => `
+                <button type="button" onclick="DTReading.setAITrack('${tr.id}')" class="btn-press p-3.5 rounded-xl text-left space-y-1 transition"
+                  style="${aiTrack === tr.id ? 'background:var(--accent-soft);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.4);' : 'background:rgba(255,255,255,0.04);color:var(--muted);'}">
+                  <div class="font-bold text-sm" style="color:${aiTrack === tr.id ? 'var(--accent-hover)' : 'var(--fg)'};">${tr.title}</div>
+                  <div>${tr.sub}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <div class="flex items-center gap-1.5">
+                <span style="color:var(--muted);">難度分級</span>
+                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                  ${[
+                    { id: 'B1', lbl: 'B1 進階' },
+                    { id: 'B2', lbl: 'B2 職場' },
+                    { id: 'C1', lbl: 'C1 學術' }
+                  ].map(lv => `
+                    <button type="button" onclick="DTReading.setAILevel('${lv.id}')" class="btn-press h-8 px-3 rounded-full text-xs font-semibold"
+                      style="${aiLevel === lv.id ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">${lv.lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <button type="button" onclick="DTReading.setTopicPref('${topicPref === 'news' ? 'auto' : 'news'}')"
+                      class="btn-press px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${!C().getApiKey() ? 'opacity-50 pointer-events-none' : ''}"
+                      style="${topicPref === 'news' ? 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);' : 'background:var(--elevated);color:var(--muted);border:1px solid var(--border);'}">
+                <span>📰 結合近期真實新聞（連網搜尋）</span>
+                ${topicPref === 'news' ? '<span>✓</span>' : ''}
+              </button>
             </div>
             ${C().renderDiversityControls ? C().renderDiversityControls('reading') : ''}
             ${!C().getApiKey() ? `

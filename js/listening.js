@@ -271,8 +271,6 @@ window.DTListening = (() => {
           ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
           : `Format: Authentic 30-year-old native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions (I'm, we're, gonna, kinda), phrasal verbs (wind down, figure out, pan out, push back), and fillers (Honestly, Right?, To be fair). ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`;
 
-      const kwInput = document.getElementById('listen-topic-kw');
-      if (kwInput) customKeyword = kwInput.value.trim();
       const useNews = topicPref === 'news';
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
 
@@ -777,26 +775,6 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                         <button onclick="DTApp.openDrawer()" class="btn-press h-8 px-3 rounded-lg font-semibold whitespace-nowrap" style="background:var(--card);color:var(--fg);">⚙ 前往設定</button>
                       </div>
                     ` : ''}
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ${!hasKey ? 'opacity-50' : ''}">
-                      <label class="block">
-                        <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">主題偏好</span>
-                        <select onchange="DTListening.setTopicPref(this.value)" ${!hasKey ? 'disabled' : ''} class="dt-field w-full px-3.5 text-sm outline-none">
-                          <option value="auto" ${topicPref === 'auto' ? 'selected' : ''}>🎲 多領域智慧輪替（避開重複）</option>
-                          <option value="news" ${topicPref === 'news' ? 'selected' : ''}>📰 結合近期真實新聞（連網搜尋）</option>
-                          <option value="tech_biz" ${topicPref === 'tech_biz' ? 'selected' : ''}>💼 科技與商業實戰</option>
-                          <option value="psych_life" ${topicPref === 'psych_life' ? 'selected' : ''}>🧠 心理與生活習慣</option>
-                          <option value="society_trend" ${topicPref === 'society_trend' ? 'selected' : ''}>🌍 社會與城市趨勢</option>
-                          <option value="travel_culture" ${topicPref === 'travel_culture' ? 'selected' : ''}>✈️ 旅遊與跨文化</option>
-                        </select>
-                      </label>
-                      <label class="block">
-                        <span class="block text-[13px] font-medium mb-2" style="color: var(--fg-soft);">指定關鍵字（選填）</span>
-                        <input id="listen-topic-kw" type="text" ${!hasKey ? 'disabled' : ''} value="${C().escapeAttr(customKeyword)}" oninput="DTListening.setCustomKeyword(this.value)"
-                          placeholder="${!hasKey ? '需設定 API Key 才可使用關鍵字出題' : (topicPref === 'news' ? '如：AI、日圓、航空（留空自動抓熱點）' : '如：面試、咖啡廳、SaaS...')}"
-                          class="dt-field w-full px-3.5 text-sm outline-none" />
-                      </label>
-                    </div>
-
                     ${paceRowHtml}
                     ${C().renderDiversityControls ? C().renderDiversityControls('listening') : ''}
 

@@ -7,7 +7,7 @@ window.DTGrammar = (() => {
   const D = () => window.DTData;
   const V = () => window.DTVoice;
 
-  let activeTab = 'map'; // 'map' | 'lessons' | 'drill' | 'surgery' | 'radar'
+  let activeTab = 'map'; // 'map' | 'drill' | 'surgery' | 'radar'
   let mapFilter = 'ALL'; // 'ALL' | 'lv1' | 'toeic' | 'ielts' | 'blindspot'
   let selectedNodeId = 'G01';
   let nodeQuizState = {}; // nodeId -> { picked, correct }
@@ -417,16 +417,17 @@ window.DTGrammar = (() => {
   };
 
   function open(tab = 'map', focusTag = null) {
-    activeTab = tab || 'map';
+    const reqTab = tab === 'lessons' ? 'map' : (tab || 'map');
+    activeTab = ['map', 'drill', 'surgery', 'radar'].includes(reqTab) ? reqTab : 'map';
     if (focusTag && /^G(0[1-9]|1[0-9]|2[0-4])$/i.test(String(focusTag).trim())) {
       const nid = String(focusTag).trim().toUpperCase();
-      activeTab = 'map';
       selectedNodeId = nid;
       C().markGrammarNodeConcept?.(nid);
-    } else if (focusTag && LESSONS[focusTag]) {
-      selectedTag = focusTag;
+      if (activeTab === 'drill') startDrill(nid, false);
+    } else {
+      if (focusTag && LESSONS[focusTag]) selectedTag = focusTag;
+      if (activeTab === 'drill') startDrill(focusTag || 'ALL', false);
     }
-    if (activeTab === 'drill' && !drillItems.length) startDrill(focusTag || 'ALL', false);
     const modal = document.getElementById('modal-grammar');
     if (modal) {
       modal.classList.remove('hidden');
@@ -518,18 +519,98 @@ window.DTGrammar = (() => {
     };
   }
 
-  function getHomePreview(tag) {
-    const t = LESSONS[tag] ? tag : '#詞性與語態';
-    const lesson = getActiveLesson(t);
-    const checks = lesson.checks || [];
-    const q = checks[0] || null;
-    return {
-      tag: t,
-      title: lesson.title,
-      formula: lesson.formula,
-      quickCheck: q,
-      realFixCount: getRealFixesForTag(t).length
+  function getNodeEnrichment(node) {
+    if (!node) return {};
+    const legacyTagMap = {
+      '#轉折與對比': '#轉折連接',
+      '#時態與完成式時間軸': '#時態完成式',
+      '#分詞與名詞化精簡': ['G05', 'G06', 'G07'].includes(node.id) ? '#關係子句' : '#分詞構句',
+      '#語氣與情態分寸': node.id === 'G04' ? '#詞性與語態' : '#假設與語氣',
+      '#強調與平行結構': ['G09', 'G10'].includes(node.id) ? '#詞性與語態' : '#Chinglish矯正',
+      '#因果與條件假設': '#假設與語氣'
     };
+    const mappedTag = legacyTagMap[node.vaultTag] || '#詞性與語態';
+    const baseLesson = LESSONS[mappedTag] || LESSONS['#詞性與語態'];
+    const baseContrast = CONTRAST_PAIRS[mappedTag] || CONTRAST_PAIRS['#詞性與語態'];
+    const customMap = C().getState().grammarNodeCustom || {};
+    const custom = customMap[node.id] || null;
+    return {
+      toeicEye: custom?.toeicEye || (node.isToeic ? `${node.trapNoteZh}（${baseLesson.toeicEye}）` : baseLesson.toeicEye),
+      ieltsUpgrade: custom?.ieltsUpgrade || (node.isIelts ? `${node.wrongEn} → ${node.rightEn}` : baseLesson.ieltsUpgrade),
+      chinglishBlindspot: custom?.chinglishBlindspot || node.trapNoteZh || baseLesson.chinglishBlindspot,
+      contrastPair: custom?.contrastPair || {
+        labelA: '❌ 常見中式直譯 / 誤區',
+        enA: node.wrongEn,
+        hlA: '',
+        zhA: '語意生硬或容易失分',
+        labelB: '✅ 母語道地 / 高分寫法',
+        enB: node.rightEn,
+        hlB: '',
+        zhB: node.title,
+        ...(baseContrast && !custom ? {} : {})
+      },
+      isCustom: Boolean(custom)
+    };
+  }
+
+  function getHomePreview() {
+    const nodes = C().GRAMMAR_MASTER_NODES || [];
+    const mapState = C().getGrammarMapState ? C().getGrammarMapState() : {};
+    const summary = C().getGrammarMapSummary ? C().getGrammarMapSummary() : { total: 24, output: 0, input: 0, concept: 0, unseen: 24, blindspot: 0 };
+    const blindNode = nodes.find(n => mapState[n.id]?.blindspot);
+    const unseenNode = nodes.find(n => !mapState[n.id] || mapState[n.id].status === 'unseen');
+    const recommendedNode = blindNode || unseenNode || nodes[0] || null;
+    const recType = blindNode ? 'blindspot' : (unseenNode ? 'unseen' : 'review');
+    return {
+      summary,
+      mapState,
+      recommendedNode,
+      recType
+    };
+  }
+
+  async function generateAINodeRefresh(nodeId) {
+    const node = C().getGrammarNode?.(nodeId);
+    if (!node || isGeneratingAI) return;
+    if (!C().getApiKey()) {
+      aiError = new Error('NO_API_KEY');
+      render();
+      return;
+    }
+    aiError = null;
+    isGeneratingAI = true;
+    aiAbortCtrl = new AbortController();
+    render();
+    try {
+      const prompt = `Generate fresh bilingual contrast examples for English grammar node [${node.id}] "${node.title}" (Formula: ${node.formula}).
+Return strict JSON ONLY:
+{
+  "toeicEye": "25字內繁中多益考點口訣",
+  "ieltsUpgrade": "Band 6: <plain sentence> → Band 8: <upgraded sentence>",
+  "contrastPair": {
+    "labelA": "簡短繁中對比標籤 A",
+    "enA": "Natural sentence A",
+    "hlA": "key phrase in A",
+    "zhA": "自然繁中翻譯",
+    "labelB": "簡短繁中對比標籤 B",
+    "enB": "Natural sentence B",
+    "hlB": "key phrase in B",
+    "zhB": "自然繁中翻譯"
+  }
+}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', signal: aiAbortCtrl.signal });
+      const s = C().getState();
+      if (!s.grammarNodeCustom) s.grammarNodeCustom = {};
+      s.grammarNodeCustom[node.id] = res;
+      C().saveState();
+      C().showToast(`✨ 已為 ${node.id} 生成全新對照例句`);
+    } catch (e) {
+      if (!aiAbortCtrl?.signal?.aborted) aiError = e;
+    } finally {
+      isGeneratingAI = false;
+      aiAbortCtrl = null;
+      render();
+    }
   }
 
   function speakExample(text) {
@@ -694,8 +775,24 @@ Return strict JSON:
 
   function startDrill(tagFilter = selectedTag, useSavedTag = true) {
     clearDrillTimer();
-    const filter = useSavedTag ? selectedTag : tagFilter;
-    drillItems = buildOfflineDrillPool(filter);
+    const rawFilter = useSavedTag ? selectedTag : tagFilter;
+    const isNode = /^G(0[1-9]|1[0-9]|2[0-4])$/i.test(String(rawFilter || '').trim());
+    if (isNode) {
+      const node = C().getGrammarNode?.(rawFilter);
+      const nodeItem = node?.quiz ? [{
+        id: 'node_' + node.id,
+        nodeId: node.id,
+        grammarTag: node.vaultTag,
+        question: node.quiz.q,
+        options: node.quiz.opts,
+        answer: node.quiz.ans,
+        tip_zh: node.quiz.tip
+      }] : [];
+      const rest = buildOfflineDrillPool('ALL').slice(0, 5);
+      drillItems = [...nodeItem, ...rest];
+    } else {
+      drillItems = buildOfflineDrillPool(rawFilter);
+    }
     drillIdx = 0;
     drillPicked = null;
     drillScore = 0;
@@ -802,6 +899,11 @@ Return strict JSON:
     const elapsedSec = drillTimed ? Math.max(1, 15 - drillSec) : Math.max(1, Math.round((Date.now() - drillQuestionStartTs) / 1000));
     C().recordPart5Matrix?.(elapsedSec, ok);
     C().recordGrammarAttempt(item.grammarTag || selectedTag, ok);
+    const targetNodeId = item.nodeId || selectedNodeId;
+    if (targetNodeId) {
+      if (ok) C().recordGrammarNodeInput?.(targetNodeId, 1);
+      else C().setGrammarNodeBlindspot?.(targetNodeId, true);
+    }
     render();
   }
 
@@ -1066,10 +1168,9 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     `;
 
     const tabsHtml = `
-      <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl border text-xs" style="background:var(--elevated);border-color:var(--border);">
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl border text-xs" style="background:var(--elevated);border-color:var(--border);">
         ${[
           { id: 'map', lbl: '24節點總地圖' },
-          { id: 'lessons', lbl: '8大微講義' },
           { id: 'drill', lbl: '專項秒殺' },
           { id: 'surgery', lbl: '手術/合併' },
           { id: 'radar', lbl: '弱點雷達' }
@@ -1151,38 +1252,81 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
         `;
       }).join('') || `<div class="v5-elevated p-6 text-center text-xs" style="color:var(--muted);">目前篩選條件下無文法節點（${mapFilter === 'blindspot' ? '太棒了，目前沒有實戰盲區！' : '請切換其他篩選'}）</div>`;
 
+      const enrich = getNodeEnrichment(activeNode);
+      const cp = enrich.contrastPair;
       const diagPanelHtml = activeNode ? `
-        <div class="v5-elevated p-4 space-y-3.5 sticky top-0">
+        <div class="v5-elevated p-4 space-y-3 sticky top-0">
+          <!-- 1. 標題、標籤、公式 + AI 換新例句 -->
           <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
                 <span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-soft);color:var(--accent-hover);">${activeNode.id} · ${C().escapeHtml(activeNode.levelLabel)}</span>
-                <span class="px-2 py-0.5 rounded-full" style="background:var(--card);color:var(--muted);">${C().escapeHtml(activeNode.vaultTag)}</span>
+                ${activeNode.examTags.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded-full" style="background:var(--card);color:var(--fg-soft);">${C().escapeHtml(t)}</span>`).join('')}
                 ${activeSt.blindspot ? `<span class="px-2 py-0.5 rounded-full font-semibold" style="background:rgba(248,113,113,0.16);color:var(--error);">🔥 實戰盲區</span>` : ''}
               </div>
               <h4 class="text-base font-bold font-zh" style="color:var(--fg);">${C().escapeHtml(activeNode.title)}</h4>
             </div>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:var(--card);color:${(statusMeta[activeSt.status] || statusMeta.unseen).color};">
-              ${(statusMeta[activeSt.status] || statusMeta.unseen).label}
-            </span>
+            <button type="button" onclick="DTGrammar.generateAINodeRefresh('${activeNode.id}')" ${isGeneratingAI ? 'disabled' : ''}
+              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 disabled:opacity-50"
+              style="background:var(--accent-soft);color:var(--accent-hover);">
+              ${C().icon('sparkles', 'w-3 h-3')}<span>AI 換新例句</span>
+            </button>
           </div>
 
-          <div class="rounded-xl p-3 space-y-1.5 text-xs" style="background:var(--card);border:1px solid var(--border);">
-            <div class="font-semibold" style="color:var(--accent-hover);">💡 母語核心邏輯</div>
-            <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(activeNode.logicZh)}</div>
-            <div class="pt-1 font-en text-[12px] font-semibold" style="color:var(--fg);">公式：${C().escapeHtml(activeNode.formula)}</div>
+          <div class="rounded-xl p-2.5 space-y-1 text-xs" style="background:var(--card);border:1px solid var(--border);">
+            <div class="font-en font-semibold" style="color:var(--accent-hover);">公式：${C().escapeHtml(activeNode.formula)}</div>
+            <div class="font-zh text-[11.5px] leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(activeNode.logicZh)}</div>
           </div>
 
-          <div class="rounded-xl p-3 space-y-1.5 text-xs" style="background:var(--card);border:1px solid var(--border);">
-            <div class="font-en" style="color:var(--error);">❌ ${C().escapeHtml(activeNode.wrongEn)}</div>
-            <div class="font-en font-medium" style="color:var(--success);">✅ ${C().escapeHtml(activeNode.rightEn)}</div>
-            <div class="pt-1 font-zh text-[11.5px] leading-relaxed" style="color:var(--warning);">🛡️ 考試微盲點：${C().escapeHtml(activeNode.trapNoteZh)}</div>
+          <!-- 2. 雙考試實戰對照卡 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl space-y-1" style="background:var(--info-bg);">
+              <div class="font-bold text-[11px]" style="color:var(--info);">TOEIC 3 秒秒殺眼</div>
+              <div class="leading-relaxed text-[11.5px]" style="color:var(--fg-soft);">${C().escapeHtml(enrich.toeicEye)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl space-y-1" style="background:var(--success-bg);">
+              <div class="font-bold text-[11px]" style="color:var(--success);">IELTS / 口說高分升級</div>
+              <div class="leading-relaxed font-en text-[11.5px]" style="color:var(--fg-soft);">${C().escapeHtml(enrich.ieltsUpgrade)}</div>
+            </div>
           </div>
 
+          <!-- 3. 常見中式地雷 + 思維盲點 -->
+          <div class="p-2.5 rounded-xl text-xs space-y-1" style="background:var(--error-bg);">
+            <div class="font-en text-[11.5px]" style="color:var(--error);">❌ ${C().escapeHtml(activeNode.wrongEn)}</div>
+            <div class="font-en text-[11.5px] font-medium" style="color:var(--success);">✅ ${C().escapeHtml(activeNode.rightEn)}</div>
+            <div class="pt-1 border-t border-white/[0.08] font-zh text-[11px]" style="color:var(--warning);">💡 中式思維盲點：${C().escapeHtml(enrich.chinglishBlindspot)}</div>
+          </div>
+
+          <!-- 4. 對比記憶（雙發音對照卡） -->
+          ${cp ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl space-y-1 border" style="background:var(--card);border-color:rgba(111,198,255,0.22);">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10.5px] font-semibold" style="color:var(--info);">${C().escapeHtml(cp.labelA)}</span>
+                  <button type="button" onclick="DTGrammar.speakExample('${C().escapeAttr(cp.enA)}')" class="px-1 py-0.5 rounded" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3 h-3')}</button>
+                </div>
+                <div class="font-en text-[11.5px]" style="color:var(--fg);">${C().escapeHtml(cp.enA)}</div>
+                <div class="font-zh text-[10.5px]" style="color:var(--muted);">${C().escapeHtml(cp.zhA)}</div>
+              </div>
+              <div class="p-2.5 rounded-xl space-y-1 border" style="background:var(--card);border-color:rgba(74,222,128,0.22);">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10.5px] font-semibold" style="color:var(--success);">${C().escapeHtml(cp.labelB)}</span>
+                  <button type="button" onclick="DTGrammar.speakExample('${C().escapeAttr(cp.enB)}')" class="px-1 py-0.5 rounded" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3 h-3')}</button>
+                </div>
+                <div class="font-en text-[11.5px]" style="color:var(--fg);">${C().escapeHtml(cp.enB)}</div>
+                <div class="font-zh text-[10.5px]" style="color:var(--muted);">${C().escapeHtml(cp.zhB)}</div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- 5. 即時微檢核 + 專項刷題 -->
           ${activeNode.quiz ? `
-            <div class="rounded-xl p-3 space-y-2 text-xs" style="background:var(--card);border:1px solid var(--border);">
-              <div class="font-semibold" style="color:var(--fg);">⚡ 即時概念檢測微題</div>
-              <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(activeNode.quiz.q)}</div>
+            <div class="rounded-xl p-2.5 space-y-2 text-xs" style="background:var(--card);border:1px solid var(--border);">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[11px]" style="color:var(--fg);">⚡ 即時微檢核</span>
+                <button type="button" onclick="DTGrammar.open('drill', '${activeNode.id}')" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">專項刷題 →</button>
+              </div>
+              <div class="font-en text-[11.5px] leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(activeNode.quiz.q)}</div>
               <div class="grid grid-cols-2 gap-1.5">
                 ${activeNode.quiz.opts.map(opt => {
                   const answered = Boolean(qState);
@@ -1193,23 +1337,20 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                     if (isAns) st = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);';
                     else if (isPicked) st = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
                   }
-                  return `<button type="button" onclick="DTGrammar.answerMapNodeQuiz('${activeNode.id}','${C().escapeAttr(opt)}')" class="btn-press py-1.5 px-2.5 rounded-lg font-en text-left text-xs font-medium" style="${st}">${C().escapeHtml(opt)}</button>`;
+                  return `<button type="button" onclick="DTGrammar.answerMapNodeQuiz('${activeNode.id}','${C().escapeAttr(opt)}')" class="btn-press py-1 px-2 rounded-lg font-en text-left text-[11.5px] font-medium" style="${st}">${C().escapeHtml(opt)}</button>`;
                 }).join('')}
               </div>
-              ${qState ? `
-                <div class="pt-1 text-[11.5px] font-zh leading-relaxed" style="color:${qState.correct ? 'var(--success)' : 'var(--error)'};">
-                  ${qState.correct ? '✓ 答對！已解除盲區標記。' : '✕ 答錯，已標記為 🔥 實戰盲區。'}${C().escapeHtml(activeNode.quiz.tip)}
-                </div>
-              ` : ''}
+              ${qState ? `<div class="text-[11px] font-zh" style="color:${qState.correct ? 'var(--success)' : 'var(--error)'};">${qState.correct ? '✓ 答對！' : '✕ 答錯（已標記盲區）。'}${C().escapeHtml(activeNode.quiz.tip)}</div>` : ''}
             </div>
           ` : ''}
 
-          <div class="rounded-xl p-3 space-y-2" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.28);">
+          <!-- 6. 帶著這個文法去實戰 -->
+          <div class="rounded-xl p-2.5 space-y-2" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.28);">
             <div class="text-xs font-bold" style="color:var(--accent-hover);">🚀 帶著這個文法去實戰</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','reading')" class="btn-press py-2 px-2.5 rounded-xl text-[11.5px] font-semibold text-center" style="background:var(--card);color:var(--fg);border:1px solid var(--border);">📖 去精讀感受</button>
-              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','listening')" class="btn-press py-2 px-2.5 rounded-xl text-[11.5px] font-semibold text-center" style="background:var(--card);color:var(--fg);border:1px solid var(--border);">🎧 去精聽感受</button>
-              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','drama')" class="btn-press py-2 px-2.5 rounded-xl text-[11.5px] font-semibold text-center" style="background:var(--accent);color:var(--accent-fg);">🎭 微短劇開口用</button>
+              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','reading')" class="btn-press py-2 px-2 rounded-xl text-[11px] font-semibold text-center" style="background:var(--card);color:var(--fg);border:1px solid var(--border);">📖 去精讀感受</button>
+              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','listening')" class="btn-press py-2 px-2 rounded-xl text-[11px] font-semibold text-center" style="background:var(--card);color:var(--fg);border:1px solid var(--border);">🎧 去精聽感受</button>
+              <button type="button" onclick="DTGrammar.launchMissionToModule('${activeNode.id}','drama')" class="btn-press py-2 px-2 rounded-xl text-[11px] font-semibold text-center" style="background:var(--accent);color:var(--accent-fg);">🎭 微短劇開口用</button>
             </div>
           </div>
         </div>
@@ -1730,6 +1871,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     practiceFixInSurgery,
     drillFromRealFix,
     micSurgeryInput,
+    generateAINodeRefresh,
     generateAILessonRefresh,
     resetLessonToDefault,
     answerLessonCheck,

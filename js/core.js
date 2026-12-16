@@ -2859,7 +2859,10 @@ window.DTCore = (() => {
     }
     const recentAccents = new Set(recent8.map(h => h.accent_pair).filter(Boolean));
     const freshAccents = accentPool.filter(p => !recentAccents.has(p.id));
-    const pickedAccent = pickRandom(freshAccents.length ? freshAccents : accentPool, 1)[0] || accentPool[0];
+    const homeSeed = (!options.flipFromMeta && _pinnedHomeSeed) ? _pinnedHomeSeed : null;
+    const pickedAccent = (homeSeed && accentPool.find(p => p.id === homeSeed.accentPair?.id))
+      || pickRandom(freshAccents.length ? freshAccents : accentPool, 1)[0]
+      || accentPool[0];
 
     // 2. Pick persona, names, topic, conflict, vibe (or flip from previous meta_tags)
     const flip = options.flipFromMeta && typeof options.flipFromMeta === 'object' ? options.flipFromMeta : null;
@@ -2901,7 +2904,8 @@ window.DTCore = (() => {
 
     const conflictPool = DIVERSITY_MATRIX.NARRATIVE_CONFLICTS[mod] || DIVERSITY_MATRIX.NARRATIVE_CONFLICTS.listening;
     const conflict = pickRandom(conflictPool, 1)[0];
-    const vibe = pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
+    const vibe = homeSeed?.vibe || pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
+    if (homeSeed) _pinnedHomeSeed = null;
 
     // 3. Constraint Budget = 1 (Grammar Mission OR 1 Map Blindspot/Unseen OR 1 Vault Familiar Item)
     let targetConstraintLine = '';
@@ -2959,6 +2963,81 @@ window.DTCore = (() => {
         vibe: vibe.id
       }
     };
+  }
+
+  let _pinnedHomeSeed = null;
+
+  function getHomeDiversityPreview() {
+    if (!_pinnedHomeSeed) {
+      const s = getState();
+      const strat = s.accentStrategy || 'ai_random';
+      let pool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
+      if (strat === 'exam_pool') pool = pool.filter(p => p.examSafe);
+      else if (strat === 'locked_single') pool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音' }];
+      const accentPair = pickRandom(pool, 1)[0] || pool[0];
+      const vibe = pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
+      _pinnedHomeSeed = { accentPair, vibe };
+    }
+    return _pinnedHomeSeed;
+  }
+
+  function swapHomeDiversityPreview() {
+    const curId = _pinnedHomeSeed?.accentPair?.id;
+    const s = getState();
+    const strat = s.accentStrategy || 'ai_random';
+    let pool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
+    if (strat === 'exam_pool') pool = pool.filter(p => p.examSafe);
+    else if (strat === 'locked_single') pool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音' }];
+    const others = pool.filter(p => p.id !== curId);
+    const accentPair = pickRandom(others.length ? others : pool, 1)[0] || pool[0];
+    const vibe = pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
+    _pinnedHomeSeed = { accentPair, vibe };
+    return _pinnedHomeSeed;
+  }
+
+  function buildBackupPayload() {
+    const s = getState();
+    s.lastBackupAt = getTodayStr();
+    saveState();
+    const readJsonKey = (k, fallback) => {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    };
+    return {
+      ...s,
+      _vaults: {
+        dt_idiom_vault: readJsonKey(IDIOM_VAULT_KEY, []),
+        dt_grammar_vault: readJsonKey(GRAMMAR_VAULT_KEY, []),
+        dt_grammar_map_state: readJsonKey(GRAMMAR_MAP_STATE_KEY, {}),
+        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {})
+      }
+    };
+  }
+
+  function restoreBackupPayload(parsed) {
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.words)) {
+      throw new Error('備份檔格式不正確');
+    }
+    const clone = JSON.parse(JSON.stringify(parsed));
+    const vaults = clone._vaults && typeof clone._vaults === 'object' ? clone._vaults : null;
+    delete clone._vaults;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+    if (vaults) {
+      if (Array.isArray(vaults.dt_idiom_vault)) {
+        localStorage.setItem(IDIOM_VAULT_KEY, JSON.stringify(vaults.dt_idiom_vault));
+      }
+      if (Array.isArray(vaults.dt_grammar_vault)) {
+        localStorage.setItem(GRAMMAR_VAULT_KEY, JSON.stringify(vaults.dt_grammar_vault));
+      }
+      if (vaults.dt_grammar_map_state && typeof vaults.dt_grammar_map_state === 'object' && !Array.isArray(vaults.dt_grammar_map_state)) {
+        localStorage.setItem(GRAMMAR_MAP_STATE_KEY, JSON.stringify(vaults.dt_grammar_map_state));
+      }
+      if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
+        localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
+      }
+    }
   }
 
   return {
@@ -3058,6 +3137,10 @@ window.DTCore = (() => {
     pickDiversityChip,
     renderDiversityControls,
     buildDiversityDirective,
+    getHomeDiversityPreview,
+    swapHomeDiversityPreview,
+    buildBackupPayload,
+    restoreBackupPayload,
     GRAMMAR_VAULT_TAGS,
     IDIOM_VAULT_TAGS,
     inferGrammarVaultTag,
