@@ -56,6 +56,7 @@ window.DTListening = (() => {
   let clozeInputs = {}; // { [seg_id]: string[] }
   let clozeResults = {}; // { [seg_id]: { checked, blanks: [{ expected, user, ok }] } }
   let expandedInsights = new Set(); // seg_ids with 3-dimension accordion expanded
+  let selectedSegVocab = {}; // { [seg_id]: number } active vocab pill index
   let stage3SubTab = 'segments'; // 'segments' | 'dictation' | 'reallife'
 
   // On-demand Gemini TTS track upgrade state (0-quota system voice by default)
@@ -157,6 +158,10 @@ window.DTListening = (() => {
     clearAllTimers();
     assignSmartCasting(data);
     if (!skipHistory) C().pushRecentHistory('listening', data);
+    if (Array.isArray(data?.segments)) {
+      const segVocabs = data.segments.flatMap(s => Array.isArray(s.segment_vocab) ? s.segment_vocab : []);
+      if (segVocabs.length) C().cacheVocabGlossary?.(segVocabs);
+    }
     pack = data;
     stage = 1;
     highlightedStems = {};
@@ -164,6 +169,7 @@ window.DTListening = (() => {
     clozeInputs = {};
     clozeResults = {};
     expandedInsights = new Set();
+    selectedSegVocab = {};
     currentSegIdx = 0;
     totalSegs = (data.segments || []).length;
     postBufferSec = 0;
@@ -268,6 +274,7 @@ window.DTListening = (() => {
 ${C().getAccentPromptInstruction()}
 ${personalBlock}
 ${formatRule}
+CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
 CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
 Return ONLY pure JSON:
@@ -275,7 +282,7 @@ Return ONLY pure JSON:
   "title": "",
   "track": "${examTrack}",
   "level": "${examLevel}",
-  "register_tone": "簡短場合與語氣定位（如：💼 半正式研討會 ｜ 英國大學學術討論語氣）",
+  "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
   "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
   "segments": [
     {
@@ -283,10 +290,20 @@ Return ONLY pure JSON:
       "speaker":"A",
       "text":"",
       "cloze_template":"exact same text with 2-3 linking/weak-form/idiom spots wrapped in {{...}}, e.g. I {{should have}} checked {{the}} file",
-      "key_pills":["phrase1","phrase2"],
-      "colloquial_nuances":[{"phrase":"I reckon / Good catch","nuance_zh":"母語者耳中的語感（自然台灣口語）","textbook_alt":"I think / Well noticed"}],
-      "domain_vocab":[{"word":"unscrupulous","meaning_zh":"精準繁中釋義","casual_alt":"greedy / shady"}],
-      "practical_patterns":[{"pattern":"Rather than [V-ing], ...","examples":[{"scene":"職場","en":"Reusable workplace example","zh":"自然繁中翻譯"}]}]
+      "pronunciation_breakdown":"🎧 1句點出該段連音、弱讀或英澳口音特色及容易漏聽原因（40字內）",
+      "segment_vocab":[
+        {"word":"exact word/phrase in text","lemma":"base form","pos":"adj./phr. v.","level":"B2","zh_def":"精準台灣口語釋義（20字內）","register_contrast":"道地語感與平替（如：平替 exhausted）","collocation_chunk":"1個高頻搭配語塊"}
+      ],
+      "portable_pattern":{
+        "grammar_tag":"#句型標籤",
+        "formula":"Core spoken skeleton formula",
+        "why_used_zh":"母語者為何這樣說（40字內）",
+        "anti_literal_tip_zh":"防直譯提醒（40字內）",
+        "portable_examples":[
+          {"scene":"職場","en":"Reusable workplace example","zh":"自然繁中翻譯"},
+          {"scene":"日常","en":"Reusable everyday example","zh":"自然繁中翻譯"}
+        ]
+      }
     }
   ],
   "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answer":"exact option","answer_seg_id":"s2"}],
@@ -782,9 +799,16 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
           <button onclick="DTListening.restartPack()" class="btn-press h-10 px-3.5 rounded-xl font-medium bg-white/[0.04] hover:bg-white/[0.08]"
             style="color: var(--fg-soft);">重聽這篇</button>
         </div>
-        <span class="px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
-          ${pack.track === 'CASUAL' ? '一般口語' : C().escapeHtml(pack.track)} · ${C().escapeHtml(pack.level)}
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
+            ${pack.track === 'CASUAL' ? '一般口語' : C().escapeHtml(pack.track)} · ${C().escapeHtml(pack.level)}
+          </span>
+          ${pack.register_tone ? `
+            <span class="px-3 py-1 rounded-full text-[12px] font-medium" style="background:var(--accent-soft);color:var(--accent-hover);">
+              ${C().escapeHtml(pack.register_tone)}
+            </span>
+          ` : ''}
+        </div>
       </div>
     `;
 
@@ -1139,13 +1163,23 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       const diagDone = segDiagDone[seg.seg_id];
       const segLast = segLastRate[seg.seg_id];
       const isInsightOpen = expandedInsights.has(seg.seg_id);
-      const pills = Array.isArray(seg.key_pills) && seg.key_pills.length
-        ? seg.key_pills
-        : segHls.map(h => h.exact_quote).filter(Boolean).slice(0, 3);
+      const segVocabList = Array.isArray(seg.segment_vocab) ? seg.segment_vocab : [];
+      const activeVocabIdx = typeof selectedSegVocab[seg.seg_id] === 'number' ? selectedSegVocab[seg.seg_id] : 0;
+      const pronBreakdown = String(seg.pronunciation_breakdown || '').trim();
+      const portablePat = (seg.portable_pattern && typeof seg.portable_pattern === 'object') ? seg.portable_pattern : null;
+
+      // Legacy fallback arrays
       const colNuances = Array.isArray(seg.colloquial_nuances) ? seg.colloquial_nuances : [];
       const domVocab = Array.isArray(seg.domain_vocab) ? seg.domain_vocab : [];
       const pracPatterns = Array.isArray(seg.practical_patterns) ? seg.practical_patterns : [];
-      const hasRichInsights = colNuances.length || domVocab.length || pracPatterns.length || fallbackCards.length;
+
+      const pills = segVocabList.length
+        ? segVocabList.map((v, i) => ({ label: v.word, idx: i }))
+        : (Array.isArray(seg.key_pills) && seg.key_pills.length
+          ? seg.key_pills.map((p, i) => ({ label: p, idx: i }))
+          : segHls.map((h, i) => ({ label: h.exact_quote, idx: i })).filter(x => x.label).slice(0, 3));
+
+      const hasRichInsights = Boolean(pronBreakdown || segVocabList.length || portablePat || colNuances.length || domVocab.length || pracPatterns.length || fallbackCards.length);
 
       return `
         <div data-seg-id="${C().escapeAttr(seg.seg_id)}" data-teacher-pick="${isTeacherPick ? '1' : '0'}" class="v5-elevated p-4 sm:p-5 space-y-3 transition-colors"
@@ -1173,7 +1207,10 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
           ${pills.length ? `
             <div class="flex flex-wrap items-center gap-1.5">
-              ${pills.map(p => `<button type="button" onclick="DTListening.toggleSegInsight('${C().escapeAttr(seg.seg_id)}')" class="px-2 py-0.5 rounded-full text-[11px] font-en font-medium transition hover:opacity-90" style="background:var(--card);color:var(--accent-hover);border:1px solid rgba(255,255,255,0.08);">${C().escapeHtml(p)}</button>`).join('')}
+              ${pills.map(p => {
+                const isActivePill = isInsightOpen && activeVocabIdx === p.idx;
+                return `<button type="button" onclick="DTListening.selectSegVocab('${C().escapeAttr(seg.seg_id)}', ${p.idx})" class="px-2.5 py-0.5 rounded-full text-[11px] font-en font-medium transition hover:opacity-90" style="background:${isActivePill ? 'var(--accent-soft)' : 'var(--card)'};color:${isActivePill ? 'var(--accent)' : 'var(--accent-hover)'};border:1px solid ${isActivePill ? 'var(--accent)' : 'rgba(255,255,255,0.08)'};">${C().escapeHtml(p.label)}</button>`;
+              }).join('')}
             </div>
           ` : ''}
 
@@ -1201,56 +1238,65 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
           `}
 
           ${isInsightOpen && hasRichInsights ? `
-            <div class="p-3.5 rounded-xl space-y-3 border border-white/[0.08] text-xs" style="background:var(--card);">
-              ${colNuances.length ? `
-                <div class="space-y-1.5">
-                  <div class="font-bold" style="color:var(--warning);">🗣️ 道地口語亮點（Colloquial & Regional）</div>
-                  ${colNuances.map(c => `
-                    <div class="pl-2 border-l-2 border-amber-400/50 space-y-0.5">
-                      <div><span class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(c.phrase || '')}</span> ${c.textbook_alt ? `<span class="text-[11px]" style="color:var(--muted);">（教科書寫法：${C().escapeHtml(c.textbook_alt)}）</span>` : ''}</div>
-                      <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(c.nuance_zh || '')}</div>
-                    </div>
-                  `).join('')}
+            <div class="p-3.5 rounded-xl space-y-3.5 border border-white/[0.08] text-xs" style="background:var(--card);">
+              ${pronBreakdown ? `
+                <div class="space-y-1">
+                  <div class="font-bold" style="color:var(--warning);">🎧 連音與口音聽感拆解</div>
+                  <div class="font-zh leading-relaxed pl-2 border-l-2 border-amber-400/50" style="color:var(--fg-soft);">${C().escapeHtml(pronBreakdown)}</div>
                 </div>
               ` : ''}
-              ${domVocab.length ? `
+              ${segVocabList.length ? `
                 <div class="space-y-2">
-                  <div class="font-bold" style="color:var(--accent-hover);">📚 高階／專業詞彙拆解</div>
-                  ${domVocab.map(v => C().renderVocabCard ? C().renderVocabCard({
-                    word: v.word,
-                    pos: v.pos || '',
-                    level: v.level || pack.level || 'B2',
-                    zh_def: v.meaning_zh || v.zh_def || '',
-                    register_contrast: v.casual_alt ? `日常口語平替：${v.casual_alt}` : (v.register_contrast || ''),
-                    collocation_chunk: v.collocation_chunk || ''
-                  }, { compact: true }) : `
-                    <div class="pl-2 border-l-2 border-purple-400/50 space-y-0.5">
-                      <div><span class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(v.word || '')}</span> — <span class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(v.meaning_zh || '')}</span></div>
-                      ${v.casual_alt ? `<div class="text-[11px]" style="color:var(--muted);">💬 日常口語平替：<span class="font-en" style="color:var(--sage);">${C().escapeHtml(v.casual_alt)}</span></div>` : ''}
+                  <div class="font-bold" style="color:var(--accent-hover);">💎 道地詞彙與平替對照</div>
+                  ${segVocabList.map((v, vIdx) => `
+                    <div class="rounded-xl transition-all" style="${vIdx === activeVocabIdx ? 'outline:1.5px solid var(--accent);' : ''}">
+                      ${C().renderVocabCard ? C().renderVocabCard(v, { compact: true }) : `<div class="p-2">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def)}</div>`}
                     </div>
                   `).join('')}
                 </div>
               ` : ''}
-              ${pracPatterns.length ? `
+              ${portablePat ? `
                 <div class="space-y-2">
-                  <div class="font-bold" style="color:var(--sage);">🔧 實用替換與延伸</div>
-                  ${pracPatterns.map(p => C().renderGrammarPatternCard ? C().renderGrammarPatternCard({
-                    formula: p.pattern || '',
-                    why_used_zh: p.why_used_zh || '',
-                    anti_literal_tip_zh: p.anti_literal_tip_zh || '',
-                    portable_examples: p.examples || []
-                  }) : `
-                    <div class="pl-2 border-l-2 border-emerald-400/50 space-y-1">
-                      <div class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(p.pattern || '')}</div>
-                    </div>
-                  `).join('')}
+                  <div class="font-bold" style="color:var(--sage);">🗣️ 萬用口說句型遷移</div>
+                  ${C().renderGrammarPatternCard ? C().renderGrammarPatternCard(portablePat) : `<div class="font-en">${C().escapeHtml(portablePat.formula || '')}</div>`}
                 </div>
               ` : ''}
-              ${!colNuances.length && !domVocab.length && !pracPatterns.length && fallbackCards.length ? `
-                <div class="space-y-1.5">
-                  <div class="font-bold" style="color:var(--accent-hover);">💡 考點與語感解析</div>
-                  ${fallbackCards.map(fc => `<div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(fc.note_zh)}</div>`).join('')}
-                </div>
+              ${!pronBreakdown && !segVocabList.length && !portablePat ? `
+                ${colNuances.length ? `
+                  <div class="space-y-1.5">
+                    <div class="font-bold" style="color:var(--warning);">🗣️ 道地口語亮點</div>
+                    ${colNuances.map(c => `
+                      <div class="pl-2 border-l-2 border-amber-400/50 space-y-0.5">
+                        <div><span class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(c.phrase || '')}</span> ${c.textbook_alt ? `<span class="text-[11px]" style="color:var(--muted);">（教科書寫法：${C().escapeHtml(c.textbook_alt)}）</span>` : ''}</div>
+                        <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(c.nuance_zh || '')}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                ${domVocab.length ? `
+                  <div class="space-y-2">
+                    <div class="font-bold" style="color:var(--accent-hover);">💎 道地詞彙與平替對照</div>
+                    ${domVocab.map(v => C().renderVocabCard ? C().renderVocabCard({
+                      word: v.word, pos: v.pos || '', level: v.level || pack.level || 'B2',
+                      zh_def: v.meaning_zh || v.zh_def || '',
+                      register_contrast: v.casual_alt ? `日常口語平替：${v.casual_alt}` : (v.register_contrast || '')
+                    }, { compact: true }) : '').join('')}
+                  </div>
+                ` : ''}
+                ${pracPatterns.length ? `
+                  <div class="space-y-2">
+                    <div class="font-bold" style="color:var(--sage);">🗣️ 萬用口說句型遷移</div>
+                    ${pracPatterns.map(p => C().renderGrammarPatternCard ? C().renderGrammarPatternCard({
+                      formula: p.pattern || '', portable_examples: p.examples || []
+                    }) : '').join('')}
+                  </div>
+                ` : ''}
+                ${!colNuances.length && !domVocab.length && !pracPatterns.length && fallbackCards.length ? `
+                  <div class="space-y-1.5">
+                    <div class="font-bold" style="color:var(--accent-hover);">💡 考點與語感解析</div>
+                    ${fallbackCards.map(fc => `<div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(fc.note_zh)}</div>`).join('')}
+                  </div>
+                ` : ''}
               ` : ''}
             </div>
           ` : ''}
@@ -1781,6 +1827,12 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     render();
   }
 
+  function selectSegVocab(segId, idx) {
+    selectedSegVocab[segId] = idx;
+    expandedInsights.add(segId);
+    render();
+  }
+
   function parseSmartCloze(seg) {
     const rawText = String(seg?.text || '');
     let tpl = String(seg?.cloze_template || '').trim();
@@ -1940,6 +1992,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     setDictationInput,
     setStage3SubTab,
     toggleSegInsight,
+    selectSegVocab,
     setClozeInput,
     checkSmartCloze,
     checkDictation,

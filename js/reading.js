@@ -196,9 +196,16 @@ Return ONLY pure JSON:
       "formula":"Core grammar formula (e.g. While + S + V, S + V)",
       "core_trunk_en":"",
       "core_trunk_zh":"",
+      "sentence_evolution":{
+        "basic_version":"Simple B1 sentence an average learner would write",
+        "upgrade_steps_zh":["① 連接詞升級：...","② 高階動詞／詞彙替換：...","③ 分詞或結構簡化：..."]
+      },
       "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
-      "why_used_zh":"Why the author chose this structure (tone/emphasis in Traditional Chinese, under 40 chars)",
-      "anti_literal_tip_zh":"1 concise Taiwanese Chinglish anti-literal warning (under 40 chars)",
+      "sentence_vocab":[
+        {"word":"exact word/phrase in sentence","lemma":"base form","pos":"v./adj./phr.","level":"B2|C1","zh_def":"精準台灣口語釋義","register_contrast":"口語平替：...","collocation_chunk":"高頻搭配"}
+      ],
+      "why_used_zh":"Why the author chose this structure (tone/tension in Traditional Chinese, under 40 chars)",
+      "anti_literal_tip_zh":"Blindspot + ❌ 中式直譯 / ✅ 道地修正 contrast (under 40 chars)",
       "grammar_tip_zh":"",
       "portable_examples":[
         {"scene":"職場","en":"Natural workplace sentence applying this formula","zh":"自然繁中翻譯"},
@@ -1073,72 +1080,119 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     const gTag = x.grammar_tag || C().inferGrammarTag(x.grammar_tip_zh, x.original_sentence);
     const isSaved = (C().getState().words || []).some(w => w.normKey === C().normalizeKey(x.original_sentence));
     const imit = xrayImitation[x.idx] || null;
-    const examples = Array.isArray(x.real_life_examples) ? x.real_life_examples : [];
+    const examples = (Array.isArray(x.portable_examples) && x.portable_examples.length)
+      ? x.portable_examples
+      : (Array.isArray(x.real_life_examples) ? x.real_life_examples : []);
+    const evo = (x.sentence_evolution && typeof x.sentence_evolution === 'object') ? x.sentence_evolution : null;
+    const evoSteps = Array.isArray(evo?.upgrade_steps_zh) ? evo.upgrade_steps_zh : [];
+    const sentVocab = Array.isArray(x.sentence_vocab) ? x.sentence_vocab : [];
     const isXrayRevealed = xrayRevealed.has(x.idx);
     return `
       <div class="space-y-3.5 fade-in">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent);">${C().escapeHtml(gTag)}</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent);">${C().escapeHtml(gTag)}</span>
+            ${x.formula ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md" style="background:var(--elevated);color:var(--accent-hover);">${C().escapeHtml(x.formula)}</span>` : ''}
+          </div>
           <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(gTag)}')" class="btn-press text-[11px] font-semibold hover:underline" style="color:var(--accent-hover);">
             去文法實驗室深造 →
           </button>
         </div>
-        <div class="font-reading text-[0.9rem] opacity-85 italic leading-relaxed p-3 rounded-xl" style="background: var(--elevated);">"${C().escapeHtml(x.original_sentence)}"</div>
 
         ${!isXrayRevealed ? `
+          <div class="font-reading text-[0.9rem] opacity-85 italic leading-relaxed p-3 rounded-xl" style="background: var(--elevated);">"${C().escapeHtml(x.original_sentence)}"</div>
           <div class="p-4 rounded-xl space-y-2.5 border border-dashed border-white/[0.15]" style="background:rgba(160,143,255,0.05);">
-            <div class="text-xs font-semibold" style="color:var(--accent-hover);">先自己抓主幹與斷句，再揭曉色塊拆解</div>
+            <div class="text-xs font-semibold" style="color:var(--accent-hover);">先自己抓主幹與斷句，再揭曉 4 段式教練拆解</div>
             <div class="text-[11.5px] font-zh leading-relaxed" style="color:var(--muted);">問自己兩個問題：誰做什麼（Core）？哪裡是修飾語（Modifier）？想完後再點揭曉。</div>
             <button onclick="DTReading.revealXray(${x.idx})" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">
-              揭曉主幹骨架與色塊 →
+              揭曉句型進化與色塊 →
             </button>
           </div>
         ` : `
-          <!-- 1. Core Trunk & Formula -->
-          <div class="p-3.5 rounded-xl space-y-1.5 border" style="background: var(--elevated); border-color: var(--border);">
+          <!-- 1. Sentence Evolution Ladder -->
+          <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background: var(--elevated); border-color: var(--border);">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-semibold" style="color: var(--accent);">1. 主幹骨架${x.formula ? ' ＋ 公式' : ''}</div>
+              <div class="font-semibold" style="color: var(--accent);">1. 句型進化階梯</div>
               <button onclick="DTReading.revealXray(${x.idx}, true)" class="text-[11px]" style="color:var(--muted);">收合</button>
             </div>
-            ${x.formula ? `<div class="font-mono text-[11.5px] px-2.5 py-1 rounded-lg" style="background:var(--card);color:var(--accent-hover);">${C().escapeHtml(x.formula)}</div>` : ''}
-            <div class="font-en text-[1rem] font-bold leading-snug" style="color: var(--fg);">${C().escapeHtml(x.core_trunk_en)}</div>
-            <div class="font-zh text-xs sm:text-[0.84375rem]" style="color: var(--muted);">${C().escapeHtml(x.core_trunk_zh)}</div>
-          </div>
-
-          <!-- 2. Sequential Chunks -->
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
-              <span class="font-semibold" style="color: var(--fg);">2. 順讀意群色塊</span>
-              <span class="text-[11px]" style="color: var(--muted);">紫=主幹 · 藍=修飾 · 綠=連接</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${(x.chunks || []).map(ch => `
-                <div class="px-2.5 py-1.5 rounded-xl space-y-0.5" style="${roleStyles[ch.role] || roleStyles.modifier}">
-                  <div class="font-en text-xs sm:text-[0.875rem] font-semibold leading-snug">${C().escapeHtml(ch.en)}</div>
-                  <div class="font-zh text-[0.78rem] opacity-90">${C().escapeHtml(ch.zh)}</div>
+            ${evo?.basic_version ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl space-y-1" style="background:var(--card);">
+                  <div class="text-[10.5px] font-semibold" style="color:var(--muted);">基礎直白句</div>
+                  <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(evo.basic_version)}</div>
                 </div>
-              `).join('')}
+                <div class="p-2.5 rounded-xl space-y-1 border border-purple-400/30" style="background:var(--card);">
+                  <div class="text-[10.5px] font-semibold" style="color:var(--accent-hover);">✨ 原文高分句</div>
+                  <div class="font-en font-medium leading-relaxed" style="color:var(--fg);">${C().escapeHtml(x.original_sentence)}</div>
+                </div>
+              </div>
+              ${evoSteps.length ? `
+                <div class="space-y-1 pt-1">
+                  ${evoSteps.map(st => `<div class="font-zh text-[11.5px]" style="color:var(--fg-soft);">${C().escapeHtml(st)}</div>`).join('')}
+                </div>
+              ` : ''}
+            ` : `
+              <div class="font-en text-[0.95rem] font-bold leading-snug" style="color: var(--fg);">${C().escapeHtml(x.core_trunk_en || x.original_sentence)}</div>
+              ${x.core_trunk_zh ? `<div class="font-zh text-xs" style="color: var(--muted);">${C().escapeHtml(x.core_trunk_zh)}</div>` : ''}
+            `}
+          </div>
+
+          <!-- 2. Sequential Chunks + Sentence-Level Vocab Register -->
+          <div class="p-3.5 rounded-xl space-y-3 border text-xs" style="background: var(--elevated); border-color: var(--border);">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="font-semibold" style="color: var(--fg);">2. 順讀意群色塊</span>
+                <span class="text-[11px]" style="color: var(--muted);">紫=主幹 · 藍=修飾 · 綠=連接</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${(x.chunks || []).map(ch => `
+                  <div class="px-2.5 py-1.5 rounded-xl space-y-0.5" style="${roleStyles[ch.role] || roleStyles.modifier}">
+                    <div class="font-en text-xs sm:text-[0.875rem] font-semibold leading-snug">${C().escapeHtml(ch.en)}</div>
+                    <div class="font-zh text-[0.78rem] opacity-90">${C().escapeHtml(ch.zh)}</div>
+                  </div>
+                `).join('')}
+              </div>
             </div>
+            ${sentVocab.length ? `
+              <div class="pt-2.5 border-t border-white/[0.08] space-y-2">
+                <div class="font-semibold" style="color:var(--accent-hover);">💎 本句高階詞彙層級</div>
+                ${sentVocab.map(v => C().renderVocabCard ? C().renderVocabCard(v, { compact: true }) : `<div class="p-2 rounded-lg" style="background:var(--card);">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def || '')}</div>`).join('')}
+              </div>
+            ` : ''}
           </div>
         `}
 
-        <!-- 3. Unified Grammar Pattern Card -->
-        ${C().renderGrammarPatternCard ? C().renderGrammarPatternCard({
-          grammar_tag: gTag,
-          formula: x.formula || '',
-          why_used_zh: x.why_used_zh || x.grammar_tip_zh || '',
-          anti_literal_tip_zh: x.anti_literal_tip_zh || x.grammar_tip_zh || '',
-          portable_examples: (Array.isArray(x.portable_examples) && x.portable_examples.length) ? x.portable_examples : examples
-        }) : `
-          <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background: var(--elevated); border-color: var(--border);">
-            <div class="font-zh leading-relaxed" style="color: var(--fg-soft);">${C().escapeHtml(x.why_used_zh || x.grammar_tip_zh || '')}</div>
-          </div>
-        `}
-
-        <!-- 4. Imitate & Output (Text + Mic) -->
+        <!-- 3. Coach Diagnosis (Tone/Tension + Anti-Literal Contrast) -->
         <div class="p-3.5 rounded-xl space-y-2 border text-xs" style="background: var(--elevated); border-color: var(--border);">
-          <div class="font-semibold" style="color: var(--fg);">4. 套公式造 1 句（輸入或用語音）</div>
-          <div class="flex gap-1.5">
+          <div class="font-semibold" style="color: var(--fg);">3. 教練診斷（語氣張力 ＋ 正誤對照）</div>
+          ${(x.why_used_zh || x.grammar_tip_zh) ? `<div class="font-zh leading-relaxed" style="color: var(--fg-soft);">🎯 <strong>語氣與功能：</strong>${C().escapeHtml(x.why_used_zh || x.grammar_tip_zh)}</div>` : ''}
+          ${(x.anti_literal_tip_zh || x.grammar_tip_zh) ? `<div class="font-zh leading-relaxed" style="color: var(--warning);">🛡️ <strong>防直譯提醒：</strong>${C().escapeHtml(x.anti_literal_tip_zh || x.grammar_tip_zh)}</div>` : ''}
+        </div>
+
+        <!-- 4. Dual-Scenario Examples + Interactive Imitation -->
+        <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background: var(--elevated); border-color: var(--border);">
+          <div class="font-semibold" style="color: var(--fg);">4. 雙場景套用與造句驗收</div>
+          ${examples.length ? `
+            <div class="space-y-1.5">
+              ${examples.map(ex => {
+                const sc = String(ex.scene || '實用');
+                const scBadge = sc.includes('職') ? '💼 職場' : (sc.includes('日') ? '💬 日常' : sc);
+                return `
+                  <div class="p-2.5 rounded-xl space-y-1" style="background:var(--card);">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10.5px] font-semibold px-1.5 py-0.5 rounded" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(scBadge)}</span>
+                      <button onclick="DTReading.speakText('${C().escapeAttr(ex.en)}')" class="btn-press px-2 py-0.5 rounded-md inline-flex items-center gap-1 text-[11px]" style="color:var(--accent);" aria-label="朗讀例句">
+                        ${C().icon('volume', 'w-3 h-3')}<span>朗讀</span>
+                      </button>
+                    </div>
+                    <div class="font-en font-medium" style="color:var(--fg);">${C().escapeHtml(ex.en)}</div>
+                    <div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(ex.zh || '')}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+          <div class="flex gap-1.5 pt-1">
             <button onclick="DTReading.micXrayImitation(${x.idx})" class="btn-press px-2.5 py-2 rounded-xl shrink-0 inline-flex items-center" style="background:var(--card);color:var(--accent);" aria-label="語音輸入">${C().icon('mic', 'w-3.5 h-3.5')}</button>
             <input id="xray-imit-input-${x.idx}" type="text" value="${C().escapeAttr(imit?.text || '')}"
               placeholder="套用上方公式寫 1 句英文..."
@@ -1149,7 +1203,8 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           </div>
           ${imit?.feedback ? `
             <div class="p-2.5 rounded-xl space-y-1.5" style="background:var(--card);">
-              <div class="font-en font-semibold" style="color:var(--success);">✨ 母語者高分潤飾：${C().escapeHtml(imit.feedback.natural)}</div>
+              ${imit.feedback.grammar_fix_zh ? `<div class="font-zh" style="color:var(--fg-soft);">📐 語法糾錯：${C().escapeHtml(imit.feedback.grammar_fix_zh)}</div>` : ''}
+              <div class="font-en font-semibold" style="color:var(--success);">✨ 母語高分潤飾：${C().escapeHtml(imit.feedback.natural)}</div>
               ${imit.feedback.contrast_tension_zh ? `<div class="font-zh" style="color:var(--fg-soft);">⚖️ 邏輯對比張力：${C().escapeHtml(imit.feedback.contrast_tension_zh)}</div>` : ''}
               ${imit.feedback.anti_literal_fix_zh ? `<div class="font-zh" style="color:var(--fg-soft);">🛡️ 防直譯修正：${C().escapeHtml(imit.feedback.anti_literal_fix_zh)}</div>` : ''}
               ${imit.feedback.tip ? `<div style="color:var(--muted);">${C().escapeHtml(imit.feedback.tip)}</div>` : ''}
@@ -1470,12 +1525,13 @@ Target pattern (${gTag}): "${x.original_sentence}"
 Formula: "${x.formula || ''}"
 Grammar tip: "${x.grammar_tip_zh}"
 Learner sentence: "${text}"
-Evaluate 3 aspects concisely in natural Taiwanese Mandarin:
-1. "contrast_tension_zh": Check logical contrast/tension (e.g. if using While/Although, confirm real contrast rather than flat parallel facts; or check structural logic).
-2. "anti_literal_fix_zh": Diagnose and fix any literal Chinglish translation.
-3. "natural": One high-scoring native-level polished version keeping their meaning.
+Evaluate 4 aspects concisely in natural Taiwanese Mandarin:
+1. "grammar_fix_zh": Point out and fix any grammar/punctuation error (or confirm it is grammatically accurate).
+2. "contrast_tension_zh": Check logical contrast/tension (e.g. if using While/Although, confirm real contrast rather than flat parallel facts).
+3. "anti_literal_fix_zh": Diagnose and fix any literal Chinglish translation.
+4. "natural": One high-scoring native-level polished version keeping their meaning.
 Return ONLY pure JSON:
-{"contrast_tension_zh":"","anti_literal_fix_zh":"","natural":"","tip":"1 concise summary tip"}`;
+{"grammar_fix_zh":"","contrast_tension_zh":"","anti_literal_fix_zh":"","natural":"","tip":"1 concise summary tip"}`;
         fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
       } catch (e) {}
     }

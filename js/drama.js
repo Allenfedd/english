@@ -430,7 +430,8 @@ Return strict JSON ONLY matching this exact schema:
     {
       "phrase": "exact verbatim idiom/slang from dialogue",
       "nuance_zh": "母語語感與自然台灣口語解釋（1句）",
-      "plain_alt": "普通平替說法（如 extremely busy）"
+      "plain_alt": "普通平替說法（如 extremely busy）",
+      "collocation_chunk": "1個最常連用的搭配語塊（如 completely swamped with work）"
     }
   ],
   "dialogue": [
@@ -480,6 +481,16 @@ Return strict JSON ONLY matching this exact schema:
       if (dramaMode === 'sitcom') data._epNum = epNum;
       episode = data;
       episodeByMode[dramaMode] = data;
+      if (Array.isArray(data.bonus_idioms) && data.bonus_idioms.length) {
+        C().cacheVocabGlossary?.(data.bonus_idioms.map(b => ({
+          word: b.phrase,
+          pos: 'idiom',
+          level: data._level || 'B2',
+          zh_def: b.nuance_zh || '',
+          register_contrast: b.plain_alt ? `普通平替：${b.plain_alt}` : '',
+          collocation_chunk: b.collocation_chunk || ''
+        })));
+      }
       condExpanded[dramaMode] = false;
       genError = null;
       if (dramaMode === 'sitcom' && data.episode_summary) {
@@ -1527,7 +1538,8 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
               pos: 'idiom',
               level: episode._level || 'B2',
               zh_def: activeBonusIdiom.nuance_zh || '',
-              register_contrast: activeBonusIdiom.plain_alt ? `普通平替：${activeBonusIdiom.plain_alt}` : ''
+              register_contrast: activeBonusIdiom.plain_alt ? `普通平替：${activeBonusIdiom.plain_alt}` : '',
+              collocation_chunk: activeBonusIdiom.collocation_chunk || ''
             }, {
               compact: true,
               headerRightHtml: `<button onclick="DTDrama.closeBonusPopover()" class="px-2 py-0.5 rounded-lg text-[11px] shrink-0" style="background:var(--elevated);color:var(--muted);">關閉</button>`
