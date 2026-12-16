@@ -70,11 +70,72 @@ window.DTReading = (() => {
     if (pacerTimerInt) { clearInterval(pacerTimerInt); pacerTimerInt = null; pacerRunning = false; }
   }
 
+  function upgradeLegacyArticleIfNeeded(data) {
+    if (!data || typeof data !== 'object') return data;
+    if ((data.schemaVersion || 1) >= 2) return data;
+    const title = String(data.title || '');
+    if (title.includes('Solo Travel in Japan')) {
+      data.schemaVersion = 2;
+      if (!data.register_tone) {
+        data.register_tone = '📰 深度專題評論 ｜ 半正式書面語（適合 IELTS 寫作借鑑）';
+      }
+      if (!Array.isArray(data.vocab_glossary) || !data.vocab_glossary.length) {
+        data.vocab_glossary = [
+          { word: 'paradox', lemma: 'paradox', pos: 'n.', level: 'C1', zh_def: '矛盾現象、弔詭之處', register_contrast: '書面評論常用，日常口語：irony / contradiction', collocation_chunk: 'the paradox of solo travel' },
+          { word: 'cater effortlessly to', lemma: 'cater to', pos: 'phr. v.', level: 'B2', zh_def: '毫不費力地滿足／迎合需求', register_contrast: '書面／評論用語，日常口語：easily suit / serve', collocation_chunk: 'cater effortlessly to single diners' },
+          { word: 'penalises', lemma: 'penalise', pos: 'v.', level: 'C1', zh_def: '使吃虧、變相懲罰', register_contrast: '偏正式新聞／評論，日常口語：is unfair to / costs extra for', collocation_chunk: 'penalises those travelling alone' },
+          { word: 'hefty', lemma: 'hefty', pos: 'adj.', level: 'C1', zh_def: '（金額／數量）高得驚人的', register_contrast: '新聞／評論高頻字，日常口語：huge / pricey', collocation_chunk: 'pay a hefty supplement' },
+          { word: 'supplement', lemma: 'supplement', pos: 'n.', level: 'B2', zh_def: '額外加收的費用', register_contrast: '旅遊業正式用語，日常口語：extra charge / fee', collocation_chunk: 'single supplement' },
+          { word: 'unscrupulous', lemma: 'unscrupulous', pos: 'adj.', level: 'C1', zh_def: '無良的、不擇手段的', register_contrast: '偏正式評論，日常口語：greedy / shady', collocation_chunk: 'unscrupulous operators' },
+          { word: 'accommodate', lemma: 'accommodate', pos: 'v.', level: 'B2', zh_def: '容納、配合調整', register_contrast: '正式／商務用語，日常口語：fit in / handle', collocation_chunk: 'accommodate solo guests' },
+          { word: 'immerse', lemma: 'immerse', pos: 'v.', level: 'B2', zh_def: '沉浸於、全心投入', register_contrast: '書面散文常用，日常口語：dive into / get into', collocation_chunk: 'immerse yourself in local culture' }
+        ];
+      }
+      if (Array.isArray(data.xray_sentences)) {
+        data.xray_sentences = data.xray_sentences.map((x, idx) => {
+          if (x.sentence_evolution?.basic_version) return x;
+          if (idx === 0) {
+            return {
+              ...x,
+              sentence_evolution: {
+                basic_version: 'Big cities are convenient for solo diners, but rural inns charge solo travellers extra.',
+                upgrade_steps_zh: [
+                  '① 連接詞升級：用句首 While 取代 but，建立高級對比張力。',
+                  '② 高階動詞替換：將 convenient for 升級為 cater effortlessly to；charge extra 升級為 penalises。',
+                  '③ 結構精簡：用分詞片語 those travelling alone 取代冗長的 people who travel alone。'
+                ]
+              },
+              sentence_vocab: [
+                { word: 'cater effortlessly to', lemma: 'cater to', pos: 'phr. v.', level: 'B2', zh_def: '毫不費力地迎合需求', register_contrast: '日常口語平替：easily suit', collocation_chunk: 'cater effortlessly to single diners' },
+                { word: 'penalises', lemma: 'penalise', pos: 'v.', level: 'C1', zh_def: '變相懲罰、使吃虧', register_contrast: '日常口語平替：is unfair to', collocation_chunk: 'penalises those travelling alone' }
+              ],
+              anti_literal_tip_zh: '❌ While big cities are convenient, but rural inns charge extra. / ✅ 拿掉 but，英文 While 放句首已自帶轉折。'
+            };
+          }
+          return {
+            ...x,
+            sentence_evolution: {
+              basic_version: x.core_trunk_en || 'Solo travellers often face higher costs at traditional inns.',
+              upgrade_steps_zh: [
+                '① 句構升級：以核心主幹搭配精簡修飾語提升密度。',
+                '② 詞彙精準化：選用新聞評論高頻動詞與搭配語塊取代基礎用字。'
+              ]
+            },
+            sentence_vocab: data.vocab_glossary.slice(2, 4),
+            anti_literal_tip_zh: x.anti_literal_tip_zh || '❌ 避免逐字直譯中文「雖然…但是… / 因為…所以…」雙連接詞。 / ✅ 英文每句只需保留一個連接詞。'
+          };
+        });
+      }
+    }
+    return data;
+  }
+
   function loadArticle(data, dailyMode = false, skipHistory = false) {
     stopReadTimer();
-    if (!skipHistory) C().pushRecentHistory('reading', data);
-    if (Array.isArray(data?.vocab_glossary)) C().cacheVocabGlossary?.(data.vocab_glossary);
-    article = data;
+    const upgraded = upgradeLegacyArticleIfNeeded(data);
+    if (!skipHistory) C().pushRecentHistory('reading', upgraded);
+    if (Array.isArray(upgraded?.vocab_glossary)) C().cacheVocabGlossary?.(upgraded.vocab_glossary);
+    article = upgraded;
     isDailyCustom = dailyMode;
     stage = 1;
     elapsedSec = 0;
@@ -162,6 +223,7 @@ window.DTReading = (() => {
 ${topicRule}
 ${personalizationBlock}
 CRITICAL: "evidence_quote" and "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
+CRITICAL: Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
 {
   "title": "",
@@ -223,6 +285,7 @@ Return ONLY pure JSON:
       if (!res.word_count) {
         res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
       }
+      res.schemaVersion = 2;
       if (res._groundingSources) {
         res.sources = res._groundingSources;
         delete res._groundingSources;
@@ -316,6 +379,7 @@ Article:\n${raw}`;
         const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium' });
         if (res && Array.isArray(res.paragraphs) && res.paragraphs.length) {
           res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
+          res.schemaVersion = 2;
           loadArticle(res, true);
           return;
         }
@@ -972,6 +1036,18 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           <div class="space-y-5">
             ${article.paragraphs.map(p => renderClickableParagraph(p)).join('')}
           </div>
+
+          ${(Array.isArray(article.vocab_glossary) && article.vocab_glossary.length) ? `
+            <div class="pt-4 border-t v5-divider space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold" style="color: var(--accent-hover);">💎 本篇核心高階詞彙（${article.vocab_glossary.length} 個）</span>
+                <span class="text-[11px]" style="color: var(--muted);">書面精準度 × 口語平替對照</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${article.vocab_glossary.map(v => C().renderVocabCard ? C().renderVocabCard(v, { compact: true }) : `<div class="p-2.5 rounded-xl text-xs" style="background:var(--elevated);">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def || '')}</div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
         </div>
 
         <!-- Sticky Right-Hand Inspector: X-Ray Dissection + Collocations -->

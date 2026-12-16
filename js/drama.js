@@ -1661,15 +1661,16 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
 
         <div class="space-y-2 max-h-[42vh] overflow-y-auto pr-1">
           ${episode.dialogue.map((line, idx) => {
-            const isB = line.speaker === 'B';
+            const isB = line.speaker === 'B' || (spkB.name && line.speaker === spkB.name);
             const spk = isB ? spkB : spkA;
+            const spkName = (spk && spk.name) ? spk.name : (isB ? 'Role B' : (line.speaker && line.speaker !== 'A' ? line.speaker : 'Role A'));
             const active = idx === activeTurnIdx;
             return `
               <div data-idx="${idx}" class="drama-line-card p-3 rounded-2xl transition-all"
                 style="background:${active ? 'var(--accent-soft)' : 'var(--elevated)'};outline:${active ? '1.5px solid var(--accent)' : 'none'};">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-2 text-[11px]">
-                    <span class="font-semibold" style="color:${isB ? 'var(--accent)' : 'var(--sage)'};">${C().escapeHtml(spk.name)} ${isB ? '(Role B)' : ''}</span>
+                    <span class="font-semibold" style="color:${isB ? 'var(--accent)' : 'var(--sage)'};">${C().escapeHtml(spkName)} ${isB ? '(Role B)' : ''}</span>
                   </div>
                   <button onclick="DTDrama.speakLine(${idx})" class="px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--muted);" aria-label="播放此句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                 </div>

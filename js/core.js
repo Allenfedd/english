@@ -779,11 +779,16 @@ window.DTCore = (() => {
         </div>
         ${item.zh_def ? `<div class="font-zh ${compact ? 'text-xs' : 'text-base'} font-semibold" style="color:var(--fg);">${escapeHtml(item.zh_def)}</div>` : ''}
         ${enDef ? `<div class="font-en text-xs leading-relaxed" style="color:var(--muted);">${escapeHtml(enDef)}</div>` : ''}
-        ${item.register_contrast ? `
-          <div class="px-2.5 py-1.5 rounded-lg text-xs" style="background:var(--elevated);color:var(--sage);">
-            💬 語感與口語平替：<span class="font-medium">${escapeHtml(item.register_contrast)}</span>
-          </div>
-        ` : ''}
+        ${item.register_contrast ? (() => {
+          const engMatch = item.register_contrast.match(/[A-Za-z][A-Za-z\s'/-]{1,45}/g);
+          const speakPhrase = engMatch ? engMatch[0].split('/')[0].trim() : '';
+          return `
+            <div class="px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2" style="background:var(--elevated);color:var(--sage);">
+              <div>💬 語感與口語平替：<span class="font-medium">${escapeHtml(item.register_contrast)}</span></div>
+              ${speakPhrase ? `<button type="button" onclick="DTVoice.speak('${escapeAttr(speakPhrase)}')" class="btn-press px-1.5 py-0.5 rounded shrink-0 inline-flex items-center" style="background:var(--card);color:var(--accent);" title="唸出平替說法" aria-label="唸出平替說法">${icon('volume', 'w-3 h-3')}</button>` : ''}
+            </div>
+          `;
+        })() : ''}
         ${item.collocation_chunk ? `
           <div class="text-xs" style="color:var(--muted);">
             搭配語塊：<span class="font-en font-medium" style="color:var(--fg);">${escapeHtml(item.collocation_chunk)}</span>
@@ -925,14 +930,23 @@ window.DTCore = (() => {
       const data = await resp.json();
       const cand = data.candidates?.[0];
       const rawText = (cand?.content?.parts?.map(p => p.text || '').join('') || '').trim();
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '').trim();
       let parsed;
       try {
         parsed = JSON.parse(cleaned);
       } catch (e) {
         const match = cleaned.match(/\{[\s\S]*\}/);
         if (!match) throw e;
-        parsed = JSON.parse(match[0]);
+        const candidate = match[0]
+          .replace(/,\s*([}\]])/g, '$1')
+          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]+/g, ' ');
+        try {
+          parsed = JSON.parse(candidate);
+        } catch (e2) {
+          // Repair unescaped newlines inside string values
+          const noRawNewlines = candidate.replace(/"(?:\\.|[^"\\])*"/g, m => m.replace(/\r?\n/g, '\\n'));
+          parsed = JSON.parse(noRawNewlines);
+        }
       }
 
       if (withSearch && parsed && typeof parsed === 'object') {
