@@ -345,27 +345,27 @@ window.DTSpeaking = (() => {
             <!-- Left 7 cols: Main Mission Card + KPI -->
             <div class="lg:col-span-7 space-y-4">
               <div class="v5-card p-5 space-y-4">
-                <div class="flex flex-wrap items-start justify-between gap-2.5">
-                  <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap text-xs">
-                      <span class="px-2.5 py-1 rounded-full font-semibold tabular-nums bg-white/[0.06]" style="color: var(--fg-soft);">
+                      <span class="px-2.5 py-1 rounded-full font-semibold tabular-nums bg-white/[0.06] whitespace-nowrap" style="color: var(--fg-soft);">
                         Day ${s.dayNumber} · ${C().escapeHtml(m.track)} ${C().escapeHtml(m.level || 'B2')}
                       </span>
-                      <span class="tabular-nums font-bold" style="color:${isGrandSlam ? 'var(--success)' : 'var(--accent-hover)'};">
+                      <span class="tabular-nums font-bold whitespace-nowrap" style="color:${isGrandSlam ? 'var(--success)' : 'var(--accent-hover)'};">
                         ${isGrandSlam ? '🏆 全滿貫' : `今日進度 ${coreDoneCount} / ${coreRows.length}`}
                       </span>
                     </div>
-                    <h2 class="text-lg sm:text-xl font-bold tracking-tight leading-snug" style="color: var(--fg);">${C().escapeHtml(m.title)}</h2>
-                  </div>
 
-                  ${divPreview ? `
-                    <button type="button" onclick="DTSpeaking.swapHomeDiversity()"
-                            class="btn-press px-3 py-1.5 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1.5 shrink-0"
-                            style="background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(139,92,246,0.3);">
-                      <span>${C().escapeHtml(divPreview.accentPair?.label || '🌍 多國口音')}</span>
-                      <span class="opacity-75">· 換一組 🔄</span>
-                    </button>
-                  ` : ''}
+                    ${divPreview ? `
+                      <button type="button" onclick="DTSpeaking.swapHomeDiversity()"
+                              class="btn-press px-3 py-1 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1.5 max-w-full"
+                              style="background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(139,92,246,0.3);">
+                        <span class="truncate">${C().escapeHtml(divPreview.accentPair?.label || '🌍 多國口音')}</span>
+                        <span class="opacity-75 shrink-0">· 換一組 🔄</span>
+                      </button>
+                    ` : ''}
+                  </div>
+                  <h2 class="text-lg sm:text-xl font-bold tracking-tight leading-snug" style="color: var(--fg);">${C().escapeHtml(m.title)}</h2>
                 </div>
 
                 <!-- Integrated Focus Words -->
