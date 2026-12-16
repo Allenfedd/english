@@ -917,19 +917,30 @@ window.DTCore = (() => {
     return loadVault(GRAMMAR_VAULT_KEY);
   }
 
-  function hasGrammarVaultItem(keyText) {
+  function hasGrammarVaultItem(keyText, altFormula = '') {
     const nk = normalizeKey(keyText);
-    if (!nk) return false;
-    return getGrammarVault().some(x => normalizeKey(x.original_sentence || x.formula) === nk);
+    const nf = normalizeKey(altFormula);
+    if (!nk && !nf) return false;
+    return getGrammarVault().some(x => {
+      const xo = normalizeKey(x.original_sentence);
+      const xf = normalizeKey(x.formula);
+      return (nk && (xo === nk || xf === nk)) || (nf && (xo === nf || xf === nf));
+    });
   }
 
   function addGrammarVaultItem(raw) {
     if (!raw || typeof raw !== 'object') return { added: false };
     const list = getGrammarVault();
-    const keyText = raw.original_sentence || raw.formula || raw.pattern || '';
-    const nk = normalizeKey(keyText);
-    if (!nk) return { added: false };
-    if (list.some(x => normalizeKey(x.original_sentence || x.formula) === nk)) {
+    const orig = String(raw.original_sentence || '').trim();
+    const form = String(raw.formula || raw.pattern || '').trim();
+    const nk = normalizeKey(orig || form);
+    const nf = normalizeKey(form);
+    if (!nk && !nf) return { added: false };
+    if (list.some(x => {
+      const xo = normalizeKey(x.original_sentence);
+      const xf = normalizeKey(x.formula);
+      return (nk && (xo === nk || xf === nk)) || (nf && xf === nf);
+    })) {
       return { added: false, duplicate: true };
     }
     const today = getTodayStr();
