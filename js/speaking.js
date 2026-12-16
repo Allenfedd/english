@@ -410,30 +410,33 @@ window.DTSpeaking = (() => {
                   </div>
                 ` : ''}
 
-                <div class="h-1.5 rounded-full overflow-hidden bg-white/[0.06]">
-                  <div class="h-full rounded-full transition-all duration-300" style="width:${progressPct}%;background:${isGrandSlam ? 'var(--success)' : 'var(--accent)'};"></div>
+                <div class="h-1.5 rounded-full overflow-hidden bg-white/10">
+                  <div class="h-full rounded-full transition-all duration-300 bg-gradient-to-r from-indigo-500 to-purple-400" style="width:${progressPct}%;"></div>
                 </div>
 
                 <!-- 4 Core Missions -->
-                <div class="space-y-1">
+                <div class="space-y-2">
                   ${coreRows.map((row, idx) => {
                     const isNext = idx === firstPendingIdx;
+                    const rowStyle = isNext
+                      ? 'background:var(--elevated);border:1px solid rgba(139,92,246,0.35);box-shadow:0 0 20px rgba(139,92,246,0.14);'
+                      : 'background:var(--elevated);border:1px solid rgba(255,255,255,0.06);';
                     return `
                       <div onclick="${row.action}" role="button" tabindex="0"
-                           class="w-full px-3 py-2.5 rounded-xl hover:bg-white/[0.04] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer">
+                           class="w-full p-3.5 rounded-xl flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${row.done ? 'opacity-65 hover:opacity-90' : 'hover:bg-white/[0.06]'}"
+                           style="${rowStyle}">
                         <div class="flex items-center gap-3 min-w-0">
-                          <span class="size-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0"
-                            style="${row.done ? 'background:var(--success);color:var(--accent-fg);' : 'background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);'}">${row.done ? '✓' : ''}</span>
-                          <span style="color:${row.done ? 'var(--accent-hover)' : 'var(--muted)'};">${row.icon}</span>
+                          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                            style="${row.done ? 'background:rgba(16,185,129,0.2);color:#34d399;' : (isNext ? 'border:1px solid rgba(192,132,252,0.5);color:#d8b4fe;' : 'border:1px solid rgba(255,255,255,0.15);color:var(--muted);')}">${row.done ? '✓' : (idx + 1)}</span>
                           <div class="min-w-0">
-                            <div class="text-sm font-semibold flex flex-wrap items-center gap-2 ${row.done ? 'line-through opacity-60' : ''}" style="color:var(--fg);">
+                            <div class="text-sm font-semibold flex flex-wrap items-center gap-2 ${row.done ? 'line-through' : ''}" style="color:${row.done ? 'var(--fg-soft)' : 'var(--fg)'};">
                               <span>${row.title}</span>
                               ${row.extraHtml || ''}
                             </div>
                             <div class="text-xs truncate" style="color:var(--muted);">${C().escapeHtml(row.sub)}</div>
                           </div>
                         </div>
-                        ${isNext ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0" style="background:var(--accent-soft);color:var(--accent-hover);">開始 →</span>` : `<span class="text-sm shrink-0" style="color:var(--muted);">›</span>`}
+                        ${isNext ? `<span class="px-3 py-1 rounded-full bg-purple-500 text-white text-xs font-medium shrink-0">開始 →</span>` : `<span class="text-xs shrink-0" style="color:var(--muted);">${row.done ? '復盤 ›' : '›'}</span>`}
                       </div>
                     `;
                   }).join('')}
@@ -472,56 +475,67 @@ window.DTSpeaking = (() => {
 
             <!-- Right 5 cols: 24-Node Grammar Radar + 3-Track Vault SRS + Minimal Focus Timer -->
             <div class="lg:col-span-5 space-y-4">
-              <!-- Card 1: 24-Node Grammar Map Preview -->
-              <div onclick="DTGrammar.open('map')" role="button" tabindex="0" class="v5-card p-4 sm:p-5 space-y-3 cursor-pointer hover:border-white/20 transition-colors">
+              <!-- Card 1: 24-Node Grammar Map Preview (Draft LED Heatmap + Priority Slot) -->
+              <div onclick="DTGrammar.open('map')" role="button" tabindex="0" class="v5-card p-5 space-y-4 cursor-pointer hover:border-white/20 transition-colors">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-sm font-bold" style="color:var(--fg);">24 節點文法總地圖</div>
-                    <div class="text-xs" style="color:var(--muted);">已內化 <strong style="color:var(--success);">${gSum.output}</strong> / 24 · 盲區 <strong style="color:var(--error);">${gSum.blindspot}</strong></div>
+                    <h2 class="text-sm font-bold" style="color:var(--fg);">24 節點文法總地圖</h2>
+                    <p class="text-[11px] mt-0.5" style="color:var(--muted);">點擊卡片開啟完整講義與實戰啟動器</p>
                   </div>
-                  ${recNode ? `
-                    <button type="button" onclick="event.stopPropagation();DTSpeaking.toggleHomeQuiz()"
-                            class="btn-press px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0"
-                            style="${recType === 'blindspot' ? 'background:rgba(248,113,113,0.16);color:var(--error);' : 'background:var(--accent-soft);color:var(--accent-hover);'}">
-                      ${recType === 'blindspot' ? '🔥 修復盲區' : '⚡ 1 題秒測'}
-                    </button>
-                  ` : ''}
+                  <span class="text-xs font-semibold shrink-0" style="color:#34d399;">已內化 ${gSum.output} / 24</span>
                 </div>
 
-                <!-- 6x4 Heatmap -->
-                <div class="grid grid-cols-6 gap-1.5">
+                <!-- 12x2 Micro LED Heatmap -->
+                <div class="grid grid-cols-12 gap-1.5" title="G01–G24 熟練度分佈">
                   ${gNodes.map(n => {
                     const st = gMap[n.id] || { status: 'unseen', blindspot: false };
-                    let bg = 'rgba(255,255,255,0.06)', col = 'var(--muted)', bd = 'transparent';
-                    if (st.blindspot) { bg = 'rgba(248,113,113,0.18)'; col = 'var(--error)'; bd = 'rgba(248,113,113,0.45)'; }
-                    else if (st.status === 'output') { bg = 'rgba(74,222,128,0.2)'; col = 'var(--success)'; bd = 'rgba(74,222,128,0.4)'; }
-                    else if (st.status === 'input') { bg = 'rgba(251,191,36,0.18)'; col = 'var(--warning)'; bd = 'rgba(251,191,36,0.38)'; }
-                    else if (st.status === 'concept') { bg = 'rgba(96,165,250,0.18)'; col = 'var(--info)'; bd = 'rgba(96,165,250,0.38)'; }
-                    return `
-                      <button type="button" onclick="event.stopPropagation();DTGrammar.open('map','${n.id}')"
-                              class="btn-press h-7 rounded-lg font-mono text-[10px] font-bold flex items-center justify-center transition-all"
-                              style="background:${bg};color:${col};border:1px solid ${bd};" title="${C().escapeAttr(n.id + ' ' + n.title)}">${n.id}</button>
-                    `;
+                    let cls = 'bg-white/10';
+                    if (st.blindspot) cls = 'bg-rose-500 animate-pulse';
+                    else if (st.status === 'output') cls = 'bg-emerald-400';
+                    else if (st.status === 'input') cls = 'bg-purple-400';
+                    else if (st.status === 'concept') cls = 'bg-sky-400';
+                    const tip = `${n.id} ${n.title}${st.blindspot ? '（🔥 實戰盲區）' : ''}`;
+                    return `<button type="button" onclick="event.stopPropagation();DTGrammar.open('map','${n.id}')" class="h-2.5 rounded-sm ${cls} hover:opacity-80 transition-opacity" title="${C().escapeAttr(tip)}" aria-label="${C().escapeAttr(tip)}"></button>`;
                   }).join('')}
                 </div>
 
-                ${recNode && homeQuizOpen && recNode.quiz ? (() => {
+                <!-- Priority Recommendation Slot + Single Action Button -->
+                ${recNode ? (() => {
                   const pState = homeNodeQuizPicked && homeNodeQuizPicked.nodeId === recNode.id ? homeNodeQuizPicked : null;
                   return `
-                    <div onclick="event.stopPropagation()" class="rounded-xl p-3 space-y-2 text-xs cursor-default" style="background:var(--elevated);border:1px solid var(--border);">
-                      <div class="font-semibold" style="color:var(--accent-hover);">${recNode.id} · ${C().escapeHtml(recNode.title)}</div>
-                      <div class="font-en" style="color:var(--fg);">${C().escapeHtml(recNode.quiz.q)}</div>
-                      <div class="grid grid-cols-2 gap-1.5">
-                        ${recNode.quiz.opts.map(opt => {
-                          let st = 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);';
-                          if (pState) {
-                            if (opt === recNode.quiz.ans) st = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);';
-                            else if (opt === pState.picked) st = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
-                          }
-                          return `<button type="button" onclick="DTSpeaking.pickHomeNodeQuiz('${recNode.id}','${C().escapeAttr(opt)}','${C().escapeAttr(recNode.quiz.ans)}')" class="btn-press py-1.5 px-2 rounded-lg font-en text-left text-[11.5px]" style="${st}">${C().escapeHtml(opt)}</button>`;
-                        }).join('')}
+                    <div onclick="event.stopPropagation()" class="rounded-xl p-3.5 space-y-3 cursor-default" style="background:var(--elevated);border:1px solid rgba(255,255,255,0.06);">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <span class="text-[11px] px-2 py-0.5 rounded inline-block font-medium"
+                                style="${recType === 'blindspot' ? 'background:rgba(244,63,94,0.15);color:#fda4af;border:1px solid rgba(244,63,94,0.25);' : 'background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.25);'}">
+                            ${recType === 'blindspot' ? `🔥 實戰盲區 · ${recNode.id}` : `🆕 推薦節點 · ${recNode.id}`}
+                          </span>
+                          <div class="text-sm font-semibold mt-1.5 font-zh" style="color:var(--fg);">${C().escapeHtml(recNode.title)}</div>
+                          <div class="text-xs font-mono mt-0.5 truncate" style="color:rgba(165,180,252,0.9);">${C().escapeHtml(recNode.formula)}</div>
+                        </div>
+                        <button type="button" onclick="DTSpeaking.toggleHomeQuiz()"
+                                class="btn-press shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition"
+                                style="${recType === 'blindspot' ? 'background:rgba(244,63,94,0.2);color:#fecdd3;border:1px solid rgba(244,63,94,0.3);' : 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(139,92,246,0.3);'}">
+                          ${recType === 'blindspot' ? '🔥 修復盲區' : '⚡ 1 題秒測'}
+                        </button>
                       </div>
-                      ${pState ? `<div class="font-zh text-[11px]" style="color:${pState.correct ? 'var(--success)' : 'var(--error)'};">${pState.correct ? '✓ 答對！' : '✕ 答錯（已標記盲區）。'}${C().escapeHtml(recNode.quiz.tip)}</div>` : ''}
+
+                      ${homeQuizOpen && recNode.quiz ? `
+                        <div class="pt-2.5 border-t border-white/10 space-y-2 text-xs">
+                          <p class="font-en" style="color:var(--fg);">${C().escapeHtml(recNode.quiz.q)}</p>
+                          <div class="grid grid-cols-2 gap-1.5">
+                            ${recNode.quiz.opts.map(opt => {
+                              let st = 'background:rgba(255,255,255,0.05);color:var(--fg-soft);border:1px solid transparent;';
+                              if (pState) {
+                                if (opt === recNode.quiz.ans) st = 'background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;';
+                                else if (opt === pState.picked) st = 'background:rgba(244,63,94,0.2);border:1px solid rgba(244,63,94,0.4);color:#fecdd3;';
+                              }
+                              return `<button type="button" onclick="DTSpeaking.pickHomeNodeQuiz('${recNode.id}','${C().escapeAttr(opt)}','${C().escapeAttr(recNode.quiz.ans)}')" class="btn-press p-2 rounded text-left font-en text-[11.5px]" style="${st}">${C().escapeHtml(opt)}</button>`;
+                            }).join('')}
+                          </div>
+                          ${pState ? `<div class="font-zh text-[11px]" style="color:${pState.correct ? '#34d399' : '#fda4af'};">${pState.correct ? '✓ 答對！' : '✕ 答錯（已標記盲區）。'}${C().escapeHtml(recNode.quiz.tip)}</div>` : ''}
+                        </div>
+                      ` : ''}
                     </div>
                   `;
                 })() : ''}
