@@ -354,16 +354,19 @@ window.DTReading = (() => {
           })
         : { promptBlock: '', pickedSeed: { locales: ['en-US'] } };
 
+      const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
+
       const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with compact sentence-by-sentence scaffolding, comprehension questions, and key highlights.
 ${topicRule}
 ${personalizationBlock}
 ${div.promptBlock}
 CRITICAL RULES:
-1. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly.
-2. In "glosses", exclude ultra-basic A1 function words (I, is, the, go, good, time). Set "hl": 1 ONLY for 5-6 high-value expressions across the whole passage; set "hl": 0 for supporting words. Only include "l" (lemma) when the word is an inflected verb/noun/comparative different from its base form (do NOT strip adjectives like "knackered" or "excited").
+1. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
+2. In "glosses", exclude ultra-basic A1 function words (I, is, the, go, good, time). Set "hl": 1 ONLY for 5-6 high-value expressions across the whole passage; omit "hl" (or set 0) for supporting words. Always include "l" (base lemma) when "t" is an inflected verb/noun/comparative different from its base form (do NOT put the base form inside "zh" parentheses, do NOT strip adjectives like "excited"/"knackered", and avoid split "..." forms like "gave ... back").
 3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
-4. "evidence_quote" and "original_sentence" MUST be copied VERBATIM from the reconstructed paragraph text!
-5. Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
+4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
+5. "evidence_quote" and "original_sentence" MUST be copied VERBATIM from the reconstructed paragraph text!
+6. Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
 {
   "title": "",

@@ -3358,7 +3358,10 @@ window.DTCore = (() => {
       throw new Error(detail);
     }
     const json = await resp.json();
-    return (json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '').trim();
+    const parts = json?.candidates?.[0]?.content?.parts;
+    return Array.isArray(parts)
+      ? parts.map(p => (p && typeof p.text === 'string' ? p.text : '')).join('').trim()
+      : '';
   }
 
   async function classifyGrammarNodesWithDecision2(articleText) {
