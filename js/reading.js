@@ -11,14 +11,29 @@ window.DTReading = (() => {
   const V = () => window.DTVoice;
   const D = () => window.DTData;
 
+  const SCAFFOLD_PREF_KEY = 'dt_reading_scaffold_mode_v1';
+
   let entryMode = 'ai'; // 'ai' | 'custom'
   let aiTrack = 'IELTS';
-  let aiLevel = 'B2';
+  let aiLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'B2')) || 'B2';
   let topicPref = 'auto';
   let customKeyword = '';
   let customSimplify = false;
   let article = null; // loaded article JSON
   let isDailyCustom = false;
+
+  // Scaffold & 0-Token System TTS Reader state
+  let scaffoldMode = 'highlight'; // 'full' | 'structure' | 'highlight'
+  let stage1ZhBlurred = window.DTConfig ? (window.DTConfig.get('UI_PREFS.blurStage1Zh', true) !== false) : true;
+  let peekedSentenceIdx = new Set();
+  let shownNatZhIdx = new Set();
+  let activeSentenceGloss = null; // { sIdx, term, lemma, zh, hl }
+  let ttsReaderActive = false;
+  let ttsReaderPaused = false;
+  let ttsReaderIdx = -1;
+  let ttsReaderRate = 1.0;
+  let ttsReaderTimer = null;
+  let ttsReaderEpoch = 0;
 
   // Stage state: 0 = setup/landing, 1 = blind read, 2 = check/R2S, 3 = X-ray
   let stage = 0;
@@ -66,9 +81,95 @@ window.DTReading = (() => {
   let genTimerInt = null;
   let genElapsedSec = 0;
 
+  function stopSystemReader() {
+    ttsReaderEpoch += 1;
+    if (ttsReaderTimer) { clearTimeout(ttsReaderTimer); ttsReaderTimer = null; }
+    ttsReaderActive = false;
+    ttsReaderPaused = false;
+    ttsReaderIdx = -1;
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
   function stopReadTimer() {
     if (readTimerInt) { clearInterval(readTimerInt); readTimerInt = null; }
     if (pacerTimerInt) { clearInterval(pacerTimerInt); pacerTimerInt = null; pacerRunning = false; }
+    stopSystemReader();
+  }
+
+  function resolveDefaultScaffoldForLevel(level) {
+    const pref = window.DTConfig?.get('UI_PREFS.defaultScaffoldMode', 'auto') || 'auto';
+    if (pref !== 'auto' && ['full', 'structure', 'highlight'].includes(pref)) return pref;
+    try {
+      const saved = localStorage.getItem(SCAFFOLD_PREF_KEY);
+      if (saved && ['full', 'structure', 'highlight'].includes(saved)) return saved;
+    } catch (e) {}
+    return window.DTConfig?.getLevelProfile(level)?.defaultScaffold || (level === 'A2+' ? 'full' : 'highlight');
+  }
+
+  function isWordMasteredForAutoFade(term, lemma) {
+    const s = C().getState();
+    const minBox = window.DTConfig?.get('SCAFFOLD_PROFILES.full.autoFadeVocab.learnedMinSrsBox', 2) ?? 2;
+    const nk1 = C().normalizeKey(term);
+    const nk2 = lemma ? C().normalizeKey(lemma) : '';
+    return (s.words || []).some(w => {
+      if (w.type === 'sentence_fix') return false;
+      const hit = w.normKey === nk1 || (nk2 && w.normKey === nk2);
+      if (!hit) return false;
+      return w.status === 'archived' || (w.status === 'learned' && (w.srsBox || 0) >= minBox);
+    });
+  }
+
+  function isGrammarMasteredForAutoFade(nodeId) {
+    if (!nodeId || !C().getGrammarNodeState) return false;
+    const st = C().getGrammarNodeState(nodeId);
+    return st.status === 'output' && !st.blindspot;
+  }
+
+  function normalizeCompactArticle(data) {
+    if (!data || typeof data !== 'object') return data;
+    if (Array.isArray(data.sentences) && data.sentences.length) {
+      data.sentences = data.sentences.map(s => {
+        const chunks = Array.isArray(s.chunks) && s.chunks.length
+          ? s.chunks
+          : splitIntoSenseChunks(s.en || '');
+        return { ...s, chunks };
+      });
+      if (!Array.isArray(data.paragraphs) || !data.paragraphs.length) {
+        const pMap = new Map();
+        data.sentences.forEach(s => {
+          const pid = s.p || 'p1';
+          if (!pMap.has(pid)) pMap.set(pid, []);
+          pMap.get(pid).push((s.chunks || []).join(' '));
+        });
+        data.paragraphs = Array.from(pMap.entries()).map(([p_id, sents]) => ({
+          p_id,
+          text: sents.join(' '),
+          zh: ''
+        }));
+      }
+      if (!Array.isArray(data.vocab_glossary) || !data.vocab_glossary.length) {
+        const hlGlosses = [];
+        data.sentences.forEach(s => {
+          (s.glosses || []).forEach(g => {
+            if (g.hl === 1 || g.hl === true) {
+              hlGlosses.push({
+                word: g.t,
+                lemma: g.l || g.t,
+                pos: g.pos || 'vocab',
+                level: data.level || 'A2+',
+                zh_def: g.zh || '',
+                register_contrast: '',
+                collocation_chunk: g.t
+              });
+            }
+          });
+        });
+        if (hlGlosses.length) data.vocab_glossary = hlGlosses.slice(0, 8);
+      }
+    }
+    return data;
   }
 
   function upgradeLegacyArticleIfNeeded(data) {
@@ -134,11 +235,17 @@ window.DTReading = (() => {
 
   function loadArticle(data, dailyMode = false, skipHistory = false) {
     stopReadTimer();
-    const upgraded = upgradeLegacyArticleIfNeeded(data);
+    const upgraded = normalizeCompactArticle(upgradeLegacyArticleIfNeeded(data));
     if (!skipHistory) C().pushRecentHistory('reading', upgraded);
     if (Array.isArray(upgraded?.vocab_glossary)) C().cacheVocabGlossary?.(upgraded.vocab_glossary);
     article = upgraded;
     isDailyCustom = dailyMode;
+    const hasCompact = Array.isArray(upgraded?.sentences) && upgraded.sentences.length > 0;
+    scaffoldMode = hasCompact ? resolveDefaultScaffoldForLevel(upgraded?.level || aiLevel) : 'highlight';
+    stage1ZhBlurred = window.DTConfig ? (window.DTConfig.get('UI_PREFS.blurStage1Zh', true) !== false) : true;
+    peekedSentenceIdx = new Set();
+    shownNatZhIdx = new Set();
+    activeSentenceGloss = null;
     stage = 1;
     elapsedSec = 0;
     lastWPM = 0;
@@ -218,88 +325,120 @@ window.DTReading = (() => {
       const useNews = topicPref === 'news';
       const personalizationBlock = C().buildPersonalizationBlock('reading', topicPref, customKeyword, useNews);
 
+      const isA2Plus = aiLevel === 'A2+';
+      const lvlProfile = window.DTConfig?.getLevelProfile ? window.DTConfig.getLevelProfile(aiLevel) : null;
+      const wordMin = lvlProfile?.wordRange?.[0] || (isA2Plus ? 120 : 250);
+      const wordMax = lvlProfile?.wordRange?.[1] || (isA2Plus ? 180 : 380);
+      const thinkingOverride = window.DTConfig?.get('UI_PREFS.thinkingLevelOverride', 'auto') || 'auto';
+      const resolvedThinking = thinkingOverride !== 'auto'
+        ? thinkingOverride
+        : (lvlProfile?.thinkingLevel || (isA2Plus || aiLevel === 'B1' ? 'low' : 'medium'));
+      const resolvedMaxTokens = lvlProfile?.maxOutputTokens || (isA2Plus ? 6500 : 8000);
+
       const isDaily = aiTrack === 'DAILY';
-      const topicRule = aiTrack === 'IELTS'
-        ? 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.'
-        : aiTrack === 'TOEIC'
-          ? 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
-          : 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.';
+      const topicRule = isA2Plus
+        ? (aiTrack === 'TOEIC'
+          ? 'Style: short, clear everyday workplace email/notice (A2+ level, 10-15 words per sentence, avoid multi-clause nesting). Questions: 3 straightforward MC questions.'
+          : 'Style: warm, natural everyday story/dialogue-essay (A2+ level, 10-15 words per sentence, avoid multi-clause nesting, max 1 common phrasal verb, NO obscure regional slang). Questions: 3 straightforward MC questions.')
+        : (aiTrack === 'IELTS'
+          ? 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.'
+          : aiTrack === 'TOEIC'
+            ? 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
+            : 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.');
 
       const div = C().buildDiversityDirective
-        ? C().buildDiversityDirective('reading', { useNews, customTopic: customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '' })
+        ? C().buildDiversityDirective('reading', {
+            useNews,
+            customTopic: customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '',
+            suppressRegionalSlang: isA2Plus
+          })
         : { promptBlock: '', pickedSeed: { locales: ['en-US'] } };
 
-      const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, 250-380 words, 3 paragraphs) with Traditional Chinese paragraph translations, comprehension questions, and deep X-ray grammar dissection.
+      const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with compact sentence-by-sentence scaffolding, comprehension questions, and key highlights.
 ${topicRule}
 ${personalizationBlock}
 ${div.promptBlock}
-CRITICAL: "evidence_quote" and "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
-CRITICAL: Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
+CRITICAL RULES:
+1. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly.
+2. In "glosses", exclude ultra-basic A1 function words (I, is, the, go, good, time). Set "hl": 1 ONLY for 5-6 high-value expressions across the whole passage; set "hl": 0 for supporting words. Only include "l" (lemma) when the word is an inflected verb/noun/comparative different from its base form (do NOT strip adjectives like "knackered" or "excited").
+3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
+4. "evidence_quote" and "original_sentence" MUST be copied VERBATIM from the reconstructed paragraph text!
+5. Return valid JSON ONLY. Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
 {
   "title": "",
   "track": "${aiTrack}",
   "level": "${aiLevel}",
-  "register_tone": "簡短體裁與語氣定位（如：📰 深度專題評論 ｜ 半正式書面語，適合 IELTS 寫作借鑑）",
-  "word_count": 300,
-  "grammar_ids": ["G12", "G17"],
-  "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p2","text":"","zh":"此段自然繁中翻譯"},{"p_id":"p3","text":"","zh":"此段自然繁中翻譯"}],
-  "collocations": ["phrase1","phrase2","phrase3","phrase4"],
+  "register_tone": "簡短體裁與語氣定位（如：☕ 日常生活故事 ｜ 親切口語）",
+  "word_count": ${Math.round((wordMin + wordMax) / 2)},
+  "grammar_ids": ["G01", "G12"],
+  "summary_zh": "2句繁中情境梗概（約40字內，不劇透結局）",
+  "key_blockers": [
+    { "t": "key blocker term", "pos": "v./n./adj.", "zh": "簡短繁中釋義" }
+  ],
+  "sentences": [
+    {
+      "p": "p1",
+      "chunks": ["I literally told you", "not to put off", "seeing a doctor."],
+      "core_idx": [0],
+      "lit_zh": "我真的告訴過你 / 不要延後 / 看醫生",
+      "nat_zh": "我明明就叫你別拖著不看醫生。",
+      "glosses": [
+        { "t": "put off", "zh": "延後、拖延", "hl": 1 },
+        { "t": "doctor", "zh": "醫生", "hl": 0 }
+      ],
+      "g": ["G12"]
+    }
+  ],
+  "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然繁中翻譯"}],
+  "collocations": ["phrase1","phrase2","phrase3"],
   "vocab_glossary": [
     {
-      "word": "exact word from passage (pick 8-12 B2/C1/idiomatic words)",
+      "word": "exact word from passage (${isA2Plus ? 'pick 5-6 practical A2+-B1 words' : 'pick 8-12 B2/C1/idiomatic words'})",
       "lemma": "base form",
       "pos": "n./v./adj./adv./phr.",
-      "level": "B2|C1",
+      "level": "${isA2Plus ? 'B1' : 'B2|C1'}",
       "zh_def": "自然台灣口語情境釋義（40字內）",
-      "register_contrast": "語感與口語平替（如：偏書面新聞，口語常說 huge / pricey）",
-      "collocation_chunk": "1個最道地的高頻搭配語塊"
+      "register_contrast": "語感與口語平替",
+      "collocation_chunk": "1個高頻搭配語塊"
     }
   ],
-  "read_to_speak_prompt_zh": "Traditional Chinese oral summary prompt",
-  "read_to_speak_starter": "Optional short English starter phrase (e.g. What stood out to me is that...)",
-  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese reminding learner not to translate Chinese word-by-word",
+  "read_to_speak_prompt_zh": "${isA2Plus ? '用 1 句簡單英文說出這篇在講什麼' : 'Traditional Chinese oral summary prompt'}",
+  "read_to_speak_starter": "Optional short English starter phrase",
+  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese",
   "questions": [
-    {"q_id":"Q1","type":"TFNG or MC","question":"","options":["..."],"answer":"exact option text","evidence_p_id":"p1","evidence_quote":"exact substring from p1","paraphrase_pairs":["question term ↔ text term"],"logic_explanation_zh":"concise explanation in Traditional Chinese"}
+    {"q_id":"Q1","type":"${isA2Plus ? 'MC' : 'TFNG or MC'}","question":"","options":["..."],"answer":"exact option text","evidence_p_id":"p1","evidence_quote":"exact substring from p1","paraphrase_pairs":["question term ↔ text term"],"logic_explanation_zh":"concise explanation in Traditional Chinese"}
   ],
-  "xray_sentences": [
+  "xray_sentences": [${isA2Plus ? '' : `
     {
-      "p_id":"p2",
-      "original_sentence":"exact sentence from p2",
+      "p_id":"p1",
+      "original_sentence":"exact sentence from p1",
       "grammar_tag":"#分詞構句",
-      "formula":"Core grammar formula (e.g. While + S + V, S + V)",
+      "formula":"Core grammar formula",
       "core_trunk_en":"",
       "core_trunk_zh":"",
-      "sentence_evolution":{
-        "basic_version":"Simple B1 sentence an average learner would write",
-        "upgrade_steps_zh":["① 連接詞升級：...","② 高階動詞／詞彙替換：...","③ 分詞或結構簡化：..."]
-      },
+      "sentence_evolution":{"basic_version":"","upgrade_steps_zh":["① ..."]},
       "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
-      "sentence_vocab":[
-        {"word":"3-4 high-level verbs, precise noun phrases, or idioms ONLY (STRICTLY NO function words like 'the very', 'a', 'of')","lemma":"base form","pos":"v./n. phr./idiom","level":"B2|C1","zh_def":"精準台灣口語釋義","register_contrast":"口語平替：...","collocation_chunk":"高頻搭配"}
-      ],
-      "why_used_zh":"Why the author chose this structure (tone/tension in Traditional Chinese, under 40 chars)",
-      "anti_literal_tip_zh":"Blindspot + ❌ 中式直譯 / ✅ 道地修正 contrast (under 40 chars)",
+      "sentence_vocab":[],
+      "why_used_zh":"40字內",
+      "anti_literal_tip_zh":"40字內",
       "grammar_tip_zh":"",
-      "portable_examples":[
-        {"scene":"職場","en":"Natural workplace sentence applying this formula","zh":"自然繁中翻譯"},
-        {"scene":"日常","en":"Natural everyday sentence applying this formula","zh":"自然繁中翻譯"}
-      ]
-    }
+      "portable_examples":[{"scene":"日常","en":"","zh":""}]
+    }`}
   ],
   "curated_picks": [
     {
       "target_vault": "word|idiom|grammar",
-      "expr": "B1+-C1 high-value word, collocation/idiom, or grammar formula (NO basic words or function words like 'the very', 'such as', 'however')",
+      "expr": "high-value word, collocation/idiom, or grammar formula (cap at 5-6 items)",
       "zh": "自然繁中釋義",
       "casual_alt": "口語平替",
       "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
       "tag": "optional vault tag",
-      "grammar_node_id": "G12 (required when target_vault is grammar, from G01-G24)",
+      "grammar_node_id": "G12",
       "example_en": "exact sentence or natural example",
-      "why_used_zh": "40字內語氣/用法說明",
+      "why_used_zh": "40字內說明",
       "is_regional_slang": false,
-      "region_badge": "optional e.g. 🇬🇧 英式慣用|🇺🇸 美式道地|🇦🇺 澳式口語"
+      "region_badge": ""
     }
   ],
   "meta_tags": {
@@ -315,11 +454,13 @@ Return ONLY pure JSON:
   }
 }`;
       const res = await C().callGeminiJSON(prompt, {
-        thinkingLevel: 'medium',
+        thinkingLevel: resolvedThinking,
+        maxOutputTokens: resolvedMaxTokens,
         useGoogleSearch: useNews,
         signal: genAbortCtrl.signal
       });
-      if (!res || !Array.isArray(res.paragraphs) || !res.paragraphs.length) throw new Error('短文格式異常，請重試');
+      const normalizedRes = normalizeCompactArticle(res);
+      if (!normalizedRes || !Array.isArray(normalizedRes.paragraphs) || !normalizedRes.paragraphs.length) throw new Error('短文格式異常，請重試');
       if (!res.word_count) {
         res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
       }
@@ -470,6 +611,7 @@ Article:\n${raw}`;
   }
 
   function setStage(n) {
+    stopSystemReader();
     if (n !== 1) stopReadTimer();
     stage = n;
     if (n === 3) {
@@ -607,6 +749,7 @@ Article:\n${raw}`;
                 <span style="color:var(--muted);">難度分級</span>
                 <div class="inline-flex rounded-full bg-white/[0.05] p-1">
                   ${[
+                    { id: 'A2+', lbl: 'A2+ 暖身' },
                     { id: 'B1', lbl: 'B1 進階' },
                     { id: 'B2', lbl: 'B2 職場' },
                     { id: 'C1', lbl: 'C1 學術' }
@@ -661,7 +804,7 @@ Article:\n${raw}`;
                   class="btn-press w-full h-12 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
                   style="background: var(--accent); color: var(--accent-fg);">
                   ${C().icon('sparkles', 'w-4 h-4')}
-                  <span>生成今日精讀短文（250–450 字）</span>
+                  <span>生成今日精讀短文（${aiLevel === 'A2+' ? '120–180 字' : '250–380 字'}）</span>
                 </button>
               `) : `
                 <button onclick="DTApp.openDrawer()"
@@ -740,7 +883,42 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     return out;
   }
 
+  function renderPreReadMapCard() {
+    const sum = String(article?.summary_zh || '').trim();
+    const blockers = Array.isArray(article?.key_blockers) ? article.key_blockers : [];
+    if (!sum && !blockers.length) return '';
+    return `
+      <details class="rounded-2xl p-3.5 border border-white/[0.08]" style="background:var(--elevated);">
+        <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-2 text-xs font-semibold" style="color:var(--accent-hover);">
+          <span>🗺️ 讀前通關地圖（2 句梗概 · ${blockers.length} 個關鍵字）</span>
+          <span class="text-[11px] font-normal" style="color:var(--muted);">點擊展開 ▾</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 text-xs">
+          ${sum ? `<div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(sum)}</div>` : ''}
+          ${blockers.length ? `
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${blockers.map(b => `
+                <button type="button" onclick="DTReading.lookupWord('${C().escapeAttr(b.t || b.term || '')}', '${C().escapeAttr(sum)}')"
+                  class="btn-press px-2.5 py-1 rounded-full text-[11.5px] inline-flex items-center gap-1"
+                  style="background:var(--card);color:var(--fg);border:1px solid var(--border);">
+                  <span class="font-en font-semibold">${C().escapeHtml(b.t || b.term || '')}</span>
+                  ${b.pos ? `<span class="text-[10px]" style="color:var(--muted);">${C().escapeHtml(b.pos)}</span>` : ''}
+                  <span class="font-zh" style="color:var(--fg-soft);">· ${C().escapeHtml(b.zh || '')}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </details>
+    `;
+  }
+
   function renderStage1() {
+    const hasCompact = Array.isArray(article?.sentences) && article.sentences.length > 0;
+    const isFullScaffold = hasCompact && scaffoldMode === 'full';
+    const showPreReadMap = hasCompact && (isFullScaffold || article?.level === 'A2+');
+    const hideWpm = isFullScaffold && (window.DTConfig?.get('SCAFFOLD_PROFILES.full.hideWpmPressure', true) !== false);
+
     const tokenizeInteractive = (text, ctxText) => {
       return String(text || '').split(/(\s+)/).map(tok => {
         if (/^\s+$/.test(tok)) return tok;
@@ -748,6 +926,33 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         if (clean.length < 2) return C().escapeHtml(tok);
         return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(ctxText)}')" class="cursor-pointer inline-block px-0.5 py-0.5 rounded transition-colors hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
       }).join('');
+    };
+
+    const renderScaffoldSentenceStage1 = (s, sIdx) => {
+      const chunks = Array.isArray(s.chunks) ? s.chunks : splitIntoSenseChunks(s.en || '');
+      const coreSet = new Set(Array.isArray(s.core_idx) ? s.core_idx : []);
+      const enHtml = chunks.map((ch, cIdx) => {
+        const isCore = coreSet.has(cIdx);
+        const spanHtml = isCore
+          ? `<span class="px-1 rounded font-semibold" style="background:rgba(160,143,255,0.16);color:var(--fg);">${tokenizeInteractive(ch, chunks.join(' '))}</span>`
+          : `<span>${tokenizeInteractive(ch, chunks.join(' '))}</span>`;
+        const sep = cIdx < chunks.length - 1 ? `<span class="px-1 select-none" style="color:var(--muted);opacity:0.45;">/</span>` : '';
+        return spanHtml + sep;
+      }).join('');
+      const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
+      return `
+        <div class="space-y-1.5 pb-3 border-b border-white/[0.05] last:border-0 last:pb-0">
+          <p class="font-reading text-[17.5px] md:text-[18.5px] leading-[1.78]" style="color:var(--fg-soft);">${enHtml}</p>
+          ${s.lit_zh ? `
+            <div onclick="DTReading.peekSentenceZh(${sIdx})"
+              class="font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all rounded px-1.5 py-0.5"
+              style="color:var(--muted);opacity:0.78;${isBlurred ? 'filter:blur(5px);' : ''}"
+              title="${isBlurred ? '點擊暫時偷看中文' : ''}">
+              ${C().escapeHtml(s.lit_zh)}
+            </div>
+          ` : ''}
+        </div>
+      `;
     };
 
     let globalChunkOffset = 0;
@@ -767,29 +972,38 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       <div class="v5-card p-5 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[13px]" style="color: var(--muted);">${chunkPacerMode ? '意群配速器（讀過的意群淡出，防回視）' : '沉浸閱讀（點擊任意生字可即查）'}</span>
-            <span id="read-timer-clock" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-md bg-white/[0.05]" style="color: var(--accent-hover);">${formatSec(elapsedSec)}</span>
+            <span class="text-[13px]" style="color: var(--muted);">${isFullScaffold ? '全解輔助閱讀（點中文可偷看）' : (chunkPacerMode ? '意群配速器（讀過的意群淡出，防回視）' : '沉浸閱讀（點擊任意生字可即查）')}</span>
+            ${!hideWpm ? `<span id="read-timer-clock" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-md bg-white/[0.05]" style="color: var(--accent-hover);">${formatSec(elapsedSec)}</span>` : ''}
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="DTReading.toggleChunkPacer()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
-              style="${chunkPacerMode ? 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);' : 'background:rgba(255,255,255,0.06);color:var(--fg-soft);'}">
-              <span>${chunkPacerMode ? '關閉配速器' : '意群配速器'}</span>
-            </button>
-            ${chunkPacerMode ? `
-              <select onchange="DTReading.setPacerWpm(Number(this.value))" class="dt-field h-8 px-2 text-xs rounded-lg outline-none">
-                ${[150, 180, 210, 240].map(w => `<option value="${w}" ${pacerWpm === w ? 'selected' : ''}>${w} WPM</option>`).join('')}
-              </select>
-              <button onclick="DTReading.stepPacer(0)" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">
-                ${pacerRunning ? '暫停' : '啟動'}
+            ${isFullScaffold ? `
+              <button onclick="DTReading.toggleBlurZh()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+                style="color: ${stage1ZhBlurred ? 'var(--fg-soft)' : 'var(--accent-hover)'};">
+                <span>${stage1ZhBlurred ? '🙈 遮住中文' : '👁️ 顯示中文'}</span>
               </button>
-            ` : ''}
-            <button onclick="DTReading.toggleStage1Zh()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
-              style="color: ${showStage1Zh ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
-              ${showStage1Zh ? C().icon('eyeOff', 'w-3.5 h-3.5') : C().icon('eye', 'w-3.5 h-3.5')}
-              <span>${stage1ZhLoading ? '載入翻譯中...' : (showStage1Zh ? '隱藏中文對照' : '顯示中文對照')}</span>
-            </button>
+            ` : `
+              <button onclick="DTReading.toggleChunkPacer()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+                style="${chunkPacerMode ? 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);' : 'background:rgba(255,255,255,0.06);color:var(--fg-soft);'}">
+                <span>${chunkPacerMode ? '關閉配速器' : '意群配速器'}</span>
+              </button>
+              ${chunkPacerMode ? `
+                <select onchange="DTReading.setPacerWpm(Number(this.value))" class="dt-field h-8 px-2 text-xs rounded-lg outline-none">
+                  ${[150, 180, 210, 240].map(w => `<option value="${w}" ${pacerWpm === w ? 'selected' : ''}>${w} WPM</option>`).join('')}
+                </select>
+                <button onclick="DTReading.stepPacer(0)" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">
+                  ${pacerRunning ? '暫停' : '啟動'}
+                </button>
+              ` : ''}
+              <button onclick="DTReading.toggleStage1Zh()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+                style="color: ${showStage1Zh ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
+                ${showStage1Zh ? C().icon('eyeOff', 'w-3.5 h-3.5') : C().icon('eye', 'w-3.5 h-3.5')}
+                <span>${stage1ZhLoading ? '載入翻譯中...' : (showStage1Zh ? '隱藏中文對照' : '顯示中文對照')}</span>
+              </button>
+            `}
           </div>
         </div>
+
+        ${showPreReadMap ? `<div class="max-w-[68ch] mx-auto">${renderPreReadMapCard()}</div>` : ''}
 
         <h2 class="font-reading text-xl md:text-2xl font-bold leading-snug text-balance max-w-[68ch] mx-auto" style="color: var(--fg);">${C().escapeHtml(article.title)}</h2>
         ${article.sources?.length ? `
@@ -799,7 +1013,11 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           </div>
         ` : ''}
         <div class="max-w-[68ch] mx-auto space-y-5">
-          ${article.paragraphs.map(p => `
+          ${isFullScaffold ? `
+            <div class="space-y-3.5">
+              ${article.sentences.map((s, sIdx) => renderScaffoldSentenceStage1(s, sIdx)).join('')}
+            </div>
+          ` : article.paragraphs.map(p => `
             <div class="space-y-2">
               <p class="font-reading text-[18px] md:text-[19px] leading-[1.78]" style="color: var(--fg-soft);">
                 ${chunkPacerMode ? renderPacerPara(p) : tokenizeInteractive(p.text, p.text.slice(0, 220))}
@@ -1001,7 +1219,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
 
           <details class="rounded-xl px-3.5 py-2.5 border border-white/[0.06]" style="background:rgba(28, 28, 40, 0.45);">
             <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-medium select-none" style="color: var(--muted);">
-              <span>選填：一句話英文讀後摘要挑戰</span>
+              <span>${article?.level === 'A2+' ? '選做：用 1 句英文重點復述' : '選填：一句話英文讀後摘要挑戰'}</span>
               <span>▾</span>
             </summary>
             <div class="pt-3">${r2sBoxHtml}</div>
@@ -1106,37 +1324,180 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       ? (expandedXrayKey !== null && xrays[expandedXrayKey] ? { ...xrays[expandedXrayKey], idx: expandedXrayKey } : { ...xrays[0], idx: 0 })
       : null;
 
+    const hasCompact = Array.isArray(article?.sentences) && article.sentences.length > 0;
+    const effMode = hasCompact ? scaffoldMode : 'highlight';
+    const isScaffoldView = hasCompact && (effMode === 'full' || effMode === 'structure');
+    const isFullView = hasCompact && effMode === 'full';
+    const isA2Plus = article?.level === 'A2+';
+
+    const renderScaffoldSentenceStage3 = (s, sIdx) => {
+      const chunks = Array.isArray(s.chunks) ? s.chunks : splitIntoSenseChunks(s.en || '');
+      const fullSent = chunks.join(' ');
+      const coreSet = new Set(Array.isArray(s.core_idx) ? s.core_idx : []);
+      const enHtml = chunks.map((ch, cIdx) => {
+        const isCore = coreSet.has(cIdx);
+        const wordsHtml = String(ch || '').split(/(\s+)/).map(tok => {
+          if (/^\s+$/.test(tok)) return tok;
+          const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
+          if (clean.length < 2) return C().escapeHtml(tok);
+          return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(fullSent)}')" class="cursor-pointer hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
+        }).join('');
+        const inner = isCore
+          ? `<span class="px-1 rounded font-semibold" style="background:rgba(160,143,255,0.16);color:var(--fg);">${wordsHtml}</span>`
+          : `<span>${wordsHtml}</span>`;
+        const sep = cIdx < chunks.length - 1 ? `<span class="px-1 select-none" style="color:var(--muted);opacity:0.45;">/</span>` : '';
+        return inner + sep;
+      }).join('');
+
+      const glosses = Array.isArray(s.glosses) ? s.glosses : [];
+      const visibleGlosses = glosses.filter(g => {
+        if (g.hl === 1 || g.hl === true) return true;
+        return !isWordMasteredForAutoFade(g.t, g.l);
+      });
+      const gNodes = (Array.isArray(s.g) ? s.g : []).filter(gid => !isGrammarMasteredForAutoFade(gid));
+      const isSpeakingNow = ttsReaderActive && ttsReaderIdx === sIdx;
+      const isNatShown = shownNatZhIdx.has(sIdx);
+      const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
+
+      return `
+        <div id="rd-sent-${sIdx}" class="space-y-1.5 pb-3.5 border-b border-white/[0.06] last:border-0 last:pb-0 rounded-xl transition-colors ${isSpeakingNow ? 'p-2.5 ring-1 ring-violet-400/50 bg-violet-500/10' : ''}">
+          <p class="font-reading text-[17.5px] md:text-[18.5px] leading-[1.78]" style="color:var(--fg-soft);">${enHtml}</p>
+          ${isFullView && s.lit_zh ? `
+            <div class="flex items-start justify-between gap-2">
+              <div onclick="DTReading.peekSentenceZh(${sIdx})"
+                class="flex-1 min-w-0 font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all"
+                style="color:var(--muted);opacity:0.75;${isBlurred ? 'filter:blur(5px);' : ''}">
+                ${C().escapeHtml(s.lit_zh)}
+              </div>
+              ${s.nat_zh ? `
+                <button type="button" onclick="DTReading.toggleNatZh(${sIdx})"
+                  class="btn-press shrink-0 px-2 py-0.5 rounded-md text-[10.5px] font-medium"
+                  style="background:${isNatShown ? 'var(--accent-soft)' : 'rgba(255,255,255,0.06)'};color:${isNatShown ? 'var(--accent-hover)' : 'var(--muted)'};">
+                  ${isNatShown ? '收起順譯' : '順口中文'}
+                </button>
+              ` : ''}
+            </div>
+            ${isNatShown && s.nat_zh ? `
+              <div class="font-zh text-[12.5px] leading-relaxed pl-2.5 border-l-2" style="border-color:var(--accent);color:var(--fg-soft);">
+                ${C().escapeHtml(s.nat_zh)}
+              </div>
+            ` : ''}
+          ` : ''}
+          ${(visibleGlosses.length || gNodes.length) ? `
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              ${visibleGlosses.map((g, gIdx) => {
+                const isHl = g.hl === 1 || g.hl === true;
+                return isHl ? `
+                  <span class="inline-flex items-center rounded-lg overflow-hidden text-[11px]" style="background:var(--accent-soft);border:1px solid rgba(167,139,250,0.35);">
+                    <button type="button" onclick="DTReading.openSentenceGloss(${sIdx}, ${gIdx})" class="px-2 py-0.5 font-en font-semibold" style="color:var(--accent-hover);">${C().escapeHtml(g.t)} · ${C().escapeHtml(g.zh || '')}</button>
+                    <button type="button" onclick="DTReading.saveHighlightGloss(${sIdx}, ${gIdx})" class="px-1.5 py-0.5 font-semibold border-l border-purple-400/30 hover:bg-purple-400/20" style="color:var(--fg);" title="收藏至 SRS">+ 收這句</button>
+                  </span>
+                ` : `
+                  <button type="button" onclick="DTReading.openSentenceGloss(${sIdx}, ${gIdx})"
+                    class="btn-press px-2 py-0.5 rounded-lg text-[11px] inline-flex items-center gap-1"
+                    style="background:rgba(255,255,255,0.05);color:var(--muted);">
+                    <span class="font-en">${C().escapeHtml(g.t)}</span>
+                    <span class="font-zh opacity-85">${C().escapeHtml(g.zh || '')}</span>
+                  </button>
+                `;
+              }).join('')}
+              ${gNodes.map(gid => `
+                <button type="button" onclick="DTCore.openGrammarQuickDrawer('${C().escapeAttr(gid)}')"
+                  class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-mono font-semibold"
+                  style="background:var(--elevated);color:var(--info);border:1px solid rgba(111,198,255,0.25);">
+                  ${C().escapeHtml(gid)}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${(activeSentenceGloss && activeSentenceGloss.sIdx === sIdx) ? `
+            <div class="p-2.5 rounded-xl text-xs flex items-center justify-between gap-2" style="background:var(--elevated);border:1px solid var(--border);">
+              <div class="space-y-0.5 min-w-0">
+                <div class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(activeSentenceGloss.t)} ${activeSentenceGloss.l ? `<span class="text-[11px] font-normal" style="color:var(--muted);">(${C().escapeHtml(activeSentenceGloss.l)})</span>` : ''}</div>
+                <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(activeSentenceGloss.zh || '')}</div>
+              </div>
+              <button type="button" onclick="DTReading.lookupWord('${C().escapeAttr(activeSentenceGloss.t)}', '${C().escapeAttr(fullSent)}')"
+                class="btn-press shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium" style="background:var(--card);color:var(--accent-hover);">查詳解</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    };
+
     return `
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="v5-card p-5 sm:p-6 space-y-5 lg:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
             <div>
-              <div class="text-[13px] font-medium" style="color: var(--muted);">第 3 階段 · 長難句精讀</div>
-              <div class="text-[13px] sm:text-sm mt-0.5" style="color: var(--fg-soft);">專注拆解長難句結構與高頻語塊套用</div>
+              <div class="text-[13px] font-medium" style="color: var(--muted);">第 3 階段 · ${isScaffoldView ? '漸進鷹架精讀' : '長難句精讀'}</div>
+              <div class="text-[13px] sm:text-sm mt-0.5" style="color: var(--fg-soft);">${isFullView ? '逐句意群切分＋自動褪去熟練註解' : (effMode === 'structure' ? '純英文＋意群與主幹底色（卡住才點中文）' : '專注拆解長難句結構與高頻語塊套用')}</div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[13px]">
-              <!-- Pure Reading <-> Annotated Mode Switch -->
-              <div class="inline-flex rounded-full bg-white/[0.05] p-1">
-                <button onclick="DTReading.setPureReading(true)" class="btn-press h-9 px-3.5 rounded-full text-sm font-medium whitespace-nowrap"
-                  style="${pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">純淨閱讀</button>
-                <button onclick="DTReading.setPureReading(false)" class="btn-press h-9 px-3.5 rounded-full text-sm font-medium whitespace-nowrap"
-                  style="${!pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">精讀標註</button>
-              </div>
-              ${!pureReadingMode ? `
-                <button onclick="DTReading.toggleCollocations()" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap"
-                  style="${highlightCollocations ? 'background:var(--chunk-soft);color:var(--chunk-fg);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                  高頻語塊
-                </button>
-                <button onclick="DTReading.toggleXrayMode()" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap"
-                  style="${xrayModeOn ? 'background:var(--accent-soft);color:var(--accent);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                  🔍 句型標記
-                </button>
+              ${hasCompact ? `
+                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                  ${[
+                    { id: 'full', lbl: '全解' },
+                    { id: 'structure', lbl: '結構' },
+                    { id: 'highlight', lbl: '亮點' }
+                  ].map(m => `
+                    <button type="button" onclick="DTReading.setScaffoldMode('${m.id}')" class="btn-press h-8 px-3 rounded-full text-xs font-semibold whitespace-nowrap"
+                      style="${effMode === m.id ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">${m.lbl}</button>
+                  `).join('')}
+                </div>
+              ` : `<span class="text-[11px] px-2.5 py-1 rounded-full" style="background:var(--elevated);color:var(--muted);">舊版文章 · 僅亮點模式</span>`}
+              ${!isScaffoldView ? `
+                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                  <button onclick="DTReading.setPureReading(true)" class="btn-press h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">純淨閱讀</button>
+                  <button onclick="DTReading.setPureReading(false)" class="btn-press h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${!pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">精讀標註</button>
+                </div>
+                ${!pureReadingMode ? `
+                  <button onclick="DTReading.toggleCollocations()" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${highlightCollocations ? 'background:var(--chunk-soft);color:var(--chunk-fg);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                    高頻語塊
+                  </button>
+                  <button onclick="DTReading.toggleXrayMode()" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${xrayModeOn ? 'background:var(--accent-soft);color:var(--accent);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                    🔍 句型標記
+                  </button>
+                ` : ''}
               ` : ''}
             </div>
           </div>
 
-          <div class="space-y-5">
-            ${article.paragraphs.map(p => renderClickableParagraph(p)).join('')}
+          ${isScaffoldView ? `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-white/[0.06]" style="background:var(--elevated);">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="DTReading.toggleSystemReader()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+                  style="background:${ttsReaderActive ? 'var(--accent)' : 'var(--accent-soft)'};color:${ttsReaderActive ? 'var(--accent-fg)' : 'var(--accent-hover)'};">
+                  <span>${ttsReaderActive ? '⏹ 停止朗讀' : '🔊 聽整篇斷句節奏'}</span>
+                </button>
+                ${ttsReaderActive ? `
+                  <button type="button" onclick="DTReading.toggleSystemReaderPause()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-medium"
+                    style="background:var(--card);color:var(--fg-soft);">
+                    ${ttsReaderPaused ? '▶ 繼續' : '⏸ 暫停'}
+                  </button>
+                ` : ''}
+                <button type="button" onclick="DTReading.setSystemReaderRate(${ttsReaderRate === 1.0 ? 0.85 : 1.0})" class="btn-press h-8 px-2.5 rounded-lg text-xs font-mono"
+                  style="background:var(--card);color:var(--muted);">
+                  ${ttsReaderRate}x
+                </button>
+              </div>
+              ${isFullView ? `
+                <button type="button" onclick="DTReading.toggleBlurZh()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-medium"
+                  style="background:var(--card);color:${stage1ZhBlurred ? 'var(--muted)' : 'var(--accent-hover)'};">
+                  ${stage1ZhBlurred ? '🙈 遮住中文' : '👁️ 中文已開'}
+                </button>
+              ` : ''}
+            </div>
+            ${renderPreReadMapCard()}
+          ` : ''}
+
+          <div class="space-y-4">
+            ${isScaffoldView
+              ? article.sentences.map((s, sIdx) => renderScaffoldSentenceStage3(s, sIdx)).join('')
+              : article.paragraphs.map(p => renderClickableParagraph(p)).join('')}
           </div>
 
           ${(Array.isArray(article.vocab_glossary) && article.vocab_glossary.length) ? `
@@ -1202,29 +1563,33 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           <div class="v5-elevated p-4 space-y-3 border border-white/[0.08]">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold" style="color:var(--accent-hover);">10 分鐘 IELTS 微寫作（80–120 字實戰段）${(() => { const m = C().getActiveGrammarMission?.(); return m ? ` · 🎯 指定套用 [${C().escapeHtml(m.nodeId)}]` : ''; })()}</div>
-                <div class="text-[11px]" style="color:var(--muted);">延伸本篇主題寫一段論證（Topic + Reason + Example），由 AI 依 TR/CC/LR/GRA 批改</div>
+                <div class="text-xs font-bold" style="color:var(--accent-hover);">${isA2Plus ? '✏️ 1 句仿寫挑戰（10–15 字短句）' : '10 分鐘 IELTS 微寫作（80–120 字實戰段）'}${(() => { const m = C().getActiveGrammarMission?.(); return m ? ` · 🎯 指定套用 [${C().escapeHtml(m.nodeId)}]` : ''; })()}</div>
+                <div class="text-[11px]" style="color:var(--muted);">${isA2Plus ? '挑本篇 1 個亮點詞或句型，寫出 1 句自己的生活造句' : '延伸本篇主題寫一段論證（Topic + Reason + Example），由 AI 依 TR/CC/LR/GRA 批改'}</div>
               </div>
               <button onclick="DTReading.toggleMicroWrite()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold"
                 style="${microWriteOpen ? 'background:var(--card);color:var(--muted);' : 'background:var(--accent-soft);color:var(--accent-hover);'}">
-                ${microWriteOpen ? '收合寫作區' : '展開微寫作'}
+                ${microWriteOpen ? '收合寫作區' : (isA2Plus ? '展開 1 句仿寫' : '展開微寫作')}
               </button>
             </div>
             ${microWriteOpen ? (() => {
               const wc = String(microWriteText || '').trim().split(/\s+/).filter(Boolean).length;
+              const targetMin = isA2Plus ? 8 : 75;
+              const targetMax = isA2Plus ? 22 : 140;
               return `
                 <div class="space-y-2.5 pt-2 border-t v5-divider">
                   <div class="p-2.5 rounded-xl text-xs font-en" style="background:var(--card);color:var(--fg-soft);">
-                    Prompt: In relation to "<strong>${C().escapeHtml(article.title)}</strong>", discuss one major challenge and explain how individuals or organizations can respond effectively. (80–120 words)
+                    ${isA2Plus
+                      ? `Prompt: Pick 1 useful word/phrase from "<strong>${C().escapeHtml(article.title)}</strong>" and write 1 natural sentence (10–15 words).`
+                      : `Prompt: In relation to "<strong>${C().escapeHtml(article.title)}</strong>", discuss one major challenge and explain how individuals or organizations can respond effectively. (80–120 words)`}
                   </div>
-                  <textarea rows="5" oninput="DTReading.setMicroWriteText(this.value)" placeholder="Write your 80–120 word IELTS body paragraph here..."
+                  <textarea rows="${isA2Plus ? '2' : '5'}" oninput="DTReading.setMicroWriteText(this.value)" placeholder="${isA2Plus ? 'Write 1 short sentence (10–15 words)...' : 'Write your 80–120 word IELTS body paragraph here...'}"
                     class="w-full rounded-xl p-3 text-sm font-reading outline-none border border-white/[0.08]"
                     style="background:var(--card);color:var(--fg);">${C().escapeHtml(microWriteText)}</textarea>
                   <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="tabular-nums font-mono" style="color:${wc >= 75 && wc <= 140 ? 'var(--success)' : 'var(--muted)'};">目前字數：${wc} words</span>
+                    <span class="tabular-nums font-mono" style="color:${wc >= targetMin && wc <= targetMax ? 'var(--success)' : 'var(--muted)'};">目前字數：${wc} words</span>
                     <button onclick="DTReading.submitMicroWrite()" ${microWriteLoading ? 'disabled' : ''} class="btn-press h-9 px-4 rounded-xl text-xs font-semibold disabled:opacity-50"
                       style="background:var(--accent);color:var(--accent-fg);">
-                      ${microWriteLoading ? '批改中...' : '送出 IELTS 批改'}
+                      ${microWriteLoading ? '批改中...' : (isA2Plus ? '送出短句檢查' : '送出 IELTS 批改')}
                     </button>
                   </div>
                   ${microWriteFeedback ? `
@@ -1810,12 +2175,17 @@ Return ONLY pure JSON:
     C().showToast(res.added.length ? `✨ 已一鍵收藏 ${res.added.length} 個核心搭配詞！` : '這些搭配詞都已經在詞庫裡囉');
   }
 
-  function loadRecent(id) {
-    const list = C().getState().recentHistory?.reading || [];
+  async function loadRecent(id) {
+    const list = C().getRecentHistory ? C().getRecentHistory('reading') : (C().getState().recentHistory?.reading || []);
     const rec = list.find(x => x.id === id);
-    if (!rec || !rec.data) return;
-    const isDaily = rec.data.track === 'DAILY';
-    loadArticle(JSON.parse(JSON.stringify(rec.data)), isDaily, true);
+    if (!rec) return;
+    const rawData = C().loadRecentHistoryData ? await C().loadRecentHistoryData('reading', id) : rec.data;
+    if (!rawData) {
+      C().showToast('無法讀取此紀錄內容（可能已被清理）');
+      return;
+    }
+    const isDaily = rawData.track === 'DAILY';
+    loadArticle(JSON.parse(JSON.stringify(rawData)), isDaily, true);
     C().showToast(`🕒 已載入重溫：${rec.title}`);
   }
 
@@ -1857,6 +2227,173 @@ Return ONLY pure JSON:
     });
   }
 
+  function setScaffoldMode(m) {
+    if (!['full', 'structure', 'highlight'].includes(m)) return;
+    scaffoldMode = m;
+    try { localStorage.setItem(SCAFFOLD_PREF_KEY, m); } catch (e) {}
+    render();
+  }
+
+  function toggleBlurZh() {
+    stage1ZhBlurred = !stage1ZhBlurred;
+    if (stage1ZhBlurred) peekedSentenceIdx.clear();
+    render();
+  }
+
+  function peekSentenceZh(sIdx) {
+    if (peekedSentenceIdx.has(sIdx)) peekedSentenceIdx.delete(sIdx);
+    else peekedSentenceIdx.add(sIdx);
+    render();
+  }
+
+  function toggleNatZh(sIdx) {
+    if (shownNatZhIdx.has(sIdx)) shownNatZhIdx.delete(sIdx);
+    else shownNatZhIdx.add(sIdx);
+    render();
+  }
+
+  function openSentenceGloss(sIdx, gIdx) {
+    const s = article?.sentences?.[sIdx];
+    const g = s?.glosses?.[gIdx];
+    if (!g) return;
+    if (activeSentenceGloss && activeSentenceGloss.sIdx === sIdx && activeSentenceGloss.t === g.t) {
+      activeSentenceGloss = null;
+    } else {
+      activeSentenceGloss = { sIdx, ...g };
+    }
+    render();
+  }
+
+  function saveHighlightGloss(sIdx, gIdx) {
+    const s = article?.sentences?.[sIdx];
+    const g = s?.glosses?.[gIdx];
+    if (!g) return;
+    const fullSent = (s.chunks || []).join(' ');
+    const res = C().addWordsWithDedup([{
+      word: g.t,
+      lemma: g.l || g.t,
+      pos: g.pos || 'vocab',
+      level: article?.level || 'A2+',
+      track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: '精讀亮點',
+      zhDef: g.zh || '',
+      enDef: '',
+      collocation: g.t,
+      exampleEn: fullSent,
+      exampleZh: s.nat_zh || s.lit_zh || ''
+    }]);
+    C().showToast(res.added.length ? `✨ 已收藏亮點「${g.t}」至 SRS！` : `「${g.t}」已經在你的詞庫裡囉`);
+  }
+
+  function pickEnglishSystemVoice() {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    const targetLang = (article?.meta_tags?.voice_locales?.[0] || 'en-US').toLowerCase();
+    const noisyRe = /espeak|festival|mbrola|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|trinoids|whisper|zarvox|fred|superstar|wobble/i;
+    const cleanEn = voices.filter(v => /^en[-_]/i.test(v.lang) && !noisyRe.test(v.name));
+    return cleanEn.find(v => v.lang.toLowerCase().startsWith(targetLang))
+      || cleanEn.find(v => /samantha|daniel|karen|alex|google/i.test(v.name))
+      || cleanEn[0]
+      || voices.find(v => /^en/i.test(v.lang))
+      || null;
+  }
+
+  function speakSentenceAt(idx) {
+    if (!ttsReaderActive || !article?.sentences?.length) return;
+    if (idx >= article.sentences.length) {
+      stopSystemReader();
+      render();
+      return;
+    }
+    const myEpoch = ++ttsReaderEpoch;
+    const s = article.sentences[idx];
+    const text = (s.chunks || []).join(' ').trim();
+    if (!text) {
+      speakSentenceAt(idx + 1);
+      return;
+    }
+    ttsReaderIdx = idx;
+    render();
+    setTimeout(() => {
+      document.getElementById(`rd-sent-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 30);
+
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      stopSystemReader();
+      C().showToast('此瀏覽器不支援系統語音朗讀');
+      render();
+      return;
+    }
+    try { synth.cancel(); } catch (e) {}
+    const utter = new SpeechSynthesisUtterance(text);
+    const voice = pickEnglishSystemVoice();
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang;
+    } else {
+      utter.lang = article?.meta_tags?.voice_locales?.[0] || 'en-US';
+    }
+    utter.rate = ttsReaderRate;
+    utter.onend = () => {
+      if (myEpoch !== ttsReaderEpoch || !ttsReaderActive || ttsReaderPaused) return;
+      ttsReaderTimer = setTimeout(() => {
+        if (myEpoch === ttsReaderEpoch && ttsReaderActive && !ttsReaderPaused) speakSentenceAt(idx + 1);
+      }, 360);
+    };
+    utter.onerror = () => {
+      if (myEpoch !== ttsReaderEpoch || !ttsReaderActive) return;
+      stopSystemReader();
+      render();
+    };
+    synth.speak(utter);
+  }
+
+  function toggleSystemReader() {
+    if (ttsReaderActive) {
+      stopSystemReader();
+      render();
+      return;
+    }
+    if (!article?.sentences?.length) return;
+    if (typeof window === 'undefined' || !window.speechSynthesis) {
+      C().showToast('此瀏覽器不支援系統語音朗讀');
+      return;
+    }
+    ttsReaderActive = true;
+    ttsReaderPaused = false;
+    const synth = window.speechSynthesis;
+    if (!synth.getVoices().length && 'onvoiceschanged' in synth) {
+      synth.onvoiceschanged = () => { synth.onvoiceschanged = null; };
+    }
+    speakSentenceAt(0);
+  }
+
+  function toggleSystemReaderPause() {
+    if (!ttsReaderActive || !window.speechSynthesis) return;
+    if (ttsReaderPaused) {
+      ttsReaderPaused = false;
+      try { window.speechSynthesis.resume(); } catch (e) {}
+      if (!window.speechSynthesis.speaking) speakSentenceAt(Math.max(0, ttsReaderIdx));
+    } else {
+      ttsReaderPaused = true;
+      if (ttsReaderTimer) { clearTimeout(ttsReaderTimer); ttsReaderTimer = null; }
+      try { window.speechSynthesis.pause(); } catch (e) {}
+    }
+    render();
+  }
+
+  function setSystemReaderRate(r) {
+    ttsReaderRate = Number(r) === 0.85 ? 0.85 : 1.0;
+    if (ttsReaderActive && !ttsReaderPaused && ttsReaderIdx >= 0) {
+      speakSentenceAt(ttsReaderIdx);
+    } else {
+      render();
+    }
+  }
+
+  function togglePureReading(v) { setPureReading(v); }
   function setPureReading(v) { pureReadingMode = !!v; render(); }
   function focusGlossaryWord(idx) {
     activeGlossaryIdx = idx;
@@ -2067,6 +2604,16 @@ Return pure JSON ONLY:
     revealXray,
     toggleMicroWrite,
     setMicroWriteText,
-    submitMicroWrite
+    submitMicroWrite,
+    setScaffoldMode,
+    toggleBlurZh,
+    peekSentenceZh,
+    toggleNatZh,
+    openSentenceGloss,
+    saveHighlightGloss,
+    toggleSystemReader,
+    toggleSystemReaderPause,
+    setSystemReaderRate,
+    stopSystemReader
   };
 })();

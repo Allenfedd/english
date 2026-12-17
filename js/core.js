@@ -63,7 +63,7 @@ window.DTCore = (() => {
     };
   }
 
-  const DAILY_LIMITS = { newSaved: 12, reviewed: 25 };
+  const DAILY_LIMITS = (window.DTConfig && window.DTConfig.get('API_TUNING.dailyLimits')) || { newSaved: 12, reviewed: 25 };
 
   function inferGrammarTag(tip = '', original = '', natural = '') {
     const text = `${tip} ${original} ${natural}`.toLowerCase();
@@ -236,8 +236,149 @@ window.DTCore = (() => {
     return state;
   }
 
+  /* ---- Storage Adapter (IndexedDB dt_english_data_v1 + localStorage Quota Guard) ---- */
+  const DATA_IDB_NAME = 'dt_english_data_v1';
+  const DATA_IDB_STORE = 'kv_blobs';
+  const DATA_LS_FALLBACK_PREFIX = 'dt_blob_fb_';
+  let dataIdbPromise = null;
+  const _blobMemCache = new Map();
+  let _quotaToastShown = false;
+
+  function openDataDB() {
+    if (dataIdbPromise) return dataIdbPromise;
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    dataIdbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(DATA_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(DATA_IDB_STORE)) {
+            db.createObjectStore(DATA_IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+    return dataIdbPromise;
+  }
+
+  const storageAdapter = {
+    async getBlob(key) {
+      if (!key) return null;
+      if (_blobMemCache.has(key)) return _blobMemCache.get(key);
+      const db = await openDataDB();
+      if (db) {
+        const hit = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(DATA_IDB_STORE, 'readonly');
+            const req = tx.objectStore(DATA_IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result ?? null);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        if (hit !== null) {
+          _blobMemCache.set(key, hit);
+          return hit;
+        }
+      }
+      try {
+        const raw = localStorage.getItem(DATA_LS_FALLBACK_PREFIX + key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          _blobMemCache.set(key, parsed);
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    },
+    async setBlob(key, val) {
+      if (!key) return false;
+      _blobMemCache.set(key, val);
+      const db = await openDataDB();
+      if (db) {
+        const ok = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(DATA_IDB_STORE, 'readwrite');
+            tx.objectStore(DATA_IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+        if (ok) return true;
+      }
+      try {
+        localStorage.setItem(DATA_LS_FALLBACK_PREFIX + key, JSON.stringify(val));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    async deleteBlob(key) {
+      if (!key) return;
+      _blobMemCache.delete(key);
+      const db = await openDataDB();
+      if (db) {
+        try {
+          const tx = db.transaction(DATA_IDB_STORE, 'readwrite');
+          tx.objectStore(DATA_IDB_STORE).delete(key);
+        } catch (e) {}
+      }
+      try { localStorage.removeItem(DATA_LS_FALLBACK_PREFIX + key); } catch (e) {}
+    }
+  };
+
+  function isQuotaExceeded(err) {
+    return Boolean(
+      err && (
+        err.name === 'QuotaExceededError' ||
+        err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+        err.code === 22 ||
+        err.code === 1014
+      )
+    );
+  }
+
+  function offloadHeavyHistoryToIDB() {
+    if (!state || !state.recentHistory) return false;
+    let moved = false;
+    ['reading', 'listening', 'drama', 'speaking'].forEach((kind) => {
+      const list = state.recentHistory[kind];
+      if (!Array.isArray(list)) return;
+      list.forEach((rec) => {
+        if (rec && rec.data && !rec.idbKey) {
+          const idbKey = `hist_${kind}_${rec.id}`;
+          storageAdapter.setBlob(idbKey, rec.data);
+          rec.idbKey = idbKey;
+          delete rec.data;
+          moved = true;
+        }
+      });
+    });
+    return moved;
+  }
+
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      if (isQuotaExceeded(e) && offloadHeavyHistoryToIDB()) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return;
+        } catch (e2) {}
+      }
+      if (!_quotaToastShown && typeof showToast === 'function') {
+        _quotaToastShown = true;
+        showToast('本機儲存空間接近上限，建議至設定清理舊快取');
+      }
+    }
   }
 
   function getState() { return state || loadState(); }
@@ -628,7 +769,7 @@ window.DTCore = (() => {
     return 'Accent strategy: AI Contextual Choice. Pick realistic international accents from ["en-US", "en-GB", "en-AU", "en-CA", "en-IE", "en-IN"] matching the scenario, with matching accent_label (e.g. "🇬🇧 英國") and authentic local expressions.';
   }
 
-  const GLOBAL_COACH_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (CEFR B1-C1). Follow these 4 non-negotiable rules in ALL content generation and learner feedback:
+  const GLOBAL_COACH_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 6 non-negotiable rules in ALL content generation and learner feedback:
 1. TOP-LEVEL REGISTER & TONE (頂層語境定調):
    - Every generated dialogue, article, or practice pack MUST include a concise top-level register & tone positioning (e.g. "💼 半正式研討會 ｜ 英國大學學術討論語氣", "☕ 茶水間吐槽 · B2 ｜ 同事間隨性非正式口語") so learners immediately calibrate word choice.
    - Show this positioning once at the top under the main title; NEVER repeat it inside individual turn/segment cards.
@@ -1682,8 +1823,15 @@ window.DTCore = (() => {
     const existing = list.find(x => String(x.data?.title || x.data?.episode_title || '').trim() === titleKey);
     const rest = list.filter(x => String(x.data?.title || x.data?.episode_title || '').trim() !== titleKey);
     const defaultTitle = kind === 'listening' ? '精聽練習' : (kind === 'reading' ? '精讀文章' : (kind === 'drama' ? '單字微短劇' : '口說情境'));
+    const clonedData = JSON.parse(JSON.stringify(data));
+    const recId = existing?.id || (kind + '_' + Date.now());
+    const useIdb = kind === 'reading';
+    const idbKey = useIdb ? `hist_${kind}_${recId}` : '';
+    if (useIdb) {
+      storageAdapter.setBlob(idbKey, clonedData);
+    }
     const entry = {
-      id: existing?.id || (kind + '_' + Date.now()),
+      id: recId,
       savedAt: getTodayStr(),
       title: titleKey || defaultTitle,
       track: kind === 'drama'
@@ -1692,7 +1840,7 @@ window.DTCore = (() => {
       level: data._level || data.level || 'B2',
       pinned: Boolean(existing?.pinned),
       hasAudio: Boolean(existing?.hasAudio || data._hasGeminiAudio),
-      data: JSON.parse(JSON.stringify(data))
+      ...(useIdb ? { idbKey } : { data: clonedData })
     };
 
     const allWithNew = [entry, ...rest];
@@ -1718,11 +1866,22 @@ window.DTCore = (() => {
   function deleteRecentHistory(kind, id) {
     const s = getState();
     const list = s.recentHistory?.[kind] || [];
+    const target = list.find(x => x.id === id);
     const next = list.filter(x => x.id !== id);
     if (next.length === list.length) return false;
+    if (target?.idbKey) storageAdapter.deleteBlob(target.idbKey);
     s.recentHistory[kind] = next;
     saveState();
     return true;
+  }
+
+  async function loadRecentHistoryData(kind, id) {
+    const list = getRecentHistory(kind);
+    const rec = list.find(x => x.id === id);
+    if (!rec) return null;
+    if (rec.data) return rec.data;
+    if (rec.idbKey) return await storageAdapter.getBlob(rec.idbKey);
+    return null;
   }
 
   function markRecentAudioCached(kind, title) {
@@ -2569,6 +2728,7 @@ window.DTCore = (() => {
     const item = entry.items.find(x => x._idx === itemIdx);
     if (!item) return;
     item.selected = !item.selected;
+    item._interacted = true;
     const el = document.getElementById(`coach-picks-${boxId}`);
     if (el) el.innerHTML = _buildCoachPicksInnerHtml(boxId);
   }
@@ -2974,9 +3134,13 @@ window.DTCore = (() => {
     if (!options.isSitcom && recentChars.length) avoidLines.push(`Recent names: ${recentChars.slice(0, 10).join(', ')}`);
     if (recentIdioms.length) avoidLines.push(`Recent idioms: ${recentIdioms.slice(0, 10).join(', ')}`);
 
+    const accentHintsLine = options.suppressRegionalSlang
+      ? `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: Clear everyday international English (NO obscure regional slang; max 1 common phrasal verb).`
+      : `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: ${pickedAccent.slangHints}`;
+
     const promptBlock = [
       `[MULTI-CULTURAL DIVERSITY SEED]`,
-      `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: ${pickedAccent.slangHints}`,
+      accentHintsLine,
       `- Persona Dynamic: ${personaSeed}`,
       `- Character Names: ${names.join(' & ')}`,
       `- Topic / Scenario: ${topicSeed}`,
@@ -3116,27 +3280,85 @@ window.DTCore = (() => {
     const entry = _coachPicksRegistry[boxId];
     if (!entry || entry.scrubbed || entry.doneSummary || !entry.items?.length) return;
     entry.scrubbed = true;
+    const dropThreshold = window.DTConfig?.get('API_TUNING.decision2DropThreshold', 0.45) ?? 0.45;
+    const minKeep = window.DTConfig?.get('API_TUNING.decision2MinKeep', 2) ?? 2;
+    const timeoutMs = window.DTConfig?.get('API_TUNING.decision2TimeoutMs', 6000) ?? 6000;
     const questions = entry.items.map(it => ({
       type: 'binary',
-      text: `Is "${it.expr}" (${it.zh || ''}) a complete, high-value B1+-C1 English expression or grammar pattern worth saving (NOT a broken fragment like "never gonna travel" or a basic A1-A2 filler)?`
+      text: `Is "${it.expr}" (${it.zh || ''}) a complete, useful English expression or grammar pattern worth saving (NOT a broken fragment like "never gonna travel" or a pure A1 filler like "the very")?`
     }));
     const res = await callDecision2(
-      'Evaluate each English learning candidate strictly. Return true only for complete, high-value B1+-C1 words, idioms, or grammar formulas. Reject broken fragments or A1-A2 filler.',
+      'Evaluate each English learning candidate strictly. Return true only for complete, useful words, idioms, or grammar formulas. Reject broken fragments or A1 filler.',
       `Module: ${entry.sourceLabel}`,
-      questions
+      questions,
+      timeoutMs
     );
     const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
     if (!answers || answers.length !== entry.items.length) return;
     const kept = entry.items.filter((it, idx) => {
+      if (it._interacted) return true;
       const a = answers[idx];
       const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === false ? 0 : 1));
-      return prob >= 0.45;
+      return prob >= dropThreshold;
     });
-    if (kept.length >= 2 && kept.length < entry.items.length && !entry.doneSummary) {
+    if (kept.length >= minKeep && kept.length < entry.items.length && !entry.doneSummary) {
       entry.items = kept;
       const el = document.getElementById(`coach-picks-${boxId}`);
       if (el) el.innerHTML = _buildCoachPicksInnerHtml(boxId);
     }
+  }
+
+  async function scrubHighlightsWithDecision2(items, contextLabel = '精讀') {
+    if (!Array.isArray(items) || items.length < 3 || !getApiKey()) return items;
+    const dropThreshold = window.DTConfig?.get('API_TUNING.decision2DropThreshold', 0.45) ?? 0.45;
+    const minKeep = window.DTConfig?.get('API_TUNING.decision2MinKeep', 2) ?? 2;
+    const timeoutMs = window.DTConfig?.get('API_TUNING.decision2TimeoutMs', 6000) ?? 6000;
+    const questions = items.map(it => ({
+      type: 'binary',
+      text: `Is "${it.t || it.word || ''}" (${it.zh || ''}) a complete, valid English word or phrase worth saving to SRS (NOT a broken fragment or basic A1 function word)?`
+    }));
+    const res = await callDecision2(
+      'Filter out broken fragments or pure A1 function words from SRS highlight candidates.',
+      `Module: ${contextLabel}`,
+      questions,
+      timeoutMs
+    );
+    const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
+    if (!answers || answers.length !== items.length) return items;
+    const kept = items.filter((it, idx) => {
+      const a = answers[idx];
+      const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === false ? 0 : 1));
+      return prob >= dropThreshold;
+    });
+    return kept.length >= minKeep ? kept : items;
+  }
+
+  async function transcribeAudioWithGemini(base64Audio, mimeType = 'audio/mp4') {
+    const key = getApiKey();
+    if (!key) throw new Error('NO_API_KEY');
+    if (!base64Audio) throw new Error('NO_AUDIO');
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-transcribe-1:generateContent?key=${encodeURIComponent(key)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { inline_data: { mime_type: mimeType, data: base64Audio } },
+              { text: 'Transcribe verbatim exactly what the speaker actually pronounced, including omitted endings (-ed, -s), omitted prepositions, or grammatical slips. Do NOT auto-correct or hallucinate missing words.' }
+            ]
+          }]
+        })
+      }
+    );
+    if (!resp.ok) {
+      let detail = `HTTP ${resp.status}`;
+      try { const err = await resp.json(); detail = err.error?.message || detail; } catch (e) {}
+      throw new Error(detail);
+    }
+    const json = await resp.json();
+    return (json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '').trim();
   }
 
   async function classifyGrammarNodesWithDecision2(articleText) {
@@ -3251,6 +3473,8 @@ window.DTCore = (() => {
     toggleCoachPick,
     collectCoachPicks,
     callDecision2,
+    scrubHighlightsWithDecision2,
+    transcribeAudioWithGemini,
     classifyGrammarNodesWithDecision2,
     DIVERSITY_MATRIX,
     getGenHistory,
@@ -3300,6 +3524,8 @@ window.DTCore = (() => {
     escapeRegex,
     calcKeywordOverlap,
     getStorageStats,
+    storageAdapter,
+    loadRecentHistoryData,
     cleanupLegacyAndCache,
     pruneArchivedWords,
     pruneArchivedFixes

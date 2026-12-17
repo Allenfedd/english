@@ -436,9 +436,62 @@
             <button onclick="DTVoice.speak('Honestly, let us grab a quick coffee and iron out the timeline together.', {accent:'en-GB', rate:1.0})"
               class="btn-press w-full py-2 rounded-xl text-xs" style="background:var(--card);color:var(--fg-soft);">試聽系統語音（英式示範）</button>
             <div class="text-[10px] font-mono truncate" style="color:var(--muted);">目前語音：<span id="voice-diag-label">尚未播放</span></div>
+            <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+              <button id="btn-test-transcribe" onclick="DTApp.testTranscribe1()"
+                class="btn-press w-full py-2 rounded-xl text-xs font-medium" style="background:var(--card);color:var(--accent-hover);">
+                🎙️ Transcribe 1 漏字照妖鏡測試（錄 4 秒）
+              </button>
+              <div id="transcribe-test-result" class="hidden p-2 rounded-xl text-[11px] font-en leading-relaxed" style="background:var(--card);color:var(--fg-soft);"></div>
+            </div>
           </div>
         </details>
       </div>
+
+      <!-- 2.5 Coach Tuning Panel (Collapsible, 4 Daily-Feel Knobs) -->
+      <details class="p-4 rounded-2xl" style="background:var(--elevated);">
+        <summary class="text-xs font-bold cursor-pointer select-none flex items-center justify-between" style="color:var(--accent);">
+          <span>⚙️ 教練微調面板</span>
+          <span class="text-[10px] font-normal" style="color:var(--muted);">點擊展開</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 text-xs">
+          <div class="space-y-1">
+            <label class="text-[11px]" style="color:var(--muted);">預設精讀難度</label>
+            <select id="cfg-reading-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.defaultReadingLevel', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
+              <option value="A2+">A2+ 暖身（120–180 字短篇）</option>
+              <option value="B1">B1 進階</option>
+              <option value="B2">B2 職場（預設）</option>
+              <option value="C1">C1 學術</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[11px]" style="color:var(--muted);">預設鷹架模式</label>
+            <select id="cfg-scaffold-mode" onchange="DTApp.onCoachTuningChange('UI_PREFS.defaultScaffoldMode', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
+              <option value="auto">自動隨難度決定（A2+ 全解 / B1+ 精簡）</option>
+              <option value="full">一律全解（通關地圖＋意群＋順讀直譯）</option>
+              <option value="structure">一律結構（純英文＋意群與主幹底色）</option>
+              <option value="highlight">一律亮點（維持現有精簡模式）</option>
+            </select>
+          </div>
+          <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
+            <span class="text-[11px]" style="color:var(--fg-soft);">第 1 階段中文預設模糊（防偷看）</span>
+            <input id="cfg-blur-stage1" type="checkbox" onchange="DTApp.onCoachTuningChange('UI_PREFS.blurStage1Zh', this.checked)"
+              class="w-4 h-4 accent-violet-400 rounded" />
+          </label>
+          <div class="space-y-1">
+            <label class="text-[11px]" style="color:var(--muted);">AI 思考深度（thinkingLevel）</label>
+            <select id="cfg-thinking-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.thinkingLevelOverride', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
+              <option value="auto">自動分層（A2+/B1 用 low · B2+ 用 medium）</option>
+              <option value="low">省時模式（一律 low）</option>
+              <option value="medium">深度模式（一律 medium）</option>
+            </select>
+          </div>
+          <button onclick="DTApp.resetCoachTuning()" class="btn-press w-full py-2 rounded-xl text-[11px] font-medium"
+            style="background:var(--card);color:var(--muted);">還原預設值</button>
+        </div>
+      </details>
 
       <!-- 3. Storage & Cleanup -->
       <div class="p-4 rounded-2xl space-y-2.5" style="background:var(--elevated);">
@@ -596,6 +649,7 @@
        Modular Scripts (Zero-Build GitHub Pages Architecture)
        ====================================================================== -->
   <script src="./js/data.js?v=20261217a"></script>
+  <script src="./js/config.js?v=20261217a"></script>
   <script src="./js/core.js?v=20261217a"></script>
   <script src="./js/voice.js?v=20261217a"></script>
   <script src="./js/speaking.js?v=20261217a"></script>
@@ -616,6 +670,7 @@
         V().stopMic();
         if (window.DTListening && window.DTListening.clearAllTimers) window.DTListening.clearAllTimers();
         if (window.DTDrama && window.DTDrama.stopPlayback) window.DTDrama.stopPlayback();
+        if (window.DTReading && window.DTReading.stopSystemReader) window.DTReading.stopSystemReader();
       }
 
       function switchTab(tab) {
@@ -686,6 +741,18 @@
         if (stBrk) {
           stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已歸檔熟字 ${st.archivedWords} 字 · 已畢業錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆` + (st.legacyKB > 0 ? ` · 舊版殘留 ${st.legacyKB} KB` : '');
         }
+
+        if (window.DTConfig) {
+          const prefs = window.DTConfig.get('UI_PREFS', {});
+          const lvlEl = document.getElementById('cfg-reading-level');
+          const scfEl = document.getElementById('cfg-scaffold-mode');
+          const blurEl = document.getElementById('cfg-blur-stage1');
+          const thkEl = document.getElementById('cfg-thinking-level');
+          if (lvlEl) lvlEl.value = prefs.defaultReadingLevel || 'B2';
+          if (scfEl) scfEl.value = prefs.defaultScaffoldMode || 'auto';
+          if (blurEl) blurEl.checked = prefs.blurStage1Zh !== false;
+          if (thkEl) thkEl.value = prefs.thinkingLevelOverride || 'auto';
+        }
       }
 
       function openDrawer() {
@@ -744,6 +811,75 @@
         s.lockedVoiceName = val;
         C().saveState();
         C().showToast('已鎖定指定語音');
+      }
+
+      function onCoachTuningChange(path, val) {
+        if (!window.DTConfig) return;
+        window.DTConfig.setOverride(path, val);
+        syncDrawerUI();
+        C().showToast('已更新教練微調設定');
+      }
+
+      function resetCoachTuning() {
+        if (!window.DTConfig) return;
+        window.DTConfig.resetOverrides();
+        syncDrawerUI();
+        C().showToast('已還原教練預設值');
+      }
+
+      let _transcribeBusy = false;
+      async function testTranscribe1() {
+        if (_transcribeBusy) return;
+        if (!C().getApiKey()) return C().showToast('請先輸入並儲存 Gemini API Key');
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+          return C().showToast('此瀏覽器不支援 MediaRecorder 錄音');
+        }
+        const btn = document.getElementById('btn-test-transcribe');
+        const outEl = document.getElementById('transcribe-test-result');
+        _transcribeBusy = true;
+        let stream = null;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeType = MediaRecorder.isTypeSupported('audio/mp4')
+            ? 'audio/mp4'
+            : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+          const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          const chunks = [];
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          const donePromise = new Promise((resolve) => {
+            recorder.onstop = () => resolve();
+          });
+          if (btn) { btn.disabled = true; btn.textContent = '🔴 錄音中（請唸句子，4 秒自動送出）...'; }
+          recorder.start();
+          await new Promise(r => setTimeout(r, 4000));
+          if (recorder.state !== 'inactive') recorder.stop();
+          await donePromise;
+          stream.getTracks().forEach(t => t.stop());
+          stream = null;
+
+          if (btn) btn.textContent = '⏳ Transcribe 1 辨識中...';
+          const blob = new Blob(chunks, { type: mimeType || recorder.mimeType || 'audio/mp4' });
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              const str = String(reader.result || '');
+              resolve(str.includes(',') ? str.split(',')[1] : str);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          const transcript = await C().transcribeAudioWithGemini(base64, blob.type || 'audio/mp4');
+          if (outEl) {
+            outEl.classList.remove('hidden');
+            outEl.textContent = transcript ? `逐字結果：${transcript}` : '（未偵測到語音或回傳為空）';
+          }
+        } catch (e) {
+          C().showToast('Transcribe 1 測試失敗：' + (e.message || e));
+        } finally {
+          if (stream) stream.getTracks().forEach(t => t.stop());
+          _transcribeBusy = false;
+          if (btn) { btn.disabled = false; btn.textContent = '🎙️ Transcribe 1 漏字照妖鏡測試（錄 4 秒）'; }
+        }
       }
 
       function cleanAllCachesAndArchives() {
@@ -828,6 +964,9 @@
         testGeminiConnection,
         onAccentStrategyChange,
         onLockedVoiceChange,
+        onCoachTuningChange,
+        resetCoachTuning,
+        testTranscribe1,
         renderTtsQuotaPanel,
         cleanAllCachesAndArchives,
         clearOfflineAudioCache,

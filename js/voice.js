@@ -1699,6 +1699,10 @@ window.DTVoice = (() => {
         audio.playsInline = true;
         audio.preload = 'auto';
         audio.playbackRate = opts.playbackRate || 1.0;
+        try {
+          audio.preservesPitch = true;
+          audio.webkitPreservesPitch = true;
+        } catch (e) {}
         activeHtmlAudio = audio;
         activeAudioUrl = url;
         activeAudioPaused = false;
