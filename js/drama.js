@@ -1155,7 +1155,7 @@ Evaluate 3 things concisely in natural Taiwanese Mandarin:
 2. register_check: Does the tone match "${episode.register_tone || '隨性非正式口語'}" without sounding overly formal/textbook?
 3. native_rewrite: One ultra-natural native speaker rewrite of what the learner tried to say.
 Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 short sentence","native_rewrite":"natural English sentence"}`;
-      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', skipGlobalCoach: true });
       l3Feedback = {
         loading: false,
         userText,
@@ -1194,7 +1194,8 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
     }
 
     const curTurn = episode.dialogue[actingIdx];
-    actingLog.push({ turn: curTurn.turn, userText: text, matchedWords: matched });
+    const diff = (curTurn?.en && V().diffTranscript) ? V().diffTranscript(curTurn.en, text) : null;
+    actingLog.push({ turn: curTurn.turn, userText: text, matchedWords: matched, diff });
     const activeM = C().getActiveGrammarMission?.();
     const missionNodeId = activeM?.nodeId || externalConfig?.targetGrammarNodeId || '';
     const overlapScore = curTurn?.en ? C().calcKeywordOverlap(text, curTurn.en) : 0;
@@ -1229,17 +1230,30 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
     if (isMicActive) return;
     isMicActive = true;
     render();
-    V().startMic({
+    const curTurn = episode?.dialogue?.[actingIdx];
+    const micFn = V().startGeminiMic || V().startMic;
+    micFn({
+      expectedEn: curTurn?.en || '',
+      maxMs: 14000,
       onStart: () => {
         isMicActive = true;
         const btn = document.getElementById('btn-acting-mic');
         if (btn) btn.textContent = '🔴 錄音中…點擊結束（或放開 Space）';
+      },
+      onTranscribing: () => {
+        const btn = document.getElementById('btn-acting-mic');
+        if (btn) btn.textContent = '⏳ Transcribe 1 轉錄比對中...';
       },
       onResult: (transcript) => {
         isMicActive = false;
         const inp = document.getElementById('acting-input');
         if (inp) inp.value = transcript;
         handleRoleBSubmission(transcript);
+      },
+      onError: () => {
+        isMicActive = false;
+        const btn = document.getElementById('btn-acting-mic');
+        if (btn) btn.textContent = '🎤 點擊開始錄音（或按住 Space 說話）';
       },
       onEnd: () => {
         isMicActive = false;
@@ -1252,6 +1266,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
   function stopRoleBMic() {
     if (!isMicActive) return;
     isMicActive = false;
+    V().stopGeminiMic?.();
     V().stopMic?.();
     const btn = document.getElementById('btn-acting-mic');
     if (btn) btn.textContent = '🎤 點擊開始錄音（或按住 Space 說話）';
@@ -1839,6 +1854,21 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
             <p class="text-xs font-serif-zh" style="color:var(--fg);">
               你點亮了 <strong>${hitTargetWords.size} / ${(episode.target_words || []).length}</strong> 個目標單字，並完成 ${actingLog.length} 句高頻開口輸出！
             </p>
+            ${(() => {
+              const diffs = actingLog.filter(l => l.diff && l.diff.missedWords && l.diff.missedWords.length > 0 && l.diff.missedWords.length < l.diff.total);
+              if (!diffs.length) return '';
+              return `
+                <div class="p-3 rounded-xl text-left space-y-2 text-xs" style="background:var(--card);border:1px solid var(--border);">
+                  <div class="font-bold" style="color:var(--warning);">🪞 口說漏字照妖鏡（紅字為未唸出或模糊處）</div>
+                  ${diffs.slice(0, 3).map(d => `
+                    <div class="space-y-0.5 pt-1 border-t border-white/[0.06]">
+                      <div class="text-[10.5px]" style="color:var(--muted);">Turn ${d.turn} · 吻合度 ${Math.round((d.diff.score || 0) * 100)}%</div>
+                      <div class="font-en leading-relaxed">${d.diff.html}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            })()}
             ${l3Feedback ? `
               <div class="p-3.5 rounded-xl text-left space-y-2 text-xs" style="background:var(--card);">
                 <div class="font-bold" style="color:var(--accent-hover);">🎙️ L3 臨場加戲 · AI 教練回饋</div>

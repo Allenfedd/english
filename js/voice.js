@@ -2057,6 +2057,155 @@ window.DTVoice = (() => {
     try { rec.start(); } catch (e) { if (opts.onError) opts.onError(); }
   }
 
+  /* ---- Gemini Transcribe 1 (Verbatim STT + Word-Diff Mirror) ---- */
+  let activeMediaRec = null;
+  let activeMediaStream = null;
+  let activeMediaChunks = [];
+  let activeMediaTimer = null;
+
+  function _blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const res = String(fr.result || '');
+        const idx = res.indexOf(',');
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      fr.onerror = () => reject(new Error('音訊讀取失敗'));
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function transcribeWithGemini(audioBlob, opts = {}) {
+    const C = window.DTCore;
+    const apiKey = C?.getApiKey?.();
+    if (!apiKey) throw new Error('尚未設定 Gemini API Key');
+    if (!audioBlob || audioBlob.size < 256) throw new Error('錄音時間過短，請再試一次');
+    const rawMime = String(audioBlob.type || 'audio/webm').split(';')[0].trim() || 'audio/webm';
+    const base64 = await _blobToBase64(audioBlob);
+    const hint = opts.expectedEn ? ` Expected context (do NOT hallucinate missing words): "${opts.expectedEn}".` : '';
+    const body = {
+      contents: [{
+        parts: [
+          { text: `Transcribe the spoken English verbatim.${hint} Preserve omissions or slips exactly as spoken; do NOT auto-correct grammar. Output plain text only.` },
+          { inlineData: { mimeType: rawMime, data: base64 } }
+        ]
+      }],
+      generationConfig: { temperature: 0, maxOutputTokens: 160 }
+    };
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-transcribe-1:generateContent?key=${encodeURIComponent(apiKey)}`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+    );
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`Transcribe 1 (${resp.status}): ${errTxt.slice(0, 120)}`);
+    }
+    const json = await resp.json();
+    const text = String(json?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    return { text, model: 'gemini-transcribe-1' };
+  }
+
+  function stopGeminiMic() {
+    if (activeMediaTimer) { clearTimeout(activeMediaTimer); activeMediaTimer = null; }
+    if (activeMediaRec && activeMediaRec.state === 'recording') {
+      try { activeMediaRec.stop(); } catch (e) {}
+    }
+    if (activeMediaStream) {
+      try { activeMediaStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      activeMediaStream = null;
+    }
+  }
+
+  async function startGeminiMic(opts = {}) {
+    const C = window.DTCore;
+    const hasKey = Boolean(C?.getApiKey?.());
+    const canRecord = Boolean(navigator?.mediaDevices?.getUserMedia && window.MediaRecorder);
+    if (!hasKey || !canRecord || opts.forceWebSpeech) {
+      startMic(opts);
+      return;
+    }
+    stopGeminiMic();
+    stopMic();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      activeMediaStream = stream;
+      const mimeTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+      const pickedMime = mimeTypes.find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+      const mr = pickedMime ? new MediaRecorder(stream, { mimeType: pickedMime }) : new MediaRecorder(stream);
+      activeMediaRec = mr;
+      activeMediaChunks = [];
+      mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) activeMediaChunks.push(ev.data); };
+      mr.onstart = () => { if (opts.onStart) opts.onStart(); };
+      mr.onerror = () => {
+        stopGeminiMic();
+        if (opts.onError) opts.onError();
+      };
+      mr.onstop = async () => {
+        const chunks = activeMediaChunks;
+        activeMediaChunks = [];
+        activeMediaRec = null;
+        if (activeMediaStream) {
+          try { activeMediaStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          activeMediaStream = null;
+        }
+        if (activeMediaTimer) { clearTimeout(activeMediaTimer); activeMediaTimer = null; }
+        const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+        if (opts.onTranscribing) opts.onTranscribing();
+        try {
+          const res = await transcribeWithGemini(blob, { expectedEn: opts.expectedEn });
+          if (opts.onResult) opts.onResult(res.text, { engine: 'gemini-transcribe-1' });
+        } catch (err) {
+          if (opts.onError) opts.onError(err);
+        }
+        if (opts.onEnd) opts.onEnd();
+      };
+      mr.start();
+      const maxMs = typeof opts.maxMs === 'number' && opts.maxMs > 0 ? opts.maxMs : 12000;
+      activeMediaTimer = setTimeout(() => stopGeminiMic(), maxMs);
+    } catch (e) {
+      stopGeminiMic();
+      startMic(opts);
+    }
+  }
+
+  function diffTranscript(expectedEn, spokenEn) {
+    const cleanTok = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9']/g, '');
+    const expRaw = String(expectedEn || '').trim().split(/\s+/).filter(Boolean);
+    const spkTokens = String(spokenEn || '').trim().split(/\s+/).map(cleanTok).filter(Boolean);
+    const spkCounts = new Map();
+    spkTokens.forEach(t => spkCounts.set(t, (spkCounts.get(t) || 0) + 1));
+
+    const words = [];
+    const missedWords = [];
+    let hitCount = 0;
+
+    expRaw.forEach(raw => {
+      const c = cleanTok(raw);
+      if (!c) return;
+      const avail = spkCounts.get(c) || 0;
+      const hit = avail > 0;
+      if (hit) {
+        spkCounts.set(c, avail - 1);
+        hitCount++;
+      } else {
+        missedWords.push(raw.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '') || raw);
+      }
+      words.push({ text: raw, clean: c, hit });
+    });
+
+    const total = words.length;
+    const score = total > 0 ? hitCount / total : 0;
+    const C = window.DTCore;
+    const esc = C?.escapeHtml ? C.escapeHtml : (s) => String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const html = words.map(w => w.hit
+      ? `<span class="px-1 rounded" style="color:var(--success);">${esc(w.text)}</span>`
+      : `<span class="px-1 rounded font-semibold underline decoration-rose-400" style="background:rgba(244,63,94,0.16);color:#fda4af;" title="漏唸／未辨識">${esc(w.text)}</span>`
+    ).join(' ');
+
+    return { score, hitCount, total, words, missedWords, html };
+  }
+
   function getLastVoiceLabel() {
     return lastSpokenVoiceLabel;
   }
@@ -2581,6 +2730,10 @@ window.DTVoice = (() => {
     playMultiSpeakerSegment,
     stopAll,
     startMic,
-    stopMic
+    stopMic,
+    transcribeWithGemini,
+    startGeminiMic,
+    stopGeminiMic,
+    diffTranscript
   };
 })();

@@ -1435,7 +1435,7 @@ Return strict JSON ONLY:
     const vm = item?.voiceMeta || null;
     V().speak(text, {
       module: 'vocab',
-      useGeminiTTS: V().isGeminiTTSEnabled('vocab'),
+      useGeminiTTS: false,
       voiceName: vm?.voiceName || 'Kore',
       accent: vm?.accent || 'en-US',
       stylePrompt: vm?.stylePrompt || 'friendly 30-year-old native speaker demonstrating natural spoken English',

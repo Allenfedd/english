@@ -426,6 +426,10 @@ Article:\n${raw}`;
         if (res && Array.isArray(res.paragraphs) && res.paragraphs.length) {
           res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
           res.schemaVersion = 2;
+          if ((!Array.isArray(res.grammar_ids) || !res.grammar_ids.length) && C().classifyGrammarNodesWithDecision2) {
+            const d2Ids = await C().classifyGrammarNodesWithDecision2(raw);
+            if (d2Ids.length) res.grammar_ids = d2Ids;
+          }
           loadArticle(res, true);
           return;
         }
@@ -1749,7 +1753,7 @@ Evaluate 4 aspects concisely in natural Taiwanese Mandarin:
 4. "natural": One high-scoring native-level polished version keeping their meaning.
 Return ONLY pure JSON:
 {"grammar_fix_zh":"","contrast_tension_zh":"","anti_literal_fix_zh":"","natural":"","tip":"1 concise summary tip"}`;
-        fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+        fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', skipGlobalCoach: true });
       } catch (e) {}
     }
     if (!fb || !fb.natural) {
@@ -1828,8 +1832,8 @@ Return ONLY pure JSON:
     C().showToast('🔄 已重設本篇文章，重新開始計時盲讀');
   }
   function setEntryMode(m) { entryMode = m; render(); }
-  function setAITrack(t) { aiTrack = t; }
-  function setAILevel(l) { aiLevel = l; }
+  function setAITrack(t) { aiTrack = t; render(); }
+  function setAILevel(l) { aiLevel = l; render(); }
   function setTopicPref(p) { topicPref = p; render(); }
   function setCustomKeyword(kw) { customKeyword = kw; }
   function togglePinRecent(id) { C().togglePinRecentHistory('reading', id); render(); }
@@ -1972,7 +1976,7 @@ Return ONLY pure JSON:
 Student writing: "${text}"
 Return pure JSON ONLY:
 {"band":"6.5","tr":"6.5","cc":"6.5","lr":"6.5","gra":"6.0","comment_zh":"具體點出優點與1個最值得改進的邏輯/文法問題（繁體中文80字內）","upgraded_sentence":"Pick their weakest sentence and rewrite it into a natural Band 7.5+ version"}`;
-      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low' });
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', skipGlobalCoach: true });
       microWriteFeedback = res;
       C().incrementSpoken(1);
       if (m) {

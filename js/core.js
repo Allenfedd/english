@@ -11,7 +11,7 @@ window.DTCore = (() => {
 
   const MODELS = [
     { id: 'gemini-4-hydrogen', label: 'gemini-4-hydrogen（預設：主力）' },
-    { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash（備援／批次生成）' },
+    { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash（備援｜2027 同價建議用 Hydrogen）' },
     { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite（極速回應）' }
   ];
 
@@ -1078,9 +1078,10 @@ window.DTCore = (() => {
     return items[0] || null;
   }
 
-  function shadowCheckSentence(btnEl, targetEn) {
+  function shadowCheckSentence(btnEl, targetEn, opts = {}) {
     const target = String(targetEn || '').trim();
-    if (!target || !window.DTVoice?.startMic) {
+    const V = window.DTVoice;
+    if (!target || (!V?.startGeminiMic && !V?.startMic)) {
       showToast('瀏覽器不支援語音辨識');
       return;
     }
@@ -1088,30 +1089,60 @@ window.DTCore = (() => {
       btnEl.textContent = '🔴 聆聽...';
       btnEl.style.color = 'var(--error)';
     }
-    window.DTVoice.startMic({
+    const micStarter = V.startGeminiMic || V.startMic;
+    micStarter({
+      expectedEn: target,
+      maxMs: 10000,
       onStart: () => {
         if (btnEl) btnEl.textContent = '🔴 請跟讀...';
       },
-      onResult: (transcript) => {
-        const score = calcKeywordOverlap(transcript, target);
-        if (score >= 0.5) {
+      onTranscribing: () => {
+        if (btnEl) {
+          btnEl.textContent = '⏳ 比對中...';
+          btnEl.style.color = 'var(--accent-hover)';
+        }
+      },
+      onResult: (transcript, meta) => {
+        const diff = V.diffTranscript ? V.diffTranscript(target, transcript) : null;
+        const score = diff ? diff.score : calcKeywordOverlap(transcript, target);
+        if (btnEl?.parentElement) {
+          let mirrorEl = btnEl.parentElement.parentElement?.querySelector('.dt-shadow-mirror');
+          if (!mirrorEl && btnEl.parentElement.parentElement) {
+            mirrorEl = document.createElement('div');
+            mirrorEl.className = 'dt-shadow-mirror mt-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-en leading-relaxed';
+            mirrorEl.style.cssText = 'background:var(--card);border:1px solid var(--border);';
+            btnEl.parentElement.parentElement.appendChild(mirrorEl);
+          }
+          if (mirrorEl && diff) {
+            const engTag = meta?.engine === 'gemini-transcribe-1' ? 'Transcribe 1' : '系統辨識';
+            mirrorEl.innerHTML = `<span class="text-[10px] mr-1.5" style="color:var(--muted);">🪞 ${engTag} (${Math.round(score * 100)}%):</span>${diff.html}`;
+          }
+        }
+        if (score >= 0.55) {
           incrementSpoken(1);
           if (btnEl) {
             btnEl.textContent = '✓ 跟讀通過';
             btnEl.style.background = 'var(--success-bg)';
             btnEl.style.color = 'var(--success)';
           }
-          showToast(`🎙️ 跟讀通過（關鍵字吻合 ${Math.round(score * 100)}%，開口 +1）`);
+          showToast(`🎙️ 跟讀通過（吻合 ${Math.round(score * 100)}%，開口 +1）`);
         } else {
+          if (opts.nodeId) setGrammarNodeBlindspot(opts.nodeId, true);
           if (btnEl) {
             btnEl.textContent = '🎙️ 再試一次';
             btnEl.style.color = 'var(--warning)';
           }
-          showToast(`辨識到：「${String(transcript).slice(0, 36)}」可再對照朗讀試一次`);
+          showToast(`辨識到：「${String(transcript).slice(0, 36)}」紅字為漏唸／模糊處`);
+        }
+      },
+      onError: () => {
+        if (btnEl) {
+          btnEl.textContent = '🎙️ 跟讀';
+          btnEl.style.color = 'var(--fg-soft)';
         }
       },
       onEnd: () => {
-        if (btnEl && btnEl.textContent.includes('聆聽') || btnEl?.textContent?.includes('請跟讀')) {
+        if (btnEl && (btnEl.textContent.includes('聆聽') || btnEl.textContent.includes('請跟讀') || btnEl.textContent.includes('比對中'))) {
           btnEl.textContent = '🎙️ 跟讀';
           btnEl.style.color = 'var(--fg-soft)';
         }
@@ -2461,8 +2492,13 @@ window.DTCore = (() => {
     _coachPicksRegistry[boxId] = {
       items,
       sourceLabel: String(context.sourceLabel || '實戰').trim(),
-      doneSummary: null
+      doneSummary: null,
+      scrubbed: false
     };
+
+    if (getApiKey() && items.length >= 3) {
+      setTimeout(() => scrubCoachPicksInBackground(boxId), 40);
+    }
 
     return `<div id="coach-picks-${escapeAttr(boxId)}" class="rounded-2xl p-4 space-y-3" style="background:var(--elevated);border:1px solid var(--border);">${_buildCoachPicksInnerHtml(boxId)}</div>`;
   }
@@ -3040,6 +3076,94 @@ window.DTCore = (() => {
     }
   }
 
+  async function callDecision2(instructions, sharedContext, questions, timeoutMs = 2800) {
+    const key = getApiKey();
+    if (!key || !Array.isArray(questions) || !questions.length) return null;
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), timeoutMs);
+    try {
+      const promptPayload = {
+        instructions: String(instructions || '').trim(),
+        context: String(sharedContext || '').trim(),
+        questions
+      };
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-decision-2:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ac.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: JSON.stringify(promptPayload) }] }]
+          })
+        }
+      );
+      if (!resp.ok) return null;
+      const json = await resp.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (rawText) {
+        try { return JSON.parse(rawText); } catch (e) { return null; }
+      }
+      return json;
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function scrubCoachPicksInBackground(boxId) {
+    const entry = _coachPicksRegistry[boxId];
+    if (!entry || entry.scrubbed || entry.doneSummary || !entry.items?.length) return;
+    entry.scrubbed = true;
+    const questions = entry.items.map(it => ({
+      type: 'binary',
+      text: `Is "${it.expr}" (${it.zh || ''}) a complete, high-value B1+-C1 English expression or grammar pattern worth saving (NOT a broken fragment like "never gonna travel" or a basic A1-A2 filler)?`
+    }));
+    const res = await callDecision2(
+      'Evaluate each English learning candidate strictly. Return true only for complete, high-value B1+-C1 words, idioms, or grammar formulas. Reject broken fragments or A1-A2 filler.',
+      `Module: ${entry.sourceLabel}`,
+      questions
+    );
+    const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
+    if (!answers || answers.length !== entry.items.length) return;
+    const kept = entry.items.filter((it, idx) => {
+      const a = answers[idx];
+      const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === false ? 0 : 1));
+      return prob >= 0.45;
+    });
+    if (kept.length >= 2 && kept.length < entry.items.length && !entry.doneSummary) {
+      entry.items = kept;
+      const el = document.getElementById(`coach-picks-${boxId}`);
+      if (el) el.innerHTML = _buildCoachPicksInnerHtml(boxId);
+    }
+  }
+
+  async function classifyGrammarNodesWithDecision2(articleText) {
+    const text = String(articleText || '').trim().slice(0, 2400);
+    if (!text || !getApiKey()) return [];
+    const questions = GRAMMAR_MASTER_NODES.map(n => ({
+      type: 'binary',
+      text: `Does the passage clearly demonstrate [${n.id}] ${n.title} (${n.formula})?`
+    }));
+    const res = await callDecision2(
+      'Identify which grammar structures clearly appear in the English passage.',
+      text,
+      questions,
+      3200
+    );
+    const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
+    if (!answers) return [];
+    const hits = [];
+    GRAMMAR_MASTER_NODES.forEach((n, idx) => {
+      const a = answers[idx];
+      const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === true ? 1 : 0));
+      if (prob >= 0.65) hits.push({ id: n.id, prob });
+    });
+    hits.sort((a, b) => b.prob - a.prob);
+    return hits.slice(0, 4).map(h => h.id);
+  }
+
   return {
     MODELS,
     DAILY_LIMITS,
@@ -3126,6 +3250,8 @@ window.DTCore = (() => {
     renderCoachPicksBox,
     toggleCoachPick,
     collectCoachPicks,
+    callDecision2,
+    classifyGrammarNodesWithDecision2,
     DIVERSITY_MATRIX,
     getGenHistory,
     recordGenHistory,
