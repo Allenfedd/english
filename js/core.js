@@ -38,23 +38,30 @@ window.DTCore = (() => {
     return d.toISOString().slice(0, 10);
   }
 
-  function makeWordRecord(w, idx, batchDay = 1) {
+  function makeWordRecord(w, idx, batchDay = 1, defaultSource = 'vocab_daily') {
     const today = getTodayStr();
+    const rawSources = Array.isArray(w.sources) && w.sources.length
+      ? w.sources
+      : [w.source || defaultSource];
+    const sources = Array.from(new Set(rawSources.map(s => String(s || '').trim()).filter(Boolean)));
+    const ctxSent = String(w.context_sentence || '').trim();
     return {
       id: 'w_' + Date.now() + '_' + idx + '_' + normalizeKey(w.word).replace(/\s+/g, '_'),
       type: 'word',
       word: String(w.word || '').trim(),
       normKey: normalizeKey(w.word),
       pos: w.pos || 'n./v.',
-      level: ['B1', 'B2', 'C1'].includes(w.level) ? w.level : 'B2',
+      level: ['A2+', 'B1', 'B2', 'C1'].includes(w.level) ? w.level : 'B2',
       track: w.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
       register: w.register || '通用',
       enDef: w.enDef || '',
       zhDef: w.zhDef || '',
       collocation: w.collocation || w.word,
       synonyms: w.synonyms || '',
-      exampleEn: w.exampleEn || '',
+      exampleEn: w.exampleEn || ctxSent || '',
       exampleZh: w.exampleZh || '',
+      context_sentence: ctxSent,
+      sources: sources.length ? sources : [defaultSource],
       batchDay,
       addedDate: today,
       status: w.status || 'unreviewed',
@@ -164,7 +171,7 @@ window.DTCore = (() => {
         effectiveWpmHistory: []
       },
       // Vocabulary + sentence_fix items
-      words: window.DTData.INITIAL_TODAY_WORDS.map((w, i) => makeWordRecord(w, i, 1))
+      words: window.DTData.INITIAL_TODAY_WORDS.map((w, i) => makeWordRecord(w, i, 1, 'vocab_daily'))
     };
   }
 
@@ -187,6 +194,7 @@ window.DTCore = (() => {
       state.words = state.words.map(w => ({
         type: w.type || 'word',
         batchDay: w.batchDay || 1,
+        sources: Array.isArray(w.sources) && w.sources.length ? w.sources : ['legacy'],
         ...(w.type === 'sentence_fix' && !w.grammarTag ? { grammarTag: inferGrammarTag(w.tip, w.original, w.natural) } : {}),
         ...w
       }));
@@ -553,28 +561,58 @@ window.DTCore = (() => {
     return { added: true, record: rec };
   }
 
-  function addWordsWithDedup(candidates, batchDay = state.dayNumber) {
-    const ex = new Set(state.words.filter(w => w.type !== 'sentence_fix').map(w => normalizeKey(w.word)));
-    const added = [], duplicates = [];
+  function addWordsWithDedup(candidates, batchDay = state.dayNumber, opts = {}) {
+    const defaultSource = String(opts.source || 'vocab_daily').trim() || 'vocab_daily';
+    const REAL_SOURCES = new Set(['reading', 'listening', 'drama']);
+    const byKey = new Map();
+    state.words.filter(w => w.type !== 'sentence_fix').forEach(w => {
+      const nk = normalizeKey(w.word);
+      if (nk && !byKey.has(nk)) byKey.set(nk, w);
+    });
+    const added = [], merged = [], duplicates = [];
     candidates.forEach((item, idx) => {
       if (!item || !item.word) return;
       const k = normalizeKey(item.word);
-      if (!k || ex.has(k) || window.DTData.A1_A2_BLOCKLIST.has(k)) {
+      if (!k || window.DTData.A1_A2_BLOCKLIST.has(k)) {
         duplicates.push(item.word);
         return;
       }
-      ex.add(k);
-      const rec = makeWordRecord(item, idx, batchDay);
+      const incSources = Array.isArray(item.sources) && item.sources.length
+        ? item.sources
+        : [item.source || defaultSource];
+      const existing = byKey.get(k);
+      if (existing) {
+        const curSources = Array.isArray(existing.sources) && existing.sources.length ? existing.sources : ['legacy'];
+        const nextSources = Array.from(new Set([...curSources, ...incSources]));
+        let changed = nextSources.length !== curSources.length;
+        existing.sources = nextSources;
+        const incCtx = String(item.context_sentence || item.exampleEn || '').trim();
+        const isRealIncoming = incSources.some(src => REAL_SOURCES.has(src));
+        if (!existing.context_sentence && isRealIncoming && incCtx) {
+          existing.context_sentence = incCtx;
+          if (!existing.exampleEn) existing.exampleEn = incCtx;
+          changed = true;
+        }
+        if (changed) {
+          existing.updatedAt = Date.now();
+          merged.push(item.word);
+        } else {
+          duplicates.push(item.word);
+        }
+        return;
+      }
+      const rec = makeWordRecord(item, idx, batchDay, defaultSource);
       rec.updatedAt = Date.now();
+      byKey.set(k, rec);
       state.words.unshift(rec);
       added.push(item.word);
     });
-    if (added.length) {
-      incrementDailyCount('newSaved', added.length);
+    if (added.length) incrementDailyCount('newSaved', added.length);
+    if (added.length || merged.length) {
       saveState();
       renderGlobalMetrics();
     }
-    return { added, duplicates };
+    return { added, merged, duplicates };
   }
 
   function markItemStatus(id, status, opts = {}) {
@@ -2811,6 +2849,9 @@ window.DTCore = (() => {
     let grammarCount = 0;
     const advancedNodes = [];
 
+    const lbl = String(entry.sourceLabel || '');
+    const pickSource = lbl.includes('精聽') ? 'listening' : (lbl.includes('微短劇') ? 'drama' : 'reading');
+
     chosen.forEach(it => {
       if (it.target === 'word') {
         wordCandidates.push({
@@ -2818,6 +2859,8 @@ window.DTCore = (() => {
           zhDef: it.zh || '高階實戰詞彙',
           collocation: it.casual_alt || it.expr,
           exampleEn: it.example_en || '',
+          context_sentence: it.example_en || '',
+          source: pickSource,
           level: 'B2',
           track: getState().dayMode === 'toeic' ? 'TOEIC' : 'IELTS'
         });
@@ -2852,8 +2895,8 @@ window.DTCore = (() => {
 
     let wordCount = 0;
     if (wordCandidates.length) {
-      const wRes = addWordsWithDedup(wordCandidates);
-      wordCount = wRes.added.length;
+      const wRes = addWordsWithDedup(wordCandidates, state.dayNumber, { source: pickSource });
+      wordCount = wRes.added.length + (wRes.merged?.length || 0);
     }
 
     const parts = [];

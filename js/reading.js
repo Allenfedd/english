@@ -2108,10 +2108,16 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
       enDef: currentLookupItem.en_def || currentLookupItem.enDef || '',
       collocation: currentLookupItem.collocation_chunk || currentLookupItem.collocation || '',
       register_contrast: currentLookupItem.register_contrast || '',
+      context_sentence: currentLookupCtx || '',
+      exampleEn: currentLookupCtx || '',
       track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
       register: '通用'
-    }]);
-    C().showToast(res.added.length ? `已加入「${currentLookupItem.word}」到單字庫！` : '詞庫裡已經有這個字囉');
+    }], C().getState().dayNumber, { source: 'reading' });
+    C().showToast(
+      res.added.length
+        ? `已加入「${currentLookupItem.word}」到實戰收藏！`
+        : (res.merged?.length ? `✨ 已將「${currentLookupItem.word}」標記為實戰收藏（保留原進度）` : '詞庫裡已經有這個字囉')
+    );
     document.getElementById('modal-lookup').classList.add('hidden');
   }
 
@@ -2234,11 +2240,16 @@ Return ONLY pure JSON:
       zhDef: `（來自精讀《${article.title}》核心搭配詞）`,
       enDef: '',
       collocation: c,
+      context_sentence: (() => {
+        const hitSent = (article.sentences || []).map(s => (s.chunks || []).join(' ')).find(t => t.toLowerCase().includes(c.toLowerCase()));
+        return hitSent || article.title || '';
+      })(),
       exampleEn: '',
       exampleZh: ''
     }));
-    const res = C().addWordsWithDedup(items);
-    C().showToast(res.added.length ? `✨ 已一鍵收藏 ${res.added.length} 個核心搭配詞！` : '這些搭配詞都已經在詞庫裡囉');
+    const res = C().addWordsWithDedup(items, C().getState().dayNumber, { source: 'reading' });
+    const touched = res.added.length + (res.merged?.length || 0);
+    C().showToast(touched ? `✨ 已一鍵收藏／歸入 ${touched} 個實戰搭配詞！` : '這些搭配詞都已經在實戰收藏裡囉');
   }
 
   async function loadRecent(id) {
@@ -2345,10 +2356,15 @@ Return ONLY pure JSON:
       zhDef: g.zh || '',
       enDef: '',
       collocation: g.t,
+      context_sentence: fullSent,
       exampleEn: fullSent,
       exampleZh: s.nat_zh || s.lit_zh || ''
-    }]);
-    C().showToast(res.added.length ? `✨ 已收藏亮點「${g.t}」至 SRS！` : `「${g.t}」已經在你的詞庫裡囉`);
+    }], C().getState().dayNumber, { source: 'reading' });
+    C().showToast(
+      res.added.length
+        ? `✨ 已收藏亮點「${g.t}」至實戰 SRS！`
+        : (res.merged?.length ? `✨ 已將「${g.t}」併入實戰收藏（保留原進度）` : `「${g.t}」已經在實戰收藏裡囉`)
+    );
   }
 
   function pickEnglishSystemVoice() {

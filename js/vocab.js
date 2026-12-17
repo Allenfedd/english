@@ -7,6 +7,8 @@ window.DTVocab = (() => {
   const V = () => window.DTVoice;
 
   let vaultTab = 'words'; // 'words' | 'idiom' | 'grammar'
+  let sourceTab = 'real'; // 'real' | 'daily' | 'all'
+  let swipeRoundIds = null; // optional array of IDs when started via startSourceReview (max 12)
   let idiomTagFilter = 'ALL';
   let grammarVaultTagFilter = 'ALL';
   let grammarExamFilter = 'ALL'; // 'ALL' | 'TOEIC' | 'IELTS'
@@ -45,12 +47,48 @@ window.DTVocab = (() => {
   let quizAnswered = false;
   let quizFeedback = '';
 
+  function isRealSourceItem(item) {
+    if (!item) return false;
+    if (item.type === 'sentence_fix') return true;
+    const srcs = Array.isArray(item.sources) && item.sources.length ? item.sources : ['legacy'];
+    return srcs.some(x => x === 'reading' || x === 'listening' || x === 'drama' || x === 'legacy');
+  }
+
+  function isPureDailyItem(item) {
+    if (!item || item.type === 'sentence_fix') return false;
+    if (isRealSourceItem(item)) return false;
+    const srcs = Array.isArray(item.sources) ? item.sources : [];
+    return srcs.includes('vocab_daily');
+  }
+
+  function getSourceCounts() {
+    const s = C().getState();
+    const today = C().getTodayStr();
+    const calc = (pred) => {
+      const pool = (s.words || []).filter(pred);
+      let due = 0, fresh = 0;
+      pool.forEach(w => {
+        if (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)) due++;
+        else if (w.status === 'unreviewed') fresh++;
+      });
+      return { total: pool.length, due, fresh };
+    };
+    return {
+      real: calc(isRealSourceItem),
+      daily: calc(isPureDailyItem),
+      all: { total: (s.words || []).length }
+    };
+  }
+
   function getFilteredItems() {
     const s = C().getState();
     const today = C().getTodayStr();
     const q = searchQuery.trim().toLowerCase();
 
     return s.words.filter(item => {
+      if (sourceTab === 'real' && !isRealSourceItem(item)) return false;
+      if (sourceTab === 'daily' && !isPureDailyItem(item)) return false;
+
       if (vocabFilter === 'today') {
         const isTodayBatch = item.batchDay === s.dayNumber || item.addedDate === today;
         const isDue = item.status === 'review' || (item.status === 'learned' && item.nextReviewDate <= today);
@@ -219,7 +257,7 @@ window.DTVocab = (() => {
   /* ---- Restock Engines (Reserve + AI Gemini 4 Hydrogen + Manual JSON Dedup) ---- */
   function restockFromReserve() {
     const s = C().getState();
-    const res = C().addWordsWithDedup(window.DTData.RESERVE_POOL, s.dayNumber);
+    const res = C().addWordsWithDedup(window.DTData.RESERVE_POOL, s.dayNumber, { source: 'vocab_daily' });
     if (res.added.length === 0) {
       C().showToast('內建備用庫都已匯入過囉，可使用 Gemini AI 線上補貨！');
     } else {
@@ -298,7 +336,7 @@ Return strict JSON ONLY:
       isRestocking = false;
       if (wasAborted) { render(); return; }
       const arr = Array.isArray(data) ? data : (data.words || []);
-      const res = C().addWordsWithDedup(arr, s.dayNumber);
+      const res = C().addWordsWithDedup(arr, s.dayNumber, { source: 'vocab_daily' });
       restockError = null;
       C().showToast(`AI 補貨完成，新增 ${res.added.length} 字（略過重複 ${res.duplicates.length}）`);
     } catch (e) {
@@ -319,7 +357,7 @@ Return strict JSON ONLY:
     try {
       const parsed = JSON.parse(raw);
       const arr = Array.isArray(parsed) ? parsed : (parsed.words || []);
-      const res = C().addWordsWithDedup(arr, C().getState().dayNumber);
+      const res = C().addWordsWithDedup(arr, C().getState().dayNumber, { source: 'vocab_daily' });
       C().showToast(`📥 匯入成功：新增 ${res.added.length} 字，略過重複 ${res.duplicates.length} 字`);
       if (ta) ta.value = '';
       render();
@@ -633,7 +671,7 @@ Return strict JSON ONLY:
             <div class="pt-3 border-t space-y-1.5 text-left" style="border-color:var(--card);">
               <div class="font-serif-zh text-base font-medium" style="color:var(--fg);">${C().escapeHtml(item.zhDef)}</div>
               <div class="text-xs font-en" style="color:var(--accent);">搭配：${C().escapeHtml(item.collocation)}</div>
-              <div class="text-xs font-en leading-relaxed" style="color:var(--fg);">${C().escapeHtml(item.exampleEn)}</div>
+              ${(item.context_sentence || item.exampleEn) ? `<div class="text-xs font-en leading-relaxed" style="color:var(--fg);">${item.context_sentence ? `<span class="text-[10px] px-1.5 py-0.5 rounded mr-1 font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">實戰原句</span>` : ''}${C().escapeHtml(item.context_sentence || item.exampleEn)}</div>` : ''}
               <div class="text-xs font-serif-zh" style="color:var(--muted);">${C().escapeHtml(item.exampleZh)}</div>
             </div>
           ` : `
@@ -926,13 +964,21 @@ Return strict JSON ONLY:
           <div class="space-y-2">
             <div class="font-zh text-[15px] font-medium leading-snug" style="color:var(--fg-soft);">${C().escapeHtml(item.zhDef)}</div>
             ${item.collocation ? `<div class="text-xs font-en" style="color:var(--muted);">搭配：<span style="color:var(--fg-soft);">${C().escapeHtml(item.collocation)}</span></div>` : ''}
-            <div class="pt-2 border-t space-y-1" style="border-color:var(--border);">
-              <div class="flex items-start justify-between gap-2">
-                <p class="font-en text-[13.5px] leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(item.exampleEn)}</p>
-                <button onclick="DTVoice.speak('${C().escapeAttr(item.exampleEn)}', {rate:0.95})" class="text-xs shrink-0 opacity-75 hover:opacity-100 inline-flex items-center" style="color:var(--muted);" aria-label="播放例句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
-              </div>
-              <p class="font-zh text-xs" style="color:var(--muted);">${C().escapeHtml(item.exampleZh)}</p>
-            </div>
+              ${(() => {
+                const exSent = item.context_sentence || item.exampleEn || '';
+                const hasCtx = Boolean(item.context_sentence);
+                return exSent ? `
+                  <div class="pt-2 border-t space-y-1" style="border-color:var(--border);">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="font-en text-[13.5px] leading-relaxed" style="color:var(--fg-soft);">
+                        ${hasCtx ? `<span class="text-[10px] px-1.5 py-0.5 rounded mr-1 font-semibold align-middle" style="background:var(--accent-soft);color:var(--accent-hover);">實戰原句</span>` : ''}${C().escapeHtml(exSent)}
+                      </p>
+                      <button onclick="DTVoice.speak('${C().escapeAttr(exSent)}', {rate:0.95})" class="text-xs shrink-0 opacity-75 hover:opacity-100 inline-flex items-center" style="color:var(--muted);" aria-label="播放例句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
+                    </div>
+                    ${item.exampleZh ? `<p class="font-zh text-xs" style="color:var(--muted);">${C().escapeHtml(item.exampleZh)}</p>` : ''}
+                  </div>
+                ` : '';
+              })()}
           </div>
         `}
 
@@ -966,16 +1012,21 @@ Return strict JSON ONLY:
   }
 
   function renderSwipeDeck(items) {
-    if (!items.length) {
+    const s = C().getState();
+    const deckItems = Array.isArray(swipeRoundIds) && swipeRoundIds.length
+      ? swipeRoundIds.map(id => (s.words || []).find(w => w.id === id)).filter(Boolean)
+      : items;
+    if (!deckItems.length) {
       return `<div class="v5-card p-8 text-center text-sm font-zh" style="color:var(--muted);">這個篩選條件下沒有單字囉！</div>`;
     }
-    const item = items[swipeIdx % items.length];
+    const item = deckItems[swipeIdx % deckItems.length];
     const isFix = item.type === 'sentence_fix';
+    const exSent = item.context_sentence || item.exampleEn || '';
     return `
       <div class="v5-card p-6 space-y-5 text-center">
         <div class="flex items-center justify-between text-xs" style="color:var(--muted);">
           <span>${C().escapeHtml(item.track || 'IELTS')} · ${C().escapeHtml(item.level || 'B2')} ${item.pos ? '· ' + C().escapeHtml(item.pos) : ''}</span>
-          <span class="tabular-nums">${(swipeIdx % items.length) + 1} / ${items.length}</span>
+          <span class="tabular-nums">${(swipeIdx % deckItems.length) + 1} / ${deckItems.length}</span>
         </div>
 
         <div class="py-6 space-y-3">
@@ -990,7 +1041,7 @@ Return strict JSON ONLY:
             <div class="pt-4 space-y-2 text-left border-t" style="border-color:var(--border);">
               <div class="font-zh text-base font-medium" style="color:var(--fg);">${C().escapeHtml(item.zhDef || item.tip)}</div>
               ${item.collocation ? `<div class="text-xs font-en" style="color:var(--muted);">搭配：<span style="color:var(--fg-soft);">${C().escapeHtml(item.collocation)}</span></div>` : ''}
-              ${item.exampleEn ? `<p class="font-en text-sm" style="color:var(--fg-soft);">${C().escapeHtml(item.exampleEn)}</p>` : ''}
+              ${exSent ? `<p class="font-en text-sm leading-relaxed" style="color:var(--fg-soft);">${item.context_sentence ? `<span class="text-[10px] px-1.5 py-0.5 rounded mr-1 font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">實戰原句</span>` : ''}${C().escapeHtml(exSent)}</p>` : ''}
               ${item.exampleZh ? `<p class="font-zh text-xs" style="color:var(--muted);">${C().escapeHtml(item.exampleZh)}</p>` : ''}
             </div>
           ` : `
@@ -1218,6 +1269,40 @@ Return strict JSON ONLY:
         ${vaultTabsHtml}
         <!-- Two-Tier Converged Vocab Toolbar -->
         <section class="v5-card p-4 sm:p-5 space-y-3.5">
+          ${(() => {
+            const sc = getSourceCounts();
+            const srcTabs = [
+              { id: 'real', label: '實戰收藏', count: sc.real.total },
+              { id: 'daily', label: '每日詞庫', count: sc.daily.total },
+              { id: 'all', label: '全部', count: sc.all.total }
+            ];
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style="border-color:var(--border);">
+                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                  ${srcTabs.map(tb => `
+                    <button type="button" onclick="DTVocab.setSourceTab('${tb.id}')"
+                      class="btn-press h-8 px-3 rounded-full text-xs font-semibold whitespace-nowrap"
+                      style="${sourceTab === tb.id ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">
+                      ${tb.label} <span class="tabular-nums opacity-75">${tb.count}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="DTVocab.startSourceReview('real')"
+                    class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap"
+                    style="background:var(--accent);color:var(--accent-fg);">
+                    🔥 刷實戰卡點 <span class="tabular-nums opacity-85">(${sc.real.due}/${sc.real.fresh})</span>
+                  </button>
+                  <button type="button" onclick="DTVocab.startSourceReview('daily')"
+                    class="btn-press h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap border"
+                    style="background:var(--elevated);color:var(--fg-soft);border-color:var(--border);">
+                    📚 加碼每日詞庫 <span class="tabular-nums opacity-80">(${sc.daily.due}/${sc.daily.fresh})</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          })()}
+
           <!-- Tier 1: Due Status + Core Review Actions -->
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-2 min-w-0">
@@ -1235,8 +1320,8 @@ Return strict JSON ONLY:
 
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="DTVocab.setVocabView('${isSwipe ? 'list' : 'swipe'}')" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold whitespace-nowrap"
-                style="background:${isSwipe ? 'rgba(255,255,255,0.06)' : 'var(--accent)'};color:${isSwipe ? 'var(--fg)' : 'var(--accent-fg)'};">
-                ${isSwipe ? '☰ 返回列表' : '🃏 開始滑卡'}
+                style="background:${isSwipe ? 'rgba(255,255,255,0.06)' : 'var(--accent-soft)'};color:${isSwipe ? 'var(--fg)' : 'var(--accent-hover)'};">
+                ${isSwipe ? '☰ 返回列表' : '🃏 自由滑卡'}
               </button>
               <button onclick="DTVocab.openSprint5Modal()" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold whitespace-nowrap"
                 style="background:var(--accent-soft);color:var(--accent-hover);">
@@ -1452,6 +1537,37 @@ Return strict JSON ONLY:
     render();
   }
 
+  function setSourceTab(t) {
+    sourceTab = ['real', 'daily', 'all'].includes(t) ? t : 'real';
+    swipeRoundIds = null;
+    swipeIdx = 0;
+    swipeRevealed = false;
+    render();
+  }
+
+  function startSourceReview(scope = 'real') {
+    const s = C().getState();
+    const today = C().getTodayStr();
+    const pred = scope === 'daily' ? isPureDailyItem : isRealSourceItem;
+    const pool = (s.words || []).filter(pred);
+    const dueList = pool.filter(w => w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today));
+    const newList = pool.filter(w => w.status === 'unreviewed');
+    const restList = pool.filter(w => !dueList.includes(w) && !newList.includes(w));
+    const picked = [...dueList, ...newList, ...restList].slice(0, 12);
+    if (!picked.length) {
+      C().showToast(scope === 'real' ? '目前沒有實戰收藏可刷，先去精讀／精聽收藏吧！' : '目前沒有純每日詞庫單字可刷');
+      return;
+    }
+    sourceTab = scope;
+    swipeRoundIds = picked.map(w => w.id);
+    s.vocabView = 'swipe';
+    swipeIdx = 0;
+    swipeRevealed = false;
+    C().saveState();
+    render();
+    C().showToast(`已載入 ${picked.length} 張${scope === 'real' ? '實戰卡點' : '每日詞庫'}卡片（本輪上限 12 張）`);
+  }
+
   function setVaultTab(t) { vaultTab = t || 'words'; render(); }
   function setIdiomTagFilter(t) { idiomTagFilter = t || 'ALL'; render(); }
   function setGrammarVaultTagFilter(t) { grammarVaultTagFilter = t || 'ALL'; render(); }
@@ -1471,6 +1587,8 @@ Return strict JSON ONLY:
 
   return {
     render,
+    setSourceTab,
+    startSourceReview,
     setVaultTab,
     setIdiomTagFilter,
     setGrammarVaultTagFilter,

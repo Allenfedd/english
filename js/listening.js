@@ -1743,7 +1743,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
   function saveRealLifeToSRS(idx) {
     const u = pack?.real_life_uses?.[idx];
     if (!u) return;
-    C().addWordsWithDedup([{
+    const res = C().addWordsWithDedup([{
       word: u.phrase,
       pos: 'phrase',
       level: pack?.level || 'B2',
@@ -1752,10 +1752,11 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       zhDef: u.meaning_zh || '實用生活表達',
       enDef: u.prompt_en || '',
       collocation: u.phrase,
+      context_sentence: u.prompt_en || u.reply_en || '',
       exampleEn: u.reply_en || '',
       exampleZh: u.reply_zh || ''
-    }]);
-    C().showToast(`已將「${u.phrase}」與生活例句收入詞庫`);
+    }], C().getState().dayNumber, { source: 'listening' });
+    C().showToast(res.merged?.length ? `✨ 已將「${u.phrase}」併入實戰收藏（保留原進度）` : `已將「${u.phrase}」與生活例句收入實戰收藏`);
   }
 
   function saveAllTeacherPicks() {
