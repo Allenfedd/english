@@ -129,13 +129,7 @@ window.DTConfig = (() => {
       decision2MinKeep: 2,
       decision2TimeoutMs: 6000,
       transcribeBlindspotStreak: 2,
-      dailyLimits: { newSaved: 12, reviewed: 25 },
-      sync: {
-        minorDebounceMs: 60000,
-        milestoneDebounceMs: 5000,
-        maxSyncedHistory: { reading: 12, listening: 6, drama: 6, speaking: 8 },
-        warnBytes: 800 * 1024
-      }
+      dailyLimits: { newSaved: 12, reviewed: 25 }
     },
 
     UI_PREFS: {
@@ -219,15 +213,11 @@ window.DTConfig = (() => {
       cur = cur[parts[i]];
     }
     cur[parts[parts.length - 1]] = value;
-    const ok = saveOverrides(next);
-    if (ok) window.DTCore?.notifyConfigMutate?.();
-    return ok;
+    return saveOverrides(next);
   }
 
   function resetOverrides() {
-    const ok = saveOverrides({});
-    if (ok) window.DTCore?.notifyConfigMutate?.();
-    return ok;
+    return saveOverrides({});
   }
 
   function getLevelProfile(level) {

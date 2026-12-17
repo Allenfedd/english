@@ -164,40 +164,12 @@ window.DTCore = (() => {
         effectiveWpmHistory: []
       },
       // Vocabulary + sentence_fix items
-      words: window.DTData.INITIAL_TODAY_WORDS.map((w, i) => makeWordRecord(w, i, 1)),
-      _prefsUpdatedAt: 0,
-      _tombstones: { words: {}, history: {}, vaults: {} }
+      words: window.DTData.INITIAL_TODAY_WORDS.map((w, i) => makeWordRecord(w, i, 1))
     };
   }
 
   let state = null;
   let _isRestoringFromSync = false;
-
-  function notifyMutate(tier = 'minor') {
-    if (_isRestoringFromSync) return;
-    if (window.DTSync && typeof window.DTSync.markDirty === 'function') {
-      window.DTSync.markDirty(tier);
-    }
-  }
-
-  function notifyConfigMutate() {
-    if (_isRestoringFromSync) return;
-    const s = getState();
-    s._prefsUpdatedAt = Date.now();
-    saveState();
-  }
-
-  function recordTombstone(cat, key) {
-    if (!key) return;
-    const s = getState();
-    if (!s._tombstones || typeof s._tombstones !== 'object') {
-      s._tombstones = { words: {}, history: {}, vaults: {} };
-    }
-    if (!s._tombstones[cat] || typeof s._tombstones[cat] !== 'object') {
-      s._tombstones[cat] = {};
-    }
-    s._tombstones[cat][String(key)] = Date.now();
-  }
 
   function loadState() {
     const today = getTodayStr();
@@ -255,10 +227,6 @@ window.DTCore = (() => {
       if (!['today', 'listening', 'reading', 'vocab'].includes(state.activeTab)) state.activeTab = 'today';
       if (!state.activeGrammarMission || typeof state.activeGrammarMission !== 'object' || !state.activeGrammarMission.nodeId) {
         state.activeGrammarMission = null;
-      }
-      if (typeof state._prefsUpdatedAt !== 'number') state._prefsUpdatedAt = 0;
-      if (!state._tombstones || typeof state._tombstones !== 'object') {
-        state._tombstones = { words: {}, history: {}, vaults: {} };
       }
     } else {
       state = base;
@@ -417,12 +385,10 @@ window.DTCore = (() => {
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      notifyMutate('minor');
     } catch (e) {
       if (isQuotaExceeded(e) && offloadHeavyHistoryToIDB()) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          notifyMutate('minor');
           return;
         } catch (e2) {}
       }
@@ -527,7 +493,6 @@ window.DTCore = (() => {
       state.todayDone[task] = true;
       touchStreakToday();
       saveState();
-      notifyMutate('milestone');
       renderGlobalMetrics();
     }
   }
@@ -1115,7 +1080,6 @@ window.DTCore = (() => {
   function saveVault(storageKey, list) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(list));
-      notifyMutate('minor');
     } catch (e) {}
   }
 
@@ -1193,10 +1157,7 @@ window.DTCore = (() => {
   }
 
   function removeGrammarVaultItem(id) {
-    const all = getGrammarVault();
-    const removed = all.find(x => x.id === id);
-    if (removed) recordTombstone('vaults', 'gv_' + normalizeKey(removed.original_sentence || removed.formula || id));
-    const list = all.filter(x => x.id !== id);
+    const list = getGrammarVault().filter(x => x.id !== id);
     saveVault(GRAMMAR_VAULT_KEY, list);
   }
 
@@ -1269,10 +1230,7 @@ window.DTCore = (() => {
   }
 
   function removeIdiomVaultItem(id) {
-    const all = getIdiomVault();
-    const removed = all.find(x => x.id === id);
-    if (removed) recordTombstone('vaults', 'iv_' + normalizeKey(removed.word || removed.phrase || id));
-    const list = all.filter(x => x.id !== id);
+    const list = getIdiomVault().filter(x => x.id !== id);
     saveVault(IDIOM_VAULT_KEY, list);
   }
 
@@ -1955,9 +1913,7 @@ window.DTCore = (() => {
     s.recentHistory[kind] = [...pinned, ...unpinned];
     saveState();
     if (useIdb) {
-      storageAdapter.setBlob(idbKey, clonedData).then(() => notifyMutate('milestone'));
-    } else {
-      notifyMutate('milestone');
+      storageAdapter.setBlob(idbKey, clonedData);
     }
   }
 
@@ -1981,7 +1937,6 @@ window.DTCore = (() => {
     const next = list.filter(x => x.id !== id);
     if (next.length === list.length) return false;
     if (target?.idbKey) storageAdapter.deleteBlob(target.idbKey);
-    recordTombstone('history', id);
     s.recentHistory[kind] = next;
     saveState();
     return true;
@@ -2464,7 +2419,6 @@ window.DTCore = (() => {
   function saveGrammarMapState(mapObj) {
     try {
       localStorage.setItem(GRAMMAR_MAP_STATE_KEY, JSON.stringify(mapObj || {}));
-      notifyMutate('minor');
     } catch (e) {}
   }
 
@@ -2488,7 +2442,6 @@ window.DTCore = (() => {
     cur.lastPracticed = Date.now();
     map[nodeId] = cur;
     saveGrammarMapState(map);
-    notifyMutate('milestone');
     return cur;
   }
 
@@ -2501,7 +2454,6 @@ window.DTCore = (() => {
     cur.lastPracticed = Date.now();
     map[nodeId] = cur;
     saveGrammarMapState(map);
-    notifyMutate('milestone');
     return cur;
   }
 
@@ -2515,7 +2467,6 @@ window.DTCore = (() => {
     cur.lastPracticed = Date.now();
     map[nodeId] = cur;
     saveGrammarMapState(map);
-    notifyMutate('milestone');
     return cur;
   }
 
@@ -2528,7 +2479,6 @@ window.DTCore = (() => {
     cur.lastPracticed = Date.now();
     map[nodeId] = cur;
     saveGrammarMapState(map);
-    notifyMutate('milestone');
     return cur;
   }
 
@@ -3315,8 +3265,10 @@ window.DTCore = (() => {
   async function buildBackupPayload(opts = {}) {
     const syncMode = Boolean(opts.syncMode);
     const s = getState();
+    const nowIso = new Date().toISOString();
     if (!syncMode) {
       s.lastBackupAt = getTodayStr();
+      s.lastBackupTime = nowIso;
       saveState();
     }
     const readJsonKey = (k, fallback) => {
@@ -3327,8 +3279,8 @@ window.DTCore = (() => {
     };
 
     const stateCopy = JSON.parse(JSON.stringify(s));
+    stateCopy.lookupCache = {};
     if (syncMode) {
-      stateCopy.lookupCache = {};
       const limits = window.DTConfig?.get('API_TUNING.sync.maxSyncedHistory') || { reading: 12, listening: 6, drama: 6, speaking: 8 };
       ['reading', 'listening', 'drama', 'speaking'].forEach((k) => {
         const list = Array.isArray(stateCopy.recentHistory?.[k]) ? stateCopy.recentHistory[k] : [];
@@ -3350,6 +3302,8 @@ window.DTCore = (() => {
     }
     const cfgKey = window.DTConfig?.OVERRIDE_STORAGE_KEY || 'dt_coach_config_overrides_v1';
     return {
+      _backupFormat: 'dt_english_os_v6',
+      _exportedAt: nowIso,
       ...stateCopy,
       _vaults: {
         dt_idiom_vault: readJsonKey(IDIOM_VAULT_KEY, []),
@@ -3376,6 +3330,8 @@ window.DTCore = (() => {
       delete clone._vaults;
       delete clone._idbBlobs;
       delete clone._coachConfig;
+      delete clone._backupFormat;
+      delete clone._exportedAt;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
       if (vaults) {
         if (Array.isArray(vaults.dt_idiom_vault)) {
@@ -3668,7 +3624,6 @@ window.DTCore = (() => {
     buildBackupPayload,
     restoreBackupPayload,
     reloadStateFromStorage,
-    notifyConfigMutate,
     GRAMMAR_VAULT_TAGS,
     IDIOM_VAULT_TAGS,
     inferGrammarVaultTag,
