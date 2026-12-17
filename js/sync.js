@@ -16,10 +16,10 @@ window.DTSync = (() => {
 
   function loadSyncConfig() {
     const def = {
-      repo: '',
+      repo: 'Allenfedd/english-sync-data',
       path: 'sync.json',
       pat: '',
-      autoSync: false,
+      autoSync: true,
       lastSha: '',
       lastSyncAt: 0,
       lastSizeBytes: 0,
@@ -29,7 +29,13 @@ window.DTSync = (() => {
       const raw = localStorage.getItem(SYNC_CFG_KEY);
       if (!raw) return def;
       const parsed = JSON.parse(raw);
-      return (parsed && typeof parsed === 'object') ? { ...def, ...parsed } : def;
+      if (!parsed || typeof parsed !== 'object') return def;
+      return {
+        ...def,
+        ...parsed,
+        repo: parsed.repo || def.repo,
+        path: parsed.path || def.path
+      };
     } catch (e) {
       return def;
     }
@@ -399,10 +405,20 @@ window.DTSync = (() => {
     notifyUI();
   }
 
+  function isBlankLocalDevice(localFull) {
+    if (!localFull || typeof localFull !== 'object') return true;
+    const hasDates = Array.isArray(localFull.activeDates) && localFull.activeDates.length > 0;
+    const hasHist = ['reading', 'listening', 'drama', 'speaking']
+      .some(k => Array.isArray(localFull.recentHistory?.[k]) && localFull.recentHistory[k].length > 0);
+    const hasWordUpdates = Array.isArray(localFull.words) && localFull.words.some(w => (w.updatedAt || 0) > 0);
+    const hasPrefs = (Number(localFull._prefsUpdatedAt) || 0) > 0;
+    return !hasDates && !hasHist && !hasWordUpdates && !hasPrefs;
+  }
+
   async function syncNow(opts = {}) {
     const cfg = loadSyncConfig();
     if (!cfg.repo || !cfg.pat) {
-      if (!opts.silent) C().showToast('請先填寫 GitHub Repo 與 PAT');
+      if (!opts.silent) C().showToast('請先貼上 GitHub PAT');
       return { ok: false };
     }
     if (_isSyncing) return { ok: false, busy: true };
@@ -415,6 +431,17 @@ window.DTSync = (() => {
       const localFull = await C().buildBackupPayload({ syncMode: false });
       const remoteInfo = await githubGet(cfg);
       _lastCheckTs = Date.now();
+
+      // Blank new device + existing cloud data -> adopt cloud directly without pushing
+      if (remoteInfo.exists && isBlankLocalDevice(localFull)) {
+        await C().restoreBackupPayload(remoteInfo.payload, { awaitBlobs: true, clearMissingConfig: true });
+        C().reloadStateFromStorage();
+        const bytes = new TextEncoder().encode(JSON.stringify(remoteInfo.payload)).length;
+        saveSyncConfig({ dirty: false, lastSha: remoteInfo.sha, lastSyncAt: Date.now(), lastSizeBytes: bytes });
+        _statusText = '已同步（已載入雲端）';
+        if (!opts.silent) C().showToast(`☁️ 已自動從雲端載入你的學習進度（${Math.round(bytes / 1024)} KB）`);
+        return { ok: true, bytes };
+      }
 
       // Merge for local writeback (preserves full local history)
       const mergedLocal = remoteInfo.exists

@@ -501,36 +501,35 @@
         </summary>
         <div class="mt-3 space-y-2.5 text-xs">
           <div class="space-y-1">
-            <label class="text-[11px]" style="color:var(--muted);">私有 Repo（owner/repo）</label>
-            <input id="sync-repo-input" type="text" placeholder="allenfedd/english-sync" onchange="DTApp.saveSyncField('repo', this.value)"
-              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
-          </div>
-          <div class="space-y-1">
-            <label class="text-[11px]" style="color:var(--muted);">同步檔路徑</label>
-            <input id="sync-path-input" type="text" placeholder="sync.json" onchange="DTApp.saveSyncField('path', this.value)"
-              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
-          </div>
-          <div class="space-y-1">
-            <label class="text-[11px]" style="color:var(--muted);">Fine-grained PAT（僅存於本機，不會上傳）</label>
-            <input id="sync-pat-input" type="password" placeholder="github_pat_..." onchange="DTApp.saveSyncField('pat', this.value)"
-              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
-          </div>
-          <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-            <span class="text-[11px]" style="color:var(--fg-soft);">自動同步（雙軌防抖 · 建議配對後開啟）</span>
-            <input id="sync-auto-toggle" type="checkbox" onchange="DTApp.saveSyncField('autoSync', this.checked)"
-              class="w-4 h-4 accent-violet-400 rounded" />
-          </label>
-          <div id="sync-meta-line" class="text-[11px] leading-relaxed" style="color:var(--muted);">尚未同步</div>
-          <div class="grid grid-cols-1 gap-1.5 pt-1">
-            <button id="btn-sync-now" onclick="DTApp.syncNowFromDrawer()" class="btn-press py-2 px-3 rounded-xl text-xs font-semibold"
-              style="background:var(--accent);color:var(--accent-fg);">立即智慧同步（Pull → Merge → Push）</button>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button onclick="DTApp.pullOverwriteFromDrawer()" class="btn-press py-2 px-2 rounded-xl text-[11px] font-medium"
-                style="background:var(--card);color:var(--fg-soft);">從雲端覆蓋本地</button>
-              <button onclick="DTApp.pushOverwriteFromDrawer()" class="btn-press py-2 px-2 rounded-xl text-[11px] font-medium"
-                style="background:var(--card);color:var(--warning);">用本地覆蓋雲端</button>
+            <label class="text-[11px]" style="color:var(--muted);">貼上 GitHub PAT（只需填這格，程式會自動合併或載入雲端）</label>
+            <div class="flex gap-1.5">
+              <input id="sync-pat-input" type="password" placeholder="github_pat_..." onchange="DTApp.saveSyncField('pat', this.value)"
+                class="flex-1 min-w-0 rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+              <button id="btn-sync-now" onclick="DTApp.savePatAndSync()" class="btn-press px-3 py-2 rounded-xl text-xs font-semibold shrink-0"
+                style="background:var(--accent);color:var(--accent-fg);">立即同步</button>
             </div>
           </div>
+          <div id="sync-meta-line" class="text-[11px] leading-relaxed" style="color:var(--muted);">尚未同步</div>
+          <details class="text-[11px] pt-0.5">
+            <summary class="cursor-pointer select-none" style="color:var(--muted);">進階選項（Repo：Allenfedd/english-sync-data）</summary>
+            <div class="mt-2 space-y-2">
+              <label class="flex items-center justify-between gap-2 py-0.5 cursor-pointer">
+                <span style="color:var(--fg-soft);">背景自動防抖同步（60s / 5s）</span>
+                <input id="sync-auto-toggle" type="checkbox" onchange="DTApp.saveSyncField('autoSync', this.checked)"
+                  class="w-4 h-4 accent-violet-400 rounded" />
+              </label>
+              <input id="sync-repo-input" type="text" placeholder="Allenfedd/english-sync-data" onchange="DTApp.saveSyncField('repo', this.value)"
+                class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+              <input id="sync-path-input" type="text" placeholder="sync.json" onchange="DTApp.saveSyncField('path', this.value)"
+                class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <button onclick="DTApp.pullOverwriteFromDrawer()" class="btn-press py-2 px-2 rounded-xl text-[11px] font-medium"
+                  style="background:var(--card);color:var(--fg-soft);">強制從雲端覆蓋</button>
+                <button onclick="DTApp.pushOverwriteFromDrawer()" class="btn-press py-2 px-2 rounded-xl text-[11px] font-medium"
+                  style="background:var(--card);color:var(--warning);">強制用本地覆蓋</button>
+              </div>
+            </div>
+          </details>
         </div>
       </details>
 
@@ -831,6 +830,13 @@
         C().showToast('已儲存同步設定');
       }
 
+      function savePatAndSync() {
+        if (!window.DTSync) return;
+        const pat = (document.getElementById('sync-pat-input')?.value || '').trim();
+        if (pat) window.DTSync.saveConfig({ pat });
+        window.DTSync.syncNow();
+      }
+
       function syncNowFromDrawer() { window.DTSync?.syncNow(); }
 
       function pullOverwriteFromDrawer() {
@@ -1073,6 +1079,7 @@
         resetAllData,
         syncSyncUI,
         saveSyncField,
+        savePatAndSync,
         syncNowFromDrawer,
         pullOverwriteFromDrawer,
         pushOverwriteFromDrawer,
