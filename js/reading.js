@@ -1551,8 +1551,14 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-semibold" style="color: var(--warning);">✨ 核心搭配詞</span>
                 <div class="flex items-center gap-1.5">
-                  <button onclick="DTReading.sendCollocationsToDrama()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
-                    style="background: var(--accent-soft); color: var(--accent-hover);">🎬 用搭配詞生成微短劇</button>
+                  ${(() => {
+                    const linked = findLinkedDramaRecord();
+                    return linked
+                      ? `<button onclick="DTReading.sendCollocationsToDrama()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
+                          style="background: var(--success-bg); color: var(--success);">🎬 已生成 · 開啟微短劇</button>`
+                      : `<button onclick="DTReading.sendCollocationsToDrama()" ${_collsToDramaBusy ? 'disabled' : ''} class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap disabled:opacity-50"
+                          style="background: var(--accent-soft); color: var(--accent-hover);">${_collsToDramaBusy ? '🎬 生成中...' : '🎬 用搭配詞生成微短劇'}</button>`;
+                  })()}
                   <button onclick="DTReading.saveAllCollocationsToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap"
                     style="background: var(--warning-bg); color: var(--warning);">★ 一鍵全收</button>
                 </div>
@@ -2597,7 +2603,24 @@ Return pure JSON ONLY:
     }
   }
 
-  function sendCollocationsToDrama() {
+  let _collsToDramaBusy = false;
+
+  function findLinkedDramaRecord() {
+    if (!article?.title) return null;
+    const targetLabel = `精讀搭配詞 · ${article.title}`;
+    const list = C().getRecentHistory ? C().getRecentHistory('drama') : [];
+    return list.find(rec => rec?.data?._sourceLabel === targetLabel) || null;
+  }
+
+  async function sendCollocationsToDrama() {
+    if (_collsToDramaBusy) return;
+    const existing = findLinkedDramaRecord();
+    if (existing && window.DTDrama?.loadRecent && window.DTDrama?.openModal) {
+      window.DTDrama.openModal();
+      window.DTDrama.loadRecent(existing.id);
+      C().showToast('🎬 已開啟這篇生成過的微短劇（0 額度）');
+      return;
+    }
     const colls = (article?.collocations || []).slice(0, 4);
     if (!colls.length) {
       C().showToast('本篇暫無可連動的搭配詞');
@@ -2607,10 +2630,20 @@ Return pure JSON ONLY:
       C().showToast('微短劇模組尚未就緒');
       return;
     }
-    window.DTDrama.generateFromExternal({
-      targetWords: colls,
-      sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
-    });
+    if (!confirm(`將使用本篇 ${colls.length} 個搭配詞呼叫 1 次 Gemini 生成微短劇：\n「${colls.join('、')}」\n\n確定要生成嗎？`)) {
+      return;
+    }
+    _collsToDramaBusy = true;
+    render();
+    try {
+      await window.DTDrama.generateFromExternal({
+        targetWords: colls,
+        sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
+      });
+    } finally {
+      _collsToDramaBusy = false;
+      render();
+    }
   }
 
   function clearGrammarMission() {

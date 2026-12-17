@@ -566,6 +566,7 @@ Return strict JSON ONLY matching this exact schema:
         s.sitcomHistory = [...(s.sitcomHistory || []), String(data.episode_summary).slice(0, 100)].slice(-3);
         C().saveState();
       }
+      if (externalConfig?.sourceLabel) data._sourceLabel = externalConfig.sourceLabel;
       C().pushRecentHistory('drama', data);
       resetActingState();
       checkDramaAudioCache();

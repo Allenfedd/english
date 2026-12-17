@@ -116,6 +116,7 @@ window.DTConfig = (() => {
     },
 
     API_TUNING: {
+      enableDecision2: false, // gemini-decision-2:generateContent 目前於 v1beta 回傳 404，預設關閉避免洗紅字
       thinkingLevels: {
         readingA2Plus: 'low',
         readingB1: 'low',

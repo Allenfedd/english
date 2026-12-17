@@ -3306,7 +3306,7 @@ window.DTCore = (() => {
   let _decision2Unavailable = false;
 
   async function callDecision2(instructions, sharedContext, questions, timeoutMs = 2800) {
-    if (_decision2Unavailable) return null;
+    if (_decision2Unavailable || window.DTConfig?.get('API_TUNING.enableDecision2', false) === false) return null;
     const key = getApiKey();
     if (!key || !Array.isArray(questions) || !questions.length) return null;
     const ac = new AbortController();
