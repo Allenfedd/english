@@ -34,6 +34,7 @@ window.DTReading = (() => {
   let ttsReaderRate = 1.0;
   let ttsReaderTimer = null;
   let ttsReaderEpoch = 0;
+  let ttsReaderVoice = null;
 
   // Stage state: 0 = setup/landing, 1 = blind read, 2 = check/R2S, 3 = X-ray
   let stage = 0;
@@ -87,6 +88,7 @@ window.DTReading = (() => {
     ttsReaderActive = false;
     ttsReaderPaused = false;
     ttsReaderIdx = -1;
+    ttsReaderVoice = null;
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
@@ -141,12 +143,12 @@ window.DTReading = (() => {
         data.sentences.forEach(s => {
           const pid = s.p || 'p1';
           if (!pMap.has(pid)) pMap.set(pid, []);
-          pMap.get(pid).push((s.chunks || []).join(' '));
+          pMap.get(pid).push(s);
         });
         data.paragraphs = Array.from(pMap.entries()).map(([p_id, sents]) => ({
           p_id,
-          text: sents.join(' '),
-          zh: ''
+          text: sents.map(s => (s.chunks || []).join(' ')).join(' '),
+          zh: sents.map(s => s.nat_zh || s.lit_zh || '').filter(Boolean).join(' ')
         }));
       }
       if (!Array.isArray(data.vocab_glossary) || !data.vocab_glossary.length) {
@@ -393,19 +395,7 @@ Return ONLY pure JSON:
       "g": ["G12"]
     }
   ],
-  "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然繁中翻譯"}],
   "collocations": ["phrase1","phrase2","phrase3"],
-  "vocab_glossary": [
-    {
-      "word": "exact word from passage (${isA2Plus ? 'pick 5-6 practical A2+-B1 words' : 'pick 8-12 B2/C1/idiomatic words'})",
-      "lemma": "base form",
-      "pos": "n./v./adj./adv./phr.",
-      "level": "${isA2Plus ? 'B1' : 'B2|C1'}",
-      "zh_def": "自然台灣口語情境釋義（40字內）",
-      "register_contrast": "語感與口語平替",
-      "collocation_chunk": "1個高頻搭配語塊"
-    }
-  ],
   "read_to_speak_prompt_zh": "${isA2Plus ? '用 1 句簡單英文說出這篇在講什麼' : 'Traditional Chinese oral summary prompt'}",
   "read_to_speak_starter": "Optional short English starter phrase",
   "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese",
@@ -452,13 +442,13 @@ Return ONLY pure JSON:
     "conflict_type": "",
     "vibe": "${div.pickedSeed?.vibe || ''}",
     "characters": [],
-    "regional_idioms": [],
-    "grammar_ids": []
+    "regional_idioms": []
   }
 }`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: resolvedThinking,
         maxOutputTokens: resolvedMaxTokens,
+        systemInstruction: isA2Plus ? 'For A2+, prioritize high-frequency everyday international English over obscure regional slang.' : '',
         useGoogleSearch: useNews,
         signal: genAbortCtrl.signal
       });
@@ -521,42 +511,51 @@ Return ONLY pure JSON:
     if (C().getApiKey()) {
       if (btn) { btn.disabled = true; btn.textContent = 'AI 解析文章與長難句中...'; }
       try {
-        const prompt = `Analyze this English article for a Taiwanese learner (${customSimplify ? 'SIMPLIFY the paragraphs to clear B2 English while preserving all meaning' : 'KEEP the original paragraph text verbatim without rewriting'}).
-CRITICAL: "original_sentence" MUST be copied VERBATIM character-for-character from the corresponding paragraph text!
+        const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
+        const wcEst = raw.split(/\s+/).length;
+        const longCapRule = wcEst > 400 ? ' Keep "glosses" to max 2 per sentence and set "nat_zh": null unless needed.' : '';
+        const prompt = `Analyze this English article for a Taiwanese learner (${customSimplify ? 'SIMPLIFY the sentences to clear B2 English while preserving all meaning' : 'KEEP the original English text verbatim without rewriting'}).
+CRITICAL RULES:
+1. "sentences" MUST cover every sentence of the article in order. Keep punctuation attached to the END of each chunk so chunks.join(" ") reconstructs the sentence cleanly. Mark ONLY core S+V chunk(s) in "core_idx" (never all chunks).${longCapRule}
+2. "lit_zh" must align "/" count with "chunks". Set "nat_zh": null if virtually identical to "lit_zh".
+3. In "glosses", set "hl": 1 ONLY for 5-6 high-value expressions; omit "hl" for supporting words. Include "l" (base lemma) when inflected.
+4. Valid grammar node IDs for "g" and "grammar_ids": ${grammarNodesRef}
+5. "original_sentence" MUST be copied VERBATIM from the reconstructed text!
 Return ONLY pure JSON:
 {
   "title": "Concise title",
   "track": "DAILY",
   "level": "${customSimplify ? 'B2' : 'ORIG'}",
-  "register_tone": "簡短體裁與語氣定位（如：📰 深度專題評論 ｜ 半正式書面語，適合寫作借鑑）",
-  "word_count": 250,
-  "paragraphs": [{"p_id":"p1","text":"","zh":"此段自然台灣口語繁中翻譯"}],
-  "collocations": ["3 to 5 useful collocations from text"],
-  "vocab_glossary": [
+  "register_tone": "簡短體裁與語氣定位（如：📰 深度專題評論 ｜ 半正式書面語）",
+  "grammar_ids": ["G12"],
+  "summary_zh": "2句繁中情境梗概（約40字內）",
+  "key_blockers": [{ "t": "key blocker", "pos": "v./n.", "zh": "簡短釋義" }],
+  "sentences": [
     {
-      "word": "exact word from passage (pick 8-12 B2/C1/idiomatic words)",
-      "lemma": "base form",
-      "pos": "n./v./adj./adv./phr.",
-      "level": "B2|C1",
-      "zh_def": "自然台灣口語情境釋義（40字內）",
-      "register_contrast": "語感與口語平替（如：偏書面，口語常說 huge / pricey）",
-      "collocation_chunk": "1個最道地的高頻搭配語塊"
+      "p": "p1",
+      "chunks": ["chunk 1", "chunk 2."],
+      "core_idx": [0],
+      "lit_zh": "直譯1 / 直譯2",
+      "nat_zh": "自然中文（若與直譯幾乎相同設為 null）",
+      "glosses": [{ "t": "term", "zh": "釋義", "hl": 1 }],
+      "g": ["G12"]
     }
   ],
+  "collocations": ["3 to 5 useful collocations from text"],
   "read_to_speak_prompt_zh": "1 engaging Traditional Chinese Read-to-Speak oral summary prompt",
-  "read_to_speak_starter": "Optional short English starter phrase (e.g. What stood out to me is that...)",
-  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese reminding learner not to translate Chinese word-by-word",
+  "read_to_speak_starter": "Optional short English starter phrase",
+  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese",
   "questions": [],
   "xray_sentences": [
     {
       "p_id":"p1",
       "original_sentence":"exact sentence from paragraph",
       "grammar_tag":"#分詞構句",
-      "formula":"Core grammar formula (e.g. While + S + V, S + V)",
+      "formula":"Core grammar formula",
       "core_trunk_en":"",
       "core_trunk_zh":"",
       "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
-      "why_used_zh":"Why the author chose this structure (tone/emphasis in Traditional Chinese)",
+      "why_used_zh":"40字內",
       "grammar_tip_zh":"",
       "real_life_examples":[
         {"scene":"職場","en":"Natural workplace sentence applying this formula","zh":"自然繁中翻譯"},
@@ -566,7 +565,7 @@ Return ONLY pure JSON:
   ]
 }
 Article:\n${raw}`;
-        const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium' });
+        const res = normalizeCompactArticle(await C().callGeminiJSON(prompt, { thinkingLevel: 'low', maxOutputTokens: wcEst > 400 ? 24576 : 16384 }));
         if (res && Array.isArray(res.paragraphs) && res.paragraphs.length) {
           res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
           res.schemaVersion = 2;
@@ -1353,11 +1352,14 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       }).join('');
 
       const glosses = Array.isArray(s.glosses) ? s.glosses : [];
-      const visibleGlosses = glosses.filter(g => {
-        if (g.hl === 1 || g.hl === true) return true;
-        return !isWordMasteredForAutoFade(g.t, g.l);
-      });
-      const gNodes = (Array.isArray(s.g) ? s.g : []).filter(gid => !isGrammarMasteredForAutoFade(gid));
+      const visibleGlosses = glosses
+        .filter(g => (g.hl === 1 || g.hl === true) || !isWordMasteredForAutoFade(g.t, g.l))
+        .sort((a, b) => ((b.hl === 1 || b.hl === true) ? 1 : 0) - ((a.hl === 1 || a.hl === true) ? 1 : 0))
+        .slice(0, 4);
+      const gNodes = (Array.isArray(s.g) ? s.g : [])
+        .filter(gid => !isGrammarMasteredForAutoFade(gid))
+        .sort((a, b) => (C().getGrammarNodeState?.(b)?.blindspot ? 1 : 0) - (C().getGrammarNodeState?.(a)?.blindspot ? 1 : 0))
+        .slice(0, 2);
       const isSpeakingNow = ttsReaderActive && ttsReaderIdx === sIdx;
       const isNatShown = shownNatZhIdx.has(sIdx);
       const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
@@ -1597,14 +1599,16 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                   </div>
                   ${microWriteFeedback ? `
                     <div class="p-3.5 rounded-xl space-y-2 text-xs border border-white/[0.06]" style="background:var(--card);">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-bold" style="color:var(--success);">預估分數：Band ${C().escapeHtml(String(microWriteFeedback.band || '6.5'))}</span>
-                        <span class="font-mono text-[11px]" style="color:var(--muted);">TR ${C().escapeHtml(String(microWriteFeedback.tr || '-'))} · CC ${C().escapeHtml(String(microWriteFeedback.cc || '-'))} · LR ${C().escapeHtml(String(microWriteFeedback.lr || '-'))} · GRA ${C().escapeHtml(String(microWriteFeedback.gra || '-'))}</span>
-                      </div>
+                      ${!isA2Plus ? `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="font-bold" style="color:var(--success);">預估分數：Band ${C().escapeHtml(String(microWriteFeedback.band || '6.5'))}</span>
+                          <span class="font-mono text-[11px]" style="color:var(--muted);">TR ${C().escapeHtml(String(microWriteFeedback.tr || '-'))} · CC ${C().escapeHtml(String(microWriteFeedback.cc || '-'))} · LR ${C().escapeHtml(String(microWriteFeedback.lr || '-'))} · GRA ${C().escapeHtml(String(microWriteFeedback.gra || '-'))}</span>
+                        </div>
+                      ` : `<div class="font-bold" style="color:var(--success);">✓ 短句檢查回饋</div>`}
                       <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(microWriteFeedback.comment_zh || '')}</div>
                       ${microWriteFeedback.upgraded_sentence ? `
                         <div class="p-2.5 rounded-lg space-y-1" style="background:var(--elevated);">
-                          <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">高分改寫示範：</div>
+                          <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">${isA2Plus ? '更道地說法示範：' : '高分改寫示範：'}</div>
                           <div class="font-en" style="color:var(--fg);">${C().escapeHtml(microWriteFeedback.upgraded_sentence)}</div>
                         </div>
                       ` : ''}
@@ -1880,6 +1884,59 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
     if (glossHit) {
       C().setWordCacheItem?.(glossHit);
       renderLookupBody({ ...glossHit, sourceLayer: '預包詞表 (0 額度)' });
+      return;
+    }
+
+    // Layer 1b: Pre-bundled key_blockers & sentences[].glosses (0 extra request)
+    const blockerHit = (Array.isArray(article?.key_blockers) ? article.key_blockers : []).find(b => {
+      const bt = String(b.t || b.term || '').toLowerCase();
+      return bt === low || (lemma && bt === lemma);
+    });
+    if (blockerHit) {
+      renderLookupBody({
+        word: blockerHit.t || blockerHit.term || cleanRaw,
+        lemma: lemma || low,
+        pos: blockerHit.pos || 'vocab',
+        level: article?.level || 'A2+',
+        zh_def: blockerHit.zh || '',
+        sourceLayer: '通關關鍵字 (0 額度)'
+      });
+      return;
+    }
+    let sentGlossHit = null;
+    (Array.isArray(article?.sentences) ? article.sentences : []).some(s => {
+      const hit = (Array.isArray(s.glosses) ? s.glosses : []).find(g => {
+        const gt = String(g.t || '').toLowerCase();
+        const gl = String(g.l || '').toLowerCase();
+        return gt === low || (gl && gl === low) || (lemma && (gt === lemma || gl === lemma));
+      });
+      if (hit) { sentGlossHit = hit; return true; }
+      return false;
+    });
+    if (sentGlossHit) {
+      renderLookupBody({
+        word: sentGlossHit.t || cleanRaw,
+        lemma: sentGlossHit.l || lemma || low,
+        pos: sentGlossHit.pos || 'vocab',
+        level: article?.level || 'A2+',
+        zh_def: sentGlossHit.zh || '',
+        sourceLayer: '句內註解 (0 額度)'
+      });
+      return;
+    }
+
+    // Layer 1c: Character / proper name check (avoid 404 on dictionaryapi.dev)
+    const chars = Array.isArray(article?.meta_tags?.characters) ? article.meta_tags.characters : [];
+    const isCharName = chars.some(c => String(c || '').toLowerCase().split(/\s+/).includes(low));
+    if (isCharName) {
+      renderLookupBody({
+        word: cleanRaw,
+        lemma: low,
+        pos: 'n. (人名)',
+        level: article?.level || 'A2+',
+        zh_def: '故事角色名稱（專有名詞，不需背誦）',
+        sourceLayer: '角色專有名詞 (0 額度)'
+      });
       return;
     }
 
@@ -2331,10 +2388,10 @@ Return ONLY pure JSON:
     }
     try { synth.cancel(); } catch (e) {}
     const utter = new SpeechSynthesisUtterance(text);
-    const voice = pickEnglishSystemVoice();
-    if (voice) {
-      utter.voice = voice;
-      utter.lang = voice.lang;
+    if (!ttsReaderVoice) ttsReaderVoice = pickEnglishSystemVoice();
+    if (ttsReaderVoice) {
+      utter.voice = ttsReaderVoice;
+      utter.lang = ttsReaderVoice.lang;
     } else {
       utter.lang = article?.meta_tags?.voice_locales?.[0] || 'en-US';
     }
@@ -2366,9 +2423,13 @@ Return ONLY pure JSON:
     }
     ttsReaderActive = true;
     ttsReaderPaused = false;
+    ttsReaderVoice = pickEnglishSystemVoice();
     const synth = window.speechSynthesis;
-    if (!synth.getVoices().length && 'onvoiceschanged' in synth) {
-      synth.onvoiceschanged = () => { synth.onvoiceschanged = null; };
+    if (!ttsReaderVoice && 'onvoiceschanged' in synth) {
+      synth.onvoiceschanged = () => {
+        if (!ttsReaderVoice) ttsReaderVoice = pickEnglishSystemVoice();
+        synth.onvoiceschanged = null;
+      };
     }
     speakSentenceAt(0);
   }
@@ -2377,14 +2438,14 @@ Return ONLY pure JSON:
     if (!ttsReaderActive || !window.speechSynthesis) return;
     if (ttsReaderPaused) {
       ttsReaderPaused = false;
-      try { window.speechSynthesis.resume(); } catch (e) {}
-      if (!window.speechSynthesis.speaking) speakSentenceAt(Math.max(0, ttsReaderIdx));
+      speakSentenceAt(Math.max(0, ttsReaderIdx));
     } else {
       ttsReaderPaused = true;
+      ttsReaderEpoch += 1;
       if (ttsReaderTimer) { clearTimeout(ttsReaderTimer); ttsReaderTimer = null; }
-      try { window.speechSynthesis.pause(); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      render();
     }
-    render();
   }
 
   function setSystemReaderRate(r) {
@@ -2396,7 +2457,6 @@ Return ONLY pure JSON:
     }
   }
 
-  function togglePureReading(v) { setPureReading(v); }
   function setPureReading(v) { pureReadingMode = !!v; render(); }
   function focusGlossaryWord(idx) {
     activeGlossaryIdx = idx;
@@ -2512,7 +2572,13 @@ Return ONLY pure JSON:
     try {
       const m = C().getActiveGrammarMission ? C().getActiveGrammarMission() : null;
       const missionCond = m ? `\nTarget grammar mission: [${m.nodeId}] ${m.title} (${m.formula}). Check if the student applied it.` : '';
-      const prompt = `Grade this IELTS Task 2 micro-paragraph (topic: "${article?.title || 'General'}").${missionCond}
+      const isA2Plus = article?.level === 'A2+';
+      const prompt = isA2Plus
+        ? `Check this 1-sentence English practice by an A2+ learner (article topic: "${article?.title || 'Daily'}").${missionCond}
+Student sentence: "${text}"
+Return pure JSON ONLY:
+{"comment_zh":"用溫暖鼓勵的繁體中文指出1個小亮點與1個最值得修正的文法/用字問題（60字內）","upgraded_sentence":"Rewrite into a natural, simple everyday sentence (10-15 words)"}`
+        : `Grade this IELTS Task 2 micro-paragraph (topic: "${article?.title || 'General'}").${missionCond}
 Student writing: "${text}"
 Return pure JSON ONLY:
 {"band":"6.5","tr":"6.5","cc":"6.5","lr":"6.5","gra":"6.0","comment_zh":"具體點出優點與1個最值得改進的邏輯/文法問題（繁體中文80字內）","upgraded_sentence":"Pick their weakest sentence and rewrite it into a natural Band 7.5+ version"}`;

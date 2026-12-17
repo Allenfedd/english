@@ -756,6 +756,7 @@
       }
 
       function openDrawer() {
+        if (window.DTReading && window.DTReading.stopSystemReader) window.DTReading.stopSystemReader();
         const el = document.getElementById('modal-drawer');
         if (el) {
           el.classList.remove('hidden');
@@ -914,8 +915,8 @@
         reader.readAsText(file);
       }
 
-      function exportBackupJson() {
-        const payload = C().buildBackupPayload();
+      async function exportBackupJson() {
+        const payload = await C().buildBackupPayload();
         const data = JSON.stringify(payload, null, 2);
         const blob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(blob);

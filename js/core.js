@@ -1302,28 +1302,30 @@ window.DTCore = (() => {
     const timeoutMs = typeof opts.timeoutMs === 'number' && opts.timeoutMs > 0 ? opts.timeoutMs : 0;
     const deadline = timeoutMs ? Date.now() + timeoutMs : 0;
 
-    const runRequest = async (targetModel, withSearch, reqTimeoutMs) => {
-      const generationConfig = withSearch ? {} : { responseMimeType: 'application/json' };
-      if (typeof opts.maxOutputTokens === 'number' && opts.maxOutputTokens > 0) {
+    const runRequest = async (targetModel, withSearch, reqTimeoutMs, customPrompt = promptText, plainTextMode = false) => {
+      const generationConfig = (withSearch || plainTextMode) ? {} : { responseMimeType: 'application/json' };
+      if (plainTextMode) {
+        generationConfig.maxOutputTokens = 1200;
+      } else if (typeof opts.maxOutputTokens === 'number' && opts.maxOutputTokens > 0) {
         generationConfig.maxOutputTokens = opts.maxOutputTokens;
       }
       if (typeof opts.thinkingBudget === 'number') {
         generationConfig.thinkingConfig = { thinkingBudget: opts.thinkingBudget };
       } else if (targetModel === 'gemini-4-hydrogen' || targetModel === 'gemini-3.8-flash') {
-        generationConfig.thinkingConfig = { thinkingLevel: desiredLevel };
+        generationConfig.thinkingConfig = { thinkingLevel: plainTextMode ? 'low' : desiredLevel };
       } else if (targetModel === 'gemini-3.5-flash-lite') {
-        generationConfig.thinkingConfig = { thinkingLevel: desiredLevel === 'low' ? 'minimal' : 'low' };
+        generationConfig.thinkingConfig = { thinkingLevel: (plainTextMode || desiredLevel === 'low') ? 'minimal' : 'low' };
       }
 
       const body = {
-        contents: [{ parts: [{ text: promptText }] }],
+        contents: [{ parts: [{ text: customPrompt }] }],
         generationConfig
       };
       if (withSearch) {
         body.tools = [{ google_search: {} }];
       }
-      const sysInstr = opts.skipGlobalCoach
-        ? opts.systemInstruction
+      const sysInstr = (opts.skipGlobalCoach || plainTextMode)
+        ? (plainTextMode ? '' : opts.systemInstruction)
         : buildCoachSystemInstruction(opts.systemInstruction || '');
       if (sysInstr) {
         body.systemInstruction = { parts: [{ text: sysInstr }] };
@@ -1380,38 +1382,63 @@ window.DTCore = (() => {
       }
       const data = await resp.json();
       const cand = data.candidates?.[0];
+      const finishReason = cand?.finishReason || 'UNKNOWN';
+      const usageMeta = data.usageMetadata || null;
       const rawText = (cand?.content?.parts?.map(p => p.text || '').join('') || '').trim();
+
+      if (finishReason === 'MAX_TOKENS') {
+        console.warn('[callGeminiJSON MAX_TOKENS]', { model: targetModel, finishReason, usageMetadata: usageMeta });
+        const outTok = (usageMeta?.candidatesTokenCount || 0) + (usageMeta?.thoughtsTokenCount || 0);
+        throw new Error(`AI 輸出過長被截斷（MAX_TOKENS，output=${outTok}），請重試或調低思考深度`);
+      }
+
+      const extractSources = () => {
+        const chunks = cand?.groundingMetadata?.groundingChunks || [];
+        return chunks
+          .filter(c => c.web && c.web.uri)
+          .slice(0, 2)
+          .map(c => ({ title: c.web.title || '相關新聞報導', uri: c.web.uri }));
+      };
+
+      if (plainTextMode) {
+        return { text: rawText, sources: extractSources(), usageMetadata: usageMeta, finishReason };
+      }
+
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '').trim();
       let parsed;
       try {
         parsed = JSON.parse(cleaned);
       } catch (e) {
         const match = cleaned.match(/\{[\s\S]*\}/);
-        if (!match) throw e;
+        if (!match) {
+          console.warn('[callGeminiJSON ParseError]', { model: targetModel, finishReason, usageMetadata: usageMeta, error: e.message });
+          throw new Error(`AI 回傳 JSON 語法損壞（finishReason=${finishReason}），請重試`);
+        }
         const candidate = match[0]
           .replace(/,\s*([}\]])/g, '$1')
           .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]+/g, ' ');
         try {
           parsed = JSON.parse(candidate);
         } catch (e2) {
-          // Repair unescaped newlines inside string values
-          const noRawNewlines = candidate.replace(/"(?:\\.|[^"\\])*"/g, m => m.replace(/\r?\n/g, '\\n'));
-          parsed = JSON.parse(noRawNewlines);
+          try {
+            // Repair unescaped newlines inside string values
+            const noRawNewlines = candidate.replace(/"(?:\\.|[^"\\])*"/g, m => m.replace(/\r?\n/g, '\\n'));
+            parsed = JSON.parse(noRawNewlines);
+          } catch (e3) {
+            console.warn('[callGeminiJSON ParseError]', { model: targetModel, finishReason, usageMetadata: usageMeta, error: e3.message });
+            throw new Error(`AI 回傳 JSON 語法損壞（finishReason=${finishReason}），請重試`);
+          }
         }
       }
 
       if (withSearch && parsed && typeof parsed === 'object') {
-        const chunks = cand?.groundingMetadata?.groundingChunks || [];
-        const sources = chunks
-          .filter(c => c.web && c.web.uri)
-          .slice(0, 2)
-          .map(c => ({ title: c.web.title || '相關新聞報導', uri: c.web.uri }));
+        const sources = extractSources();
         if (sources.length) parsed._groundingSources = sources;
       }
       return parsed;
     };
 
-    const runWithFallback = async (withSearch) => {
+    const runWithFallback = async (withSearch, overridePrompt = promptText, plainTextMode = false) => {
       let lastErr = null;
       for (let i = 0; i < modelChain.length; i++) {
         const targetModel = modelChain[i];
@@ -1423,7 +1450,7 @@ window.DTCore = (() => {
           throw abErr;
         }
         try {
-          const result = await runRequest(targetModel, withSearch, rem);
+          const result = await runRequest(targetModel, withSearch, rem, overridePrompt, plainTextMode);
           if (i > 0) {
             showToast(`主力額度已滿或忙碌，已自動切換 ${targetModel} 生成`);
           }
@@ -1449,15 +1476,26 @@ window.DTCore = (() => {
     };
 
     if (opts.useGoogleSearch) {
+      let groundSources = [];
+      let groundedFacts = '';
       try {
-        return await runWithFallback(true);
+        const searchPrompt = `Search recent real-world news (last 7-14 days) relevant to this request and summarize 5-7 concise, verified facts (dates, names, key events) as plain text bullet points. Do NOT return JSON.\n\nContext:\n${String(promptText).slice(0, 700)}`;
+        const stage1 = await runWithFallback(true, searchPrompt, true);
+        if (stage1?.text) groundedFacts = stage1.text;
+        if (Array.isArray(stage1?.sources)) groundSources = stage1.sources;
       } catch (e) {
         if (e?.aborted) throw e;
-        // Fallback smoothly without search grounding if quota/tool fails
-        return await runWithFallback(false);
       }
+      const stage2Prompt = groundedFacts
+        ? `[VERIFIED RECENT NEWS FACTS - USE THESE]\n${groundedFacts}\n\n${promptText}`
+        : promptText;
+      const parsed = await runWithFallback(false, stage2Prompt, false);
+      if (parsed && typeof parsed === 'object' && groundSources.length) {
+        parsed._groundingSources = groundSources;
+      }
+      return parsed;
     }
-    return await runWithFallback(false);
+    return await runWithFallback(false, promptText, false);
   }
 
   /* ---- Shared SVG Icons & Unified API Error / Waiting Helpers ---- */
@@ -3195,7 +3233,7 @@ window.DTCore = (() => {
     return _pinnedHomeSeed;
   }
 
-  function buildBackupPayload() {
+  async function buildBackupPayload() {
     const s = getState();
     s.lastBackupAt = getTodayStr();
     saveState();
@@ -3205,6 +3243,16 @@ window.DTCore = (() => {
         return raw ? JSON.parse(raw) : fallback;
       } catch (e) { return fallback; }
     };
+    const idbBlobs = {};
+    const allRecs = ['reading', 'listening', 'drama', 'speaking']
+      .flatMap(k => Array.isArray(s.recentHistory?.[k]) ? s.recentHistory[k] : []);
+    for (const rec of allRecs) {
+      if (rec?.idbKey) {
+        const val = await storageAdapter.getBlob(rec.idbKey);
+        if (val !== null) idbBlobs[rec.idbKey] = val;
+      }
+    }
+    const cfgKey = window.DTConfig?.OVERRIDE_STORAGE_KEY || 'dt_coach_config_overrides_v1';
     return {
       ...s,
       _vaults: {
@@ -3212,7 +3260,9 @@ window.DTCore = (() => {
         dt_grammar_vault: readJsonKey(GRAMMAR_VAULT_KEY, []),
         dt_grammar_map_state: readJsonKey(GRAMMAR_MAP_STATE_KEY, {}),
         dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {})
-      }
+      },
+      _idbBlobs: idbBlobs,
+      _coachConfig: readJsonKey(cfgKey, null)
     };
   }
 
@@ -3222,7 +3272,11 @@ window.DTCore = (() => {
     }
     const clone = JSON.parse(JSON.stringify(parsed));
     const vaults = clone._vaults && typeof clone._vaults === 'object' ? clone._vaults : null;
+    const idbBlobs = clone._idbBlobs && typeof clone._idbBlobs === 'object' ? clone._idbBlobs : null;
+    const coachCfg = clone._coachConfig && typeof clone._coachConfig === 'object' ? clone._coachConfig : null;
     delete clone._vaults;
+    delete clone._idbBlobs;
+    delete clone._coachConfig;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
     if (vaults) {
       if (Array.isArray(vaults.dt_idiom_vault)) {
@@ -3238,9 +3292,21 @@ window.DTCore = (() => {
         localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
       }
     }
+    if (idbBlobs) {
+      Object.keys(idbBlobs).forEach((k) => {
+        if (idbBlobs[k] != null) storageAdapter.setBlob(k, idbBlobs[k]);
+      });
+    }
+    if (coachCfg) {
+      const cfgKey = window.DTConfig?.OVERRIDE_STORAGE_KEY || 'dt_coach_config_overrides_v1';
+      try { localStorage.setItem(cfgKey, JSON.stringify(coachCfg)); } catch (e) {}
+    }
   }
 
+  let _decision2Unavailable = false;
+
   async function callDecision2(instructions, sharedContext, questions, timeoutMs = 2800) {
+    if (_decision2Unavailable) return null;
     const key = getApiKey();
     if (!key || !Array.isArray(questions) || !questions.length) return null;
     const ac = new AbortController();
@@ -3262,6 +3328,10 @@ window.DTCore = (() => {
           })
         }
       );
+      if (resp.status === 404) {
+        _decision2Unavailable = true;
+        return null;
+      }
       if (!resp.ok) return null;
       const json = await resp.json();
       const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;

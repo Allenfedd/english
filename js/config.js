@@ -37,8 +37,8 @@ window.DTConfig = (() => {
         register: 'editorial_workplace',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
-        thinkingLevel: 'medium',
-        maxOutputTokens: 8000,
+        thinkingLevel: 'low',
+        maxOutputTokens: 16384,
         maxHighValuePhrasalVerbs: 4,
         allowRegionalSlang: true
       },
@@ -49,8 +49,8 @@ window.DTConfig = (() => {
         register: 'academic_nuanced',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
-        thinkingLevel: 'medium',
-        maxOutputTokens: 8192,
+        thinkingLevel: 'low',
+        maxOutputTokens: 16384,
         maxHighValuePhrasalVerbs: 5,
         allowRegionalSlang: true
       },
@@ -61,8 +61,8 @@ window.DTConfig = (() => {
         register: 'ielts_high_band',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
-        thinkingLevel: 'medium',
-        maxOutputTokens: 8192,
+        thinkingLevel: 'low',
+        maxOutputTokens: 16384,
         maxHighValuePhrasalVerbs: 6,
         allowRegionalSlang: true
       }
