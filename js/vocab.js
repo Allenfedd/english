@@ -120,6 +120,7 @@ window.DTVocab = (() => {
   function setVocabView(v) {
     const s = C().getState();
     s.vocabView = v;
+    if (v !== 'swipe') swipeRoundIds = null;
     swipeIdx = 0;
     swipeRevealed = false;
     C().saveState();
@@ -221,8 +222,22 @@ window.DTVocab = (() => {
   function swipeAction(id, status) {
     C().markItemStatus(id, status);
     swipeRevealed = false;
-    const list = getFilteredItems();
-    if (swipeIdx >= list.length) swipeIdx = 0;
+    if (Array.isArray(swipeRoundIds) && swipeRoundIds.length) {
+      swipeRoundIds = swipeRoundIds.filter(x => x !== id);
+      if (!swipeRoundIds.length) {
+        swipeRoundIds = null;
+        swipeIdx = 0;
+        C().getState().vocabView = 'list';
+        C().saveState();
+        C().showToast('🎉 本輪 12 張卡片複習完成！');
+      } else if (swipeIdx >= swipeRoundIds.length) {
+        swipeIdx = 0;
+      }
+    } else {
+      const list = getFilteredItems();
+      if (list.length) swipeIdx = (swipeIdx + 1) % list.length;
+      else swipeIdx = 0;
+    }
     render();
     if (window.DTSpeaking) window.DTSpeaking.render();
   }
@@ -233,9 +248,11 @@ window.DTVocab = (() => {
   }
 
   function nextSwipe() {
-    const list = getFilteredItems();
-    if (!list.length) return;
-    swipeIdx = (swipeIdx + 1) % list.length;
+    const len = (Array.isArray(swipeRoundIds) && swipeRoundIds.length)
+      ? swipeRoundIds.length
+      : getFilteredItems().length;
+    if (!len) return;
+    swipeIdx = (swipeIdx + 1) % len;
     swipeRevealed = false;
     render();
   }
@@ -1113,7 +1130,7 @@ Return strict JSON ONLY:
     const vaultTabsHtml = `
       <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-white/[0.06]" style="background:var(--elevated);">
         ${[
-          { id: 'words', label: `核心字詞 (${s.words.length})` },
+          { id: 'words', label: `單字片語 (${s.words.length})` },
           { id: 'idiom', label: `口語語塊 (${idiomList.length})` },
           { id: 'grammar', label: `文法句型 (${grammarList.length})` }
         ].map(tb => `
@@ -1565,6 +1582,8 @@ Return strict JSON ONLY:
       return;
     }
     sourceTab = scope;
+    vocabFilter = 'all';
+    levelFilter = 'ALL';
     swipeRoundIds = picked.map(w => w.id);
     s.vocabView = 'swipe';
     swipeIdx = 0;
