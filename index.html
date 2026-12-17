@@ -493,6 +493,47 @@
         </div>
       </details>
 
+      <!-- 2.8 Cross-Device GitHub Sync (Collapsible) -->
+      <details class="p-4 rounded-2xl" style="background:var(--elevated);">
+        <summary class="text-xs font-bold cursor-pointer select-none flex items-center justify-between gap-2" style="color:var(--accent);">
+          <span>☁️ 跨裝置同步（GitHub）</span>
+          <span id="sync-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-normal" style="background:var(--card);color:var(--muted);">未同步</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 text-xs">
+          <div class="space-y-1">
+            <label class="text-[11px]" style="color:var(--muted);">私有 Repo（owner/repo）</label>
+            <input id="sync-repo-input" type="text" placeholder="allenfedd/english-sync" onchange="DTApp.saveSyncField('repo', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[11px]" style="color:var(--muted);">同步檔路徑</label>
+            <input id="sync-path-input" type="text" placeholder="sync.json" onchange="DTApp.saveSyncField('path', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[11px]" style="color:var(--muted);">Fine-grained PAT（僅存於本機，不會上傳）</label>
+            <input id="sync-pat-input" type="password" placeholder="github_pat_..." onchange="DTApp.saveSyncField('pat', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+          </div>
+          <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
+            <span class="text-[11px]" style="color:var(--fg-soft);">自動同步（雙軌防抖 · 建議配對後開啟）</span>
+            <input id="sync-auto-toggle" type="checkbox" onchange="DTApp.saveSyncField('autoSync', this.checked)"
+              class="w-4 h-4 accent-violet-400 rounded" />
+          </label>
+          <div id="sync-meta-line" class="text-[11px] leading-relaxed" style="color:var(--muted);">尚未同步</div>
+          <div class="grid grid-cols-1 gap-1.5 pt-1">
+            <button id="btn-sync-now" onclick="DTApp.syncNowFromDrawer()" class="btn-press py-2 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--accent);color:var(--accent-fg);">立即智慧同步（Pull → Merge → Push）</button>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="DTApp.pullOverwriteFromDrawer()" class="btn-press py-2 px-2 rounded-xl text-[11px] font-medium"
+                style="background:var(--card);color:var(--fg-soft);">從雲端覆蓋本地</button>
+              <button onclick="DTApp.pushOverwriteFromDrawer()" class="btn-press py-2 px-2 rounded-xl text-[11px] font-medium"
+                style="background:var(--card);color:var(--warning);">用本地覆蓋雲端</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <!-- 3. Storage & Cleanup -->
       <div class="p-4 rounded-2xl space-y-2.5" style="background:var(--elevated);">
         <div class="flex items-center justify-between">
@@ -648,16 +689,17 @@
   <!-- ======================================================================
        Modular Scripts (Zero-Build GitHub Pages Architecture)
        ====================================================================== -->
-  <script src="./js/data.js?v=20261217a"></script>
-  <script src="./js/config.js?v=20261217a"></script>
-  <script src="./js/core.js?v=20261217a"></script>
-  <script src="./js/voice.js?v=20261217a"></script>
-  <script src="./js/speaking.js?v=20261217a"></script>
-  <script src="./js/reading.js?v=20261217a"></script>
-  <script src="./js/listening.js?v=20261217a"></script>
-  <script src="./js/drama.js?v=20261217a"></script>
-  <script src="./js/vocab.js?v=20261217a"></script>
-  <script src="./js/grammar.js?v=20261217a"></script>
+  <script src="./js/data.js?v=20261217b"></script>
+  <script src="./js/config.js?v=20261217b"></script>
+  <script src="./js/core.js?v=20261217b"></script>
+  <script src="./js/sync.js?v=20261217b"></script>
+  <script src="./js/voice.js?v=20261217b"></script>
+  <script src="./js/speaking.js?v=20261217b"></script>
+  <script src="./js/reading.js?v=20261217b"></script>
+  <script src="./js/listening.js?v=20261217b"></script>
+  <script src="./js/drama.js?v=20261217b"></script>
+  <script src="./js/vocab.js?v=20261217b"></script>
+  <script src="./js/grammar.js?v=20261217b"></script>
 
   <script>
     window.DTApp = (() => {
@@ -753,6 +795,61 @@
           if (blurEl) blurEl.checked = prefs.blurStage1Zh !== false;
           if (thkEl) thkEl.value = prefs.thinkingLevelOverride || 'auto';
         }
+        syncSyncUI();
+      }
+
+      function syncSyncUI() {
+        if (!window.DTSync) return;
+        const st = window.DTSync.getStatus();
+        const badge = document.getElementById('sync-status-badge');
+        const repoEl = document.getElementById('sync-repo-input');
+        const pathEl = document.getElementById('sync-path-input');
+        const patEl = document.getElementById('sync-pat-input');
+        const autoEl = document.getElementById('sync-auto-toggle');
+        const metaEl = document.getElementById('sync-meta-line');
+        const btnNow = document.getElementById('btn-sync-now');
+        if (badge) {
+          badge.textContent = st.isSyncing ? '同步中...' : (st.dirty ? '待同步' : st.statusText);
+          badge.style.color = st.lastError ? 'var(--error)' : (st.dirty ? 'var(--warning)' : 'var(--sage)');
+        }
+        if (repoEl && document.activeElement !== repoEl) repoEl.value = st.repo || '';
+        if (pathEl && document.activeElement !== pathEl) pathEl.value = st.path || 'sync.json';
+        if (patEl && document.activeElement !== patEl) patEl.value = st.pat || '';
+        if (autoEl) autoEl.checked = Boolean(st.autoSync);
+        if (metaEl) {
+          const tsStr = st.lastSyncAt ? new Date(st.lastSyncAt).toLocaleString() : '尚未同步';
+          const kbStr = st.lastSizeBytes ? `${Math.round(st.lastSizeBytes / 1024)} KB` : '0 KB';
+          metaEl.textContent = `上次同步：${tsStr} · 大小：${kbStr}${st.lastError ? ` · 錯誤：${st.lastError}` : ''}`;
+        }
+        if (btnNow) btnNow.disabled = Boolean(st.isSyncing);
+      }
+
+      function saveSyncField(field, val) {
+        if (!window.DTSync) return;
+        window.DTSync.saveConfig({ [field]: typeof val === 'string' ? val.trim() : val });
+        syncSyncUI();
+        C().showToast('已儲存同步設定');
+      }
+
+      function syncNowFromDrawer() { window.DTSync?.syncNow(); }
+
+      function pullOverwriteFromDrawer() {
+        if (!confirm('確定要從雲端覆蓋本機所有學習進度嗎？本機尚未上傳的異動將遺失。')) return;
+        window.DTSync?.pullOverwriteLocal();
+      }
+
+      function pushOverwriteFromDrawer() {
+        if (!confirm('確定要用本機資料強制覆蓋雲端 sync.json 嗎？')) return;
+        window.DTSync?.pushOverwriteRemote();
+      }
+
+      function refreshActiveView() {
+        const tab = C().getState()?.activeTab || 'today';
+        if (tab === 'today') window.DTSpeaking?.render?.();
+        else if (tab === 'listening') window.DTListening?.render?.();
+        else if (tab === 'reading') window.DTReading?.render?.();
+        else if (tab === 'vocab') window.DTVocab?.render?.();
+        syncDrawerUI();
       }
 
       function openDrawer() {
@@ -973,7 +1070,13 @@
         clearOfflineAudioCache,
         exportBackupJson,
         importBackupJson,
-        resetAllData
+        resetAllData,
+        syncSyncUI,
+        saveSyncField,
+        syncNowFromDrawer,
+        pullOverwriteFromDrawer,
+        pushOverwriteFromDrawer,
+        refreshActiveView
       };
     })();
   </script>
