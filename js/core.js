@@ -190,14 +190,25 @@ window.DTCore = (() => {
     const base = buildInitialState();
     if (parsed && Array.isArray(parsed.words) && parsed.words.length > 0) {
       state = Object.assign(base, parsed);
+      const dailySeedKeys = new Set([
+        ...((window.DTData?.INITIAL_TODAY_WORDS || []).map(x => normalizeKey(x.word))),
+        ...((window.DTData?.RESERVE_POOL || []).map(x => normalizeKey(x.word)))
+      ]);
       // Ensure backward compatibility on word items
-      state.words = state.words.map(w => ({
-        type: w.type || 'word',
-        batchDay: w.batchDay || 1,
-        sources: Array.isArray(w.sources) && w.sources.length ? w.sources : ['legacy'],
-        ...(w.type === 'sentence_fix' && !w.grammarTag ? { grammarTag: inferGrammarTag(w.tip, w.original, w.natural) } : {}),
-        ...w
-      }));
+      state.words = state.words.map(w => {
+        const nk = w.normKey || normalizeKey(w.word);
+        const hasExplicit = Array.isArray(w.sources) && w.sources.length > 0 && !(w.sources.length === 1 && w.sources[0] === 'legacy');
+        const defaultSrcs = (w.type !== 'sentence_fix' && !w.context_sentence && dailySeedKeys.has(nk))
+          ? ['vocab_daily']
+          : ['legacy'];
+        return {
+          type: w.type || 'word',
+          batchDay: w.batchDay || 1,
+          ...(w.type === 'sentence_fix' && !w.grammarTag ? { grammarTag: inferGrammarTag(w.tip, w.original, w.natural) } : {}),
+          ...w,
+          sources: hasExplicit ? w.sources : defaultSrcs
+        };
+      });
       // Reset daily spoken count & daily checklist across dates
       if (state.spokenDate !== today) {
         state.spokenDate = today;

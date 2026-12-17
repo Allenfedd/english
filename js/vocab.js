@@ -12,8 +12,8 @@ window.DTVocab = (() => {
   let idiomTagFilter = 'ALL';
   let grammarVaultTagFilter = 'ALL';
   let grammarExamFilter = 'ALL'; // 'ALL' | 'TOEIC' | 'IELTS'
-  let vocabFilter = 'today'; // today | review | sentence_fix | due | all
-  let levelFilter = 'ALL'; // ALL | B1 | B2 | C1
+  let vocabFilter = 'all'; // all | due | review | sentence_fix
+  let levelFilter = 'ALL'; // ALL | A2+ | B1 | B2 | C1
   let grammarTagFilter = 'ALL'; // ALL | #關係子句 | ...
   let searchQuery = '';
   let showSearchBar = false;
@@ -1087,24 +1087,24 @@ Return strict JSON ONLY:
     const learnedCount = s.words.filter(w => w.status === 'learned' || w.status === 'archived').length;
     const totalVocab = Math.min(8000, s.baseVocab + learnedCount);
     const pct8k = Math.min(100, Math.round((totalVocab / 8000) * 100));
-    const fixTotal = s.words.filter(w => w.type === 'sentence_fix').length;
-    const reviewTotal = s.words.filter(w => w.status === 'review').length;
+    const sourceScoped = s.words.filter(item => {
+      if (sourceTab === 'real') return isRealSourceItem(item);
+      if (sourceTab === 'daily') return isPureDailyItem(item);
+      return true;
+    });
+    const fixTotal = sourceScoped.filter(w => w.type === 'sentence_fix').length;
+    const reviewTotal = sourceScoped.filter(w => w.status === 'review').length;
     const today = C().getTodayStr();
-    const todayTotal = s.words.filter(item => {
-      const isTodayBatch = item.batchDay === s.dayNumber || item.addedDate === today;
-      const isDue = item.status === 'review' || (item.status === 'learned' && item.nextReviewDate <= today);
-      return isTodayBatch || isDue;
-    }).length;
+    const scopedDueTotal = sourceScoped.filter(w => w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)).length;
     const maskLabels = { browse: '自測：完整', 'mask-zh': '自測：遮中', 'mask-en': '自測：聽音' };
     const curMask = s.globalMask || 'browse';
     const isSwipe = s.vocabView === 'swipe';
 
     const filterChips = [
-      { id: 'today', label: '今日清單', count: todayTotal },
-      { id: 'due', label: '今日到期', count: dueTotal },
+      { id: 'all', label: '全部狀態', count: null },
+      { id: 'due', label: '今日到期', count: scopedDueTotal },
       { id: 'review', label: '需複習', count: reviewTotal },
-      { id: 'sentence_fix', label: '口說錯句', count: fixTotal },
-      { id: 'all', label: '全部', count: s.words.length }
+      { id: 'sentence_fix', label: '口說錯句', count: fixTotal }
     ];
 
     const idiomList = C().getIdiomVault ? C().getIdiomVault() : [];
@@ -1113,11 +1113,11 @@ Return strict JSON ONLY:
     const vaultTabsHtml = `
       <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-white/[0.06]" style="background:var(--elevated);">
         ${[
-          { id: 'words', label: `高階單字 (${s.words.length})` },
-          { id: 'idiom', label: `口語慣用與語塊 (${idiomList.length})` },
-          { id: 'grammar', label: `文法與邏輯骨架 (${grammarList.length})` }
+          { id: 'words', label: `核心字詞 (${s.words.length})` },
+          { id: 'idiom', label: `口語語塊 (${idiomList.length})` },
+          { id: 'grammar', label: `文法句型 (${grammarList.length})` }
         ].map(tb => `
-          <button onclick="DTVocab.setVaultTab('${tb.id}')" class="btn-press py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap"
+          <button onclick="DTVocab.setVaultTab('${tb.id}')" class="btn-press py-2.5 px-1.5 rounded-xl text-[11.5px] sm:text-[13px] font-semibold transition-colors whitespace-nowrap truncate"
             style="${vaultTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,0.28);' : 'color:var(--muted);'}">
             ${tb.label}
           </button>
@@ -1288,15 +1288,21 @@ Return strict JSON ONLY:
                   `).join('')}
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" onclick="DTVocab.startSourceReview('real')"
-                    class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap"
+                  <button type="button" onclick="DTVocab.startSourceReview('real')" ${sc.real.total === 0 ? 'disabled' : ''}
+                    class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap ${sc.real.total === 0 ? 'opacity-45 cursor-not-allowed' : ''}"
                     style="background:var(--accent);color:var(--accent-fg);">
-                    🔥 刷實戰卡點 <span class="tabular-nums opacity-85">(${sc.real.due}/${sc.real.fresh})</span>
+                    ${sc.real.due > 0
+                      ? `🔥 刷 <span class="tabular-nums">${sc.real.due}</span> 題實戰到期`
+                      : `🔥 刷實戰卡點 <span class="tabular-nums opacity-85">（無到期 · ${sc.real.total}）</span>`}
                   </button>
-                  <button type="button" onclick="DTVocab.startSourceReview('daily')"
-                    class="btn-press h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap border"
-                    style="background:var(--elevated);color:var(--fg-soft);border-color:var(--border);">
-                    📚 加碼每日詞庫 <span class="tabular-nums opacity-80">(${sc.daily.due}/${sc.daily.fresh})</span>
+                  <button type="button" onclick="DTVocab.startSourceReview('daily')" ${sc.daily.total === 0 ? 'disabled' : ''}
+                    class="btn-press h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap border ${sc.daily.total === 0 ? 'opacity-40 cursor-not-allowed' : ''}"
+                    style="background:${sc.daily.total === 0 ? 'transparent' : 'var(--elevated)'};color:${sc.daily.total === 0 ? 'var(--muted)' : 'var(--fg-soft)'};border-color:var(--border);">
+                    ${sc.daily.total === 0
+                      ? '📚 加碼每日詞庫（0 筆）'
+                      : (sc.daily.due > 0
+                        ? `📚 加碼每日詞庫 <span class="tabular-nums">（到期 ${sc.daily.due} / ${sc.daily.total}）</span>`
+                        : `📚 加碼每日詞庫 <span class="tabular-nums opacity-80">（無到期 · ${sc.daily.total}）</span>`)}
                   </button>
                 </div>
               </div>
@@ -1374,15 +1380,15 @@ Return strict JSON ONLY:
               ${filterChips.map(fc => `
                 <button onclick="DTVocab.setFilter('${fc.id}')" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap shrink-0"
                   style="${vocabFilter === fc.id ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                  ${fc.label} <span class="tabular-nums opacity-80">${fc.count}</span>
+                  ${fc.label}${fc.count !== null ? ` <span class="tabular-nums opacity-80">${fc.count}</span>` : ''}
                 </button>
               `).join('')}
             </div>
 
-            <div class="flex items-center gap-1 shrink-0">
-              ${['ALL', 'B1', 'B2', 'C1'].map(lv => `
+            <div class="flex items-center gap-1 shrink-0 overflow-x-auto no-scrollbar">
+              ${['ALL', 'A2+', 'B1', 'B2', 'C1'].map(lv => `
                 <button onclick="DTVocab.setLevelFilter('${lv}')" class="btn-press h-9 px-2.5 rounded-lg text-[12px] font-semibold whitespace-nowrap"
-                  style="background:${levelFilter === lv ? 'rgba(255,255,255,0.08)' : 'transparent'};color:${levelFilter === lv ? 'var(--fg)' : 'var(--muted)'};">${lv === 'ALL' ? '全部難度' : lv}</button>
+                  style="background:${levelFilter === lv ? 'rgba(255,255,255,0.08)' : 'transparent'};color:${levelFilter === lv ? 'var(--fg)' : 'var(--muted)'};">${lv === 'ALL' ? '全部' : lv}</button>
               `).join('')}
             </div>
           </div>
