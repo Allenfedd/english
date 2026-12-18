@@ -14,7 +14,7 @@ window.DTConfig = (() => {
         zeroSpoiler: false,
         defaultScaffold: 'full',
         thinkingLevel: 'low',
-        maxOutputTokens: 4096,
+        maxOutputTokens: 8192,
         maxHighValuePhrasalVerbs: 1,
         allowRegionalSlang: false
       },
@@ -26,7 +26,7 @@ window.DTConfig = (() => {
         zeroSpoiler: true,
         defaultScaffold: 'structure',
         thinkingLevel: 'low',
-        maxOutputTokens: 6144,
+        maxOutputTokens: 8192,
         maxHighValuePhrasalVerbs: 3,
         allowRegionalSlang: true
       },

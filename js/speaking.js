@@ -1528,7 +1528,7 @@ Return ONLY pure JSON:
 }`;
       mission = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
-        maxOutputTokens: (level === 'A2+' || level === 'B1') ? 3072 : 4608,
+        maxOutputTokens: 12288,
         signal: customAbortCtrl.signal
       });
     } catch (e) {

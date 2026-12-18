@@ -352,7 +352,7 @@ Return strict JSON ONLY:
 }`;
 
     try {
-      const data = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', signal: restockAbortCtrl.signal });
+      const data = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', maxOutputTokens: 8192, signal: restockAbortCtrl.signal });
       const wasAborted = restockAbortCtrl?.signal?.aborted;
       restockAbortCtrl = null;
       isRestocking = false;

@@ -526,7 +526,7 @@ Return strict JSON ONLY matching this exact schema:
     try {
       const data = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
-        maxOutputTokens: selectedLevel === 'A2+' ? 2560 : (selectedLevel === 'B1' ? 3584 : 4608),
+        maxOutputTokens: 12288,
         signal: genAbortCtrl.signal
       });
       if (genTimer) { clearInterval(genTimer); genTimer = null; }

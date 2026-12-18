@@ -352,7 +352,7 @@ window.DTReading = (() => {
       const resolvedThinking = thinkingOverride !== 'auto'
         ? thinkingOverride
         : (lvlProfile?.thinkingLevel || (isA2Plus || aiLevel === 'B1' ? 'low' : 'medium'));
-      const resolvedMaxTokens = lvlProfile?.maxOutputTokens || (isA2Plus ? 4096 : (aiLevel === 'B1' ? 6144 : 8192));
+      const resolvedMaxTokens = lvlProfile?.maxOutputTokens || ((isA2Plus || aiLevel === 'B1') ? 8192 : 12288);
 
       const isDaily = aiTrack === 'DAILY';
       const topicRule = isA2Plus
@@ -587,7 +587,7 @@ Return ONLY pure JSON matching this schema:
     try {
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: (lv === 'A2+' || lv === 'B1') ? 'low' : 'medium',
-        maxOutputTokens: lv === 'A2+' ? 3072 : (lv === 'B1' ? 4096 : 5600),
+        maxOutputTokens: 16384,
         skipGlobalCoach: true
       });
       if (!res || !Array.isArray(res.passages) || !res.passages.length || !Array.isArray(res.questions) || !res.questions.length) {

@@ -1682,6 +1682,15 @@ window.DTCore = (() => {
       };
     }
 
+    if (/max_tokens|輸出過長被截斷/.test(low)) {
+      return {
+        kind: 'max_tokens',
+        title: 'AI 回應超出長度上限，請重試',
+        message: '本次生成輸出長度超過上限，請再試一次。',
+        rawDetail
+      };
+    }
+
     if (err?.isTimeout || err?.name === 'AbortError' || /timeout|timed out|連線逾時/.test(low)) {
       return {
         kind: 'timeout',

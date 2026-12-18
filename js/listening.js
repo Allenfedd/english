@@ -414,7 +414,7 @@ Return ONLY pure JSON:
 Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
-        maxOutputTokens: examLevel === 'A2+' ? 3072 : (examLevel === 'B1' ? 4096 : 6144),
+        maxOutputTokens: examTrack === 'IELTS' ? 16384 : 12288,
         useGoogleSearch: useNews,
         signal: genAbortCtrl.signal
       });
@@ -538,7 +538,7 @@ Return ONLY pure JSON matching this schema:
     try {
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
-        maxOutputTokens: lv === 'A2+' ? 3072 : (lv === 'B1' ? 4096 : 6144),
+        maxOutputTokens: 16384,
         skipGlobalCoach: true
       });
       if (!res || !Array.isArray(res.sets) || !res.sets.length) {
