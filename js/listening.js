@@ -1082,7 +1082,10 @@ Return ONLY pure JSON:
         <!-- Minimal Top Playback Bar -->
         <div class="v5-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
+              ${C().renderFallbackBadge?.(pack) || ''}
+            </div>
             <div id="exam-long-status" class="text-[11px] truncate" style="color:var(--muted);">
               ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '選擇語音模式後開始連播測驗'))}
             </div>
@@ -1822,7 +1825,10 @@ Return ONLY pure JSON:
                   <span>先看題 · <span id="pre-read-sec" class="tabular-nums font-semibold" style="color: var(--fg);">${preCountdown}</span>s</span>
                   ${castPreview ? `<span>· ${C().escapeHtml(castPreview)}</span>` : ''}
                 </div>
-                <h2 class="font-en text-base sm:text-xl font-bold text-left leading-snug line-clamp-2" style="color: var(--fg);">${C().escapeHtml(pack.title)}</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-en text-base sm:text-xl font-bold text-left leading-snug line-clamp-2" style="color: var(--fg);">${C().escapeHtml(pack.title)}</h2>
+                  ${C().renderFallbackBadge?.(pack) || ''}
+                </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
                 ${isGeminiCached ? `
@@ -2601,7 +2607,7 @@ Return ONLY pure JSON:
   function saveRealLifeToSRS(idx) {
     const u = pack?.real_life_uses?.[idx];
     if (!u) return;
-    const res = C().addWordsWithDedup([{
+    const payload = C().normalizeVocabPayload ? C().normalizeVocabPayload({
       word: u.phrase,
       pos: 'phrase',
       level: pack?.level || 'B2',
@@ -2613,7 +2619,20 @@ Return ONLY pure JSON:
       context_sentence: u.prompt_en || u.reply_en || '',
       exampleEn: u.reply_en || '',
       exampleZh: u.reply_zh || ''
-    }], C().getState().dayNumber, { source: 'listening' });
+    }, 'listening') : {
+      word: u.phrase,
+      pos: 'phrase',
+      level: pack?.level || 'B2',
+      track: pack?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: '生活接話',
+      zhDef: u.meaning_zh || '實用生活表達',
+      enDef: u.prompt_en || '',
+      collocation: u.phrase,
+      context_sentence: u.prompt_en || u.reply_en || '',
+      exampleEn: u.reply_en || '',
+      exampleZh: u.reply_zh || ''
+    };
+    const res = C().addWordsWithDedup([payload], C().getState().dayNumber, { source: 'listening' });
     C().showToast(res.merged?.length ? `✨ 已將「${u.phrase}」併入實戰收藏（保留原進度）` : `已將「${u.phrase}」與生活例句收入實戰收藏`);
   }
 

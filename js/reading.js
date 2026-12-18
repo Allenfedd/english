@@ -129,6 +129,13 @@ window.DTReading = (() => {
     return st.status === 'output' && !st.blindspot;
   }
 
+  function getSafeSentenceZh(s) {
+    if (!s) return '';
+    if (s.nat_zh) return String(s.nat_zh).trim();
+    if (Array.isArray(s._litParts) && s._litParts.length) return s._litParts.join('');
+    return String(s.lit_zh || '').replace(/[\/／]\s*/g, '').trim();
+  }
+
   function normalizeCompactArticle(data) {
     if (!data || typeof data !== 'object') return data;
     if (Array.isArray(data.sentences) && data.sentences.length) {
@@ -136,7 +143,12 @@ window.DTReading = (() => {
         const chunks = Array.isArray(s.chunks) && s.chunks.length
           ? s.chunks
           : splitIntoSenseChunks(s.en || '');
-        return { ...s, chunks };
+        const rawLit = String(s.lit_zh || '').replace(/／/g, '/');
+        const litParts = rawLit
+          ? rawLit.split('/').map(p => p.trim()).filter(Boolean)
+          : [];
+        const chunkAligned = litParts.length > 0 ? (litParts.length === chunks.length) : true;
+        return { ...s, chunks, _litParts: litParts, _chunkAligned: chunkAligned };
       });
       if (!Array.isArray(data.paragraphs) || !data.paragraphs.length) {
         const pMap = new Map();
@@ -947,7 +959,10 @@ Return ONLY pure JSON:
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="v5-card p-5 sm:p-6 space-y-4 lg:col-span-7">
             <div class="space-y-1">
-              <div class="text-[11px] font-semibold" style="color:var(--muted);">${C().escapeHtml(curP.label || '')}</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="text-[11px] font-semibold" style="color:var(--muted);">${C().escapeHtml(curP.label || '')}</div>
+                ${C().renderFallbackBadge?.(article) || ''}
+              </div>
               <h2 class="font-reading text-xl font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(article.title)}</h2>
             </div>
             <div class="space-y-4">
@@ -1477,24 +1492,28 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     const renderScaffoldSentenceStage1 = (s, sIdx) => {
       const chunks = Array.isArray(s.chunks) ? s.chunks : splitIntoSenseChunks(s.en || '');
       const coreSet = new Set(Array.isArray(s.core_idx) ? s.core_idx : []);
-      const enHtml = chunks.map((ch, cIdx) => {
-        const isCore = coreSet.has(cIdx);
-        const spanHtml = isCore
-          ? `<span class="px-1 rounded font-semibold" style="background:rgba(160,143,255,0.16);color:var(--fg);">${tokenizeInteractive(ch, chunks.join(' '))}</span>`
-          : `<span>${tokenizeInteractive(ch, chunks.join(' '))}</span>`;
-        const sep = cIdx < chunks.length - 1 ? `<span class="px-1 select-none" style="color:var(--muted);opacity:0.45;">/</span>` : '';
-        return spanHtml + sep;
-      }).join('');
+      const isAligned = s._chunkAligned !== false;
+      const enHtml = isAligned
+        ? chunks.map((ch, cIdx) => {
+            const isCore = coreSet.has(cIdx);
+            const spanHtml = isCore
+              ? `<span class="px-1 rounded font-semibold" style="background:rgba(160,143,255,0.16);color:var(--fg);">${tokenizeInteractive(ch, chunks.join(' '))}</span>`
+              : `<span>${tokenizeInteractive(ch, chunks.join(' '))}</span>`;
+            const sep = cIdx < chunks.length - 1 ? `<span class="px-1 select-none" style="color:var(--muted);opacity:0.45;">/</span>` : '';
+            return spanHtml + sep;
+          }).join('')
+        : `<span>${tokenizeInteractive(chunks.join(' '), chunks.join(' '))}</span>`;
+      const zhDisplay = isAligned ? s.lit_zh : getSafeSentenceZh(s);
       const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
       return `
         <div class="space-y-1.5 pb-3 border-b border-white/[0.05] last:border-0 last:pb-0">
           <p class="font-reading text-[17.5px] md:text-[18.5px] leading-[1.78]" style="color:var(--fg-soft);">${enHtml}</p>
-          ${s.lit_zh ? `
+          ${zhDisplay ? `
             <div onclick="DTReading.peekSentenceZh(${sIdx})"
               class="font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all rounded px-1.5 py-0.5"
               style="color:var(--muted);opacity:0.78;${isBlurred ? 'filter:blur(5px);' : ''}"
               title="${isBlurred ? '點擊暫時偷看中文' : ''}">
-              ${C().escapeHtml(s.lit_zh)}
+              ${C().escapeHtml(zhDisplay)}
             </div>
           ` : ''}
         </div>
@@ -1551,7 +1570,10 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
 
         ${showPreReadMap ? `<div class="max-w-[68ch] mx-auto">${renderPreReadMapCard()}</div>` : ''}
 
-        <h2 class="font-reading text-xl md:text-2xl font-bold leading-snug text-balance max-w-[68ch] mx-auto" style="color: var(--fg);">${C().escapeHtml(article.title)}</h2>
+        <div class="max-w-[68ch] mx-auto flex flex-wrap items-center gap-2">
+          <h2 class="font-reading text-xl md:text-2xl font-bold leading-snug text-balance" style="color: var(--fg);">${C().escapeHtml(article.title)}</h2>
+          ${C().renderFallbackBadge?.(article) || ''}
+        </div>
         ${article.sources?.length ? `
           <div class="flex flex-wrap items-center gap-1.5 text-[12px] max-w-[68ch] mx-auto" style="color:var(--muted);">
             <span>取材新聞：</span>
@@ -1683,6 +1705,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               <span class="px-2 py-0.5 rounded-md border whitespace-nowrap shrink-0" style="border-color:var(--border-strong);color:var(--muted);">${C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)}</span>
               <span class="tabular-nums whitespace-nowrap shrink-0" style="color:var(--muted);">${article.word_count} 字</span>
               ${lastWPM ? `<span class="tabular-nums px-2 py-0.5 rounded-md font-semibold whitespace-nowrap shrink-0" style="background:var(--accent-soft);color:var(--accent);">${lastWPM} WPM</span>` : ''}
+              ${C().renderFallbackBadge?.(article) || ''}
             </div>
           </div>
           <div class="space-y-[1.15em]">
@@ -1884,20 +1907,28 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       const chunks = Array.isArray(s.chunks) ? s.chunks : splitIntoSenseChunks(s.en || '');
       const fullSent = chunks.join(' ');
       const coreSet = new Set(Array.isArray(s.core_idx) ? s.core_idx : []);
-      const enHtml = chunks.map((ch, cIdx) => {
-        const isCore = coreSet.has(cIdx);
-        const wordsHtml = String(ch || '').split(/(\s+)/).map(tok => {
-          if (/^\s+$/.test(tok)) return tok;
-          const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
-          if (clean.length < 2) return C().escapeHtml(tok);
-          return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(fullSent)}')" class="cursor-pointer hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
-        }).join('');
-        const inner = isCore
-          ? `<span class="px-1 rounded font-semibold" style="background:rgba(160,143,255,0.16);color:var(--fg);">${wordsHtml}</span>`
-          : `<span>${wordsHtml}</span>`;
-        const sep = cIdx < chunks.length - 1 ? `<span class="px-1 select-none" style="color:var(--muted);opacity:0.45;">/</span>` : '';
-        return inner + sep;
-      }).join('');
+      const isAligned3 = s._chunkAligned !== false;
+      const enHtml = isAligned3
+        ? chunks.map((ch, cIdx) => {
+            const isCore = coreSet.has(cIdx);
+            const wordsHtml = String(ch || '').split(/(\s+)/).map(tok => {
+              if (/^\s+$/.test(tok)) return tok;
+              const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
+              if (clean.length < 2) return C().escapeHtml(tok);
+              return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(fullSent)}')" class="cursor-pointer hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
+            }).join('');
+            const inner = isCore
+              ? `<span class="px-1 rounded font-semibold" style="background:rgba(160,143,255,0.16);color:var(--fg);">${wordsHtml}</span>`
+              : `<span>${wordsHtml}</span>`;
+            const sep = cIdx < chunks.length - 1 ? `<span class="px-1 select-none" style="color:var(--muted);opacity:0.45;">/</span>` : '';
+            return inner + sep;
+          }).join('')
+        : `<span>${String(fullSent || '').split(/(\s+)/).map(tok => {
+            if (/^\s+$/.test(tok)) return tok;
+            const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
+            if (clean.length < 2) return C().escapeHtml(tok);
+            return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(fullSent)}')" class="cursor-pointer hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
+          }).join('')}</span>`;
 
       const glosses = Array.isArray(s.glosses) ? s.glosses : [];
       const visibleGlosses = glosses
@@ -1912,17 +1943,20 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
       const isNatShown = shownNatZhIdx.has(sIdx);
       const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
 
+      const zhDisplay3 = isAligned3 ? s.lit_zh : getSafeSentenceZh(s);
+      const showNatBtn3 = isAligned3 && s.nat_zh;
+
       return `
         <div id="rd-sent-${sIdx}" class="space-y-1.5 pb-3.5 border-b border-white/[0.06] last:border-0 last:pb-0 rounded-xl transition-colors ${isSpeakingNow ? 'p-2.5 ring-1 ring-violet-400/50 bg-violet-500/10' : ''}">
           <p class="font-reading text-[17.5px] md:text-[18.5px] leading-[1.78]" style="color:var(--fg-soft);">${enHtml}</p>
-          ${isFullView && s.lit_zh ? `
+          ${isFullView && zhDisplay3 ? `
             <div class="flex items-start justify-between gap-2">
               <div onclick="DTReading.peekSentenceZh(${sIdx})"
                 class="flex-1 min-w-0 font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all"
                 style="color:var(--muted);opacity:0.75;${isBlurred ? 'filter:blur(5px);' : ''}">
-                ${C().escapeHtml(s.lit_zh)}
+                ${C().escapeHtml(zhDisplay3)}
               </div>
-              ${s.nat_zh ? `
+              ${showNatBtn3 ? `
                 <button type="button" onclick="DTReading.toggleNatZh(${sIdx})"
                   class="btn-press shrink-0 px-2 py-0.5 rounded-md text-[10.5px] font-medium"
                   style="background:${isNatShown ? 'var(--accent-soft)' : 'rgba(255,255,255,0.06)'};color:${isNatShown ? 'var(--accent-hover)' : 'var(--muted)'};">
@@ -1930,7 +1964,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                 </button>
               ` : ''}
             </div>
-            ${isNatShown && s.nat_zh ? `
+            ${showNatBtn3 && isNatShown ? `
               <div class="font-zh text-[12.5px] leading-relaxed pl-2.5 border-l-2" style="border-color:var(--accent);color:var(--fg-soft);">
                 ${C().escapeHtml(s.nat_zh)}
               </div>
@@ -2622,7 +2656,14 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
       const customNote = (document.getElementById('lookup-offline-zh')?.value || '').trim();
       finalZhDef = customNote || '（待補釋義）';
     }
-    const res = C().addWordsWithDedup([{
+    const payload = C().normalizeVocabPayload ? C().normalizeVocabPayload({
+      ...currentLookupItem,
+      zhDef: finalZhDef,
+      context_sentence: currentLookupCtx || '',
+      exampleEn: currentLookupCtx || '',
+      track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: '通用'
+    }, 'reading') : {
       word: currentLookupItem.word,
       pos: currentLookupItem.pos || 'vocab',
       level: currentLookupItem.level || 'B2',
@@ -2634,7 +2675,8 @@ Return pure JSON: {"anti_literal_diagnosis":"","natural":"","tip":""}`,
       exampleEn: currentLookupCtx || '',
       track: article?.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
       register: '通用'
-    }], C().getState().dayNumber, { source: 'reading' });
+    };
+    const res = C().addWordsWithDedup([payload], C().getState().dayNumber, { source: 'reading' });
     C().showToast(
       res.added.length
         ? `已加入「${currentLookupItem.word}」到實戰收藏！`

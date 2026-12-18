@@ -417,7 +417,10 @@ window.DTSpeaking = (() => {
                       </span>
                     </div>
                   </div>
-                  <h2 class="text-lg sm:text-xl font-bold tracking-tight leading-snug" style="color: var(--fg);">${C().escapeHtml(m.title)}</h2>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-lg sm:text-xl font-bold tracking-tight leading-snug" style="color: var(--fg);">${C().escapeHtml(m.title)}</h2>
+                    ${C().renderFallbackBadge?.(m) || ''}
+                  </div>
                 </div>
 
                 <!-- Integrated Focus Words -->

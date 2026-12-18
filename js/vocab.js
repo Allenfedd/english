@@ -357,7 +357,10 @@ Return strict JSON ONLY:
       restockAbortCtrl = null;
       isRestocking = false;
       if (wasAborted) { render(); return; }
-      const arr = Array.isArray(data) ? data : (data.words || []);
+      const rawArr = Array.isArray(data) ? data : (data.words || []);
+      const arr = C().normalizeVocabPayload
+        ? rawArr.map(item => C().normalizeVocabPayload(item, 'vocab_daily')).filter(Boolean)
+        : rawArr;
       const res = C().addWordsWithDedup(arr, s.dayNumber, { source: 'vocab_daily' });
       restockError = null;
       C().showToast(`AI 補貨完成，新增 ${res.added.length} 字（略過重複 ${res.duplicates.length}）`);
@@ -378,7 +381,10 @@ Return strict JSON ONLY:
     if (!raw) return C().showToast('請先貼上 JSON 陣列');
     try {
       const parsed = JSON.parse(raw);
-      const arr = Array.isArray(parsed) ? parsed : (parsed.words || []);
+      const rawArr = Array.isArray(parsed) ? parsed : (parsed.words || []);
+      const arr = C().normalizeVocabPayload
+        ? rawArr.map(item => C().normalizeVocabPayload(item, 'vocab_daily')).filter(Boolean)
+        : rawArr;
       const res = C().addWordsWithDedup(arr, C().getState().dayNumber, { source: 'vocab_daily' });
       C().showToast(`📥 匯入成功：新增 ${res.added.length} 字，略過重複 ${res.duplicates.length} 字`);
       if (ta) ta.value = '';

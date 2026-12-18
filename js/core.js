@@ -38,34 +38,79 @@ window.DTCore = (() => {
     return d.toISOString().slice(0, 10);
   }
 
+  function cleanVocabStr(v) {
+    return String(v || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function normalizeVocabPayload(raw, defaultSource = 'vocab_daily') {
+    if (!raw || typeof raw !== 'object') return null;
+    const word = cleanVocabStr(raw.word || raw.expr || raw.t || raw.phrase || raw.lemma || '');
+    const normKey = normalizeKey(word);
+    if (!word || !normKey) return null;
+    const rawSources = Array.isArray(raw.sources) && raw.sources.length
+      ? raw.sources
+      : [raw.source || defaultSource];
+    const sources = Array.from(new Set(rawSources.map(s => cleanVocabStr(s)).filter(Boolean)));
+    const ctxSent = cleanVocabStr(raw.context_sentence || raw.contextSentence || raw.exampleEn || raw.example_en || '');
+    const zhDef = cleanVocabStr(raw.zhDef || raw.zh_def || raw.zh || raw.meaning_zh || raw.nuance_zh || '');
+    const enDef = cleanVocabStr(raw.enDef || raw.en_def || '');
+    const collocation = cleanVocabStr(raw.collocation || raw.collocation_chunk || word);
+    const exampleEn = cleanVocabStr(raw.exampleEn || raw.example_en || ctxSent || '');
+    const exampleZh = cleanVocabStr(raw.exampleZh || raw.example_zh || '');
+    const registerContrast = cleanVocabStr(raw.register_contrast || raw.registerContrast || raw.casual_alt || raw.plain_alt || '');
+    return {
+      ...raw,
+      word,
+      normKey,
+      lemma: cleanVocabStr(raw.lemma || lemmatizeWord(word) || word.toLowerCase()),
+      pos: cleanVocabStr(raw.pos || 'n./v.'),
+      level: ['A2+', 'B1', 'B2', 'C1'].includes(raw.level) ? raw.level : 'B2',
+      track: raw.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: cleanVocabStr(raw.register || '通用'),
+      enDef,
+      zhDef,
+      zh_def: zhDef,
+      collocation,
+      collocation_chunk: collocation,
+      register_contrast: registerContrast,
+      synonyms: cleanVocabStr(raw.synonyms || ''),
+      exampleEn,
+      exampleZh,
+      context_sentence: ctxSent,
+      sources: sources.length ? sources : [defaultSource]
+    };
+  }
+
   function makeWordRecord(w, idx, batchDay = 1, defaultSource = 'vocab_daily') {
     const today = getTodayStr();
-    const rawSources = Array.isArray(w.sources) && w.sources.length
-      ? w.sources
-      : [w.source || defaultSource];
+    const norm = normalizeVocabPayload(w, defaultSource) || {};
+    const rawSources = Array.isArray(norm.sources) && norm.sources.length
+      ? norm.sources
+      : [w?.source || defaultSource];
     const sources = Array.from(new Set(rawSources.map(s => String(s || '').trim()).filter(Boolean)));
-    const ctxSent = String(w.context_sentence || '').trim();
+    const ctxSent = String(norm.context_sentence || '').trim();
+    const wordText = String(norm.word || w?.word || '').trim();
     return {
-      id: 'w_' + Date.now() + '_' + idx + '_' + normalizeKey(w.word).replace(/\s+/g, '_'),
+      id: 'w_' + Date.now() + '_' + idx + '_' + normalizeKey(wordText).replace(/\s+/g, '_'),
       type: 'word',
-      word: String(w.word || '').trim(),
-      normKey: normalizeKey(w.word),
-      pos: w.pos || 'n./v.',
-      level: ['A2+', 'B1', 'B2', 'C1'].includes(w.level) ? w.level : 'B2',
-      track: w.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
-      register: w.register || '通用',
-      enDef: w.enDef || '',
-      zhDef: w.zhDef || '',
-      collocation: w.collocation || w.word,
-      synonyms: w.synonyms || '',
-      exampleEn: w.exampleEn || ctxSent || '',
-      exampleZh: w.exampleZh || '',
+      word: wordText,
+      normKey: norm.normKey || normalizeKey(wordText),
+      pos: norm.pos || 'n./v.',
+      level: ['A2+', 'B1', 'B2', 'C1'].includes(norm.level) ? norm.level : 'B2',
+      track: norm.track === 'TOEIC' ? 'TOEIC' : 'IELTS',
+      register: norm.register || '通用',
+      enDef: norm.enDef || '',
+      zhDef: norm.zhDef || '',
+      collocation: norm.collocation || wordText,
+      synonyms: norm.synonyms || '',
+      exampleEn: norm.exampleEn || ctxSent || '',
+      exampleZh: norm.exampleZh || '',
       context_sentence: ctxSent,
       sources: sources.length ? sources : [defaultSource],
       batchDay,
       addedDate: today,
-      status: w.status || 'unreviewed',
-      srsBox: typeof w.srsBox === 'number' ? w.srsBox : 0,
+      status: w?.status || 'unreviewed',
+      srsBox: typeof w?.srsBox === 'number' ? w.srsBox : 0,
       nextReviewDate: today
     };
   }
@@ -581,9 +626,10 @@ window.DTCore = (() => {
       if (nk && !byKey.has(nk)) byKey.set(nk, w);
     });
     const added = [], merged = [], duplicates = [];
-    candidates.forEach((item, idx) => {
+    candidates.forEach((rawItem, idx) => {
+      const item = normalizeVocabPayload(rawItem, defaultSource);
       if (!item || !item.word) return;
-      const k = normalizeKey(item.word);
+      const k = item.normKey;
       if (!k || window.DTData.A1_A2_BLOCKLIST.has(k)) {
         duplicates.push(item.word);
         return;
@@ -1261,10 +1307,10 @@ window.DTCore = (() => {
   }
 
   function addIdiomVaultItem(raw) {
-    if (!raw || typeof raw !== 'object') return { added: false };
-    const word = String(raw.word || raw.phrase || '').trim();
-    const nk = normalizeKey(word);
-    if (!nk) return { added: false };
+    const norm = normalizeVocabPayload(raw, '精讀');
+    if (!norm) return { added: false };
+    const word = norm.word;
+    const nk = norm.normKey;
     const list = getIdiomVault();
     if (list.some(x => normalizeKey(x.word || x.phrase) === nk)) {
       return { added: false, duplicate: true };
@@ -1273,13 +1319,13 @@ window.DTCore = (() => {
     const item = {
       id: 'iv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       word,
-      lemma: String(raw.lemma || lemmatizeWord(word) || word.toLowerCase()).trim(),
+      lemma: norm.lemma,
       pos: String(raw.pos || 'phr.').trim(),
-      level: String(raw.level || 'B2').trim(),
-      tag: inferIdiomVaultTag(raw.tag, `${word} ${raw.zh_def || ''}`, raw.pos || ''),
-      zh_def: String(raw.zh_def || raw.zhDef || raw.meaning_zh || raw.nuance_zh || '').trim(),
-      register_contrast: String(raw.register_contrast || raw.casual_alt || raw.plain_alt || '').trim(),
-      collocation_chunk: String(raw.collocation_chunk || raw.collocation || '').trim(),
+      level: norm.level,
+      tag: inferIdiomVaultTag(raw.tag, `${word} ${norm.zh_def || ''}`, raw.pos || ''),
+      zh_def: norm.zh_def,
+      register_contrast: norm.register_contrast,
+      collocation_chunk: norm.collocation_chunk,
       anti_literal_tip_zh: String(raw.anti_literal_tip_zh || '').trim(),
       portable_examples: Array.isArray(raw.portable_examples) ? raw.portable_examples : [],
       source: String(raw.source || '精讀').trim(),
@@ -1562,6 +1608,16 @@ window.DTCore = (() => {
         }
         try {
           const result = await runRequest(targetModel, withSearch, rem, overridePrompt, plainTextMode);
+          const isFallback = targetModel !== primaryModel;
+          if (result && typeof result === 'object') {
+            if (Array.isArray(result)) {
+              Object.defineProperty(result, '_usedModel', { value: targetModel, enumerable: false, configurable: true });
+              Object.defineProperty(result, '_isFallbackModel', { value: isFallback, enumerable: false, configurable: true });
+            } else {
+              result._usedModel = targetModel;
+              result._isFallbackModel = isFallback;
+            }
+          }
           if (i > 0) {
             showToast(`主力額度已滿或忙碌，已自動切換 ${targetModel} 生成`);
           }
@@ -2392,11 +2448,30 @@ window.DTCore = (() => {
 
   function buildPersonalizationBlock(kind, topicPref = 'auto', customKeyword = '', useNews = false) {
     const s = getState();
+    const today = getTodayStr();
     const recentTitles = getRecentHistory(kind).slice(0, 5).map(x => x.title).filter(Boolean);
-    const vocabPool = (s.words || []).filter(w => w.type !== 'sentence_fix');
-    const priorityWords = vocabPool.filter(w => w.status === 'review' || w.register === '高頻搭配');
-    const sourceWords = priorityWords.length >= 2 ? priorityWords : vocabPool.filter(w => w.status === 'unreviewed');
-    const pickedWords = pickRandom(sourceWords, Math.min(3, sourceWords.length)).map(w => w.word);
+    const vocabPool = (s.words || []).filter(w => w.type !== 'sentence_fix' && w.status !== 'archived');
+    const dueWords = vocabPool.filter(w => w.nextReviewDate && String(w.nextReviewDate) <= today);
+    const dueIds = new Set(dueWords.map(w => w.id));
+    const reviewWords = vocabPool.filter(w => w.status === 'review' && !dueIds.has(w.id));
+    const pickedDue = pickRandom(dueWords, Math.min(3, dueWords.length));
+    const needMore = Math.max(0, 3 - pickedDue.length);
+    const pickedReview = needMore > 0 ? pickRandom(reviewWords, Math.min(needMore, reviewWords.length)) : [];
+    const pickedWords = [...pickedDue, ...pickedReview].map(w => w.word).filter(Boolean);
+
+    let weakGrammarTag = '';
+    if (s.grammarStats && typeof s.grammarStats === 'object') {
+      const candidates = Object.entries(s.grammarStats)
+        .map(([tag, rec]) => {
+          const correct = Number(rec?.correct || 0);
+          const wrong = Number(rec?.wrong || 0);
+          const total = correct + wrong;
+          return { tag, wrong, total, errorRate: total > 0 ? wrong / total : 0 };
+        })
+        .filter(x => x.total >= 3 && x.wrong >= 1 && x.errorRate >= 0.3)
+        .sort((a, b) => (b.errorRate - a.errorRate) || (b.wrong - a.wrong));
+      if (candidates.length) weakGrammarTag = candidates[0].tag;
+    }
 
     let topicAngle = '';
     const kw = String(customKeyword || '').trim();
@@ -2421,7 +2496,10 @@ window.DTCore = (() => {
       lines.push(`DO NOT repeat or overlap with these recently practiced titles: ${recentTitles.map(t => `"${t}"`).join(', ')}.`);
     }
     if (pickedWords.length) {
-      lines.push(`Naturally weave 2-3 of these learner review words/phrases into the text if they fit smoothly: ${pickedWords.join(', ')}.`);
+      lines.push(`Naturally weave 2-3 of these learner review words/phrases into the text if they fit smoothly and naturally: ${pickedWords.join(', ')}.`);
+    }
+    if (weakGrammarTag) {
+      lines.push(`If it fits smoothly and naturally, gently include 1 natural sentence illustrating "${weakGrammarTag}" for reinforcement.`);
     }
     return lines.join('\n');
   }
@@ -3911,6 +3989,12 @@ window.DTCore = (() => {
     return hits.slice(0, 4).map(h => h.id);
   }
 
+  function renderFallbackBadge(data) {
+    if (!data || data._isFallbackModel !== true) return '';
+    const modelLabel = escapeHtml(data._usedModel || '備援模型');
+    return `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-medium whitespace-nowrap" style="background:rgba(251,191,36,0.12);color:var(--warning);border:1px solid rgba(251,191,36,0.28);">⚡ 備援模型 (${modelLabel})</span>`;
+  }
+
   return {
     MODELS,
     DAILY_LIMITS,
@@ -3941,6 +4025,7 @@ window.DTCore = (() => {
     recordWPM,
     getAverageWPM,
     addSentenceFix,
+    normalizeVocabPayload,
     addWordsWithDedup,
     markItemStatus,
     markWordSpontaneousHit,
@@ -4039,6 +4124,7 @@ window.DTCore = (() => {
     pickFamiliarIdiomItem,
     shadowCheckSentence,
     callGeminiJSON,
+    renderFallbackBadge,
     icon,
     mapApiError,
     renderApiErrorBanner,

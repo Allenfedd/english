@@ -1,0 +1,5107 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "_exportedAt": "2026-12-18T10:47:50.124Z",
+  "dayNumber": 1,
+  "baseVocab": 1000,
+  "targetExamDate": "2027-01-31",
+  "dayMode": "ielts",
+  "activeTab": "today",
+  "accentStrategy": "ai_random",
+  "lockedVoiceName": "",
+  "activeDates": [
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "spokenDate": "2026-12-18",
+  "todaySpokenCount": 0,
+  "wpmHistory": [],
+  "speechOverrideCount": 0,
+  "todayDone": {
+    "date": "2026-12-18",
+    "listening": true,
+    "reading": false,
+    "vocab": false,
+    "quiz": false,
+    "drama": false
+  },
+  "dailyCounts": {
+    "date": "2026-12-18",
+    "newSaved": 0,
+    "reviewed": 0
+  },
+  "stageDone": {
+    "1": false,
+    "2": false,
+    "3": false
+  },
+  "customMission": null,
+  "listeningPace": "normal",
+  "ttsEngine": "auto",
+  "ttsTierLimit": 15,
+  "ttsAllowModules": {
+    "listening": true,
+    "speaking": true,
+    "drama": true,
+    "vocab": true
+  },
+  "ttsQuotaStats": {
+    "datePT": "2026-12-17",
+    "models": {
+      "gemini-3.8-flash-tts": {
+        "ok": 10,
+        "r429": 0,
+        "exhausted": false
+      }
+    }
+  },
+  "grammarStats": {},
+  "grammarLessonRead": {},
+  "activeGrammarMission": null,
+  "examDrillCount": 28,
+  "weekendMockDone": false,
+  "sprintPlan": "2h",
+  "sprintChecked": {},
+  "recentHistory": {
+    "listening": [
+      {
+        "id": "listening_1797570094716",
+        "savedAt": "2026-12-18",
+        "title": "Late Slides, Short Videos, and a Calm Consultant",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": true,
+        "data": {
+          "title": "Late Slides, Short Videos, and a Calm Consultant",
+          "track": "CASUAL",
+          "level": "A2+",
+          "register_tone": "💼 出差行前溝通 · A2+ ｜ 菜鳥緊張 vs. 資深顧問冷靜對話",
+          "grammar_ids": [
+            "G11",
+            "G12"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Callum",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國",
+              "casting": {
+                "nationalityId": "GB",
+                "regionId": "lon",
+                "gender": "F",
+                "genderLabel": "女聲",
+                "age": 26,
+                "ageId": "young",
+                "ageLabel": "青年",
+                "role": "工程師",
+                "texture": "airy",
+                "textureLabel": "隨性柔和",
+                "voiceName": "Callirrhoe",
+                "paceLabel": "俐落偏快",
+                "rateDelta": 0.09,
+                "clarityLabel": "略帶含糊吞音",
+                "nationalityLabel": "🇬🇧 英國",
+                "accent": "en-GB",
+                "regionLabel": "倫敦",
+                "accent_label": "🇬🇧 英國·倫敦",
+                "roleAcoustic": "matter-of-fact, concise analytical phrasing",
+                "styleBase": "young adult in their mid-20s (26 years old, female), modern London Estuary British accent with non-rhotic endings and subtle glottal stops, matter-of-fact, concise analytical phrasing, speaking with brisk, rapid-fire native pace and relaxed, fast-casual articulation with frequent elision, dropped final stops, glottal stops, and heavy weak-form reductions"
+              }
+            },
+            "B": {
+              "name": "Iris",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國",
+              "casting": {
+                "nationalityId": "IN",
+                "regionId": "blr",
+                "gender": "M",
+                "genderLabel": "男聲",
+                "age": 29,
+                "ageId": "adult",
+                "ageLabel": "青壯年",
+                "role": "自由工作者",
+                "texture": "airy",
+                "textureLabel": "輕鬆低語",
+                "voiceName": "Umbriel",
+                "paceLabel": "自然常速",
+                "rateDelta": 0,
+                "clarityLabel": "字正腔圓",
+                "nationalityLabel": "🇮🇳 印度",
+                "accent": "en-IN",
+                "regionLabel": "班加羅爾",
+                "accent_label": "🇮🇳 印度·班加羅爾",
+                "roleAcoustic": "laid-back, unhurried conversational flow",
+                "styleBase": "adult in their 30s (29 years old, male), educated Indian English accent with syllable-timed rhythm and crisp retroflex consonants, laid-back, unhurried conversational flow, speaking with natural conversational pace and crystal-clear articulation with fully released final consonants and minimal vowel reduction"
+              }
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "I kept watching short videos on my forty-minute commute, and now I feel even worse. Apex Studio missed our deadline by two days. Honestly, I think it is crucial to push back tomorrow's meeting.",
+              "cloze_template": "I {{kept watching}} short videos on my forty-minute {{commute}}, and now I feel even worse. Apex Studio missed our deadline by two days. Honestly, I think it is crucial to {{push back}} tomorrow's meeting.",
+              "pronunciation_breakdown": "🎧 英音中 push back 連讀自然，it is 弱讀快，注意 forty 的非捲舌音。",
+              "segment_vocab": [
+                {
+                  "word": "commute",
+                  "lemma": "commute",
+                  "pos": "n.",
+                  "level": "B1",
+                  "zh_def": "每日上下班通勤",
+                  "register_contrast": "比 go to work 精準道地",
+                  "collocation_chunk": "forty-minute commute"
+                },
+                {
+                  "word": "crucial",
+                  "lemma": "crucial",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "非常關鍵、非做不可的",
+                  "register_contrast": "替換平庸詞 very important",
+                  "collocation_chunk": "it is crucial to"
+                },
+                {
+                  "word": "push back",
+                  "lemma": "push back",
+                  "pos": "phr. v.",
+                  "level": "B1",
+                  "zh_def": "把時間往後延、推遲",
+                  "register_contrast": "口語常用，平替 delay 或 postpone",
+                  "collocation_chunk": "push back a meeting"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#動名詞與延後表達",
+                "grammar_node_id": "G11",
+                "formula": "keep + V-ing / it is crucial to + V",
+                "why_used_zh": "用 keep + V-ing 表達忍不住一直做某事，語氣很自然。",
+                "anti_literal_tip_zh": "別直譯成 always watch，用 kept watching 更有畫面感。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I kept checking my email all morning.",
+                    "zh": "我整個早上一直忍不住看信箱。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "It is crucial to get enough sleep before a flight.",
+                    "zh": "搭機前睡飽真的很重要。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The manager decided to ____ the client meeting until Friday.",
+                "options": [
+                  "push back",
+                  "pushing back",
+                  "pushed back",
+                  "pushes back"
+                ],
+                "answer": "push back",
+                "tip": "decided to 後面要接原形動詞。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Take a deep breath, Callum. First-time business trips always feel like a crisis. Actually, the client expects our update on Thursday, so we cannot move it. We just have to show what we have.",
+              "cloze_template": "Take a deep breath, Callum. First-time business trips always {{feel like}} a crisis. Actually, the client expects our update on Thursday, so we cannot move it. We just {{have to}} show {{what we have}}.",
+              "pronunciation_breakdown": "🎧 feel like 兩個 l 音會融合成一個長音，have to 常弱讀成 /hæftə/。",
+              "segment_vocab": [
+                {
+                  "word": "feel like",
+                  "lemma": "feel like",
+                  "pos": "phr. v.",
+                  "level": "A2",
+                  "zh_def": "感覺就像是⋯⋯",
+                  "register_contrast": "口語常用，比 seem like 更有主觀感受",
+                  "collocation_chunk": "feel like a crisis"
+                },
+                {
+                  "word": "update",
+                  "lemma": "update",
+                  "pos": "n.",
+                  "level": "B1",
+                  "zh_def": "最新進度報告",
+                  "register_contrast": "職場高頻詞，平替 new information",
+                  "collocation_chunk": "expect an update"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#名詞子句作受詞",
+                "grammar_node_id": "G12",
+                "formula": "show / use + what we have",
+                "why_used_zh": "用 what we have 簡潔表達「我們手頭上現有的東西」。",
+                "anti_literal_tip_zh": "別說 the things we have，直接用 what we have 最道地。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Let us work with what we have for now.",
+                    "zh": "我們先用手頭上的資源來做吧。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I can cook dinner with what we have in the fridge.",
+                    "zh": "我可以用冰箱現有的食材煮晚餐。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "We do not have extra time, so we must use ____ we have.",
+                "options": [
+                  "what",
+                  "that",
+                  "which",
+                  "who"
+                ],
+                "answer": "what",
+                "tip": "what 等於 the things that，可直接當受詞。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Fair enough, though I still think showing half a project looks terrible. Let us agree to disagree on that. At least I deleted my video app, so I can focus on fixing the slides tonight.",
+              "cloze_template": "{{Fair enough}}, though I still think showing half a project looks terrible. Let us {{agree to disagree}} on that. At least I deleted my video app, so I can {{focus on}} fixing the slides tonight.",
+              "pronunciation_breakdown": "🎧 英音中 Fair enough 有連音，though 放句中轉折時語調會稍微下降。",
+              "segment_vocab": [
+                {
+                  "word": "Fair enough",
+                  "lemma": "fair enough",
+                  "pos": "phr.",
+                  "level": "B1",
+                  "zh_def": "好吧，這也有道理",
+                  "register_contrast": "禮貌讓步用語，比 You are right 更有保留空間",
+                  "collocation_chunk": "Fair enough, though..."
+                },
+                {
+                  "word": "agree to disagree",
+                  "lemma": "agree to disagree",
+                  "pos": "idiom",
+                  "level": "B2",
+                  "zh_def": "各自保留意見、求同存異",
+                  "register_contrast": "成熟溝通必備，平替 we have different ideas",
+                  "collocation_chunk": "agree to disagree on"
+                },
+                {
+                  "word": "focus on",
+                  "lemma": "focus on",
+                  "pos": "phr. v.",
+                  "level": "A2",
+                  "zh_def": "專心在⋯⋯上",
+                  "register_contrast": "日常與職場通用，後接名詞或 V-ing",
+                  "collocation_chunk": "focus on fixing"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#禮貌讓步與轉折",
+                "grammar_node_id": "G12",
+                "formula": "Fair enough, though + 主詞 + 動詞",
+                "why_used_zh": "先肯定對方有理，再用 though 溫和補上自己的擔憂。",
+                "anti_literal_tip_zh": "別硬說 That is fair but，用 Fair enough, though 更自然。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Fair enough, though we still need a backup plan.",
+                    "zh": "這也有道理，不過我們還是需要備案。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Fair enough, though I still prefer taking the train.",
+                    "zh": "好吧，但我還是比較想搭火車。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "I need to focus ____ finishing this report before five.",
+                "options": [
+                  "on",
+                  "in",
+                  "at",
+                  "to"
+                ],
+                "answer": "on",
+                "tip": "focus 固定搭配介係詞 on，後面可接動名詞。"
+              }
+            }
+          ],
+          "questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why does Callum want to push back tomorrow's meeting?",
+              "options": [
+                "He forgot to bring his laptop on the trip.",
+                "Apex Studio missed their deadline by two days.",
+                "The client asked to meet on Friday instead.",
+                "Iris is still on her forty-minute commute."
+              ],
+              "answer": "Apex Studio missed their deadline by two days.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What does Callum plan to do tonight?",
+              "options": [
+                "Watch more short videos to relax.",
+                "Call Apex Studio to complain.",
+                "Focus on fixing the presentation slides.",
+                "Cancel the Thursday update with the client."
+              ],
+              "answer": "Focus on fixing the presentation slides.",
+              "answer_seg_id": "s3"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why does Callum want to push back tomorrow's meeting?",
+              "options": [
+                "He forgot to bring his laptop on the trip.",
+                "Apex Studio missed their deadline by two days.",
+                "The client asked to meet on Friday instead.",
+                "Iris is still on her forty-minute commute."
+              ],
+              "answer": "Apex Studio missed their deadline by two days.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What does Callum plan to do tonight?",
+              "options": [
+                "Watch more short videos to relax.",
+                "Call Apex Studio to complain.",
+                "Focus on fixing the presentation slides.",
+                "Cancel the Thursday update with the client."
+              ],
+              "answer": "Focus on fixing the presentation slides.",
+              "answer_seg_id": "s3"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Handling a Vendor Delay Before a Client Update",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Vendor missed the deadline by ",
+                "blank_answer": "two days",
+                "accepted_variants": [
+                  "2 days"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "The client still expects an update on ",
+                "blank_answer": "Thursday",
+                "accepted_variants": [
+                  "thursday"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s2"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "signpost",
+              "exact_quote": "push back tomorrow's meeting",
+              "note_zh": "點出 Callum 想延後會議的核心訴求。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "trap",
+              "exact_quote": "Actually, the client expects our update on Thursday",
+              "note_zh": "用 Actually 反駁前一句，說明為何不能改期。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "agree to disagree",
+              "note_zh": "雙方立場不同但不爭執，達成禮貌共識。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "push back",
+              "meaning_zh": "延後、推遲時間",
+              "tone_tag": "自然職場口語",
+              "plain_alt": "用 delay 或 move to a later time 對比",
+              "prompt_en": "Are we still meeting at three?",
+              "prompt_zh": "我們三點還是要開會嗎？",
+              "reply_en": "Can we push back the meeting by thirty minutes?",
+              "reply_zh": "我們可以把會議往後延三十分鐘嗎？"
+            },
+            {
+              "phrase": "agree to disagree",
+              "meaning_zh": "各自保留意見",
+              "tone_tag": "成熟禮貌談判",
+              "plain_alt": "用 have different opinions 對比",
+              "prompt_en": "I still think blue looks better than green.",
+              "prompt_zh": "我還是覺得藍色比綠色好看。",
+              "reply_en": "Let us agree to disagree and ask the team.",
+              "reply_zh": "這點我們各保留意見，直接問團隊吧。"
+            },
+            {
+              "phrase": "Fair enough",
+              "meaning_zh": "好吧，這有道理",
+              "tone_tag": "日常讓步回應",
+              "plain_alt": "用 That makes sense 對比",
+              "prompt_en": "I cannot go tonight because I have an early flight.",
+              "prompt_zh": "我今晚不能去，因為明天要搭早班機。",
+              "reply_en": "Fair enough, get some rest tonight.",
+              "reply_zh": "說得也是，那你今晚早點休息。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "feel like / have to",
+              "sound_hint": "/fiːl laɪk/ /hæftə/",
+              "tip_zh": "feel like 雙 L 音合併；have to 在口語常弱讀。"
+            },
+            {
+              "phrase": "Fair enough",
+              "sound_hint": "/feər ɪˈnʌf/",
+              "tip_zh": "英音中 r 遇到母音會連讀，聽起來像連成一詞。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Actually",
+              "explanation_zh": "用來禮貌糾正或拒絕對方提議，帶出真實限制。"
+            },
+            {
+              "signal": "though",
+              "explanation_zh": "先說 Fair enough 讓步，再用 though 保留自己看法。"
+            }
+          ],
+          "curated_picks": [
+            {
+              "target_vault": "word",
+              "expr": "crucial",
+              "zh": "非常關鍵的",
+              "casual_alt": "very important",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "職場高頻",
+              "example_en": "I think it is crucial to push back tomorrow's meeting.",
+              "why_used_zh": "比 very important 更有份量，適合強調非做不可的事。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "agree to disagree",
+              "zh": "各自保留意見",
+              "casual_alt": "we think differently",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "禮貌談判",
+              "example_en": "Let us agree to disagree on that.",
+              "why_used_zh": "不想把場面弄僵時，用這句優雅結束爭論。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "grammar",
+              "expr": "show what we have",
+              "zh": "展示現有進度",
+              "casual_alt": "show the things we have",
+              "reason_badge": "📐 句型升級公式",
+              "tag": "名詞子句",
+              "grammar_node_id": "G12",
+              "example_en": "We just have to show what we have.",
+              "why_used_zh": "用 what 取代繁瑣的 the things that，說話更俐落。",
+              "is_regional_slang": false
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "ie_gb",
+            "voice_locales": [
+              "en-GB",
+              "en-GB"
+            ],
+            "persona_dynamic": "容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問",
+            "topic": "外包廠商延誤交件與短影音分心",
+            "conflict_type": "資源有限下的立場談判（禮貌不同意）",
+            "vibe": "dry_humor",
+            "characters": [
+              "Callum",
+              "Iris"
+            ],
+            "regional_idioms": [],
+            "grammar_ids": [
+              "G11",
+              "G12"
+            ]
+          }
+        }
+      },
+      {
+        "id": "listening_1797569877662",
+        "savedAt": "2026-12-18",
+        "title": "System Migration Firefighting",
+        "_examLong": true,
+        "track": "長篇精聽",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_listening_listening_1797569877662"
+      },
+      {
+        "id": "listening_1797488161395",
+        "savedAt": "2026-12-17",
+        "title": "Who's Paying for the Calamari? The Bill-Splitting Mix-Up",
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": true,
+        "data": {
+          "title": "Who's Paying for the Calamari? The Bill-Splitting Mix-Up",
+          "track": "CASUAL",
+          "level": "B2",
+          "register_tone": "🍻 聚餐結帳鬥嘴 · B2 ｜ 倫敦冷靜吐槽 vs. 雪梨直率快語",
+          "grammar_ids": [
+            "G11",
+            "G12"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Finn",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國",
+              "casting": {
+                "nationalityId": "GB",
+                "regionId": "lon",
+                "gender": "F",
+                "genderLabel": "女聲",
+                "age": 27,
+                "ageId": "young",
+                "ageLabel": "青年",
+                "role": "Podcaster",
+                "texture": "bright",
+                "textureLabel": "活潑上揚",
+                "voiceName": "Laomedeia",
+                "paceLabel": "自然常速",
+                "rateDelta": 0,
+                "clarityLabel": "自然連音",
+                "nationalityLabel": "🇬🇧 英國",
+                "accent": "en-GB",
+                "regionLabel": "倫敦",
+                "accent_label": "🇬🇧 英國·倫敦",
+                "roleAcoustic": "engaging broadcast energy with dynamic emphasis",
+                "styleBase": "young adult in their mid-20s (27 years old, female), modern London Estuary British accent with non-rhotic endings and subtle glottal stops, engaging broadcast energy with dynamic emphasis, speaking with natural conversational pace and natural connected speech with consonant-to-vowel linking, weak forms on function words, and smooth contractions"
+              }
+            },
+            "B": {
+              "name": "Rowan",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲",
+              "casting": {
+                "nationalityId": "AU",
+                "regionId": "syd",
+                "gender": "M",
+                "genderLabel": "男聲",
+                "age": 61,
+                "ageId": "senior",
+                "ageLabel": "資深長者",
+                "role": "營運總監",
+                "texture": "authoritative",
+                "textureLabel": "低沉權威",
+                "voiceName": "Charon",
+                "paceLabel": "俐落偏快",
+                "rateDelta": 0.09,
+                "clarityLabel": "字正腔圓",
+                "nationalityLabel": "🇦🇺 澳洲",
+                "accent": "en-AU",
+                "regionLabel": "雪梨",
+                "accent_label": "🇦🇺 澳洲·雪梨",
+                "roleAcoustic": "seasoned executive authority with unhurried, commanding pauses",
+                "styleBase": "older seasoned speaker in their early 60s (61 years old, male), Sydney Australian accent with broad diphthongs and upward conversational inflection, seasoned executive authority with unhurried, commanding pauses, speaking with brisk, rapid-fire native pace and crystal-clear articulation with fully released final consonants and minimal vowel reduction"
+              }
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hold on, Rowan, did you seriously just tap your card to split this hundred-and-forty-pound bill straight down the middle? I'm knackered after an eleven-hour shift auditing our new AI tool's hidden QA costs, so I literally ordered a fourteen-quid Caesar salad and tap water. That's a crucial detail!",
+              "cloze_template": "Hold on, Rowan, did you seriously just tap your card to split this hundred-and-forty-pound bill {{straight down}} the middle? I'm {{knackered}} after an eleven-hour shift auditing our new AI tool's hidden QA costs, so I literally ordered a fourteen-quid Caesar salad and tap water. That's a {{crucial detail}}!",
+              "pronunciation_breakdown": "🎧 英式不捲舌音讓 fourteen-quid 的 r 幾乎消失，straight down 連音易漏聽。",
+              "segment_vocab": [
+                {
+                  "word": "knackered",
+                  "lemma": "knackered",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "累癱了、精疲力竭",
+                  "register_contrast": "🇬🇧 英式口語，平替 exhausted",
+                  "collocation_chunk": "absolutely knackered after a shift"
+                },
+                {
+                  "word": "crucial",
+                  "lemma": "crucial",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "至關重要的、關鍵的",
+                  "register_contrast": "通用精準詞，平替 very important",
+                  "collocation_chunk": "a crucial detail"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#過去假設與結果",
+                "grammar_node_id": "G11",
+                "formula": "I'm [adj.] after [doing sth], so I literally [past action].",
+                "why_used_zh": "先交代疲憊背景再點出行動，讓抱怨聽起來有理有據。",
+                "anti_literal_tip_zh": "別直譯 I very tired so I only eat salad，用 knackered 更道地。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I'm wiped out after debugging all morning, so I literally grabbed a quick sandwich.",
+                    "zh": "早上除錯累癱了，所以我隨便買了個三明治。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I'm knackered after the gym, so I literally crashed on the sofa.",
+                    "zh": "去完健身房累翻了，回家直接攤在沙發上。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Auditing the new AI tool's hidden costs was ______ for preventing budget overruns.",
+                "options": [
+                  "crucial",
+                  "crucially",
+                  "crux",
+                  "cruciality"
+                ],
+                "answer": "crucial",
+                "tip": "be 動詞後缺形容詞作主詞補語，選 crucial。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Wait, what? I've been flat out pitching a brand story all arvo, so I didn't even notice! I reckon I ordered heaps of shared plates—truffle fries, calamari, and three negronis—assuming we were doing our usual fifty-fifty split. No worries though, mate, we can easily fix that up right now.",
+              "cloze_template": "Wait, what? I've been {{flat out}} pitching a brand story all arvo, so I didn't even notice! I {{reckon}} I ordered {{heaps of}} shared plates—truffle fries, calamari, and three negronis—assuming we were doing our usual fifty-fifty split. No worries though, mate, we can easily fix that up right now.",
+              "pronunciation_breakdown": "🎧 澳式 flat out 與 heaps of 連讀極快，arvo 尾音輕柔易被當成雜訊。",
+              "segment_vocab": [
+                {
+                  "word": "flat out",
+                  "lemma": "flat out",
+                  "pos": "adv./adj.",
+                  "level": "B2",
+                  "zh_def": "忙得不可開交、全力趕工",
+                  "register_contrast": "🇦🇺 澳式口語，平替 super busy",
+                  "collocation_chunk": "been flat out all arvo"
+                },
+                {
+                  "word": "heaps of",
+                  "lemma": "heaps of",
+                  "pos": "quant.",
+                  "level": "B2",
+                  "zh_def": "超多、一大堆",
+                  "register_contrast": "🇦🇺 澳式隨性口語，平替 a lot of",
+                  "collocation_chunk": "ordered heaps of shared plates"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#分詞構句表附帶假設",
+                "grammar_node_id": "G12",
+                "formula": "I [past action], assuming [past continuous assumption].",
+                "why_used_zh": "用 assuming 引出當時的誤會前提，語氣自然不顯得推卸責任。",
+                "anti_literal_tip_zh": "別硬說 because I thought we split，用 assuming 更簡潔俐落。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I sent the deck early, assuming the client wanted to review it today.",
+                    "zh": "我提早寄了簡報，還以為客戶今天想先看。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I brought an umbrella, assuming it was going to pour later.",
+                    "zh": "我帶了傘，以為晚點會下大雨。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Rowan ordered several shared dishes, ______ that both of them would split the bill evenly.",
+                "options": [
+                  "assuming",
+                  "assumed",
+                  "to assume",
+                  "assumption"
+                ],
+                "answer": "assuming",
+                "tip": "主動語態分詞構句表伴隨狀況，選現在分詞 assuming。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "To be fair, you did tell me to tuck into the calamari, which was cheeky, considering I touched two rings. Honestly, your \"we'll just wing it\" approach is exactly how our marketing team blew past budget—zero oversight. Let's itemise this properly to mitigate the damage to my bank account.",
+              "cloze_template": "{{To be fair}}, you did tell me to {{tuck into}} the calamari, which was cheeky, considering I touched two rings. Honestly, your \"we'll just {{wing it}}\" approach is exactly how our marketing team blew past budget—zero oversight. Let's itemise this properly to mitigate the damage to my bank account.",
+              "pronunciation_breakdown": "🎧 To be fair 語速偏快，tuck into 與 wing it 連音常被聽成單字。",
+              "segment_vocab": [
+                {
+                  "word": "cheeky",
+                  "lemma": "cheeky",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "厚臉皮的、調皮討打的",
+                  "register_contrast": "🇬🇧 英式幽默吐槽，平替 slightly rude",
+                  "collocation_chunk": "which was cheeky"
+                },
+                {
+                  "word": "mitigate",
+                  "lemma": "mitigate",
+                  "pos": "v.",
+                  "level": "B2",
+                  "zh_def": "減輕、緩和（損失）",
+                  "register_contrast": "職場精準動詞，平替 reduce",
+                  "collocation_chunk": "mitigate the damage"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#非限定關係子句吐槽",
+                "grammar_node_id": "G12",
+                "formula": "[Clause], which was [adj.], considering [reason].",
+                "why_used_zh": "用 which was 補充評價再用 considering 補一刀，英式冷幽默標準結構。",
+                "anti_literal_tip_zh": "別拆成兩句，用逗號接 which was 讓吐槽一氣呵成。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "He skipped the QA check, which was risky, considering the launch was tomorrow.",
+                    "zh": "他跳過了品管檢查，考慮到明天就要上線，這真的很冒險。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "She ate the last slice, which was bold, considering I bought the pizza.",
+                    "zh": "她吃掉最後一片，披薩明明是我買的，這也太敢了。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "We need to review every expense carefully in order to ______ the financial impact.",
+                "options": [
+                  "mitigate",
+                  "mitigates",
+                  "mitigated",
+                  "mitigation"
+                ],
+                "answer": "mitigate",
+                "tip": "in order to 後接原形動詞，選 mitigate。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Haha, fair enough! Look, I'm gonna own up to that one—I totally misread the table vibe. Thanks for the blunt feedback, analyst. How about I transfer you fifty bucks right now, and next Friday's beers are on me? That way nobody's gonna feel ripped off after a long week.",
+              "cloze_template": "Haha, {{fair enough}}! Look, I'm {{gonna}} own up to that one—I totally misread the table vibe. Thanks for the blunt feedback, analyst. How about I transfer you fifty bucks right now, and next Friday's beers are on me? That way nobody's gonna feel {{ripped off}} after a long week.",
+              "pronunciation_breakdown": "🎧 gonna 弱化為 /ɡənə/，own up to 與 ripped off 連音節奏緊湊。",
+              "segment_vocab": [
+                {
+                  "word": "own up to",
+                  "lemma": "own up to",
+                  "pos": "phr. v.",
+                  "level": "B2",
+                  "zh_def": "坦白承認（錯誤）",
+                  "register_contrast": "道地口語片語，平替 admit",
+                  "collocation_chunk": "own up to that one"
+                },
+                {
+                  "word": "ripped off",
+                  "lemma": "rip off",
+                  "pos": "adj./phr. v.",
+                  "level": "B2",
+                  "zh_def": "被坑錢、覺得吃虧",
+                  "register_contrast": "日常高頻口語，平替 overcharged",
+                  "collocation_chunk": "feel ripped off"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#口語提議補償句型",
+                "grammar_node_id": "G11",
+                "formula": "How about I [do sth], and [next event] are on me?",
+                "why_used_zh": "用 How about I 主動提出補救方案，快速化解聚餐尷尬。",
+                "anti_literal_tip_zh": "請客別說 I pay for you，用 on me 最自然。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "How about I cover the late shift today, and tomorrow's coffee is on you?",
+                    "zh": "今天晚班我來扛，明天咖啡你請客如何？"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "How about I grab the Uber, and the movie tickets are on you?",
+                    "zh": "搭車我出錢，電影票歸你怎麼樣？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Since Rowan ______ to misreading the situation, the two friends quickly settled the bill.",
+                "options": [
+                  "owned up",
+                  "owned out",
+                  "owned off",
+                  "owned over"
+                ],
+                "answer": "owned up",
+                "tip": "承認錯誤固定搭配為 own up to。"
+              }
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why was Finn surprised when Rowan tapped his card?",
+              "options": [
+                "Rowan tried to split a £140 bill evenly even though Finn only had a salad and water.",
+                "The restaurant refused to accept contactless card payments.",
+                "Rowan forgot to bring his wallet after working an eleven-hour shift.",
+                "The AI tool they were discussing had overcharged their corporate account."
+              ],
+              "answer": "Rowan tried to split a £140 bill evenly even though Finn only had a salad and water.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "How do the two speakers resolve the misunderstanding at the end?",
+              "options": [
+                "Rowan agrees to transfer £50 immediately and buy beers next Friday.",
+                "Finn decides to pay the entire bill to avoid further awkwardness.",
+                "They ask the waiter to cancel the calamari and truffle fries.",
+                "They agree to charge the dinner to their marketing department budget."
+              ],
+              "answer": "Rowan agrees to transfer £50 immediately and buy beers next Friday.",
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Key Spoken Phrasal Verbs & Idiomatic Chunks",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Split the restaurant bill straight ",
+                "blank_answer": "down the middle",
+                "accepted_variants": [
+                  "down the middle",
+                  "50-50",
+                  "evenly"
+                ],
+                "suffix": " (50/50).",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "No worries, we can easily ",
+                "blank_answer": "fix that up",
+                "accepted_variants": [
+                  "fix that up",
+                  "fix it up"
+                ],
+                "suffix": " right now.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "You did tell me to ",
+                "blank_answer": "tuck into",
+                "accepted_variants": [
+                  "tuck into",
+                  "eat"
+                ],
+                "suffix": " the shared calamari.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "I'm gonna ",
+                "blank_answer": "own up to",
+                "accepted_variants": [
+                  "own up to",
+                  "admit"
+                ],
+                "suffix": " misreading the table vibe.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "straight down the middle",
+              "note_zh": "指帳單「一人一半對分」，比 split equally 更口語。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "trap",
+              "exact_quote": "flat out",
+              "note_zh": "澳式口語指「忙翻了」，t 與 o 連音常被聽成 fla-tout。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "To be fair",
+              "note_zh": "口語讓步轉折詞「老實說／平心而論」，用來先承認對方說法。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "gonna",
+              "note_zh": "going to 的弱讀縮寫，快語速下只剩 /ɡənə/。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "ripped off",
+              "note_zh": "被坑錢或覺得吃虧，日常聚餐談錢必備口語。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "straight down the middle",
+              "meaning_zh": "對半平分（帳單）",
+              "tone_tag": "聚餐AA制口語",
+              "plain_alt": "用 split it evenly 對比 split it straight down the middle",
+              "prompt_en": "Should we itemise the drinks or just split the bill?",
+              "prompt_zh": "飲料要分開算，還是直接平分帳單？",
+              "reply_en": "Let's just split it straight down the middle—we ordered roughly the same.",
+              "reply_zh": "直接一人一半吧，我們點的東西差不多。"
+            },
+            {
+              "phrase": "own up to",
+              "meaning_zh": "坦白承認錯誤",
+              "tone_tag": "輕鬆誠懇口語",
+              "plain_alt": "用 admit 對比 own up to",
+              "prompt_en": "Wait, who forgot to double-check the AI QA report before sending it?",
+              "prompt_zh": "等等，是誰寄出前忘了複查 AI 品管報告？",
+              "reply_en": "Alright, I'll own up to that one—I rushed it right before lunch.",
+              "reply_zh": "好啦我承認是我，午飯前趕著寄出去就漏了。"
+            },
+            {
+              "phrase": "feel ripped off",
+              "meaning_zh": "覺得被坑、吃虧",
+              "tone_tag": "朋友吐槽口語",
+              "plain_alt": "用 feel overcharged 對比 feel ripped off",
+              "prompt_en": "Did you seriously pay forty bucks for two tiny tacos?",
+              "prompt_zh": "你真的花了四十塊買兩個小塔可餅？",
+              "reply_en": "Yeah, I totally feel ripped off—never going back to that place.",
+              "reply_zh": "對啊超坑的，我絕對不會再去那家店了。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "flat out / heaps of",
+              "sound_hint": "/flætaʊt/ /hiːpsəv/",
+              "tip_zh": "澳式口音中字尾 t 與 of 經常弱化連音，需靠前後文辨識。"
+            },
+            {
+              "phrase": "I'm gonna / own up to",
+              "sound_hint": "/aɪmɡənə/ /əʊnʌptə/",
+              "tip_zh": "going to 縮成 gonna，to 弱讀成 /tə/，節奏緊湊。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "To be fair / Honestly",
+              "explanation_zh": "先用 To be fair 稍微讓步，接著立刻用 Honestly 轉折展開吐槽。"
+            },
+            {
+              "signal": "Fair enough! Look",
+              "explanation_zh": "Rowan 用 Fair enough 接受批評，再用 Look 帶出補償方案。"
+            }
+          ],
+          "curated_picks": [
+            {
+              "target_vault": "word",
+              "expr": "mitigate",
+              "zh": "減輕、緩和（損失）",
+              "casual_alt": "reduce",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "職場精準",
+              "example_en": "Let's itemise this properly to mitigate the damage to my bank account.",
+              "why_used_zh": "把日常省錢講得像在做企業風控，營造反差冷幽默。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "wing it",
+              "zh": "臨場發揮、沒準備硬上",
+              "casual_alt": "improvise",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "高頻片語",
+              "example_en": "Honestly, your \"we'll just wing it\" approach is how we blew past budget.",
+              "why_used_zh": "形容完全沒計畫就隨便來，職場與日常吐槽都超好用。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "knackered",
+              "zh": "累癱了",
+              "casual_alt": "exhausted",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "英式道地",
+              "example_en": "I'm knackered after an eleven-hour shift.",
+              "why_used_zh": "比 tired 有畫面感十倍，道地英式口語首選。",
+              "is_regional_slang": true,
+              "region_badge": "🇬🇧 英式慣用"
+            },
+            {
+              "target_vault": "grammar",
+              "expr": "[Clause], which was [adj.], considering [reason]",
+              "zh": "非限定子句＋considering 補刀吐槽",
+              "casual_alt": "That was [adj.] because...",
+              "reason_badge": "📐 句型升級公式",
+              "grammar_node_id": "G12",
+              "example_en": "You told me to tuck into the calamari, which was cheeky, considering I touched two rings.",
+              "why_used_zh": "先用 which 評價再補上反差事實，讓吐槽精準又有層次。",
+              "is_regional_slang": false
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "gb_au",
+            "voice_locales": [
+              "en-GB",
+              "en-AU"
+            ],
+            "persona_dynamic": "冷靜數據派分析師 vs. 感性故事派行銷總監",
+            "topic": "朋友聚餐 AA 制誤會",
+            "conflict_type": "資訊落差與誤會",
+            "vibe": "witty_banter",
+            "characters": [
+              "Finn",
+              "Rowan"
+            ],
+            "regional_idioms": [
+              "knackered",
+              "cheeky",
+              "flat out",
+              "arvo",
+              "reckon",
+              "heaps"
+            ],
+            "grammar_ids": [
+              "G11",
+              "G12"
+            ]
+          }
+        }
+      }
+    ],
+    "reading": [
+      {
+        "id": "reading_1797571327478",
+        "savedAt": "2026-12-18",
+        "title": "The Hidden Cost of Cheap AI Shortcuts",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_1797571327478"
+      },
+      {
+        "id": "reading_1797570424541",
+        "savedAt": "2026-12-18",
+        "title": "Coffee, Running, and Tech Layoffs",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_1797570424541"
+      },
+      {
+        "id": "reading_1797513766015",
+        "savedAt": "2026-12-17",
+        "title": "The AI Infrastructure Boom: Growth Engine or Financial Risk?",
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_1797513766015"
+      }
+    ],
+    "speaking": [],
+    "drama": [
+      {
+        "id": "drama_1797568165389",
+        "savedAt": "2026-12-18",
+        "title": "No Work Talk on the Yoga Mat",
+        "_examLong": false,
+        "track": "EP 1",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "episode_title": "No Work Talk on the Yoga Mat",
+          "mode": "sitcom",
+          "register_tone": "🧘 社區瑜伽課後 · A2+ ｜ 職場邊界禮貌過招",
+          "episode_summary": "愛爾蘭甲方窗口 Alex 在瑜伽課後想臨時找接案設計師 Maya 聊改稿，Maya 高情商守住下班界線，委婉拒絕並引導改用信件溝通。",
+          "speakers": {
+            "A": {
+              "name": "Alex",
+              "gender": "M",
+              "accent": "en-IE",
+              "accent_label": "🇮🇪 愛爾蘭"
+            },
+            "B": {
+              "name": "Maya",
+              "gender": "F",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "target_words": [
+            "catch up",
+            "turn down"
+          ],
+          "target_idioms": [],
+          "grammar_ids": [
+            "G14"
+          ],
+          "core_idiom": {
+            "phrase": "I'm afraid",
+            "zh_def": "恐怕、不好意思（禮貌婉拒）",
+            "register_contrast": "普通平替：Sorry, but...",
+            "collocation_chunk": "I have to ..., I'm afraid"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "Grand seeing you",
+              "nuance_zh": "愛爾蘭道地打招呼，表示「真高興見到你」，語氣親切自然。",
+              "plain_alt": "Great seeing you",
+              "collocation_chunk": "Grand seeing you here!"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "熱情揮手攔住對方",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Maya! Grand seeing you at yoga. Got five minutes to talk about those sudden logo changes?",
+              "zh": "Maya！在瑜伽課遇到妳真開心。有五分鐘聊一下那些臨時的 Logo 修改嗎？",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "禮貌微笑但拉開距離",
+              "acting_cue_zh": "🙂 禮貌微笑但語氣堅定，重音放在 catch up 和 separate",
+              "l2_anti_literal_hint": "catch up = 同步近況（別直譯 talk about recent things）",
+              "en": "Oh, hey Alex! I'd love to catch up, honestly, but I keep gym time separate from work.",
+              "zh": "噢，嗨 Alex！說真的我很想跟你同步近況，但我習慣把運動跟工作分開。",
+              "used_target_words": [
+                "catch up"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "試探性勸說",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Ah, just a quick chat? It'll be faster than emailing, and I'm paying by the hour anyway.",
+              "zh": "哎呀，就快聊一下嘛？比寄信快多了，反正我也是算時薪給妳的。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "溫和但堅決地畫下界線",
+              "acting_cue_zh": "😌 語氣溫和帶點職業微笑，句尾 I'm afraid 輕輕帶過",
+              "l2_anti_literal_hint": "turn down = 婉拒（別直譯 refuse 或 say no）",
+              "en": "I have to turn down work chats here, I'm afraid. Emailing is actually much clearer for my budget.",
+              "zh": "不好意思，在這裡我得婉拒聊公事。其實用信件溝通對我的報價估算清楚多了。",
+              "used_target_words": [
+                "turn down"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": true
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Alright, no worries—can we jump on a quick call tomorrow morning instead?",
+            "zh": "好吧沒問題——那我們改明天早上快速通個電話可以嗎？"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "word",
+              "expr": "catch up",
+              "zh": "同步近況、補聊進度",
+              "casual_alt": "talk about",
+              "reason_badge": "🔗 黃金搭配詞",
+              "example_en": "I'd love to catch up, honestly, but I keep gym time separate from work.",
+              "why_used_zh": "比 talk about 更自然，常用於好久不見或補齊工作進度。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "word",
+              "expr": "turn down",
+              "zh": "委婉拒絕（邀約或請求）",
+              "casual_alt": "say no to",
+              "reason_badge": "✨ 替換平庸詞",
+              "example_en": "I have to turn down work chats here, I'm afraid.",
+              "why_used_zh": "比直接說 say no 更禮貌專業，適合職場委婉推託。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "I'm afraid",
+              "zh": "恐怕、不好意思（禮貌緩衝）",
+              "casual_alt": "sorry, but",
+              "reason_badge": "💬 母語口頭禪",
+              "example_en": "I have to turn down work chats here, I'm afraid.",
+              "why_used_zh": "英式高情商拒絕必備句尾，柔化語氣不傷和氣。",
+              "is_regional_slang": true,
+              "region_badge": "🇬🇧 英式慣用"
+            },
+            {
+              "target_vault": "grammar",
+              "expr": "much + 比較級",
+              "zh": "……得多（加強比較程度）",
+              "casual_alt": "a lot + 比較級",
+              "reason_badge": "📐 句型升級公式",
+              "grammar_node_id": "G14",
+              "example_en": "Emailing is actually much clearer for my budget.",
+              "why_used_zh": "用 much 修飾比較級，語氣比單用 clearer 更有說服力。",
+              "is_regional_slang": false
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "ie_gb",
+            "voice_locales": [
+              "en-IE",
+              "en-GB"
+            ],
+            "persona_dynamic": "精打細算的自由接案者 vs. 臨時改需求的甲方窗口",
+            "topic": "健身房與社區瑜伽課的社交邊界",
+            "conflict_type": "高情商委婉拒絕與禮貌推託",
+            "vibe": "investigative",
+            "characters": [
+              "Alex",
+              "Maya"
+            ],
+            "regional_idioms": [
+              "Grand seeing you",
+              "I'm afraid"
+            ],
+            "grammar_ids": [
+              "G14"
+            ]
+          },
+          "_isPreset": false,
+          "_scene": "連續劇 Sitcom",
+          "_level": "A2+",
+          "_epNum": 1
+        }
+      },
+      {
+        "id": "drama_1797567796869",
+        "savedAt": "2026-12-18",
+        "title": "咖啡救不了的跨時區會議",
+        "_examLong": false,
+        "track": "週末閒聊",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "episode_title": "咖啡救不了的跨時區會議",
+          "mode": "single",
+          "register_tone": "☕ 週末輕鬆吐槽 · A2+ ｜ 同事私下隨性閒聊",
+          "episode_summary": "週末閒聊時，Hannah 想喬週一東京跨時區會議時間，但半夜或清晨都太硬。Callum 幽默拆台並婉拒早起，兩人最後沒喬出完美時段，決定多喝咖啡硬撐。",
+          "speakers": {
+            "A": {
+              "name": "Hannah",
+              "gender": "F",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Callum",
+              "gender": "M",
+              "accent": "en-CA",
+              "accent_label": "🇨🇦 加拿大"
+            }
+          },
+          "target_words": [
+            "catch up",
+            "turn down"
+          ],
+          "target_idioms": [],
+          "grammar_ids": [],
+          "core_idiom": {
+            "phrase": "Fair enough",
+            "zh_def": "好吧，算你說得有道理",
+            "register_contrast": "普通平替：Okay, I understand",
+            "collocation_chunk": "Fair enough, let's do that"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "touch base",
+              "nuance_zh": "職場常用的「快速碰面、對一下進度」，比正式開會輕鬆。",
+              "plain_alt": "talk quickly / check in",
+              "collocation_chunk": "touch base on [something]"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "試探微笑",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Hey Callum! Can we quickly touch base on Monday's Tokyo call? Everyone's free at midnight.",
+              "zh": "嘿 Callum！我們能快速對一下週一東京會議嗎？大家剛好半夜都有空。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "無奈吐槽",
+              "acting_cue_zh": "🤨 驚訝挑眉、帶點無奈吐槽，重音放 Midnight 和 sleep",
+              "l2_anti_literal_hint": "catch up on = 趕上進度（別直譯 chase the emails）",
+              "en": "Midnight? No doubt that's great for Tokyo, Hannah, but I need sleep to catch up on emails!",
+              "zh": "半夜？對東京來說的確很棒啦，Hannah，但我需要睡飽才趕得上回信進度啊！",
+              "used_target_words": [
+                "catch up"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "尷尬打圓場",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Okay, how about 6 a.m. instead? Wait, I'm guessing that's still pretty awful for you?",
+              "zh": "好吧，那改早上六點呢？等等，我猜這時間對你來說還是很慘對吧？",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "笑著自嘲",
+              "acting_cue_zh": "😅 笑著自嘲打圓場，語氣輕鬆，重音放 turn down",
+              "l2_anti_literal_hint": "turn down = 婉拒時段（別直譯 say no to the time）",
+              "en": "Fair enough, I'll turn down the 6 a.m. slot. Let's just both drink extra coffee!",
+              "zh": "好吧你說得沒錯，我只好婉拒六點這個時段了。我們乾脆都多喝幾杯咖啡吧！",
+              "used_target_words": [
+                "turn down"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Deal! Or should I just bring a pillow to the meeting?",
+            "zh": "一言為定！還是我乾脆帶個枕頭去開會好了？"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "touch base",
+              "zh": "快速聯絡、對一下進度",
+              "casual_alt": "check in",
+              "reason_badge": "🔗 黃金搭配詞",
+              "tag": "職場口語",
+              "example_en": "Can we quickly touch base on Monday's Tokyo call?",
+              "why_used_zh": "美式職場高頻片語，語氣輕鬆不壓迫，適合臨時對焦。",
+              "is_regional_slang": true,
+              "region_badge": "🇺🇸 美式道地"
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "Fair enough",
+              "zh": "好吧、有道理",
+              "casual_alt": "Okay, makes sense",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "日常應答",
+              "example_en": "Fair enough, I'll turn down the 6 a.m. slot.",
+              "why_used_zh": "表示理解對方的立場或順勢妥協，語氣自然不生硬。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "word",
+              "expr": "turn down",
+              "zh": "婉拒、拒絕",
+              "casual_alt": "say no to",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "高頻片語動詞",
+              "example_en": "I'll turn down the 6 a.m. slot.",
+              "why_used_zh": "比直接用 refuse 更有禮貌且口語，常用於拒絕邀約或時段。",
+              "is_regional_slang": false
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "us_ca",
+            "voice_locales": [
+              "en-US",
+              "en-CA"
+            ],
+            "persona_dynamic": "怕衝突的和事佬同事 vs. 愛當場拆台的直白業務",
+            "topic": "跨時區遠端會議時間喬不攏",
+            "conflict_type": "自嘲打圓場化解尷尬（未達完美共識）",
+            "vibe": "investigative",
+            "characters": [
+              "Hannah",
+              "Callum"
+            ],
+            "regional_idioms": [
+              "touch base",
+              "no doubt",
+              "fair enough"
+            ],
+            "grammar_ids": []
+          },
+          "_isPreset": false,
+          "_scene": "週末閒聊",
+          "_level": "A2+"
+        }
+      }
+    ]
+  },
+  "vocabView": "list",
+  "globalMask": "browse",
+  "sitcomHistory": [
+    "愛爾蘭甲方窗口 Alex 在瑜伽課後想臨時找接案設計師 Maya 聊改稿，Maya 高情商守住下班界線，委婉拒絕並引導改用信件溝通。"
+  ],
+  "lookupCache": {},
+  "learningMetrics": {
+    "latenciesMs": [],
+    "errorStats": {
+      "weak_form": 7,
+      "paraphrase": 0,
+      "trap": 3,
+      "vocab": 0
+    },
+    "dictationStats": {
+      "missedFunc": 0,
+      "totalFunc": 0
+    },
+    "part5Matrix": {
+      "fastOk": 0,
+      "slowOk": 0,
+      "fastWrong": 0,
+      "slowWrong": 0
+    },
+    "effectiveWpmHistory": [
+      {
+        "date": "2026-12-18",
+        "wpm": 638,
+        "acc": 0,
+        "effectiveWpm": 0
+      },
+      {
+        "date": "2026-12-18",
+        "wpm": 638,
+        "acc": 0,
+        "effectiveWpm": 0
+      },
+      {
+        "date": "2026-12-18",
+        "wpm": 583,
+        "acc": 0,
+        "effectiveWpm": 0
+      },
+      {
+        "date": "2026-12-18",
+        "wpm": 583,
+        "acc": 0,
+        "effectiveWpm": 0
+      }
+    ]
+  },
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_0_figure_out",
+      "word": "figure out",
+      "normKey": "figure out",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to finally understand or solve something",
+      "zhDef": "搞懂、想出辦法",
+      "collocation": "figure out a workaround",
+      "synonyms": "understand ➔ figure out (口語) / determine (正式)",
+      "exampleEn": "Give me an hour—I'll figure out why the report numbers don't match.",
+      "exampleZh": "給我一小時，我會搞懂為什麼報表數字對不上。",
+      "addedDate": "2026-12-17",
+      "status": "learned",
+      "srsBox": 1,
+      "nextReviewDate": "2026-12-20",
+      "modeLevel": 0,
+      "reviews": [
+        {
+          "date": "2026-12-17",
+          "mode": "recognition",
+          "ok": true,
+          "latencyMs": null
+        }
+      ],
+      "updatedAt": 1797515251554
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_1_catch_up",
+      "word": "catch up",
+      "normKey": "catch up",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to reach the same level or get updated",
+      "zhDef": "趕上進度、同步近況",
+      "collocation": "catch up on emails",
+      "synonyms": "update ➔ catch up (口語) / bring up to speed",
+      "exampleEn": "I took two days off, so I'm still catching up on Slack messages.",
+      "exampleZh": "我請了兩天假，現在還在努力把 Slack 訊息補看完。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_2_turn_down",
+      "word": "turn down",
+      "normKey": "turn down",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to politely refuse an offer or request",
+      "zhDef": "婉拒、拒絕",
+      "collocation": "turn down a job offer",
+      "synonyms": "refuse ➔ turn down (口語) / decline (正式)",
+      "exampleEn": "She turned down the offer because the commute was over an hour each way.",
+      "exampleZh": "她婉拒了那個工作機會，因為單程通勤就要一小時以上。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_3_deadline",
+      "word": "deadline",
+      "normKey": "deadline",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "the latest time something must be finished",
+      "zhDef": "截止期限",
+      "collocation": "meet a tight deadline",
+      "synonyms": "due date ➔ tight deadline / cutoff (正式)",
+      "exampleEn": "Honestly, we can hit Friday's deadline if we skip the extra slides.",
+      "exampleZh": "老實說，如果把多餘的簡報頁省掉，我們趕得上週五的死線。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_4_budget",
+      "word": "budget",
+      "normKey": "budget",
+      "pos": "n./v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "the money set aside for a specific plan",
+      "zhDef": "預算、編列預算",
+      "collocation": "stay within budget",
+      "synonyms": "money plan ➔ budget / funding allocation (正式)",
+      "exampleEn": "We're running a bit tight on budget this quarter, so let's keep travel minimal.",
+      "exampleZh": "這季預算有點緊，所以差旅能省就省吧。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_5_commute",
+      "word": "commute",
+      "normKey": "commute",
+      "pos": "v./n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to travel regularly between home and work",
+      "zhDef": "通勤",
+      "collocation": "a brutal daily commute",
+      "synonyms": "go to work ➔ commute / daily transit (正式)",
+      "exampleEn": "Cutting out a two-hour commute honestly gave me my evenings back.",
+      "exampleZh": "省掉兩小時通勤，老實說真的把晚上還給我了。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_6_depend_on",
+      "word": "depend on",
+      "normKey": "depend on",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to be decided by or rely on something",
+      "zhDef": "取決於、依賴",
+      "collocation": "heavily depend on",
+      "synonyms": "need ➔ depend on / be contingent on (正式 C1)",
+      "exampleEn": "Whether we launch next week really depends on how QA goes tomorrow.",
+      "exampleZh": "下週能不能上線，真的取決於明天測試順不順利。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_7_afford",
+      "word": "afford",
+      "normKey": "afford",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to have enough money or time for something",
+      "zhDef": "負擔得起",
+      "collocation": "can't afford to miss",
+      "synonyms": "pay for ➔ afford / sustain the cost of (正式)",
+      "exampleEn": "With rent jumping again, young folks can barely afford to live near downtown.",
+      "exampleZh": "房租又漲一波，年輕人幾乎負擔不起住在市中心附近。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_8_efficient",
+      "word": "efficient",
+      "normKey": "efficient",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "getting good results without wasting time",
+      "zhDef": "有效率的",
+      "collocation": "a more efficient workflow",
+      "synonyms": "fast ➔ efficient / streamlined (進階)",
+      "exampleEn": "Batching all my replies twice a day turned out to be way more efficient.",
+      "exampleZh": "把所有回覆集中成一天兩次處理，結果有效率多了。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_9_feedback",
+      "word": "feedback",
+      "normKey": "feedback",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "helpful comments on how to improve",
+      "zhDef": "回饋意見、建議",
+      "collocation": "get honest feedback",
+      "synonyms": "opinion ➔ feedback / constructive critique (正式)",
+      "exampleEn": "Mind taking a quick look at my draft and giving me some honest feedback?",
+      "exampleZh": "介意快速看一下我的草稿，給我一點老實的建議嗎？",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_10_habit",
+      "word": "habit",
+      "normKey": "habit",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "something you do regularly, often automatically",
+      "zhDef": "習慣",
+      "collocation": "break a bad habit",
+      "synonyms": "routine ➔ habit / ingrained behavior (C1)",
+      "exampleEn": "Checking my phone the second I wake up is the hardest habit to break.",
+      "exampleZh": "一醒來馬上滑手機是最難戒掉的習慣。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_11_flexible",
+      "word": "flexible",
+      "normKey": "flexible",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "able to adjust easily to changes",
+      "zhDef": "彈性的、靈活的",
+      "collocation": "flexible working hours",
+      "synonyms": "easy to change ➔ flexible / adaptable",
+      "exampleEn": "I'm pretty flexible on Thursday—just shoot me a calendar invite whenever.",
+      "exampleZh": "我週四時間蠻彈性的，隨時丟個行事曆邀請給我就好。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_12_convenient",
+      "word": "convenient",
+      "normKey": "convenient",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "easy to use and saving time or effort",
+      "zhDef": "方便的、便利的",
+      "collocation": "super convenient for",
+      "synonyms": "easy ➔ convenient / accessible",
+      "exampleEn": "Food delivery is super convenient, though those service fees add up fast.",
+      "exampleZh": "外送超級方便，但那些服務費累積起來也超快。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_13_cut_down_on",
+      "word": "cut down on",
+      "normKey": "cut down on",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "to reduce the amount of something you use",
+      "zhDef": "減少、縮減用量",
+      "collocation": "cut down on screen time",
+      "synonyms": "use less ➔ cut down on (口語) / curb (正式)",
+      "exampleEn": "I'm trying to cut down on coffee after 2 p.m. so I actually sleep well.",
+      "exampleZh": "我正試著下午兩點後少喝咖啡，這樣晚上才睡得好。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_14_come_up_with",
+      "word": "come up with",
+      "normKey": "come up with",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to think of a fresh idea or solution",
+      "zhDef": "想出點子／方案",
+      "collocation": "come up with a backup plan",
+      "synonyms": "think of ➔ come up with (口語) / devise (正式)",
+      "exampleEn": "Let's brainstorm for ten minutes and come up with a simpler onboarding flow.",
+      "exampleZh": "我們腦力激盪十分鐘，想出一個更簡單的新手引導流程吧。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_15_worthwhile",
+      "word": "worthwhile",
+      "normKey": "worthwhile",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "useful and worth the time spent",
+      "zhDef": "值得花時間心力的",
+      "collocation": "a worthwhile investment",
+      "synonyms": "good value ➔ worthwhile / rewarding",
+      "exampleEn": "Spending twenty minutes reviewing notes at night is honestly super worthwhile.",
+      "exampleZh": "晚上花二十分鐘複習筆記，老實說超級值得。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_16_reliable",
+      "word": "reliable",
+      "normKey": "reliable",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "consistently good and able to be trusted",
+      "zhDef": "可靠的、穩定的",
+      "collocation": "a reliable backup supplier",
+      "synonyms": "safe ➔ reliable / dependable",
+      "exampleEn": "We need a reliable internet backup before we run another live webinar.",
+      "exampleZh": "下次辦線上研討會前，我們需要一條可靠的備援網路。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_17_put_off",
+      "word": "put off",
+      "normKey": "put off",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to delay doing something until later",
+      "zhDef": "拖延、推遲",
+      "collocation": "stop putting it off",
+      "synonyms": "delay ➔ put off (口語) / postpone / defer (正式)",
+      "exampleEn": "I kept putting off my dentist appointment until my tooth actually started hurting.",
+      "exampleZh": "我一直拖著不預約牙醫，結果拖到牙齒真的開始痛。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_18_crucial",
+      "word": "crucial",
+      "normKey": "crucial",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "extremely important for success",
+      "zhDef": "至關重要的、關鍵的",
+      "collocation": "play a crucial role in",
+      "synonyms": "important (A1) ➔ crucial / key (B2) ➔ pivotal (C1)",
+      "exampleEn": "Getting clear sleep boundaries is crucial if you work remotely from home.",
+      "exampleZh": "如果你居家遠端工作，劃清睡眠界線至關重要。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_19_push_back",
+      "word": "push back",
+      "normKey": "push back",
+      "pos": "phr. v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to resist a request or delay a deadline",
+      "zhDef": "委婉拒絕、往後延",
+      "collocation": "push back on the timeline",
+      "synonyms": "delay ➔ push back (口語) / defer (正式)",
+      "exampleEn": "Honestly, we need to push back on that Friday deadline—scope creep ate two days.",
+      "exampleZh": "老實說，我們得把週五的死線往後延，需求膨脹吃掉兩天了。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_20_trade-off",
+      "word": "trade-off",
+      "normKey": "trade-off",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "a balance where you give up one thing for another",
+      "zhDef": "取捨、權衡",
+      "collocation": "a fair trade-off",
+      "synonyms": "give and take ➔ trade-off / compromise (正式)",
+      "exampleEn": "Trading a bit of data privacy for instant convenience is a trade-off most people accept.",
+      "exampleZh": "交出一點資料隱私換取即時便利，是多數人默認的取捨。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_21_bandwidth",
+      "word": "bandwidth",
+      "normKey": "bandwidth",
+      "pos": "n.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "time and mental capacity to take on more work",
+      "zhDef": "精力與時間餘裕",
+      "collocation": "don't have the bandwidth",
+      "synonyms": "busy ➔ out of bandwidth (口語) / at full capacity (正式)",
+      "exampleEn": "I'd love to help with the deck, I just don't have the bandwidth before Friday.",
+      "exampleZh": "我很想幫忙做簡報，只是週五前真的沒多餘精力了。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_22_double-edged_sword",
+      "word": "double-edged sword",
+      "normKey": "double-edged sword",
+      "pos": "n. phr.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "something with both major upsides and downsides",
+      "zhDef": "雙面刃（有利有弊）",
+      "collocation": "a classic double-edged sword",
+      "synonyms": "good and bad ➔ double-edged sword / mixed blessing",
+      "exampleEn": "Honestly, AI at work is a classic double-edged sword—it saves hours, yet makes junior skills harder to build.",
+      "exampleZh": "老實說，職場 AI 是標準雙面刃，省下大把時間卻讓新人更難練基本功。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_23_mitigate",
+      "word": "mitigate",
+      "normKey": "mitigate",
+      "pos": "v.",
+      "level": "C1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "to reduce the severity of a risk or problem",
+      "zhDef": "減輕、降低風險",
+      "collocation": "mitigate compliance risk",
+      "synonyms": "reduce ➔ ease (B1) ➔ mitigate (C1 正式)",
+      "exampleEn": "Adding an automated check upfront will substantially mitigate our risk of billing errors.",
+      "exampleZh": "在前端加上自動檢查，能大幅降低我們開錯帳單的風險。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_1797488076582_24_take_a_toll_on",
+      "word": "take a toll on",
+      "normKey": "take a toll on",
+      "pos": "v. phr.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "to gradually cause harm or exhaustion over time",
+      "zhDef": "造成慢性消耗與損害",
+      "collocation": "take a heavy toll on",
+      "synonyms": "hurt ➔ wear down (B2) ➔ take a toll on (C1)",
+      "exampleEn": "Being glued to Slack after 9 p.m. really takes a heavy toll on your sleep and focus.",
+      "exampleZh": "晚上九點後還黏在 Slack 上，真的會嚴重消耗你的睡眠和專注力。",
+      "addedDate": "2026-12-17",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-17"
+    }
+  ],
+  "lastBackupAt": "2026-12-18",
+  "lastBackupTime": "2026-12-18T10:47:50.124Z",
+  "_vaults": {
+    "dt_idiom_vault": [],
+    "dt_grammar_vault": [],
+    "dt_grammar_map_state": {
+      "G01": {
+        "status": "input",
+        "inputCount": 5,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797589013181
+      },
+      "G22": {
+        "status": "input",
+        "inputCount": 1,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797475614124
+      },
+      "G12": {
+        "status": "input",
+        "inputCount": 11,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797570431491
+      },
+      "G02": {
+        "status": "input",
+        "inputCount": 4,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797571986630
+      },
+      "G07": {
+        "status": "input",
+        "inputCount": 3,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797570431491
+      },
+      "G16": {
+        "status": "input",
+        "inputCount": 2,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797480223533
+      },
+      "G19": {
+        "status": "input",
+        "inputCount": 4,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797483470962
+      },
+      "G20": {
+        "status": "input",
+        "inputCount": 5,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797513770421
+      },
+      "G04": {
+        "status": "input",
+        "inputCount": 1,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797513770421
+      },
+      "G05": {
+        "status": "input",
+        "inputCount": 1,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797574619594
+      },
+      "G18": {
+        "status": "input",
+        "inputCount": 1,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797513770421
+      },
+      "G06": {
+        "status": "input",
+        "inputCount": 3,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797571986630
+      },
+      "G15": {
+        "status": "input",
+        "inputCount": 1,
+        "outputCount": 0,
+        "blindspot": false,
+        "lastPracticed": 1797571986630
+      }
+    },
+    "dt_gen_history": {
+      "reading": [
+        {
+          "module": "reading",
+          "accent_pair": "us_ca",
+          "voice_locales": [
+            "en-US",
+            "en-CA"
+          ],
+          "persona_dynamic": "厭世資深設計師 vs. 過度樂觀的新創 PM",
+          "topic": "AI automation cost paradox",
+          "conflict_type": "反直覺悖論（看似省錢實則代價高昂）",
+          "vibe": "urgent",
+          "characters": [
+            "Clara",
+            "Ruby"
+          ],
+          "regional_idioms": [
+            "cut corners",
+            "ballpark",
+            "touch base",
+            "Fair enough",
+            "No doubt",
+            "Sorry to bug you"
+          ],
+          "grammar_ids": [
+            "G02",
+            "G06",
+            "G15"
+          ],
+          "ts": 1797571327478
+        },
+        {
+          "module": "reading",
+          "accent_pair": "au_ca",
+          "voice_locales": [
+            "en-AU",
+            "en-CA"
+          ],
+          "persona_dynamic": "熬夜趕論文的博士生 vs. 早起晨跑的室友",
+          "topic": "Tech Layoffs & Career Pivot",
+          "conflict_type": "雙面利弊拉鋸（沒有絕對好壞的真實兩難）",
+          "vibe": "dry_humor",
+          "characters": [
+            "Marcus",
+            "Julian"
+          ],
+          "regional_idioms": [],
+          "grammar_ids": [
+            "G01",
+            "G02",
+            "G07",
+            "G12"
+          ],
+          "ts": 1797570424541
+        },
+        {
+          "module": "reading",
+          "accent_pair": "gb_us",
+          "voice_locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "persona_dynamic": "剛離職準備 Gap Year 的朋友 vs. 勸人考公職/求穩的親友",
+          "topic": "Changing workplace skills & career gap year",
+          "conflict_type": "雙面利弊拉鋸（沒有絕對好壞的真實兩難）",
+          "vibe": "dry_humor",
+          "characters": [
+            "Zoe",
+            "Connor"
+          ],
+          "regional_idioms": [],
+          "grammar_ids": [
+            "G01",
+            "G06",
+            "G12"
+          ],
+          "ts": 1797566983363
+        },
+        {
+          "module": "reading",
+          "accent_pair": "nz_au",
+          "voice_locales": [
+            "en-NZ",
+            "en-AU"
+          ],
+          "persona_dynamic": "精打細算的自由接案者 vs. 臨時改需求的甲方窗口",
+          "topic": "AI基建熱潮與2027全球經濟風險",
+          "conflict_type": "世代或跨文化對同一現象的逆向解讀",
+          "vibe": "witty_banter",
+          "characters": [
+            "Maeve",
+            "Alistair"
+          ],
+          "regional_idioms": [
+            "keen"
+          ],
+          "grammar_ids": [
+            "G04",
+            "G05",
+            "G12",
+            "G18",
+            "G20"
+          ],
+          "ts": 1797513766015
+        },
+        {
+          "module": "reading",
+          "accent_pair": "us_gb",
+          "voice_locales": [
+            "en-US",
+            "en-GB"
+          ],
+          "persona_dynamic": "紐約急驚風實務派 vs. 牛津慢條斯理經濟學家",
+          "topic": "大眾運輸與擁堵費僵局",
+          "conflict_type": "世代與地理對都市移動的逆向解讀",
+          "vibe": "urgent",
+          "characters": [
+            "Gideon",
+            "Theo"
+          ],
+          "regional_idioms": [
+            "reprieve",
+            "ring-fenced",
+            "triage"
+          ],
+          "grammar_ids": [
+            "G12",
+            "G19",
+            "G20"
+          ],
+          "ts": 1797481774542
+        },
+        {
+          "module": "reading",
+          "accent_pair": "ie_gb",
+          "voice_locales": [
+            "en-IE",
+            "en-GB"
+          ],
+          "persona_dynamic": "嘴硬心軟的獨立書店老闆 vs. 只看演算法推薦的年輕讀者",
+          "topic": "合租公寓的暖氣與水電分攤摩擦",
+          "conflict_type": "冷門生活現象背後的行為經濟學溯源",
+          "vibe": "urgent",
+          "characters": [
+            "Hannah",
+            "Priya"
+          ],
+          "regional_idioms": [],
+          "grammar_ids": [
+            "G01",
+            "G02",
+            "G07",
+            "G12",
+            "G16"
+          ],
+          "ts": 1797479909721
+        },
+        {
+          "module": "reading",
+          "accent_pair": "gb_au",
+          "voice_locales": [
+            "en-GB",
+            "en-AU"
+          ],
+          "persona_dynamic": "冷靜數據派分析師 vs. 感性故事派行銷總監",
+          "topic": "新舊系統切換救火與習慣迴圈",
+          "conflict_type": "跨文化對意志力與系統設計的逆向解讀",
+          "vibe": "witty_banter",
+          "characters": [
+            "Liam",
+            "Imogen"
+          ],
+          "regional_idioms": [
+            "flat out",
+            "dodgy",
+            "I reckon",
+            "heaps",
+            "no worries",
+            "sorted out"
+          ],
+          "grammar_ids": [
+            "G22",
+            "G12"
+          ],
+          "ts": 1797475576970
+        }
+      ],
+      "listening": [
+        {
+          "module": "listening",
+          "accent_pair": "ie_gb",
+          "voice_locales": [
+            "en-GB",
+            "en-GB"
+          ],
+          "persona_dynamic": "容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問",
+          "topic": "外包廠商延誤交件與短影音分心",
+          "conflict_type": "資源有限下的立場談判（禮貌不同意）",
+          "vibe": "dry_humor",
+          "characters": [
+            "Callum",
+            "Iris"
+          ],
+          "regional_idioms": [],
+          "grammar_ids": [
+            "G11",
+            "G12"
+          ],
+          "ts": 1797570094715
+        },
+        {
+          "module": "listening",
+          "accent_pair": "gb_gb",
+          "voice_locales": [
+            "en-GB",
+            "en-GB"
+          ],
+          "persona_dynamic": "極簡主義室友 vs. 囤積癖網購達人",
+          "topic": "咖啡廳限時與社區空間誤會",
+          "conflict_type": "資訊落差與誤會",
+          "vibe": "investigative",
+          "characters": [
+            "Chloe",
+            "Sienna"
+          ],
+          "regional_idioms": [],
+          "grammar_ids": [
+            "G17"
+          ],
+          "ts": 1797566433734
+        },
+        {
+          "module": "listening",
+          "accent_pair": "gb_au",
+          "voice_locales": [
+            "en-GB",
+            "en-AU"
+          ],
+          "persona_dynamic": "冷靜數據派分析師 vs. 感性故事派行銷總監",
+          "topic": "朋友聚餐 AA 制誤會",
+          "conflict_type": "資訊落差與誤會",
+          "vibe": "witty_banter",
+          "characters": [
+            "Finn",
+            "Rowan"
+          ],
+          "regional_idioms": [
+            "knackered",
+            "cheeky",
+            "flat out",
+            "arvo",
+            "reckon",
+            "heaps"
+          ],
+          "grammar_ids": [
+            "G11",
+            "G12"
+          ],
+          "ts": 1797488161395
+        },
+        {
+          "module": "listening",
+          "accent_pair": "us_gb",
+          "voice_locales": [
+            "en-US",
+            "en-GB"
+          ],
+          "persona_dynamic": "繞彎子的英式房東 vs. 有話直說的美式租客",
+          "topic": "週末被放鴿子與維修誤會",
+          "conflict_type": "資訊落差與誤會",
+          "vibe": "heartfelt",
+          "characters": [
+            "Liam",
+            "Zoe"
+          ],
+          "regional_idioms": [
+            "quite keen",
+            "sort out",
+            "dodgy",
+            "kinda",
+            "bailed on"
+          ],
+          "grammar_ids": [
+            "G18",
+            "G12"
+          ],
+          "ts": 1797480809088
+        }
+      ],
+      "drama": [
+        {
+          "module": "drama",
+          "accent_pair": "ie_gb",
+          "voice_locales": [
+            "en-IE",
+            "en-GB"
+          ],
+          "persona_dynamic": "精打細算的自由接案者 vs. 臨時改需求的甲方窗口",
+          "topic": "健身房與社區瑜伽課的社交邊界",
+          "conflict_type": "高情商委婉拒絕與禮貌推託",
+          "vibe": "investigative",
+          "characters": [
+            "Alex",
+            "Maya"
+          ],
+          "regional_idioms": [
+            "Grand seeing you",
+            "I'm afraid"
+          ],
+          "grammar_ids": [
+            "G14"
+          ],
+          "ts": 1797568165387
+        },
+        {
+          "module": "drama",
+          "accent_pair": "us_ca",
+          "voice_locales": [
+            "en-US",
+            "en-CA"
+          ],
+          "persona_dynamic": "怕衝突的和事佬同事 vs. 愛當場拆台的直白業務",
+          "topic": "跨時區遠端會議時間喬不攏",
+          "conflict_type": "自嘲打圓場化解尷尬（未達完美共識）",
+          "vibe": "investigative",
+          "characters": [
+            "Hannah",
+            "Callum"
+          ],
+          "regional_idioms": [
+            "touch base",
+            "no doubt",
+            "fair enough"
+          ],
+          "grammar_ids": [],
+          "ts": 1797567796868
+        },
+        {
+          "module": "drama",
+          "accent_pair": "us_gb",
+          "voice_locales": [
+            "en-US",
+            "en-GB"
+          ],
+          "persona_dynamic": "愛吐槽的急診室護理師 vs. 堅持照表操課的實習生",
+          "topic": "旅遊稅與觀光客過載",
+          "conflict_type": "高情商委婉拒絕與禮貌推託",
+          "vibe": "dry_humor",
+          "characters": [
+            "Alex",
+            "Maya"
+          ],
+          "regional_idioms": [
+            "quite keen on",
+            "on the same page"
+          ],
+          "grammar_ids": [
+            "G13"
+          ],
+          "ts": 1797482167986
+        },
+        {
+          "module": "drama",
+          "accent_pair": "nz_au",
+          "voice_locales": [
+            "en-NZ",
+            "en-AU"
+          ],
+          "persona_dynamic": "gap_year_quitter_vs_stability_advocate",
+          "topic": "年度績效面談加薪與職責談判",
+          "conflict_type": "polite_high_eq_deflection",
+          "vibe": "witty_banter",
+          "characters": [
+            "Declan",
+            "Pippa"
+          ],
+          "regional_idioms": [
+            "chuffed",
+            "sweet as",
+            "suss out",
+            "arvo",
+            "have a crack at"
+          ],
+          "grammar_ids": [
+            "G14"
+          ],
+          "ts": 1797481945097
+        },
+        {
+          "module": "drama",
+          "accent_pair": "gb_au",
+          "voice_locales": [
+            "en-GB",
+            "en-AU"
+          ],
+          "persona_dynamic": "冷靜數據派分析師 vs. 感性故事派行銷總監",
+          "topic": "合租暖氣與水電分攤摩擦",
+          "conflict_type": "現場議價與客訴交涉",
+          "vibe": "heartfelt",
+          "characters": [
+            "Zoe",
+            "Toby"
+          ],
+          "regional_idioms": [
+            "dodgy",
+            "knackered",
+            "sort out",
+            "cheeky",
+            "flat out",
+            "reckon",
+            "heaps",
+            "no worries"
+          ],
+          "grammar_ids": [
+            "G08"
+          ],
+          "ts": 1797481901848
+        }
+      ]
+    },
+    "dt_weekend_state_v1": {
+      "weekId": "2026-W51",
+      "startedAt": 1797567082823,
+      "steps": {
+        "review": false,
+        "longListening": false,
+        "longReading": false,
+        "backup": false
+      },
+      "completedMinutes": null
+    }
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_1797571327478": {
+      "title": "The Hidden Cost of Cheap AI Shortcuts",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "💼 職場科技趨勢 ｜ 輕鬆帶點吐槽的專欄敘事",
+      "word_count": 226,
+      "grammar_ids": [
+        "G02",
+        "G06",
+        "G15"
+      ],
+      "summary_zh": "新創 PM 為省錢導入便宜 AI 設計工具，卻讓資深設計師陷入無止盡的善後地獄。",
+      "key_blockers": [
+        {
+          "t": "cut corners",
+          "pos": "phr.",
+          "zh": "偷工減料、走捷徑省錢"
+        },
+        {
+          "t": "ballpark",
+          "pos": "adj.",
+          "zh": "大概的、粗估的"
+        },
+        {
+          "t": "take a toll on",
+          "pos": "phr.",
+          "zh": "對…造成嚴重消耗"
+        }
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "\"Sorry to bug you, Clara,",
+            "but our new AI design tool",
+            "just crashed again,\"",
+            "Ruby said,",
+            "rushing into the office."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "「抱歉打擾你，Clara / 但我們的新 AI 設計工具 / 剛剛又當機了，」 / Ruby 說， / 衝進辦公室。",
+          "nat_zh": "「Clara 不好意思打擾一下，但我們那個新 AI 設計工具剛剛又當掉了。」Ruby 邊衝進辦公室邊說。",
+          "glosses": [
+            {
+              "t": "bug",
+              "zh": "打擾、煩",
+              "hl": 1
+            },
+            {
+              "t": "crashed",
+              "l": "crash",
+              "zh": "當機、崩潰",
+              "hl": 0
+            },
+            {
+              "t": "rushing",
+              "l": "rush",
+              "zh": "衝、趕忙",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Last month,",
+            "the startup's overly optimistic product manager",
+            "had convinced everyone",
+            "to cut corners",
+            "by replacing their reliable freelance illustrators",
+            "with a cheap automated platform."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "上個月， / 這家新創過度樂觀的產品經理 / 說服了大家 / 走捷徑省錢 / 透過取代他們可靠的自由接案插畫師 / 用一個便宜的自動化平台。",
+          "nat_zh": "上個月，這位過度樂觀的新創 PM 說服大家省成本，用便宜的自動化平台取代原本可靠的自由接案插畫師。",
+          "glosses": [
+            {
+              "t": "optimistic",
+              "zh": "樂觀的",
+              "hl": 0
+            },
+            {
+              "t": "cut corners",
+              "zh": "偷工減料、省成本走捷徑",
+              "hl": 1
+            },
+            {
+              "t": "reliable",
+              "zh": "可靠的",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G03",
+            "G07"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "At first,",
+            "the ballpark savings",
+            "looked amazing on paper,",
+            "and Ruby was thrilled",
+            "about the fast results."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "一開始， / 粗估的省錢金額 / 在紙面上看起來很棒， / 而 Ruby 感到很興奮 / 對於快速的結果。",
+          "nat_zh": "一開始帳面上粗估省下的錢看起來很漂亮，Ruby 也對這麼快就看到成果感到超興奮。",
+          "glosses": [
+            {
+              "t": "ballpark",
+              "zh": "粗估的、大概的",
+              "hl": 1
+            },
+            {
+              "t": "thrilled",
+              "zh": "感到非常興奮的",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "However,",
+            "the endless glitches",
+            "soon started to take a toll on",
+            "the entire team's daily schedule."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "然而， / 無止盡的小故障 / 很快開始消耗 / 整個團隊的日常進度。",
+          "nat_zh": "然而，層出不窮的小故障很快就開始拖垮整個團隊的日常進度。",
+          "glosses": [
+            {
+              "t": "glitches",
+              "l": "glitch",
+              "zh": "小故障、系統毛病",
+              "hl": 0
+            },
+            {
+              "t": "take a toll on",
+              "zh": "對…造成消耗或損害",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Clara sighed,",
+            "staring at the frustrating errors",
+            "on her glowing screen."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "Clara 嘆了口氣， / 盯著令人挫折的錯誤 / 在她發亮的螢幕上。",
+          "nat_zh": "Clara 嘆了口氣，盯著發亮螢幕上那些讓人火大的錯誤。",
+          "glosses": [
+            {
+              "t": "sighed",
+              "l": "sigh",
+              "zh": "嘆氣",
+              "hl": 0
+            },
+            {
+              "t": "frustrating",
+              "zh": "令人挫折的、讓人火大的",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G15",
+            "G18"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Every time the software generated a weird image,",
+            "it made her spend",
+            "three extra hours",
+            "fixing the mess by hand."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "每次軟體產生奇怪的圖片， / 它就讓她花 / 額外三個小時 / 用手動修補這個爛攤子。",
+          "nat_zh": "每次這套軟體生出怪圖，她就得再多花三個小時手動收拾殘局。",
+          "glosses": [
+            {
+              "t": "generated",
+              "l": "generate",
+              "zh": "產生、生成",
+              "hl": 0
+            },
+            {
+              "t": "mess",
+              "zh": "混亂、爛攤子",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "\"Fair enough, it's not perfect yet,\"",
+            "Ruby admitted,",
+            "\"but we can just come up with",
+            "a quick patch",
+            "before the client call.\""
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "「好吧，它還不完美，」 / Ruby 承認， / 「但我們可以想出 / 一個快速修補方案 / 在客戶通話前。」",
+          "nat_zh": "「好吧，它確實還不夠完美，」Ruby 承認，「但我們可以在跟客戶開會前先想個臨時補救辦法。」",
+          "glosses": [
+            {
+              "t": "Fair enough",
+              "zh": "好吧、有道理",
+              "hl": 1
+            },
+            {
+              "t": "come up with",
+              "zh": "想出（點子或辦法）",
+              "hl": 0
+            },
+            {
+              "t": "patch",
+              "zh": "修補程式、臨時補救",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Clara shook her head,",
+            "explaining that",
+            "rushing a broken product",
+            "would only cost them more money later."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "Clara 搖搖頭， / 解釋說 / 倉促推出壞掉的產品 / 只會在之後花掉他們更多錢。",
+          "nat_zh": "Clara 搖搖頭，解釋說硬把半成品趕鴨子上架，之後只會讓他們賠更多錢。",
+          "glosses": [
+            {
+              "t": "rushing",
+              "l": "rush",
+              "zh": "倉促趕工",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G06",
+            "G17"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Recent tech reports show",
+            "this exact paradox",
+            "is hitting companies worldwide in 2026."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "最近的科技報告顯示 / 這個確切的悖論 / 正在 2026 年衝擊全球企業。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "paradox",
+              "zh": "悖論、矛盾現象",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Firms that rely heavily on rushed automation",
+            "often end up paying senior staff overtime",
+            "to clean up the messy mistakes."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "高度依賴倉促自動化的公司 / 往往最後付給資深員工加班費 / 來清理混亂的錯誤。",
+          "nat_zh": "太依賴倉促上線自動化的公司，最後往往得付資深員工加班費來收拾這些爛攤子。",
+          "glosses": [
+            {
+              "t": "rely heavily on",
+              "zh": "高度依賴",
+              "hl": 0
+            },
+            {
+              "t": "overtime",
+              "zh": "加班費",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G05",
+            "G07"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "\"No doubt we saved fifty bucks on software,\"",
+            "Clara said,",
+            "\"but we just burned",
+            "five hundred dollars of my time.\""
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "「毫無疑問我們在軟體上省了五十塊，」 / Clara 說， / 「但我們剛燒掉了 / 價值五百塊的我的時間。」",
+          "nat_zh": "「我們在軟體上確實省了五十塊沒錯，」Clara 說，「但我們剛剛燒掉了我價值五百塊的時間。」",
+          "glosses": [
+            {
+              "t": "No doubt",
+              "zh": "毫無疑問",
+              "hl": 0
+            },
+            {
+              "t": "bucks",
+              "l": "buck",
+              "zh": "塊錢（美元口語）",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Ruby finally nodded,",
+            "realizing that",
+            "true efficiency means having reliable tools,",
+            "not just cheap shortcuts."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "Ruby 終於點頭， / 體認到 / 真正的效率意味著擁有可靠的工具， / 不只是便宜的捷徑。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "efficiency",
+              "zh": "效率",
+              "hl": 0
+            },
+            {
+              "t": "shortcuts",
+              "l": "shortcut",
+              "zh": "捷徑",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G06",
+            "G18"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "\"Let's touch base with",
+            "our old freelancers",
+            "right now.\""
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "「我們來聯繫一下 / 我們以前的自由接案者 / 就現在。」",
+          "nat_zh": "「我們現在就跟以前的自由接案者聯繫吧。」",
+          "glosses": [
+            {
+              "t": "touch base",
+              "zh": "聯繫、碰頭確認",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        }
+      ],
+      "collocations": [
+        "cut corners",
+        "take a toll on",
+        "come up with",
+        "touch base"
+      ],
+      "read_to_speak_prompt_zh": "請用英文簡述為什麼 Ruby 當初想換掉自由接案者，以及這個決定最後帶來什麼反效果？",
+      "read_to_speak_starter": "Ruby wanted to cut corners by using a cheap AI tool, but...",
+      "read_to_speak_anti_literal_zh": "別直譯「花時間收拾爛攤子」為 spend time to clean bad things，直接用 spend hours fixing the mess。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why did the startup replace its freelance illustrators with an AI tool?",
+          "options": [
+            "To save money and get faster results",
+            "Because the freelancers were not reliable",
+            "To give Clara three extra hours of free time",
+            "Because clients demanded automated designs"
+          ],
+          "answer": "To save money and get faster results",
+          "evidence_p_id": "p1",
+          "evidence_quote": "Last month, the startup's overly optimistic product manager had convinced everyone to cut corners by replacing their reliable freelance illustrators with a cheap automated platform.",
+          "paraphrase_pairs": [
+            "save money ↔ cut corners / cheap",
+            "freelance illustrators ↔ reliable freelance illustrators"
+          ],
+          "logic_explanation_zh": "文中指出 PM 為了省成本走捷徑（cut corners）並看重快速產出，才用便宜平台取代可靠的自由接案者。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What is the main paradox described in the passage?",
+          "options": [
+            "Cheap automation tools often end up costing companies more in human cleanup.",
+            "Senior staff prefer fixing AI mistakes over designing from scratch.",
+            "Freelancers charge fifty bucks more when they work overtime.",
+            "AI software works better when teams rush their daily schedules."
+          ],
+          "answer": "Cheap automation tools often end up costing companies more in human cleanup.",
+          "evidence_p_id": "p3",
+          "evidence_quote": "Firms that rely heavily on rushed automation often end up paying senior staff overtime to clean up the messy mistakes.",
+          "paraphrase_pairs": [
+            "costing companies more ↔ paying senior staff overtime",
+            "human cleanup ↔ clean up the messy mistakes"
+          ],
+          "logic_explanation_zh": "文章核心悖論在於：看似省錢的倉促自動化，最後反而讓公司付出更多資深人力的加班費來善後。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "original_sentence": "Every time the software generated a weird image, it made her spend three extra hours fixing the mess by hand.",
+          "grammar_tag": "#使役動詞與時間花費",
+          "formula": "make + O + V (迫使某人做某事) + spend + 時間 + V-ing",
+          "core_trunk_en": "it made her spend three extra hours",
+          "core_trunk_zh": "它讓她多花了三個小時",
+          "sentence_evolution": {
+            "basic_version": "The software had errors, so she worked three extra hours.",
+            "upgrade_steps_zh": [
+              "① 用 Every time 引導重複發生的痛點",
+              "② 用 made her spend 帶出無奈的被動感"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Every time the software generated a weird image,",
+              "zh": "每次軟體生出怪圖時，",
+              "role": "connector"
+            },
+            {
+              "en": "it made her spend three extra hours",
+              "zh": "它就讓她多花三小時",
+              "role": "core"
+            },
+            {
+              "en": "fixing the mess by hand.",
+              "zh": "手動收拾殘局。",
+              "role": "modifier"
+            }
+          ],
+          "sentence_vocab": [
+            {
+              "t": "generate",
+              "zh": "產生、生成"
+            },
+            {
+              "t": "by hand",
+              "zh": "手動地"
+            }
+          ],
+          "why_used_zh": "用使役動詞 made 強調資深設計師是被爛工具「逼著」加班善後的無奈。",
+          "anti_literal_tip_zh": "別說 make her to spend，使役動詞 make 後面必須接原形動詞 spend。",
+          "grammar_tip_zh": "make + 受詞 + 原形 V；spend + 時間 + V-ing。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The sudden system crash made us stay late.",
+              "zh": "突如其來的系統當機害我們得晚下班。"
+            }
+          ]
+        }
+      ],
+      "curated_picks": [
+        {
+          "target_vault": "idiom",
+          "expr": "cut corners",
+          "zh": "偷工減料、走捷徑省錢",
+          "casual_alt": "do things cheaply",
+          "reason_badge": "💬 母語口頭禪",
+          "tag": "職場必備",
+          "grammar_node_id": "G07",
+          "example_en": "We shouldn't cut corners on safety just to save a few bucks.",
+          "why_used_zh": "比 save money 更生動，帶有「為了省錢而犧牲品質」的負面含意。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "take a toll on",
+          "zh": "對…造成嚴重消耗或損害",
+          "casual_alt": "hurt / exhaust",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "高頻搭配",
+          "grammar_node_id": "G07",
+          "example_en": "Working sixty hours a week will eventually take a toll on your health.",
+          "why_used_zh": "表達長期累積下來的負面消耗，比單純用 hurt 更有畫面感。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "Fair enough",
+          "zh": "好吧、說得有道理",
+          "casual_alt": "Okay, I agree",
+          "reason_badge": "💬 母語口頭禪",
+          "tag": "加拿大/英美口語",
+          "grammar_node_id": "G24",
+          "example_en": "Fair enough, let's try your idea first and see how it goes.",
+          "why_used_zh": "用來委婉認同對方的觀點，語氣自然不生硬。",
+          "is_regional_slang": true,
+          "region_badge": "🇨🇦 CA"
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "touch base",
+          "zh": "聯繫一下、碰頭確認近況",
+          "casual_alt": "contact / talk to",
+          "reason_badge": "💬 母語口頭禪",
+          "tag": "美式職場",
+          "grammar_node_id": "G01",
+          "example_en": "Let's touch base next Monday after you review the report.",
+          "why_used_zh": "美式職場極高頻用語，比 contact 更親切自然。",
+          "is_regional_slang": true,
+          "region_badge": "🇺🇸 US"
+        }
+      ],
+      "meta_tags": {
+        "accent_pair": "us_ca",
+        "voice_locales": [
+          "en-US",
+          "en-CA"
+        ],
+        "persona_dynamic": "厭世資深設計師 vs. 過度樂觀的新創 PM",
+        "topic": "AI automation cost paradox",
+        "conflict_type": "反直覺悖論（看似省錢實則代價高昂）",
+        "vibe": "urgent",
+        "characters": [
+          "Clara",
+          "Ruby"
+        ],
+        "regional_idioms": [
+          "cut corners",
+          "ballpark",
+          "touch base",
+          "Fair enough",
+          "No doubt",
+          "Sorry to bug you"
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "\"Sorry to bug you, Clara, but our new AI design tool just crashed again,\" Ruby said, rushing into the office. Last month, the startup's overly optimistic product manager had convinced everyone to cut corners by replacing their reliable freelance illustrators with a cheap automated platform. At first, the ballpark savings looked amazing on paper, and Ruby was thrilled about the fast results. However, the endless glitches soon started to take a toll on the entire team's daily schedule.",
+          "zh": "「Clara 不好意思打擾一下，但我們那個新 AI 設計工具剛剛又當掉了。」Ruby 邊衝進辦公室邊說。 上個月，這位過度樂觀的新創 PM 說服大家省成本，用便宜的自動化平台取代原本可靠的自由接案插畫師。 一開始帳面上粗估省下的錢看起來很漂亮，Ruby 也對這麼快就看到成果感到超興奮。 然而，層出不窮的小故障很快就開始拖垮整個團隊的日常進度。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Clara sighed, staring at the frustrating errors on her glowing screen. Every time the software generated a weird image, it made her spend three extra hours fixing the mess by hand. \"Fair enough, it's not perfect yet,\" Ruby admitted, \"but we can just come up with a quick patch before the client call.\" Clara shook her head, explaining that rushing a broken product would only cost them more money later.",
+          "zh": "Clara 嘆了口氣，盯著發亮螢幕上那些讓人火大的錯誤。 每次這套軟體生出怪圖，她就得再多花三個小時手動收拾殘局。 「好吧，它確實還不夠完美，」Ruby 承認，「但我們可以在跟客戶開會前先想個臨時補救辦法。」 Clara 搖搖頭，解釋說硬把半成品趕鴨子上架，之後只會讓他們賠更多錢。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Recent tech reports show this exact paradox is hitting companies worldwide in 2026. Firms that rely heavily on rushed automation often end up paying senior staff overtime to clean up the messy mistakes. \"No doubt we saved fifty bucks on software,\" Clara said, \"but we just burned five hundred dollars of my time.\" Ruby finally nodded, realizing that true efficiency means having reliable tools, not just cheap shortcuts. \"Let's touch base with our old freelancers right now.\"",
+          "zh": "最近的科技報告顯示 / 這個確切的悖論 / 正在 2026 年衝擊全球企業。 太依賴倉促上線自動化的公司，最後往往得付資深員工加班費來收拾這些爛攤子。 「我們在軟體上確實省了五十塊沒錯，」Clara 說，「但我們剛剛燒掉了我價值五百塊的時間。」 Ruby 終於點頭， / 體認到 / 真正的效率意味著擁有可靠的工具， / 不只是便宜的捷徑。 「我們現在就跟以前的自由接案者聯繫吧。」"
+        }
+      ],
+      "vocab_glossary": [
+        {
+          "word": "bug",
+          "lemma": "bug",
+          "pos": "vocab",
+          "level": "B1",
+          "zh_def": "打擾、煩",
+          "register_contrast": "",
+          "collocation_chunk": "bug"
+        },
+        {
+          "word": "cut corners",
+          "lemma": "cut corners",
+          "pos": "vocab",
+          "level": "B1",
+          "zh_def": "偷工減料、省成本走捷徑",
+          "register_contrast": "",
+          "collocation_chunk": "cut corners"
+        },
+        {
+          "word": "ballpark",
+          "lemma": "ballpark",
+          "pos": "vocab",
+          "level": "B1",
+          "zh_def": "粗估的、大概的",
+          "register_contrast": "",
+          "collocation_chunk": "ballpark"
+        },
+        {
+          "word": "take a toll on",
+          "lemma": "take a toll on",
+          "pos": "vocab",
+          "level": "B1",
+          "zh_def": "對…造成消耗或損害",
+          "register_contrast": "",
+          "collocation_chunk": "take a toll on"
+        },
+        {
+          "word": "Fair enough",
+          "lemma": "Fair enough",
+          "pos": "vocab",
+          "level": "B1",
+          "zh_def": "好吧、有道理",
+          "register_contrast": "",
+          "collocation_chunk": "Fair enough"
+        },
+        {
+          "word": "touch base",
+          "lemma": "touch base",
+          "pos": "vocab",
+          "level": "B1",
+          "zh_def": "聯繫、碰頭確認",
+          "register_contrast": "",
+          "collocation_chunk": "touch base"
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_1797570424541": {
+      "title": "Coffee, Running, and Tech Layoffs",
+      "track": "DAILY",
+      "level": "A2+",
+      "register_tone": "☕ 室友晨間閒聊 ｜ 英式冷幽默日常",
+      "word_count": 134,
+      "grammar_ids": [
+        "G01",
+        "G02",
+        "G07",
+        "G12"
+      ],
+      "summary_zh": "科技業大裁員潮來襲，早起室友與熬夜博士生在客廳展開一場帶點冷幽默的轉職討論。",
+      "key_blockers": [
+        {
+          "t": "staff",
+          "pos": "n.",
+          "zh": "全體員工、職員"
+        },
+        {
+          "t": "savings",
+          "pos": "n.",
+          "zh": "存款、積蓄"
+        }
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Marcus was still awake",
+            "at 6 a.m.",
+            "writing his university paper."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "Marcus 還醒著 / 在早上六點 / 寫他的大學論文。",
+          "nat_zh": "Marcus 早上六點還醒著在趕論文。",
+          "glosses": [
+            {
+              "t": "awake",
+              "zh": "醒著的",
+              "hl": 0
+            },
+            {
+              "t": "paper",
+              "zh": "論文、報告",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "His roommate Julian",
+            "came back from a morning run",
+            "with big news."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "他的室友 Julian / 從晨跑回來 / 帶著大消息。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "roommate",
+              "zh": "室友",
+              "hl": 0
+            },
+            {
+              "t": "came",
+              "l": "come",
+              "zh": "來",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "\"Over 162,000 tech workers",
+            "lost their jobs this month,\"",
+            "Julian said."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "「超過十六萬兩千名科技業員工 / 這個月丟了工作，」 / Julian 說。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "workers",
+              "l": "worker",
+              "zh": "員工、工作者",
+              "hl": 0
+            },
+            {
+              "t": "lost",
+              "l": "lose",
+              "zh": "失去",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Big companies like Amazon and Oracle",
+            "are cutting staff",
+            "to buy AI computers."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "像亞馬遜和甲骨文這樣的大公司 / 正在裁減員工 / 為了買 AI 電腦。",
+          "nat_zh": "像亞馬遜和甲骨文這種大公司正在裁員，把錢拿去買 AI 電腦。",
+          "glosses": [
+            {
+              "t": "cutting",
+              "l": "cut",
+              "zh": "裁減、削減",
+              "hl": 1
+            },
+            {
+              "t": "staff",
+              "zh": "員工",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G02",
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Julian works in tech,",
+            "so he feels a bit worried."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "Julian 在科技業工作， / 所以他覺得有點擔心。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "worried",
+              "zh": "擔心的",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "\"My friend in Toronto",
+            "just got a 6 a.m. email,\"",
+            "he sighed."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "「我在多倫多的朋友 / 剛收到一封早上六點的信，」 / 他嘆氣說。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "got",
+              "l": "get",
+              "zh": "收到",
+              "hl": 0
+            },
+            {
+              "t": "sighed",
+              "l": "sigh",
+              "zh": "嘆氣",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Now, many workers",
+            "are using their savings",
+            "to start small businesses."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "現在，許多員工 / 正在動用他們的存款 / 來創辦小生意。",
+          "nat_zh": "現在很多員工都拿出積蓄來做小生意。",
+          "glosses": [
+            {
+              "t": "savings",
+              "zh": "存款、積蓄",
+              "hl": 1
+            },
+            {
+              "t": "businesses",
+              "l": "business",
+              "zh": "生意、事業",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G02",
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Others are doing delivery jobs,",
+            "even if they used to",
+            "turn down that kind of work."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "其他人正在做外送工作， / 即使他們過去常常 / 拒絕那種工作。",
+          "nat_zh": "其他人則跑去送外送，就算以前他們都會拒絕這類工作。",
+          "glosses": [
+            {
+              "t": "delivery",
+              "zh": "外送、配送",
+              "hl": 0
+            },
+            {
+              "t": "turn down",
+              "zh": "拒絕、回絕",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G12"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "\"Maybe starting a small shop",
+            "is worthwhile,\"",
+            "Marcus said, half asleep."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "「也許開一間小店 / 是值得的，」 / Marcus 半夢半醒地說。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "worthwhile",
+              "zh": "值得的",
+              "hl": 1
+            },
+            {
+              "t": "asleep",
+              "zh": "睡著的",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G17"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "\"You always give great feedback",
+            "on my terrible coffee.\""
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "「你總是給很棒的意見 / 針對我難喝的咖啡。」",
+          "nat_zh": "「你對我煮的難喝咖啡總是很會給意見。」",
+          "glosses": [
+            {
+              "t": "feedback",
+              "zh": "意見、回饋",
+              "hl": 1
+            },
+            {
+              "t": "terrible",
+              "zh": "糟糕的、難喝的",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Julian laughed",
+            "and shook his head."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "Julian 笑了 / 並搖了搖頭。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "shook",
+              "l": "shake",
+              "zh": "搖動",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G16"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "\"I like running in the cold, Marcus,",
+            "not selling espresso at dawn.\""
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "「我喜歡在冷天裡跑步，Marcus， / 而不是在黎明時賣濃縮咖啡。」",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "dawn",
+              "zh": "黎明、清晨",
+              "hl": 0
+            }
+          ],
+          "g": [
+            "G07"
+          ]
+        }
+      ],
+      "collocations": [
+        "cut staff",
+        "turn down",
+        "give feedback"
+      ],
+      "read_to_speak_prompt_zh": "用 1 句簡單英文說出科技業員工被裁員後都在做什麼",
+      "read_to_speak_starter": "Many laid-off tech workers are...",
+      "read_to_speak_anti_literal_zh": "別直譯「用自己的錢開小店」，用 use their savings to start small businesses 更道地。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why are big tech companies like Amazon and Oracle cutting staff?",
+          "options": [
+            "To buy AI computers",
+            "To open small coffee shops",
+            "To hire more delivery drivers"
+          ],
+          "answer": "To buy AI computers",
+          "evidence_p_id": "p1",
+          "evidence_quote": "Big companies like Amazon and Oracle are cutting staff to buy AI computers.",
+          "logic_explanation_zh": "第一段最後一句明確指出，大公司裁員是為了購買 AI 電腦。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What are some laid-off workers doing now?",
+          "options": [
+            "Going back to university",
+            "Using their savings to start small businesses",
+            "Moving to Toronto for a run"
+          ],
+          "answer": "Using their savings to start small businesses",
+          "evidence_p_id": "p2",
+          "evidence_quote": "Now, many workers are using their savings to start small businesses.",
+          "logic_explanation_zh": "第二段提到許多員工正拿出存款創辦小生意，或去做外送工作。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "How does Julian feel about selling coffee at dawn?",
+          "options": [
+            "He thinks it is worthwhile.",
+            "He does not want to do it.",
+            "He already started a shop."
+          ],
+          "answer": "He does not want to do it.",
+          "evidence_p_id": "p3",
+          "evidence_quote": "I like running in the cold, Marcus, not selling espresso at dawn.",
+          "logic_explanation_zh": "Julian 笑著搖頭說他喜歡在冷天跑步，不想一大早賣咖啡。"
+        }
+      ],
+      "xray_sentences": [],
+      "curated_picks": [
+        {
+          "target_vault": "idiom",
+          "expr": "turn down",
+          "zh": "拒絕、回絕",
+          "casual_alt": "say no to",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "工作與機會",
+          "grammar_node_id": "G01",
+          "example_en": "Others are doing delivery jobs, even if they used to turn down that kind of work.",
+          "why_used_zh": "比直接用 refuse 更口語自然，常用於拒絕工作或邀約。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "word",
+          "expr": "worthwhile",
+          "zh": "值得花時間或精力做的",
+          "casual_alt": "worth it",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "日常評價",
+          "grammar_node_id": "G17",
+          "example_en": "Maybe starting a small shop is worthwhile.",
+          "why_used_zh": "用來替代簡單的 good，精準表達「值得投入」。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "word",
+          "expr": "feedback",
+          "zh": "意見、回饋（不可數）",
+          "casual_alt": "advice / thoughts",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "職場溝通",
+          "grammar_node_id": "G01",
+          "example_en": "You always give great feedback on my terrible coffee.",
+          "why_used_zh": "注意 feedback 不可數，常搭配動詞 give，不加 s。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        }
+      ],
+      "meta_tags": {
+        "accent_pair": "au_ca",
+        "voice_locales": [
+          "en-AU",
+          "en-CA"
+        ],
+        "persona_dynamic": "熬夜趕論文的博士生 vs. 早起晨跑的室友",
+        "topic": "Tech Layoffs & Career Pivot",
+        "conflict_type": "雙面利弊拉鋸（沒有絕對好壞的真實兩難）",
+        "vibe": "dry_humor",
+        "characters": [
+          "Marcus",
+          "Julian"
+        ],
+        "regional_idioms": []
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Marcus was still awake at 6 a.m. writing his university paper. His roommate Julian came back from a morning run with big news. \"Over 162,000 tech workers lost their jobs this month,\" Julian said. Big companies like Amazon and Oracle are cutting staff to buy AI computers.",
+          "zh": "Marcus 早上六點還醒著在趕論文。 他的室友 Julian / 從晨跑回來 / 帶著大消息。 「超過十六萬兩千名科技業員工 / 這個月丟了工作，」 / Julian 說。 像亞馬遜和甲骨文這種大公司正在裁員，把錢拿去買 AI 電腦。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Julian works in tech, so he feels a bit worried. \"My friend in Toronto just got a 6 a.m. email,\" he sighed. Now, many workers are using their savings to start small businesses. Others are doing delivery jobs, even if they used to turn down that kind of work.",
+          "zh": "Julian 在科技業工作， / 所以他覺得有點擔心。 「我在多倫多的朋友 / 剛收到一封早上六點的信，」 / 他嘆氣說。 現在很多員工都拿出積蓄來做小生意。 其他人則跑去送外送，就算以前他們都會拒絕這類工作。"
+        },
+        {
+          "p_id": "p3",
+          "text": "\"Maybe starting a small shop is worthwhile,\" Marcus said, half asleep. \"You always give great feedback on my terrible coffee.\" Julian laughed and shook his head. \"I like running in the cold, Marcus, not selling espresso at dawn.\"",
+          "zh": "「也許開一間小店 / 是值得的，」 / Marcus 半夢半醒地說。 「你對我煮的難喝咖啡總是很會給意見。」 Julian 笑了 / 並搖了搖頭。 「我喜歡在冷天裡跑步，Marcus， / 而不是在黎明時賣濃縮咖啡。」"
+        }
+      ],
+      "vocab_glossary": [
+        {
+          "word": "cutting",
+          "lemma": "cut",
+          "pos": "vocab",
+          "level": "A2+",
+          "zh_def": "裁減、削減",
+          "register_contrast": "",
+          "collocation_chunk": "cutting"
+        },
+        {
+          "word": "savings",
+          "lemma": "savings",
+          "pos": "vocab",
+          "level": "A2+",
+          "zh_def": "存款、積蓄",
+          "register_contrast": "",
+          "collocation_chunk": "savings"
+        },
+        {
+          "word": "turn down",
+          "lemma": "turn down",
+          "pos": "vocab",
+          "level": "A2+",
+          "zh_def": "拒絕、回絕",
+          "register_contrast": "",
+          "collocation_chunk": "turn down"
+        },
+        {
+          "word": "worthwhile",
+          "lemma": "worthwhile",
+          "pos": "vocab",
+          "level": "A2+",
+          "zh_def": "值得的",
+          "register_contrast": "",
+          "collocation_chunk": "worthwhile"
+        },
+        {
+          "word": "feedback",
+          "lemma": "feedback",
+          "pos": "vocab",
+          "level": "A2+",
+          "zh_def": "意見、回饋",
+          "register_contrast": "",
+          "collocation_chunk": "feedback"
+        }
+      ],
+      "schemaVersion": 2,
+      "sources": [
+        {
+          "title": "theguardian.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQvpj54NEfLBQXeUjSVi9PKznVgBoxjPHzTQjQkpB4tL8KQuJ9wY9i1q5tOf5OiiphSuG9i_kXur4wVExwnVFLL6v4zOqr9j1D5OMJhjcsCBF3OZvs1mH48a5EPf59KbYFP4YfGfLNWXpM37Oj5-wVd_dvVlThyiR6PNV7iWB1vh_Y_nR_9A=="
+        },
+        {
+          "title": "execmag.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdm0YvW0JyU6GYiaI2lzX0naP6zN0s4nGDcLsBvIraAlp9-qG4RzUqiMjD_chfG6p9FzryC9QAf_jatE5TgGNiQZ7NG3fuCo2HHa8xeAoXndavup83R6BJPCra0R2QMe-xtF-tXtt0N9DmI-aS8QBjblG5hVlPKoHqqXeq_9B1dUt5uAyPVWs7ZJCrcli1_P5--A=="
+        }
+      ]
+    },
+    "hist_reading_reading_1797513766015": {
+      "title": "The AI Infrastructure Boom: Growth Engine or Financial Risk?",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "📰 財經時事分析 ｜ IELTS 學術閱讀議論文",
+      "word_count": 349,
+      "grammar_ids": [
+        "G04",
+        "G05",
+        "G12",
+        "G18",
+        "G20"
+      ],
+      "summary_zh": "全球AI投資推升貿易與基建支出，但高利率與電力瓶頸引發泡沫與風險爭論。",
+      "key_blockers": [
+        {
+          "t": "headwinds",
+          "pos": "n.",
+          "zh": "逆風、阻礙"
+        },
+        {
+          "t": "depreciation",
+          "pos": "n.",
+          "zh": "折舊、貶值"
+        },
+        {
+          "t": "bottlenecks",
+          "pos": "n.",
+          "zh": "瓶頸、卡關處"
+        }
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Global economic forecasts for 2027",
+            "reveal a growing tension",
+            "between surging artificial intelligence spending",
+            "and persistent structural headwinds."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "2027年全球經濟預測 / 揭示日益加劇的緊張關係 / 在激增的AI支出之間 / 與持續的結構性逆風",
+          "nat_zh": "2027年全球經濟預測顯示，激增的AI支出與持續的結構性逆風之間正產生矛盾。",
+          "glosses": [
+            {
+              "t": "forecasts",
+              "l": "forecast",
+              "zh": "預測"
+            },
+            {
+              "t": "surging",
+              "l": "surge",
+              "zh": "激增、暴漲"
+            },
+            {
+              "t": "headwinds",
+              "l": "headwind",
+              "zh": "逆風、阻礙",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "On December 17, 2026,",
+            "credit insurer Atradius projected",
+            "that global GDP growth would edge up",
+            "from 2.7% in 2026 to 3.0% in 2027,",
+            "yet it revised its 2027 outlook downward",
+            "due to stubborn energy prices",
+            "and heavy reliance on the AI investment boom."
+          ],
+          "core_idx": [
+            1,
+            4
+          ],
+          "lit_zh": "2026年12月17日 / 信用保險公司Atradius預測 / 全球GDP成長將微幅上升 / 從2026年2.7%升至2027年3.0% / 但它下修了2027年展望 / 因為居高不下的能源價格 / 與對AI投資熱潮的高度依賴",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "projected",
+              "l": "project",
+              "zh": "預測、預估"
+            },
+            {
+              "t": "edge up",
+              "zh": "微幅上升",
+              "hl": 1
+            },
+            {
+              "t": "reliance",
+              "zh": "依賴"
+            }
+          ],
+          "g": [
+            "G06",
+            "G12"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Chief Economist John Lorié noted",
+            "that AI-driven demand helped global trade expand by 5.5% in 2026",
+            "despite Middle East conflict disruptions and US tariffs,",
+            "though this pace is unlikely to last."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "首席經濟學家John Lorié指出 / AI驅動的需求幫助全球貿易在2026年擴張5.5% / 儘管有中東衝突干擾與美國關稅 / 不過這步調不太可能持續",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "disruptions",
+              "l": "disruption",
+              "zh": "中斷、干擾"
+            },
+            {
+              "t": "tariffs",
+              "l": "tariff",
+              "zh": "關稅"
+            }
+          ],
+          "g": [
+            "G06",
+            "G20"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Earlier that month,",
+            "the OECD Economic Outlook issued a similar warning,",
+            "pointing to rising long-term interest rates",
+            "and potential sharp repricing in financial markets."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "該月稍早 / OECD經濟展望發布類似警告 / 指出長期利率上升 / 與金融市場可能出現劇烈重新定價",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "issued",
+              "l": "issue",
+              "zh": "發布、發出"
+            },
+            {
+              "t": "repricing",
+              "zh": "重新定價"
+            }
+          ],
+          "g": [
+            "G18"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Behind these macroeconomic figures",
+            "lies a dramatic shift",
+            "in physical infrastructure and corporate risk."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在這些總體經濟數據背後 / 存在著劇烈的轉變 / 在實體基礎建設與企業風險上",
+          "nat_zh": "這些總體經濟數據背後，反映的是實體基建與企業風險的劇變。",
+          "glosses": [
+            {
+              "t": "macroeconomic",
+              "zh": "總體經濟的"
+            },
+            {
+              "t": "infrastructure",
+              "zh": "基礎建設"
+            }
+          ],
+          "g": [
+            "G22"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Preliminary FactSet data released on December 14, 2026,",
+            "showed that data centers now account for 13.1%",
+            "of US private non-residential construction spending,",
+            "nearly double the 7.0% share recorded a year earlier."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "2026年12月14日發布的FactSet初步數據 / 顯示資料中心現在佔13.1% / 美國民間非住宅建築支出的 / 幾乎是一年前7.0%佔比的兩倍",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "account for",
+              "zh": "佔（比例）",
+              "hl": 1
+            },
+            {
+              "t": "recorded",
+              "l": "record",
+              "zh": "記錄"
+            }
+          ],
+          "g": [
+            "G14",
+            "G18"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "However, monthly construction growth has slowed",
+            "for two consecutive months",
+            "as developers confront higher financing costs",
+            "and electricity supply bottlenecks."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "然而，單月建築成長已放緩 / 連續兩個月 / 因為開發商面臨更高的融資成本 / 與電力供應瓶頸",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "consecutive",
+              "zh": "連續的"
+            },
+            {
+              "t": "confront",
+              "zh": "面臨、面對"
+            },
+            {
+              "t": "bottlenecks",
+              "l": "bottleneck",
+              "zh": "瓶頸"
+            }
+          ],
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "To mitigate these operational and regulatory pressures,",
+            "major chipmakers are rethinking",
+            "how hardware is deployed."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "為了減輕這些營運與法規壓力 / 主要晶片製造商正在重新思考 / 硬體如何部署",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "mitigate",
+              "zh": "減輕、緩和",
+              "hl": 1
+            },
+            {
+              "t": "deployed",
+              "l": "deploy",
+              "zh": "部署、配置"
+            }
+          ],
+          "g": [
+            "G04",
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Nvidia CEO Jensen Huang announced on December 10",
+            "that the company will retain ownership",
+            "of advanced Vera Rubin AI systems leased to regional cloud providers,",
+            "a move designed to prevent unauthorized export-control diversion",
+            "while shifting hardware depreciation risk onto Nvidia itself."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "輝達執行長黃仁勳於12月10日宣布 / 公司將保留所有權 / 租給區域雲端業者的先進Vera Rubin AI系統的 / 這項舉措旨在防止未經授權的出口管制轉移 / 同時將硬體折舊風險轉嫁給輝達自身",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "retain",
+              "zh": "保留"
+            },
+            {
+              "t": "diversion",
+              "zh": "轉移、分流"
+            },
+            {
+              "t": "depreciation",
+              "zh": "折舊"
+            }
+          ],
+          "g": [
+            "G06",
+            "G18"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "This capital-intensive race has sparked sharp debate",
+            "among industry practitioners",
+            "over whether current valuations are sustainable."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這場資本密集的競賽引發激烈辯論 / 在業界從業人員之間 / 關於目前的估值是否可持續",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "sparked",
+              "l": "spark",
+              "zh": "引發、激起"
+            },
+            {
+              "t": "valuations",
+              "l": "valuation",
+              "zh": "估值"
+            }
+          ],
+          "g": [
+            "G03",
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "When Broadcom posted record fourth-quarter revenue of $35.44 billion on December 9—",
+            "with AI revenue surging 245% to $22.3 billion—",
+            "it raised its 2027 AI semiconductor forecast to $125 billion."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "當博通在12月9日公布創紀錄的第四季營收354.4億美元時— / 隨著AI營收暴增245%至223億美元— / 它將2027年AI半導體預測上調至1250億美元",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "posted",
+              "l": "post",
+              "zh": "公布（財報）"
+            },
+            {
+              "t": "revenue",
+              "zh": "營收"
+            }
+          ],
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "For Alistair, an Australian cloud infrastructure lead,",
+            "such figures justify aggressive expansion,",
+            "even if teams must come up with rapid workarounds",
+            "for power shortages."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "對澳洲雲端基建主管Alistair來說 / 這樣的數字合理化了積極擴張 / 即使團隊必須想出快速變通辦法 / 來應對電力短缺",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "justify",
+              "zh": "使…合理化"
+            },
+            {
+              "t": "come up with",
+              "zh": "想出（辦法）",
+              "hl": 1
+            },
+            {
+              "t": "workarounds",
+              "l": "workaround",
+              "zh": "變通辦法"
+            }
+          ],
+          "g": [
+            "G12"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "By contrast, Maeve, a Wellington-based freelance financial analyst,",
+            "remains keen to stress",
+            "that flexible capital allocation matters more than headline growth."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "相比之下，駐威靈頓的自由接案金融分析師Maeve / 仍熱衷於強調 / 靈活的資本配置比表面成長更重要",
+          "nat_zh": "相比之下，威靈頓的自由接案分析師Maeve則強調，靈活的資本配置比帳面成長更重要。",
+          "glosses": [
+            {
+              "t": "keen",
+              "zh": "熱衷的、敏銳的"
+            },
+            {
+              "t": "flexible",
+              "zh": "靈活的、有彈性的",
+              "hl": 1
+            },
+            {
+              "t": "allocation",
+              "zh": "配置、分配"
+            }
+          ],
+          "g": [
+            "G06",
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "She argues that if borrowing costs stay elevated,",
+            "smaller operators may struggle to absorb the financial shock."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "她主張如果借貸成本維持高檔 / 較小的業者可能難以吸收這場財務衝擊",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "elevated",
+              "zh": "處於高檔的"
+            },
+            {
+              "t": "absorb",
+              "zh": "吸收、承受"
+            }
+          ],
+          "g": [
+            "G13",
+            "G20"
+          ]
+        }
+      ],
+      "collocations": [
+        "structural headwinds",
+        "account for",
+        "mitigate pressures",
+        "come up with workarounds",
+        "flexible capital allocation"
+      ],
+      "read_to_speak_prompt_zh": "請用英文簡述：為什麼雖然AI投資帶動經濟成長，但專家與分析師仍對2027年感到擔憂？",
+      "read_to_speak_starter": "While AI spending has boosted global trade and...",
+      "read_to_speak_anti_literal_zh": "別直譯「因為電不夠」，改用 electricity supply bottlenecks 或 power shortages。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Atradius increased its 2027 global GDP growth forecast because of strong AI investment.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "evidence_p_id": "p1",
+          "evidence_quote": "yet it revised its 2027 outlook downward due to stubborn energy prices and heavy reliance on the AI investment boom.",
+          "paraphrase_pairs": [
+            "increased its 2027 forecast ↔ revised its 2027 outlook downward"
+          ],
+          "logic_explanation_zh": "原文明確指出Atradius「下修」2027年展望，與題目說的「調升」完全相反。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "TFNG",
+          "question": "Nvidia's decision to keep ownership of its Vera Rubin systems eliminates all financial risk for the company.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "evidence_p_id": "p2",
+          "evidence_quote": "while shifting hardware depreciation risk onto Nvidia itself.",
+          "paraphrase_pairs": [
+            "eliminates all financial risk ↔ shifting hardware depreciation risk onto Nvidia"
+          ],
+          "logic_explanation_zh": "保留所有權反而把硬體折舊風險轉嫁到輝達自己身上，並非消除所有風險。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What does Maeve emphasize as being more critical than headline growth?",
+          "options": [
+            "Rapidly expanding cloud infrastructure",
+            "Adaptable distribution of financial resources",
+            "Lowering semiconductor revenue forecasts",
+            "Eliminating regional export controls"
+          ],
+          "answer": "Adaptable distribution of financial resources",
+          "evidence_p_id": "p3",
+          "evidence_quote": "that flexible capital allocation matters more than headline growth.",
+          "paraphrase_pairs": [
+            "Adaptable distribution of financial resources ↔ flexible capital allocation"
+          ],
+          "logic_explanation_zh": "Maeve強調「靈活的資本配置」比表面成長重要，選項B為同義替換。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "original_sentence": "On December 17, 2026, credit insurer Atradius projected that global GDP growth would edge up from 2.7% in 2026 to 3.0% in 2027, yet it revised its 2027 outlook downward due to stubborn energy prices and heavy reliance on the AI investment boom.",
+          "grammar_tag": "#讓步與對比",
+          "formula": "S1 + projected that..., yet + S2 + revised... due to...",
+          "core_trunk_en": "Atradius projected growth, yet it revised its outlook downward.",
+          "core_trunk_zh": "Atradius預測成長，但仍下修了展望。",
+          "sentence_evolution": {
+            "basic_version": "Atradius predicted growth, but it lowered its 2027 forecast.",
+            "upgrade_steps_zh": [
+              "① 用 projected that... 取代 predicted",
+              "② 用 yet 連接對比子句，搭配 due to 引出原因"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "credit insurer Atradius projected that...",
+              "zh": "Atradius預測…",
+              "role": "core"
+            },
+            {
+              "en": "yet it revised its 2027 outlook downward",
+              "zh": "但它下修了2027年展望",
+              "role": "connector"
+            },
+            {
+              "en": "due to stubborn energy prices...",
+              "zh": "因為居高不下的能源價格",
+              "role": "modifier"
+            }
+          ],
+          "sentence_vocab": [
+            {
+              "t": "edge up",
+              "zh": "微幅上升"
+            },
+            {
+              "t": "stubborn",
+              "zh": "居高不下的"
+            }
+          ],
+          "why_used_zh": "用 yet 製造轉折，精準呈現「數據微升但展望下修」的矛盾。",
+          "anti_literal_tip_zh": "「下修展望」別說 lower the view，用 revise outlook downward。",
+          "grammar_tip_zh": "due to 後面只能接名詞片語，不可接完整子句。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Sales edged up, yet we revised our target downward due to rising costs.",
+              "zh": "業績微升，但因成本上升我們仍下修目標。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "original_sentence": "To mitigate these operational and regulatory pressures, major chipmakers are rethinking how hardware is deployed.",
+          "grammar_tag": "#不定詞表目的",
+          "formula": "To + V (目的), S + V + how + S + be + p.p.",
+          "core_trunk_en": "Major chipmakers are rethinking how hardware is deployed.",
+          "core_trunk_zh": "晶片大廠正重新思考硬體如何部署。",
+          "sentence_evolution": {
+            "basic_version": "Chipmakers want to reduce pressure, so they rethink hardware use.",
+            "upgrade_steps_zh": [
+              "① 句首用 To mitigate... 精簡表達目的",
+              "② 用 how hardware is deployed 名詞子句作受詞"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "To mitigate these operational and regulatory pressures,",
+              "zh": "為了減輕這些營運與法規壓力",
+              "role": "modifier"
+            },
+            {
+              "en": "major chipmakers are rethinking",
+              "zh": "主要晶片商正重新思考",
+              "role": "core"
+            },
+            {
+              "en": "how hardware is deployed.",
+              "zh": "硬體如何部署",
+              "role": "core"
+            }
+          ],
+          "sentence_vocab": [
+            {
+              "t": "mitigate",
+              "zh": "減輕、緩和"
+            },
+            {
+              "t": "deploy",
+              "zh": "部署、配置"
+            }
+          ],
+          "why_used_zh": "To + V 放句首開門見山點出商業決策背後的動機。",
+          "anti_literal_tip_zh": "「減輕壓力」用 mitigate pressures 比 reduce pressures 更專業。",
+          "grammar_tip_zh": "名詞子句 how hardware is deployed 須用直述句語序。",
+          "portable_examples": [
+            {
+              "scene": "商務",
+              "en": "To mitigate supply risks, we are rethinking how inventory is stored.",
+              "zh": "為降低供應風險，我們正重新檢視庫存方式。"
+            }
+          ]
+        }
+      ],
+      "curated_picks": [
+        {
+          "target_vault": "word",
+          "expr": "mitigate",
+          "zh": "減輕、緩和（風險或壓力）",
+          "casual_alt": "reduce / ease",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "IELTS高頻",
+          "grammar_node_id": "G07",
+          "example_en": "To mitigate these operational and regulatory pressures, major chipmakers are rethinking how hardware is deployed.",
+          "why_used_zh": "IELTS寫作與商務報告必備，精準替換平庸的 reduce。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "account for",
+          "zh": "佔（某比例或數量）",
+          "casual_alt": "make up",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "數據描寫",
+          "grammar_node_id": "G01",
+          "example_en": "Data centers now account for 13.1% of US private non-residential construction spending.",
+          "why_used_zh": "描述圖表與百分比數據時最道地的學術動詞片語。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "come up with",
+          "zh": "想出（辦法、點子）",
+          "casual_alt": "think of",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "實用片語",
+          "grammar_node_id": "G08",
+          "example_en": "Teams must come up with rapid workarounds for power shortages.",
+          "why_used_zh": "比 think of 更有「克服困難想出對策」的畫面感。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "word",
+          "expr": "edge up",
+          "zh": "微幅上升、緩步走高",
+          "casual_alt": "go up slightly",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "財經趨勢",
+          "grammar_node_id": "G06",
+          "example_en": "Global GDP growth would edge up from 2.7% in 2026 to 3.0% in 2027.",
+          "why_used_zh": "比 go up slightly 更簡潔，常見於經濟新聞與圖表作文。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "word",
+          "expr": "flexible",
+          "zh": "靈活的、有彈性的",
+          "casual_alt": "adaptable",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "核心詞彙",
+          "grammar_node_id": "G14",
+          "example_en": "Flexible capital allocation matters more than headline growth.",
+          "why_used_zh": "搭配 capital allocation 或 schedule 皆極為自然。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        }
+      ],
+      "meta_tags": {
+        "accent_pair": "nz_au",
+        "voice_locales": [
+          "en-NZ",
+          "en-AU"
+        ],
+        "persona_dynamic": "精打細算的自由接案者 vs. 臨時改需求的甲方窗口",
+        "topic": "AI基建熱潮與2027全球經濟風險",
+        "conflict_type": "世代或跨文化對同一現象的逆向解讀",
+        "vibe": "witty_banter",
+        "characters": [
+          "Maeve",
+          "Alistair"
+        ],
+        "regional_idioms": [
+          "keen"
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Global economic forecasts for 2027 reveal a growing tension between surging artificial intelligence spending and persistent structural headwinds. On December 17, 2026, credit insurer Atradius projected that global GDP growth would edge up from 2.7% in 2026 to 3.0% in 2027, yet it revised its 2027 outlook downward due to stubborn energy prices and heavy reliance on the AI investment boom. Chief Economist John Lorié noted that AI-driven demand helped global trade expand by 5.5% in 2026 despite Middle East conflict disruptions and US tariffs, though this pace is unlikely to last. Earlier that month, the OECD Economic Outlook issued a similar warning, pointing to rising long-term interest rates and potential sharp repricing in financial markets.",
+          "zh": "2027年全球經濟預測顯示，激增的AI支出與持續的結構性逆風之間正產生矛盾。 2026年12月17日 / 信用保險公司Atradius預測 / 全球GDP成長將微幅上升 / 從2026年2.7%升至2027年3.0% / 但它下修了2027年展望 / 因為居高不下的能源價格 / 與對AI投資熱潮的高度依賴 首席經濟學家John Lorié指出 / AI驅動的需求幫助全球貿易在2026年擴張5.5% / 儘管有中東衝突干擾與美國關稅 / 不過這步調不太可能持續 該月稍早 / OECD經濟展望發布類似警告 / 指出長期利率上升 / 與金融市場可能出現劇烈重新定價"
+        },
+        {
+          "p_id": "p2",
+          "text": "Behind these macroeconomic figures lies a dramatic shift in physical infrastructure and corporate risk. Preliminary FactSet data released on December 14, 2026, showed that data centers now account for 13.1% of US private non-residential construction spending, nearly double the 7.0% share recorded a year earlier. However, monthly construction growth has slowed for two consecutive months as developers confront higher financing costs and electricity supply bottlenecks. To mitigate these operational and regulatory pressures, major chipmakers are rethinking how hardware is deployed. Nvidia CEO Jensen Huang announced on December 10 that the company will retain ownership of advanced Vera Rubin AI systems leased to regional cloud providers, a move designed to prevent unauthorized export-control diversion while shifting hardware depreciation risk onto Nvidia itself.",
+          "zh": "這些總體經濟數據背後，反映的是實體基建與企業風險的劇變。 2026年12月14日發布的FactSet初步數據 / 顯示資料中心現在佔13.1% / 美國民間非住宅建築支出的 / 幾乎是一年前7.0%佔比的兩倍 然而，單月建築成長已放緩 / 連續兩個月 / 因為開發商面臨更高的融資成本 / 與電力供應瓶頸 為了減輕這些營運與法規壓力 / 主要晶片製造商正在重新思考 / 硬體如何部署 輝達執行長黃仁勳於12月10日宣布 / 公司將保留所有權 / 租給區域雲端業者的先進Vera Rubin AI系統的 / 這項舉措旨在防止未經授權的出口管制轉移 / 同時將硬體折舊風險轉嫁給輝達自身"
+        },
+        {
+          "p_id": "p3",
+          "text": "This capital-intensive race has sparked sharp debate among industry practitioners over whether current valuations are sustainable. When Broadcom posted record fourth-quarter revenue of $35.44 billion on December 9— with AI revenue surging 245% to $22.3 billion— it raised its 2027 AI semiconductor forecast to $125 billion. For Alistair, an Australian cloud infrastructure lead, such figures justify aggressive expansion, even if teams must come up with rapid workarounds for power shortages. By contrast, Maeve, a Wellington-based freelance financial analyst, remains keen to stress that flexible capital allocation matters more than headline growth. She argues that if borrowing costs stay elevated, smaller operators may struggle to absorb the financial shock.",
+          "zh": "這場資本密集的競賽引發激烈辯論 / 在業界從業人員之間 / 關於目前的估值是否可持續 當博通在12月9日公布創紀錄的第四季營收354.4億美元時— / 隨著AI營收暴增245%至223億美元— / 它將2027年AI半導體預測上調至1250億美元 對澳洲雲端基建主管Alistair來說 / 這樣的數字合理化了積極擴張 / 即使團隊必須想出快速變通辦法 / 來應對電力短缺 相比之下，威靈頓的自由接案分析師Maeve則強調，靈活的資本配置比帳面成長更重要。 她主張如果借貸成本維持高檔 / 較小的業者可能難以吸收這場財務衝擊"
+        }
+      ],
+      "vocab_glossary": [
+        {
+          "word": "headwinds",
+          "lemma": "headwind",
+          "pos": "vocab",
+          "level": "B2",
+          "zh_def": "逆風、阻礙",
+          "register_contrast": "",
+          "collocation_chunk": "headwinds"
+        },
+        {
+          "word": "edge up",
+          "lemma": "edge up",
+          "pos": "vocab",
+          "level": "B2",
+          "zh_def": "微幅上升",
+          "register_contrast": "",
+          "collocation_chunk": "edge up"
+        },
+        {
+          "word": "account for",
+          "lemma": "account for",
+          "pos": "vocab",
+          "level": "B2",
+          "zh_def": "佔（比例）",
+          "register_contrast": "",
+          "collocation_chunk": "account for"
+        },
+        {
+          "word": "mitigate",
+          "lemma": "mitigate",
+          "pos": "vocab",
+          "level": "B2",
+          "zh_def": "減輕、緩和",
+          "register_contrast": "",
+          "collocation_chunk": "mitigate"
+        },
+        {
+          "word": "come up with",
+          "lemma": "come up with",
+          "pos": "vocab",
+          "level": "B2",
+          "zh_def": "想出（辦法）",
+          "register_contrast": "",
+          "collocation_chunk": "come up with"
+        },
+        {
+          "word": "flexible",
+          "lemma": "flexible",
+          "pos": "vocab",
+          "level": "B2",
+          "zh_def": "靈活的、有彈性的",
+          "register_contrast": "",
+          "collocation_chunk": "flexible"
+        }
+      ],
+      "schemaVersion": 2,
+      "sources": [
+        {
+          "title": "taiwannews.com.tw",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHSucI4txrY2my9Ozf1XjwCAFtzBmiqUjuIyZ4JPP0LcPKb_uVIQD_19ed7hzmYujnESK0Zma7OXniixHF1uT2Tq7lr7nxoybRJh5FkaJp0PmuPTnlPK7lt2IcnchvLPWmk9A=="
+        },
+        {
+          "title": "growbeansprout.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGssaJcIVLQL-5w_R6Mm-auHw_zzGEfLaKc8ox48XCHiGcwECAyTUy4mBi_qsRntZUVl4MqQk2OzWfHVrL16bXrf7715azaK-GsycA7XUcLriaEmJ_9NyGYnbizk3DGWU_s_pz2X20B1FDEX1UK8w=="
+        }
+      ]
+    },
+    "hist_listening_listening_1797569877662": {
+      "examType": "toeic_sets",
+      "level": "A2+",
+      "title": "System Migration Firefighting",
+      "accent": "GB",
+      "baseRate": 0.9,
+      "meta_tags": {
+        "accent_pair": "nz_au",
+        "voice_locales": [
+          "en-NZ",
+          "en-AU"
+        ],
+        "persona_dynamic": "jaded senior designer vs overly optimistic startup PM",
+        "topic": "system migration firefighting",
+        "conflict_type": "polite disagreement under limited resources",
+        "vibe": "dry_humor",
+        "characters": [
+          "Phoebe",
+          "Nolan"
+        ],
+        "regional_idioms": [
+          "no worries",
+          "cheers"
+        ],
+        "grammar_ids": [
+          "present_simple",
+          "modal_should"
+        ]
+      },
+      "sets": [
+        {
+          "setIndex": 1,
+          "contextLabel": "Set 1 · 系統切換緊急應變",
+          "setGistZh": "新系統上線後圖示消失，樂觀的 PM 與厭世設計師在人力不足下針對搶修方式禮貌地各持己見。",
+          "speakers": [
+            {
+              "id": "A",
+              "name": "Phoebe",
+              "accent": "en-GB",
+              "casting": {
+                "nationalityId": "GB",
+                "regionId": "lon",
+                "gender": "F",
+                "genderLabel": "女聲",
+                "age": 58,
+                "ageId": "senior",
+                "ageLabel": "資深長者",
+                "role": "營運總監",
+                "texture": "authoritative",
+                "textureLabel": "沈穩權威",
+                "voiceName": "Vindemiatrix",
+                "paceLabel": "偏慢沉穩",
+                "rateDelta": -0.07,
+                "clarityLabel": "略帶含糊吞音",
+                "nationalityLabel": "🇬🇧 英國",
+                "accent": "en-GB",
+                "regionLabel": "倫敦",
+                "accent_label": "🇬🇧 英國·倫敦",
+                "roleAcoustic": "seasoned executive authority with unhurried, commanding pauses",
+                "styleBase": "older seasoned speaker in their early 60s (58 years old, female), modern London Estuary British accent with non-rhotic endings and subtle glottal stops, seasoned executive authority with unhurried, commanding pauses, speaking with unhurried, deliberate pace and relaxed, fast-casual articulation with frequent elision, dropped final stops, glottal stops, and heavy weak-form reductions"
+              },
+              "voiceName": "Vindemiatrix",
+              "gender": "F",
+              "stylePrompt": "older seasoned speaker in their early 60s (58 years old, female), modern London Estuary British accent with non-rhotic endings and subtle glottal stops, seasoned executive authority with unhurried, commanding pauses, speaking with unhurried, deliberate pace and relaxed, fast-casual articulation with frequent elision, dropped final stops, glottal stops, and heavy weak-form reductions"
+            },
+            {
+              "id": "B",
+              "name": "Nolan",
+              "accent": "en-GB",
+              "casting": {
+                "nationalityId": "CA",
+                "regionId": "tor",
+                "gender": "M",
+                "genderLabel": "男聲",
+                "age": 32,
+                "ageId": "adult",
+                "ageLabel": "青壯年",
+                "role": "業務代表",
+                "texture": "bright",
+                "textureLabel": "口語隨性",
+                "voiceName": "Zubenelgenubi",
+                "paceLabel": "俐落偏快",
+                "rateDelta": 0.09,
+                "clarityLabel": "字正腔圓",
+                "nationalityLabel": "🇨🇦 加拿大",
+                "accent": "en-CA",
+                "regionLabel": "多倫多",
+                "accent_label": "🇨🇦 加拿大·多倫多",
+                "roleAcoustic": "persuasive, energetic client-facing tone",
+                "styleBase": "adult in their 30s (32 years old, male), Toronto Canadian accent with clean North American cadence and subtle Canadian raising, persuasive, energetic client-facing tone, speaking with brisk, rapid-fire native pace and crystal-clear articulation with fully released final consonants and minimal vowel reduction"
+              },
+              "voiceName": "Zubenelgenubi",
+              "gender": "M",
+              "stylePrompt": "adult in their 30s (32 years old, male), Toronto Canadian accent with clean North American cadence and subtle Canadian raising, persuasive, energetic client-facing tone, speaking with brisk, rapid-fire native pace and crystal-clear articulation with fully released final consonants and minimal vowel reduction"
+            }
+          ],
+          "segments": [
+            {
+              "segIndex": 0,
+              "speaker": "B",
+              "text": "Phoebe, great news! Only half of the client icons disappeared after the system switch."
+            },
+            {
+              "segIndex": 1,
+              "speaker": "A",
+              "text": "That is certainly one way to look at it, Nolan. My inbox is already full."
+            },
+            {
+              "segIndex": 2,
+              "speaker": "B",
+              "text": "No worries. We can just fix the main page before the noon demo."
+            },
+            {
+              "segIndex": 3,
+              "speaker": "A",
+              "text": "With two engineers on lunch break? I disagree, but let us try your plan first."
+            },
+            {
+              "segIndex": 4,
+              "speaker": "B",
+              "text": "Cheers! I love your positive energy today."
+            }
+          ],
+          "keySentences": [
+            {
+              "segIndex": 1,
+              "zh": "這確實是一種看待事情的角度，Nolan。我的收件匣已經爆滿了。",
+              "keyPoints": [
+                "one way to look at it（委婉表達不同看法）",
+                "inbox（收件匣）"
+              ],
+              "structure": "用冷靜反諷的語氣回應過度樂觀的說法"
+            },
+            {
+              "segIndex": 3,
+              "zh": "在兩位工程師去吃午餐的情況下嗎？我不同意，但我們先試試你的計畫吧。",
+              "keyPoints": [
+                "on lunch break（正在午休）",
+                "I disagree（禮貌直接表達不同意）"
+              ],
+              "structure": "With + 名詞片語 表達受限的現場條件"
+            }
+          ],
+          "questions": [
+            {
+              "id": "s1_q1",
+              "type": "mcq",
+              "prompt": "What problem happened after the system switch?",
+              "options": [
+                "The office lost internet access.",
+                "Half of the client icons disappeared.",
+                "The noon demo was canceled.",
+                "Two engineers quit their jobs."
+              ],
+              "answerIndex": 1,
+              "answerText": "",
+              "explanationZh": "Nolan 在開頭提到系統切換後有一半的客戶圖示消失了。",
+              "evidenceSegmentIndex": 0,
+              "evidenceBreakdown": {
+                "zh": "Phoebe，好消息！系統切換後只有一半的客戶圖示消失了。",
+                "keyPoints": [
+                  "half of...（一半的……）",
+                  "system switch（系統切換）"
+                ],
+                "structure": ""
+              }
+            },
+            {
+              "id": "s1_q2",
+              "type": "mcq",
+              "prompt": "Why does Phoebe doubt Nolan's plan?",
+              "options": [
+                "She thinks the main page is already fine.",
+                "She wants to take a long lunch break.",
+                "Two engineers are currently away on break.",
+                "The client asked for a different design."
+              ],
+              "answerIndex": 2,
+              "answerText": "",
+              "explanationZh": "Phoebe 指出現在有兩位工程師正在午休，人力不足。",
+              "evidenceSegmentIndex": 3,
+              "evidenceBreakdown": {
+                "zh": "在兩位工程師去吃午餐的情況下嗎？我不同意，但我們先試試你的計畫吧。",
+                "keyPoints": [
+                  "on lunch break（在午休中）"
+                ],
+                "structure": ""
+              }
+            },
+            {
+              "id": "s1_q3",
+              "type": "mcq",
+              "prompt": "What do Phoebe and Nolan decide to do?",
+              "options": [
+                "Cancel the system switch immediately.",
+                "Hire more designers before noon.",
+                "Wait until tomorrow to check the inbox.",
+                "Try Nolan's plan to fix the main page."
+              ],
+              "answerIndex": 3,
+              "answerText": "",
+              "explanationZh": "雖然 Phoebe 不同意，但她仍同意先試試 Nolan 在中午前修復首頁的計畫。",
+              "evidenceSegmentIndex": 3,
+              "evidenceBreakdown": {
+                "zh": "在兩位工程師去吃午餐的情況下嗎？我不同意，但我們先試試你的計畫吧。",
+                "keyPoints": [
+                  "try your plan first（先試試你的計畫）"
+                ],
+                "structure": ""
+              }
+            }
+          ]
+        },
+        {
+          "setIndex": 2,
+          "contextLabel": "Set 2 · 週末上線立場談判",
+          "setGistZh": "演示結束後按鈕仍有問題，兩人對週末是否維持新系統達成「各自保留意見」的共識。",
+          "speakers": [
+            {
+              "id": "A",
+              "name": "Phoebe",
+              "accent": "en-GB",
+              "casting": {
+                "nationalityId": "GB",
+                "regionId": "oxf",
+                "gender": "F",
+                "genderLabel": "女聲",
+                "age": 50,
+                "ageId": "middle",
+                "ageLabel": "中年",
+                "role": "專案經理",
+                "texture": "authoritative",
+                "textureLabel": "俐落專業",
+                "voiceName": "Erinome",
+                "paceLabel": "自然常速",
+                "rateDelta": 0,
+                "clarityLabel": "自然連音",
+                "nationalityLabel": "🇬🇧 英國",
+                "accent": "en-GB",
+                "regionLabel": "牛津 RP",
+                "accent_label": "🇬🇧 英國·牛津 RP",
+                "roleAcoustic": "organized, decisive workplace rhythm",
+                "styleBase": "experienced adult in their late 40s (50 years old, female), Received Pronunciation British accent with crisp consonants and measured cadence, organized, decisive workplace rhythm, speaking with natural conversational pace and natural connected speech with consonant-to-vowel linking, weak forms on function words, and smooth contractions"
+              },
+              "voiceName": "Erinome",
+              "gender": "F",
+              "stylePrompt": "experienced adult in their late 40s (50 years old, female), Received Pronunciation British accent with crisp consonants and measured cadence, organized, decisive workplace rhythm, speaking with natural conversational pace and natural connected speech with consonant-to-vowel linking, weak forms on function words, and smooth contractions"
+            },
+            {
+              "id": "B",
+              "name": "Nolan",
+              "accent": "en-GB",
+              "casting": {
+                "nationalityId": "CA",
+                "regionId": "tor",
+                "gender": "M",
+                "genderLabel": "男聲",
+                "age": 41,
+                "ageId": "adult",
+                "ageLabel": "青壯年",
+                "role": "產品設計師",
+                "texture": "warm",
+                "textureLabel": "友善自然",
+                "voiceName": "Achird",
+                "paceLabel": "偏慢沉穩",
+                "rateDelta": -0.07,
+                "clarityLabel": "略帶含糊吞音",
+                "nationalityLabel": "🇨🇦 加拿大",
+                "accent": "en-CA",
+                "regionLabel": "多倫多",
+                "accent_label": "🇨🇦 加拿大·多倫多",
+                "roleAcoustic": "expressive, collaborative studio tone",
+                "styleBase": "adult in their 30s (41 years old, male), Toronto Canadian accent with clean North American cadence and subtle Canadian raising, expressive, collaborative studio tone, speaking with unhurried, deliberate pace and relaxed, fast-casual articulation with frequent elision, dropped final stops, glottal stops, and heavy weak-form reductions"
+              },
+              "voiceName": "Achird",
+              "gender": "M",
+              "stylePrompt": "adult in their 30s (41 years old, male), Toronto Canadian accent with clean North American cadence and subtle Canadian raising, expressive, collaborative studio tone, speaking with unhurried, deliberate pace and relaxed, fast-casual articulation with frequent elision, dropped final stops, glottal stops, and heavy weak-form reductions"
+            }
+          ],
+          "segments": [
+            {
+              "segIndex": 0,
+              "speaker": "A",
+              "text": "The noon demo survived, Nolan, though three payment buttons still do nothing."
+            },
+            {
+              "segIndex": 1,
+              "speaker": "B",
+              "text": "Still, the new layout looks brilliant! Can we keep it live for the weekend?"
+            },
+            {
+              "segIndex": 2,
+              "speaker": "A",
+              "text": "We have zero testers on Saturday. I really think we should use the old version tonight."
+            },
+            {
+              "segIndex": 3,
+              "speaker": "B",
+              "text": "Fair enough, we see this differently. I will monitor the site myself this weekend."
+            },
+            {
+              "segIndex": 4,
+              "speaker": "A",
+              "text": "Good luck. I will turn off my work phone at five."
+            }
+          ],
+          "keySentences": [
+            {
+              "segIndex": 0,
+              "zh": "中午的演示撐過去了，Nolan，雖然還有三個付款按鈕完全沒反應。",
+              "keyPoints": [
+                "survive（撐過、度過難關）",
+                "do nothing（沒反應、無作用）"
+              ],
+              "structure": "though 引導讓步子句，帶出尚未解決的問題"
+            },
+            {
+              "segIndex": 3,
+              "zh": "好吧，我們對此看法不同。這個週末我會自己盯著網站。",
+              "keyPoints": [
+                "Fair enough（好吧、有道理）",
+                "see this differently（看法不同）"
+              ],
+              "structure": "禮貌接受雙方立場差異並提出折衷行動"
+            }
+          ],
+          "questions": [
+            {
+              "id": "s2_q1",
+              "type": "mcq",
+              "prompt": "What is still broken after the noon demo?",
+              "options": [
+                "The new layout colors.",
+                "Three payment buttons.",
+                "The weekend sale prices.",
+                "Phoebe's work phone."
+              ],
+              "answerIndex": 1,
+              "answerText": "",
+              "explanationZh": "Phoebe 提到雖然演示過關了，但仍有三個付款按鈕毫無反應。",
+              "evidenceSegmentIndex": 0,
+              "evidenceBreakdown": {
+                "zh": "中午的演示撐過去了，Nolan，雖然還有三個付款按鈕完全沒反應。",
+                "keyPoints": [
+                  "payment buttons（付款按鈕）"
+                ],
+                "structure": ""
+              }
+            },
+            {
+              "id": "s2_q2",
+              "type": "mcq",
+              "prompt": "Why does Phoebe want to use the old version tonight?",
+              "options": [
+                "There are no testers working on Saturday.",
+                "She dislikes the new layout design.",
+                "The clients asked for the old buttons.",
+                "Nolan will be away this weekend."
+              ],
+              "answerIndex": 0,
+              "answerText": "",
+              "explanationZh": "Phoebe 指出週六完全沒有測試人員，因此建議今晚切回舊版。",
+              "evidenceSegmentIndex": 2,
+              "evidenceBreakdown": {
+                "zh": "我們週六沒有半個測試人員。我真的認為我們今晚應該用回舊版本。",
+                "keyPoints": [
+                  "zero testers（零位測試人員）"
+                ],
+                "structure": ""
+              }
+            },
+            {
+              "id": "s2_q3",
+              "type": "mcq",
+              "prompt": "How will Nolan handle the weekend?",
+              "options": [
+                "He will turn off his phone at five.",
+                "He will hire Saturday testers tonight.",
+                "He will watch the website himself.",
+                "He will cancel the weekend sale."
+              ],
+              "answerIndex": 2,
+              "answerText": "",
+              "explanationZh": "Nolan 表示雙方看法不同，他決定這週末自己監控網站。",
+              "evidenceSegmentIndex": 3,
+              "evidenceBreakdown": {
+                "zh": "好吧，我們對此看法不同。這個週末我會自己盯著網站。",
+                "keyPoints": [
+                  "monitor the site（監控網站）"
+                ],
+                "structure": ""
+              }
+            }
+          ]
+        }
+      ],
+      "_examLong": true,
+      "track": "長篇精聽",
+      "_sentenceNotes": {}
+    }
+  },
+  "_coachConfig": null
+}

@@ -1633,6 +1633,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                     ${episode.mode === 'sitcom' && episode._epNum ? `EP ${episode._epNum}` : (episode._scene ? C().escapeHtml(episode._scene) : 'AI 短劇')}${episode._level ? ` · ${C().escapeHtml(episode._level)}` : ''}
                   </span>
                   ${episode.register_tone ? `<span class="text-[11px] font-medium" style="color:var(--muted);">｜ ${C().escapeHtml(episode.register_tone)}</span>` : ''}
+                  ${C().renderFallbackBadge?.(episode) || ''}
                 </div>
                 ${(externalConfig || episode._externalSource) ? `
                   <div class="mt-1.5 px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px]"
