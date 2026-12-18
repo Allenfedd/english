@@ -82,7 +82,7 @@ window.DTCore = (() => {
     if (/preposition|介係詞|subject to|by friday|on|in|at|for|with|搭配/.test(text)) return '#介係詞與搭配';
     if (/discuss|feedback|boring|bored|chinglish|可數|不可數|及物/.test(text)) return '#Chinglish矯正';
     if (/詞性|副詞|形容詞|被動|主動|promptly|reliable/.test(text)) return '#詞性與語態';
-    return '#Chinglish矯正';
+    return null;
   }
 
   function makeSentenceFixRecord(item) {
@@ -91,7 +91,7 @@ window.DTCore = (() => {
       id: 'sf_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
       type: 'sentence_fix',
       subtype: item.subtype || 'speaking', // 'speaking' | 'listening' | 'reading' | 'teacher' | 'part5'
-      grammarTag: item.grammarTag || inferGrammarTag(item.tip, item.original, item.natural),
+      grammarTag: item.grammarTag || inferGrammarTag(item.tip, item.original, item.natural) || null,
       word: item.natural,
       normKey: normalizeKey(item.natural),
       original: item.original || '',
@@ -204,7 +204,7 @@ window.DTCore = (() => {
         return {
           type: w.type || 'word',
           batchDay: w.batchDay || 1,
-          ...(w.type === 'sentence_fix' && !w.grammarTag ? { grammarTag: inferGrammarTag(w.tip, w.original, w.natural) } : {}),
+          ...(w.type === 'sentence_fix' && !w.grammarTag ? (() => { const gt = inferGrammarTag(w.tip, w.original, w.natural); return gt ? { grammarTag: gt } : {}; })() : {}),
           ...w,
           sources: hasExplicit ? w.sources : defaultSrcs
         };
@@ -495,7 +495,7 @@ window.DTCore = (() => {
     (state.words || []).forEach(w => {
       if (w.type === 'sentence_fix') {
         const tag = w.grammarTag || inferGrammarTag(w.tip, w.original, w.natural);
-        counts[tag] = (counts[tag] || 0) + 1;
+        if (tag) counts[tag] = (counts[tag] || 0) + 1;
       }
     });
     return Object.entries(counts)
@@ -801,6 +801,38 @@ window.DTCore = (() => {
     if (dow === 1 || dow === 4) return { id: 'listening', label: '今日主戰場：多口音精聽', desc: '先看題 → 一鏡到底 → 診斷階梯' };
     if (dow === 2 || dow === 5) return { id: 'reading', label: '今日主戰場：精讀與意群掃讀', desc: '意群配速 → 證據先行 → 長難句先切' };
     return { id: 'drama', label: '今日主戰場：微短劇問答留白', desc: '詞庫單字情境對話＋L3 即興接招' };
+  }
+
+  function isRealSourceItem(item) {
+    if (!item) return false;
+    if (item.type === 'sentence_fix') return true;
+    const srcs = Array.isArray(item.sources) && item.sources.length ? item.sources : ['legacy'];
+    return srcs.some(x => x === 'reading' || x === 'listening' || x === 'drama' || x === 'legacy');
+  }
+
+  function isPureDailyItem(item) {
+    if (!item || item.type === 'sentence_fix') return false;
+    if (isRealSourceItem(item)) return false;
+    const srcs = Array.isArray(item.sources) ? item.sources : [];
+    return srcs.includes('vocab_daily');
+  }
+
+  function getDueBreakdown() {
+    const today = getTodayStr();
+    const words = state.words || [];
+    const calc = (pred) => {
+      const pool = words.filter(pred);
+      let due = 0, fresh = 0;
+      pool.forEach(w => {
+        if (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)) due++;
+        else if (w.status === 'unreviewed') fresh++;
+      });
+      return { total: pool.length, due, fresh };
+    };
+    const real = calc(isRealSourceItem);
+    const daily = calc(isPureDailyItem);
+    const all = calc(() => true);
+    return { totalDue: all.due, real, daily, all };
   }
 
   function getDueCounts() {
@@ -1376,8 +1408,8 @@ window.DTCore = (() => {
     const modelChain = opts.noFallback
       ? [primaryModel]
       : [primaryModel, ...MODELS.map(m => m.id).filter(id => id !== primaryModel)];
-    const desiredLevel = opts.thinkingLevel || 'medium';
-    const timeoutMs = typeof opts.timeoutMs === 'number' && opts.timeoutMs > 0 ? opts.timeoutMs : 0;
+    const desiredLevel = opts.thinkingLevel || 'low';
+    const timeoutMs = typeof opts.timeoutMs === 'number' && opts.timeoutMs > 0 ? opts.timeoutMs : 60000;
     const deadline = timeoutMs ? Date.now() + timeoutMs : 0;
 
     const runRequest = async (targetModel, withSearch, reqTimeoutMs, customPrompt = promptText, plainTextMode = false) => {
@@ -1392,7 +1424,7 @@ window.DTCore = (() => {
       } else if (targetModel === 'gemini-4-hydrogen' || targetModel === 'gemini-3.8-flash') {
         generationConfig.thinkingConfig = { thinkingLevel: plainTextMode ? 'low' : desiredLevel };
       } else if (targetModel === 'gemini-3.5-flash-lite') {
-        generationConfig.thinkingConfig = { thinkingLevel: (plainTextMode || desiredLevel === 'low') ? 'minimal' : 'low' };
+        generationConfig.thinkingConfig = { thinkingLevel: (plainTextMode || desiredLevel === 'minimal' || desiredLevel === 'low') ? 'minimal' : 'low' };
       }
 
       const body = {
@@ -1758,6 +1790,171 @@ window.DTCore = (() => {
     });
   }
 
+  function hideToast() {
+    clearTimeout(window._dtToast);
+    const el = document.getElementById('toast');
+    if (el) el.classList.add('hidden');
+  }
+
+  /* ---- Global Non-Blocking Generation Manager (ActiveGen) ---- */
+  const activeGen = {
+    id: null,
+    module: null, // 'reading' | 'listening' | 'drama' | 'speaking' | 'examLongReading' | 'examLongListening'
+    label: '',
+    status: 'idle', // 'idle' | 'generating' | 'ready' | 'error'
+    resultId: null,
+    startedAt: 0,
+    errorMsg: '',
+    retryFn: null,
+    openFn: null
+  };
+  let _activeGenTimer = null;
+  if (typeof window !== 'undefined') window.ActiveGen = activeGen;
+
+  function canStartGen() {
+    if (activeGen.status === 'generating') {
+      showToast('已有內容準備中，請稍候完成');
+      return false;
+    }
+    return true;
+  }
+
+  function startActiveGen({ module, label, retryFn = null, openFn = null } = {}) {
+    if (_activeGenTimer) { clearInterval(_activeGenTimer); _activeGenTimer = null; }
+    const genId = 'gen_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    activeGen.id = genId;
+    activeGen.module = module || null;
+    activeGen.label = label || '內容';
+    activeGen.status = 'generating';
+    activeGen.resultId = null;
+    activeGen.startedAt = Date.now();
+    activeGen.errorMsg = '';
+    activeGen.retryFn = typeof retryFn === 'function' ? retryFn : null;
+    activeGen.openFn = typeof openFn === 'function' ? openFn : null;
+    _activeGenTimer = setInterval(() => {
+      if (activeGen.status !== 'generating') {
+        clearInterval(_activeGenTimer);
+        _activeGenTimer = null;
+        return;
+      }
+      const secEl = document.getElementById('global-gen-elapsed');
+      if (secEl) secEl.textContent = `${Math.max(0, Math.floor((Date.now() - activeGen.startedAt) / 1000))}s`;
+    }, 1000);
+    renderGlobalGenBar();
+    return genId;
+  }
+
+  function completeActiveGen(genId, resultId = null, openFn = null) {
+    if (activeGen.id !== genId) return;
+    if (_activeGenTimer) { clearInterval(_activeGenTimer); _activeGenTimer = null; }
+    activeGen.status = 'ready';
+    activeGen.resultId = resultId;
+    if (typeof openFn === 'function') activeGen.openFn = openFn;
+    renderGlobalGenBar();
+  }
+
+  function failActiveGen(genId, errorMsg = '網路中斷或逾時') {
+    if (activeGen.id !== genId) return;
+    if (_activeGenTimer) { clearInterval(_activeGenTimer); _activeGenTimer = null; }
+    activeGen.status = 'error';
+    activeGen.errorMsg = String(errorMsg || '生成失敗').slice(0, 40);
+    renderGlobalGenBar();
+  }
+
+  function dismissActiveGen() {
+    if (_activeGenTimer) { clearInterval(_activeGenTimer); _activeGenTimer = null; }
+    activeGen.id = null;
+    activeGen.module = null;
+    activeGen.label = '';
+    activeGen.status = 'idle';
+    activeGen.resultId = null;
+    activeGen.startedAt = 0;
+    activeGen.errorMsg = '';
+    activeGen.retryFn = null;
+    activeGen.openFn = null;
+    renderGlobalGenBar();
+  }
+
+  function openActiveGenResult() {
+    const mod = activeGen.module;
+    const rid = activeGen.resultId;
+    const customOpen = activeGen.openFn;
+    dismissActiveGen();
+    if (typeof customOpen === 'function') {
+      customOpen(rid);
+      return;
+    }
+    if (mod === 'reading' || mod === 'examLongReading') {
+      window.DTApp?.switchTab('reading');
+      if (rid) window.DTReading?.loadRecent?.(rid);
+    } else if (mod === 'listening' || mod === 'examLongListening') {
+      window.DTApp?.switchTab('listening');
+      if (rid) window.DTListening?.loadRecent?.(rid);
+    } else if (mod === 'drama') {
+      window.DTDrama?.openModal?.();
+      if (rid) window.DTDrama?.loadRecent?.(rid);
+    } else if (mod === 'speaking') {
+      window.DTApp?.switchTab('today');
+      if (rid) window.DTSpeaking?.loadRecent?.(rid);
+    }
+  }
+
+  function retryActiveGen() {
+    const fn = activeGen.retryFn;
+    dismissActiveGen();
+    if (typeof fn === 'function') fn();
+  }
+
+  function renderGlobalGenBar() {
+    const el = document.getElementById('global-gen-bar');
+    if (!el) return;
+    if (activeGen.status === 'idle') {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return;
+    }
+    el.classList.remove('hidden');
+    const sec = Math.max(0, Math.floor((Date.now() - (activeGen.startedAt || Date.now())) / 1000));
+    if (activeGen.status === 'generating') {
+      el.style.cssText = 'background:var(--card);border:1px solid rgba(139,92,246,0.4);color:var(--fg);';
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2.5 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full animate-pulse shrink-0" style="background:var(--accent);"></span>
+            <span class="font-semibold truncate">⏳ ${escapeHtml(activeGen.label)} 準備中⋯（可先去刷單字）</span>
+          </div>
+          <span id="global-gen-elapsed" class="font-mono tabular-nums text-[11px] shrink-0" style="color:var(--muted);">${sec}s</span>
+        </div>
+      `;
+      return;
+    }
+    if (activeGen.status === 'ready') {
+      el.style.cssText = 'background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.45);color:var(--fg);backdrop-filter:blur(14px);';
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-semibold truncate" style="color:#6ee7b7;">✅ ${escapeHtml(activeGen.label)} 已備好</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="DTCore.openActiveGenResult()" class="btn-press px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap" style="background:#10b981;color:#fff;">前往開始</button>
+            <button type="button" onclick="DTCore.dismissActiveGen()" class="btn-press w-6 h-6 rounded-lg inline-flex items-center justify-center" style="color:var(--muted);" aria-label="關閉">×</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+    if (activeGen.status === 'error') {
+      el.style.cssText = 'background:rgba(244,63,94,0.16);border:1px solid rgba(251,113,133,0.45);color:var(--fg);backdrop-filter:blur(14px);';
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-semibold truncate" style="color:#fda4af;">⚠️ ${escapeHtml(activeGen.label)} 生成中斷（${escapeHtml(activeGen.errorMsg || '請重試')}）</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${activeGen.retryFn ? `<button type="button" onclick="DTCore.retryActiveGen()" class="btn-press px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap" style="background:var(--card);color:var(--fg);">重試</button>` : ''}
+            <button type="button" onclick="DTCore.dismissActiveGen()" class="btn-press w-6 h-6 rounded-lg inline-flex items-center justify-center" style="color:var(--muted);" aria-label="關閉">×</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
   function showToast(msg) {
     const el = document.getElementById('toast');
     if (!el) return;
@@ -1784,9 +1981,7 @@ window.DTCore = (() => {
     const avgWpm = getAverageWPM();
 
     if (elAct) {
-      if ((s.todaySpokenCount || 0) > 0) {
-        elAct.innerHTML = `今日開口 <strong class="tabular-nums font-bold" style="color:var(--sage);">${s.todaySpokenCount}</strong> 句`;
-      } else if (avgWpm > 0) {
+      if (avgWpm > 0) {
         elAct.innerHTML = `均速 <strong class="tabular-nums font-bold" style="color:var(--fg);">${avgWpm}</strong> WPM`;
       } else {
         elAct.innerHTML = `詞彙 <strong class="tabular-nums font-bold" style="color:var(--fg);">${totalVocab.toLocaleString()}</strong>`;
@@ -1941,15 +2136,18 @@ window.DTCore = (() => {
     const defaultTitle = kind === 'listening' ? '精聽練習' : (kind === 'reading' ? '精讀文章' : (kind === 'drama' ? '單字微短劇' : '口說情境'));
     const clonedData = JSON.parse(JSON.stringify(data));
     const recId = existing?.id || (kind + '_' + Date.now());
-    const useIdb = kind === 'reading';
+    const useIdb = kind === 'reading' || Boolean(data?._examLong);
     const idbKey = useIdb ? `hist_${kind}_${recId}` : '';
     const entry = {
       id: recId,
       savedAt: getTodayStr(),
       title: titleKey || defaultTitle,
-      track: kind === 'drama'
-        ? (data.mode === 'sitcom' ? `EP ${data._epNum || 1}` : (data._scene || '單集快刷'))
-        : (data.track || 'IELTS'),
+      _examLong: Boolean(data?._examLong),
+      track: data?._examLong
+        ? (kind === 'reading' ? '長篇精讀' : '長篇精聽')
+        : (kind === 'drama'
+          ? (data.mode === 'sitcom' ? `EP ${data._epNum || 1}` : (data._scene || '單集快刷'))
+          : (data.track || 'IELTS')),
       level: data._level || data.level || 'B2',
       pinned: Boolean(existing?.pinned),
       hasAudio: Boolean(existing?.hasAudio || data._hasGeminiAudio),
@@ -1964,6 +2162,7 @@ window.DTCore = (() => {
     if (useIdb) {
       storageAdapter.setBlob(idbKey, clonedData);
     }
+    return recId;
   }
 
   function togglePinRecentHistory(kind, id) {
@@ -2010,6 +2209,126 @@ window.DTCore = (() => {
       target.hasAudio = true;
       saveState();
     }
+  }
+
+  /* ---- Weekend / Deep Mode State (dt_weekend_state_v1) ---- */
+  const WEEKEND_STATE_KEY = 'dt_weekend_state_v1';
+
+  function getIsoWeekId(d = new Date()) {
+    const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dayNum = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+    return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+  }
+
+  function getWeekendState() {
+    const curWeek = getIsoWeekId();
+    const def = {
+      weekId: curWeek,
+      startedAt: null,
+      steps: { review: false, longListening: false, longReading: false, backup: false },
+      completedMinutes: null
+    };
+    const raw = readJsonKey(WEEKEND_STATE_KEY, null);
+    if (!raw || raw.weekId !== curWeek) {
+      try { localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(def)); } catch (e) {}
+      return def;
+    }
+    return {
+      ...def,
+      ...raw,
+      steps: { ...def.steps, ...(raw.steps || {}) }
+    };
+  }
+
+  function saveWeekendState(wk) {
+    try { localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(wk)); } catch (e) {}
+  }
+
+  function touchWeekendStart() {
+    const wk = getWeekendState();
+    if (!wk.startedAt) {
+      wk.startedAt = Date.now();
+      saveWeekendState(wk);
+    }
+    return wk;
+  }
+
+  function markWeekendStep(stepKey, done = true) {
+    const wk = getWeekendState();
+    if (!wk.startedAt && done) wk.startedAt = Date.now();
+    if (stepKey in wk.steps) {
+      wk.steps[stepKey] = Boolean(done);
+    }
+    const allDone = Object.values(wk.steps).every(Boolean);
+    if (allDone && wk.startedAt && !wk.completedMinutes) {
+      wk.completedMinutes = Math.max(1, Math.round((Date.now() - wk.startedAt) / 60000));
+    }
+    saveWeekendState(wk);
+    if (typeof window !== 'undefined' && window.DTWeekend?.renderIfOpen) {
+      window.DTWeekend.renderIfOpen();
+    }
+    if (typeof window !== 'undefined' && window.DTSpeaking?.render && getState().activeTab === 'today') {
+      window.DTSpeaking.render();
+    }
+    return wk;
+  }
+
+  function resetWeekendState() {
+    const wk = {
+      weekId: getIsoWeekId(),
+      startedAt: null,
+      steps: { review: false, longListening: false, longReading: false, backup: false },
+      completedMinutes: null
+    };
+    saveWeekendState(wk);
+    if (typeof window !== 'undefined' && window.DTWeekend?.renderIfOpen) {
+      window.DTWeekend.renderIfOpen();
+    }
+    if (typeof window !== 'undefined' && window.DTSpeaking?.render && getState().activeTab === 'today') {
+      window.DTSpeaking.render();
+    }
+    return wk;
+  }
+
+  function getWeeklyReportStats() {
+    const s = getState();
+    const cutoff = addDays(getTodayStr(), -6);
+    const inWeek = (dateStr) => Boolean(dateStr && dateStr >= cutoff);
+    const readings = (s.recentHistory?.reading || []).filter(r => inWeek(r.savedAt));
+    const listenings = (s.recentHistory?.listening || []).filter(r => inWeek(r.savedAt));
+    const dramas = (s.recentHistory?.drama || []).filter(r => inWeek(r.savedAt));
+    const longCount = readings.filter(r => r._examLong).length + listenings.filter(r => r._examLong).length;
+    const newWords = (s.words || []).filter(w => inWeek(w.addedDate)).length;
+    const wpmList = (s.wpmHistory || []).filter(x => inWeek(x.date) && x.wpm > 0);
+    const avgWpm = wpmList.length ? Math.round(wpmList.reduce((a, b) => a + b.wpm, 0) / wpmList.length) : null;
+    const wk = getWeekendState();
+    const focusMins = wk.completedMinutes || (wk.startedAt ? Math.max(1, Math.round((Date.now() - wk.startedAt) / 60000)) : null);
+    return {
+      readingCount: readings.filter(r => !r._examLong).length,
+      listenDramaCount: listenings.filter(r => !r._examLong).length + dramas.length,
+      longCount,
+      newWords,
+      avgWpm,
+      focusMins
+    };
+  }
+
+  async function saveIdbHistoryPatch(kind, id, updatedData) {
+    const list = getRecentHistory(kind);
+    const rec = list.find(x => x.id === id);
+    if (rec?.idbKey) {
+      await storageAdapter.setBlob(rec.idbKey, updatedData);
+      return true;
+    }
+    if (rec) {
+      rec.data = updatedData;
+      saveState();
+      return true;
+    }
+    return false;
   }
 
   function shouldRemindBackup() {
@@ -2791,9 +3110,9 @@ window.DTCore = (() => {
     const items = entry.items;
     const selectedCount = items.filter(x => x.selected).length;
     const groups = [
-      { key: 'word', label: '高階單字' },
-      { key: 'idiom', label: '口語慣用與語塊' },
-      { key: 'grammar', label: '文法與邏輯骨架' }
+      { key: 'word', label: '核心字詞' },
+      { key: 'idiom', label: '口語語塊' },
+      { key: 'grammar', label: '文法句型' }
     ];
 
     const groupsHtml = groups.map(g => {
@@ -2911,9 +3230,9 @@ window.DTCore = (() => {
     }
 
     const parts = [];
-    if (wordCount) parts.push(`${wordCount} 單字`);
-    if (idiomCount) parts.push(`${idiomCount} 口語慣用`);
-    if (grammarCount) parts.push(`${grammarCount} 文法骨架`);
+    if (wordCount) parts.push(`${wordCount} 核心字詞`);
+    if (idiomCount) parts.push(`${idiomCount} 口語語塊`);
+    if (grammarCount) parts.push(`${grammarCount} 文法句型`);
     const nodeNote = advancedNodes.length ? `，並推進文法地圖 [${advancedNodes.join('、')}]` : '';
     entry.doneSummary = `✓ 已分流存入 ${parts.length ? parts.join('、') : '已選項目'}${nodeNote}！`;
 
@@ -3161,7 +3480,7 @@ window.DTCore = (() => {
   }
 
   function buildDiversityDirective(module, options = {}) {
-    const mod = ['reading', 'listening', 'drama'].includes(module) ? module : 'listening';
+    const mod = ['reading', 'listening', 'drama', 'speaking'].includes(module) ? module : 'listening';
     const history = getGenHistory(mod);
     const recent8 = history.slice(0, 8);
     const s = getState();
@@ -3363,7 +3682,8 @@ window.DTCore = (() => {
         dt_idiom_vault: readJsonKey(IDIOM_VAULT_KEY, []),
         dt_grammar_vault: readJsonKey(GRAMMAR_VAULT_KEY, []),
         dt_grammar_map_state: readJsonKey(GRAMMAR_MAP_STATE_KEY, {}),
-        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {})
+        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {}),
+        dt_weekend_state_v1: readJsonKey(WEEKEND_STATE_KEY, null)
       },
       _idbBlobs: idbBlobs,
       _coachConfig: readJsonKey(cfgKey, null)
@@ -3399,6 +3719,9 @@ window.DTCore = (() => {
         }
         if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
           localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
+        }
+        if (vaults.dt_weekend_state_v1 && typeof vaults.dt_weekend_state_v1 === 'object') {
+          localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(vaults.dt_weekend_state_v1));
         }
       }
       if (idbBlobs) {
@@ -3615,6 +3938,9 @@ window.DTCore = (() => {
     getDueItemsForModule,
     getDailyPrimaryModule,
     getDueCounts,
+    getDueBreakdown,
+    isRealSourceItem,
+    isPureDailyItem,
     getRecentHistory,
     pushRecentHistory,
     togglePinRecentHistory,
@@ -3704,6 +4030,16 @@ window.DTCore = (() => {
     getFontScale,
     setFontScale,
     showToast,
+    hideToast,
+    activeGen,
+    canStartGen,
+    startActiveGen,
+    completeActiveGen,
+    failActiveGen,
+    dismissActiveGen,
+    openActiveGenResult,
+    retryActiveGen,
+    renderGlobalGenBar,
     renderGlobalMetrics,
     pickRandom,
     escapeHtml,
@@ -3713,6 +4049,12 @@ window.DTCore = (() => {
     getStorageStats,
     storageAdapter,
     loadRecentHistoryData,
+    saveIdbHistoryPatch,
+    getWeekendState,
+    touchWeekendStart,
+    markWeekendStep,
+    resetWeekendState,
+    getWeeklyReportStats,
     cleanupLegacyAndCache,
     pruneArchivedWords,
     pruneArchivedFixes

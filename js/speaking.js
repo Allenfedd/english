@@ -181,28 +181,85 @@ window.DTSpeaking = (() => {
     }
   }
 
-  // Holiday sprint timer state
-  const SPRINT_PLANS = {
-    '2h': [
-      { id: '2h_1', mins: 30, title: '清倉到期字與錯句 ＋ 滑卡自測', desc: '先用 5 題快刷清錯句，再刷今日新字。' },
-      { id: '2h_2', mins: 40, title: '精聽長篇耐力模式 ＋ 單段跟讀', desc: '切換到「精聽」跑完 1 回 TOEIC/IELTS 長聽與逐段語感解析。' },
-      { id: '2h_3', mins: 30, title: '深度精讀 1 篇 ＋ 讀轉說', desc: '完成閱讀計時 WPM、證據定位與長難句拆解。' },
-      { id: '2h_4', mins: 20, title: '微短劇演戲收尾', desc: '挑 1 集微短劇演角色 B，累積今日開口句數。' }
-    ],
-    '5h': [
-      { id: '5h_1', mins: 60, title: 'Block 1 · 實戰計時長聽模考', desc: '完整做完長篇聽力耐力模式，訓練不放空。' },
-      { id: '5h_2', mins: 60, title: 'Block 2 · 精讀 2 篇 ＋ 錯題挖礦', desc: '讀完 1 篇 TOEIC 與 1 篇 IELTS，生字收進詞庫。' },
-      { id: '5h_3', mins: 25, title: '強制中場休息（記憶固化）', desc: '離開螢幕散步喝水 25 分鐘。' },
-      { id: '5h_4', mins: 60, title: 'Block 3 · 詞庫清倉 ＋ 領新字', desc: '清完所有需複習字與口說錯句。' },
-      { id: '5h_5', mins: 60, title: 'Block 4 · 自訂情境口說 ＋ 微短劇', desc: '連續跑完 2 個真實情境對話與微短劇演戲。' }
-    ]
-  };
-  let timerSec = 1800, timerDef = 1800, timerInt = null;
+  // Mission helper
 
+  let sessionMissionKey = null;
   function getActiveMission() {
     const s = C().getState();
     if (s.customMission) return s.customMission;
-    return D().SPEAKING_MISSIONS[s.dayMode] || D().SPEAKING_MISSIONS.ielts;
+    const missions = D().SPEAKING_MISSIONS || {};
+    const keys = Object.keys(missions);
+    if (!keys.length) return null;
+    if (sessionMissionKey && missions[sessionMissionKey]) return missions[sessionMissionKey];
+    let recent = [];
+    try {
+      const raw = localStorage.getItem('dt_recent_speaking_missions');
+      if (raw) recent = JSON.parse(raw);
+      if (!Array.isArray(recent)) recent = [];
+    } catch (e) { recent = []; }
+    const recentSet = new Set(recent.slice(-3));
+    const candidates = keys.filter(k => !recentSet.has(k));
+    const pool = candidates.length ? candidates : keys;
+    // Prefer A2+ / B1 seeds first when user's default level is A2+
+    const defLvl = window.DTConfig?.get('UI_PREFS.defaultReadingLevel', 'A2+') || 'A2+';
+    const levelMatched = defLvl === 'A2+'
+      ? pool.filter(k => (missions[k]?.level || '') === 'A2+' || (missions[k]?.level || '') === 'B1')
+      : pool;
+    const finalPool = levelMatched.length ? levelMatched : pool;
+    const picked = finalPool[Math.floor(Math.random() * finalPool.length)] || s.dayMode || keys[0];
+    sessionMissionKey = picked;
+    const updated = [...recent.filter(k => k !== picked), picked].slice(-3);
+    try { localStorage.setItem('dt_recent_speaking_missions', JSON.stringify(updated)); } catch (e) {}
+    return missions[picked] || missions.ielts;
+  }
+
+  const S3_STARTER_POOLS = {
+    A: [
+      'In my case…',
+      "From what I've seen…",
+      'The main thing for me is…',
+      'What stands out to me is…',
+      'Looking at it simply…'
+    ],
+    B: [
+      'That makes sense—though…',
+      'I see what you mean, and…',
+      'True, especially when…',
+      "I'm partly with you there, except…",
+      'One angle to add is…'
+    ],
+    C: [
+      'Give me a second to think…',
+      'Good question—let me break it down…',
+      'Off the top of my head…',
+      'How should I put this…',
+      "That's a tough one—maybe…"
+    ]
+  };
+  let s3StarterChips = [];
+
+  function pickStage3Starters() {
+    let recent = [];
+    try {
+      const raw = localStorage.getItem('dt_s3_recent_starters');
+      if (raw) recent = JSON.parse(raw);
+      if (!Array.isArray(recent)) recent = [];
+    } catch (e) { recent = []; }
+    const recentFlat = new Set(recent.flat());
+    const pickFrom = (arr) => {
+      const fresh = arr.filter(x => !recentFlat.has(x));
+      const pool = fresh.length ? fresh : arr;
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+    const picked = [
+      pickFrom(S3_STARTER_POOLS.A),
+      pickFrom(S3_STARTER_POOLS.B),
+      pickFrom(S3_STARTER_POOLS.C)
+    ];
+    const updated = [...recent, picked].slice(-3);
+    try { localStorage.setItem('dt_s3_recent_starters', JSON.stringify(updated)); } catch (e) {}
+    s3StarterChips = picked;
+    return picked;
   }
 
   function resetStage3() {
@@ -219,12 +276,14 @@ window.DTSpeaking = (() => {
     s3FixesCollected = [];
     s3Settled = false;
     s3SettlementData = null;
+    pickStage3Starters();
   }
 
   function openQuest(stageNum) {
     activeQuestOpen = true;
     if (stageNum) currentStage = stageNum;
     if (!s3Messages.length) resetStage3();
+    else if (stageNum === 3) pickStage3Starters();
     render();
   }
 
@@ -239,6 +298,7 @@ window.DTSpeaking = (() => {
     V().stopAll();
     currentStage = n;
     if (n === 3 && !s3Messages.length) resetStage3();
+    else if (n === 3) pickStage3Starters();
     render();
   }
 
@@ -247,8 +307,8 @@ window.DTSpeaking = (() => {
     if (!root) return;
     const s = C().getState();
     const m = getActiveMission();
-    const due = C().getDueCounts();
-    const dueTotal = due.fixCount + due.wordCount;
+    const due = C().getDueBreakdown ? C().getDueBreakdown() : { totalDue: 0 };
+    const dueTotal = due.totalDue;
     const doneStages = (s.stageDone[1] ? 1 : 0) + (s.stageDone[2] ? 1 : 0) + (s.stageDone[3] ? 1 : 0);
     const speakDone = doneStages >= 3;
     const todayDone = s.todayDone || {};
@@ -277,8 +337,7 @@ window.DTSpeaking = (() => {
           icon: icons.speak,
           title: '口說實戰 10 分鐘',
           sub: speakDone ? '三關已完成' : `${doneStages} / 3 關 · ${m.title}`,
-          action: `DTSpeaking.openQuest(${speakDone ? 1 : firstUnfinishedStage})`,
-          extraHtml: `<button type="button" onclick="event.stopPropagation();DTSpeaking.openDrill('432')" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold" style="background:rgba(74,222,128,0.14);color:var(--success);">4/3/2 訓練</button>`
+          action: `DTSpeaking.openQuest(${speakDone ? 1 : firstUnfinishedStage})`
         },
         {
           done: listenDone,
@@ -325,7 +384,6 @@ window.DTSpeaking = (() => {
         ? focusWords.find(w => w.word === activeFocusWord) || null
         : null;
 
-      const divPreview = C().getHomeDiversityPreview ? C().getHomeDiversityPreview() : null;
       const gPreview = window.DTGrammar?.getHomePreview ? window.DTGrammar.getHomePreview() : null;
       const gSum = gPreview?.summary || { total: 24, output: 0, input: 0, concept: 0, unseen: 24, blindspot: 0 };
       const gNodes = C().GRAMMAR_MASTER_NODES || [];
@@ -333,11 +391,14 @@ window.DTSpeaking = (() => {
       const recNode = gPreview?.recommendedNode || null;
       const recType = gPreview?.recType || 'unseen';
       const kpi = C().getLearningDashboardStats ? C().getLearningDashboardStats() : null;
+      const kpiValidCount = kpi
+        ? [kpi.medianLatencyMs, kpi.funcMissPct !== null ? kpi.funcMissPct : null, kpi.latestEffWpm, kpi.day7OutputPct !== null ? kpi.day7OutputPct : null].filter(v => v !== null && v !== undefined && v !== 0).length
+        : 0;
 
       const wordTotal = (s.words || []).filter(w => w.type !== 'sentence_fix').length;
       const idiomTotal = C().getIdiomVault ? C().getIdiomVault().length : 0;
-      const grammarVaultTotal = C().getGrammarVault ? C().getGrammarVault().length : 0;
-      const focusMins = Math.max(1, Math.round(timerDef / 60));
+      const grammarVaultTotal = (s.words || []).filter(w => w.type === 'sentence_fix').length + (C().getGrammarVault ? C().getGrammarVault().length : 0);
+      const curDisplayLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || m.level || 'A2+';
 
       root.innerHTML = `
         <div class="space-y-4">
@@ -349,21 +410,12 @@ window.DTSpeaking = (() => {
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap text-xs">
                       <span class="px-2.5 py-1 rounded-full font-semibold tabular-nums bg-white/[0.06] whitespace-nowrap" style="color: var(--fg-soft);">
-                        Day ${s.dayNumber} · ${C().escapeHtml(m.track)} ${C().escapeHtml(m.level || 'B2')}
+                        Day ${s.dayNumber} · ${C().escapeHtml(m.track)} ${C().escapeHtml(curDisplayLevel)}
                       </span>
                       <span class="tabular-nums font-bold whitespace-nowrap" style="color:${isGrandSlam ? 'var(--success)' : 'var(--accent-hover)'};">
                         ${isGrandSlam ? '🏆 全滿貫' : `今日進度 ${coreDoneCount} / ${coreRows.length}`}
                       </span>
                     </div>
-
-                    ${divPreview ? `
-                      <button type="button" onclick="DTSpeaking.swapHomeDiversity()"
-                              class="btn-press px-3 py-1 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1.5 max-w-full"
-                              style="background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(139,92,246,0.3);">
-                        <span class="truncate">${C().escapeHtml(divPreview.accentPair?.label || '🌍 多國口音')}</span>
-                        <span class="opacity-75 shrink-0">· 換一組 🔄</span>
-                      </button>
-                    ` : ''}
                   </div>
                   <h2 class="text-lg sm:text-xl font-bold tracking-tight leading-snug" style="color: var(--fg);">${C().escapeHtml(m.title)}</h2>
                 </div>
@@ -373,7 +425,7 @@ window.DTSpeaking = (() => {
                   <div class="rounded-xl p-3 space-y-2" style="background:var(--elevated);border:1px solid var(--border);">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[11px] font-semibold" style="color:var(--muted);">今日焦點單字</span>
-                      <button type="button" onclick="DTVocab.openSprint5Modal()" class="btn-press text-[11px] font-semibold" style="color:var(--accent-hover);">刷 5 題暖身 →</button>
+                      <button type="button" onclick="DTVocab.openSprint5Modal()" class="btn-press text-[11px] font-semibold whitespace-nowrap" style="color:var(--accent-hover);">⚡ 5 題快刷暖身 →</button>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                       ${focusWords.map(w => {
@@ -445,7 +497,7 @@ window.DTSpeaking = (() => {
 
               ${drillModalMode ? renderDrillPanel() : ''}
 
-              ${kpi ? `
+              ${(kpi && kpiValidCount >= 2) ? `
                 <div class="v5-card px-5 py-4 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold" style="color:var(--fg-soft);">學習真實指標（KPI 儀表板）</span>
@@ -473,7 +525,7 @@ window.DTSpeaking = (() => {
               ` : ''}
             </div>
 
-            <!-- Right 5 cols: 24-Node Grammar Radar + 3-Track Vault SRS + Minimal Focus Timer -->
+            <!-- Right 5 cols: 24-Node Grammar Radar + Vault & Review -->
             <div class="lg:col-span-5 space-y-4">
               <!-- Card 1: 24-Node Grammar Map Preview (Draft LED Heatmap + Priority Slot) -->
               <div onclick="DTGrammar.open('map')" role="button" tabindex="0" class="v5-card p-5 space-y-4 cursor-pointer hover:border-white/20 transition-colors">
@@ -541,19 +593,19 @@ window.DTSpeaking = (() => {
                 })() : ''}
               </div>
 
-              <!-- Card 2: Three-Track Vault & SRS -->
+              <!-- Card 2: Vault & Review -->
               <div onclick="DTApp.switchTab('vocab')" role="button" tabindex="0" class="v5-card p-4 sm:p-5 space-y-3 cursor-pointer hover:border-white/20 transition-colors">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="text-sm font-bold" style="color:var(--fg);">三軌資產庫 & SRS</div>
+                <div class="flex items-center justify-between gap-2 min-w-0">
+                  <div class="text-sm font-bold whitespace-nowrap shrink-0" style="color:var(--fg);">詞庫與複習</div>
                   ${dueTotal > 0 ? `
                     <button type="button" onclick="event.stopPropagation();DTVocab.openSprint5Modal()"
-                            class="btn-press px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0"
+                            class="btn-press px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
                             style="background:var(--accent-soft);color:var(--accent-hover);">⚡ 開始複習（${dueTotal} 題）</button>
                   ` : `
-                    <div class="flex items-center gap-2">
-                      <span class="text-xs font-semibold" style="color:var(--success);">✓ 今日已清空</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs font-semibold whitespace-nowrap" style="color:var(--success);">✓ 今日已清空</span>
                       <button type="button" onclick="event.stopPropagation();DTVocab.openQuizModal()"
-                              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
                               style="background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);">✏️ 語境拼寫</button>
                     </div>
                   `}
@@ -561,36 +613,46 @@ window.DTSpeaking = (() => {
                 <div class="grid grid-cols-3 gap-2 text-center text-xs">
                   <div class="v5-elevated p-2.5">
                     <div class="font-mono font-bold text-sm" style="color:var(--accent-hover);">${wordTotal}</div>
-                    <div class="text-[10.5px]" style="color:var(--muted);">高階單字</div>
+                    <div class="text-[10.5px] whitespace-nowrap" style="color:var(--muted);">核心字詞</div>
                   </div>
                   <div class="v5-elevated p-2.5">
                     <div class="font-mono font-bold text-sm" style="color:var(--warning);">${idiomTotal}</div>
-                    <div class="text-[10.5px]" style="color:var(--muted);">口語慣用</div>
+                    <div class="text-[10.5px] whitespace-nowrap" style="color:var(--muted);">口語語塊</div>
                   </div>
                   <div class="v5-elevated p-2.5">
                     <div class="font-mono font-bold text-sm" style="color:var(--info);">${grammarVaultTotal}</div>
-                    <div class="text-[10.5px]" style="color:var(--muted);">文法骨架</div>
+                    <div class="text-[10.5px] whitespace-nowrap" style="color:var(--muted);">文法句型</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Card 3: Minimal Focus Timer (No manual exam drill check-ins) -->
-              <div class="v5-card p-4 flex flex-wrap items-center justify-between gap-2.5">
-                <button type="button" onclick="DTSpeaking.toggleTimer()"
-                        class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2"
-                        style="background:${timerInt ? 'var(--accent)' : 'var(--accent-soft)'};color:${timerInt ? 'var(--accent-fg)' : 'var(--accent-hover)'};">
-                  <span>⏱️ ${focusMins}m 專注</span>
-                  <span id="sp-timer-disp" class="font-mono tabular-nums">${formatTimer(timerSec)}</span>
-                  <span id="sp-timer-btn" class="text-[11px] opacity-85">${timerInt ? '暫停' : '開始'}</span>
-                </button>
-                <div class="flex items-center gap-1 text-[11px]">
-                  ${[25, 30, 40].map(mins => `
-                    <button type="button" onclick="DTSpeaking.setFocusMinutes(${mins})"
-                            class="btn-press px-2.5 py-1 rounded-lg font-mono"
-                            style="${focusMins === mins ? 'background:var(--elevated);color:var(--fg);font-weight:700;border:1px solid var(--border);' : 'color:var(--muted);'}">${mins}m</button>
-                  `).join('')}
-                </div>
-              </div>
+              <!-- Card 3: Weekend / Deep Mode Entry (Highlighted on Sat/Sun, compact on weekdays) -->
+              ${(() => {
+                const dow = new Date().getDay();
+                const isWknd = dow === 0 || dow === 6;
+                const wk = C().getWeekendState ? C().getWeekendState() : { steps: {} };
+                const wkDone = Object.values(wk.steps || {}).filter(Boolean).length;
+                if (isWknd) {
+                  return `
+                    <div onclick="DTWeekend.open()" role="button" tabindex="0" class="v5-card p-4 sm:p-5 space-y-2.5 cursor-pointer hover:border-white/25 transition-colors"
+                      style="border:1px solid rgba(139,92,246,0.35);background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(16,185,129,0.06));">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="text-sm font-bold whitespace-nowrap" style="color:var(--fg);">🌿 深度／週末模式（30–40m）</div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums whitespace-nowrap"
+                          style="background:var(--accent-soft);color:var(--accent-hover);">本週進度 ${wkDone} / 4</span>
+                      </div>
+                      <div class="text-xs" style="color:var(--fg-soft);">清倉複習 ＋ 長篇聽力連播 ＋ 長篇閱讀實戰 ＋ 週報備份</div>
+                      <div class="text-xs font-semibold" style="color:var(--accent-hover);">打開 4 步深度清單 →</div>
+                    </div>
+                  `;
+                }
+                return `
+                  <button type="button" onclick="DTWeekend.open()" class="btn-press v5-card w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:border-white/20 transition-colors">
+                    <span class="text-xs font-semibold truncate" style="color:var(--fg-soft);">🌿 深度／週末模式（30–40m）</span>
+                    <span class="text-[11px] font-mono tabular-nums shrink-0" style="color:var(--muted);">本週 ${wkDone}/4 →</span>
+                  </button>
+                `;
+              })()}
             </div>
           </div>
 
@@ -634,8 +696,10 @@ window.DTSpeaking = (() => {
       return;
     }
 
-    // Active Stage 1 -> 2 -> 3 Focused Quest View
+    // Active Stage 1 -> 2 -> 3 Focused Quest View (2-col on desktop, 1-col on mobile)
     const stageTitles = { 1: '1. 萬用骨架', 2: '2. 積木拼句', 3: '3. 迷你對話' };
+    const starterPreview = (s3StarterChips && s3StarterChips.length) ? s3StarterChips : pickStage3Starters();
+    const nextStageNum = currentStage < 3 ? currentStage + 1 : null;
     root.innerHTML = `
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-2">
@@ -656,8 +720,47 @@ window.DTSpeaking = (() => {
           `).join('')}
         </div>
 
-        <div id="speak-stage-body" class="v5-card p-5 sm:p-6 space-y-5">
-          ${renderStageInner(m)}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div id="speak-stage-body" class="v5-card p-5 sm:p-6 space-y-5 lg:col-span-8">
+            ${renderStageInner(m)}
+          </div>
+
+          <aside class="space-y-3 lg:col-span-4">
+            <div class="v5-card p-4 space-y-2.5">
+              <div class="text-xs font-bold" style="color:var(--accent-hover);">🎯 今日目標語塊</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${(m.chunks || []).map(ch => `
+                  <button type="button" onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(ch)}', 0.94)"
+                    class="btn-press px-2.5 py-1 rounded-xl text-xs font-en font-semibold inline-flex items-center gap-1"
+                    style="background:var(--elevated);color:var(--fg);border:1px solid var(--border);">
+                    <span>${C().escapeHtml(ch)}</span>
+                    <span class="opacity-65">${C().icon('volume', 'w-3 h-3')}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="v5-card p-4 space-y-2">
+              <div class="text-xs font-bold" style="color:var(--fg-soft);">💬 Stage 3 動態開頭提示</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${starterPreview.map(fc => `
+                  <span class="px-2 py-1 rounded-lg text-[11px] font-en" style="background:var(--elevated);color:var(--fg-soft);">${C().escapeHtml(fc)}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            ${nextStageNum ? `
+              <div class="v5-card p-4 space-y-2">
+                <div class="text-[11px] font-semibold" style="color:var(--muted);">下一關預覽</div>
+                <div class="text-xs font-semibold" style="color:var(--fg);">${stageTitles[nextStageNum]}</div>
+                <button type="button" onclick="DTSpeaking.goStage(${nextStageNum})"
+                  class="btn-press w-full py-2 rounded-xl text-xs font-semibold"
+                  style="background:var(--elevated);color:var(--accent-hover);border:1px solid var(--border);">
+                  跳至第 ${nextStageNum} 關 →
+                </button>
+              </div>
+            ` : ''}
+          </aside>
         </div>
       </div>
     `;
@@ -854,7 +957,7 @@ window.DTSpeaking = (() => {
       </div>
     ` : '';
 
-    const fillerChips = ['Well, to be honest...', "That's a good point...", 'Let me think for a second...'];
+    const fillerChips = s3StarterChips.length ? s3StarterChips : pickStage3Starters();
     const ringHtml = !s3Settled ? `
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <div class="flex items-center gap-2">
@@ -1338,6 +1441,10 @@ Return ONLY pure JSON: {"reply":"","reply_zh":"","has_fix":true,"natural_version
 
   /* ---- Custom Scenario Generator Modal ---- */
   function openCustomModal() {
+    const lvlEl = document.getElementById('custom-scenario-level');
+    if (lvlEl) {
+      lvlEl.value = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
+    }
     document.getElementById('modal-custom-scenario').classList.remove('hidden');
   }
   function fillCustomPreset(txt) {
@@ -1378,10 +1485,14 @@ Return ONLY pure JSON: {"reply":"","reply_zh":"","has_fix":true,"natural_version
     let genErr = null;
     try {
       const personalizationBlock = C().buildPersonalizationBlock('speaking', 'auto', topic, false);
+      const div = C().buildDiversityDirective
+        ? C().buildDiversityDirective('speaking', { customTopic: topic })
+        : { promptBlock: '' };
       const prompt = `Create a 3-stage English speaking quest for topic: "${topic}", CEFR level: ${level}.
 ${C().getAccentPromptInstruction()}
 ${personalizationBlock}
-Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words).
+${div.promptBlock}
+Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words). Match the register naturally to the topic and speakers—do not pad lines with repetitive filler openers.
 Return ONLY pure JSON:
 {
   "id": "custom_1",
@@ -1415,7 +1526,11 @@ Return ONLY pure JSON:
     "fallbackFormal": "1 polished C1 business/formal version"
   }
 }`;
-      mission = await C().callGeminiJSON(prompt, { thinkingLevel: 'medium', signal: customAbortCtrl.signal });
+      mission = await C().callGeminiJSON(prompt, {
+        thinkingLevel: 'medium',
+        maxOutputTokens: (level === 'A2+' || level === 'B1') ? 3072 : 4608,
+        signal: customAbortCtrl.signal
+      });
     } catch (e) {
       if (!(e?.aborted || customAbortCtrl?.signal?.aborted)) {
         genErr = e;
@@ -1476,11 +1591,6 @@ Return ONLY pure JSON:
     render();
   }
 
-  function setFocusMinutes(mins) {
-    loadTimer(mins, `${mins} 分鐘專注`);
-    render();
-  }
-
   function pickHomeGrammarCheck(tag, picked, ans) {
     const correct = picked === ans;
     homeGrammarPick = { tag, picked, correct };
@@ -1528,6 +1638,8 @@ Return ONLY pure JSON:
     'What advice would you give someone starting in your role?'
   ];
 
+  function formatTimer(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+
   function renderDrillPanel() {
     if (drillModalMode === 'rapid') {
       const done = rapidIdx >= RAPID_PROMPTS.length;
@@ -1554,8 +1666,8 @@ Return ONLY pure JSON:
               </div>
               <div class="font-en text-base font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(RAPID_PROMPTS[rapidIdx])}</div>
               <div class="flex flex-wrap gap-2">
-                <button onclick="DTSpeaking.micRapidAnswer()" class="btn-press flex-1 h-10 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">🎤 立刻開口作答（計時）</button>
-                <button onclick="DTSpeaking.nextRapidQuestion(0)" class="btn-press h-10 px-3.5 rounded-xl text-xs font-medium bg-white/[0.06]" style="color:var(--fg-soft);">下一題 →</button>
+                <button onclick="DTSpeaking.micRapidAnswer()" class="btn-press flex-1 min-w-[160px] h-10 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--accent);color:var(--accent-fg);">🎤 立刻開口作答（計時）</button>
+                <button onclick="DTSpeaking.nextRapidQuestion()" class="btn-press h-10 px-3.5 rounded-xl text-xs font-medium bg-white/[0.06] whitespace-nowrap" style="color:var(--fg-soft);">下一題 →</button>
               </div>
             </div>
           `}
@@ -1576,11 +1688,11 @@ Return ONLY pure JSON:
           <div class="p-4 rounded-xl space-y-3" style="background:var(--elevated);">
             <div class="text-xs font-semibold" style="color:var(--accent-hover);">${roundLabel}</div>
             <div class="font-en text-sm font-medium" style="color:var(--fg);">${C().escapeHtml(fluencyTopic)}</div>
-            <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
               <div class="text-2xl font-mono font-bold tabular-nums" style="color:var(--fg);">${formatTimer(fluencySecLeft)}</div>
               <div class="flex items-center gap-2">
-                <button onclick="DTSpeaking.toggleFluencyTimer()" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">${fluencyRunning ? '暫停' : '開始計時'}</button>
-                <button onclick="DTSpeaking.nextFluencyRound()" class="btn-press h-9 px-3 rounded-xl text-xs font-medium bg-white/[0.06]" style="color:var(--fg-soft);">進入下一輪 →</button>
+                <button onclick="DTSpeaking.toggleFluencyTimer()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--accent);color:var(--accent-fg);">${fluencyRunning ? '暫停' : '開始計時'}</button>
+                <button onclick="DTSpeaking.nextFluencyRound()" class="btn-press h-9 px-3 rounded-xl text-xs font-medium bg-white/[0.06] whitespace-nowrap" style="color:var(--fg-soft);">進入下一輪 →</button>
               </div>
             </div>
           </div>
@@ -1710,34 +1822,6 @@ Return ONLY pure JSON:
     render();
   }
 
-  /* ---- Collapsible Extra Tools Helpers ---- */
-  function addExamDrill(n) { const s = C().getState(); s.examDrillCount += n; C().touchStreakToday(); C().saveState(); render(); }
-  function toggleMock() { const s = C().getState(); s.weekendMockDone = !s.weekendMockDone; C().touchStreakToday(); C().saveState(); render(); }
-  function setSprintPlan(p) { const s = C().getState(); s.sprintPlan = p; C().saveState(); render(); }
-  function toggleSprintCheck(id) { const s = C().getState(); s.sprintChecked[id] = !s.sprintChecked[id]; C().saveState(); render(); }
-  function formatTimer(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
-  function loadTimer(mins, lbl) {
-    clearInterval(timerInt); timerInt = null; timerDef = mins * 60; timerSec = timerDef;
-    const l = document.getElementById('sp-timer-lbl'), d = document.getElementById('sp-timer-disp'), b = document.getElementById('sp-timer-btn');
-    if (l) l.textContent = lbl; if (d) d.textContent = formatTimer(timerSec); if (b) b.textContent = '開始';
-  }
-  function toggleTimer() {
-    const b = document.getElementById('sp-timer-btn');
-    if (timerInt) { clearInterval(timerInt); timerInt = null; if (b) b.textContent = '繼續'; }
-    else {
-      if (b) b.textContent = '暫停';
-      timerInt = setInterval(() => {
-        if (timerSec > 0) { timerSec--; const d = document.getElementById('sp-timer-disp'); if (d) d.textContent = formatTimer(timerSec); }
-        else { clearInterval(timerInt); timerInt = null; if (b) b.textContent = '開始'; C().showToast('本段專注時間結束！'); }
-      }, 1000);
-    }
-  }
-  function resetTimer() {
-    clearInterval(timerInt); timerInt = null; timerSec = timerDef;
-    const d = document.getElementById('sp-timer-disp'), b = document.getElementById('sp-timer-btn');
-    if (d) d.textContent = formatTimer(timerSec); if (b) b.textContent = '開始';
-  }
-
   function saveTeacherPick() {
     const m = getActiveMission();
     if (!m?.s1?.fullEn) return;
@@ -1803,7 +1887,6 @@ Return ONLY pure JSON:
     swapHomeDiversity,
     toggleHomeQuiz,
     pickHomeNodeQuiz,
-    setFocusMinutes,
     pickHomeGrammarCheck,
     closeChunkPreview,
     saveTeacherPick,
@@ -1840,13 +1923,6 @@ Return ONLY pure JSON:
     switchDayMode,
     prepareAllToday,
     cancelPrepareAllToday,
-    finishTodayAndAdvance,
-    addExamDrill,
-    toggleMock,
-    setSprintPlan,
-    toggleSprintCheck,
-    loadTimer,
-    toggleTimer,
-    resetTimer
+    finishTodayAndAdvance
   };
 })();

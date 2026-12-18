@@ -14,14 +14,15 @@ window.DTDrama = (() => {
   ];
 
   const LEVEL_SPECS = {
+    'A2+': { wordCount: 2, turns: '4', wordsRange: '50-70', durationLabel: '20–30 秒' },
     B1: { wordCount: 3, turns: '6', wordsRange: '80-110', durationLabel: '30–40 秒' },
     B2: { wordCount: 4, turns: '8', wordsRange: '130-170', durationLabel: '50–70 秒' },
     C1: { wordCount: 5, turns: '8-10', wordsRange: '180-250', durationLabel: '75–100 秒' }
   };
 
-  let dramaMode = 'single'; // 'single' | 'sitcom'
+  let dramaMode = 'sitcom'; // 'sitcom' (default) | 'single'
   let selectedScene = SCENE_TAGS[0].id;
-  let selectedLevel = 'B2';
+  let selectedLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
   let practiceMode = 'broadcast'; // 'broadcast' | 'acting'
 
   let episode = null;
@@ -198,6 +199,7 @@ window.DTDrama = (() => {
   }
 
   function openModal() {
+    C().hideToast?.();
     const modal = document.getElementById('modal-drama');
     if (!modal) return;
     modal.classList.remove('hidden');
@@ -209,6 +211,7 @@ window.DTDrama = (() => {
   }
 
   function closeModal() {
+    C().hideToast?.();
     stopPlayback();
     if (isMicActive) {
       V().stopMic?.();
@@ -348,7 +351,10 @@ window.DTDrama = (() => {
     }
     isGenerating = false;
     genElapsedSec = 0;
-    if (!silent) render();
+    if (!silent) {
+      C().dismissActiveGen?.();
+      render();
+    }
   }
 
   async function generateEpisode(extSignalOrOpts = null) {
@@ -358,6 +364,7 @@ window.DTDrama = (() => {
       C().clearActiveGrammarMission?.();
     }
     if (isGenerating) return { ok: false, busy: true };
+    if (C().canStartGen && !C().canStartGen()) return { ok: false, busy: true };
     if (!C().getApiKey()) {
       genError = new Error('NO_API_KEY');
       render();
@@ -367,6 +374,11 @@ window.DTDrama = (() => {
     genError = null;
     isGenerating = true;
     genElapsedSec = 0;
+    const genId = C().startActiveGen ? C().startActiveGen({
+      module: 'drama',
+      label: `${selectedLevel} 微短劇`,
+      retryFn: () => generateEpisode()
+    }) : null;
     genAbortCtrl = new AbortController();
     const onExtAbort = () => cancelGeneration();
     if (extSignal) {
@@ -424,8 +436,8 @@ ${div.promptBlock}
 Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
-CRITICAL REQUIREMENTS:
-1. ANTI-TEXTBOOK RULE: 100% authentic 30-year-old native spoken English (contractions like I'm/we're/gonna/kinda, phrasal verbs, natural fillers like "Honestly,", "Wait,", "To be fair,"). NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
+1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English (contractions like I'm/we're/gonna/kinda, phrasal verbs). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
 3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" and "used_target_idioms" arrays.
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
@@ -514,6 +526,7 @@ Return strict JSON ONLY matching this exact schema:
     try {
       const data = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
+        maxOutputTokens: selectedLevel === 'A2+' ? 2560 : (selectedLevel === 'B1' ? 3584 : 4608),
         signal: genAbortCtrl.signal
       });
       if (genTimer) { clearInterval(genTimer); genTimer = null; }
@@ -523,6 +536,7 @@ Return strict JSON ONLY matching this exact schema:
       isGenerating = false;
       genElapsedSec = 0;
       if (wasAborted) {
+        C().dismissActiveGen?.();
         render();
         return { ok: false, aborted: true };
       }
@@ -567,11 +581,17 @@ Return strict JSON ONLY matching this exact schema:
         C().saveState();
       }
       if (externalConfig?.sourceLabel) data._sourceLabel = externalConfig.sourceLabel;
-      C().pushRecentHistory('drama', data);
+      const savedId = C().pushRecentHistory('drama', data);
       resetActingState();
       checkDramaAudioCache();
-      C().showToast(`已生成微短劇：${data.episode_title}`);
-      render();
+      const modalOpen = !document.getElementById('modal-drama')?.classList.contains('hidden');
+      if (modalOpen) {
+        C().dismissActiveGen?.();
+        C().showToast(`已生成微短劇：${data.episode_title}`);
+        render();
+      } else {
+        C().completeActiveGen?.(genId, savedId);
+      }
       return { ok: true };
     } catch (e) {
       if (genTimer) { clearInterval(genTimer); genTimer = null; }
@@ -582,6 +602,9 @@ Return strict JSON ONLY matching this exact schema:
       genElapsedSec = 0;
       if (!wasAborted) {
         genError = e;
+        C().failActiveGen?.(genId, C().mapApiError?.(e)?.title || e.message);
+      } else {
+        C().dismissActiveGen?.();
       }
       render();
       return { ok: false, aborted: Boolean(wasAborted), error: genError };
@@ -1356,7 +1379,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
       collocation_chunk: target.collocation_chunk || '',
       source: `微短劇 · ${episode?.episode_title || ''}`
     });
-    C().showToast(res.added ? `✨ 已將「${target.phrase}」收藏至口語慣用庫！` : '此語塊已在口語慣用庫中');
+    C().showToast(res.added ? `✨ 已將「${target.phrase}」收藏至口語語塊庫！` : '此語塊已在口語語塊庫中');
     render();
   }
 
@@ -1402,7 +1425,8 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
 
   function render() {
     const body = document.getElementById('drama-body');
-    if (!body) return;
+    const modal = document.getElementById('modal-drama');
+    if (!body || (modal && modal.classList.contains('hidden'))) return;
     const s = C().getState();
     const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
     const previewTargets = pickTargetWords(selectedLevel);
@@ -1474,15 +1498,15 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
 
     body.innerHTML = `
       <div class="space-y-4">
-        <!-- Layer 1: Always-visible Segmented Control -->
+        <!-- Layer 1: Default Sitcom vs Optional Single Episode -->
         <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl" style="background:var(--elevated);">
-          <button onclick="DTDrama.setDramaMode('single')" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold transition-colors truncate"
-            style="background:${dramaMode === 'single' ? 'var(--card)' : 'transparent'};color:${dramaMode === 'single' ? 'var(--fg)' : 'var(--muted)'};box-shadow:${dramaMode === 'single' ? '0 1px 2px rgba(0,0,0,0.35)' : 'none'};">
-            單集快刷
-          </button>
           <button onclick="DTDrama.setDramaMode('sitcom')" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold transition-colors truncate"
             style="background:${dramaMode === 'sitcom' ? 'var(--card)' : 'transparent'};color:${dramaMode === 'sitcom' ? 'var(--fg)' : 'var(--muted)'};box-shadow:${dramaMode === 'sitcom' ? '0 1px 2px rgba(0,0,0,0.35)' : 'none'};">
             連續劇 · 已播 ${playedSitcomCount} 集
+          </button>
+          <button onclick="DTDrama.setDramaMode('single')" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold transition-colors truncate"
+            style="background:${dramaMode === 'single' ? 'var(--card)' : 'transparent'};color:${dramaMode === 'single' ? 'var(--fg)' : 'var(--muted)'};box-shadow:${dramaMode === 'single' ? '0 1px 2px rgba(0,0,0,0.35)' : 'none'};">
+            單集快刷
           </button>
         </div>
 
@@ -1547,8 +1571,8 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-1.5">
                 <span style="color:var(--muted);">難度：</span>
-                ${['B1', 'B2', 'C1'].map(lv => `
-                  <button onclick="DTDrama.setLevel('${lv}')" class="btn-press h-8 px-3 rounded-xl font-mono font-semibold"
+                ${['A2+', 'B1', 'B2', 'C1'].map(lv => `
+                  <button onclick="DTDrama.setLevel('${lv}')" class="btn-press h-8 px-2.5 sm:px-3 rounded-xl font-mono font-semibold whitespace-nowrap"
                     style="${selectedLevel === lv ? 'background:var(--accent-soft);color:var(--accent-hover);box-shadow:inset 0 0 0 1px rgba(167,139,250,0.45);' : 'background:var(--elevated);color:var(--muted);'}">${lv}</button>
                 `).join('')}
                 <span class="text-[11px] ml-1" style="color:var(--muted);">${spec.wordCount}字 · ${spec.turns}回合</span>
@@ -1671,7 +1695,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                 const ciPhrase = episode.core_idiom?.phrase || episode.bonus_idioms?.[0]?.phrase || '';
                 if (!ciPhrase) return '';
                 const saved = C().hasIdiomVaultItem?.(ciPhrase);
-                return `<button onclick="DTDrama.saveCoreIdiomToVault()" class="btn-press px-2.5 py-0.5 rounded-full text-[11px] font-semibold ml-auto" style="${saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${saved ? `✓ 已收慣用 (${C().escapeHtml(ciPhrase)})` : `+ 收藏至口語慣用：${C().escapeHtml(ciPhrase)}`}</button>`;
+                return `<button onclick="DTDrama.saveCoreIdiomToVault()" class="btn-press px-2.5 py-0.5 rounded-full text-[11px] font-semibold ml-auto" style="${saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${saved ? `✓ 已收語塊 (${C().escapeHtml(ciPhrase)})` : `+ 收藏至口語語塊：${C().escapeHtml(ciPhrase)}`}</button>`;
               })()}
             </div>
 
@@ -1822,6 +1846,11 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
             `;
           }).join('')}
         </div>
+
+        <button onclick="DTDrama.setPracticeMode('acting')" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2"
+          style="background:var(--accent);color:var(--accent-fg);">
+          <span>🎭 進入演戲（輪流接 Role B 台詞）</span>
+        </button>
       </div>
     `;
   }

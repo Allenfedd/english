@@ -14,7 +14,7 @@ window.DTConfig = (() => {
         zeroSpoiler: false,
         defaultScaffold: 'full',
         thinkingLevel: 'low',
-        maxOutputTokens: 8192,
+        maxOutputTokens: 4096,
         maxHighValuePhrasalVerbs: 1,
         allowRegionalSlang: false
       },
@@ -26,7 +26,7 @@ window.DTConfig = (() => {
         zeroSpoiler: true,
         defaultScaffold: 'structure',
         thinkingLevel: 'low',
-        maxOutputTokens: 8192,
+        maxOutputTokens: 6144,
         maxHighValuePhrasalVerbs: 3,
         allowRegionalSlang: true
       },
@@ -37,7 +37,7 @@ window.DTConfig = (() => {
         register: 'editorial_workplace',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
-        thinkingLevel: 'low',
+        thinkingLevel: 'medium',
         maxOutputTokens: 16384,
         maxHighValuePhrasalVerbs: 4,
         allowRegionalSlang: true
@@ -49,7 +49,7 @@ window.DTConfig = (() => {
         register: 'academic_nuanced',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
-        thinkingLevel: 'low',
+        thinkingLevel: 'medium',
         maxOutputTokens: 16384,
         maxHighValuePhrasalVerbs: 5,
         allowRegionalSlang: true
@@ -61,7 +61,7 @@ window.DTConfig = (() => {
         register: 'ielts_high_band',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
-        thinkingLevel: 'low',
+        thinkingLevel: 'medium',
         maxOutputTokens: 16384,
         maxHighValuePhrasalVerbs: 6,
         allowRegionalSlang: true
@@ -106,8 +106,8 @@ window.DTConfig = (() => {
 
     MODULE_REGISTRY: {
       reading: { enabled: true, placement: 'primary', allowA2Plus: true },
-      listening: { enabled: true, placement: 'primary', allowA2Plus: false },
-      drama: { enabled: true, placement: 'primary', allowA2Plus: false },
+      listening: { enabled: true, placement: 'primary', allowA2Plus: true },
+      drama: { enabled: true, placement: 'primary', allowA2Plus: true },
       vocab: { enabled: true, placement: 'primary', allowA2Plus: false },
       grammar: { enabled: true, placement: 'primary', allowA2Plus: false },
       writing: { enabled: false, placement: 'advanced_drawer', allowA2Plus: true },
@@ -133,7 +133,7 @@ window.DTConfig = (() => {
     },
 
     UI_PREFS: {
-      defaultReadingLevel: 'B2',
+      defaultReadingLevel: 'A2+',
       defaultScaffoldMode: 'auto', // 'auto' | 'full' | 'structure' | 'highlight'
       blurStage1Zh: true,
       thinkingLevelOverride: 'auto' // 'auto' | 'low' | 'medium'

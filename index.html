@@ -297,13 +297,10 @@
        ====================================================================== -->
   <header class="sticky top-0 z-30 backdrop-blur-xl" style="background: rgba(10, 10, 16, 0.88); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-top: max(12px, env(safe-area-inset-top));">
     <div class="max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 pt-1 pb-2.5 sm:pb-3 flex items-center justify-between gap-3">
-      <!-- 3 Positive Cumulative Metrics (no discouraging zeros) -->
+      <!-- 2 Positive Cumulative Metrics -->
       <div class="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 text-[13px] font-medium overflow-x-auto no-scrollbar">
         <span class="px-3 h-8 inline-flex items-center rounded-full shrink-0 whitespace-nowrap bg-white/[0.06]" style="color:var(--fg-soft);">
           連續 <strong id="metric-streak" class="tabular-nums font-bold mx-1" style="color:var(--fg);">0</strong> 天
-        </span>
-        <span id="metric-countdown-pill" class="px-3 h-8 inline-flex items-center rounded-full shrink-0 whitespace-nowrap bg-white/[0.06]" style="color:var(--fg-soft);">
-          <span id="metric-countdown-label">距 1/31</span> <strong id="metric-countdown" class="tabular-nums font-bold mx-1" style="color:var(--accent-hover);">--</strong> 天
         </span>
         <span id="metric-activity-pill" class="px-3 h-8 inline-flex items-center rounded-full shrink-0 whitespace-nowrap bg-white/[0.06]" style="color:var(--fg-soft);">
           <span id="metric-activity-text">詞彙 1,000</span>
@@ -405,9 +402,7 @@
             class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);">
           </select>
         </div>
-
-        <button id="btn-test-api" onclick="DTApp.testGeminiConnection()" class="btn-press w-full py-2 rounded-xl text-xs font-medium"
-          style="background:var(--card);color:var(--fg);">測試 Gemini 連線</button>
+        <div id="api-conn-status" class="text-[11px]" style="color:var(--muted);">儲存 Key 後將自動測試連線</div>
       </div>
 
       <!-- 2. Smart Voice Router & Accent Strategy -->
@@ -458,20 +453,10 @@
             <label class="text-[11px]" style="color:var(--muted);">預設精讀難度</label>
             <select id="cfg-reading-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.defaultReadingLevel', this.value)"
               class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
-              <option value="A2+">A2+ 暖身（120–180 字短篇）</option>
+              <option value="A2+">A2+ 暖身（預設 · 120–180 字短篇）</option>
               <option value="B1">B1 進階</option>
-              <option value="B2">B2 職場（預設）</option>
+              <option value="B2">B2 職場</option>
               <option value="C1">C1 學術</option>
-            </select>
-          </div>
-          <div class="space-y-1">
-            <label class="text-[11px]" style="color:var(--muted);">預設鷹架模式</label>
-            <select id="cfg-scaffold-mode" onchange="DTApp.onCoachTuningChange('UI_PREFS.defaultScaffoldMode', this.value)"
-              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
-              <option value="auto">自動隨難度決定（A2+ 全解 / B1+ 精簡）</option>
-              <option value="full">一律全解（通關地圖＋意群＋順讀直譯）</option>
-              <option value="structure">一律結構（純英文＋意群與主幹底色）</option>
-              <option value="highlight">一律亮點（維持現有精簡模式）</option>
             </select>
           </div>
           <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
@@ -479,37 +464,45 @@
             <input id="cfg-blur-stage1" type="checkbox" onchange="DTApp.onCoachTuningChange('UI_PREFS.blurStage1Zh', this.checked)"
               class="w-4 h-4 accent-violet-400 rounded" />
           </label>
-          <div class="space-y-1">
-            <label class="text-[11px]" style="color:var(--muted);">AI 思考深度（thinkingLevel）</label>
-            <select id="cfg-thinking-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.thinkingLevelOverride', this.value)"
-              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
-              <option value="auto">自動分層（A2+/B1 用 low · B2+ 用 medium）</option>
-              <option value="low">省時模式（一律 low）</option>
-              <option value="medium">深度模式（一律 medium）</option>
-            </select>
-          </div>
-          <button onclick="DTApp.resetCoachTuning()" class="btn-press w-full py-2 rounded-xl text-[11px] font-medium"
-            style="background:var(--card);color:var(--muted);">還原預設值</button>
+          <details class="pt-1">
+            <summary class="text-[11px] cursor-pointer select-none" style="color:var(--muted);">進階／開發者選項</summary>
+            <div class="mt-2 space-y-2">
+              <div class="space-y-1">
+                <label class="text-[11px]" style="color:var(--muted);">AI 思考深度（thinkingLevel）</label>
+                <select id="cfg-thinking-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.thinkingLevelOverride', this.value)"
+                  class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
+                  <option value="auto">自動分層（精讀 A2+/B1 low · 其餘生成 medium）</option>
+                  <option value="minimal">極速模式（一律 minimal）</option>
+                  <option value="low">省時模式（一律 low）</option>
+                  <option value="medium">深度模式（一律 medium）</option>
+                </select>
+              </div>
+              <button onclick="DTApp.resetCoachTuning()" class="btn-press w-full py-2 rounded-xl text-[11px] font-medium"
+                style="background:var(--card);color:var(--muted);">還原預設值</button>
+            </div>
+          </details>
         </div>
       </details>
 
       <!-- 3. Storage & Cleanup -->
-      <div class="p-4 rounded-2xl space-y-2.5" style="background:var(--elevated);">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold" style="color:var(--fg);">儲存空間與快取清理</span>
+      <details class="p-4 rounded-2xl" style="background:var(--elevated);">
+        <summary class="text-xs font-bold cursor-pointer select-none flex items-center justify-between" style="color:var(--fg);">
+          <span>儲存空間管理</span>
           <span id="storage-usage-text" class="text-[11px] font-mono" style="color:var(--accent);">0 KB</span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <div class="h-1.5 rounded-full overflow-hidden" style="background:var(--card);">
+            <div id="storage-usage-bar" class="h-full rounded-full transition-all" style="width:1%;background:var(--accent);"></div>
+          </div>
+          <div id="storage-breakdown" class="text-[11px] leading-relaxed" style="color:var(--muted);"></div>
+          <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
+            <button onclick="DTApp.cleanAllCachesAndArchives()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
+              style="background:var(--card);color:var(--fg);">一鍵清理快取與已歸檔資料（保留進度）</button>
+            <button onclick="DTApp.clearOfflineAudioCache()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
+              style="background:var(--card);color:var(--fg);">清空本機 AI 語音快取（IndexedDB）</button>
+          </div>
         </div>
-        <div class="h-1.5 rounded-full overflow-hidden" style="background:var(--card);">
-          <div id="storage-usage-bar" class="h-full rounded-full transition-all" style="width:1%;background:var(--accent);"></div>
-        </div>
-        <div id="storage-breakdown" class="text-[11px] leading-relaxed" style="color:var(--muted);"></div>
-        <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
-          <button onclick="DTApp.cleanAllCachesAndArchives()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
-            style="background:var(--card);color:var(--fg);">一鍵清理快取與已歸檔資料（保留進度）</button>
-          <button onclick="DTApp.clearOfflineAudioCache()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
-            style="background:var(--card);color:var(--fg);">清空本機 AI 語音快取（IndexedDB）</button>
-        </div>
-      </div>
+      </details>
 
       <!-- 4. Backup & Reset -->
       <div class="space-y-2 pt-1">
@@ -547,16 +540,20 @@
         class="w-full rounded-2xl p-3 text-sm outline-none" style="background:var(--elevated);color:var(--fg);"></textarea>
 
       <div id="custom-scenario-error"></div>
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs">
-          <span style="color:var(--muted);">目標難度：</span>
-          <select id="custom-scenario-level" class="rounded-xl px-3 py-1.5 text-xs font-mono outline-none" style="background:var(--elevated);color:var(--fg);">
-            <option value="B1">B1 實用</option>
-            <option value="B2" selected>B2 高頻</option>
-            <option value="C1">C1 精準</option>
-          </select>
-        </div>
-        <div class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <details class="text-xs">
+          <summary class="cursor-pointer select-none" style="color:var(--muted);">進階選項（難度）</summary>
+          <div class="flex items-center gap-2 pt-2">
+            <span style="color:var(--muted);">目標難度：</span>
+            <select id="custom-scenario-level" class="rounded-xl px-3 py-1.5 text-xs font-mono outline-none" style="background:var(--elevated);color:var(--fg);">
+              <option value="A2+" selected>A2+ 暖身</option>
+              <option value="B1">B1 實用</option>
+              <option value="B2">B2 高頻</option>
+              <option value="C1">C1 精準</option>
+            </select>
+          </div>
+        </details>
+        <div class="flex items-center gap-1.5 ml-auto">
           <button id="btn-cancel-custom" onclick="DTSpeaking.cancelCustomScenario()" class="hidden btn-press px-3 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg-soft);">取消</button>
           <button id="btn-gen-custom" onclick="DTSpeaking.generateCustomScenario()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold"
             style="background:var(--accent);color:var(--accent-fg);">生成 3 關劇本</button>
@@ -642,23 +639,51 @@
     </div>
   </div>
 
-  <!-- Floating Toast -->
-  <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl max-w-[90vw] text-center border"
+  <!-- ======================================================================
+       Modal: Weekend / Deep Mode 4-Step Checklist (#modal-weekend)
+       ====================================================================== -->
+  <div id="modal-weekend" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTWeekend.close()">
+    <div class="v5-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">🌿 深度／週末模式（30–40m）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">4 步深度練習：清倉 → 長篇聽力 → 長篇閱讀 → 週報備份</p>
+        </div>
+        <button onclick="DTWeekend.close()" aria-label="關閉週末模式" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="weekend-modal-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5"></div>
+    </div>
+  </div>
+
+  <!-- Floating Toast & Non-Blocking Global Generation Bar -->
+  <style>
+    #global-gen-bar { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); left: 0.75rem; right: 0.75rem; }
+    #toast { bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px)); }
+    @media (min-width: 768px) {
+      #global-gen-bar { top: 4.5rem; bottom: auto; left: auto; right: 1.5rem; width: 22rem; max-width: calc(100vw - 3rem); }
+      #toast { bottom: 1.5rem; }
+    }
+  </style>
+  <div id="global-gen-bar" class="hidden fixed z-[65] px-3.5 py-2.5 rounded-2xl shadow-2xl"></div>
+  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl max-w-[90vw] text-center border"
     style="background:var(--elevated);color:var(--fg);border-color:var(--border-strong);"></div>
 
   <!-- ======================================================================
        Modular Scripts (Zero-Build GitHub Pages Architecture)
        ====================================================================== -->
-  <script src="./js/data.js?v=20261217d"></script>
-  <script src="./js/config.js?v=20261217d"></script>
-  <script src="./js/core.js?v=20261217e"></script>
-  <script src="./js/voice.js?v=20261217d"></script>
-  <script src="./js/speaking.js?v=20261217d"></script>
-  <script src="./js/reading.js?v=20261217d"></script>
-  <script src="./js/listening.js?v=20261217d"></script>
-  <script src="./js/drama.js?v=20261217d"></script>
-  <script src="./js/vocab.js?v=20261217g"></script>
-  <script src="./js/grammar.js?v=20261217d"></script>
+  <script src="./js/data.js?v=20261218b"></script>
+  <script src="./js/config.js?v=20261218e"></script>
+  <script src="./js/core.js?v=20261218d"></script>
+  <script src="./js/voice.js?v=20261218c"></script>
+  <script src="./js/speaking.js?v=20261218e"></script>
+  <script src="./js/reading.js?v=20261218e"></script>
+  <script src="./js/listening.js?v=20261218e"></script>
+  <script src="./js/drama.js?v=20261218e"></script>
+  <script src="./js/vocab.js?v=20261218d"></script>
+  <script src="./js/grammar.js?v=20261218a"></script>
+  <script src="./js/weekend.js?v=20261218d"></script>
 
   <script>
     window.DTApp = (() => {
@@ -676,6 +701,7 @@
 
       function switchTab(tab) {
         if (!TABS.includes(tab)) tab = 'today';
+        C().hideToast?.();
         stopAllModulesAudio();
         const s = C().getState();
         s.activeTab = tab;
@@ -746,11 +772,9 @@
         if (window.DTConfig) {
           const prefs = window.DTConfig.get('UI_PREFS', {});
           const lvlEl = document.getElementById('cfg-reading-level');
-          const scfEl = document.getElementById('cfg-scaffold-mode');
           const blurEl = document.getElementById('cfg-blur-stage1');
           const thkEl = document.getElementById('cfg-thinking-level');
-          if (lvlEl) lvlEl.value = prefs.defaultReadingLevel || 'B2';
-          if (scfEl) scfEl.value = prefs.defaultScaffoldMode || 'auto';
+          if (lvlEl) lvlEl.value = prefs.defaultReadingLevel || 'A2+';
           if (blurEl) blurEl.checked = prefs.blurStage1Zh !== false;
           if (thkEl) thkEl.value = prefs.thinkingLevelOverride || 'auto';
         }
@@ -777,6 +801,7 @@
       }
 
       function openDrawer() {
+        C().hideToast?.();
         if (window.DTReading && window.DTReading.stopSystemReader) window.DTReading.stopSystemReader();
         const el = document.getElementById('modal-drawer');
         if (el) {
@@ -787,6 +812,7 @@
       }
 
       function closeDrawer() {
+        C().hideToast?.();
         const el = document.getElementById('modal-drawer');
         if (el) {
           el.classList.add('hidden');
@@ -798,7 +824,14 @@
         const val = (document.getElementById('drawer-api-key')?.value || '').trim();
         C().saveApiKey(val);
         syncDrawerUI();
-        C().showToast(val ? '✅ Gemini API Key 已儲存於本機' : '已清除 API Key');
+        if (val) {
+          C().showToast('✅ Gemini API Key 已儲存，正在測試連線...');
+          testGeminiConnection();
+        } else {
+          const stEl = document.getElementById('api-conn-status');
+          if (stEl) stEl.textContent = '已清除 API Key';
+          C().showToast('已清除 API Key');
+        }
       }
 
       function onModelChange(val) {
@@ -807,16 +840,16 @@
       }
 
       async function testGeminiConnection() {
-        const btn = document.getElementById('btn-test-api');
+        const stEl = document.getElementById('api-conn-status');
         if (!C().getApiKey()) return C().showToast('請先輸入並儲存 Gemini API Key');
-        if (btn) { btn.disabled = true; btn.textContent = '測試連線中...'; }
+        if (stEl) stEl.textContent = '測試連線中...';
         try {
-          const res = await C().callGeminiJSON('Return JSON {"ok": true, "greeting": "Hey there, ready to crush it!"}', { thinkingLevel: 'low' });
+          const res = await C().callGeminiJSON('Return JSON {"ok": true, "greeting": "Hey there, ready to crush it!"}', { thinkingLevel: 'minimal' });
+          if (stEl) stEl.textContent = `✅ ${C().getSelectedModel()} 連線正常`;
           C().showToast(`${C().getSelectedModel()} 連線成功！${res.greeting || ''}`);
         } catch (e) {
+          if (stEl) stEl.textContent = `⚠️ 連線失敗：${e.message}`;
           C().showToast('連線失敗：' + e.message);
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = '測試 Gemini 連線'; }
         }
       }
 
@@ -982,6 +1015,7 @@
         }
         syncDrawerUI();
         if (window.DTVocab?.render) window.DTVocab.render();
+        C().markWeekendStep?.('backup', true);
         C().showToast(`已匯出備份（${wordCount} 個單字 · ${readingCount} 篇精讀 · ${kb} KB）`);
       }
 

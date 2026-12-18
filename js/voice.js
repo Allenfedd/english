@@ -115,6 +115,13 @@ window.DTVoice = (() => {
     if (!allEnglishVoices.length) {
       allEnglishVoices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
     }
+    try {
+      const isIOS = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && 'ontouchend' in document));
+      const st = window.DTCore?.getState?.();
+      if (isIOS && st && !st.lockedVoiceName && allEnglishVoices.length && scoreVoice(allEnglishVoices[0]) >= 65) {
+        st.lockedVoiceName = allEnglishVoices[0].name;
+      }
+    } catch (e) {}
     populateLockedVoiceSelect();
     return allEnglishVoices;
   }

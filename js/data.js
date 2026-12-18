@@ -76,20 +76,20 @@ window.DTData = (() => {
       s1: {
         title: "情境 A · AI 工具的隱性代價",
         parts: [
-          { type: "pattern", text: "Honestly, AI at work is a" },
+          { type: "pattern", text: "At work, AI is a" },
           { type: "chunk", text: "double-edged sword" },
           { type: "pattern", text: "since the nonstop pace can" },
           { type: "chunk", text: "take a toll on" },
           { type: "plain", text: "your focus." }
         ],
-        fullEn: "Honestly, AI at work is a double-edged sword since the nonstop pace can take a toll on your focus.",
-        zh: "老實說，職場上的 AI 是把雙面刃，因為停不下來的節奏會消耗你的專注力。"
+        fullEn: "At work, AI is a double-edged sword since the nonstop pace can take a toll on your focus.",
+        zh: "職場上的 AI 是把雙面刃，因為停不下來的節奏會消耗你的專注力。"
       },
       s2: {
         title: "全新情境 B · 遠端工作與睡眠界線",
-        zhPrompt: "老實說，遠端工作是把雙面刃，因為半夜回訊息會嚴重消耗你的睡眠。",
-        answer: ["Honestly, remote work is a", "double-edged sword", "since late-night messages can", "take a toll on", "your sleep."],
-        chips: ["take a toll on", "Furthermore,", "Honestly, remote work is a", "your sleep.", "double-edged sword", "very important", "since late-night messages can"]
+        zhPrompt: "遠端工作是把雙面刃，因為半夜回訊息會嚴重消耗你的睡眠。",
+        answer: ["Remote work is a", "double-edged sword", "since late-night messages can", "take a toll on", "your sleep."],
+        chips: ["take a toll on", "Furthermore,", "Remote work is a", "your sleep.", "double-edged sword", "very important", "since late-night messages can"]
       },
       s3: {
         title: "真實應用 C · 咖啡廳聊社群媒體與專注力",
@@ -99,14 +99,14 @@ window.DTData = (() => {
         turn2AiFallback: "Spot on, mate! So what's one practical habit you think is crucial for keeping your head clear at night?",
         turn2ZhFallback: "完全同意！那你覺得晚上要保持腦袋清醒，哪一個實用習慣最關鍵？",
         ideas1: [
-          { zh: "它是把雙面刃", en: "Honestly, it's a double-edged sword because..." },
+          { zh: "它是把雙面刃", en: "It's a double-edged sword because..." },
           { zh: "消耗專注與睡眠", en: "To be fair, late-night scrolling takes a toll on..." }
         ],
         ideas2: [
           { zh: "睡前關通知很關鍵", en: "For me, it's crucial to silence notifications..." },
           { zh: "減少螢幕時間", en: "I'm trying to cut down on screen time by..." }
         ],
-        fallbackSpoken: "Honestly, social media is a total double-edged sword—it's fun for ten minutes, yet doomscrolling really takes a toll on my sleep, so cutting down on screen time is crucial.",
+        fallbackSpoken: "Social media is a total double-edged sword—it's fun for ten minutes, yet doomscrolling really takes a toll on my sleep, so cutting down on screen time is crucial.",
         fallbackFormal: "While social media platforms offer convenient entertainment, excessive usage can erode cognitive focus; consequently, establishing deliberate digital boundaries remains crucial."
       }
     },
@@ -120,21 +120,21 @@ window.DTData = (() => {
       s1: {
         title: "情境 A · 委婉延後週五死線",
         parts: [
-          { type: "pattern", text: "Honestly, we need to" },
+          { type: "pattern", text: "We need to" },
           { type: "chunk", text: "push back on" },
           { type: "plain", text: "Friday's deadline" },
           { type: "pattern", text: "since we don't have the" },
           { type: "chunk", text: "bandwidth" },
           { type: "plain", text: "right now." }
         ],
-        fullEn: "Honestly, we need to push back on Friday's deadline since we don't have the bandwidth right now.",
-        zh: "老實說，我們得把週五的死線往後延，因為目前團隊真的沒有多餘精力。"
+        fullEn: "We need to push back on Friday's deadline since we don't have the bandwidth right now.",
+        zh: "我們得把週五的死線往後延，因為目前團隊真的沒有多餘精力。"
       },
       s2: {
         title: "全新情境 B · 把客戶會議改期並理順細節",
-        zhPrompt: "老實說，我們得把客戶會議往後延，因為我們還沒搞定最終報價。",
-        answer: ["Honestly, we need to", "push back on", "the client call", "since we haven't figured out", "the final quote."],
-        chips: ["the client call", "Furthermore,", "push back on", "the final quote.", "Honestly, we need to", "since we haven't figured out", "I would like to"]
+        zhPrompt: "我們得把客戶會議往後延，因為我們還沒搞定最終報價。",
+        answer: ["We need to", "push back on", "the client call", "since we haven't figured out", "the final quote."],
+        chips: ["the client call", "Furthermore,", "push back on", "the final quote.", "We need to", "since we haven't figured out", "I would like to"]
       },
       s3: {
         title: "真實應用 C · 行銷同事在 Slack 臨時加碼",
@@ -144,7 +144,7 @@ window.DTData = (() => {
         turn2AiFallback: "Totally fair, we definitely don't want checkout breaking! When can we sync to figure out Monday's priorities?",
         turn2ZhFallback: "完全合理，我們絕對不想結帳掛掉！我們什麼時候可以碰個頭搞定週一的優先順序？",
         ideas1: [
-          { zh: "委婉擋回週五", en: "To be honest, we'll have to push back on Friday because..." },
+          { zh: "委婉擋回週五", en: "We'll have to push back on Friday because..." },
           { zh: "這週沒多餘精力", en: "The team just doesn't have the bandwidth to..." }
         ],
         ideas2: [
@@ -188,7 +188,7 @@ window.DTData = (() => {
         turn2AiFallback: "Fair enough! What's one realistic trade-off you're willing to make next week to protect your focus?",
         turn2ZhFallback: "說得有道理！那下週你願意做哪一個務實的取捨來保護專注力？",
         ideas1: [
-          { zh: "太多零碎會議", en: "Honestly, I really need to cut down on..." },
+          { zh: "太多零碎會議", en: "I really need to cut down on..." },
           { zh: "隱藏的取捨代價", en: "The hidden trade-off this week was..." }
         ],
         ideas2: [
@@ -197,6 +197,318 @@ window.DTData = (() => {
         ],
         fallbackSpoken: "Long story short, every shortcut has a hidden trade-off—if I wanna mitigate burnout next week, I seriously need to cut down on late-night pings.",
         fallbackFormal: "Expedited measures invariably entail hidden trade-offs; consequently, curbing after-hours communications represents a practical approach to mitigating chronic burnout."
+      }
+    },
+    commute: {
+      id: "default_commute",
+      title: "通勤與遠距工作的節奏切換",
+      track: "TOEIC",
+      level: "A2+",
+      chunks: ["work from home", "save time", "stay focused"],
+      speaker: { name: "Chloe", accent: "en-US", accent_label: "🇺🇸 美國" },
+      s1: {
+        title: "情境 A · 遠距工作省下通勤時間",
+        parts: [
+          { type: "pattern", text: "When I" },
+          { type: "chunk", text: "work from home" },
+          { type: "plain", text: ", I" },
+          { type: "chunk", text: "save time" },
+          { type: "pattern", text: "on the train and" },
+          { type: "chunk", text: "stay focused" },
+          { type: "plain", text: "all morning." }
+        ],
+        fullEn: "When I work from home, I save time on the train and stay focused all morning.",
+        zh: "當我在家工作時，我省下搭火車的時間，整個早上都能保持專注。"
+      },
+      s2: {
+        title: "情境 B · 搭捷運前先聽英文廣播",
+        zhPrompt: "當我早點出門時，我省下等車時間，也比較容易保持專注。",
+        answer: ["When I leave early,", "I save time", "at the station", "and stay focused", "for work."],
+        chips: ["I save time", "When I leave early,", "and stay focused", "Furthermore,", "at the station", "for work.", "very convenient"]
+      },
+      s3: {
+        title: "真實應用 C · 跟同事聊這週進辦公室幾天",
+        roleDesc: "同事茶水間閒聊（2 回合）",
+        turn1Ai: "Hey! How many days are you coming into the office this week?",
+        turn1Zh: "嘿！你這週打算進辦公室幾天？",
+        turn2AiFallback: "Nice! What helps you stay focused when your home feels too quiet?",
+        turn2ZhFallback: "不錯耶！家裡太安靜的時候，你都怎麼保持專注？",
+        ideas1: [
+          { zh: "每週在家工作兩天", en: "I usually work from home two days a week so..." },
+          { zh: "省下通勤時間", en: "Staying home helps me save time on..." }
+        ],
+        ideas2: [
+          { zh: "泡杯咖啡開工", en: "I make a quick coffee and stay focused by..." },
+          { zh: "列出三件小事", en: "Writing down three tasks helps me..." }
+        ],
+        fallbackSpoken: "I work from home twice a week so I save time on the commute and stay focused on deep tasks.",
+        fallbackFormal: "Adopting a hybrid schedule reduces my daily commute and allows me to maintain stronger concentration."
+      }
+    },
+    weekend: {
+      id: "default_weekend",
+      title: "週末計畫與低耗電放鬆",
+      track: "IELTS",
+      level: "A2+",
+      chunks: ["catch up on", "hang out", "recharge"],
+      speaker: { name: "Ben", accent: "en-GB", accent_label: "🇬🇧 英國" },
+      s1: {
+        title: "情境 A · 週末補眠與充電",
+        parts: [
+          { type: "pattern", text: "This weekend I just want to" },
+          { type: "chunk", text: "catch up on" },
+          { type: "plain", text: "sleep and" },
+          { type: "chunk", text: "recharge" },
+          { type: "plain", text: "before Monday." }
+        ],
+        fullEn: "This weekend I just want to catch up on sleep and recharge before Monday.",
+        zh: "這個週末我只想在週一前補個眠、好好充個電。"
+      },
+      s2: {
+        title: "情境 B · 週六下午跟朋友喝咖啡",
+        zhPrompt: "週六下午我想跟老朋友碰面，順便補聊最近的生活。",
+        answer: ["On Saturday I'll", "hang out with", "old friends", "and catch up on", "life."],
+        chips: ["hang out with", "On Saturday I'll", "and catch up on", "In conclusion,", "old friends", "life.", "moreover"]
+      },
+      s3: {
+        title: "真實應用 C · 週五下班聊週末安排",
+        roleDesc: "朋友週五下班聊天（2 回合）",
+        turn1Ai: "Happy Friday! Got any fun plans for the weekend, or are you taking it easy?",
+        turn1Zh: "週五快樂！週末有什麼好玩計畫，還是打算輕鬆過？",
+        turn2AiFallback: "Sounds super chill! What's your favorite way to recharge on Sunday night?",
+        turn2ZhFallback: "聽起來超愜意！你週日晚上最喜歡怎麼充電？",
+        ideas1: [
+          { zh: "只想補眠休息", en: "I'm taking it easy to catch up on..." },
+          { zh: "跟朋友吃早午餐", en: "I'm going to hang out with..." }
+        ],
+        ideas2: [
+          { zh: "散步聽音樂", en: "A slow walk outside really helps me recharge..." },
+          { zh: "早點睡覺", en: "Turning off my phone early helps me..." }
+        ],
+        fallbackSpoken: "I'm taking it easy this weekend—just gonna catch up on sleep, hang out at a quiet cafe, and recharge.",
+        fallbackFormal: "I intend to keep my weekend schedule light so I can rest adequately and restore my energy."
+      }
+    },
+    dining: {
+      id: "default_dining",
+      title: "點餐客製化與日常推薦",
+      track: "TOEIC",
+      level: "A2+",
+      chunks: ["go with", "on the side", "worth trying"],
+      speaker: { name: "Mia", accent: "en-US", accent_label: "🇺🇸 美國" },
+      s1: {
+        title: "情境 A · 請店員把醬料另外放",
+        parts: [
+          { type: "pattern", text: "I'll" },
+          { type: "chunk", text: "go with" },
+          { type: "plain", text: "the grilled chicken salad, with the dressing" },
+          { type: "chunk", text: "on the side" },
+          { type: "plain", text: "." }
+        ],
+        fullEn: "I'll go with the grilled chicken salad, with the dressing on the side.",
+        zh: "我要點烤雞沙拉，醬料請幫我另外放。"
+      },
+      s2: {
+        title: "情境 B · 推薦招牌湯品給朋友",
+        zhPrompt: "我要點這道義大利麵，而且他們家的番茄湯很值得一試。",
+        answer: ["I'll go with", "the pasta,", "and the tomato soup", "is definitely", "worth trying."],
+        chips: ["I'll go with", "and the tomato soup", "worth trying.", "Furthermore,", "the pasta,", "is definitely", "very delicious"]
+      },
+      s3: {
+        title: "真實應用 C · 第一次去同事推薦的餐廳",
+        roleDesc: "同事一起吃午餐點餐（2 回合）",
+        turn1Ai: "Everything looks good here! Have you decided what you want to order yet?",
+        turn1Zh: "這裡每道看起來都不錯！你決定好要點什麼了嗎？",
+        turn2AiFallback: "Good choice! Want to share an appetizer or grab an iced tea too?",
+        turn2ZhFallback: "很棒的選擇！要一起分一份前菜，還是也點杯冰茶？",
+        ideas1: [
+          { zh: "點三明治少醬", en: "I'll go with the turkey sandwich, maybe sauce on the side..." },
+          { zh: "問招牌菜", en: "Is the pasta here worth trying?" }
+        ],
+        ideas2: [
+          { zh: "點無糖冰茶", en: "I'll go with an iced tea, no sugar..." },
+          { zh: "分一份薯條", en: "Sure, let's share fries on the side..." }
+        ],
+        fallbackSpoken: "I'll go with the chicken wrap and keep the sauce on the side—the soup looks worth trying too.",
+        fallbackFormal: "I would like to order the grilled chicken wrap with the dressing served separately."
+      }
+    },
+    tech_tool: {
+      id: "default_tech_tool",
+      title: "分享好用的 App 與小工具",
+      track: "IELTS",
+      level: "B1",
+      chunks: ["keep track of", "user-friendly", "save a lot of"],
+      speaker: { name: "Noah", accent: "en-US", accent_label: "🇺🇸 美國" },
+      s1: {
+        title: "情境 A · 用簡單工具追蹤進度",
+        parts: [
+          { type: "pattern", text: "This app is super" },
+          { type: "chunk", text: "user-friendly" },
+          { type: "pattern", text: "and helps me" },
+          { type: "chunk", text: "keep track of" },
+          { type: "plain", text: "my daily habits." }
+        ],
+        fullEn: "This app is super user-friendly and helps me keep track of my daily habits.",
+        zh: "這個 App 非常直覺好用，還能幫我追蹤每天的習慣。"
+      },
+      s2: {
+        title: "情境 B · 省下大量整理筆記的時間",
+        zhPrompt: "這套新工具很好上手，幫我們省下很多開會時間。",
+        answer: ["This new tool", "is user-friendly", "and helps us", "save a lot of", "meeting time."],
+        chips: ["is user-friendly", "This new tool", "save a lot of", "In conclusion,", "and helps us", "meeting time.", "very good"]
+      },
+      s3: {
+        title: "真實應用 C · 朋友問你怎麼管理待辦事項",
+        roleDesc: "朋友聊手機生產力工具（2 回合）",
+        turn1Ai: "You always seem so organized! What app do you use to manage your tasks?",
+        turn1Zh: "你看起來總是很有條理！你都用哪個 App 管理待辦事項？",
+        turn2AiFallback: "Oh nice! Is it easy to set up, or does it take forever to learn?",
+        turn2ZhFallback: "喔不錯耶！它好設定嗎，還是要花很久才能上手？",
+        ideas1: [
+          { zh: "追蹤每日清單", en: "I use a simple notes app to keep track of..." },
+          { zh: "介面很直覺", en: "I like it because it's super user-friendly..." }
+        ],
+        ideas2: [
+          { zh: "五分鐘就上手", en: "It's really user-friendly and saves a lot of..." },
+          { zh: "不用複雜功能", en: "You only need three buttons to keep track of..." }
+        ],
+        fallbackSpoken: "I use a lightweight checklist app to keep track of my week—it's super user-friendly and saves a lot of hassle.",
+        fallbackFormal: "I rely on an intuitive task-tracking application that streamlines my schedule and improves efficiency."
+      }
+    },
+    hiccup: {
+      id: "default_hiccup",
+      title: "處理突發小狀況與替代方案",
+      track: "TOEIC",
+      level: "B1",
+      chunks: ["ran into", "sort out", "backup plan"],
+      speaker: { name: "Grace", accent: "en-GB", accent_label: "🇬🇧 英國" },
+      s1: {
+        title: "情境 A · 遇到小狀況先提備案",
+        parts: [
+          { type: "pattern", text: "We" },
+          { type: "chunk", text: "ran into" },
+          { type: "plain", text: "a small tech issue, so let's" },
+          { type: "chunk", text: "sort out" },
+          { type: "plain", text: "a" },
+          { type: "chunk", text: "backup plan" },
+          { type: "plain", text: "." }
+        ],
+        fullEn: "We ran into a small tech issue, so let's sort out a backup plan.",
+        zh: "我們遇到了一點技術小狀況，先來整理一個備案吧。"
+      },
+      s2: {
+        title: "情境 B · 投影機故障改用分享螢幕",
+        zhPrompt: "我們遇到投影機問題，還好我有準備一份備案。",
+        answer: ["We ran into", "a projector issue,", "so I'm glad", "we have a", "backup plan."],
+        chips: ["We ran into", "a projector issue,", "backup plan.", "Moreover,", "so I'm glad", "we have a", "very bad"]
+      },
+      s3: {
+        title: "真實應用 C · 線上會議前音訊突然連不上",
+        roleDesc: "會議前五分鐘排除狀況（2 回合）",
+        turn1Ai: "Hey, the client joins in five minutes, and the meeting room mic isn't working!",
+        turn1Zh: "嘿，客戶五分鐘後就要進來了，但會議室麥克風沒反應！",
+        turn2AiFallback: "Smart! Should I message the client now just in case we switch rooms?",
+        turn2ZhFallback: "聰明！那我要先傳訊息給客戶嗎，以防我們要換會議室？",
+        ideas1: [
+          { zh: "改用筆電開會", en: "No worries—since we ran into this issue, let's use our backup plan..." },
+          { zh: "先測試備用耳機", en: "Let's sort out the audio on my laptop..." }
+        ],
+        ideas2: [
+          { zh: "傳連結就好", en: "Yes, let's sort out a quick link so..." },
+          { zh: "兩分鐘搞定", en: "Good call—we'll sort it out in two minutes..." }
+        ],
+        fallbackSpoken: "Since we ran into a mic issue, let's use our backup plan and join from my laptop while we sort out the room.",
+        fallbackFormal: "As we encountered a technical issue with the audio system, we will proceed with our contingency plan."
+      }
+    },
+    travel: {
+      id: "default_travel",
+      title: "旅遊規劃與避開人潮",
+      track: "IELTS",
+      level: "A2+",
+      chunks: ["book in advance", "get around", "off the beaten path"],
+      speaker: { name: "Ethan", accent: "en-AU", accent_label: "🇦🇺 澳洲" },
+      s1: {
+        title: "情境 A · 提早訂票並找安靜景點",
+        parts: [
+          { type: "pattern", text: "It's smart to" },
+          { type: "chunk", text: "book in advance" },
+          { type: "pattern", text: "and use the train to" },
+          { type: "chunk", text: "get around" },
+          { type: "plain", text: "the city." }
+        ],
+        fullEn: "It's smart to book in advance and use the train to get around the city.",
+        zh: "提早訂票並搭火車在城市裡移動是很聰明的做法。"
+      },
+      s2: {
+        title: "情境 B · 找人少一點的巷弄小店",
+        zhPrompt: "我們喜歡搭公車移動，去一些比較少遊客的地方。",
+        answer: ["We like to", "get around", "by bus", "and visit places", "off the beaten path."],
+        chips: ["get around", "We like to", "by bus", "off the beaten path.", "Furthermore,", "and visit places", "very famous"]
+      },
+      s3: {
+        title: "真實應用 C · 聊下次出國想去哪裡玩",
+        roleDesc: "朋友聊旅遊偏好（2 回合）",
+        turn1Ai: "If you had four days off next month, where would you go for a quick trip?",
+        turn1Zh: "如果下個月有四天連假，你會想去哪裡來趟小旅行？",
+        turn2AiFallback: "Love that idea! Do you prefer famous landmarks or quiet local streets?",
+        turn2ZhFallback: "我喜歡這點子！你比較喜歡知名地標，還是安靜的在地街道？",
+        ideas1: [
+          { zh: "去京都或台南", en: "I'd pick a walkable city where it's easy to get around..." },
+          { zh: "先訂好車票", en: "I'd book in advance so I don't..." }
+        ],
+        ideas2: [
+          { zh: "喜歡安靜小巷", en: "I prefer spots off the beaten path because..." },
+          { zh: "早上去逛市場", en: "Walking around local cafes off the beaten path is..." }
+        ],
+        fallbackSpoken: "I'd book a train ticket in advance to a coastal town—it's easy to get around and has great cafes off the beaten path.",
+        fallbackFormal: "I prefer reserving transport early and exploring lesser-known neighborhoods rather than crowded tourist hubs."
+      }
+    },
+    routine: {
+      id: "default_routine",
+      title: "運動與作息習慣調整",
+      track: "IELTS",
+      level: "A2+",
+      chunks: ["stick to", "wind down", "make time for"],
+      speaker: { name: "Sara", accent: "en-US", accent_label: "🇺🇸 美國" },
+      s1: {
+        title: "情境 A · 固定作息讓自己更好睡",
+        parts: [
+          { type: "pattern", text: "Even on busy days, I try to" },
+          { type: "chunk", text: "make time for" },
+          { type: "plain", text: "a short walk to" },
+          { type: "chunk", text: "wind down" },
+          { type: "plain", text: "." }
+        ],
+        fullEn: "Even on busy days, I try to make time for a short walk to wind down.",
+        zh: "就算在忙碌的日子，我也會試著抽空散個步放鬆一下。"
+      },
+      s2: {
+        title: "情境 B · 維持每週運動兩次的習慣",
+        zhPrompt: "雖然工作很忙，但我還是努力維持一週運動兩次。",
+        answer: ["Even when I'm busy,", "I try to", "stick to", "working out", "twice a week."],
+        chips: ["stick to", "Even when I'm busy,", "I try to", "twice a week.", "Moreover,", "working out", "very healthy"]
+      },
+      s3: {
+        title: "真實應用 C · 聊下班後怎麼保持運動習慣",
+        roleDesc: "健身房／朋友聊天（2 回合）",
+        turn1Ai: "I always skip workouts when work gets busy. How do you stay consistent?",
+        turn1Zh: "我每次工作一忙就偷懶不運動。你都怎麼維持下去的？",
+        turn2AiFallback: "That makes sense! Do you work out in the morning or after dinner?",
+        turn2ZhFallback: "有道理！你習慣早上運動，還是晚餐後？",
+        ideas1: [
+          { zh: "固定二十分鐘就好", en: "I stick to a short 20-minute routine so..." },
+          { zh: "先把時間空下來", en: "I make time for a quick walk right after..." }
+        ],
+        ideas2: [
+          { zh: "晚上散步放鬆", en: "Evening walks help me wind down before..." },
+          { zh: "早上比較有精神", en: "Morning workouts help me..." }
+        ],
+        fallbackSpoken: "I stick to a 20-minute walk after dinner—it's easy to make time for and helps me wind down.",
+        fallbackFormal: "Maintaining a brief, consistent evening routine allows me to stay active and unwind effectively."
       }
     }
   };

@@ -417,6 +417,7 @@ window.DTGrammar = (() => {
   };
 
   function open(tab = 'map', focusTag = null) {
+    C().hideToast?.();
     const reqTab = tab === 'lessons' ? 'map' : (tab || 'map');
     activeTab = ['map', 'drill', 'surgery', 'radar'].includes(reqTab) ? reqTab : 'map';
     if (focusTag && /^G(0[1-9]|1[0-9]|2[0-4])$/i.test(String(focusTag).trim())) {
@@ -437,6 +438,7 @@ window.DTGrammar = (() => {
   }
 
   function close() {
+    C().hideToast?.();
     clearDrillTimer();
     cancelAI(true);
     if (isListeningMic) {
@@ -965,7 +967,7 @@ Return strict JSON:
     if (surgeryMode !== 'spot') return [...custom, ...bank];
     const realFixes = getRealFixesForTag(null).slice(0, 6).map(w => ({
       id: w.id,
-      tag: w.grammarTag || C().inferGrammarTag?.(w.tip, w.original, w.natural) || '#Chinglish矯正',
+      tag: w.grammarTag || C().inferGrammarTag?.(w.tip, w.original, w.natural) || '',
       sentence: w.original,
       errorPart: w.original,
       fixPart: w.natural,
@@ -1210,7 +1212,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
       };
 
       const levels = [
-        { lv: 1, title: 'Lv.1 英文總文法骨架（G01–G08）' },
+        { lv: 1, title: 'Lv.1 英文總文法句型（G01–G08）' },
         { lv: 2, title: 'Lv.2 多益精準考點（G09–G16）' },
         { lv: 3, title: 'Lv.3 雅思高分結構（G17–G24）' }
       ];

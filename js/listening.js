@@ -15,7 +15,7 @@ window.DTListening = (() => {
 
   let setupMode = null; // 'quick' | 'ai' (auto-defaults based on API key on first render)
   let examTrack = 'TOEIC'; // 'TOEIC' | 'IELTS' | 'CASUAL'
-  let examLevel = 'B2';
+  let examLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
   let casualLength = 'medium'; // 'short' (~30s) | 'medium' (~60s) | 'long' (~2m)
   let topicPref = 'auto'; // 'auto' | 'news' | 'tech_biz' | 'psych_life' | 'society_trend' | 'travel_culture'
   let customKeyword = '';
@@ -58,6 +58,7 @@ window.DTListening = (() => {
   let clozeResults = {}; // { [seg_id]: { checked, blanks: [{ expected, user, ok }] } }
   let expandedInsights = new Set(); // seg_ids with 3-dimension accordion expanded
   let selectedSegVocab = {}; // { [seg_id]: number } active vocab pill index
+  let openSegMenuId = null; // overflow menu per segment
   let stage3SubTab = 'segments'; // 'segments' | 'dictation' | 'reallife'
 
   // On-demand Gemini TTS track upgrade state (0-quota system voice by default)
@@ -107,7 +108,10 @@ window.DTListening = (() => {
 
   function getPaceSpec() {
     const pace = C().getState().listeningPace || 'normal';
-    if (pace === 'slow') return { id: 'slow', label: '清晰偏慢', rate: 0.88, styleHint: 'overall slow and clear speed' };
+    const curLvl = pack?.level || examLevel;
+    if (pace === 'slow' || (curLvl === 'A2+' && pace === 'normal')) {
+      return { id: 'slow', label: '清晰偏慢', rate: 0.88, styleHint: 'overall slow and clear speed' };
+    }
     if (pace === 'fast') return { id: 'fast', label: '實戰微快', rate: 1.09, styleHint: 'overall fast native speed' };
     return { id: 'normal', label: '自然常速', rate: 0.98, styleHint: 'overall natural speed' };
   }
@@ -147,6 +151,9 @@ window.DTListening = (() => {
   }
 
   function clearAllTimers() {
+    examLongPlaySeq++;
+    examLongPlaying = false;
+    examLongPaused = false;
     if (preTimerInt) { clearInterval(preTimerInt); preTimerInt = null; }
     if (postBufferInt) { clearInterval(postBufferInt); postBufferInt = null; }
     isPaused = false;
@@ -154,11 +161,38 @@ window.DTListening = (() => {
     V().stopAll();
   }
 
+  let examLongRecId = null;
+  let examLongSetIdx = 0;
+  let examLongSegIdx = 0;
+  let examLongPlaying = false;
+  let examLongPaused = false;
+  let examLongSubmitted = false;
+  let examLongTranscriptOpen = false;
+  let examLongSentenceNote = null;
+  let examLongPlaySeq = 0;
+
   function loadPack(data, skipHistory = false) {
     V().unlockAudio?.();
     clearAllTimers();
+    examLongPlaySeq++;
+    if (data?._examLong) {
+      if (!skipHistory) examLongRecId = C().pushRecentHistory('listening', data);
+      pack = data;
+      stage = 1;
+      userAnswers = {};
+      examLongSetIdx = 0;
+      examLongSegIdx = 0;
+      examLongPlaying = false;
+      examLongPaused = false;
+      examLongSubmitted = false;
+      examLongTranscriptOpen = false;
+      examLongSentenceNote = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     assignSmartCasting(data);
-    if (!skipHistory) C().pushRecentHistory('listening', data);
+    if (!skipHistory) examLongRecId = C().pushRecentHistory('listening', data);
     if (Array.isArray(data?.segments)) {
       const segVocabs = data.segments.flatMap(s => Array.isArray(s.segment_vocab) ? s.segment_vocab : []);
       if (segVocabs.length) C().cacheVocabGlossary?.(segVocabs);
@@ -225,6 +259,7 @@ window.DTListening = (() => {
     }
     isGenerating = false;
     genElapsedSec = 0;
+    C().dismissActiveGen?.();
     render();
   }
 
@@ -240,9 +275,15 @@ window.DTListening = (() => {
       return { ok: false, error: genError };
     }
     if (isGenerating) return { ok: false, busy: true };
+    if (C().canStartGen && !C().canStartGen()) return { ok: false, busy: true };
     genError = null;
     isGenerating = true;
     genElapsedSec = 0;
+    const genId = C().startActiveGen ? C().startActiveGen({
+      module: 'listening',
+      label: `${examLevel} 精聽`,
+      retryFn: () => generateExamListening()
+    }) : null;
     genAbortCtrl = new AbortController();
     const onExtAbort = () => cancelGeneration();
     if (extSignal) {
@@ -265,11 +306,14 @@ window.DTListening = (() => {
           ? '5-6 engaging podcast segments (~60-75 words each, ~2 min total) with 5 dictation blanks'
           : '4 natural podcast/cafe segments (~45-55 words each, ~60s total) with 4 dictation blanks';
 
-      const formatRule = examTrack === 'TOEIC'
-        ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.'
-        : examTrack === 'IELTS'
-          ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
-          : `Format: Authentic 30-year-old native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions (I'm, we're, gonna, kinda), phrasal verbs (wind down, figure out, pan out, push back), and fillers (Honestly, Right?, To be fair). ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`;
+      const isA2Plus = examLevel === 'A2+';
+      const formatRule = isA2Plus
+        ? 'Format: A2+ warm-up clear dialogue (exactly 3 short segments, ~25-35 words each). Use a single standard accent (en-US or en-GB) for both speakers—NO regional slang, NO fast interruptions. Include 2 clear, intuitive multiple-choice questions ("questions" array with 2 items, 4 options each) testing direct comprehension without tricky paraphrase traps.'
+        : (examTrack === 'TOEIC'
+          ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.'
+          : examTrack === 'IELTS'
+            ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
+            : `Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions (I'm, we're, gonna, kinda) and phrasal verbs (wind down, figure out, pan out, push back). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
 
       const useNews = topicPref === 'news';
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
@@ -370,6 +414,7 @@ Return ONLY pure JSON:
 Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
+        maxOutputTokens: examLevel === 'A2+' ? 3072 : (examLevel === 'B1' ? 4096 : 6144),
         useGoogleSearch: useNews,
         signal: genAbortCtrl.signal
       });
@@ -394,7 +439,15 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
       genAbortCtrl = null;
       if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
-      loadPack(res);
+      const stillOnListenLanding = C().getState().activeTab === 'listening' && (!pack || stage === 0);
+      if (stillOnListenLanding) {
+        loadPack(res);
+        C().dismissActiveGen?.();
+      } else {
+        const savedId = C().pushRecentHistory('listening', res);
+        C().completeActiveGen?.(genId, savedId);
+        render();
+      }
       return { ok: true };
     } catch (e) {
       if (genTimerInt) { clearInterval(genTimerInt); genTimerInt = null; }
@@ -404,10 +457,440 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       isGenerating = false;
       genElapsedSec = 0;
       genError = wasAborted ? null : e;
-      if (wasAborted) C().showToast('已取消 AI 出題');
+      if (wasAborted) {
+        C().dismissActiveGen?.();
+        C().showToast('已取消 AI 出題');
+      } else {
+        C().failActiveGen?.(genId, C().mapApiError?.(e)?.title || e.message);
+      }
       render();
       return { ok: false, aborted: Boolean(wasAborted), error: genError };
     }
+  }
+
+  /* ---- Exam Long Listening Mode (TOEIC Sets / IELTS Long Discussion & Monologue) ---- */
+  async function generateExamLong({ examType = 'toeic_sets', level = 'A2+', openOnFinish = true } = {}) {
+    if (!C().getApiKey()) {
+      C().showToast('請先在設定抽屜輸入 Gemini API Key');
+      return { ok: false, error: new Error('NO_API_KEY') };
+    }
+    if (C().canStartGen && !C().canStartGen()) return { ok: false, busy: true };
+    const lv = ['A2+', 'B1', 'B2', 'C1'].includes(level) ? level : 'A2+';
+    const type = examType === 'ielts_long' ? 'ielts_long' : 'toeic_sets';
+    const label = `${lv} ${type === 'toeic_sets' ? 'TOEIC 長篇聽力' : 'IELTS 長篇聽力'}`;
+    const genId = C().startActiveGen ? C().startActiveGen({
+      module: 'examLongListening',
+      label,
+      retryFn: () => generateExamLong({ examType: type, level: lv, openOnFinish })
+    }) : null;
+
+    const specMap = {
+      'A2+_toeic_sets': '2 sets of short workplace dialogues/announcements (55-75 words per set, 3 MCQs per set = 6 questions total). Use a single standard accent (en-US or en-GB) and baseRate 0.9.',
+      'A2+_ielts_long': '1 set (3 short segments, 140-180 words total) of a clear everyday/campus monologue or 2-person discussion with 5 MCQs. Single standard accent, baseRate 0.9.',
+      'B1_toeic_sets': '3 sets of TOEIC Part 3/4 dialogues/talks (85-110 words per set, 3 MCQs per set = 9 questions total). Standard dual accents, baseRate 0.95.',
+      'B1_ielts_long': '1 set (4 segments, 240-300 words total) of an IELTS discussion/presentation with 6 questions (MCQs + simple 1-word keyword blanks with type "blank"). baseRate 0.95.',
+      'B2_toeic_sets': '3 full TOEIC Part 3/4 sets (110-140 words per set, 3 MCQs with distractor/reversal traps = 9 questions total). baseRate 1.0.',
+      'B2_ielts_long': '1 full IELTS Part 3/4 discussion/monologue (4-5 segments, 350-450 words total) with 6-8 questions (note keyword blanks + MCQs). baseRate 1.0.'
+    };
+    const specKey = `${lv === 'C1' ? 'B2' : lv}_${type}`;
+    const specText = specMap[specKey] || specMap['A2+_toeic_sets'];
+    const baseRate = lv === 'A2+' ? 0.9 : (lv === 'B1' ? 0.95 : 1.0);
+    const accentMode = lv === 'A2+' ? 'US' : 'mixed';
+    const div = C().buildDiversityDirective ? C().buildDiversityDirective('listening', { suppressRegionalSlang: lv === 'A2+' }) : { promptBlock: '' };
+
+    const prompt = `Generate a lightweight ${type === 'toeic_sets' ? 'TOEIC multi-set' : 'IELTS long'} listening test (${lv} level).
+SPEC: ${specText}
+${div.promptBlock}
+REGISTER RULE: Match the register naturally to the scenario. Convey naturalness through word choice and direct reactions—do not pad lines with repetitive filler openers.
+CRITICAL: Keep JSON compact. Do NOT generate translations or grammar breakdowns in the initial payload.
+For "blank" questions, set "options": [] and provide the exact 1-2 word answer in "answerText".
+For "mcq" questions, provide 4 options and set "answerIndex" (0-3).
+"evidenceSegmentIndex" MUST be the 0-based index inside that set's "segments" array.
+Return ONLY pure JSON matching this schema:
+{
+  "examType": "${type}",
+  "level": "${lv}",
+  "title": "Overall concise title",
+  "accent": "${accentMode}",
+  "baseRate": ${baseRate},
+  "sets": [
+    {
+      "setIndex": 1,
+      "contextLabel": "Set 1 · 辦公室排程討論",
+      "speakers": [{"id": "A", "name": "Alex", "accent": "en-US"}],
+      "segments": [{"segIndex": 0, "speaker": "A", "text": "Spoken line..."}],
+      "questions": [
+        {
+          "id": "s1_q1",
+          "type": "mcq",
+          "prompt": "Question text",
+          "options": ["A", "B", "C", "D"],
+          "answerIndex": 0,
+          "answerText": "",
+          "explanationZh": "簡明繁中解析",
+          "evidenceSegmentIndex": 0
+        }
+      ]
+    }
+  ]
+}`;
+
+    try {
+      const res = await C().callGeminiJSON(prompt, {
+        thinkingLevel: 'medium',
+        maxOutputTokens: lv === 'A2+' ? 3072 : (lv === 'B1' ? 4096 : 6144),
+        skipGlobalCoach: true
+      });
+      if (!res || !Array.isArray(res.sets) || !res.sets.length) {
+        throw new Error('長篇聽力格式異常，請重試');
+      }
+      res._examLong = true;
+      res.track = '長篇精聽';
+      res.level = res.level || lv;
+      res._sentenceNotes = {};
+
+      const onListenLanding = C().getState().activeTab === 'listening' && (!pack || stage === 0);
+      if (openOnFinish && onListenLanding) {
+        loadPack(res, false);
+        C().dismissActiveGen?.();
+      } else {
+        const savedId = C().pushRecentHistory('listening', res);
+        C().completeActiveGen?.(genId, savedId);
+      }
+      return { ok: true };
+    } catch (e) {
+      C().failActiveGen?.(genId, C().mapApiError?.(e)?.title || e.message);
+      return { ok: false, error: e };
+    }
+  }
+
+  function startExamLongPlay(fromSet = examLongSetIdx, fromSeg = examLongSegIdx) {
+    if (!pack?._examLong) return;
+    V().unlockAudio?.();
+    const sets = pack.sets || [];
+    if (!sets.length) return;
+    examLongPlaySeq++;
+    const seq = examLongPlaySeq;
+    examLongPlaying = true;
+    examLongPaused = false;
+    examLongSetIdx = fromSet;
+    examLongSegIdx = fromSeg;
+    render();
+
+    const playNext = (sIdx, gIdx) => {
+      if (seq !== examLongPlaySeq || !pack?._examLong) return;
+      if (sIdx >= sets.length) {
+        examLongPlaying = false;
+        examLongPaused = false;
+        C().showToast('🎧 全部連播完成！請確認答案後交卷');
+        render();
+        return;
+      }
+      const curSet = sets[sIdx];
+      const segs = curSet.segments || [];
+      if (gIdx >= segs.length) {
+        const nextSet = sIdx + 1;
+        if (nextSet < sets.length) {
+          examLongSetIdx = nextSet;
+          examLongSegIdx = 0;
+          C().showToast(`第 ${nextSet + 1} 組開始`);
+          render();
+          setTimeout(() => playNext(nextSet, 0), 1800);
+        } else {
+          playNext(nextSet, 0);
+        }
+        return;
+      }
+      examLongSetIdx = sIdx;
+      examLongSegIdx = gIdx;
+      render();
+      const seg = segs[gIdx];
+      const spk = (curSet.speakers || []).find(sp => sp.id === seg.speaker || sp.name === seg.speaker) || curSet.speakers?.[0] || {};
+      const accent = spk.accent || (pack.accent === 'GB' ? 'en-GB' : 'en-US');
+      const rate = Number(pack.baseRate) || 0.92;
+      V().speak(seg.text, {
+        accent,
+        rate,
+        onEnd: () => {
+          if (seq !== examLongPlaySeq) return;
+          setTimeout(() => playNext(sIdx, gIdx + 1), 350);
+        }
+      });
+    };
+
+    playNext(fromSet, fromSeg);
+  }
+
+  function togglePauseExamLong() {
+    if (examLongPlaying) {
+      examLongPlaySeq++;
+      V().stopAll();
+      examLongPlaying = false;
+      examLongPaused = true;
+      render();
+    } else {
+      startExamLongPlay(examLongSetIdx, examLongSegIdx);
+    }
+  }
+
+  function setExamLongAns(qId, val) {
+    if (examLongSubmitted) return;
+    userAnswers[qId] = val;
+    if (typeof val === 'number') render();
+  }
+
+  function submitExamLongQuiz() {
+    examLongPlaySeq++;
+    V().stopAll();
+    examLongPlaying = false;
+    examLongPaused = false;
+    examLongSubmitted = true;
+    C().touchStreakToday();
+    render();
+  }
+
+  function playExamLongSegment(sIdx, gIdx) {
+    if (!pack?._examLong) return;
+    const set = (pack.sets || [])[sIdx];
+    const seg = set?.segments?.[gIdx];
+    if (!seg) return;
+    examLongPlaySeq++;
+    V().stopAll();
+    examLongPlaying = false;
+    const spk = (set.speakers || []).find(sp => sp.id === seg.speaker || sp.name === seg.speaker) || set.speakers?.[0] || {};
+    V().speak(seg.text, { accent: spk.accent || 'en-US', rate: Number(pack.baseRate) || 0.92 });
+  }
+
+  function toggleExamLongTranscript() {
+    examLongTranscriptOpen = !examLongTranscriptOpen;
+    render();
+  }
+
+  function saveExamLongLineToVocab(sIdx, gIdx) {
+    const seg = pack?.sets?.[sIdx]?.segments?.[gIdx];
+    if (!seg) return;
+    const res = C().addSentenceFix({
+      subtype: 'listening',
+      natural: seg.text,
+      tip: `長篇聽力精選句（${pack.title || ''}）`,
+      track: 'TOEIC',
+      level: pack.level || 'A2+',
+      register: '口說'
+    });
+    if (res?.record) {
+      res.record.sources = ['listening'];
+      res.record.context_sentence = seg.text;
+      C().saveState();
+    }
+    C().showToast('✓ 已收藏此句至詞庫（來源：精聽）');
+    render();
+  }
+
+  async function explainExamLongSentence(sentence) {
+    const sent = String(sentence || '').trim();
+    if (!sent || !pack) return;
+    if (!pack._sentenceNotes) pack._sentenceNotes = {};
+    const key = C().normalizeKey ? C().normalizeKey(sent).slice(0, 80) : sent.slice(0, 80);
+    if (pack._sentenceNotes[key]) {
+      examLongSentenceNote = { key, sentence: sent, loading: false, data: pack._sentenceNotes[key] };
+      render();
+      return;
+    }
+    if (!C().getApiKey()) {
+      C().showToast('請先設定 Gemini API Key 才能使用單句深度拆解');
+      return;
+    }
+    examLongSentenceNote = { key, sentence: sent, loading: true, data: null };
+    render();
+    try {
+      const prompt = `Explain this spoken English line concisely for a Taiwanese learner (${pack.level || 'A2+'}):
+"${sent}"
+Return ONLY pure JSON:
+{"zh":"自然流暢繁中翻譯","key_vocab":"1-2個核心字詞或連音提示","grammar_tip":"1句點出語氣或考點重點（40字內）"}`;
+      const res = await C().callGeminiJSON(prompt, {
+        thinkingLevel: 'minimal',
+        maxOutputTokens: 350,
+        skipGlobalCoach: true
+      });
+      pack._sentenceNotes[key] = res;
+      if (examLongRecId) {
+        await C().saveIdbHistoryPatch?.('listening', examLongRecId, pack);
+      }
+      examLongSentenceNote = { key, sentence: sent, loading: false, data: res };
+    } catch (e) {
+      examLongSentenceNote = null;
+      C().showToast('單句解析失敗：' + (C().mapApiError?.(e)?.title || e.message));
+    }
+    render();
+  }
+
+  function finishExamLongListening() {
+    C().markWeekendStep?.('longListening', true);
+    C().showToast('✓ 已完成長篇聽力實戰');
+    backToSetup();
+  }
+
+  function renderExamLong() {
+    const sets = pack.sets || [];
+    const curSet = sets[Math.min(examLongSetIdx, Math.max(0, sets.length - 1))] || { segments: [], questions: [] };
+    const allQs = sets.flatMap((st, sIdx) => (st.questions || []).map(q => ({ ...q, _sIdx: sIdx })));
+    const isQCorrect = (q) => {
+      if (q.type === 'blank') {
+        const u = String(userAnswers[q.id] || '').trim().toLowerCase();
+        const a = String(q.answerText || '').trim().toLowerCase();
+        return Boolean(u && a && (u === a || a.includes(u) && u.length >= 3));
+      }
+      return userAnswers[q.id] === q.answerIndex;
+    };
+    const correctCount = allQs.filter(isQCorrect).length;
+
+    return `
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="DTListening.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+            ${C().escapeHtml(pack.level || 'A2+')} 長篇連播 · 第 ${Math.min(examLongSetIdx + 1, sets.length)} / ${sets.length} 組
+          </span>
+        </div>
+
+        <!-- Minimal Top Playback Bar -->
+        <div class="v5-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
+            <div class="text-[11px] truncate" style="color:var(--muted);">
+              ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '點擊下方開始連播測驗'))}
+            </div>
+          </div>
+          ${!examLongSubmitted ? `
+            <div class="flex items-center gap-2 shrink-0">
+              ${!examLongPlaying && !examLongPaused ? `
+                <button type="button" onclick="DTListening.startExamLongPlay(0, 0)" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap"
+                  style="background:var(--accent);color:var(--accent-fg);">▶ 開始連播測驗</button>
+              ` : `
+                <button type="button" onclick="DTListening.togglePauseExamLong()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+                  style="background:${examLongPlaying ? 'var(--elevated)' : 'var(--accent)'};color:${examLongPlaying ? 'var(--fg)' : 'var(--accent-fg)'};border:1px solid var(--border);">
+                  ${examLongPlaying ? '⏸ 暫停' : '▶ 繼續'}
+                </button>
+              `}
+            </div>
+          ` : `
+            <button type="button" onclick="DTListening.finishExamLongListening()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+              style="background:var(--success);color:#fff;">完成本次長篇聽力 ✓</button>
+          `}
+        </div>
+
+        <!-- Questions by Set -->
+        <div class="space-y-3">
+          ${sets.map((st, sIdx) => `
+            <div class="v5-card p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</span>
+                ${!examLongSubmitted && sIdx === examLongSetIdx && examLongPlaying ? `<span class="text-[11px] font-semibold" style="color:var(--success);">● 播放中</span>` : ''}
+              </div>
+              <div class="space-y-2.5">
+                ${(st.questions || []).map((q, qIdx) => {
+                  const ok = isQCorrect(q);
+                  const picked = userAnswers[q.id];
+                  return `
+                    <div class="v5-elevated p-3 space-y-2 text-xs">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
+                        ${examLongSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>` : ''}
+                      </div>
+                      ${q.type === 'blank' ? `
+                        <input type="text" ${examLongSubmitted ? 'disabled' : ''} value="${C().escapeAttr(picked || '')}"
+                          oninput="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', this.value)"
+                          placeholder="輸入關鍵字..." class="dt-field w-full px-3 py-2 text-xs font-en outline-none" />
+                        ${examLongSubmitted ? `<div class="text-[11px]" style="color:var(--success);">正解：${C().escapeHtml(q.answerText || '')}</div>` : ''}
+                      ` : `
+                        <div class="space-y-1.5">
+                          ${(q.options || []).map((opt, oIdx) => {
+                            let stCss = 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);';
+                            if (examLongSubmitted) {
+                              if (oIdx === q.answerIndex) stCss = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);font-weight:600;';
+                              else if (picked === oIdx) stCss = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
+                            } else if (picked === oIdx) {
+                              stCss = 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);font-weight:600;';
+                            }
+                            return `
+                              <button type="button" ${examLongSubmitted ? 'disabled' : ''} onclick="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', ${oIdx})"
+                                class="btn-press w-full text-left px-3 py-2 rounded-xl font-en text-xs transition" style="${stCss}">
+                                ${C().escapeHtml(opt)}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                      `}
+                      ${examLongSubmitted ? `
+                        <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+                          <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
+                          <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
+                            class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                            🔊 重聽出題那一句
+                          </button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${!examLongSubmitted ? `
+          <button type="button" onclick="DTListening.submitExamLongQuiz()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
+            style="background:var(--accent);color:var(--accent-fg);">交卷對答案</button>
+        ` : `
+          <div class="v5-card p-4 space-y-3">
+            <button type="button" onclick="DTListening.toggleExamLongTranscript()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between px-3"
+              style="background:var(--elevated);color:var(--fg);">
+              <span>👁 ${examLongTranscriptOpen ? '收合完整逐字稿' : '展開完整逐字稿（可重聽／收藏／單句拆解）'}</span>
+              <span>${examLongTranscriptOpen ? '▴' : '▾'}</span>
+            </button>
+            ${examLongTranscriptOpen ? `
+              <div class="space-y-3 pt-1">
+                ${sets.map((st, sIdx) => `
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</div>
+                    ${(st.segments || []).map((seg, gIdx) => `
+                      <div class="p-2.5 rounded-xl space-y-1.5 text-xs" style="background:var(--elevated);">
+                        <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(seg.text)}</div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--accent-hover);">🔊 重聽</button>
+                          <button type="button" onclick="DTListening.saveExamLongLineToVocab(${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--fg-soft);">+ 收藏</button>
+                          <button type="button" onclick="DTListening.explainExamLongSentence('${C().escapeAttr(seg.text)}')" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--warning);">💡 深度拆解這句</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${examLongSentenceNote ? `
+              <div class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.4);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold" style="color:var(--accent-hover);">💡 單句按需精解（已快取）</span>
+                  <button type="button" onclick="DTListening.clearExamLongNote()" class="text-[11px]" style="color:var(--muted);">關閉</button>
+                </div>
+                <div class="font-en italic" style="color:var(--fg);">"${C().escapeHtml(examLongSentenceNote.sentence)}"</div>
+                ${examLongSentenceNote.loading ? `<div style="color:var(--muted);">解析中...</div>` : `
+                  <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(examLongSentenceNote.data?.zh || '')}</div>
+                  ${examLongSentenceNote.data?.key_vocab ? `<div class="font-zh" style="color:var(--warning);">🔑 ${C().escapeHtml(examLongSentenceNote.data.key_vocab)}</div>` : ''}
+                  ${examLongSentenceNote.data?.grammar_tip ? `<div class="font-zh" style="color:var(--muted);">📐 ${C().escapeHtml(examLongSentenceNote.data.grammar_tip)}</div>` : ''}
+                `}
+              </div>
+            ` : ''}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function clearExamLongNote() {
+    examLongSentenceNote = null;
+    render();
   }
 
   function hasPreparedToday() {
@@ -640,7 +1123,12 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
   function render() {
     const root = document.getElementById('view-listening');
-    if (!root) return;
+    if (!root || root.classList.contains('hidden')) return;
+
+    if (pack && pack._examLong && stage > 0) {
+      root.innerHTML = renderExamLong();
+      return;
+    }
 
     if (!pack || stage === 0) {
       if (!setupMode) setupMode = C().getApiKey() ? 'ai' : 'quick';
@@ -749,21 +1237,16 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                   </div>
                 ` : ''}
 
-                <div class="flex flex-wrap items-center justify-between gap-3 text-[13px]">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
                   <div class="flex items-center gap-2">
                     <span style="color: var(--muted);">難度</span>
                     <div class="inline-flex rounded-full bg-white/[0.05] p-1">
-                      ${['B1','B2','C1'].map(l => `
-                        <button onclick="DTListening.setLevel('${l}')" class="btn-press h-9 px-3.5 rounded-full text-[13px] font-medium"
+                      ${['A2+','B1','B2','C1'].map(l => `
+                        <button onclick="DTListening.setLevel('${l}')" class="btn-press h-9 px-3 rounded-full text-[13px] font-medium whitespace-nowrap"
                           style="${examLevel === l ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">${l}</button>
                       `).join('')}
                     </div>
                   </div>
-
-                  <button onclick="DTListening.togglePracticeMode()" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-medium"
-                    style="${practicePauseMode ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                    ${practicePauseMode ? '✓ 練習模式（可隨時暫停）' : '實戰模式（允許暫停 1 次）'}
-                  </button>
                 </div>
 
                 ${(() => {
@@ -775,8 +1258,21 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                         <button onclick="DTApp.openDrawer()" class="btn-press h-8 px-3 rounded-lg font-semibold whitespace-nowrap" style="background:var(--card);color:var(--fg);">⚙ 前往設定</button>
                       </div>
                     ` : ''}
-                    ${paceRowHtml}
-                    ${C().renderDiversityControls ? C().renderDiversityControls('listening') : ''}
+
+                    <details class="rounded-2xl p-3.5 border border-white/[0.06]" style="background:var(--elevated);">
+                      <summary class="text-xs font-semibold cursor-pointer select-none flex items-center justify-between" style="color:var(--fg-soft);">
+                        <span>⚙ 進階設定（語速／實戰模式／自訂靈感）</span>
+                        <span class="text-[11px]" style="color:var(--muted);">點擊展開</span>
+                      </summary>
+                      <div class="pt-3 space-y-3">
+                        <button onclick="DTListening.togglePracticeMode()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-medium"
+                          style="${practicePauseMode ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                          ${practicePauseMode ? '✓ 練習模式（可隨時暫停）' : '實戰模式（允許暫停 1 次）'}
+                        </button>
+                        ${paceRowHtml}
+                        ${C().renderDiversityControls ? C().renderDiversityControls('listening') : ''}
+                      </div>
+                    </details>
 
                     ${genError ? C().renderApiErrorBanner(genError, {
                       onRetry: 'DTListening.generateExamListening()',
@@ -963,47 +1459,47 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     const rem = getRemainingTtsCount();
     const castPreview = Object.values(pack.speakers || {}).map(sp => sp.casting?.accent_label || sp.accent_label || '🌐').join(' × ');
     return `
-      <div class="space-y-4">
+      <div class="space-y-2.5 sm:space-y-4">
         <div class="v5-card overflow-hidden">
           <!-- Thin shrinking countdown progress bar -->
           <div class="w-full h-1" style="background: var(--elevated);">
             <div id="pre-read-bar" class="h-full transition-all duration-1000 ease-linear" style="width: ${pct}%; background: var(--accent);"></div>
           </div>
 
-          <div class="p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="text-[13px]" style="color: var(--muted);">
-                  先看題 · 剩餘 <span id="pre-read-sec" class="tabular-nums font-semibold" style="color: var(--fg);">${preCountdown}</span> 秒（點擊單字可劃重點）
-                  ${castPreview ? ` · <span style="color:var(--fg-soft);">${C().escapeHtml(castPreview)}</span>` : ''}
+          <div class="p-3.5 sm:p-6 space-y-2.5 sm:space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-xs sm:text-[13px] flex items-center gap-1.5 flex-wrap" style="color: var(--muted);">
+                  <span>先看題 · <span id="pre-read-sec" class="tabular-nums font-semibold" style="color: var(--fg);">${preCountdown}</span>s</span>
+                  ${castPreview ? `<span>· ${C().escapeHtml(castPreview)}</span>` : ''}
                 </div>
-                <h2 class="font-en text-xl font-bold text-left text-balance" style="color: var(--fg);">${C().escapeHtml(pack.title)}</h2>
+                <h2 class="font-en text-base sm:text-xl font-bold text-left leading-snug line-clamp-2" style="color: var(--fg);">${C().escapeHtml(pack.title)}</h2>
               </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
                 ${isGeminiCached ? `
-                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5"
+                  <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-9 sm:h-10 px-3 rounded-xl text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5"
                     style="background: var(--accent); color: var(--accent-fg);">
                     ${C().icon('play', 'w-3.5 h-3.5')}
-                    <span>播放已快取真人版（0 額度）</span>
+                    <span>播放真人版（0 額度）</span>
                   </button>
                 ` : `
-                  <button onclick="DTListening.startStage2Playback(false)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
+                  <button onclick="DTListening.startStage2Playback(false)" class="btn-press h-9 sm:h-10 px-3 rounded-xl text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1]"
                     style="color: var(--fg);">
                     ${C().icon('play', 'w-3.5 h-3.5')}
-                    <span>系統語音開始（0 額度）</span>
+                    <span>開始播放</span>
                   </button>
                   ${canGemini ? `
-                    <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-10 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5"
+                    <button onclick="DTListening.startStage2Playback(true)" class="btn-press h-9 sm:h-10 px-3 rounded-xl text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5"
                       style="background: var(--accent); color: var(--accent-fg);">
                       ${C().icon('sparkles', 'w-3.5 h-3.5')}
-                      <span>真人多口音開始（1 次 · 剩 ${rem}）</span>
+                      <span>真人音質 (剩 ${rem})</span>
                     </button>
                   ` : ''}
                 `}
               </div>
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+              <div class="hidden sm:flex flex-wrap items-center gap-1.5 mb-3">
                 <span class="text-[11px] font-medium mr-1" style="color:var(--muted);">考點預判：</span>
                 ${['人/身分', '時間/數字', '原因/動作', '轉折結果'].map(tag => {
                   const on = !!stage1Predictions[tag];
@@ -1217,6 +1713,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
       const hasRichInsights = Boolean(pronBreakdown || segVocabList.length || portablePat || colNuances.length || domVocab.length || pracPatterns.length || fallbackCards.length);
 
+      const segRateVal = segLast || 1.0;
+      const segMenuOpen = openSegMenuId === seg.seg_id;
       return `
         <div data-seg-id="${C().escapeAttr(seg.seg_id)}" data-teacher-pick="${isTeacherPick ? '1' : '0'}" class="v5-elevated p-4 sm:p-5 space-y-3 transition-colors"
           style="${isPlayingThis ? 'border-left: 3px solid var(--accent); background: var(--card);' : (isTeacherPick ? 'border-left: 3px solid var(--warning);' : 'border-left: 3px solid transparent;')}">
@@ -1228,16 +1726,41 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               <span class="seg-playing-badge inline-flex items-center gap-1 text-xs font-medium ${isPlayingThis ? '' : 'hidden'}" style="color:var(--accent);"><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>播放中</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="DTListening.saveSegmentToSRS('${C().escapeAttr(seg.seg_id)}')"
-                class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"
-                style="${isSaved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--card);color:var(--fg-soft);'}">
-                ${isSaved ? '✓ 已收複習' : '+ 收這句'}
-              </button>
-              <button onclick="DTListening.replaySegment('${C().escapeAttr(seg.seg_id)}')"
-                class="seg-replay-btn btn-press px-3 py-1.5 rounded-lg text-[0.8125rem] font-medium whitespace-nowrap inline-flex items-center gap-1.5"
+              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', ${segRateVal})"
+                class="seg-replay-btn btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1"
                 style="${isPlayingThis ? 'background: var(--accent); color: var(--accent-fg);' : 'background: var(--card); color: var(--accent);'}">
-                ${isPlayingThis ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>` : `${C().icon('volume', 'w-3.5 h-3.5')}<span>1.0x 重播</span>`}
+                ${isPlayingThis ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>` : `${C().icon('play', 'w-3.5 h-3.5')}<span>播放</span>`}
               </button>
+              <button onclick="DTListening.cycleSegRate('${C().escapeAttr(seg.seg_id)}')"
+                class="btn-press h-8 px-2 rounded-lg text-[11px] font-mono font-semibold whitespace-nowrap"
+                style="background:var(--card);color:var(--fg-soft);" title="切換語速">${segRateVal}x</button>
+              <button onclick="DTListening.markSegUnderstood('${C().escapeAttr(seg.seg_id)}')"
+                class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
+                style="background:var(--success-bg);color:var(--success);">✓ 聽懂了</button>
+              <button onclick="DTListening.revealSegment('${C().escapeAttr(seg.seg_id)}', ${isRevealed ? 'true' : 'false'})"
+                class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
+                style="background:${isRevealed ? 'var(--accent-soft)' : 'var(--card)'};color:var(--accent-hover);">👁 ${isRevealed ? '收合' : '逐字稿'}</button>
+              <div class="relative">
+                <button onclick="DTListening.toggleSegMenu('${C().escapeAttr(seg.seg_id)}')"
+                  class="btn-press w-8 h-8 rounded-lg flex items-center justify-center text-sm"
+                  style="background:${segMenuOpen ? 'var(--accent-soft)' : 'var(--card)'};color:var(--muted);" aria-label="更多操作">⋯</button>
+                ${segMenuOpen ? `
+                  <div class="absolute right-0 mt-1 w-40 rounded-xl p-1.5 shadow-xl z-20 border fade-in space-y-1" style="background:var(--card);border-color:var(--border-strong);">
+                    <button onclick="DTListening.saveSegmentToSRS('${C().escapeAttr(seg.seg_id)}')"
+                      class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium"
+                      style="background:var(--elevated);color:${isSaved ? 'var(--success)' : 'var(--fg-soft)'};">
+                      ${isSaved ? '✓ 已收這句' : '+ 收藏此句'}
+                    </button>
+                    ${hasRichInsights ? `
+                      <button onclick="DTListening.toggleSegInsight('${C().escapeAttr(seg.seg_id)}')"
+                        class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium"
+                        style="background:var(--elevated);color:var(--accent-hover);">
+                        ${isInsightOpen ? '收合深度解析' : '💡 深度語感解析'}
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
             </div>
           </div>
 
@@ -1252,26 +1775,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
           ${isRevealed ? `
             <p class="font-en text-base md:text-[1.0625rem] leading-[1.7]">${segHtml}</p>
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 0.8)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--fg-soft);">0.8x 慢速</button>
-              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 1.15)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1]" style="color:var(--accent-hover);">1.15x 加速</button>
-              <button onclick="DTListening.revealSegment('${C().escapeAttr(seg.seg_id)}', true)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.04]" style="color:var(--muted);">收合逐字稿</button>
-              ${hasRichInsights ? `
-                <button onclick="DTListening.toggleSegInsight('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold ml-auto" style="background:var(--accent-soft);color:var(--accent-hover);">
-                  ${isInsightOpen ? '收合深度解析 ▲' : '💡 展開深度語感解析 ▼'}
-                </button>
-              ` : ''}
-            </div>
-          ` : `
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 1.0)" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--fg);">1.0x 盲聽</button>
-              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 0.8)" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--warning);">0.8x 慢速</button>
-              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', 1.15)" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--card);color:var(--accent-hover);">1.15x 加速</button>
-              <button onclick="DTListening.markSegUnderstood('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--success-bg);color:var(--success);">✓ 聽懂了</button>
-              ${segLast ? `<span class="font-mono text-[11px] px-1" style="color:var(--muted);">${segLast}x</span>` : ''}
-              <button onclick="DTListening.revealSegment('${C().escapeAttr(seg.seg_id)}')" class="btn-press px-2.5 py-1.5 rounded-lg text-xs font-semibold ml-auto" style="background:var(--accent-soft);color:var(--accent-hover);">揭曉逐字稿</button>
-            </div>
-          `}
+          ` : ''}
 
           ${isInsightOpen && hasRichInsights ? `
             <div class="p-3.5 rounded-xl space-y-3.5 border border-white/[0.08] text-xs" style="background:var(--card);">
@@ -1287,7 +1791,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
                   ${segVocabList.map((v, vIdx) => {
                     const savedIdiom = C().hasIdiomVaultItem?.(v.word);
                     const famBadge = v.is_familiar_reappearance ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 熟面孔重現</span>` : '';
-                    const saveBtn = `<button type="button" onclick="DTListening.saveSegVocabToIdiomVault('${C().escapeAttr(seg.seg_id)}', ${vIdx})" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold whitespace-nowrap" style="${savedIdiom ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${savedIdiom ? '✓ 已收慣用' : '+ 收藏至口語慣用'}</button>`;
+                    const saveBtn = `<button type="button" onclick="DTListening.saveSegVocabToIdiomVault('${C().escapeAttr(seg.seg_id)}', ${vIdx})" class="btn-press px-2 py-0.5 rounded-lg text-[10.5px] font-semibold whitespace-nowrap" style="${savedIdiom ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${savedIdiom ? '✓ 已收語塊' : '+ 收藏至口語語塊'}</button>`;
                     return `
                       <div class="rounded-xl transition-all" style="${vIdx === activeVocabIdx ? 'outline:1.5px solid var(--accent);' : ''}">
                         ${C().renderVocabCard ? C().renderVocabCard(v, { compact: true, headerRightHtml: `${famBadge}${saveBtn}` }) : `<div class="p-2">${C().escapeHtml(v.word)} — ${C().escapeHtml(v.zh_def)}</div>`}
@@ -1394,8 +1898,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
               ${renderUpgradeAudioBtn()}
               ${showGeminiCast ? `<button onclick="DTListening.rerollCasting()" class="btn-press h-9 px-3 rounded-xl text-[12px] font-semibold bg-white/[0.05] inline-flex items-center gap-1.5" style="color: var(--fg-soft);">${C().icon('shuffle', 'w-3.5 h-3.5')}<span>重骰選角</span></button>` : ''}
               <button onclick="DTListening.restartPack()" class="btn-press h-9 px-3 rounded-xl text-[12px] font-semibold inline-flex items-center gap-1.5"
-                style="background: var(--accent-soft); color: var(--accent-hover);">${C().icon('refresh', 'w-3.5 h-3.5')}<span>重聽一遍</span></button>
-              <button onclick="DTListening.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-[12px] bg-white/[0.05]">換一篇</button>
+                style="background: var(--accent-soft); color: var(--accent-hover);">${C().icon('refresh', 'w-3.5 h-3.5')}<span>重聽</span></button>
+              <button onclick="DTListening.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-[12px] bg-white/[0.05]">生成新篇／返回</button>
             </div>
           </div>
 
@@ -1409,21 +1913,26 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
             </div>
           ` : ''}
           <div class="space-y-2">${resultsHtml}</div>
-          <button onclick="DTListening.backToSetup()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
-            style="background: var(--accent); color: var(--accent-fg);">← 返回精聽選單・生成新對話</button>
         </div>
 
         <div class="v5-card p-5 space-y-4 lg:col-span-7">
           ${(() => {
             const usesCount = Array.isArray(pack.real_life_uses) ? pack.real_life_uses.length : 0;
             const segsCount = (pack.segments || []).length;
-            const s3Tabs = [
-              { id: 'segments', lbl: `逐段診斷 (${segsCount})` },
-              { id: 'dictation', lbl: '關鍵連音填空' },
-              { id: 'reallife', lbl: `實戰接話${usesCount ? ` (${usesCount})` : ''}` }
-            ];
+            const isPackA2Plus = pack?.level === 'A2+';
+            const s3Tabs = isPackA2Plus
+              ? [
+                  { id: 'segments', lbl: `逐段精聽 (${segsCount})` },
+                  { id: 'reallife', lbl: `實戰接話${usesCount ? ` (${usesCount})` : ''}` }
+                ]
+              : [
+                  { id: 'segments', lbl: `逐段診斷 (${segsCount})` },
+                  { id: 'dictation', lbl: '關鍵連音填空' },
+                  { id: 'reallife', lbl: `實戰接話${usesCount ? ` (${usesCount})` : ''}` }
+                ];
+            if (isPackA2Plus && stage3SubTab === 'dictation') stage3SubTab = 'segments';
             return `
-              <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl" style="background:var(--elevated);">
+              <div class="grid ${isPackA2Plus ? 'grid-cols-2' : 'grid-cols-3'} gap-1 p-1 rounded-2xl" style="background:var(--elevated);">
                 ${s3Tabs.map(tb => `
                   <button onclick="DTListening.setStage3SubTab('${tb.id}')" class="btn-press py-2 px-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap"
                     style="${stage3SubTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
@@ -1772,11 +2281,17 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     render();
   }
 
-  function loadRecent(id) {
+  async function loadRecent(id) {
     const list = C().getRecentHistory('listening');
     const rec = list.find(x => x.id === id);
-    if (!rec || !rec.data) return;
-    loadPack(JSON.parse(JSON.stringify(rec.data)), true);
+    if (!rec) return;
+    const rawData = C().loadRecentHistoryData ? await C().loadRecentHistoryData('listening', id) : rec.data;
+    if (!rawData) {
+      C().showToast('無法讀取此紀錄內容（可能已被清理）');
+      return;
+    }
+    examLongRecId = id;
+    loadPack(JSON.parse(JSON.stringify(rawData)), true);
     C().showToast(`🕒 已載入重溫：${rec.title}`);
   }
 
@@ -1829,6 +2344,19 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 
   function togglePrediction(tag) {
     stage1Predictions[tag] = !stage1Predictions[tag];
+    render();
+  }
+
+  function toggleSegMenu(segId) {
+    openSegMenuId = openSegMenuId === segId ? null : segId;
+    render();
+  }
+
+  function cycleSegRate(segId) {
+    const order = [1.0, 0.8, 1.15];
+    const cur = segLastRate[segId] || 1.0;
+    const next = order[(order.indexOf(cur) + 1) % order.length];
+    segLastRate[segId] = next;
     render();
   }
 
@@ -1916,7 +2444,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       portable_examples: seg.portable_pattern?.portable_examples || [],
       source: `精聽 · ${pack?.title || ''}`
     });
-    C().showToast(res.added ? `✨ 已將「${v.word}」收藏至口語慣用庫！` : '此語塊已在口語慣用庫中');
+    C().showToast(res.added ? `✨ 已將「${v.word}」收藏至口語語塊庫！` : '此語塊已在口語語塊庫中');
     render();
   }
 
@@ -1933,7 +2461,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
       portable_examples: pat.portable_examples || [],
       source: `精聽 · ${pack?.title || ''}`
     });
-    C().showToast(res.added ? '🧩 已收藏至「文法與邏輯骨架」庫！' : '此句型已在文法骨架庫中');
+    C().showToast(res.added ? '🧩 已收藏至「文法句型」庫！' : '此句型已在文法句型庫中');
     render();
   }
 
@@ -2105,6 +2633,8 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     toggleHl,
     togglePrediction,
     playSegRate,
+    cycleSegRate,
+    toggleSegMenu,
     markSegUnderstood,
     revealSegment,
     toggleAllSegs,
@@ -2119,6 +2649,17 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
     setClozeInput,
     checkSmartCloze,
     checkDictation,
-    replaySegment
+    replaySegment,
+    generateExamLong,
+    startExamLongPlay,
+    togglePauseExamLong,
+    setExamLongAns,
+    submitExamLongQuiz,
+    playExamLongSegment,
+    toggleExamLongTranscript,
+    saveExamLongLineToVocab,
+    explainExamLongSentence,
+    clearExamLongNote,
+    finishExamLongListening
   };
 })();
