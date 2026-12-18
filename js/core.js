@@ -2231,7 +2231,11 @@ window.DTCore = (() => {
       steps: { review: false, longListening: false, longReading: false, backup: false },
       completedMinutes: null
     };
-    const raw = readJsonKey(WEEKEND_STATE_KEY, null);
+    let raw = null;
+    try {
+      const txt = localStorage.getItem(WEEKEND_STATE_KEY);
+      if (txt) raw = JSON.parse(txt);
+    } catch (e) { raw = null; }
     if (!raw || raw.weekId !== curWeek) {
       try { localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(def)); } catch (e) {}
       return def;
