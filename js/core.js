@@ -1422,9 +1422,10 @@ window.DTCore = (() => {
       if (typeof opts.thinkingBudget === 'number') {
         generationConfig.thinkingConfig = { thinkingBudget: opts.thinkingBudget };
       } else if (targetModel === 'gemini-4-hydrogen' || targetModel === 'gemini-3.8-flash') {
-        generationConfig.thinkingConfig = { thinkingLevel: plainTextMode ? 'low' : desiredLevel };
+        const safeLevel = (desiredLevel === 'minimal' || desiredLevel === 'MINIMAL') ? 'low' : desiredLevel;
+        generationConfig.thinkingConfig = { thinkingLevel: plainTextMode ? 'low' : safeLevel };
       } else if (targetModel === 'gemini-3.5-flash-lite') {
-        generationConfig.thinkingConfig = { thinkingLevel: (plainTextMode || desiredLevel === 'minimal' || desiredLevel === 'low') ? 'minimal' : 'low' };
+        generationConfig.thinkingConfig = { thinkingLevel: 'low' };
       }
 
       const body = {

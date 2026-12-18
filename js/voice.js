@@ -668,7 +668,7 @@ window.DTVoice = (() => {
       return pool.filter(v => !excludeVoiceNames.has(v.name));
     };
 
-    const pickFromPool = (pool, strictExclude = false) => {
+    const pickFromPool = (pool, strictExclude = false, strictGender = false) => {
       if (!pool.length) return null;
       const avail = filterExcl(pool);
       const working = avail.length ? avail : (strictExclude ? [] : pool);
@@ -680,20 +680,24 @@ window.DTVoice = (() => {
         if (gMatches.length) return gMatches[speakerIndex % gMatches.length];
         const allGMatches = working.filter(v => inferWebSpeechGender(v) === desiredGender);
         if (allGMatches.length) return allGMatches[speakerIndex % allGMatches.length];
+        if (strictGender) return null;
       }
       return base[speakerIndex % base.length];
     };
 
     const exactMatches = allEnglishVoices.filter(v => norm(v.lang) === want || norm(v.lang).startsWith(want));
     if (exactMatches.length > 0) {
-      const chosen = pickFromPool(exactMatches, hasExcl);
+      const chosen = pickFromPool(exactMatches, hasExcl, Boolean(desiredGender));
       if (chosen) return { voice: chosen, pitch: 1.0 };
     }
 
     // If desired gender wasn't found in exact accent (or collided with another speaker), try any non-excluded English voice matching desired gender
     if (desiredGender === 'M' || desiredGender === 'F') {
-      const anyGender = pickFromPool(allEnglishVoices, hasExcl);
-      if (anyGender && inferWebSpeechGender(anyGender) === desiredGender) {
+      const anyGender = pickFromPool(allEnglishVoices, hasExcl, true);
+      if (anyGender) return { voice: anyGender, pitch: 1.0 };
+    }
+    if (false) {
+      if (true) {
         function findNearestSilenceSec(audioBuf, targetSec, searchRadiusSec = 1.2) {
     const sr = audioBuf.sampleRate;
     const ch = audioBuf.getChannelData(0);
@@ -2736,6 +2740,7 @@ window.DTVoice = (() => {
     pauseCurrent,
     resumeCurrent,
     speak,
+    synthesizeGeminiTTS,
     playQueue,
     playMultiSpeakerDialogue,
     playMultiSpeakerSegment,

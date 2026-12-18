@@ -239,6 +239,7 @@ window.DTReading = (() => {
   let examLongDrawerOpen = false;
   let examLongHighlightQuote = '';
   let examLongSentenceNote = null;
+  let examLongOpenGists = new Set();
   let examLongRecId = null;
 
   function loadArticle(data, dailyMode = false, skipHistory = false) {
@@ -251,6 +252,7 @@ window.DTReading = (() => {
     examLongDrawerOpen = false;
     examLongHighlightQuote = '';
     examLongSentenceNote = null;
+    examLongOpenGists = new Set();
     isDailyCustom = dailyMode;
     const hasCompact = Array.isArray(upgraded?.sentences) && upgraded.sentences.length > 0;
     scaffoldMode = hasCompact ? resolveDefaultScaffoldForLevel(upgraded?.level || aiLevel) : 'highlight';
@@ -554,7 +556,7 @@ Return ONLY pure JSON:
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the document/article type (workplace-neutral or editorial/academic). Do not pad text with repetitive filler openers.
-CRITICAL: Do NOT generate sentence-by-sentence translations or grammar breakdowns. Return ONLY the passages, questions, and short evidence-backed explanations.
+CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), questions, and a lightweight "evidenceBreakdown" for each question's "evidenceQuote".
 For "tfng" questions, set "options" to ["True", "False", "Not Given"].
 For "mcq" questions, provide 4 options.
 "evidenceQuote" MUST be an exact verbatim sentence/clause from passages[evidencePassageIndex].paragraphs.
@@ -567,7 +569,8 @@ Return ONLY pure JSON matching this schema:
     {
       "label": "Document 1: Email",
       "docType": "email|notice|schedule|article",
-      "paragraphs": ["Paragraph 1 text...", "Paragraph 2 text..."]
+      "paragraphs": ["Paragraph 1 text...", "Paragraph 2 text..."],
+      "paragraphGistsZh": ["第一段一句簡明繁中大意", "第二段一句簡明繁中大意"]
     }
   ],
   "questions": [
@@ -579,7 +582,12 @@ Return ONLY pure JSON matching this schema:
       "answerIndex": 0,
       "explanationZh": "簡明繁中解析（說明為何對與其他選項錯處）",
       "evidenceQuote": "Exact verbatim sentence from passage",
-      "evidencePassageIndex": 0
+      "evidencePassageIndex": 0,
+      "evidenceBreakdown": {
+        "zh": "自然繁中翻譯",
+        "keyPoints": ["關鍵片語或同義替換說明（1–2 項）"],
+        "structure": "一句簡短句構重點（無複雜結構可留空）"
+      }
     }
   ]
 }`;
@@ -655,13 +663,66 @@ Return ONLY pure JSON matching this schema:
     }, 50);
   }
 
+  function toggleExamLongGist(pIdx) {
+    if (examLongOpenGists.has(pIdx)) examLongOpenGists.delete(pIdx);
+    else examLongOpenGists.add(pIdx);
+    render();
+  }
+
+  function formatBreakdownToNote(bd) {
+    if (!bd || typeof bd !== 'object') return null;
+    const kp = Array.isArray(bd.keyPoints) ? bd.keyPoints.filter(Boolean).join('；') : (bd.key_vocab || '');
+    return {
+      zh: bd.zh || '',
+      key_vocab: kp,
+      grammar_tip: bd.structure || bd.grammar_tip || ''
+    };
+  }
+
+  function showExamLongBreakdown(qIdx) {
+    const q = (article?.questions || [])[qIdx];
+    if (!q) return;
+    const bd = formatBreakdownToNote(q.evidenceBreakdown);
+    if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
+      examLongSentenceNote = {
+        key: 'q_' + qIdx,
+        sentence: q.evidenceQuote || '',
+        loading: false,
+        fromCache: true,
+        data: bd
+      };
+      render();
+      return;
+    }
+    if (q.evidenceQuote) explainExamLongSentence(q.evidenceQuote);
+  }
+
   async function explainExamLongSentence(sentence) {
     const sent = String(sentence || '').trim();
     if (!sent || !article) return;
     if (!article._sentenceNotes) article._sentenceNotes = {};
-    const key = C().normalizeKey ? C().normalizeKey(sent).slice(0, 80) : sent.slice(0, 80);
+    const norm = (str) => C().normalizeKey ? C().normalizeKey(str) : String(str || '').toLowerCase().trim();
+    const sentNorm = norm(sent);
+    const key = sentNorm.slice(0, 80);
+
+    // 1. Check pre-generated questions[].evidenceBreakdown first (0 API!)
+    const matchedQ = (article.questions || []).find(q => {
+      if (!q?.evidenceQuote || !q?.evidenceBreakdown) return false;
+      const qNorm = norm(q.evidenceQuote);
+      return qNorm === sentNorm || sentNorm.includes(qNorm) || qNorm.includes(sentNorm);
+    });
+    if (matchedQ) {
+      const bd = formatBreakdownToNote(matchedQ.evidenceBreakdown);
+      if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
+        examLongSentenceNote = { key, sentence: sent, loading: false, fromCache: true, data: bd };
+        render();
+        return;
+      }
+    }
+
+    // 2. Check IndexedDB cached _sentenceNotes (0 API!)
     if (article._sentenceNotes[key]) {
-      examLongSentenceNote = { key, sentence: sent, loading: false, data: article._sentenceNotes[key] };
+      examLongSentenceNote = { key, sentence: sent, loading: false, fromCache: true, data: article._sentenceNotes[key] };
       render();
       return;
     }
@@ -677,8 +738,8 @@ Return ONLY pure JSON matching this schema:
 Return ONLY pure JSON:
 {"zh":"自然流暢繁中翻譯","key_vocab":"1-2個核心字詞與簡短釋義","grammar_tip":"1句點出句構或考點重點（40字內）"}`;
       const res = await C().callGeminiJSON(prompt, {
-        thinkingLevel: 'minimal',
-        maxOutputTokens: 350,
+        thinkingLevel: 'low',
+        maxOutputTokens: 400,
         skipGlobalCoach: true
       });
       article._sentenceNotes[key] = res;
@@ -775,7 +836,7 @@ Return ONLY pure JSON:
                         class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
                         🔍 定位原文證據
                       </button>
-                      <button type="button" onclick="DTReading.explainExamLongSentence('${C().escapeAttr(q.evidenceQuote)}')"
+                      <button type="button" onclick="DTReading.showExamLongBreakdown(${qIdx})"
                         class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
                         💡 深度拆解這句
                       </button>
@@ -825,15 +886,42 @@ Return ONLY pure JSON:
               <h2 class="font-reading text-xl font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(article.title)}</h2>
             </div>
             <div class="space-y-4">
-              ${(curP.paragraphs || []).map(para => `
-                <div class="space-y-1.5">
-                  <p class="font-reading text-[17.5px] leading-[1.78]" style="color:var(--fg-soft);">${decorateParagraph(para)}</p>
-                  ${quizSubmitted ? `
-                    <button type="button" onclick="DTReading.explainExamLongSentence('${C().escapeAttr(String(para).split(/(?<=[.!?])\s+/)[0] || para)}')"
-                      class="text-[11px] font-medium hover:underline" style="color:var(--accent-hover);">💡 拆解此段首句</button>
-                  ` : ''}
-                </div>
-              `).join('')}
+              ${(curP.paragraphs || []).map((para, pIdx) => {
+                const gist = Array.isArray(curP.paragraphGistsZh) ? curP.paragraphGistsZh[pIdx] : '';
+                const gistKey = `${curIdx}_${pIdx}`;
+                const gistOpen = examLongOpenGists.has(gistKey);
+                const sents = String(para || '').split(/(?<=[.!?])\s+/).filter(Boolean);
+                return `
+                  <div class="space-y-1.5">
+                    <p class="font-reading text-[17.5px] leading-[1.78]" style="color:var(--fg-soft);">${decorateParagraph(para)}</p>
+                    ${quizSubmitted ? `
+                      <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        ${gist ? `
+                          <button type="button" onclick="DTReading.toggleExamLongGist('${gistKey}')"
+                            class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                            style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
+                            💡 ${gistOpen ? '收合本段大意' : '看本段大意'}
+                          </button>
+                        ` : ''}
+                        ${sents.length ? `
+                          <div class="flex flex-wrap items-center gap-1">
+                            ${sents.map((sTxt, sIdx) => `
+                              <button type="button" onclick="DTReading.explainExamLongSentence('${C().escapeAttr(sTxt)}')"
+                                class="btn-press px-2 py-0.5 rounded-md text-[10.5px]"
+                                style="background:var(--elevated);color:var(--muted);" title="拆解第 ${sIdx + 1} 句">拆解第${sIdx + 1}句</button>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                      ${gist && gistOpen ? `
+                        <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
+                          ${C().escapeHtml(gist)}
+                        </div>
+                      ` : ''}
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
             </div>
 
             ${examLongSentenceNote ? `
@@ -1241,7 +1329,7 @@ Article:\n${raw}`;
       try {
         const prompt = `Translate each paragraph into natural Traditional Chinese. Return JSON: {"translations": [{"p_id":"p1","zh":"..."}]}
 Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: p.text })))}`;
-        const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'minimal', timeoutMs: 35000 });
+        const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', timeoutMs: 35000 });
         if (Array.isArray(res?.translations)) {
           const map = new Map(res.translations.map(t => [t.p_id, t.zh]));
           article.paragraphs.forEach(p => { if (map.has(p.p_id)) p.zh = map.get(p.p_id); });
@@ -2556,7 +2644,7 @@ Evaluate 4 aspects concisely in natural Taiwanese Mandarin:
 4. "natural": One high-scoring native-level polished version keeping their meaning.
 Return ONLY pure JSON:
 {"grammar_fix_zh":"","contrast_tension_zh":"","anti_literal_fix_zh":"","natural":"","tip":"1 concise summary tip"}`;
-        fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'minimal', skipGlobalCoach: true });
+        fb = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', skipGlobalCoach: true });
       } catch (e) {}
     }
     if (!fb || !fb.natural) {
@@ -2971,7 +3059,7 @@ Return pure JSON ONLY:
 Student writing: "${text}"
 Return pure JSON ONLY:
 {"band":"6.5","tr":"6.5","cc":"6.5","lr":"6.5","gra":"6.0","comment_zh":"具體點出優點與1個最值得改進的邏輯/文法問題（繁體中文80字內）","upgraded_sentence":"Pick their weakest sentence and rewrite it into a natural Band 7.5+ version"}`;
-      const res = await C().callGeminiJSON(prompt, { thinkingLevel: isA2Plus ? 'minimal' : 'low', skipGlobalCoach: true });
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', skipGlobalCoach: true });
       microWriteFeedback = res;
       C().incrementSpoken(1);
       if (m) {
@@ -3107,6 +3195,8 @@ Return pure JSON ONLY:
     setExamLongAns,
     submitExamLongQuiz,
     locateExamLongEvidence,
+    toggleExamLongGist,
+    showExamLongBreakdown,
     explainExamLongSentence,
     clearExamLongNote,
     finishExamLongReading

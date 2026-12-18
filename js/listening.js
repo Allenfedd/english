@@ -169,13 +169,77 @@ window.DTListening = (() => {
   let examLongSubmitted = false;
   let examLongTranscriptOpen = false;
   let examLongSentenceNote = null;
+  let examLongOpenGists = new Set();
   let examLongPlaySeq = 0;
+
+  function assignExamLongVoices(data) {
+    if (!data || !Array.isArray(data.sets)) return;
+    const track = data.examType === 'toeic_sets' ? 'TOEIC' : 'IELTS';
+    const userStrat = C().getState().accentStrategy || 'ai_random';
+    const baseAccent = data.accent === 'GB' ? 'en-GB' : 'en-US';
+    data.sets.forEach(set => {
+      if (!Array.isArray(set.speakers) || !set.speakers.length) {
+        set.speakers = [{ id: 'A', name: 'Speaker A', accent: baseAccent }];
+      }
+      const usedNationalities = new Set();
+      const usedRoles = new Set();
+      const usedVoices = new Set();
+      set.speakers.forEach((spk, idx) => {
+        if (spk.voiceName && spk.casting) {
+          if (spk.casting.nationalityId) usedNationalities.add(spk.casting.nationalityId);
+          if (spk.casting.role) usedRoles.add(spk.casting.role);
+          usedVoices.add(spk.voiceName);
+          return;
+        }
+        const mixedAccents = ['en-US', 'en-GB', 'en-AU'];
+        const prefAccent = data.accent === 'mixed'
+          ? (spk.accent || mixedAccents[idx % mixedAccents.length])
+          : baseAccent;
+        const strat = data.accent === 'mixed' ? (userStrat === 'locked_single' ? 'exam_pool' : userStrat) : 'exam_pool';
+        const cast = V().rollSequentialPersona({
+          strategy: strat,
+          track,
+          preferredAccent: prefAccent,
+          speakerName: spk.name || spk.id,
+          speakerIndex: idx,
+          usedNationalities,
+          usedRoles,
+          usedVoices
+        });
+        spk.casting = cast;
+        spk.voiceName = cast.voiceName;
+        spk.accent = data.accent === 'mixed' ? cast.accent : baseAccent;
+        spk.gender = cast.gender;
+        spk.stylePrompt = cast.styleBase;
+      });
+    });
+  }
+
+  function getExamLongSpeakOpts(set, seg, baseRate) {
+    const spkList = Array.isArray(set?.speakers) ? set.speakers : [];
+    const spkIdx = Math.max(0, spkList.findIndex(sp => sp.id === seg?.speaker || sp.name === seg?.speaker));
+    const spk = spkList[spkIdx] || spkList[0] || {};
+    const cast = spk.casting || {};
+    const useGem = Boolean(V().isGeminiTTSEnabled?.('listening'));
+    return {
+      module: 'listening',
+      useGeminiTTS: useGem,
+      voiceName: spk.voiceName || cast.voiceName || (spkIdx % 2 === 0 ? 'Kore' : 'Puck'),
+      accent: spk.accent || cast.accent || (pack?.accent === 'GB' ? 'en-GB' : 'en-US'),
+      gender: spk.gender || cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
+      speakerIndex: spkIdx,
+      stylePrompt: spk.stylePrompt || cast.styleBase || '',
+      rate: baseRate,
+      playbackRate: baseRate
+    };
+  }
 
   function loadPack(data, skipHistory = false) {
     V().unlockAudio?.();
     clearAllTimers();
     examLongPlaySeq++;
     if (data?._examLong) {
+      assignExamLongVoices(data);
       if (!skipHistory) examLongRecId = C().pushRecentHistory('listening', data);
       pack = data;
       stage = 1;
@@ -187,6 +251,7 @@ window.DTListening = (() => {
       examLongSubmitted = false;
       examLongTranscriptOpen = false;
       examLongSentenceNote = null;
+      examLongOpenGists = new Set();
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -517,6 +582,7 @@ Return ONLY pure JSON matching this schema:
     {
       "setIndex": 1,
       "contextLabel": "Set 1 · 辦公室排程討論",
+      "setGistZh": "這組對話／獨白的一句簡明繁中大意",
       "speakers": [{"id": "A", "name": "Alex", "accent": "en-US"}],
       "segments": [{"segIndex": 0, "speaker": "A", "text": "Spoken line..."}],
       "questions": [
@@ -528,7 +594,12 @@ Return ONLY pure JSON matching this schema:
           "answerIndex": 0,
           "answerText": "",
           "explanationZh": "簡明繁中解析",
-          "evidenceSegmentIndex": 0
+          "evidenceSegmentIndex": 0,
+          "evidenceBreakdown": {
+            "zh": "自然繁中翻譯",
+            "keyPoints": ["關鍵片語或連音提示（1–2 項）"],
+            "structure": "一句簡短句構或語氣重點（無複雜結構可留空）"
+          }
         }
       ]
     }
@@ -548,6 +619,7 @@ Return ONLY pure JSON matching this schema:
       res.track = '長篇精聽';
       res.level = res.level || lv;
       res._sentenceNotes = {};
+      assignExamLongVoices(res);
 
       const onListenLanding = C().getState().activeTab === 'listening' && (!pack || stage === 0);
       if (openOnFinish && onListenLanding) {
@@ -605,12 +677,24 @@ Return ONLY pure JSON matching this schema:
       examLongSegIdx = gIdx;
       render();
       const seg = segs[gIdx];
-      const spk = (curSet.speakers || []).find(sp => sp.id === seg.speaker || sp.name === seg.speaker) || curSet.speakers?.[0] || {};
-      const accent = spk.accent || (pack.accent === 'GB' ? 'en-GB' : 'en-US');
-      const rate = Number(pack.baseRate) || 0.92;
+      const baseRate = Number(pack.baseRate) || 0.92;
+      const curOpts = getExamLongSpeakOpts(curSet, seg, baseRate);
+
+      // Prefetch next segment (in current set or first segment of next set)
+      let nextSetObj = null, nextSegObj = null;
+      if (gIdx + 1 < segs.length) {
+        nextSetObj = curSet;
+        nextSegObj = segs[gIdx + 1];
+      } else if (sIdx + 1 < sets.length && sets[sIdx + 1]?.segments?.length) {
+        nextSetObj = sets[sIdx + 1];
+        nextSegObj = sets[sIdx + 1].segments[0];
+      }
+      if (nextSegObj && curOpts.useGeminiTTS && V().synthesizeGeminiTTS) {
+        V().synthesizeGeminiTTS(nextSegObj.text, getExamLongSpeakOpts(nextSetObj, nextSegObj, baseRate));
+      }
+
       V().speak(seg.text, {
-        accent,
-        rate,
+        ...curOpts,
         onEnd: () => {
           if (seq !== examLongPlaySeq) return;
           setTimeout(() => playNext(sIdx, gIdx + 1), 350);
@@ -657,8 +741,38 @@ Return ONLY pure JSON matching this schema:
     examLongPlaySeq++;
     V().stopAll();
     examLongPlaying = false;
-    const spk = (set.speakers || []).find(sp => sp.id === seg.speaker || sp.name === seg.speaker) || set.speakers?.[0] || {};
-    V().speak(seg.text, { accent: spk.accent || 'en-US', rate: Number(pack.baseRate) || 0.92 });
+    V().speak(seg.text, getExamLongSpeakOpts(set, seg, Number(pack.baseRate) || 0.92));
+  }
+
+  function toggleExamLongGist(sIdx) {
+    if (examLongOpenGists.has(sIdx)) examLongOpenGists.delete(sIdx);
+    else examLongOpenGists.add(sIdx);
+    render();
+  }
+
+  function formatBreakdownToNote(bd) {
+    if (!bd || typeof bd !== 'object') return null;
+    const kp = Array.isArray(bd.keyPoints) ? bd.keyPoints.filter(Boolean).join('；') : (bd.key_vocab || '');
+    return {
+      zh: bd.zh || '',
+      key_vocab: kp,
+      grammar_tip: bd.structure || bd.grammar_tip || ''
+    };
+  }
+
+  function showExamLongBreakdown(sIdx, qIdx) {
+    const set = (pack?.sets || [])[sIdx];
+    const q = (set?.questions || [])[qIdx];
+    if (!q) return;
+    const segIdx = Number(q.evidenceSegmentIndex) || 0;
+    const segText = set?.segments?.[segIdx]?.text || q.prompt || '';
+    const bd = formatBreakdownToNote(q.evidenceBreakdown);
+    if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
+      examLongSentenceNote = { key: `s${sIdx}_q${qIdx}`, sentence: segText, loading: false, data: bd };
+      render();
+      return;
+    }
+    if (segText) explainExamLongSentence(segText, sIdx, segIdx);
   }
 
   function toggleExamLongTranscript() {
@@ -686,11 +800,28 @@ Return ONLY pure JSON matching this schema:
     render();
   }
 
-  async function explainExamLongSentence(sentence) {
+  async function explainExamLongSentence(sentence, sIdx = null, gIdx = null) {
     const sent = String(sentence || '').trim();
     if (!sent || !pack) return;
     if (!pack._sentenceNotes) pack._sentenceNotes = {};
-    const key = C().normalizeKey ? C().normalizeKey(sent).slice(0, 80) : sent.slice(0, 80);
+    const norm = (str) => C().normalizeKey ? C().normalizeKey(str) : String(str || '').toLowerCase().trim();
+    const sentNorm = norm(sent);
+    const key = sentNorm.slice(0, 80);
+
+    // 1. Check pre-generated questions[].evidenceBreakdown first (0 API!)
+    if (sIdx !== null && gIdx !== null) {
+      const matchedQ = (pack.sets?.[sIdx]?.questions || []).find(q => Number(q.evidenceSegmentIndex) === Number(gIdx) && q.evidenceBreakdown);
+      if (matchedQ) {
+        const bd = formatBreakdownToNote(matchedQ.evidenceBreakdown);
+        if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
+          examLongSentenceNote = { key, sentence: sent, loading: false, data: bd };
+          render();
+          return;
+        }
+      }
+    }
+
+    // 2. Check IndexedDB cached _sentenceNotes (0 API!)
     if (pack._sentenceNotes[key]) {
       examLongSentenceNote = { key, sentence: sent, loading: false, data: pack._sentenceNotes[key] };
       render();
@@ -708,8 +839,8 @@ Return ONLY pure JSON matching this schema:
 Return ONLY pure JSON:
 {"zh":"自然流暢繁中翻譯","key_vocab":"1-2個核心字詞或連音提示","grammar_tip":"1句點出語氣或考點重點（40字內）"}`;
       const res = await C().callGeminiJSON(prompt, {
-        thinkingLevel: 'minimal',
-        maxOutputTokens: 350,
+        thinkingLevel: 'low',
+        maxOutputTokens: 400,
         skipGlobalCoach: true
       });
       pack._sentenceNotes[key] = res;
@@ -824,10 +955,16 @@ Return ONLY pure JSON:
                       ${examLongSubmitted ? `
                         <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
                           <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
-                          <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
-                            class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                            🔊 重聽出題那一句
-                          </button>
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
+                              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                              🔊 重聽出題那一句
+                            </button>
+                            <button type="button" onclick="DTListening.showExamLongBreakdown(${sIdx}, ${qIdx})"
+                              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
+                              💡 深度拆解這句
+                            </button>
+                          </div>
                         </div>
                       ` : ''}
                     </div>
@@ -850,21 +987,38 @@ Return ONLY pure JSON:
             </button>
             ${examLongTranscriptOpen ? `
               <div class="space-y-3 pt-1">
-                ${sets.map((st, sIdx) => `
+                ${sets.map((st, sIdx) => {
+                  const gistOpen = examLongOpenGists.has(sIdx);
+                  return `
                   <div class="space-y-1.5">
-                    <div class="text-[11px] font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="text-[11px] font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</div>
+                      ${st.setGistZh ? `
+                        <button type="button" onclick="DTListening.toggleExamLongGist(${sIdx})"
+                          class="btn-press px-2 py-0.5 rounded-lg text-[11px] font-semibold"
+                          style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
+                          💡 ${gistOpen ? '收合本組大意' : '看本組大意'}
+                        </button>
+                      ` : ''}
+                    </div>
+                    ${st.setGistZh && gistOpen ? `
+                      <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
+                        ${C().escapeHtml(st.setGistZh)}
+                      </div>
+                    ` : ''}
                     ${(st.segments || []).map((seg, gIdx) => `
                       <div class="p-2.5 rounded-xl space-y-1.5 text-xs" style="background:var(--elevated);">
                         <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(seg.text)}</div>
                         <div class="flex flex-wrap items-center gap-1.5">
                           <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--accent-hover);">🔊 重聽</button>
                           <button type="button" onclick="DTListening.saveExamLongLineToVocab(${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--fg-soft);">+ 收藏</button>
-                          <button type="button" onclick="DTListening.explainExamLongSentence('${C().escapeAttr(seg.text)}')" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--warning);">💡 深度拆解這句</button>
+                          <button type="button" onclick="DTListening.explainExamLongSentence('${C().escapeAttr(seg.text)}', ${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--warning);">💡 深度拆解這句</button>
                         </div>
                       </div>
                     `).join('')}
                   </div>
-                `).join('')}
+                `;
+                }).join('')}
               </div>
             ` : ''}
 
@@ -1055,12 +1209,8 @@ Return ONLY pure JSON:
         isUpgradingAudio = false;
         ttsError = null;
         C().markRecentAudioCached?.('listening', pack.title);
-        C().showToast('已升級為 Gemini 真人雙人音軌（重播 0 額度）');
-        if (stage === 2) {
-          startStage2Playback(true);
-        } else {
-          render();
-        }
+        C().showToast('已升級為 Gemini 真人雙人音軌（可點播放或重播切換）');
+        render();
       } else {
         isUpgradingAudio = false;
         if (!wasAborted) {
@@ -1594,8 +1744,8 @@ Return ONLY pure JSON:
         return `
           <div class="v5-elevated px-3 py-2 text-xs space-y-1 flex-1 min-w-[200px]">
             <div class="flex items-center justify-between gap-1.5">
-              <span class="font-bold" style="color:var(--fg);">${C().escapeHtml(sp.accent_label || '🌐')} · ${C().escapeHtml(sp.name)}</span>
-              <span class="text-[11px]" style="color:var(--muted);">系統語音 (${C().escapeHtml(sp.accent || 'en-US')})</span>
+              <span class="font-bold" style="color:var(--fg);">${C().escapeHtml(cast?.accent_label || sp.accent_label || '🌐')} · ${C().escapeHtml(sp.name)}</span>
+              <span class="text-[11px]" style="color:var(--muted);">${cast?.genderLabel ? `${C().escapeHtml(cast.genderLabel)} · ` : ''}系統語音 (${C().escapeHtml(cast?.accent || sp.accent || 'en-US')})</span>
             </div>
           </div>
         `;
@@ -1726,7 +1876,7 @@ Return ONLY pure JSON:
               <span class="seg-playing-badge inline-flex items-center gap-1 text-xs font-medium ${isPlayingThis ? '' : 'hidden'}" style="color:var(--accent);"><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>播放中</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', ${segRateVal})"
+              <button onclick="${isPlayingThis ? `DTListening.replaySegment('${C().escapeAttr(seg.seg_id)}')` : `DTListening.playSegRate('${C().escapeAttr(seg.seg_id)}', ${segRateVal})`}"
                 class="seg-replay-btn btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1"
                 style="${isPlayingThis ? 'background: var(--accent); color: var(--accent-fg);' : 'background: var(--card); color: var(--accent);'}">
                 ${isPlayingThis ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>` : `${C().icon('play', 'w-3.5 h-3.5')}<span>播放</span>`}
@@ -2150,7 +2300,7 @@ Return ONLY pure JSON:
         btn.style.color = isPlayingThis ? 'var(--accent-fg)' : 'var(--accent)';
         btn.innerHTML = isPlayingThis
           ? `${C().icon('reset', 'w-3.5 h-3.5')}<span>停止</span>`
-          : `${C().icon('volume', 'w-3.5 h-3.5')}<span>重播此段</span>`;
+          : `${C().icon('play', 'w-3.5 h-3.5')}<span>播放</span>`;
       }
     });
   }
@@ -2188,7 +2338,7 @@ Return ONLY pure JSON:
       V().speak(seg.text, {
         module: 'listening',
         useGeminiTTS: false,
-        accent: spk.accent,
+        accent: cast.accent || spk.accent,
         speakerIndex: spkIdx,
         gender: cast.gender || (V().inferGenderFromName ? V().inferGenderFromName(spk.name, spkIdx) : null),
         rate: combinedRate,
@@ -2361,6 +2511,10 @@ Return ONLY pure JSON:
   }
 
   function playSegRate(segId, rate) {
+    if (playingSegId === segId) {
+      replaySegment(segId);
+      return;
+    }
     segLastRate[segId] = rate;
     render();
     replaySegment(segId, rate);
@@ -2656,6 +2810,8 @@ Return ONLY pure JSON:
     setExamLongAns,
     submitExamLongQuiz,
     playExamLongSegment,
+    toggleExamLongGist,
+    showExamLongBreakdown,
     toggleExamLongTranscript,
     saveExamLongLineToVocab,
     explainExamLongSentence,

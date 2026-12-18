@@ -472,7 +472,6 @@
                 <select id="cfg-thinking-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.thinkingLevelOverride', this.value)"
                   class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
                   <option value="auto">自動分層（精讀 A2+/B1 low · 其餘生成 medium）</option>
-                  <option value="minimal">極速模式（一律 minimal）</option>
                   <option value="low">省時模式（一律 low）</option>
                   <option value="medium">深度模式（一律 medium）</option>
                 </select>
@@ -675,11 +674,11 @@
        ====================================================================== -->
   <script src="./js/data.js?v=20261218b"></script>
   <script src="./js/config.js?v=20261218g"></script>
-  <script src="./js/core.js?v=20261218g"></script>
-  <script src="./js/voice.js?v=20261218c"></script>
+  <script src="./js/core.js?v=20261218j"></script>
+  <script src="./js/voice.js?v=20261218j"></script>
   <script src="./js/speaking.js?v=20261218g"></script>
-  <script src="./js/reading.js?v=20261218g"></script>
-  <script src="./js/listening.js?v=20261218g"></script>
+  <script src="./js/reading.js?v=20261218j"></script>
+  <script src="./js/listening.js?v=20261218j"></script>
   <script src="./js/drama.js?v=20261218g"></script>
   <script src="./js/vocab.js?v=20261218g"></script>
   <script src="./js/grammar.js?v=20261218a"></script>
@@ -844,7 +843,7 @@
         if (!C().getApiKey()) return C().showToast('請先輸入並儲存 Gemini API Key');
         if (stEl) stEl.textContent = '測試連線中...';
         try {
-          const res = await C().callGeminiJSON('Return JSON {"ok": true, "greeting": "Hey there, ready to crush it!"}', { thinkingLevel: 'minimal' });
+          const res = await C().callGeminiJSON('Return JSON {"ok": true, "greeting": "Hey there, ready to crush it!"}', { thinkingLevel: 'low' });
           if (stEl) stEl.textContent = `✅ ${C().getSelectedModel()} 連線正常`;
           C().showToast(`${C().getSelectedModel()} 連線成功！${res.greeting || ''}`);
         } catch (e) {
