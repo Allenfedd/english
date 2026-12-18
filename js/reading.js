@@ -556,10 +556,10 @@ Return ONLY pure JSON:
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the document/article type (workplace-neutral or editorial/academic). Do not pad text with repetitive filler openers.
-CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), questions, and a lightweight "evidenceBreakdown" for each question's "evidenceQuote".
+CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), 2-3 high-value "keySentences" across the passages with pre-generated breakdowns, and questions with "evidenceBreakdown".
 For "tfng" questions, set "options" to ["True", "False", "Not Given"].
 For "mcq" questions, provide 4 options.
-"evidenceQuote" MUST be an exact verbatim sentence/clause from passages[evidencePassageIndex].paragraphs.
+"evidenceQuote" and "keySentences[].sentence" MUST be exact verbatim sentences from the passages.
 Return ONLY pure JSON matching this schema:
 {
   "examType": "${type}",
@@ -571,6 +571,15 @@ Return ONLY pure JSON matching this schema:
       "docType": "email|notice|schedule|article",
       "paragraphs": ["Paragraph 1 text...", "Paragraph 2 text..."],
       "paragraphGistsZh": ["第一段一句簡明繁中大意", "第二段一句簡明繁中大意"]
+    }
+  ],
+  "keySentences": [
+    {
+      "passageIndex": 0,
+      "sentence": "Exact verbatim key/tricky sentence from passage",
+      "zh": "自然繁中翻譯",
+      "keyPoints": ["關鍵片語或同義替換說明（1–2 項）"],
+      "structure": "一句簡短句構重點（無複雜結構可留空）"
     }
   ],
   "questions": [
@@ -679,6 +688,23 @@ Return ONLY pure JSON matching this schema:
     };
   }
 
+  function showExamLongKeySentence(ksIdx) {
+    const ks = (article?.keySentences || [])[ksIdx];
+    if (!ks) return;
+    if (typeof ks.passageIndex === 'number') {
+      examLongPassageIdx = ks.passageIndex;
+    }
+    examLongHighlightQuote = String(ks.sentence || '').trim();
+    examLongSentenceNote = {
+      key: 'ks_' + ksIdx,
+      sentence: ks.sentence || '',
+      loading: false,
+      fromCache: true,
+      data: formatBreakdownToNote(ks)
+    };
+    render();
+  }
+
   function showExamLongBreakdown(qIdx) {
     const q = (article?.questions || [])[qIdx];
     if (!q) return;
@@ -768,6 +794,9 @@ Return ONLY pure JSON:
     const answeredCount = qs.filter(q => userAnswers[q.id] !== undefined).length;
     const correctCount = qs.filter(q => userAnswers[q.id] === q.answerIndex).length;
 
+    const keySents = Array.isArray(article.keySentences) ? article.keySentences : [];
+    const curKeySents = keySents.map((ks, idx) => ({ ...ks, _idx: idx })).filter(ks => (Number(ks.passageIndex) || 0) === curIdx);
+
     const decorateParagraph = (text) => {
       const raw = String(text || '');
       const tokenize = (str) => str.split(/(\s+)/).map(tok => {
@@ -783,6 +812,16 @@ Return ONLY pure JSON:
           ? `${tokenize(pt)}<mark class="exam-long-evidence px-1 py-0.5 rounded font-medium" style="background:rgba(251,191,36,0.28);color:var(--fg);outline:1px solid rgba(251,191,36,0.5);">${tokenize(examLongHighlightQuote)}</mark>`
           : tokenize(pt)
         ).join('');
+      }
+      if (quizSubmitted && curKeySents.length) {
+        const hitKs = curKeySents.find(ks => ks.sentence && raw.includes(ks.sentence));
+        if (hitKs) {
+          const parts = raw.split(hitKs.sentence);
+          return parts.map((pt, i) => i < parts.length - 1
+            ? `${tokenize(pt)}<span onclick="DTReading.showExamLongKeySentence(${hitKs._idx})" class="cursor-pointer rounded px-1 py-0.5" style="background:rgba(167,139,250,0.14);border-bottom:1px dashed rgba(167,139,250,0.6);" title="點擊查看長難句拆解">${tokenize(hitKs.sentence)}</span>`
+            : tokenize(pt)
+          ).join('');
+        }
       }
       return tokenize(raw);
     };
@@ -890,30 +929,18 @@ Return ONLY pure JSON:
                 const gist = Array.isArray(curP.paragraphGistsZh) ? curP.paragraphGistsZh[pIdx] : '';
                 const gistKey = `${curIdx}_${pIdx}`;
                 const gistOpen = examLongOpenGists.has(gistKey);
-                const sents = String(para || '').split(/(?<=[.!?])\s+/).filter(Boolean);
                 return `
                   <div class="space-y-1.5">
                     <p class="font-reading text-[17.5px] leading-[1.78]" style="color:var(--fg-soft);">${decorateParagraph(para)}</p>
-                    ${quizSubmitted ? `
-                      <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                        ${gist ? `
-                          <button type="button" onclick="DTReading.toggleExamLongGist('${gistKey}')"
-                            class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
-                            style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
-                            💡 ${gistOpen ? '收合本段大意' : '看本段大意'}
-                          </button>
-                        ` : ''}
-                        ${sents.length ? `
-                          <div class="flex flex-wrap items-center gap-1">
-                            ${sents.map((sTxt, sIdx) => `
-                              <button type="button" onclick="DTReading.explainExamLongSentence('${C().escapeAttr(sTxt)}')"
-                                class="btn-press px-2 py-0.5 rounded-md text-[10.5px]"
-                                style="background:var(--elevated);color:var(--muted);" title="拆解第 ${sIdx + 1} 句">拆解第${sIdx + 1}句</button>
-                            `).join('')}
-                          </div>
-                        ` : ''}
+                    ${quizSubmitted && gist ? `
+                      <div>
+                        <button type="button" onclick="DTReading.toggleExamLongGist('${gistKey}')"
+                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                          style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
+                          💡 ${gistOpen ? '收合本段大意' : '看本段大意'}
+                        </button>
                       </div>
-                      ${gist && gistOpen ? `
+                      ${gistOpen ? `
                         <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
                           ${C().escapeHtml(gist)}
                         </div>
@@ -923,6 +950,21 @@ Return ONLY pure JSON:
                 `;
               }).join('')}
             </div>
+
+            ${quizSubmitted && curKeySents.length ? `
+              <div class="pt-3 border-t border-white/[0.06] space-y-2">
+                <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">🔍 本篇重點長難句（點擊即看拆解 · 0 API）</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${curKeySents.map((ks, idx) => `
+                    <button type="button" onclick="DTReading.showExamLongKeySentence(${ks._idx})"
+                      class="btn-press px-2.5 py-1 rounded-lg text-xs font-medium"
+                      style="${examLongSentenceNote?.key === 'ks_' + ks._idx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);'}">
+                      🔍 重點句 #${idx + 1}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
 
             ${examLongSentenceNote ? `
               <div class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.4);">
@@ -3196,6 +3238,7 @@ Return pure JSON ONLY:
     submitExamLongQuiz,
     locateExamLongEvidence,
     toggleExamLongGist,
+    showExamLongKeySentence,
     showExamLongBreakdown,
     explainExamLongSentence,
     clearExamLongNote,

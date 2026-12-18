@@ -585,6 +585,14 @@ Return ONLY pure JSON matching this schema:
       "setGistZh": "這組對話／獨白的一句簡明繁中大意",
       "speakers": [{"id": "A", "name": "Alex", "accent": "en-US"}],
       "segments": [{"segIndex": 0, "speaker": "A", "text": "Spoken line..."}],
+      "keySentences": [
+        {
+          "segIndex": 0,
+          "zh": "自然繁中翻譯",
+          "keyPoints": ["關鍵片語或連音提示（1–2 項）"],
+          "structure": "一句簡短句構或語氣重點（無複雜結構可留空）"
+        }
+      ],
       "questions": [
         {
           "id": "s1_q1",
@@ -808,16 +816,15 @@ Return ONLY pure JSON matching this schema:
     const sentNorm = norm(sent);
     const key = sentNorm.slice(0, 80);
 
-    // 1. Check pre-generated questions[].evidenceBreakdown first (0 API!)
+    // 1. Check pre-generated questions[].evidenceBreakdown and sets[].keySentences first (0 API!)
     if (sIdx !== null && gIdx !== null) {
       const matchedQ = (pack.sets?.[sIdx]?.questions || []).find(q => Number(q.evidenceSegmentIndex) === Number(gIdx) && q.evidenceBreakdown);
-      if (matchedQ) {
-        const bd = formatBreakdownToNote(matchedQ.evidenceBreakdown);
-        if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
-          examLongSentenceNote = { key, sentence: sent, loading: false, data: bd };
-          render();
-          return;
-        }
+      const matchedKs = (pack.sets?.[sIdx]?.keySentences || []).find(ks => Number(ks.segIndex) === Number(gIdx));
+      const bd = formatBreakdownToNote(matchedQ?.evidenceBreakdown || matchedKs);
+      if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
+        examLongSentenceNote = { key, sentence: sent, loading: false, data: bd };
+        render();
+        return;
       }
     }
 
