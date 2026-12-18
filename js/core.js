@@ -1590,7 +1590,9 @@ window.DTCore = (() => {
       let groundSources = [];
       let groundedFacts = '';
       try {
-        const searchPrompt = `Search recent real-world news (last 7-14 days) relevant to this request and summarize 5-7 concise, verified facts (dates, names, key events) as plain text bullet points. Do NOT return JSON.\n\nContext:\n${String(promptText).slice(0, 700)}`;
+        const searchPrompt = opts.searchPromptOverride
+          ? String(opts.searchPromptOverride)
+          : `Search recent real-world news (last 7-14 days) relevant to this request and summarize 5-7 concise, verified facts (dates, names, key events) as plain text bullet points. Do NOT return JSON.\n\nContext:\n${String(promptText).slice(0, 700)}`;
         const stage1 = await runWithFallback(true, searchPrompt, true);
         if (stage1?.text) groundedFacts = stage1.text;
         if (Array.isArray(stage1?.sources)) groundSources = stage1.sources;

@@ -464,11 +464,37 @@ Return ONLY pure JSON:
     "regional_idioms": []
   }
 }`;
+      const customUserTopic = String(customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '').trim();
+      let smartNewsSearchPrompt = '';
+      if (useNews) {
+        const outletPref = aiTrack === 'IELTS'
+          ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)'
+          : (aiTrack === 'TOEIC'
+            ? 'Reuters, AP News, Financial Times, or WSJ (Business / Work)'
+            : 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker');
+        const levelFocus = (isA2Plus || aiLevel === 'B1')
+          ? 'Prefer stories about everyday life, food, quirky tech, travel, or consumer trends.'
+          : 'Prefer stories about business strategy, social psychology, urban planning, or tech ethics.';
+        const recent7 = (C().getRecentHistory ? C().getRecentHistory('reading') : []).slice(0, 7).map(x => x.title).filter(Boolean);
+        const dedupLine = recent7.length
+          ? `\nDEDUP: Avoid repeating similar topics or angles from these recent articles: ${recent7.join(' | ')}.`
+          : '';
+        const topicLine = customUserTopic
+          ? `HIGHEST PRIORITY USER TOPIC: "${customUserTopic}". Search recent news (last 7-14 days) specifically about this topic (overrides default track focus).`
+          : `Search recent real-world English news (last 7-14 days). ${levelFocus} Allow ~20% cross-domain variety so we don't repeat the same trending topic (like AI) every day.`;
+
+        smartNewsSearchPrompt = `${topicLine}
+EDITORIAL RULE: Pick a report with a concrete story, counter-intuitive research, everyday-life connection, or viewpoint tension—avoid dry routine announcements.
+SOFT OUTLET PREFERENCE (do NOT restrict with site:): Prefer ${outletPref}, but if another credible English outlet has a fuller, non-paywalled report, use that fuller source.${dedupLine}
+Summarize 5-7 concise, verified facts (dates, names, key events, concrete numbers) as plain text bullet points. Do NOT return JSON.`;
+      }
+
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: resolvedThinking,
         maxOutputTokens: resolvedMaxTokens,
         systemInstruction: isA2Plus ? 'For A2+, prioritize high-frequency everyday international English over obscure regional slang.' : '',
         useGoogleSearch: useNews,
+        searchPromptOverride: smartNewsSearchPrompt || undefined,
         signal: genAbortCtrl.signal
       });
       const normalizedRes = normalizeCompactArticle(res);
