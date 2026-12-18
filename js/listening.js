@@ -215,12 +215,77 @@ window.DTListening = (() => {
     });
   }
 
-  function getExamLongSpeakOpts(set, seg, baseRate) {
+  function buildExamLongSetBlocks(set, baseRate) {
+    if (!set) return [];
+    const spkList = Array.isArray(set.speakers) ? set.speakers : [];
+    const segs = Array.isArray(set.segments) ? set.segments : [];
+    if (!segs.length) return [];
+    const pace = getPaceSpec();
+    const rate = Number(baseRate) || pace.rate || 0.92;
+
+    const findSpeakerObj = (segSpk) => {
+      const idx = Math.max(0, spkList.findIndex(sp => sp.id === segSpk || sp.name === segSpk));
+      const spk = spkList[idx] || spkList[0] || {};
+      const cast = spk.casting || {};
+      return {
+        alias: spk.id || spk.name || String(segSpk || (idx === 0 ? 'A' : 'B')),
+        voiceName: spk.voiceName || cast.voiceName || (idx % 2 === 0 ? 'Kore' : 'Puck'),
+        accent: spk.accent || cast.accent || 'en-US',
+        style: spk.stylePrompt || cast.styleBase || pace.styleHint
+      };
+    };
+
+    const blocks = [];
+    let curSegs = [];
+    let curStart = 0;
+    let curKeys = [];
+
+    const flush = (endIdx) => {
+      if (!curSegs.length) return;
+      const spec = (curKeys.length === 2 && curSegs.length >= 2)
+        ? {
+            module: 'listening',
+            speakers: curKeys.map(k => findSpeakerObj(k)),
+            turns: curSegs.map(s => ({ speaker: s.speaker, text: s.text })),
+            playbackRate: rate
+          }
+        : null;
+      blocks.push({
+        segStartIdx: curStart,
+        segEndIdx: endIdx,
+        segments: curSegs,
+        speakerKeys: curKeys,
+        spec
+      });
+    };
+
+    segs.forEach((seg, idx) => {
+      const spkKey = String(seg.speaker || 'A');
+      if (!curKeys.includes(spkKey) && curKeys.length >= 2) {
+        flush(idx - 1);
+        curSegs = [seg];
+        curStart = idx;
+        curKeys = [spkKey];
+      } else {
+        curSegs.push(seg);
+        if (!curKeys.includes(spkKey)) curKeys.push(spkKey);
+      }
+    });
+    flush(segs.length - 1);
+    return blocks;
+  }
+
+  function buildExamLongSetSpec(set, baseRate) {
+    const blocks = buildExamLongSetBlocks(set, baseRate);
+    return blocks.length === 1 ? blocks[0].spec : null;
+  }
+
+  function getExamLongSpeakOpts(set, seg, baseRate, allowGemini = useGeminiAudio) {
     const spkList = Array.isArray(set?.speakers) ? set.speakers : [];
     const spkIdx = Math.max(0, spkList.findIndex(sp => sp.id === seg?.speaker || sp.name === seg?.speaker));
     const spk = spkList[spkIdx] || spkList[0] || {};
     const cast = spk.casting || {};
-    const useGem = Boolean(V().isGeminiTTSEnabled?.('listening'));
+    const useGem = Boolean(allowGemini && V().isGeminiTTSEnabled?.('listening'));
     return {
       module: 'listening',
       useGeminiTTS: useGem,
@@ -567,6 +632,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the scenario. Convey naturalness through word choice and direct reactions—do not pad lines with repetitive filler openers.
+3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
 CRITICAL: Keep JSON compact. Do NOT generate translations or grammar breakdowns in the initial payload.
 For "blank" questions, set "options": [] and provide the exact 1-2 word answer in "answerText".
 For "mcq" questions, provide 4 options and set "answerIndex" (0-3).
@@ -644,8 +710,9 @@ Return ONLY pure JSON matching this schema:
     }
   }
 
-  function startExamLongPlay(fromSet = examLongSetIdx, fromSeg = examLongSegIdx) {
+  function startExamLongPlay(fromSet = examLongSetIdx, fromSeg = examLongSegIdx, forceGemini) {
     if (!pack?._examLong) return;
+    if (typeof forceGemini === 'boolean') useGeminiAudio = forceGemini;
     V().unlockAudio?.();
     const sets = pack.sets || [];
     if (!sets.length) return;
@@ -657,7 +724,30 @@ Return ONLY pure JSON matching this schema:
     examLongSegIdx = fromSeg;
     render();
 
-    const playNext = (sIdx, gIdx) => {
+    const baseRate = Number(pack.baseRate) || 0.92;
+    const useGemini = Boolean(useGeminiAudio && V().isGeminiTTSEnabled?.('listening'));
+
+    const prefetchBlock = (sIdx, bIdx) => {
+      if (!useGemini) return;
+      const setObj = sets[sIdx];
+      if (!setObj) return;
+      const blocks = buildExamLongSetBlocks(setObj, baseRate);
+      let targetSet = setObj;
+      let targetBlock = blocks[bIdx];
+      if (!targetBlock && sIdx + 1 < sets.length) {
+        targetSet = sets[sIdx + 1];
+        targetBlock = buildExamLongSetBlocks(targetSet, baseRate)[0];
+      }
+      if (!targetBlock) return;
+      if (targetBlock.spec && V().upgradeMultiSpeakerAudio) {
+        V().upgradeMultiSpeakerAudio(targetBlock.spec);
+      } else if (targetBlock.segments?.length && V().synthesizeGeminiTTS) {
+        const combined = targetBlock.segments.map(s => s.text).join(' ');
+        V().synthesizeGeminiTTS(combined, getExamLongSpeakOpts(targetSet, targetBlock.segments[0], baseRate, true));
+      }
+    };
+
+    const playSetSystem = (sIdx, gIdx) => {
       if (seq !== examLongPlaySeq || !pack?._examLong) return;
       if (sIdx >= sets.length) {
         examLongPlaying = false;
@@ -675,9 +765,9 @@ Return ONLY pure JSON matching this schema:
           examLongSegIdx = 0;
           C().showToast(`第 ${nextSet + 1} 組開始`);
           render();
-          setTimeout(() => playNext(nextSet, 0), 1800);
+          setTimeout(() => playSet(nextSet, 0), 1800);
         } else {
-          playNext(nextSet, 0);
+          playSet(nextSet, 0);
         }
         return;
       }
@@ -685,32 +775,114 @@ Return ONLY pure JSON matching this schema:
       examLongSegIdx = gIdx;
       render();
       const seg = segs[gIdx];
-      const baseRate = Number(pack.baseRate) || 0.92;
-      const curOpts = getExamLongSpeakOpts(curSet, seg, baseRate);
-
-      // Prefetch next segment (in current set or first segment of next set)
-      let nextSetObj = null, nextSegObj = null;
-      if (gIdx + 1 < segs.length) {
-        nextSetObj = curSet;
-        nextSegObj = segs[gIdx + 1];
-      } else if (sIdx + 1 < sets.length && sets[sIdx + 1]?.segments?.length) {
-        nextSetObj = sets[sIdx + 1];
-        nextSegObj = sets[sIdx + 1].segments[0];
-      }
-      if (nextSegObj && curOpts.useGeminiTTS && V().synthesizeGeminiTTS) {
-        V().synthesizeGeminiTTS(nextSegObj.text, getExamLongSpeakOpts(nextSetObj, nextSegObj, baseRate));
-      }
-
+      const curOpts = getExamLongSpeakOpts(curSet, seg, baseRate, false);
       V().speak(seg.text, {
         ...curOpts,
         onEnd: () => {
           if (seq !== examLongPlaySeq) return;
-          setTimeout(() => playNext(sIdx, gIdx + 1), 350);
+          setTimeout(() => playSetSystem(sIdx, gIdx + 1), 350);
         }
       });
     };
 
-    playNext(fromSet, fromSeg);
+    const playBlock = (sIdx, bIdx) => {
+      if (seq !== examLongPlaySeq || !pack?._examLong) return;
+      if (sIdx >= sets.length) {
+        examLongPlaying = false;
+        examLongPaused = false;
+        C().showToast('🎧 全部連播完成！請確認答案後交卷');
+        render();
+        return;
+      }
+      const curSet = sets[sIdx];
+      const blocks = buildExamLongSetBlocks(curSet, baseRate);
+      if (bIdx >= blocks.length) {
+        const nextSet = sIdx + 1;
+        if (nextSet < sets.length) {
+          examLongSetIdx = nextSet;
+          examLongSegIdx = 0;
+          C().showToast(`第 ${nextSet + 1} 組開始`);
+          render();
+          setTimeout(() => playSet(nextSet, 0), 1800);
+        } else {
+          playBlock(nextSet, 0);
+        }
+        return;
+      }
+
+      const blk = blocks[bIdx];
+      examLongSetIdx = sIdx;
+      examLongSegIdx = blk.segStartIdx;
+      render();
+
+      const advanceBlock = () => {
+        if (seq !== examLongPlaySeq) return;
+        if (bIdx + 1 < blocks.length) {
+          setTimeout(() => playBlock(sIdx, bIdx + 1), 300);
+        } else {
+          playBlock(sIdx, bIdx + 1);
+        }
+      };
+
+      if (blk.spec && V().playMultiSpeakerDialogue) {
+        const fallbackItems = blk.segments.map(seg => ({
+          ...getExamLongSpeakOpts(curSet, seg, baseRate, false),
+          text: seg.text,
+          pauseAfterMs: 350
+        }));
+        V().playMultiSpeakerDialogue(blk.spec, {
+          pauseMs: 350,
+          fallbackItems,
+          onPreparing: () => {
+            const el = document.getElementById('exam-long-status');
+            if (el) el.textContent = `✨ 第 ${sIdx + 1} 組 AI 真人配音準備中...`;
+          },
+          onReady: () => {
+            if (seq !== examLongPlaySeq) return;
+            isGeminiCached = true;
+            const el = document.getElementById('exam-long-status');
+            if (el) el.textContent = `播放中：✨ ${curSet.contextLabel || `Set ${sIdx + 1}`}`;
+            prefetchBlock(sIdx, bIdx + 1);
+          },
+          onComplete: advanceBlock
+        });
+        return;
+      }
+
+      const combinedText = blk.segments.map(s => s.text).join(' ');
+      const monoOpts = getExamLongSpeakOpts(curSet, blk.segments[0], baseRate, true);
+      prefetchBlock(sIdx, bIdx + 1);
+      V().speak(combinedText, {
+        ...monoOpts,
+        onEnd: advanceBlock
+      });
+    };
+
+    const playSet = (sIdx, gIdx = 0) => {
+      if (seq !== examLongPlaySeq || !pack?._examLong) return;
+      if (sIdx >= sets.length) {
+        examLongPlaying = false;
+        examLongPaused = false;
+        C().showToast('🎧 全部連播完成！請確認答案後交卷');
+        render();
+        return;
+      }
+      const curSet = sets[sIdx];
+      const segs = curSet.segments || [];
+      if (!segs.length) {
+        playSet(sIdx + 1, 0);
+        return;
+      }
+      if (useGemini) {
+        const blocks = buildExamLongSetBlocks(curSet, baseRate);
+        const startBlkIdx = Math.max(0, blocks.findIndex(b => gIdx >= b.segStartIdx && gIdx <= b.segEndIdx));
+        playBlock(sIdx, startBlkIdx);
+        return;
+      }
+      playSetSystem(sIdx, gIdx);
+    };
+
+    playSet(fromSet, fromSeg);
   }
 
   function togglePauseExamLong() {
@@ -749,7 +921,23 @@ Return ONLY pure JSON matching this schema:
     examLongPlaySeq++;
     V().stopAll();
     examLongPlaying = false;
-    V().speak(seg.text, getExamLongSpeakOpts(set, seg, Number(pack.baseRate) || 0.92));
+    const baseRate = Number(pack.baseRate) || 0.92;
+    const useGem = Boolean(useGeminiAudio && V().isGeminiTTSEnabled?.('listening'));
+    if (useGem) {
+      const blocks = buildExamLongSetBlocks(set, baseRate);
+      const hitBlk = blocks.find(b => gIdx >= b.segStartIdx && gIdx <= b.segEndIdx);
+      if (hitBlk?.spec && V().playMultiSpeakerSegment) {
+        const localTurnIdx = gIdx - hitBlk.segStartIdx;
+        V().playMultiSpeakerSegment(hitBlk.spec, localTurnIdx, {
+          playbackRate: baseRate,
+          onFallback: () => V().speak(seg.text, getExamLongSpeakOpts(set, seg, baseRate, false))
+        });
+        return;
+      }
+      V().speak(seg.text, getExamLongSpeakOpts(set, seg, baseRate, true));
+      return;
+    }
+    V().speak(seg.text, getExamLongSpeakOpts(set, seg, baseRate, false));
   }
 
   function toggleExamLongGist(sIdx) {
@@ -895,15 +1083,19 @@ Return ONLY pure JSON:
         <div class="v5-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0">
             <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
-            <div class="text-[11px] truncate" style="color:var(--muted);">
-              ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '點擊下方開始連播測驗'))}
+            <div id="exam-long-status" class="text-[11px] truncate" style="color:var(--muted);">
+              ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '選擇語音模式後開始連播測驗'))}
             </div>
           </div>
           ${!examLongSubmitted ? `
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
               ${!examLongPlaying && !examLongPaused ? `
-                <button type="button" onclick="DTListening.startExamLongPlay(0, 0)" class="btn-press h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap"
-                  style="background:var(--accent);color:var(--accent-fg);">▶ 開始連播測驗</button>
+                <button type="button" onclick="DTListening.startExamLongPlay(0, 0, false)" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap bg-white/[0.06] hover:bg-white/[0.1]"
+                  style="color:var(--fg);">▶ 系統語音開始（0 額度）</button>
+                ${V().isGeminiTTSEnabled?.('listening') ? `
+                  <button type="button" onclick="DTListening.startExamLongPlay(0, 0, true)" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+                    style="background:var(--accent);color:var(--accent-fg);">✨ 真人多口音開始（每組 1 次 · 剩 ${getRemainingTtsCount()}）</button>
+                ` : ''}
               ` : `
                 <button type="button" onclick="DTListening.togglePauseExamLong()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
                   style="background:${examLongPlaying ? 'var(--elevated)' : 'var(--accent)'};color:${examLongPlaying ? 'var(--fg)' : 'var(--accent-fg)'};border:1px solid var(--border);">
