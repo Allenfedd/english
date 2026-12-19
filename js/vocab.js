@@ -324,7 +324,7 @@ window.DTVocab = (() => {
     const trackBias = s.dayMode === 'toeic' ? 'mostly TOEIC 900 business/workplace' : 'mostly IELTS 7.0+ speaking/academic';
     const topicLine = restockTopic ? `Focus specifically on vocabulary used in this domain/topic: "${restockTopic}".` : '';
 
-    const prompt = `Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner aiming for TOEIC 900 + IELTS 7.5 (${trackBias}).
+    const prompt = `Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner aiming for TOEIC 900 + IELTS 8.0 (${trackBias}).
 ${topicLine}
 Difficulty mix (70/20/10): 17 B1 practical words/phrasal verbs, 5 B2 high-frequency words, 3 C1 precise words.
 NEVER include basic A1-A2 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:

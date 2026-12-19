@@ -443,7 +443,7 @@ window.DTListening = (() => {
           ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.'
           : examTrack === 'IELTS'
             ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
-            : `Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions (I'm, we're, gonna, kinda) and phrasal verbs (wind down, figure out, pan out, push back). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
+            : `Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions and phrasal verbs appropriate to each speaker's assigned accent (e.g. I'm/we're; reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers; wind down, figure out, pan out, push back). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
 
       const useNews = topicPref === 'news';
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
@@ -644,6 +644,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the scenario. Convey naturalness through word choice and direct reactions—do not pad lines with repetitive filler openers.
+CHINESE OUTPUT RULE: All Traditional Chinese fields (setGistZh, translations, keyPoints, structure, explanationZh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line fields under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
 3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
 CRITICAL: Keep JSON compact. Do NOT generate translations or grammar breakdowns in the initial payload.
 For "blank" questions, set "options": [] and provide the exact 1-2 word answer in "answerText".

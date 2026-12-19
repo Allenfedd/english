@@ -623,6 +623,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the document/article type (workplace-neutral or editorial/academic). Do not pad text with repetitive filler openers.
+CHINESE OUTPUT RULE: All Traditional Chinese fields (paragraphGistsZh, translations, keyPoints, structure, explanationZh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line fields under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
 CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), 2-3 high-value "keySentences" across the passages with pre-generated breakdowns, and questions with "evidenceBreakdown".
 For "tfng" questions, set "options" to ["True", "False", "Not Given"].
 For "mcq" questions, provide 4 options.
