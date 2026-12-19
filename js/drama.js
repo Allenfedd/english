@@ -423,7 +423,7 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
       ? `\nREQUIRED GRAMMAR FOCUS: Speaker B MUST naturally use the grammar structure "${effectiveGrammar}" at least twice in their lines, and set "has_target_grammar": true on those Role B lines.`
       : '';
     const idiomBlock = targetIdiomsRaw.length
-      ? `\nTarget spoken idioms/chunks to weave naturally into Speaker B's lines: ${targetIdiomsList}\nTarget idiom exact strings: ${JSON.stringify(targetIdiomsRaw)} (put matched strings in each Role B turn's "used_target_idioms" array).`
+      ? `\nTarget spoken idioms/chunks to weave naturally into Speaker B's lines: ${targetIdiomsList}.`
       : '';
     const flipMeta = (extSignalOrOpts && typeof extSignalOrOpts === 'object') ? extSignalOrOpts.flipFromMeta : null;
     const div = C().buildDiversityDirective
@@ -437,9 +437,9 @@ Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
-1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (never mix region-specific slang across accents). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
-3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" and "used_target_idioms" arrays.
+3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode!
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
 5. CORE IDIOM & BONUS IDIOMS: Pick 1 core spoken reaction/idiom from Role B as "core_idiom" (for saving into the user's Idiom Vault), AND 1-2 additional high-value colloquialisms in "bonus_idioms". Each "bonus_idioms[].phrase" MUST match "dialogue[].en" verbatim (including exact casing) and MUST NOT overlap with "target_words" or "target_idioms".
 6. ACTING & ANTI-LITERAL SCAFFOLDING:
@@ -452,13 +452,17 @@ ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency prac
 
 Return strict JSON ONLY matching this exact schema:
 {
+  "_scene_card": {
+    "relationship": "<concise relationship between speakers>",
+    "friction_or_goal": "<concise immediate small issue or info exchange>",
+    "vibe": "<concise overall mood>"
+  },
   "episode_title": "string (catchy short title)",
   "mode": "${dramaMode}",
-  "register_tone": "string (簡短場合與語氣定位，如：同事間隨性非正式口語)",
-  "episode_summary": "string (under 90 Chinese chars)",
+  "register_tone": "<concise setting & tone label in Traditional Chinese>",
   "speakers": {
-    "A": { "name": "string", "gender": "M|F", "accent": "en-US", "accent_label": "🇺🇸 美國" },
-    "B": { "name": "string", "gender": "M|F", "accent": "en-GB", "accent_label": "🇬🇧 英國" }
+    "A": { "name": "<speaker A name>", "gender": "M|F", "accent": "<locale>", "accent_label": "<flag + region>" },
+    "B": { "name": "<speaker B name>", "gender": "M|F", "accent": "<locale>", "accent_label": "<flag + region>" }
   },
   "target_words": ${JSON.stringify(targetRaw)},
   "target_idioms": ${JSON.stringify(targetIdiomsRaw)},
@@ -473,15 +477,10 @@ Return strict JSON ONLY matching this exact schema:
     {
       "phrase": "exact verbatim idiom/slang from dialogue",
       "nuance_zh": "母語語感與自然台灣口語解釋（1句）",
-      "plain_alt": "普通平替說法（如 extremely busy）",
-      "collocation_chunk": "1個最常連用的搭配語塊（如 completely swamped with work）"
+      "plain_alt": "<plain everyday alternative>",
+      "collocation_chunk": "<common collocation chunk>"
     }
   ],
-  "_scene_card": {
-    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
-    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
-    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
-  },
   "dialogue": [
     {
       "turn": 1,
@@ -490,12 +489,10 @@ Return strict JSON ONLY matching this exact schema:
       "acting_cue_zh": "具體表演、語速與重音提示（Role B 必填）",
       "l2_anti_literal_hint": "語感加分詞與防直譯骨架提示（Role B 必填）",
       "en": "Natural English line",
-      "zh": "自然台灣口語繁中翻譯",
-      "used_target_words": [],
-      "used_target_idioms": [],
-      "has_target_grammar": false
+      "zh": "自然台灣口語繁中翻譯"
     }
   ],
+  "episode_summary": "string (under 90 Chinese chars)",
   "bonus_improv_line": {
     "speaker": "A",
     "en": "Unexpected follow-up line from A",
@@ -509,24 +506,13 @@ Return strict JSON ONLY matching this exact schema:
       "casual_alt": "口語平替",
       "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
       "tag": "optional vault tag",
-      "grammar_node_id": "G12 (required when target_vault is grammar)",
+      "grammar_node_id": "<valid_node_id> (required when target_vault is grammar)",
       "example_en": "exact sentence or natural example",
       "why_used_zh": "40字內語氣/用法說明",
       "is_regional_slang": false,
-      "region_badge": "optional e.g. 🇬🇧 英式慣用|🇦🇺 澳式口語|🇺🇸 美式道地"
+      "region_badge": "optional flag + region"
     }
-  ],
-  "meta_tags": {
-    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'us_gb'}",
-    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-US', 'en-GB'])},
-    "persona_dynamic": "",
-    "topic": "",
-    "conflict_type": "",
-    "vibe": "${div.pickedSeed?.vibe || ''}",
-    "characters": [],
-    "regional_idioms": [],
-    "grammar_ids": []
-  }
+  ]
 }`;
 
     try {
@@ -549,17 +535,39 @@ Return strict JSON ONLY matching this exact schema:
       if (!data || !Array.isArray(data.dialogue) || data.dialogue.length < 4) {
         throw new Error('劇本格式異常，請再試一次');
       }
-      if (!data.meta_tags || typeof data.meta_tags !== 'object') data.meta_tags = {};
       const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
-      if (data.speakers?.A) data.speakers.A.accent = normLoc(data.speakers.A.accent || data.meta_tags.voice_locales?.[0] || div.pickedSeed?.locales?.[0]);
-      if (data.speakers?.B) data.speakers.B.accent = normLoc(data.speakers.B.accent || data.meta_tags.voice_locales?.[1] || div.pickedSeed?.locales?.[1]);
-      if (!Array.isArray(data.meta_tags.voice_locales) || !data.meta_tags.voice_locales.length) {
-        data.meta_tags.voice_locales = [data.speakers?.A?.accent || 'en-US', data.speakers?.B?.accent || 'en-GB'];
-      }
-      if (!Array.isArray(data.grammar_ids) || !data.grammar_ids.length) {
-        data.meta_tags.grammar_ids = C().normalizeGrammarIds ? C().normalizeGrammarIds(data.meta_tags.grammar_ids) : [];
-      }
-      C().recordGenHistory?.('drama', { ...data.meta_tags, grammar_ids: data.grammar_ids || data.meta_tags.grammar_ids });
+      if (data.speakers?.A) data.speakers.A.accent = normLoc(data.speakers.A.accent || div.pickedSeed?.locales?.[0]);
+      if (data.speakers?.B) data.speakers.B.accent = normLoc(data.speakers.B.accent || div.pickedSeed?.locales?.[1]);
+      data.meta_tags = {
+        accent_pair: div.pickedSeed?.accentPair?.id || 'us_gb',
+        voice_locales: [data.speakers?.A?.accent || 'en-US', data.speakers?.B?.accent || 'en-GB'],
+        persona_dynamic: div.pickedSeed?.persona || '',
+        topic: data.episode_title || '',
+        conflict_type: div.pickedSeed?.conflict || '',
+        vibe: div.pickedSeed?.vibe || '',
+        characters: [data.speakers?.A?.name, data.speakers?.B?.name].filter(Boolean),
+        regional_idioms: div.pickedSeed?.regionalCandidates || []
+      };
+      if (!Array.isArray(data.grammar_ids)) data.grammar_ids = [];
+      // Compute used_target_words / used_target_idioms on frontend via regex/lemma match
+      const matchTerms = (lineEn, terms) => {
+        const low = String(lineEn || '').toLowerCase();
+        const toks = low.split(/[^a-z'-]+/).map(t => C().lemmatizeWord ? C().lemmatizeWord(t) : t).filter(Boolean);
+        return (terms || []).filter(term => {
+          const tLow = String(term || '').toLowerCase().trim();
+          if (!tLow) return false;
+          if (low.includes(tLow)) return true;
+          const tLem = C().lemmatizeWord ? C().lemmatizeWord(tLow) : tLow;
+          return !tLow.includes(' ') && toks.includes(tLem);
+        });
+      };
+      data.dialogue = data.dialogue.map(turn => ({
+        ...turn,
+        used_target_words: Array.isArray(turn.used_target_words) && turn.used_target_words.length ? turn.used_target_words : matchTerms(turn.en, data.target_words || targetRaw),
+        used_target_idioms: Array.isArray(turn.used_target_idioms) && turn.used_target_idioms.length ? turn.used_target_idioms : matchTerms(turn.en, data.target_idioms || targetIdiomsRaw)
+      }));
+      C().normalizeHighlights?.(data);
+      C().recordGenHistory?.('drama', { ...data.meta_tags, grammar_ids: data.grammar_ids });
       data._isPreset = false;
       data._scene = dramaMode === 'sitcom' ? '連續劇 Sitcom' : (externalConfig?.sceneHint || selectedScene);
       data._level = selectedLevel;

@@ -211,13 +211,17 @@ window.DTVocab = (() => {
 
   function markStatus(id, status) {
     openMenuCardId = null;
-    const nextSt = normStatus(status);
+    const s = C().getState();
+    const item = s.words.find(w => w.id === id);
+    const curSt = normStatus(item?.status);
+    const targetSt = normStatus(status);
+    const nextSt = (curSt === targetSt) ? 'unreviewed' : targetSt;
     C().markItemStatus(id, nextSt);
     const dueAfter = C().getDueCounts();
     if (dueAfter.fixCount + dueAfter.wordCount === 0) {
       C().markDailyTaskDone('vocab');
     }
-    const label = nextSt === 'mastered' ? '✓ 已標記為「已學會」' : nextSt === 'review' ? '已標記為「需複習」' : '已設回「未練習」';
+    const label = nextSt === 'mastered' ? '✓ 已標記為「已學會」' : nextSt === 'review' ? '↻ 已標記為「需複習」' : '↺ 已退回「未練習」';
     C().showToast(label);
     render();
     if (window.DTSpeaking) window.DTSpeaking.render();
@@ -991,23 +995,20 @@ Return strict JSON ONLY:
           </span>
           <div class="flex items-center gap-1.5 shrink-0">
             ${(item.isLeech || (item.lapses || 0) >= 3) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">🐢 頑固字×${item.lapses || 3}</span>` : ''}
-            ${statusBadge.txt ? `<span class="text-[11px] whitespace-nowrap" style="color:${statusBadge.col};">${statusBadge.txt}</span>` : ''}
-            <div class="relative">
-              <button onclick="DTVocab.toggleCardMenu('${item.id}')" class="btn-press w-7 h-7 rounded-lg flex items-center justify-center text-sm leading-none"
-                style="background:${menuOpen ? 'var(--elevated)' : 'transparent'};color:var(--muted);" aria-label="更多單字操作" title="更多操作">⋯</button>
-              ${menuOpen ? `
-                <div class="absolute right-0 mt-1 w-44 rounded-xl p-1.5 space-y-1 shadow-xl z-20 border fade-in" style="background:var(--card);border-color:var(--border-strong);">
-                  <button onclick="DTVocab.markStatus('${item.id}', 'review')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium hover:opacity-90"
-                    style="background:var(--elevated);color:${stNorm === 'review' ? 'var(--coral)' : 'var(--fg-soft)'};">
-                    ↺ 標記「需複習」
-                  </button>
-                  <button onclick="DTVocab.markStatus('${item.id}', '${stNorm === 'mastered' ? 'unreviewed' : 'mastered'}')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium hover:opacity-90"
-                    style="background:var(--elevated);color:${stNorm === 'mastered' ? 'var(--accent)' : 'var(--sage)'};">
-                    ${stNorm === 'mastered' ? '↺ 設回「未練習」' : '✓ 標記「已學會」'}
-                  </button>
-                </div>
-              ` : ''}
-            </div>
+            <button type="button" onclick="DTVocab.markStatus('${item.id}', 'review')"
+              class="btn-press h-7 px-2 rounded-full text-[11px] font-medium border transition-colors whitespace-nowrap"
+              style="${stNorm === 'review'
+                ? 'background:var(--error-bg, rgba(244,63,94,0.14));border-color:var(--coral);color:var(--coral);'
+                : 'background:transparent;border-color:var(--border);color:var(--muted);'}">
+              ↻ 需複習
+            </button>
+            <button type="button" onclick="DTVocab.markStatus('${item.id}', 'mastered')"
+              class="btn-press h-7 px-2 rounded-full text-[11px] font-medium border transition-colors whitespace-nowrap"
+              style="${stNorm === 'mastered'
+                ? 'background:var(--success-bg, rgba(52,211,153,0.14));border-color:var(--sage);color:var(--sage);'
+                : 'background:transparent;border-color:var(--border);color:var(--muted);'}">
+              ✓ 已學會
+            </button>
           </div>
         </div>
 

@@ -19,8 +19,8 @@
 3. **雙軌深度解析**：同時提供（a）口語／地區／語域語感，與（b）可遷移到職場或日常的萬用句型。
 4. **自然台灣繁體中文**：所有中文翻譯與解析必須像台灣人日常說話（例：`mate` 譯為「老兄／兄弟」或自然省略，**禁用「夥伴」**）。
 5. **地區用字與拼字嚴格隔離**：
-   * 嚴格匹配每位說話者的地區用字、慣用語與拼字；絕不將某個英語變體的地區俚語或隨性縮寫混入另一口音角色的台詞（如 `gonna` / `kinda` / `wanna` 僅限 `en-US` 隨性台詞，英澳角色請用 `I'm` / `we're`）。
-   * 避免反覆依賴少數幾個刻板地區標籤詞（建議自然輪替表達，並控制 100 字內僅 2–3 個核心地區詞）。
+   * 嚴格匹配每位說話者的地區用字、慣用語與拼字；絕不將某個英語變體的地區俚語混入另一口音角色的台詞（主要靠詞彙與拼寫區分地區，不限制 `gonna` / `wanna` 的口音歸屬）。
+   * 優先從系統提供或該地區常見的正向候選清單中自然挑選 1–2 個表達，避免反覆依賴少數幾個刻板地區標籤詞。
 6. **UI 字數上限防呆**：所有單行說明欄位（`nuance_zh`, `acting_cue_zh`, `why_used_zh`, `anti_literal_tip_zh`, `pronunciation_breakdown`, `grammar_tip`）必須精簡在 **40 個繁體中文字以內**。
 
 ### 1.2 反教科書與反雞湯鐵律（ANTI-CLICHÉ）
@@ -28,7 +28,7 @@
 * **禁用課文寒暄與連接詞**：嚴禁 `"How are you? I'm fine."`、`"Furthermore"`、`"Moreover"`、`"In conclusion"`。
 * **精讀文章禁止「勵志讀本／雞湯結尾」**：必須包含具體細節、真實數字／姓名，或**沒有標準答案的兩難衝突／觀點張力／反直覺悖論**；不要寫出「遇到困難→買裝備克服→大家一起加入→最棒的是早晨安靜的街道」這類雜誌範文公式。
 * **對話直接切入正題**：開頭用 `"Hey, got a sec?"`、`"Hi, I'm calling about..."` 等真實切入，不要用重複的無意義語氣詞灌水。
-* **目標單字自然度**：在對話中套用目標字詞時，配合情緒使用自然縮寫（如 `I'm gonna push back on that` 優於刻板的 `I am going to push back on`；注意 `gonna` / `kinda` / `wanna` 僅限 `en-US` 隨性台詞，英澳角色請用 `I'm` / `we're`）。
+* **目標單字自然度**：在對話中套用目標字詞時，配合情緒與語域使用自然縮寫（如 `I'm gonna push back on that` 優於刻板的 `I am going to push back on`）。
 
 ### 1.3 完整 24 節點文法總地圖定義（`GRAMMAR_MASTER_NODES`：`G01`–`G24`）
 
@@ -47,13 +47,13 @@
 > | `G09` | Lv.2 多益專攻 | 詞性位置秒判（名／動／形／副） | `限定詞 + [副詞] + [形容詞] + 名詞 ｜ 連綴動詞 + 形容詞` | `#強調與平行結構` |
 > | `G10` | Lv.2 多益專攻 | 長修飾語下的主詞動詞一致 | `真主詞 + [介係詞片語 / 關係子句] + 對應單複數動詞` | `#強調與平行結構` |
 > | `G11` | Lv.2 多益專攻 | 介係詞 vs. 連接詞陷阱 | `Although / While / Because + [S + V] ｜ Despite / During / Because of + [N / V-ing]` | `#轉折與對比` |
-> | `G12` | Lv.2 多益專攻 | 讓步與對比結構 (`While / Whereas`) | `While / Whereas + 子句 A, 子句 B（絕不加 but）` | `#轉折與對比` |
+> | `G12` | Lv.2 多益專攻 | 讓步與對比結構 (`While / Whereas`) | `While / Whereas + 子句 A, 子句 B`（如 `While it looks sleek, it crashes often.`，絕不加 `but`） | `#轉折與對比` |
 > | `G13` | Lv.2 多益專攻 | 條件句與商務假設省略 | `Should you need... (= If you should need...) ｜ recommend/require that S + (should) + V原形` | `#因果與條件假設` |
 > | `G14` | Lv.2 多益專攻 | 比較級、倍數與程度修飾 | `much / far / significantly + 比較級 ｜ The + 比較級..., the + 比較級...` | `#強調與平行結構` |
 > | `G15` | Lv.2 多益專攻 | 分詞形容詞與使役動詞 | `V-ing（令人…） vs. V-ed（感到…） ｜ make/have/get + O + V / p.p.` | `#因果與條件假設` |
 > | `G16` | Lv.2 多益專攻 | 平行結構與對等連接詞 | `not only A but also B ｜ both A and B ｜ A rather than B（A、B 詞性對稱）` | `#強調與平行結構` |
 > | `G17` | Lv.3 雅思高分 | 動名詞片語當主詞與名詞化 | `[V-ing + O] + 單數動詞 ｜ 抽象名詞化主詞（如 The proliferation of...）` | `#分詞與名詞化精簡` |
-> | `G18` | Lv.3 雅思高分 | 分詞構句與關係子句簡化 | `V-ing / p.p. + ..., S + V ｜ N + V-ing / p.p.（省略 who/which is）` | `#分詞與名詞化精簡` |
+> | `G18` | Lv.3 雅思高分 | 分詞構句與關係子句簡化 | `V-ing / p.p. + ..., S + V`（如 `Driven by AI, the market grew.`）｜ `N + V-ing / p.p.` | `#分詞與名詞化精簡` |
 > | `G19` | Lv.3 雅思高分 | 非真實假設與遺憾語氣 | `If S + had + p.p., S + would have + p.p. ｜ I wish S + had + p.p.` | `#因果與條件假設` |
 > | `G20` | Lv.3 雅思高分 | 學術與職場委婉語氣 (`Hedging`) | `tend to / is likely to / arguably / to some extent` | `#語氣與情態分寸` |
 > | `G21` | Lv.3 雅思高分 | 強調句與修辭焦點 | `It is [焦點] that... ｜ What [主詞做的事] is... ｜ the very + N` | `#強調與平行結構` |
@@ -67,7 +67,9 @@
 
 ### 2.1 精讀模組（`reading`）
 
-* **先設視角卡 `_angle_card`**：在 `sentences` 之前先填寫選填欄位 `_angle_card`（`{ "tension": "兩難衝突或反直覺現象", "tone": "文章語氣定位" }`），再順著該視角撰寫文章，避開雜誌範文式雞湯結尾。
+* **先設視角卡 `_angle_card`**：置於 JSON 最頂層第一個 key（`{ "tension": "兩難衝突或反直覺現象", "tone": "文章語氣定位" }`），再順著該視角撰寫 `sentences`，避開雜誌範文式雞湯結尾；`summary_zh` 置於 `sentences` 之後。
+* **統一 `highlights` 單一來源（亦向下相容舊欄位）**：建議輸出 `highlights: [{ expr, lemma, pos, zh, collocation, roles: ["blocker" | "glossary" | "curated" | "collocation"] }]`；若為一段式離線包，可同時附帶 `xray_sentences`。
+* **選擇題與證據**：`questions[]` 統一使用 `answerIndex`（0-based 整數），搭配 `evidence_sentence_idx` 與選填 `evidence_quote`。
 * **字數標準**：`A2+` 為 `120–160` 字；`B1` 為 `160–220` 字；`B2 / C1` 為 `220–320` 字。
 * **跨欄位硬性約束（違反將導致 App 渲染錯位）**：
   1. `sentences[]` 必須依序涵蓋全文每一句，**標點符號必須黏在 chunk 尾端**，使 `chunks.join(" ")` 能完整還原原文。
@@ -84,18 +86,18 @@
 
 ### 2.2 精聽模組（`listening`）
 
-* **先設局 `_scene_card`**：在 `segments` 之前先填寫選填欄位 `_scene_card`（`{ "relationship", "friction_or_goal", "vibe" }`）定調起點，再順著寫對話，保持自然日常節奏與留白（不渲染於盲聽 UI）。
+* **先設局 `_scene_card`**：置於 JSON 最頂層第一個 key（`{ "relationship", "friction_or_goal", "vibe" }`）定調起點，再順著寫對話，保持自然日常節奏與留白（不渲染於盲聽 UI）。
 * **跨欄位硬性約束**：
   1. `speakers` 角色設定（年齡、口音、關係）前後 100% 一致。
-  2. **`cloze_template` 中每個 `{{...}}` 限 1–3 字，不可巢狀，移除所有 `{{` 與 `}}` 後必須與 `text` 逐字完全相同。**
+  2. **挖空欄位**：建議每段輸出 `cloze_words: string[]`（2–3 個 1–3 字原文片語，由前端自動組裝挖空），或保留完整 `cloze_template`。
   3. `xray_highlights[].exact_quote` 必須逐字出現在對應 `seg_id` 的 `text` 中。
-  4. **不可同時清空測驗與筆記**：無論是 `TOEIC`、`IELTS` 還是 `CASUAL`，都應至少產出 2–3 題理解選擇題（同步填入 `questions` 與 `toeic_questions`）以及 2–4 條 `ielts_notes.bullets` 挖空筆記。
+  4. **不可同時清空測驗與筆記**：無論是 `TOEIC`、`IELTS` 還是 `CASUAL`，都應至少產出 2–3 題理解選擇題（使用 `answerIndex`）以及 2–4 條 `ielts_notes.bullets` 挖空筆記。
 
 ### 2.3 微短劇模組（`drama`）
 
-* **先設局 `_scene_card`**：在 `dialogue` 之前先填寫選填欄位 `_scene_card`（`{ "relationship", "friction_or_goal", "vibe" }`）定調起點，保持自然日常/職場節奏、不硬演成八點檔（不渲染於廣播模式 UI）。
+* **先設局 `_scene_card`**：置於 JSON 最頂層第一個 key（`{ "relationship", "friction_or_goal", "vibe" }`）定調起點，保持自然日常/職場節奏、不硬演成八點檔（不渲染於廣播模式 UI）；`episode_summary` 置於 `dialogue` 之後。
 * **跨欄位硬性約束**：
-  1. **Role B 優先原則**：所有（或絕大多數）`target_words` 與 `target_idioms` 必須放進 **Speaker B** 的台詞裡（因為學習者在演戲模式會扮演 Role B），並將精確命中字串寫入 `used_target_words` / `used_target_idioms`。
+  1. **Role B 優先原則**：所有（或絕大多數）`target_words` 與 `target_idioms` 必須放進 **Speaker B** 的台詞裡（因為學習者在演戲模式會扮演 Role B）；無需輸出 `used_target_words` / `used_target_idioms` / `has_target_grammar`（由前端比對計算）。
   2. **演戲提示分流**：Role A 的 `acting_cue_zh` 與 `l2_anti_literal_hint` **留空字串 `""`**；Role B **必填**（情緒＋語速＋重音詞；防直譯對照）。
   3. `bonus_idioms[].phrase` 必須與 `dialogue[].en` 逐字相符（含大小寫），且不可與 `target_words` / `target_idioms` 重複。
   4. 結尾必填 `bonus_improv_line`（由 Speaker A 拋出的意外轉折／追問，供 Role B 即興演戲）。
@@ -356,6 +358,7 @@
   },
   "customMission": null
 }
+```
 
 
 ### 3.1 單詞庫單獨匯入格式（`#manual-json-input`）

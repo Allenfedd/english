@@ -909,35 +909,42 @@ window.DTCore = (() => {
     return 'Accent strategy: AI Contextual Choice. Pick realistic international accents from ["en-US", "en-GB", "en-AU", "en-CA", "en-IE", "en-IN"] matching the scenario, with matching accent_label (e.g. "🇬🇧 英國") and authentic local expressions.';
   }
 
+  const COACH_MIN_SYSTEM_PROMPT = `Follow these 3 non-negotiable baseline rules:
+1. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese.
+2. STRICT ACCENT & LEXICAL ISOLATION: Match vocabulary, idioms, and spelling consistently to each speaker's assigned region.
+3. CONCISE UI LENGTH CAP: Keep every single-line note or explanation crisp and under 40 Traditional Chinese characters.`;
+
   const COACH_FEEDBACK_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 4 non-negotiable rules in ALL learner feedback, drills, and short explanations:
 1. ANTI-LITERAL THINKING (防直譯思考):
-   - Before writing teaching notes or grading learner output, silently anticipate the stiff "Chinglish" a Taiwanese learner would literally translate from Chinese (e.g. translating "把超大簡報甩給我" as "gave me a very big presentation").
-   - Highlight authentic native idioms/collocations (e.g. "dump [work] on me") AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
+   - Before writing teaching notes or grading learner output, silently anticipate stiff literal translations from Chinese ("Chinglish").
+   - Highlight authentic native idioms/collocations AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
 2. DUAL-TRACK DEEP EXPLANATION (雙軌深度解析結構):
    - Never give thin literal translations or rigid exam-only notes. Always pair (a) colloquial/regional/register nuance with (b) practical reusable sentence patterns/extensions.
 3. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
-   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese (e.g. translate "mate" as 「老兄」「兄弟」 or omit naturally, NEVER 「夥伴」).
+   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese.
 4. CONCISE UI LENGTH CAP (字數上限防呆):
    - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
 
   const GLOBAL_COACH_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 6 non-negotiable rules in ALL content generation and learner feedback:
 1. TOP-LEVEL REGISTER & TONE (頂層語境定調):
-   - Every generated dialogue, article, or practice pack MUST include a concise top-level register & tone positioning (e.g. "💼 半正式研討會 ｜ 英國大學學術討論語氣", "☕ 茶水間吐槽 · B2 ｜ 同事間隨性非正式口語") so learners immediately calibrate word choice.
+   - Every generated dialogue, article, or practice pack MUST include a concise top-level register & tone positioning matching its setting and speaker relationship so learners immediately calibrate word choice.
    - Show this positioning once at the top under the main title; NEVER repeat it inside individual turn/segment cards.
 2. ANTI-LITERAL THINKING (防直譯思考):
-   - Before writing teaching notes or grading learner output, silently anticipate the stiff "Chinglish" a Taiwanese learner would literally translate from Chinese (e.g. translating "把超大簡報甩給我" as "gave me a very big presentation").
-   - Highlight authentic native idioms/collocations (e.g. "dump [work] on me") AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
+   - Before writing teaching notes or grading learner output, silently anticipate stiff literal translations from Chinese ("Chinglish").
+   - Highlight authentic native idioms/collocations AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
 3. DUAL-TRACK DEEP EXPLANATION (雙軌深度解析結構):
    - Never give thin literal translations or rigid exam-only notes. Always pair (a) colloquial/regional/register nuance with (b) practical reusable sentence patterns/extensions.
 4. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
-   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese (e.g. translate "mate" as 「老兄」「兄弟」 or omit naturally, NEVER 「夥伴」).
+   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese.
 5. STRICT ACCENT & LEXICAL ISOLATION (地區用字隔離):
    - Strictly match each speaker's vocabulary, idioms, and spelling to their assigned region. Never mix region-specific slang or casual contractions from one English variety into another speaker's lines. Vary expressions naturally instead of relying on the same few stereotyped regional markers.
 6. CONCISE UI LENGTH CAP (字數上限防呆):
    - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
 
   function buildCoachSystemInstruction(extra = '', coachProfile = 'full') {
-    const base = coachProfile === 'feedback' ? COACH_FEEDBACK_SYSTEM_PROMPT : GLOBAL_COACH_SYSTEM_PROMPT;
+    const base = coachProfile === 'min'
+      ? COACH_MIN_SYSTEM_PROMPT
+      : (coachProfile === 'feedback' ? COACH_FEEDBACK_SYSTEM_PROMPT : GLOBAL_COACH_SYSTEM_PROMPT);
     const ext = String(extra || '').trim();
     return ext ? `${base}\n\n[MODULE SPECIFIC INSTRUCTION]\n${ext}` : base;
   }
@@ -3653,10 +3660,23 @@ window.DTCore = (() => {
     if (homeSeed) _pinnedHomeSeed = null;
 
     // 3. Constraint Budget = 1 (Grammar Mission OR 1 Map Blindspot/Unseen OR 1 Vault Familiar Item)
+    const REGIONAL_EXPR_BANK = {
+      'en-US': ['touch base', 'ballpark figure', 'call it a day', 'heads up', 'on the same page', 'circle back', 'play it by ear', 'cut corners', 'rain check', 'low-key'],
+      'en-GB': ['sorted', 'spot on', 'have a word', 'fair enough', 'ring a bell', 'pop over', 'keep me posted', 'bit of a faff', 'straightforward', 'take it on board'],
+      'en-AU': ['no drama', 'flat out', 'give it a crack', 'keen as', 'good on you', 'duck out', 'hang on a sec', 'wrap up', 'fair call', 'suss out'],
+      'en-CA': ['for sure', 'hang tight', 'run it by you', 'sounds solid', 'grab a bite', 'keep an eye out', 'head out', 'line up'],
+      'en-IE': ['grand', 'dead right', 'give us a shout', 'fair play', 'no bother', 'pop down', 'sort it out', 'keep tabs on'],
+      'en-IN': ['prepone', 'revert back', 'do the needful', 'on priority', 'touch base', 'line up', 'at the earliest', 'take a call']
+    };
+    const pickedRegionalPool = (pickedAccent.locales || ['en-US'])
+      .flatMap(loc => REGIONAL_EXPR_BANK[loc] || REGIONAL_EXPR_BANK['en-US']);
+    const uniqueRegionalPool = Array.from(new Set(pickedRegionalPool)).filter(e => !recentIdioms.includes(e));
+    const optionalRegionalCandidates = pickRandom(uniqueRegionalPool.length >= 3 ? uniqueRegionalPool : pickedRegionalPool, 3);
+
     let targetConstraintLine = '';
     const activeMission = getActiveGrammarMission();
     if (activeMission) {
-      targetConstraintLine = `LANGUAGE TARGET (Constraint Budget = 1): Naturally weave [${activeMission.nodeId}] ${activeMission.title} (${activeMission.formula}) into the content${mod === 'drama' ? ' (especially Speaker B lines, with has_target_grammar: true)' : ''}, and include "${activeMission.nodeId}" in "grammar_ids".`;
+      targetConstraintLine = `LANGUAGE TARGET (Constraint Budget = 1): Naturally weave [${activeMission.nodeId}] ${activeMission.title} (${activeMission.formula}) into the content${mod === 'drama' ? ' (especially Speaker B lines)' : ''}, and include "${activeMission.nodeId}" in "grammar_ids".`;
     } else if (history.length % 2 === 0) {
       // Even turn: pick 1 blindspot or unseen grammar node from dt_grammar_map_state
       const mapSt = getGrammarMapState();
@@ -3696,8 +3716,8 @@ window.DTCore = (() => {
       `- Narrative Conflict (Break A-asks/B-solves cliché): ${conflict}`,
       `- Vibe Filter: ${vibe.label}`,
       targetConstraintLine ? `- ${targetConstraintLine}` : '',
-      avoidLines.length ? `- STRICTLY AVOID repeating: ${avoidLines.join(' ; ')}` : '',
-      `- Return a compact "meta_tags" object: {"accent_pair":"${pickedAccent.id}","voice_locales":${JSON.stringify(pickedAccent.locales)},"persona_dynamic":"...","topic":"short topic label","conflict_type":"...","vibe":"${vibe.id}","characters":${JSON.stringify(names)},"regional_idioms":["..."],"grammar_ids":["..."]}`
+      (!options.suppressRegionalSlang && optionalRegionalCandidates.length) ? `- Optional regional expressions you MAY naturally use if they fit (pick at most 1–2, do NOT force): ${optionalRegionalCandidates.join(', ')}` : '',
+      avoidLines.length ? `- STRICTLY AVOID repeating: ${avoidLines.join(' ; ')}` : ''
     ].filter(Boolean).join('\n');
 
     return {
@@ -3709,7 +3729,8 @@ window.DTCore = (() => {
         names,
         topic: topicSeed,
         conflict,
-        vibe: vibe.id
+        vibe: vibe.id,
+        regionalCandidates: optionalRegionalCandidates
       }
     };
   }
@@ -3896,6 +3917,21 @@ window.DTCore = (() => {
         }
         if (toPrepend.length) {
           s.recentHistory[mod].unshift(...toPrepend);
+          for (const addedItem of toPrepend) {
+            const mt = addedItem.data?.meta_tags || {};
+            const chNames = Array.isArray(mt.characters) && mt.characters.length
+              ? mt.characters
+              : (addedItem.data?.speakers ? Object.values(addedItem.data.speakers).map(sp => sp?.name).filter(Boolean) : []);
+            recordGenHistory(mod, {
+              accent_pair: mt.accent_pair || '',
+              topic: mt.topic || addedItem.title || addedItem.data?.title || addedItem.data?.episode_title || '',
+              persona_dynamic: mt.persona_dynamic || '',
+              characters: chNames,
+              regional_idioms: Array.isArray(mt.regional_idioms) ? mt.regional_idioms : [],
+              vibe: mt.vibe || addedItem.data?._scene_card?.vibe || '',
+              grammar_ids: addedItem.data?.grammar_ids || mt.grammar_ids || []
+            });
+          }
         }
       }
     }
@@ -4086,7 +4122,124 @@ window.DTCore = (() => {
     return `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-medium whitespace-nowrap" style="background:rgba(251,191,36,0.12);color:var(--warning);border:1px solid rgba(251,191,36,0.28);">⚡ 備援模型 (${modelLabel})</span>`;
   }
 
+  function resolveQuestionAnswerIndex(q) {
+    if (!q || !Array.isArray(q.options) || !q.options.length) return -1;
+    if (typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < q.options.length) {
+      return q.answerIndex;
+    }
+    const ans = String(q.answer || '').trim();
+    if (!ans) return -1;
+    const exact = q.options.indexOf(ans);
+    if (exact >= 0) return exact;
+    const low = ans.toLowerCase();
+    return q.options.findIndex(opt => String(opt || '').trim().toLowerCase() === low);
+  }
+
+  function fuzzyFindSentenceIndex(sentences, quote, hintIdx = -1) {
+    if (!Array.isArray(sentences) || !sentences.length) return -1;
+    const norm = (str) => String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (typeof hintIdx === 'number' && hintIdx >= 0 && hintIdx < sentences.length) {
+      const hTxt = norm(sentences[hintIdx]);
+      const qNorm = norm(quote);
+      if (!qNorm || hTxt.includes(qNorm) || qNorm.includes(hTxt)) return hintIdx;
+    }
+    const qNorm = norm(quote);
+    if (!qNorm) return (typeof hintIdx === 'number' && hintIdx >= 0 && hintIdx < sentences.length) ? hintIdx : -1;
+    const exactIdx = sentences.findIndex(s => norm(s).includes(qNorm) || qNorm.includes(norm(s)));
+    if (exactIdx >= 0) return exactIdx;
+    const qToks = qNorm.split(' ').filter(t => t.length >= 3);
+    if (!qToks.length) return -1;
+    let bestIdx = -1, bestScore = 0;
+    sentences.forEach((s, idx) => {
+      const sn = norm(s);
+      const hits = qToks.filter(t => sn.includes(t)).length / qToks.length;
+      if (hits > bestScore) { bestScore = hits; bestIdx = idx; }
+    });
+    return bestScore >= 0.45 ? bestIdx : -1;
+  }
+
+  function normalizeHighlights(data) {
+    if (!data || typeof data !== 'object') return [];
+    const map = new Map();
+    const upsert = (raw, role) => {
+      const expr = String(raw?.expr || raw?.t || raw?.word || (typeof raw === 'string' ? raw : '') || '').trim();
+      if (!expr) return;
+      const key = normalizeKey(expr);
+      if (!key) return;
+      const prev = map.get(key) || {
+        expr,
+        lemma: String(raw?.lemma || raw?.l || expr).trim(),
+        pos: String(raw?.pos || '').trim(),
+        zh: String(raw?.zh || raw?.zh_def || '').trim(),
+        collocation: String(raw?.collocation || raw?.collocation_chunk || '').trim(),
+        casual_alt: String(raw?.casual_alt || raw?.register_contrast || '').trim(),
+        roles: [],
+        why_used_zh: String(raw?.why_used_zh || '').trim(),
+        grammar_node_id: String(raw?.grammar_node_id || '').trim(),
+        reason_badge: String(raw?.reason_badge || '').trim(),
+        tag: String(raw?.tag || '').trim(),
+        example_en: String(raw?.example_en || '').trim(),
+        is_regional_slang: Boolean(raw?.is_regional_slang),
+        region_badge: String(raw?.region_badge || '').trim()
+      };
+      if (Array.isArray(raw?.roles)) {
+        raw.roles.forEach(r => { if (r && !prev.roles.includes(r)) prev.roles.push(r); });
+      }
+      if (role && !prev.roles.includes(role)) prev.roles.push(role);
+      if (!prev.zh && (raw?.zh || raw?.zh_def)) prev.zh = String(raw.zh || raw.zh_def).trim();
+      if (!prev.pos && raw?.pos) prev.pos = String(raw.pos).trim();
+      if (!prev.collocation && (raw?.collocation || raw?.collocation_chunk)) prev.collocation = String(raw.collocation || raw.collocation_chunk).trim();
+      if (!prev.casual_alt && (raw?.casual_alt || raw?.register_contrast)) prev.casual_alt = String(raw.casual_alt || raw.register_contrast).trim();
+      if (!prev.why_used_zh && raw?.why_used_zh) prev.why_used_zh = String(raw.why_used_zh).trim();
+      if (!prev.grammar_node_id && raw?.grammar_node_id) prev.grammar_node_id = String(raw.grammar_node_id).trim();
+      if (!prev.reason_badge && raw?.reason_badge) prev.reason_badge = String(raw.reason_badge).trim();
+      if (!prev.example_en && raw?.example_en) prev.example_en = String(raw.example_en).trim();
+      map.set(key, prev);
+    };
+    if (Array.isArray(data.highlights)) data.highlights.forEach(h => upsert(h, null));
+    if (Array.isArray(data.key_blockers)) data.key_blockers.forEach(b => upsert(b, 'blocker'));
+    if (Array.isArray(data.vocab_glossary)) data.vocab_glossary.forEach(g => upsert(g, 'glossary'));
+    if (Array.isArray(data.sentences)) {
+      data.sentences.forEach(s => (s.glosses || []).forEach(g => { if (g.hl === 1 || g.hl === true) upsert(g, 'glossary'); }));
+    }
+    if (Array.isArray(data.segments)) {
+      data.segments.forEach(seg => (seg.segment_vocab || []).forEach(v => upsert(v, 'glossary')));
+    }
+    if (Array.isArray(data.collocations)) data.collocations.forEach(c => upsert(c, 'collocation'));
+    if (Array.isArray(data.curated_picks)) data.curated_picks.forEach(p => upsert(p, 'curated'));
+    const list = Array.from(map.values());
+    data.highlights = list;
+    return list;
+  }
+
+  function getHighlightsByRole(data, role) {
+    const list = (Array.isArray(data?.highlights) && data.highlights.length) ? data.highlights : normalizeHighlights(data);
+    return role ? list.filter(h => Array.isArray(h.roles) && h.roles.includes(role)) : list;
+  }
+
+  function buildClozeFromWords(text, clozeWords) {
+    const raw = String(text || '');
+    if (!raw || !Array.isArray(clozeWords) || !clozeWords.length) return '';
+    let result = raw;
+    for (const cw of clozeWords) {
+      const phrase = String(cw || '').trim();
+      if (!phrase) continue;
+      const escaped = escapeRegex(phrase);
+      const re = new RegExp(`(?<!\\{\\{)\\b(${escaped})\\b(?!\\}\\})`, 'i');
+      if (re.test(result)) result = result.replace(re, '{{$1}}');
+    }
+    return result;
+  }
+
   return {
+    COACH_MIN_SYSTEM_PROMPT,
+    COACH_FEEDBACK_SYSTEM_PROMPT,
+    GLOBAL_COACH_SYSTEM_PROMPT,
+    normalizeHighlights,
+    getHighlightsByRole,
+    resolveQuestionAnswerIndex,
+    fuzzyFindSentenceIndex,
+    buildClozeFromWords,
     MODELS,
     DAILY_LIMITS,
     getTodayStr,

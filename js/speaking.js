@@ -1502,17 +1502,17 @@ Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO text
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "s1", "s2", and "s3" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the starting tone—keep everyday/workplace pacing natural without over-dramatizing.
 Return ONLY pure JSON:
 {
+  "_scene_card": {
+    "relationship": "<concise relationship between speakers>",
+    "friction_or_goal": "<concise immediate small issue or info exchange>",
+    "vibe": "<concise overall mood>"
+  },
   "id": "custom_1",
   "title": "Short Traditional Chinese title",
   "track": "TOEIC or IELTS",
   "level": "${level}",
   "chunks": ["chunk1","chunk2","chunk3","chunk4","chunk5"],
-  "speaker": {"name":"Name","accent":"en-US","accent_label":"🇺🇸 美國"},
-  "_scene_card": {
-    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
-    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
-    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
-  },
+  "speaker": {"name":"<speaker name>","accent":"<locale>","accent_label":"<flag + region>"},
   "s1": {
     "title": "情境 A · short zh title",
     "parts": [{"type":"pattern|chunk|plain","text":"..."}],

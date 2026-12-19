@@ -24,12 +24,21 @@
 
 ## 1. 全域核心機制 (`js/core.js`)
 
-### 1.1 `GLOBAL_COACH_SYSTEM_PROMPT`、`COACH_FEEDBACK_SYSTEM_PROMPT` 與 `buildCoachSystemInstruction()`
-- **檔案路徑**：`js/core.js`（L924–L963）
+### 1.1 `GLOBAL_COACH_SYSTEM_PROMPT`、`COACH_FEEDBACK_SYSTEM_PROMPT`、`COACH_MIN_SYSTEM_PROMPT` 與 `buildCoachSystemInstruction()`
+- **檔案路徑**：`js/core.js`（L910–L970）
 - **用途**：`callGeminiJSON()` 依 `opts.coachProfile`（預設 `'full'`）自動注入對應系統指令：
-  - `'full'`：注入完整 6 條 `GLOBAL_COACH_SYSTEM_PROMPT`（適用於長內容生成、需 `register_tone` 與地區用字隔離的模組）。
-  - `'feedback'`：注入精簡 4 條 `COACH_FEEDBACK_SYSTEM_PROMPT`（適用於批改回饋、單字補貨與文法題生成，移除 `register_tone` 與地區用字隔離等無關規則）。
+  - `'full'`：注入完整 6 條 `GLOBAL_COACH_SYSTEM_PROMPT`（適用於長內容生成）。
+  - `'feedback'`：注入精簡 4 條 `COACH_FEEDBACK_SYSTEM_PROMPT`（適用於批改回饋、Stage 2 補齊、單字補貨與文法題生成）。
+  - `'min'`：注入極簡 3 條 `COACH_MIN_SYSTEM_PROMPT`（自然台灣繁中、地區隔離、40 字內），適用於長篇考試與單句/單節點輕量查詢。
   - 若有傳入 `opts.systemInstruction`，則以 `\n\n[MODULE SPECIFIC INSTRUCTION]\n${ext}` 接續於後。
+
+#### `COACH_MIN_SYSTEM_PROMPT`（極簡底線專用）
+```text
+Follow these 3 non-negotiable baseline rules:
+1. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese.
+2. STRICT ACCENT & LEXICAL ISOLATION: Match vocabulary, idioms, and spelling consistently to each speaker's assigned region.
+3. CONCISE UI LENGTH CAP: Keep every single-line note or explanation crisp and under 40 Traditional Chinese characters.
+```
 
 #### `COACH_FEEDBACK_SYSTEM_PROMPT`（批改／題庫專用）
 ```text
@@ -271,7 +280,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
 ### 2.2 `generateExamLong`（長篇精讀）
 - **檔案路徑 / 函式名稱**：`js/reading.js` / `generateExamLong`
 - **用途**：生成多篇/長篇 TOEIC Part 7 或 IELTS Academic 閱讀測驗（含段落大意、重點句與證據解析）
-- **是否沿用全域 Coach**：否（`skipGlobalCoach: true`）
+- **是否沿用全域 Coach**：是（`coachProfile: 'min'`）
 - **`thinkingLevel`**：`(lv === 'A2+' || lv === 'B1') ? 'low' : 'medium'`
 
 ```text
@@ -334,7 +343,7 @@ Return ONLY pure JSON matching this schema:
 ### 2.3 〔補充〕`explainExamLongSentence`（長篇精讀單句拆解）
 - **檔案路徑 / 函式名稱**：`js/reading.js` / `explainExamLongSentence`
 - **用途**：當長篇精讀點擊的句子未命中預先生成的 `evidenceBreakdown` 或快取時，即時拆解單句
-- **是否沿用全域 Coach**：否（`skipGlobalCoach: true`）
+- **是否沿用全域 Coach**：是（`coachProfile: 'min'`）
 - **`thinkingLevel`**：`'low'`（`maxOutputTokens: 400`）
 
 ```text
@@ -462,7 +471,7 @@ ${val}
 ### 2.7 `enhanceLookupWithAI`（點字查詢第 4 層 AI 補全）
 - **檔案路徑 / 函式名稱**：`js/reading.js` / `enhanceLookupWithAI`
 - **用途**：當本地字庫與免費字典皆無中文釋義時，依上下文補全精簡台灣繁中釋義與口語平替
-- **是否沿用全域 Coach**：否（`skipGlobalCoach: true`）
+- **是否沿用全域 Coach**：是（`coachProfile: 'min'`）
 - **`thinkingLevel`**：無（改設 `thinkingBudget: 0`、`maxOutputTokens: 200`）
 
 ```text
@@ -641,7 +650,7 @@ Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialog
 ### 3.2 `generateExamLong`（長篇聽力）
 - **檔案路徑 / 函式名稱**：`js/listening.js` / `generateExamLong`
 - **用途**：生成 TOEIC 多組對話/獨白或 IELTS 長篇討論/獨白實戰測驗
-- **是否沿用全域 Coach**：否（`skipGlobalCoach: true`）
+- **是否沿用全域 Coach**：是（`coachProfile: 'min'`）
 - **`thinkingLevel`**：`'medium'`（`maxOutputTokens: 16384`）
 
 ```text
@@ -709,7 +718,7 @@ Return ONLY pure JSON matching this schema:
 ### 3.3 `explainExamLongSentence`（長篇聽力單句拆解）
 - **檔案路徑 / 函式名稱**：`js/listening.js` / `explainExamLongSentence`
 - **用途**：當長篇聽力點選的逐字稿句子未命中預先生成拆解或快取時，即時提供繁中翻譯、連音/關鍵字詞與考點提示
-- **是否沿用全域 Coach**：否（`skipGlobalCoach: true`）
+- **是否沿用全域 Coach**：是（`coachProfile: 'min'`）
 - **`thinkingLevel`**：`'low'`（`maxOutputTokens: 400`）
 
 ```text
@@ -740,7 +749,7 @@ Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
-1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (never mix region-specific slang across accents). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
 3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" and "used_target_idioms" arrays.
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
@@ -1004,7 +1013,7 @@ Return strict JSON ONLY:
 ### 7.1 `generateAINodeRefresh`
 - **檔案路徑 / 函式名稱**：`js/grammar.js` / `generateAINodeRefresh`
 - **用途**：為單一文法節點（如 `G01`–`G12`）生成全新多益考點口訣、IELTS 升級句與 A/B 對照例句
-- **是否沿用全域 Coach**：否（`skipGlobalCoach: true`）
+- **是否沿用全域 Coach**：是（`coachProfile: 'min'`）
 - **`thinkingLevel`**：`'low'`
 
 ```text

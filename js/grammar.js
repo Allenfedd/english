@@ -600,7 +600,7 @@ Return strict JSON ONLY:
     "zhB": "自然繁中翻譯"
   }
 }`;
-      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', skipGlobalCoach: true, signal: aiAbortCtrl.signal });
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', coachProfile: 'min', signal: aiAbortCtrl.signal });
       const s = C().getState();
       if (!s.grammarNodeCustom) s.grammarNodeCustom = {};
       s.grammarNodeCustom[node.id] = res;

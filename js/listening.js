@@ -299,6 +299,52 @@ window.DTListening = (() => {
     };
   }
 
+  let stage3Loading = false;
+
+  function normalizeListeningPack(data) {
+    if (!data || typeof data !== 'object') return data;
+    if (Array.isArray(data.segments)) {
+      data.segments = data.segments.map(seg => {
+        if (!seg || typeof seg !== 'object') return seg;
+        const out = { ...seg };
+        if (!out.cloze_template && Array.isArray(out.cloze_words) && out.cloze_words.length && C().buildClozeFromWords) {
+          out.cloze_template = C().buildClozeFromWords(out.text, out.cloze_words);
+        }
+        if (out.part5_quiz && Array.isArray(out.part5_quiz.options) && C().resolveQuestionAnswerIndex) {
+          const aIdx = C().resolveQuestionAnswerIndex(out.part5_quiz);
+          if (aIdx >= 0 && out.part5_quiz.options[aIdx]) {
+            out.part5_quiz.answerIndex = aIdx;
+            out.part5_quiz.answer = out.part5_quiz.options[aIdx];
+          }
+        }
+        return out;
+      });
+    }
+    if (Array.isArray(data.toeic_questions) && C().resolveQuestionAnswerIndex) {
+      data.toeic_questions = data.toeic_questions.map(q => {
+        if (!q || typeof q !== 'object') return q;
+        const aIdx = C().resolveQuestionAnswerIndex(q);
+        if (aIdx >= 0 && Array.isArray(q.options) && q.options[aIdx]) {
+          return { ...q, answerIndex: aIdx, answer: q.options[aIdx] };
+        }
+        return q;
+      });
+    }
+    const hList = C().normalizeHighlights ? C().normalizeHighlights(data) : [];
+    if (hList.length && (!Array.isArray(data.curated_picks) || !data.curated_picks.length)) {
+      const curated = hList.filter(h => h.roles.includes('curated'));
+      if (curated.length) {
+        data.curated_picks = curated.map(h => ({
+          target_vault: h.grammar_node_id ? 'grammar' : (h.expr.includes(' ') ? 'idiom' : 'word'),
+          expr: h.expr, zh: h.zh, casual_alt: h.casual_alt, reason_badge: h.reason_badge || '🔗 黃金搭配詞',
+          tag: h.tag, grammar_node_id: h.grammar_node_id, example_en: h.example_en, why_used_zh: h.why_used_zh || h.zh,
+          is_regional_slang: h.is_regional_slang, region_badge: h.region_badge
+        }));
+      }
+    }
+    return data;
+  }
+
   function loadPack(data, skipHistory = false) {
     V().unlockAudio?.();
     clearAllTimers();
@@ -321,6 +367,7 @@ window.DTListening = (() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    normalizeListeningPack(data);
     assignSmartCasting(data);
     if (!skipHistory) examLongRecId = C().pushRecentHistory('listening', data);
     if (Array.isArray(data?.segments)) {
@@ -443,7 +490,7 @@ window.DTListening = (() => {
           ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.'
           : examTrack === 'IELTS'
             ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
-            : `Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions and phrasal verbs appropriate to each speaker's assigned accent (e.g. I'm/we're; reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers; wind down, figure out, pan out, push back). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions like gonna/kinda, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
+            : `Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions and phrasal verbs appropriate to each speaker's assigned accent and register (never mix region-specific slang across accents). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
 
       const useNews = topicPref === 'news';
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
@@ -452,7 +499,7 @@ window.DTListening = (() => {
         ? C().buildDiversityDirective('listening', { useNews, customTopic: customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '' })
         : { promptBlock: '', pickedSeed: { locales: ['en-GB', 'en-AU'] } };
 
-      const prompt = `Generate a realistic ${examTrack} listening practice pack (${examLevel} level).
+      const prompt = `Generate Stage 1 of a realistic ${examTrack} listening practice pack (${examLevel} level).
 ${C().getAccentPromptInstruction()}
 ${personalBlock}
 ${formatRule}
@@ -460,94 +507,41 @@ ${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "segments" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize or force every line to act out the card; keep everyday/workplace pacing natural with room to breathe.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
-CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
+CRITICAL: For "toeic_questions", output "answerIndex" (0-based integer into "options"). Do NOT output "cloze_template", "segment_vocab", "portable_pattern", "part5_quiz", "curated_picks", or "meta_tags" in Stage 1.
 Return ONLY pure JSON:
 {
+  "_scene_card": {
+    "relationship": "<concise relationship between speakers>",
+    "friction_or_goal": "<concise immediate small issue or info exchange>",
+    "vibe": "<concise overall mood>"
+  },
   "title": "",
   "track": "${examTrack}",
   "level": "${examLevel}",
-  "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
+  "register_tone": "<concise setting & tone label in Traditional Chinese>",
   "grammar_ids": ["<valid_node_id>"],
-  "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
-  "_scene_card": {
-    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
-    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
-    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
-  },
+  "speakers": {"A":{"name":"<speaker A name>","accent":"<locale>","accent_label":"<flag + region>"},"B":{"name":"<speaker B name>","accent":"<locale>","accent_label":"<flag + region>"}},
   "segments": [
     {
       "seg_id":"s1",
       "speaker":"A",
-      "text":"",
-      "cloze_template":"exact same text with 2-3 linking/weak-form/idiom spots wrapped in {{...}}, e.g. I {{should have}} checked {{the}} file",
-      "pronunciation_breakdown":"🎧 1句點出該段連音、弱讀或英澳口音特色及容易漏聽原因（40字內）",
-      "segment_vocab":[
-        {"word":"exact word/phrase in text","lemma":"base form","pos":"adj./phr. v.","level":"B2","zh_def":"精準台灣口語釋義（20字內）","register_contrast":"道地語感與平替（如：平替 exhausted）","collocation_chunk":"1個高頻搭配語塊"}
-      ],
-      "portable_pattern":{
-        "grammar_tag":"#句型標籤",
-        "grammar_node_id":"<valid_node_id>",
-        "formula":"Core spoken skeleton formula",
-        "why_used_zh":"母語者為何這樣說（40字內）",
-        "anti_literal_tip_zh":"防直譯提醒（40字內）",
-        "portable_examples":[
-          {"scene":"職場","en":"Reusable workplace example","zh":"自然繁中翻譯"},
-          {"scene":"日常","en":"Reusable everyday example","zh":"自然繁中翻譯"}
-        ]
-      },
-      "part5_quiz":{
-        "question":"Optional TOEIC Part 5 4-choice sentence testing this segment's grammar",
-        "options":["optA","optB","optC","optD"],
-        "answer":"exact winning option",
-        "tip":"25字內繁中解題關鍵"
-      }
+      "text":""
     }
   ],
-  "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answer":"exact option","answer_seg_id":"s2"}],
+  "highlights": [
+    {
+      "expr": "<high-value word or spoken phrase from the audio>",
+      "lemma": "<base form>",
+      "pos": "<pos>",
+      "zh": "<concise Taiwanese Mandarin meaning>",
+      "collocation": "<natural collocation>",
+      "roles": ["glossary"]
+    }
+  ],
+  "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answerIndex":0,"answer_seg_id":"s2"}],
   "ielts_notes": {"topic_heading":"","bullets":[{"b_id":"B1","prefix":"","blank_answer":"","accepted_variants":[""],"suffix":"","answer_seg_id":"s2"}]},
-  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"concise Traditional Chinese explanation"}],
-  "real_life_uses": [
-    {
-      "phrase": "practical idiom/collocation from the audio (e.g. take you up on that)",
-      "meaning_zh": "簡短繁中語意（3-8字）",
-      "tone_tag": "語氣標籤（如：輕鬆職場口語）",
-      "plain_alt": "普通說法對照（如：用 see how it goes 對比 pans out）",
-      "prompt_en": "Short everyday/workplace A line",
-      "prompt_zh": "繁中翻譯",
-      "reply_en": "Natural B reply using the exact phrase",
-      "reply_zh": "繁中翻譯"
-    }
-  ],
-  "connected_speech": [{"phrase":"should have / kind of","sound_hint":"/ʃʊdəv/ /kaɪndə/","tip_zh":"連音與弱讀解析（繁中）"}],
-  "turning_points": [{"signal":"however / actually / might","explanation_zh":"轉折或語氣態度考點（繁中）"}],
-  "curated_picks": [
-    {
-      "target_vault": "word|idiom|grammar",
-      "expr": "B1+-C1 high-value word, idiom/chunk, or grammar formula (NO basic words or function words)",
-      "zh": "自然繁中釋義",
-      "casual_alt": "口語平替",
-      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
-      "tag": "optional vault tag",
-      "grammar_node_id": "<valid_node_id> (required when target_vault is grammar)",
-      "example_en": "exact sentence or natural example",
-      "why_used_zh": "40字內語氣/用法說明",
-      "is_regional_slang": false,
-      "region_badge": "optional e.g. 🇬🇧 英式慣用|🇦🇺 澳式口語|🇺🇸 美式道地"
-    }
-  ],
-  "meta_tags": {
-    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'gb_au'}",
-    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-GB', 'en-AU'])},
-    "persona_dynamic": "",
-    "topic": "",
-    "conflict_type": "",
-    "vibe": "${div.pickedSeed?.vibe || ''}",
-    "characters": [],
-    "regional_idioms": [],
-    "grammar_ids": []
-  }
-}
-Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
+  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"<concise Traditional Chinese explanation>"}]
+}`;
       const customListenTopic = String(customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '').trim();
       let listenSearchPrompt = '';
       if (useNews) {
@@ -567,16 +561,22 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         signal: genAbortCtrl.signal
       });
       if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
-      if (!res.meta_tags || typeof res.meta_tags !== 'object') res.meta_tags = {};
+      res._stage3Loaded = false;
       const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
-      if (res.speakers?.A) res.speakers.A.accent = normLoc(res.speakers.A.accent || res.meta_tags.voice_locales?.[0] || div.pickedSeed?.locales?.[0]);
-      if (res.speakers?.B) res.speakers.B.accent = normLoc(res.speakers.B.accent || res.meta_tags.voice_locales?.[1] || div.pickedSeed?.locales?.[1]);
-      if (!Array.isArray(res.meta_tags.voice_locales) || !res.meta_tags.voice_locales.length) {
-        res.meta_tags.voice_locales = [res.speakers?.A?.accent || 'en-GB', res.speakers?.B?.accent || 'en-AU'];
-      }
-      if (!Array.isArray(res.grammar_ids) || !res.grammar_ids.length) {
-        res.grammar_ids = C().normalizeGrammarIds ? C().normalizeGrammarIds(res.meta_tags.grammar_ids) : [];
-      }
+      if (res.speakers?.A) res.speakers.A.accent = normLoc(res.speakers.A.accent || div.pickedSeed?.locales?.[0]);
+      if (res.speakers?.B) res.speakers.B.accent = normLoc(res.speakers.B.accent || div.pickedSeed?.locales?.[1]);
+      res.meta_tags = {
+        accent_pair: div.pickedSeed?.accentPair?.id || 'gb_au',
+        voice_locales: [res.speakers?.A?.accent || 'en-GB', res.speakers?.B?.accent || 'en-AU'],
+        persona_dynamic: div.pickedSeed?.persona || '',
+        topic: res.title || '',
+        conflict_type: div.pickedSeed?.conflict || '',
+        vibe: div.pickedSeed?.vibe || '',
+        characters: [res.speakers?.A?.name, res.speakers?.B?.name].filter(Boolean),
+        regional_idioms: div.pickedSeed?.regionalCandidates || []
+      };
+      if (!Array.isArray(res.grammar_ids)) res.grammar_ids = [];
+      normalizeListeningPack(res);
       C().recordGenHistory?.('listening', { ...res.meta_tags, grammar_ids: res.grammar_ids });
       if (res._groundingSources) {
         res.sources = res._groundingSources;
@@ -704,7 +704,7 @@ Return ONLY pure JSON matching this schema:
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
         maxOutputTokens: 16384,
-        skipGlobalCoach: true
+        coachProfile: 'min'
       });
       if (!res || !Array.isArray(res.sets) || !res.sets.length) {
         throw new Error('長篇聽力格式異常，請重試');
@@ -1058,7 +1058,7 @@ Return ONLY pure JSON:
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'low',
         maxOutputTokens: 400,
-        skipGlobalCoach: true
+        coachProfile: 'min'
       });
       pack._sentenceNotes[key] = res;
       if (examLongRecId) {
@@ -1473,6 +1473,64 @@ Return ONLY pure JSON:
     }
   }
 
+  async function ensureListeningStage3Loaded() {
+    if (!pack || pack._examLong || pack._stage3Loaded !== false || stage3Loading || !C().getApiKey()) return;
+    if (!Array.isArray(pack.segments) || !pack.segments.length) return;
+    stage3Loading = true;
+    render();
+    try {
+      const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
+      const segList = pack.segments.map(s => `${s.seg_id} (${s.speaker}): ${s.text}`).join('\n');
+      const prompt = `Generate Stage 3 review extras for this ${pack.track || 'TOEIC'} (${pack.level || 'B2'}) listening dialogue:
+${segList}
+Valid grammar node IDs: ${grammarNodesRef}
+CRITICAL: "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's text (for linking/weak-form dictation).
+Return ONLY pure JSON:
+{
+  "segment_extras": [
+    {
+      "seg_id": "s1",
+      "cloze_words": ["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
+      "pronunciation_breakdown": "🎧 <under 40 Traditional Chinese chars>",
+      "portable_pattern": {
+        "grammar_tag": "#句型標籤",
+        "grammar_node_id": "<valid_node_id>",
+        "formula": "<core spoken skeleton formula>",
+        "why_used_zh": "<under 40 Traditional Chinese chars>",
+        "anti_literal_tip_zh": "<under 40 Traditional Chinese chars>",
+        "portable_examples": [{"scene":"職場","en":"","zh":""},{"scene":"日常","en":"","zh":""}]
+      },
+      "part5_quiz": {"question":"","options":["optA","optB","optC","optD"],"answerIndex":0,"tip":"<under 25 Traditional Chinese chars>"}
+    }
+  ],
+  "real_life_uses": [{"phrase":"","meaning_zh":"","tone_tag":"","plain_alt":"","prompt_en":"","prompt_zh":"","reply_en":"","reply_zh":""}],
+  "connected_speech": [{"phrase":"","sound_hint":"","tip_zh":""}],
+  "turning_points": [{"signal":"","explanation_zh":""}],
+  "curated_picks": [{"target_vault":"word|idiom|grammar","expr":"","zh":"","casual_alt":"","reason_badge":"","grammar_node_id":"<valid_node_id>","example_en":"","why_used_zh":"<under 40 Traditional Chinese chars>"}]
+}`;
+      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', coachProfile: 'feedback', maxOutputTokens: 8192 });
+      if (Array.isArray(res?.segment_extras)) {
+        const extraMap = new Map(res.segment_extras.map(x => [x.seg_id, x]));
+        pack.segments = pack.segments.map(seg => {
+          const ex = extraMap.get(seg.seg_id);
+          return ex ? { ...seg, ...ex } : seg;
+        });
+      }
+      if (Array.isArray(res?.real_life_uses)) pack.real_life_uses = res.real_life_uses;
+      if (Array.isArray(res?.connected_speech)) pack.connected_speech = res.connected_speech;
+      if (Array.isArray(res?.turning_points)) pack.turning_points = res.turning_points;
+      if (Array.isArray(res?.curated_picks)) pack.curated_picks = res.curated_picks;
+      pack._stage3Loaded = true;
+      normalizeListeningPack(pack);
+      if (examLongRecId) await C().saveIdbHistoryPatch?.('listening', examLongRecId, pack);
+    } catch (e) {
+      // Non-fatal: keep Stage 3 transcript playable
+    } finally {
+      stage3Loading = false;
+      render();
+    }
+  }
+
   function submitStage2() {
     clearAllTimers();
     stage = 3;
@@ -1484,6 +1542,9 @@ Return ONLY pure JSON:
     }
     C().saveState();
     C().renderGlobalMetrics();
+    if (pack && pack._stage3Loaded === false) {
+      ensureListeningStage3Loaded();
+    }
     render();
   }
 
