@@ -1,0 +1,5059 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "_exportedAt": "2026-12-18T12:45:00.000Z",
+  "dayNumber": 1,
+  "baseVocab": 1000,
+  "targetExamDate": "2027-03-18",
+  "dayMode": "toeic",
+  "activeTab": "today",
+  "accentStrategy": "ai_random",
+  "lockedVoiceName": "",
+  "activeDates": [
+    "2026-12-18"
+  ],
+  "spokenDate": "2026-12-18",
+  "todaySpokenCount": 0,
+  "wpmHistory": [],
+  "speechOverrideCount": 0,
+  "todayDone": {
+    "date": "2026-12-18",
+    "listening": false,
+    "reading": false,
+    "vocab": false,
+    "quiz": false,
+    "drama": false
+  },
+  "dailyCounts": {
+    "date": "2026-12-18",
+    "newSaved": 0,
+    "reviewed": 0
+  },
+  "stageDone": {
+    "1": false,
+    "2": false,
+    "3": false
+  },
+  "customMission": {
+    "id": "custom_daily_1",
+    "title": "向客戶說明出貨延遲",
+    "track": "TOEIC",
+    "level": "B2",
+    "chunks": [
+      "due to",
+      "get back to you",
+      "in the meantime",
+      "apologize for the inconvenience",
+      "expedite"
+    ],
+    "speaker": {
+      "name": "Dana",
+      "accent": "en-GB",
+      "accent_label": "🇬🇧 英國"
+    },
+    "s1": {
+      "title": "情境 A · 主動通知延遲",
+      "parts": [
+        {
+          "type": "plain",
+          "text": "I'm afraid your order will be delayed "
+        },
+        {
+          "type": "chunk",
+          "text": "due to"
+        },
+        {
+          "type": "plain",
+          "text": " a shortage of parts. We "
+        },
+        {
+          "type": "chunk",
+          "text": "apologize for the inconvenience"
+        },
+        {
+          "type": "plain",
+          "text": "."
+        }
+      ],
+      "fullEn": "I'm afraid your order will be delayed due to a shortage of parts. We apologize for the inconvenience.",
+      "zh": "恐怕您的訂單會因為零件短缺而延遲。造成不便，我們深感抱歉。"
+    },
+    "s2": {
+      "title": "全新情境 B · 說明後續處理",
+      "zhPrompt": "跟客戶說：我們會加快處理您的訂單，並在明天前回覆您。",
+      "answer": [
+        "We will",
+        "expedite",
+        "your order and",
+        "get back to you",
+        "by tomorrow."
+      ],
+      "chips": [
+        "We will",
+        "expedite",
+        "your order and",
+        "get back to you",
+        "by tomorrow.",
+        "accelerate quickly",
+        "answer you again"
+      ]
+    },
+    "s3": {
+      "title": "真實應用 C · 客戶來電追問",
+      "roleDesc": "客戶 Dana 來電詢問訂單何時到貨",
+      "turn1Ai": "Hi, this is Dana. Do you have an update on my order?",
+      "turn1Zh": "嗨，我是 Dana。我的訂單有最新消息嗎？",
+      "turn2AiFallback": "I see. Please keep me updated, and let me know if anything changes.",
+      "turn2ZhFallback": "了解。請隨時讓我知道進度，有任何變動也請告訴我。",
+      "ideas1": [
+        {
+          "zh": "先道歉並說明零件短缺造成延遲",
+          "en": "I'm really sorry, but it's been delayed due to..."
+        },
+        {
+          "zh": "坦承延遲並強調團隊正在加急處理",
+          "en": "I apologize for the inconvenience—we're working to expedite..."
+        }
+      ],
+      "ideas2": [
+        {
+          "zh": "承諾明天前給確切出貨日期",
+          "en": "I'll get back to you by tomorrow with..."
+        },
+        {
+          "zh": "說明這段期間可先寄出部分現貨",
+          "en": "In the meantime, we can ship the available items..."
+        }
+      ],
+      "fallbackSpoken": "Sorry about the delay—we're short on parts, but I'll get back to you by tomorrow with a firm date.",
+      "fallbackFormal": "I apologize for the inconvenience. Your order has been delayed due to a parts shortage, and we will confirm a delivery date by tomorrow."
+    }
+  },
+  "listeningPace": "normal",
+  "ttsEngine": "auto",
+  "ttsTierLimit": 15,
+  "ttsAllowModules": {
+    "listening": true,
+    "speaking": true,
+    "drama": true,
+    "vocab": true
+  },
+  "ttsQuotaStats": {
+    "datePT": "2026-12-18",
+    "models": {}
+  },
+  "grammarStats": {},
+  "grammarLessonRead": {},
+  "activeGrammarMission": {
+    "nodeId": "G08",
+    "title": "情態助動詞與語氣分寸",
+    "formula": "Could you + V / We could + V ... if you want"
+  },
+  "examDrillCount": 0,
+  "weekendMockDone": false,
+  "sprintPlan": "1h",
+  "sprintChecked": {},
+  "recentHistory": {
+    "listening": [
+      {
+        "id": "listening_20261218_002",
+        "savedAt": "2026-12-18",
+        "title": "Renegotiating the Q1 Software Renewal",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "Renegotiating the Q1 Software Renewal",
+          "track": "TOEIC",
+          "level": "B2",
+          "register_tone": "💼 商務採購議價 · B2 ｜ 雪梨直率業務 vs. 多倫多冷靜採購",
+          "grammar_ids": [
+            "G08",
+            "G12",
+            "G13"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Chloe",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            },
+            "B": {
+              "name": "Noah",
+              "accent": "en-CA",
+              "accent_label": "🇨🇦 加拿大"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hey Noah, have you had a look at the software renewal quote? They've bumped the price up by nearly twenty percent.",
+              "cloze_template": "Hey Noah, have you {{had a look}} at the software renewal quote? They've {{bumped}} the price up by {{nearly twenty}} percent.",
+              "pronunciation_breakdown": "🎧 澳音 had a look 連成 had-a-look，nearly 尾音非捲舌。",
+              "segment_vocab": [
+                {
+                  "word": "bumped ... up",
+                  "lemma": "bump up",
+                  "pos": "phr. v.",
+                  "level": "B2",
+                  "zh_def": "調漲、拉高（價格）",
+                  "register_contrast": "口語常用，平替 increased",
+                  "collocation_chunk": "bump the price up"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#委婉確認進度",
+                "grammar_node_id": "G03",
+                "formula": "Have you had a look at [document]?",
+                "why_used_zh": "比 Did you read 更自然客氣，適合同事對焦文件。",
+                "anti_literal_tip_zh": "別直譯 Did you see the quote，用 Have you had a look at 更道地。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Have you had a look at the Q2 budget draft yet?",
+                    "zh": "你看過第二季預算草稿了嗎？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The supplier unexpectedly _____ its annual licensing fee by nearly twenty percent.",
+                "options": [
+                  "raised",
+                  "rose",
+                  "risen",
+                  "raising"
+                ],
+                "answer": "raised",
+                "tip": "後方有受詞 its annual licensing fee，須選及物動詞 raised。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Yeah, I saw that this morning. Honestly, we can't justify that jump when half our licences sit unused.",
+              "cloze_template": "Yeah, I saw that this morning. Honestly, we {{can't justify}} that jump when half our licences {{sit unused}}.",
+              "pronunciation_breakdown": "🎧 加式 can't justify 連讀緊湊，t 常輕化。",
+              "segment_vocab": [
+                {
+                  "word": "justify",
+                  "lemma": "justify",
+                  "pos": "v.",
+                  "level": "B2",
+                  "zh_def": "證明…合理、說得過去",
+                  "register_contrast": "商務必備，平替 explain why it's okay",
+                  "collocation_chunk": "can't justify that jump"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#預算把關說法",
+                "grammar_node_id": "G08",
+                "formula": "We can't justify [cost] when [condition].",
+                "why_used_zh": "跟廠商或主管拒絕漲價時，語氣專業又有說服力。",
+                "anti_literal_tip_zh": "別說 We cannot say it is reasonable，直接用 can't justify。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "We can't justify hiring an agency when our budget is frozen.",
+                    "zh": "預算凍結的情況下，我們沒辦法合理化外包費用。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Too right. I reckon we should push back before Friday's deadline, otherwise finance will flag it straight away.",
+              "cloze_template": "Too right. I {{reckon}} we should {{push back}} before Friday's deadline, otherwise finance will {{flag it}} straight away.",
+              "pronunciation_breakdown": "🎧 澳式 Too right 與 straight away 語速偏快，flag it 連讀。",
+              "segment_vocab": [
+                {
+                  "word": "flag",
+                  "lemma": "flag",
+                  "pos": "v.",
+                  "level": "B2",
+                  "zh_def": "標記示警、點出問題",
+                  "register_contrast": "職場高頻動詞，平替 point out as an issue",
+                  "collocation_chunk": "finance will flag it"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#否則後果警告",
+                "grammar_node_id": "G13",
+                "formula": "We should [action] before [deadline], otherwise [consequence].",
+                "why_used_zh": "用 otherwise 清楚交代拖延的風險，推動團隊立刻行動。",
+                "anti_literal_tip_zh": "別硬用 if not then，用 otherwise 俐落很多。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "We should submit the forms today, otherwise payroll won't reimburse us on time.",
+                    "zh": "我們今天得把表單交出去，不然薪資部門會來不及報銷。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Agreed. If we drop the inactive seats and offer a two-year commitment, we might be able to negotiate a fifteen percent discount.",
+              "cloze_template": "Agreed. If we {{drop}} the inactive seats and offer a {{two-year commitment}}, we might be able to negotiate a fifteen percent discount.",
+              "pronunciation_breakdown": "🎧 might be able to 弱讀連成 /maɪtbiˈeɪbəltə/。",
+              "segment_vocab": [
+                {
+                  "word": "commitment",
+                  "lemma": "commitment",
+                  "pos": "n.",
+                  "level": "B2",
+                  "zh_def": "合約期承諾、綁約",
+                  "register_contrast": "商務正式用語，平替 promise to stay",
+                  "collocation_chunk": "a two-year commitment"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#談判條件交換",
+                "grammar_node_id": "G13",
+                "formula": "If we [concession], we might be able to negotiate [benefit].",
+                "why_used_zh": "提出雙贏籌碼，是商務議價最穩妥的開口結構。",
+                "anti_literal_tip_zh": "談條件別直接說 Give us discount，用 negotiate a discount 更專業。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "If we pay annually upfront, we might be able to negotiate free onboarding.",
+                    "zh": "如果我們一次年繳，或許能談到免費導入服務。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "If the client signs a two-year _____, we can waive the setup fee.",
+                "options": [
+                  "commitment",
+                  "commit",
+                  "committed",
+                  "committing"
+                ],
+                "answer": "commitment",
+                "tip": "不定冠詞 a 與複合形容詞 two-year 後方須接名詞 commitment。"
+              }
+            },
+            {
+              "seg_id": "s5",
+              "speaker": "A",
+              "text": "Sounds like a plan. I'll send you the active user list this arvo so you can work out a ballpark target before Thursday's call.",
+              "cloze_template": "Sounds like a plan. I'll send you the active user list {{this arvo}} so you can {{work out}} a {{ballpark}} target before Thursday's call.",
+              "pronunciation_breakdown": "🎧 澳式 arvo 指 afternoon；work out a 連成 /wɜːkaʊtə/。",
+              "segment_vocab": [
+                {
+                  "word": "ballpark",
+                  "lemma": "ballpark",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "大概的、粗估的",
+                  "register_contrast": "北美職場也常用，平替 rough",
+                  "collocation_chunk": "a ballpark target"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#目的連接 so + S + can",
+                "grammar_node_id": "G12",
+                "formula": "I'll send you [info] so you can work out [goal] before [event].",
+                "why_used_zh": "清楚交代分工與時間點，展現高度協作效率。",
+                "anti_literal_tip_zh": "「算出大概目標」用 work out a ballpark target，別直譯 calculate roughly。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I'll share the sales data so you can work out a ballpark forecast.",
+                    "zh": "我把銷售數據傳給你，方便你先抓個大概預測。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s6",
+              "speaker": "B",
+              "text": "Awesome, thanks Chloe. Once I have the numbers, I'll touch base with their account rep and sort this out.",
+              "cloze_template": "Awesome, thanks Chloe. Once I have the numbers, I'll {{touch base}} with their account rep and {{sort this out}}.",
+              "pronunciation_breakdown": "🎧 Once I 連成 /wʌnsaɪ/；sort this out 快速連讀。",
+              "segment_vocab": [
+                {
+                  "word": "touch base",
+                  "lemma": "touch base",
+                  "pos": "phr.",
+                  "level": "B2",
+                  "zh_def": "快速聯繫、碰頭確認",
+                  "register_contrast": "北美職場高頻，平替 contact briefly",
+                  "collocation_chunk": "touch base with the rep"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#一旦…就 Once + 現在式",
+                "grammar_node_id": "G12",
+                "formula": "Once I have [info], I'll + V...",
+                "why_used_zh": "Once 引導未來條件時同樣用現在式，語氣俐落果斷。",
+                "anti_literal_tip_zh": "別說 Once I will have，條件時間子句用現在式 have。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Once I have legal's sign-off, I'll email the vendor right away.",
+                    "zh": "法務一簽核完，我馬上寄信給廠商。"
+                  }
+                ]
+              }
+            }
+          ],
+          "questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why is Chloe hesitant to renew the analytics software at the quoted price?",
+              "options": [
+                "The vendor failed to reimburse last year's travel fees.",
+                "The renewal quote jumped by nearly twenty percent.",
+                "Her team wants to overhaul the entire accounting system.",
+                "Noah forgot to submit the proposal before the deadline."
+              ],
+              "answer": "The renewal quote jumped by nearly twenty percent.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What alternative does Noah suggest to bring the price down?",
+              "options": [
+                "Switching to a free open-source tool immediately.",
+                "Removing unused seats and asking for a multi-year discount.",
+                "Postponing the renewal until next summer.",
+                "Paying the full amount upfront by credit card."
+              ],
+              "answer": "Removing unused seats and asking for a multi-year discount.",
+              "answer_seg_id": "s4"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What will Chloe do before Thursday's vendor call?",
+              "options": [
+                "Send Noah the active user list to prepare a ballpark target.",
+                "Sign the revised contract directly with the supplier.",
+                "Cancel the current subscription right away.",
+                "Schedule a training session for new hires."
+              ],
+              "answer": "Send Noah the active user list to prepare a ballpark target.",
+              "answer_seg_id": "s5"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why is Chloe hesitant to renew the analytics software at the quoted price?",
+              "options": [
+                "The vendor failed to reimburse last year's travel fees.",
+                "The renewal quote jumped by nearly twenty percent.",
+                "Her team wants to overhaul the entire accounting system.",
+                "Noah forgot to submit the proposal before the deadline."
+              ],
+              "answer": "The renewal quote jumped by nearly twenty percent.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What alternative does Noah suggest to bring the price down?",
+              "options": [
+                "Switching to a free open-source tool immediately.",
+                "Removing unused seats and asking for a multi-year discount.",
+                "Postponing the renewal until next summer.",
+                "Paying the full amount upfront by credit card."
+              ],
+              "answer": "Removing unused seats and asking for a multi-year discount.",
+              "answer_seg_id": "s4"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What will Chloe do before Thursday's vendor call?",
+              "options": [
+                "Send Noah the active user list to prepare a ballpark target.",
+                "Sign the revised contract directly with the supplier.",
+                "Cancel the current subscription right away.",
+                "Schedule a training session for new hires."
+              ],
+              "answer": "Send Noah the active user list to prepare a ballpark target.",
+              "answer_seg_id": "s5"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Software Renewal Negotiation Plan",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Quoted price increased by nearly ",
+                "blank_answer": "twenty percent",
+                "accepted_variants": [
+                  "20%",
+                  "20 percent"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Drop inactive licences and propose a ",
+                "blank_answer": "two-year commitment",
+                "accepted_variants": [
+                  "2-year commitment"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s4"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Aim to negotiate a ",
+                "blank_answer": "fifteen percent",
+                "accepted_variants": [
+                  "15%"
+                ],
+                "suffix": " discount on Thursday's call.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "bumped the price up by nearly twenty percent",
+              "note_zh": "bump up 對應題目中的 jumped。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "otherwise finance will flag it straight away",
+              "note_zh": "otherwise 帶出不在週五前議價的風險。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "drop the inactive seats",
+              "note_zh": "對應選項中的 removing unused seats。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "can't justify",
+              "meaning_zh": "說不過去、沒辦法合理化",
+              "tone_tag": "專業商務把關",
+              "plain_alt": "can't explain why it's worth it",
+              "prompt_en": "Should we upgrade to the enterprise plan?",
+              "prompt_zh": "我們要升級成企業版方案嗎？",
+              "reply_en": "Honestly, we can't justify the cost right now.",
+              "reply_zh": "老實說，我們現在沒辦法合理化這筆費用。"
+            },
+            {
+              "phrase": "ballpark target",
+              "meaning_zh": "大概的目標數字",
+              "tone_tag": "北美職場口語",
+              "plain_alt": "rough estimate",
+              "prompt_en": "How much are we aiming to save this quarter?",
+              "prompt_zh": "這季我們目標大概想省多少？",
+              "reply_en": "Give me an hour to work out a ballpark target.",
+              "reply_zh": "給我一小時抓個大概目標數字。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "might be able to",
+              "sound_hint": "/maɪtbiˈeɪbəltə/",
+              "tip_zh": "四個字快速連成一氣，to 弱讀成 /tə/。"
+            },
+            {
+              "phrase": "sort this out",
+              "sound_hint": "/sɔːrtðɪsaʊt/",
+              "tip_zh": "字尾 t 輕化，this out 連讀流暢。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "otherwise",
+              "explanation_zh": "帶出如果不提前反擊漲價，財務部門就會卡關的後果。"
+            },
+            {
+              "signal": "Once I have the numbers",
+              "explanation_zh": "確認下一步行動的觸發條件與負責人。"
+            }
+          ],
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "bump up",
+              "zh": "調漲、拉高",
+              "casual_alt": "increase",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "商務價格",
+              "grammar_node_id": "G03",
+              "example_en": "They've bumped the price up by nearly twenty percent.",
+              "why_used_zh": "談漲價或拉高預算時，比 increase 更道地口語。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "word",
+              "expr": "justify",
+              "zh": "證明…合理",
+              "casual_alt": "explain",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "職場談判",
+              "grammar_node_id": "G08",
+              "example_en": "We can't justify that jump when half our licences sit unused.",
+              "why_used_zh": "說服主管或拒絕廠商報價時必備的高分動詞。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "word",
+              "expr": "arvo",
+              "zh": "下午（澳式）",
+              "casual_alt": "afternoon",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "澳式道地",
+              "grammar_node_id": "G12",
+              "example_en": "I'll send you the active user list this arvo.",
+              "why_used_zh": "澳洲人幾乎每天講的「下午」縮寫。",
+              "is_regional_slang": true,
+              "region_badge": "🇦🇺 澳式"
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "au_ca",
+            "voice_locales": [
+              "en-AU",
+              "en-CA"
+            ],
+            "persona_dynamic": "雪梨直率主管 vs. 多倫多務實採購",
+            "topic": "software renewal price negotiation",
+            "conflict_type": "廠商漲價下的成本協商",
+            "vibe": "sharp_professional",
+            "characters": [
+              "Chloe",
+              "Noah"
+            ],
+            "regional_idioms": [
+              "Too right",
+              "reckon",
+              "arvo",
+              "touch base"
+            ],
+            "grammar_ids": [
+              "G08",
+              "G12",
+              "G13"
+            ]
+          }
+        }
+      },
+      {
+        "id": "listening_20261218_003",
+        "savedAt": "2026-12-18",
+        "title": "Urban Noise Pollution and Silent Commutes",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "C1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "Urban Noise Pollution and Silent Commutes",
+          "track": "IELTS",
+          "level": "C1",
+          "register_tone": "🎓 半正式學術研討 · C1 ｜ 都柏林研究員 vs. 倫敦都市規劃師",
+          "grammar_ids": [
+            "G06",
+            "G12",
+            "G18"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Aoife",
+              "accent": "en-IE",
+              "accent_label": "🇮🇪 愛爾蘭"
+            },
+            "B": {
+              "name": "Liam",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "What struck us most in the Dublin transit survey was how chronic low-frequency rumble triggers cumulative acoustic fatigue, even among commuters who claim they've tuned it out.",
+              "cloze_template": "What struck us most in the Dublin transit survey was how {{chronic}} low-frequency rumble triggers {{cumulative}} acoustic fatigue, even among commuters who claim they've {{tuned it out}}.",
+              "pronunciation_breakdown": "🎧 愛爾蘭口音 r 較清晰，tuned it out 連讀為 /tjuːndɪtaʊt/。",
+              "segment_vocab": [
+                {
+                  "word": "tuned it out",
+                  "lemma": "tune out",
+                  "pos": "phr. v.",
+                  "level": "C1",
+                  "zh_def": "自動屏蔽、充耳不聞",
+                  "register_contrast": "口語與研討皆適用，平替 ignored",
+                  "collocation_chunk": "claim they've tuned it out"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#What 名詞子句強調重點",
+                "grammar_node_id": "G06",
+                "formula": "What struck us most in [study] was how [clause]...",
+                "why_used_zh": "IELTS 研討與口說 Part 3 開場神句，瞬間抓住聽眾焦點。",
+                "anti_literal_tip_zh": "「最讓我們驚訝的是」別說 The most surprising thing is，用 What struck us most was。",
+                "portable_examples": [
+                  {
+                    "scene": "IELTS口說",
+                    "en": "What struck me most was how quickly remote work reshaped city centres.",
+                    "zh": "最讓我震驚的是遠距工作重塑市中心的速度有多快。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "That tallies with our London data. People assume electrifying the bus fleet solves the problem, yet above fifty kilometres an hour, tyre-to-road friction still generates significant noise.",
+              "cloze_template": "That {{tallies with}} our London data. People assume {{electrifying}} the bus fleet solves the problem, yet above fifty kilometres an hour, tyre-to-road friction still generates {{significant noise}}.",
+              "pronunciation_breakdown": "🎧 英音 tallies with 連讀流暢，yet 後語氣轉折加重。",
+              "segment_vocab": [
+                {
+                  "word": "tallies with",
+                  "lemma": "tally with",
+                  "pos": "phr. v.",
+                  "level": "C1",
+                  "zh_def": "與…相符、吻合",
+                  "register_contrast": "🇬🇧 英式學術高頻，平替 matches",
+                  "collocation_chunk": "tallies with our data"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#破除迷思的轉折句",
+                "grammar_node_id": "G12",
+                "formula": "People assume [myth], yet [counter-evidence].",
+                "why_used_zh": "先點出大眾誤解再用 yet 反轉，學術辯論極具說服力。",
+                "anti_literal_tip_zh": "反駁迷思用 yet 比口語的 but 更有學術份量。",
+                "portable_examples": [
+                  {
+                    "scene": "IELTS寫作",
+                    "en": "People assume wider roads ease congestion, yet they often attract more drivers.",
+                    "zh": "大家以為拓寬道路能舒緩塞車，結果往往引來更多車流。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Our recent measurements _____ closely with the findings published by the Dublin research team.",
+                "options": [
+                  "tally",
+                  "tallies",
+                  "tallying",
+                  "tallied to"
+                ],
+                "answer": "tally",
+                "tip": "複數主詞 measurements 搭配原形動詞 tally（固定接 with）。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Precisely. And because building sound barriers along historic streets is rarely feasible, we have to mitigate the noise right at the pavement level.",
+              "cloze_template": "Precisely. And because building sound barriers along historic streets is {{rarely feasible}}, we have to {{mitigate}} the noise right at the {{pavement}} level.",
+              "pronunciation_breakdown": "🎧 英愛用語 pavement 指人行道／路面；rarely feasible 連貫流暢。",
+              "segment_vocab": [
+                {
+                  "word": "feasible",
+                  "lemma": "feasible",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "可行的、辦得到的",
+                  "register_contrast": "正式學術詞，平替 possible",
+                  "collocation_chunk": "rarely feasible"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#動名詞片語當原因主詞",
+                "grammar_node_id": "G07",
+                "formula": "Because [V-ing...] is rarely feasible, we have to [solution].",
+                "why_used_zh": "先排除不可行選項，自然收斂到真正解方。",
+                "anti_literal_tip_zh": "「幾乎不可行」用 rarely feasible，比 almost cannot do 精準。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Because replacing the core server is rarely feasible, we have to optimise the queries.",
+                    "zh": "既然換掉核心主機幾乎不可行，我們得從優化查詢下手。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Porous asphalt is promising—it absorbs roughly four decibels—though councils often hesitate over the maintenance trade-off in freezing winters.",
+              "cloze_template": "Porous asphalt is {{promising}}—it absorbs {{roughly four}} decibels—though councils often hesitate over the maintenance {{trade-off}} in freezing winters.",
+              "pronunciation_breakdown": "🎧 英音 roughly four 的 r 與 f 銜接緊湊，though 引出保留態度。",
+              "segment_vocab": [
+                {
+                  "word": "promising",
+                  "lemma": "promising",
+                  "pos": "adj.",
+                  "level": "B2",
+                  "zh_def": "很有潛力的、前景看好的",
+                  "register_contrast": "學術評估高頻詞，平替 looks good",
+                  "collocation_chunk": "is promising"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#客觀平衡優缺點",
+                "grammar_node_id": "G12",
+                "formula": "[Option] is promising, though [stakeholders] often hesitate over [trade-off].",
+                "why_used_zh": "IELTS 高分必備的客觀語氣，不偏頗、同時交代阻力。",
+                "anti_literal_tip_zh": "「對…猶豫不決」用 hesitate over + 名詞，簡潔專業。",
+                "portable_examples": [
+                  {
+                    "scene": "IELTS寫作",
+                    "en": "Solar microgrids are promising, though cities often hesitate over upfront costs.",
+                    "zh": "太陽能微電網很有潛力，但城市常對前期成本猶豫不決。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s5",
+              "speaker": "A",
+              "text": "True, which is why pairing porous surfacing with consistent thirty-kilometre zones seems the most sustainable compromise for dense neighbourhoods.",
+              "cloze_template": "True, {{which is why}} pairing porous surfacing with {{consistent}} thirty-kilometre zones seems the most {{sustainable}} compromise for dense neighbourhoods.",
+              "pronunciation_breakdown": "🎧 which is why 連讀如 /wɪtʃɪzwaɪ/，用來收斂結論。",
+              "segment_vocab": [
+                {
+                  "word": "compromise",
+                  "lemma": "compromise",
+                  "pos": "n.",
+                  "level": "B2",
+                  "zh_def": "折衷方案、平衡點",
+                  "register_contrast": "比 middle ground 正式",
+                  "collocation_chunk": "the most sustainable compromise"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#非限定 which is why 收尾",
+                "grammar_node_id": "G05",
+                "formula": "True, which is why pairing [A] with [B] seems the most [adj.] compromise.",
+                "why_used_zh": "承接對方反駁並順勢收斂出整合解方，討論收尾極漂亮。",
+                "anti_literal_tip_zh": "「結合 A 與 B」用 pairing A with B，比 combining 更道地自然。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "True, which is why pairing async notes with short weekly syncs works best.",
+                    "zh": "沒錯，所以把非同步筆記搭配簡短週會才最有效。"
+                  }
+                ]
+              }
+            }
+          ],
+          "questions": [
+            {
+              "q_id": "Q1",
+              "question": "According to Aoife, what makes daily commuter noise especially harmful?",
+              "options": [
+                "It only affects people living near airports.",
+                "Constant low-frequency rumble triggers cumulative acoustic fatigue.",
+                "Electric buses are louder than older diesel engines.",
+                "Commuters refuse to wear noise-cancelling headphones."
+              ],
+              "answer": "Constant low-frequency rumble triggers cumulative acoustic fatigue.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What drawback does Liam point out about electric buses?",
+              "options": [
+                "They cost twice as much to maintain in winter.",
+                "They still generate significant tyre noise above fifty kilometres per hour.",
+                "Pedestrians dislike how slowly they accelerate.",
+                "Drivers find them harder to steer in narrow streets."
+              ],
+              "answer": "They still generate significant tyre noise above fifty kilometres per hour.",
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What combined measure do both speakers agree is most feasible?",
+              "options": [
+                "Banning private cars from all suburban roads.",
+                "Installing porous asphalt alongside lower urban speed limits.",
+                "Requiring every commuter to ride bicycles.",
+                "Building tall glass barriers along every footpath."
+              ],
+              "answer": "Installing porous asphalt alongside lower urban speed limits.",
+              "answer_seg_id": "s5"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "According to Aoife, what makes daily commuter noise especially harmful?",
+              "options": [
+                "It only affects people living near airports.",
+                "Constant low-frequency rumble triggers cumulative acoustic fatigue.",
+                "Electric buses are louder than older diesel engines.",
+                "Commuters refuse to wear noise-cancelling headphones."
+              ],
+              "answer": "Constant low-frequency rumble triggers cumulative acoustic fatigue.",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What drawback does Liam point out about electric buses?",
+              "options": [
+                "They cost twice as much to maintain in winter.",
+                "They still generate significant tyre noise above fifty kilometres per hour.",
+                "Pedestrians dislike how slowly they accelerate.",
+                "Drivers find them harder to steer in narrow streets."
+              ],
+              "answer": "They still generate significant tyre noise above fifty kilometres per hour.",
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What combined measure do both speakers agree is most feasible?",
+              "options": [
+                "Banning private cars from all suburban roads.",
+                "Installing porous asphalt alongside lower urban speed limits.",
+                "Requiring every commuter to ride bicycles.",
+                "Building tall glass barriers along every footpath."
+              ],
+              "answer": "Installing porous asphalt alongside lower urban speed limits.",
+              "answer_seg_id": "s5"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Mitigating Urban Transit Noise",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Low-frequency rumble causes cumulative ",
+                "blank_answer": "acoustic fatigue",
+                "accepted_variants": [
+                  "fatigue"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Above 50 km/h, electric buses still produce noise from ",
+                "blank_answer": "tyre-to-road friction",
+                "accepted_variants": [
+                  "tyre friction",
+                  "friction"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Porous asphalt can absorb roughly ",
+                "blank_answer": "four decibels",
+                "accepted_variants": [
+                  "4 decibels",
+                  "4 dB"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s4"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Best compromise: porous surfacing paired with ",
+                "blank_answer": "thirty-kilometre",
+                "accepted_variants": [
+                  "30-kilometre",
+                  "30 km"
+                ],
+                "suffix": " speed zones.",
+                "answer_seg_id": "s5"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "cumulative acoustic fatigue",
+              "note_zh": "點出低頻噪音的長期累積傷害，對應 Q1。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "trap",
+              "exact_quote": "People assume electrifying the bus fleet solves the problem, yet",
+              "note_zh": "典型 IELTS 干擾陷阱：先講大眾以為，yet 後才是真正重點。"
+            },
+            {
+              "seg_id": "s5",
+              "type": "signpost",
+              "exact_quote": "which is why pairing porous surfacing with consistent thirty-kilometre zones",
+              "note_zh": "收斂兩人最終共識，對應 Q3。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "tune it out",
+              "meaning_zh": "自動屏蔽、當作沒聽見",
+              "tone_tag": "日常與職場通用",
+              "plain_alt": "ignore it",
+              "prompt_en": "Doesn't the construction noise next door drive you crazy?",
+              "prompt_zh": "隔壁施工的噪音不會讓你抓狂嗎？",
+              "reply_en": "At first, yeah, but I've mostly learned to tune it out.",
+              "reply_zh": "一開始會啊，但現在我大致學會自動屏蔽了。"
+            },
+            {
+              "phrase": "tallies with",
+              "meaning_zh": "與…吻合相符",
+              "tone_tag": "英式專業討論",
+              "plain_alt": "matches",
+              "prompt_en": "Our customer survey showed slower checkout times on mobile.",
+              "prompt_zh": "我們的客調顯示手機結帳變慢了。",
+              "reply_en": "That tallies with the drop-off rates we saw last week.",
+              "reply_zh": "這跟我們上週看到的流失率完全吻合。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "tuned it out",
+              "sound_hint": "/tjuːndɪtaʊt/",
+              "tip_zh": "三個字尾音與母音連續串接，不會斷開。"
+            },
+            {
+              "phrase": "which is why",
+              "sound_hint": "/wɪtʃɪzwaɪ/",
+              "tip_zh": "which is 弱讀連成一拍，是高頻邏輯銜接塊。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "yet above fifty kilometres an hour",
+              "explanation_zh": "推翻「電動公車就能徹底靜音」的直覺假設。"
+            },
+            {
+              "signal": "though councils often hesitate",
+              "explanation_zh": "引出多孔瀝青在寒冬維護上的現實阻力。"
+            }
+          ],
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "tune out",
+              "zh": "自動屏蔽、充耳不聞",
+              "casual_alt": "ignore",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "高頻片語",
+              "grammar_node_id": "G06",
+              "example_en": "Even among commuters who claim they've tuned it out.",
+              "why_used_zh": "形容大腦自動過濾噪音或碎念，超自然。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "tally with",
+              "zh": "與…相符、吻合",
+              "casual_alt": "match",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "英式學術",
+              "grammar_node_id": "G12",
+              "example_en": "That tallies with our London data.",
+              "why_used_zh": "IELTS 聽力與商務對帳常出現的英式精準動詞。",
+              "is_regional_slang": true,
+              "region_badge": "🇬🇧 英式"
+            },
+            {
+              "target_vault": "word",
+              "expr": "acoustic",
+              "zh": "聲學的、聽覺環境的",
+              "casual_alt": "sound-related",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "IELTS C1",
+              "grammar_node_id": "G06",
+              "example_en": "Low-frequency rumble triggers cumulative acoustic fatigue.",
+              "why_used_zh": "討論噪音、空間設計時展現 C1 詞彙精準度。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "ie_gb",
+            "voice_locales": [
+              "en-IE",
+              "en-GB"
+            ],
+            "persona_dynamic": "都柏林聲學研究員 vs. 倫敦都市規劃師",
+            "topic": "urban noise pollution and electric transit",
+            "conflict_type": "技術理想與維護成本的務實權衡",
+            "vibe": "academic_seminar",
+            "characters": [
+              "Aoife",
+              "Liam"
+            ],
+            "regional_idioms": [
+              "tallies with",
+              "pavement"
+            ],
+            "grammar_ids": [
+              "G06",
+              "G12",
+              "G18"
+            ]
+          }
+        }
+      },
+      {
+        "id": "listening_20261218_001",
+        "savedAt": "2026-12-18",
+        "title": "Missing the Last Train",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "Missing the Last Train",
+          "track": "CASUAL",
+          "level": "B1",
+          "register_tone": "🚆 朋友對話 · B1 ｜ 倫敦隨性 vs. 美式直率口語",
+          "grammar_ids": [
+            "G03",
+            "G08",
+            "G12"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Nina",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Jake",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hey Jake, did you hear? They've cancelled the last train tonight.",
+              "cloze_template": "Hey Jake, did you hear? They've {{cancelled}} the {{last train}} tonight.",
+              "pronunciation_breakdown": "🎧 They've 弱讀為 /ðeɪv/；last train 的 t 常被吞掉，聽起來像 /læs treɪn/。",
+              "segment_vocab": [
+                {
+                  "word": "cancel",
+                  "lemma": "cancel",
+                  "pos": "v.",
+                  "level": "B1",
+                  "zh_def": "取消",
+                  "register_contrast": "cancelled 為英式拼法，美式常拼 canceled",
+                  "collocation_chunk": "cancel the last train"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#現在完成式報消息",
+                "grammar_node_id": "G03",
+                "formula": "Did you hear? They've + p.p. + [news].",
+                "why_used_zh": "用現在完成式交代剛剛發生的最新突發狀況。",
+                "anti_literal_tip_zh": "剛發生的消息用 They've cancelled，不單用過去式。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Did you hear? They've moved the concert to Sunday.",
+                    "zh": "你聽說了嗎？他們把演唱會改到週日了。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Due to a signal failure, the railway company _____ the final train of the evening.",
+                "options": [
+                  "has cancelled",
+                  "have cancelled",
+                  "cancelling",
+                  "was cancel"
+                ],
+                "answer": "has cancelled",
+                "tip": "單數主詞 the railway company 搭配現在完成式用 has cancelled。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Seriously? I was just about to head to the station.",
+              "cloze_template": "Seriously? I was just {{about to}} head to the {{station}}.",
+              "pronunciation_breakdown": "🎧 about to 連成 /əˈbaʊtə/，to 弱讀為 /tə/；just 的 t 輕化。",
+              "segment_vocab": [
+                {
+                  "word": "about to",
+                  "lemma": "be about to",
+                  "pos": "phr.",
+                  "level": "B1",
+                  "zh_def": "正要、差點就要",
+                  "register_contrast": "比 going to 更強調「下一秒就要做」",
+                  "collocation_chunk": "just about to head to"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#過去正要做某事",
+                "grammar_node_id": "G02",
+                "formula": "I was just about to + V...",
+                "why_used_zh": "生動表達「我剛剛正準備要做某件事就被打斷」。",
+                "anti_literal_tip_zh": "別直譯 I just want to go，用 I was just about to head to 最道地。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I was just about to send you the updated file.",
+                    "zh": "我剛剛正要寄更新後的檔案給你。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Yeah, there's some kind of signal problem. We could grab a taxi together if you want.",
+              "cloze_template": "Yeah, there's some kind of {{signal problem}}. We could {{grab a taxi}} together if you want.",
+              "pronunciation_breakdown": "🎧 grab a 連讀成 /ɡræbə/；if you 連成 /ɪfju/，句尾 want 的 t 很輕。",
+              "segment_vocab": [
+                {
+                  "word": "grab",
+                  "lemma": "grab",
+                  "pos": "v.",
+                  "level": "B1",
+                  "zh_def": "快速攔（車）、隨手取得",
+                  "register_contrast": "比 take 更口語、更隨性",
+                  "collocation_chunk": "grab a taxi"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#情態助動詞與語氣分寸",
+                "grammar_node_id": "G08",
+                "formula": "We could + V + [thing] + if you want.",
+                "why_used_zh": "用 could 提出建議，比 should 更不強勢，留給對方選擇空間。",
+                "anti_literal_tip_zh": "邀人一起做事用 We could...，不要直譯成 You can go with me。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "We could grab dinner after work if you want.",
+                    "zh": "如果你想的話，我們下班後可以一起吃晚餐。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "We _____ share a cab to the airport if our flights leave around the same time.",
+                "options": [
+                  "could",
+                  "must to",
+                  "able to",
+                  "should be"
+                ],
+                "answer": "could",
+                "tip": "could 後接原形動詞 share，表示禮貌、有彈性的提議。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "That sounds good, but it might be pricey. How far are you going?",
+              "cloze_template": "That sounds good, but it might be {{pricey}}. How far are you {{going}}?",
+              "pronunciation_breakdown": "🎧 sounds 結尾的 d 常被吞掉；it might be 連成 /ɪtmaɪtbi/，might 的 t 輕化。",
+              "segment_vocab": [
+                {
+                  "word": "pricey",
+                  "lemma": "pricey",
+                  "pos": "adj.",
+                  "level": "B1",
+                  "zh_def": "價格偏貴的",
+                  "register_contrast": "比 expensive 更口語",
+                  "collocation_chunk": "might be pricey"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#委婉提出顧慮",
+                "grammar_node_id": "G08",
+                "formula": "That sounds good, but it might be + [adj.].",
+                "why_used_zh": "先肯定提議再補上顧慮，聽起來合作又不掃興。",
+                "anti_literal_tip_zh": "覺得貴別直說 It's too expensive，用 it might be pricey 更自然。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "That hotel sounds nice, but it might be a bit pricey.",
+                    "zh": "那間飯店聽起來不錯，但可能有點貴。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s5",
+              "speaker": "A",
+              "text": "Just to Camden. It shouldn't be more than twenty pounds, so we could split it.",
+              "cloze_template": "Just to Camden. It shouldn't be more than twenty pounds, so we could {{split it}}.",
+              "pronunciation_breakdown": "🎧 shouldn't 發成 /ˈʃʊdnt/，t 幾乎聽不到；split it 連讀成 /splɪtɪt/。",
+              "segment_vocab": [
+                {
+                  "word": "split",
+                  "lemma": "split",
+                  "pos": "v.",
+                  "level": "B1",
+                  "zh_def": "平分、一起分攤（費用）",
+                  "register_contrast": "口語常用，平替 share the cost",
+                  "collocation_chunk": "split it / split the fare"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#合理推估 shouldn't be",
+                "grammar_node_id": "G08",
+                "formula": "It shouldn't be more than [amount], so we could [V].",
+                "why_used_zh": "用 shouldn't be 推測合理上限，安撫對方對費用的擔心。",
+                "anti_literal_tip_zh": "「應該不會超過」別說 maybe not over，用 It shouldn't be more than。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "The ride shouldn't be more than fifteen minutes.",
+                    "zh": "這趟車程應該不會超過十五分鐘。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The total fare _____ be more than twenty pounds, so splitting it makes sense.",
+                "options": [
+                  "shouldn't",
+                  "hasn't",
+                  "isn't",
+                  "didn't"
+                ],
+                "answer": "shouldn't",
+                "tip": "情態助動詞 shouldn't 後接原形動詞 be，表示「照理說不會」。"
+              }
+            },
+            {
+              "seg_id": "s6",
+              "speaker": "B",
+              "text": "Twenty? Okay, that's not bad. I'll book one on my phone right now.",
+              "cloze_template": "Twenty? Okay, that's not bad. I'll {{book one}} on my phone right now.",
+              "pronunciation_breakdown": "🎧 I'll 弱讀為 /aɪl/；book one 連成 /bʊkwʌn/；right now 的 t 輕化。",
+              "segment_vocab": [
+                {
+                  "word": "book",
+                  "lemma": "book",
+                  "pos": "v.",
+                  "level": "B1",
+                  "zh_def": "預訂、叫車",
+                  "register_contrast": "比 reserve 更口語萬用",
+                  "collocation_chunk": "book one on my phone"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#當場決定 I'll + V",
+                "grammar_node_id": "G08",
+                "formula": "Okay, that's not bad. I'll + V + right now.",
+                "why_used_zh": "回應討論並當場採取行動時，母語者一律用 I'll。",
+                "anti_literal_tip_zh": "當下決定叫車用 I'll book one，不用 I'm going to book。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "That's not bad at all. I'll book a table right now.",
+                    "zh": "那還不賴耶，我現在馬上訂位。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s7",
+              "speaker": "A",
+              "text": "Perfect. Let's wait inside the café, it's freezing out here.",
+              "cloze_template": "Perfect. Let's wait inside the café, it's {{freezing}} out here.",
+              "pronunciation_breakdown": "🎧 Let's wait 的 t 與 w 連成流暢一氣；freezing 語氣誇張，表示真的很冷。",
+              "segment_vocab": [
+                {
+                  "word": "freezing",
+                  "lemma": "freezing",
+                  "pos": "adj.",
+                  "level": "B1",
+                  "zh_def": "冷爆了、凍僵了",
+                  "register_contrast": "口語強化版，平替 very cold",
+                  "collocation_chunk": "it's freezing out here"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#強烈形容詞替換 very",
+                "grammar_node_id": "G01",
+                "formula": "Let's + V, it's freezing out here.",
+                "why_used_zh": "直接用 freezing 取代 very cold，口語更有畫面感。",
+                "anti_literal_tip_zh": "外面很冷別老是說 very cold，換成 it's freezing out here。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Grab a coat—it's freezing out here tonight.",
+                    "zh": "拿件外套吧，今晚外面冷爆了。"
+                  }
+                ]
+              }
+            },
+            {
+              "seg_id": "s8",
+              "speaker": "B",
+              "text": "Good idea. I'll text you when the driver gets here.",
+              "cloze_template": "Good idea. I'll {{text you}} when the driver {{gets here}}.",
+              "pronunciation_breakdown": "🎧 text you 常連成 /ˈtekstʃu/；gets here 的 s 與 h 連在一起。",
+              "segment_vocab": [
+                {
+                  "word": "gets here",
+                  "lemma": "get here",
+                  "pos": "phr.",
+                  "level": "B1",
+                  "zh_def": "到達這裡",
+                  "register_contrast": "比 arrives here 更自然口語",
+                  "collocation_chunk": "when the driver gets here"
+                }
+              ],
+              "portable_pattern": {
+                "grammar_tag": "#時間子句現在式代未來",
+                "grammar_node_id": "G12",
+                "formula": "I'll + V + when + S + V(現在式).",
+                "why_used_zh": "when 引導未來時間點時，子句動詞須用現在簡單式。",
+                "anti_literal_tip_zh": "別說 when the driver will get here，時間子句禁用 will。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "I'll call you when the food gets here.",
+                    "zh": "外送到的時候我再打給你。"
+                  }
+                ]
+              }
+            }
+          ],
+          "questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why can't the speakers take the train?",
+              "options": [
+                "It is too expensive",
+                "The last train was cancelled",
+                "The station is closed",
+                "They missed it"
+              ],
+              "answer": "The last train was cancelled",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "How will the speakers travel home?",
+              "options": [
+                "By bus",
+                "By taxi",
+                "On foot",
+                "By bike"
+              ],
+              "answer": "By taxi",
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "Where will they wait for the driver?",
+              "options": [
+                "At the station",
+                "Outside the café",
+                "Inside the café",
+                "At the bus stop"
+              ],
+              "answer": "Inside the café",
+              "answer_seg_id": "s7"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why can't the speakers take the train?",
+              "options": [
+                "It is too expensive",
+                "The last train was cancelled",
+                "The station is closed",
+                "They missed it"
+              ],
+              "answer": "The last train was cancelled",
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "How will the speakers travel home?",
+              "options": [
+                "By bus",
+                "By taxi",
+                "On foot",
+                "By bike"
+              ],
+              "answer": "By taxi",
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "Where will they wait for the driver?",
+              "options": [
+                "At the station",
+                "Outside the café",
+                "Inside the café",
+                "At the bus stop"
+              ],
+              "answer": "Inside the café",
+              "answer_seg_id": "s7"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Late-Night Commute Backup Plan",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "The last train was cancelled due to a ",
+                "blank_answer": "signal problem",
+                "accepted_variants": [
+                  "signal"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Nina is heading to ",
+                "blank_answer": "Camden",
+                "accepted_variants": [
+                  "camden"
+                ],
+                "suffix": ", and the fare shouldn't exceed twenty pounds.",
+                "answer_seg_id": "s5"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "They decide to wait ",
+                "blank_answer": "inside the café",
+                "accepted_variants": [
+                  "in the café",
+                  "in the cafe",
+                  "inside the cafe"
+                ],
+                "suffix": " until the driver arrives.",
+                "answer_seg_id": "s7"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "cancelled the last train",
+              "note_zh": "對應選項 The last train was cancelled。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "grab a taxi together",
+              "note_zh": "grab a taxi 對應選項 By taxi。"
+            },
+            {
+              "seg_id": "s7",
+              "type": "signpost",
+              "exact_quote": "wait inside the café",
+              "note_zh": "明確交代等車地點，對應 Q3。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "just about to",
+              "meaning_zh": "剛剛正準備要",
+              "tone_tag": "日常高頻口語",
+              "plain_alt": "going to 較平淡",
+              "prompt_en": "Hey, did you leave the office yet?",
+              "prompt_zh": "嘿，你離開辦公室了嗎？",
+              "reply_en": "Not yet—I was just about to head out.",
+              "reply_zh": "還沒，我剛剛正要出門。"
+            },
+            {
+              "phrase": "grab a taxi",
+              "meaning_zh": "攔計程車／叫車",
+              "tone_tag": "輕鬆日常口語",
+              "plain_alt": "take a taxi 較平淡",
+              "prompt_en": "It's pouring outside and the bus is packed.",
+              "prompt_zh": "外面下大雨，公車又爆滿。",
+              "reply_en": "Let's just grab a taxi and split it.",
+              "reply_zh": "我們乾脆直接叫計程車平分吧。"
+            },
+            {
+              "phrase": "split it",
+              "meaning_zh": "一起平分費用",
+              "tone_tag": "朋友出遊口語",
+              "plain_alt": "share the cost 較正式",
+              "prompt_en": "This dessert looks huge for one person.",
+              "prompt_zh": "這份甜點一個人吃感覺太大份了。",
+              "reply_en": "Want to split it?",
+              "reply_zh": "要不要一人一半？"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "about to",
+              "sound_hint": "/əˈbaʊtə/",
+              "tip_zh": "兩個 t 合併，to 弱讀成 /tə/。"
+            },
+            {
+              "phrase": "grab a",
+              "sound_hint": "/ˈɡræbə/",
+              "tip_zh": "字尾 b 直接連讀後面的弱讀母音 a。"
+            },
+            {
+              "phrase": "text you",
+              "sound_hint": "/ˈtekstʃu/",
+              "tip_zh": "t 遇上 y 常同化成 /tʃ/ 音，聽起來像 teks-chu。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "but it might be pricey",
+              "explanation_zh": "Jake 先肯定提議，再用 but 帶出對車資的顧慮。"
+            },
+            {
+              "signal": "so we could split it",
+              "explanation_zh": "Nina 估出上限 20 鎊並提議平分，成功化解顧慮。"
+            }
+          ],
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "be about to",
+              "zh": "正要、差點就要",
+              "casual_alt": "be going to",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "日常高頻",
+              "grammar_node_id": "G02",
+              "example_en": "I was just about to head to the station.",
+              "why_used_zh": "描述「差一秒就要做某事」最自然的說法。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "word",
+              "expr": "pricey",
+              "zh": "價格偏貴的",
+              "casual_alt": "expensive",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "日常消費",
+              "grammar_node_id": "G08",
+              "example_en": "That sounds good, but it might be pricey.",
+              "why_used_zh": "比 expensive 更口語、語氣較委婉。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "split it",
+              "zh": "平分費用",
+              "casual_alt": "share the cost",
+              "reason_badge": "🔗 黃金搭配詞",
+              "tag": "生活實用",
+              "grammar_node_id": "G08",
+              "example_en": "It shouldn't be more than twenty pounds, so we could split it.",
+              "why_used_zh": "朋友共乘或分攤餐費時必備動詞。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "grammar",
+              "expr": "We could + V ... if you want",
+              "zh": "你想的話我們可以…",
+              "casual_alt": "Let's + V",
+              "reason_badge": "📐 句型升級公式",
+              "tag": "#情態助動詞",
+              "grammar_node_id": "G08",
+              "example_en": "We could grab a taxi together if you want.",
+              "why_used_zh": "用 could 加 if you want，提議體貼不壓迫。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "gb_us",
+            "voice_locales": [
+              "en-GB",
+              "en-US"
+            ],
+            "persona_dynamic": "英式隨性朋友 vs. 美式精打細算朋友",
+            "topic": "last train cancellation and splitting a cab",
+            "conflict_type": "unexpected transit delay",
+            "vibe": "casual friendly",
+            "characters": [
+              "Nina (UK)",
+              "Jake (US)"
+            ],
+            "regional_idioms": [
+              "cancelled",
+              "pounds"
+            ],
+            "grammar_ids": [
+              "G03",
+              "G08",
+              "G12"
+            ]
+          }
+        }
+      }
+    ],
+    "reading": [
+      {
+        "id": "reading_20261218_002",
+        "savedAt": "2026-12-18",
+        "title": "The Four-Day Workweek Paradox: Relief or Hidden Burnout?",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261218_002"
+      },
+      {
+        "id": "reading_20261218_003",
+        "savedAt": "2026-12-18",
+        "title": "Why Everyone Quietly Muted the Group Chat",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261218_003"
+      },
+      {
+        "id": "reading_20261218_001",
+        "savedAt": "2026-12-18",
+        "title": "A Better Way to Plan Your Workday",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261218_001"
+      }
+    ],
+    "speaking": [
+      {
+        "id": "custom_daily_2",
+        "savedAt": "2026-12-18",
+        "title": "聊遠距工作與通勤的利弊取捨",
+        "track": "IELTS",
+        "level": "B1",
+        "pinned": false,
+        "data": {
+          "id": "custom_daily_2",
+          "title": "聊遠距工作與通勤的利弊取捨",
+          "track": "IELTS",
+          "level": "B1",
+          "chunks": [
+            "cut back on",
+            "commute",
+            "trade-off",
+            "draw the line",
+            "burn out"
+          ],
+          "speaker": {
+            "name": "Chloe",
+            "accent": "en-AU",
+            "accent_label": "🇦🇺 澳洲"
+          },
+          "s1": {
+            "title": "情境 A · 說明遠距省下通勤的好處",
+            "parts": [
+              {
+                "type": "plain",
+                "text": "Working from home twice a week helps me "
+              },
+              {
+                "type": "chunk",
+                "text": "cut back on"
+              },
+              {
+                "type": "plain",
+                "text": " my long "
+              },
+              {
+                "type": "chunk",
+                "text": "commute"
+              },
+              {
+                "type": "plain",
+                "text": ", so I don't "
+              },
+              {
+                "type": "pattern",
+                "text": "burn out"
+              },
+              {
+                "type": "plain",
+                "text": " by Friday."
+              }
+            ],
+            "fullEn": "Working from home twice a week helps me cut back on my long commute, so I don't burn out by Friday.",
+            "zh": "每週在家工作兩天幫我省下不少通勤時間，這樣週五才不會累垮。"
+          },
+          "s2": {
+            "title": "全新情境 B · 談下班界線的取捨",
+            "zhPrompt": "跟朋友說：雖然在家工作有個取捨，但我還是會對晚上回信劃清底線。",
+            "answer": [
+              "There's a",
+              "trade-off",
+              "working from home,",
+              "so I draw the line",
+              "at late emails."
+            ],
+            "chips": [
+              "There's a",
+              "trade-off",
+              "working from home,",
+              "so I draw the line",
+              "at late emails.",
+              "have a balance",
+              "refuse strictly"
+            ]
+          },
+          "s3": {
+            "title": "真實應用 C · 朋友聊混合辦公心得",
+            "roleDesc": "澳洲朋友 Chloe 問你比較喜歡進辦公室還是遠距工作",
+            "turn1Ai": "So how are you finding the new hybrid schedule? Do you miss going into the office every day?",
+            "turn1Zh": "那你覺得新的混合辦公模式怎麼樣？你會想念每天進辦公室嗎？",
+            "turn2AiFallback": "Fair enough! Having that clear boundary makes a massive difference.",
+            "turn2ZhFallback": "說得也是！把界線劃清楚真的差超多。",
+            "ideas1": [
+              {
+                "zh": "很喜歡省下通勤時間，比較不會過勞",
+                "en": "I love it—cutting back on my commute really keeps me from..."
+              },
+              {
+                "zh": "覺得有利有弊，想念同事但享受安靜",
+                "en": "There's a bit of a trade-off, though I definitely don't miss..."
+              }
+            ],
+            "ideas2": [
+              {
+                "zh": "說自己會對下班後回訊息設底線",
+                "en": "I just have to draw the line at checking work messages after..."
+              },
+              {
+                "zh": "分享每週進公司兩天是最剛好的節奏",
+                "en": "Going in twice a week feels like the most sustainable..."
+              }
+            ],
+            "fallbackSpoken": "I love cutting back on my commute, though there's a trade-off—I have to draw the line at checking emails after seven.",
+            "fallbackFormal": "Hybrid work significantly reduces commuting stress, provided that employees establish consistent boundaries around evening communication."
+          }
+        }
+      },
+      {
+        "id": "custom_daily_1",
+        "savedAt": "2026-12-18",
+        "title": "向客戶說明出貨延遲",
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "data": {
+          "id": "custom_daily_1",
+          "title": "向客戶說明出貨延遲",
+          "track": "TOEIC",
+          "level": "B2",
+          "chunks": [
+            "due to",
+            "get back to you",
+            "in the meantime",
+            "apologize for the inconvenience",
+            "expedite"
+          ],
+          "speaker": {
+            "name": "Dana",
+            "accent": "en-GB",
+            "accent_label": "🇬🇧 英國"
+          },
+          "s1": {
+            "title": "情境 A · 主動通知延遲",
+            "parts": [
+              {
+                "type": "plain",
+                "text": "I'm afraid your order will be delayed "
+              },
+              {
+                "type": "chunk",
+                "text": "due to"
+              },
+              {
+                "type": "plain",
+                "text": " a shortage of parts. We "
+              },
+              {
+                "type": "chunk",
+                "text": "apologize for the inconvenience"
+              },
+              {
+                "type": "plain",
+                "text": "."
+              }
+            ],
+            "fullEn": "I'm afraid your order will be delayed due to a shortage of parts. We apologize for the inconvenience.",
+            "zh": "恐怕您的訂單會因為零件短缺而延遲。造成不便，我們深感抱歉。"
+          },
+          "s2": {
+            "title": "全新情境 B · 說明後續處理",
+            "zhPrompt": "跟客戶說：我們會加快處理您的訂單，並在明天前回覆您。",
+            "answer": [
+              "We will",
+              "expedite",
+              "your order and",
+              "get back to you",
+              "by tomorrow."
+            ],
+            "chips": [
+              "We will",
+              "expedite",
+              "your order and",
+              "get back to you",
+              "by tomorrow.",
+              "accelerate quickly",
+              "answer you again"
+            ]
+          },
+          "s3": {
+            "title": "真實應用 C · 客戶來電追問",
+            "roleDesc": "客戶 Dana 來電詢問訂單何時到貨",
+            "turn1Ai": "Hi, this is Dana. Do you have an update on my order?",
+            "turn1Zh": "嗨，我是 Dana。我的訂單有最新消息嗎？",
+            "turn2AiFallback": "I see. Please keep me updated, and let me know if anything changes.",
+            "turn2ZhFallback": "了解。請隨時讓我知道進度，有任何變動也請告訴我。",
+            "ideas1": [
+              {
+                "zh": "先道歉並說明零件短缺造成延遲",
+                "en": "I'm really sorry, but it's been delayed due to..."
+              },
+              {
+                "zh": "坦承延遲並強調團隊正在加急處理",
+                "en": "I apologize for the inconvenience—we're working to expedite..."
+              }
+            ],
+            "ideas2": [
+              {
+                "zh": "承諾明天前給確切出貨日期",
+                "en": "I'll get back to you by tomorrow with..."
+              },
+              {
+                "zh": "說明這段期間可先寄出部分現貨",
+                "en": "In the meantime, we can ship the available items..."
+              }
+            ],
+            "fallbackSpoken": "Sorry about the delay—we're short on parts, but I'll get back to you by tomorrow with a firm date.",
+            "fallbackFormal": "I apologize for the inconvenience. Your order has been delayed due to a parts shortage, and we will confirm a delivery date by tomorrow."
+          }
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261218_002",
+        "savedAt": "2026-12-18",
+        "title": "The Last-Minute Client Demo",
+        "_examLong": false,
+        "track": "職場協商",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "episode_title": "The Last-Minute Client Demo",
+          "mode": "single",
+          "register_tone": "💼 跨國專案救火 · B2 ｜ 英式客氣施壓 vs. 美式務實踩煞車",
+          "episode_summary": "英籍專案經理 Sophie 想把客戶展示提前到明天，美籍工程師 Ryan 直言新系統還不穩，建議延後兩天先降低風險再上陣。",
+          "speakers": {
+            "A": {
+              "name": "Sophie",
+              "gender": "F",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Ryan",
+              "gender": "M",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            }
+          },
+          "target_words": [
+            "postpone",
+            "reliable",
+            "mitigate"
+          ],
+          "target_idioms": [
+            "draw the line"
+          ],
+          "grammar_ids": [
+            "G08",
+            "G13"
+          ],
+          "core_idiom": {
+            "phrase": "play it safe",
+            "zh_def": "保險起見、穩紮穩打",
+            "register_contrast": "普通平替：be careful",
+            "collocation_chunk": "better to play it safe"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "bite the bullet",
+              "nuance_zh": "硬著頭皮面對棘手的事，這裡指先向客戶坦白延期。",
+              "plain_alt": "accept a difficult choice",
+              "collocation_chunk": "bite the bullet and tell them"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "語氣急促但客氣",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Hi Ryan, sorry to drop this on you, but the client wants to move the live demo up to tomorrow afternoon.",
+              "zh": "嗨 Ryan，不好意思突然丟這件事給你，但客戶想把現場展示提前到明天下午。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "皺眉深吸一口氣",
+              "acting_cue_zh": "😬 語氣沉穩堅定，重音放在 reliable 和 draw the line",
+              "l2_anti_literal_hint": "draw the line at = 設下底線（別直譯 I have a bottom line）",
+              "en": "Honestly, Sophie, I have to draw the line at demoing half-tested code. The checkout flow isn't reliable yet.",
+              "zh": "老實說 Sophie，拿測到一半的程式碼去展示就是我的底線。結帳流程現在還不夠穩定。",
+              "used_target_words": [
+                "reliable"
+              ],
+              "used_target_idioms": [
+                "draw the line"
+              ],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "無奈揉眉心",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "I get that, really. Still, their director flew in from Manchester specifically for this—couldn't we just show the stable screens?",
+              "zh": "我完全懂。不過他們總監特地從曼徹斯特飛過來——我們不能只展示穩定的畫面嗎？",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "理性分析風險",
+              "acting_cue_zh": "🧐 語速放慢展現專業，重音放在 postpone 和 mitigate",
+              "l2_anti_literal_hint": "mitigate the risk = 降低風險（比 make risk smaller 專業）",
+              "en": "If they click outside the script, it'll crash on the big screen. Better to postpone it by forty-eight hours to mitigate the risk.",
+              "zh": "只要他們點到腳本以外的地方，大螢幕就會直接當掉。不如延後四十八小時來降低風險。",
+              "used_target_words": [
+                "postpone",
+                "mitigate"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": true
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "點頭妥協",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Fair point. A live crash would be far worse than a short delay. I'll bite the bullet and ring them now.",
+              "zh": "說得有道理。現場當機比短暫延期慘多了。我硬著頭皮現在打給他們吧。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "鬆口氣表感謝",
+              "acting_cue_zh": "😌 語氣轉為合作感謝，play it safe 帶出穩健收尾",
+              "l2_anti_literal_hint": "play it safe = 保險起見（別直譯 do it safely）",
+              "en": "Appreciate it, Sophie. Playing it safe now means we'll nail the demo on Thursday.",
+              "zh": "謝啦 Sophie。現在穩紮穩打，週四展示一定能完美過關。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": true
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Oh, quick thought—if they still insist on seeing something tomorrow, could you record a two-minute backup video tonight?",
+            "zh": "對了，突然想到——如果他們明天還是堅持要看點東西，你今晚能先錄支兩分鐘的備案影片嗎？"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "draw the line at",
+              "zh": "在…劃清底線",
+              "casual_alt": "refuse to accept",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "職場原則",
+              "grammar_node_id": "G08",
+              "example_en": "I have to draw the line at demoing half-tested code.",
+              "why_used_zh": "堅定表達原則卻不失專業，比 say no 有力。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "bite the bullet",
+              "zh": "硬著頭皮面對",
+              "casual_alt": "face a tough task",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "高頻慣用語",
+              "grammar_node_id": "G08",
+              "example_en": "I'll bite the bullet and ring them now.",
+              "why_used_zh": "決定不再拖延、去處理棘手溝通時超常用。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "play it safe",
+              "zh": "保險起見、穩紮穩打",
+              "casual_alt": "be careful",
+              "reason_badge": "🔗 黃金搭配詞",
+              "tag": "職場決策",
+              "grammar_node_id": "G13",
+              "example_en": "Playing it safe now means we'll nail the demo on Thursday.",
+              "why_used_zh": "比 be careful 更精準表達「選擇低風險做法」。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "gb_us",
+            "voice_locales": [
+              "en-GB",
+              "en-US"
+            ],
+            "persona_dynamic": "英籍專案經理 vs. 美籍工程師",
+            "topic": "pushing back on a rushed client demo",
+            "conflict_type": "品質底線與客戶壓力的拉鋸",
+            "vibe": "tense_professional",
+            "characters": [
+              "Sophie",
+              "Ryan"
+            ],
+            "regional_idioms": [
+              "ring them"
+            ],
+            "grammar_ids": [
+              "G08",
+              "G13"
+            ]
+          },
+          "_isPreset": false,
+          "_scene": "職場協商",
+          "_level": "B2"
+        }
+      },
+      {
+        "id": "drama_20261218_003",
+        "savedAt": "2026-12-18",
+        "title": "Wrong Gate, Right Coffee",
+        "_examLong": false,
+        "track": "旅遊日常",
+        "level": "A2+",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "episode_title": "Wrong Gate, Right Coffee",
+          "mode": "single",
+          "register_tone": "☕ 機場候機室 · A2+ ｜ 輕鬆日常旅伴閒聊",
+          "episode_summary": "兩位朋友在機場發現登機門改了，離登機還有四十分鐘，Role B 避開太擠的咖啡店並推薦旁邊安靜的小店。",
+          "speakers": {
+            "A": {
+              "name": "Emma",
+              "gender": "F",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Ben",
+              "gender": "M",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "target_words": [
+            "crowded",
+            "recommend"
+          ],
+          "target_idioms": [],
+          "grammar_ids": [
+            "G01"
+          ],
+          "core_idiom": {
+            "phrase": "plenty of time",
+            "zh_def": "時間還很充裕",
+            "register_contrast": "普通平替：a lot of time",
+            "collocation_chunk": "we've got plenty of time"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "grab a quick coffee",
+              "nuance_zh": "出門或趕車前隨手買杯咖啡，比 buy a coffee 更自然。",
+              "plain_alt": "buy a coffee quickly",
+              "collocation_chunk": "grab a quick coffee"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "指著螢幕驚訝",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Wait, Ben! Look at the board—our flight moved to Gate 14, and boarding starts in forty minutes.",
+              "zh": "等等 Ben！你看螢幕——我們班機改到 14 號登機門了，還有四十分鐘才登機。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "輕鬆笑著安撫",
+              "acting_cue_zh": "🙂 語氣放鬆不慌張，重音放在 plenty 和 crowded",
+              "l2_anti_literal_hint": "「時間很夠」用 plenty of time（別直譯 very enough time）",
+              "en": "No problem, we've got plenty of time. Let's grab a quick coffee first—that big café looks too crowded, though.",
+              "zh": "沒事，我們時間還很充裕。先買杯咖啡吧——不過那家大咖啡店看起來太擠了。",
+              "used_target_words": [
+                "crowded"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "四處張望",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "True, the line is huge. Is there another place nearby?",
+              "zh": "真的，排超長的。附近還有別家嗎？",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "指著轉角小店",
+              "acting_cue_zh": "😊 語氣親切推薦，清楚帶出 recommend 的重音",
+              "l2_anti_literal_hint": "推薦某處直接說 I'd recommend + 名詞，簡單自然",
+              "en": "Yeah! I'd recommend the little bakery right next to Gate 14. Their iced lattes are great.",
+              "zh": "有喔！我推薦 14 號登機門旁邊那家小烘焙坊。他們的冰拿鐵超好喝。",
+              "used_target_words": [
+                "recommend"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": true
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Sounds awesome! Should we grab a couple of sandwiches for the flight too?",
+            "zh": "聽起來超棒！我們要不要也順便買幾個三明治帶上飛機吃？"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "plenty of time",
+              "zh": "時間還很充裕",
+              "casual_alt": "a lot of time",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "旅遊日常",
+              "grammar_node_id": "G01",
+              "example_en": "No problem, we've got plenty of time.",
+              "why_used_zh": "安撫旅伴別緊張時最自然的日常語塊。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "word",
+              "expr": "recommend",
+              "zh": "推薦",
+              "casual_alt": "suggest",
+              "reason_badge": "✨ 替換平庸詞",
+              "tag": "旅遊必備",
+              "grammar_node_id": "G08",
+              "example_en": "I'd recommend the little bakery right next to Gate 14.",
+              "why_used_zh": "用 I'd recommend 開頭比 I tell you 更有禮貌。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "us_au",
+            "voice_locales": [
+              "en-US",
+              "en-AU"
+            ],
+            "persona_dynamic": "容易緊張的旅伴 vs. 從容淡定的旅伴",
+            "topic": "airport gate change and coffee stop",
+            "conflict_type": "小插曲中的輕鬆應變",
+            "vibe": "warm_casual",
+            "characters": [
+              "Emma",
+              "Ben"
+            ],
+            "regional_idioms": [],
+            "grammar_ids": [
+              "G01"
+            ]
+          },
+          "_isPreset": false,
+          "_scene": "旅遊日常",
+          "_level": "A2+"
+        }
+      },
+      {
+        "id": "drama_20261218_001",
+        "savedAt": "2026-12-18",
+        "title": "Dinner Plans Fall Through",
+        "_examLong": false,
+        "track": "朋友聚餐",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "episode_title": "Dinner Plans Fall Through",
+          "mode": "single",
+          "register_tone": "🍽️ 朋友之間 · B1 ｜ 道歉補救輕鬆口語",
+          "episode_summary": "Leo 臨時取消晚餐向 Mia 道歉，想週五請客補償但 Mia 可能加班，兩人最後改約週四。",
+          "speakers": {
+            "A": {
+              "name": "Mia",
+              "gender": "F",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Leo",
+              "gender": "M",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            }
+          },
+          "target_words": [
+            "at the last minute",
+            "fall through",
+            "make up for"
+          ],
+          "target_idioms": [],
+          "grammar_ids": [
+            "G08",
+            "G12"
+          ],
+          "core_idiom": {
+            "phrase": "on me",
+            "zh_def": "算我的、我請客",
+            "register_contrast": "普通平替：I will pay for it",
+            "collocation_chunk": "Dinner is on me"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "get in the way",
+              "nuance_zh": "形容突發狀況「擋路、卡到原本的行程」，日常約時間超高頻。",
+              "plain_alt": "interfere with our plan",
+              "collocation_chunk": "nothing can get in the way"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "關心詢問",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Hey Leo, everything okay? I just saw your text about tonight.",
+              "zh": "嗨 Leo，還好嗎？我剛看到你傳來關於今晚的訊息。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "不好意思地搔頭",
+              "acting_cue_zh": "😅 語氣誠懇帶點愧疚，重音放在 last minute 和 falling through",
+              "l2_anti_literal_hint": "計畫泡湯用 fall through（別直譯 plans fail），臨時用 at the last minute",
+              "en": "Hey Mia, I'm really sorry I canceled dinner at the last minute. I hate that our plans keep falling through.",
+              "zh": "嗨 Mia，真的很抱歉我臨時取消晚餐。我也討厭我們的計畫老是泡湯。",
+              "used_target_words": [
+                "at the last minute",
+                "fall through"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "略帶失望但笑著",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "It's okay, I was just looking forward to catching up.",
+              "zh": "沒關係啦，我只是本來很期待跟你敘舊。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "誠懇補償",
+              "acting_cue_zh": "🙏 語氣大方有誠意，重音放在 make up for 和 on me",
+              "l2_anti_literal_hint": "補償用 make up for it（別直譯 pay back），請客用 on me",
+              "en": "I know, and I want to make up for it. Dinner is on me this Friday.",
+              "zh": "我知道，我想補償你。這週五晚餐算我的。",
+              "used_target_words": [
+                "make up for"
+              ],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "皺眉想行程",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Hmm, Friday is tricky. I might have to work late.",
+              "zh": "嗯，週五有點難。我可能得加班。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": true
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "爽快配合",
+              "acting_cue_zh": "🙂 語氣輕鬆爽快，展現彈性配合的態度",
+              "l2_anti_literal_hint": "「哪天可以」用 which night works（別直譯 which night is okay）",
+              "en": "No problem. Just tell me which night works and I'll adjust.",
+              "zh": "沒問題。你說哪天晚上可以，我來配合。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": true
+            },
+            {
+              "turn": 7,
+              "speaker": "A",
+              "emotion_zh": "眼睛一亮",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "How about Thursday? That way nothing can get in the way.",
+              "zh": "週四怎麼樣？這樣就不會有事情卡到。",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            },
+            {
+              "turn": 8,
+              "speaker": "B",
+              "emotion_zh": "豎起大拇指",
+              "acting_cue_zh": "👍 語氣肯定輕快，句尾 no excuses 帶點開玩笑的保證",
+              "l2_anti_literal_hint": "「就這麼決定」用 Thursday it is，超道地簡潔",
+              "en": "Thursday it is. I'll book a table right after work—no excuses this time!",
+              "zh": "那就週四。我下班後馬上訂位——這次絕不找藉口！",
+              "used_target_words": [],
+              "used_target_idioms": [],
+              "has_target_grammar": false
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Deal! Wait—should I pick that new ramen spot downtown, or do you have somewhere else in mind?",
+            "zh": "一言為定！等等——我要選市中心那家新開的拉麵店，還是你有其他口袋名單？"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "fall through",
+              "zh": "（計畫）泡湯、落空",
+              "casual_alt": "not happen",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "日常高頻",
+              "grammar_node_id": "G01",
+              "example_en": "I hate that our plans keep falling through.",
+              "why_used_zh": "形容約會或交易臨時告吹最自然的片語動詞。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "make up for",
+              "zh": "彌補、補償",
+              "casual_alt": "fix / repay",
+              "reason_badge": "🔗 黃金搭配詞",
+              "tag": "人際溝通",
+              "grammar_node_id": "G07",
+              "example_en": "I want to make up for it. Dinner is on me.",
+              "why_used_zh": "放鴿子或出包後想請客補償時必備說法。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "get in the way",
+              "zh": "卡到行程、礙事",
+              "casual_alt": "interfere with",
+              "reason_badge": "💬 母語口頭禪",
+              "tag": "生活實用",
+              "grammar_node_id": "G08",
+              "example_en": "That way nothing can get in the way.",
+              "why_used_zh": "比 interfere with 口語十倍，日常聊天常用。",
+              "is_regional_slang": false,
+              "region_badge": ""
+            }
+          ],
+          "meta_tags": {
+            "accent_pair": "us_us",
+            "voice_locales": [
+              "en-US",
+              "en-US"
+            ],
+            "persona_dynamic": "誠懇補償的朋友 vs. 善解人意但愛開玩笑的好友",
+            "topic": "rescheduling canceled dinner plans",
+            "conflict_type": "last-minute cancellation and apology",
+            "vibe": "warm casual",
+            "characters": [
+              "Mia",
+              "Leo"
+            ],
+            "regional_idioms": [
+              "on me",
+              "Thursday it is"
+            ],
+            "grammar_ids": [
+              "G08",
+              "G12"
+            ]
+          },
+          "_isPreset": false,
+          "_scene": "朋友聚餐",
+          "_level": "B1"
+        }
+      }
+    ]
+  },
+  "vocabView": "list",
+  "globalMask": "browse",
+  "sitcomHistory": [],
+  "lookupCache": {},
+  "learningMetrics": {
+    "latenciesMs": [],
+    "errorStats": {
+      "weak_form": 0,
+      "paraphrase": 0,
+      "trap": 0,
+      "vocab": 0
+    },
+    "dictationStats": {
+      "missedFunc": 0,
+      "totalFunc": 0
+    },
+    "part5Matrix": {
+      "fastOk": 0,
+      "slowOk": 0,
+      "fastWrong": 0,
+      "slowWrong": 0
+    },
+    "effectiveWpmHistory": []
+  },
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_0_postpone",
+      "word": "postpone",
+      "normKey": "postpone",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "decide that something will happen at a later time",
+      "zhDef": "延後、延期",
+      "collocation": "postpone the meeting",
+      "synonyms": "delay ➔ postpone ➔ reschedule",
+      "exampleEn": "We had to postpone the meeting until next week.",
+      "exampleZh": "我們得把會議延到下週。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_1_available",
+      "word": "available",
+      "normKey": "available",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "free to do something, or able to be used",
+      "zhDef": "有空的；可取得的",
+      "collocation": "be available on Friday",
+      "synonyms": "free ➔ available ➔ accessible",
+      "exampleEn": "Are you available for a quick call this afternoon?",
+      "exampleZh": "你今天下午有空講個簡短電話嗎？",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_2_apologize",
+      "word": "apologize",
+      "normKey": "apologize",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "say that you are sorry",
+      "zhDef": "道歉",
+      "collocation": "apologize for the delay",
+      "synonyms": "say sorry ➔ apologize ➔ express regret",
+      "exampleEn": "I apologize for the late reply.",
+      "exampleZh": "抱歉我這麼晚才回覆。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_3_recommend",
+      "word": "recommend",
+      "normKey": "recommend",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "say that something or someone is good",
+      "zhDef": "推薦、建議",
+      "collocation": "recommend a restaurant",
+      "synonyms": "suggest ➔ recommend ➔ endorse",
+      "exampleEn": "Can you recommend a good place for lunch nearby?",
+      "exampleZh": "你可以推薦附近好吃的午餐地點嗎？",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_4_improve",
+      "word": "improve",
+      "normKey": "improve",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "become better, or make something better",
+      "zhDef": "改善、提升",
+      "collocation": "improve your listening skills",
+      "synonyms": "better ➔ improve ➔ enhance",
+      "exampleEn": "Daily practice can improve your listening skills.",
+      "exampleZh": "每天練習能提升你的聽力。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_5_environment",
+      "word": "environment",
+      "normKey": "environment",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "the natural world, or the conditions around you",
+      "zhDef": "環境",
+      "collocation": "protect the environment",
+      "synonyms": "surroundings ➔ environment ➔ ecosystem",
+      "exampleEn": "Using fewer plastic bags helps protect the environment.",
+      "exampleZh": "少用塑膠袋有助於保護環境。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_6_commute",
+      "word": "commute",
+      "normKey": "commute",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "the regular trip between home and work",
+      "zhDef": "通勤",
+      "collocation": "a long commute",
+      "synonyms": "travel to work ➔ commute",
+      "exampleEn": "My commute takes about forty minutes each way.",
+      "exampleZh": "我單程通勤大約四十分鐘。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_7_reduce",
+      "word": "reduce",
+      "normKey": "reduce",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "make something smaller or less",
+      "zhDef": "減少",
+      "collocation": "reduce stress",
+      "synonyms": "cut ➔ reduce ➔ minimize",
+      "exampleEn": "Walking after dinner can reduce stress.",
+      "exampleZh": "晚餐後散步能減輕壓力。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_8_appointment",
+      "word": "appointment",
+      "normKey": "appointment",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "an arranged time to meet someone",
+      "zhDef": "預約、約診",
+      "collocation": "make an appointment",
+      "synonyms": "booking ➔ appointment ➔ scheduled visit",
+      "exampleEn": "I have a dentist appointment at three.",
+      "exampleZh": "我三點有牙醫預約。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_9_deadline",
+      "word": "deadline",
+      "normKey": "deadline",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "the latest time by which something must be done",
+      "zhDef": "截止期限",
+      "collocation": "meet a deadline",
+      "synonyms": "due date ➔ deadline ➔ cutoff",
+      "exampleEn": "We worked overtime to meet the deadline.",
+      "exampleZh": "我們加班趕上截止期限。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_10_reserve",
+      "word": "reserve",
+      "normKey": "reserve",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "arrange to keep something for later use",
+      "zhDef": "預訂",
+      "collocation": "reserve a table",
+      "synonyms": "book ➔ reserve ➔ secure",
+      "exampleEn": "I'd like to reserve a table for four at seven.",
+      "exampleZh": "我想預訂七點四人的位子。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_11_benefit",
+      "word": "benefit",
+      "normKey": "benefit",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "a helpful or good effect",
+      "zhDef": "好處、益處",
+      "collocation": "health benefits",
+      "synonyms": "advantage ➔ benefit ➔ perk",
+      "exampleEn": "Regular exercise has many health benefits.",
+      "exampleZh": "規律運動有許多健康上的好處。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_12_crowded",
+      "word": "crowded",
+      "normKey": "crowded",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "full of people",
+      "zhDef": "擁擠的",
+      "collocation": "a crowded train",
+      "synonyms": "packed ➔ crowded ➔ busy",
+      "exampleEn": "The subway was so crowded this morning.",
+      "exampleZh": "今早捷運好擠。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_13_grab",
+      "word": "grab",
+      "normKey": "grab",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "get something quickly, often food or drink",
+      "zhDef": "快速拿取、隨手買（吃喝）",
+      "collocation": "grab a coffee",
+      "synonyms": "get ➔ grab ➔ pick up",
+      "exampleEn": "Let's grab a quick bite before the movie.",
+      "exampleZh": "電影前我們隨便吃點東西吧。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_14_convenient",
+      "word": "convenient",
+      "normKey": "convenient",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "easy to use, or suitable for your needs",
+      "zhDef": "方便的",
+      "collocation": "a convenient location",
+      "synonyms": "handy ➔ convenient ➔ accessible",
+      "exampleEn": "Is Friday morning convenient for you?",
+      "exampleZh": "週五早上你方便嗎？",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_15_encourage",
+      "word": "encourage",
+      "normKey": "encourage",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "give someone support or confidence to do something",
+      "zhDef": "鼓勵",
+      "collocation": "encourage students to read",
+      "synonyms": "support ➔ encourage ➔ motivate",
+      "exampleEn": "Teachers should encourage students to ask questions.",
+      "exampleZh": "老師應該鼓勵學生提問。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_16_submit",
+      "word": "submit",
+      "normKey": "submit",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "give a document or request to someone for a decision",
+      "zhDef": "提交",
+      "collocation": "submit a report",
+      "synonyms": "hand in ➔ submit ➔ file",
+      "exampleEn": "Please submit your report by noon.",
+      "exampleZh": "請在中午前提交報告。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_17_reimburse",
+      "word": "reimburse",
+      "normKey": "reimburse",
+      "pos": "v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "pay back money that someone has spent",
+      "zhDef": "報銷、補償費用",
+      "collocation": "reimburse travel expenses",
+      "synonyms": "repay ➔ reimburse ➔ compensate",
+      "exampleEn": "The company will reimburse your travel expenses.",
+      "exampleZh": "公司會報銷你的差旅費。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_18_reliable",
+      "word": "reliable",
+      "normKey": "reliable",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "can be trusted to do what is expected",
+      "zhDef": "可靠的",
+      "collocation": "a reliable supplier",
+      "synonyms": "dependable ➔ reliable ➔ trustworthy",
+      "exampleEn": "We need a reliable supplier for these parts.",
+      "exampleZh": "我們需要一家可靠的供應商提供這些零件。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_19_significant",
+      "word": "significant",
+      "normKey": "significant",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "large or important enough to matter",
+      "zhDef": "顯著的、重大的",
+      "collocation": "a significant increase",
+      "synonyms": "notable ➔ significant ➔ substantial",
+      "exampleEn": "There was a significant increase in online sales.",
+      "exampleZh": "網路銷售出現顯著成長。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_20_sustainable",
+      "word": "sustainable",
+      "normKey": "sustainable",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "able to continue without harming the environment or running out",
+      "zhDef": "永續的、可持續的",
+      "collocation": "sustainable development",
+      "synonyms": "lasting ➔ sustainable ➔ eco-friendly",
+      "exampleEn": "The city is investing in sustainable transport.",
+      "exampleZh": "這座城市正投資永續交通。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_21_consistent",
+      "word": "consistent",
+      "normKey": "consistent",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "always behaving or happening in the same way",
+      "zhDef": "穩定的、一致的",
+      "collocation": "stay consistent",
+      "synonyms": "steady ➔ consistent ➔ stable",
+      "exampleEn": "Being consistent matters more than studying for hours once a week.",
+      "exampleZh": "穩定持續比每週讀一次好幾個小時更重要。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_22_mitigate",
+      "word": "mitigate",
+      "normKey": "mitigate",
+      "pos": "v.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "make something less serious or harmful",
+      "zhDef": "減輕、緩和",
+      "collocation": "mitigate the risk",
+      "synonyms": "reduce ➔ alleviate ➔ mitigate",
+      "exampleEn": "Backups can mitigate the risk of losing data.",
+      "exampleZh": "備份可降低資料遺失的風險。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_23_meticulous",
+      "word": "meticulous",
+      "normKey": "meticulous",
+      "pos": "adj.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "very careful about details",
+      "zhDef": "一絲不苟的",
+      "collocation": "meticulous planning",
+      "synonyms": "careful ➔ thorough ➔ meticulous",
+      "exampleEn": "She is meticulous about checking every number twice.",
+      "exampleZh": "她對每個數字都一絲不苟地檢查兩次。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_24_overhaul",
+      "word": "overhaul",
+      "normKey": "overhaul",
+      "pos": "v.",
+      "level": "C1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "examine and improve a system completely",
+      "zhDef": "徹底檢修、全面改革",
+      "collocation": "overhaul the system",
+      "synonyms": "revamp ➔ overhaul ➔ restructure",
+      "exampleEn": "The firm plans to overhaul its payroll system.",
+      "exampleZh": "公司計畫全面改造薪資系統。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_25_sort_out",
+      "word": "sort out",
+      "normKey": "sort out",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to organize or resolve a problem effectively",
+      "zhDef": "搞定、處理好（問題或細節）",
+      "collocation": "sort out the billing issue",
+      "synonyms": "fix ➔ sort out (🇬🇧/🇦🇺口語) / resolve (正式)",
+      "exampleEn": "No worries—I'll call accounts after lunch and sort out the invoice.",
+      "exampleZh": "沒事，午飯後我打給財務把帳單問題搞定。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_26_cut_back_on",
+      "word": "cut back on",
+      "normKey": "cut back on",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "to spend less money or use less of something",
+      "zhDef": "縮減、減少（開支或用量）",
+      "collocation": "cut back on notifications",
+      "synonyms": "reduce ➔ cut back on (口語) / curtail (正式 C1)",
+      "exampleEn": "I had to cut back on group chats just to get through my evenings in peace.",
+      "exampleZh": "我只好減少群組聊天，晚上才能安靜喘口氣。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_27_burn_out",
+      "word": "burn out",
+      "normKey": "burn out",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to become completely exhausted from overwork or stress",
+      "zhDef": "過勞、精疲力竭",
+      "collocation": "burn out within months",
+      "synonyms": "get tired ➔ burn out / suffer exhaustion (正式)",
+      "exampleEn": "If teams squeeze five days of work into four without cutting meetings, people burn out fast.",
+      "exampleZh": "如果團隊不砍會議，硬把五天的工作塞進四天，大家很快就會過勞。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_28_mute",
+      "word": "mute",
+      "normKey": "mute",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "to silence notifications or audio from a channel or device",
+      "zhDef": "將…靜音、關閉通知",
+      "collocation": "mute a group chat",
+      "synonyms": "turn off sound ➔ mute / silence",
+      "exampleEn": "Half the office muted the social channel once the meme count hit fifty a day.",
+      "exampleZh": "自從每天迷因破五十則後，辦公室有一半的人都把閒聊群組靜音了。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_29_draw_the_line",
+      "word": "draw the line",
+      "normKey": "draw the line",
+      "pos": "idiom",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "口語",
+      "enDef": "to set a firm limit on what you are willing to accept",
+      "zhDef": "劃清底線、設下界線",
+      "collocation": "draw the line at weekend calls",
+      "synonyms": "set a limit ➔ draw the line (口語)",
+      "exampleEn": "I'm happy to stay flexible, but I draw the line at answering work texts on Sunday.",
+      "exampleZh": "我很願意配合彈性調整，但週日回工作訊息就是我的底線。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_30_ballpark",
+      "word": "ballpark",
+      "normKey": "ballpark",
+      "pos": "adj./n.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "a rough or approximate estimate of a number or cost",
+      "zhDef": "大概的、粗估數字",
+      "collocation": "a ballpark figure",
+      "synonyms": "rough ➔ ballpark (🇺🇸/🇨🇦口語) / approximate (正式)",
+      "exampleEn": "Could you give me a ballpark figure before I pitch this to finance?",
+      "exampleZh": "在我拿去跟財務提案前，你能先給我一個大概的預算數字嗎？",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_31_trade-off",
+      "word": "trade-off",
+      "normKey": "trade-off",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "a situation where you accept a disadvantage to gain an advantage",
+      "zhDef": "取捨、權衡",
+      "collocation": "a clear trade-off between",
+      "synonyms": "give and take ➔ trade-off / compromise (正式)",
+      "exampleEn": "Shorter weeks sound ideal, yet there is a real trade-off in daily intensity.",
+      "exampleZh": "週休三日聽起來很理想，但每日工作強度勢必得做出取捨。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_32_push_back",
+      "word": "push back",
+      "normKey": "push back",
+      "pos": "phr. v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to delay a schedule or politely resist a demand",
+      "zhDef": "往後延、委婉反對",
+      "collocation": "push back the demo",
+      "synonyms": "delay ➔ push back (口語) / defer (正式)",
+      "exampleEn": "If the staging build is still unstable, we need to push back the demo by two days.",
+      "exampleZh": "如果測試環境還不穩，我們得把展示往後延兩天。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_33_acoustic",
+      "word": "acoustic",
+      "normKey": "acoustic",
+      "pos": "adj.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "relating to sound or the way sound travels in a space",
+      "zhDef": "聲學的、聽覺環境的",
+      "collocation": "acoustic fatigue",
+      "synonyms": "sound-related ➔ acoustic (C1 學術)",
+      "exampleEn": "Urban planners increasingly treat acoustic comfort as a public health issue.",
+      "exampleZh": "都市規劃師越來越把聽覺環境舒適度視為公共衛生議題。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 2,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261218_34_feasibility",
+      "word": "feasibility",
+      "normKey": "feasibility",
+      "pos": "n.",
+      "level": "C1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "the degree to which a plan is practical and achievable",
+      "zhDef": "可行性",
+      "collocation": "assess the feasibility of",
+      "synonyms": "possibility ➔ practicality ➔ feasibility (C1 正式)",
+      "exampleEn": "We ran a six-week pilot to test the feasibility of quieter transit zones.",
+      "exampleZh": "我們跑了六週試辦計畫，來評估安靜通勤區的可行性。",
+      "addedDate": "2026-12-18",
+      "status": "unreviewed",
+      "srsBox": 0,
+      "nextReviewDate": "2026-12-18",
+      "modeLevel": 0,
+      "reviews": []
+    }
+  ],
+  "lastBackupAt": "2026-12-18",
+  "lastBackupTime": "2026-12-18T12:45:00.000Z",
+  "_vaults": {
+    "dt_idiom_vault": [],
+    "dt_grammar_vault": [],
+    "dt_grammar_map_state": {},
+    "dt_gen_history": {
+      "reading": [],
+      "listening": [],
+      "drama": []
+    },
+    "dt_weekend_state_v1": {
+      "weekId": "2026-W51",
+      "startedAt": null,
+      "steps": {
+        "review": false,
+        "longListening": false,
+        "longReading": false,
+        "backup": false
+      },
+      "completedMinutes": null
+    }
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261218_001": {
+      "title": "A Better Way to Plan Your Workday",
+      "track": "TOEIC",
+      "level": "A2+",
+      "register_tone": "💼 職場效率觀察 ｜ 清晰實用語氣",
+      "word_count": 127,
+      "grammar_ids": [
+        "G01",
+        "G05",
+        "G07"
+      ],
+      "summary_zh": "先寫計畫、保留專注時間、固定時段看信，能讓團隊更有效率且壓力更小。",
+      "key_blockers": [
+        {
+          "t": "estimate",
+          "pos": "v.",
+          "zh": "估計"
+        },
+        {
+          "t": "deep work",
+          "pos": "n.",
+          "zh": "需高度專注的工作"
+        }
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Many people start their workday",
+            "by checking email."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "許多人開始他們的一天 / 藉由查看電子郵件。",
+          "nat_zh": "許多人一上班就先看電子郵件。",
+          "glosses": [],
+          "g": [
+            "G01",
+            "G07"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "However,",
+            "this habit can waste",
+            "the best hours of the morning."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而， / 這個習慣可能浪費 / 早晨最好的時段。",
+          "nat_zh": "然而，這個習慣可能浪費早上最黃金的時間。",
+          "glosses": [
+            {
+              "t": "waste",
+              "zh": "浪費",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Experts suggest",
+            "writing a short plan",
+            "before opening any messages."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "專家建議 / 寫下一份簡短計畫 / 在打開任何訊息之前。",
+          "nat_zh": "專家建議在打開任何訊息前，先寫一份簡短計畫。",
+          "glosses": [],
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "First,",
+            "choose three important tasks",
+            "for the day."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "首先， / 選出三項重要任務 / 給這一天。",
+          "nat_zh": "首先，替今天選出三項重要任務。",
+          "glosses": [],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Then,",
+            "estimate",
+            "how much time each task will take."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "接著， / 估計 / 每項任務需要花多少時間。",
+          "nat_zh": "接著，估計每項任務要花多少時間。",
+          "glosses": [
+            {
+              "t": "estimate",
+              "zh": "估計",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Be realistic,",
+            "because most tasks take longer than expected."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "要務實一點， / 因為大多數任務花的時間比預期更長。",
+          "nat_zh": "要務實一點，因為多數任務都比預期更花時間。",
+          "glosses": [
+            {
+              "t": "realistic",
+              "zh": "務實的、符合現實的",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G12",
+            "G14"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "After that,",
+            "protect one hour",
+            "for deep work",
+            "with your phone away."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "之後， / 保留一小時 / 用於深度工作 / 並把手機放遠。",
+          "nat_zh": "之後，保留一小時專心做事，並把手機放遠一點。",
+          "glosses": [
+            {
+              "t": "protect",
+              "zh": "保留、守住",
+              "hl": 1
+            },
+            {
+              "t": "deep work",
+              "zh": "需高度專注的工作",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Check your inbox",
+            "only at fixed times,",
+            "such as noon and four o'clock."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "查看你的收件匣 / 只在固定時間， / 例如中午和四點。",
+          "nat_zh": "只在固定時間查看收件匣，例如中午和四點。",
+          "glosses": [
+            {
+              "t": "fixed times",
+              "zh": "固定的時間",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Teams that follow this routine",
+            "often finish important work earlier",
+            "and feel less stressed."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "遵循這套流程的團隊 / 常常更早完成重要工作 / 而且壓力較小。",
+          "nat_zh": "照這套流程做的團隊，常能更早完成重要工作，壓力也比較小。",
+          "glosses": [],
+          "g": [
+            "G05",
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "One manager in Taipei",
+            "tried this method",
+            "for a month."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "台北的一位主管 / 試了這個方法 / 一個月。",
+          "nat_zh": "台北有一位主管試用這個方法一個月。",
+          "glosses": [],
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Her team missed fewer deadlines,",
+            "and meetings became shorter."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "她的團隊錯過較少的截止日， / 而且會議變得更短。",
+          "nat_zh": "她的團隊比較少錯過截止日，會議也變短了。",
+          "glosses": [],
+          "g": [
+            "G02",
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "She says",
+            "the biggest change is",
+            "that everyone knows",
+            "what matters most each day."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "她說 / 最大的改變是 / 每個人都知道 / 每天什麼最重要。",
+          "nat_zh": "她說最大的改變，是每個人每天都清楚什麼最重要。",
+          "glosses": [],
+          "g": [
+            "G06"
+          ]
+        }
+      ],
+      "collocations": [
+        "protect your time",
+        "fixed times",
+        "miss a deadline"
+      ],
+      "read_to_speak_prompt_zh": "用 1–2 句話說說你平常上班或讀書時，第一件事通常做什麼。",
+      "read_to_speak_starter": "The first thing I usually do is ...",
+      "read_to_speak_anti_literal_zh": "先講結論（第一件事），再補一個原因，不要逐字翻中文。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "What do many people do first at work?",
+          "options": [
+            "Write a plan",
+            "Check email",
+            "Join a meeting",
+            "Call a client"
+          ],
+          "answer": "Check email",
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 0,
+          "evidence_quote": "Many people start their workday by checking email.",
+          "logic_explanation_zh": "第一句指出許多人一開始工作就先查看電子郵件。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What do experts suggest doing before opening messages?",
+          "options": [
+            "Take a break",
+            "Write a short plan",
+            "Answer the phone",
+            "Plan a meeting"
+          ],
+          "answer": "Write a short plan",
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "Experts suggest writing a short plan before opening any messages.",
+          "logic_explanation_zh": "第三句說專家建議先寫一份簡短計畫。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "When should you check your inbox, according to the article?",
+          "options": [
+            "Every ten minutes",
+            "Only at fixed times",
+            "Right after waking up",
+            "Never"
+          ],
+          "answer": "Only at fixed times",
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "Check your inbox only at fixed times, such as noon and four o'clock.",
+          "logic_explanation_zh": "第二段最後一句建議只在固定時間查看收件匣。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "original_sentence": "Experts suggest writing a short plan before opening any messages.",
+          "grammar_tag": "#動名詞與動詞搭配",
+          "grammar_node_id": "G07",
+          "formula": "S + suggest + V-ing + before + V-ing",
+          "core_trunk_en": "Experts suggest writing a short plan",
+          "core_trunk_zh": "專家建議寫一份簡短計畫",
+          "sentence_evolution": {
+            "basic_version": "Experts say you should write a plan first.",
+            "upgrade_steps_zh": [
+              "① 用 suggest + V-ing 取代冗長子句",
+              "② 用 before opening... 交代時間先後"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Experts suggest",
+              "zh": "專家建議",
+              "role": "core"
+            },
+            {
+              "en": "writing a short plan",
+              "zh": "寫一份簡短計畫",
+              "role": "core"
+            },
+            {
+              "en": "before opening any messages.",
+              "zh": "在打開任何訊息之前",
+              "role": "modifier"
+            }
+          ],
+          "sentence_vocab": [],
+          "why_used_zh": "先說建議的內容，再用 before 補上時間順序。",
+          "anti_literal_tip_zh": "別說 suggest to write，suggest 後面只能接 V-ing。",
+          "grammar_tip_zh": "suggest 後面接動名詞 V-ing，不接 to V。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "I suggest sending the agenda before the meeting.",
+              "zh": "我建議在會議前先寄議程。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "original_sentence": "Teams that follow this routine often finish important work earlier and feel less stressed.",
+          "grammar_tag": "#關係子句修飾主詞",
+          "grammar_node_id": "G05",
+          "formula": "S(+that 關係子句) + V + O + and + V + C",
+          "core_trunk_en": "Teams often finish important work earlier",
+          "core_trunk_zh": "團隊常更早完成重要工作",
+          "sentence_evolution": {
+            "basic_version": "Some teams follow this routine and finish work earlier.",
+            "upgrade_steps_zh": [
+              "① 用 that follow this routine 合併修飾 Teams",
+              "② 用 and feel less stressed 補上第二個好處"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Teams that follow this routine",
+              "zh": "遵循這套流程的團隊",
+              "role": "core"
+            },
+            {
+              "en": "often finish important work earlier",
+              "zh": "常更早完成重要工作",
+              "role": "core"
+            },
+            {
+              "en": "and feel less stressed.",
+              "zh": "而且壓力較小",
+              "role": "modifier"
+            }
+          ],
+          "sentence_vocab": [],
+          "why_used_zh": "用 that 子句說明是哪一種團隊，再用 and 連接兩個結果。",
+          "anti_literal_tip_zh": "形容人覺得壓力變小用 feel less stressed，別用 stressful。",
+          "grammar_tip_zh": "that follow this routine 修飾 Teams，動詞 follow 要配合複數主詞。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "People who plan ahead usually feel calmer.",
+              "zh": "提前規劃的人通常比較從容。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 10,
+          "original_sentence": "Her team missed fewer deadlines, and meetings became shorter.",
+          "grammar_tag": "#比較級與可數修飾",
+          "grammar_node_id": "G14",
+          "formula": "S + missed + fewer + 複數名詞, and S + became + 比較級",
+          "core_trunk_en": "Her team missed fewer deadlines",
+          "core_trunk_zh": "她的團隊錯過較少截止日",
+          "sentence_evolution": {
+            "basic_version": "Her team did not miss many deadlines.",
+            "upgrade_steps_zh": [
+              "① 用 fewer deadlines 精準對比改善幅度",
+              "② 用 and meetings became shorter 並列第二項成果"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Her team missed fewer deadlines,",
+              "zh": "她的團隊錯過較少截止日，",
+              "role": "core"
+            },
+            {
+              "en": "and meetings became shorter.",
+              "zh": "而且會議變短了。",
+              "role": "modifier"
+            }
+          ],
+          "sentence_vocab": [],
+          "why_used_zh": "用 and 連接兩個相關的好結果。",
+          "anti_literal_tip_zh": "可數名詞「較少」用 fewer，別誤用 less deadlines。",
+          "grammar_tip_zh": "fewer 接可數名詞（deadlines），less 接不可數名詞。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Our team makes fewer mistakes now.",
+              "zh": "我們團隊現在犯的錯比較少了。"
+            }
+          ]
+        }
+      ],
+      "curated_picks": [
+        {
+          "target_vault": "word",
+          "expr": "estimate",
+          "zh": "估計、預估",
+          "casual_alt": "guess",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "職場規劃",
+          "grammar_node_id": "G06",
+          "example_en": "Then, estimate how much time each task will take.",
+          "why_used_zh": "職場估算工時或預算必備，比 guess 專業。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "fixed times",
+          "zh": "固定的時段",
+          "casual_alt": "set hours",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "時間管理",
+          "grammar_node_id": "G01",
+          "example_en": "Check your inbox only at fixed times.",
+          "why_used_zh": "表達固定排程的自然搭配，簡潔俐落。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "miss a deadline",
+          "zh": "錯過截止期限",
+          "casual_alt": "be late for",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "職場高頻",
+          "grammar_node_id": "G14",
+          "example_en": "Her team missed fewer deadlines.",
+          "why_used_zh": "多益超高頻搭配，反義詞為 meet a deadline。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        }
+      ],
+      "meta_tags": {
+        "accent_pair": "us_us",
+        "voice_locales": [
+          "en-US"
+        ],
+        "persona_dynamic": "職場效率觀察者",
+        "topic": "workday planning and deep work",
+        "conflict_type": "email distraction vs. focused work",
+        "vibe": "practical",
+        "characters": [],
+        "regional_idioms": [],
+        "grammar_ids": [
+          "G01",
+          "G05",
+          "G07"
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Many people start their workday by checking email. However, this habit can waste the best hours of the morning. Experts suggest writing a short plan before opening any messages.",
+          "zh": "許多人一上班就先看電子郵件。 然而，這個習慣可能浪費早上最黃金的時間。 專家建議在打開任何訊息前，先寫一份簡短計畫。"
+        },
+        {
+          "p_id": "p2",
+          "text": "First, choose three important tasks for the day. Then, estimate how much time each task will take. Be realistic, because most tasks take longer than expected. After that, protect one hour for deep work with your phone away. Check your inbox only at fixed times, such as noon and four o'clock.",
+          "zh": "首先，替今天選出三項重要任務。 接著，估計每項任務要花多少時間。 要務實一點，因為多數任務都比預期更花時間。 之後，保留一小時專心做事，並把手機放遠一點。 只在固定時間查看收件匣，例如中午和四點。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Teams that follow this routine often finish important work earlier and feel less stressed. One manager in Taipei tried this method for a month. Her team missed fewer deadlines, and meetings became shorter. She says the biggest change is that everyone knows what matters most each day.",
+          "zh": "照這套流程做的團隊，常能更早完成重要工作，壓力也比較小。 台北有一位主管試用這個方法一個月。 她的團隊比較少錯過截止日，會議也變短了。 她說最大的改變，是每個人每天都清楚什麼最重要。"
+        }
+      ],
+      "vocab_glossary": [
+        {
+          "word": "waste",
+          "lemma": "waste",
+          "pos": "v.",
+          "level": "A2+",
+          "zh_def": "浪費",
+          "register_contrast": "",
+          "collocation_chunk": "waste the best hours"
+        },
+        {
+          "word": "estimate",
+          "lemma": "estimate",
+          "pos": "v.",
+          "level": "B1",
+          "zh_def": "估計",
+          "register_contrast": "比 guess 專業",
+          "collocation_chunk": "estimate how much time"
+        },
+        {
+          "word": "realistic",
+          "lemma": "realistic",
+          "pos": "adj.",
+          "level": "B1",
+          "zh_def": "務實的、符合現實的",
+          "register_contrast": "",
+          "collocation_chunk": "be realistic"
+        },
+        {
+          "word": "protect",
+          "lemma": "protect",
+          "pos": "v.",
+          "level": "B1",
+          "zh_def": "保留、守住",
+          "register_contrast": "",
+          "collocation_chunk": "protect one hour"
+        },
+        {
+          "word": "deep work",
+          "lemma": "deep work",
+          "pos": "n.",
+          "level": "B1",
+          "zh_def": "需高度專注的工作",
+          "register_contrast": "",
+          "collocation_chunk": "for deep work"
+        },
+        {
+          "word": "fixed times",
+          "lemma": "fixed times",
+          "pos": "n. phr.",
+          "level": "A2+",
+          "zh_def": "固定的時間",
+          "register_contrast": "",
+          "collocation_chunk": "at fixed times"
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261218_002": {
+      "title": "The Four-Day Workweek Paradox: Relief or Hidden Burnout?",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "📰 職場趨勢評析 · B2 ｜ 英澳客觀評論語氣",
+      "word_count": 140,
+      "grammar_ids": [
+        "G06",
+        "G12",
+        "G18"
+      ],
+      "summary_zh": "英澳企業試辦全薪週休三日初期好評不斷，但若未先改革會議與流程，反而會讓前四天壓力爆表、加速新人過勞。",
+      "key_blockers": [
+        {
+          "t": "legacy meetings",
+          "pos": "n. phr.",
+          "zh": "沿襲下來的舊有例會"
+        },
+        {
+          "t": "frantic",
+          "pos": "adj.",
+          "zh": "忙亂緊繃的"
+        }
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Across Britain and Australia,",
+            "dozens of mid-sized firms",
+            "have trialled a four-day workweek",
+            "at full pay."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在英國與澳洲各地， / 數十家中型企業 / 試辦了週休三日制度 / 並維持全額薪資。",
+          "nat_zh": "英國與澳洲數十家中型企業在維持全薪的前提下，試辦了週休三日制度。",
+          "glosses": [
+            {
+              "t": "trialled",
+              "l": "trial",
+              "zh": "試辦、測試（英式拼法）",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Initial headlines celebrated",
+            "a significant drop in sick leave",
+            "alongside steady revenue."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "初期的新聞標題慶祝 / 請病假比例顯著下降 / 同時營收保持穩定。",
+          "nat_zh": "初期媒體大讚病假率顯著下降，而且營收依然穩定。",
+          "glosses": [
+            {
+              "t": "significant",
+              "zh": "顯著的、重大的",
+              "hl": 1
+            },
+            {
+              "t": "steady",
+              "zh": "穩定的"
+            }
+          ],
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Yet six months into the experiment,",
+            "several managers noticed",
+            "an uncomfortable trade-off."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而實驗進行六個月後， / 幾位主管注意到 / 一個令人不安的取捨。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "trade-off",
+              "zh": "取捨、權衡",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G02",
+            "G12"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Without cutting legacy meetings,",
+            "employees simply squeezed five days of tasks",
+            "into four frantic days."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "沒有砍掉舊有會議的情況下， / 員工只是把五天的任務硬塞 / 進四個緊繃的工作日。",
+          "nat_zh": "在沒有砍掉舊會議的情況下，員工只是把五天的工作硬塞進四個緊繃的日子。",
+          "glosses": [
+            {
+              "t": "squeezed",
+              "l": "squeeze",
+              "zh": "硬塞、壓縮"
+            },
+            {
+              "t": "frantic",
+              "zh": "忙亂緊繃的",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Client-facing teams reported",
+            "that while Friday felt liberating,",
+            "Monday through Thursday left them",
+            "too drained to think creatively."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "面對客戶的團隊回報 / 雖然週五感覺很解脫， / 但週一到週四讓他們 / 累到無法有創意地思考。",
+          "nat_zh": "第一線對客團隊回報，雖然週五放假很爽，但週一到週四累到根本沒餘力動腦創新。",
+          "glosses": [
+            {
+              "t": "liberating",
+              "zh": "讓人解脫、自由的"
+            },
+            {
+              "t": "drained",
+              "zh": "精力耗盡的",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G06",
+            "G12"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Ironically,",
+            "a policy meant to prevent staff from burning out",
+            "quietly raised daily stress",
+            "for junior hires."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "諷刺的是， / 一項原本用來防止員工過勞的政策 / 悄悄拉高了每日壓力 / 對資淺新人而言。",
+          "nat_zh": "諷刺的是，原本為了防過勞的政策，反而悄悄拉高了資淺新人的每日壓力。",
+          "glosses": [
+            {
+              "t": "burning out",
+              "l": "burn out",
+              "zh": "過勞、精疲力竭",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G18"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "To mitigate this pressure,",
+            "successful companies had to overhaul",
+            "how they measured output",
+            "before shortening the calendar."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "為了減輕這股壓力， / 成功的公司必須徹底改革 / 他們衡量產出的方式 / 在縮短工時之前。",
+          "nat_zh": "為了減輕壓力，成功的企業在縮短工時前，必須先徹底改革績效衡量方式。",
+          "glosses": [
+            {
+              "t": "mitigate",
+              "zh": "減輕、緩和"
+            },
+            {
+              "t": "overhaul",
+              "zh": "徹底改革"
+            }
+          ],
+          "g": [
+            "G06",
+            "G07"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "They replaced routine check-ins",
+            "with shared dashboards",
+            "and set consistent boundaries",
+            "around urgent client requests."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "他們取代了例行對齊會 / 用共用儀表板 / 並設下一致的界線 / 針對緊急客戶需求。",
+          "nat_zh": "他們用共用儀表板取代例行會議，並針對緊急客戶需求設下明確界線。",
+          "glosses": [
+            {
+              "t": "consistent",
+              "zh": "一致的、穩定的"
+            },
+            {
+              "t": "boundaries",
+              "l": "boundary",
+              "zh": "界線、底線"
+            }
+          ],
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Shortening the week works",
+            "only when a firm proves",
+            "its workflow is truly sustainable",
+            "rather than merely faster."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "縮短工時行得通 / 只有在公司證明 / 其流程真正可持續 / 而不只是變快的時候。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "sustainable",
+              "zh": "可持續的、長久的"
+            }
+          ],
+          "g": [
+            "G06",
+            "G12"
+          ]
+        }
+      ],
+      "collocations": [
+        "an uncomfortable trade-off",
+        "prevent staff from burning out",
+        "overhaul how they measure output",
+        "set consistent boundaries"
+      ],
+      "read_to_speak_prompt_zh": "請用 2–3 句英文說明：為什麼有些公司試辦週休三日後，員工反而壓力更大？",
+      "read_to_speak_starter": "Although a four-day workweek sounds liberating, ...",
+      "read_to_speak_anti_literal_zh": "別直譯「把五天工作塞進四天」為 put five days into four，用 squeeze five days of tasks into four。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Every company that trialled the four-day workweek saw lower daily stress for junior hires.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "Ironically, a policy meant to prevent staff from burning out quietly raised daily stress for junior hires.",
+          "paraphrase_pairs": [
+            "lower daily stress ↔ quietly raised daily stress"
+          ],
+          "logic_explanation_zh": "第二段明確指出該政策反而悄悄拉高了資淺新人的每日壓力，與題幹相反。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What did successful firms do before shortening their workweek?",
+          "options": [
+            "They hired additional junior staff to cover Fridays.",
+            "They redesigned how output was measured and cut routine check-ins.",
+            "They reduced salaries slightly to offset shorter hours.",
+            "They stopped accepting urgent requests from clients."
+          ],
+          "answer": "They redesigned how output was measured and cut routine check-ins.",
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "To mitigate this pressure, successful companies had to overhaul how they measured output before shortening the calendar.",
+          "paraphrase_pairs": [
+            "redesigned how output was measured ↔ overhaul how they measured output"
+          ],
+          "logic_explanation_zh": "第三段指出成功企業先徹底改革產出衡量方式（overhaul），並用儀表板取代例行會議。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "original_sentence": "Ironically, a policy meant to prevent staff from burning out quietly raised daily stress for junior hires.",
+          "grammar_tag": "#過去分詞片語後位修飾",
+          "grammar_node_id": "G18",
+          "formula": "Ironically, [N] meant to + V + [main V]...",
+          "core_trunk_en": "a policy quietly raised daily stress",
+          "core_trunk_zh": "一項政策悄悄拉高了每日壓力",
+          "sentence_evolution": {
+            "basic_version": "The policy wanted to stop burnout, but it increased stress.",
+            "upgrade_steps_zh": [
+              "① 句首加 Ironically 點出反差張力",
+              "② 用 meant to prevent... 濃縮原本的關係子句"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Ironically,",
+              "zh": "諷刺的是，",
+              "role": "connector"
+            },
+            {
+              "en": "a policy meant to prevent staff from burning out",
+              "zh": "一項原本防過勞的政策",
+              "role": "modifier"
+            },
+            {
+              "en": "quietly raised daily stress for junior hires.",
+              "zh": "悄悄拉高了新人的每日壓力。",
+              "role": "core"
+            }
+          ],
+          "sentence_vocab": [
+            {
+              "t": "burn out",
+              "zh": "過勞"
+            },
+            {
+              "t": "junior hires",
+              "zh": "資淺新人"
+            }
+          ],
+          "why_used_zh": "用 meant to 壓縮「原本用意是…」，讓政策初衷與結果形成強烈反差。",
+          "anti_literal_tip_zh": "「防止某人做某事」用 prevent sb from V-ing，別寫 prevent sb to V。",
+          "grammar_tip_zh": "meant to... 是 which was meant to... 的分詞精簡寫法。",
+          "portable_examples": [
+            {
+              "scene": "IELTS寫作",
+              "en": "A tax meant to reduce traffic quietly raised delivery costs for small shops.",
+              "zh": "一項原本用來減緩塞車的稅，悄悄拉高了小店的外送成本。"
+            }
+          ]
+        }
+      ],
+      "curated_picks": [
+        {
+          "target_vault": "word",
+          "expr": "trade-off",
+          "zh": "取捨、權衡",
+          "casual_alt": "give and take",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "IELTS 議論",
+          "grammar_node_id": "G12",
+          "example_en": "Several managers noticed an uncomfortable trade-off.",
+          "why_used_zh": "討論政策正反兩面必備，比 problem 精準。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "burn out",
+          "zh": "過勞、精疲力竭",
+          "casual_alt": "get exhausted",
+          "reason_badge": "💬 母語口頭禪",
+          "tag": "職場健康",
+          "grammar_node_id": "G18",
+          "example_en": "A policy meant to prevent staff from burning out quietly raised daily stress.",
+          "why_used_zh": "動詞片語與名詞 burnout 都超高頻。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "word",
+          "expr": "drained",
+          "zh": "精力耗盡的",
+          "casual_alt": "very tired",
+          "reason_badge": "✨ 替換平庸詞",
+          "tag": "情緒描寫",
+          "grammar_node_id": "G06",
+          "example_en": "Monday through Thursday left them too drained to think creatively.",
+          "why_used_zh": "形容被榨乾、沒電了的狀態，比 tired 更有畫面感。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        }
+      ],
+      "meta_tags": {
+        "accent_pair": "gb_au",
+        "voice_locales": [
+          "en-GB",
+          "en-AU"
+        ],
+        "persona_dynamic": "職場政策評論者",
+        "topic": "four-day workweek trade-off",
+        "conflict_type": "反直覺悖論（放假變多反而更累）",
+        "vibe": "analytical",
+        "characters": [],
+        "regional_idioms": [
+          "trialled"
+        ],
+        "grammar_ids": [
+          "G06",
+          "G12",
+          "G18"
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Across Britain and Australia, dozens of mid-sized firms have trialled a four-day workweek at full pay. Initial headlines celebrated a significant drop in sick leave alongside steady revenue. Yet six months into the experiment, several managers noticed an uncomfortable trade-off.",
+          "zh": "英國與澳洲數十家中型企業在維持全薪的前提下，試辦了週休三日制度。 初期媒體大讚病假率顯著下降，而且營收依然穩定。 然而實驗進行六個月後，幾位主管注意到一個令人不安的取捨。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Without cutting legacy meetings, employees simply squeezed five days of tasks into four frantic days. Client-facing teams reported that while Friday felt liberating, Monday through Thursday left them too drained to think creatively. Ironically, a policy meant to prevent staff from burning out quietly raised daily stress for junior hires.",
+          "zh": "在沒有砍掉舊會議的情況下，員工只是把五天的工作硬塞進四個緊繃的日子。 第一線對客團隊回報，雖然週五放假很爽，但週一到週四累到根本沒餘力動腦創新。 諷刺的是，原本為了防過勞的政策，反而悄悄拉高了資淺新人的每日壓力。"
+        },
+        {
+          "p_id": "p3",
+          "text": "To mitigate this pressure, successful companies had to overhaul how they measured output before shortening the calendar. They replaced routine check-ins with shared dashboards and set consistent boundaries around urgent client requests. Shortening the week works only when a firm proves its workflow is truly sustainable rather than merely faster.",
+          "zh": "為了減輕壓力，成功的企業在縮短工時前，必須先徹底改革績效衡量方式。 他們用共用儀表板取代例行會議，並針對緊急客戶需求設下明確界線。 縮短工時行得通只有在公司證明其流程真正可持續而不只是變快的時候。"
+        }
+      ],
+      "vocab_glossary": [
+        {
+          "word": "trialled",
+          "lemma": "trial",
+          "pos": "v.",
+          "level": "B2",
+          "zh_def": "試辦、測試",
+          "register_contrast": "英式拼法",
+          "collocation_chunk": "trialled a four-day workweek"
+        },
+        {
+          "word": "trade-off",
+          "lemma": "trade-off",
+          "pos": "n.",
+          "level": "B2",
+          "zh_def": "取捨、權衡",
+          "register_contrast": "",
+          "collocation_chunk": "an uncomfortable trade-off"
+        },
+        {
+          "word": "frantic",
+          "lemma": "frantic",
+          "pos": "adj.",
+          "level": "B2",
+          "zh_def": "忙亂緊繃的",
+          "register_contrast": "比 very busy 生動",
+          "collocation_chunk": "four frantic days"
+        },
+        {
+          "word": "drained",
+          "lemma": "drained",
+          "pos": "adj.",
+          "level": "B2",
+          "zh_def": "精力耗盡的",
+          "register_contrast": "比 tired 更有畫面",
+          "collocation_chunk": "too drained to think"
+        },
+        {
+          "word": "burning out",
+          "lemma": "burn out",
+          "pos": "phr. v.",
+          "level": "B1",
+          "zh_def": "過勞、精疲力竭",
+          "register_contrast": "",
+          "collocation_chunk": "prevent staff from burning out"
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261218_003": {
+      "title": "Why Everyone Quietly Muted the Group Chat",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "📱 現代生活吐槽 · B1 ｜ 輕鬆帶點冷幽默口語",
+      "word_count": 130,
+      "grammar_ids": [
+        "G03",
+        "G07",
+        "G16"
+      ],
+      "summary_zh": "社區群組淪為抱怨與廢圖戰場，Hannah 怕退群太尷尬只好默默靜音，卻發現樓上鄰居早就也這麼做。",
+      "key_blockers": [
+        {
+          "t": "mute",
+          "pos": "v.",
+          "zh": "將…靜音"
+        },
+        {
+          "t": "awkward",
+          "pos": "adj.",
+          "zh": "尷尬的"
+        }
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Three years ago,",
+            "Hannah joined a neighborhood chat group",
+            "just to find a reliable plumber."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "三年前， / Hannah 加入了一個社區聊天群組 / 只是為了找一位可靠的水電師傅。",
+          "nat_zh": "三年前，Hannah 只是為了找可靠的水電師傅才加入社區群組。",
+          "glosses": [
+            {
+              "t": "reliable",
+              "zh": "可靠的",
+              "hl": 1
+            },
+            {
+              "t": "plumber",
+              "zh": "水電師傅"
+            }
+          ],
+          "g": [
+            "G02",
+            "G07"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "By this winter,",
+            "that same chat had turned into",
+            "a nonstop stream of parking complaints",
+            "and blurry pet photos."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "到了今年冬天， / 同一個群組已經變成 / 源源不絕的停車抱怨 / 和模糊的寵物照。",
+          "nat_zh": "到了今年冬天，那個群組卻變成沒完沒了的停車抱怨和糊掉的寵物照。",
+          "glosses": [
+            {
+              "t": "nonstop",
+              "zh": "沒完沒了的"
+            },
+            {
+              "t": "blurry",
+              "zh": "模糊的"
+            }
+          ],
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Every evening,",
+            "her phone buzzed forty times",
+            "before she even finished dinner."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "每天晚上， / 她的手機震動四十次 / 在她甚至還沒吃完晚餐前。",
+          "nat_zh": "每天晚上她連晚餐都還沒吃完，手機就已經震了四十次。",
+          "glosses": [
+            {
+              "t": "buzzed",
+              "l": "buzz",
+              "zh": "震動、嗡嗡響",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G12"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "She wanted to leave,",
+            "yet exiting a chat",
+            "leaves a loud public notice",
+            "for eighty neighbors to see."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "她很想退出， / 但退出群組 / 會留下一則顯眼的公開通知 / 讓八十位鄰居看見。",
+          "nat_zh": "她很想退群，但直接退出又會跳出一行超尷尬的系統通知給八十個鄰居看。",
+          "glosses": [
+            {
+              "t": "exiting",
+              "l": "exit",
+              "zh": "退出"
+            }
+          ],
+          "g": [
+            "G07",
+            "G16"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Instead of making things awkward,",
+            "she muted the thread",
+            "and quietly cut back on",
+            "checking her phone after eight."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "與其把場面弄尷尬， / 她把串文靜音 / 並悄悄減少 / 八點後滑手機的頻率。",
+          "nat_zh": "為了不把場面弄僵，她乾脆把群組靜音，並悄悄減少晚上八點後看手機的次數。",
+          "glosses": [
+            {
+              "t": "muted",
+              "l": "mute",
+              "zh": "靜音",
+              "hl": 1
+            },
+            {
+              "t": "cut back on",
+              "zh": "減少、縮減",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "The next weekend,",
+            "her upstairs neighbor David admitted",
+            "he had done the exact same thing",
+            "months earlier."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "隔天週末， / 樓上鄰居 David 坦承 / 他早就做了完全一樣的事 / 在好幾個月前。",
+          "nat_zh": "隔個週末，樓上鄰居 David 笑著坦承他好幾個月前就這麼做了。",
+          "glosses": [
+            {
+              "t": "admitted",
+              "l": "admit",
+              "zh": "坦承"
+            }
+          ],
+          "g": [
+            "G03",
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Now they joke",
+            "that half the building is probably",
+            "talking to an empty room."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "現在他們開玩笑說 / 大樓裡大概有一半的人 / 都在對著空房間講話。",
+          "nat_zh": null,
+          "glosses": [],
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Still,",
+            "neither of them dares to hit leave,",
+            "just in case the elevator breaks down again."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "不過， / 他們倆誰都不敢按下退出， / 以防電梯哪天又壞掉。",
+          "nat_zh": null,
+          "glosses": [
+            {
+              "t": "dares",
+              "l": "dare",
+              "zh": "敢"
+            },
+            {
+              "t": "just in case",
+              "zh": "以防萬一",
+              "hl": 1
+            }
+          ],
+          "g": [
+            "G12",
+            "G16"
+          ]
+        }
+      ],
+      "collocations": [
+        "mute a thread",
+        "cut back on checking",
+        "make things awkward",
+        "just in case"
+      ],
+      "read_to_speak_prompt_zh": "用 2 句英文說說你平常怎麼處理太吵的群組？會直接退群還是靜音？",
+      "read_to_speak_starter": "Instead of leaving a noisy group chat, I usually ...",
+      "read_to_speak_anti_literal_zh": "「怕尷尬」別直譯 afraid of embarrassing，用 Instead of making things awkward 更自然。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why did Hannah decide not to leave the group chat?",
+          "options": [
+            "She loved seeing her neighbors' pet photos.",
+            "Leaving sends a visible notice to everyone in the group.",
+            "David asked her to help manage the chat.",
+            "She still needed to find a plumber."
+          ],
+          "answer": "Leaving sends a visible notice to everyone in the group.",
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "She wanted to leave, yet exiting a chat leaves a loud public notice for eighty neighbors to see.",
+          "paraphrase_pairs": [
+            "sends a visible notice ↔ leaves a loud public notice"
+          ],
+          "logic_explanation_zh": "第二段說明直接退群會跳出公開通知讓八十位鄰居看到，怕場面尷尬。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "Why do Hannah and David still stay in the muted chat?",
+          "options": [
+            "They plan to complain about parking next week.",
+            "They don't know how to delete the app.",
+            "They want updates in case the elevator stops working.",
+            "They enjoy joking with the building manager."
+          ],
+          "answer": "They want updates in case the elevator stops working.",
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "Still, neither of them dares to hit leave, just in case the elevator breaks down again.",
+          "paraphrase_pairs": [
+            "stops working ↔ breaks down"
+          ],
+          "logic_explanation_zh": "最後一句提到兩人不敢真的退群，是怕電梯又故障時漏掉消息。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "original_sentence": "Instead of making things awkward, she muted the thread and quietly cut back on checking her phone after eight.",
+          "grammar_tag": "#Instead of 與動名詞片語",
+          "grammar_node_id": "G07",
+          "formula": "Instead of + V-ing, S + V1 + and + V2 + V-ing",
+          "core_trunk_en": "she muted the thread and cut back on checking her phone",
+          "core_trunk_zh": "她把群組靜音並減少看手機",
+          "sentence_evolution": {
+            "basic_version": "She didn't want to be awkward, so she muted the chat.",
+            "upgrade_steps_zh": [
+              "① 用 Instead of making things awkward 取代兩段短句",
+              "② 搭配 cut back on + V-ing 展現日常片語動詞"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Instead of making things awkward,",
+              "zh": "與其把場面弄僵，",
+              "role": "modifier"
+            },
+            {
+              "en": "she muted the thread",
+              "zh": "她把群組靜音",
+              "role": "core"
+            },
+            {
+              "en": "and quietly cut back on checking her phone after eight.",
+              "zh": "並減少八點後滑手機。",
+              "role": "modifier"
+            }
+          ],
+          "sentence_vocab": [
+            {
+              "t": "mute",
+              "zh": "靜音"
+            },
+            {
+              "t": "cut back on",
+              "zh": "減少"
+            }
+          ],
+          "why_used_zh": "一句交代「避開什麼」與「改採什麼行動」，節奏明快。",
+          "anti_literal_tip_zh": "cut back on 後面若接動作，必須用 V-ing（checking）。",
+          "grammar_tip_zh": "介係詞 of 與 on 後方皆接動名詞 V-ing。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Instead of arguing online, he muted the replies and went for a walk.",
+              "zh": "他沒有在網路上筆戰，而是把回覆靜音出門散步。"
+            }
+          ]
+        }
+      ],
+      "curated_picks": [
+        {
+          "target_vault": "idiom",
+          "expr": "cut back on",
+          "zh": "減少、縮減（用量或頻率）",
+          "casual_alt": "reduce",
+          "reason_badge": "💬 母語口頭禪",
+          "tag": "日常片語",
+          "grammar_node_id": "G07",
+          "example_en": "She quietly cut back on checking her phone after eight.",
+          "why_used_zh": "比 reduce 更口語，常用於花費、咖啡或滑手機時間。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        },
+        {
+          "target_vault": "idiom",
+          "expr": "make things awkward",
+          "zh": "把場面弄尷尬",
+          "casual_alt": "cause embarrassment",
+          "reason_badge": "🔗 黃金搭配詞",
+          "tag": "社交口語",
+          "grammar_node_id": "G07",
+          "example_en": "Instead of making things awkward, she muted the thread.",
+          "why_used_zh": "母語者描述社交尷尬最常用的自然說法。",
+          "is_regional_slang": false,
+          "region_badge": ""
+        }
+      ],
+      "meta_tags": {
+        "accent_pair": "us_ca",
+        "voice_locales": [
+          "en-US",
+          "en-CA"
+        ],
+        "persona_dynamic": "怕尷尬的現代住戶",
+        "topic": "muting noisy neighborhood group chats",
+        "conflict_type": "社交禮貌與資訊噪音的真實兩難",
+        "vibe": "dry_humor",
+        "characters": [
+          "Hannah",
+          "David"
+        ],
+        "regional_idioms": [],
+        "grammar_ids": [
+          "G03",
+          "G07",
+          "G16"
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Three years ago, Hannah joined a neighborhood chat group just to find a reliable plumber. By this winter, that same chat had turned into a nonstop stream of parking complaints and blurry pet photos. Every evening, her phone buzzed forty times before she even finished dinner.",
+          "zh": "三年前，Hannah 只是為了找可靠的水電師傅才加入社區群組。 到了今年冬天，那個群組卻變成沒完沒了的停車抱怨和糊掉的寵物照。 每天晚上她連晚餐都還沒吃完，手機就已經震了四十次。"
+        },
+        {
+          "p_id": "p2",
+          "text": "She wanted to leave, yet exiting a chat leaves a loud public notice for eighty neighbors to see. Instead of making things awkward, she muted the thread and quietly cut back on checking her phone after eight. The next weekend, her upstairs neighbor David admitted he had done the exact same thing months earlier.",
+          "zh": "她很想退群，但直接退出又會跳出一行超尷尬的系統通知給八十個鄰居看。 為了不把場面弄僵，她乾脆把群組靜音，並悄悄減少晚上八點後看手機的次數。 隔個週末，樓上鄰居 David 笑著坦承他好幾個月前就這麼做了。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Now they joke that half the building is probably talking to an empty room. Still, neither of them dares to hit leave, just in case the elevator breaks down again.",
+          "zh": "現在他們開玩笑說大樓裡大概有一半的人都在對著空房間講話。 不過，他們倆誰都不敢按下退出，以防電梯哪天又壞掉。"
+        }
+      ],
+      "vocab_glossary": [
+        {
+          "word": "reliable",
+          "lemma": "reliable",
+          "pos": "adj.",
+          "level": "B2",
+          "zh_def": "可靠的",
+          "register_contrast": "",
+          "collocation_chunk": "a reliable plumber"
+        },
+        {
+          "word": "buzzed",
+          "lemma": "buzz",
+          "pos": "v.",
+          "level": "B1",
+          "zh_def": "震動、嗡嗡響",
+          "register_contrast": "",
+          "collocation_chunk": "her phone buzzed"
+        },
+        {
+          "word": "muted",
+          "lemma": "mute",
+          "pos": "v.",
+          "level": "B1",
+          "zh_def": "靜音",
+          "register_contrast": "",
+          "collocation_chunk": "muted the thread"
+        },
+        {
+          "word": "cut back on",
+          "lemma": "cut back on",
+          "pos": "phr. v.",
+          "level": "B1",
+          "zh_def": "減少、縮減",
+          "register_contrast": "口語平替 reduce",
+          "collocation_chunk": "cut back on checking"
+        },
+        {
+          "word": "just in case",
+          "lemma": "just in case",
+          "pos": "phr.",
+          "level": "B1",
+          "zh_def": "以防萬一",
+          "register_contrast": "",
+          "collocation_chunk": "just in case the elevator breaks down"
+        }
+      ],
+      "schemaVersion": 2
+    }
+  },
+  "_coachConfig": null
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Moving Day Disaster",
+  "track": "CASUAL",
+  "level": "B2",
+  "register_tone": "☕ 朋友敘舊吐苦水 · B2 ｜ 倫敦關心語氣 vs. 雪梨隨性連音",
+  "grammar_ids": [],
+  "speakers": {
+    "A": { "name": "Tom", "accent": "en-GB", "accent_label": "🇬🇧 英國" },
+    "B": { "name": "Jess", "accent": "en-AU", "accent_label": "🇦🇺 澳洲" }
+  },
+  "segments": [
+    {
+      "seg_id": "s1", "speaker": "A",
+      "text": "You look absolutely knackered, Jess. Did you get any sleep at all after the move?",
+      "cloze_template": "You look absolutely {{knackered}}, Jess. {{Did you}} get any sleep {{at all}} after the move?",
+      "pronunciation_breakdown": "🎧 Did you 連成 didja；knackered 的 k 不發音",
+      "segment_vocab": [{ "word": "knackered", "lemma": "knackered", "pos": "adj.", "level": "B2", "zh_def": "累壞了、精疲力盡", "register_contrast": "平替 exhausted", "collocation_chunk": "feel absolutely knackered" }],
+      "portable_pattern": { "grammar_tag": "#You look + adj. 關心開場", "grammar_node_id": "", "formula": "You look + (adv.) + adj.", "why_used_zh": "朋友間直接點出對方狀態，開啟關心。", "anti_literal_tip_zh": "別說 You are very tired，太生硬。", "portable_examples": [{ "scene": "職場", "en": "You look absolutely swamped today.", "zh": "你今天看起來忙翻了。" }, { "scene": "日常", "en": "You look completely wiped out.", "zh": "你看起來累癱了。" }] }
+    },
+    {
+      "seg_id": "s2", "speaker": "B",
+      "text": "Barely, mate. The removalists turned up three hours late, so we were hauling boxes up four flights of stairs until midnight.",
+      "cloze_template": "{{Barely}}, mate. The removalists {{turned up}} three hours late, so we were {{hauling boxes}} up four flights of stairs until midnight.",
+      "pronunciation_breakdown": "🎧 turned up 的 d 吞掉；澳式 mate 偏 mite",
+      "segment_vocab": [{ "word": "turned up", "lemma": "turn up", "pos": "phr. v.", "level": "B1", "zh_def": "出現、到場", "register_contrast": "平替 arrive", "collocation_chunk": "turn up late" }],
+      "portable_pattern": { "grammar_tag": "#so 帶出結果", "grammar_node_id": "", "formula": "[Cause], so + S + [past continuous]", "why_used_zh": "so 串起因果，口語常省略 because。", "anti_literal_tip_zh": "別堆 because...therefore，用 so 串起來。", "portable_examples": [{ "scene": "職場", "en": "The server crashed, so we were stuck until noon.", "zh": "伺服器當機，我們卡到中午。" }, { "scene": "日常", "en": "The bus was late, so I was running all the way.", "zh": "公車誤點，我一路狂奔。" }] }
+    },
+    {
+      "seg_id": "s3", "speaker": "A",
+      "text": "Blimey, that's brutal. I'd have just ordered a takeaway and called it a night.",
+      "cloze_template": "{{Blimey}}, that's brutal. {{I'd have}} just ordered a takeaway and {{called it}} a night.",
+      "pronunciation_breakdown": "🎧 I'd have 連成 I'd've，have 弱化成 /əv/",
+      "segment_vocab": [{ "word": "called it a night", "lemma": "call it a night", "pos": "idiom", "level": "B2", "zh_def": "今天到此為止", "register_contrast": "平替 stop for the day", "collocation_chunk": "let's call it a night" }],
+      "portable_pattern": { "grammar_tag": "#I'd have + p.p. 換作我會", "grammar_node_id": "", "formula": "I'd have + (just) + p.p.", "why_used_zh": "委婉表達「換作我當時會…」的建議。", "anti_literal_tip_zh": "過去假設用 I'd have + p.p.", "portable_examples": [{ "scene": "職場", "en": "I'd have just escalated it to the manager.", "zh": "換作我，我就直接上報主管了。" }, { "scene": "日常", "en": "I'd have taken a taxi at that point.", "zh": "換作我，那時就搭計程車了。" }] },
+      "part5_quiz": { "question": "I _____ ordered food and gone to bed if it had been me.", "options": ["would have", "will have", "had", "would"], "answer": "would have", "tip": "過去假設的結果句用 would have + p.p." }
+    },
+    {
+      "seg_id": "s4", "speaker": "B",
+      "text": "Yeah, nah, I was tempted. But my landlord's an absolute stickler, and I didn't want to push my luck with the keys.",
+      "cloze_template": "{{Yeah, nah}}, I was tempted. But my landlord's an absolute {{stickler}}, and I didn't want to {{push my luck}} with the keys.",
+      "pronunciation_breakdown": "🎧 Yeah, nah 語調先上揚後下落，意為「其實沒有」",
+      "segment_vocab": [{ "word": "push my luck", "lemma": "push your luck", "pos": "idiom", "level": "B2", "zh_def": "得寸進尺、冒險", "register_contrast": "平替 take a risk", "collocation_chunk": "don't push your luck" }],
+      "portable_pattern": { "grammar_tag": "#didn't want to + V 不想冒險", "grammar_node_id": "", "formula": "I didn't want to + V + [risk]", "why_used_zh": "push my luck 暗示不想惹出麻煩。", "anti_literal_tip_zh": "別說 I didn't dare，用 push my luck。", "portable_examples": [{ "scene": "職場", "en": "I didn't want to push my luck with another extension.", "zh": "我不想再得寸進尺要求延期。" }, { "scene": "日常", "en": "I didn't want to push my luck and stay out late.", "zh": "我不想冒險在外頭待太晚。" }] }
+    },
+    {
+      "seg_id": "s5", "speaker": "A",
+      "text": "Fair enough. Well, if you need a hand unpacking this weekend, I reckon I could swing it.",
+      "cloze_template": "{{Fair enough}}. Well, if you need a hand {{unpacking this}} weekend, I {{reckon I could}} swing it.",
+      "pronunciation_breakdown": "🎧 reckon I could 快速連讀，could 弱化成 /kəd/",
+      "segment_vocab": [{ "word": "swing it", "lemma": "swing it", "pos": "idiom", "level": "B2", "zh_def": "設法辦到、抽得出時間", "register_contrast": "平替 manage it", "collocation_chunk": "I think I can swing it" }],
+      "portable_pattern": { "grammar_tag": "#I reckon + 子句", "grammar_node_id": "", "formula": "I reckon (that) + S + could + V", "why_used_zh": "reckon 比 think 更口語，帶推測語氣。", "anti_literal_tip_zh": "別一律用 I think，口語可換 reckon。", "portable_examples": [{ "scene": "職場", "en": "I reckon we could finish by Friday.", "zh": "我覺得我們週五前能完成。" }, { "scene": "日常", "en": "I reckon it'll rain this afternoon.", "zh": "我猜今天下午會下雨。" }] }
+    },
+    {
+      "seg_id": "s6", "speaker": "B",
+      "text": "Oh, you're a legend! I'll take you up on that, as long as you don't mind a few cold pizzas.",
+      "cloze_template": "Oh, you're a {{legend}}! I'll {{take you up}} on that, {{as long as}} you don't mind a few cold pizzas.",
+      "pronunciation_breakdown": "🎧 take you up on 連成 take-ya-up-on；as long as 的 as 弱讀",
+      "segment_vocab": [{ "word": "take you up on", "lemma": "take someone up on", "pos": "phr. v.", "level": "B2", "zh_def": "接受你的提議", "register_contrast": "平替 accept your offer", "collocation_chunk": "take you up on that" }],
+      "portable_pattern": { "grammar_tag": "#as long as 附帶條件", "grammar_node_id": "", "formula": "I'll + V, as long as + S + V", "why_used_zh": "as long as 附帶條件，語氣輕鬆。", "anti_literal_tip_zh": "別說 only if 太硬，as long as 更口語。", "portable_examples": [{ "scene": "職場", "en": "I'll cover your shift, as long as you return the favour.", "zh": "我幫你代班，只要你下次還我人情。" }, { "scene": "日常", "en": "You can borrow my car, as long as you fill it up.", "zh": "車借你，只要你把油加滿。" }] },
+      "part5_quiz": { "question": "You can borrow my car _____ you bring it back before six.", "options": ["as long as", "as soon as", "even if", "so that"], "answer": "as long as", "tip": "附帶條件用 as long as" }
+    }
+  ],
+  "toeic_questions": [],
+  "ielts_notes": { "topic_heading": "", "bullets": [] },
+  "xray_highlights": [
+    { "seg_id": "s2", "type": "paraphrase", "exact_quote": "turned up three hours late", "note_zh": "說明問題起因：搬家工人遲到三小時。" },
+    { "seg_id": "s4", "type": "trap", "exact_quote": "Yeah, nah, I was tempted", "note_zh": "Yeah, nah 是澳式「其實沒有」，別誤聽成同意。" },
+    { "seg_id": "s5", "type": "signpost", "exact_quote": "if you need a hand unpacking this weekend", "note_zh": "提議幫忙的轉折點，後面是 Jess 的回應。" }
+  ],
+  "real_life_uses": [
+    { "phrase": "call it a night", "meaning_zh": "今天到此為止", "tone_tag": "朋友間輕鬆口語", "plain_alt": "stop for the day", "prompt_en": "Shall we do one more round?", "prompt_zh": "要不要再來一輪？", "reply_en": "Nah, let's call it a night.", "reply_zh": "不了，今天就到這吧。" },
+    { "phrase": "push your luck", "meaning_zh": "得寸進尺", "tone_tag": "日常口語", "plain_alt": "take a risk", "prompt_en": "Should I ask for a second day off?", "prompt_zh": "我要不要再多請一天假？", "reply_en": "I wouldn't push your luck.", "reply_zh": "我不會得寸進尺。" },
+    { "phrase": "take you up on that", "meaning_zh": "接受你的提議", "tone_tag": "友善口語", "plain_alt": "accept your offer", "prompt_en": "Come over for dinner any time.", "prompt_zh": "有空隨時來吃晚餐。", "reply_en": "I'll take you up on that!", "reply_zh": "那我就不客氣了！" }
+  ],
+  "connected_speech": [
+    { "phrase": "Did you", "sound_hint": "/ˈdɪdʒə/", "tip_zh": "Did you 連成 didja，you 弱化。" },
+    { "phrase": "I'd have", "sound_hint": "/ˈaɪdəv/", "tip_zh": "I'd have 讀成 I'd've，have 弱化成 /əv/。" },
+    { "phrase": "want to", "sound_hint": "/ˈwɒnə/", "tip_zh": "want to 縮讀 wanna，to 完全弱化。" }
+  ],
+  "turning_points": [
+    { "signal": "Yeah, nah", "explanation_zh": "澳式否定回應，先肯定再否定，代表「其實沒有」。" },
+    { "signal": "But my landlord's an absolute stickler", "explanation_zh": "But 後說明不叫外賣的真正原因。" }
+  ],
+  "curated_picks": [
+    { "target_vault": "word", "expr": "knackered", "zh": "累壞了", "casual_alt": "exhausted", "reason_badge": "✨ 替換平庸詞", "tag": "", "grammar_node_id": "", "example_en": "I'm absolutely knackered after that flight.", "why_used_zh": "英式口語表達疲累的道地說法。", "is_regional_slang": true, "region_badge": "🇬🇧 英式" },
+    { "target_vault": "idiom", "expr": "Yeah, nah", "zh": "其實沒有、算了", "casual_alt": "No, not really", "reason_badge": "💬 母語口頭禪", "tag": "", "grammar_node_id": "", "example_en": "Yeah, nah, I'm good, thanks.", "why_used_zh": "澳洲人委婉拒絕的口頭禪。", "is_regional_slang": true, "region_badge": "🇦🇺 澳式" },
+    { "target_vault": "idiom", "expr": "call it a night", "zh": "今天到此為止", "casual_alt": "stop for the day", "reason_badge": "💬 母語口頭禪", "tag": "", "grammar_node_id": "", "example_en": "Let's call it a night.", "why_used_zh": "夜晚結束活動的自然說法。", "is_regional_slang": false, "region_badge": "" },
+    { "target_vault": "idiom", "expr": "take someone up on", "zh": "接受某人的提議", "casual_alt": "accept someone's offer", "reason_badge": "🔗 黃金搭配詞", "tag": "phrasal verb", "grammar_node_id": "", "example_en": "I'll take you up on that.", "why_used_zh": "回應邀約或幫忙的口語。", "is_regional_slang": false, "region_badge": "" },
+    { "target_vault": "word", "expr": "removalists", "zh": "搬家公司人員", "casual_alt": "movers", "reason_badge": "✨ 替換平庸詞", "tag": "", "grammar_node_id": "", "example_en": "The removalists arrived at nine.", "why_used_zh": "澳洲用語，美式說 movers。", "is_regional_slang": true, "region_badge": "🇦🇺 澳式" }
+  ],
+  "meta_tags": { "accent_pair": "gb_au", "voice_locales": ["en-GB", "en-AU"], "persona_dynamic": "老友重逢、關心搬家後的狀況", "topic": "moving flat exhaustion", "conflict_type": "mild hardship", "vibe": "warm banter", "characters": ["Tom (UK)", "Jess (AU)"], "regional_idioms": ["knackered", "Yeah, nah", "removalists", "Blimey"], "grammar_ids": [] }
+}

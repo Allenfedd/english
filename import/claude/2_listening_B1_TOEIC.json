@@ -1,0 +1,96 @@
+{
+  "title": "Missing Conference Brochures",
+  "track": "TOEIC",
+  "level": "B1",
+  "register_tone": "💼 同事協調出貨延誤 ｜ 美式直接 vs. 英式客氣語氣",
+  "grammar_ids": [],
+  "speakers": {
+    "A": { "name": "Dana", "accent": "en-US", "accent_label": "🇺🇸 美國" },
+    "B": { "name": "Oliver", "accent": "en-GB", "accent_label": "🇬🇧 英國" }
+  },
+  "segments": [
+    {
+      "seg_id": "s1", "speaker": "A",
+      "text": "Hi Oliver, it's Dana. I'm calling about the brochures for Thursday's conference. They haven't arrived yet.",
+      "cloze_template": "Hi Oliver, it's Dana. I'm {{calling about}} the brochures for Thursday's conference. They {{haven't arrived}} yet.",
+      "pronunciation_breakdown": "🎧 calling about 連成 callin'-about，haven't 的 t 很輕，易漏聽否定",
+      "segment_vocab": [{ "word": "brochures", "lemma": "brochure", "pos": "n.", "level": "B1", "zh_def": "宣傳小冊子", "register_contrast": "平替 pamphlet / flyer", "collocation_chunk": "print the brochures" }],
+      "portable_pattern": { "grammar_tag": "#現在完成式否定", "grammar_node_id": "", "formula": "S + haven't/hasn't + p.p. + yet", "why_used_zh": "用現在完成式說「到現在還沒到」，凸顯延誤。", "anti_literal_tip_zh": "yet 否定句考試首選 haven't + p.p.", "portable_examples": [{ "scene": "職場", "en": "The invoices haven't been approved yet.", "zh": "發票還沒核准。" }, { "scene": "日常", "en": "I haven't eaten yet. Want to grab lunch?", "zh": "我還沒吃，要一起吃午餐嗎？" }] },
+      "part5_quiz": { "question": "The brochures _____ arrived yet, so we are worried.", "options": ["haven't", "hasn't", "won't", "wasn't"], "answer": "haven't", "tip": "複數主詞 + 否定 + yet 用 haven't" }
+    },
+    {
+      "seg_id": "s2", "speaker": "B",
+      "text": "Oh, that's odd. The printer told me they'd be delivered by noon yesterday. Let me check the tracking number.",
+      "cloze_template": "Oh, that's odd. The printer told me {{they'd be}} delivered {{by noon}} yesterday. {{Let me}} check the tracking number.",
+      "pronunciation_breakdown": "🎧 they'd be 快速連成一團；Let me 常縮成 lemme",
+      "segment_vocab": [{ "word": "odd", "lemma": "odd", "pos": "adj.", "level": "B1", "zh_def": "奇怪的、不對勁的", "register_contrast": "比 strange 更口語（英式常用）", "collocation_chunk": "that's odd" }],
+      "portable_pattern": { "grammar_tag": "#間接引述時態退一格", "grammar_node_id": "", "formula": "S + told me + (that) + they'd + V", "why_used_zh": "轉述別人說過的話，will 要退成 would。", "anti_literal_tip_zh": "轉述時 will 退成 would。", "portable_examples": [{ "scene": "職場", "en": "The vendor told me they'd ship it by Friday.", "zh": "供應商說他們週五前會出貨。" }, { "scene": "日常", "en": "My sister said she'd call me back tonight.", "zh": "我姊說她今晚會回電給我。" }] }
+    },
+    {
+      "seg_id": "s3", "speaker": "A",
+      "text": "Thanks. If they're not here by tomorrow morning, we'll have to print a few hundred copies ourselves.",
+      "cloze_template": "Thanks. If they're not here {{by tomorrow}} morning, we'll {{have to}} print {{a few hundred}} copies ourselves.",
+      "pronunciation_breakdown": "🎧 have to 讀 hafta，they're not here 的 t 常被吞掉",
+      "segment_vocab": [{ "word": "a few hundred", "lemma": "a few hundred", "pos": "phr.", "level": "B1", "zh_def": "幾百個", "register_contrast": "比 several hundred 更口語", "collocation_chunk": "a few hundred copies" }],
+      "portable_pattern": { "grammar_tag": "#第一條件句", "grammar_node_id": "", "formula": "If + S + V(現在式), we'll have to + V", "why_used_zh": "談還沒發生的備案，if 子句用現在式。", "anti_literal_tip_zh": "if 子句別用 will。", "portable_examples": [{ "scene": "職場", "en": "If the client doesn't reply, we'll have to follow up.", "zh": "如果客戶沒回，我們就得再追蹤。" }, { "scene": "日常", "en": "If it rains, we'll have to cancel the picnic.", "zh": "如果下雨，我們就得取消野餐。" }] },
+      "part5_quiz": { "question": "If the shipment _____ by Friday, we will cancel the order.", "options": ["doesn't arrive", "won't arrive", "didn't arrive", "isn't arriving"], "answer": "doesn't arrive", "tip": "if 子句用現在式代替未來" }
+    },
+    {
+      "seg_id": "s4", "speaker": "B",
+      "text": "Right, I've just found it. The van got held up at the depot, but it should reach you by four this afternoon.",
+      "cloze_template": "Right, I've {{just found}} it. The van {{got held up}} at the depot, but it {{should reach}} you by four this afternoon.",
+      "pronunciation_breakdown": "🎧 got held up 的 t 與 h 弱化，連成 go-held-up",
+      "segment_vocab": [{ "word": "held up", "lemma": "hold up", "pos": "phr. v.", "level": "B2", "zh_def": "被耽擱、延誤", "register_contrast": "平替 delayed", "collocation_chunk": "got held up in traffic" }],
+      "portable_pattern": { "grammar_tag": "#get + p.p. 被動", "grammar_node_id": "", "formula": "S + got + p.p. + [place/reason]", "why_used_zh": "got held up 比 was delayed 更口語。", "anti_literal_tip_zh": "「被耽擱」別直譯，用 got held up。", "portable_examples": [{ "scene": "職場", "en": "I got held up in a meeting, sorry.", "zh": "我被會議耽擱了，抱歉。" }, { "scene": "日常", "en": "My parcel got stuck in customs.", "zh": "我的包裹卡在海關了。" }] }
+    },
+    {
+      "seg_id": "s5", "speaker": "A",
+      "text": "Perfect. Could you send me a quick email confirming that, just in case?",
+      "cloze_template": "Perfect. {{Could you}} send me a quick email {{confirming that}}, {{just in case}}?",
+      "pronunciation_breakdown": "🎧 Could you 連成 cudja，句尾 just in case 語速快",
+      "segment_vocab": [{ "word": "just in case", "lemma": "just in case", "pos": "phr.", "level": "B1", "zh_def": "以防萬一", "register_contrast": "平替 to be safe", "collocation_chunk": "take an umbrella just in case" }],
+      "portable_pattern": { "grammar_tag": "#委婉請求 Could you", "grammar_node_id": "", "formula": "Could you + V + [something], just in case?", "why_used_zh": "Could you 比 Can you 更客氣，適合請同事。", "anti_literal_tip_zh": "別說 Please help me send，用 Could you send me。", "portable_examples": [{ "scene": "職場", "en": "Could you forward me the agenda, just in case?", "zh": "你能轉寄議程給我嗎？以防萬一。" }, { "scene": "日常", "en": "Could you text me when you arrive?", "zh": "你到了可以傳訊息給我嗎？" }] },
+      "part5_quiz": { "question": "Could you send me an email _____ the new delivery time?", "options": ["confirm", "confirming", "confirmed", "to confirming"], "answer": "confirming", "tip": "email 後接 V-ing 表「內容為…的」" }
+    },
+    {
+      "seg_id": "s6", "speaker": "B",
+      "text": "Of course. I'll do it right now and copy in your manager as well.",
+      "cloze_template": "Of course. {{I'll do}} it right now and {{copy in}} your manager {{as well}}.",
+      "pronunciation_breakdown": "🎧 I'll do 連成 aidoo；copy in 是口語「加副本」",
+      "segment_vocab": [{ "word": "copy in", "lemma": "copy someone in", "pos": "phr. v.", "level": "B2", "zh_def": "把某人加進副本收件人", "register_contrast": "平替 cc", "collocation_chunk": "copy in your manager" }],
+      "portable_pattern": { "grammar_tag": "#I'll 當場承諾", "grammar_node_id": "", "formula": "I'll + V + it + right now", "why_used_zh": "回應請求時用 I'll 表示當場決定。", "anti_literal_tip_zh": "當場答應用 I'll，不用 I'm going to。", "portable_examples": [{ "scene": "職場", "en": "I'll send it over right now.", "zh": "我馬上寄給你。" }, { "scene": "日常", "en": "I'll grab the tickets right now.", "zh": "我現在就去買票。" }] }
+    }
+  ],
+  "toeic_questions": [
+    { "q_id": "Q1", "question": "Why is Dana calling?", "options": ["To cancel a conference", "To ask about missing brochures", "To order more copies", "To change a delivery address"], "answer": "To ask about missing brochures", "answer_seg_id": "s1" },
+    { "q_id": "Q2", "question": "What caused the delay?", "options": ["A printing error", "A wrong address", "A van held up at the depot", "A rainstorm"], "answer": "A van held up at the depot", "answer_seg_id": "s4" },
+    { "q_id": "Q3", "question": "What will Oliver do next?", "options": ["Print more copies", "Email Dana and copy her manager", "Call the printer", "Visit the depot"], "answer": "Email Dana and copy her manager", "answer_seg_id": "s6" }
+  ],
+  "ielts_notes": { "topic_heading": "", "bullets": [] },
+  "xray_highlights": [
+    { "seg_id": "s2", "type": "paraphrase", "exact_quote": "they'd be delivered by noon yesterday", "note_zh": "對應「原本預計的送達時間」，是判斷延誤的基準。" },
+    { "seg_id": "s4", "type": "trap", "exact_quote": "it should reach you by four this afternoon", "note_zh": "should 是預期不是保證，別當成已確定。" },
+    { "seg_id": "s6", "type": "signpost", "exact_quote": "copy in your manager as well", "note_zh": "as well 提示還有額外動作，對應 Q3。" }
+  ],
+  "real_life_uses": [
+    { "phrase": "got held up", "meaning_zh": "被耽擱了", "tone_tag": "輕鬆職場口語", "plain_alt": "was delayed 較正式", "prompt_en": "Why are you late?", "prompt_zh": "你怎麼遲到了？", "reply_en": "Sorry, I got held up in a meeting.", "reply_zh": "抱歉，我被會議耽擱了。" },
+    { "phrase": "just in case", "meaning_zh": "以防萬一", "tone_tag": "日常口語", "plain_alt": "to be safe", "prompt_en": "Do you really need an umbrella today?", "prompt_zh": "你今天真的需要帶傘嗎？", "reply_en": "Maybe not, but I'll take one just in case.", "reply_zh": "也許不用，但我帶著以防萬一。" },
+    { "phrase": "Let me check", "meaning_zh": "我查一下", "tone_tag": "職場口語", "plain_alt": "I will verify that", "prompt_en": "Is the meeting room free at three?", "prompt_zh": "會議室三點有空嗎？", "reply_en": "Let me check the booking system for you.", "reply_zh": "我幫你查一下預約系統。" }
+  ],
+  "connected_speech": [
+    { "phrase": "Let me", "sound_hint": "/ˈlɛmi/", "tip_zh": "Let me 連成 lemme，口語很常見。" },
+    { "phrase": "have to", "sound_hint": "/ˈhæftə/", "tip_zh": "have to 讀作 hafta，to 弱化成 /tə/。" },
+    { "phrase": "Could you", "sound_hint": "/ˈkʊdʒə/", "tip_zh": "Could you 連成 cudja，you 被吞成 /jə/。" }
+  ],
+  "turning_points": [
+    { "signal": "If they're not here by tomorrow morning", "explanation_zh": "提出備案，暗示問題還沒解決。" },
+    { "signal": "but it should reach you", "explanation_zh": "but 之後才是重點：預計下午四點到。" }
+  ],
+  "curated_picks": [
+    { "target_vault": "idiom", "expr": "get held up", "zh": "被耽擱", "casual_alt": "be delayed", "reason_badge": "✨ 替換平庸詞", "tag": "phrasal verb", "grammar_node_id": "", "example_en": "The van got held up at the depot.", "why_used_zh": "說明延誤原因最自然的口語。", "is_regional_slang": false, "region_badge": "" },
+    { "target_vault": "idiom", "expr": "just in case", "zh": "以防萬一", "casual_alt": "to be safe", "reason_badge": "💬 母語口頭禪", "tag": "", "grammar_node_id": "", "example_en": "Could you send me an email, just in case?", "why_used_zh": "請求備份確認時很禮貌。", "is_regional_slang": false, "region_badge": "" },
+    { "target_vault": "idiom", "expr": "copy someone in", "zh": "把某人加入副本", "casual_alt": "cc someone", "reason_badge": "🔗 黃金搭配詞", "tag": "workplace", "grammar_node_id": "", "example_en": "I'll copy in your manager as well.", "why_used_zh": "英式職場常用，美式多說 cc。", "is_regional_slang": true, "region_badge": "🇬🇧 英式" },
+    { "target_vault": "word", "expr": "a few hundred", "zh": "幾百個", "casual_alt": "several hundred", "reason_badge": "✨ 替換平庸詞", "tag": "", "grammar_node_id": "", "example_en": "We need a few hundred copies.", "why_used_zh": "口語估量數字的自然說法。", "is_regional_slang": false, "region_badge": "" }
+  ],
+  "meta_tags": { "accent_pair": "us_gb", "voice_locales": ["en-US", "en-GB"], "persona_dynamic": "兩位同事協調出貨延誤", "topic": "conference brochure delivery delay", "conflict_type": "logistics delay", "vibe": "calm professional", "characters": ["Dana (US)", "Oliver (UK)"], "regional_idioms": ["held up", "copy in"], "grammar_ids": [] }
+}

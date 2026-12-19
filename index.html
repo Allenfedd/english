@@ -506,12 +506,16 @@
       <!-- 4. Backup & Reset -->
       <div class="space-y-2 pt-1">
         <input id="import-backup-input" type="file" accept=".json,application/json" class="hidden" onchange="DTApp.importBackupJson(event)" />
+        <button onclick="DTApp.exportBackupJson()" class="btn-press w-full py-2.5 rounded-xl text-xs font-medium"
+          style="background:var(--elevated);color:var(--fg);">匯出學習備份</button>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="DTApp.exportBackupJson()" class="btn-press py-2.5 rounded-xl text-xs font-medium"
-            style="background:var(--elevated);color:var(--fg);">匯出學習備份</button>
-          <button onclick="document.getElementById('import-backup-input').click()" class="btn-press py-2.5 rounded-xl text-xs font-medium"
-            style="background:var(--elevated);color:var(--fg);">匯入還原備份</button>
+          <button onclick="DTApp.triggerImportBackup('overwrite')" class="btn-press py-2.5 px-2 rounded-xl text-xs font-medium"
+            style="background:var(--elevated);color:var(--fg);">覆蓋還原</button>
+          <button onclick="DTApp.triggerImportBackup('merge')" title="保留進度，僅新增不重複內容"
+            class="btn-press py-2.5 px-2 rounded-xl text-xs font-semibold"
+            style="background:var(--accent-soft, rgba(167,139,250,0.16));color:var(--accent-hover, #c4b5fd);border:1px solid rgba(167,139,250,0.3);">合併匯入</button>
         </div>
+        <div class="text-[11px] px-1 leading-relaxed" style="color:var(--muted);">「合併匯入」會保留現有進度與統計，僅新增不重複內容</div>
         <div class="text-[11px] px-1 truncate" style="color:var(--muted);">上次匯出／還原：<span id="backup-last-time">尚未備份</span></div>
         <button onclick="DTApp.resetAllData()" class="btn-press w-full py-2 rounded-xl text-xs"
           style="background:var(--elevated);color:var(--coral);">重置所有學習資料</button>
@@ -945,21 +949,52 @@
         C().showToast(`已清理 ${res.clearedLookup} 筆查字快取、${wordsCount} 個熟字與 ${fixesCount} 筆歸檔錯句`);
       }
 
+      let pendingImportMode = 'overwrite';
+
+      function triggerImportBackup(mode = 'overwrite') {
+        pendingImportMode = mode === 'merge' ? 'merge' : 'overwrite';
+        const inp = document.getElementById('import-backup-input');
+        if (inp) inp.click();
+      }
+
       function importBackupJson(event) {
         const file = event?.target?.files?.[0];
         if (!file) return;
+        const mode = pendingImportMode;
         const reader = new FileReader();
         reader.onload = async () => {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.words)) {
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
               throw new Error('不是有效的 Dual-Track 備份檔');
             }
-            const wordCount = parsed.words.filter(w => w && w.type !== 'sentence_fix').length;
+            if (mode !== 'merge' && !Array.isArray(parsed.words)) {
+              throw new Error('不是有效的 Dual-Track 備份檔');
+            }
+            const wordCount = Array.isArray(parsed.words) ? parsed.words.filter(w => w && w.type !== 'sentence_fix').length : 0;
             const readingCount = Array.isArray(parsed.recentHistory?.reading) ? parsed.recentHistory.reading.length : 0;
+            const listenCount = Array.isArray(parsed.recentHistory?.listening) ? parsed.recentHistory.listening.length : 0;
+            const dramaCount = Array.isArray(parsed.recentHistory?.drama) ? parsed.recentHistory.drama.length : 0;
+            const speakCount = Array.isArray(parsed.recentHistory?.speaking) ? parsed.recentHistory.speaking.length : 0;
             const expStr = parsed._exportedAt
               ? new Date(parsed._exportedAt).toLocaleString()
-              : (parsed.lastBackupAt || '未知時間');
+              : (parsed.lastBackupAt || '增量匯入檔');
+
+            if (mode === 'merge') {
+              if (!confirm(`合併匯入預覽：\n• 來源時間：${expStr}\n• 單字：${wordCount} 個｜精讀：${readingCount} 篇｜精聽：${listenCount} 篇｜微短劇：${dramaCount} 集｜口說：${speakCount} 筆\n\n確定要「合併匯入」嗎？（將保留目前所有學習進度、統計與設定，僅新增不重複內容）`)) {
+                return;
+              }
+              const res = await C().mergeBackupPayload(parsed);
+              syncDrawerUI();
+              window.DTVocab?.render?.();
+              window.DTReading?.render?.();
+              window.DTListening?.render?.();
+              window.DTDrama?.render?.();
+              window.DTSpeaking?.render?.();
+              C().showToast(`已合併：單字 +${res.words}、精讀 +${res.reading}、精聽 +${res.listening}、微短劇 +${res.drama}、口說 +${res.speaking}`);
+              return;
+            }
+
             if (!confirm(`備份預覽：\n• 匯出時間：${expStr}\n• 單字數：${wordCount} 個\n• 精讀篇數：${readingCount} 篇\n\n確定要匯入並覆蓋目前本機進度嗎？`)) {
               return;
             }
@@ -972,6 +1007,7 @@
           } catch (e) {
             C().showToast('匯入失敗：' + (e.message || '檔案格式錯誤'));
           } finally {
+            pendingImportMode = 'overwrite';
             if (event.target) event.target.value = '';
           }
         };
@@ -1061,6 +1097,7 @@
         cleanAllCachesAndArchives,
         clearOfflineAudioCache,
         exportBackupJson,
+        triggerImportBackup,
         importBackupJson,
         resetAllData,
         refreshActiveView

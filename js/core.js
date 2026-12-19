@@ -921,6 +921,17 @@ window.DTCore = (() => {
     return 'Accent strategy: AI Contextual Choice. Pick realistic international accents from ["en-US", "en-GB", "en-AU", "en-CA", "en-IE", "en-IN"] matching the scenario, with matching accent_label (e.g. "🇬🇧 英國") and authentic local expressions.';
   }
 
+  const COACH_FEEDBACK_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 4 non-negotiable rules in ALL learner feedback, drills, and short explanations:
+1. ANTI-LITERAL THINKING (防直譯思考):
+   - Before writing teaching notes or grading learner output, silently anticipate the stiff "Chinglish" a Taiwanese learner would literally translate from Chinese (e.g. translating "把超大簡報甩給我" as "gave me a very big presentation").
+   - Highlight authentic native idioms/collocations (e.g. "dump [work] on me") AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
+2. DUAL-TRACK DEEP EXPLANATION (雙軌深度解析結構):
+   - Never give thin literal translations or rigid exam-only notes. Always pair (a) colloquial/regional/register nuance with (b) practical reusable sentence patterns/extensions.
+3. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
+   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese (e.g. translate "mate" as 「老兄」「兄弟」 or omit naturally, NEVER 「夥伴」).
+4. CONCISE UI LENGTH CAP (字數上限防呆):
+   - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
+
   const GLOBAL_COACH_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 6 non-negotiable rules in ALL content generation and learner feedback:
 1. TOP-LEVEL REGISTER & TONE (頂層語境定調):
    - Every generated dialogue, article, or practice pack MUST include a concise top-level register & tone positioning (e.g. "💼 半正式研討會 ｜ 英國大學學術討論語氣", "☕ 茶水間吐槽 · B2 ｜ 同事間隨性非正式口語") so learners immediately calibrate word choice.
@@ -935,10 +946,10 @@ window.DTCore = (() => {
 5. STRICT ACCENT & LEXICAL ISOLATION (地區用字隔離):
    - Strictly isolate each speaker's regional vocabulary and spelling by their assigned accent: US speakers MUST NEVER use UK/AU slang (such as reckon, knackered, mate, bloke, cheers); UK/AU speakers should prioritize authentic local phrasing and British/Australian spelling.
 6. CONCISE UI LENGTH CAP (字數上限防呆):
-   - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback (e.g., nuance_zh, acting_cue_zh, rule_diagnosis_zh, anti_literal_register_zh) crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
+   - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
 
-  function buildCoachSystemInstruction(extra = '') {
-    const base = GLOBAL_COACH_SYSTEM_PROMPT;
+  function buildCoachSystemInstruction(extra = '', coachProfile = 'full') {
+    const base = coachProfile === 'feedback' ? COACH_FEEDBACK_SYSTEM_PROMPT : GLOBAL_COACH_SYSTEM_PROMPT;
     const ext = String(extra || '').trim();
     return ext ? `${base}\n\n[MODULE SPECIFIC INSTRUCTION]\n${ext}` : base;
   }
@@ -1483,7 +1494,7 @@ window.DTCore = (() => {
       }
       const sysInstr = (opts.skipGlobalCoach || plainTextMode)
         ? (plainTextMode ? '' : opts.systemInstruction)
-        : buildCoachSystemInstruction(opts.systemInstruction || '');
+        : buildCoachSystemInstruction(opts.systemInstruction || '', opts.coachProfile || 'full');
       if (sysInstr) {
         body.systemInstruction = { parts: [{ text: sysInstr }] };
       }
@@ -1648,7 +1659,7 @@ window.DTCore = (() => {
       try {
         const searchPrompt = opts.searchPromptOverride
           ? String(opts.searchPromptOverride)
-          : `Search recent real-world news (last 7-14 days) relevant to this request and summarize 5-7 concise, verified facts (dates, names, key events) as plain text bullet points. Do NOT return JSON.\n\nContext:\n${String(promptText).slice(0, 700)}`;
+          : `Search recent real-world news (last 7-14 days) relevant to this request and summarize 5-7 concise, verified facts (each with date, outlet/source name, key event, and concrete numbers) as plain text bullet points. Do NOT return JSON.\n\nContext:\n${String(promptText).slice(0, 700)}`;
         const stage1 = await runWithFallback(true, searchPrompt, true);
         if (stage1?.text) groundedFacts = stage1.text;
         if (Array.isArray(stage1?.sources)) groundSources = stage1.sources;
@@ -1656,7 +1667,7 @@ window.DTCore = (() => {
         if (e?.aborted) throw e;
       }
       const stage2Prompt = groundedFacts
-        ? `[VERIFIED RECENT NEWS FACTS - USE THESE]\n${groundedFacts}\n\n${promptText}`
+        ? `[VERIFIED RECENT NEWS FACTS - USE ONLY THESE FOR REAL-WORLD NEWS DETAILS; DO NOT INVENT UNVERIFIED DATES OR EVENTS]\n${groundedFacts}\n\n${promptText}`
         : promptText;
       const parsed = await runWithFallback(false, stage2Prompt, false);
       if (parsed && typeof parsed === 'object' && groundSources.length) {
@@ -3833,6 +3844,76 @@ window.DTCore = (() => {
     }
   }
 
+  async function mergeBackupPayload(parsed) {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('備份檔格式不正確');
+    }
+    const s = getState();
+    const added = { words: 0, reading: 0, listening: 0, drama: 0, speaking: 0, blobs: 0, customMission: 0 };
+
+    // 1. Merge words (dedup by normKey or lowercased word; preserve existing SRS progress)
+    if (Array.isArray(parsed.words)) {
+      if (!Array.isArray(s.words)) s.words = [];
+      const getWordKey = (w) => String(w?.normKey || String(w?.word || '').toLowerCase().trim()).trim();
+      const existingWordKeys = new Set(s.words.map(getWordKey).filter(Boolean));
+      for (const w of parsed.words) {
+        if (!w || typeof w !== 'object') continue;
+        const key = getWordKey(w);
+        if (!key || existingWordKeys.has(key)) continue;
+        const copy = JSON.parse(JSON.stringify(w));
+        if (!copy.normKey) copy.normKey = key;
+        s.words.push(copy);
+        existingWordKeys.add(key);
+        added.words++;
+      }
+    }
+
+    // 2. Merge recentHistory (reading, listening, drama, speaking; dedup by item.id)
+    if (parsed.recentHistory && typeof parsed.recentHistory === 'object') {
+      if (!s.recentHistory || typeof s.recentHistory !== 'object') s.recentHistory = {};
+      for (const mod of ['reading', 'listening', 'drama', 'speaking']) {
+        const incoming = parsed.recentHistory[mod];
+        if (!Array.isArray(incoming) || !incoming.length) continue;
+        if (!Array.isArray(s.recentHistory[mod])) s.recentHistory[mod] = [];
+        const existingIds = new Set(s.recentHistory[mod].map(it => it?.id).filter(Boolean));
+        const toPrepend = [];
+        for (const item of incoming) {
+          if (!item || typeof item !== 'object' || !item.id) continue;
+          if (existingIds.has(item.id)) continue;
+          toPrepend.push(JSON.parse(JSON.stringify(item)));
+          existingIds.add(item.id);
+          added[mod]++;
+        }
+        if (toPrepend.length) {
+          s.recentHistory[mod].unshift(...toPrepend);
+        }
+      }
+    }
+
+    // 3. Merge _idbBlobs (only write when key is missing or empty in local IndexedDB)
+    if (parsed._idbBlobs && typeof parsed._idbBlobs === 'object' && !Array.isArray(parsed._idbBlobs)) {
+      for (const [k, val] of Object.entries(parsed._idbBlobs)) {
+        if (val === null || val === undefined || val === '') continue;
+        const existing = await storageAdapter.getBlob(k);
+        if (existing === null || existing === undefined || existing === '') {
+          await storageAdapter.setBlob(k, JSON.parse(JSON.stringify(val)));
+          added.blobs++;
+        }
+      }
+    }
+
+    // 4. Merge customMission (only populate if local customMission is empty)
+    if (parsed.customMission && typeof parsed.customMission === 'object' && !Array.isArray(parsed.customMission)) {
+      if (!s.customMission) {
+        s.customMission = JSON.parse(JSON.stringify(parsed.customMission));
+        added.customMission = 1;
+      }
+    }
+
+    saveState();
+    return added;
+  }
+
   let _decision2Unavailable = false;
 
   async function callDecision2(instructions, sharedContext, questions, timeoutMs = 2800) {
@@ -3946,7 +4027,7 @@ window.DTCore = (() => {
           contents: [{
             parts: [
               { inline_data: { mime_type: mimeType, data: base64Audio } },
-              { text: 'Transcribe verbatim exactly what the speaker actually pronounced, including omitted endings (-ed, -s), omitted prepositions, or grammatical slips. Do NOT auto-correct or hallucinate missing words.' }
+              { text: 'Transcribe the spoken English verbatim. Preserve omitted endings (-ed, -s), omitted prepositions, or grammatical slips exactly as pronounced; do NOT auto-correct or hallucinate missing words. Output plain text only.' }
             ]
           }]
         })
@@ -4057,6 +4138,7 @@ window.DTCore = (() => {
     getSelectedModel,
     saveSelectedModel,
     getAccentPromptInstruction,
+    COACH_FEEDBACK_SYSTEM_PROMPT,
     GLOBAL_COACH_SYSTEM_PROMPT,
     buildCoachSystemInstruction,
     lemmatizeWord,
@@ -4104,6 +4186,7 @@ window.DTCore = (() => {
     swapHomeDiversityPreview,
     buildBackupPayload,
     restoreBackupPayload,
+    mergeBackupPayload,
     reloadStateFromStorage,
     GRAMMAR_VAULT_TAGS,
     IDIOM_VAULT_TAGS,

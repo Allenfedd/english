@@ -2102,7 +2102,7 @@ window.DTVoice = (() => {
     const body = {
       contents: [{
         parts: [
-          { text: `Transcribe the spoken English verbatim.${hint} Preserve omissions or slips exactly as spoken; do NOT auto-correct grammar. Output plain text only.` },
+          { text: `Transcribe the spoken English verbatim.${hint} Preserve omitted endings (-ed, -s), omitted prepositions, or grammatical slips exactly as pronounced; do NOT auto-correct or hallucinate missing words. Output plain text only.` },
           { inlineData: { mimeType: rawMime, data: base64 } }
         ]
       }],

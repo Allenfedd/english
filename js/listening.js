@@ -466,7 +466,7 @@ Return ONLY pure JSON:
   "track": "${examTrack}",
   "level": "${examLevel}",
   "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
-  "grammar_ids": ["G11", "G12"],
+  "grammar_ids": ["<valid_node_id>"],
   "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
   "segments": [
     {
@@ -480,7 +480,7 @@ Return ONLY pure JSON:
       ],
       "portable_pattern":{
         "grammar_tag":"#句型標籤",
-        "grammar_node_id":"G12",
+        "grammar_node_id":"<valid_node_id>",
         "formula":"Core spoken skeleton formula",
         "why_used_zh":"母語者為何這樣說（40字內）",
         "anti_literal_tip_zh":"防直譯提醒（40字內）",
@@ -522,7 +522,7 @@ Return ONLY pure JSON:
       "casual_alt": "口語平替",
       "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
       "tag": "optional vault tag",
-      "grammar_node_id": "G12 (required when target_vault is grammar)",
+      "grammar_node_id": "<valid_node_id> (required when target_vault is grammar)",
       "example_en": "exact sentence or natural example",
       "why_used_zh": "40字內語氣/用法說明",
       "is_regional_slang": false,
@@ -542,10 +542,22 @@ Return ONLY pure JSON:
   }
 }
 Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
+      const customListenTopic = String(customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '').trim();
+      let listenSearchPrompt = '';
+      if (useNews) {
+        const recent7 = (C().getRecentHistory ? C().getRecentHistory('listening') : []).slice(0, 7).map(x => x.title).filter(Boolean);
+        const dedupLine = recent7.length ? `\nDEDUP: Avoid repeating similar topics from: ${recent7.join(' | ')}.` : '';
+        const topicLine = customListenTopic
+          ? `HIGHEST PRIORITY USER TOPIC: "${customListenTopic}". Search recent real-world news (last 7-14 days) specifically about this topic.`
+          : `Search recent real-world English news (last 7-14 days) on tech, workplace trends, lifestyle, or culture suitable for a ${examTrack} (${examLevel}) conversation.`;
+        listenSearchPrompt = `${topicLine}${dedupLine}
+Summarize 5-7 concise, verified facts (each with date, outlet/source name, key event, and concrete numbers) as plain text bullet points. Do NOT return JSON.`;
+      }
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'medium',
         maxOutputTokens: examTrack === 'IELTS' ? 16384 : 12288,
         useGoogleSearch: useNews,
+        searchPromptOverride: listenSearchPrompt || undefined,
         signal: genAbortCtrl.signal
       });
       if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
@@ -1030,7 +1042,9 @@ Return ONLY pure JSON matching this schema:
     render();
     try {
       const prompt = `Explain this spoken English line concisely for a Taiwanese learner (${pack.level || 'A2+'}):
-"${sent}"
+<spoken_line>
+${sent}
+</spoken_line>
 Return ONLY pure JSON:
 {"zh":"自然流暢繁中翻譯","key_vocab":"1-2個核心字詞或連音提示","grammar_tip":"1句點出語氣或考點重點（40字內）"}`;
       const res = await C().callGeminiJSON(prompt, {
