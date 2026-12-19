@@ -70,7 +70,7 @@ You are an elite bilingual English coach for Taiwanese learners (adapting strict
 
 ### 1.2 `buildPersonalizationBlock(kind, topicPref, customKeyword, useNews)`
 - **檔案路徑**：`js/core.js`（L2449–L2505）
-- **用途**：依據近期練習紀錄、到期/複習中單字庫、文法弱點統計與主題偏好，組裝個人化注入段落。
+- **用途**：依據近期練習紀錄、未學會單字庫（`review` / `unreviewed`）、文法弱點統計與主題偏好，組裝個人化注入段落。
 
 ```text
 ${topicAngle}
@@ -85,7 +85,7 @@ If it fits smoothly and naturally, gently include 1 natural sentence illustratin
   - `topicAngle`：依優先序決定——(1) `useNews` 且有 `customKeyword`：`Search recent real-world news (last 7-14 days) about "${kw}" and base the content on a real, concrete recent event or trend.`；(2) `useNews` 無關鍵字：`Search recent real-world international news (last 7-14 days, tech, economy, lifestyle, or culture) and base the content on a real, concrete recent event or trend.`；(3) 有 `customKeyword`：`Focus specifically on this topic/keyword: "${kw}".`；(4) `TOPIC_POOLS[topicPref]` 隨機抽 1 條：`Angle/scenario inspiration: ...`；(5) 全域 `TOPIC_POOLS` 隨機抽 1 條：`Fresh angle inspiration (avoid clichés): ...`。
   - `recentTitles`：該 `kind` 最近 5 筆歷史標題（無紀錄時省略該行）。
   - `recentIdioms`：從 `dt_gen_history[kind]` 最近 5 筆紀錄的 `meta_tags.regional_idioms` 彙整去重（無紀錄或為空時省略該行）。
-  - `pickedWords`：從未封存單字庫隨機挑選最多 3 個到期（`dueWords`）或複習中（`reviewWords`）單字（無單字時省略該行）。
+  - `pickedWords`：從未學會單字庫（`status !== 'mastered'`）優先隨機挑選最多 3 個 `review` 或 `unreviewed` 單字（無單字時省略該行）。
   - `weakGrammarTag`：從 `s.grammarStats` 篩選作答 `total >= 3`、`wrong >= 1` 且 `errorRate >= 0.3` 中錯誤率最高的文法標籤（無弱點時省略該行）。
 
 ---

@@ -107,7 +107,7 @@
 ### 2.5 詞庫（`words`）
 
 * **難度比例建議**：補貨 25 字時採 **70% B1 / 20% B2 / 10% C1**，嚴禁 A1–A2 基礎字。
-* 每筆必須包含 `normKey`（全小寫去首尾空白的單字）、`status: "unreviewed"`、`srsBox: 0`、`nextReviewDate: "YYYY-MM-DD"`。
+* 每筆必須包含 `normKey`（全小寫去首尾空白的單字）、`status: "unreviewed"`（支援 3 態：`"unreviewed"` 未練習 / `"review"` 需複習 / `"mastered"` 已學會；請勿輸出 `srsBox`、`nextReviewDate` 或 `modeLevel`）。
 
 ---
 
@@ -252,9 +252,6 @@
       "exampleZh": "午飯後我們把排程的細節順一下。",
       "addedDate": "2026-12-18",
       "status": "unreviewed",
-      "srsBox": 0,
-      "nextReviewDate": "2026-12-18",
-      "modeLevel": 0,
       "reviews": []
     }
   ],
@@ -309,9 +306,6 @@
       "exampleZh": "午飯後我們把排程的細節順一下。",
       "addedDate": "2026-12-19",
       "status": "unreviewed",
-      "srsBox": 0,
-      "nextReviewDate": "2026-12-19",
-      "modeLevel": 0,
       "reviews": []
     }
   ],

@@ -7,17 +7,16 @@ window.DTVocab = (() => {
   const V = () => window.DTVoice;
 
   let vaultTab = 'words'; // 'words' | 'idiom' | 'grammar'
-  let sourceTab = 'real'; // 'real' | 'daily' | 'all'
+  let sourceTab = 'daily'; // 'daily' | 'real' | 'all'
   let swipeRoundIds = null; // optional array of IDs when started via startSourceReview (max 12)
   let idiomTagFilter = 'ALL';
   let grammarVaultTagFilter = 'ALL';
   let grammarExamFilter = 'ALL'; // 'ALL' | 'TOEIC' | 'IELTS'
-  let vocabFilter = 'all'; // all | due | review | sentence_fix
+  let vocabFilter = 'all'; // all | review | unreviewed | mastered | sentence_fix
   let levelFilter = 'ALL'; // ALL | A2+ | B1 | B2 | C1
   let grammarTagFilter = 'ALL'; // ALL | #關係子句 | ...
   let searchQuery = '';
   let showSearchBar = false;
-  let showPracticeMenu = false;
   let showFilterPanel = false;
   let perCardMask = {}; // id -> 'browse' | 'mask-zh' | 'mask-en'
   let expandedDetails = new Set();
@@ -29,6 +28,8 @@ window.DTVocab = (() => {
   let isRestocking = false;
   let restockAbortCtrl = null;
   let restockError = null;
+  let pendingRestockPreview = null; // { kind: 'ai'|'manual', total, addItems, dupCount }
+  let showNormKeysBaseline = false;
 
   // Sprint-5 state
   let sprintItems = [];
@@ -62,29 +63,34 @@ window.DTVocab = (() => {
     return srcs.includes('vocab_daily');
   }
 
+  function normStatus(st) {
+    if (st === 'mastered' || st === 'learned' || st === 'archived') return 'mastered';
+    if (st === 'review') return 'review';
+    return 'unreviewed';
+  }
+
   function getSourceCounts() {
     if (C().getDueBreakdown) return C().getDueBreakdown();
     const s = C().getState();
-    const today = C().getTodayStr();
     const calc = (pred) => {
       const pool = (s.words || []).filter(pred);
-      let due = 0, fresh = 0;
+      let review = 0, unreviewed = 0, mastered = 0;
       pool.forEach(w => {
-        if (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)) due++;
-        else if (w.status === 'unreviewed') fresh++;
+        const st = normStatus(w.status);
+        if (st === 'review') review++;
+        else if (st === 'mastered') mastered++;
+        else unreviewed++;
       });
-      return { total: pool.length, due, fresh };
+      return { total: pool.length, review, unreviewed, mastered, active: review + unreviewed, due: review, fresh: unreviewed };
     };
-    return {
-      real: calc(isRealSourceItem),
-      daily: calc(isPureDailyItem),
-      all: calc(() => true)
-    };
+    const real = calc(isRealSourceItem);
+    const daily = calc(isPureDailyItem);
+    const all = calc(() => true);
+    return { totalDue: all.active, real, daily, all };
   }
 
   function getFilteredItems() {
     const s = C().getState();
-    const today = C().getTodayStr();
     const q = searchQuery.trim().toLowerCase();
 
     return s.words.filter(item => {
@@ -92,13 +98,15 @@ window.DTVocab = (() => {
       if (sourceTab === 'real' && !isRealSourceItem(item)) return false;
       if (sourceTab === 'daily' && !isPureDailyItem(item)) return false;
 
+      const st = normStatus(item.status);
       if (vocabFilter === 'review') {
-        if (item.status !== 'review') return false;
+        if (st !== 'review') return false;
+      } else if (vocabFilter === 'unreviewed') {
+        if (st !== 'unreviewed') return false;
+      } else if (vocabFilter === 'mastered') {
+        if (st !== 'mastered') return false;
       } else if (vocabFilter === 'sentence_fix') {
         if (item.type !== 'sentence_fix') return false;
-      } else if (vocabFilter === 'due') {
-        const isDue = item.status === 'review' || (item.status === 'learned' && item.nextReviewDate <= today);
-        if (!isDue) return false;
       }
 
       if (levelFilter !== 'ALL' && item.level !== levelFilter) return false;
@@ -203,21 +211,13 @@ window.DTVocab = (() => {
 
   function markStatus(id, status) {
     openMenuCardId = null;
-    const s = C().getState();
-    const item = s.words.find(w => w.id === id);
-    if (status === 'archived' && item && item.status === 'archived') {
-      C().markItemStatus(id, 'unarchived');
-      C().showToast('已解除封存，恢復排入複習');
-      render();
-      if (window.DTSpeaking) window.DTSpeaking.render();
-      return;
-    }
-    C().markItemStatus(id, status);
+    const nextSt = normStatus(status);
+    C().markItemStatus(id, nextSt);
     const dueAfter = C().getDueCounts();
     if (dueAfter.fixCount + dueAfter.wordCount === 0) {
       C().markDailyTaskDone('vocab');
     }
-    const label = status === 'archived' ? '已封存為熟字（可從 ⋯ 解除封存）' : status === 'learned' ? '記得！已排入間隔複習' : '已標記再來一次';
+    const label = nextSt === 'mastered' ? '✓ 已標記為「已學會」' : nextSt === 'review' ? '已標記為「需複習」' : '已設回「未練習」';
     C().showToast(label);
     render();
     if (window.DTSpeaking) window.DTSpeaking.render();
@@ -276,16 +276,68 @@ window.DTVocab = (() => {
     render();
   }
 
-  /* ---- Restock Engines (Reserve + AI Gemini 4 Hydrogen + Manual JSON Dedup) ---- */
-  function restockFromReserve() {
+  /* ---- Restock Engines (AI Gemini + Manual JSON Dedup with Preview) ---- */
+  function buildDedupPreview(rawArr, kind) {
     const s = C().getState();
-    const res = C().addWordsWithDedup(window.DTData.RESERVE_POOL, s.dayNumber, { source: 'vocab_daily' });
-    if (res.added.length === 0) {
-      C().showToast('內建備用庫都已匯入過囉，可使用 Gemini AI 線上補貨！');
-    } else {
-      C().showToast(`📦 已去重補貨 ${res.added.length} 個新字！（略過重複 ${res.duplicates.length}）`);
+    const existingKeys = new Set(
+      (s.words || []).filter(w => w.type !== 'sentence_fix').map(w => w.normKey || C().normalizeKey(w.word)).filter(Boolean)
+    );
+    const blocklist = window.DTData?.A1_A2_BLOCKLIST || new Set();
+    const seenBatch = new Set();
+    const normalized = C().normalizeVocabPayload
+      ? rawArr.map(item => C().normalizeVocabPayload(item, 'vocab_daily')).filter(Boolean)
+      : rawArr.filter(item => item && item.word);
+    const addItems = [];
+    let dupCount = 0;
+    normalized.forEach(item => {
+      const k = item.normKey || C().normalizeKey(item.word);
+      if (!k || existingKeys.has(k) || seenBatch.has(k) || blocklist.has(k)) {
+        dupCount++;
+        return;
+      }
+      seenBatch.add(k);
+      addItems.push(item);
+    });
+    return { kind, total: normalized.length, addItems, dupCount };
+  }
+
+  function confirmRestockPreview() {
+    if (!pendingRestockPreview || !Array.isArray(pendingRestockPreview.addItems)) return;
+    const s = C().getState();
+    const res = C().addWordsWithDedup(pendingRestockPreview.addItems, s.dayNumber, { source: 'vocab_daily' });
+    const skipped = pendingRestockPreview.dupCount + res.duplicates.length;
+    const kind = pendingRestockPreview.kind;
+    pendingRestockPreview = null;
+    if (kind === 'manual') {
+      const ta = document.getElementById('manual-json-input');
+      if (ta) ta.value = '';
     }
+    C().showToast(`📥 已寫入 ${res.added.length} 個新字（略過重複 ${skipped} 字）`);
     render();
+    if (window.DTSpeaking) window.DTSpeaking.render();
+  }
+
+  function cancelRestockPreview() {
+    pendingRestockPreview = null;
+    render();
+  }
+
+  function toggleNormKeysBaseline() {
+    showNormKeysBaseline = !showNormKeysBaseline;
+    render();
+  }
+
+  async function copyAllNormKeys() {
+    const s = C().getState();
+    const keys = Array.from(new Set(
+      (s.words || []).filter(w => w.type !== 'sentence_fix').map(w => w.normKey || C().normalizeKey(w.word)).filter(Boolean)
+    )).sort();
+    try {
+      await navigator.clipboard.writeText(keys.join(', '));
+      C().showToast(`已複製 ${keys.length} 個去重基準 normKey`);
+    } catch (e) {
+      C().showToast('請手動選取下方清單複製');
+    }
   }
 
   function setRestockTopic(v) { restockTopic = String(v || ''); }
@@ -358,12 +410,9 @@ Return strict JSON ONLY:
       isRestocking = false;
       if (wasAborted) { render(); return; }
       const rawArr = Array.isArray(data) ? data : (data.words || []);
-      const arr = C().normalizeVocabPayload
-        ? rawArr.map(item => C().normalizeVocabPayload(item, 'vocab_daily')).filter(Boolean)
-        : rawArr;
-      const res = C().addWordsWithDedup(arr, s.dayNumber, { source: 'vocab_daily' });
+      pendingRestockPreview = buildDedupPreview(rawArr, 'ai');
       restockError = null;
-      C().showToast(`AI 補貨完成，新增 ${res.added.length} 字（略過重複 ${res.duplicates.length}）`);
+      C().showToast(`AI 生成 ${pendingRestockPreview.total} 字：可新增 ${pendingRestockPreview.addItems.length} 字，請確認寫入`);
     } catch (e) {
       const wasAborted = e?.aborted || restockAbortCtrl?.signal?.aborted;
       restockAbortCtrl = null;
@@ -378,16 +427,12 @@ Return strict JSON ONLY:
   function importManualJson() {
     const ta = document.getElementById('manual-json-input');
     const raw = (ta?.value || '').trim();
-    if (!raw) return C().showToast('請先貼上 JSON 陣列');
+    if (!raw) return C().showToast('請先貼上單字陣列或含 words 的 JSON');
     try {
       const parsed = JSON.parse(raw);
-      const rawArr = Array.isArray(parsed) ? parsed : (parsed.words || []);
-      const arr = C().normalizeVocabPayload
-        ? rawArr.map(item => C().normalizeVocabPayload(item, 'vocab_daily')).filter(Boolean)
-        : rawArr;
-      const res = C().addWordsWithDedup(arr, C().getState().dayNumber, { source: 'vocab_daily' });
-      C().showToast(`📥 匯入成功：新增 ${res.added.length} 字，略過重複 ${res.duplicates.length} 字`);
-      if (ta) ta.value = '';
+      const rawArr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.words) ? parsed.words : null);
+      if (!rawArr) throw new Error('找不到 words 陣列');
+      pendingRestockPreview = buildDedupPreview(rawArr, 'manual');
       render();
     } catch (e) {
       C().showToast('JSON 格式錯誤，請確認括號與引號');
@@ -727,7 +772,9 @@ Return strict JSON ONLY:
     quizMode = mode;
     const s = C().getState();
     const vocabOnly = s.words.filter(w => w.type !== 'sentence_fix');
-    const priority = vocabOnly.filter(w => w.status === 'review' || w.status === 'unreviewed');
+    const reviewList = vocabOnly.filter(w => normStatus(w.status) === 'review');
+    const unreviewedList = vocabOnly.filter(w => normStatus(w.status) === 'unreviewed');
+    const priority = [...reviewList, ...unreviewedList];
     const pool = priority.length >= 5 ? priority : vocabOnly;
     quizItems = C().pickRandom(pool, Math.min(8, pool.length));
     quizIdx = 0;
@@ -890,13 +937,12 @@ Return strict JSON ONLY:
     const mask = perCardMask[item.id] || s.globalMask || 'browse';
     const isFix = item.type === 'sentence_fix';
     const detailsOpen = expandedDetails.has(item.id);
-    const statusBadge = item.status === 'archived'
-      ? { txt: '熟字歸檔', col: 'var(--muted)' }
-      : item.status === 'learned'
-        ? { txt: `已學會 · ${item.nextReviewDate}`, col: 'var(--sage)' }
-        : item.status === 'review'
-          ? { txt: '需複習', col: 'var(--coral)' }
-          : { txt: '', col: 'var(--muted)' };
+    const stNorm = normStatus(item.status);
+    const statusBadge = stNorm === 'mastered'
+      ? { txt: '已學會', col: 'var(--sage)' }
+      : stNorm === 'review'
+        ? { txt: '需複習', col: 'var(--coral)' }
+        : { txt: '未練習', col: 'var(--muted)' };
 
     if (isFix) {
       const subtypeLabels = {
@@ -945,16 +991,19 @@ Return strict JSON ONLY:
           </span>
           <div class="flex items-center gap-1.5 shrink-0">
             ${(item.isLeech || (item.lapses || 0) >= 3) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">🐢 頑固字×${item.lapses || 3}</span>` : ''}
-            ${item.srsBox ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background:var(--elevated);color:var(--muted);">B${item.srsBox}</span>` : ''}
             ${statusBadge.txt ? `<span class="text-[11px] whitespace-nowrap" style="color:${statusBadge.col};">${statusBadge.txt}</span>` : ''}
             <div class="relative">
               <button onclick="DTVocab.toggleCardMenu('${item.id}')" class="btn-press w-7 h-7 rounded-lg flex items-center justify-center text-sm leading-none"
                 style="background:${menuOpen ? 'var(--elevated)' : 'transparent'};color:var(--muted);" aria-label="更多單字操作" title="更多操作">⋯</button>
               ${menuOpen ? `
-                <div class="absolute right-0 mt-1 w-48 rounded-xl p-1.5 shadow-xl z-20 border fade-in" style="background:var(--card);border-color:var(--border-strong);">
-                  <button onclick="DTVocab.markStatus('${item.id}', 'archived')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium hover:opacity-90"
-                    style="background:var(--elevated);color:${item.status === 'archived' ? 'var(--accent)' : 'var(--fg-soft)'};">
-                    ${item.status === 'archived' ? '↺ 解除熟字封存' : '⊘ 早就熟了（不再複習）'}
+                <div class="absolute right-0 mt-1 w-44 rounded-xl p-1.5 space-y-1 shadow-xl z-20 border fade-in" style="background:var(--card);border-color:var(--border-strong);">
+                  <button onclick="DTVocab.markStatus('${item.id}', 'review')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium hover:opacity-90"
+                    style="background:var(--elevated);color:${stNorm === 'review' ? 'var(--coral)' : 'var(--fg-soft)'};">
+                    ↺ 標記「需複習」
+                  </button>
+                  <button onclick="DTVocab.markStatus('${item.id}', '${stNorm === 'mastered' ? 'unreviewed' : 'mastered'}')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium hover:opacity-90"
+                    style="background:var(--elevated);color:${stNorm === 'mastered' ? 'var(--accent)' : 'var(--sage)'};">
+                    ${stNorm === 'mastered' ? '↺ 設回「未練習」' : '✓ 標記「已學會」'}
                   </button>
                 </div>
               ` : ''}
@@ -1064,21 +1113,17 @@ Return strict JSON ONLY:
         <div class="space-y-2">
           <div class="grid grid-cols-3 gap-2">
             <button onclick="DTVocab.swipeAction('${item.id}', 'review')" class="btn-press py-3 rounded-2xl text-xs font-semibold"
-              style="background:var(--error-bg);color:var(--error);">← 再來</button>
+              style="background:var(--error-bg);color:var(--error);">← 需複習</button>
             <button onclick="DTVocab.nextSwipe()" class="btn-press py-3 rounded-2xl text-xs"
               style="background:var(--elevated);color:var(--muted);">略過</button>
-            <button onclick="DTVocab.swipeAction('${item.id}', 'learned')" class="btn-press py-3 rounded-2xl text-xs font-semibold"
-              style="background:var(--success-bg);color:var(--success);">記得 →</button>
+            <button onclick="DTVocab.swipeAction('${item.id}', 'mastered')" class="btn-press py-3 rounded-2xl text-xs font-semibold"
+              style="background:var(--success-bg);color:var(--success);">已學會 →</button>
           </div>
-          ${!isFix ? `
-            <button onclick="DTVocab.swipeAction('${item.id}', 'archived')" class="btn-press w-full py-2 rounded-xl text-xs"
-              style="color:var(--muted);">早就熟了（不再排入複習）</button>
-          ` : ''}
         </div>
         <div class="hidden sm:flex items-center justify-center gap-3 pt-2 border-t text-[11px]" style="border-color:var(--border);color:var(--muted);">
-          <span><kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]" style="border-color:var(--border-strong);">←</kbd> 再來</span>
+          <span><kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]" style="border-color:var(--border-strong);">←</kbd> 需複習</span>
           <span><kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]" style="border-color:var(--border-strong);">Space</kbd> 翻面／發音</span>
-          <span><kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]" style="border-color:var(--border-strong);">→</kbd> 記得</span>
+          <span><kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]" style="border-color:var(--border-strong);">→</kbd> 已學會</span>
           <span><kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]" style="border-color:var(--border-strong);">↓</kbd> 略過</span>
         </div>
       </div>
@@ -1089,34 +1134,36 @@ Return strict JSON ONLY:
     const root = document.getElementById('view-vocab');
     if (!root) return;
     const s = C().getState();
-    const due = C().getDueBreakdown ? C().getDueBreakdown() : { totalDue: 0, real: { total: 0, due: 0 }, daily: { total: 0, due: 0 }, all: { total: 0, due: 0 } };
-    const dueTotal = due.totalDue;
+    const due = getSourceCounts();
     const items = getFilteredItems();
 
-    const learnedCount = s.words.filter(w => w.status === 'learned' || w.status === 'archived').length;
-    const totalVocab = Math.min(8000, s.baseVocab + learnedCount);
+    const masteredCount = s.words.filter(w => normStatus(w.status) === 'mastered').length;
+    const totalVocab = Math.min(8000, s.baseVocab + masteredCount);
     const pct8k = Math.min(100, Math.round((totalVocab / 8000) * 100));
     const sourceScoped = s.words.filter(item => {
       if (sourceTab === 'real') return isRealSourceItem(item);
       if (sourceTab === 'daily') return isPureDailyItem(item);
       return true;
     });
+    const scopedWordsOnly = sourceScoped.filter(w => w.type !== 'sentence_fix');
     const fixTotal = sourceScoped.filter(w => w.type === 'sentence_fix').length;
-    const reviewTotal = sourceScoped.filter(w => w.type !== 'sentence_fix' && w.status === 'review').length;
-    const today = C().getTodayStr();
-    const scopedDueTotal = sourceScoped.filter(w => w.type !== 'sentence_fix' && (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today))).length;
-    const maskLabels = { browse: '自測：完整', 'mask-zh': '自測：遮中', 'mask-en': '自測：聽音' };
-    const curMask = s.globalMask || 'browse';
+    const reviewTotal = scopedWordsOnly.filter(w => normStatus(w.status) === 'review').length;
+    const unreviewedTotal = scopedWordsOnly.filter(w => normStatus(w.status) === 'unreviewed').length;
+    const scopedMasteredTotal = scopedWordsOnly.filter(w => normStatus(w.status) === 'mastered').length;
     const isSwipe = s.vocabView === 'swipe';
 
     const filterChips = [
-      { id: 'all', label: '全部狀態', count: null },
-      { id: 'due', label: '今日到期', count: scopedDueTotal },
+      { id: 'all', label: '全部', count: scopedWordsOnly.length },
       { id: 'review', label: '需複習', count: reviewTotal },
+      { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
+      { id: 'mastered', label: '已學會', count: scopedMasteredTotal },
       { id: 'sentence_fix', label: '口說錯句', count: fixTotal }
     ];
 
-    const wordOnlyCount = (s.words || []).filter(w => w.type !== 'sentence_fix').length;
+    const wordOnlyList = (s.words || []).filter(w => w.type !== 'sentence_fix');
+    const wordOnlyCount = wordOnlyList.length;
+    const masteredWordCount = wordOnlyList.filter(w => normStatus(w.status) === 'mastered').length;
+    const allNormKeys = Array.from(new Set(wordOnlyList.map(w => w.normKey || C().normalizeKey(w.word)).filter(Boolean))).sort();
     const sentenceFixesAll = (s.words || []).filter(w => w.type === 'sentence_fix');
     const idiomList = C().getIdiomVault ? C().getIdiomVault() : [];
     const grammarList = C().getGrammarVault ? C().getGrammarVault() : [];
@@ -1125,7 +1172,7 @@ Return strict JSON ONLY:
     const vaultTabsHtml = `
       <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-white/[0.06]" style="background:var(--elevated);">
         ${[
-          { id: 'words', label: `核心字詞 (${wordOnlyCount})` },
+          { id: 'words', label: `單字片語 (${wordOnlyCount})` },
           { id: 'idiom', label: `口語語塊 (${idiomList.length})` },
           { id: 'grammar', label: `文法句型 (${grammarTotalCount})` }
         ].map(tb => `
@@ -1304,81 +1351,59 @@ Return strict JSON ONLY:
           <div class="max-w-xl mx-auto">${renderSwipeDeck(items)}</div>
         ` : `
           ${vaultTabsHtml}
-          <section class="v5-card p-3.5 sm:p-4 space-y-2.5">
+          <section class="v5-card p-3.5 sm:p-4 space-y-3">
+            <!-- Layer 2: Persistent Source Tabs (每日詞庫 | 實戰收藏 | 全部) -->
             ${(() => {
               const sc = due;
+              const srcTabs = [
+                { id: 'daily', label: '每日詞庫', count: sc.daily.total },
+                { id: 'real', label: '實戰收藏', count: sc.real.total },
+                { id: 'all', label: '全部', count: sc.all.total }
+              ];
+              const curScope = sc[sourceTab] || sc.all;
+              const activeCount = curScope.active ?? (curScope.review + curScope.unreviewed);
+              const primaryLabel = sourceTab === 'real'
+                ? (activeCount > 0 ? `🔥 刷實戰收藏 (${activeCount})` : `🔥 刷實戰收藏 (0)`)
+                : (activeCount > 0 ? `⚡ 開始複習 (${activeCount})` : `✓ 全數已學會`);
+              const primaryDisabled = activeCount === 0;
               return `
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="DTVocab.startSourceReview('real')" ${sc.real.total === 0 ? 'disabled' : ''}
-                    class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap ${sc.real.total === 0 ? 'opacity-45 cursor-not-allowed' : ''}"
-                    style="background:var(--accent);color:var(--accent-fg);">
-                    ${sc.real.due > 0
-                      ? `🔥 刷 <span class="tabular-nums">${sc.real.due}</span> 題實戰到期`
-                      : `🔥 刷實戰收藏 <span class="tabular-nums opacity-85">（無到期 · 共 ${sc.real.total}）</span>`}
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-xl border border-white/[0.06]" style="background:var(--elevated);">
+                  ${srcTabs.map(tb => `
+                    <button type="button" onclick="DTVocab.setSourceTab('${tb.id}')"
+                      class="btn-press py-2 px-1.5 rounded-lg text-xs font-semibold whitespace-nowrap truncate transition-colors"
+                      style="${sourceTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+                      ${tb.label} <span class="tabular-nums opacity-75">(${tb.count})</span>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <!-- Layer 3: Single Contextual Action Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <button type="button" onclick="DTVocab.startSourceReview('${sourceTab}')" ${primaryDisabled ? 'disabled' : ''}
+                    class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap ${primaryDisabled ? 'opacity-45 cursor-not-allowed' : ''}"
+                    style="background:${primaryDisabled ? 'var(--elevated)' : 'var(--accent)'};color:${primaryDisabled ? 'var(--muted)' : 'var(--accent-fg)'};">
+                    ${primaryLabel}
                   </button>
-                  <button type="button" onclick="DTVocab.startSourceReview('daily')" ${sc.daily.total === 0 ? 'disabled' : ''}
-                    class="btn-press h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap border ${sc.daily.total === 0 ? 'opacity-40 cursor-not-allowed' : ''}"
-                    style="background:${sc.daily.total === 0 ? 'transparent' : 'var(--elevated)'};color:${sc.daily.total === 0 ? 'var(--muted)' : 'var(--fg-soft)'};border-color:var(--border);">
-                    ${sc.daily.total === 0
-                      ? '📚 加碼每日詞庫（0 筆）'
-                      : (sc.daily.due > 0
-                        ? `📚 加碼每日詞庫 <span class="tabular-nums">（到期 ${sc.daily.due} · 共 ${sc.daily.total}）</span>`
-                        : `📚 加碼每日詞庫 <span class="tabular-nums opacity-80">（無到期 · 共 ${sc.daily.total}）</span>`)}
-                  </button>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="DTVocab.openSprint5Modal()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
+                      style="background:rgba(255,255,255,0.05);color:var(--accent-hover);">
+                      快刷 5 題
+                    </button>
+                    <button onclick="DTVocab.openQuizModal('mc')" class="btn-press h-8 px-2.5 rounded-lg text-xs font-medium whitespace-nowrap"
+                      style="background:rgba(255,255,255,0.05);color:var(--fg-soft);">
+                      選義／拼寫
+                    </button>
+                    <button onclick="DTVocab.toggleFilterPanel()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
+                      style="background:${showFilterPanel || activeFilterCount > 0 ? 'var(--accent-soft)' : 'rgba(255,255,255,0.05)'};color:${showFilterPanel || activeFilterCount > 0 ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
+                      篩選${activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} ${showFilterPanel ? '▴' : '▾'}
+                    </button>
+                  </div>
                 </div>
               `;
             })()}
 
-            <div class="flex items-center justify-between gap-2 pt-0.5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                ${dueTotal > 0 ? `
-                  <span class="text-xs font-semibold whitespace-nowrap" style="color:var(--coral);">
-                    今日待複習 <strong class="tabular-nums">${dueTotal}</strong> 筆
-                  </span>
-                ` : `
-                  <span class="text-xs font-semibold whitespace-nowrap" style="color:var(--success);">
-                    ✓ 今日待複習已清空
-                  </span>
-                `}
-                <span class="text-xs tabular-nums whitespace-nowrap truncate" style="color:var(--muted);">· ${items.length} 張</span>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="DTVocab.togglePracticeMenu()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-medium whitespace-nowrap"
-                  style="background:${showPracticeMenu ? 'var(--accent-soft)' : 'rgba(255,255,255,0.05)'};color:${showPracticeMenu ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
-                  ⋯ 更多練習
-                </button>
-                <button onclick="DTVocab.toggleFilterPanel()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
-                  style="background:${showFilterPanel || activeFilterCount > 0 ? 'var(--accent-soft)' : 'rgba(255,255,255,0.05)'};color:${showFilterPanel || activeFilterCount > 0 ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
-                  篩選${activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} ${showFilterPanel ? '▴' : '▾'}
-                </button>
-              </div>
-            </div>
-
-            ${showPracticeMenu ? `
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-2 border-t fade-in" style="border-color:var(--border);">
-                <button onclick="DTVocab.setVocabView('swipe')" class="btn-press h-9 px-2.5 rounded-xl text-xs font-semibold text-center bg-white/[0.05] hover:bg-white/[0.08]"
-                  style="color:var(--accent-hover);">🃏 自由滑卡</button>
-                <button onclick="DTVocab.openSprint5Modal()" class="btn-press h-9 px-2.5 rounded-xl text-xs font-semibold text-center bg-white/[0.05] hover:bg-white/[0.08]"
-                  style="color:var(--accent-hover);">⚡ 5 題快刷</button>
-                <button onclick="DTVocab.cycleGlobalMask()" class="btn-press h-9 px-2.5 rounded-xl text-xs font-medium text-center bg-white/[0.05] hover:bg-white/[0.08]"
-                  style="color:${curMask !== 'browse' ? 'var(--chunk-fg)' : 'var(--fg-soft)'};">${maskLabels[curMask]}</button>
-                <button onclick="DTDrama.openModal()" class="btn-press h-9 px-2.5 rounded-xl text-xs font-semibold text-center bg-white/[0.05] hover:bg-white/[0.08]"
-                  style="color:var(--accent-hover);">🎭 單字微短劇</button>
-                <button onclick="DTVocab.openQuizModal('mc')" class="btn-press h-9 px-2.5 rounded-xl text-xs font-semibold text-center bg-white/[0.05] hover:bg-white/[0.08]"
-                  style="color:var(--fg);">📝 選義 / 拼寫</button>
-                <button onclick="DTGrammar.open('lessons')" class="btn-press h-9 px-2.5 rounded-xl text-xs font-semibold text-center bg-white/[0.05] hover:bg-white/[0.08]"
-                  style="color:var(--info);">📘 文法實驗室</button>
-              </div>
-            ` : ''}
-
             ${showFilterPanel ? (() => {
-              const sc = due;
-              const srcTabs = [
-                { id: 'real', label: '實戰收藏', count: sc.real.total },
-                { id: 'daily', label: '每日詞庫', count: sc.daily.total },
-                { id: 'all', label: '全部', count: sc.all.total }
-              ];
               const gStats = C().getGrammarWeaknessStats ? C().getGrammarWeaknessStats() : [];
               const top3 = gStats.slice(0, 3);
               return `
@@ -1387,20 +1412,7 @@ Return strict JSON ONLY:
                     placeholder="搜尋單字、搭配詞或中文釋義..." class="dt-field w-full px-3 py-2 text-xs outline-none" />
 
                   <div class="space-y-1">
-                    <div class="text-[11px] font-semibold" style="color:var(--muted);">來源</div>
-                    <div class="flex flex-wrap gap-1.5">
-                      ${srcTabs.map(tb => `
-                        <button type="button" onclick="DTVocab.setSourceTab('${tb.id}')"
-                          class="btn-press h-8 px-2.5 rounded-full text-xs font-semibold whitespace-nowrap"
-                          style="${sourceTab === tb.id ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                          ${tb.label} <span class="tabular-nums opacity-75">${tb.count}</span>
-                        </button>
-                      `).join('')}
-                    </div>
-                  </div>
-
-                  <div class="space-y-1">
-                    <div class="text-[11px] font-semibold" style="color:var(--muted);">複習狀態</div>
+                    <div class="text-[11px] font-semibold" style="color:var(--muted);">狀態</div>
                     <div class="flex flex-wrap gap-1.5">
                       ${filterChips.map(fc => `
                         <button onclick="DTVocab.setFilter('${fc.id}')" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
@@ -1467,10 +1479,10 @@ Return strict JSON ONLY:
                   <span>0</span><span>2k (B1)</span><span>4k (B2)</span><span>6k (TOEIC 900)</span><span>8k (IELTS 8.0)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
-                  <span style="color:var(--muted);">個人基底詞彙量：</span>
+                  <span style="color:var(--muted);">基底</span>
                   <input type="number" value="${s.baseVocab}" onchange="DTVocab.updateBaseVocab(this.value)"
-                    class="w-24 rounded-lg px-2 py-1 text-xs tabular-nums outline-none" style="background:var(--elevated);color:var(--fg);" />
-                  <span class="text-[11px]" style="color:var(--muted);">+ 已學會 ${learnedCount} 字 · 每日建議新字 ≤ ${C().DAILY_LIMITS?.newWords || 5} 字</span>
+                    class="w-20 rounded-lg px-2 py-1 text-xs tabular-nums outline-none" style="background:var(--elevated);color:var(--fg);" />
+                  <span class="text-[11px]" style="color:var(--fg-soft);">+ 已學會 <strong class="tabular-nums">${masteredCount}</strong> = 目前估計詞彙量 <strong class="tabular-nums" style="color:var(--accent-hover);">${totalVocab.toLocaleString()}</strong></span>
                 </div>
               </div>
 
@@ -1488,21 +1500,54 @@ Return strict JSON ONLY:
                     <button onclick="DTVocab.cancelRestock()" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-semibold bg-white/[0.06]" style="color:var(--fg-soft);">取消</button>
                   </div>
                 ` : `
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <button onclick="DTVocab.restockFromReserve()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold"
-                      style="background:var(--elevated);color:var(--fg);">內建備用庫去重補貨 (+24 字)</button>
-                    <button id="btn-ai-restock" onclick="DTVocab.restockFromGemini()" class="btn-press py-2.5 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-                      style="background:var(--accent);color:var(--accent-fg);">${C().icon('sparkles', 'w-3.5 h-3.5')}<span>AI 線上補貨 (+25 字)</span></button>
-                  </div>
+                  <button id="btn-ai-restock" onclick="DTVocab.restockFromGemini()" class="btn-press w-full py-2.5 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                    style="background:var(--accent);color:var(--accent-fg);">${C().icon('sparkles', 'w-3.5 h-3.5')}<span>AI 線上補貨 (+25 字)</span></button>
                 `}
               </div>
 
               <div class="space-y-2">
-                <div class="text-xs font-medium" style="color:var(--muted);">手動 JSON 去重匯入（自動過濾歷史重複與 A1–A2 基礎字）</div>
-                <textarea id="manual-json-input" rows="2" placeholder='貼上 [{"word":"...", "zhDef":"...", "level":"B2", ...}]'
+                <div class="text-xs font-medium" style="color:var(--muted);">手動 JSON 去重匯入（支援單字陣列或含 words 的標準增量包）</div>
+                <textarea id="manual-json-input" rows="2" placeholder='貼上 [{"word":"...", "zhDef":"..."}] 或 {"words":[...]}'
                   class="w-full rounded-xl p-2.5 text-xs outline-none" style="background:var(--elevated);color:var(--fg);"></textarea>
                 <button onclick="DTVocab.importManualJson()" class="btn-press px-3.5 py-1.5 rounded-xl text-xs font-semibold"
-                  style="background:var(--elevated);color:var(--accent);">匯入並去重</button>
+                  style="background:var(--elevated);color:var(--accent);">預覽去重摘要</button>
+              </div>
+
+              ${pendingRestockPreview ? `
+                <div class="p-3 rounded-xl space-y-2 border fade-in" style="background:var(--elevated);border-color:var(--accent);">
+                  <div class="text-xs font-semibold" style="color:var(--fg);">
+                    ${pendingRestockPreview.kind === 'ai' ? 'AI 補貨去重預覽' : '手動匯入去重預覽'}：
+                    共 <span class="tabular-nums">${pendingRestockPreview.total}</span> 字｜可新增 <span class="tabular-nums" style="color:var(--success);">${pendingRestockPreview.addItems.length}</span> 字｜重複略過 <span class="tabular-nums" style="color:var(--muted);">${pendingRestockPreview.dupCount}</span> 字
+                  </div>
+                  ${pendingRestockPreview.addItems.length ? `
+                    <div class="text-[11px] font-en leading-relaxed" style="color:var(--fg-soft);">
+                      ${pendingRestockPreview.addItems.slice(0, 12).map(x => C().escapeHtml(x.word)).join(', ')}${pendingRestockPreview.addItems.length > 12 ? ` ... 等 ${pendingRestockPreview.addItems.length} 字` : ''}
+                    </div>
+                  ` : ''}
+                  <div class="flex items-center gap-2 pt-0.5">
+                    <button onclick="DTVocab.confirmRestockPreview()" ${pendingRestockPreview.addItems.length === 0 ? 'disabled' : ''}
+                      class="btn-press h-8 px-3 rounded-lg text-xs font-semibold ${pendingRestockPreview.addItems.length === 0 ? 'opacity-45 cursor-not-allowed' : ''}"
+                      style="background:var(--accent);color:var(--accent-fg);">確認寫入</button>
+                    <button onclick="DTVocab.cancelRestockPreview()" class="btn-press h-8 px-3 rounded-lg text-xs font-medium"
+                      style="background:var(--card);color:var(--muted);">取消</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="pt-2 border-t space-y-2" style="border-color:var(--border);">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color:var(--muted);">
+                  <button type="button" onclick="DTVocab.toggleNormKeysBaseline()" class="hover:underline text-left">
+                    目前去重基準：已收錄 <strong class="tabular-nums">${allNormKeys.length}</strong> 字（含已學會 <strong class="tabular-nums">${masteredWordCount}</strong> 字）${showNormKeysBaseline ? ' ▴' : ' ▾'}
+                  </button>
+                  <button type="button" onclick="DTVocab.copyAllNormKeys()" class="btn-press px-2 py-1 rounded-lg font-medium"
+                    style="background:var(--elevated);color:var(--accent-hover);">複製全部 normKey</button>
+                </div>
+                ${showNormKeysBaseline ? `
+                  <div class="p-2.5 rounded-xl text-[11px] font-en leading-relaxed max-h-32 overflow-y-auto select-all"
+                    style="background:var(--elevated);color:var(--fg-soft);">
+                    ${allNormKeys.map(k => C().escapeHtml(k)).join(', ')}
+                  </div>
+                ` : ''}
               </div>
             </div>
           ` : ''}
@@ -1533,7 +1578,7 @@ Return strict JSON ONLY:
         swipeAction(item.id, 'review');
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        swipeAction(item.id, 'learned');
+        swipeAction(item.id, 'mastered');
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         nextSwipe();
@@ -1575,20 +1620,18 @@ Return strict JSON ONLY:
     render();
   }
 
-  function startSourceReview(scope = 'real') {
+  function startSourceReview(scope = 'daily') {
     const s = C().getState();
-    const today = C().getTodayStr();
-    const pred = scope === 'daily' ? isPureDailyItem : isRealSourceItem;
+    const pred = scope === 'daily' ? isPureDailyItem : (scope === 'real' ? isRealSourceItem : () => true);
     const pool = (s.words || []).filter(pred);
-    const dueList = pool.filter(w => w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today));
-    const newList = pool.filter(w => w.status === 'unreviewed');
-    const restList = pool.filter(w => !dueList.includes(w) && !newList.includes(w));
-    const picked = [...dueList, ...newList, ...restList].slice(0, 12);
+    const reviewList = pool.filter(w => normStatus(w.status) === 'review');
+    const newList = pool.filter(w => normStatus(w.status) === 'unreviewed');
+    const picked = [...reviewList, ...newList].slice(0, 12);
     if (!picked.length) {
-      C().showToast(scope === 'real' ? '目前沒有實戰收藏可刷，先去精讀／精聽收藏吧！' : '目前沒有純每日詞庫單字可刷');
+      C().showToast(scope === 'real' ? '實戰收藏目前全數已學會或尚無單字！' : '目前沒有需複習或未練習的單字');
       return;
     }
-    sourceTab = scope;
+    sourceTab = ['daily', 'real', 'all'].includes(scope) ? scope : 'daily';
     vocabFilter = 'all';
     levelFilter = 'ALL';
     swipeRoundIds = picked.map(w => w.id);
@@ -1597,7 +1640,8 @@ Return strict JSON ONLY:
     swipeRevealed = false;
     C().saveState();
     render();
-    C().showToast(`已載入 ${picked.length} 張${scope === 'real' ? '實戰卡點' : '每日詞庫'}卡片（本輪上限 12 張）`);
+    const scopeLabel = scope === 'real' ? '實戰收藏' : (scope === 'daily' ? '每日詞庫' : '全部');
+    C().showToast(`已載入 ${picked.length} 張${scopeLabel}卡片（優先需複習 → 未練習）`);
   }
 
   function setVaultTab(t) { vaultTab = t || 'words'; render(); }
@@ -1632,7 +1676,6 @@ Return strict JSON ONLY:
     setGlobalMask,
     cycleGlobalMask,
     toggleSearchBar,
-    togglePracticeMenu,
     toggleFilterPanel,
     setFilter,
     setLevelFilter,
@@ -1647,8 +1690,11 @@ Return strict JSON ONLY:
     nextSwipe,
     toggleRestockPanel,
     updateBaseVocab,
-    restockFromReserve,
     restockFromGemini,
+    confirmRestockPreview,
+    cancelRestockPreview,
+    toggleNormKeysBaseline,
+    copyAllNormKeys,
     setRestockTopic,
     cancelRestock,
     dismissBackupTip,

@@ -109,13 +109,27 @@ window.DTCore = (() => {
       sources: sources.length ? sources : [defaultSource],
       batchDay,
       addedDate: today,
-      status: w?.status || 'unreviewed',
-      srsBox: typeof w?.srsBox === 'number' ? w.srsBox : 0,
-      nextReviewDate: today
+      status: normalizeWordStatus(w?.status)
     };
   }
 
   const DAILY_LIMITS = (window.DTConfig && window.DTConfig.get('API_TUNING.dailyLimits')) || { newSaved: 12, reviewed: 25 };
+
+  function normalizeWordStatus(st) {
+    if (st === 'mastered' || st === 'learned' || st === 'archived') return 'mastered';
+    if (st === 'review') return 'review';
+    return 'unreviewed';
+  }
+
+  function stripLegacySrsFields(w) {
+    if (!w || typeof w !== 'object') return w;
+    const copy = { ...w };
+    delete copy.srsBox;
+    delete copy.nextReviewDate;
+    delete copy.modeLevel;
+    copy.status = normalizeWordStatus(copy.status);
+    return copy;
+  }
 
   function inferGrammarTag(tip = '', original = '', natural = '') {
     const text = `${tip} ${original} ${natural}`.toLowerCase();
@@ -150,9 +164,7 @@ window.DTCore = (() => {
       voiceMeta: item.voiceMeta || null,
       addedDate: today,
       batchDay: state.dayNumber,
-      status: 'review',
-      srsBox: 0,
-      nextReviewDate: today
+      status: 'review'
     };
   }
 
@@ -246,12 +258,13 @@ window.DTCore = (() => {
         const defaultSrcs = (w.type !== 'sentence_fix' && !w.context_sentence && dailySeedKeys.has(nk))
           ? ['vocab_daily']
           : ['legacy'];
+        const cleaned = stripLegacySrsFields(w);
         return {
-          type: w.type || 'word',
-          batchDay: w.batchDay || 1,
-          ...(w.type === 'sentence_fix' && !w.grammarTag ? (() => { const gt = inferGrammarTag(w.tip, w.original, w.natural); return gt ? { grammarTag: gt } : {}; })() : {}),
-          ...w,
-          sources: hasExplicit ? w.sources : defaultSrcs
+          type: cleaned.type || 'word',
+          batchDay: cleaned.batchDay || 1,
+          ...(cleaned.type === 'sentence_fix' && !cleaned.grammarTag ? (() => { const gt = inferGrammarTag(cleaned.tip, cleaned.original, cleaned.natural); return gt ? { grammarTag: gt } : {}; })() : {}),
+          ...cleaned,
+          sources: hasExplicit ? cleaned.sources : defaultSrcs
         };
       });
       // Reset daily spoken count & daily checklist across dates
@@ -601,8 +614,6 @@ window.DTCore = (() => {
     const exists = state.words.find(w => w.type === 'sentence_fix' && w.normKey === norm);
     if (exists) {
       exists.status = 'review';
-      exists.srsBox = 0;
-      exists.nextReviewDate = getTodayStr();
       if (item.grammarTag) exists.grammarTag = item.grammarTag;
       saveState();
       renderGlobalMetrics();
@@ -676,44 +687,22 @@ window.DTCore = (() => {
     const item = state.words.find(w => w.id === id);
     if (!item) return;
     const today = getTodayStr();
-    const modeMap = { recognition: 0, recall: 1, output: 2, spontaneous: 3 };
-    const reqMode = typeof opts.mode === 'string' && modeMap[opts.mode] !== undefined ? modeMap[opts.mode] : 0;
+    delete item.srsBox;
+    delete item.nextReviewDate;
+    delete item.modeLevel;
 
-    if (status === 'unarchived') {
+    if (status === 'unreviewed' || status === 'unarchived') {
       item.status = 'unreviewed';
-      item.srsBox = 0;
-      item.nextReviewDate = today;
-    } else if (status === 'archived') {
-      item.status = 'archived';
-      item.srsBox = 4;
-      item.modeLevel = Math.max(item.modeLevel || 0, 2);
-      item.nextReviewDate = addDays(today, 90);
-    } else if (status === 'learned') {
-      item.modeLevel = Math.max(item.modeLevel || 0, reqMode);
-      if (item.type === 'sentence_fix') {
-        const fixIntervals = [1, 3, 7, 30];
-        const maxBox = item.modeLevel >= 2 ? 3 : 2;
-        item.srsBox = Math.min(maxBox, (item.srsBox || 0) + 1);
-        item.status = (item.srsBox >= 3 && item.modeLevel >= 2) ? 'archived' : 'learned';
-        item.nextReviewDate = addDays(today, fixIntervals[item.srsBox]);
-      } else {
-        // Only output/spontaneous (modeLevel >= 2) can unlock Box 3 (21d) & Box 4 (90d)
-        const maxBox = item.modeLevel >= 2 ? 4 : 2;
-        item.srsBox = Math.min(maxBox, Math.max(1, (item.srsBox || 0) + 1));
-        item.status = 'learned';
-        item.nextReviewDate = addDays(today, SRS_INTERVALS[item.srsBox]);
-      }
+    } else if (status === 'mastered' || status === 'learned' || status === 'archived') {
+      item.status = 'mastered';
       if (!Array.isArray(item.reviews)) item.reviews = [];
       item.reviews.push({ date: today, mode: opts.mode || 'recognition', ok: true, latencyMs: opts.latencyMs || null });
       if (item.reviews.length > 10) item.reviews = item.reviews.slice(-10);
       incrementDailyCount('reviewed', 1);
     } else {
       item.status = 'review';
-      item.srsBox = Math.min(1, item.srsBox || 0);
       item.lapses = (item.lapses || 0) + 1;
-      item.modeLevel = Math.max(0, (item.modeLevel || 0) - 1);
       if (item.lapses >= 3) item.isLeech = true;
-      item.nextReviewDate = addDays(today, 1);
       if (!Array.isArray(item.reviews)) item.reviews = [];
       item.reviews.push({ date: today, mode: opts.mode || 'recognition', ok: false, latencyMs: opts.latencyMs || null });
       if (item.reviews.length > 10) item.reviews = item.reviews.slice(-10);
@@ -802,9 +791,7 @@ window.DTCore = (() => {
       : null;
     const effHist = lm.effectiveWpmHistory || [];
     const latestEffWpm = effHist.length ? effHist[effHist.length - 1].effectiveWpm : null;
-    const day7Eligible = state.words.filter(w => w.type !== 'sentence_fix' && (w.srsBox || 0) >= 2);
-    const day7Passed = day7Eligible.filter(w => (w.modeLevel || 0) >= 2);
-    const day7OutputPct = day7Eligible.length ? Math.round((day7Passed.length / day7Eligible.length) * 100) : null;
+    const day7OutputPct = null;
     return {
       medianLatencyMs,
       funcMissPct,
@@ -864,27 +851,28 @@ window.DTCore = (() => {
   }
 
   function getDueBreakdown() {
-    const today = getTodayStr();
     const words = state.words || [];
     const calc = (pred) => {
       const pool = words.filter(pred);
-      let due = 0, fresh = 0;
+      let review = 0, unreviewed = 0, mastered = 0;
       pool.forEach(w => {
-        if (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)) due++;
-        else if (w.status === 'unreviewed') fresh++;
+        const st = normalizeWordStatus(w.status);
+        if (st === 'review') review++;
+        else if (st === 'mastered') mastered++;
+        else unreviewed++;
       });
-      return { total: pool.length, due, fresh };
+      return { total: pool.length, review, unreviewed, mastered, active: review + unreviewed, due: review, fresh: unreviewed };
     };
     const real = calc(isRealSourceItem);
     const daily = calc(isPureDailyItem);
     const all = calc(() => true);
-    return { totalDue: all.due, real, daily, all };
+    return { totalDue: all.active, real, daily, all };
   }
 
   function getDueCounts() {
-    const today = getTodayStr();
-    const dueFixes = state.words.filter(w => w.type === 'sentence_fix' && (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)));
-    const dueWords = state.words.filter(w => w.type !== 'sentence_fix' && (w.status === 'review' || (w.status === 'learned' && w.nextReviewDate <= today)));
+    const sortPriority = (a, b) => (a.status === 'review' ? 0 : 1) - (b.status === 'review' ? 0 : 1);
+    const dueFixes = state.words.filter(w => w.type === 'sentence_fix' && normalizeWordStatus(w.status) !== 'mastered').sort(sortPriority);
+    const dueWords = state.words.filter(w => w.type !== 'sentence_fix' && normalizeWordStatus(w.status) !== 'mastered').sort(sortPriority);
     return { fixCount: dueFixes.length, wordCount: dueWords.length, dueFixes, dueWords };
   }
 
@@ -2055,7 +2043,7 @@ window.DTCore = (() => {
     if (elCdLabel) elCdLabel.textContent = `距 ${cd.label}`;
     if (elCd) elCd.textContent = cd.days;
 
-    const learnedAll = s.words.filter(w => w.status === 'learned' || w.status === 'archived').length;
+    const learnedAll = s.words.filter(w => normalizeWordStatus(w.status) === 'mastered').length;
     const totalVocab = Math.min(8000, s.baseVocab + learnedAll);
     const avgWpm = getAverageWPM();
 
@@ -2113,8 +2101,8 @@ window.DTCore = (() => {
       }
     } catch (e) {}
     const lookupCount = Object.keys(s.lookupCache || {}).length;
-    const archivedWords = s.words.filter(w => w.type !== 'sentence_fix' && w.status === 'archived').length;
-    const archivedFixes = s.words.filter(w => w.type === 'sentence_fix' && w.status === 'archived').length;
+    const archivedWords = s.words.filter(w => w.type !== 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered').length;
+    const archivedFixes = s.words.filter(w => w.type === 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered').length;
     return {
       totalKB: Math.round((totalBytes / 1024) * 10) / 10,
       legacyKB: Math.round((legacyBytes / 1024) * 10) / 10,
@@ -2461,14 +2449,13 @@ window.DTCore = (() => {
     const s = getState();
     const today = getTodayStr();
     const recentTitles = getRecentHistory(kind).slice(0, 5).map(x => x.title).filter(Boolean);
-    const vocabPool = (s.words || []).filter(w => w.type !== 'sentence_fix' && w.status !== 'archived');
-    const dueWords = vocabPool.filter(w => w.nextReviewDate && String(w.nextReviewDate) <= today);
-    const dueIds = new Set(dueWords.map(w => w.id));
-    const reviewWords = vocabPool.filter(w => w.status === 'review' && !dueIds.has(w.id));
-    const pickedDue = pickRandom(dueWords, Math.min(3, dueWords.length));
-    const needMore = Math.max(0, 3 - pickedDue.length);
-    const pickedReview = needMore > 0 ? pickRandom(reviewWords, Math.min(needMore, reviewWords.length)) : [];
-    const pickedWords = [...pickedDue, ...pickedReview].map(w => w.word).filter(Boolean);
+    const vocabPool = (s.words || []).filter(w => w.type !== 'sentence_fix' && normalizeWordStatus(w.status) !== 'mastered');
+    const reviewWords = vocabPool.filter(w => w.status === 'review');
+    const unreviewedWords = vocabPool.filter(w => w.status !== 'review');
+    const pickedReview = pickRandom(reviewWords, Math.min(3, reviewWords.length));
+    const needMore = Math.max(0, 3 - pickedReview.length);
+    const pickedUnreviewed = needMore > 0 ? pickRandom(unreviewedWords, Math.min(needMore, unreviewedWords.length)) : [];
+    const pickedWords = [...pickedReview, ...pickedUnreviewed].map(w => w.word).filter(Boolean);
 
     let weakGrammarTag = '';
     if (s.grammarStats && typeof s.grammarStats === 'object') {
@@ -3232,7 +3219,7 @@ window.DTCore = (() => {
     const items = entry.items;
     const selectedCount = items.filter(x => x.selected).length;
     const groups = [
-      { key: 'word', label: '核心字詞' },
+      { key: 'word', label: '單字片語' },
       { key: 'idiom', label: '口語語塊' },
       { key: 'grammar', label: '文法句型' }
     ];
@@ -3352,7 +3339,7 @@ window.DTCore = (() => {
     }
 
     const parts = [];
-    if (wordCount) parts.push(`${wordCount} 核心字詞`);
+    if (wordCount) parts.push(`${wordCount} 單字片語`);
     if (idiomCount) parts.push(`${idiomCount} 口語語塊`);
     if (grammarCount) parts.push(`${grammarCount} 文法句型`);
     const nodeNote = advancedNodes.length ? `，並推進文法地圖 [${advancedNodes.join('、')}]` : '';
@@ -3786,6 +3773,9 @@ window.DTCore = (() => {
       });
     }
 
+    if (Array.isArray(stateCopy.words)) {
+      stateCopy.words = stateCopy.words.map(stripLegacySrsFields);
+    }
     const idbBlobs = {};
     const allRecs = ['reading', 'listening', 'drama', 'speaking']
       .flatMap(k => Array.isArray(stateCopy.recentHistory?.[k]) ? stateCopy.recentHistory[k] : []);
@@ -3828,6 +3818,9 @@ window.DTCore = (() => {
       delete clone._coachConfig;
       delete clone._backupFormat;
       delete clone._exportedAt;
+      if (Array.isArray(clone.words)) {
+        clone.words = clone.words.map(stripLegacySrsFields);
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
       if (vaults) {
         if (Array.isArray(vaults.dt_idiom_vault)) {
@@ -3877,7 +3870,7 @@ window.DTCore = (() => {
         if (!w || typeof w !== 'object') continue;
         const key = getWordKey(w);
         if (!key || existingWordKeys.has(key)) continue;
-        const copy = JSON.parse(JSON.stringify(w));
+        const copy = stripLegacySrsFields(JSON.parse(JSON.stringify(w)));
         if (!copy.normKey) copy.normKey = key;
         s.words.push(copy);
         existingWordKeys.add(key);

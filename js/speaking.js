@@ -606,7 +606,7 @@ window.DTSpeaking = (() => {
                             style="background:var(--accent-soft);color:var(--accent-hover);">⚡ 開始複習（${dueTotal} 題）</button>
                   ` : `
                     <div class="flex items-center gap-2 shrink-0">
-                      <span class="text-xs font-semibold whitespace-nowrap" style="color:var(--success);">✓ 今日已清空</span>
+                      <span class="text-xs font-semibold whitespace-nowrap" style="color:var(--success);">✓ 全部已學會</span>
                       <button type="button" onclick="event.stopPropagation();DTVocab.openQuizModal()"
                               class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
                               style="background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);">✏️ 語境拼寫</button>
@@ -616,7 +616,7 @@ window.DTSpeaking = (() => {
                 <div class="grid grid-cols-3 gap-2 text-center text-xs">
                   <div class="v5-elevated p-2.5">
                     <div class="font-mono font-bold text-sm" style="color:var(--accent-hover);">${wordTotal}</div>
-                    <div class="text-[10.5px] whitespace-nowrap" style="color:var(--muted);">核心字詞</div>
+                    <div class="text-[10.5px] whitespace-nowrap" style="color:var(--muted);">單字片語</div>
                   </div>
                   <div class="v5-elevated p-2.5">
                     <div class="font-mono font-bold text-sm" style="color:var(--warning);">${idiomTotal}</div>

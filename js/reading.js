@@ -112,14 +112,13 @@ window.DTReading = (() => {
 
   function isWordMasteredForAutoFade(term, lemma) {
     const s = C().getState();
-    const minBox = window.DTConfig?.get('SCAFFOLD_PROFILES.full.autoFadeVocab.learnedMinSrsBox', 2) ?? 2;
     const nk1 = C().normalizeKey(term);
     const nk2 = lemma ? C().normalizeKey(lemma) : '';
     return (s.words || []).some(w => {
       if (w.type === 'sentence_fix') return false;
       const hit = w.normKey === nk1 || (nk2 && w.normKey === nk2);
       if (!hit) return false;
-      return w.status === 'archived' || (w.status === 'learned' && (w.srsBox || 0) >= minBox);
+      return w.status === 'mastered';
     });
   }
 
@@ -2055,12 +2054,13 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
     return `
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="v5-card p-5 sm:p-6 space-y-5 lg:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
-            <div>
-              <div class="text-[13px] font-medium" style="color: var(--muted);">第 3 階段 · ${isScaffoldView ? '漸進鷹架精讀' : '長難句精讀'}</div>
-              <div class="text-[13px] sm:text-sm mt-0.5" style="color: var(--fg-soft);">${isFullView ? '逐句意群切分＋自動褪去熟練註解' : (effMode === 'structure' ? '純英文＋意群與主幹底色（卡住才點中文）' : '專注拆解長難句結構與高頻語塊套用')}</div>
+          <!-- Row 1: Always fixed title + [全解 | 結構 | 亮點] -->
+          <div class="flex items-center justify-between gap-2.5 min-h-[46px]">
+            <div class="min-w-0">
+              <div class="text-[13px] font-medium truncate" style="color: var(--muted);">第 3 階段 · ${isScaffoldView ? '漸進鷹架精讀' : '長難句精讀'}</div>
+              <div class="text-[12px] sm:text-sm mt-0.5 truncate" style="color: var(--fg-soft);">${isFullView ? '逐句意群切分＋自動褪去熟練註解' : (effMode === 'structure' ? '純英文＋意群與主幹底色（卡住才點中文）' : '專注拆解長難句結構與高頻語塊套用')}</div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[13px]">
+            <div class="shrink-0 flex items-center" style="flex-shrink: 0;">
               ${hasCompact ? `
                 <div class="inline-flex rounded-full bg-white/[0.05] p-1">
                   ${[
@@ -2072,30 +2072,13 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                       style="${effMode === m.id ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">${m.lbl}</button>
                   `).join('')}
                 </div>
-              ` : `<span class="text-[11px] px-2.5 py-1 rounded-full" style="background:var(--elevated);color:var(--muted);">舊版文章 · 僅亮點模式</span>`}
-              ${!isScaffoldView ? `
-                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
-                  <button onclick="DTReading.setPureReading(true)" class="btn-press h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap"
-                    style="${pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">純淨閱讀</button>
-                  <button onclick="DTReading.setPureReading(false)" class="btn-press h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap"
-                    style="${!pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">精讀標註</button>
-                </div>
-                ${!pureReadingMode ? `
-                  <button onclick="DTReading.toggleCollocations()" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
-                    style="${highlightCollocations ? 'background:var(--chunk-soft);color:var(--chunk-fg);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                    高頻語塊
-                  </button>
-                  <button onclick="DTReading.toggleXrayMode()" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
-                    style="${xrayModeOn ? 'background:var(--accent-soft);color:var(--accent);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                    🔍 句型標記
-                  </button>
-                ` : ''}
-              ` : ''}
+              ` : `<span class="text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap" style="background:var(--elevated);color:var(--muted);">舊版文章 · 僅亮點模式</span>`}
             </div>
           </div>
 
-          ${isScaffoldView ? `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-white/[0.06]" style="background:var(--elevated);">
+          <!-- Row 2: Dynamic sub-toolbar with consistent min-height -->
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-white/[0.06] min-h-[50px]" style="background:var(--elevated);">
+            ${isScaffoldView ? `
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="DTReading.toggleSystemReader()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
                   style="background:${ttsReaderActive ? 'var(--accent)' : 'var(--accent-soft)'};color:${ttsReaderActive ? 'var(--accent-fg)' : 'var(--accent-hover)'};">
@@ -2118,9 +2101,28 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
                   ${stage1ZhBlurred ? '🙈 遮住中文' : '👁️ 中文已開'}
                 </button>
               ` : ''}
-            </div>
-            ${renderPreReadMapCard()}
-          ` : ''}
+            ` : `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="inline-flex rounded-full bg-white/[0.05] p-1">
+                  <button onclick="DTReading.setPureReading(true)" class="btn-press h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">純淨閱讀</button>
+                  <button onclick="DTReading.setPureReading(false)" class="btn-press h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${!pureReadingMode ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">精讀標註</button>
+                </div>
+                ${!pureReadingMode ? `
+                  <button onclick="DTReading.toggleCollocations()" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${highlightCollocations ? 'background:var(--chunk-soft);color:var(--chunk-fg);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                    高頻語塊
+                  </button>
+                  <button onclick="DTReading.toggleXrayMode()" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
+                    style="${xrayModeOn ? 'background:var(--accent-soft);color:var(--accent);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                    🔍 句型標記
+                  </button>
+                ` : ''}
+              </div>
+            `}
+          </div>
+          ${isScaffoldView ? renderPreReadMapCard() : ''}
 
           <div class="space-y-4">
             ${isScaffoldView
@@ -2679,7 +2681,7 @@ ${val}
       ` : ''}
       <button onclick="DTReading.addLookupUnified()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold"
         style="background: var(--accent); color: var(--accent-fg);">
-        + 收藏至詞庫（自動歸類${(String(item.pos || '').toLowerCase().includes('idiom') || String(item.pos || '').toLowerCase().includes('phr') || String(item.word || '').trim().includes(' ')) ? '口語語塊' : '核心字詞'}）
+        + 收藏至詞庫（自動歸類${(String(item.pos || '').toLowerCase().includes('idiom') || String(item.pos || '').toLowerCase().includes('phr') || String(item.word || '').trim().includes(' ')) ? '口語語塊' : '單字片語'}）
       </button>
     `;
     body.innerHTML = C().renderVocabCard

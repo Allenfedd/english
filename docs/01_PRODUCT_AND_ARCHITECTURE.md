@@ -73,7 +73,7 @@
 * **匯出（`exportBackupJson`）**：透過 `buildBackupPayload()` 打包主狀態、`_idbBlobs`、`_vaults` 與 `_coachConfig`（格式標記 `dt_english_os_v6`）。
 * **模式 1：覆蓋還原（`restoreBackupPayload`）**：完整驗證並覆蓋本機資料後重新載入頁面。
 * **模式 2：合併匯入（`mergeBackupPayload`）**：**完全不覆蓋**既有進度、統計與設定（如 `dayNumber`、`todayDone`、`grammarStats`、`ttsQuotaStats`、`accentStrategy` 等），僅對學習內容做增量去重合併，亦相容只帶部分欄位的輕量增量 JSON：
-  1. `words`：以 `normKey`（或小寫 `word`）去重，僅 `push` 新字，完全保留舊字的 `srsBox`、`nextReviewDate`、`status`。
+  1. `words`：以 `normKey`（或小寫 `word`）去重，僅 `push` 新字，完全保留舊字的 `status`（`unreviewed` / `review` / `mastered`）與練習紀錄；匯入舊備份時自動忽略已移除的 `srsBox` / `nextReviewDate` / `modeLevel` 欄位，並將舊版 `archived` / `learned` 自動併入 `mastered`。
   2. `recentHistory`（`reading`、`listening`、`drama`、`speaking`）：以 `item.id` 去重，僅將新項目 `unshift` 至最前，保留舊紀錄狀態。
   3. `_idbBlobs`：僅在本地 IndexedDB 該 `key` 不存在或為空時寫入，不清空既有資料。
   4. `customMission`：僅在本地為空時帶入；若已有進行中任務則保留原任務。
@@ -93,7 +93,7 @@
   * `skipGlobalCoach: true`：用於極簡查詢或長篇考試題（如 `enhanceLookupWithAI` 設 `thinkingBudget: 0`、`maxOutputTokens: 200`）。
 * **兩階段 Google Search（`useGoogleSearch: true`）**：第 1 階段開 `google_search` 純文字摘要近 7–14 天新聞（含日期與媒體來源）；第 2 階段以 `[VERIFIED RECENT NEWS FACTS - ...]` 注入後關閉搜尋並開啟 `responseMimeType: 'application/json'`。
 * **Pre-Parse `MAX_TOKENS` 保護**：先檢查 `finishReason === 'MAX_TOKENS'` 再 `JSON.parse()`，避免截斷 JSON 靜默失敗。
-* **個人化注入（`buildPersonalizationBlock`）**：優先挑選最多 3 個到期/複習單字與最多 1 個錯誤率 $\ge 30\%$ 文法標籤，以軟性措辭融入內容。
+* **個人化注入（`buildPersonalizationBlock`）**：從未學會單字庫（`status !== 'mastered'`）優先挑選最多 3 個 `review`／`unreviewed` 單字與最多 1 個錯誤率 $\ge 30\%$ 文法標籤，以軟性措辭融入內容。
 
 ---
 

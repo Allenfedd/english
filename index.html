@@ -587,7 +587,7 @@
         style="background:rgba(20, 20, 29, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
         <div class="min-w-0">
           <h3 class="text-base font-bold truncate" style="color:var(--fg);">單字微短劇（廣播洗腦 × 演戲輸出）</h3>
-          <p class="text-[11px] truncate" style="color:var(--muted);">自動抓取今日待複習單字，目標字優先排在 Role B 台詞</p>
+          <p class="text-[11px] truncate" style="color:var(--muted);">自動抓取需複習／未練習單字，目標字優先排在 Role B 台詞</p>
         </div>
         <button onclick="DTDrama.closeModal()" aria-label="關閉微短劇" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -769,7 +769,7 @@
           stBar.style.background = st.pctOf5MB > 75 ? 'var(--coral)' : 'var(--accent)';
         }
         if (stBrk) {
-          stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已歸檔熟字 ${st.archivedWords} 字 · 已畢業錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆` + (st.legacyKB > 0 ? ` · 舊版殘留 ${st.legacyKB} KB` : '');
+          stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已學會單字 ${st.archivedWords} 字 · 已完成錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆` + (st.legacyKB > 0 ? ` · 舊版殘留 ${st.legacyKB} KB` : '');
         }
 
         if (window.DTConfig) {

@@ -52,7 +52,7 @@ window.DTWeekend = (() => {
 
   function startVocabClear() {
     C().touchWeekendStart();
-    const due = C().getDueBreakdown ? C().getDueBreakdown().real.due : 0;
+    const due = C().getDueBreakdown ? (C().getDueBreakdown().real.active ?? C().getDueBreakdown().real.due) : 0;
     if (due === 0) {
       C().markWeekendStep('review', true);
       C().showToast('實戰收藏本週已清空 ✓');
@@ -108,7 +108,7 @@ window.DTWeekend = (() => {
     const wk = C().getWeekendState();
     const steps = wk.steps || {};
     const doneCount = Object.values(steps).filter(Boolean).length;
-    const dueReal = C().getDueBreakdown ? C().getDueBreakdown().real.due : 0;
+    const dueReal = C().getDueBreakdown ? (C().getDueBreakdown().real.active ?? C().getDueBreakdown().real.due) : 0;
     const recentLongListen = (C().getRecentHistory?.('listening') || []).filter(r => r._examLong);
     const recentLongRead = (C().getRecentHistory?.('reading') || []).filter(r => r._examLong);
     const rep = C().getWeeklyReportStats ? C().getWeeklyReportStats() : {};
@@ -151,7 +151,7 @@ window.DTWeekend = (() => {
                 <span>步驟 1｜本週清倉（約 5 分鐘 · 0 Token）</span>
               </div>
               <div class="text-[11px] pl-7" style="color:var(--muted);">
-                ${dueReal > 0 ? `實戰收藏目前有 ${dueReal} 筆到期（本輪上限 15 張）` : '實戰收藏本週已清空 ✓'}
+                ${dueReal > 0 ? `實戰收藏目前有 ${dueReal} 筆待複習（本輪上限 15 張）` : '實戰收藏目前全數已學會 ✓'}
               </div>
             </div>
           </div>
