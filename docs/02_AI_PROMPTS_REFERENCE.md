@@ -164,34 +164,29 @@ ${isA2Plus ? 'For A2+, prioritize high-frequency everyday international English 
 
 **`userPrompt`**：
 ```text
-Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with compact sentence-by-sentence scaffolding, comprehension questions, and key highlights.
+Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and ${isA2Plus ? 'key takeaways' : 'X-ray sentence breakdowns'}.
 ${topicRule}
 ${personalizationBlock}
 ${div.promptBlock}
 CRITICAL RULES:
-1. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
-2. In "glosses", exclude ultra-basic A1 function words (I, is, the, go, good, time). Set "hl": 1 ONLY for 5-6 high-value expressions across the whole passage; omit "hl" (or set 0) for supporting words. Always include "l" (base lemma) when "t" is an inflected verb/noun/comparative different from its base form (do NOT put the base form inside "zh" parentheses, do NOT strip adjectives like "excited"/"exhausted", and avoid split "..." forms like "gave ... back").
+1. ANGLE CARD FIRST: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés.
+2. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
 3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
-5. For "xray_sentences", provide 0-based "sentence_idx" referencing the "sentences" array (and optionally "original_sentence"). For "questions", provide "evidence_sentence_idx" (0-based into "sentences") and a verbatim "evidence_quote" from that sentence.
-6. Return valid JSON ONLY. Do NOT output a "paragraphs" array (it is reconstructed from "sentences").${isA2Plus ? ' For A2+: set "xray_sentences": [], keep "curated_picks" to 2-3 items, keep "key_blockers" to 1-2 items, and omit "paraphrase_pairs".' : ''} Escape any double quotes inside text values as \" (or use single quotes).
-7. ANGLE CARD RULE: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés.
+5. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker"' : '2-3 "blocker"'} for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
+6. For "questions", output "answerIndex" (0-based integer into "options"), "evidence_sentence_idx" (0-based index into "sentences"), and optional "evidence_quote".
+7. ${isA2Plus ? 'For A2+: set "xray_sentences": [], keep "highlights" to 3-4 items, and omit "paraphrase_pairs".' : 'Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array.'} Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \" (or use single quotes).
 Return ONLY pure JSON:
 {
+  "_angle_card": {
+    "tension": "<concise dilemma or counter-intuitive phenomenon in Traditional Chinese>",
+    "tone": "<concise article tone in Traditional Chinese>"
+  },
   "title": "",
   "track": "${aiTrack}",
   "level": "${aiLevel}",
   "register_tone": "<concise genre & tone label in Traditional Chinese>",
-  "word_count": ${Math.round((wordMin + wordMax) / 2)},
   "grammar_ids": ["<valid_node_id>"],
-  "summary_zh": "2句繁中情境梗概（約40字內，不劇透結局）",
-  "key_blockers": [
-    { "t": "<key blocker term>", "pos": "<pos>", "zh": "<concise Traditional Chinese meaning>" }
-  ],
-  "_angle_card": {
-    "tension": "簡短一句：這篇想呈現的兩難衝突或反直覺現象",
-    "tone": "簡短一句：文章語氣定位（如冷靜調查、客觀評論、帶點幽默的觀察）"
-  },
   "sentences": [
     {
       "p": "p1",
@@ -199,63 +194,46 @@ Return ONLY pure JSON:
       "core_idx": [0],
       "lit_zh": "<chunk 1 literal zh> / <chunk 2 literal zh> / <chunk 3 literal zh>",
       "nat_zh": "<natural Taiwanese Mandarin translation, or null if identical to lit_zh>",
-      "glosses": [
-        { "t": "<high-value term>", "zh": "<concise Traditional Chinese meaning>", "hl": 1 },
-        { "t": "<supporting term>", "zh": "<concise Traditional Chinese meaning>", "hl": 0 }
-      ],
       "g": ["<valid_node_id>"]
     }
   ],
-  "collocations": ["phrase1","phrase2","phrase3"],
-  "read_to_speak_prompt_zh": "${isA2Plus ? '用 1 句簡單英文說出這篇在講什麼' : 'Traditional Chinese oral summary prompt'}",
-  "read_to_speak_starter": "Optional short English starter phrase",
-  "read_to_speak_anti_literal_zh": "1 short anti-literal guidance in Traditional Chinese",
+  "summary_zh": "<2-sentence Traditional Chinese gist after reading, ~40 chars, no ending spoiler>",
+  "highlights": [
+    {
+      "expr": "<high-value word or phrase>",
+      "lemma": "<base form>",
+      "pos": "<pos>",
+      "zh": "<concise Taiwanese Mandarin meaning>",
+      "collocation": "<natural collocation>",
+      "casual_alt": "<everyday casual alternative>",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "grammar_node_id": "<valid_node_id>",
+      "why_used_zh": "<under 40 Traditional Chinese chars>",
+      "roles": ["glossary", "curated"]
+    }
+  ],
+  "read_to_speak_prompt_zh": "${isA2Plus ? '用 1 句簡單英文說出這篇在講什麼' : '<Traditional Chinese oral summary prompt>'}",
+  "read_to_speak_starter": "<optional short English starter phrase>",
+  "read_to_speak_anti_literal_zh": "<1 short anti-literal guidance in Traditional Chinese>",
   "questions": [
-    {"q_id":"Q1","type":"${isA2Plus ? 'MC' : 'TFNG or MC'}","question":"","options":["..."],"answer":"exact option text","evidence_p_id":"p1","evidence_sentence_idx":0,"evidence_quote":"exact substring from p1","paraphrase_pairs":["question term ↔ text term"],"logic_explanation_zh":"concise explanation in Traditional Chinese"}
+    {"q_id":"Q1","type":"${isA2Plus ? 'MC' : 'TFNG or MC'}","question":"","options":["..."],"answerIndex":0,"evidence_p_id":"p1","evidence_sentence_idx":0,"evidence_quote":"<optional verbatim substring>","logic_explanation_zh":"<concise explanation in Traditional Chinese>"}
   ],
   "xray_sentences": [${isA2Plus ? '' : `
     {
       "p_id":"p1",
       "sentence_idx":0,
-      "original_sentence":"exact sentence from p1",
-      "grammar_tag":"#分詞構句",
-      "formula":"Core grammar formula",
+      "grammar_tag":"#句型標籤",
+      "formula":"<core grammar formula>",
       "core_trunk_en":"",
       "core_trunk_zh":"",
       "sentence_evolution":{"basic_version":"","upgrade_steps_zh":["① ..."]},
       "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
-      "sentence_vocab":[],
-      "why_used_zh":"40字內",
-      "anti_literal_tip_zh":"40字內",
+      "why_used_zh":"<under 40 Traditional Chinese chars>",
+      "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
       "grammar_tip_zh":"",
       "portable_examples":[{"scene":"日常","en":"","zh":""}]
     }`}
-  ],
-  "curated_picks": [
-    {
-      "target_vault": "word|idiom|grammar",
-      "expr": "high-value word, collocation/idiom, or grammar formula (cap at 5-6 items)",
-      "zh": "自然繁中釋義",
-      "casual_alt": "口語平替",
-      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
-      "tag": "optional vault tag",
-      "grammar_node_id": "G12",
-      "example_en": "exact sentence or natural example",
-      "why_used_zh": "40字內說明",
-      "is_regional_slang": false,
-      "region_badge": ""
-    }
-  ],
-  "meta_tags": {
-    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'gb_us'}",
-    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-US'])},
-    "persona_dynamic": "",
-    "topic": "",
-    "conflict_type": "",
-    "vibe": "${div.pickedSeed?.vibe || ''}",
-    "characters": [],
-    "regional_idioms": []
-  }
+  ]
 }
 ```
 
@@ -563,78 +541,79 @@ ${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "segments" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize or force every line to act out the card; keep everyday/workplace pacing natural with room to breathe.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
-CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
+CRITICAL: In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text" (for linking/weak-form dictation). Do NOT output "cloze_template" or "meta_tags".
+CRITICAL: For "toeic_questions" and "part5_quiz", output "answerIndex" (0-based integer into "options").
+Valid grammar node IDs for "grammar_ids" and "grammar_node_id": ${grammarNodesRef}
 Return ONLY pure JSON:
 {
+  "_scene_card": {
+    "relationship": "<concise relationship between speakers>",
+    "friction_or_goal": "<concise immediate small issue or info exchange>",
+    "vibe": "<concise overall mood>"
+  },
   "title": "",
   "track": "${examTrack}",
   "level": "${examLevel}",
-  "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
+  "register_tone": "<concise setting & tone label in Traditional Chinese>",
   "grammar_ids": ["<valid_node_id>"],
-  "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
-  "_scene_card": {
-    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
-    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
-    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
-  },
+  "speakers": {"A":{"name":"<speaker A name>","accent":"<locale>","accent_label":"<flag + region>"},"B":{"name":"<speaker B name>","accent":"<locale>","accent_label":"<flag + region>"}},
   "segments": [
     {
       "seg_id":"s1",
       "speaker":"A",
       "text":"",
-      "cloze_template":"exact same text with 2-3 linking/weak-form/idiom spots wrapped in {{...}}, e.g. I {{should have}} checked {{the}} file",
-      "pronunciation_breakdown":"🎧 1句點出該段連音、弱讀或英澳口音特色及容易漏聽原因（40字內）",
-      "segment_vocab":[
-        {"word":"exact word/phrase in text","lemma":"base form","pos":"adj./phr. v.","level":"B2","zh_def":"精準台灣口語釋義（20字內）","register_contrast":"道地語感與平替（如：平替 exhausted）","collocation_chunk":"1個高頻搭配語塊"}
-      ],
+      "cloze_words":["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
+      "pronunciation_breakdown":"🎧 <under 40 Traditional Chinese chars>",
       "portable_pattern":{
         "grammar_tag":"#句型標籤",
-        "grammar_node_id":"G12",
-        "formula":"Core spoken skeleton formula",
-        "why_used_zh":"母語者為何這樣說（40字內）",
-        "anti_literal_tip_zh":"防直譯提醒（40字內）",
+        "grammar_node_id":"<valid_node_id>",
+        "formula":"<core spoken skeleton formula>",
+        "why_used_zh":"<under 40 Traditional Chinese chars>",
+        "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
         "portable_examples":[
-          {"scene":"職場","en":"Reusable workplace example","zh":"自然繁中翻譯"},
-          {"scene":"日常","en":"Reusable everyday example","zh":"自然繁中翻譯"}
+          {"scene":"職場","en":"<reusable workplace example>","zh":"<natural Traditional Chinese>"},
+          {"scene":"日常","en":"<reusable everyday example>","zh":"<natural Traditional Chinese>"}
         ]
       },
       "part5_quiz":{
         "question":"Optional TOEIC Part 5 4-choice sentence testing this segment's grammar",
         "options":["optA","optB","optC","optD"],
-        "answer":"exact winning option",
-        "tip":"25字內繁中解題關鍵"
+        "answerIndex":0,
+        "tip":"<under 25 Traditional Chinese chars>"
       }
     }
   ],
-  "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answer":"exact option","answer_seg_id":"s2"}],
+  "highlights": [
+    {
+      "expr": "<high-value word or spoken phrase from the audio>",
+      "lemma": "<base form>",
+      "pos": "<pos>",
+      "zh": "<concise Taiwanese Mandarin meaning>",
+      "collocation": "<natural collocation>",
+      "casual_alt": "<everyday casual alternative>",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "grammar_node_id": "<valid_node_id>",
+      "why_used_zh": "<under 40 Traditional Chinese chars>",
+      "roles": ["glossary", "curated"]
+    }
+  ],
+  "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answerIndex":0,"answer_seg_id":"s2"}],
   "ielts_notes": {"topic_heading":"","bullets":[{"b_id":"B1","prefix":"","blank_answer":"","accepted_variants":[""],"suffix":"","answer_seg_id":"s2"}]},
-  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"concise Traditional Chinese explanation"}],
+  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"<concise Traditional Chinese explanation>"}],
   "real_life_uses": [
     {
-      "phrase": "practical idiom/collocation from the audio (e.g. take you up on that)",
-      "meaning_zh": "簡短繁中語意（3-8字）",
-      "tone_tag": "語氣標籤（如：輕鬆職場口語）",
-      "plain_alt": "普通說法對照（如：用 see how it goes 對比 pans out）",
+      "phrase": "<practical idiom/collocation from the audio>",
+      "meaning_zh": "<3-8 Traditional Chinese chars>",
+      "tone_tag": "<concise tone tag>",
+      "plain_alt": "<plain everyday alternative>",
       "prompt_en": "Short everyday/workplace A line",
       "prompt_zh": "繁中翻譯",
       "reply_en": "Natural B reply using the exact phrase",
       "reply_zh": "繁中翻譯"
     }
   ],
-  "connected_speech": [{"phrase":"should have / kind of","sound_hint":"/ʃʊdəv/ /kaɪndə/","tip_zh":"連音與弱讀解析（繁中）"}],
-  "turning_points": [{"signal":"however / actually / might","explanation_zh":"轉折或語氣態度考點（繁中）"}],
-  "curated_picks": [ /* 同閱讀模組 curated_picks 結構：target_vault, expr, zh, casual_alt, reason_badge, tag, grammar_node_id, example_en, why_used_zh, is_regional_slang, region_badge */ ],
-  "meta_tags": {
-    "accent_pair": "${div.pickedSeed?.accentPair?.id || 'gb_au'}",
-    "voice_locales": ${JSON.stringify(div.pickedSeed?.locales || ['en-GB', 'en-AU'])},
-    "persona_dynamic": "",
-    "topic": "",
-    "conflict_type": "",
-    "vibe": "${div.pickedSeed?.vibe || ''}",
-    "characters": [],
-    "regional_idioms": [],
-    "grammar_ids": []
-  }
+  "connected_speech": [{"phrase":"<linked phrase>","sound_hint":"<IPA or sound hint>","tip_zh":"<Traditional Chinese tip>"}],
+  "turning_points": [{"signal":"<turning signal>","explanation_zh":"<Traditional Chinese explanation>"}]
 }
 Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.
 ```

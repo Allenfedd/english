@@ -167,11 +167,11 @@ window.DTReading = (() => {
       if (Array.isArray(data.xray_sentences)) {
         data.xray_sentences = data.xray_sentences.map(x => {
           if (!x || typeof x !== 'object') return x;
-          const idx = typeof x.sentence_idx === 'number' ? x.sentence_idx : -1;
-          if (idx >= 0 && sentTexts[idx]) {
+          const idx = (x.sentence_idx !== undefined && x.sentence_idx !== null && x.sentence_idx !== '') ? Number(x.sentence_idx) : -1;
+          if (Number.isInteger(idx) && idx >= 0 && sentTexts[idx]) {
             const orig = String(x.original_sentence || '').trim();
             if (!orig || !allParaText.includes(orig)) {
-              return { ...x, original_sentence: sentTexts[idx], p_id: data.sentences[idx]?.p || x.p_id || 'p1' };
+              return { ...x, sentence_idx: idx, original_sentence: sentTexts[idx], p_id: data.sentences[idx]?.p || x.p_id || 'p1' };
             }
           }
           return x;
@@ -453,7 +453,7 @@ window.DTReading = (() => {
 
       const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
 
-      const prompt = `Generate Stage 1 of a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, and unified highlights.
+      const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and ${isA2Plus ? 'key takeaways' : 'X-ray sentence breakdowns'}.
 ${topicRule}
 ${personalizationBlock}
 ${div.promptBlock}
@@ -462,9 +462,9 @@ CRITICAL RULES:
 2. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
 3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
-5. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker"' : '2-3 "blocker"'} for pre-reading). Include "lemma" when inflected.
+5. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker"' : '2-3 "blocker"'} for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
 6. For "questions", output "answerIndex" (0-based integer into "options"), "evidence_sentence_idx" (0-based index into "sentences"), and optional "evidence_quote".
-7. Return valid JSON ONLY. Do NOT output "paragraphs", "xray_sentences", or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
+7. ${isA2Plus ? 'For A2+: set "xray_sentences": [], keep "highlights" to 3-4 items, and omit "paraphrase_pairs".' : 'Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array.'} Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
 {
   "_angle_card": {
@@ -494,7 +494,11 @@ Return ONLY pure JSON:
       "pos": "<pos>",
       "zh": "<concise Taiwanese Mandarin meaning>",
       "collocation": "<natural collocation>",
-      "roles": ["glossary"]
+      "casual_alt": "<everyday casual alternative>",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "grammar_node_id": "<valid_node_id>",
+      "why_used_zh": "<under 40 Traditional Chinese chars>",
+      "roles": ["glossary", "curated"]
     }
   ],
   "read_to_speak_prompt_zh": "${isA2Plus ? '用 1 句簡單英文說出這篇在講什麼' : '<Traditional Chinese oral summary prompt>'}",
@@ -502,6 +506,22 @@ Return ONLY pure JSON:
   "read_to_speak_anti_literal_zh": "<1 short anti-literal guidance in Traditional Chinese>",
   "questions": [
     {"q_id":"Q1","type":"${isA2Plus ? 'MC' : 'TFNG or MC'}","question":"","options":["..."],"answerIndex":0,"evidence_p_id":"p1","evidence_sentence_idx":0,"evidence_quote":"<optional verbatim substring>","logic_explanation_zh":"<concise explanation in Traditional Chinese>"}
+  ],
+  "xray_sentences": [${isA2Plus ? '' : `
+    {
+      "p_id":"p1",
+      "sentence_idx":0,
+      "grammar_tag":"#句型標籤",
+      "formula":"<core grammar formula>",
+      "core_trunk_en":"",
+      "core_trunk_zh":"",
+      "sentence_evolution":{"basic_version":"","upgrade_steps_zh":["① ..."]},
+      "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
+      "why_used_zh":"<under 40 Traditional Chinese chars>",
+      "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
+      "grammar_tip_zh":"",
+      "portable_examples":[{"scene":"日常","en":"","zh":""}]
+    }`}
   ]
 }`;
       const customUserTopic = String(customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '').trim();
@@ -537,7 +557,6 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         searchPromptOverride: smartNewsSearchPrompt || undefined,
         signal: genAbortCtrl.signal
       });
-      res._stage3Loaded = false;
       res.meta_tags = {
         accent_pair: div.pickedSeed?.accentPair?.id || 'gb_us',
         voice_locales: div.pickedSeed?.locales || ['en-US'],
@@ -1208,65 +1227,6 @@ ${raw}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  let stage3Loading = false;
-
-  async function ensureReadingStage3Loaded() {
-    if (!article || article._stage3Loaded !== false || stage3Loading || !C().getApiKey()) return;
-    if (!Array.isArray(article.sentences) || !article.sentences.length) return;
-    stage3Loading = true;
-    render();
-    try {
-      const isA2Plus = article.level === 'A2+';
-      const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
-      const numberedSents = article.sentences.map((s, i) => `[${i}] ${(s.chunks || []).join(' ')}`).join('\n');
-      const prompt = `Generate Stage 3 review extras for this ${article.track || 'DAILY'} (${article.level || 'B2'}) passage:
-${numberedSents}
-Valid grammar node IDs: ${grammarNodesRef}
-Return ONLY pure JSON:
-{
-  "xray_sentences": [${isA2Plus ? '' : `
-    {
-      "p_id":"p1",
-      "sentence_idx":0,
-      "grammar_tag":"#句型標籤",
-      "formula":"<core grammar formula>",
-      "core_trunk_en":"",
-      "core_trunk_zh":"",
-      "sentence_evolution":{"basic_version":"","upgrade_steps_zh":["① ..."]},
-      "chunks":[{"en":"","zh":"","role":"core|modifier|connector"}],
-      "why_used_zh":"<under 40 Traditional Chinese chars>",
-      "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
-      "grammar_tip_zh":"",
-      "portable_examples":[{"scene":"日常","en":"","zh":""}]
-    }`}
-  ],
-  "curated_picks": [
-    {
-      "target_vault": "word|idiom|grammar",
-      "expr": "<high-value word, collocation/idiom, or grammar formula (2-5 items)>",
-      "zh": "<natural Taiwanese Mandarin meaning>",
-      "casual_alt": "<everyday casual alternative>",
-      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
-      "grammar_node_id": "<valid_node_id>",
-      "example_en": "<exact sentence or natural example>",
-      "why_used_zh": "<under 40 Traditional Chinese chars>"
-    }
-  ]
-}`;
-      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', coachProfile: 'feedback', maxOutputTokens: 6144 });
-      if (Array.isArray(res?.xray_sentences)) article.xray_sentences = res.xray_sentences;
-      if (Array.isArray(res?.curated_picks)) article.curated_picks = res.curated_picks;
-      article._stage3Loaded = true;
-      normalizeCompactArticle(article);
-      if (examLongRecId) await C().saveIdbHistoryPatch?.('reading', examLongRecId, article);
-    } catch (e) {
-      // Non-fatal: keep Stage 3 readable with Stage 1 highlights & lit_zh
-    } finally {
-      stage3Loading = false;
-      render();
-    }
-  }
-
   function setStage(n) {
     stopSystemReader();
     if (n !== 1) stopReadTimer();
@@ -1280,9 +1240,6 @@ Return ONLY pure JSON:
           article._mapInputRecorded = true;
           C().showToast(`🗺️ 已為文法地圖 [${gids.join('、')}] 累計實戰輸入 +1`);
         }
-      }
-      if (article && article._stage3Loaded === false) {
-        ensureReadingStage3Loaded();
       }
     }
     render();
@@ -2141,7 +2098,6 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           </div>
 
           <!-- Row 2: Dynamic sub-toolbar with consistent min-height -->
-          ${stage3Loading ? `<div class="text-[11px] px-3 py-1.5 rounded-xl font-medium" style="background:var(--accent-soft);color:var(--accent-hover);">✨ 正在背景補齊長難句 X-ray 與教練精選（本文與意群已可立即閱讀）...</div>` : ''}
           <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-white/[0.06] min-h-[50px]" style="background:var(--elevated);">
             ${isScaffoldView ? `
               <div class="flex items-center gap-1.5">

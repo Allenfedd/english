@@ -299,8 +299,6 @@ window.DTListening = (() => {
     };
   }
 
-  let stage3Loading = false;
-
   function normalizeListeningPack(data) {
     if (!data || typeof data !== 'object') return data;
     if (Array.isArray(data.segments)) {
@@ -499,7 +497,9 @@ window.DTListening = (() => {
         ? C().buildDiversityDirective('listening', { useNews, customTopic: customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '' })
         : { promptBlock: '', pickedSeed: { locales: ['en-GB', 'en-AU'] } };
 
-      const prompt = `Generate Stage 1 of a realistic ${examTrack} listening practice pack (${examLevel} level).
+      const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
+
+      const prompt = `Generate a realistic ${examTrack} listening practice pack (${examLevel} level).
 ${C().getAccentPromptInstruction()}
 ${personalBlock}
 ${formatRule}
@@ -507,7 +507,9 @@ ${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "segments" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize or force every line to act out the card; keep everyday/workplace pacing natural with room to breathe.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
-CRITICAL: For "toeic_questions", output "answerIndex" (0-based integer into "options"). Do NOT output "cloze_template", "segment_vocab", "portable_pattern", "part5_quiz", "curated_picks", or "meta_tags" in Stage 1.
+CRITICAL: In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text" (for linking/weak-form dictation). Do NOT output "cloze_template" or "meta_tags".
+CRITICAL: For "toeic_questions" and "part5_quiz", output "answerIndex" (0-based integer into "options").
+Valid grammar node IDs for "grammar_ids" and "grammar_node_id": ${grammarNodesRef}
 Return ONLY pure JSON:
 {
   "_scene_card": {
@@ -525,7 +527,26 @@ Return ONLY pure JSON:
     {
       "seg_id":"s1",
       "speaker":"A",
-      "text":""
+      "text":"",
+      "cloze_words":["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
+      "pronunciation_breakdown":"🎧 <under 40 Traditional Chinese chars>",
+      "portable_pattern":{
+        "grammar_tag":"#句型標籤",
+        "grammar_node_id":"<valid_node_id>",
+        "formula":"<core spoken skeleton formula>",
+        "why_used_zh":"<under 40 Traditional Chinese chars>",
+        "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
+        "portable_examples":[
+          {"scene":"職場","en":"<reusable workplace example>","zh":"<natural Traditional Chinese>"},
+          {"scene":"日常","en":"<reusable everyday example>","zh":"<natural Traditional Chinese>"}
+        ]
+      },
+      "part5_quiz":{
+        "question":"Optional TOEIC Part 5 4-choice sentence testing this segment's grammar",
+        "options":["optA","optB","optC","optD"],
+        "answerIndex":0,
+        "tip":"<under 25 Traditional Chinese chars>"
+      }
     }
   ],
   "highlights": [
@@ -535,13 +556,32 @@ Return ONLY pure JSON:
       "pos": "<pos>",
       "zh": "<concise Taiwanese Mandarin meaning>",
       "collocation": "<natural collocation>",
-      "roles": ["glossary"]
+      "casual_alt": "<everyday casual alternative>",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "grammar_node_id": "<valid_node_id>",
+      "why_used_zh": "<under 40 Traditional Chinese chars>",
+      "roles": ["glossary", "curated"]
     }
   ],
   "toeic_questions": [{"q_id":"Q1","question":"","options":["A","B","C","D"],"answerIndex":0,"answer_seg_id":"s2"}],
   "ielts_notes": {"topic_heading":"","bullets":[{"b_id":"B1","prefix":"","blank_answer":"","accepted_variants":[""],"suffix":"","answer_seg_id":"s2"}]},
-  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"<concise Traditional Chinese explanation>"}]
-}`;
+  "xray_highlights": [{"seg_id":"s2","type":"signpost|trap|paraphrase","exact_quote":"exact quote","note_zh":"<concise Traditional Chinese explanation>"}],
+  "real_life_uses": [
+    {
+      "phrase": "<practical idiom/collocation from the audio>",
+      "meaning_zh": "<3-8 Traditional Chinese chars>",
+      "tone_tag": "<concise tone tag>",
+      "plain_alt": "<plain everyday alternative>",
+      "prompt_en": "Short everyday/workplace A line",
+      "prompt_zh": "繁中翻譯",
+      "reply_en": "Natural B reply using the exact phrase",
+      "reply_zh": "繁中翻譯"
+    }
+  ],
+  "connected_speech": [{"phrase":"<linked phrase>","sound_hint":"<IPA or sound hint>","tip_zh":"<Traditional Chinese tip>"}],
+  "turning_points": [{"signal":"<turning signal>","explanation_zh":"<Traditional Chinese explanation>"}]
+}
+Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
       const customListenTopic = String(customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '').trim();
       let listenSearchPrompt = '';
       if (useNews) {
@@ -561,7 +601,6 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         signal: genAbortCtrl.signal
       });
       if (!res || !Array.isArray(res.segments) || !res.segments.length) throw new Error('音訊段落格式異常，請重試');
-      res._stage3Loaded = false;
       const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
       if (res.speakers?.A) res.speakers.A.accent = normLoc(res.speakers.A.accent || div.pickedSeed?.locales?.[0]);
       if (res.speakers?.B) res.speakers.B.accent = normLoc(res.speakers.B.accent || div.pickedSeed?.locales?.[1]);
@@ -1473,64 +1512,6 @@ Return ONLY pure JSON:
     }
   }
 
-  async function ensureListeningStage3Loaded() {
-    if (!pack || pack._examLong || pack._stage3Loaded !== false || stage3Loading || !C().getApiKey()) return;
-    if (!Array.isArray(pack.segments) || !pack.segments.length) return;
-    stage3Loading = true;
-    render();
-    try {
-      const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
-      const segList = pack.segments.map(s => `${s.seg_id} (${s.speaker}): ${s.text}`).join('\n');
-      const prompt = `Generate Stage 3 review extras for this ${pack.track || 'TOEIC'} (${pack.level || 'B2'}) listening dialogue:
-${segList}
-Valid grammar node IDs: ${grammarNodesRef}
-CRITICAL: "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's text (for linking/weak-form dictation).
-Return ONLY pure JSON:
-{
-  "segment_extras": [
-    {
-      "seg_id": "s1",
-      "cloze_words": ["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
-      "pronunciation_breakdown": "🎧 <under 40 Traditional Chinese chars>",
-      "portable_pattern": {
-        "grammar_tag": "#句型標籤",
-        "grammar_node_id": "<valid_node_id>",
-        "formula": "<core spoken skeleton formula>",
-        "why_used_zh": "<under 40 Traditional Chinese chars>",
-        "anti_literal_tip_zh": "<under 40 Traditional Chinese chars>",
-        "portable_examples": [{"scene":"職場","en":"","zh":""},{"scene":"日常","en":"","zh":""}]
-      },
-      "part5_quiz": {"question":"","options":["optA","optB","optC","optD"],"answerIndex":0,"tip":"<under 25 Traditional Chinese chars>"}
-    }
-  ],
-  "real_life_uses": [{"phrase":"","meaning_zh":"","tone_tag":"","plain_alt":"","prompt_en":"","prompt_zh":"","reply_en":"","reply_zh":""}],
-  "connected_speech": [{"phrase":"","sound_hint":"","tip_zh":""}],
-  "turning_points": [{"signal":"","explanation_zh":""}],
-  "curated_picks": [{"target_vault":"word|idiom|grammar","expr":"","zh":"","casual_alt":"","reason_badge":"","grammar_node_id":"<valid_node_id>","example_en":"","why_used_zh":"<under 40 Traditional Chinese chars>"}]
-}`;
-      const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', coachProfile: 'feedback', maxOutputTokens: 8192 });
-      if (Array.isArray(res?.segment_extras)) {
-        const extraMap = new Map(res.segment_extras.map(x => [x.seg_id, x]));
-        pack.segments = pack.segments.map(seg => {
-          const ex = extraMap.get(seg.seg_id);
-          return ex ? { ...seg, ...ex } : seg;
-        });
-      }
-      if (Array.isArray(res?.real_life_uses)) pack.real_life_uses = res.real_life_uses;
-      if (Array.isArray(res?.connected_speech)) pack.connected_speech = res.connected_speech;
-      if (Array.isArray(res?.turning_points)) pack.turning_points = res.turning_points;
-      if (Array.isArray(res?.curated_picks)) pack.curated_picks = res.curated_picks;
-      pack._stage3Loaded = true;
-      normalizeListeningPack(pack);
-      if (examLongRecId) await C().saveIdbHistoryPatch?.('listening', examLongRecId, pack);
-    } catch (e) {
-      // Non-fatal: keep Stage 3 transcript playable
-    } finally {
-      stage3Loading = false;
-      render();
-    }
-  }
-
   function submitStage2() {
     clearAllTimers();
     stage = 3;
@@ -1542,9 +1523,6 @@ Return ONLY pure JSON:
     }
     C().saveState();
     C().renderGlobalMetrics();
-    if (pack && pack._stage3Loaded === false) {
-      ensureListeningStage3Loaded();
-    }
     render();
   }
 
