@@ -437,7 +437,7 @@ Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
-1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English (natural contractions and phrasal verbs appropriate to each speaker's assigned accent—e.g. I'm/we're; reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
 3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" and "used_target_idioms" arrays.
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
@@ -448,6 +448,7 @@ ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency prac
 7. ${C().getAccentPromptInstruction()}
 8. Include a "bonus_improv_line" spoken by Speaker A at the very end that throws an unexpected fun twist / follow-up question for Speaker B to improvise.
 9. "episode_summary" must be under 90 Chinese characters summarizing what happened for future sitcom continuity.
+10. SCENE CARD RULE: Fill "_scene_card" FIRST, then write "dialogue" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize into soap-opera conflict or force every line to spell it out; keep realistic everyday/workplace pacing with room to breathe.
 
 Return strict JSON ONLY matching this exact schema:
 {
@@ -476,6 +477,11 @@ Return strict JSON ONLY matching this exact schema:
       "collocation_chunk": "1個最常連用的搭配語塊（如 completely swamped with work）"
     }
   ],
+  "_scene_card": {
+    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
+    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
+    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
+  },
   "dialogue": [
     {
       "turn": 1,

@@ -458,6 +458,7 @@ ${personalBlock}
 ${formatRule}
 ${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
+SCENE CARD RULE: Fill "_scene_card" FIRST, then write "segments" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize or force every line to act out the card; keep everyday/workplace pacing natural with room to breathe.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
 CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
 Return ONLY pure JSON:
@@ -468,6 +469,11 @@ Return ONLY pure JSON:
   "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
   "grammar_ids": ["<valid_node_id>"],
   "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
+  "_scene_card": {
+    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
+    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
+    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
+  },
   "segments": [
     {
       "seg_id":"s1",
@@ -644,7 +650,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the scenario. Convey naturalness through word choice and direct reactions—do not pad lines with repetitive filler openers.
-CHINESE OUTPUT RULE: All Traditional Chinese fields (setGistZh, translations, keyPoints, structure, explanationZh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line fields under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
+CHINESE OUTPUT RULE: All Traditional Chinese fields (setGistZh, explanationZh, keyPoints, structure, evidenceBreakdown.zh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line notes under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
 3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
 CRITICAL: Keep JSON compact. Do NOT generate translations or grammar breakdowns in the initial payload.
 For "blank" questions, set "options": [] and provide the exact 1-2 word answer in "answerText".
@@ -661,6 +667,7 @@ Return ONLY pure JSON matching this schema:
     {
       "setIndex": 1,
       "contextLabel": "Set 1 · 辦公室排程討論",
+      "scene_note": "簡短一句：誰跟誰、要處理什麼小事",
       "setGistZh": "這組對話／獨白的一句簡明繁中大意",
       "speakers": [{"id": "A", "name": "Alex", "accent": "en-US"}],
       "segments": [{"segIndex": 0, "speaker": "A", "text": "Spoken line..."}],

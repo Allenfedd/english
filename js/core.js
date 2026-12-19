@@ -944,7 +944,7 @@ window.DTCore = (() => {
 4. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
    - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese (e.g. translate "mate" as 「老兄」「兄弟」 or omit naturally, NEVER 「夥伴」).
 5. STRICT ACCENT & LEXICAL ISOLATION (地區用字隔離):
-   - Strictly isolate each speaker's regional vocabulary and spelling by their assigned accent: US speakers MUST NEVER use UK/AU slang (such as reckon, knackered, mate, bloke, cheers); UK/AU speakers should prioritize authentic local phrasing and British/Australian spelling.
+   - Strictly match each speaker's vocabulary, idioms, and spelling to their assigned region. Never mix region-specific slang or casual contractions from one English variety into another speaker's lines. Vary expressions naturally instead of relying on the same few stereotyped regional markers.
 6. CONCISE UI LENGTH CAP (字數上限防呆):
    - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
 
@@ -2506,6 +2506,23 @@ window.DTCore = (() => {
     if (recentTitles.length) {
       lines.push(`DO NOT repeat or overlap with these recently practiced titles: ${recentTitles.map(t => `"${t}"`).join(', ')}.`);
     }
+    try {
+      const hist = getGenHistory(kind).slice(0, 5);
+      const idiomSet = new Set();
+      for (const h of hist) {
+        const arr = Array.isArray(h?.meta_tags?.regional_idioms)
+          ? h.meta_tags.regional_idioms
+          : (Array.isArray(h?.regional_idioms) ? h.regional_idioms : []);
+        for (const expr of arr) {
+          const clean = String(expr || '').trim();
+          if (clean) idiomSet.add(clean);
+        }
+      }
+      const recentIdioms = [...idiomSet];
+      if (recentIdioms.length > 0) {
+        lines.push(`Avoid repeating these recently used regional expressions (let them cool down for a few sessions): ${recentIdioms.join(', ')}.`);
+      }
+    } catch (e) {}
     if (pickedWords.length) {
       lines.push(`Naturally weave 2-3 of these learner review words/phrases into the text if they fit smoothly and naturally: ${pickedWords.join(', ')}.`);
     }

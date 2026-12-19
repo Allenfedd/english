@@ -428,28 +428,33 @@ CRITICAL RULES:
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
 5. For "xray_sentences", provide 0-based "sentence_idx" referencing the "sentences" array (and optionally "original_sentence"). For "questions", provide "evidence_sentence_idx" (0-based into "sentences") and a verbatim "evidence_quote" from that sentence.
 6. Return valid JSON ONLY. Do NOT output a "paragraphs" array (it is reconstructed from "sentences").${isA2Plus ? ' For A2+: set "xray_sentences": [], keep "curated_picks" to 2-3 items, keep "key_blockers" to 1-2 items, and omit "paraphrase_pairs".' : ''} Escape any double quotes inside text values as \\" (or use single quotes).
+7. ANGLE CARD RULE: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés.
 Return ONLY pure JSON:
 {
   "title": "",
   "track": "${aiTrack}",
   "level": "${aiLevel}",
-  "register_tone": "簡短體裁與語氣定位（如：☕ 日常生活故事 ｜ 親切口語）",
+  "register_tone": "<concise genre & tone label in Traditional Chinese>",
   "word_count": ${Math.round((wordMin + wordMax) / 2)},
   "grammar_ids": ["<valid_node_id>"],
   "summary_zh": "2句繁中情境梗概（約40字內，不劇透結局）",
   "key_blockers": [
-    { "t": "key blocker term", "pos": "v./n./adj.", "zh": "簡短繁中釋義" }
+    { "t": "<key blocker term>", "pos": "<pos>", "zh": "<concise Traditional Chinese meaning>" }
   ],
+  "_angle_card": {
+    "tension": "簡短一句：這篇想呈現的兩難衝突或反直覺現象",
+    "tone": "簡短一句：文章語氣定位（如冷靜調查、客觀評論、帶點幽默的觀察）"
+  },
   "sentences": [
     {
       "p": "p1",
-      "chunks": ["I literally told you", "not to put off", "seeing a doctor."],
+      "chunks": ["<sense chunk 1>", "<sense chunk 2>", "<sense chunk 3 with ending punctuation.>"],
       "core_idx": [0],
-      "lit_zh": "我真的告訴過你 / 不要延後 / 看醫生",
-      "nat_zh": "我明明就叫你別拖著不看醫生。",
+      "lit_zh": "<chunk 1 literal zh> / <chunk 2 literal zh> / <chunk 3 literal zh>",
+      "nat_zh": "<natural Taiwanese Mandarin translation, or null if identical to lit_zh>",
       "glosses": [
-        { "t": "put off", "zh": "延後、拖延", "hl": 1 },
-        { "t": "doctor", "zh": "醫生", "hl": 0 }
+        { "t": "<high-value term>", "zh": "<concise Traditional Chinese meaning>", "hl": 1 },
+        { "t": "<supporting term>", "zh": "<concise Traditional Chinese meaning>", "hl": 0 }
       ],
       "g": ["<valid_node_id>"]
     }
@@ -623,7 +628,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the document/article type (workplace-neutral or editorial/academic). Do not pad text with repetitive filler openers.
-CHINESE OUTPUT RULE: All Traditional Chinese fields (paragraphGistsZh, translations, keyPoints, structure, explanationZh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line fields under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
+CHINESE OUTPUT RULE: All Traditional Chinese fields (paragraphGistsZh, explanationZh, keyPoints, structure, evidenceBreakdown.zh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line notes under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
 CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), 2-3 high-value "keySentences" across the passages with pre-generated breakdowns, and questions with "evidenceBreakdown".
 For "tfng" questions, set "options" to ["True", "False", "Not Given"].
 For "mcq" questions, provide 4 options.

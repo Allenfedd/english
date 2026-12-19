@@ -19,8 +19,8 @@
 3. **雙軌深度解析**：同時提供（a）口語／地區／語域語感，與（b）可遷移到職場或日常的萬用句型。
 4. **自然台灣繁體中文**：所有中文翻譯與解析必須像台灣人日常說話（例：`mate` 譯為「老兄／兄弟」或自然省略，**禁用「夥伴」**）。
 5. **地區用字與拼字嚴格隔離**：
-   * **美籍角色 (`en-US`)**：嚴禁使用英澳俚語（禁用 `reckon`, `knackered`, `mate`, `bloke`, `cheers`, `fortnight`, `heaps`, `Yeah, nah`, `Blimey`）。
-   * **英籍 (`en-GB`) / 澳籍 (`en-AU`) 角色**：自然使用當地詞彙與拼字，但**避免在 6 句短對話內過度堆砌刻板俚語**（例如 100 字內控制 2–3 個核心地區詞即可，避免像在炫技）。
+   * 嚴格匹配每位說話者的地區用字、慣用語與拼字；絕不將某個英語變體的地區俚語或隨性縮寫混入另一口音角色的台詞（如 `gonna` / `kinda` / `wanna` 僅限 `en-US` 隨性台詞，英澳角色請用 `I'm` / `we're`）。
+   * 避免反覆依賴少數幾個刻板地區標籤詞（建議自然輪替表達，並控制 100 字內僅 2–3 個核心地區詞）。
 6. **UI 字數上限防呆**：所有單行說明欄位（`nuance_zh`, `acting_cue_zh`, `why_used_zh`, `anti_literal_tip_zh`, `pronunciation_breakdown`, `grammar_tip`）必須精簡在 **40 個繁體中文字以內**。
 
 ### 1.2 反教科書與反雞湯鐵律（ANTI-CLICHÉ）
@@ -67,6 +67,7 @@
 
 ### 2.1 精讀模組（`reading`）
 
+* **先設視角卡 `_angle_card`**：在 `sentences` 之前先填寫選填欄位 `_angle_card`（`{ "tension": "兩難衝突或反直覺現象", "tone": "文章語氣定位" }`），再順著該視角撰寫文章，避開雜誌範文式雞湯結尾。
 * **字數標準**：`A2+` 為 `120–160` 字；`B1` 為 `160–220` 字；`B2 / C1` 為 `220–320` 字。
 * **跨欄位硬性約束（違反將導致 App 渲染錯位）**：
   1. `sentences[]` 必須依序涵蓋全文每一句，**標點符號必須黏在 chunk 尾端**，使 `chunks.join(" ")` 能完整還原原文。
@@ -83,6 +84,7 @@
 
 ### 2.2 精聽模組（`listening`）
 
+* **先設局 `_scene_card`**：在 `segments` 之前先填寫選填欄位 `_scene_card`（`{ "relationship", "friction_or_goal", "vibe" }`）定調起點，再順著寫對話，保持自然日常節奏與留白（不渲染於盲聽 UI）。
 * **跨欄位硬性約束**：
   1. `speakers` 角色設定（年齡、口音、關係）前後 100% 一致。
   2. **`cloze_template` 中每個 `{{...}}` 限 1–3 字，不可巢狀，移除所有 `{{` 與 `}}` 後必須與 `text` 逐字完全相同。**
@@ -91,6 +93,7 @@
 
 ### 2.3 微短劇模組（`drama`）
 
+* **先設局 `_scene_card`**：在 `dialogue` 之前先填寫選填欄位 `_scene_card`（`{ "relationship", "friction_or_goal", "vibe" }`）定調起點，保持自然日常/職場節奏、不硬演成八點檔（不渲染於廣播模式 UI）。
 * **跨欄位硬性約束**：
   1. **Role B 優先原則**：所有（或絕大多數）`target_words` 與 `target_idioms` 必須放進 **Speaker B** 的台詞裡（因為學習者在演戲模式會扮演 Role B），並將精確命中字串寫入 `used_target_words` / `used_target_idioms`。
   2. **演戲提示分流**：Role A 的 `acting_cue_zh` 與 `l2_anti_literal_hint` **留空字串 `""`**；Role B **必填**（情緒＋語速＋重音詞；防直譯對照）。
@@ -99,7 +102,7 @@
 
 ### 2.4 口說 3 關任務（`customMission`）
 
-* 單一 JSON 物件，含 `s1`（拆解跟讀）、`s2`（語塊重組，含 2 個教科書干擾項 `chips`）、`s3`（2-turn 真人角色扮演、`ideas1/2` 思路提示、以及 `fallbackSpoken` 與 `fallbackFormal` 雙語域範例）。
+* 單一 JSON 物件，可於 `s1` 之前附選填 `_scene_card`（`{ "relationship", "friction_or_goal", "vibe" }`）定調情境，含 `s1`（拆解跟讀）、`s2`（語塊重組，含 2 個教科書干擾項 `chips`）、`s3`（2-turn 真人角色扮演、`ideas1/2` 思路提示、以及 `fallbackSpoken` 與 `fallbackFormal` 雙語域範例）。
 
 ### 2.5 詞庫（`words`）
 

@@ -59,7 +59,7 @@ You are an elite bilingual English coach for Taiwanese learners (adapting strict
 4. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
    - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese (e.g. translate "mate" as 「老兄」「兄弟」 or omit naturally, NEVER 「夥伴」).
 5. STRICT ACCENT & LEXICAL ISOLATION (地區用字隔離):
-   - Strictly isolate each speaker's regional vocabulary and spelling by their assigned accent: US speakers MUST NEVER use UK/AU slang (such as reckon, knackered, mate, bloke, cheers); UK/AU speakers should prioritize authentic local phrasing and British/Australian spelling.
+   - Strictly match each speaker's vocabulary, idioms, and spelling to their assigned region. Never mix region-specific slang or casual contractions from one English variety into another speaker's lines. Vary expressions naturally instead of relying on the same few stereotyped regional markers.
 6. CONCISE UI LENGTH CAP (字數上限防呆):
    - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.
 ```
@@ -76,6 +76,7 @@ You are an elite bilingual English coach for Taiwanese learners (adapting strict
 ${topicAngle}
 ANTI-CLICHÉ & REALISM RULE: Include concrete details, realistic numbers/names, or a genuine dilemma/viewpoint tension. Avoid generic textbook summaries like "in conclusion, balance is important".
 DO NOT repeat or overlap with these recently practiced titles: ${recentTitles.map(t => `"${t}"`).join(', ')}.
+Avoid repeating these recently used regional expressions (let them cool down for a few sessions): ${recentIdioms.join(', ')}.
 Naturally weave 2-3 of these learner review words/phrases into the text if they fit smoothly and naturally: ${pickedWords.join(', ')}.
 If it fits smoothly and naturally, gently include 1 natural sentence illustrating "${weakGrammarTag}" for reinforcement.
 ```
@@ -83,6 +84,7 @@ If it fits smoothly and naturally, gently include 1 natural sentence illustratin
 - **動態變數說明**：
   - `topicAngle`：依優先序決定——(1) `useNews` 且有 `customKeyword`：`Search recent real-world news (last 7-14 days) about "${kw}" and base the content on a real, concrete recent event or trend.`；(2) `useNews` 無關鍵字：`Search recent real-world international news (last 7-14 days, tech, economy, lifestyle, or culture) and base the content on a real, concrete recent event or trend.`；(3) 有 `customKeyword`：`Focus specifically on this topic/keyword: "${kw}".`；(4) `TOPIC_POOLS[topicPref]` 隨機抽 1 條：`Angle/scenario inspiration: ...`；(5) 全域 `TOPIC_POOLS` 隨機抽 1 條：`Fresh angle inspiration (avoid clichés): ...`。
   - `recentTitles`：該 `kind` 最近 5 筆歷史標題（無紀錄時省略該行）。
+  - `recentIdioms`：從 `dt_gen_history[kind]` 最近 5 筆紀錄的 `meta_tags.regional_idioms` 彙整去重（無紀錄或為空時省略該行）。
   - `pickedWords`：從未封存單字庫隨機挑選最多 3 個到期（`dueWords`）或複習中（`reviewWords`）單字（無單字時省略該行）。
   - `weakGrammarTag`：從 `s.grammarStats` 篩選作答 `total >= 3`、`wrong >= 1` 且 `errorRate >= 0.3` 中錯誤率最高的文法標籤（無弱點時省略該行）。
 
@@ -164,28 +166,33 @@ CRITICAL RULES:
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
 5. For "xray_sentences", provide 0-based "sentence_idx" referencing the "sentences" array (and optionally "original_sentence"). For "questions", provide "evidence_sentence_idx" (0-based into "sentences") and a verbatim "evidence_quote" from that sentence.
 6. Return valid JSON ONLY. Do NOT output a "paragraphs" array (it is reconstructed from "sentences").${isA2Plus ? ' For A2+: set "xray_sentences": [], keep "curated_picks" to 2-3 items, keep "key_blockers" to 1-2 items, and omit "paraphrase_pairs".' : ''} Escape any double quotes inside text values as \" (or use single quotes).
+7. ANGLE CARD RULE: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés.
 Return ONLY pure JSON:
 {
   "title": "",
   "track": "${aiTrack}",
   "level": "${aiLevel}",
-  "register_tone": "簡短體裁與語氣定位（如：☕ 日常生活故事 ｜ 親切口語）",
+  "register_tone": "<concise genre & tone label in Traditional Chinese>",
   "word_count": ${Math.round((wordMin + wordMax) / 2)},
   "grammar_ids": ["<valid_node_id>"],
   "summary_zh": "2句繁中情境梗概（約40字內，不劇透結局）",
   "key_blockers": [
-    { "t": "key blocker term", "pos": "v./n./adj.", "zh": "簡短繁中釋義" }
+    { "t": "<key blocker term>", "pos": "<pos>", "zh": "<concise Traditional Chinese meaning>" }
   ],
+  "_angle_card": {
+    "tension": "簡短一句：這篇想呈現的兩難衝突或反直覺現象",
+    "tone": "簡短一句：文章語氣定位（如冷靜調查、客觀評論、帶點幽默的觀察）"
+  },
   "sentences": [
     {
       "p": "p1",
-      "chunks": ["I literally told you", "not to put off", "seeing a doctor."],
+      "chunks": ["<sense chunk 1>", "<sense chunk 2>", "<sense chunk 3 with ending punctuation.>"],
       "core_idx": [0],
-      "lit_zh": "我真的告訴過你 / 不要延後 / 看醫生",
-      "nat_zh": "我明明就叫你別拖著不看醫生。",
+      "lit_zh": "<chunk 1 literal zh> / <chunk 2 literal zh> / <chunk 3 literal zh>",
+      "nat_zh": "<natural Taiwanese Mandarin translation, or null if identical to lit_zh>",
       "glosses": [
-        { "t": "put off", "zh": "延後、拖延", "hl": 1 },
-        { "t": "doctor", "zh": "醫生", "hl": 0 }
+        { "t": "<high-value term>", "zh": "<concise Traditional Chinese meaning>", "hl": 1 },
+        { "t": "<supporting term>", "zh": "<concise Traditional Chinese meaning>", "hl": 0 }
       ],
       "g": ["<valid_node_id>"]
     }
@@ -272,7 +279,7 @@ Generate a lightweight ${type === 'toeic_multi' ? 'TOEIC multi-passage' : 'IELTS
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the document/article type (workplace-neutral or editorial/academic). Do not pad text with repetitive filler openers.
-CHINESE OUTPUT RULE: All Traditional Chinese fields (paragraphGistsZh, translations, keyPoints, structure, explanationZh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line fields under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
+CHINESE OUTPUT RULE: All Traditional Chinese fields (paragraphGistsZh, explanationZh, keyPoints, structure, evidenceBreakdown.zh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line notes under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
 CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), 2-3 high-value "keySentences" across the passages with pre-generated breakdowns, and questions with "evidenceBreakdown".
 For "tfng" questions, set "options" to ["True", "False", "Not Given"].
 For "mcq" questions, provide 4 options.
@@ -545,6 +552,7 @@ ${personalBlock}
 ${formatRule}
 ${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
+SCENE CARD RULE: Fill "_scene_card" FIRST, then write "segments" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize or force every line to act out the card; keep everyday/workplace pacing natural with room to breathe.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
 CRITICAL: Every {{...}} placeholder in cloze_template MUST contain 1 to 3 words, MUST NOT contain nested braces, and removing all {{ and }} MUST yield the exact character-for-character string as "text".
 Return ONLY pure JSON:
@@ -553,8 +561,13 @@ Return ONLY pure JSON:
   "track": "${examTrack}",
   "level": "${examLevel}",
   "register_tone": "簡短場合與語氣定位（如：☕ 朋友敘舊吐苦水 ｜ 倫敦沉穩語氣 vs. 雪梨快節奏連音）",
-  "grammar_ids": ["G11", "G12"],
+  "grammar_ids": ["<valid_node_id>"],
   "speakers": {"A":{"name":"","accent":"en-GB","accent_label":"🇬🇧 英國"},"B":{"name":"","accent":"en-AU","accent_label":"🇦🇺 澳洲"}},
+  "_scene_card": {
+    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
+    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
+    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
+  },
   "segments": [
     {
       "seg_id":"s1",
@@ -636,7 +649,7 @@ Generate a lightweight ${type === 'toeic_sets' ? 'TOEIC multi-set' : 'IELTS long
 SPEC: ${specText}
 ${div.promptBlock}
 REGISTER RULE: Match the register naturally to the scenario. Convey naturalness through word choice and direct reactions—do not pad lines with repetitive filler openers.
-CHINESE OUTPUT RULE: All Traditional Chinese fields (setGistZh, translations, keyPoints, structure, explanationZh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line fields under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
+CHINESE OUTPUT RULE: All Traditional Chinese fields (setGistZh, explanationZh, keyPoints, structure, evidenceBreakdown.zh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line notes under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
 3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
 CRITICAL: Keep JSON compact. Do NOT generate translations or grammar breakdowns in the initial payload.
 For "blank" questions, set "options": [] and provide the exact 1-2 word answer in "answerText".
@@ -653,6 +666,7 @@ Return ONLY pure JSON matching this schema:
     {
       "setIndex": 1,
       "contextLabel": "Set 1 · 辦公室排程討論",
+      "scene_note": "簡短一句：誰跟誰、要處理什麼小事",
       "setGistZh": "這組對話／獨白的一句簡明繁中大意",
       "speakers": [{"id": "A", "name": "Alex", "accent": "en-US"}],
       "segments": [{"segIndex": 0, "speaker": "A", "text": "Spoken line..."}],
@@ -726,7 +740,7 @@ Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
-1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English (natural contractions and phrasal verbs appropriate to each speaker's assigned accent—e.g. I'm/we're; reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (reserve gonna/kinda/wanna strictly for en-US casual lines, NEVER for en-GB/en-AU speakers). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
 3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode! Put exact matched strings in each turn's "used_target_words" and "used_target_idioms" arrays.
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
@@ -737,6 +751,7 @@ ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency prac
 7. ${C().getAccentPromptInstruction()}
 8. Include a "bonus_improv_line" spoken by Speaker A at the very end that throws an unexpected fun twist / follow-up question for Speaker B to improvise.
 9. "episode_summary" must be under 90 Chinese characters summarizing what happened for future sitcom continuity.
+10. SCENE CARD RULE: Fill "_scene_card" FIRST, then write "dialogue" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize into soap-opera conflict or force every line to spell it out; keep realistic everyday/workplace pacing with room to breathe.
 
 Return strict JSON ONLY matching this exact schema:
 {
@@ -765,6 +780,11 @@ Return strict JSON ONLY matching this exact schema:
       "collocation_chunk": "1個最常連用的搭配語塊（如 completely swamped with work）"
     }
   ],
+  "_scene_card": {
+    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
+    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
+    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
+  },
   "dialogue": [
     {
       "turn": 1,
@@ -890,6 +910,7 @@ ${C().getAccentPromptInstruction()}
 ${personalizationBlock}
 ${div.promptBlock}
 Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words). Match the register naturally to the topic and speakers—do not pad lines with repetitive filler openers.
+SCENE CARD RULE: Fill "_scene_card" FIRST, then write "s1", "s2", and "s3" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the starting tone—keep everyday/workplace pacing natural without over-dramatizing.
 Return ONLY pure JSON:
 {
   "id": "custom_1",
@@ -898,6 +919,11 @@ Return ONLY pure JSON:
   "level": "${level}",
   "chunks": ["chunk1","chunk2","chunk3","chunk4","chunk5"],
   "speaker": {"name":"Name","accent":"en-US","accent_label":"🇺🇸 美國"},
+  "_scene_card": {
+    "relationship": "簡短一句：兩人熟識度與關係定位（不寫長篇小傳）",
+    "friction_or_goal": "簡短一句：這段對話當下要處理的小事或微妙落差（允許無衝突的輕鬆交換資訊）",
+    "vibe": "簡短一句：整篇氣氛底色（如務實、冷幽默、略帶無奈）"
+  },
   "s1": {
     "title": "情境 A · short zh title",
     "parts": [{"type":"pattern|chunk|plain","text":"..."}],
