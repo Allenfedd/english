@@ -464,7 +464,7 @@ CRITICAL RULES:
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
 5. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker"' : '2-3 "blocker"'} for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
 6. For "questions", output "answerIndex" (0-based integer into "options"), "evidence_sentence_idx" (0-based index into "sentences"), and optional "evidence_quote".
-7. ${isA2Plus ? 'For A2+: set "xray_sentences": [], keep "highlights" to 3-4 items, and omit "paraphrase_pairs".' : 'Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array.'} Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
+7. ${isA2Plus ? 'For A2+: generate 1-2 simple, practical items in "xray_sentences" referencing 0-based "sentence_idx", keep "highlights" to 3-4 items, and omit "paraphrase_pairs".' : 'Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array.'} Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
 {
   "_angle_card": {
@@ -507,7 +507,7 @@ Return ONLY pure JSON:
   "questions": [
     {"q_id":"Q1","type":"${isA2Plus ? 'MC' : 'TFNG or MC'}","question":"","options":["..."],"answerIndex":0,"evidence_p_id":"p1","evidence_sentence_idx":0,"evidence_quote":"<optional verbatim substring>","logic_explanation_zh":"<concise explanation in Traditional Chinese>"}
   ],
-  "xray_sentences": [${isA2Plus ? '' : `
+  "xray_sentences": [
     {
       "p_id":"p1",
       "sentence_idx":0,
@@ -521,7 +521,7 @@ Return ONLY pure JSON:
       "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
       "grammar_tip_zh":"",
       "portable_examples":[{"scene":"日常","en":"","zh":""}]
-    }`}
+    }
   ]
 }`;
       const customUserTopic = String(customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '').trim();

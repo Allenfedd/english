@@ -78,7 +78,7 @@
   4. 若 `nat_zh` 與 `lit_zh` 幾乎相同，設為 `null`。
   5. `glosses[]` 排除 A1 基礎詞（`I`, `is`, `the`, `go`, `good`, `time`）；**全篇僅 5–6 個高價值詞設 `hl: 1`**；若 `t` 為變化形（過去式／複數等），**必填 `l`（原型）**。
   6. `questions[]` 必填 `evidence_sentence_idx`（0-based，對應 `sentences` 陣列索引）與逐字抄自原文的 `evidence_quote`。
-  7. `xray_sentences[]` 必填 `sentence_idx`（0-based）與逐字抄自原文的 `original_sentence`（`A2+` 設為 `[]`）。
+  7. `xray_sentences[]` 必填 `sentence_idx`（0-based）與逐字抄自原文的 `original_sentence`（`A2+` 產出 1–2 句簡單實用句型拆解，`B1+` 產出 2–3 句）。
 * **寫入 `_idbBlobs` 時必須補齊的衍生欄位**：
   * `paragraphs`: 將相同 `p` (`p1`, `p2`, `p3`) 的 `sentences` 合併為 `{ p_id, text, zh }`。
   * `vocab_glossary`: 彙整所有 `hl: 1` 的單字。
