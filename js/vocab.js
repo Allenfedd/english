@@ -12,7 +12,8 @@ window.DTVocab = (() => {
   let idiomTagFilter = 'ALL';
   let grammarVaultTagFilter = 'ALL';
   let grammarExamFilter = 'ALL'; // 'ALL' | 'TOEIC' | 'IELTS'
-  let vocabFilter = 'all'; // all | review | unreviewed | mastered | sentence_fix
+  let vocabFilter = 'active'; // active (review+unreviewed) | all | review | unreviewed | mastered | sentence_fix
+  let lastMarkedUndo = null; // { id, word, prevStatus } | null
   let levelFilter = 'ALL'; // ALL | A2+ | B1 | B2 | C1
   let grammarTagFilter = 'ALL'; // ALL | #關係子句 | ...
   let searchQuery = '';
@@ -99,7 +100,9 @@ window.DTVocab = (() => {
       if (sourceTab === 'daily' && !isPureDailyItem(item)) return false;
 
       const st = normStatus(item.status);
-      if (vocabFilter === 'review') {
+      if (vocabFilter === 'active') {
+        if (st === 'mastered') return false;
+      } else if (vocabFilter === 'review') {
         if (st !== 'review') return false;
       } else if (vocabFilter === 'unreviewed') {
         if (st !== 'unreviewed') return false;
@@ -217,6 +220,9 @@ window.DTVocab = (() => {
     const targetSt = normStatus(status);
     const nextSt = (curSt === targetSt) ? 'unreviewed' : targetSt;
     C().markItemStatus(id, nextSt);
+    lastMarkedUndo = (nextSt === 'mastered' && item && vocabFilter === 'active')
+      ? { id, word: item.word, prevStatus: curSt }
+      : null;
     const dueAfter = C().getDueCounts();
     if (dueAfter.fixCount + dueAfter.wordCount === 0) {
       C().markDailyTaskDone('vocab');
@@ -225,6 +231,21 @@ window.DTVocab = (() => {
     C().showToast(label);
     render();
     if (window.DTSpeaking) window.DTSpeaking.render();
+  }
+
+  function undoLastMark() {
+    if (!lastMarkedUndo) return;
+    const { id, word, prevStatus } = lastMarkedUndo;
+    lastMarkedUndo = null;
+    C().markItemStatus(id, prevStatus || 'unreviewed');
+    C().showToast(`↺ 已復原「${word}」`);
+    render();
+    if (window.DTSpeaking) window.DTSpeaking.render();
+  }
+
+  function dismissUndoBanner() {
+    lastMarkedUndo = null;
+    render();
   }
 
   function swipeAction(id, status) {
@@ -1154,10 +1175,11 @@ Return strict JSON ONLY:
     const isSwipe = s.vocabView === 'swipe';
 
     const filterChips = [
-      { id: 'all', label: '全部', count: scopedWordsOnly.length },
+      { id: 'active', label: '待學習', count: reviewTotal + unreviewedTotal },
       { id: 'review', label: '需複習', count: reviewTotal },
       { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
       { id: 'mastered', label: '已學會', count: scopedMasteredTotal },
+      { id: 'all', label: '全部', count: scopedWordsOnly.length },
       { id: 'sentence_fix', label: '口說錯句', count: fixTotal }
     ];
 
@@ -1337,7 +1359,8 @@ Return strict JSON ONLY:
       return;
     }
 
-    const activeFilterCount = (sourceTab !== 'real' ? 1 : 0) + (vocabFilter !== 'all' ? 1 : 0) + (levelFilter !== 'ALL' ? 1 : 0) + (grammarTagFilter !== 'ALL' ? 1 : 0) + (searchQuery.trim() ? 1 : 0);
+    const defaultTabFilter = sourceTab === 'all' ? 'all' : 'active';
+    const activeFilterCount = (vocabFilter !== defaultTabFilter ? 1 : 0) + (levelFilter !== 'ALL' ? 1 : 0) + (grammarTagFilter !== 'ALL' ? 1 : 0) + (searchQuery.trim() ? 1 : 0);
 
     root.innerHTML = `
       <div class="space-y-3">
@@ -1357,8 +1380,8 @@ Return strict JSON ONLY:
             ${(() => {
               const sc = due;
               const srcTabs = [
-                { id: 'daily', label: '每日詞庫', count: sc.daily.total },
-                { id: 'real', label: '實戰收藏', count: sc.real.total },
+                { id: 'daily', label: '每日詞庫', count: sc.daily.active },
+                { id: 'real', label: '實戰收藏', count: sc.real.active },
                 { id: 'all', label: '全部', count: sc.all.total }
               ];
               const curScope = sc[sourceTab] || sc.all;
@@ -1454,10 +1477,29 @@ Return strict JSON ONLY:
             })() : ''}
           </section>
 
+          ${lastMarkedUndo ? `
+            <div class="v5-card px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs fade-in" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);">
+              <span style="color:var(--fg-soft);">✓ 已將 <strong class="font-en" style="color:var(--fg);">${C().escapeHtml(lastMarkedUndo.word)}</strong> 移出待學清單（收進「已學會」）</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="DTVocab.undoLastMark()" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
+                  style="background:var(--accent-soft);color:var(--accent-hover);">復原</button>
+                <button type="button" onclick="DTVocab.dismissUndoBanner()" class="px-1.5 py-1 rounded-lg" style="color:var(--muted);">✕</button>
+              </div>
+            </div>
+          ` : ''}
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
             ${items.length ? items.map(renderCard).join('') : `
-              <div class="v5-card p-8 text-center text-sm font-zh lg:col-span-2" style="color:var(--muted);">
-                目前沒有符合條件的項目，試著切換篩選器或補貨新字！
+              <div class="v5-card p-8 text-center text-sm font-zh lg:col-span-2 space-y-2.5" style="color:var(--muted);">
+                ${(vocabFilter === 'active' && scopedMasteredTotal > 0 && !searchQuery.trim() && levelFilter === 'ALL') ? `
+                  <div>🎉 目前待學清單已清空！（本分頁已學會 ${scopedMasteredTotal} 個字）</div>
+                  <button type="button" onclick="DTVocab.setFilter('mastered')" class="btn-press px-3 py-1.5 rounded-xl text-xs font-semibold"
+                    style="background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);">
+                    查看已學會 (${scopedMasteredTotal})
+                  </button>
+                ` : `
+                  <div>目前沒有符合條件的項目，試著切換篩選器或補貨新字！</div>
+                `}
               </div>
             `}
           </div>
@@ -1614,7 +1656,11 @@ Return strict JSON ONLY:
   }
 
   function setSourceTab(t) {
-    sourceTab = ['real', 'daily', 'all'].includes(t) ? t : 'real';
+    sourceTab = ['real', 'daily', 'all'].includes(t) ? t : 'daily';
+    if (vocabFilter !== 'sentence_fix') {
+      vocabFilter = sourceTab === 'all' ? 'all' : 'active';
+    }
+    lastMarkedUndo = null;
     swipeRoundIds = null;
     swipeIdx = 0;
     swipeRevealed = false;
@@ -1714,6 +1760,8 @@ Return strict JSON ONLY:
     setQuizMode,
     pickQuizOption,
     submitQuizSpell,
-    nextQuizQ
+    nextQuizQ,
+    undoLastMark,
+    dismissUndoBanner
   };
 })();
