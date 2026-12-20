@@ -5,14 +5,14 @@
 
 ---
 
-## 1. 核心生成底線（`coachProfile: 'min'`）
+## 1. 核心生成底線（`coachProfile: 'full+'` 對話開放版）
 
 1. **自然台灣繁體中文**：所有翻譯與解析必須像台灣人日常口語，嚴禁僵硬翻譯腔（例如 `mate` 譯為「老兄／兄弟」或自然省略，禁用「夥伴」）。
-2. **地區用字與拼字隔離**：嚴格匹配每位說話者的口音地區用字與拼字（如 `en-GB` 用 `flat / knackered / colour`、`en-AU` 用 `arvo / reckon`、`en-US` 用 `ballpark / color`）；**不限制 `gonna / wanna` 僅限 `en-US`**，改靠詞彙與拼寫區分地區。
-3. **UI 字數上限**：所有單行說明（`why_used_zh`、`anti_literal_tip_zh`、`pronunciation_breakdown`、`acting_cue_zh`、`logic_explanation_zh`）精簡在 **40 個繁體中文字以內**。
-4. **反教科書與動態 Seed 注入**：
-   - 嚴禁 `"How are you? I'm fine."`、`"Furthermore"`、`"Moreover"`、`"In conclusion"`，也禁止勵志雞湯結尾。
-   - 角色人名、關係人設、口音配對、正向口語候選詞（3–4 個可選用）與目標文法節點，**一律依每次抽籤注入的 `seed` 執行**，不使用寫死錨點詞。
+2. **防直譯思考與雙軌解析**：預判台灣學習者第一秒會直譯出的 Chinglish 地雷，並以「道地母語說法 vs. 普通平替」＋「可遷移實戰句型」雙軌呈現。
+3. **地區用字與拼字隔離（不限縮寫）**：靠各地區真實詞彙、慣用語與拼寫區分說話者（如 `en-GB` `flat / colour` vs. `en-US` `apartment / color`）；**不限制口語縮寫的口音歸屬**，依語速自然使用、不可刻意洗版堆砌。
+4. **真實語流與大人感（無範例錨點）**：拒絕教科書式對稱問答、拒絕雞湯說教結尾，允許自然停頓、自我修正與潛台詞，每輪變化開場與轉折方式（不依賴固定口頭禪）；每篇需含具體時間／金額／物件細節。
+5. **UI 字數上限**：所有單行說明（`why_used_zh`、`anti_literal_tip_zh`、`pronunciation_breakdown`、`acting_cue_zh`、`logic_explanation_zh`）精簡在 **40 個繁體中文字以內**（保護手機卡片不破版）。
+6. **反教科書與動態 Seed 注入**：角色人名、關係人設、口音配對、正向口語候選詞（3–4 個可選用）與目標文法節點，**一律依每次抽籤注入的 `seed` 執行**，不使用寫死錨點詞。
 
 ---
 
@@ -24,17 +24,17 @@
 
 ---
 
-## 3. 各模組瘦身 Schema 與硬性約束
+## 3. 各模組瘦身 Schema 與硬性約束（對話開放豐富度版）
 
 ### 3.1 精讀（`reading` × 2 篇）
-* **字數與軌道文風（對齊 `js/config.js` & `js/reading.js`）**：
-  - `B1`：**220–300 字**｜`B2`：**250–380 字**（皆為 3 段）。
+* **字數與軌道文風（對話版放寬篇幅，讓觀點與轉折更完整）**：
+  - `B1`：**260–350 字**｜`B2`：**350–480 字**（3–4 段）。
   - **`DAILY`**：寫得像 *The Atlantic*、*The Economist* 或機智的 *Substack* 專欄（道地用字、生動慣用語、零教科書感）；附 2–3 題理解與語氣推論選擇題。
   - **`IELTS`**：Academic/General 明確論證結構；附 3 題（**至少含 1 題 `TFNG` 與同義替換陷阱**）。
   - **`TOEIC`**：真實跨國商務備忘錄／公告／報告；附 3 題 Part 7 推論與同義替換選擇題。
 * **順序規定**：`_angle_card` 必須為第一個 key；`summary_zh` 置於 `sentences` 之後。
 * **斷詞與直譯對齊**：`chunks` 標點必須黏在 chunk 尾端（`chunks.join(" ")` 還原原文）；`lit_zh` 的 `/` 數量必須嚴格等於 `chunks.length - 1`；`core_idx` 只標記核心 S+V chunk（不可全選）。
-* **單一 `highlights`**：輸出 5–8 筆，以 `roles` 分流（含 **2–3 筆 `"blocker"`** 給讀前暖身，與 **3–5 筆 `"curated"`** 必填 `casual_alt`、`reason_badge`、`why_used_zh`）。
+* **單一 `highlights` 與 `xray_sentences`**：`highlights` 給滿 **6–10 筆**（含 **2–3 筆 `"blocker"`** 與 **4–6 筆 `"curated"`**）；`xray_sentences` 給滿 **3–4 句**高含金量長難句。
 * **題目與長難句**：`questions[]` 統一用 `answerIndex`（0-based）+ `evidence_sentence_idx`；`xray_sentences[]` 填 `sentence_idx`（0-based）。
 * **省略欄位**：不要輸出 `paragraphs`、`vocab_glossary`（由打包腳本自動衍生寫入 `_idbBlobs`）或 `meta_tags`。
 

@@ -341,7 +341,7 @@ function buildPromptMarkdown(seed) {
   };
 
   const readingPrompts = seed.reading.map(r => {
-    const wordRange = r.level === 'B1' ? '220-300' : (r.level === 'B2' ? '250-380' : '280-420');
+    const wordRange = r.level === 'B1' ? '260-350' : (r.level === 'B2' ? '350-480' : '380-520');
     const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
     const newsBlock = r.useNews
       ? `\n- **NEWS MODE: ON** (Search recent real-world English news from the last 7-14 days; prefer ${r.newsOutletPref}; ground the passage in 5-7 verified facts with date, outlet, and concrete numbers—never invent dates/events).`
@@ -351,22 +351,22 @@ function buildPromptMarkdown(seed) {
 - Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}
 - Prompt Instruction:
-  Generate a ${r.track} reading passage (${r.level} level, ${wordRange} words, 3 paragraphs) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
+  Generate a ${r.track} reading passage (${r.level} level, ${wordRange} words, 3-4 paragraphs) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
   ${styleRule}
   ${r.useNews ? 'Base the passage on verified recent news facts (last 7-14 days) retrieved via web search.' : `Ground the angle in "${r.topicAngle}"`} and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.
   CRITICAL RULES:
   1. ANGLE CARD FIRST: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés; place "summary_zh" AFTER "sentences".
   2. Keep punctuation attached to the END of each chunk so chunks.join(" ") reconstructs the exact sentence. Mark ONLY core S+V chunk(s) in "core_idx" (never all chunks).
   3. "lit_zh" must align "/" count strictly with "chunks" (chunks.length - 1 slashes). Set "nat_zh": null if virtually identical to "lit_zh".
-  4. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (2-3 "blocker" for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
+  4. In "highlights", output 6-10 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (2-3 "blocker" for pre-reading, and 4-6 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
   5. For "questions", output "answerIndex" (0-based), "evidence_sentence_idx" (0-based), and "evidence_quote".
-  6. Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx". Do NOT output "paragraphs" or "meta_tags".`;
+  6. Generate 3-4 high-value items in "xray_sentences" referencing 0-based "sentence_idx". Do NOT output "paragraphs" or "meta_tags".`;
   }).join('\n\n');
 
   const listeningFormatMap = {
-    TOEIC: 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.',
-    IELTS: 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
-    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (4 natural podcast/cafe segments, ~45-55 words each, ~60s total, with 4 dictation blanks). Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms), plus 2-3 comprehension questions.'
+    TOEIC: 'Format: TOEIC Part 3 dialogue (4 segments, ~60-80 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).',
+    IELTS: 'Format: IELTS Section 3 academic discussion (5 segments, ~65-90 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
+    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (5-6 natural podcast/cafe segments, ~50-65 words each, with 4-5 dictation blanks). Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms), plus 2-3 comprehension questions.'
   };
 
   const listeningPrompts = seed.listening.map(l => {
@@ -388,11 +388,11 @@ function buildPromptMarkdown(seed) {
   2. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
   3. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
   4. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
-  5. Include "real_life_uses" (2-3 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
+  5. Include "real_life_uses" (3-4 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
   }).join('\n\n');
 
   const d = seed.drama;
-  const dramaSpec = d.level === 'B2' ? { turns: '8', wordsRange: '130-170' } : { turns: '6', wordsRange: '80-110' };
+  const dramaSpec = d.level === 'B2' ? { turns: '10', wordsRange: '160-210' } : { turns: '8', wordsRange: '110-140' };
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
 - Persona Dynamic: ${d.persona}
@@ -415,11 +415,12 @@ function buildPromptMarkdown(seed) {
 
 > Full Schema & Field Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\`
 
-## System Baseline (\`coachProfile: 'min'\`)
-1. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese (never translate "mate" as 「夥伴」).
-2. STRICT ACCENT & LEXICAL ISOLATION: Match each speaker's vocabulary and spelling to their assigned region (do NOT restrict "gonna"/"wanna" to en-US).
-3. CONCISE UI LENGTH CAP: Keep every single-line note/explanation crisp and under 40 Traditional Chinese characters.
-4. ANTI-CLICHÉ: Never use "How are you? I'm fine.", "Furthermore", "Moreover", "In conclusion", or uplifting magazine clichés.
+## System Baseline (\`coachProfile: 'full+'\` Conversation Mode)
+1. ANTI-LITERAL THINKING & DUAL-TRACK EXPLANATION: Silently anticipate stiff Chinglish that a Taiwanese learner would translate first; contrast authentic native idioms/collocations with plain everyday equivalents and reusable sentence patterns.
+2. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese (never translate "mate" as 「夥伴」).
+3. STRICT ACCENT & LEXICAL ISOLATION: Differentiate speakers' regions via authentic vocabulary, idioms, and spelling—do NOT restrict casual contractions by region, and use contractions naturally without overusing them.
+4. CONVERSATIONAL REALISM & SPECIFICITY: Avoid robotic Q&A symmetry or stock filler repetition; allow brief reactions, self-corrections, or subtext, include concrete details (times, prices, tools), and NEVER write fairy-tale or uplifting moral endings.
+5. CONCISE UI LENGTH CAP: Keep every single-line note/explanation crisp and under 40 Traditional Chinese characters.
 
 ---
 

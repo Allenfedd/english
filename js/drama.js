@@ -444,7 +444,7 @@ ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency prac
 5. CORE IDIOM & BONUS IDIOMS: Pick 1 core spoken reaction/idiom from Role B as "core_idiom" (for saving into the user's Idiom Vault), AND 1-2 additional high-value colloquialisms in "bonus_idioms". Each "bonus_idioms[].phrase" MUST match "dialogue[].en" verbatim (including exact casing) and MUST NOT overlap with "target_words" or "target_idioms".
 6. ACTING & ANTI-LITERAL SCAFFOLDING:
    - Role A lines: fill "emotion_zh" only, and set "acting_cue_zh" and "l2_anti_literal_hint" to "".
-   - Role B lines: fill "acting_cue_zh" (concrete emotion, pace, and stressed words, e.g. "😩 無奈嘆氣、語速偏快，重音放在 dumped 和 massive") and "l2_anti_literal_hint" (1 short line pairing an authentic chunk with Chinglish to avoid, e.g. "dump [工作] on me = 把工作甩給我（避免直譯 gave me a big presentation）").
+   - Role B lines: fill "acting_cue_zh" (concrete emotion, pace, and stressed words matching the scene) and "l2_anti_literal_hint" (1 short line pairing an authentic chunk from the line with the Chinglish phrasing to avoid).
 7. ${C().getAccentPromptInstruction()}
 8. Include a "bonus_improv_line" spoken by Speaker A at the very end that throws an unexpected fun twist / follow-up question for Speaker B to improvise.
 9. "episode_summary" must be under 90 Chinese characters summarizing what happened for future sitcom continuity.
