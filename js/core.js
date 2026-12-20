@@ -7,6 +7,11 @@ window.DTCore = (() => {
   const API_KEY_STORAGE = 'dual_track_gemini_api_key';
   const MODEL_STORAGE = 'dual_track_gemini_model';
   const FONT_SCALE_STORAGE = 'dual_track_font_scale_v6';
+  const LOADED_PACKS_KEY = 'dt_loaded_packs';
+  const GIST_ID_KEY = 'dt_gist_sync_id';
+  const GIST_TOKEN_KEY = 'dt_gist_sync_token';
+  const GIST_LAST_SYNC_KEY = 'dt_gist_last_sync';
+  const GIST_SYNC_FILENAME = 'dt_sync_state.json';
   const SRS_INTERVALS = [1, 3, 7, 21, 90];
 
   const MODELS = [
@@ -459,13 +464,50 @@ window.DTCore = (() => {
     return moved;
   }
 
+  const _lastWordStatusMap = new Map();
+  let _gistPushTimer = null;
+  let _isSyncingGist = false;
+
+  function stampChangedWordStatuses() {
+    try {
+      if (!state || !Array.isArray(state.words)) return;
+      const nowIso = new Date().toISOString();
+      state.words.forEach(w => {
+        if (!w || typeof w !== 'object') return;
+        const k = normalizeKey(w.normKey || w.word || '');
+        if (!k) return;
+        const st = w.status || 'unreviewed';
+        if (_lastWordStatusMap.has(k) && _lastWordStatusMap.get(k) !== st) {
+          w.statusUpdatedAt = nowIso;
+        }
+        _lastWordStatusMap.set(k, st);
+      });
+    } catch (e) {}
+  }
+
+  function scheduleGistPush() {
+    if (_isSyncingGist || _isRestoringFromSync) return;
+    try {
+      const gid = localStorage.getItem(GIST_ID_KEY);
+      const tok = localStorage.getItem(GIST_TOKEN_KEY);
+      if (!gid || !tok) return;
+      clearTimeout(_gistPushTimer);
+      _gistPushTimer = setTimeout(() => {
+        syncWithGist({ silent: true }).catch(() => {});
+      }, 4500);
+    } catch (e) {}
+  }
+
   function saveState() {
+    stampChangedWordStatuses();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      scheduleGistPush();
     } catch (e) {
       if (isQuotaExceeded(e) && offloadHeavyHistoryToIDB()) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          scheduleGistPush();
           return;
         } catch (e2) {}
       }
@@ -3960,6 +4002,301 @@ window.DTCore = (() => {
     return added;
   }
 
+  /* ============================================================================
+     Option C: Static Pack Auto-Distribution (data/manifest.json + data/packs/)
+     ============================================================================ */
+  function getLoadedPackIds() {
+    try {
+      const raw = localStorage.getItem(LOADED_PACKS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveLoadedPackIds(ids) {
+    try {
+      localStorage.setItem(LOADED_PACKS_KEY, JSON.stringify(Array.from(new Set(ids))));
+    } catch (e) {}
+  }
+
+  async function syncStaticPacks(opts = {}) {
+    const silent = Boolean(opts.silent);
+    const result = { addedPacks: 0, words: 0, reading: 0, listening: 0, drama: 0, error: null };
+    try {
+      const resp = await fetch(`./data/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return result;
+      const manifest = await resp.json();
+      const packs = Array.isArray(manifest?.packs) ? manifest.packs : [];
+      if (!packs.length) return result;
+
+      const loaded = new Set(getLoadedPackIds());
+      const unseen = packs
+        .filter(p => p && p.id && p.file && !loaded.has(p.id))
+        .sort((a, b) => String(a.date || a.id).localeCompare(String(b.date || b.id)));
+
+      if (!unseen.length) return result;
+
+      for (const pack of unseen) {
+        const pResp = await fetch(`./data/packs/${encodeURIComponent(pack.file)}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!pResp.ok) continue;
+        const payload = await pResp.json();
+        if (!payload || payload._backupFormat !== 'dt_english_os_v6') continue;
+        const added = await mergeBackupPayload(payload);
+        loaded.add(pack.id);
+        result.addedPacks++;
+        result.words += added.words || 0;
+        result.reading += added.reading || 0;
+        result.listening += added.listening || 0;
+        result.drama += added.drama || 0;
+      }
+
+      if (result.addedPacks > 0) {
+        saveLoadedPackIds(Array.from(loaded));
+        if (!silent && typeof showToast === 'function') {
+          showToast(`已自動匯入 ${result.addedPacks} 份新教材（單字 +${result.words}）`);
+        }
+      }
+      return result;
+    } catch (e) {
+      result.error = e?.message || 'Static pack sync failed';
+      return result;
+    }
+  }
+
+  /* ============================================================================
+     Option B: Secret Gist Lightweight State Sync (Words, Grammar, Gen History)
+     ============================================================================ */
+  function getGistConfig() {
+    try {
+      return {
+        gistId: (localStorage.getItem(GIST_ID_KEY) || '').trim(),
+        token: (localStorage.getItem(GIST_TOKEN_KEY) || '').trim(),
+        lastSync: localStorage.getItem(GIST_LAST_SYNC_KEY) || ''
+      };
+    } catch (e) { return { gistId: '', token: '', lastSync: '' }; }
+  }
+
+  function saveGistConfig({ gistId, token }) {
+    try {
+      if (gistId !== undefined) localStorage.setItem(GIST_ID_KEY, String(gistId || '').trim());
+      if (token !== undefined) localStorage.setItem(GIST_TOKEN_KEY, String(token || '').trim());
+    } catch (e) {}
+  }
+
+  function buildSyncStateSnapshot() {
+    const s = getState();
+    const wordsStatus = {};
+    const customWords = [];
+    if (Array.isArray(s.words)) {
+      s.words.forEach(w => {
+        if (!w || typeof w !== 'object') return;
+        const k = normalizeKey(w.normKey || w.word || '');
+        if (!k) return;
+        wordsStatus[k] = {
+          status: w.status || 'unreviewed',
+          updatedAt: w.statusUpdatedAt || w.addedDate || '1970-01-01T00:00:00.000Z'
+        };
+        if (w.type === 'sentence_fix' || (Array.isArray(w.sources) && w.sources.some(src => /lookup|manual|reading|listening|drama/i.test(src)))) {
+          customWords.push(stripLegacySrsFields(JSON.parse(JSON.stringify(w))));
+        }
+      });
+    }
+    let grammarMapState = {};
+    try { grammarMapState = JSON.parse(localStorage.getItem(GRAMMAR_MAP_STATE_KEY) || '{}') || {}; } catch (e) {}
+    return {
+      _schema: 'dt_sync_state_v1',
+      updatedAt: new Date().toISOString(),
+      wordsStatus,
+      customWords: customWords.slice(-150),
+      grammarMapState,
+      grammarStats: s.grammarStats || {},
+      genHistory: getGenHistory ? getGenHistory() : {}
+    };
+  }
+
+  function mergeSyncStateSnapshot(remote) {
+    if (!remote || typeof remote !== 'object') return false;
+    const s = getState();
+    let changed = false;
+
+    if (Array.isArray(remote.customWords) && remote.customWords.length) {
+      if (!Array.isArray(s.words)) s.words = [];
+      const existing = new Set(s.words.map(w => normalizeKey(w?.normKey || w?.word || '')).filter(Boolean));
+      remote.customWords.forEach(rw => {
+        const k = normalizeKey(rw?.normKey || rw?.word || '');
+        if (!k || existing.has(k)) return;
+        const copy = stripLegacySrsFields(JSON.parse(JSON.stringify(rw)));
+        if (!copy.normKey) copy.normKey = k;
+        s.words.push(copy);
+        existing.add(k);
+        changed = true;
+      });
+    }
+
+    if (remote.wordsStatus && typeof remote.wordsStatus === 'object' && Array.isArray(s.words)) {
+      s.words.forEach(w => {
+        const k = normalizeKey(w?.normKey || w?.word || '');
+        const rInfo = k ? remote.wordsStatus[k] : null;
+        if (!rInfo || !rInfo.status) return;
+        const localTime = Date.parse(w.statusUpdatedAt || w.addedDate || '1970-01-01T00:00:00.000Z') || 0;
+        const remoteTime = Date.parse(rInfo.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
+        if (remoteTime > localTime && w.status !== rInfo.status) {
+          w.status = rInfo.status;
+          w.statusUpdatedAt = rInfo.updatedAt;
+          changed = true;
+        }
+      });
+    }
+
+    if (remote.grammarMapState && typeof remote.grammarMapState === 'object') {
+      let localMap = {};
+      try { localMap = JSON.parse(localStorage.getItem(GRAMMAR_MAP_STATE_KEY) || '{}') || {}; } catch (e) {}
+      let mapChanged = false;
+      const rank = { unseen: 0, concept: 1, input: 2, output: 3 };
+      Object.entries(remote.grammarMapState).forEach(([nid, rNode]) => {
+        if (!rNode || typeof rNode !== 'object') return;
+        const lNode = localMap[nid];
+        if (!lNode) {
+          localMap[nid] = rNode;
+          mapChanged = true;
+        } else {
+          const merged = {
+            status: (rank[rNode.status] || 0) > (rank[lNode.status] || 0) ? rNode.status : lNode.status,
+            inputCount: Math.max(Number(lNode.inputCount || 0), Number(rNode.inputCount || 0)),
+            outputCount: Math.max(Number(lNode.outputCount || 0), Number(rNode.outputCount || 0)),
+            blindspot: Boolean(lNode.blindspot || rNode.blindspot)
+          };
+          if (JSON.stringify(merged) !== JSON.stringify(lNode)) {
+            localMap[nid] = merged;
+            mapChanged = true;
+          }
+        }
+      });
+      if (mapChanged) {
+        try { localStorage.setItem(GRAMMAR_MAP_STATE_KEY, JSON.stringify(localMap)); } catch (e) {}
+        changed = true;
+      }
+    }
+
+    if (remote.grammarStats && typeof remote.grammarStats === 'object') {
+      if (!s.grammarStats || typeof s.grammarStats !== 'object') s.grammarStats = {};
+      Object.entries(remote.grammarStats).forEach(([tag, rStat]) => {
+        if (!rStat || typeof rStat !== 'object') return;
+        const lStat = s.grammarStats[tag];
+        if (!lStat || Number(rStat.total || 0) > Number(lStat.total || 0)) {
+          s.grammarStats[tag] = {
+            total: Math.max(Number(lStat?.total || 0), Number(rStat.total || 0)),
+            wrong: Math.max(Number(lStat?.wrong || 0), Number(rStat.wrong || 0))
+          };
+          changed = true;
+        }
+      });
+    }
+
+    if (remote.genHistory && typeof remote.genHistory === 'object') {
+      let localHist = {};
+      try { localHist = JSON.parse(localStorage.getItem(GEN_HISTORY_KEY) || '{}') || {}; } catch (e) {}
+      let histChanged = false;
+      ['reading', 'listening', 'drama'].forEach(mod => {
+        const rList = Array.isArray(remote.genHistory[mod]) ? remote.genHistory[mod] : [];
+        if (!rList.length) return;
+        const lList = Array.isArray(localHist[mod]) ? localHist[mod] : [];
+        const seen = new Set(lList.map(x => `${x?.topic || ''}|${x?.savedAt || ''}`));
+        rList.forEach(item => {
+          const sig = `${item?.topic || ''}|${item?.savedAt || ''}`;
+          if (item && !seen.has(sig)) {
+            lList.push(item);
+            seen.add(sig);
+            histChanged = true;
+          }
+        });
+        if (histChanged) {
+          lList.sort((a, b) => String(b?.savedAt || '').localeCompare(String(a?.savedAt || '')));
+          localHist[mod] = lList.slice(0, 20);
+        }
+      });
+      if (histChanged) {
+        try { localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(localHist)); } catch (e) {}
+        changed = true;
+      }
+    }
+
+    return changed;
+  }
+
+  async function syncWithGist(opts = {}) {
+    const silent = Boolean(opts.silent);
+    const { gistId, token } = getGistConfig();
+    if (!gistId || !token) return { skipped: true };
+    if (_isSyncingGist) return { skipped: true };
+
+    _isSyncingGist = true;
+    try {
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json'
+      };
+      const getResp = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?t=${Date.now()}`, {
+        headers,
+        cache: 'no-store'
+      });
+      if (!getResp.ok) {
+        throw new Error(`Gist 讀取失敗 (HTTP ${getResp.status})`);
+      }
+      const gistData = await getResp.json();
+      const fileObj = gistData?.files?.[GIST_SYNC_FILENAME];
+      let remoteState = null;
+      if (fileObj) {
+        let rawContent = fileObj.content || '';
+        if (fileObj.truncated && fileObj.raw_url) {
+          const rawResp = await fetch(fileObj.raw_url, { cache: 'no-store' });
+          if (rawResp.ok) rawContent = await rawResp.text();
+        }
+        try {
+          if (rawContent.trim()) remoteState = JSON.parse(rawContent);
+        } catch (e) {}
+      }
+
+      if (remoteState) {
+        const merged = mergeSyncStateSnapshot(remoteState);
+        if (merged) {
+          stampChangedWordStatuses();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getState())); } catch (e) {}
+        }
+      }
+
+      const nextSnapshot = buildSyncStateSnapshot();
+      const patchResp = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          files: {
+            [GIST_SYNC_FILENAME]: {
+              content: JSON.stringify(nextSnapshot, null, 2)
+            }
+          }
+        })
+      });
+      if (!patchResp.ok) {
+        throw new Error(`Gist 寫入失敗 (HTTP ${patchResp.status})`);
+      }
+
+      const syncedAt = new Date().toISOString();
+      try { localStorage.setItem(GIST_LAST_SYNC_KEY, syncedAt); } catch (e) {}
+      if (!silent && typeof showToast === 'function') {
+        showToast('Gist 跨裝置進度同步完成');
+      }
+      return { ok: true, syncedAt };
+    } catch (e) {
+      if (!silent && typeof showToast === 'function') {
+        showToast(e?.message || 'Gist 同步失敗');
+      }
+      return { ok: false, error: e?.message || 'Gist 同步失敗' };
+    } finally {
+      _isSyncingGist = false;
+    }
+  }
+
   let _decision2Unavailable = false;
 
   async function callDecision2(instructions, sharedContext, questions, timeoutMs = 2800) {
@@ -4350,6 +4687,12 @@ window.DTCore = (() => {
     buildBackupPayload,
     restoreBackupPayload,
     mergeBackupPayload,
+    normalizeKey,
+    getLoadedPackIds,
+    syncStaticPacks,
+    getGistConfig,
+    saveGistConfig,
+    syncWithGist,
     reloadStateFromStorage,
     GRAMMAR_VAULT_TAGS,
     IDIOM_VAULT_TAGS,

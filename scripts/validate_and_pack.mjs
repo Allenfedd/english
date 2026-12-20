@@ -1,0 +1,311 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { normalizeKey } from './generator_lottery.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const LEDGER_PATH = path.join(ROOT, 'scripts', 'cooling_ledger.json');
+const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
+const PACKS_DIR = path.join(ROOT, 'data', 'packs');
+
+const VALID_GRAMMAR_IDS = new Set(
+  Array.from({ length: 24 }, (_, i) => `G${String(i + 1).padStart(2, '0')}`)
+);
+
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function assert(cond, msg, errors) {
+  if (!cond) errors.push(msg);
+}
+
+function deriveReadingBlob(raw) {
+  const sentences = Array.isArray(raw.sentences) ? raw.sentences : [];
+  const pMap = new Map();
+  for (const s of sentences) {
+    const pid = s.p || 'p1';
+    if (!pMap.has(pid)) pMap.set(pid, { p_id: pid, textParts: [], zhParts: [] });
+    const entry = pMap.get(pid);
+    const enSent = Array.isArray(s.chunks) ? s.chunks.join(' ') : '';
+    const zhSent = s.nat_zh || (s.lit_zh ? s.lit_zh.replace(/\s*\/\s*/g, '') : '');
+    if (enSent) entry.textParts.push(enSent);
+    if (zhSent) entry.zhParts.push(zhSent);
+  }
+  const paragraphs = Array.from(pMap.values()).map(p => ({
+    p_id: p.p_id,
+    text: p.textParts.join(' '),
+    zh: p.zhParts.join('')
+  }));
+
+  const highlights = Array.isArray(raw.highlights) ? raw.highlights : [];
+  const vocabGlossary = highlights
+    .filter(h => !Array.isArray(h.roles) || h.roles.includes('glossary') || h.roles.includes('blocker'))
+    .map(h => ({
+      t: h.expr || h.t || '',
+      l: h.lemma || h.l || '',
+      pos: h.pos || '',
+      zh: h.zh || '',
+      hl: 1
+    }));
+
+  return {
+    ...raw,
+    paragraphs,
+    vocab_glossary: raw.vocab_glossary || vocabGlossary,
+    schemaVersion: 2
+  };
+}
+
+function validateReading(r, idx, errors) {
+  const label = `Reading[${idx}]`;
+  const keys = Object.keys(r);
+  assert(keys[0] === '_angle_card', `${label}: first key must be _angle_card`, errors);
+  assert(typeof r.title === 'string' && r.title.trim(), `${label}: missing title`, errors);
+  assert(Array.isArray(r.sentences) && r.sentences.length > 0, `${label}: empty sentences`, errors);
+
+  r.sentences.forEach((s, si) => {
+    assert(Array.isArray(s.chunks) && s.chunks.length > 0, `${label}.sentences[${si}]: empty chunks`, errors);
+    const litParts = String(s.lit_zh || '').split('/');
+    assert(litParts.length === s.chunks.length, `${label}.sentences[${si}]: lit_zh '/' count (${litParts.length}) !== chunks.length (${s.chunks.length})`, errors);
+    assert(Array.isArray(s.core_idx) && s.core_idx.length > 0 && s.core_idx.length < Math.max(2, s.chunks.length), `${label}.sentences[${si}]: invalid core_idx`, errors);
+    (s.g || []).forEach(gid => assert(VALID_GRAMMAR_IDS.has(gid), `${label}.sentences[${si}]: invalid grammar id ${gid}`, errors));
+  });
+
+  (r.questions || []).forEach((q, qi) => {
+    assert(typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < (q.options || []).length, `${label}.questions[${qi}]: invalid answerIndex`, errors);
+    assert(typeof q.evidence_sentence_idx === 'number' && q.evidence_sentence_idx >= 0 && q.evidence_sentence_idx < r.sentences.length, `${label}.questions[${qi}]: invalid evidence_sentence_idx`, errors);
+  });
+
+  (r.xray_sentences || []).forEach((x, xi) => {
+    assert(typeof x.sentence_idx === 'number' && x.sentence_idx >= 0 && x.sentence_idx < r.sentences.length, `${label}.xray_sentences[${xi}]: invalid sentence_idx`, errors);
+  });
+
+  assert(Array.isArray(r.highlights) && r.highlights.length > 0, `${label}: highlights must be non-empty array`, errors);
+  assert(!('meta_tags' in r), `${label}: meta_tags must be omitted`, errors);
+}
+
+function validateListening(l, idx, errors) {
+  const label = `Listening[${idx}]`;
+  const keys = Object.keys(l);
+  assert(keys[0] === '_scene_card', `${label}: first key must be _scene_card`, errors);
+  assert(typeof l.title === 'string' && l.title.trim(), `${label}: missing title`, errors);
+  assert(Array.isArray(l.segments) && l.segments.length > 0, `${label}: empty segments`, errors);
+
+  const segTextById = new Map();
+  l.segments.forEach((seg, si) => {
+    segTextById.set(seg.seg_id, String(seg.text || ''));
+    assert(Array.isArray(seg.cloze_words) && seg.cloze_words.length >= 1, `${label}.segments[${si}]: cloze_words required`, errors);
+    (seg.cloze_words || []).forEach(cw => {
+      assert(String(seg.text || '').toLowerCase().includes(String(cw).toLowerCase()), `${label}.segments[${si}]: cloze_word "${cw}" not found verbatim in text`, errors);
+    });
+    assert(!('cloze_template' in seg), `${label}.segments[${si}]: cloze_template must be omitted`, errors);
+    if (seg.part5_quiz) {
+      assert(typeof seg.part5_quiz.answerIndex === 'number', `${label}.segments[${si}].part5_quiz: answerIndex required`, errors);
+    }
+  });
+
+  (l.toeic_questions || []).forEach((q, qi) => {
+    assert(typeof q.answerIndex === 'number', `${label}.toeic_questions[${qi}]: answerIndex required`, errors);
+  });
+  (l.xray_highlights || []).forEach((xh, xi) => {
+    const segText = segTextById.get(xh.seg_id) || '';
+    assert(segText.toLowerCase().includes(String(xh.exact_quote || '').toLowerCase()), `${label}.xray_highlights[${xi}]: exact_quote not in ${xh.seg_id}`, errors);
+  });
+  assert(!('meta_tags' in l), `${label}: meta_tags must be omitted`, errors);
+}
+
+function validateDrama(d, idx, errors) {
+  const label = `Drama[${idx}]`;
+  const keys = Object.keys(d);
+  assert(keys[0] === '_scene_card', `${label}: first key must be _scene_card`, errors);
+  assert(Array.isArray(d.dialogue) && d.dialogue.length > 0, `${label}: empty dialogue`, errors);
+
+  d.dialogue.forEach((turn, ti) => {
+    assert(!('used_target_words' in turn) && !('used_target_idioms' in turn), `${label}.dialogue[${ti}]: used_target_* must be omitted`, errors);
+    if (turn.speaker === 'A') {
+      assert((turn.acting_cue_zh || '') === '', `${label}.dialogue[${ti}]: Role A acting_cue_zh must be empty string`, errors);
+    } else if (turn.speaker === 'B') {
+      assert(typeof turn.acting_cue_zh === 'string' && turn.acting_cue_zh.trim().length > 0, `${label}.dialogue[${ti}]: Role B acting_cue_zh required`, errors);
+    }
+  });
+  assert(d.bonus_improv_line && d.bonus_improv_line.en, `${label}: bonus_improv_line required`, errors);
+  assert(!('meta_tags' in d), `${label}: meta_tags must be omitted`, errors);
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const inIdx = args.indexOf('--input');
+  const dateIdx = args.indexOf('--date');
+  if (inIdx === -1 || !args[inIdx + 1]) {
+    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD]');
+    process.exit(1);
+  }
+
+  const raw = readJson(path.resolve(args[inIdx + 1]));
+  const dateStr = (dateIdx !== -1 && args[dateIdx + 1]) ? args[dateIdx + 1] : new Date().toISOString().slice(0, 10);
+  const errors = [];
+
+  const readings = Array.isArray(raw.readings) ? raw.readings : [];
+  const listenings = Array.isArray(raw.listenings) ? raw.listenings : [];
+  const dramas = Array.isArray(raw.dramas) ? raw.dramas : [];
+  const rawWords = Array.isArray(raw.words) ? raw.words : [];
+
+  assert(readings.length >= 1, 'At least 1 reading required', errors);
+  assert(listenings.length >= 1, 'At least 1 listening required', errors);
+  assert(dramas.length >= 1, 'At least 1 drama required', errors);
+  assert(rawWords.length >= 1, 'At least 1 word required', errors);
+
+  readings.forEach((r, i) => validateReading(r, i, errors));
+  listenings.forEach((l, i) => validateListening(l, i, errors));
+  dramas.forEach((d, i) => validateDrama(d, i, errors));
+
+  if (errors.length) {
+    console.error('VALIDATION FAILED:\n- ' + errors.join('\n- '));
+    process.exit(2);
+  }
+
+  const ledger = fs.existsSync(LEDGER_PATH)
+    ? readJson(LEDGER_PATH)
+    : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
+
+  const existingKeys = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
+  const cleanWords = [];
+  rawWords.forEach((w, idx) => {
+    const nk = normalizeKey(w.normKey || w.word || '');
+    if (!nk || existingKeys.has(nk)) return;
+    existingKeys.add(nk);
+    const { srsBox, nextReviewDate, modeLevel, ...rest } = w;
+    cleanWords.push({
+      type: 'word',
+      batchDay: rest.batchDay || 1,
+      sources: Array.isArray(rest.sources) && rest.sources.length ? rest.sources : ['vocab_daily'],
+      id: rest.id || `w_${dateStr.replace(/-/g, '')}_${idx}_${nk.replace(/\s+/g, '_')}`,
+      ...rest,
+      normKey: nk,
+      addedDate: dateStr,
+      status: 'unreviewed',
+      reviews: []
+    });
+  });
+
+  const idbBlobs = {};
+  const readingHistory = readings.map((r, i) => {
+    const id = `reading_${dateStr.replace(/-/g, '')}_${i + 1}`;
+    const idbKey = `hist_reading_${id}`;
+    idbBlobs[idbKey] = deriveReadingBlob(r);
+    return {
+      id,
+      savedAt: dateStr,
+      title: r.title,
+      _examLong: false,
+      track: r.track || 'DAILY',
+      level: r.level || 'B1',
+      pinned: false,
+      hasAudio: false,
+      idbKey
+    };
+  });
+
+  const listeningHistory = listenings.map((l, i) => ({
+    id: `listening_${dateStr.replace(/-/g, '')}_${i + 1}`,
+    savedAt: dateStr,
+    title: l.title,
+    _examLong: false,
+    track: l.track || 'TOEIC',
+    level: l.level || 'B1',
+    pinned: false,
+    hasAudio: false,
+    data: l
+  }));
+
+  const dramaHistory = dramas.map((d, i) => ({
+    id: `drama_${dateStr.replace(/-/g, '')}_${i + 1}`,
+    savedAt: dateStr,
+    title: d.episode_title || d.title || `Micro-Drama ${dateStr}`,
+    _examLong: false,
+    track: d.track || '職場茶水間',
+    level: d.level || 'B1',
+    pinned: false,
+    hasAudio: false,
+    data: d
+  }));
+
+  const packPayload = {
+    _backupFormat: 'dt_english_os_v6',
+    mode: 'merge',
+    hasAudio: false,
+    customMission: null,
+    words: cleanWords,
+    recentHistory: {
+      reading: readingHistory,
+      listening: listeningHistory,
+      drama: dramaHistory,
+      speaking: []
+    },
+    _idbBlobs: idbBlobs
+  };
+
+  if (!fs.existsSync(PACKS_DIR)) fs.mkdirSync(PACKS_DIR, { recursive: true });
+  const packFile = `${dateStr}.json`;
+  const packPath = path.join(PACKS_DIR, packFile);
+  fs.writeFileSync(packPath, JSON.stringify(packPayload, null, 2));
+
+  // Update data/manifest.json
+  const manifest = fs.existsSync(MANIFEST_PATH)
+    ? readJson(MANIFEST_PATH)
+    : { version: 1, updatedAt: new Date().toISOString(), packs: [] };
+  const packId = `pack_${dateStr}`;
+  manifest.packs = (manifest.packs || []).filter(p => p.id !== packId);
+  manifest.packs.push({
+    id: packId,
+    date: dateStr,
+    file: packFile,
+    counts: {
+      words: cleanWords.length,
+      reading: readingHistory.length,
+      listening: listeningHistory.length,
+      drama: dramaHistory.length
+    }
+  });
+  manifest.updatedAt = new Date().toISOString();
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+
+  // Update cooling_ledger.json
+  ledger.normKeys = Array.from(existingKeys);
+  ledger.lastUpdated = new Date().toISOString();
+  readingHistory.forEach((rh, i) => {
+    ledger.recentHistory.reading.unshift({
+      topic: rh.title,
+      savedAt: dateStr,
+      grammar_ids: readings[i].grammar_ids || []
+    });
+  });
+  listeningHistory.forEach((lh, i) => {
+    const sp = listenings[i].speakers || {};
+    ledger.recentHistory.listening.unshift({
+      topic: lh.title,
+      savedAt: dateStr,
+      characters: Object.values(sp).map(x => x?.name).filter(Boolean),
+      grammar_ids: listenings[i].grammar_ids || []
+    });
+  });
+  dramaHistory.forEach((dh, i) => {
+    const sp = dramas[i].speakers || {};
+    ledger.recentHistory.drama.unshift({
+      topic: dh.title,
+      savedAt: dateStr,
+      characters: Object.values(sp).map(x => x?.name).filter(Boolean),
+      grammar_ids: dramas[i].grammar_ids || []
+    });
+  });
+  ['reading', 'listening', 'drama'].forEach(m => {
+    ledger.recentHistory[m] = (ledger.recentHistory[m] || []).slice(0, 20);
+  });
+  fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
+
+  console.log(`SUCCESS! Packed ${packPath}`);
+  console.log(`Words added (after normKey dedup): ${cleanWords.length}, Reading: ${readingHistory.length}, Listening: ${listeningHistory.length}, Drama: ${dramaHistory.length}`);
+}
+
+main();

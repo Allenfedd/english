@@ -483,6 +483,38 @@
         </div>
       </details>
 
+      <!-- 2.8 Cloud Sync (Option C Static Packs + Option B Gist) -->
+      <details class="p-4 rounded-2xl" style="background:var(--elevated);">
+        <summary class="text-xs font-bold cursor-pointer select-none flex items-center justify-between" style="color:var(--accent);">
+          <span>☁️ 跨裝置同步（教材庫 ＋ Gist）</span>
+          <span id="sync-status-badge" class="text-[10px] font-normal" style="color:var(--muted);">僅本機</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between text-[11px]" style="color:var(--muted);">
+            <span>已自動匯入教材包：<strong id="sync-packs-count" style="color:var(--fg);">0</strong> 份</span>
+            <button onclick="DTApp.checkStaticPacksNow()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium"
+              style="background:var(--card);color:var(--accent-hover);">檢查新教材</button>
+          </div>
+          <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+            <label class="text-[11px]" style="color:var(--muted);">Secret Gist ID（同步學習進度用）</label>
+            <input id="gist-sync-id" type="text" placeholder="貼上 Gist ID（例如 a1b2c3d4...）"
+              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[11px]" style="color:var(--muted);">GitHub Token（僅勾選 gist 權限之 Classic PAT）</label>
+            <input id="gist-sync-token" type="password" placeholder="ghp_..."
+              class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);" />
+          </div>
+          <button onclick="DTApp.saveAndSyncGist()" class="btn-press w-full py-2 rounded-xl text-xs font-semibold"
+            style="background:var(--accent-soft, rgba(167,139,250,0.16));color:var(--accent-hover, #c4b5fd);border:1px solid rgba(167,139,250,0.3);">
+            儲存並立即同步 Gist 進度
+          </button>
+          <div class="text-[10px] leading-relaxed" style="color:var(--muted);">
+            上次同步：<span id="sync-gist-last-time">尚未同步</span>（Token 僅存本機，不隨備份匯出）
+          </div>
+        </div>
+      </details>
+
       <!-- 3. Storage & Cleanup -->
       <details class="p-4 rounded-2xl" style="background:var(--elevated);">
         <summary class="text-xs font-bold cursor-pointer select-none flex items-center justify-between" style="color:var(--fg);">
@@ -781,6 +813,26 @@
           if (blurEl) blurEl.checked = prefs.blurStage1Zh !== false;
           if (thkEl) thkEl.value = prefs.thinkingLevelOverride || 'auto';
         }
+
+        const loadedPacks = C().getLoadedPackIds ? C().getLoadedPackIds() : [];
+        const packsCountEl = document.getElementById('sync-packs-count');
+        if (packsCountEl) packsCountEl.textContent = String(loadedPacks.length);
+
+        const gCfg = C().getGistConfig ? C().getGistConfig() : { gistId: '', token: '', lastSync: '' };
+        const gIdEl = document.getElementById('gist-sync-id');
+        const gTokEl = document.getElementById('gist-sync-token');
+        const gBadge = document.getElementById('sync-status-badge');
+        const gLast = document.getElementById('sync-gist-last-time');
+        if (gIdEl) gIdEl.value = gCfg.gistId || '';
+        if (gTokEl) gTokEl.value = gCfg.token || '';
+        if (gBadge) {
+          const ready = Boolean(gCfg.gistId && gCfg.token);
+          gBadge.textContent = ready ? 'Gist 已設定' : (loadedPacks.length ? `已載入 ${loadedPacks.length} 包` : '僅本機');
+          gBadge.style.color = ready ? 'var(--sage)' : 'var(--muted)';
+        }
+        if (gLast) {
+          gLast.textContent = gCfg.lastSync ? new Date(gCfg.lastSync).toLocaleString() : '尚未同步';
+        }
         const bkEl = document.getElementById('backup-last-time');
         if (bkEl) {
           const bkRaw = s.lastBackupTime || s.lastBackupAt;
@@ -1068,11 +1120,49 @@
         C().showToast('已清空本機離線 AI 語音快取');
       }
 
+      async function checkStaticPacksNow() {
+        const res = await C().syncStaticPacks?.({ silent: false });
+        syncDrawerUI();
+        if (res && res.addedPacks > 0) {
+          refreshActiveView();
+        } else if (res && !res.error) {
+          C().showToast('目前已經是最新教材包');
+        }
+      }
+
+      async function saveAndSyncGist() {
+        const gistId = (document.getElementById('gist-sync-id')?.value || '').trim();
+        const token = (document.getElementById('gist-sync-token')?.value || '').trim();
+        C().saveGistConfig?.({ gistId, token });
+        if (!gistId || !token) {
+          syncDrawerUI();
+          C().showToast('已清除或儲存空白 Gist 設定');
+          return;
+        }
+        const res = await C().syncWithGist?.({ silent: false });
+        syncDrawerUI();
+        if (res && res.ok) {
+          refreshActiveView();
+        }
+      }
+
+      async function runBackgroundSync() {
+        try {
+          const packRes = await C().syncStaticPacks?.({ silent: false });
+          const gistRes = await C().syncWithGist?.({ silent: true });
+          if ((packRes && packRes.addedPacks > 0) || (gistRes && gistRes.ok)) {
+            syncDrawerUI();
+            refreshActiveView();
+          }
+        } catch (e) { console.error('background sync error:', e); }
+      }
+
       function init() {
         const s = C().loadState();
         C().renderGlobalMetrics();
         try { syncDrawerUI(); } catch (e) { console.error('init syncDrawerUI error:', e); }
         switchTab(s.activeTab || 'today');
+        runBackgroundSync();
       }
 
       if (document.readyState === 'loading') {
@@ -1096,6 +1186,8 @@
         renderTtsQuotaPanel,
         cleanAllCachesAndArchives,
         clearOfflineAudioCache,
+        checkStaticPacksNow,
+        saveAndSyncGist,
         exportBackupJson,
         triggerImportBackup,
         importBackupJson,
