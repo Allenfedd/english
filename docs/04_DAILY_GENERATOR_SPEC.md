@@ -201,10 +201,12 @@
    # 週末學習（1 長篇閱讀 + 1 長篇聽力）
    node scripts/pack.mjs 週末學習
 
-   # （選配）同步 App 最新學習紀錄與去重帳本時，加上 --import-backup
+   # （選配）同步 App 輕量狀態碼（免備份檔）或完整備份檔
+   node scripts/pack.mjs 今日學習 --import-state '<貼上複製的狀態碼JSON或檔案路徑>'
    node scripts/pack.mjs 今日學習 --import-backup ~/Downloads/backup.json
    ```
    > 🧭 **滾動單元佇列（`plannedQueue`）**：`scripts/cooling_ledger.json` 會維護 4 個輕量單元骨架（文法節點、口音配對、微短劇主題域、可選螺旋複習詞），不綁定星期幾。有新文法盲點時會自動插隊到佇列最前；每次打包成功後自動消耗 1 個單元，隊伍空了會再補下一輪。
+   > 🔄 **全維度冷卻閉環**：`validate_and_pack.mjs` 打包時（含 `週末學習`）會直接回讀 `scripts/today_seed.json`，將 `topic_angle`、`setting_city`、`accent_pair`、`persona_dynamic`、`vibe`、`regional_idioms`、`characters` 與 `grammar_ids` 寫回 `scripts/cooling_ledger.json`，並由 `generator_lottery.mjs` 統一套用短期冷卻。
 2. **餵給任意 AI 生成 JSON**：
    將產出的 `scripts/today_prompt.md` 貼給任一 AI 模型（首次使用可一併附上本文件 `docs/04_DAILY_GENERATOR_SPEC.md`），並將 AI 回傳的純 JSON 存成 `scripts/raw_pack.json`。
 3. **再執行一次相同指令（自動校驗、打包、清理暫存）**：

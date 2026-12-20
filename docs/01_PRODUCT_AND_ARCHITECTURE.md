@@ -72,7 +72,8 @@
 
 ### 雙軌雲端同步（純 GitHub 方案 C + B）
 * **方案 C（靜態教材自動分發）**：`data/manifest.json` 與 `data/packs/*.json`。App 啟動時自動背景 `fetch` 未載入之教材包並呼叫 `mergeBackupPayload()` 增量匯入，並記錄於 `dt_loaded_packs`。
-* **方案 B（Secret Gist 進度同步）**：透過本機設定之 `dt_gist_sync_id` 與僅限 `gist` 權限之 Classic PAT，將單字 `status`（附 `statusUpdatedAt` 時間戳）、`dt_grammar_map_state`、`grammarStats` 與 `dt_gen_history` 同步至 `dt_sync_state.json`。
+* **方案 B（Secret Gist 進度同步）**：透過本機設定之 `dt_gist_sync_id` 與僅限 `gist` 權限之 Classic PAT，將精簡快照（`dt_sync_state_v1`：單字 `status`、`customWords`、`dt_grammar_map_state`、`grammarStats` 與修正後之完整 `dt_gen_history` 物件）同步至 `dt_sync_state.json`；**自動同步預設每 24 小時最多 1 次**（手動點擊「儲存並立即同步」會以 `force: true` 立即執行）。
+* **輕量產包狀態碼（`copyGeneratorStateCode`）**：免 Token／免下載檔案，一鍵複製 1–2 KB 之 `dt_gen_state_v1`（含 `grammarMapState`、`grammarStats` 與手動／查字新增之 `extraNormKeys`），可直接交給 `scripts/pack.mjs --import-state`。
 
 ### 手動匯出與雙模式匯入（`DTApp` + `DTCore`）
 * **匯出（`exportBackupJson`）**：透過 `buildBackupPayload()` 打包主狀態、`_idbBlobs`、`_vaults` 與 `_coachConfig`（格式標記 `dt_english_os_v6`）。
