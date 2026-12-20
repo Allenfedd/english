@@ -704,7 +704,7 @@ ${dramaPrompt}
 
 ## New Vocabulary (10–15 B1–C1 Words)
 - Curate 10–15 practical high-value English vocabulary items (difficulty mix: ~70% B1, ~20% B2, ~10% C1; NEVER include A1–A2 basic words; no \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
-- For spoken/colloquial items (\`"register": "口語"\`), make \`exampleEn\` sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). For formal items (\`"register": "正式"\`), keep crisp TOEIC/IELTS C1 formality.
+- For spoken/colloquial items (\`"register": "口語"\`), make \`exampleEn\` sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). Vary sentence openings (direct subject/action, question, conditional clause, imperative)—at most ONE \`exampleEn\` in the whole batch may open with a 1–3 word discourse-filler/interjection + comma/dash. For formal items (\`"register": "正式"\`), keep crisp TOEIC/IELTS C1 formality.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
 `;
