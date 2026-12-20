@@ -413,7 +413,7 @@ ${mixSpec}
 NEVER include basic A1 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
 ${existingSample}
 
-For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). STRUCTURAL OPENER RULE: Distribute sentence openings across the 25 examples (~10 direct subject/action, ~6 questions, ~5 time/conditional clauses, ~4 imperatives/short fragments)—at most ONE example in the entire batch may begin with a discourse-filler + comma/dash (Honestly, Actually, Well, So, Look, Wait, I mean, To be honest, Oh, Yeah). For formal items ("register": "正式"), keep crisp TOEIC/IELTS formality.
+For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). STRUCTURAL OPENER RULE: Distribute sentence openings across the 25 examples (~10 direct subject/action, ~6 questions, ~5 time/conditional clauses, ~4 imperatives/short fragments)—vary openings naturally and use at most ONE discourse-marker opener across the entire batch. For formal items ("register": "正式"), keep crisp TOEIC/IELTS formality.
 
 Return strict JSON ONLY:
 {

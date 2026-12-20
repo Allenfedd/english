@@ -450,7 +450,7 @@ function buildPromptMarkdown(seed) {
 - Topic / Angle: ${l.topicAngle}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
-- Turn-Opening Rhythm Blueprint: ${(l.rhythmPlan || []).join(' | ')}
+- Conversational Move Blueprint: ${(l.rhythmPlan || []).join(' | ')}
 - Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
   Generate a realistic ${l.track} listening practice pack (${l.level} level) between ${l.speakers[0]} (${l.accentPair.locales[0]}) and ${l.speakers[1]} (${l.accentPair.locales[1]}).
@@ -458,7 +458,7 @@ function buildPromptMarkdown(seed) {
   Ground the conversation in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; keep both speakers' ages, roles, and relationship 100% consistent without over-dramatizing.
-  2. NO CRUTCH OPENERS: At most ONE segment in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on / Hold on). Brief natural reactions like "Got it." or "Deal." are fine. All other segments MUST open directly following the Rhythm Blueprint above.
+  2. NATURAL CONVERSATIONAL MOVES: Follow the Conversational Move Blueprint above so each turn advances the exchange directly (action, concrete detail, follow-up question, or trade-off). Brief natural reactions are fine, but avoid repeating the same discourse-marker opener across turns (keep to at most 1 turn if truly natural).
   3. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
   4. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
   5. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
@@ -480,14 +480,14 @@ function buildPromptMarkdown(seed) {
 - Topic / Angle: ${d.topicAngle}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
-- Turn-Opening Rhythm Blueprint: ${(d.rhythmPlan || []).join(' | ')}
+- Conversational Move Blueprint: ${(d.rhythmPlan || []).join(' | ')}
 - Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
   Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
   Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Pick 3 practical B1–B2 target_words (outside the excluded normKeys below) and concentrate them in Speaker B (${d.speakers[1]}), who MUST also naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice.
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
-  2. NO CRUTCH OPENERS: At most ONE turn in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on). Brief natural reactions like "Got it." or "Deal." are fine. All other turns MUST follow the Rhythm Blueprint above.
+  2. NATURAL CONVERSATIONAL MOVES: Follow the Conversational Move Blueprint above so each turn advances the exchange directly (action, concrete detail, follow-up question, or trade-off). Brief natural reactions are fine, but avoid repeating the same discourse-marker opener across turns (keep to at most 1 turn if truly natural).
   3. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
   4. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
   5. Include "bonus_improv_line" spoken by Speaker A at the end.

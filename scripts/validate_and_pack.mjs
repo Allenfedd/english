@@ -22,13 +22,51 @@ function assert(cond, msg, errors) {
 
 const CRUTCH_OPENER_RE = /^(?:honestly|actually|well|so|look|wait|i\s+mean|to\s+be\s+honest|fair\s+(?:enough|call|play)|spot\s+on|hold\s+on)\b(?:\s*[,?!.—–:-]|$)/i;
 
-function checkDialogueOpeners(label, turns, getText, getId, errors, warnings, skipOpenerCheck) {
+function normalizeOpener(raw) {
+  return String(raw || '').toLowerCase().replace(/[,?!.—–:-]+$/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function loadRecentOpeners(currentDateStr, maxPacks = 5) {
+  const recent = new Map();
+  if (!fs.existsSync(PACKS_DIR)) return recent;
+  const files = fs.readdirSync(PACKS_DIR)
+    .filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f !== `${currentDateStr}.json`)
+    .sort()
+    .slice(-maxPacks);
+
+  for (const file of files) {
+    const packDate = file.replace(/\.json$/, '');
+    try {
+      const pack = readJson(path.join(PACKS_DIR, file));
+      const rh = pack?.recentHistory || {};
+      const scanTurns = (items, getTurns, getText) => {
+        for (const it of (items || [])) {
+          for (const t of (getTurns(it) || [])) {
+            const m = String(getText(t) || '').trim().match(CRUTCH_OPENER_RE);
+            if (!m) continue;
+            const key = normalizeOpener(m[0]);
+            if (!key) continue;
+            if (!recent.has(key)) recent.set(key, new Set());
+            recent.get(key).add(packDate);
+          }
+        }
+      };
+      scanTurns(rh.listening, it => it?.data?.segments, s => s?.text);
+      scanTurns(rh.drama, it => it?.data?.dialogue, t => t?.en);
+    } catch {
+      // Ignore unreadable historical pack files
+    }
+  }
+  return recent;
+}
+
+function checkDialogueOpeners(label, turns, getText, getId, errors, warnings, skipOpenerCheck, recentOpeners = new Map()) {
   const hits = [];
   (turns || []).forEach((t, idx) => {
     const txt = String(getText(t) || '').trim();
     const m = txt.match(CRUTCH_OPENER_RE);
     if (m) {
-      hits.push({ id: getId(t, idx), opener: m[0].trim() });
+      hits.push({ id: getId(t, idx), opener: m[0].trim(), key: normalizeOpener(m[0]) });
     }
   });
   if (hits.length >= 2) {
@@ -41,6 +79,12 @@ function checkDialogueOpeners(label, turns, getText, getId, errors, warnings, sk
       warnings.push(`⚠️ ${label}: 有 ${hits.length} 輪以語氣詞開頭（${hitList}），建議精簡為最多 1 輪。\n   📋 若要微調可直接貼給 AI：${aiPrompt}`);
     }
   }
+  hits.forEach(h => {
+    const prevDates = recentOpeners.get(h.key);
+    if (prevDates && prevDates.size > 0) {
+      warnings.push(`ℹ️ ${label} ${h.id} 開頭 "${h.opener}" 在近期教材（${Array.from(prevDates).sort().join(', ')}）已出現過，可視語境保留或換種接話動作（不退件）。`);
+    }
+  });
 }
 
 function escapeRegExp(str) {
@@ -333,14 +377,15 @@ function main() {
   assert(dramas.length >= 1, 'At least 1 drama required', errors);
   assert(rawWords.length >= 1, 'At least 1 word required', errors);
 
+  const recentOpeners = loadRecentOpeners(dateStr, 5);
   readings.forEach((r, i) => validateReading(r, i, errors, warnings));
   listenings.forEach((l, i) => {
     validateListening(l, i, errors, warnings);
-    checkDialogueOpeners(`Listening[${i}]`, l.segments, s => s.text, (s, si) => s.seg_id || `s${si + 1}`, errors, warnings, skipOpenerCheck);
+    checkDialogueOpeners(`Listening[${i}]`, l.segments, s => s.text, (s, si) => s.seg_id || `s${si + 1}`, errors, warnings, skipOpenerCheck, recentOpeners);
   });
   dramas.forEach((d, i) => {
     validateDrama(d, i, errors, warnings);
-    checkDialogueOpeners(`Drama[${i}]`, d.dialogue, t => t.en, (t, ti) => `turn ${t.turn || ti + 1}`, errors, warnings, skipOpenerCheck);
+    checkDialogueOpeners(`Drama[${i}]`, d.dialogue, t => t.en, (t, ti) => `turn ${t.turn || ti + 1}`, errors, warnings, skipOpenerCheck, recentOpeners);
   });
 
   if (warnings.length) {
