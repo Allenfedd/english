@@ -984,8 +984,8 @@ window.DTCore = (() => {
 6. CONCISE UI LENGTH CAP (字數上限防呆):
    - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.
 7. CONVERSATIONAL REALISM & ADULT VOICE (真實語流與大人感):
-   - Avoid robotic symmetry or textbook Q&A; allow natural brief reactions, self-corrections, or unspoken subtext. Never open consecutive turns with discourse-filler openers (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on): at most ONE turn per dialogue may open with such a marker, while all other turns jump straight into a direct action, question, or concrete detail.
-   - Even at A2+, keep situations grounded in realistic adult life (time pressure, small trade-offs, concrete details like prices or times)—NEVER write fairy-tale or heartwarming moral endings.`;
+   - Avoid robotic symmetry or textbook Q&A; allow natural brief reactions (e.g. "Got it.", "Deal."), self-corrections, or unspoken subtext. At most ONE turn per dialogue may open with a discourse-marker filler (Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on); open all other turns directly with an action, question, or concrete detail.
+   - Keep situations grounded in realistic adult life (time pressure, small trade-offs, concrete details like prices or times), supporting both light friction and neutral everyday info exchanges without preachy endings.`;
 
   function buildCoachSystemInstruction(extra = '', coachProfile = 'full') {
     const base = coachProfile === 'min'
@@ -3411,39 +3411,29 @@ window.DTCore = (() => {
 
   const DIVERSITY_MATRIX = {
     ACCENT_CULTURE_PAIRS: [
-      { id: 'gb_au', locales: ['en-GB', 'en-AU'], label: '🇬🇧 英式冷幽默 × 🇦🇺 澳式直率', examSafe: true, slangHints: 'British (knackered, dodgy, sort out, cheeky) vs Australian (no worries, flat out, reckon, heaps)' },
-      { id: 'us_ca', locales: ['en-US', 'en-CA'], label: '🇺🇸 美式快節奏 × 🇨🇦 加式委婉', examSafe: true, slangHints: 'American (ballpark, rain check, cut corners, touch base) vs Canadian (fair enough, no doubt, sorry to bug you)' },
-      { id: 'gb_us', locales: ['en-GB', 'en-US'], label: '🇬🇧 英式講究 × 🇺🇸 美式務實', examSafe: true, slangHints: 'British (faff around, gutted, spot on) vs American (wing it, bail on, heads up)' },
-      { id: 'nz_au', locales: ['en-NZ', 'en-AU'], label: '🇳🇿 紐西蘭生活感 × 🇦🇺 澳式直白', examSafe: false, slangHints: 'New Zealand (sweet as, chuffed, keen) vs Australian (flat out, reckon, suss out)' },
-      { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭敘事感 × 🇬🇧 倫敦都會', examSafe: false, slangHints: 'Irish (grand, craic, fierce) vs British (chuffed, dodgy, blimey)' },
-      { id: 'us_gb', locales: ['en-US', 'en-GB'], label: '🇺🇸 紐約急驚風 × 🇬🇧 牛津慢條斯理', examSafe: true, slangHints: 'American (swamped, on the same page, ballpark) vs British (swamped, quite keen, sort out)' },
-      { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 雪梨戶外派 × 🇨🇦 多倫多科技圈', examSafe: true, slangHints: 'Australian (heaps, reckon, no dramas) vs Canadian (low-key, touch base, fair enough)' },
-      { id: 'in_gb', locales: ['en-IN', 'en-GB'], label: '🇮🇳 班加羅爾科技 × 🇬🇧 英式講究', examSafe: false, slangHints: 'Indian (prepone, do the needful, revert back) vs British (sort out, spot on)' },
-      { id: 'za_au', locales: ['en-ZA', 'en-AU'], label: '🇿🇦 開普敦隨性 × 🇦🇺 雪梨直爽', examSafe: false, slangHints: 'South African (howzit, just now, lekker) vs Australian (no worries, reckon)' }
+      { id: 'gb_au', locales: ['en-GB', 'en-AU'], label: '🇬🇧 英國 × 🇦🇺 澳洲', examSafe: true, slangHints: 'British (knackered, dodgy, sort out, cheeky) vs Australian (no worries, flat out, reckon, heaps)' },
+      { id: 'us_ca', locales: ['en-US', 'en-CA'], label: '🇺🇸 美國 × 🇨🇦 加拿大', examSafe: true, slangHints: 'American (ballpark, rain check, cut corners, touch base) vs Canadian (no doubt, hang tight, sorry to bug you)' },
+      { id: 'gb_us', locales: ['en-GB', 'en-US'], label: '🇬🇧 英國 × 🇺🇸 美國', examSafe: true, slangHints: 'British (faff around, gutted, chuffed) vs American (wing it, bail on, heads up)' },
+      { id: 'nz_au', locales: ['en-NZ', 'en-AU'], label: '🇳🇿 紐西蘭 × 🇦🇺 澳洲', examSafe: false, slangHints: 'New Zealand (sweet as, yeah nah, keen) vs Australian (flat out, reckon, suss out)' },
+      { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭 × 🇬🇧 英國', examSafe: false, slangHints: 'Irish (grand, craic, fierce) vs British (chuffed, dodgy, sort out)' },
+      { id: 'us_gb', locales: ['en-US', 'en-GB'], label: '🇺🇸 美國 × 🇬🇧 英國', examSafe: true, slangHints: 'American (on the same page, ballpark, rain check) vs British (quite keen, sort out, pop over)' },
+      { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 澳洲 × 🇨🇦 加拿大', examSafe: true, slangHints: 'Australian (heaps, reckon, no dramas) vs Canadian (touch base, run it by you, for sure)' },
+      { id: 'in_gb', locales: ['en-IN', 'en-GB'], label: '🇮🇳 印度 × 🇬🇧 英國', examSafe: false, slangHints: 'Indian (on priority, take a call, at the earliest) vs British (sort out, keep me posted)' },
+      { id: 'za_au', locales: ['en-ZA', 'en-AU'], label: '🇿🇦 南非 × 🇦🇺 澳洲', examSafe: false, slangHints: 'South African (howzit, just now, lekker) vs Australian (no worries, reckon)' }
     ],
     TEMPERAMENT_PAIRS: [
-      ['講話直接不繞彎', '禮貌委婉愛繞彎'],
-      ['極度注重細節的焦慮派', '隨性說走就走的樂觀派'],
-      ['厭世但專業的冷面派', '過度熱血的理想派'],
-      ['精打細算的效率控', '講究儀式感的慢活派'],
-      ['怕衝突的和事佬', '愛當場拆台的務實派'],
-      ['趕時間但保持禮貌', '慢條斯理照表操課'],
-      ['嘴硬心軟的吐槽派', '容易緊張的新手']
+      ['講話直接不繞彎', '比較禮貌委婉'],
+      ['偏注重細節', '隨性樂觀'],
+      ['務實冷靜', '熱心積極'],
+      ['講求效率與時間', '重視儀式感與步調'],
+      ['傾向緩和氣氛', '實事求是直說'],
+      ['趕時間但保持禮貌', '不疾不徐照步驟來'],
+      ['愛開玩笑吐槽', '比較容易緊張']
     ],
-    CULTURE_HABITS: {
-      'en-US': ['溝通偏好：直切重點、重視具體時間與行動方案', '溝通偏好：用小故事或隨性寒暄開場再切入正題'],
-      'en-GB': ['溝通偏好：常用委婉反話或低調自嘲（Understatement）表達不滿', '溝通偏好：表面極度客氣但立場堅定、愛用緩衝語'],
-      'en-AU': ['溝通偏好：隨性不拘小節、喜歡把嚴肅問題輕描淡寫帶過', '溝通偏好：直爽帶點幽默吐槽、重視實質解決方案'],
-      'en-CA': ['溝通偏好：習慣先體貼顧及對方立場再委婉提出異議', '溝通偏好：務實溫和、偶爾帶一點對氣候或生活細節的共鳴'],
-      'en-NZ': ['溝通偏好：低調不愛吹噓、對人際摩擦保持和氣與務實'],
-      'en-IE': ['溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛'],
-      'en-IN': ['溝通偏好：職場語氣禮貌周全、重視層級與細節確認'],
-      'en-ZA': ['溝通偏好：語氣隨和友善、面對變動時從容彈性']
-    },
     TURN_RHYTHM_BLUEPRINTS: [
-      ['T1: 直切具體事件或時間細節開場', 'T2: 直接反問或回聲確認關鍵細節（不用語氣詞）', 'T3: 用時間／條件子句接話（If / Once / By the time...）', 'T4: 短句直球反應或務實提案（全篇最多僅 1 輪可用語氣詞開頭）'],
-      ['T1: 直接丟出問題或現況衝突', 'T2: 直接陳述動作或具體數字回應（不用語氣詞）', 'T3: 條件讓步或轉折切入（Though / Even if...）', 'T4: 直接拍板下一步行動（全篇最多僅 1 輪可用語氣詞開頭）'],
-      ['T1: 敘述剛發生的具體動作或對話', 'T2: 短詞組吐槽或直球提問（不用語氣詞）', 'T3: 從對方剛講的細節延伸對策', 'T4: 具體約定時間／條件收尾（全篇最多僅 1 輪可用語氣詞開頭）']
+      ['Opening: 直切具體事件或時間細節', 'Closing: 短句直球或務實確認收尾'],
+      ['Opening: 直接丟出疑問或現況', 'Closing: 具體約定下一步行動收尾'],
+      ['Opening: 敘述剛發生的具體動作', 'Closing: 保留彈性或輕鬆反問收尾']
     ],
     PERSONA_ARCHETYPES: {
       hs_student: '國高中生（15–18歲）', teen_parttimer: '飲料店／超商打工高中生（16–18歲）', club_senior: '高中社團學長姐（17–18歲）',
@@ -3469,14 +3459,14 @@ window.DTCore = (() => {
       { domain: 'workplace', roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
       { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
       { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
-      { domain: 'slang', roleA: ['parent_mid'], roleB: ['hs_student'] },
-      { domain: 'slang', roleA: ['club_senior'], roleB: ['hs_student'] },
+      { domain: 'slang', sameRegion: true, roleA: ['parent_mid'], roleB: ['hs_student'] },
+      { domain: 'slang', sameRegion: true, roleA: ['club_senior'], roleB: ['hs_student'] },
       { domain: 'slang', roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
-      { domain: 'slang', roleA: ['partner_a'], roleB: ['partner_b'] },
-      { domain: 'slang', roleA: ['parent_senior'], roleB: ['adult_child'] },
+      { domain: 'slang', sameRegion: true, roleA: ['partner_a'], roleB: ['partner_b'] },
+      { domain: 'slang', sameRegion: true, roleA: ['parent_senior'], roleB: ['adult_child'] },
       { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
       { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
-      { domain: 'slang', roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
+      { domain: 'slang', sameRegion: true, roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
       { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
       { domain: 'slang', roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
       { domain: 'slang', roleA: ['gym_trainer'], roleB: ['nomad_remote', 'retiree_active', 'grad_student', 'hs_student'] },
@@ -3492,7 +3482,7 @@ window.DTCore = (() => {
     ],
     CULTURE_HABITS: {
       'en-US': ['溝通偏好：直奔重點、習慣先講結論再補細節', '溝通偏好：重視時間點與分工明確，語氣務實直接'],
-      'en-GB': ['溝通偏好：委婉留餘地（understatement），不喜歡當面把話說死', '溝通偏好：帶點冷面自嘲、用客氣反問表達不同意'],
+      'en-GB': ['溝通偏好：委婉留餘地（understatement），不喜歡當面把話說死', '溝通偏好：帶點低調自嘲、用客氣反問表達不同意'],
       'en-AU': ['溝通偏好：講話直爽不拘小節、不愛過度客套', '溝通偏好：態度務實隨性，傾向先把眼前問題簡單處理掉'],
       'en-CA': ['溝通偏好：習慣先顧及對方感受做緩衝，再清楚表達立場', '溝通偏好：語氣溫和有禮，但對原則或界線依然清楚'],
       'en-NZ': ['溝通偏好：步調從容務實、低調不愛誇張吹捧'],
@@ -3501,9 +3491,9 @@ window.DTCore = (() => {
       'en-ZA': ['溝通偏好：語氣隨和友善、面對變動時從容彈性']
     },
     PERSONA_DYNAMICS: [
-      '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜禮貌委婉愛繞彎）',
-      '房東（50–60歲｜委婉留餘地） vs. 租客（24–32歲｜講話直接不繞彎）',
-      '退休鄰居（62–72歲｜從容慢活） vs. 上班族鄰居（27–35歲｜趕時間但保持禮貌）'
+      '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜比較禮貌委婉）',
+      '房東（50–60歲｜比較禮貌委婉） vs. 租客（24–32歲｜講話直接不繞彎）',
+      '退休鄰居（62–72歲｜不疾不徐照步驟來） vs. 上班族鄰居（27–35歲｜趕時間但保持禮貌）'
     ],
     NAME_POOL: [
       'Callum', 'Freya', 'Lachlan', 'Sienna', 'Declan', 'Maeve', 'Toby', 'Imogen',
@@ -3518,21 +3508,25 @@ window.DTCore = (() => {
         '朋友聚餐各自點餐卻遇到 AA 制尷尬',
         '二手市集議價與買到瑕疵品的交涉',
         '臨時被放鴿子後的週末備案',
-        '健身房或社區瑜伽課的微妙社交規則'
+        '健身房或社區瑜伽課的微妙社交規則',
+        '順道拿東西並簡單確認週末出遊行程',
+        '跟熟識店員或鄰居交換在地餐廳與生活情報'
       ],
       workplace: [
         '跨時區遠端會議的時間喬不攏',
         '客戶臨時加需求但預算不變的委婉推託',
         '新舊系統切換出包時的現場救火',
         '年度績效面談中的加薪與職責談判',
-        '外包廠商延誤交件後的責任釐清'
+        '外包廠商延誤交件後的責任釐清',
+        '出差行前確認議程、檔案權限與交接清單'
       ],
       culture: [
         '看似省錢的訂閱制與隱形成本悖論',
         '城市咖啡廳限時與筆電禁令的雙面拉鋸',
         '旅遊稅與觀光客過載引發的在地反彈',
         '短影音演算法對專注力與審美疲勞的影響',
-        '不同世代對「準時」與「已讀不回」的文化認知差異'
+        '不同世代對「準時」與「已讀不回」的文化認知差異',
+        '獨立書店或老社區市集的在地人情與推薦'
       ]
     },
     NARRATIVE_CONFLICTS: {
@@ -3546,13 +3540,17 @@ window.DTCore = (() => {
         '資訊落差與誤會（聊到一半才發現雙方理解完全不同）',
         '突發危機現場救火（時間緊迫下的優先序爭執）',
         '資源有限下的立場談判（禮貌不同意 Agree to disagree）',
-        '熟人私下吐槽與高情商委婉拒絕'
+        '熟人私下吐槽與高情商委婉拒絕',
+        '中性日常資訊交換（核對行程、問路或推薦細節，無衝突）',
+        '輕鬆順道交接（確認時間地點與注意事項，語氣自然）'
       ],
       drama: [
         '高情商委婉拒絕與禮貌推託（話中有話但不撕破臉）',
         '聽到離譜決定時的驚訝反問與勸退',
         '現場議價與客訴交涉（最後各自退一步或保留立場）',
-        '自嘲打圓場化解尷尬（帶點幽默但沒達成完美共識）'
+        '自嘲打圓場化解尷尬（帶點幽默但沒達成完美共識）',
+        '中性日常對接（臨時改約時間或交換生活情報，輕鬆無火藥味）',
+        '互相推薦與快速確認細節（節奏明快的生活小插曲）'
       ]
     },
     VIBE_FILTERS: [
@@ -3740,8 +3738,40 @@ window.DTCore = (() => {
     const domainHint = options.domainHint || (mood === 'random' ? '' : mood);
     const customTopic = String(options.customTopic ?? getDiversityOptions(mod).customTopic ?? '').trim();
 
+    let personaSeed = '';
+    let resolvedDomain = domainHint || 'slang';
+    let pickedFrame = null;
+    let pickedRoleA = '';
+    if (flip && flip.persona_dynamic) {
+      personaSeed = `FLIPPED PERSONA DYNAMIC: Reverse the roles/stances from "${flip.persona_dynamic}" so Speaker B now holds the opposite side of the situation!`;
+    } else {
+      const frames = DIVERSITY_MATRIX.SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
+      const framePool = frames.length ? frames : DIVERSITY_MATRIX.SCENARIO_FRAMES;
+      const recentSet = new Set(recent8.map(h => h.persona_dynamic).filter(Boolean));
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const fr = pickRandom(framePool, 1)[0];
+        const rA = pickRandom(fr.roleA, 1)[0];
+        const rB = pickRandom(fr.roleB, 1)[0];
+        if (rA === rB) continue;
+        const tp = pickRandom(DIVERSITY_MATRIX.TEMPERAMENT_PAIRS, 1)[0];
+        const flipT = Math.random() < 0.5;
+        const cand = `${DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rA]}（${flipT ? tp[0] : tp[1]}） vs. ${DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rB]}（${flipT ? tp[1] : tp[0]}）`;
+        if (!recentSet.has(cand)) {
+          personaSeed = cand;
+          pickedFrame = fr;
+          pickedRoleA = DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rA] || '';
+          resolvedDomain = fr.domain || resolvedDomain;
+          break;
+        }
+      }
+      if (!personaSeed) personaSeed = pickRandom(DIVERSITY_MATRIX.PERSONA_DYNAMICS, 1)[0];
+    }
+
+    const effectiveLocales = (pickedFrame?.sameRegion && pickedAccent.locales?.[0])
+      ? [pickedAccent.locales[0], pickedAccent.locales[0]]
+      : (pickedAccent.locales || ['en-US', 'en-GB']);
+
     let topicSeed = '';
-    let resolvedDomain = domainHint || 'random';
     if (flip && flip.topic) {
       topicSeed = `SAME TOPIC, FLIPPED PERSPECTIVE: Keep the core topic "${flip.topic}" and weave in some of these expressions (${(flip.regional_idioms || []).join(', ') || 'natural situational phrasing'}), but COMPLETELY FLIP the perspective!`;
     } else if (options.useNews) {
@@ -3751,31 +3781,9 @@ window.DTCore = (() => {
     } else if (customTopic) {
       topicSeed = `USER INSPIRATION SEED (HIGHEST PRIORITY): "${customTopic}". Build an authentic scenario around this.`;
     } else {
-      const domainKeys = domainHint ? [domainHint] : ['slang', 'workplace', 'culture'];
-      const pool = domainKeys.flatMap(k => DIVERSITY_MATRIX.TOPIC_DOMAINS[k] || []);
+      const pool = DIVERSITY_MATRIX.TOPIC_DOMAINS[resolvedDomain] || DIVERSITY_MATRIX.TOPIC_DOMAINS.slang;
       const freshTopics = pool.filter(t => !recentTopics.includes(t));
       topicSeed = pickRandom(freshTopics.length ? freshTopics : pool, 1)[0];
-    }
-
-    let personaSeed = '';
-    if (flip && flip.persona_dynamic) {
-      personaSeed = `FLIPPED PERSONA DYNAMIC: Reverse the roles/stances from "${flip.persona_dynamic}" so Speaker B now holds the opposite side of the situation!`;
-    } else {
-      const frames = DIVERSITY_MATRIX.SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
-      const framePool = frames.length ? frames : DIVERSITY_MATRIX.SCENARIO_FRAMES;
-      const recentSet = new Set(recent8.map(h => h.persona_dynamic).filter(Boolean));
-      for (let attempt = 0; attempt < 20; attempt++) {
-        const fr = pickRandom(framePool, 1)[0];
-        if (!domainHint && fr?.domain) resolvedDomain = fr.domain;
-        const rA = pickRandom(fr.roleA, 1)[0];
-        const rB = pickRandom(fr.roleB, 1)[0];
-        if (rA === rB) continue;
-        const tp = pickRandom(DIVERSITY_MATRIX.TEMPERAMENT_PAIRS, 1)[0];
-        const flipT = Math.random() < 0.5;
-        const cand = `${DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rA]}（${flipT ? tp[0] : tp[1]}） vs. ${DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rB]}（${flipT ? tp[1] : tp[0]}）`;
-        if (!recentSet.has(cand)) { personaSeed = cand; break; }
-      }
-      if (!personaSeed) personaSeed = pickRandom(DIVERSITY_MATRIX.PERSONA_DYNAMICS, 1)[0];
     }
 
     const freshNames = DIVERSITY_MATRIX.NAME_POOL.filter(n => !recentChars.includes(n));
@@ -3788,9 +3796,9 @@ window.DTCore = (() => {
     const vibe = homeSeed?.vibe || pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
     if (homeSeed) _pinnedHomeSeed = null;
 
-    // 40% subtle cultural habit cue (60% blank so persona leads naturally without stereotypes)
-    const cultureCues = (pickedAccent.locales || ['en-US']).map((loc, idx) => {
-      if (Math.random() > 0.4) return '';
+    // Main-theme = 1 guardrail: skip cultural habit cue when vibe already carries dry_humor; otherwise ~35% subtle cue
+    const cultureCues = (vibe.id === 'dry_humor') ? [] : effectiveLocales.map((loc, idx) => {
+      if (Math.random() > 0.35) return '';
       const pool = DIVERSITY_MATRIX.CULTURE_HABITS?.[loc] || [];
       if (!pool.length) return '';
       return `Speaker ${idx === 0 ? 'A' : 'B'} (${loc}) ${pickRandom(pool, 1)[0]}`;
@@ -3799,29 +3807,36 @@ window.DTCore = (() => {
     // 3. Constraint Budget = 1 (Grammar Mission OR 1 Map Blindspot/Unseen OR 1 Vault Familiar Item)
     const REGIONAL_EXPR_BANK = {
       'en-US': ['touch base', 'ballpark figure', 'call it a day', 'heads up', 'on the same page', 'circle back', 'play it by ear', 'cut corners', 'rain check', 'low-key'],
-      'en-GB': ['sorted', 'spot on', 'have a word', 'fair enough', 'ring a bell', 'pop over', 'keep me posted', 'bit of a faff', 'straightforward', 'take it on board'],
-      'en-AU': ['no drama', 'flat out', 'give it a crack', 'keen as', 'good on you', 'duck out', 'hang on a sec', 'wrap up', 'fair call', 'suss out'],
+      'en-GB': ['sorted', 'have a word', 'ring a bell', 'pop over', 'keep me posted', 'bit of a faff', 'straightforward', 'take it on board', 'chuffed'],
+      'en-AU': ['no drama', 'flat out', 'give it a crack', 'keen as', 'good on you', 'duck out', 'hang on a sec', 'wrap up', 'suss out'],
       'en-CA': ['for sure', 'hang tight', 'run it by you', 'sounds solid', 'grab a bite', 'keep an eye out', 'head out', 'line up'],
       'en-IE': ['grand', 'dead right', 'give us a shout', 'fair play', 'no bother', 'pop down', 'sort it out', 'keep tabs on'],
-      'en-IN': ['prepone', 'revert back', 'do the needful', 'on priority', 'touch base', 'line up', 'at the earliest', 'take a call'],
-      'en-NZ': ['sweet as', 'chuffed', 'keen', 'yeah nah', 'heaps good', 'choice'],
+      'en-IN': ['on priority', 'touch base', 'line up', 'at the earliest', 'take a call', 'circle back'],
+      'en-NZ': ['sweet as', 'keen', 'yeah nah', 'heaps good', 'choice'],
       'en-ZA': ['howzit', 'just now', 'now-now', 'is it', 'lekker', 'braai']
     };
-    const pickedRegionalPool = (pickedAccent.locales || ['en-US'])
+    const pickedRegionalPool = effectiveLocales
       .flatMap(loc => REGIONAL_EXPR_BANK[loc] || REGIONAL_EXPR_BANK['en-US']);
     const uniqueRegionalPool = Array.from(new Set(pickedRegionalPool)).filter(e => !recentIdioms.includes(e));
     const optionalRegionalCandidates = pickRandom(uniqueRegionalPool.length >= 3 ? uniqueRegionalPool : pickedRegionalPool, 3);
+
+    const lvl = options.level || 'B2';
+    const levelFilteredNodes = GRAMMAR_MASTER_NODES.filter(n => {
+      if (lvl === 'A2+') return ['G01', 'G02', 'G03', 'G04', 'G07'].includes(n.id);
+      if (lvl === 'B1') return n.level <= 2;
+      return true;
+    });
 
     let targetConstraintLine = '';
     const activeMission = getActiveGrammarMission();
     if (activeMission) {
       targetConstraintLine = `LANGUAGE TARGET (Constraint Budget = 1): Naturally weave [${activeMission.nodeId}] ${activeMission.title} (${activeMission.formula}) into the content${mod === 'drama' ? ' (especially Speaker B lines)' : ''}, and include "${activeMission.nodeId}" in "grammar_ids".`;
     } else if (history.length % 2 === 0) {
-      // Even turn: pick 1 blindspot or unseen grammar node from dt_grammar_map_state
+      // Even turn: pick 1 blindspot or unseen grammar node from dt_grammar_map_state (filtered by CEFR level)
       const mapSt = getGrammarMapState();
-      const blindNodes = GRAMMAR_MASTER_NODES.filter(n => mapSt[n.id]?.blindspot);
-      const unseenNodes = GRAMMAR_MASTER_NODES.filter(n => !mapSt[n.id] || mapSt[n.id].status === 'unseen');
-      const pool = blindNodes.length ? blindNodes : (unseenNodes.length ? unseenNodes : GRAMMAR_MASTER_NODES);
+      const blindNodes = levelFilteredNodes.filter(n => mapSt[n.id]?.blindspot);
+      const unseenNodes = levelFilteredNodes.filter(n => !mapSt[n.id] || mapSt[n.id].status === 'unseen');
+      const pool = blindNodes.length ? blindNodes : (unseenNodes.length ? unseenNodes : levelFilteredNodes);
       const pickedNode = pickRandom(pool, 1)[0];
       if (pickedNode) {
         targetConstraintLine = `BACKGROUND GRAMMAR NOURISHMENT (Constraint Budget = 1): Naturally incorporate [${pickedNode.id}] ${pickedNode.title} (${pickedNode.formula}) into one natural moment without forcing textbook stiffness, and include "${pickedNode.id}" in "grammar_ids".`;
@@ -3843,12 +3858,12 @@ window.DTCore = (() => {
     if (recentIdioms.length) avoidLines.push(`Recent idioms: ${recentIdioms.slice(0, 10).join(', ')}`);
 
     const accentHintsLine = options.suppressRegionalSlang
-      ? `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: Clear everyday international English (NO obscure regional slang; max 1 common phrasal verb).`
-      : `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: ${pickedAccent.slangHints}`;
+      ? `- Accent & Culture Pair: ${pickedAccent.label} (${effectiveLocales.join(' / ')}). Hints: Clear everyday international English (NO obscure regional slang; max 1 common phrasal verb).`
+      : `- Accent & Culture Pair: ${pickedAccent.label} (${effectiveLocales.join(' / ')}). Hints: ${pickedAccent.slangHints}`;
 
     const domainZhMap = { workplace: '職場', slang: '日常', culture: '文化' };
     const domainLabel = domainZhMap[resolvedDomain] || '綜合';
-    const briefZh = `[${domainLabel}] ${personaSeed} ｜ 衝突：${conflict}`;
+    const briefZh = `[${domainLabel}] ${personaSeed} ｜ 焦點：${conflict}`;
 
     const rhythmPlan = (mod === 'listening' || mod === 'drama' || mod === 'speaking')
       ? pickRandom(DIVERSITY_MATRIX.TURN_RHYTHM_BLUEPRINTS || [], 1)[0]
@@ -3857,16 +3872,16 @@ window.DTCore = (() => {
     const promptBlock = [
       `[MULTI-CULTURAL DIVERSITY SEED]`,
       accentHintsLine,
-      `- Persona Dynamic: ${personaSeed}`,
+      `- Persona Dynamic (Primary): ${personaSeed}`,
       mod === 'speaking' ? `- Role Assignment: AI plays Speaker A, User plays Speaker B.` : '',
-      cultureCues.length ? `- Subtle Cultural Nuance (do NOT stereotype): ${cultureCues.join(' ; ')}` : '',
+      cultureCues.length ? `- Optional Cultural Nuance (do NOT stereotype): ${cultureCues.join(' ; ')}` : '',
       `- Character Names: ${names.join(' & ')}`,
       `- Topic / Scenario: ${topicSeed}`,
-      `- Narrative Conflict (Break A-asks/B-solves cliché): ${conflict}`,
+      `- Situational Dynamic: ${conflict}`,
       `- Vibe Filter: ${vibe.label}`,
-      rhythmPlan ? `- Turn-Opening Rhythm Blueprint: ${rhythmPlan.join(' | ')}` : '',
+      rhythmPlan ? `- Rhythm Guide: ${rhythmPlan.join(' | ')}` : '',
       targetConstraintLine ? `- ${targetConstraintLine}` : '',
-      (!options.suppressRegionalSlang && optionalRegionalCandidates.length) ? `- Optional regional expressions you MAY naturally use if they fit (pick at most 1–2, do NOT force): ${optionalRegionalCandidates.join(', ')}` : '',
+      (!options.suppressRegionalSlang && optionalRegionalCandidates.length) ? `- Optional regional expressions you MAY naturally use mid-sentence if they fit (pick at most 1, do NOT force): ${optionalRegionalCandidates.join(', ')}` : '',
       avoidLines.length ? `- STRICTLY AVOID repeating: ${avoidLines.join(' ; ')}` : ''
     ].filter(Boolean).join('\n');
 
@@ -3876,8 +3891,9 @@ window.DTCore = (() => {
         domain: resolvedDomain,
         briefZh,
         rhythmPlan,
+        speakerRoleA: pickedRoleA,
         accentPair: pickedAccent,
-        locales: pickedAccent.locales,
+        locales: effectiveLocales,
         persona: personaSeed,
         cultureCues,
         names,

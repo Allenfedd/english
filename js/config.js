@@ -9,7 +9,7 @@ window.DTConfig = (() => {
       'A2+': {
         label: 'A2+ 暖身',
         wordRange: [120, 180],
-        sentenceWordsTarget: [10, 15],
+        sentenceWordsTarget: [8, 13],
         register: 'everyday_clear',
         zeroSpoiler: false,
         defaultScaffold: 'full',
@@ -21,11 +21,11 @@ window.DTConfig = (() => {
       B1: {
         label: 'B1 進階',
         wordRange: [220, 300],
-        sentenceWordsTarget: [14, 22],
+        sentenceWordsTarget: [12, 18],
         register: 'general_workplace',
         zeroSpoiler: true,
         defaultScaffold: 'structure',
-        thinkingLevel: 'low',
+        thinkingLevel: 'medium',
         maxOutputTokens: 8192,
         maxHighValuePhrasalVerbs: 3,
         allowRegionalSlang: true
@@ -33,7 +33,7 @@ window.DTConfig = (() => {
       B2: {
         label: 'B2 職場',
         wordRange: [250, 380],
-        sentenceWordsTarget: [16, 28],
+        sentenceWordsTarget: [15, 24],
         register: 'editorial_workplace',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
@@ -45,7 +45,7 @@ window.DTConfig = (() => {
       C1: {
         label: 'C1 學術',
         wordRange: [280, 420],
-        sentenceWordsTarget: [18, 32],
+        sentenceWordsTarget: [17, 26],
         register: 'academic_nuanced',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',
@@ -57,7 +57,7 @@ window.DTConfig = (() => {
       C1_PRO: {
         label: 'C1+ 考科',
         wordRange: [320, 480],
-        sentenceWordsTarget: [20, 36],
+        sentenceWordsTarget: [18, 28],
         register: 'ielts_high_band',
         zeroSpoiler: true,
         defaultScaffold: 'highlight',

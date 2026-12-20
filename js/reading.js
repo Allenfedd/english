@@ -457,6 +457,7 @@ window.DTReading = (() => {
       const div = C().buildDiversityDirective
         ? C().buildDiversityDirective('reading', {
             useNews,
+            level: aiLevel,
             customTopic: customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '',
             suppressRegionalSlang: isA2Plus,
             domainHint: aiTrack === 'TOEIC' ? 'workplace' : ''
@@ -465,7 +466,7 @@ window.DTReading = (() => {
 
       const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
 
-      const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and ${isA2Plus ? 'key takeaways' : 'X-ray sentence breakdowns'}.
+      const prompt = `Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
 ${topicRule}
 ${personalizationBlock}
 ${div.promptBlock}
@@ -474,9 +475,9 @@ CRITICAL RULES:
 2. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
 3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
-5. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker"' : '2-3 "blocker"'} for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
+5. In "highlights", output ${isA2Plus ? '3-4' : '5-8'} high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker" and 2 "curated"' : '2-3 "blocker" for pre-reading, and 3-5 "curated"'} with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
 6. For "questions", output "answerIndex" (0-based integer into "options"), "evidence_sentence_idx" (0-based index into "sentences"), and optional "evidence_quote".
-7. ${isA2Plus ? 'For A2+: generate 1-2 simple, practical items in "xray_sentences" referencing 0-based "sentence_idx", keep "highlights" to 3-4 items, and omit "paraphrase_pairs".' : 'Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array.'} Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
+7. Generate ${isA2Plus ? '1-2 simple, practical' : '2-3 high-value'} items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array. Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
 Return ONLY pure JSON:
 {
   "_angle_card": {

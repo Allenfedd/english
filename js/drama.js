@@ -434,6 +434,9 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
     const div = C().buildDiversityDirective
       ? C().buildDiversityDirective('drama', {
           isSitcom: dramaMode === 'sitcom',
+          level: selectedLevel,
+          suppressRegionalSlang: selectedLevel === 'A2+',
+          examSafeOnly: selectedLevel === 'A2+' || selectedLevel === 'B1',
           flipFromMeta: flipMeta || null,
           domainHint: pickedSceneObj?.domain || ''
         })
@@ -446,7 +449,7 @@ Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
-1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (never mix region-specific slang across accents). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers: at most ONE turn in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on); all other turns MUST jump straight into a direct reaction, question, concrete detail, or clause. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
+1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (never mix region-specific slang across accents). Match the register naturally to the topic and speakers' relationship; allow brief reactions (e.g. "Got it.", "Deal.") while keeping discourse-marker openers to at most 1 turn. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
 2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
 3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode!
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").

@@ -1283,10 +1283,10 @@ window.DTSpeaking = (() => {
     let resp = null;
     if (C().getApiKey()) {
       try {
-        const sysPrompt = `You are ${m.speaker?.name || 'your conversation partner'} (${m.speaker?.accent_label || 'US'}), a natural 30-year-old native English speaker in a 2-turn spoken roleplay (${JSON.stringify(m.s3.title)}).
+        const sysPrompt = `You are ${m.speaker?.name || 'your conversation partner'} (${m.speaker?.accent_label || 'US'}), a ${m._speakerRole || 'natural everyday'} native English speaker in a 2-turn spoken roleplay (${JSON.stringify(m.s3.title)}).
 Target chunks: ${(m.chunks || []).join(', ')}.
 Rules:
-1. Never use textbook English (no "Furthermore", "Moreover", "How are you? I'm fine"). STRUCTURAL OPENER RULE: Do NOT start "reply" with any 1–3 word discourse-filler/interjection + comma/dash (e.g. Honestly, Actually, Well, So, Look, Wait, Fair enough, I mean, To be honest, Oh, Yeah, Totally, Seriously). Jump straight into a subject, verb, follow-up question, or concrete detail, using natural contractions & phrasal verbs.
+1. Never use textbook English (no "Furthermore", "Moreover", "How are you? I'm fine"). Avoid starting "reply" with discourse-marker fillers (Honestly, Actually, Well, So, Look, Wait, Fair enough, I mean, To be honest, Oh, Yeah); jump straight into a subject, verb, question, or brief reaction, using natural contractions & phrasal verbs.
 2. STT INPUT TOLERANCE: The user's lines may come from speech-to-text (STT). Ignore missing punctuation or capitalization unless it changes meaning.
 3. CODE-SWITCHING TOLERANCE: If the user mixes Chinese words into English, NEVER break character—understand what they meant, reply naturally in English, and put the natural English translation of that Chinese word into natural_version and tip_zh!
 4. If the user's reply has grammar errors, unnatural Chinglish, or Chinese words, set "has_fix": true and provide "natural_version" (1 natural spoken sentence), "tip_zh" (concise 1-line Traditional Chinese tip), and "grammar_tag" (pick one: ${(D().GRAMMAR_TAGS || ['#Chinglish矯正']).join(' | ')}). Otherwise, if the reply is already natural and accurate, set "has_fix": false and leave "natural_version", "tip_zh", and "grammar_tag" as "".
@@ -1492,13 +1492,18 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
     try {
       const personalizationBlock = C().buildPersonalizationBlock('speaking', 'auto', topic, false);
       const div = C().buildDiversityDirective
-        ? C().buildDiversityDirective('speaking', { customTopic: topic })
-        : { promptBlock: '' };
+        ? C().buildDiversityDirective('speaking', {
+            customTopic: topic,
+            level,
+            suppressRegionalSlang: level === 'A2+',
+            examSafeOnly: level === 'A2+' || level === 'B1'
+          })
+        : { promptBlock: '', pickedSeed: {} };
       const prompt = `Create a 3-stage English speaking quest for topic: "${topic}", CEFR level: ${level}.
 ${C().getAccentPromptInstruction()}
 ${personalizationBlock}
 ${div.promptBlock}
-Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words). Match the register naturally to the topic and speakers—do not pad lines with repetitive filler openers.
+Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words). Match the register naturally to the topic and speakers—allow brief reactions while avoiding repetitive filler openers.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "s1", "s2", and "s3" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the starting tone—keep everyday/workplace pacing natural without over-dramatizing.
 Return ONLY pure JSON:
 {
@@ -1543,6 +1548,9 @@ Return ONLY pure JSON:
         maxOutputTokens: 12288,
         signal: customAbortCtrl.signal
       });
+      if (mission && div.pickedSeed?.speakerRoleA) {
+        mission._speakerRole = div.pickedSeed.speakerRoleA;
+      }
     } catch (e) {
       if (!(e?.aborted || customAbortCtrl?.signal?.aborted)) {
         genErr = e;

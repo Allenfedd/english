@@ -57,12 +57,12 @@ const ACCENT_PAIRS = [
 
 const REGIONAL_IDIOM_POOLS = {
   'en-US': ['ballpark', 'rain check', 'cut corners', 'touch base', 'wing it', 'bail on', 'heads up', 'on the same page', 'swamped', 'push back on', 'wrap up', 'keep me posted'],
-  'en-GB': ['sort out', 'knackered', 'dodgy', 'spot on', 'faff around', 'gutted', 'quite keen', 'cheeky', 'chuffed', 'fancy a', 'fair play', 'take the mickey'],
+  'en-GB': ['sort out', 'knackered', 'dodgy', 'faff around', 'gutted', 'quite keen', 'cheeky', 'chuffed', 'fancy a', 'fair play', 'take the mickey'],
   'en-AU': ['no worries', 'flat out', 'reckon', 'heaps', 'suss out', 'no dramas', 'keen as', 'arvo', 'fair dinkum', 'hang on a sec'],
-  'en-CA': ['fair enough', 'no doubt', 'sorry to bug you', 'low-key', 'touch base', 'for sure', 'double-check', 'hang tight'],
-  'en-NZ': ['sweet as', 'chuffed', 'keen', 'yeah nah', 'heaps good', 'choice'],
+  'en-CA': ['no doubt', 'sorry to bug you', 'touch base', 'for sure', 'double-check', 'hang tight', 'run it by you'],
+  'en-NZ': ['sweet as', 'keen', 'yeah nah', 'heaps good', 'choice'],
   'en-IE': ['grand', 'craic', 'fierce', 'fair play', 'sure look', 'deadly'],
-  'en-IN': ['prepone', 'do the needful', 'revert back', 'out of station', 'good name', 'adjust a bit'],
+  'en-IN': ['do the needful', 'on priority', 'at the earliest', 'take a call', 'circle back'],
   'en-ZA': ['howzit', 'just now', 'now-now', 'is it', 'lekker', 'braai']
 };
 
@@ -73,7 +73,7 @@ const CULTURE_HABITS = {
   ],
   'en-GB': [
     '溝通偏好：委婉留餘地（understatement），不喜歡當面把話說死',
-    '溝通偏好：帶點冷面自嘲、用客氣反問表達不同意'
+    '溝通偏好：帶點低調自嘲、用客氣反問表達不同意'
   ],
   'en-AU': [
     '溝通偏好：講話直爽不拘小節、不愛過度客套',
@@ -98,7 +98,7 @@ const CULTURE_HABITS = {
 };
 
 function getCultureCue(locale) {
-  if (Math.random() > 0.4) return ''; // ~40% subtle cue, ~60% let persona lead naturally
+  if (Math.random() > 0.35) return ''; // ~35% subtle cue, ~65% let persona lead naturally
   const pool = CULTURE_HABITS[locale] || CULTURE_HABITS['en-US'];
   return pool[Math.floor(Math.random() * pool.length)];
 }
@@ -113,13 +113,13 @@ const NAME_POOL = [
 
 // Combinatorial Persona Engine with strict age/role/domain guardrails
 const TEMPERAMENT_PAIRS = [
-  ['講話直接不繞彎', '禮貌委婉愛繞彎'],
-  ['極度注重細節的焦慮派', '隨性說走就走的樂觀派'],
-  ['厭世但專業的冷面派', '過度熱血的理想派'],
-  ['精打細算的效率控', '講究儀式感的慢活派'],
-  ['怕衝突的和事佬', '愛當場拆台的務實派'],
-  ['趕時間但保持禮貌', '慢條斯理照表操課'],
-  ['嘴硬心軟的吐槽派', '容易緊張的新手']
+  ['講話直接不繞彎', '比較禮貌委婉'],
+  ['偏注重細節', '隨性樂觀'],
+  ['務實冷靜', '熱心積極'],
+  ['講求效率與時間', '重視儀式感與步調'],
+  ['傾向緩和氣氛', '實事求是直說'],
+  ['趕時間但保持禮貌', '不疾不徐照步驟來'],
+  ['愛開玩笑吐槽', '比較容易緊張']
 ];
 
 const PERSONA_ARCHETYPES = {
@@ -190,16 +190,16 @@ const SCENARIO_FRAMES = [
   { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
   { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
   // Teens & Youth frames (15–18)
-  { domain: 'slang', roleA: ['parent_mid'], roleB: ['hs_student'] },
+  { domain: 'slang', sameRegion: true, roleA: ['parent_mid'], roleB: ['hs_student'] },
   { domain: 'slang', roleA: ['club_senior'], roleB: ['hs_student'] },
   { domain: 'slang', roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
   // Family & Partners frames
-  { domain: 'slang', roleA: ['partner_a'], roleB: ['partner_b'] },
-  { domain: 'slang', roleA: ['parent_senior'], roleB: ['adult_child'] },
+  { domain: 'slang', sameRegion: true, roleA: ['partner_a'], roleB: ['partner_b'] },
+  { domain: 'slang', sameRegion: true, roleA: ['parent_senior'], roleB: ['adult_child'] },
   // Home & Neighborhood frames
   { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
   { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
-  { domain: 'slang', roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
+  { domain: 'slang', sameRegion: true, roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
   // Everyday Service, Retail & Transit frames (strictly setting-locked)
   { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
   { domain: 'slang', roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
@@ -241,22 +241,16 @@ function pickCombinatorialPersona(domainHint, usedSet) {
 
 const TURN_RHYTHM_BLUEPRINTS = [
   [
-    'T1: 直切具體事件或時間細節開場',
-    'T2: 直接反問或回聲確認關鍵細節（不用語氣詞）',
-    'T3: 用時間／條件子句接話（If / Once / By the time...）',
-    'T4: 短句直球反應或務實提案（全篇最多僅 1 輪可用語氣詞開頭）'
+    '開場：直切具體事件、時間點或手邊動作（不用語氣詞）',
+    '收尾：短句務實提案或確認下一步（全篇最多僅 1 輪可用語氣詞開頭）'
   ],
   [
-    'T1: 直接丟出問題或現況衝突',
-    'T2: 直接陳述動作或具體數字回應（不用語氣詞）',
-    'T3: 條件讓步或轉折切入（Though / Even if...）',
-    'T4: 直接拍板下一步行動（全篇最多僅 1 輪可用語氣詞開頭）'
+    '開場：直接丟出問題、現況或單純資訊確認（不用語氣詞）',
+    '收尾：具體約定時間、數字或分工條件（全篇最多僅 1 輪可用語氣詞開頭）'
   ],
   [
-    'T1: 敘述剛發生的具體動作或對話',
-    'T2: 短詞組吐槽或直球提問（不用語氣詞）',
-    'T3: 從對方剛講的細節延伸對策',
-    'T4: 具體約定時間／條件收尾（全篇最多僅 1 輪可用語氣詞開頭）'
+    '開場：簡短敘述剛發生的細節或順口一問（不用語氣詞）',
+    '收尾：自然停在有畫面的生活小結，不硬塞道理（全篇最多僅 1 輪可用語氣詞開頭）'
   ]
 ];
 
@@ -271,7 +265,10 @@ const TOPIC_DOMAINS = {
     '二手市集議價與買到瑕疵品的交涉',
     '臨時被放鴿子後的週末備案',
     '健身房或社區瑜伽課的微妙社交規則',
-    '鄰居深夜練琴與社區群組的禮貌交鋒'
+    '鄰居深夜練琴與社區群組的禮貌交鋒',
+    '週末一起逛超市比價、討論今晚要煮什麼的日常閒聊',
+    '向鄰居或店員打聽附近新開咖啡廳／社區路線與營業時間',
+    '朋友交換最近聽的 Podcast、好物推薦與週末出遊清單'
   ],
   workplace: [
     '跨時區遠端會議的時間喬不攏',
@@ -279,7 +276,10 @@ const TOPIC_DOMAINS = {
     '新舊系統切換出包時的現場救火',
     '年度績效面談中的加薪與職責談判',
     '外包廠商延誤交件後的責任釐清',
-    '跨部門簡報前一天突然改方向的分工協調'
+    '跨部門簡報前一天突然改方向的分工協調',
+    '新同事報到第一週的工具帳號開通與團隊午餐安排',
+    '團隊例會前快速對齊下週出差班表與投影設備清單',
+    '同事之間互相分享好用的筆記流程與工作小技巧'
   ],
   culture: [
     '看似省錢的訂閱制與隱形成本悖論',
@@ -287,7 +287,9 @@ const TOPIC_DOMAINS = {
     '旅遊稅與觀光客過載引發的在地反彈',
     '短影音演算法對專注力與審美疲勞的影響',
     '不同世代對「準時」與「已讀不回」的文化認知差異',
-    '無現金社會下街頭藝人與小費文化的轉變'
+    '無現金社會下街頭藝人與小費文化的轉變',
+    '在地週末農夫市集與社區圖書館的慢步調觀察',
+    '不同城市通勤族在電車或渡輪上的日常小習慣'
   ]
 };
 
@@ -606,7 +608,7 @@ function buildPromptMarkdown(seed) {
   const listeningFormatMap = {
     TOEIC: 'Format: TOEIC Part 3 dialogue (4 segments, ~60-80 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).',
     IELTS: 'Format: IELTS Section 3 academic discussion (5 segments, ~65-90 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
-    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (5-6 natural podcast/cafe segments, ~50-65 words each, with 4-5 dictation blanks). Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms), plus 2-3 comprehension questions.'
+    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (4 natural podcast/cafe segments, ~45-55 words each, with 4-5 dictation blanks). Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms), and put 2-3 comprehension questions in "toeic_questions" (0-based "answerIndex").'
   };
 
   const listeningPrompts = seed.listening.map(l => {
@@ -631,7 +633,7 @@ function buildPromptMarkdown(seed) {
   Ground the conversation in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; keep both speakers' ages, roles, and relationship 100% consistent without over-dramatizing.
-  2. NO CRUTCH OPENERS: At most ONE segment in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on / Hold on). All other segments MUST open directly with an action, concrete detail, follow-up question, or conditional clause following the Rhythm Blueprint above.
+  2. NO CRUTCH OPENERS: At most ONE segment in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on / Hold on). Brief natural reactions like "Got it." or "Deal." are fine. All other segments MUST open directly following the Rhythm Blueprint above.
   3. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
   4. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
   5. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
@@ -639,7 +641,7 @@ function buildPromptMarkdown(seed) {
   }).join('\n\n');
 
   const d = seed.drama;
-  const dramaSpec = d.level === 'B2' ? { turns: '10', wordsRange: '160-210' } : { turns: '8', wordsRange: '110-140' };
+  const dramaSpec = d.level === 'B2' ? { turns: '8', wordsRange: '130-170' } : { turns: '6', wordsRange: '80-110' };
   const dramaCueParts = [
     d.cultureCues?.[0] ? `${d.speakers[0]} (${d.cultureCues[0]})` : '',
     d.cultureCues?.[1] ? `${d.speakers[1]} (${d.cultureCues[1]})` : ''
@@ -656,10 +658,10 @@ function buildPromptMarkdown(seed) {
 - Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
   Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
-  Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Speaker B (${d.speakers[1]}) MUST naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice and carry the target vocabulary.
+  Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Pick 3 practical B1–B2 target_words (outside the excluded normKeys below) and concentrate them in Speaker B (${d.speakers[1]}), who MUST also naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice.
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
-  2. NO CRUTCH OPENERS: At most ONE turn in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on). All other turns MUST jump straight into a direct reaction, question, concrete detail, or clause.
+  2. NO CRUTCH OPENERS: At most ONE turn in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on). Brief natural reactions like "Got it." or "Deal." are fine. All other turns MUST follow the Rhythm Blueprint above.
   3. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
   4. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
   5. Include "bonus_improv_line" spoken by Speaker A at the end.

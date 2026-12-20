@@ -10,7 +10,7 @@
 1. **自然台灣繁體中文**：所有翻譯與解析必須像台灣人日常口語，嚴禁僵硬翻譯腔（例如 `mate` 譯為「老兄／兄弟」或自然省略，禁用「夥伴」）。
 2. **防直譯思考與雙軌解析**：預判台灣學習者第一秒會直譯出的 Chinglish 地雷，並以「道地母語說法 vs. 普通平替」＋「可遷移實戰句型」雙軌呈現。
 3. **地區用字與拼字隔離（不限縮寫）**：靠各地區真實詞彙、慣用語與拼寫區分說話者（如 `en-GB` `flat / colour` vs. `en-US` `apartment / color`）；**不限制口語縮寫的口音歸屬**，依語速自然使用、不可刻意洗版堆砌。
-4. **真實語流與大人感（無範例錨點）**：拒絕教科書式對稱問答、拒絕雞湯說教結尾，允許自然停頓、自我修正與潛台詞，每篇需含具體時間／金額／物件細節；**整篇對話最多僅 1 輪可用語氣詞／感嘆詞開場**（如 `Honestly / Actually / Fair enough / Look / Wait / Well / So / Spot on`），其餘回合必須直接從動作、反問、具體細節或條件子句切入。
+4. **真實語流與大人感（無範例錨點）**：拒絕教科書式對稱問答、拒絕雞湯說教結尾，允許自然停頓、自我修正、簡短回應（如 `Got it.`、`Deal.`）與潛台詞，每篇需含具體時間／金額／物件細節；**整篇對話最多僅 1 輪可用話語標記／感嘆詞開場**（如 `Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on / Hold on`），其餘回合必須依 `rhythmPlan` 直接從動作、反問、具體細節或條件子句切入。
 5. **UI 字數上限**：所有單行說明（`why_used_zh`、`anti_literal_tip_zh`、`pronunciation_breakdown`、`acting_cue_zh`、`logic_explanation_zh`）精簡在 **40 個繁體中文字以內**（保護手機卡片不破版）。
 6. **反教科書與動態 Seed 注入**：角色人名、關係人設、口音配對、正向口語候選詞（3–4 個可選用）與目標文法節點，**一律依每次抽籤注入的 `seed` 執行**，不使用寫死錨點詞。
 
@@ -94,7 +94,7 @@
 * **軌道規格與題型**：
   - **`TOEIC`**：Part 3 對話（3–4 段、每段 ~55–75 字），3 題具挑戰性的同義替換與反轉陷阱選擇題。
   - **`IELTS`**：Section 3 學術討論（4–5 段、每段 ~65–85 字），筆記挖空（4 格、1 字答案、含經典干擾與自我修正陷阱）。
-  - **`CASUAL`**：Podcast／咖啡廳聊天（4 段、每段 ~45–55 字、4 格聽寫挖空）；把口語片語／連音語塊放入 `ielts_notes.bullets` 挖空，並於 `xray_highlights` 標註連音弱讀（`"trap"`）、口語轉折（`"signpost"`）與道地慣用語（`"paraphrase"`），另附 2–3 題理解選擇題。
+  - **`CASUAL`**：Podcast／咖啡廳聊天（4 段、每段 ~45–55 字、4 格聽寫挖空）；把口語片語／連音語塊放入 `ielts_notes.bullets` 挖空，並於 `xray_highlights` 標註連音弱讀（`"trap"`）、口語轉折（`"signpost"`）與道地慣用語（`"paraphrase"`），另附 2–3 題理解選擇題（統一填入 `toeic_questions[]`）。
 * **順序與約束**：`_scene_card` 必須為第一個 key；每段只輸出 `cloze_words: string[]`（2–3 個逐字抄自該段 `text` 的 1–3 字片語），**不要輸出 `cloze_template` 或 `meta_tags`**；`toeic_questions[]` 與 `part5_quiz` 統一用 `answerIndex`；`xray_highlights[].exact_quote` 必須逐字出現在對應 `seg_id` 的 `text` 中；`real_life_uses` 必填 2–3 組日常 2-line 小對話，並附 `connected_speech` 與 `turning_points`。
 
 ```json
@@ -210,6 +210,7 @@
    node scripts/pack.mjs 今日標準包   # 或 node scripts/pack.mjs 週末深度包
    ```
    通過後會自動產出 `data/packs/YYYY-MM-DD.json`（週末版為 `YYYY-MM-DD-weekend.json`，自動標記 `_examLong: true`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`，並清理暫存檔。
+   > 校驗門檻：單篇對話出現 **2 輪**話語標記開場會發出 `WARNING` 提醒，**≥ 3 輪**則直接退件並輸出修正指令；單行說明超過 40 字亦會發出 `WARNING`。
 4. **推送上線**：依終端機提示執行 `git add data/ scripts/cooling_ledger.json && git commit && git push origin main`，App 開啟時就會自動背景匯入。
 
 > 💡 若想中途重抽或手動清除暫存，可執行 `node scripts/pack.mjs --clean`。

@@ -397,17 +397,23 @@ window.DTVocab = (() => {
     render();
 
     const s = C().getState();
+    const userLvl = (window.DTConfig?.get('UI_PREFS.defaultReadingLevel', 'B1')) || 'B1';
     const existingSample = s.words.filter(w => w.type !== 'sentence_fix').slice(0, 120).map(w => w.word).join(', ');
-    const trackBias = s.dayMode === 'toeic' ? 'mostly TOEIC 900 business/workplace' : 'mostly IELTS 7.0+ speaking/academic';
+    const trackBias = s.dayMode === 'toeic' ? 'mostly TOEIC business/workplace' : 'mostly IELTS/everyday practical';
+    const mixSpec = userLvl === 'A2+'
+      ? 'Difficulty mix: 15 A2+/B1 high-frequency everyday words/phrasal verbs, 8 B1 practical words, 2 B2 stretch words.'
+      : (userLvl === 'B2' || userLvl === 'C1' || userLvl === 'C1_PRO')
+        ? 'Difficulty mix (40/40/20): 10 B1 practical words/phrasal verbs, 10 B2 high-frequency words, 5 C1 precise words.'
+        : 'Difficulty mix (70/20/10): 17 B1 practical words/phrasal verbs, 5 B2 high-frequency words, 3 C1 precise words.';
     const topicLine = restockTopic ? `Focus specifically on vocabulary used in this domain/topic: "${restockTopic}".` : '';
 
-    const prompt = `Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner aiming for TOEIC 900 + IELTS 8.0 (${trackBias}).
+    const prompt = `Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner at CEFR ${userLvl} (${trackBias}).
 ${topicLine}
-Difficulty mix (70/20/10): 17 B1 practical words/phrasal verbs, 5 B2 high-frequency words, 3 C1 precise words.
-NEVER include basic A1-A2 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
+${mixSpec}
+NEVER include basic A1 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
 ${existingSample}
 
-For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). STRUCTURAL OPENER RULE: Distribute sentence openings across the 25 examples (~10 direct subject/action, ~6 questions, ~5 time/conditional clauses, ~4 imperatives/short fragments)—at most ONE example in the entire batch may begin with any 1–3 word discourse-filler/interjection + comma/dash (e.g. Honestly, Actually, Well, So, Look, Wait, I mean, To be honest, Oh, Yeah). For formal items ("register": "正式"), keep crisp TOEIC/IELTS C1 formality.
+For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). STRUCTURAL OPENER RULE: Distribute sentence openings across the 25 examples (~10 direct subject/action, ~6 questions, ~5 time/conditional clauses, ~4 imperatives/short fragments)—at most ONE example in the entire batch may begin with a discourse-filler + comma/dash (Honestly, Actually, Well, So, Look, Wait, I mean, To be honest, Oh, Yeah). For formal items ("register": "正式"), keep crisp TOEIC/IELTS formality.
 
 Return strict JSON ONLY:
 {
