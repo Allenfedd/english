@@ -552,11 +552,26 @@ window.DTVoice = (() => {
     // Step 2: Gender
     const gender = opts.gender || inferGenderFromName(opts.speakerName, opts.speakerIndex || 0);
 
-    // Step 3: Age -> Whitelisted Role (sequential, respecting academic/senior titles)
+    // Step 3: Age -> Whitelisted Role (prefer explicit age/personaHint, fallback to random band)
+    let hintedAge = Number(opts.age);
+    if (!Number.isFinite(hintedAge) || hintedAge < 12 || hintedAge > 90) {
+      const hintStr = String(opts.personaHint || opts.roleHint || '');
+      const m = hintStr.match(/(\d{2})\s*[–\-~]?\s*(\d{2})?\s*歲?/);
+      if (m) {
+        const a1 = Number(m[1]);
+        const a2 = m[2] ? Number(m[2]) : a1;
+        if (a1 >= 12 && a1 <= 90) hintedAge = Math.round((a1 + a2) / 2);
+      }
+    }
     const isSeniorTitle = /\b(dr|prof|professor|director|manager|vp|ceo|dean)\b/i.test(String(opts.speakerName || ''));
     const availAgeBands = isSeniorTitle ? AGE_BANDS.filter(b => b.min >= 28) : AGE_BANDS;
-    const ageBand = pickOne(availAgeBands.length ? availAgeBands : AGE_BANDS);
-    const exactAge = ageBand.min + Math.floor(Math.random() * (ageBand.max - ageBand.min + 1));
+    const matchedBand = Number.isFinite(hintedAge)
+      ? (AGE_BANDS.find(b => hintedAge >= b.min && hintedAge <= b.max) || (hintedAge < 22 ? AGE_BANDS[0] : AGE_BANDS[AGE_BANDS.length - 1]))
+      : null;
+    const ageBand = matchedBand || pickOne(availAgeBands.length ? availAgeBands : AGE_BANDS);
+    const exactAge = Number.isFinite(hintedAge)
+      ? Math.max(15, Math.min(75, Math.round(hintedAge)))
+      : (ageBand.min + Math.floor(Math.random() * (ageBand.max - ageBand.min + 1)));
     let legalRoles = ROLES_CATALOG.filter(r => exactAge >= r.minAge && exactAge <= r.maxAge && r.tracks.includes(track));
     if (isSeniorTitle) {
       const seniorFiltered = legalRoles.filter(r => !/實習生|學生/.test(r.role));
