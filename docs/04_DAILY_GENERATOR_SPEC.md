@@ -191,3 +191,16 @@
 2. 將生成結果（`{ readings, listenings, dramas, words }`）存成 `scripts/raw_pack.json`。
 3. 執行校驗與打包：`node scripts/validate_and_pack.mjs --input scripts/raw_pack.json`。
 4. 腳本會自動產生 `data/packs/YYYY-MM-DD.json`（含 `_backupFormat: "dt_english_os_v6"`、`mode: "merge"`、`hasAudio: false`、`customMission: null` 與 `_idbBlobs`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`。
+
+---
+
+## 5. 附錄：App 內即時互動與輔助 Prompt 分工邊界（不納入每日產包）
+
+為避免每日教材生產器混入非產包用途的指令，以下 **App 內即時互動／批改／週末長篇／語音** 專用 Prompt 刻意不放入 `scripts/`（詳細原文見 `docs/02_AI_PROMPTS_REFERENCE.md`）：
+
+* **核心引擎 (`js/core.js`)**：`callDecision2`（背景詞彙與文法分類過濾）、`useGoogleSearch`（兩階段新聞搜尋）、`transcribeAudioWithGemini`（STT 轉錄）。
+* **精讀互動 (`js/reading.js`)**：`generateExamLong`（週末長篇）、`explainExamLongSentence`、`processCustomArticle`（自訂貼文）、`toggleStage1Zh`、`submitR2S`（讀轉說批改）、`enhanceLookupWithAI`（點字補全）、`submitXrayImitation`（仿寫批改）、`submitMicroWrite`（微寫作批改）。
+* **精聽互動 (`js/listening.js`)**：`generateExamLong`（週末長篇）、`explainExamLongSentence`。
+* **微短劇與口說 (`js/drama.js` / `js/speaking.js`)**：`evaluateL3Improv`（即興演戲批改）、`requestStarterChunks`、`sendStage3`（口說角色扮演）、`generateCustomScenario`（平日包固定排除口說 `customMission: null`）。
+* **文法刷題與語音 (`js/grammar.js` / `js/voice.js`)**：`generateAINodeRefresh`、`generateAILessonRefresh`、`generateAIDrill`、`submitSurgery`、`generateAISurgery`、`transcribeWithGemini`、`fetchGeminiAudio`、`fetchGeminiMultiSpeakerAudio`。
+

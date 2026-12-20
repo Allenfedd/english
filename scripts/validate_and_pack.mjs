@@ -49,9 +49,17 @@ function deriveReadingBlob(raw) {
       hl: 1
     }));
 
+  const wordCount = paragraphs
+    .map(p => p.text)
+    .join(' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
   return {
     ...raw,
     paragraphs,
+    word_count: raw.word_count || wordCount,
     vocab_glossary: raw.vocab_glossary || vocabGlossary,
     schemaVersion: 2
   };
