@@ -1656,15 +1656,15 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
           <!-- Episode Header & Practice Mode Switch -->
           <div class="space-y-3">
             ${C().renderGrammarMissionBar ? C().renderGrammarMissionBar('DTDrama.clearGrammarMission()') : ''}
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h4 class="font-en text-base font-bold" style="color:var(--fg);">${C().escapeHtml(episode.episode_title)}</h4>
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="min-w-0 sm:flex-1">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <h4 class="font-en text-base font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(episode.episode_title)}</h4>
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap"
                     style="background:var(--accent-soft);color:var(--accent-hover);">
                     ${episode.mode === 'sitcom' && episode._epNum ? `EP ${episode._epNum}` : (episode._scene ? C().escapeHtml(episode._scene) : 'AI 短劇')}${episode._level ? ` · ${C().escapeHtml(episode._level)}` : ''}
                   </span>
-                  ${episode.register_tone ? `<span class="text-[11px] font-medium" style="color:var(--muted);">｜ ${C().escapeHtml(episode.register_tone)}</span>` : ''}
+                  ${episode.register_tone ? `<span class="text-[11px] font-medium" style="color:var(--muted);">${C().escapeHtml(episode.register_tone)}</span>` : ''}
                   ${C().renderFallbackBadge?.(episode) || ''}
                 </div>
                 ${(externalConfig || episode._externalSource) ? `
@@ -1675,23 +1675,23 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                       style="background:var(--card);color:var(--fg);">切回日常隨機詞庫</button>
                   </div>
                 ` : ''}
-                <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px]" style="color:var(--muted);">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1.5 text-[11px]" style="color:var(--muted);">
                   <span>A: ${C().escapeHtml(spkA.name)} (${C().escapeHtml(spkA.accent_label || '美國')})</span>
                   <span>·</span>
                   <span>B (你演): ${C().escapeHtml(spkB.name)} (${C().escapeHtml(spkB.accent_label || '英國')})</span>
                 </div>
                 ${(() => {
                   const brief = episode._scene_brief || (episode._scene_card ? [episode._scene_card.relationship, episode._scene_card.friction_or_goal].filter(Boolean).join(' ｜ ') : '');
-                  return brief ? `<div class="mt-1.5 px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--muted);">🎭 ${C().escapeHtml(brief)}</div>` : '';
+                  return brief ? `<div class="mt-2 px-2.5 py-1.5 rounded-lg text-[11px] leading-relaxed" style="background:var(--elevated);color:var(--muted);">🎭 ${C().escapeHtml(brief)}</div>` : '';
                 })()}
               </div>
-              <div class="inline-flex items-center gap-1 p-1 rounded-xl shrink-0" style="background:var(--elevated);">
-                <button onclick="DTDrama.setPracticeMode('broadcast')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+              <div class="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl shrink-0 w-full sm:w-auto" style="background:var(--elevated);">
+                <button onclick="DTDrama.setPracticeMode('broadcast')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   style="background:${practiceMode === 'broadcast' ? 'var(--accent-soft)' : 'transparent'};color:${practiceMode === 'broadcast' ? 'var(--accent-hover)' : 'var(--muted)'};">
                   ${C().icon('volume', 'w-3.5 h-3.5')}
                   <span>廣播模式</span>
                 </button>
-                <button onclick="DTDrama.setPracticeMode('acting')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
+                <button onclick="DTDrama.setPracticeMode('acting')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   style="background:${practiceMode === 'acting' ? 'var(--accent-soft)' : 'transparent'};color:${practiceMode === 'acting' ? 'var(--accent-hover)' : 'var(--muted)'};">
                   ${C().icon('mic', 'w-3.5 h-3.5')}
                   <span>演戲模式</span>
@@ -1732,7 +1732,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                 const ciPhrase = episode.core_idiom?.phrase || episode.bonus_idioms?.[0]?.phrase || '';
                 if (!ciPhrase) return '';
                 const saved = C().hasIdiomVaultItem?.(ciPhrase);
-                return `<button onclick="DTDrama.saveCoreIdiomToVault()" class="btn-press px-2.5 py-0.5 rounded-full text-[11px] font-semibold ml-auto" style="${saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${saved ? `✓ 已收語塊 (${C().escapeHtml(ciPhrase)})` : `+ 收藏至口語語塊：${C().escapeHtml(ciPhrase)}`}</button>`;
+                return `<button onclick="DTDrama.saveCoreIdiomToVault()" class="btn-press px-2.5 py-0.5 rounded-full text-[11px] font-semibold sm:ml-auto" style="${saved ? 'background:var(--success-bg);color:var(--success);' : 'background:var(--warning-bg);color:var(--warning);'}">${saved ? `✓ 已收語塊 (${C().escapeHtml(ciPhrase)})` : `+ 收藏至口語語塊：${C().escapeHtml(ciPhrase)}`}</button>`;
               })()}
             </div>
 
