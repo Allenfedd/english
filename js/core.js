@@ -432,6 +432,30 @@ window.DTCore = (() => {
         } catch (e) {}
       }
       try { localStorage.removeItem(DATA_LS_FALLBACK_PREFIX + key); } catch (e) {}
+    },
+    async clearAllBlobs() {
+      _blobMemCache.clear();
+      const db = await openDataDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(DATA_IDB_STORE, 'readwrite');
+            tx.objectStore(DATA_IDB_STORE).clear();
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+      try {
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(DATA_LS_FALLBACK_PREFIX)) toRemove.push(k);
+        }
+        toRemove.forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
     }
   };
 
@@ -4025,6 +4049,33 @@ window.DTCore = (() => {
     }
   }
 
+  async function resetAllLearningData() {
+    const learningKeys = [
+      STORAGE_KEY,
+      'dual_track_english_os_v5',
+      'dual_track_english_os_v3',
+      'dual_track_english_os_v2',
+      LOADED_PACKS_KEY,
+      GRAMMAR_VAULT_KEY,
+      IDIOM_VAULT_KEY,
+      GRAMMAR_MAP_STATE_KEY,
+      GEN_HISTORY_KEY,
+      WEEKEND_STATE_KEY,
+      WORD_CACHE_KEY,
+      GIST_LAST_SYNC_KEY,
+      'dt_recent_speaking_missions',
+      'dt_s3_recent_starters'
+    ];
+    try {
+      learningKeys.forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+    } catch (e) {}
+    try {
+      await storageAdapter.clearAllBlobs();
+    } catch (e) {}
+  }
+
   /* ============================================================================
      Option B: Secret Gist Lightweight State Sync (Words, Grammar, Gen History)
      ============================================================================ */
@@ -4652,6 +4703,7 @@ window.DTCore = (() => {
     normalizeKey,
     getLoadedPackIds,
     syncStaticPacks,
+    resetAllLearningData,
     getGistConfig,
     saveGistConfig,
     syncWithGist,

@@ -549,8 +549,16 @@
         </div>
         <div class="text-[11px] px-1 leading-relaxed" style="color:var(--muted);">「合併匯入」會保留現有進度與統計，僅新增不重複內容</div>
         <div class="text-[11px] px-1 truncate" style="color:var(--muted);">上次匯出／還原：<span id="backup-last-time">尚未備份</span></div>
-        <button onclick="DTApp.resetAllData()" class="btn-press w-full py-2 rounded-xl text-xs"
-          style="background:var(--elevated);color:var(--coral);">重置所有學習資料</button>
+        <details class="rounded-xl p-3 mt-1" style="background:var(--elevated);">
+          <summary class="text-[11px] font-medium cursor-pointer select-none" style="color:var(--muted);">進階：重置所有學習資料</summary>
+          <div class="mt-2.5 space-y-2">
+            <p class="text-[10px] leading-relaxed" style="color:var(--muted);">
+              將清空學習進度、單字與句型／慣用語庫、文法地圖、口說紀錄、已匯入教材紀錄與資料 blobs，並於重整後重新拉取教材庫；<strong>保留</strong> API Key、Gist 設定、教練偏好與離線語音快取。
+            </p>
+            <button onclick="DTApp.resetAllData()" class="btn-press w-full py-2 rounded-xl text-xs font-medium"
+              style="background:var(--card);color:var(--coral);">清空所有學習資料並重整</button>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -1107,10 +1115,15 @@
         C().showToast(`已匯出備份（${wordCount} 個單字 · ${readingCount} 篇精讀 · ${kb} KB）`);
       }
 
-      function resetAllData() {
-        if (!confirm('確定要清空所有學習進度、單字狀態與錯句本並恢復初始狀態嗎？')) return;
-        ['dual_track_english_os_v6', 'dual_track_english_os_v5', 'dual_track_english_os_v3', 'dual_track_english_os_v2']
-          .forEach(k => localStorage.removeItem(k));
+      async function resetAllData() {
+        if (!confirm('確定要清空所有學習資料並重新拉取教材庫嗎？\n（會保留 API Key、Gist 設定、偏好與離線語音快取）')) return;
+        if (!confirm('最後確認：此動作無法復原，建議先匯出學習備份。仍要繼續清空嗎？')) return;
+        if (C().resetAllLearningData) {
+          await C().resetAllLearningData();
+        } else {
+          ['dual_track_english_os_v6', 'dual_track_english_os_v5', 'dual_track_english_os_v3', 'dual_track_english_os_v2', 'dt_loaded_packs']
+            .forEach(k => localStorage.removeItem(k));
+        }
         location.reload();
       }
 
