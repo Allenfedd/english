@@ -48,6 +48,7 @@ window.DTListening = (() => {
   // P0/P1: Recall-first & diagnostic ladder + dictation + Stage 1 predictions
   let stage1Predictions = {}; // tag -> boolean
   let revealedSegs = new Set();
+  let zhRevealedSegs = new Set();
   let segLastRate = {}; // seg_id -> number (e.g. 1.0, 0.8)
   let segDiagDone = {}; // seg_id -> 'understood' | 'revealed'
   let realLifeRevealed = new Set();
@@ -549,6 +550,7 @@ Return ONLY pure JSON:
       "seg_id":"s1",
       "speaker":"A",
       "text":"",
+      "zh":"<natural everyday Taiwanese Mandarin translation>",
       "cloze_words":["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
       "pronunciation_breakdown":"🎧 <under 40 Traditional Chinese chars>",
       "portable_pattern":{
@@ -2215,6 +2217,19 @@ Return ONLY pure JSON:
 
           ${isRevealed ? `
             <p class="font-en text-base md:text-[1.0625rem] leading-[1.7]">${segHtml}</p>
+            ${String(seg.zh || '').trim() ? (() => {
+              const isZhOpen = zhRevealedSegs.has(seg.seg_id);
+              return `
+                <div class="space-y-2 pt-0.5">
+                  <button type="button" onclick="DTListening.toggleSegZh('${C().escapeAttr(seg.seg_id)}')"
+                    class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
+                    style="background:${isZhOpen ? 'var(--accent-soft)' : 'var(--card)'};color:${isZhOpen ? 'var(--accent-hover)' : 'var(--muted)'};">
+                    ${isZhOpen ? '隱藏中譯' : '顯示中譯'}
+                  </button>
+                  ${isZhOpen ? `<p class="font-zh text-sm leading-relaxed pl-2.5 border-l-2" style="color:var(--fg-soft);border-color:var(--border-strong);">${C().escapeHtml(String(seg.zh).trim())}</p>` : ''}
+                </div>
+              `;
+            })() : ''}
           ` : ''}
 
           ${isInsightOpen && hasRichInsights ? `
@@ -2839,6 +2854,7 @@ Return ONLY pure JSON:
   function revealSegment(segId, collapse) {
     if (collapse) {
       revealedSegs.delete(segId);
+      zhRevealedSegs.delete(segId);
       render();
       return;
     }
@@ -2852,10 +2868,20 @@ Return ONLY pure JSON:
     render();
   }
 
+  function toggleSegZh(segId) {
+    if (zhRevealedSegs.has(segId)) {
+      zhRevealedSegs.delete(segId);
+    } else {
+      zhRevealedSegs.add(segId);
+    }
+    render();
+  }
+
   function toggleAllSegs() {
     const segs = pack?.segments || [];
     if (revealedSegs.size >= segs.length) {
       revealedSegs.clear();
+      zhRevealedSegs.clear();
     } else {
       segs.forEach(s => revealedSegs.add(s.seg_id));
     }
@@ -3094,6 +3120,7 @@ Return ONLY pure JSON:
     toggleSegMenu,
     markSegUnderstood,
     revealSegment,
+    toggleSegZh,
     toggleAllSegs,
     revealRealLife,
     setDictationSeg,

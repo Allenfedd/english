@@ -114,6 +114,7 @@
       "seg_id": "s1",
       "speaker": "A",
       "text": "",
+      "zh": "自然台灣口語繁中翻譯（預設收合）",
       "cloze_words": ["exact 1-3 word phrase"],
       "pronunciation_breakdown": "🎧 40字內連音弱讀提示",
       "portable_pattern": {

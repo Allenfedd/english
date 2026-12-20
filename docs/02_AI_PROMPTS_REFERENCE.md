@@ -565,6 +565,7 @@ Return ONLY pure JSON:
       "seg_id":"s1",
       "speaker":"A",
       "text":"",
+      "zh":"<natural everyday Taiwanese Mandarin translation>",
       "cloze_words":["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
       "pronunciation_breakdown":"🎧 <under 40 Traditional Chinese chars>",
       "portable_pattern":{

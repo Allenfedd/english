@@ -498,7 +498,7 @@ function buildPromptMarkdown(seed) {
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; keep both speakers' ages, roles, and relationship 100% consistent without over-dramatizing.
   2. NATURAL CONVERSATIONAL MOVES: Follow the Conversational Move Blueprint above so each turn advances the exchange directly (action, concrete detail, follow-up question, or trade-off). Brief natural reactions are fine, but avoid repeating the same discourse-marker opener across turns (keep to at most 1 turn if truly natural).
-  3. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
+  3. In each segment, include "zh" (natural everyday Taiwanese Mandarin translation, shown collapsed by default) and "cloze_words" (2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text"). Do NOT output "cloze_template" or "meta_tags".
   4. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
   5. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
   6. Include "real_life_uses" (3-4 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
