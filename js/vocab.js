@@ -1174,14 +1174,21 @@ Return strict JSON ONLY:
     const scopedMasteredTotal = scopedWordsOnly.filter(w => normStatus(w.status) === 'mastered').length;
     const isSwipe = s.vocabView === 'swipe';
 
-    const filterChips = [
-      { id: 'active', label: '待學習', count: reviewTotal + unreviewedTotal },
-      { id: 'review', label: '需複習', count: reviewTotal },
-      { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
-      { id: 'mastered', label: '已學會', count: scopedMasteredTotal },
-      { id: 'all', label: '全部', count: scopedWordsOnly.length },
-      { id: 'sentence_fix', label: '口說錯句', count: fixTotal }
-    ];
+    const filterChips = sourceTab === 'all'
+      ? [
+          { id: 'all', label: '全部', count: scopedWordsOnly.length },
+          { id: 'active', label: '待學習', count: reviewTotal + unreviewedTotal },
+          { id: 'review', label: '需複習', count: reviewTotal },
+          { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
+          { id: 'mastered', label: '已學會', count: scopedMasteredTotal },
+          ...(fixTotal > 0 || vocabFilter === 'sentence_fix' ? [{ id: 'sentence_fix', label: '口說錯句', count: fixTotal }] : [])
+        ]
+      : [
+          { id: 'active', label: '待學習', count: reviewTotal + unreviewedTotal },
+          { id: 'review', label: '需複習', count: reviewTotal },
+          { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
+          { id: 'mastered', label: '已學會', count: scopedMasteredTotal }
+        ];
 
     const wordOnlyList = (s.words || []).filter(w => w.type !== 'sentence_fix');
     const wordOnlyCount = wordOnlyList.length;
@@ -1401,64 +1408,60 @@ Return strict JSON ONLY:
                   `).join('')}
                 </div>
 
-                <!-- Layer 3: Single Contextual Action Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <!-- Layer 3: Responsive Practice Action Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-0.5">
                   <button type="button" onclick="DTVocab.startSourceReview('${sourceTab}')" ${primaryDisabled ? 'disabled' : ''}
-                    class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap ${primaryDisabled ? 'opacity-45 cursor-not-allowed' : ''}"
+                    class="btn-press w-full sm:w-auto h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap ${primaryDisabled ? 'opacity-45 cursor-not-allowed' : ''}"
                     style="background:${primaryDisabled ? 'var(--elevated)' : 'var(--accent)'};color:${primaryDisabled ? 'var(--muted)' : 'var(--accent-fg)'};">
-                    ${primaryLabel}
+                    ${sourceTab === 'real'
+                      ? (activeCount > 0 ? `🔥 刷實戰收藏 (${activeCount})` : `🔥 刷實戰收藏 (0)`)
+                      : (activeCount > 0 ? `⚡ 滑卡複習 (${activeCount})` : `✓ 全數已學會`)}
                   </button>
 
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="DTVocab.openSprint5Modal()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
+                  <div class="grid grid-cols-2 sm:flex items-center gap-1.5 shrink-0">
+                    <button onclick="DTVocab.openSprint5Modal()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold whitespace-nowrap"
                       style="background:rgba(255,255,255,0.05);color:var(--accent-hover);">
                       快刷 5 題
                     </button>
-                    <button onclick="DTVocab.openQuizModal('mc')" class="btn-press h-8 px-2.5 rounded-lg text-xs font-medium whitespace-nowrap"
+                    <button onclick="DTVocab.openQuizModal('mc')" class="btn-press h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap"
                       style="background:rgba(255,255,255,0.05);color:var(--fg-soft);">
                       選義／拼寫
-                    </button>
-                    <button onclick="DTVocab.toggleFilterPanel()" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
-                      style="background:${showFilterPanel || activeFilterCount > 0 ? 'var(--accent-soft)' : 'rgba(255,255,255,0.05)'};color:${showFilterPanel || activeFilterCount > 0 ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
-                      篩選${activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} ${showFilterPanel ? '▴' : '▾'}
                     </button>
                   </div>
                 </div>
               `;
             })()}
 
-            ${showFilterPanel ? (() => {
+            <!-- Always-Expanded Search, Status & Difficulty Bar (PC horizontal / Mobile stacked) -->
+            ${(() => {
               const gStats = C().getGrammarWeaknessStats ? C().getGrammarWeaknessStats() : [];
               const top3 = gStats.slice(0, 3);
               return `
-                <div class="space-y-2.5 pt-2.5 border-t fade-in" style="border-color:var(--border);">
-                  <input id="vocab-search-inp" type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)"
-                    placeholder="搜尋單字、搭配詞或中文釋義..." class="dt-field w-full px-3 py-2 text-xs outline-none" />
-
-                  <div class="space-y-1">
-                    <div class="text-[11px] font-semibold" style="color:var(--muted);">狀態</div>
-                    <div class="flex flex-wrap gap-1.5">
-                      ${filterChips.map(fc => `
-                        <button onclick="DTVocab.setFilter('${fc.id}')" class="btn-press h-8 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
-                          style="${vocabFilter === fc.id ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
-                          ${fc.label}${fc.count !== null ? ` <span class="tabular-nums opacity-80">${fc.count}</span>` : ''}
-                        </button>
+                <div class="space-y-2.5 pt-2.5 border-t" style="border-color:var(--border);">
+                  <div class="flex flex-col md:flex-row md:items-center gap-2">
+                    <input id="vocab-search-inp" type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)"
+                      placeholder="搜尋單字、搭配詞或中文釋義..." class="dt-field w-full md:flex-1 px-3 py-1.5 text-xs outline-none" />
+                    <div class="flex items-center gap-1 overflow-x-auto shrink-0">
+                      <span class="text-[11px] font-semibold mr-1 shrink-0" style="color:var(--muted);">難度</span>
+                      ${['ALL', 'A2+', 'B1', 'B2', 'C1'].map(lv => `
+                        <button onclick="DTVocab.setLevelFilter('${lv}')" class="btn-press h-7 px-2.5 rounded-lg text-[11px] font-semibold whitespace-nowrap"
+                          style="background:${levelFilter === lv ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.04)'};color:${levelFilter === lv ? 'var(--fg)' : 'var(--muted)'};">${lv === 'ALL' ? '不限' : lv}</button>
                       `).join('')}
                     </div>
                   </div>
 
-                  <div class="space-y-1">
-                    <div class="text-[11px] font-semibold" style="color:var(--muted);">難度</div>
-                    <div class="flex flex-wrap gap-1">
-                      ${['ALL', 'A2+', 'B1', 'B2', 'C1'].map(lv => `
-                        <button onclick="DTVocab.setLevelFilter('${lv}')" class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
-                          style="background:${levelFilter === lv ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.03)'};color:${levelFilter === lv ? 'var(--fg)' : 'var(--muted)'};">${lv === 'ALL' ? '全部' : lv}</button>
-                      `).join('')}
-                    </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold mr-0.5 shrink-0" style="color:var(--muted);">狀態</span>
+                    ${filterChips.map(fc => `
+                      <button onclick="DTVocab.setFilter('${fc.id}')" class="btn-press h-7 px-2.5 rounded-full text-xs font-medium whitespace-nowrap"
+                        style="${vocabFilter === fc.id ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:rgba(255,255,255,0.05);color:var(--muted);'}">
+                        ${fc.label}${fc.count !== null ? ` <span class="tabular-nums opacity-80">${fc.count}</span>` : ''}
+                      </button>
+                    `).join('')}
                   </div>
 
                   ${(top3.length || grammarTagFilter !== 'ALL') ? `
-                    <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
                       <span class="font-semibold" style="color:var(--muted);">文法盲點：</span>
                       ${grammarTagFilter !== 'ALL' ? `
                         <button onclick="DTVocab.setGrammarTagFilter('ALL')" class="btn-press px-2 py-0.5 rounded-full border"
@@ -1474,7 +1477,7 @@ Return strict JSON ONLY:
                   ` : ''}
                 </div>
               `;
-            })() : ''}
+            })()}
           </section>
 
           ${lastMarkedUndo ? `
