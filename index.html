@@ -814,7 +814,7 @@
           stBar.style.background = st.pctOf5MB > 75 ? 'var(--coral)' : 'var(--accent)';
         }
         if (stBrk) {
-          stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已學會單字 ${st.archivedWords} 字 · 已完成錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆` + (st.legacyKB > 0 ? ` · 舊版殘留 ${st.legacyKB} KB` : '');
+          stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已學會單字 ${st.archivedWords} 字 · 已完成錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆`;
         }
 
         if (window.DTConfig) {
@@ -1125,7 +1125,7 @@
         if (C().resetAllLearningData) {
           await C().resetAllLearningData();
         } else {
-          ['dual_track_english_os_v6', 'dual_track_english_os_v5', 'dual_track_english_os_v3', 'dual_track_english_os_v2', 'dt_loaded_packs']
+          ['dual_track_english_os_v6', 'dt_loaded_packs']
             .forEach(k => localStorage.removeItem(k));
         }
         location.reload();

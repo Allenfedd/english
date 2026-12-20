@@ -3,7 +3,6 @@
    ============================================================================ */
 window.DTCore = (() => {
   const STORAGE_KEY = 'dual_track_english_os_v6';
-  const LEGACY_KEYS = ['dual_track_english_os_v5', 'dual_track_english_os_v3', 'dual_track_english_os_v2'];
   const API_KEY_STORAGE = 'dual_track_gemini_api_key';
   const MODEL_STORAGE = 'dual_track_gemini_model';
   const FONT_SCALE_STORAGE = 'dual_track_font_scale_v6';
@@ -245,8 +244,7 @@ window.DTCore = (() => {
     const today = getTodayStr();
     let parsed = null;
     try {
-      const currentRaw = localStorage.getItem(STORAGE_KEY);
-      const raw = currentRaw || LEGACY_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) parsed = JSON.parse(raw);
     } catch (e) {}
 
@@ -317,8 +315,6 @@ window.DTCore = (() => {
     const prevRestore = _isRestoringFromSync;
     _isRestoringFromSync = true;
     try { saveState(); } finally { _isRestoringFromSync = prevRestore; }
-    // Auto-delete legacy keys once v6 is saved so old versions never linger
-    try { LEGACY_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
     return state;
   }
 
@@ -2182,14 +2178,11 @@ window.DTCore = (() => {
   function getStorageStats() {
     const s = getState();
     let totalBytes = 0;
-    let legacyBytes = 0;
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         const v = localStorage.getItem(k) || '';
-        const bytes = (k.length + v.length) * 2; // UTF-16 approx
-        totalBytes += bytes;
-        if (LEGACY_KEYS.includes(k)) legacyBytes += bytes;
+        totalBytes += (k.length + v.length) * 2; // UTF-16 approx
       }
     } catch (e) {}
     const lookupCount = Object.keys(s.lookupCache || {}).length;
@@ -2197,7 +2190,7 @@ window.DTCore = (() => {
     const archivedFixes = s.words.filter(w => w.type === 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered').length;
     return {
       totalKB: Math.round((totalBytes / 1024) * 10) / 10,
-      legacyKB: Math.round((legacyBytes / 1024) * 10) / 10,
+      legacyKB: 0,
       pctOf5MB: Math.min(100, Math.round((totalBytes / (5 * 1024 * 1024)) * 1000) / 10),
       totalItems: s.words.length,
       lookupCount,
@@ -2210,15 +2203,8 @@ window.DTCore = (() => {
     const s = getState();
     const clearedLookup = Object.keys(s.lookupCache || {}).length;
     s.lookupCache = {};
-    let clearedLegacy = 0;
-    LEGACY_KEYS.forEach(k => {
-      if (localStorage.getItem(k) !== null) {
-        localStorage.removeItem(k);
-        clearedLegacy++;
-      }
-    });
     saveState();
-    return { clearedLookup, clearedLegacy };
+    return { clearedLookup, clearedLegacy: 0 };
   }
 
   function pruneArchivedWords() {
@@ -4076,9 +4062,6 @@ window.DTCore = (() => {
   async function resetAllLearningData() {
     const learningKeys = [
       STORAGE_KEY,
-      'dual_track_english_os_v5',
-      'dual_track_english_os_v3',
-      'dual_track_english_os_v2',
       LOADED_PACKS_KEY,
       GRAMMAR_VAULT_KEY,
       IDIOM_VAULT_KEY,
