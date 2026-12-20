@@ -136,12 +136,17 @@ window.DTListening = (() => {
         return;
       }
 
+      const personaParts = String(data._scene_card?.relationship || data.meta_tags?.persona_dynamic || '').split(/\s+vs\.?\s+/i);
+      const speakerHint = spk.role || spk.age || personaParts[idx] || '';
+
       spk.casting = V().rollSequentialPersona({
         strategy,
         track,
         preferredAccent: spk.accent,
         speakerName: spk.name,
         speakerIndex: idx,
+        age: spk.age,
+        personaHint: speakerHint,
         forceReroll,
         usedNationalities,
         usedRoles,
@@ -202,6 +207,8 @@ window.DTListening = (() => {
           preferredAccent: prefAccent,
           speakerName: spk.name || spk.id,
           speakerIndex: idx,
+          age: spk.age,
+          personaHint: spk.role || set.scene_note || '',
           usedNationalities,
           usedRoles,
           usedVoices
@@ -655,120 +662,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     }
   }
 
-  /* ---- Exam Long Listening Mode (TOEIC Sets / IELTS Long Discussion & Monologue) ---- */
-  async function generateExamLong({ examType = 'toeic_sets', level = 'A2+', openOnFinish = true } = {}) {
-    if (!C().getApiKey()) {
-      C().showToast('請先在設定抽屜輸入 Gemini API Key');
-      return { ok: false, error: new Error('NO_API_KEY') };
-    }
-    if (C().canStartGen && !C().canStartGen()) return { ok: false, busy: true };
-    const lv = ['A2+', 'B1', 'B2', 'C1'].includes(level) ? level : 'A2+';
-    const type = examType === 'ielts_long' ? 'ielts_long' : 'toeic_sets';
-    const label = `${lv} ${type === 'toeic_sets' ? 'TOEIC 長篇聽力' : 'IELTS 長篇聽力'}`;
-    const genId = C().startActiveGen ? C().startActiveGen({
-      module: 'examLongListening',
-      label,
-      retryFn: () => generateExamLong({ examType: type, level: lv, openOnFinish })
-    }) : null;
-
-    const specMap = {
-      'A2+_toeic_sets': '2 sets of short workplace dialogues/announcements (55-75 words per set, 3 MCQs per set = 6 questions total). Use a single standard accent (en-US or en-GB) and baseRate 0.9.',
-      'A2+_ielts_long': '1 set (3 short segments, 140-180 words total) of a clear everyday/campus monologue or 2-person discussion with 5 MCQs. Single standard accent, baseRate 0.9.',
-      'B1_toeic_sets': '3 sets of TOEIC Part 3/4 dialogues/talks (85-110 words per set, 3 MCQs per set = 9 questions total). Standard dual accents, baseRate 0.95.',
-      'B1_ielts_long': '1 set (4 segments, 240-300 words total) of an IELTS discussion/presentation with 6 questions (MCQs + simple 1-word keyword blanks with type "blank"). baseRate 0.95.',
-      'B2_toeic_sets': '3 full TOEIC Part 3/4 sets (110-140 words per set, 3 MCQs with distractor/reversal traps = 9 questions total). baseRate 1.0.',
-      'B2_ielts_long': '1 full IELTS Part 3/4 discussion/monologue (4-5 segments, 350-450 words total) with 6-8 questions (note keyword blanks + MCQs). baseRate 1.0.'
-    };
-    const specKey = `${lv === 'C1' ? 'B2' : lv}_${type}`;
-    const specText = specMap[specKey] || specMap['A2+_toeic_sets'];
-    const baseRate = lv === 'A2+' ? 0.9 : (lv === 'B1' ? 0.95 : 1.0);
-    const accentMode = lv === 'A2+' ? 'US' : 'mixed';
-    const div = C().buildDiversityDirective ? C().buildDiversityDirective('listening', { suppressRegionalSlang: lv === 'A2+' }) : { promptBlock: '' };
-
-    const prompt = `Generate a lightweight ${type === 'toeic_sets' ? 'TOEIC multi-set' : 'IELTS long'} listening test (${lv} level).
-SPEC: ${specText}
-${div.promptBlock}
-REGISTER RULE: Match the register naturally to the scenario. Convey naturalness through word choice and direct reactions—do not pad lines with repetitive filler openers.
-CHINESE OUTPUT RULE: All Traditional Chinese fields (setGistZh, explanationZh, keyPoints, structure, evidenceBreakdown.zh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line notes under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
-3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
-CRITICAL: Keep JSON compact. Do NOT generate translations or grammar breakdowns in the initial payload.
-For "blank" questions, set "options": [] and provide the exact 1-2 word answer in "answerText".
-For "mcq" questions, provide 4 options and set "answerIndex" (0-3).
-"evidenceSegmentIndex" MUST be the 0-based index inside that set's "segments" array.
-Return ONLY pure JSON matching this schema:
-{
-  "examType": "${type}",
-  "level": "${lv}",
-  "title": "Overall concise title",
-  "accent": "${accentMode}",
-  "baseRate": ${baseRate},
-  "sets": [
-    {
-      "setIndex": 1,
-      "contextLabel": "Set 1 · 辦公室排程討論",
-      "scene_note": "簡短一句：誰跟誰、要處理什麼小事",
-      "setGistZh": "這組對話／獨白的一句簡明繁中大意",
-      "speakers": [{"id": "A", "name": "Alex", "accent": "en-US"}],
-      "segments": [{"segIndex": 0, "speaker": "A", "text": "Spoken line..."}],
-      "keySentences": [
-        {
-          "segIndex": 0,
-          "zh": "自然繁中翻譯",
-          "keyPoints": ["關鍵片語或連音提示（1–2 項）"],
-          "structure": "一句簡短句構或語氣重點（無複雜結構可留空）"
-        }
-      ],
-      "questions": [
-        {
-          "id": "s1_q1",
-          "type": "mcq",
-          "prompt": "Question text",
-          "options": ["A", "B", "C", "D"],
-          "answerIndex": 0,
-          "answerText": "",
-          "explanationZh": "簡明繁中解析",
-          "evidenceSegmentIndex": 0,
-          "evidenceBreakdown": {
-            "zh": "自然繁中翻譯",
-            "keyPoints": ["關鍵片語或連音提示（1–2 項）"],
-            "structure": "一句簡短句構或語氣重點（無複雜結構可留空）"
-          }
-        }
-      ]
-    }
-  ]
-}`;
-
-    try {
-      const res = await C().callGeminiJSON(prompt, {
-        thinkingLevel: 'medium',
-        maxOutputTokens: 16384,
-        coachProfile: 'min'
-      });
-      if (!res || !Array.isArray(res.sets) || !res.sets.length) {
-        throw new Error('長篇聽力格式異常，請重試');
-      }
-      res._examLong = true;
-      res.track = '長篇精聽';
-      res.level = res.level || lv;
-      res._sentenceNotes = {};
-      assignExamLongVoices(res);
-
-      const onListenLanding = C().getState().activeTab === 'listening' && (!pack || stage === 0);
-      if (openOnFinish && onListenLanding) {
-        loadPack(res, false);
-        C().dismissActiveGen?.();
-      } else {
-        const savedId = C().pushRecentHistory('listening', res);
-        C().completeActiveGen?.(genId, savedId);
-      }
-      return { ok: true };
-    } catch (e) {
-      C().failActiveGen?.(genId, C().mapApiError?.(e)?.title || e.message);
-      return { ok: false, error: e };
-    }
-  }
-
+  /* ---- Exam Long Listening Mode (Read-Only from Imported Packs) ---- */
   function startExamLongPlay(fromSet = examLongSetIdx, fromSeg = examLongSegIdx, forceGemini) {
     if (!pack?._examLong) return;
     if (typeof forceGemini === 'boolean') useGeminiAudio = forceGemini;
@@ -3083,7 +2977,6 @@ Return ONLY pure JSON:
     checkSmartCloze,
     checkDictation,
     replaySegment,
-    generateExamLong,
     startExamLongPlay,
     togglePauseExamLong,
     setExamLongAns,

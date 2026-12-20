@@ -411,8 +411,11 @@ window.DTDrama = (() => {
     const s = C().getState();
     const epNum = (s.sitcomHistory?.length || 0) + 1;
 
+    const sitcomNames = Array.isArray(s.sitcomCast) && s.sitcomCast.length >= 2
+      ? s.sitcomCast
+      : (s.sitcomCast = (C().DIVERSITY_MATRIX?.NAME_POOL ? C().DIVERSITY_MATRIX.NAME_POOL.slice(0, 2) : ['Liam', 'Chloe']));
     const modeBlock = dramaMode === 'sitcom'
-      ? `Mode: "sitcom" (Vocab Sitcom Episode ${epNum}). Fixed recurring characters: Speaker A = "Alex", Speaker B = "Maya".
+      ? `Mode: "sitcom" (Vocab Sitcom Episode ${epNum}). Fixed recurring characters: Speaker A = "${sitcomNames[0]}", Speaker B = "${sitcomNames[1]}".
 Previous episodes summary (continue naturally from this continuity, or start fresh if empty):
 ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP ${i + 1}: ${h}`).join('\n') : 'None yet — this is Season Premiere Episode 1!'}`
       : `Mode: "single" (Standalone Short Episode). Scene vibe: ${externalConfig?.sceneHint || selectedScene}. Pick two natural first names for Speaker A and Speaker B.`;
@@ -563,8 +566,8 @@ Return strict JSON ONLY matching this exact schema:
       };
       data.dialogue = data.dialogue.map(turn => ({
         ...turn,
-        used_target_words: Array.isArray(turn.used_target_words) && turn.used_target_words.length ? turn.used_target_words : matchTerms(turn.en, data.target_words || targetRaw),
-        used_target_idioms: Array.isArray(turn.used_target_idioms) && turn.used_target_idioms.length ? turn.used_target_idioms : matchTerms(turn.en, data.target_idioms || targetIdiomsRaw)
+        used_target_words: matchTerms(turn.en, data.target_words || targetRaw),
+        used_target_idioms: matchTerms(turn.en, data.target_idioms || targetIdiomsRaw)
       }));
       C().normalizeHighlights?.(data);
       C().recordGenHistory?.('drama', { ...data.meta_tags, grammar_ids: data.grammar_ids });

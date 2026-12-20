@@ -49,32 +49,36 @@
 | `index.html` | `DTApp` | App Shell、Dark Lavender CSS 變數、導覽列、設定抽屜（API Key、模型、口音、麥克風測試、教練微調面板、儲存診斷、**匯出 / 覆蓋還原 / 合併匯入**）、共用 Modals。 |
 | `js/data.js` | `DTData` | 靜態種子資料（`INITIAL_TODAY_WORDS`、`RESERVE_POOL`、`A1_A2_BLOCKLIST`、`SPEAKING_MISSIONS`、`GRAMMAR_TAGS`、`TOEIC_PART5_BANK`）。 |
 | `js/config.js` | `DTConfig` | `LEVEL_PROFILES`、`SCAFFOLD_PROFILES`、`MODULE_REGISTRY`、`API_TUNING`、`UI_PREFS` 及 `dt_coach_config_overrides_v1` 覆寫。 |
-| `js/core.js` | `DTCore` | 狀態持久化（`dual_track_english_os_v6`）、`storageAdapter`（IndexedDB offload）、備份/覆蓋/合併（`buildBackupPayload` / `restoreBackupPayload` / `mergeBackupPayload`）、SRS、24 文法節點、雙層 Coach Prompt、`callGeminiJSON()`、四層快取、共用 UI 元件。 |
-| `js/voice.js` | `DTVoice` | 統一語音引擎：Gemini Native TTS（4 模型備援 + 雙人多角色合成）、`HTMLAudioElement`（`preservesPitch = true`）、IndexedDB 音訊快取、Web Speech API fallback、`transcribeWithGemini`（`gemini-transcribe-1`）。 |
+| `js/core.js` | `DTCore` | 狀態持久化（`dual_track_english_os_v6`）、`storageAdapter`（IndexedDB offload）、備份/覆蓋/合併（`buildBackupPayload` / `restoreBackupPayload` / `mergeBackupPayload`）、雲端同步（`syncStaticPacks` + `syncWithGist`）、15–75 歲全齡多樣性引擎、24 文法節點、Coach `full+`（7 條規則）、`callGeminiJSON()`、共用 UI 元件。 |
+| `js/voice.js` | `DTVoice` | 統一語音引擎：Gemini Native TTS（4 模型備援 + 雙人多角色合成 + 15–75 歲年齡提示鎖定）、`HTMLAudioElement`（`preservesPitch = true`）、IndexedDB 音訊快取、Web Speech API fallback、`transcribeWithGemini`（`gemini-transcribe-1`）。 |
 | `js/speaking.js` | `DTSpeaking` | 首頁「今日任務」儀表板、6 模組檢核、3 關口說任務（S1 拆解 / S2 重組 / S3 角色扮演）、自訂情境生成。 |
-| `js/reading.js` | `DTReading` | 3 階段精讀（`A2+`–`C1` + 自訂貼上文章 + 長篇閱讀）、3 模式鷹架切換、0-Token 循序朗讀器、X-ray 長難句與仿寫、微寫作批改、4 層點字查詢。 |
-| `js/listening.js` | `DTListening` | 多國口音精聽（TOEIC / IELTS / Casual / 長篇精聽）、Stage 1 預讀、Stage 2 播放卡、Stage 3 逐字稿與連音 X-ray。 |
+| `js/reading.js` | `DTReading` | 3 階段精讀（`A2+`–`C1` + 自訂貼上文章 + 唯讀長篇閱讀渲染）、3 模式鷹架切換、0-Token 循序朗讀器、X-ray 長難句與仿寫、微寫作批改、4 層點字查詢。 |
+| `js/listening.js` | `DTListening` | 多國口音精聽（TOEIC / IELTS / Casual + 唯讀長篇聽力渲染）、Stage 1 預讀、Stage 2 播放卡、Stage 3 逐字稿與連音 X-ray。 |
 | `js/drama.js` | `DTDrama` | 微短劇（單集 / Sitcom 連續劇）、廣播模式（單次 TTS + 多倍速播放）、演戲模式（L1 / L2 / L3 即興）。 |
-| `js/vocab.js` | `DTVocab` | 三軌 SRS 詞庫中心（單字 + `sentence_fix` + 慣用語庫 + 文法庫）、5 題快閃衝刺、AI 單字補貨。 |
+| `js/vocab.js` | `DTVocab` | 三軌詞庫中心（3 態手動狀態機 `unreviewed` / `review` / `mastered` + `sentence_fix` + 慣用語庫 + 文法庫）、5 題快閃衝刺、AI 單字補貨。 |
 | `js/grammar.js` | `DTGrammar` | 24 節點文法總地圖、8 大微講義、專項刷題、句子手術台（`spot` / `combine`）、雷達圖。 |
-| `js/weekend.js` | `DTWeekend` | 週末實戰排程介面（排程呼叫 `DTReading.generateExamLong` 與 `DTListening.generateExamLong`）。 |
+| `js/weekend.js` | `DTWeekend` | 週末深讀唯讀播放器與 4 步檢核清單（直接讀取已匯入之 `_examLong: true` 長篇教材包，0 API 消耗）。 |
 
 ---
 
-## 4. 資料儲存、備份與合併匯入規格
+## 4. 資料儲存、雲端同步與合併匯入規格
 
 ### `localStorage` 與 `IndexedDB` 鍵值
 * `dual_track_english_os_v6`：主學習狀態 JSON（`reading` 歷史透過 `idbKey` 指向 IndexedDB）。
-* `dt_coach_config_overrides_v1` / `dt_reading_scaffold_mode_v1` / `dt_idiom_vault` / `dt_grammar_vault` / `dt_grammar_map_state` / `dt_gen_history` / `dt_word_cache` / `dt_weekend_state_v1`。
-* `dual_track_gemini_api_key` / `dual_track_gemini_model` / `dual_track_font_scale_v6`（不納入備份匯出）。
+* `dt_coach_config_overrides_v1` / `dt_reading_scaffold_mode_v1` / `dt_idiom_vault` / `dt_grammar_vault` / `dt_grammar_map_state` / `dt_gen_history` / `dt_word_cache` / `dt_weekend_state_v1` / `dt_loaded_packs`。
+* `dual_track_gemini_api_key` / `dual_track_gemini_model` / `dual_track_font_scale_v6` / `dt_gist_sync_id` / `dt_gist_sync_token` / `dt_gist_last_sync`（高敏憑證與本機同步紀錄，**不納入備份匯出**）。
 * IndexedDB：`dt_english_data_v1`（`kv_blobs`，存放大篇精讀全文）、`dt_english_audio_cache_v1`（`clips`，存放 TTS WAV 快取，不納入備份匯出）。
+
+### 雙軌雲端同步（純 GitHub 方案 C + B）
+* **方案 C（靜態教材自動分發）**：`data/manifest.json` 與 `data/packs/*.json`。App 啟動時自動背景 `fetch` 未載入之教材包並呼叫 `mergeBackupPayload()` 增量匯入，並記錄於 `dt_loaded_packs`。
+* **方案 B（Secret Gist 進度同步）**：透過本機設定之 `dt_gist_sync_id` 與僅限 `gist` 權限之 Classic PAT，將單字 `status`（附 `statusUpdatedAt` 時間戳）、`dt_grammar_map_state`、`grammarStats` 與 `dt_gen_history` 同步至 `dt_sync_state.json`。
 
 ### 手動匯出與雙模式匯入（`DTApp` + `DTCore`）
 * **匯出（`exportBackupJson`）**：透過 `buildBackupPayload()` 打包主狀態、`_idbBlobs`、`_vaults` 與 `_coachConfig`（格式標記 `dt_english_os_v6`）。
 * **模式 1：覆蓋還原（`restoreBackupPayload`）**：完整驗證並覆蓋本機資料後重新載入頁面。
 * **模式 2：合併匯入（`mergeBackupPayload`）**：**完全不覆蓋**既有進度、統計與設定（如 `dayNumber`、`todayDone`、`grammarStats`、`ttsQuotaStats`、`accentStrategy` 等），僅對學習內容做增量去重合併，亦相容只帶部分欄位的輕量增量 JSON：
-  1. `words`：以 `normKey`（或小寫 `word`）去重，僅 `push` 新字，完全保留舊字的 `status`（`unreviewed` / `review` / `mastered`）與練習紀錄；匯入舊備份時自動忽略已移除的 `srsBox` / `nextReviewDate` / `modeLevel` 欄位，並將舊版 `archived` / `learned` 自動併入 `mastered`。
-  2. `recentHistory`（`reading`、`listening`、`drama`、`speaking`）：以 `item.id` 去重，僅將新項目 `unshift` 至最前，保留舊紀錄狀態。
+  1. `words`：以 `normKey`（小寫、去連字號與多餘空白）去重，僅 `push` 新字，完全保留舊字的 `status`（`unreviewed` / `review` / `mastered`）與練習紀錄。
+  2. `recentHistory`（`reading`、`listening`、`drama`、`speaking`）：以 `item.id` 去重，僅將新項目 `unshift` 至最前，保留舊紀錄狀態，並自動反推寫入 `dt_gen_history`。
   3. `_idbBlobs`：僅在本地 IndexedDB 該 `key` 不存在或為空時寫入，不清空既有資料。
   4. `customMission`：僅在本地為空時帶入；若已有進行中任務則保留原任務。
 
@@ -87,10 +91,10 @@
   * TTS 模型鏈：`gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` → `gemini-3.1-flash-tts-preview` → `gemini-2.5-flash-preview-tts`。
   * STT 模型：`gemini-transcribe-1`（`core.js` 與 `voice.js` 統一採逐字轉錄指令）。
   * 品管模型：`gemini-decision-2`（預設關閉 `enableDecision2: false`，含 404 熔斷器）。
-* **雙層 Coach System Prompt**：
-  * `GLOBAL_COACH_SYSTEM_PROMPT`（`coachProfile: 'full'`，6 條規則）：用於文章/對話/劇本生成。
-  * `COACH_FEEDBACK_SYSTEM_PROMPT`（`coachProfile: 'feedback'`，4 條規則）：移除 `register_tone` 與地區用字隔離，專用於批改回饋、文法刷題與單字補貨。
-  * `skipGlobalCoach: true`：用於極簡查詢或長篇考試題（如 `enhanceLookupWithAI` 設 `thinkingBudget: 0`、`maxOutputTokens: 200`）。
+* **三層 Coach System Prompt**：
+  * `GLOBAL_COACH_SYSTEM_PROMPT`（`coachProfile: 'full'` / `full+`，7 條規則）：用於文章/對話/劇本生成（含真實語流與大人感鐵律、不限制口語縮寫地區）。
+  * `COACH_FEEDBACK_SYSTEM_PROMPT`（`coachProfile: 'feedback'`，4 條規則）：專用於批改回饋、文法刷題與單字補貨。
+  * `COACH_MIN_SYSTEM_PROMPT`（`coachProfile: 'min'`，3 條規則）：極簡底線（自然台灣繁中、地區隔離、40 字內）。
 * **兩階段 Google Search（`useGoogleSearch: true`）**：第 1 階段開 `google_search` 純文字摘要近 7–14 天新聞（含日期與媒體來源）；第 2 階段以 `[VERIFIED RECENT NEWS FACTS - ...]` 注入後關閉搜尋並開啟 `responseMimeType: 'application/json'`。
 * **Pre-Parse `MAX_TOKENS` 保護**：先檢查 `finishReason === 'MAX_TOKENS'` 再 `JSON.parse()`，避免截斷 JSON 靜默失敗。
 * **個人化注入（`buildPersonalizationBlock`）**：從未學會單字庫（`status !== 'mastered'`）優先挑選最多 3 個 `review`／`unreviewed` 單字與最多 1 個錯誤率 $\ge 30\%$ 文法標籤，以軟性措辭融入內容。

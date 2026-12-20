@@ -1231,7 +1231,7 @@ Return strict JSON ONLY:
                   </div>
                 ` : ''}
                 <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-[11px]">
-                  <span style="color:var(--muted);">Box ${it.srsBox || 0} · 下次 ${C().escapeHtml(it.nextReview || '今日')}</span>
+                  <span style="color:var(--muted);">${it.status === 'mastered' ? '✓ 已熟練' : '🔄 待複習'}</span>
                   <div class="flex items-center gap-1.5">
                     <button onclick="DTVocab.reviewVaultItem('idiom','${C().escapeAttr(it.id)}',false)" class="px-2 py-0.5 rounded-lg" style="background:var(--elevated);color:var(--warning);">再複習</button>
                     <button onclick="DTVocab.reviewVaultItem('idiom','${C().escapeAttr(it.id)}',true)" class="px-2 py-0.5 rounded-lg font-semibold" style="background:var(--success-bg);color:var(--success);">✓ 熟練</button>
@@ -1314,7 +1314,7 @@ Return strict JSON ONLY:
                   : '';
                 const footHtml = `
                   <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-[11px]">
-                    <span style="color:var(--muted);">Box ${it.srsBox || 0} · 下次 ${C().escapeHtml(it.nextReview || '今日')}</span>
+                    <span style="color:var(--muted);">${it.status === 'mastered' ? '✓ 已熟練' : '🔄 待複習'}</span>
                     <div class="flex items-center gap-1.5">
                       <button onclick="DTVocab.reviewVaultItem('grammar','${C().escapeAttr(it.id)}',false)" class="px-2 py-0.5 rounded-lg" style="background:var(--elevated);color:var(--warning);">再複習</button>
                       <button onclick="DTVocab.reviewVaultItem('grammar','${C().escapeAttr(it.id)}',true)" class="px-2 py-0.5 rounded-lg font-semibold" style="background:var(--success-bg);color:var(--success);">✓ 熟練</button>

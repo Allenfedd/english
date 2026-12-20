@@ -12,7 +12,6 @@ window.DTCore = (() => {
   const GIST_TOKEN_KEY = 'dt_gist_sync_token';
   const GIST_LAST_SYNC_KEY = 'dt_gist_last_sync';
   const GIST_SYNC_FILENAME = 'dt_sync_state.json';
-  const SRS_INTERVALS = [1, 3, 7, 21, 90];
 
   const MODELS = [
     { id: 'gemini-4-hydrogen', label: 'gemini-4-hydrogen（預設：主力）' },
@@ -33,8 +32,10 @@ window.DTCore = (() => {
   function normalizeKey(str) {
     return String(str || '').toLowerCase().trim()
       .replace(/['’`]/g, "'")
-      .replace(/[^a-z0-9\s'-]/g, '')
-      .replace(/\s+/g, ' ');
+      .replace(/-/g, ' ')
+      .replace(/[^a-z0-9\s']/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function addDays(dateStr, days) {
@@ -3416,32 +3417,85 @@ window.DTCore = (() => {
       { id: 'nz_au', locales: ['en-NZ', 'en-AU'], label: '🇳🇿 紐西蘭生活感 × 🇦🇺 澳式直白', examSafe: false, slangHints: 'New Zealand (sweet as, chuffed, keen) vs Australian (flat out, reckon, suss out)' },
       { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭敘事感 × 🇬🇧 倫敦都會', examSafe: false, slangHints: 'Irish (grand, craic, fierce) vs British (chuffed, dodgy, blimey)' },
       { id: 'us_gb', locales: ['en-US', 'en-GB'], label: '🇺🇸 紐約急驚風 × 🇬🇧 牛津慢條斯理', examSafe: true, slangHints: 'American (swamped, on the same page, ballpark) vs British (swamped, quite keen, sort out)' },
-      { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 雪梨戶外派 × 🇨🇦 多倫多科技圈', examSafe: true, slangHints: 'Australian (heaps, reckon, no dramas) vs Canadian (low-key, touch base, fair enough)' }
+      { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 雪梨戶外派 × 🇨🇦 多倫多科技圈', examSafe: true, slangHints: 'Australian (heaps, reckon, no dramas) vs Canadian (low-key, touch base, fair enough)' },
+      { id: 'in_gb', locales: ['en-IN', 'en-GB'], label: '🇮🇳 班加羅爾科技 × 🇬🇧 英式講究', examSafe: false, slangHints: 'Indian (prepone, do the needful, revert back) vs British (sort out, spot on)' },
+      { id: 'za_au', locales: ['en-ZA', 'en-AU'], label: '🇿🇦 開普敦隨性 × 🇦🇺 雪梨直爽', examSafe: false, slangHints: 'South African (howzit, just now, lekker) vs Australian (no worries, reckon)' }
     ],
+    TEMPERAMENT_PAIRS: [
+      ['講話直接不繞彎', '禮貌委婉愛繞彎'],
+      ['極度注重細節的焦慮派', '隨性說走就走的樂觀派'],
+      ['厭世但專業的冷面派', '過度熱血的理想派'],
+      ['精打細算的效率控', '講究儀式感的慢活派'],
+      ['怕衝突的和事佬', '愛當場拆台的務實派'],
+      ['趕時間但保持禮貌', '慢條斯理照表操課'],
+      ['嘴硬心軟的吐槽派', '容易緊張的新手']
+    ],
+    PERSONA_ARCHETYPES: {
+      hs_student: '國高中生（15–18歲）', teen_parttimer: '飲料店／超商打工高中生（16–18歲）', club_senior: '高中社團學長姐（17–18歲）',
+      undergrad: '大學生（19–22歲）', intern_new: '剛報到的實習生（21–24歲）', grad_student: '研究生（23–27歲）',
+      pm_startup: '新創 PM（28–34歲）', eng_senior: '資深工程師（35–42歲）', designer_sr: '資深設計師（32–40歲）',
+      client_rep: '甲方窗口（30–45歲）', freelancer: '自由接案者（26–38歲）', sales_dir: '資深業務總監（45歲左右）',
+      analyst_data: '數據分析師（27–35歲）', hr_lead: '人資主管（38–48歲）', consultant_fly: '常飛科技業顧問（33–42歲）',
+      partner_a: '同居伴侶／配偶 A（28–42歲）', partner_b: '同居伴侶／配偶 B（28–42歲）', parent_mid: '職場爸媽（42–52歲）',
+      adult_child: '成年子女（24–32歲）', parent_senior: '退休爸媽（65–72歲）',
+      landlord_sr: '房東（50–60歲）', tenant_young: '租客（24–32歲）', roommate_min: '極簡主義室友（25–32歲）',
+      roommate_shop: '網購達人室友（24–31歲）', neighbor_retiree: '退休鄰居（62–72歲）', neighbor_young: '上班族鄰居（27–35歲）',
+      plumber_vet: '資深水電師傅（45–55歲）', barista: '獨立咖啡廳店員（23–30歲）', nomad_remote: '遠端工作者（26–35歲）',
+      hairstylist: '美髮設計師（26–38歲）', gym_trainer: '健身房教練（25–35歲）', vet_doctor: '動物醫院獸醫（32–48歲）',
+      pet_owner: '帶毛孩看診的飼主（25–65歲）', bank_teller: '銀行／郵局櫃檯行員（28–45歲）', station_staff: '車站／機場地勤（28–45歲）',
+      delivery_driver: '外送／快遞員（22–45歲）', airport_staff: '機場／租車櫃檯老手（32–45歲）', first_traveler: '第一次自駕／單獨出差旅人（23–29歲）',
+      clinic_nurse: '診所資深護理師（35–45歲）', patient_busy: '上班族病患（28–38歲）', taxi_driver: '計程車司機（45–58歲）',
+      retiree_active: '愛逛公園／早泳會的退休長輩（65–74歲）', old_shop_owner: '經營三十年的老派五金／裁縫店老闆（64–72歲）',
+      senior_volunteer: '社區銀髮志工（65–72歲）', event_planner: '社區活動年輕企劃（24–32歲）', senior_traveler: '第一次自己出國的退休族（65–72歲）',
+      prof_advisor: '大學指導教授（48–60歲）', librarian_vet: '資深圖書館員（52–58歲）', bookstore_owner: '獨立書店老闆（48–58歲）',
+      foodie_local: '在地美食饕客（28–38歲）', tourist_friend: '觀光客朋友（25–34歲）'
+    },
+    SCENARIO_FRAMES: [
+      { domain: 'workplace', roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
+      { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
+      { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
+      { domain: 'slang', roleA: ['parent_mid'], roleB: ['hs_student'] },
+      { domain: 'slang', roleA: ['club_senior'], roleB: ['hs_student'] },
+      { domain: 'slang', roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
+      { domain: 'slang', roleA: ['partner_a'], roleB: ['partner_b'] },
+      { domain: 'slang', roleA: ['parent_senior'], roleB: ['adult_child'] },
+      { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
+      { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
+      { domain: 'slang', roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
+      { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
+      { domain: 'slang', roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
+      { domain: 'slang', roleA: ['gym_trainer'], roleB: ['nomad_remote', 'retiree_active', 'grad_student', 'hs_student'] },
+      { domain: 'slang', roleA: ['vet_doctor'], roleB: ['pet_owner'] },
+      { domain: 'slang', roleA: ['bank_teller'], roleB: ['neighbor_young', 'retiree_active', 'freelancer', 'undergrad'] },
+      { domain: 'slang', roleA: ['clinic_nurse'], roleB: ['patient_busy', 'neighbor_retiree', 'grad_student'] },
+      { domain: 'slang', roleA: ['delivery_driver'], roleB: ['tenant_young', 'retiree_active', 'neighbor_young'] },
+      { domain: 'slang', roleA: ['airport_staff', 'station_staff'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend', 'senior_traveler'] },
+      { domain: 'culture', roleA: ['old_shop_owner'], roleB: ['neighbor_young', 'tenant_young', 'hs_student'] },
+      { domain: 'culture', roleA: ['senior_volunteer'], roleB: ['event_planner'] },
+      { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor'], roleB: ['undergrad', 'grad_student', 'nomad_remote', 'retiree_active'] },
+      { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler', 'senior_traveler'] }
+    ],
+    CULTURE_HABITS: {
+      'en-US': ['溝通偏好：直奔重點、習慣先講結論再補細節', '溝通偏好：重視時間點與分工明確，語氣務實直接'],
+      'en-GB': ['溝通偏好：委婉留餘地（understatement），不喜歡當面把話說死', '溝通偏好：帶點冷面自嘲、用客氣反問表達不同意'],
+      'en-AU': ['溝通偏好：講話直爽不拘小節、不愛過度客套', '溝通偏好：態度務實隨性，傾向先把眼前問題簡單處理掉'],
+      'en-CA': ['溝通偏好：習慣先顧及對方感受做緩衝，再清楚表達立場', '溝通偏好：語氣溫和有禮，但對原則或界線依然清楚'],
+      'en-NZ': ['溝通偏好：步調從容務實、低調不愛誇張吹捧'],
+      'en-IE': ['溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛'],
+      'en-IN': ['溝通偏好：職場語氣禮貌周全、重視層級與細節確認'],
+      'en-ZA': ['溝通偏好：語氣隨和友善、面對變動時從容彈性']
+    },
     PERSONA_DYNAMICS: [
-      '繞彎子的英式房東 vs. 有話直說的澳洲租客',
-      '厭世資深設計師 vs. 過度樂觀的新創 PM',
-      '隨性說走就走的背包客 vs. 極度焦慮的細節控旅伴',
-      '冷靜數據派分析師 vs. 感性故事派行銷總監',
-      '厭世咖啡師 vs. 剛搬來城市的數位遊牧民族',
-      '精打細算的自由接案者 vs. 臨時改需求的甲方窗口',
-      '愛吐槽的急診室護理師 vs. 堅持照表操課的實習生',
-      '熱衷極簡主義的室友 vs. 囤積癖網購達人',
-      '嘴硬心軟的獨立書店老闆 vs. 只看演算法推薦的年輕讀者',
-      '熬夜趕論文的博士生 vs. 早起晨跑的室友',
-      '想提早下班的資深工程師 vs. 週五下午突然開會的主管',
-      '對美食極度挑剔的在地人 vs. 只看網紅打卡的觀光客',
-      '怕衝突的和事佬同事 vs. 愛當場拆台的直白業務',
-      '剛離職準備 Gap Year 的朋友 vs. 勸人考公職/求穩的親友',
-      '講究儀式感的茶道/手沖愛好者 vs. 只喝超商冰美式的效率派',
-      '容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問'
+      '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜禮貌委婉愛繞彎）',
+      '房東（50–60歲｜委婉留餘地） vs. 租客（24–32歲｜講話直接不繞彎）',
+      '退休鄰居（62–72歲｜從容慢活） vs. 上班族鄰居（27–35歲｜趕時間但保持禮貌）'
     ],
     NAME_POOL: [
       'Callum', 'Freya', 'Lachlan', 'Sienna', 'Declan', 'Maeve', 'Toby', 'Imogen',
       'Liam', 'Chloe', 'Alistair', 'Gemma', 'Mateo', 'Nadia', 'Kieran', 'Zoe',
       'Owen', 'Priya', 'Rowan', 'Hannah', 'Marcus', 'Clara', 'Theo', 'Pippa',
       'Caleb', 'Sora', 'Gideon', 'Tessa', 'Hugo', 'Mina', 'Connor', 'Ruby',
-      'Julian', 'Elena', 'Nolan', 'Phoebe', 'finn', 'Iris', 'Sam', 'Maya'
+      'Julian', 'Elena', 'Nolan', 'Phoebe', 'Finn', 'Iris', 'Sam', 'Maya'
     ],
     TOPIC_DOMAINS: {
       slang: [
@@ -3690,13 +3744,26 @@ window.DTCore = (() => {
     if (flip && flip.persona_dynamic) {
       personaSeed = `FLIPPED PERSONA DYNAMIC: Reverse the roles/stances from "${flip.persona_dynamic}" so Speaker B now holds the opposite side of the situation!`;
     } else {
-      const freshPersonas = DIVERSITY_MATRIX.PERSONA_DYNAMICS.filter(p => !recent8.some(h => h.persona_dynamic === p));
-      personaSeed = pickRandom(freshPersonas.length ? freshPersonas : DIVERSITY_MATRIX.PERSONA_DYNAMICS, 1)[0];
+      const domainHint = mood === 'random' ? '' : mood;
+      const frames = DIVERSITY_MATRIX.SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
+      const framePool = frames.length ? frames : DIVERSITY_MATRIX.SCENARIO_FRAMES;
+      const recentSet = new Set(recent8.map(h => h.persona_dynamic).filter(Boolean));
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const fr = pickRandom(framePool, 1)[0];
+        const rA = pickRandom(fr.roleA, 1)[0];
+        const rB = pickRandom(fr.roleB, 1)[0];
+        if (rA === rB) continue;
+        const tp = pickRandom(DIVERSITY_MATRIX.TEMPERAMENT_PAIRS, 1)[0];
+        const flipT = Math.random() < 0.5;
+        const cand = `${DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rA]}（${flipT ? tp[0] : tp[1]}） vs. ${DIVERSITY_MATRIX.PERSONA_ARCHETYPES[rB]}（${flipT ? tp[1] : tp[0]}）`;
+        if (!recentSet.has(cand)) { personaSeed = cand; break; }
+      }
+      if (!personaSeed) personaSeed = pickRandom(DIVERSITY_MATRIX.PERSONA_DYNAMICS, 1)[0];
     }
 
     const freshNames = DIVERSITY_MATRIX.NAME_POOL.filter(n => !recentChars.includes(n));
     const names = options.isSitcom
-      ? ['Alex', 'Maya']
+      ? (Array.isArray(s.sitcomCast) && s.sitcomCast.length >= 2 ? s.sitcomCast : (s.sitcomCast = pickRandom(DIVERSITY_MATRIX.NAME_POOL, 2)))
       : pickRandom(freshNames.length >= 2 ? freshNames : DIVERSITY_MATRIX.NAME_POOL, 2);
 
     const conflictPool = DIVERSITY_MATRIX.NARRATIVE_CONFLICTS[mod] || DIVERSITY_MATRIX.NARRATIVE_CONFLICTS.listening;
@@ -3711,7 +3778,9 @@ window.DTCore = (() => {
       'en-AU': ['no drama', 'flat out', 'give it a crack', 'keen as', 'good on you', 'duck out', 'hang on a sec', 'wrap up', 'fair call', 'suss out'],
       'en-CA': ['for sure', 'hang tight', 'run it by you', 'sounds solid', 'grab a bite', 'keep an eye out', 'head out', 'line up'],
       'en-IE': ['grand', 'dead right', 'give us a shout', 'fair play', 'no bother', 'pop down', 'sort it out', 'keep tabs on'],
-      'en-IN': ['prepone', 'revert back', 'do the needful', 'on priority', 'touch base', 'line up', 'at the earliest', 'take a call']
+      'en-IN': ['prepone', 'revert back', 'do the needful', 'on priority', 'touch base', 'line up', 'at the earliest', 'take a call'],
+      'en-NZ': ['sweet as', 'chuffed', 'keen', 'yeah nah', 'heaps good', 'choice'],
+      'en-ZA': ['howzit', 'just now', 'now-now', 'is it', 'lekker', 'braai']
     };
     const pickedRegionalPool = (pickedAccent.locales || ['en-US'])
       .flatMap(loc => REGIONAL_EXPR_BANK[loc] || REGIONAL_EXPR_BANK['en-US']);

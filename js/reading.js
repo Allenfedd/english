@@ -616,114 +616,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     }
   }
 
-  /* ---- Exam Long Reading Mode (TOEIC Multi-Passage / IELTS Long Passage) ---- */
-  async function generateExamLong({ examType = 'ielts_long', level = 'A2+', openOnFinish = true } = {}) {
-    if (!C().getApiKey()) {
-      C().showToast('請先在設定抽屜輸入 Gemini API Key');
-      return { ok: false, error: new Error('NO_API_KEY') };
-    }
-    if (C().canStartGen && !C().canStartGen()) return { ok: false, busy: true };
-    const lv = ['A2+', 'B1', 'B2', 'C1'].includes(level) ? level : 'A2+';
-    const type = examType === 'toeic_multi' ? 'toeic_multi' : 'ielts_long';
-    const label = `${lv} ${type === 'toeic_multi' ? 'TOEIC 長篇閱讀' : 'IELTS 長篇閱讀'}`;
-    const genId = C().startActiveGen ? C().startActiveGen({
-      module: 'examLongReading',
-      label,
-      retryFn: () => generateExamLong({ examType: type, level: lv, openOnFinish })
-    }) : null;
-
-    const specMap = {
-      'A2+_toeic_multi': '2 short workplace/daily documents (e.g. event flyer + inquiry email, or menu + booking reply) totaling 250-300 words, with 4 MCQs (at least 1 requiring cross-document comparison).',
-      'A2+_ielts_long': '1 engaging passage (280-350 words across 3 paragraphs), with 4 questions: 2 True/False/Not Given ("tfng") + 2 detail/main-idea MCQs ("mcq").',
-      'B1_toeic_multi': '2 realistic workplace documents totaling 400-500 words, with 5 MCQs (at least 2 cross-document comparison questions).',
-      'B1_ielts_long': '1 passage (450-550 words across 4 paragraphs), with 5 questions: 3 "tfng" + 2 "mcq".',
-      'B2_toeic_multi': '3 linked workplace documents (e.g. announcement + complaint email + order/refund table) totaling 550-700 words, with 5 MCQs testing multi-document synthesis.',
-      'B2_ielts_long': '1 full academic/editorial passage (650-850 words across 5 paragraphs), with 6 questions (T/F/NG, paragraph heading/main idea, and paraphrase MCQs).'
-    };
-    const specKey = `${lv === 'C1' ? 'B2' : lv}_${type}`;
-    const specText = specMap[specKey] || specMap['A2+_ielts_long'];
-    const div = C().buildDiversityDirective ? C().buildDiversityDirective('reading', { suppressRegionalSlang: lv === 'A2+' }) : { promptBlock: '' };
-
-    const prompt = `Generate a lightweight ${type === 'toeic_multi' ? 'TOEIC multi-passage' : 'IELTS long'} reading test (${lv} level).
-SPEC: ${specText}
-${div.promptBlock}
-REGISTER RULE: Match the register naturally to the document/article type (workplace-neutral or editorial/academic). Do not pad text with repetitive filler openers.
-CHINESE OUTPUT RULE: All Traditional Chinese fields (paragraphGistsZh, explanationZh, keyPoints, structure, evidenceBreakdown.zh) MUST sound like natural everyday Taiwanese Mandarin—avoid stiff translationese. Keep single-line notes under 40 Traditional Chinese characters (and explanationZh concise under 60 chars).
-CRITICAL: Do NOT generate full word-by-word glossaries or sentence-by-sentence translations. Return ONLY the passages (with 1 concise Traditional Chinese gist per paragraph in "paragraphGistsZh"), 2-3 high-value "keySentences" across the passages with pre-generated breakdowns, and questions with "evidenceBreakdown".
-For "tfng" questions, set "options" to ["True", "False", "Not Given"].
-For "mcq" questions, provide 4 options.
-"evidenceQuote" and "keySentences[].sentence" MUST be exact verbatim sentences from the passages.
-Return ONLY pure JSON matching this schema:
-{
-  "examType": "${type}",
-  "level": "${lv}",
-  "title": "Overall concise title",
-  "passages": [
-    {
-      "label": "Document 1: Email",
-      "docType": "email|notice|schedule|article",
-      "paragraphs": ["Paragraph 1 text...", "Paragraph 2 text..."],
-      "paragraphGistsZh": ["第一段一句簡明繁中大意", "第二段一句簡明繁中大意"]
-    }
-  ],
-  "keySentences": [
-    {
-      "passageIndex": 0,
-      "sentence": "Exact verbatim key/tricky sentence from passage",
-      "zh": "自然繁中翻譯",
-      "keyPoints": ["關鍵片語或同義替換說明（1–2 項）"],
-      "structure": "一句簡短句構重點（無複雜結構可留空）"
-    }
-  ],
-  "questions": [
-    {
-      "id": 1,
-      "type": "mcq|tfng",
-      "prompt": "Question text",
-      "options": ["A", "B", "C", "D"],
-      "answerIndex": 0,
-      "explanationZh": "簡明繁中解析（說明為何對與其他選項錯處）",
-      "evidenceQuote": "Exact verbatim sentence from passage",
-      "evidencePassageIndex": 0,
-      "evidenceBreakdown": {
-        "zh": "自然繁中翻譯",
-        "keyPoints": ["關鍵片語或同義替換說明（1–2 項）"],
-        "structure": "一句簡短句構重點（無複雜結構可留空）"
-      }
-    }
-  ]
-}`;
-
-    try {
-      const res = await C().callGeminiJSON(prompt, {
-        thinkingLevel: (lv === 'A2+' || lv === 'B1') ? 'low' : 'medium',
-        maxOutputTokens: 16384,
-        coachProfile: 'min'
-      });
-      if (!res || !Array.isArray(res.passages) || !res.passages.length || !Array.isArray(res.questions) || !res.questions.length) {
-        throw new Error('長篇閱讀格式異常，請重試');
-      }
-      res._examLong = true;
-      res.track = '長篇精讀';
-      res.level = res.level || lv;
-      res.word_count = res.passages.reduce((sum, p) => sum + (p.paragraphs || []).join(' ').split(/\s+/).filter(Boolean).length, 0);
-      res._sentenceNotes = {};
-
-      const onReadingLanding = C().getState().activeTab === 'reading' && (!article || stage === 0);
-      if (openOnFinish && onReadingLanding) {
-        loadArticle(res, false, false);
-        C().dismissActiveGen?.();
-      } else {
-        const savedId = C().pushRecentHistory('reading', res);
-        C().completeActiveGen?.(genId, savedId);
-      }
-      return { ok: true };
-    } catch (e) {
-      C().failActiveGen?.(genId, C().mapApiError?.(e)?.title || e.message);
-      return { ok: false, error: e };
-    }
-  }
-
+  /* ---- Exam Long Reading Mode (Read-Only from Imported Packs) ---- */
   function setExamLongPassage(idx) {
     examLongPassageIdx = idx;
     render();
@@ -1276,7 +1169,7 @@ ${raw}
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="tabular-nums px-3 h-8 inline-flex items-center rounded-full bg-white/[0.06] text-[13px]" style="color: var(--muted);">
-              ${article.track === 'DAILY' ? '日常專欄' : C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)} · ${article.word_count} 字
+              ${article.track === 'DAILY' ? '日常專欄' : C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)} · ${article.word_count || (article.paragraphs || []).map(p => p.text || '').join(' ').trim().split(/\s+/).filter(Boolean).length || 0} 字
               ${lastWPM ? `· <strong class="ml-1" style="color:var(--accent-hover);">${lastWPM} WPM</strong>` : ''}
             </span>
             ${article.register_tone ? `
@@ -1764,7 +1657,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             <h3 class="font-reading text-lg sm:text-xl font-bold leading-snug text-balance" style="color: var(--fg);">${C().escapeHtml(article.title)}</h3>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="px-2 py-0.5 rounded-md border whitespace-nowrap shrink-0" style="border-color:var(--border-strong);color:var(--muted);">${C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)}</span>
-              <span class="tabular-nums whitespace-nowrap shrink-0" style="color:var(--muted);">${article.word_count} 字</span>
+              <span class="tabular-nums whitespace-nowrap shrink-0" style="color:var(--muted);">${article.word_count || (article.paragraphs || []).map(p => p.text || '').join(' ').trim().split(/\s+/).filter(Boolean).length || 0} 字</span>
               ${lastWPM ? `<span class="tabular-nums px-2 py-0.5 rounded-md font-semibold whitespace-nowrap shrink-0" style="background:var(--accent-soft);color:var(--accent);">${lastWPM} WPM</span>` : ''}
               ${C().renderFallbackBadge?.(article) || ''}
             </div>
@@ -3381,7 +3274,6 @@ Return pure JSON ONLY:
     toggleSystemReaderPause,
     setSystemReaderRate,
     stopSystemReader,
-    generateExamLong,
     setExamLongPassage,
     toggleExamLongDrawer,
     setExamLongAns,

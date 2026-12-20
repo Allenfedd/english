@@ -9,8 +9,7 @@
 
 | 文件 | 適用對象 | 內容涵蓋 |
 | :--- | :--- | :--- |
-| **[01_PRODUCT_AND_ARCHITECTURE.md](./01_PRODUCT_AND_ARCHITECTURE.md)** | **程式開發／重構 AI Agent**（必讀） | 產品教學哲學、零劇透與資料安全鐵律、Zero-build 檔案地圖、`localStorage` / IndexedDB 鍵值、覆蓋與合併匯入規格、AI/TTS 管線與工程禁忌。 |
-| **[02_AI_PROMPTS_REFERENCE.md](./02_AI_PROMPTS_REFERENCE.md)** | **修改 Prompt／除錯生成品質的 AI** | 專案內所有送給 Gemini API 的 `systemInstruction`、`userPrompt` 原文、動態變數說明與 `thinkingLevel` 配置。 |
-| **[03_EXTERNAL_AI_CONTENT_SPEC.md](./03_EXTERNAL_AI_CONTENT_SPEC.md)** | **外部 AI Model**（ChatGPT / Claude / Gemini 網頁版） | 直接產出可透過「合併匯入」匯入 App 的學習包 JSON（精讀、精聽、微短劇、口說、單字），或切換為互動批改／口說教練模式。 |
-
-> 註：根目錄的 `dual_track_v6_review.md` 為教學設計檢討與未來改版提案草稿，非現行系統規格。
+| **[01_PRODUCT_AND_ARCHITECTURE.md](./01_PRODUCT_AND_ARCHITECTURE.md)** | **程式開發／重構 AI Agent**（必讀） | 產品教學哲學、3 態單字狀態機、Zero-build 檔案地圖、`localStorage` / IndexedDB 鍵值、雲端同步（方案 C 靜態包 + 方案 B Gist）、AI/TTS 管線與工程禁忌。 |
+| **[02_AI_PROMPTS_REFERENCE.md](./02_AI_PROMPTS_REFERENCE.md)** | **修改 App 內 Prompt／除錯的 AI** | App 內所有即時互動、批改、語音轉錄與生成函式的 `systemInstruction`、`userPrompt` 原文與 `thinkingLevel` 配置。 |
+| **[03_EXTERNAL_AI_CONTENT_SPEC.md](./03_EXTERNAL_AI_CONTENT_SPEC.md)** | **互動批改與口說角色扮演** | 外部 AI 模型進行互動批改（R2S、X-ray 仿寫、微寫作、句子手術台、L3 即興）與客製化口說任務（`customMission`）之規格。 |
+| **[04_DAILY_GENERATOR_SPEC.md](./04_DAILY_GENERATOR_SPEC.md)** | **會話教材生產器（唯一真實來源）** | 最新瘦身版每日標準包（`2 精讀 + 2 精聽 + 1 微短劇 + 10–15 新字`）與 `--weekend` 週末深讀包之 `full+` 生成規則、`G01`–`G24`、Schema 與 `scripts/` 校驗打包工作流。 |
