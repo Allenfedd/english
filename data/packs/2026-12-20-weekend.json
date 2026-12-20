@@ -1,0 +1,627 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_wk_20261220_1",
+        "savedAt": "2026-12-20",
+        "title": "Annual Performance Review: Scope Expansion & Compensation",
+        "_examLong": true,
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_wk_20261220_1"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_wk_20261220_1",
+        "savedAt": "2026-12-20",
+        "title": "Client Scope Creep vs. Fixed Budget Pushback",
+        "_examLong": true,
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_examLong": true,
+          "track": "長篇精聽",
+          "_sentenceNotes": {},
+          "examType": "toeic_sets",
+          "level": "B2",
+          "title": "Client Scope Creep vs. Fixed Budget Pushback",
+          "accent": "mixed",
+          "baseRate": 1,
+          "sets": [
+            {
+              "setIndex": 1,
+              "contextLabel": "Set 1 · 客戶臨時加功能的預算攻防",
+              "scene_note": "甲方窗口 Elena 直接要求加功能，資深工程師 Gideon 委婉推託並給出替代方案。",
+              "setGistZh": "客戶想在原預算內加做即時匯出報表，工程師點出排程風險並提議分期。",
+              "speakers": [
+                {
+                  "id": "A",
+                  "name": "Elena",
+                  "accent": "en-GB"
+                },
+                {
+                  "id": "B",
+                  "name": "Gideon",
+                  "accent": "en-US"
+                }
+              ],
+              "segments": [
+                {
+                  "segIndex": 0,
+                  "speaker": "A",
+                  "text": "Gideon, our finance director wants a live CSV export button added to Friday's dashboard release. Can your team squeeze that in under the current retainer?"
+                },
+                {
+                  "segIndex": 1,
+                  "speaker": "B",
+                  "text": "I hear you on the deadline, Elena, and honestly I'd love to say yes. The catch is that what your director is asking for touches the permissions layer, not just the UI."
+                },
+                {
+                  "segIndex": 2,
+                  "speaker": "A",
+                  "text": "Right, I'm quite chuffed with the progress so far, though our finance team assumed an export button was straightforward."
+                },
+                {
+                  "segIndex": 3,
+                  "speaker": "B",
+                  "text": "On paper it looks tiny, but we'd have to cut corners on security testing to hit Friday without extra budget. How about we wrap up the core charts Friday and ballpark the export for Tuesday?"
+                }
+              ],
+              "keySentences": [
+                {
+                  "segIndex": 1,
+                  "zh": "老實說我也很想答應，但問題在於你們總監要的功能會動到權限層，不只是介面而已。",
+                  "keyPoints": [
+                    "The catch is that...：但問題／但書在於…（名詞子句 G06）",
+                    "what your director is asking for：你們總監所要求的事（G06）"
+                  ],
+                  "structure": "that 引導主詞補語名詞子句，內部巢狀嵌套 what 名詞子句當主詞"
+                },
+                {
+                  "segIndex": 3,
+                  "zh": "紙面上看很小，但不加預算又要趕週五，我們就得在資安測試上偷工減料。",
+                  "keyPoints": [
+                    "cut corners：偷工減料、省麻煩跳步驟",
+                    "wrap up / ballpark：收尾／粗估時程"
+                  ],
+                  "structure": "but 轉折子句接條件隱含假設 we'd have to..."
+                }
+              ],
+              "questions": [
+                {
+                  "id": "s1_q1",
+                  "type": "mcq",
+                  "prompt": "What is Elena requesting for Friday's release?",
+                  "options": [
+                    "A completely new finance dashboard layout",
+                    "A live CSV export button at no extra cost",
+                    "An extension of the current retainer contract",
+                    "A meeting with the security testing team"
+                  ],
+                  "answerIndex": 1,
+                  "explanationZh": "Elena 希望在現有固定費用（current retainer）內多加一個即時 CSV 匯出按鈕。",
+                  "evidenceSegmentIndex": 0,
+                  "evidenceBreakdown": {
+                    "zh": "我們財務總監想在週五上線的儀表板加上即時 CSV 匯出鈕，能包在現有合約內嗎？",
+                    "keyPoints": [
+                      "squeeze ... in：硬塞進排程",
+                      "current retainer：現行固定月費合約"
+                    ],
+                    "structure": "疑問句 Can your team... 測試對方承接空間"
+                  }
+                },
+                {
+                  "id": "s1_q2",
+                  "type": "mcq",
+                  "prompt": "Why does Gideon push back on delivering the feature by Friday?",
+                  "options": [
+                    "His team is unavailable until Tuesday.",
+                    "The UI design has not been approved yet.",
+                    "It affects the permissions layer and risks security QA.",
+                    "The finance director refused to clarify the format."
+                  ],
+                  "answerIndex": 2,
+                  "explanationZh": "Gideon 解釋這會動到權限層，硬趕週五會在資安測試上偷工減料（cut corners）。",
+                  "evidenceSegmentIndex": 1,
+                  "evidenceBreakdown": {
+                    "zh": "問題在於你們總監要的東西會動到權限層，不只是畫面而已。",
+                    "keyPoints": [
+                      "permissions layer：權限控管層"
+                    ],
+                    "structure": "what 名詞子句（G06）精準指代客戶需求"
+                  }
+                },
+                {
+                  "id": "s1_q3",
+                  "type": "mcq",
+                  "prompt": "What compromise does Gideon propose?",
+                  "options": [
+                    "Delaying the entire dashboard until Tuesday",
+                    "Charging double for Friday overtime",
+                    "Shipping core charts Friday and scheduling the export for Tuesday",
+                    "Removing the permissions layer temporarily"
+                  ],
+                  "answerIndex": 2,
+                  "explanationZh": "Gideon 提議週五先完成核心圖表（wrap up），匯出功能暫估下週二交付。",
+                  "evidenceSegmentIndex": 3,
+                  "evidenceBreakdown": {
+                    "zh": "我們週五先把核心圖表收尾，匯出鈕粗估排到週二如何？",
+                    "keyPoints": [
+                      "wrap up：收尾完成",
+                      "ballpark：粗估（作動詞用）"
+                    ],
+                    "structure": "How about we + 原形動詞提出折衷方案"
+                  }
+                }
+              ]
+            },
+            {
+              "setIndex": 2,
+              "contextLabel": "Set 2 · 三人會議討論替代方案與架構成本",
+              "scene_note": "Elena 堅持要週五給財務看數字，Gideon 與架構師 Julian 聯手引導出低成本折衷。",
+              "setGistZh": "三人討論後改以靜態週報取代即時匯出，兼顧週五展示又不爆預算。",
+              "speakers": [
+                {
+                  "id": "A",
+                  "name": "Elena",
+                  "accent": "en-GB"
+                },
+                {
+                  "id": "B",
+                  "name": "Gideon",
+                  "accent": "en-US"
+                },
+                {
+                  "id": "C",
+                  "name": "Julian",
+                  "accent": "en-US"
+                }
+              ],
+              "segments": [
+                {
+                  "segIndex": 0,
+                  "speaker": "A",
+                  "text": "Wait, Tuesday won't fly with finance—they have a board prep call Friday afternoon and need numbers they can sort in Excel."
+                },
+                {
+                  "segIndex": 1,
+                  "speaker": "B",
+                  "text": "Got it. Whether they need a live button or just clean numbers actually changes everything, Elena."
+                },
+                {
+                  "segIndex": 2,
+                  "speaker": "A",
+                  "text": "Explain that to me—surely one export is the same as another?"
+                },
+                {
+                  "segIndex": 3,
+                  "speaker": "B",
+                  "text": "Not quite. Julian, can you walk us through why an automated Friday email snapshot is way lighter than a live endpoint?"
+                },
+                {
+                  "segIndex": 4,
+                  "speaker": "C",
+                  "text": "Sure. Building a live button means we verify user roles on every click. Sending a read-only CSV to finance at noon takes two hours, zero permission risk, and keeps us on budget."
+                }
+              ],
+              "keySentences": [
+                {
+                  "segIndex": 1,
+                  "zh": "了解。他們究竟需要即時按鈕，還是只要乾淨的數據，這點其實會改變整個作法。",
+                  "keyPoints": [
+                    "Whether... or...：究竟是…還是…（名詞子句當主詞 G06）"
+                  ],
+                  "structure": "Whether 引導的名詞子句當單數主詞 + changes"
+                },
+                {
+                  "segIndex": 4,
+                  "zh": "做即時按鈕代表每次點擊都得驗證權限；中午寄唯讀 CSV 只要兩小時，零權限風險又省預算。",
+                  "keyPoints": [
+                    "read-only CSV：唯讀 CSV 檔",
+                    "on budget：在預算內"
+                  ],
+                  "structure": "動名詞片語當主詞 + 並列三項優點"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "s2_q1",
+                  "type": "mcq",
+                  "prompt": "Why does Elena initially reject the Tuesday timeline?",
+                  "options": [
+                    "The London office is closed on Tuesdays.",
+                    "Finance needs data to sort before a Friday afternoon meeting.",
+                    "Julian is taking leave starting Friday morning.",
+                    "The board asked for a live demo of the button."
+                  ],
+                  "answerIndex": 1,
+                  "explanationZh": "Elena 表示財務部門週五下午有董事會前準備會議，需要能在 Excel 排序的數據。",
+                  "evidenceSegmentIndex": 0,
+                  "evidenceBreakdown": {
+                    "zh": "週二不行，財務週五下午要開董事會前準備會，需要能用 Excel 排序的數字。",
+                    "keyPoints": [
+                      "won't fly：行不通、過不了關（口語慣用）"
+                    ],
+                    "structure": "破折號後直接補充原因"
+                  }
+                },
+                {
+                  "id": "s2_q2",
+                  "type": "mcq",
+                  "prompt": "What distinction does Gideon make in segment 1?",
+                  "options": [
+                    "Between UK and US accounting rules",
+                    "Between a live button and simply receiving clean numbers",
+                    "Between Friday morning and Friday evening",
+                    "Between Julian's workload and his own"
+                  ],
+                  "answerIndex": 1,
+                  "explanationZh": "Gideon 用 Whether 子句點出「要即時按鈕」與「只要乾淨數據」是完全不同的工程規模。",
+                  "evidenceSegmentIndex": 1,
+                  "evidenceBreakdown": {
+                    "zh": "他們要的是即時按鈕還是只要乾淨數字，這兩件事做法差很多。",
+                    "keyPoints": [
+                      "Whether ... or ...：名詞子句點出核心區別（G06）"
+                    ],
+                    "structure": "Whether 名詞子句當主詞"
+                  }
+                },
+                {
+                  "id": "s2_q3",
+                  "type": "mcq",
+                  "prompt": "How long will Julian's alternative solution take to implement?",
+                  "options": [
+                    "Two hours",
+                    "One full day",
+                    "Until Tuesday",
+                    "Four weeks"
+                  ],
+                  "answerIndex": 0,
+                  "explanationZh": "Julian 表示中午自動寄出唯讀 CSV 只要兩小時，且零權限風險又符合預算。",
+                  "evidenceSegmentIndex": 4,
+                  "evidenceBreakdown": {
+                    "zh": "中午寄一份唯讀 CSV 給財務只要兩小時，零權限風險也守住預算。",
+                    "keyPoints": [
+                      "snapshot：定時資料快照"
+                    ],
+                    "structure": "動名詞主詞 Sending... + takes two hours"
+                  }
+                }
+              ]
+            },
+            {
+              "setIndex": 3,
+              "contextLabel": "Set 3 · 確認最終範疇與後續追加報價",
+              "scene_note": "雙方拍板週五先用快照解法，並約定若下週仍要即時按鈕則另開追加單。",
+              "setGistZh": "客戶接受兩小時替代方案，雙方也講定後續若要正式按鈕就走追加報價。",
+              "speakers": [
+                {
+                  "id": "A",
+                  "name": "Elena",
+                  "accent": "en-GB"
+                },
+                {
+                  "id": "B",
+                  "name": "Gideon",
+                  "accent": "en-US"
+                }
+              ],
+              "segments": [
+                {
+                  "segIndex": 0,
+                  "speaker": "A",
+                  "text": "A noon CSV snapshot actually works brilliantly for the board call. Let's lock that in for Friday."
+                },
+                {
+                  "segIndex": 1,
+                  "speaker": "B",
+                  "text": "Awesome, Julian will knock that out this afternoon. Just so we're aligned, what happens if finance still wants the self-serve button next week?"
+                },
+                {
+                  "segIndex": 2,
+                  "speaker": "A",
+                  "text": "Fair question. Send over a separate change-order estimate by Monday, and I'll confirm whether our director wants to fund it."
+                },
+                {
+                  "segIndex": 3,
+                  "speaker": "B",
+                  "text": "Perfect. I'll keep the ballpark under fifteen hours so there are no surprises on either side."
+                }
+              ],
+              "keySentences": [
+                {
+                  "segIndex": 2,
+                  "zh": "問得好。週一前把另外的變更追加報價寄過來，我再確認我們總監要不要出這筆錢。",
+                  "keyPoints": [
+                    "change-order estimate：需求變更追加報價單",
+                    "confirm whether...：確認是否…（G06 名詞子句）"
+                  ],
+                  "structure": "祈使句 Send over... + and + I'll confirm whether 受詞子句"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "s3_q1",
+                  "type": "mcq",
+                  "prompt": "What do Elena and Gideon agree to deliver on Friday?",
+                  "options": [
+                    "A full self-serve export button",
+                    "A noon CSV snapshot for the board call",
+                    "A revised 15-hour retainer contract",
+                    "A live walkthrough with the finance director"
+                  ],
+                  "answerIndex": 1,
+                  "explanationZh": "Elena 同意週五改用中午的 CSV 資料快照（noon CSV snapshot），剛好能應付董事會簡報。",
+                  "evidenceSegmentIndex": 0,
+                  "evidenceBreakdown": {
+                    "zh": "中午的 CSV 快照對董事會簡報超實用，週五就先定這個方案。",
+                    "keyPoints": [
+                      "lock that in：拍板定案"
+                    ],
+                    "structure": "主詞 A noon CSV snapshot + works brilliantly"
+                  }
+                },
+                {
+                  "id": "s3_q2",
+                  "type": "mcq",
+                  "prompt": "What will Elena do if finance still wants the self-serve button next week?",
+                  "options": [
+                    "Ask Julian to build it for free under the retainer",
+                    "Review a separate change-order estimate with her director",
+                    "Postpone the next sprint by two weeks",
+                    "Switch to an external spreadsheet vendor"
+                  ],
+                  "answerIndex": 1,
+                  "explanationZh": "Elena 請對方週一前寄出變更追加報價單（change-order estimate），她會跟總監確認是否核准預算。",
+                  "evidenceSegmentIndex": 2,
+                  "evidenceBreakdown": {
+                    "zh": "週一前寄來變更報價，我再確認總監是否願意核准這筆預算。",
+                    "keyPoints": [
+                      "fund it：撥款／核准預算"
+                    ],
+                    "structure": "confirm + whether 名詞子句（G06）"
+                  }
+                },
+                {
+                  "id": "s3_q3",
+                  "type": "mcq",
+                  "prompt": "What does Gideon promise regarding the Monday estimate?",
+                  "options": [
+                    "It will be delivered by Friday noon.",
+                    "It will stay under a 15-hour ballpark.",
+                    "It will include free security testing.",
+                    "It will be billed to the Q4 marketing budget."
+                  ],
+                  "answerIndex": 1,
+                  "explanationZh": "Gideon 承諾會把粗估工時壓在 15 小時以內（keep the ballpark under fifteen hours）。",
+                  "evidenceSegmentIndex": 3,
+                  "evidenceBreakdown": {
+                    "zh": "我會把粗估工時控制在 15 小時以內，雙方都不會有意外。",
+                    "keyPoints": [
+                      "no surprises on either side：雙方都沒有預期外的落差"
+                    ],
+                    "structure": "keep + O + 介係詞片語 + so 結果子句"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_wk_20261220_1": {
+      "_examLong": true,
+      "track": "長篇精讀",
+      "_sentenceNotes": {},
+      "examType": "toeic_multi",
+      "level": "B2",
+      "title": "Annual Performance Review: Scope Expansion & Compensation",
+      "passages": [
+        {
+          "label": "Document 1: HR Compensation Policy Memo",
+          "docType": "notice",
+          "paragraphs": [
+            "To all department leads and full-time staff at Northbridge Logistics: As we enter the Q4 annual review cycle, Human Resources has updated the guidelines for merit raises and role reclassifications. Standard merit adjustments for employees rated 'Meets Expectations' will range between 3.0% and 4.5%, while 'Exceeds Expectations' ratings qualify for up to 7.0%.",
+            "Expanding an employee's core responsibilities beyond their original job description requires a formal Role Reclassification Request submitted at least ten business days before the scheduled review meeting. Taking on cross-departmental project ownership without documented approval will no longer trigger an automatic mid-tier salary bump, even when quarterly KPIs are surpassed."
+          ],
+          "paragraphGistsZh": [
+            "HR 公布 Q4 年度調薪標準，符合期待為 3%–4.5%，超出期待最高 7%。",
+            "職責擴編須提前十個工作日送件申請，未經核准的額外工作不再自動加薪。"
+          ]
+        },
+        {
+          "label": "Document 2: Email from Senior Analyst Claire Lin",
+          "docType": "email",
+          "paragraphs": [
+            "Hi Marcus, ahead of our performance review on November 18, I put together a brief summary of my deliverables over the past twelve months. Since April, I have been managing both the APAC carrier contracts and the automated billing audit—duties previously split between two senior analysts.",
+            "Streamlining those vendor reconciliation workflows cut monthly invoice discrepancies by 34% and saved roughly 180 staff hours per quarter. Because my current Band 4 compensation still reflects a single-region analyst scope, I am requesting a promotion to Band 5 Lead Analyst alongside a 12% base salary adjustment rather than the standard merit cap."
+          ],
+          "paragraphGistsZh": [
+            "Claire 在面談前列出過去一年接手雙份資深職務的具體成果。",
+            "她以流程優化省下大量工時為由，爭取升等至 Band 5 並調薪 12%。"
+          ]
+        },
+        {
+          "label": "Document 3: Manager Reply & Review Schedule",
+          "docType": "schedule",
+          "paragraphs": [
+            "Claire, thanks for sending the metrics early—the 34% drop in billing errors is well documented, and your 'Exceeds Expectations' rating is already locked in. However, because HR requires a signed reclassification form ten business days prior, a Band 5 title change cannot take effect on November 18.",
+            "Here is what I propose: we apply the full 7.0% merit increase immediately in December, and I will file your Band 5 reclassification packet on November 20 for the January 15 off-cycle payroll adjustment, which adds the remaining 5.0% step-up upon VP sign-off."
+          ],
+          "paragraphGistsZh": [
+            "主管肯定表現與考績，但因未提前十天送表，升等無法於 11/18 生效。",
+            "主管提議 12 月先調 7%，再補件於 1/15 補足剩餘 5% 升等調薪。"
+          ]
+        }
+      ],
+      "keySentences": [
+        {
+          "passageIndex": 0,
+          "sentence": "Taking on cross-departmental project ownership without documented approval will no longer trigger an automatic mid-tier salary bump, even when quarterly KPIs are surpassed.",
+          "zh": "未經書面核准就自行承擔跨部門專案，即使季 KPI 達標也不會再自動觸發中階調薪。",
+          "keyPoints": [
+            "Taking on...：動名詞片語當單數主詞（G17）",
+            "trigger a salary bump：觸發調薪"
+          ],
+          "structure": "動名詞片語主詞 + 否定動詞片語 + even when 讓步子句"
+        },
+        {
+          "passageIndex": 1,
+          "sentence": "Streamlining those vendor reconciliation workflows cut monthly invoice discrepancies by 34% and saved roughly 180 staff hours per quarter.",
+          "zh": "精簡廠商對帳流程後，每月發票誤差降低了 34%，每季約省下 180 小時人力。",
+          "keyPoints": [
+            "Streamlining...：動名詞主詞強調具體作為（G17）",
+            "invoice discrepancies：發票金額誤差"
+          ],
+          "structure": "動名詞片語主詞 + 並列過去式動詞 cut... and saved..."
+        },
+        {
+          "passageIndex": 1,
+          "sentence": "Because my current Band 4 compensation still reflects a single-region analyst scope, I am requesting a promotion to Band 5 Lead Analyst alongside a 12% base salary adjustment rather than the standard merit cap.",
+          "zh": "由於我目前的 Band 4 薪資仍停留在單一區域分析師範圍，我申請升任 Band 5 並調薪 12%，而非一般績效上限。",
+          "keyPoints": [
+            "alongside：連同、一併",
+            "merit cap：績效調薪上限"
+          ],
+          "structure": "Because 原因子句 + 主要子句（含 rather than 對比標準上限）"
+        },
+        {
+          "passageIndex": 2,
+          "sentence": "However, because HR requires a signed reclassification form ten business days prior, a Band 5 title change cannot take effect on November 18.",
+          "zh": "不過因為人資規定須提前十個工作日繳交簽核的職等調整表，Band 5 頭銜異動無法在 11 月 18 日生效。",
+          "keyPoints": [
+            "take effect：正式生效",
+            "ten business days prior：提前十個工作日"
+          ],
+          "structure": "轉折副詞 However + because 原因子句 + 主要子句"
+        }
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "prompt": "According to Document 1, why wouldn't Claire's extra duties automatically guarantee a promotion?",
+          "options": [
+            "Her quarterly KPIs fell slightly below target.",
+            "She needed to submit a formal reclassification form in advance.",
+            "Northbridge Logistics froze all Band 5 promotions for Q4.",
+            "Only managers are eligible for cross-departmental project bonuses."
+          ],
+          "answerIndex": 1,
+          "explanationZh": "文件一指出擴編職責須於面談前十個工作日提交正式職等調整申請，未經書面核准不會自動調薪。",
+          "evidenceQuote": "Expanding an employee's core responsibilities beyond their original job description requires a formal Role Reclassification Request submitted at least ten business days before the scheduled review meeting.",
+          "evidencePassageIndex": 0,
+          "evidenceBreakdown": {
+            "zh": "將核心職責擴展至原職位說明之外，須在面談前至少十個工作日提交正式職等調整申請。",
+            "keyPoints": [
+              "Expanding... requires...：動名詞片語當單數主詞（G17）"
+            ],
+            "structure": "動名詞主詞 + requires + 受詞 + 過去分詞片語 submitted..."
+          }
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "prompt": "What measurable result did Claire highlight in her email?",
+          "options": [
+            "She hired two senior analysts to cover APAC contracts.",
+            "She reduced monthly billing errors by over one-third.",
+            "She negotiated a 12% discount with external carriers.",
+            "She finished the annual audit ten business days early."
+          ],
+          "answerIndex": 1,
+          "explanationZh": "文件二提到每月發票誤差降低 34%（over one-third），而非聘請新人或與廠商砍價 12%。",
+          "evidenceQuote": "Streamlining those vendor reconciliation workflows cut monthly invoice discrepancies by 34% and saved roughly 180 staff hours per quarter.",
+          "evidencePassageIndex": 1,
+          "evidenceBreakdown": {
+            "zh": "精簡對帳流程使每月發票誤差下降 34%，每季省下約 180 工時。",
+            "keyPoints": [
+              "34%：對應選項的 over one-third"
+            ],
+            "structure": "動名詞主詞 + 過去式並列動詞"
+          }
+        },
+        {
+          "id": 3,
+          "type": "mcq",
+          "prompt": "When is Claire's email most likely being read relative to the November 18 meeting?",
+          "options": [
+            "More than three weeks before November 18",
+            "Fewer than ten business days before November 18",
+            "Immediately after the January 15 payroll run",
+            "During the Q1 hiring freeze"
+          ],
+          "answerIndex": 1,
+          "explanationZh": "文件三指出因未提前十個工作日送出申請表，11 月 18 日無法生效，可見送件時已不足十個工作日。",
+          "evidenceQuote": "However, because HR requires a signed reclassification form ten business days prior, a Band 5 title change cannot take effect on November 18.",
+          "evidencePassageIndex": 2,
+          "evidenceBreakdown": {
+            "zh": "因人資規定須提前十個工作日送表，Band 5 異動無法於 11 月 18 日生效。",
+            "keyPoints": [
+              "cannot take effect：跨文件推論時間不足 10 個工作日"
+            ],
+            "structure": "because 原因子句說明無法如期生效的制度限制"
+          }
+        },
+        {
+          "id": 4,
+          "type": "mcq",
+          "prompt": "How much total percentage raise will Claire receive by mid-January if the VP approves the packet?",
+          "options": [
+            "4.5%",
+            "7.0%",
+            "10.0%",
+            "12.0%"
+          ],
+          "answerIndex": 3,
+          "explanationZh": "文件三說明 12 月先給 7.0% 績效調薪，1 月 15 日再補上剩餘 5.0%，合計剛好 12.0%。",
+          "evidenceQuote": "Here is what I propose: we apply the full 7.0% merit increase immediately in December, and I will file your Band 5 reclassification packet on November 20 for the January 15 off-cycle payroll adjustment, which adds the remaining 5.0% step-up upon VP sign-off.",
+          "evidencePassageIndex": 2,
+          "evidenceBreakdown": {
+            "zh": "12 月先給滿 7.0% 績效調薪，11/20 送件讓 1/15 非週期調薪再補上剩餘 5.0%。",
+            "keyPoints": [
+              "off-cycle payroll adjustment：非例行調薪週期的補發調整"
+            ],
+            "structure": "冒號後接具體方案，which 非限定關代補充說明 5.0% 補調"
+          }
+        },
+        {
+          "id": 5,
+          "type": "mcq",
+          "prompt": "What can be inferred about Marcus's evaluation of Claire's performance?",
+          "options": [
+            "He believes her workload only warrants a 3.0% raise.",
+            "He supports her full 12% target through a two-step timeline.",
+            "He refuses to file a Band 5 request until next Q4.",
+            "He thinks the 180 hours saved were overstated."
+          ],
+          "answerIndex": 1,
+          "explanationZh": "主管已鎖定她為「超出期待」，並主動規劃分兩階段（12 月 7%＋1 月 5%）達成她要求的 12%。",
+          "evidenceQuote": "Claire, thanks for sending the metrics early—the 34% drop in billing errors is well documented, and your 'Exceeds Expectations' rating is already locked in.",
+          "evidencePassageIndex": 2,
+          "evidenceBreakdown": {
+            "zh": "數據紀錄很紮實，你「超出期待」的考績也已經確定了。",
+            "keyPoints": [
+              "locked in：已拍板定案"
+            ],
+            "structure": "破折號補充肯定，接並列句說明考績已定"
+          }
+        }
+      ]
+    }
+  }
+}

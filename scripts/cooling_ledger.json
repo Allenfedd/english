@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-20T06:11:10.674Z",
+  "lastUpdated": "2026-12-20T07:12:54.624Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -17,6 +17,10 @@
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Annual Performance Review: Scope Expansion & Compensation",
+        "savedAt": "2026-12-20"
+      },
       {
         "topic": "Rising Carbon Boosts Leaf Efficiency, Yet Forests Still Struggle to Grow",
         "savedAt": "2026-12-20",
@@ -37,6 +41,10 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Client Scope Creep vs. Fixed Budget Pushback",
+        "savedAt": "2026-12-20"
+      },
       {
         "topic": "Ditched Before the Weekend Hike: Time for Plan B",
         "savedAt": "2026-12-20",

@@ -217,7 +217,8 @@ function main() {
     const readingHistory = longReadings.map((lr, i) => {
       const id = `reading_wk_${dateStr.replace(/-/g, '')}_${i + 1}`;
       const idbKey = `hist_reading_${id}`;
-      idbBlobs[idbKey] = lr;
+      const wc = lr.word_count || (lr.passages || []).reduce((sum, p) => sum + (p.paragraphs || []).join(' ').split(/\s+/).filter(Boolean).length, 0);
+      idbBlobs[idbKey] = { ...lr, _examLong: true, track: lr.track || '長篇精讀', word_count: wc, _sentenceNotes: lr._sentenceNotes || {} };
       return {
         id,
         savedAt: dateStr,
@@ -240,7 +241,7 @@ function main() {
       level: ll.level || 'B2',
       pinned: false,
       hasAudio: false,
-      data: ll
+      data: { ...ll, _examLong: true, track: ll.track || '長篇精聽', _sentenceNotes: ll._sentenceNotes || {} }
     }));
 
     const packPayload = {

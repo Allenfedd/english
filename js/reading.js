@@ -320,6 +320,13 @@ window.DTReading = (() => {
 
   function loadArticle(data, dailyMode = false, skipHistory = false) {
     stopReadTimer();
+    if (data && !data._examLong && Array.isArray(data.passages) && (data.examType === 'toeic_multi' || data.examType === 'ielts_long')) {
+      data._examLong = true;
+      if (!data.word_count) {
+        data.word_count = data.passages.reduce((sum, p) => sum + (p.paragraphs || []).join(' ').split(/\s+/).filter(Boolean).length, 0);
+      }
+      if (!data._sentenceNotes) data._sentenceNotes = {};
+    }
     const upgraded = data?._examLong ? data : normalizeCompactArticle(upgradeLegacyArticleIfNeeded(data));
     if (!skipHistory) examLongRecId = C().pushRecentHistory('reading', upgraded);
     if (Array.isArray(upgraded?.vocab_glossary)) C().cacheVocabGlossary?.(upgraded.vocab_glossary);

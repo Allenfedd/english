@@ -354,6 +354,9 @@ window.DTListening = (() => {
     V().unlockAudio?.();
     clearAllTimers();
     examLongPlaySeq++;
+    if (data && !data._examLong && Array.isArray(data.sets) && (data.examType === 'toeic_sets' || data.examType === 'ielts_long')) {
+      data._examLong = true;
+    }
     if (data?._examLong) {
       assignExamLongVoices(data);
       if (!skipHistory) examLongRecId = C().pushRecentHistory('listening', data);
