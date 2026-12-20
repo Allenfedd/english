@@ -314,6 +314,7 @@ window.DTReading = (() => {
   let examLongPassageIdx = 0;
   let examLongDrawerOpen = false;
   let examLongMobileTab = 'passage'; // 'passage' | 'questions'
+  let examLongShowAllPassages = false;
   let examLongHighlightQuote = '';
   let examLongSentenceNote = null;
   let examLongOpenGists = new Set();
@@ -335,6 +336,7 @@ window.DTReading = (() => {
     examLongPassageIdx = 0;
     examLongDrawerOpen = false;
     examLongMobileTab = 'passage';
+    examLongShowAllPassages = false;
     examLongHighlightQuote = '';
     examLongSentenceNote = null;
     examLongOpenGists = new Set();
@@ -629,6 +631,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
   /* ---- Exam Long Reading Mode (Read-Only from Imported Packs) ---- */
   function setExamLongPassage(idx) {
     examLongPassageIdx = idx;
+    examLongShowAllPassages = false;
     render();
   }
 
@@ -660,6 +663,11 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
 
   function setExamLongMobileTab(tab) {
     examLongMobileTab = tab === 'questions' ? 'questions' : 'passage';
+    render();
+  }
+
+  function toggleExamLongAllPassages() {
+    examLongShowAllPassages = !examLongShowAllPassages;
     render();
   }
 
@@ -939,13 +947,19 @@ Return ONLY pure JSON:
         ` : ''}
 
         ${passages.length > 1 ? `
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            ${passages.map((p, idx) => `
-              <button type="button" onclick="DTReading.setExamLongPassage(${idx})" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
-                style="${curIdx === idx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--muted);'}">
-                📄 ${C().escapeHtml(p.label || `文件 ${idx + 1}`)}
-              </button>
-            `).join('')}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${passages.map((p, idx) => `
+                <button type="button" onclick="DTReading.setExamLongPassage(${idx})" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
+                  style="${!examLongShowAllPassages && curIdx === idx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--muted);'}">
+                  📄 ${C().escapeHtml(p.label || `文件 ${idx + 1}`)}
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" onclick="DTReading.toggleExamLongAllPassages()" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
+              style="${examLongShowAllPassages ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);'}">
+              ${examLongShowAllPassages ? '收合為單篇切換' : `展開全部 ${passages.length} 份文件`}
+            </button>
           </div>
         ` : ''}
 
@@ -964,58 +978,65 @@ Return ONLY pure JSON:
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="${examLongMobileTab === 'passage' ? 'block' : 'hidden'} lg:block v5-card p-5 sm:p-6 space-y-4 lg:col-span-7">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="text-[11px] font-semibold" style="color:var(--muted);">${C().escapeHtml(curP.label || '')}</div>
-                ${C().renderFallbackBadge?.(article) || ''}
-              </div>
-              <h2 class="font-reading text-xl font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(article.title)}</h2>
-            </div>
-            <div class="space-y-4">
-              ${(curP.paragraphs || []).map((para, pIdx) => {
-                const gist = Array.isArray(curP.paragraphGistsZh) ? curP.paragraphGistsZh[pIdx] : '';
-                const gistKey = `${curIdx}_${pIdx}`;
-                const gistOpen = examLongOpenGists.has(gistKey);
-                return `
-                  <div class="space-y-1.5">
-                    <p class="font-reading text-[17.5px] leading-[1.78]" style="color:var(--fg-soft);">${decorateParagraph(para)}</p>
-                    ${quizSubmitted && gist ? `
-                      <div>
-                        <button type="button" onclick="DTReading.toggleExamLongGist('${gistKey}')"
-                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
-                          style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
-                          💡 ${gistOpen ? '收合本段大意' : '看本段大意'}
-                        </button>
-                      </div>
-                      ${gistOpen ? `
-                        <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
-                          ${C().escapeHtml(gist)}
-                        </div>
-                      ` : ''}
-                    ` : ''}
+          <div class="${examLongMobileTab === 'passage' ? 'block' : 'hidden'} lg:block lg:col-span-7 lg:sticky lg:top-4 space-y-4">
+            ${(examLongShowAllPassages ? passages.map((p, idx) => ({ p, idx })) : [{ p: curP, idx: curIdx }]).map(({ p: itemP, idx: itemIdx }) => {
+              const itemKeySents = keySents.map((ks, idx) => ({ ...ks, _idx: idx })).filter(ks => (Number(ks.passageIndex) || 0) === itemIdx);
+              return `
+                <div class="v5-card p-5 sm:p-6 space-y-4">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <div class="text-[11px] font-semibold" style="color:var(--muted);">${C().escapeHtml(itemP.label || '')}</div>
+                      ${itemIdx === 0 ? (C().renderFallbackBadge?.(article) || '') : ''}
+                    </div>
+                    ${itemIdx === 0 || !examLongShowAllPassages ? `<h2 class="font-reading text-xl font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(article.title)}</h2>` : ''}
                   </div>
-                `;
-              }).join('')}
-            </div>
+                  <div class="space-y-4">
+                    ${(itemP.paragraphs || []).map((para, pIdx) => {
+                      const gist = Array.isArray(itemP.paragraphGistsZh) ? itemP.paragraphGistsZh[pIdx] : '';
+                      const gistKey = `${itemIdx}_${pIdx}`;
+                      const gistOpen = examLongOpenGists.has(gistKey);
+                      return `
+                        <div class="space-y-1.5">
+                          <p class="font-reading text-[17.5px] leading-[1.78]" style="color:var(--fg-soft);">${decorateParagraph(para)}</p>
+                          ${quizSubmitted && gist ? `
+                            <div>
+                              <button type="button" onclick="DTReading.toggleExamLongGist('${gistKey}')"
+                                class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                                style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
+                                💡 ${gistOpen ? '收合本段大意' : '看本段大意'}
+                              </button>
+                            </div>
+                            ${gistOpen ? `
+                              <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
+                                ${C().escapeHtml(gist)}
+                              </div>
+                            ` : ''}
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
 
-            ${quizSubmitted && curKeySents.length ? `
-              <div class="pt-3 border-t border-white/[0.06] space-y-2">
-                <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">🔍 本篇重點長難句（點擊即看上方拆解 · 0 API）</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${curKeySents.map((ks, idx) => `
-                    <button type="button" onclick="DTReading.showExamLongKeySentence(${ks._idx})"
-                      class="btn-press px-2.5 py-1 rounded-lg text-xs font-medium"
-                      style="${examLongSentenceNote?.key === 'ks_' + ks._idx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);'}">
-                      🔍 重點句 #${idx + 1}
-                    </button>
-                  `).join('')}
+                  ${quizSubmitted && itemKeySents.length ? `
+                    <div class="pt-3 border-t border-white/[0.06] space-y-2">
+                      <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">🔍 本篇重點長難句（點擊即看上方拆解 · 0 API）</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${itemKeySents.map((ks, idx) => `
+                          <button type="button" onclick="DTReading.showExamLongKeySentence(${ks._idx})"
+                            class="btn-press px-2.5 py-1 rounded-lg text-xs font-medium"
+                            style="${examLongSentenceNote?.key === 'ks_' + ks._idx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);'}">
+                            🔍 重點句 #${idx + 1}
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
                 </div>
-              </div>
-            ` : ''}
+              `;
+            }).join('')}
           </div>
 
-          <div class="${examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 lg:sticky lg:top-4 space-y-3">
+          <div class="${examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 space-y-3">
             <div class="v5-card p-4 sm:p-5">
               ${questionsHtml}
             </div>
@@ -3316,6 +3337,7 @@ Return pure JSON ONLY:
     submitExamLongQuiz,
     locateExamLongEvidence,
     setExamLongMobileTab,
+    toggleExamLongAllPassages,
     toggleExamLongGist,
     showExamLongKeySentence,
     showExamLongBreakdown,

@@ -1140,69 +1140,77 @@ Return ONLY pure JSON:
 
     const questionsPanelHtml = `
       <div class="space-y-3">
-        ${sets.map((st, sIdx) => `
-          <div class="space-y-2.5 ${sIdx > 0 ? 'pt-3 border-t border-white/[0.06]' : ''}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</span>
-              ${!examLongSubmitted && sIdx === examLongSetIdx && examLongPlaying ? `<span class="text-[11px] font-semibold" style="color:var(--success);">● 播放中</span>` : ''}
-            </div>
-            ${(st.questions || []).map((q, qIdx) => {
-              const ok = isQCorrect(q);
-              const picked = userAnswers[q.id];
-              return `
-                <div class="v5-elevated p-3.5 space-y-2.5 text-xs">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
-                    ${examLongSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>` : ''}
-                  </div>
-                  ${q.type === 'blank' ? `
-                    <input type="text" ${examLongSubmitted ? 'disabled' : ''} value="${C().escapeAttr(picked || '')}"
-                      oninput="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', this.value)"
-                      placeholder="輸入關鍵字..." class="dt-field w-full px-3 py-2 text-xs font-en outline-none" />
-                    ${examLongSubmitted ? `<div class="text-[11px]" style="color:var(--success);">正解：${C().escapeHtml(q.answerText || '')}</div>` : ''}
-                  ` : `
-                    <div class="space-y-1.5">
-                      ${(q.options || []).map((opt, oIdx) => {
-                        let stCss = 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);';
-                        if (examLongSubmitted) {
-                          if (oIdx === q.answerIndex) stCss = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);font-weight:600;';
-                          else if (picked === oIdx) stCss = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
-                        } else if (picked === oIdx) {
-                          stCss = 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);font-weight:600;';
-                        }
-                        return `
-                          <button type="button" ${examLongSubmitted ? 'disabled' : ''} onclick="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', ${oIdx})"
-                            class="btn-press w-full text-left px-3 py-2 rounded-xl font-en text-xs transition" style="${stCss}">
-                            ${C().escapeHtml(opt)}
-                          </button>
-                        `;
-                      }).join('')}
-                    </div>
-                  `}
-                  ${examLongSubmitted ? `
-                    <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
-                      <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
-                      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                        <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
-                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                          🔊 重聽出題那一句
-                        </button>
-                        <button type="button" onclick="DTListening.showExamLongBreakdown(${sIdx}, ${qIdx})"
-                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
-                          💡 深度拆解這句
-                        </button>
-                      </div>
-                    </div>
-                  ` : ''}
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold" style="color:var(--accent-hover);">${C().escapeHtml(curTSet.contextLabel || `Set ${tSetIdx + 1}`)}</span>
+          ${!examLongSubmitted && tSetIdx === examLongSetIdx && examLongPlaying ? `<span class="text-[11px] font-semibold" style="color:var(--success);">● 播放中</span>` : ''}
+        </div>
+        ${(curTSet.questions || []).map((q, qIdx) => {
+          const ok = isQCorrect(q);
+          const picked = userAnswers[q.id];
+          return `
+            <div class="v5-elevated p-3.5 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
+                ${examLongSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>` : ''}
+              </div>
+              ${q.type === 'blank' ? `
+                <input type="text" ${examLongSubmitted ? 'disabled' : ''} value="${C().escapeAttr(picked || '')}"
+                  oninput="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', this.value)"
+                  placeholder="輸入關鍵字..." class="dt-field w-full px-3 py-2 text-xs font-en outline-none" />
+                ${examLongSubmitted ? `<div class="text-[11px]" style="color:var(--success);">正解：${C().escapeHtml(q.answerText || '')}</div>` : ''}
+              ` : `
+                <div class="space-y-1.5">
+                  ${(q.options || []).map((opt, oIdx) => {
+                    let stCss = 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);';
+                    if (examLongSubmitted) {
+                      if (oIdx === q.answerIndex) stCss = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);font-weight:600;';
+                      else if (picked === oIdx) stCss = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
+                    } else if (picked === oIdx) {
+                      stCss = 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);font-weight:600;';
+                    }
+                    return `
+                      <button type="button" ${examLongSubmitted ? 'disabled' : ''} onclick="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', ${oIdx})"
+                        class="btn-press w-full text-left px-3 py-2 rounded-xl font-en text-xs transition" style="${stCss}">
+                        ${C().escapeHtml(opt)}
+                      </button>
+                    `;
+                  }).join('')}
                 </div>
-              `;
-            }).join('')}
+              `}
+              ${examLongSubmitted ? `
+                <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+                  <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <button type="button" onclick="DTListening.playExamLongSegment(${tSetIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
+                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                      🔊 重聽出題那一句
+                    </button>
+                    <button type="button" onclick="DTListening.showExamLongBreakdown(${tSetIdx}, ${qIdx})"
+                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
+                      💡 深度拆解這句
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+
+        ${sets.length > 1 ? `
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" ${tSetIdx === 0 ? 'disabled' : ''} onclick="DTListening.setExamLongTranscriptSet(${tSetIdx - 1})"
+              class="btn-press h-8 px-3 rounded-xl text-xs font-semibold ${tSetIdx === 0 ? 'opacity-40 cursor-not-allowed' : ''}"
+              style="background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);">← 上一組</button>
+            <span class="text-[11px] tabular-nums" style="color:var(--muted);">Set ${tSetIdx + 1} / ${sets.length}</span>
+            <button type="button" ${tSetIdx >= sets.length - 1 ? 'disabled' : ''} onclick="DTListening.setExamLongTranscriptSet(${tSetIdx + 1})"
+              class="btn-press h-8 px-3 rounded-xl text-xs font-semibold ${tSetIdx >= sets.length - 1 ? 'opacity-40 cursor-not-allowed' : ''}"
+              style="background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);">下一組 →</button>
           </div>
-        `).join('')}
+        ` : ''}
 
         ${!examLongSubmitted ? `
           <button type="button" onclick="DTListening.submitExamLongQuiz()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
-            style="background:var(--accent);color:var(--accent-fg);">交卷對答案（已答 ${answeredCount} / ${allQs.length}）</button>
+            style="background:var(--accent);color:var(--accent-fg);">交卷對答案（總進度 ${answeredCount} / ${allQs.length}）</button>
         ` : ''}
       </div>
     `;
@@ -1269,6 +1277,21 @@ Return ONLY pure JSON:
           </div>
         ` : ''}
 
+        ${sets.length > 1 ? `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${sets.map((st, sIdx) => {
+              const setAns = (st.questions || []).filter(q => q.type === 'blank' ? String(userAnswers[q.id] || '').trim().length > 0 : userAnswers[q.id] !== undefined).length;
+              const setTot = (st.questions || []).length;
+              return `
+                <button type="button" onclick="DTListening.setExamLongTranscriptSet(${sIdx})" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
+                  style="${tSetIdx === sIdx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--muted);'}">
+                  🎧 ${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)} <span class="opacity-75">(${setAns}/${setTot})</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
         ${examLongSubmitted ? `
           <!-- Mobile Segmented View Switcher (PC uses 2-column split below) -->
           <div class="lg:hidden grid grid-cols-2 gap-1 p-1 rounded-xl border border-white/[0.06]" style="background:var(--elevated);">
@@ -1286,11 +1309,11 @@ Return ONLY pure JSON:
         ` : ''}
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="${examLongSubmitted && examLongMobileTab === 'transcript' ? 'block' : 'hidden'} lg:block lg:col-span-7">
+          <div class="${examLongSubmitted && examLongMobileTab === 'transcript' ? 'block' : 'hidden'} lg:block lg:col-span-7 lg:sticky lg:top-4">
             ${transcriptPanelHtml}
           </div>
 
-          <div class="${!examLongSubmitted || examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 lg:sticky lg:top-4 space-y-3">
+          <div class="${!examLongSubmitted || examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 space-y-3">
             <div class="v5-card p-4 sm:p-5">
               ${questionsPanelHtml}
             </div>
