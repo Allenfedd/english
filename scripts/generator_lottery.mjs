@@ -82,41 +82,65 @@ const TEMPERAMENT_PAIRS = [
 ];
 
 const PERSONA_ARCHETYPES = {
-  // Workplace
+  // Teens & Youth (15–18)
+  hs_student: { label: '國高中生（15–18歲）' },
+  teen_parttimer: { label: '飲料店／超商打工高中生（16–18歲）' },
+  club_senior: { label: '高中社團學長姐（17–18歲）' },
+  // University & Early Career (19–27)
+  undergrad: { label: '大學生（19–22歲）' },
+  intern_new: { label: '剛報到的實習生（21–24歲）' },
+  grad_student: { label: '研究生（23–27歲）' },
+  // Workplace & Professionals (26–55)
   pm_startup: { label: '新創 PM（28–34歲）' },
   eng_senior: { label: '資深工程師（35–42歲）' },
   designer_sr: { label: '資深設計師（32–40歲）' },
   client_rep: { label: '甲方窗口（30–45歲）' },
   freelancer: { label: '自由接案者（26–38歲）' },
   sales_dir: { label: '資深業務總監（45歲左右）' },
-  intern_new: { label: '剛報到的實習生（21–24歲）' },
   analyst_data: { label: '數據分析師（27–35歲）' },
   hr_lead: { label: '人資主管（38–48歲）' },
+  consultant_fly: { label: '常飛科技業顧問（33–42歲）' },
+  // Family & Partners
+  partner_a: { label: '同居伴侶／配偶 A（28–42歲）' },
+  partner_b: { label: '同居伴侶／配偶 B（28–42歲）' },
+  parent_mid: { label: '職場爸媽（42–52歲）' },
+  adult_child: { label: '成年子女（24–32歲）' },
+  parent_senior: { label: '退休爸媽（65–72歲）' },
   // Home & Neighborhood
   landlord_sr: { label: '房東（50–60歲）' },
   tenant_young: { label: '租客（24–32歲）' },
   roommate_min: { label: '極簡主義室友（25–32歲）' },
   roommate_shop: { label: '網購達人室友（24–31歲）' },
-  neighbor_retiree: { label: '退休鄰居（62歲+）' },
+  neighbor_retiree: { label: '退休鄰居（62–72歲）' },
   neighbor_young: { label: '上班族鄰居（27–35歲）' },
   plumber_vet: { label: '資深水電師傅（45–55歲）' },
-  // Service & Retail
+  // Everyday Service, Retail & Transit
   barista: { label: '獨立咖啡廳店員（23–30歲）' },
   nomad_remote: { label: '遠端工作者（26–35歲）' },
-  bookstore_owner: { label: '獨立書店老闆（48–58歲）' },
+  hairstylist: { label: '美髮設計師（26–38歲）' },
+  gym_trainer: { label: '健身房教練（25–35歲）' },
+  vet_doctor: { label: '動物醫院獸醫（32–48歲）' },
+  pet_owner: { label: '帶毛孩看診的飼主（25–65歲）' },
+  bank_teller: { label: '銀行／郵局櫃檯行員（28–45歲）' },
+  station_staff: { label: '車站／機場地勤（28–45歲）' },
+  delivery_driver: { label: '外送／快遞員（22–45歲）' },
   airport_staff: { label: '機場／租車櫃檯老手（32–45歲）' },
   first_traveler: { label: '第一次自駕／單獨出差旅人（23–29歲）' },
   clinic_nurse: { label: '診所資深護理師（35–45歲）' },
   patient_busy: { label: '上班族病患（28–38歲）' },
-  // Campus & Social
-  prof_advisor: { label: '大學指導教授（48–60歲）' },
-  grad_student: { label: '研究生（23–27歲）' },
-  librarian_vet: { label: '資深圖書館員（52–58歲）' },
-  undergrad: { label: '大學生（19–22歲）' },
-  foodie_local: { label: '在地美食饕客（28–38歲）' },
-  tourist_friend: { label: '觀光客朋友（25–34歲）' },
   taxi_driver: { label: '計程車司機（45–58歲）' },
-  consultant_fly: { label: '常飛科技業顧問（33–42歲）' }
+  // Seniors (62–75) & Community
+  retiree_active: { label: '愛逛公園／早泳會的退休長輩（65–74歲）' },
+  old_shop_owner: { label: '經營三十年的老派五金／裁縫店老闆（64–72歲）' },
+  senior_volunteer: { label: '社區銀髮志工（65–72歲）' },
+  event_planner: { label: '社區活動年輕企劃（24–32歲）' },
+  senior_traveler: { label: '第一次自己出國的退休族（65–72歲）' },
+  // Campus & Culture
+  prof_advisor: { label: '大學指導教授（48–60歲）' },
+  librarian_vet: { label: '資深圖書館員（52–58歲）' },
+  bookstore_owner: { label: '獨立書店老闆（48–58歲）' },
+  foodie_local: { label: '在地美食饕客（28–38歲）' },
+  tourist_friend: { label: '觀光客朋友（25–34歲）' }
 };
 
 const SCENARIO_FRAMES = [
@@ -124,17 +148,31 @@ const SCENARIO_FRAMES = [
   { domain: 'workplace', roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
   { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
   { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
-  // Home / Everyday Slang frames
+  // Teens & Youth frames (15–18)
+  { domain: 'slang', roleA: ['parent_mid'], roleB: ['hs_student'] },
+  { domain: 'slang', roleA: ['club_senior'], roleB: ['hs_student'] },
+  { domain: 'slang', roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
+  // Family & Partners frames
+  { domain: 'slang', roleA: ['partner_a'], roleB: ['partner_b'] },
+  { domain: 'slang', roleA: ['parent_senior'], roleB: ['adult_child'] },
+  // Home & Neighborhood frames
   { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
   { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
   { domain: 'slang', roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
-  // Service & Retail frames (strictly setting-locked)
-  { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young'] },
+  // Everyday Service, Retail & Transit frames (strictly setting-locked)
+  { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
+  { domain: 'slang', roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
+  { domain: 'slang', roleA: ['gym_trainer'], roleB: ['nomad_remote', 'retiree_active', 'grad_student', 'hs_student'] },
+  { domain: 'slang', roleA: ['vet_doctor'], roleB: ['pet_owner'] },
+  { domain: 'slang', roleA: ['bank_teller'], roleB: ['neighbor_young', 'retiree_active', 'freelancer', 'undergrad'] },
   { domain: 'slang', roleA: ['clinic_nurse'], roleB: ['patient_busy', 'neighbor_retiree', 'grad_student'] },
-  { domain: 'slang', roleA: ['airport_staff'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend'] },
-  // Culture & Campus frames
-  { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor'], roleB: ['undergrad', 'grad_student', 'nomad_remote'] },
-  { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler'] }
+  { domain: 'slang', roleA: ['delivery_driver'], roleB: ['tenant_young', 'retiree_active', 'neighbor_young'] },
+  { domain: 'slang', roleA: ['airport_staff', 'station_staff'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend', 'senior_traveler'] },
+  // Seniors (62–75) & Community / Culture frames
+  { domain: 'culture', roleA: ['old_shop_owner'], roleB: ['neighbor_young', 'tenant_young', 'hs_student'] },
+  { domain: 'culture', roleA: ['senior_volunteer'], roleB: ['event_planner'] },
+  { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor'], roleB: ['undergrad', 'grad_student', 'nomad_remote', 'retiree_active'] },
+  { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler', 'senior_traveler'] }
 ];
 
 function pickCombinatorialPersona(domainHint, usedSet) {
