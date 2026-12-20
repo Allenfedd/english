@@ -465,7 +465,7 @@
             {
               "seg_id": "s3",
               "speaker": "A",
-              "text": "Deal. Wait—let me double-check one thing. Earlier, I told marketing we'd keep the Q3 budget slide in the appendix, right? Actually, scratch that—finance just flagged those numbers as unverified, so please leave Q3 out entirely. Oh, and the list of guest speakers for Friday's town hall still needs your bio by noon tomorrow.",
+              "text": "Let me double-check one thing before we split up. Earlier, I told marketing we'd keep the Q3 budget slide in the appendix, right? Actually, scratch that—finance just flagged those numbers as unverified, so please leave Q3 out entirely. Oh, and the list of guest speakers for Friday's town hall still needs your bio by noon tomorrow.",
               "cloze_words": [
                 "scratch that",
                 "leave Q3 out",
@@ -506,7 +506,7 @@
             {
               "seg_id": "s4",
               "speaker": "B",
-              "text": "Got it, no Q3 budget slide, and I'll send my bio right after we hang up. Look, I'm happy to pull an extra hour tonight so we're not scrambling at eight a.m., as long as we wrap up the final review by seven. Does that work for your team, or should I loop in Priya for backup?",
+              "text": "No Q3 budget slide—noted, and I'll send my bio right after we hang up. Look, I'm happy to pull an extra hour tonight so we're not scrambling at eight a.m., as long as we wrap up the final review by seven. Does that work for your team, or should I loop in Priya for backup?",
               "cloze_words": [
                 "right after",
                 "wrap up",
@@ -808,7 +808,7 @@
             {
               "seg_id": "s1",
               "speaker": "A",
-              "text": "So, hold on—your niece cancelled Saturday's coastal hike at nine o'clock last night? That's rough, Freya, especially since you already packed your boots and bought snacks. How are you feeling about it—are you annoyed, or just relieved you get to sleep in?",
+              "text": "Your niece cancelled Saturday's coastal hike at nine o'clock last night? That's rough, Freya, especially since you already packed your boots and bought snacks. How are you feeling about it—are you annoyed, or just relieved you get to sleep in?",
               "cloze_words": [
                 "hold on",
                 "cancelled Saturday's",
@@ -931,7 +931,7 @@
             {
               "seg_id": "s4",
               "speaker": "B",
-              "text": "Spot on! Look, I'm keen as for a quiet pastry and a swim without anyone checking their phone every five minutes. Wait—you're off Saturday too, aren't you? Swing by after ten if you fancy a coffee; I've got heaps of leftover sourdough at home anyway.",
+              "text": "I'm keen as for a quiet pastry and a swim without anyone checking their phone every five minutes. Wait—you're off Saturday too, aren't you? Swing by after ten if you fancy a coffee; I've got heaps of leftover sourdough at home anyway.",
               "cloze_words": [
                 "keen as",
                 "Swing by",
@@ -972,7 +972,7 @@
             {
               "seg_id": "s5",
               "speaker": "A",
-              "text": "Wait, really? Done—let's lock that in before someone else claims the sourdough. Just promise you won't make me jump into icy ocean water at seven in the morning, and I'll bring the cardamom buns.",
+              "text": "You're on—let's lock that in before someone else claims the sourdough. Just promise you won't make me jump into icy ocean water at seven in the morning, and I'll bring the cardamom buns.",
               "cloze_words": [
                 "lock that in",
                 "icy ocean",
@@ -1304,7 +1304,7 @@
               "emotion_zh": "捧著咖啡笑著打圓場",
               "acting_cue_zh": "語氣輕快溫和，在 overlap 與 async 稍加重音",
               "l2_anti_literal_hint": "「時間重疊」直接講 overlap，別直譯成 same free time",
-              "en": "Okay, fair call—it's eight a.m. my side in Sydney, which is the only overlap on Tuesdays. I reckon a live check-in stops people from feeling isolated, though we could go async twice a month.",
+              "en": "Eight a.m. my side in Sydney, which is the only overlap on Tuesdays. I reckon a live check-in stops people from feeling isolated, though we could go async twice a month.",
               "zh": "好啦算你說得對——雪梨這邊是早上八點，那是週二唯一重疊的時段。我覺得即時碰面能避免大家覺得孤立，但每月有兩次改非同步也行。"
             },
             {
@@ -1313,7 +1313,7 @@
               "emotion_zh": "邊敲鍵盤邊務實回應",
               "acting_cue_zh": "",
               "l2_anti_literal_hint": "",
-              "en": "Look, I like catching up, honestly. It's just that half my squad already worked ten hours by eight p.m., so another live call feels rough.",
+              "en": "Catching up with the team is great, It's just that half my squad already worked ten hours by eight p.m., so another live call feels rough.",
               "zh": "老實說我也很喜歡跟大家聊聊。只是我這組半數人到晚上八點都已經上滿十小時班了，再加一場視訊真的吃不消。"
             },
             {
@@ -1358,7 +1358,7 @@
               "emotion_zh": "舉杯致意、俐落拍板",
               "acting_cue_zh": "語氣爽朗乾脆，結尾帶點澳式幽默",
               "l2_anti_literal_hint": "「就這麼說定」直接講 Deal / Sorted，輕鬆又道地",
-              "en": "Deal—no Friday calls, and a quick async Loom on off-weeks. I'll update the invite right now before you accuse me of ruining your dinner again!",
+              "en": "No Friday calls, and a quick async Loom on off-weeks. I'll update the invite right now before you accuse me of ruining your dinner again!",
               "zh": "成交——週五零會議，輪空週改發非同步 Loom。我現在就去改邀請，免得你又說我毀了你的晚餐！"
             }
           ],

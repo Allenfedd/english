@@ -20,6 +20,29 @@ function assert(cond, msg, errors) {
   if (!cond) errors.push(msg);
 }
 
+const CRUTCH_OPENER_RE = /^(?:honestly|actually|well|so|look|wait|right|okay|ok|yeah|yep|nah|oh|totally|seriously|literally|basically|frankly|obviously|fair\s+(?:enough|call|play)|spot\s+on|to\s+be\s+honest|i\s+mean|you\s+know(?:\s+what)?|hold\s+on|no\s+way|good\s+point|got\s+it|sounds\s+(?:good|great|fair|lekker)|deal|done|cheers)\b(?:\s*[,?!.—–:-]|$)/i;
+
+function checkDialogueOpeners(label, turns, getText, getId, errors, warnings, skipOpenerCheck) {
+  const hits = [];
+  (turns || []).forEach((t, idx) => {
+    const txt = String(getText(t) || '').trim();
+    const m = txt.match(CRUTCH_OPENER_RE);
+    if (m) {
+      hits.push({ id: getId(t, idx), opener: m[0].trim() });
+    }
+  });
+  if (hits.length >= 2) {
+    const hitList = hits.map(h => `${h.id}("${h.opener}")`).join('、');
+    const fixIds = hits.slice(1).map(h => h.id).join('、');
+    const aiPrompt = `請只修改 ${label} 的 ${fixIds} 開頭，拿掉開頭語氣詞改為直接從動作／問句／具體細節切入，其餘欄位保持不變並輸出完整 JSON。`;
+    if (hits.length >= 3 && !skipOpenerCheck) {
+      errors.push(`${label}: 過多回合以制式語氣詞開頭（${hitList}），上限最多 1 輪。\n   📋 可直接貼給 AI 修改的指令：${aiPrompt}`);
+    } else {
+      warnings.push(`⚠️ ${label}: 有 ${hits.length} 輪以語氣詞開頭（${hitList}），建議精簡為最多 1 輪。\n   📋 若要微調可直接貼給 AI：${aiPrompt}`);
+    }
+  }
+}
+
 function deriveReadingBlob(raw) {
   const sentences = Array.isArray(raw.sentences) ? raw.sentences : [];
   const pMap = new Map();
@@ -168,14 +191,16 @@ function main() {
   const inIdx = args.indexOf('--input');
   const dateIdx = args.indexOf('--date');
   const isWeekend = args.includes('--weekend');
+  const skipOpenerCheck = args.includes('--skip-opener-check');
   if (inIdx === -1 || !args[inIdx + 1]) {
-    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend]');
+    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend] [--skip-opener-check]');
     process.exit(1);
   }
 
   const raw = readJson(path.resolve(args[inIdx + 1]));
   const dateStr = (dateIdx !== -1 && args[dateIdx + 1]) ? args[dateIdx + 1] : new Date().toISOString().slice(0, 10);
   const errors = [];
+  const warnings = [];
 
   if (isWeekend || (Array.isArray(raw.longReadings) || Array.isArray(raw.longListenings))) {
     const longReadings = Array.isArray(raw.longReadings) ? raw.longReadings : [];
@@ -273,8 +298,18 @@ function main() {
   assert(rawWords.length >= 1, 'At least 1 word required', errors);
 
   readings.forEach((r, i) => validateReading(r, i, errors));
-  listenings.forEach((l, i) => validateListening(l, i, errors));
-  dramas.forEach((d, i) => validateDrama(d, i, errors));
+  listenings.forEach((l, i) => {
+    validateListening(l, i, errors);
+    checkDialogueOpeners(`Listening[${i}]`, l.segments, s => s.text, (s, si) => s.seg_id || `s${si + 1}`, errors, warnings, skipOpenerCheck);
+  });
+  dramas.forEach((d, i) => {
+    validateDrama(d, i, errors);
+    checkDialogueOpeners(`Drama[${i}]`, d.dialogue, t => t.en, (t, ti) => `turn ${t.turn || ti + 1}`, errors, warnings, skipOpenerCheck);
+  });
+
+  if (warnings.length) {
+    console.warn('\n' + warnings.join('\n') + '\n');
+  }
 
   if (errors.length) {
     console.error('VALIDATION FAILED:\n- ' + errors.join('\n- '));

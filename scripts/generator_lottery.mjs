@@ -239,6 +239,31 @@ function pickCombinatorialPersona(domainHint, usedSet) {
   return '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜禮貌委婉愛繞彎）';
 }
 
+const TURN_RHYTHM_BLUEPRINTS = [
+  [
+    'T1: 直切具體事件或時間細節開場',
+    'T2: 直接反問或回聲確認關鍵細節（不用語氣詞）',
+    'T3: 用時間／條件子句接話（If / Once / By the time...）',
+    'T4: 短句直球反應或務實提案（全篇最多僅 1 輪可用語氣詞開頭）'
+  ],
+  [
+    'T1: 直接丟出問題或現況衝突',
+    'T2: 直接陳述動作或具體數字回應（不用語氣詞）',
+    'T3: 條件讓步或轉折切入（Though / Even if...）',
+    'T4: 直接拍板下一步行動（全篇最多僅 1 輪可用語氣詞開頭）'
+  ],
+  [
+    'T1: 敘述剛發生的具體動作或對話',
+    'T2: 短詞組吐槽或直球提問（不用語氣詞）',
+    'T3: 從對方剛講的細節延伸對策',
+    'T4: 具體約定時間／條件收尾（全篇最多僅 1 輪可用語氣詞開頭）'
+  ]
+];
+
+function pickRhythmPlan() {
+  return TURN_RHYTHM_BLUEPRINTS[Math.floor(Math.random() * TURN_RHYTHM_BLUEPRINTS.length)];
+}
+
 const TOPIC_DOMAINS = {
   slang: [
     '合租公寓的暖氣與水電分攤摩擦',
@@ -492,6 +517,7 @@ function main() {
         positiveIdiomCandidates: getIdiomsForLocales(listen1Accent.locales),
         targetGrammar: pickedGrammar[2],
         avoidTitles: recentTitles.listening.slice(0, 5),
+        rhythmPlan: pickRhythmPlan(),
         brief: `[職場] ${listen1Accent.label} ｜ ${personas[0]} ｜ 主題：${l1Topic}`
       },
       {
@@ -508,6 +534,7 @@ function main() {
         positiveIdiomCandidates: getIdiomsForLocales(listen2Accent.locales),
         targetGrammar: pickedGrammar[3],
         avoidTitles: recentTitles.listening.slice(0, 5),
+        rhythmPlan: pickRhythmPlan(),
         brief: `[日常] ${listen2Accent.label} ｜ ${personas[1]} ｜ 主題：${l2Topic}`
       }
     ],
@@ -525,6 +552,7 @@ function main() {
       positiveIdiomCandidates: getIdiomsForLocales(dramaAccent.locales),
       targetGrammar: pickedGrammar[0],
       avoidTitles: recentTitles.drama.slice(0, 5),
+      rhythmPlan: pickRhythmPlan(),
       brief: `[${domainZh[dramaDomain] || '綜合'}] ${dramaAccent.label} ｜ ${personas[2]} ｜ 主題：${d1Topic}`
     },
     blockedNormKeysCount: normKeySet.size,
@@ -595,6 +623,7 @@ function buildPromptMarkdown(seed) {
 - Topic / Angle: ${l.topicAngle}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
+- Turn-Opening Rhythm Blueprint: ${(l.rhythmPlan || []).join(' | ')}
 - Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
   Generate a realistic ${l.track} listening practice pack (${l.level} level) between ${l.speakers[0]} (${l.accentPair.locales[0]}) and ${l.speakers[1]} (${l.accentPair.locales[1]}).
@@ -602,10 +631,11 @@ function buildPromptMarkdown(seed) {
   Ground the conversation in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; keep both speakers' ages, roles, and relationship 100% consistent without over-dramatizing.
-  2. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
-  3. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
-  4. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
-  5. Include "real_life_uses" (3-4 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
+  2. NO CRUTCH OPENERS: At most ONE segment in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on / Hold on). All other segments MUST open directly with an action, concrete detail, follow-up question, or conditional clause following the Rhythm Blueprint above.
+  3. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
+  4. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
+  5. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
+  6. Include "real_life_uses" (3-4 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
   }).join('\n\n');
 
   const d = seed.drama;
@@ -622,16 +652,18 @@ function buildPromptMarkdown(seed) {
 - Topic / Angle: ${d.topicAngle}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
+- Turn-Opening Rhythm Blueprint: ${(d.rhythmPlan || []).join(' | ')}
 - Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
   Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
   Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Speaker B (${d.speakers[1]}) MUST naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice and carry the target vocabulary.
   CRITICAL RULES:
   1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
-  2. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
-  3. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
-  4. Include "bonus_improv_line" spoken by Speaker A at the end.
-  5. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
+  2. NO CRUTCH OPENERS: At most ONE turn in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on). All other turns MUST jump straight into a direct reaction, question, concrete detail, or clause.
+  3. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
+  4. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
+  5. Include "bonus_improv_line" spoken by Speaker A at the end.
+  6. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
 
   const briefSummaryLines = [
     ...seed.reading.map(r => `- **${r.slot} (${r.track})**：${r.brief}`),

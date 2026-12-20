@@ -517,6 +517,7 @@ ${personalBlock}
 ${formatRule}
 ${div.promptBlock}
 CRITICAL: Keep both speakers' ages, roles, and relationship 100% consistent throughout all segments.
+NO CRUTCH OPENERS: At most ONE segment in the entire dialogue may open with a discourse marker/interjection (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on / Hold on). All other segments MUST open directly with an action, concrete detail, follow-up question, or conditional clause.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "segments" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the opening tone—do NOT over-dramatize or force every line to act out the card; keep everyday/workplace pacing natural with room to breathe.
 CRITICAL: Every "exact_quote" in xray_highlights MUST appear VERBATIM inside its seg_id text!
 CRITICAL: In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text" (for linking/weak-form dictation). Do NOT output "cloze_template" or "meta_tags".
