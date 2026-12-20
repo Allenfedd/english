@@ -16,8 +16,8 @@ if (args.includes('--help') || args.includes('-h') || args.length === 0) {
 每日產包器（Daily Pack Generator）一鍵小幫手
 
 用法：
-  node scripts/pack.mjs 今日標準包 [--import-backup <備份檔.json>]
-  node scripts/pack.mjs 週末深度包 [--import-backup <備份檔.json>]
+  node scripts/pack.mjs 今日學習 [--import-backup <備份檔.json>] [--overwrite]
+  node scripts/pack.mjs 週末學習 [--import-backup <備份檔.json>]
   （也支援英文別名：daily / weekend，以及 --clean 清除暫存檔）
 
 自動流程：
@@ -25,19 +25,19 @@ if (args.includes('--help') || args.includes('-h') || args.length === 0) {
      自動執行抽籤並產生 scripts/today_prompt.md，請將它貼給任意 AI（Claude / ChatGPT / Gemini）
      並把 AI 輸出的 JSON 存成 scripts/raw_pack.json。
   2. 存好 scripts/raw_pack.json 後，再執行一次相同指令：
-     自動執行格式校驗、打包寫入 data/packs/ 與 data/manifest.json、更新冷卻帳本，
-     並清理暫存檔，最後顯示 git push 指令。
+     自動執行格式校驗、打包寫入 data/packs/（同天連跑自動順延 -2 / -3 不覆寫）與 data/manifest.json、
+     更新冷卻帳本與滾動單元佇列，並清理暫存檔。
 `);
   process.exit(0);
 }
 
 const modeArg = args[0] || '';
-const isWeekend = ['週末深度包', '周末深度包', 'weekend', '--weekend'].includes(modeArg) || args.includes('--weekend');
-const isDaily = ['今日標準包', '今日标准包', '平日標準包', '平日标准包', 'daily', '--daily'].includes(modeArg);
+const isWeekend = ['週末學習', '周末學習', 'weekend', '--weekend'].includes(modeArg) || args.includes('--weekend');
+const isDaily = ['今日學習', '今日学习', 'daily', '--daily'].includes(modeArg);
 
 if (!isWeekend && !isDaily && !args.includes('--clean')) {
   console.error(`❌ 無法辨識的模式：「${modeArg}」`);
-  console.error('請輸入「今日標準包」或「週末深度包」（或 daily / weekend）。');
+  console.error('請輸入「今日學習」或「週末學習」（或 daily / weekend）。');
   process.exit(1);
 }
 
@@ -57,13 +57,14 @@ if (args.includes('--clean')) {
 
 const backupIdx = args.indexOf('--import-backup');
 const backupPath = backupIdx !== -1 ? args[backupIdx + 1] : null;
-const modeLabel = isWeekend ? '週末深度包' : '今日標準包';
+const modeLabel = isWeekend ? '週末學習' : '今日學習';
 
 // Step 2: 若 raw_pack.json 已存在，執行校驗與打包
 if (fs.existsSync(RAW_PACK_PATH) && !args.includes('--force-lottery')) {
   console.log(`📦 偵測到 scripts/raw_pack.json，開始校驗與打包【${modeLabel}】...`);
   const validateArgs = [path.join(SCRIPTS_DIR, 'validate_and_pack.mjs'), '--input', RAW_PACK_PATH];
   if (isWeekend) validateArgs.push('--weekend');
+  if (args.includes('--overwrite')) validateArgs.push('--overwrite');
 
   execFileSync(process.execPath, validateArgs, { cwd: ROOT, stdio: 'inherit' });
 

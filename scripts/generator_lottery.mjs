@@ -189,12 +189,55 @@ function main() {
     }
   }
 
-  // Grammar priority
+  // Grammar priority & rolling 4-unit plannedQueue
   const mapState = ledger.grammarMapState || {};
   const blindNodes = GRAMMAR_NODES.filter(n => mapState[n.id]?.blindspot);
   const unseenNodes = GRAMMAR_NODES.filter(n => !mapState[n.id] || mapState[n.id].status === 'unseen');
   const grammarPool = blindNodes.length >= 3 ? blindNodes : (unseenNodes.length >= 3 ? unseenNodes : GRAMMAR_NODES);
-  const pickedGrammar = pickRandom(grammarPool, 4);
+  const examAccents = ACCENT_PAIRS.filter(a => a.examSafe);
+  const casualAccents = ACCENT_PAIRS;
+
+  const isWeekend = args.includes('--weekend');
+  const today = new Date().toISOString().slice(0, 10);
+
+  if (!Array.isArray(ledger.plannedQueue)) ledger.plannedQueue = [];
+  if (!isWeekend) {
+    if (ledger.plannedQueue.length === 0) {
+      const recentWords = Array.from(normKeySet);
+      const domainsCycle = pickRandom(['slang', 'workplace', 'culture'], 3);
+      for (let q = 0; q < 4; q++) {
+        const qGrammar = pickRandom(grammarPool, 4).map(g => g.id);
+        const l1a = pickRandom(examAccents, 1)[0];
+        const l2Pool = casualAccents.filter(a => a.id !== l1a.id);
+        const l2a = pickRandom(l2Pool.length ? l2Pool : casualAccents, 1)[0];
+        const da = pickRandom(casualAccents, 1)[0];
+        ledger.plannedQueue.push({
+          unitId: `u_${today.replace(/-/g, '')}_${q + 1}`,
+          grammarIds: qGrammar,
+          dramaDomain: domainsCycle[q % domainsCycle.length],
+          l1AccentId: l1a.id,
+          l2AccentId: l2a.id,
+          dramaAccentId: da.id,
+          recycleWords: recentWords.length ? pickRandom(recentWords, Math.min(3, recentWords.length)) : []
+        });
+      }
+    }
+    // Blindspot priority jump-the-line on front unit
+    const currentUnit = ledger.plannedQueue[0];
+    if (currentUnit && blindNodes.length > 0) {
+      const blindIds = blindNodes.map(n => n.id);
+      const merged = Array.from(new Set([...blindIds, ...(currentUnit.grammarIds || [])]));
+      currentUnit.grammarIds = merged.slice(0, 4);
+    }
+    ledger.lastUpdated = new Date().toISOString();
+    fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
+  }
+
+  const activeUnit = !isWeekend ? ledger.plannedQueue[0] : null;
+  const resolveGrammarById = (id, fallback) => GRAMMAR_NODES.find(n => n.id === id) || fallback;
+  const pickedGrammar = activeUnit && Array.isArray(activeUnit.grammarIds) && activeUnit.grammarIds.length >= 4
+    ? activeUnit.grammarIds.slice(0, 4).map((id, i) => resolveGrammarById(id, grammarPool[i % grammarPool.length]))
+    : pickRandom(grammarPool, 4);
 
   const recentAllChars = new Set();
   const recentPersonas = new Set();
@@ -212,7 +255,7 @@ function main() {
   const namePoolToUse = freshNames.length >= 8 ? freshNames : NAME_POOL;
   const names = pickRandom(namePoolToUse, 8);
 
-  const dramaDomain = pickRandom(['slang', 'workplace', 'culture'], 1)[0];
+  const dramaDomain = (activeUnit && activeUnit.dramaDomain) || pickRandom(['slang', 'workplace', 'culture'], 1)[0];
   const usedPersonas = new Set(recentPersonas);
   const personas = [
     pickCombinatorialPersona('workplace', usedPersonas),
@@ -220,12 +263,10 @@ function main() {
     pickCombinatorialPersona(dramaDomain, usedPersonas)
   ];
 
-  const examAccents = ACCENT_PAIRS.filter(a => a.examSafe);
-  const casualAccents = ACCENT_PAIRS;
-
-  const listen1BaseAccent = pickRandom(examAccents, 1)[0];
-  const listen2BaseAccent = pickRandom(casualAccents.filter(a => a.id !== listen1BaseAccent.id), 1)[0];
-  const dramaBaseAccent = pickRandom(casualAccents, 1)[0];
+  const listen1BaseAccent = (activeUnit && examAccents.find(a => a.id === activeUnit.l1AccentId)) || pickRandom(examAccents, 1)[0];
+  const listen2BaseAccent = (activeUnit && casualAccents.find(a => a.id === activeUnit.l2AccentId && a.id !== listen1BaseAccent.id))
+    || pickRandom(casualAccents.filter(a => a.id !== listen1BaseAccent.id), 1)[0];
+  const dramaBaseAccent = (activeUnit && casualAccents.find(a => a.id === activeUnit.dramaAccentId)) || pickRandom(casualAccents, 1)[0];
 
   const l1Resolved = resolveAccentAndCity(listen1BaseAccent, personas[0].sameRegion);
   const l2Resolved = resolveAccentAndCity(listen2BaseAccent, personas[1].sameRegion);
@@ -240,9 +281,6 @@ function main() {
     const pool = Array.from(new Set(locales)).flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => `${expr} (${loc})`));
     return pickRandom(pool, 4);
   };
-
-  const isWeekend = args.includes('--weekend');
-  const today = new Date().toISOString().slice(0, 10);
 
   if (isWeekend) {
     const readType = Math.random() < 0.5 ? 'ielts_long' : 'toeic_multi';
@@ -299,6 +337,7 @@ function main() {
   const seed = {
     mode: 'daily',
     date: today,
+    plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length, recycleWords: activeUnit.recycleWords || [] } : null,
     reading: [
       {
         slot: 'R1',
@@ -589,4 +628,7 @@ function buildWeekendPromptMarkdown(seed) {
 `;
 }
 
-main();
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
+if (isDirectRun) {
+  main();
+}

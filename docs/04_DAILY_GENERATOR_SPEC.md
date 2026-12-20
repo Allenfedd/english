@@ -190,37 +190,39 @@
 本流程為純本機 Node.js 腳本，**不限任何 AI 模型**（Claude / ChatGPT / Gemini 皆可使用）。
 
 ### 4.1 一鍵簡化腳本（推薦：`scripts/pack.mjs`）
-只要輸入 **`今日標準包`** 或 **`週末深度包`**（也支援 `daily` / `weekend`），腳本會自動判斷目前處於「抽籤」還是「校驗打包」階段：
+只要輸入 **`今日學習`** 或 **`週末學習`**（也支援英文別名 `daily` / `weekend`），腳本會自動判斷目前處於「抽籤」還是「校驗打包」階段：
 
 1. **第一次執行（抽籤並組裝 Prompt）**：
    ```bash
-   # 今日標準包（2 精讀 + 2 精聽 + 1 微短劇 + 10–15 新字）
-   node scripts/pack.mjs 今日標準包
+   # 今日學習（2 精讀 + 2 精聽 + 1 微短劇 + 10–15 新字）
+   node scripts/pack.mjs 今日學習
 
-   # 週末深度包（1 長篇閱讀 + 1 長篇聽力）
-   node scripts/pack.mjs 週末深度包
+   # 週末學習（1 長篇閱讀 + 1 長篇聽力）
+   node scripts/pack.mjs 週末學習
 
    # （選配）同步 App 最新學習紀錄與去重帳本時，加上 --import-backup
-   node scripts/pack.mjs 今日標準包 --import-backup ~/Downloads/backup.json
+   node scripts/pack.mjs 今日學習 --import-backup ~/Downloads/backup.json
    ```
+   > 🧭 **滾動單元佇列（`plannedQueue`）**：`scripts/cooling_ledger.json` 會維護 4 個輕量單元骨架（文法節點、口音配對、微短劇主題域、可選螺旋複習詞），不綁定星期幾。有新文法盲點時會自動插隊到佇列最前；每次打包成功後自動消耗 1 個單元，隊伍空了會再補下一輪。
 2. **餵給任意 AI 生成 JSON**：
    將產出的 `scripts/today_prompt.md` 貼給任一 AI 模型（首次使用可一併附上本文件 `docs/04_DAILY_GENERATOR_SPEC.md`），並將 AI 回傳的純 JSON 存成 `scripts/raw_pack.json`。
 3. **再執行一次相同指令（自動校驗、打包、清理暫存）**：
    ```bash
-   node scripts/pack.mjs 今日標準包   # 或 node scripts/pack.mjs 週末深度包
+   node scripts/pack.mjs 今日學習   # 或 node scripts/pack.mjs 週末學習
    ```
-   通過後會自動產出 `data/packs/YYYY-MM-DD.json`（週末版為 `YYYY-MM-DD-weekend.json`，自動標記 `_examLong: true`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`，並清理暫存檔。
-   > 校驗門檻：單篇對話出現 **2 輪**話語標記開場會發出 `WARNING` 提醒，**≥ 3 輪**則直接退件並輸出修正指令；單行說明超過 40 字亦會發出 `WARNING`。
+   通過後會自動產出 `data/packs/YYYY-MM-DD.json`（**同天再跑一次會自動順延為 `YYYY-MM-DD-2.json`、`YYYY-MM-DD-3.json` 且 ID 不重複**，方便超前進度或一次補多天；週末版為 `YYYY-MM-DD-weekend.json`，自動標記 `_examLong: true`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`，並清理暫存檔。
+   > 若真的要覆寫當天第一份包，可加上 `--overwrite`。
+   > 校驗門檻：單篇對話出現 **2 輪**話語標記開場會發出 `WARNING` 提醒，**≥ 3 輪**則直接退件並輸出修正指令；近期教材已出現過的開場標記會輸出柔和 `INFO` 提醒（不退件）；單行說明超過 40 字亦會發出 `WARNING`。
 4. **推送上線**：依終端機提示執行 `git add data/ scripts/cooling_ledger.json && git commit && git push origin main`，App 開啟時就會自動背景匯入。
 
 > 💡 若想中途重抽或手動清除暫存，可執行 `node scripts/pack.mjs --clean`。
 
 ### 4.2 底層分步指令（進階／自動化串接用）
-* **今日標準包**：
+* **今日學習**：
   1. `node scripts/generator_lottery.mjs`（首次可加 `--import-backup <backup.json>`）
   2. 將生成結果（`{ readings, listenings, dramas, words }`）存成 `scripts/raw_pack.json`
-  3. `node scripts/validate_and_pack.mjs --input scripts/raw_pack.json`
-* **週末深度包**：
+  3. `node scripts/validate_and_pack.mjs --input scripts/raw_pack.json`（選配 `--overwrite`）
+* **週末學習**：
   1. `node scripts/generator_lottery.mjs --weekend`
   2. 將生成結果（`{ longReadings, longListenings }`）存成 `scripts/raw_pack.json`
   3. `node scripts/validate_and_pack.mjs --input scripts/raw_pack.json --weekend`

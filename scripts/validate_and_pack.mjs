@@ -30,7 +30,7 @@ function loadRecentOpeners(currentDateStr, maxPacks = 5) {
   const recent = new Map();
   if (!fs.existsSync(PACKS_DIR)) return recent;
   const files = fs.readdirSync(PACKS_DIR)
-    .filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f !== `${currentDateStr}.json`)
+    .filter(f => /^\d{4}-\d{2}-\d{2}(?:-\d+)?\.json$/.test(f))
     .sort()
     .slice(-maxPacks);
 
@@ -265,14 +265,36 @@ function validateLongListening(ll, idx, errors) {
   });
 }
 
+function resolveDailyPackSlot(dateStr, overwrite = false) {
+  if (overwrite) {
+    return { seq: 1, packFile: `${dateStr}.json`, packId: `pack_${dateStr}`, idSuffix: '' };
+  }
+  let seq = 1;
+  while (seq < 100) {
+    const file = seq === 1 ? `${dateStr}.json` : `${dateStr}-${seq}.json`;
+    if (!fs.existsSync(path.join(PACKS_DIR, file))) {
+      return {
+        seq,
+        packFile: file,
+        packId: seq === 1 ? `pack_${dateStr}` : `pack_${dateStr}_${seq}`,
+        idSuffix: seq === 1 ? '' : `_${seq}`
+      };
+    }
+    seq++;
+  }
+  const ts = Date.now();
+  return { seq, packFile: `${dateStr}-${ts}.json`, packId: `pack_${dateStr}_${ts}`, idSuffix: `_${ts}` };
+}
+
 function main() {
   const args = process.argv.slice(2);
   const inIdx = args.indexOf('--input');
   const dateIdx = args.indexOf('--date');
   const isWeekend = args.includes('--weekend');
   const skipOpenerCheck = args.includes('--skip-opener-check');
+  const overwrite = args.includes('--overwrite');
   if (inIdx === -1 || !args[inIdx + 1]) {
-    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend] [--skip-opener-check]');
+    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend] [--skip-opener-check] [--overwrite]');
     process.exit(1);
   }
 
@@ -401,6 +423,10 @@ function main() {
     ? readJson(LEDGER_PATH)
     : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
 
+  if (!fs.existsSync(PACKS_DIR)) fs.mkdirSync(PACKS_DIR, { recursive: true });
+  const slot = resolveDailyPackSlot(dateStr, overwrite);
+  const ymd = dateStr.replace(/-/g, '');
+
   const existingKeys = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
   const cleanWords = [];
   rawWords.forEach((w, idx) => {
@@ -412,7 +438,7 @@ function main() {
       type: 'word',
       batchDay: rest.batchDay || 1,
       sources: Array.isArray(rest.sources) && rest.sources.length ? rest.sources : ['vocab_daily'],
-      id: rest.id || `w_${dateStr.replace(/-/g, '')}_${idx}_${nk.replace(/\s+/g, '_')}`,
+      id: rest.id || `w_${ymd}${slot.idSuffix}_${idx}_${nk.replace(/\s+/g, '_')}`,
       ...rest,
       normKey: nk,
       addedDate: dateStr,
@@ -423,7 +449,7 @@ function main() {
 
   const idbBlobs = {};
   const readingHistory = readings.map((r, i) => {
-    const id = `reading_${dateStr.replace(/-/g, '')}_${i + 1}`;
+    const id = `reading_${ymd}${slot.idSuffix}_${i + 1}`;
     const idbKey = `hist_reading_${id}`;
     idbBlobs[idbKey] = deriveReadingBlob(r);
     return {
@@ -440,7 +466,7 @@ function main() {
   });
 
   const listeningHistory = listenings.map((l, i) => ({
-    id: `listening_${dateStr.replace(/-/g, '')}_${i + 1}`,
+    id: `listening_${ymd}${slot.idSuffix}_${i + 1}`,
     savedAt: dateStr,
     title: l.title,
     _examLong: false,
@@ -452,7 +478,7 @@ function main() {
   }));
 
   const dramaHistory = dramas.map((d, i) => ({
-    id: `drama_${dateStr.replace(/-/g, '')}_${i + 1}`,
+    id: `drama_${ymd}${slot.idSuffix}_${i + 1}`,
     savedAt: dateStr,
     title: d.episode_title || d.title || `Micro-Drama ${dateStr}`,
     _examLong: false,
@@ -478,8 +504,7 @@ function main() {
     _idbBlobs: idbBlobs
   };
 
-  if (!fs.existsSync(PACKS_DIR)) fs.mkdirSync(PACKS_DIR, { recursive: true });
-  const packFile = `${dateStr}.json`;
+  const packFile = slot.packFile;
   const packPath = path.join(PACKS_DIR, packFile);
   fs.writeFileSync(packPath, JSON.stringify(packPayload, null, 2));
 
@@ -487,11 +512,12 @@ function main() {
   const manifest = fs.existsSync(MANIFEST_PATH)
     ? readJson(MANIFEST_PATH)
     : { version: 1, updatedAt: new Date().toISOString(), packs: [] };
-  const packId = `pack_${dateStr}`;
+  const packId = slot.packId;
   manifest.packs = (manifest.packs || []).filter(p => p.id !== packId);
   manifest.packs.push({
     id: packId,
     date: dateStr,
+    seq: slot.seq,
     file: packFile,
     counts: {
       words: cleanWords.length,
@@ -505,6 +531,9 @@ function main() {
 
   // Update cooling_ledger.json
   ledger.normKeys = Array.from(existingKeys);
+  if (!overwrite && Array.isArray(ledger.plannedQueue) && ledger.plannedQueue.length > 0) {
+    ledger.plannedQueue.shift();
+  }
   ledger.lastUpdated = new Date().toISOString();
   readingHistory.forEach((rh, i) => {
     ledger.recentHistory.reading.unshift({
