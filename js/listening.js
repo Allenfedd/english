@@ -633,6 +633,8 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         voice_locales: [res.speakers?.A?.accent || 'en-GB', res.speakers?.B?.accent || 'en-AU'],
         persona_dynamic: div.pickedSeed?.persona || '',
         topic: res.title || '',
+        topic_angle: div.pickedSeed?.topic || '',
+        setting_city: div.pickedSeed?.settingCity || '',
         conflict_type: div.pickedSeed?.conflict || '',
         vibe: div.pickedSeed?.vibe || '',
         characters: [res.speakers?.A?.name, res.speakers?.B?.name].filter(Boolean),

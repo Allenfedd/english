@@ -57,6 +57,8 @@ if (args.includes('--clean')) {
 
 const backupIdx = args.indexOf('--import-backup');
 const backupPath = backupIdx !== -1 ? args[backupIdx + 1] : null;
+const stateIdx = args.indexOf('--import-state');
+const stateArg = stateIdx !== -1 ? args[stateIdx + 1] : null;
 const modeLabel = isWeekend ? '週末學習' : '今日學習';
 
 // Step 2: 若 raw_pack.json 已存在，執行校驗與打包
@@ -83,6 +85,9 @@ const lotteryArgs = [path.join(SCRIPTS_DIR, 'generator_lottery.mjs')];
 if (isWeekend) lotteryArgs.push('--weekend');
 if (backupPath) {
   lotteryArgs.push('--import-backup', backupPath);
+}
+if (stateArg) {
+  lotteryArgs.push('--import-state', stateArg);
 }
 
 execFileSync(process.execPath, lotteryArgs, { cwd: ROOT, stdio: 'inherit' });

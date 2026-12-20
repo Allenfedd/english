@@ -556,6 +556,8 @@ Return strict JSON ONLY matching this exact schema:
         voice_locales: [data.speakers?.A?.accent || 'en-US', data.speakers?.B?.accent || 'en-GB'],
         persona_dynamic: div.pickedSeed?.persona || '',
         topic: data.episode_title || '',
+        topic_angle: div.pickedSeed?.topic || '',
+        setting_city: div.pickedSeed?.settingCity || '',
         conflict_type: div.pickedSeed?.conflict || '',
         vibe: div.pickedSeed?.vibe || '',
         characters: [data.speakers?.A?.name, data.speakers?.B?.name].filter(Boolean),

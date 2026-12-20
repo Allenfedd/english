@@ -3461,6 +3461,8 @@ window.DTCore = (() => {
         voice_locales: Array.isArray(metaTags.voice_locales) ? metaTags.voice_locales.filter(Boolean) : [],
         persona_dynamic: String(metaTags.persona_dynamic || '').trim(),
         topic: String(metaTags.topic || '').trim(),
+        topic_angle: String(metaTags.topic_angle || '').trim(),
+        setting_city: String(metaTags.setting_city || '').trim(),
         conflict_type: String(metaTags.conflict_type || '').trim(),
         vibe: String(metaTags.vibe || '').trim(),
         characters: Array.isArray(metaTags.characters) ? metaTags.characters.filter(Boolean) : [],
@@ -3593,7 +3595,10 @@ window.DTCore = (() => {
 
     // 2. Pick persona, names, topic, conflict, vibe (or flip from previous meta_tags)
     const flip = options.flipFromMeta && typeof options.flipFromMeta === 'object' ? options.flipFromMeta : null;
-    const recentTopics = recent8.map(h => h.topic).filter(Boolean);
+    const recentTopics = recent8.map(h => h.topic_angle || h.topic).filter(Boolean);
+    const recentCities = new Set(recent8.slice(0, 4).map(h => h.setting_city).filter(Boolean));
+    const recentVibes = new Set(recent8.slice(0, 3).map(h => h.vibe).filter(Boolean));
+    const recentConflicts = new Set(recent8.slice(0, 4).map(h => h.conflict_type).filter(Boolean));
     const recentChars = [...new Set(recent8.flatMap(h => h.characters || []).filter(Boolean))];
     const recentIdioms = [...new Set(recent8.flatMap(h => h.regional_idioms || []).filter(Boolean))];
 
@@ -3655,8 +3660,11 @@ window.DTCore = (() => {
       : pickRandom(freshNames.length >= 2 ? freshNames : DIVERSITY_MATRIX.NAME_POOL, 2);
 
     const conflictPool = DIVERSITY_MATRIX.NARRATIVE_CONFLICTS[mod] || DIVERSITY_MATRIX.NARRATIVE_CONFLICTS.listening;
-    const conflict = pickRandom(conflictPool, 1)[0];
-    const vibe = homeSeed?.vibe || pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
+    const freshConflicts = conflictPool.filter(c => !recentConflicts.has(c));
+    const conflict = pickRandom(freshConflicts.length ? freshConflicts : conflictPool, 1)[0];
+    const vibePool = DIVERSITY_MATRIX.VIBE_FILTERS || [];
+    const freshVibes = vibePool.filter(v => !recentVibes.has(v.id) && !recentVibes.has(v.label));
+    const vibe = homeSeed?.vibe || pickRandom(freshVibes.length ? freshVibes : vibePool, 1)[0];
     if (homeSeed) _pinnedHomeSeed = null;
 
     // Main-theme = 1 guardrail: skip cultural habit cue when vibe already carries dry_humor; otherwise ~35% subtle cue
@@ -3669,7 +3677,8 @@ window.DTCore = (() => {
 
     // 3. Constraint Budget = 1 (Grammar Mission OR 1 Map Blindspot/Unseen OR 1 Vault Familiar Item)
     const cityPool = DIVERSITY_MATRIX.SETTING_CITIES?.[effectiveLocales[0]] || ['Seattle', 'London'];
-    const settingCity = pickRandom(cityPool, 1)[0];
+    const freshCities = cityPool.filter(c => !recentCities.has(c));
+    const settingCity = pickRandom(freshCities.length ? freshCities : cityPool, 1)[0];
     const REGIONAL_EXPR_BANK = DIVERSITY_MATRIX.REGIONAL_EXPR_BANK || {};
     const pickedRegionalPool = effectiveLocales
       .flatMap(loc => REGIONAL_EXPR_BANK[loc] || REGIONAL_EXPR_BANK['en-US'] || []);

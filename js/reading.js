@@ -575,6 +575,8 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         voice_locales: div.pickedSeed?.locales || ['en-US'],
         persona_dynamic: div.pickedSeed?.persona || '',
         topic: res.title || '',
+        topic_angle: div.pickedSeed?.topic || '',
+        setting_city: div.pickedSeed?.settingCity || '',
         conflict_type: div.pickedSeed?.conflict || '',
         vibe: div.pickedSeed?.vibe || '',
         characters: div.pickedSeed?.names || [],

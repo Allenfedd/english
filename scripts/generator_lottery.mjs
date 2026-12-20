@@ -69,7 +69,7 @@ function getCultureCue(locale) {
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : '';
 }
 
-function resolveAccentAndCity(baseAccent, sameRegion = false) {
+function resolveAccentAndCity(baseAccent, sameRegion = false, recentCities = new Set()) {
   const primaryLoc = baseAccent?.locales?.[0] || 'en-US';
   const effectiveLocales = sameRegion ? [primaryLoc, primaryLoc] : (baseAccent?.locales || ['en-US', 'en-GB']);
   const primaryFlag = String(baseAccent?.label || '').split(' × ')[0] || primaryLoc;
@@ -77,7 +77,10 @@ function resolveAccentAndCity(baseAccent, sameRegion = false) {
     ? { ...baseAccent, locales: effectiveLocales, label: `${primaryFlag}（同區雙人）` }
     : baseAccent;
   const cityPool = SETTING_CITIES[effectiveLocales[0]] || ['Seattle', 'London'];
-  const settingCity = cityPool[Math.floor(Math.random() * cityPool.length)];
+  const freshCities = cityPool.filter(c => !recentCities.has(c));
+  const poolToPick = freshCities.length ? freshCities : cityPool;
+  const settingCity = poolToPick[Math.floor(Math.random() * poolToPick.length)];
+  recentCities.add(settingCity);
   return { accentPair, settingCity };
 }
 
@@ -130,17 +133,38 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
-function ingestBackupIntoLedger(ledger, backupPath) {
-  const backup = readJsonSafe(backupPath, null);
-  if (!backup) return;
+function ingestStatePayloadIntoLedger(ledger, payload) {
+  if (!payload || typeof payload !== 'object') return false;
   const keySet = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
-  if (Array.isArray(backup.words)) {
-    backup.words.forEach(w => {
+  const extraKeys = Array.isArray(payload.extraNormKeys) ? payload.extraNormKeys : [];
+  extraKeys.forEach(raw => {
+    const k = normalizeKey(raw);
+    if (k) keySet.add(k);
+  });
+  if (Array.isArray(payload.words)) {
+    payload.words.forEach(w => {
       const k = normalizeKey(w?.normKey || w?.word || '');
       if (k) keySet.add(k);
     });
   }
   ledger.normKeys = Array.from(keySet);
+  if (payload.grammarMapState && typeof payload.grammarMapState === 'object') {
+    ledger.grammarMapState = payload.grammarMapState;
+  }
+  if (payload.grammarStats && typeof payload.grammarStats === 'object') {
+    ledger.grammarStats = payload.grammarStats;
+  }
+  return true;
+}
+
+function ingestBackupIntoLedger(ledger, backupPath) {
+  const backup = readJsonSafe(backupPath, null);
+  if (!backup) return;
+  ingestStatePayloadIntoLedger(ledger, {
+    words: backup.words,
+    grammarMapState: backup._vaults?.dt_grammar_map_state || backup.grammarMapState,
+    grammarStats: backup.grammarStats
+  });
   const gh = backup._vaults?.dt_gen_history || backup.genHistory;
   if (gh && typeof gh === 'object') {
     ['reading', 'listening', 'drama'].forEach(mod => {
@@ -149,17 +173,12 @@ function ingestBackupIntoLedger(ledger, backupPath) {
       }
     });
   }
-  if (backup._vaults?.dt_grammar_map_state) {
-    ledger.grammarMapState = backup._vaults.dt_grammar_map_state;
-  }
-  if (backup.grammarStats) {
-    ledger.grammarStats = backup.grammarStats;
-  }
 }
 
 function main() {
   const args = process.argv.slice(2);
   const importIdx = args.indexOf('--import-backup');
+  const importStateIdx = args.indexOf('--import-state');
   const ledger = readJsonSafe(LEDGER_PATH, {
     version: 1,
     lastUpdated: null,
@@ -173,6 +192,19 @@ function main() {
     ingestBackupIntoLedger(ledger, path.resolve(args[importIdx + 1]));
     ledger.lastUpdated = new Date().toISOString();
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
+  }
+  if (importStateIdx !== -1 && args[importStateIdx + 1]) {
+    const rawArg = args[importStateIdx + 1];
+    let parsed = null;
+    if (rawArg.trim().startsWith('{')) {
+      try { parsed = JSON.parse(rawArg); } catch {}
+    } else {
+      parsed = readJsonSafe(path.resolve(rawArg), null);
+    }
+    if (ingestStatePayloadIntoLedger(ledger, parsed)) {
+      ledger.lastUpdated = new Date().toISOString();
+      fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
+    }
   }
 
   // Also scan existing data/packs/*.json for absolute normKey dedup
@@ -241,13 +273,21 @@ function main() {
 
   const recentAllChars = new Set();
   const recentPersonas = new Set();
+  const recentCities = new Set();
+  const recentVibes = new Set();
+  const recentAngles = new Set();
+  const recentIdioms = new Set();
   const recentTitles = { reading: [], listening: [], drama: [] };
   ['reading', 'listening', 'drama'].forEach(mod => {
     const list = (ledger.recentHistory?.[mod] || []).slice(0, 8);
     list.forEach(item => {
       if (item?.topic) recentTitles[mod].push(item.topic);
+      if (item?.topic_angle) recentAngles.add(item.topic_angle);
       if (item?.persona_dynamic) recentPersonas.add(item.persona_dynamic);
+      if (item?.setting_city) recentCities.add(item.setting_city);
+      if (item?.vibe) recentVibes.add(item.vibe);
       (item?.characters || []).forEach(c => recentAllChars.add(c));
+      (item?.regional_idioms || []).forEach(idExpr => recentIdioms.add(String(idExpr).replace(/\s*\([^)]*\)\s*$/, '').trim()));
     });
   });
 
@@ -268,18 +308,33 @@ function main() {
     || pickRandom(casualAccents.filter(a => a.id !== listen1BaseAccent.id), 1)[0];
   const dramaBaseAccent = (activeUnit && casualAccents.find(a => a.id === activeUnit.dramaAccentId)) || pickRandom(casualAccents, 1)[0];
 
-  const l1Resolved = resolveAccentAndCity(listen1BaseAccent, personas[0].sameRegion);
-  const l2Resolved = resolveAccentAndCity(listen2BaseAccent, personas[1].sameRegion);
-  const d1Resolved = resolveAccentAndCity(dramaBaseAccent, personas[2].sameRegion);
+  const l1Resolved = resolveAccentAndCity(listen1BaseAccent, personas[0].sameRegion, recentCities);
+  const l2Resolved = resolveAccentAndCity(listen2BaseAccent, personas[1].sameRegion, recentCities);
+  const d1Resolved = resolveAccentAndCity(dramaBaseAccent, personas[2].sameRegion, recentCities);
+
+  const pickFreshTopic = (domainPool) => {
+    const fresh = domainPool.filter(t => !recentAngles.has(t));
+    const chosen = pickRandom(fresh.length ? fresh : domainPool, 1)[0];
+    recentAngles.add(chosen);
+    return chosen;
+  };
 
   const pickVibeLabel = () => {
-    const v = pickRandom(VIBE_FILTERS, 1)[0];
-    return v?.label || String(v || '');
+    const fresh = VIBE_FILTERS.filter(v => !recentVibes.has(v.label) && !recentVibes.has(v.id));
+    const v = pickRandom(fresh.length ? fresh : VIBE_FILTERS, 1)[0];
+    const lbl = v?.label || String(v || '');
+    recentVibes.add(lbl);
+    return lbl;
   };
 
   const getIdiomsForLocales = (locales) => {
-    const pool = Array.from(new Set(locales)).flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => `${expr} (${loc})`));
-    return pickRandom(pool, 4);
+    const pool = Array.from(new Set(locales)).flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => ({ raw: expr, label: `${expr} (${loc})` })));
+    const fresh = pool.filter(item => !recentIdioms.has(item.raw));
+    const usePool = fresh.length >= 4 ? fresh : pool;
+    return pickRandom(usePool, 4).map(x => {
+      recentIdioms.add(x.raw);
+      return x.label;
+    });
   };
 
   if (isWeekend) {
@@ -294,7 +349,7 @@ function main() {
         examType: readType,
         level: 'B2',
         useNews: weekendNews,
-        topicAngle: pickRandom([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace], 1)[0],
+        topicAngle: pickFreshTopic([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace]),
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 6)
       },
@@ -309,7 +364,7 @@ function main() {
         cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
         vibe: pickVibeLabel(),
         positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
-        topicAngle: pickRandom([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture], 1)[0],
+        topicAngle: pickFreshTopic([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture]),
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.listening.slice(0, 6)
       }
@@ -328,11 +383,11 @@ function main() {
   const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
 
   const domainZh = { workplace: '職場', slang: '日常', culture: '文化' };
-  const r1Topic = pickRandom(TOPIC_DOMAINS.culture, 1)[0];
-  const r2Topic = pickRandom(TOPIC_DOMAINS.workplace, 1)[0];
-  const l1Topic = pickRandom(TOPIC_DOMAINS.workplace, 1)[0];
-  const l2Topic = pickRandom(TOPIC_DOMAINS.slang, 1)[0];
-  const d1Topic = pickRandom(TOPIC_DOMAINS[dramaDomain] || TOPIC_DOMAINS.slang, 1)[0];
+  const r1Topic = pickFreshTopic(TOPIC_DOMAINS.culture);
+  const r2Topic = pickFreshTopic(TOPIC_DOMAINS.workplace);
+  const l1Topic = pickFreshTopic(TOPIC_DOMAINS.workplace);
+  const l2Topic = pickFreshTopic(TOPIC_DOMAINS.slang);
+  const d1Topic = pickFreshTopic(TOPIC_DOMAINS[dramaDomain] || TOPIC_DOMAINS.slang);
 
   const seed = {
     mode: 'daily',

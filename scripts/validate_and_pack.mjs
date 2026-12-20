@@ -7,6 +7,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const LEDGER_PATH = path.join(ROOT, 'scripts', 'cooling_ledger.json');
 const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
 const PACKS_DIR = path.join(ROOT, 'data', 'packs');
+const SEED_PATH = path.join(ROOT, 'scripts', 'today_seed.json');
 
 const VALID_GRAMMAR_IDS = new Set(
   Array.from({ length: 24 }, (_, i) => `G${String(i + 1).padStart(2, '0')}`)
@@ -14,6 +15,14 @@ const VALID_GRAMMAR_IDS = new Set(
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function readSeedSafe() {
+  try {
+    return fs.existsSync(SEED_PATH) ? readJson(SEED_PATH) : null;
+  } catch {
+    return null;
+  }
 }
 
 function assert(cond, msg, errors) {
@@ -378,9 +387,28 @@ function main() {
     const ledger = fs.existsSync(LEDGER_PATH)
       ? readJson(LEDGER_PATH)
       : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
+    const seedData = readSeedSafe();
+    const wkReadSeed = seedData?.mode === 'weekend' ? (seedData.longReading || {}) : {};
+    const wkListenSeed = seedData?.mode === 'weekend' ? (seedData.longListening || {}) : {};
     ledger.lastUpdated = new Date().toISOString();
-    readingHistory.forEach(rh => ledger.recentHistory.reading.unshift({ topic: rh.title, savedAt: dateStr }));
-    listeningHistory.forEach(lh => ledger.recentHistory.listening.unshift({ topic: lh.title, savedAt: dateStr }));
+    readingHistory.forEach((rh, i) => ledger.recentHistory.reading.unshift({
+      topic: rh.title,
+      topic_angle: wkReadSeed.topicAngle || '',
+      savedAt: dateStr,
+      grammar_ids: longReadings[i]?.grammar_ids || (wkReadSeed.targetGrammar?.id ? [wkReadSeed.targetGrammar.id] : [])
+    }));
+    listeningHistory.forEach((lh, i) => ledger.recentHistory.listening.unshift({
+      topic: lh.title,
+      topic_angle: wkListenSeed.topicAngle || '',
+      accent_pair: wkListenSeed.accentPair?.id || '',
+      setting_city: wkListenSeed.settingCity || '',
+      persona_dynamic: wkListenSeed.persona || '',
+      vibe: wkListenSeed.vibe || '',
+      characters: Array.isArray(wkListenSeed.speakers) ? wkListenSeed.speakers : [],
+      regional_idioms: Array.isArray(wkListenSeed.positiveIdiomCandidates) ? wkListenSeed.positiveIdiomCandidates : [],
+      savedAt: dateStr,
+      grammar_ids: longListenings[i]?.grammar_ids || (wkListenSeed.targetGrammar?.id ? [wkListenSeed.targetGrammar.id] : [])
+    }));
     ['reading', 'listening'].forEach(m => { ledger.recentHistory[m] = (ledger.recentHistory[m] || []).slice(0, 20); });
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
 
@@ -534,30 +562,49 @@ function main() {
   if (!overwrite && Array.isArray(ledger.plannedQueue) && ledger.plannedQueue.length > 0) {
     ledger.plannedQueue.shift();
   }
+  const seedData = readSeedSafe();
+  const rSeeds = (seedData?.mode === 'daily' && Array.isArray(seedData.reading)) ? seedData.reading : [];
+  const lSeeds = (seedData?.mode === 'daily' && Array.isArray(seedData.listening)) ? seedData.listening : [];
+  const dSeed = (seedData?.mode === 'daily' && seedData.drama) ? seedData.drama : {};
   ledger.lastUpdated = new Date().toISOString();
   readingHistory.forEach((rh, i) => {
+    const rs = rSeeds[i] || {};
     ledger.recentHistory.reading.unshift({
       topic: rh.title,
+      topic_angle: rs.topicAngle || '',
       savedAt: dateStr,
-      grammar_ids: readings[i].grammar_ids || []
+      grammar_ids: readings[i].grammar_ids || (rs.targetGrammar?.id ? [rs.targetGrammar.id] : [])
     });
   });
   listeningHistory.forEach((lh, i) => {
+    const ls = lSeeds[i] || {};
     const sp = listenings[i].speakers || {};
     ledger.recentHistory.listening.unshift({
       topic: lh.title,
-      savedAt: dateStr,
+      topic_angle: ls.topicAngle || '',
+      accent_pair: ls.accentPair?.id || '',
+      setting_city: ls.settingCity || '',
+      persona_dynamic: ls.persona || '',
+      vibe: ls.vibe || listenings[i]._scene_card?.vibe || '',
       characters: Object.values(sp).map(x => x?.name).filter(Boolean),
-      grammar_ids: listenings[i].grammar_ids || []
+      regional_idioms: Array.isArray(ls.positiveIdiomCandidates) ? ls.positiveIdiomCandidates : [],
+      savedAt: dateStr,
+      grammar_ids: listenings[i].grammar_ids || (ls.targetGrammar?.id ? [ls.targetGrammar.id] : [])
     });
   });
   dramaHistory.forEach((dh, i) => {
     const sp = dramas[i].speakers || {};
     ledger.recentHistory.drama.unshift({
       topic: dh.title,
-      savedAt: dateStr,
+      topic_angle: dSeed.topicAngle || '',
+      accent_pair: dSeed.accentPair?.id || '',
+      setting_city: dSeed.settingCity || '',
+      persona_dynamic: dSeed.persona || '',
+      vibe: dSeed.vibe || dramas[i]._scene_card?.vibe || '',
       characters: Object.values(sp).map(x => x?.name).filter(Boolean),
-      grammar_ids: dramas[i].grammar_ids || []
+      regional_idioms: Array.isArray(dSeed.positiveIdiomCandidates) ? dSeed.positiveIdiomCandidates : [],
+      savedAt: dateStr,
+      grammar_ids: dramas[i].grammar_ids || (dSeed.targetGrammar?.id ? [dSeed.targetGrammar.id] : [])
     });
   });
   ['reading', 'listening', 'drama'].forEach(m => {
