@@ -325,15 +325,41 @@ function buildPromptMarkdown(seed) {
     ? seed.blockedNormKeysSample.join(', ')
     : '(none yet)';
 
-  const readingPrompts = seed.reading.map(r => `### ${r.slot} (${r.track} · ${r.level})
+  const readingStyleMap = {
+    DAILY: 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.',
+    IELTS: 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.',
+    TOEIC: 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
+  };
+
+  const readingPrompts = seed.reading.map(r => {
+    const wordRange = r.level === 'B1' ? '220-300' : (r.level === 'B2' ? '250-380' : '280-420');
+    const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
+    return `### ${r.slot} (${r.track} · ${r.level})
 - Topic / Angle: ${r.topicAngle}
 - Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
-  Generate a ${r.track} reading passage (${r.level}, ${r.level === 'B1' ? '160-220' : '220-320'} words, 3 paragraphs) grounded in "${r.topicAngle}" and naturally illustrating [${r.targetGrammar.id}] ${r.targetGrammar.title}.
-  Start JSON with "_angle_card" FIRST, then "sentences", then "summary_zh". Keep punctuation at the END of each chunk, align "lit_zh" '/' count strictly with chunks.length - 1, mark ONLY core S+V in "core_idx", use unified "highlights" with "roles", use "answerIndex" on "questions", and omit "paragraphs", "vocab_glossary", and "meta_tags".`).join('\n\n');
+  Generate a ${r.track} reading passage (${r.level} level, ${wordRange} words, 3 paragraphs) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
+  ${styleRule}
+  Ground the angle in "${r.topicAngle}" and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.
+  CRITICAL RULES:
+  1. ANGLE CARD FIRST: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés; place "summary_zh" AFTER "sentences".
+  2. Keep punctuation attached to the END of each chunk so chunks.join(" ") reconstructs the exact sentence. Mark ONLY core S+V chunk(s) in "core_idx" (never all chunks).
+  3. "lit_zh" must align "/" count strictly with "chunks" (chunks.length - 1 slashes). Set "nat_zh": null if virtually identical to "lit_zh".
+  4. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (2-3 "blocker" for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
+  5. For "questions", output "answerIndex" (0-based), "evidence_sentence_idx" (0-based), and "evidence_quote".
+  6. Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx". Do NOT output "paragraphs" or "meta_tags".`;
+  }).join('\n\n');
 
-  const listeningPrompts = seed.listening.map(l => `### ${l.slot} (${l.track} · ${l.level})
+  const listeningFormatMap = {
+    TOEIC: 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal.',
+    IELTS: 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
+    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (4 natural podcast/cafe segments, ~45-55 words each, ~60s total, with 4 dictation blanks). Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms), plus 2-3 comprehension questions.'
+  };
+
+  const listeningPrompts = seed.listening.map(l => {
+    const formatRule = listeningFormatMap[l.track] || listeningFormatMap.CASUAL;
+    return `### ${l.slot} (${l.track} · ${l.level})
 - Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
 - Persona Dynamic: ${l.persona}
 - Vibe: ${l.vibe}
@@ -342,10 +368,19 @@ function buildPromptMarkdown(seed) {
 - Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
-  Generate a realistic ${l.track} listening dialogue (${l.level}) between ${l.speakers[0]} (${l.accentPair.locales[0]}) and ${l.speakers[1]} (${l.accentPair.locales[1]}).
-  Start JSON with "_scene_card" FIRST. Output "cloze_words" (verbatim 1-3 word substrings from each segment's "text"), use "answerIndex" on "toeic_questions" and "part5_quiz", keep "xray_highlights[].exact_quote" verbatim, and omit "cloze_template" and "meta_tags".`).join('\n\n');
+  Generate a realistic ${l.track} listening practice pack (${l.level} level) between ${l.speakers[0]} (${l.accentPair.locales[0]}) and ${l.speakers[1]} (${l.accentPair.locales[1]}).
+  ${formatRule}
+  Ground the conversation in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.
+  CRITICAL RULES:
+  1. Fill "_scene_card" FIRST; keep both speakers' ages, roles, and relationship 100% consistent without over-dramatizing.
+  2. In each segment, "cloze_words" MUST contain 2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text". Do NOT output "cloze_template" or "meta_tags".
+  3. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
+  4. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
+  5. Include "real_life_uses" (2-3 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
+  }).join('\n\n');
 
   const d = seed.drama;
+  const dramaSpec = d.level === 'B2' ? { turns: '8', wordsRange: '130-170' } : { turns: '6', wordsRange: '80-110' };
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
 - Persona Dynamic: ${d.persona}
@@ -355,8 +390,14 @@ function buildPromptMarkdown(seed) {
 - Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
-  Write a natural micro-drama dialogue (${d.level}) where Role B (${d.speakers[1]}) weaves in the target words and [${d.targetGrammar.id}] naturally.
-  Start JSON with "_scene_card" FIRST, place "episode_summary" AFTER "dialogue", leave Role A's "acting_cue_zh" and "l2_anti_literal_hint" as "", fill Role B's cues, include "bonus_improv_line", and omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
+  Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
+  Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Speaker B (${d.speakers[1]}) MUST naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice and carry the target vocabulary.
+  CRITICAL RULES:
+  1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
+  2. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
+  3. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
+  4. Include "bonus_improv_line" spoken by Speaker A at the end.
+  5. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
 
   return `# Daily Pack Generation Prompts (${seed.date})
 
@@ -386,7 +427,8 @@ ${dramaPrompt}
 ---
 
 ## New Vocabulary (10–15 B1–C1 Words)
-- Extract/curate 10–15 high-value B1–C1 words (no A1–A2 filler, no \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
+- Curate 10–15 practical high-value English vocabulary items (difficulty mix: ~70% B1, ~20% B2, ~10% C1; NEVER include A1–A2 basic words; no \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
+- For spoken/colloquial items (\`"register": "口語"\`), make \`exampleEn\` sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). For formal items (\`"register": "正式"\`), keep crisp TOEIC/IELTS C1 formality.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
 `;

@@ -27,9 +27,14 @@
 ## 3. 各模組瘦身 Schema 與硬性約束
 
 ### 3.1 精讀（`reading` × 2 篇）
+* **字數與軌道文風（對齊 `js/config.js` & `js/reading.js`）**：
+  - `B1`：**220–300 字**｜`B2`：**250–380 字**（皆為 3 段）。
+  - **`DAILY`**：寫得像 *The Atlantic*、*The Economist* 或機智的 *Substack* 專欄（道地用字、生動慣用語、零教科書感）；附 2–3 題理解與語氣推論選擇題。
+  - **`IELTS`**：Academic/General 明確論證結構；附 3 題（**至少含 1 題 `TFNG` 與同義替換陷阱**）。
+  - **`TOEIC`**：真實跨國商務備忘錄／公告／報告；附 3 題 Part 7 推論與同義替換選擇題。
 * **順序規定**：`_angle_card` 必須為第一個 key；`summary_zh` 置於 `sentences` 之後。
 * **斷詞與直譯對齊**：`chunks` 標點必須黏在 chunk 尾端（`chunks.join(" ")` 還原原文）；`lit_zh` 的 `/` 數量必須嚴格等於 `chunks.length - 1`；`core_idx` 只標記核心 S+V chunk（不可全選）。
-* **單一 `highlights`**：輸出 5–8 筆，以 `roles` 分流（`"blocker"` / `"glossary"` / `"collocation"` / `"curated"`）。
+* **單一 `highlights`**：輸出 5–8 筆，以 `roles` 分流（含 **2–3 筆 `"blocker"`** 給讀前暖身，與 **3–5 筆 `"curated"`** 必填 `casual_alt`、`reason_badge`、`why_used_zh`）。
 * **題目與長難句**：`questions[]` 統一用 `answerIndex`（0-based）+ `evidence_sentence_idx`；`xray_sentences[]` 填 `sentence_idx`（0-based）。
 * **省略欄位**：不要輸出 `paragraphs`、`vocab_glossary`（由打包腳本自動衍生寫入 `_idbBlobs`）或 `meta_tags`。
 
@@ -85,18 +90,96 @@
 }
 ```
 
-### 3.2 精聽（`listening` × 2 篇）
-* **順序規定**：`_scene_card` 必須為第一個 key。
-* **挖空欄位**：每段只輸出 `cloze_words: string[]`（2–3 個逐字抄自該段 `text` 的 1–3 字片語），**不要輸出 `cloze_template` 或 `meta_tags`**。
-* **選擇題與重點**：`toeic_questions[]` 與 `part5_quiz` 統一用 `answerIndex`；`xray_highlights[].exact_quote` 必須逐字出現在對應 `seg_id` 的 `text` 中。
+### 3.2 精聽（`listening` × 2 篇，對齊 `js/listening.js`）
+* **軌道規格與題型**：
+  - **`TOEIC`**：Part 3 對話（3–4 段、每段 ~55–75 字），3 題具挑戰性的同義替換與反轉陷阱選擇題。
+  - **`IELTS`**：Section 3 學術討論（4–5 段、每段 ~65–85 字），筆記挖空（4 格、1 字答案、含經典干擾與自我修正陷阱）。
+  - **`CASUAL`**：Podcast／咖啡廳聊天（4 段、每段 ~45–55 字、4 格聽寫挖空）；把口語片語／連音語塊放入 `ielts_notes.bullets` 挖空，並於 `xray_highlights` 標註連音弱讀（`"trap"`）、口語轉折（`"signpost"`）與道地慣用語（`"paraphrase"`），另附 2–3 題理解選擇題。
+* **順序與約束**：`_scene_card` 必須為第一個 key；每段只輸出 `cloze_words: string[]`（2–3 個逐字抄自該段 `text` 的 1–3 字片語），**不要輸出 `cloze_template` 或 `meta_tags`**；`toeic_questions[]` 與 `part5_quiz` 統一用 `answerIndex`；`xray_highlights[].exact_quote` 必須逐字出現在對應 `seg_id` 的 `text` 中；`real_life_uses` 必填 2–3 組日常 2-line 小對話，並附 `connected_speech` 與 `turning_points`。
 
-### 3.3 微短劇（`drama` × 1 集）
-* **順序規定**：`_scene_card` 必須為第一個 key；`episode_summary` 置於 `dialogue` 之後。
-* **演戲與目標字詞**：目標字詞集中在 Speaker B；Role A 的 `acting_cue_zh` 與 `l2_anti_literal_hint` **留空 `""`**，Role B 必填；結尾必填 `bonus_improv_line`。
+```json
+{
+  "_scene_card": { "relationship": "", "friction_or_goal": "", "vibe": "" },
+  "title": "",
+  "track": "TOEIC | IELTS | CASUAL",
+  "level": "B1 | B2",
+  "register_tone": "",
+  "grammar_ids": ["G16"],
+  "speakers": {
+    "A": { "name": "", "accent": "en-GB", "accent_label": "🇬🇧 英國" },
+    "B": { "name": "", "accent": "en-AU", "accent_label": "🇦🇺 澳洲" }
+  },
+  "segments": [
+    {
+      "seg_id": "s1",
+      "speaker": "A",
+      "text": "",
+      "cloze_words": ["exact 1-3 word phrase"],
+      "pronunciation_breakdown": "🎧 40字內連音弱讀提示",
+      "portable_pattern": {
+        "grammar_tag": "#句型標籤", "grammar_node_id": "G16", "formula": "",
+        "why_used_zh": "", "anti_literal_tip_zh": "",
+        "portable_examples": [
+          { "scene": "職場", "en": "", "zh": "" },
+          { "scene": "日常", "en": "", "zh": "" }
+        ]
+      },
+      "part5_quiz": {
+        "question": "", "options": ["A", "B", "C", "D"], "answerIndex": 0, "tip": "25字內"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "expr": "", "lemma": "", "pos": "", "zh": "",
+      "collocation": "", "casual_alt": "",
+      "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
+      "grammar_node_id": "G16", "why_used_zh": "", "roles": ["glossary", "curated"]
+    }
+  ],
+  "toeic_questions": [{ "q_id": "Q1", "question": "", "options": ["A", "B", "C", "D"], "answerIndex": 0, "answer_seg_id": "s2" }],
+  "ielts_notes": { "topic_heading": "", "bullets": [{ "b_id": "B1", "prefix": "", "blank_answer": "", "accepted_variants": [""], "suffix": "", "answer_seg_id": "s2" }] },
+  "xray_highlights": [{ "seg_id": "s2", "type": "signpost|trap|paraphrase", "exact_quote": "", "note_zh": "" }],
+  "real_life_uses": [{ "phrase": "", "meaning_zh": "", "tone_tag": "", "plain_alt": "", "prompt_en": "", "prompt_zh": "", "reply_en": "", "reply_zh": "" }],
+  "connected_speech": [{ "phrase": "", "sound_hint": "", "tip_zh": "" }],
+  "turning_points": [{ "signal": "", "explanation_zh": "" }]
+}
+```
+
+### 3.3 微短劇（`drama` × 1 集，對齊 `js/drama.js`）
+* **篇幅規格**：`B1` 為 **6 回合、80–110 字**；`B2` 為 **8 回合、130–170 字**（交替 `A, B, A, B...`）。
+* **順序規定**：`_scene_card` 必須為第一個 key；`episode_summary`（90 字內）置於 `dialogue` 之後。
+* **演戲與目標字詞**：目標字詞與目標文法（至少 2 次）集中在 Speaker B；Role A 的 `acting_cue_zh` 與 `l2_anti_literal_hint` **留空 `""`**，Role B 必填（情緒＋語速＋重音詞；防直譯提示）；結尾必填 `bonus_improv_line`。
 * **省略欄位**：不要輸出 `used_target_words`、`used_target_idioms`、`has_target_grammar` 或 `meta_tags`。
 
-### 3.4 新單字（`words` × 10–15 個）
-* 難度鎖定 **B1–C1**（嚴禁 A1–A2 基礎字），不可與去重帳本 `normKey` 重複。
+```json
+{
+  "_scene_card": { "relationship": "", "friction_or_goal": "", "vibe": "" },
+  "episode_title": "",
+  "mode": "single",
+  "register_tone": "",
+  "speakers": {
+    "A": { "name": "", "gender": "M|F", "accent": "en-US", "accent_label": "🇺🇸 美國" },
+    "B": { "name": "", "gender": "M|F", "accent": "en-GB", "accent_label": "🇬🇧 英國" }
+  },
+  "target_words": [],
+  "target_idioms": [],
+  "grammar_ids": ["G20"],
+  "core_idiom": { "phrase": "", "zh_def": "", "register_contrast": "普通平替：...", "collocation_chunk": "" },
+  "bonus_idioms": [{ "phrase": "逐字相符dialogue[].en", "nuance_zh": "", "plain_alt": "", "collocation_chunk": "" }],
+  "dialogue": [
+    { "turn": 1, "speaker": "A", "emotion_zh": "2-6字", "acting_cue_zh": "", "l2_anti_literal_hint": "", "en": "", "zh": "" },
+    { "turn": 2, "speaker": "B", "emotion_zh": "2-6字", "acting_cue_zh": "情緒＋語速＋重音", "l2_anti_literal_hint": "防直譯提示", "en": "", "zh": "" }
+  ],
+  "episode_summary": "90字內劇情總結",
+  "bonus_improv_line": { "speaker": "A", "en": "", "zh": "" },
+  "curated_picks": []
+}
+```
+
+### 3.4 新單字（`words` × 10–15 個，對齊 `js/vocab.js`）
+* 難度比例鎖定 **70% B1 / 20% B2 / 10% C1**（嚴禁 A1–A2 基礎字），不可與去重帳本 `normKey` 重複。
+* `"register": "口語"` 時，`exampleEn` 必須像 30 歲母語者在 Slack / Podcast 上的真實口語（自然縮寫、零教科書腔）；`"register": "正式"` 時保持精準 TOEIC/IELTS C1 正式度。
 * 每筆含：`word`, `pos`, `level`, `track`, `register`, `enDef`, `zhDef`, `collocation`, `synonyms`, `exampleEn`, `exampleZh`。
 * **禁止輸出**：`srsBox`、`nextReviewDate`、`modeLevel`。
 
