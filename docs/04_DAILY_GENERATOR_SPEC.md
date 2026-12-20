@@ -185,18 +185,44 @@
 
 ---
 
-## 4. 驗證與發布指令（Repo 內工作流）
+## 4. 外部產包器操作指南（一鍵腳本與底層指令）
 
-### 平日標準包（2 精讀 + 2 精聽 + 1 微短劇 + 10–15 新字）
-1. 抽籤產生今日 Seed：`node scripts/generator_lottery.mjs`（首次可加 `--import-backup <backup.json>`）。
-2. 將生成結果（`{ readings, listenings, dramas, words }`）存成 `scripts/raw_pack.json`。
-3. 執行校驗與打包：`node scripts/validate_and_pack.mjs --input scripts/raw_pack.json`。
-4. 腳本會自動產生 `data/packs/YYYY-MM-DD.json`（含 `_backupFormat: "dt_english_os_v6"`、`mode: "merge"`、`hasAudio: false`、`customMission: null` 與 `_idbBlobs`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`。
+本流程為純本機 Node.js 腳本，**不限任何 AI 模型**（Claude / ChatGPT / Gemini 皆可使用）。
 
-### 週末深讀包（獨立執行 `--weekend`：1 長篇閱讀 + 1 長篇聽力）
-1. 抽籤：`node scripts/generator_lottery.mjs --weekend`。
-2. 將生成結果（`{ longReadings, longListenings }`）存成 `scripts/raw_pack.json`。
-3. 校驗打包：`node scripts/validate_and_pack.mjs --input scripts/raw_pack.json --weekend`（產出 `data/packs/YYYY-MM-DD-weekend.json`，自動標記 `_examLong: true` 供 App 週末模式唯讀播放）。
+### 4.1 一鍵簡化腳本（推薦：`scripts/pack.mjs`）
+只要輸入 **`平日標準包`** 或 **`週末深度包`**（也支援 `daily` / `weekend`），腳本會自動判斷目前處於「抽籤」還是「校驗打包」階段：
+
+1. **第一次執行（抽籤並組裝 Prompt）**：
+   ```bash
+   # 平日標準包（2 精讀 + 2 精聽 + 1 微短劇 + 10–15 新字）
+   node scripts/pack.mjs 平日標準包
+
+   # 週末深度包（1 長篇閱讀 + 1 長篇聽力）
+   node scripts/pack.mjs 週末深度包
+
+   # （選配）同步 App 最新學習紀錄與去重帳本時，加上 --import-backup
+   node scripts/pack.mjs 平日標準包 --import-backup ~/Downloads/backup.json
+   ```
+2. **餵給任意 AI 生成 JSON**：
+   將產出的 `scripts/today_prompt.md` 貼給任一 AI 模型（首次使用可一併附上本文件 `docs/04_DAILY_GENERATOR_SPEC.md`），並將 AI 回傳的純 JSON 存成 `scripts/raw_pack.json`。
+3. **再執行一次相同指令（自動校驗、打包、清理暫存）**：
+   ```bash
+   node scripts/pack.mjs 平日標準包   # 或 node scripts/pack.mjs 週末深度包
+   ```
+   通過後會自動產出 `data/packs/YYYY-MM-DD.json`（週末版為 `YYYY-MM-DD-weekend.json`，自動標記 `_examLong: true`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`，並清理暫存檔。
+4. **推送上線**：依終端機提示執行 `git add data/ scripts/cooling_ledger.json && git commit && git push origin main`，App 開啟時就會自動背景匯入。
+
+> 💡 若想中途重抽或手動清除暫存，可執行 `node scripts/pack.mjs --clean`。
+
+### 4.2 底層分步指令（進階／自動化串接用）
+* **平日標準包**：
+  1. `node scripts/generator_lottery.mjs`（首次可加 `--import-backup <backup.json>`）
+  2. 將生成結果（`{ readings, listenings, dramas, words }`）存成 `scripts/raw_pack.json`
+  3. `node scripts/validate_and_pack.mjs --input scripts/raw_pack.json`
+* **週末深度包**：
+  1. `node scripts/generator_lottery.mjs --weekend`
+  2. 將生成結果（`{ longReadings, longListenings }`）存成 `scripts/raw_pack.json`
+  3. `node scripts/validate_and_pack.mjs --input scripts/raw_pack.json --weekend`
 
 ---
 
