@@ -7,6 +7,7 @@ const LEDGER_PATH = path.join(ROOT, 'scripts', 'cooling_ledger.json');
 const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
 const PACKS_DIR = path.join(ROOT, 'data', 'packs');
 const SEED_OUT_PATH = path.join(ROOT, 'scripts', 'today_seed.json');
+const PROMPT_OUT_PATH = path.join(ROOT, 'scripts', 'today_prompt.md');
 
 export function normalizeKey(str) {
   return String(str || '').toLowerCase().trim()
@@ -311,9 +312,84 @@ function main() {
   };
 
   fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(seed, null, 2));
+  const promptMd = buildPromptMarkdown(seed);
+  fs.writeFileSync(PROMPT_OUT_PATH, promptMd);
   console.log(`Generated seed for ${today} -> ${SEED_OUT_PATH}`);
+  console.log(`Generated prompt -> ${PROMPT_OUT_PATH}`);
   console.log(`Blocked normKeys in ledger: ${normKeySet.size}`);
   console.log(`Grammar targets: ${pickedGrammar.map(g => `${g.id}(${g.title})`).join(', ')}`);
+}
+
+function buildPromptMarkdown(seed) {
+  const avoidWords = seed.blockedNormKeysSample.length
+    ? seed.blockedNormKeysSample.join(', ')
+    : '(none yet)';
+
+  const readingPrompts = seed.reading.map(r => `### ${r.slot} (${r.track} · ${r.level})
+- Topic / Angle: ${r.topicAngle}
+- Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
+- Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}
+- Prompt Instruction:
+  Generate a ${r.track} reading passage (${r.level}, ${r.level === 'B1' ? '160-220' : '220-320'} words, 3 paragraphs) grounded in "${r.topicAngle}" and naturally illustrating [${r.targetGrammar.id}] ${r.targetGrammar.title}.
+  Start JSON with "_angle_card" FIRST, then "sentences", then "summary_zh". Keep punctuation at the END of each chunk, align "lit_zh" '/' count strictly with chunks.length - 1, mark ONLY core S+V in "core_idx", use unified "highlights" with "roles", use "answerIndex" on "questions", and omit "paragraphs", "vocab_glossary", and "meta_tags".`).join('\n\n');
+
+  const listeningPrompts = seed.listening.map(l => `### ${l.slot} (${l.track} · ${l.level})
+- Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
+- Persona Dynamic: ${l.persona}
+- Vibe: ${l.vibe}
+- Topic / Angle: ${l.topicAngle}
+- Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
+- Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
+- Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}
+- Prompt Instruction:
+  Generate a realistic ${l.track} listening dialogue (${l.level}) between ${l.speakers[0]} (${l.accentPair.locales[0]}) and ${l.speakers[1]} (${l.accentPair.locales[1]}).
+  Start JSON with "_scene_card" FIRST. Output "cloze_words" (verbatim 1-3 word substrings from each segment's "text"), use "answerIndex" on "toeic_questions" and "part5_quiz", keep "xray_highlights[].exact_quote" verbatim, and omit "cloze_template" and "meta_tags".`).join('\n\n');
+
+  const d = seed.drama;
+  const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
+- Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
+- Persona Dynamic: ${d.persona}
+- Vibe: ${d.vibe}
+- Topic / Angle: ${d.topicAngle}
+- Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
+- Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
+- Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}
+- Prompt Instruction:
+  Write a natural micro-drama dialogue (${d.level}) where Role B (${d.speakers[1]}) weaves in the target words and [${d.targetGrammar.id}] naturally.
+  Start JSON with "_scene_card" FIRST, place "episode_summary" AFTER "dialogue", leave Role A's "acting_cue_zh" and "l2_anti_literal_hint" as "", fill Role B's cues, include "bonus_improv_line", and omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
+
+  return `# Daily Pack Generation Prompts (${seed.date})
+
+> Full Schema & Field Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\`
+
+## System Baseline (\`coachProfile: 'min'\`)
+1. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese (never translate "mate" as 「夥伴」).
+2. STRICT ACCENT & LEXICAL ISOLATION: Match each speaker's vocabulary and spelling to their assigned region (do NOT restrict "gonna"/"wanna" to en-US).
+3. CONCISE UI LENGTH CAP: Keep every single-line note/explanation crisp and under 40 Traditional Chinese characters.
+4. ANTI-CLICHÉ: Never use "How are you? I'm fine.", "Furthermore", "Moreover", "In conclusion", or uplifting magazine clichés.
+
+---
+
+## Reading (2 Passages)
+${readingPrompts}
+
+---
+
+## Listening (2 Dialogues)
+${listeningPrompts}
+
+---
+
+## Micro-Drama (1 Episode)
+${dramaPrompt}
+
+---
+
+## New Vocabulary (10–15 B1–C1 Words)
+- Extract/curate 10–15 high-value B1–C1 words (no A1–A2 filler, no \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
+- **STRICT DEDUP — Do NOT include any of these existing normKeys**:
+  ${avoidWords}
+`;
 }
 
 main();
