@@ -201,7 +201,7 @@ window.DTSpeaking = (() => {
     const candidates = keys.filter(k => !recentSet.has(k));
     const pool = candidates.length ? candidates : keys;
     // Prefer A2+ / B1 seeds first when user's default level is A2+
-    const defLvl = window.DTConfig?.get('UI_PREFS.defaultReadingLevel', 'A2+') || 'A2+';
+    const defLvl = 'A2+';
     const levelMatched = defLvl === 'A2+'
       ? pool.filter(k => (missions[k]?.level || '') === 'A2+' || (missions[k]?.level || '') === 'B1')
       : pool;
@@ -398,7 +398,7 @@ window.DTSpeaking = (() => {
       const wordTotal = (s.words || []).filter(w => w.type !== 'sentence_fix').length;
       const idiomTotal = C().getIdiomVault ? C().getIdiomVault().length : 0;
       const grammarVaultTotal = (s.words || []).filter(w => w.type === 'sentence_fix').length + (C().getGrammarVault ? C().getGrammarVault().length : 0);
-      const curDisplayLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || m.level || 'A2+';
+      const curDisplayLevel = m.level || 'A2+';
 
       root.innerHTML = `
         <div class="space-y-4">
@@ -1449,7 +1449,7 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
   function openCustomModal() {
     const lvlEl = document.getElementById('custom-scenario-level');
     if (lvlEl) {
-      lvlEl.value = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
+      lvlEl.value = 'A2+';
     }
     document.getElementById('modal-custom-scenario').classList.remove('hidden');
   }

@@ -15,7 +15,7 @@ window.DTListening = (() => {
 
   let setupMode = null; // 'quick' | 'ai' (auto-defaults based on API key on first render)
   let examTrack = 'TOEIC'; // 'TOEIC' | 'IELTS' | 'CASUAL'
-  let examLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
+  let examLevel = 'A2+';
   let casualLength = 'medium'; // 'short' (~30s) | 'medium' (~60s) | 'long' (~2m)
   let topicPref = 'auto'; // 'auto' | 'news' | 'tech_biz' | 'psych_life' | 'society_trend' | 'travel_culture'
   let customKeyword = '';
@@ -118,8 +118,7 @@ window.DTListening = (() => {
   }
 
   function assignSmartCasting(data, forceReroll = false) {
-    const s = C().getState();
-    const strategy = s.accentStrategy || 'ai_random';
+    const strategy = 'ai_random';
     const track = ['TOEIC', 'IELTS', 'CASUAL'].includes(data.track) ? data.track : 'TOEIC';
     const speakers = data.speakers || {};
     const keys = Object.keys(speakers);
@@ -183,7 +182,7 @@ window.DTListening = (() => {
   function assignExamLongVoices(data) {
     if (!data || !Array.isArray(data.sets)) return;
     const track = data.examType === 'toeic_sets' ? 'TOEIC' : 'IELTS';
-    const userStrat = C().getState().accentStrategy || 'ai_random';
+    const userStrat = 'ai_random';
     const baseAccent = data.accent === 'GB' ? 'en-GB' : 'en-US';
     data.sets.forEach(set => {
       if (!Array.isArray(set.speakers) || !set.speakers.length) {

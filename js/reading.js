@@ -15,7 +15,7 @@ window.DTReading = (() => {
 
   let entryMode = 'ai'; // 'ai' | 'custom'
   let aiTrack = 'IELTS';
-  let aiLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
+  let aiLevel = 'A2+';
   let topicPref = 'auto';
   let customKeyword = '';
   let customSimplify = false;
@@ -24,7 +24,7 @@ window.DTReading = (() => {
 
   // Scaffold & 0-Token System TTS Reader state
   let scaffoldMode = 'highlight'; // 'full' | 'structure' | 'highlight'
-  let stage1ZhBlurred = window.DTConfig ? (window.DTConfig.get('UI_PREFS.blurStage1Zh', true) !== false) : true;
+  let stage1ZhBlurred = true;
   let peekedSentenceIdx = new Set();
   let shownNatZhIdx = new Set();
   let activeSentenceGloss = null; // { sIdx, term, lemma, zh, hl }
@@ -343,7 +343,7 @@ window.DTReading = (() => {
     isDailyCustom = dailyMode;
     const hasCompact = Array.isArray(upgraded?.sentences) && upgraded.sentences.length > 0;
     scaffoldMode = hasCompact ? resolveDefaultScaffoldForLevel(upgraded?.level || aiLevel) : 'highlight';
-    stage1ZhBlurred = window.DTConfig ? (window.DTConfig.get('UI_PREFS.blurStage1Zh', true) !== false) : true;
+    stage1ZhBlurred = true;
     peekedSentenceIdx = new Set();
     shownNatZhIdx = new Set();
     activeSentenceGloss = null;
@@ -437,10 +437,7 @@ window.DTReading = (() => {
       const lvlProfile = window.DTConfig?.getLevelProfile ? window.DTConfig.getLevelProfile(aiLevel) : null;
       const wordMin = lvlProfile?.wordRange?.[0] || (isA2Plus ? 120 : 250);
       const wordMax = lvlProfile?.wordRange?.[1] || (isA2Plus ? 180 : 380);
-      const thinkingOverride = window.DTConfig?.get('UI_PREFS.thinkingLevelOverride', 'auto') || 'auto';
-      const resolvedThinking = thinkingOverride !== 'auto'
-        ? thinkingOverride
-        : (lvlProfile?.thinkingLevel || (isA2Plus || aiLevel === 'B1' ? 'low' : 'medium'));
+      const resolvedThinking = lvlProfile?.thinkingLevel || (isA2Plus || aiLevel === 'B1' ? 'low' : 'medium');
       const resolvedMaxTokens = lvlProfile?.maxOutputTokens || ((isA2Plus || aiLevel === 'B1') ? 8192 : 12288);
 
       const isDaily = aiTrack === 'DAILY';

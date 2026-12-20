@@ -4,7 +4,6 @@
 window.DTCore = (() => {
   const STORAGE_KEY = 'dual_track_english_os_v6';
   const API_KEY_STORAGE = 'dual_track_gemini_api_key';
-  const MODEL_STORAGE = 'dual_track_gemini_model';
   const FONT_SCALE_STORAGE = 'dual_track_font_scale_v6';
   const LOADED_PACKS_KEY = 'dt_loaded_packs';
   const GIST_ID_KEY = 'dt_gist_sync_id';
@@ -189,8 +188,6 @@ window.DTCore = (() => {
       targetExamDate: getDefaultExamDate(),
       dayMode: getDefaultDayMode(),
       activeTab: 'today',
-      accentStrategy: 'ai_random', // ai_random | exam_pool | global_pool | locked_single
-      lockedVoiceName: '',
       // Core positive metrics
       activeDates: [],
       spokenDate: today,
@@ -966,24 +963,11 @@ window.DTCore = (() => {
     else safeStorageSet(API_KEY_STORAGE, k);
   }
   function getSelectedModel() {
-    const saved = safeStorageGet(MODEL_STORAGE);
-    return MODELS.some(m => m.id === saved) ? saved : 'gemini-4-hydrogen';
+    return 'gemini-4-hydrogen';
   }
-  function saveSelectedModel(modelId) {
-    if (MODELS.some(m => m.id === modelId)) safeStorageSet(MODEL_STORAGE, modelId);
-  }
+  function saveSelectedModel() {}
 
   function getAccentPromptInstruction() {
-    const strat = state.accentStrategy || 'ai_random';
-    if (strat === 'exam_pool') {
-      return 'Accent strategy: Exam Pool ONLY. Assign each speaker an accent strictly from ["en-US", "en-GB", "en-AU", "en-CA"] with matching accent_label (e.g. "🇬🇧 英國", "🇺🇸 美國", "🇦🇺 澳洲", "🇨🇦 加拿大") and authentic local phrasing.';
-    }
-    if (strat === 'global_pool') {
-      return 'Accent strategy: Global Workplace Pool. Assign each speaker an accent from ["en-US", "en-GB", "en-AU", "en-CA", "en-IN", "en-IE", "en-ZA"] with matching accent_label and authentic local phrasing.';
-    }
-    if (strat === 'locked_single') {
-      return 'Accent strategy: Single Accent. Assign speakers "en-US" with accent_label "🇺🇸 美國" and natural American phrasing.';
-    }
     return 'Accent strategy: AI Contextual Choice. Pick realistic international accents from ["en-US", "en-GB", "en-AU", "en-CA", "en-IE", "en-IN"] matching the scenario, with matching accent_label (e.g. "🇬🇧 英國") and authentic local expressions.';
   }
 
@@ -2356,9 +2340,7 @@ window.DTCore = (() => {
     }
   }
 
-  /* ---- Weekend / Deep Mode State (dt_weekend_state_v1) ---- */
-  const WEEKEND_STATE_KEY = 'dt_weekend_state_v1';
-
+  /* ---- Weekend / Deep Mode State (stored in state.weekendState) ---- */
   function getIsoWeekId(d = new Date()) {
     const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
     const dayNum = dt.getUTCDay() || 7;
@@ -2376,13 +2358,13 @@ window.DTCore = (() => {
       steps: { review: false, longListening: false, longReading: false, backup: false },
       completedMinutes: null
     };
-    let raw = null;
-    try {
-      const txt = localStorage.getItem(WEEKEND_STATE_KEY);
-      if (txt) raw = JSON.parse(txt);
-    } catch (e) { raw = null; }
+    const s = getState();
+    const raw = (s && s.weekendState && typeof s.weekendState === 'object') ? s.weekendState : null;
     if (!raw || raw.weekId !== curWeek) {
-      try { localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(def)); } catch (e) {}
+      if (s) {
+        s.weekendState = def;
+        saveState();
+      }
       return def;
     }
     return {
@@ -2393,7 +2375,10 @@ window.DTCore = (() => {
   }
 
   function saveWeekendState(wk) {
-    try { localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(wk)); } catch (e) {}
+    const s = getState();
+    if (!s) return;
+    s.weekendState = wk;
+    saveState();
   }
 
   function touchWeekendStart() {
@@ -3579,13 +3564,10 @@ window.DTCore = (() => {
     const recent8 = history.slice(0, 8);
     const s = getState();
 
-    // 1. Respect state.accentStrategy (and options.examSafeOnly) when picking accent pair
-    const strat = s.accentStrategy || 'ai_random';
+    // 1. Respect options.examSafeOnly when picking accent pair
     let accentPool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
-    if (strat === 'exam_pool' || options.examSafeOnly) {
+    if (options.examSafeOnly) {
       accentPool = accentPool.filter(p => p.examSafe);
-    } else if (strat === 'locked_single') {
-      accentPool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音', examSafe: true, slangHints: 'Natural American English' }];
     }
     const recentAccents = new Set(recent8.map(h => h.accent_pair).filter(Boolean));
     const freshAccents = accentPool.filter(p => !recentAccents.has(p.id));
@@ -3777,11 +3759,7 @@ window.DTCore = (() => {
 
   function getHomeDiversityPreview() {
     if (!_pinnedHomeSeed) {
-      const s = getState();
-      const strat = s.accentStrategy || 'ai_random';
-      let pool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
-      if (strat === 'exam_pool') pool = pool.filter(p => p.examSafe);
-      else if (strat === 'locked_single') pool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音' }];
+      const pool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
       const accentPair = pickRandom(pool, 1)[0] || pool[0];
       const vibe = pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
       _pinnedHomeSeed = { accentPair, vibe };
@@ -3791,11 +3769,7 @@ window.DTCore = (() => {
 
   function swapHomeDiversityPreview() {
     const curId = _pinnedHomeSeed?.accentPair?.id;
-    const s = getState();
-    const strat = s.accentStrategy || 'ai_random';
-    let pool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
-    if (strat === 'exam_pool') pool = pool.filter(p => p.examSafe);
-    else if (strat === 'locked_single') pool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音' }];
+    const pool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
     const others = pool.filter(p => p.id !== curId);
     const accentPair = pickRandom(others.length ? others : pool, 1)[0] || pool[0];
     const vibe = pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
@@ -3844,7 +3818,6 @@ window.DTCore = (() => {
         if (val !== null) idbBlobs[rec.idbKey] = val;
       }
     }
-    const cfgKey = window.DTConfig?.OVERRIDE_STORAGE_KEY || 'dt_coach_config_overrides_v1';
     return {
       _backupFormat: 'dt_english_os_v6',
       _exportedAt: nowIso,
@@ -3853,11 +3826,9 @@ window.DTCore = (() => {
         dt_idiom_vault: readJsonKey(IDIOM_VAULT_KEY, []),
         dt_grammar_vault: readJsonKey(GRAMMAR_VAULT_KEY, []),
         dt_grammar_map_state: readJsonKey(GRAMMAR_MAP_STATE_KEY, {}),
-        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {}),
-        dt_weekend_state_v1: readJsonKey(WEEKEND_STATE_KEY, null)
+        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {})
       },
-      _idbBlobs: idbBlobs,
-      _coachConfig: readJsonKey(cfgKey, null)
+      _idbBlobs: idbBlobs
     };
   }
 
@@ -3871,7 +3842,6 @@ window.DTCore = (() => {
       const clone = JSON.parse(JSON.stringify(parsed));
       const vaults = clone._vaults && typeof clone._vaults === 'object' ? clone._vaults : null;
       const idbBlobs = clone._idbBlobs && typeof clone._idbBlobs === 'object' ? clone._idbBlobs : null;
-      const coachCfg = clone._coachConfig && typeof clone._coachConfig === 'object' ? clone._coachConfig : null;
       delete clone._vaults;
       delete clone._idbBlobs;
       delete clone._coachConfig;
@@ -3879,6 +3849,9 @@ window.DTCore = (() => {
       delete clone._exportedAt;
       if (Array.isArray(clone.words)) {
         clone.words = clone.words.map(stripLegacySrsFields);
+      }
+      if (!clone.weekendState && vaults?.dt_weekend_state_v1 && typeof vaults.dt_weekend_state_v1 === 'object') {
+        clone.weekendState = vaults.dt_weekend_state_v1;
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
       if (vaults) {
@@ -3894,19 +3867,10 @@ window.DTCore = (() => {
         if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
           localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
         }
-        if (vaults.dt_weekend_state_v1 && typeof vaults.dt_weekend_state_v1 === 'object') {
-          localStorage.setItem(WEEKEND_STATE_KEY, JSON.stringify(vaults.dt_weekend_state_v1));
-        }
       }
       if (idbBlobs) {
         const tasks = Object.keys(idbBlobs).map(k => (idbBlobs[k] != null ? storageAdapter.setBlob(k, idbBlobs[k]) : Promise.resolve()));
         if (opts.awaitBlobs) await Promise.all(tasks);
-      }
-      const cfgKey = window.DTConfig?.OVERRIDE_STORAGE_KEY || 'dt_coach_config_overrides_v1';
-      if (coachCfg) {
-        try { localStorage.setItem(cfgKey, JSON.stringify(coachCfg)); } catch (e) {}
-      } else if (opts.clearMissingConfig) {
-        try { localStorage.removeItem(cfgKey); } catch (e) {}
       }
     } finally {
       _isRestoringFromSync = prevRestore;
@@ -4067,7 +4031,6 @@ window.DTCore = (() => {
       IDIOM_VAULT_KEY,
       GRAMMAR_MAP_STATE_KEY,
       GEN_HISTORY_KEY,
-      WEEKEND_STATE_KEY,
       WORD_CACHE_KEY,
       GIST_LAST_SYNC_KEY,
       'dt_recent_speaking_missions',

@@ -397,7 +397,7 @@ window.DTVocab = (() => {
     render();
 
     const s = C().getState();
-    const userLvl = (window.DTConfig?.get('UI_PREFS.defaultReadingLevel', 'B1')) || 'B1';
+    const userLvl = 'B1';
     const existingSample = s.words.filter(w => w.type !== 'sentence_fix').slice(0, 120).map(w => w.word).join(', ');
     const trackBias = s.dayMode === 'toeic' ? 'mostly TOEIC business/workplace' : 'mostly IELTS/everyday practical';
     const mixSpec = userLvl === 'A2+'

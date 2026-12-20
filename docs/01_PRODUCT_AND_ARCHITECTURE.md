@@ -64,11 +64,41 @@
 
 ## 4. 資料儲存、雲端同步與合併匯入規格
 
-### `localStorage` 與 `IndexedDB` 鍵值
-* `dual_track_english_os_v6`：主學習狀態 JSON（`reading` 歷史透過 `idbKey` 指向 IndexedDB）。
-* `dt_coach_config_overrides_v1` / `dt_reading_scaffold_mode_v1` / `dt_idiom_vault` / `dt_grammar_vault` / `dt_grammar_map_state` / `dt_gen_history` / `dt_word_cache` / `dt_weekend_state_v1` / `dt_loaded_packs`。
-* `dual_track_gemini_api_key` / `dual_track_gemini_model` / `dual_track_font_scale_v6` / `dt_gist_sync_id` / `dt_gist_sync_token` / `dt_gist_last_sync`（高敏憑證與本機同步紀錄，**不納入備份匯出**）。
-* IndexedDB：`dt_english_data_v1`（`kv_blobs`，存放大篇精讀全文）、`dt_english_audio_cache_v1`（`clips`，存放 TTS WAV 快取，不納入備份匯出）。
+### `localStorage` 與 `IndexedDB` 鍵值總表（16 項 + 2 個 IndexedDB）
+
+#### 1. 學習資料（`resetAllLearningData()` 會清空）
+| Key | 用途 | 所在模組 |
+| --- | --- | --- |
+| `dual_track_english_os_v6` | 主學習狀態 JSON（含單字庫、歷史清單、統計與 **`weekendState`**） | `js/core.js` |
+| `dt_loaded_packs` | 已自動匯入之靜態教材包 ID 清單 | `js/core.js` |
+| `dt_grammar_vault` | 文法句型收藏庫 | `js/core.js` |
+| `dt_idiom_vault` | 口語語塊收藏庫 | `js/core.js` |
+| `dt_grammar_map_state` | 24 節點文法總地圖進度與 `blindspot` | `js/core.js` |
+| `dt_gen_history` | 精讀／精聽／微短劇生成冷卻歷史（含 `topic_angle` / `setting_city`） | `js/core.js` |
+| `dt_word_cache` | 點字查字典快取（上限 500 筆） | `js/core.js` |
+| `dt_gist_last_sync` | 上次 Gist 同步時間戳（24h 自動同步節流用） | `js/core.js` |
+| `dt_recent_speaking_missions` | 口說近期 3 個任務冷卻 | `js/speaking.js` |
+| `dt_s3_recent_starters` | 口說 Stage 3 近期 3 組開場句型冷卻 | `js/speaking.js` |
+| `dt_blob_fb_*` | IndexedDB 不可用時之 `localStorage` fallback | `js/core.js` |
+
+#### 2. 憑證與同步設定（重置時**保留**、不納入備份匯出）
+| Key | 用途 | 所在模組 |
+| --- | --- | --- |
+| `dual_track_gemini_api_key` | Gemini API Key | `js/core.js` |
+| `dt_gist_sync_id` | Secret Gist ID | `js/core.js` |
+| `dt_gist_sync_token` | GitHub Classic PAT（`gist` 權限） | `js/core.js` |
+
+#### 3. 偏好設定（重置時**保留**）
+| Key | 用途 | 所在模組 |
+| --- | --- | --- |
+| `dual_track_font_scale_v6` | 字體大小縮放 | `js/core.js` |
+| `dt_reading_scaffold_mode_v1` | 精讀鷹架顯示偏好 | `js/reading.js` |
+
+#### 4. IndexedDB（大容量儲存）
+| DB 名稱 / Store | 用途 | 重置行為 |
+| --- | --- | --- |
+| `dt_english_data_v1` (`kv_blobs`) | 大篇精讀全文／`vocab_glossary` blobs | `resetAllLearningData()` **會清空** |
+| `dt_english_audio_cache_v1` (`clips`) | 離線 AI TTS 語音 WAV 快取 | **保留**（獨立按鈕管理） |
 
 ### 雙軌雲端同步（純 GitHub 方案 C + B）
 * **方案 C（靜態教材自動分發）**：`data/manifest.json` 與 `data/packs/*.json`。App 啟動時自動背景 `fetch` 未載入之教材包並呼叫 `mergeBackupPayload()` 增量匯入，並記錄於 `dt_loaded_packs`。
@@ -76,9 +106,9 @@
 * **輕量產包狀態碼（`copyGeneratorStateCode`）**：免 Token／免下載檔案，一鍵複製 1–2 KB 之 `dt_gen_state_v1`（含 `grammarMapState`、`grammarStats` 與手動／查字新增之 `extraNormKeys`），可直接交給 `scripts/pack.mjs --import-state`。
 
 ### 手動匯出與雙模式匯入（`DTApp` + `DTCore`）
-* **匯出（`exportBackupJson`）**：透過 `buildBackupPayload()` 打包主狀態、`_idbBlobs`、`_vaults` 與 `_coachConfig`（格式標記 `dt_english_os_v6`）。
-* **模式 1：覆蓋還原（`restoreBackupPayload`）**：完整驗證並覆蓋本機資料後重新載入頁面。
-* **模式 2：合併匯入（`mergeBackupPayload`）**：**完全不覆蓋**既有進度、統計與設定（如 `dayNumber`、`todayDone`、`grammarStats`、`ttsQuotaStats`、`accentStrategy` 等），僅對學習內容做增量去重合併，亦相容只帶部分欄位的輕量增量 JSON：
+* **匯出（`exportBackupJson`）**：透過 `buildBackupPayload()` 打包主狀態（含 `weekendState`）、`_idbBlobs` 與 `_vaults`（格式標記 `dt_english_os_v6`）。
+* **模式 1：覆蓋還原（`restoreBackupPayload`）**：完整驗證並覆蓋本機資料後重新載入頁面（並相容舊備份內的 `dt_weekend_state_v1` 自動併入 `weekendState`）。
+* **模式 2：合併匯入（`mergeBackupPayload`）**：**完全不覆蓋**既有進度、統計與設定（如 `dayNumber`、`todayDone`、`grammarStats`、`ttsQuotaStats` 等），僅對學習內容做增量去重合併，亦相容只帶部分欄位的輕量增量 JSON：
   1. `words`：以 `normKey`（小寫、去連字號與多餘空白）去重，僅 `push` 新字，完全保留舊字的 `status`（`unreviewed` / `review` / `mastered`）與練習紀錄。
   2. `recentHistory`（`reading`、`listening`、`drama`、`speaking`）：以 `item.id` 去重，僅將新項目 `unshift` 至最前，保留舊紀錄狀態，並自動反推寫入 `dt_gen_history`。
   3. `_idbBlobs`：僅在本地 IndexedDB 該 `key` 不存在或為空時寫入，不清空既有資料。

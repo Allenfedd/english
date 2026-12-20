@@ -23,7 +23,7 @@ window.DTDrama = (() => {
 
   let dramaMode = 'sitcom'; // 'sitcom' (default) | 'single'
   let selectedScene = SCENE_TAGS[0].id;
-  let selectedLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
+  let selectedLevel = 'A2+';
   let practiceMode = 'broadcast'; // 'broadcast' | 'acting'
 
   let episode = null;

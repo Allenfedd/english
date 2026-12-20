@@ -115,14 +115,6 @@ window.DTVoice = (() => {
     if (!allEnglishVoices.length) {
       allEnglishVoices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
     }
-    try {
-      const isIOS = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && 'ontouchend' in document));
-      const st = window.DTCore?.getState?.();
-      if (isIOS && st && !st.lockedVoiceName && allEnglishVoices.length && scoreVoice(allEnglishVoices[0]) >= 65) {
-        st.lockedVoiceName = allEnglishVoices[0].name;
-      }
-    } catch (e) {}
-    populateLockedVoiceSelect();
     return allEnglishVoices;
   }
 
@@ -638,14 +630,7 @@ window.DTVoice = (() => {
     document.addEventListener('click', unlockIOSAudio, { passive: true });
   }
 
-  function populateLockedVoiceSelect() {
-    const sel = document.getElementById('locked-voice-select');
-    if (!sel) return;
-    const state = window.DTCore.getState();
-    sel.innerHTML = allEnglishVoices.length
-      ? allEnglishVoices.map(v => `<option value="${window.DTCore.escapeAttr(v.name)}" ${v.name === state.lockedVoiceName ? 'selected' : ''}>${window.DTCore.escapeHtml(v.name)} (${v.lang})</option>`).join('')
-      : `<option value="">系統預設英文語音</option>`;
-  }
+  function populateLockedVoiceSelect() {}
 
   // Silent fallback resolution: target locale -> en-GB -> en-US -> any en voice
   // Keep pitch strictly at 1.0 to avoid robotic/static pitch-shift artifacts
@@ -676,12 +661,6 @@ window.DTVoice = (() => {
 
   function pickVoiceForAccent(targetAccent, speakerIndex = 0, desiredGender = null, excludeVoiceNames = null) {
     if (!allEnglishVoices.length) refreshVoices();
-    const state = window.DTCore.getState();
-
-    if (state.accentStrategy === 'locked_single' && state.lockedVoiceName && speakerIndex === 0) {
-      const locked = allEnglishVoices.find(v => v.name === state.lockedVoiceName);
-      if (locked) return { voice: locked, pitch: 1.0 };
-    }
 
     const norm = (s) => normalizeLocale(s).toLowerCase();
     const want = norm(targetAccent);

@@ -2,8 +2,6 @@
    Dual-Track English OS v6 — Centralized Config & Coach Tuning Profiles
    ============================================================================ */
 window.DTConfig = (() => {
-  const OVERRIDE_STORAGE_KEY = 'dt_coach_config_overrides_v1';
-
   const DEFAULT_CONFIG = {
     LEVEL_PROFILES: {
       'A2+': {
@@ -133,67 +131,14 @@ window.DTConfig = (() => {
     },
 
     UI_PREFS: {
-      defaultReadingLevel: 'A2+',
-      defaultScaffoldMode: 'auto', // 'auto' | 'full' | 'structure' | 'highlight'
-      blurStage1Zh: true,
-      thinkingLevelOverride: 'auto' // 'auto' | 'low' | 'medium'
+      defaultScaffoldMode: 'auto' // 'auto' | 'full' | 'structure' | 'highlight'
     }
   };
 
-  function isPlainObject(val) {
-    return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
-  }
-
-  function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
-  function deepMerge(target, source) {
-    if (!isPlainObject(target) || !isPlainObject(source)) return target;
-    const out = { ...target };
-    Object.keys(source).forEach((k) => {
-      if (isPlainObject(source[k]) && isPlainObject(out[k])) {
-        out[k] = deepMerge(out[k], source[k]);
-      } else if (source[k] !== undefined) {
-        out[k] = Array.isArray(source[k]) ? [...source[k]] : source[k];
-      }
-    });
-    return out;
-  }
-
-  function loadOverrides() {
-    try {
-      const raw = localStorage.getItem(OVERRIDE_STORAGE_KEY);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      return isPlainObject(parsed) ? parsed : {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function saveOverrides(overrides) {
-    try {
-      if (!overrides || !Object.keys(overrides).length) {
-        localStorage.removeItem(OVERRIDE_STORAGE_KEY);
-      } else {
-        localStorage.setItem(OVERRIDE_STORAGE_KEY, JSON.stringify(overrides));
-      }
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function getMergedConfig() {
-    return deepMerge(deepClone(DEFAULT_CONFIG), loadOverrides());
-  }
-
   function get(path, fallback) {
-    const cfg = getMergedConfig();
-    if (!path) return cfg;
+    if (!path) return DEFAULT_CONFIG;
     const parts = String(path).split('.');
-    let cur = cfg;
+    let cur = DEFAULT_CONFIG;
     for (let i = 0; i < parts.length; i++) {
       if (cur == null || typeof cur !== 'object' || !(parts[i] in cur)) {
         return fallback;
@@ -201,23 +146,6 @@ window.DTConfig = (() => {
       cur = cur[parts[i]];
     }
     return cur === undefined ? fallback : cur;
-  }
-
-  function setOverride(path, value) {
-    const parts = String(path || '').split('.').filter(Boolean);
-    if (!parts.length) return false;
-    const next = loadOverrides();
-    let cur = next;
-    for (let i = 0; i < parts.length - 1; i++) {
-      if (!isPlainObject(cur[parts[i]])) cur[parts[i]] = {};
-      cur = cur[parts[i]];
-    }
-    cur[parts[parts.length - 1]] = value;
-    return saveOverrides(next);
-  }
-
-  function resetOverrides() {
-    return saveOverrides({});
   }
 
   function getLevelProfile(level) {
@@ -231,13 +159,8 @@ window.DTConfig = (() => {
   }
 
   return {
-    OVERRIDE_STORAGE_KEY,
     DEFAULT_CONFIG,
     get,
-    getMergedConfig,
-    getOverrides: loadOverrides,
-    setOverride,
-    resetOverrides,
     getLevelProfile,
     getScaffoldProfile
   };

@@ -376,10 +376,10 @@
         </button>
       </div>
 
-      <!-- 1. AI Coach Connection & Model Selector -->
+      <!-- 1. AI Coach Connection -->
       <div class="p-4 rounded-2xl space-y-3" style="background:var(--elevated);">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold" style="color:var(--accent);">AI 連線與模型</span>
+          <span class="text-xs font-bold" style="color:var(--accent);">AI 連線設定</span>
           <span id="api-key-badge" class="text-[10px] px-2 py-0.5 rounded-full" style="background:var(--card);color:var(--muted);">未設定</span>
         </div>
 
@@ -395,91 +395,26 @@
               style="background:var(--accent);color:var(--accent-fg);">儲存</button>
           </div>
         </div>
-
-        <div class="space-y-1.5">
-          <label class="text-[11px]" style="color:var(--muted);">首選模型（額度滿時自動降級備援）</label>
-          <select id="drawer-model-select" onchange="DTApp.onModelChange(this.value)"
-            class="w-full rounded-xl px-3 py-2 text-xs font-mono outline-none" style="background:var(--card);color:var(--fg);">
-          </select>
-        </div>
-        <div id="api-conn-status" class="text-[11px]" style="color:var(--muted);">儲存 Key 後將自動測試連線</div>
+        <div id="api-conn-status" class="text-[11px]" style="color:var(--muted);">儲存 Key 後將自動測試連線（預設主力模型自動降級備援）</div>
       </div>
 
-      <!-- 2. Smart Voice Router & Accent Strategy -->
-      <div class="p-4 rounded-2xl space-y-3" style="background:var(--elevated);">
-        <div class="text-xs font-bold" style="color:var(--accent);">口音分配策略</div>
-
-        <div class="space-y-1.5">
-          <select id="drawer-accent-strategy" onchange="DTApp.onAccentStrategyChange(this.value)"
-            class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
-            <option value="ai_random">AI 依情境隨機決定（預設）</option>
-            <option value="exam_pool">考試口音池（美／英／澳／加）</option>
-            <option value="global_pool">全球實戰池（含印度／愛爾蘭／南非）</option>
-            <option value="locked_single">鎖定單一口音</option>
-          </select>
-        </div>
-
-        <div id="locked-voice-wrap" class="space-y-1.5 hidden">
-          <label class="text-[11px]" style="color:var(--muted);">指定本機語音</label>
-          <select id="locked-voice-select" onchange="DTApp.onLockedVoiceChange(this.value)"
-            class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);"></select>
-        </div>
-
-        <details class="pt-0.5">
-          <summary class="text-[11px] cursor-pointer select-none" style="color:var(--muted);">進階語音測試</summary>
-          <div class="mt-2 space-y-1.5">
-            <button onclick="DTVoice.speak('Honestly, let us grab a quick coffee and iron out the timeline together.', {accent:'en-GB', rate:1.0})"
-              class="btn-press w-full py-2 rounded-xl text-xs" style="background:var(--card);color:var(--fg-soft);">試聽系統語音（英式示範）</button>
-            <div class="text-[10px] font-mono truncate" style="color:var(--muted);">目前語音：<span id="voice-diag-label">尚未播放</span></div>
-            <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
-              <button id="btn-test-transcribe" onclick="DTApp.testTranscribe1()"
-                class="btn-press w-full py-2 rounded-xl text-xs font-medium" style="background:var(--card);color:var(--accent-hover);">
-                🎙️ Transcribe 1 漏字照妖鏡測試（錄 4 秒）
-              </button>
-              <div id="transcribe-test-result" class="hidden p-2 rounded-xl text-[11px] font-en leading-relaxed" style="background:var(--card);color:var(--fg-soft);"></div>
-            </div>
-          </div>
-        </details>
-      </div>
-
-      <!-- 2.5 Coach Tuning Panel (Collapsible, 4 Daily-Feel Knobs) -->
+      <!-- 2. Voice & STT Diagnostics -->
       <details class="p-4 rounded-2xl" style="background:var(--elevated);">
         <summary class="text-xs font-bold cursor-pointer select-none flex items-center justify-between" style="color:var(--accent);">
-          <span>⚙️ 教練微調面板</span>
+          <span>🎙️ 進階語音測試</span>
           <span class="text-[10px] font-normal" style="color:var(--muted);">點擊展開</span>
         </summary>
-        <div class="mt-3 space-y-2.5 text-xs">
-          <div class="space-y-1">
-            <label class="text-[11px]" style="color:var(--muted);">預設精讀難度</label>
-            <select id="cfg-reading-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.defaultReadingLevel', this.value)"
-              class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
-              <option value="A2+">A2+ 暖身（預設 · 120–180 字短篇）</option>
-              <option value="B1">B1 進階</option>
-              <option value="B2">B2 職場</option>
-              <option value="C1">C1 學術</option>
-            </select>
+        <div class="mt-3 space-y-1.5">
+          <button onclick="DTVoice.speak('Let us grab a quick coffee and iron out the timeline together.', {accent:'en-GB', rate:1.0})"
+            class="btn-press w-full py-2 rounded-xl text-xs" style="background:var(--card);color:var(--fg-soft);">試聽系統語音（英式示範）</button>
+          <div class="text-[10px] font-mono truncate" style="color:var(--muted);">目前語音：<span id="voice-diag-label">尚未播放</span></div>
+          <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+            <button id="btn-test-transcribe" onclick="DTApp.testTranscribe1()"
+              class="btn-press w-full py-2 rounded-xl text-xs font-medium" style="background:var(--card);color:var(--accent-hover);">
+              🎙️ Transcribe 1 漏字照妖鏡測試（錄 4 秒）
+            </button>
+            <div id="transcribe-test-result" class="hidden p-2 rounded-xl text-[11px] font-en leading-relaxed" style="background:var(--card);color:var(--fg-soft);"></div>
           </div>
-          <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-            <span class="text-[11px]" style="color:var(--fg-soft);">第 1 階段中文預設模糊（防偷看）</span>
-            <input id="cfg-blur-stage1" type="checkbox" onchange="DTApp.onCoachTuningChange('UI_PREFS.blurStage1Zh', this.checked)"
-              class="w-4 h-4 accent-violet-400 rounded" />
-          </label>
-          <details class="pt-1">
-            <summary class="text-[11px] cursor-pointer select-none" style="color:var(--muted);">進階／開發者選項</summary>
-            <div class="mt-2 space-y-2">
-              <div class="space-y-1">
-                <label class="text-[11px]" style="color:var(--muted);">AI 思考深度（thinkingLevel）</label>
-                <select id="cfg-thinking-level" onchange="DTApp.onCoachTuningChange('UI_PREFS.thinkingLevelOverride', this.value)"
-                  class="w-full rounded-xl px-3 py-2 text-xs outline-none" style="background:var(--card);color:var(--fg);">
-                  <option value="auto">自動分層（精讀 A2+/B1 low · 其餘生成 medium）</option>
-                  <option value="low">省時模式（一律 low）</option>
-                  <option value="medium">深度模式（一律 medium）</option>
-                </select>
-              </div>
-              <button onclick="DTApp.resetCoachTuning()" class="btn-press w-full py-2 rounded-xl text-[11px] font-medium"
-                style="background:var(--card);color:var(--muted);">還原預設值</button>
-            </div>
-          </details>
         </div>
       </details>
 
@@ -790,20 +725,6 @@
         }
         if (keyInp) keyInp.value = key;
 
-        const mSel = document.getElementById('drawer-model-select');
-        const curModel = C().getSelectedModel();
-        if (mSel) {
-          mSel.innerHTML = C().MODELS.map(m =>
-            `<option value="${m.id}" ${m.id === curModel ? 'selected' : ''}>${m.label}</option>`
-          ).join('');
-        }
-
-        const aSel = document.getElementById('drawer-accent-strategy');
-        if (aSel) aSel.value = s.accentStrategy || 'ai_random';
-        const lockWrap = document.getElementById('locked-voice-wrap');
-        if (lockWrap) lockWrap.classList.toggle('hidden', s.accentStrategy !== 'locked_single');
-        V().populateLockedVoiceSelect();
-
         const st = C().getStorageStats();
         const stTxt = document.getElementById('storage-usage-text');
         const stBar = document.getElementById('storage-usage-bar');
@@ -815,16 +736,6 @@
         }
         if (stBrk) {
           stBrk.textContent = `詞庫共 ${st.totalItems} 筆 · 已學會單字 ${st.archivedWords} 字 · 已完成錯句 ${st.archivedFixes} 句 · 查字快取 ${st.lookupCount} 筆`;
-        }
-
-        if (window.DTConfig) {
-          const prefs = window.DTConfig.get('UI_PREFS', {});
-          const lvlEl = document.getElementById('cfg-reading-level');
-          const blurEl = document.getElementById('cfg-blur-stage1');
-          const thkEl = document.getElementById('cfg-thinking-level');
-          if (lvlEl) lvlEl.value = prefs.defaultReadingLevel || 'A2+';
-          if (blurEl) blurEl.checked = prefs.blurStage1Zh !== false;
-          if (thkEl) thkEl.value = prefs.thinkingLevelOverride || 'auto';
         }
 
         const loadedPacks = C().getLoadedPackIds ? C().getLoadedPackIds() : [];
@@ -902,11 +813,6 @@
         }
       }
 
-      function onModelChange(val) {
-        C().saveSelectedModel(val);
-        C().showToast(`已切換模型：${val}`);
-      }
-
       async function testGeminiConnection() {
         const stEl = document.getElementById('api-conn-status');
         if (!C().getApiKey()) return C().showToast('請先輸入並儲存 Gemini API Key');
@@ -919,35 +825,6 @@
           if (stEl) stEl.textContent = `⚠️ 連線失敗：${e.message}`;
           C().showToast('連線失敗：' + e.message);
         }
-      }
-
-      function onAccentStrategyChange(val) {
-        const s = C().getState();
-        s.accentStrategy = val;
-        C().saveState();
-        syncDrawerUI();
-        C().showToast('已更新口音分配策略');
-      }
-
-      function onLockedVoiceChange(val) {
-        const s = C().getState();
-        s.lockedVoiceName = val;
-        C().saveState();
-        C().showToast('已鎖定指定語音');
-      }
-
-      function onCoachTuningChange(path, val) {
-        if (!window.DTConfig) return;
-        window.DTConfig.setOverride(path, val);
-        syncDrawerUI();
-        C().showToast('已更新教練微調設定');
-      }
-
-      function resetCoachTuning() {
-        if (!window.DTConfig) return;
-        window.DTConfig.resetOverrides();
-        syncDrawerUI();
-        C().showToast('已還原教練預設值');
       }
 
       let _transcribeBusy = false;
@@ -1194,12 +1071,7 @@
         openDrawer,
         closeDrawer,
         saveApiKeyFromDrawer,
-        onModelChange,
         testGeminiConnection,
-        onAccentStrategyChange,
-        onLockedVoiceChange,
-        onCoachTuningChange,
-        resetCoachTuning,
         testTranscribe1,
         renderTtsQuotaPanel,
         cleanAllCachesAndArchives,
