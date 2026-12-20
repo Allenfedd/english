@@ -241,6 +241,11 @@ function main() {
   };
 
   const today = new Date().toISOString().slice(0, 10);
+  // Random news lottery: ~30% chance one reading slot uses recent 7-14 day real-world news
+  const newsRoll = Math.random();
+  const r1UseNews = newsRoll < 0.15;
+  const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
+
   const seed = {
     date: today,
     reading: [
@@ -249,6 +254,8 @@ function main() {
         track: 'DAILY',
         level: 'B1',
         domain: 'culture',
+        useNews: r1UseNews,
+        newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
         topicAngle: pickRandom(TOPIC_DOMAINS.culture, 1)[0],
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 5)
@@ -258,6 +265,8 @@ function main() {
         track: 'IELTS',
         level: 'B2',
         domain: 'workplace',
+        useNews: r2UseNews,
+        newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
         topicAngle: pickRandom(TOPIC_DOMAINS.workplace, 1)[0],
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.reading.slice(0, 5)
@@ -334,14 +343,17 @@ function buildPromptMarkdown(seed) {
   const readingPrompts = seed.reading.map(r => {
     const wordRange = r.level === 'B1' ? '220-300' : (r.level === 'B2' ? '250-380' : '280-420');
     const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
+    const newsBlock = r.useNews
+      ? `\n- **NEWS MODE: ON** (Search recent real-world English news from the last 7-14 days; prefer ${r.newsOutletPref}; ground the passage in 5-7 verified facts with date, outlet, and concrete numbers—never invent dates/events).`
+      : '';
     return `### ${r.slot} (${r.track} · ${r.level})
 - Topic / Angle: ${r.topicAngle}
 - Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
-- Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}
+- Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}
 - Prompt Instruction:
   Generate a ${r.track} reading passage (${r.level} level, ${wordRange} words, 3 paragraphs) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
   ${styleRule}
-  Ground the angle in "${r.topicAngle}" and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.
+  ${r.useNews ? 'Base the passage on verified recent news facts (last 7-14 days) retrieved via web search.' : `Ground the angle in "${r.topicAngle}"`} and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.
   CRITICAL RULES:
   1. ANGLE CARD FIRST: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés; place "summary_zh" AFTER "sentences".
   2. Keep punctuation attached to the END of each chunk so chunks.join(" ") reconstructs the exact sentence. Mark ONLY core S+V chunk(s) in "core_idx" (never all chunks).
