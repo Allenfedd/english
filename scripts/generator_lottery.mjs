@@ -107,15 +107,15 @@ const PERSONA_ARCHETYPES = {
   airport_staff: { label: '機場／租車櫃檯老手（32–45歲）' },
   first_traveler: { label: '第一次自駕／單獨出差旅人（23–29歲）' },
   clinic_nurse: { label: '診所資深護理師（35–45歲）' },
-  patient_busy: { label: '趕著回去開會的上班族病患（28–38歲）' },
+  patient_busy: { label: '上班族病患（28–38歲）' },
   // Campus & Social
   prof_advisor: { label: '大學指導教授（48–60歲）' },
-  grad_student: { label: '趕論文的研究生（23–27歲）' },
+  grad_student: { label: '研究生（23–27歲）' },
   librarian_vet: { label: '資深圖書館員（52–58歲）' },
-  undergrad: { label: '趕報告的大學生（19–22歲）' },
-  foodie_local: { label: '對美食挑剔的在地朋友（28–38歲）' },
-  tourist_friend: { label: '只看網紅打卡的觀光客朋友（25–34歲）' },
-  taxi_driver: { label: '健談計程車司機（45–58歲）' },
+  undergrad: { label: '大學生（19–22歲）' },
+  foodie_local: { label: '在地美食饕客（28–38歲）' },
+  tourist_friend: { label: '觀光客朋友（25–34歲）' },
+  taxi_driver: { label: '計程車司機（45–58歲）' },
   consultant_fly: { label: '常飛科技業顧問（33–42歲）' }
 };
 
@@ -128,8 +128,11 @@ const SCENARIO_FRAMES = [
   { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
   { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
   { domain: 'slang', roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
-  // Service / Travel / Culture frames
-  { domain: 'slang', roleA: ['barista', 'clinic_nurse', 'airport_staff'], roleB: ['nomad_remote', 'patient_busy', 'first_traveler', 'consultant_fly'] },
+  // Service & Retail frames (strictly setting-locked)
+  { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young'] },
+  { domain: 'slang', roleA: ['clinic_nurse'], roleB: ['patient_busy', 'neighbor_retiree', 'grad_student'] },
+  { domain: 'slang', roleA: ['airport_staff'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend'] },
+  // Culture & Campus frames
   { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor'], roleB: ['undergrad', 'grad_student', 'nomad_remote'] },
   { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler'] }
 ];
@@ -148,13 +151,13 @@ function pickCombinatorialPersona(domainHint, usedSet) {
     const tB = flipTemp ? tPair[1] : tPair[0];
     const roleA = PERSONA_ARCHETYPES[rAKey].label;
     const roleB = PERSONA_ARCHETYPES[rBKey].label;
-    const candidate = `${tA}的${roleA} vs. ${tB}的${roleB}`;
+    const candidate = `${roleA}（${tA}） vs. ${roleB}（${tB}）`;
     if (!usedSet.has(candidate)) {
       usedSet.add(candidate);
       return candidate;
     }
   }
-  return '講話直接不繞彎的資深工程師（35–42歲） vs. 禮貌委婉愛繞彎的新創 PM（28–34歲）';
+  return '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜禮貌委婉愛繞彎）';
 }
 
 const TOPIC_DOMAINS = {
