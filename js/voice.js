@@ -939,9 +939,9 @@ window.DTVoice = (() => {
     const speakers = Array.isArray(dialogueSpec.speakers) ? dialogueSpec.speakers : [];
     const turns = Array.isArray(dialogueSpec.turns) ? dialogueSpec.turns.filter(t => String(t.text || '').trim()) : [];
     if (speakers.length !== 2 || turns.length < 2) return null;
-    const spkSig = speakers.map(s => `${s.alias}:${s.voiceName}`).join(',');
+    const spkSig = speakers.map(s => `${s.alias}`).join(',');
     const turnSig = turns.map(t => `${t.speaker}:${String(t.text).trim()}`).join('|');
-    return { key: `MULTI_V2|${spkSig}|${turnSig}`, speakers, turns };
+    return { key: `MULTI_V3|${spkSig}|${turnSig}`, speakers, turns };
   }
 
   async function synthesizeMultiSpeakerTTS(dialogueSpec = {}, ttsOpts = {}) {
@@ -963,11 +963,11 @@ window.DTVoice = (() => {
     }
     const { key, speakers, turns } = parsedSpec;
 
-    if (geminiAudioCache.has(key)) return geminiAudioCache.get(key);
-    if (geminiInflight.has(key)) return geminiInflight.get(key);
+    if (!ttsOpts.forceRefresh && geminiAudioCache.has(key)) return geminiAudioCache.get(key);
+    if (!ttsOpts.forceRefresh && geminiInflight.has(key)) return geminiInflight.get(key);
 
     const task = (async () => {
-      const idbHit = await idbGetAudio(key);
+      const idbHit = ttsOpts.forceRefresh ? null : await idbGetAudio(key);
       if (idbHit && idbHit.wavBuf) {
         let audioBuf = null;
         const ctx = ensureAudioContext();
