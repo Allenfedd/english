@@ -3440,6 +3440,11 @@ window.DTCore = (() => {
       'en-IN': ['溝通偏好：職場語氣禮貌周全、重視層級與細節確認'],
       'en-ZA': ['溝通偏好：語氣隨和友善、面對變動時從容彈性']
     },
+    TURN_RHYTHM_BLUEPRINTS: [
+      ['T1: 直切具體事件或時間細節開場', 'T2: 直接反問或回聲確認關鍵細節（不用語氣詞）', 'T3: 用時間／條件子句接話（If / Once / By the time...）', 'T4: 短句直球反應或務實提案（全篇最多僅 1 輪可用語氣詞開頭）'],
+      ['T1: 直接丟出問題或現況衝突', 'T2: 直接陳述動作或具體數字回應（不用語氣詞）', 'T3: 條件讓步或轉折切入（Though / Even if...）', 'T4: 直接拍板下一步行動（全篇最多僅 1 輪可用語氣詞開頭）'],
+      ['T1: 敘述剛發生的具體動作或對話', 'T2: 短詞組吐槽或直球提問（不用語氣詞）', 'T3: 從對方剛講的細節延伸對策', 'T4: 具體約定時間／條件收尾（全篇最多僅 1 輪可用語氣詞開頭）']
+    ],
     PERSONA_ARCHETYPES: {
       hs_student: '國高中生（15–18歲）', teen_parttimer: '飲料店／超商打工高中生（16–18歲）', club_senior: '高中社團學長姐（17–18歲）',
       undergrad: '大學生（19–22歲）', intern_new: '剛報到的實習生（21–24歲）', grad_student: '研究生（23–27歲）',
@@ -3845,6 +3850,10 @@ window.DTCore = (() => {
     const domainLabel = domainZhMap[resolvedDomain] || '綜合';
     const briefZh = `[${domainLabel}] ${personaSeed} ｜ 衝突：${conflict}`;
 
+    const rhythmPlan = (mod === 'listening' || mod === 'drama' || mod === 'speaking')
+      ? pickRandom(DIVERSITY_MATRIX.TURN_RHYTHM_BLUEPRINTS || [], 1)[0]
+      : null;
+
     const promptBlock = [
       `[MULTI-CULTURAL DIVERSITY SEED]`,
       accentHintsLine,
@@ -3855,6 +3864,7 @@ window.DTCore = (() => {
       `- Topic / Scenario: ${topicSeed}`,
       `- Narrative Conflict (Break A-asks/B-solves cliché): ${conflict}`,
       `- Vibe Filter: ${vibe.label}`,
+      rhythmPlan ? `- Turn-Opening Rhythm Blueprint: ${rhythmPlan.join(' | ')}` : '',
       targetConstraintLine ? `- ${targetConstraintLine}` : '',
       (!options.suppressRegionalSlang && optionalRegionalCandidates.length) ? `- Optional regional expressions you MAY naturally use if they fit (pick at most 1–2, do NOT force): ${optionalRegionalCandidates.join(', ')}` : '',
       avoidLines.length ? `- STRICTLY AVOID repeating: ${avoidLines.join(' ; ')}` : ''
@@ -3865,6 +3875,7 @@ window.DTCore = (() => {
       pickedSeed: {
         domain: resolvedDomain,
         briefZh,
+        rhythmPlan,
         accentPair: pickedAccent,
         locales: pickedAccent.locales,
         persona: personaSeed,
