@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LEDGER_PATH = path.join(ROOT, 'scripts', 'cooling_ledger.json');
@@ -8,6 +9,13 @@ const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
 const PACKS_DIR = path.join(ROOT, 'data', 'packs');
 const SEED_OUT_PATH = path.join(ROOT, 'scripts', 'today_seed.json');
 const PROMPT_OUT_PATH = path.join(ROOT, 'scripts', 'today_prompt.md');
+
+const SHARED_MATRIX = (() => {
+  const code = fs.readFileSync(path.join(ROOT, 'js', 'shared_matrix.js'), 'utf8');
+  const sandbox = { module: { exports: {} }, exports: {} };
+  vm.runInNewContext(code, sandbox);
+  return sandbox.DT_SHARED_MATRIX || sandbox.module.exports || {};
+})();
 
 export function normalizeKey(str) {
   return String(str || '').toLowerCase().trim()
@@ -43,178 +51,35 @@ const GRAMMAR_NODES = [
   { id: 'G24', title: '口語自然省略與話語標記', level: 'Lv.3' }
 ];
 
-const ACCENT_PAIRS = [
-  { id: 'gb_au', locales: ['en-GB', 'en-AU'], label: '🇬🇧 英式 × 🇦🇺 澳式', examSafe: true },
-  { id: 'us_ca', locales: ['en-US', 'en-CA'], label: '🇺🇸 美式 × 🇨🇦 加式', examSafe: true },
-  { id: 'gb_us', locales: ['en-GB', 'en-US'], label: '🇬🇧 英式 × 🇺🇸 美式', examSafe: true },
-  { id: 'us_gb', locales: ['en-US', 'en-GB'], label: '🇺🇸 美式 × 🇬🇧 英式', examSafe: true },
-  { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 澳式 × 🇨🇦 加式', examSafe: true },
-  { id: 'nz_au', locales: ['en-NZ', 'en-AU'], label: '🇳🇿 紐式 × 🇦🇺 澳式', examSafe: false },
-  { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭 × 🇬🇧 英式', examSafe: false },
-  { id: 'in_gb', locales: ['en-IN', 'en-GB'], label: '🇮🇳 印度 × 🇬🇧 英式', examSafe: false },
-  { id: 'za_au', locales: ['en-ZA', 'en-AU'], label: '🇿🇦 南非 × 🇦🇺 澳式', examSafe: false }
-];
-
-const REGIONAL_IDIOM_POOLS = {
-  'en-US': ['ballpark', 'rain check', 'cut corners', 'touch base', 'wing it', 'bail on', 'heads up', 'on the same page', 'swamped', 'push back on', 'wrap up', 'keep me posted'],
-  'en-GB': ['sort out', 'knackered', 'dodgy', 'faff around', 'gutted', 'quite keen', 'cheeky', 'chuffed', 'fancy a', 'fair play', 'take the mickey'],
-  'en-AU': ['no worries', 'flat out', 'reckon', 'heaps', 'suss out', 'no dramas', 'keen as', 'arvo', 'fair dinkum', 'hang on a sec'],
-  'en-CA': ['no doubt', 'sorry to bug you', 'touch base', 'for sure', 'double-check', 'hang tight', 'run it by you'],
-  'en-NZ': ['sweet as', 'keen', 'yeah nah', 'heaps good', 'choice'],
-  'en-IE': ['grand', 'craic', 'fierce', 'fair play', 'sure look', 'deadly'],
-  'en-IN': ['do the needful', 'on priority', 'at the earliest', 'take a call', 'circle back'],
-  'en-ZA': ['howzit', 'just now', 'now-now', 'is it', 'lekker', 'braai']
-};
-
-const CULTURE_HABITS = {
-  'en-US': [
-    '溝通偏好：直奔重點、習慣先講結論再補細節',
-    '溝通偏好：重視時間點與分工明確，語氣務實直接'
-  ],
-  'en-GB': [
-    '溝通偏好：委婉留餘地（understatement），不喜歡當面把話說死',
-    '溝通偏好：帶點低調自嘲、用客氣反問表達不同意'
-  ],
-  'en-AU': [
-    '溝通偏好：講話直爽不拘小節、不愛過度客套',
-    '溝通偏好：態度務實隨性，傾向先把眼前問題簡單處理掉'
-  ],
-  'en-CA': [
-    '溝通偏好：習慣先顧及對方感受做緩衝，再清楚表達立場',
-    '溝通偏好：語氣溫和有禮，但對原則或界線依然清楚'
-  ],
-  'en-NZ': [
-    '溝通偏好：步調從容務實、低調不愛誇張吹捧'
-  ],
-  'en-IE': [
-    '溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛'
-  ],
-  'en-IN': [
-    '溝通偏好：職場語氣禮貌周全、重視層級與細節確認'
-  ],
-  'en-ZA': [
-    '溝通偏好：語氣隨和友善、面對變動時從容彈性'
-  ]
-};
+const ACCENT_PAIRS = SHARED_MATRIX.ACCENT_CULTURE_PAIRS || [];
+const REGIONAL_IDIOM_POOLS = SHARED_MATRIX.REGIONAL_EXPR_BANK || {};
+const CULTURE_HABITS = SHARED_MATRIX.CULTURE_HABITS || {};
+const SETTING_CITIES = SHARED_MATRIX.SETTING_CITIES || {};
+const NAME_POOL = SHARED_MATRIX.NAME_POOL || [];
+const TEMPERAMENT_PAIRS = SHARED_MATRIX.TEMPERAMENT_PAIRS || [];
+const PERSONA_ARCHETYPES = SHARED_MATRIX.PERSONA_ARCHETYPES || {};
+const SCENARIO_FRAMES = SHARED_MATRIX.SCENARIO_FRAMES || [];
+const TURN_RHYTHM_BLUEPRINTS = SHARED_MATRIX.TURN_RHYTHM_BLUEPRINTS || [];
+const TOPIC_DOMAINS = SHARED_MATRIX.TOPIC_DOMAINS || {};
+const VIBE_FILTERS = SHARED_MATRIX.VIBE_FILTERS || [];
 
 function getCultureCue(locale) {
   if (Math.random() > 0.35) return ''; // ~35% subtle cue, ~65% let persona lead naturally
-  const pool = CULTURE_HABITS[locale] || CULTURE_HABITS['en-US'];
-  return pool[Math.floor(Math.random() * pool.length)];
+  const pool = CULTURE_HABITS[locale] || CULTURE_HABITS['en-US'] || [];
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : '';
 }
 
-const NAME_POOL = [
-  'Callum', 'Freya', 'Lachlan', 'Sienna', 'Declan', 'Maeve', 'Toby', 'Imogen',
-  'Liam', 'Chloe', 'Alistair', 'Gemma', 'Mateo', 'Nadia', 'Kieran', 'Zoe',
-  'Owen', 'Priya', 'Rowan', 'Hannah', 'Marcus', 'Clara', 'Theo', 'Pippa',
-  'Caleb', 'Sora', 'Gideon', 'Tessa', 'Hugo', 'Mina', 'Connor', 'Ruby',
-  'Julian', 'Elena', 'Nolan', 'Phoebe', 'Finn', 'Iris', 'Sam', 'Maya'
-];
-
-// Combinatorial Persona Engine with strict age/role/domain guardrails
-const TEMPERAMENT_PAIRS = [
-  ['講話直接不繞彎', '比較禮貌委婉'],
-  ['偏注重細節', '隨性樂觀'],
-  ['務實冷靜', '熱心積極'],
-  ['講求效率與時間', '重視儀式感與步調'],
-  ['傾向緩和氣氛', '實事求是直說'],
-  ['趕時間但保持禮貌', '不疾不徐照步驟來'],
-  ['愛開玩笑吐槽', '比較容易緊張']
-];
-
-const PERSONA_ARCHETYPES = {
-  // Teens & Youth (15–18)
-  hs_student: { label: '國高中生（15–18歲）' },
-  teen_parttimer: { label: '飲料店／超商打工高中生（16–18歲）' },
-  club_senior: { label: '高中社團學長姐（17–18歲）' },
-  // University & Early Career (19–27)
-  undergrad: { label: '大學生（19–22歲）' },
-  intern_new: { label: '剛報到的實習生（21–24歲）' },
-  grad_student: { label: '研究生（23–27歲）' },
-  // Workplace & Professionals (26–55)
-  pm_startup: { label: '新創 PM（28–34歲）' },
-  eng_senior: { label: '資深工程師（35–42歲）' },
-  designer_sr: { label: '資深設計師（32–40歲）' },
-  client_rep: { label: '甲方窗口（30–45歲）' },
-  freelancer: { label: '自由接案者（26–38歲）' },
-  sales_dir: { label: '資深業務總監（45歲左右）' },
-  analyst_data: { label: '數據分析師（27–35歲）' },
-  hr_lead: { label: '人資主管（38–48歲）' },
-  consultant_fly: { label: '常飛科技業顧問（33–42歲）' },
-  // Family & Partners
-  partner_a: { label: '同居伴侶／配偶 A（28–42歲）' },
-  partner_b: { label: '同居伴侶／配偶 B（28–42歲）' },
-  parent_mid: { label: '職場爸媽（42–52歲）' },
-  adult_child: { label: '成年子女（24–32歲）' },
-  parent_senior: { label: '退休爸媽（65–72歲）' },
-  // Home & Neighborhood
-  landlord_sr: { label: '房東（50–60歲）' },
-  tenant_young: { label: '租客（24–32歲）' },
-  roommate_min: { label: '極簡主義室友（25–32歲）' },
-  roommate_shop: { label: '網購達人室友（24–31歲）' },
-  neighbor_retiree: { label: '退休鄰居（62–72歲）' },
-  neighbor_young: { label: '上班族鄰居（27–35歲）' },
-  plumber_vet: { label: '資深水電師傅（45–55歲）' },
-  // Everyday Service, Retail & Transit
-  barista: { label: '獨立咖啡廳店員（23–30歲）' },
-  nomad_remote: { label: '遠端工作者（26–35歲）' },
-  hairstylist: { label: '美髮設計師（26–38歲）' },
-  gym_trainer: { label: '健身房教練（25–35歲）' },
-  vet_doctor: { label: '動物醫院獸醫（32–48歲）' },
-  pet_owner: { label: '帶毛孩看診的飼主（25–65歲）' },
-  bank_teller: { label: '銀行／郵局櫃檯行員（28–45歲）' },
-  station_staff: { label: '車站／機場地勤（28–45歲）' },
-  delivery_driver: { label: '外送／快遞員（22–45歲）' },
-  airport_staff: { label: '機場／租車櫃檯老手（32–45歲）' },
-  first_traveler: { label: '第一次自駕／單獨出差旅人（23–29歲）' },
-  clinic_nurse: { label: '診所資深護理師（35–45歲）' },
-  patient_busy: { label: '上班族病患（28–38歲）' },
-  taxi_driver: { label: '計程車司機（45–58歲）' },
-  // Seniors (62–75) & Community
-  retiree_active: { label: '愛逛公園／早泳會的退休長輩（65–74歲）' },
-  old_shop_owner: { label: '經營三十年的老派五金／裁縫店老闆（64–72歲）' },
-  senior_volunteer: { label: '社區銀髮志工（65–72歲）' },
-  event_planner: { label: '社區活動年輕企劃（24–32歲）' },
-  senior_traveler: { label: '第一次自己出國的退休族（65–72歲）' },
-  // Campus & Culture
-  prof_advisor: { label: '大學指導教授（48–60歲）' },
-  librarian_vet: { label: '資深圖書館員（52–58歲）' },
-  bookstore_owner: { label: '獨立書店老闆（48–58歲）' },
-  foodie_local: { label: '在地美食饕客（28–38歲）' },
-  tourist_friend: { label: '觀光客朋友（25–34歲）' }
-};
-
-const SCENARIO_FRAMES = [
-  // Workplace frames
-  { domain: 'workplace', roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
-  { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
-  { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
-  // Teens & Youth frames (15–18)
-  { domain: 'slang', sameRegion: true, roleA: ['parent_mid'], roleB: ['hs_student'] },
-  { domain: 'slang', roleA: ['club_senior'], roleB: ['hs_student'] },
-  { domain: 'slang', roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
-  // Family & Partners frames
-  { domain: 'slang', sameRegion: true, roleA: ['partner_a'], roleB: ['partner_b'] },
-  { domain: 'slang', sameRegion: true, roleA: ['parent_senior'], roleB: ['adult_child'] },
-  // Home & Neighborhood frames
-  { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
-  { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
-  { domain: 'slang', sameRegion: true, roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
-  // Everyday Service, Retail & Transit frames (strictly setting-locked)
-  { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
-  { domain: 'slang', roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
-  { domain: 'slang', roleA: ['gym_trainer'], roleB: ['nomad_remote', 'retiree_active', 'grad_student', 'hs_student'] },
-  { domain: 'slang', roleA: ['vet_doctor'], roleB: ['pet_owner'] },
-  { domain: 'slang', roleA: ['bank_teller'], roleB: ['neighbor_young', 'retiree_active', 'freelancer', 'undergrad'] },
-  { domain: 'slang', roleA: ['clinic_nurse'], roleB: ['patient_busy', 'neighbor_retiree', 'grad_student'] },
-  { domain: 'slang', roleA: ['delivery_driver'], roleB: ['tenant_young', 'retiree_active', 'neighbor_young'] },
-  { domain: 'slang', roleA: ['airport_staff', 'station_staff'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend', 'senior_traveler'] },
-  // Seniors (62–75) & Community / Culture frames
-  { domain: 'culture', roleA: ['old_shop_owner'], roleB: ['neighbor_young', 'tenant_young', 'hs_student'] },
-  { domain: 'culture', roleA: ['senior_volunteer'], roleB: ['event_planner'] },
-  { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor'], roleB: ['undergrad', 'grad_student', 'nomad_remote', 'retiree_active'] },
-  { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler', 'senior_traveler'] }
-];
+function resolveAccentAndCity(baseAccent, sameRegion = false) {
+  const primaryLoc = baseAccent?.locales?.[0] || 'en-US';
+  const effectiveLocales = sameRegion ? [primaryLoc, primaryLoc] : (baseAccent?.locales || ['en-US', 'en-GB']);
+  const primaryFlag = String(baseAccent?.label || '').split(' × ')[0] || primaryLoc;
+  const accentPair = sameRegion
+    ? { ...baseAccent, locales: effectiveLocales, label: `${primaryFlag}（同區雙人）` }
+    : baseAccent;
+  const cityPool = SETTING_CITIES[effectiveLocales[0]] || ['Seattle', 'London'];
+  const settingCity = cityPool[Math.floor(Math.random() * cityPool.length)];
+  return { accentPair, settingCity };
+}
 
 function pickCombinatorialPersona(domainHint, usedSet) {
   const matchingFrames = SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
@@ -228,78 +93,24 @@ function pickCombinatorialPersona(domainHint, usedSet) {
     const flipTemp = Math.random() < 0.5;
     const tA = flipTemp ? tPair[0] : tPair[1];
     const tB = flipTemp ? tPair[1] : tPair[0];
-    const roleA = PERSONA_ARCHETYPES[rAKey].label;
-    const roleB = PERSONA_ARCHETYPES[rBKey].label;
+    const roleA = PERSONA_ARCHETYPES[rAKey] || rAKey;
+    const roleB = PERSONA_ARCHETYPES[rBKey] || rBKey;
     const candidate = `${roleA}（${tA}） vs. ${roleB}（${tB}）`;
     if (!usedSet.has(candidate)) {
       usedSet.add(candidate);
-      return candidate;
+      return { persona: candidate, sameRegion: !!frame.sameRegion, domain: frame.domain || domainHint || 'slang' };
     }
   }
-  return '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜禮貌委婉愛繞彎）';
+  return {
+    persona: '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜比較禮貌委婉）',
+    sameRegion: false,
+    domain: domainHint || 'workplace'
+  };
 }
-
-const TURN_RHYTHM_BLUEPRINTS = [
-  [
-    '開場：直切具體事件、時間點或手邊動作（不用語氣詞）',
-    '收尾：短句務實提案或確認下一步（全篇最多僅 1 輪可用語氣詞開頭）'
-  ],
-  [
-    '開場：直接丟出問題、現況或單純資訊確認（不用語氣詞）',
-    '收尾：具體約定時間、數字或分工條件（全篇最多僅 1 輪可用語氣詞開頭）'
-  ],
-  [
-    '開場：簡短敘述剛發生的細節或順口一問（不用語氣詞）',
-    '收尾：自然停在有畫面的生活小結，不硬塞道理（全篇最多僅 1 輪可用語氣詞開頭）'
-  ]
-];
 
 function pickRhythmPlan() {
   return TURN_RHYTHM_BLUEPRINTS[Math.floor(Math.random() * TURN_RHYTHM_BLUEPRINTS.length)];
 }
-
-const TOPIC_DOMAINS = {
-  slang: [
-    '合租公寓的暖氣與水電分攤摩擦',
-    '朋友聚餐各自點餐卻遇到 AA 制尷尬',
-    '二手市集議價與買到瑕疵品的交涉',
-    '臨時被放鴿子後的週末備案',
-    '健身房或社區瑜伽課的微妙社交規則',
-    '鄰居深夜練琴與社區群組的禮貌交鋒',
-    '週末一起逛超市比價、討論今晚要煮什麼的日常閒聊',
-    '向鄰居或店員打聽附近新開咖啡廳／社區路線與營業時間',
-    '朋友交換最近聽的 Podcast、好物推薦與週末出遊清單'
-  ],
-  workplace: [
-    '跨時區遠端會議的時間喬不攏',
-    '客戶臨時加需求但預算不變的委婉推託',
-    '新舊系統切換出包時的現場救火',
-    '年度績效面談中的加薪與職責談判',
-    '外包廠商延誤交件後的責任釐清',
-    '跨部門簡報前一天突然改方向的分工協調',
-    '新同事報到第一週的工具帳號開通與團隊午餐安排',
-    '團隊例會前快速對齊下週出差班表與投影設備清單',
-    '同事之間互相分享好用的筆記流程與工作小技巧'
-  ],
-  culture: [
-    '看似省錢的訂閱制與隱形成本悖論',
-    '城市咖啡廳限時與筆電禁令的雙面拉鋸',
-    '旅遊稅與觀光客過載引發的在地反彈',
-    '短影音演算法對專注力與審美疲勞的影響',
-    '不同世代對「準時」與「已讀不回」的文化認知差異',
-    '無現金社會下街頭藝人與小費文化的轉變',
-    '在地週末農夫市集與社區圖書館的慢步調觀察',
-    '不同城市通勤族在電車或渡輪上的日常小習慣'
-  ]
-};
-
-const VIBE_FILTERS = [
-  '快節奏鬥嘴 (Witty Banter)',
-  '走心深聊 (Heartfelt & Candid)',
-  '犀利剖析 (Investigative)',
-  '突發緊急 (Urgent Triage)',
-  '輕鬆日常吐苦水 (Everyday Venting)'
-];
 
 function pickRandom(arr, count = 1) {
   const copy = [...arr];
@@ -412,12 +223,21 @@ function main() {
   const examAccents = ACCENT_PAIRS.filter(a => a.examSafe);
   const casualAccents = ACCENT_PAIRS;
 
-  const listen1Accent = pickRandom(examAccents, 1)[0];
-  const listen2Accent = pickRandom(casualAccents.filter(a => a.id !== listen1Accent.id), 1)[0];
-  const dramaAccent = pickRandom(casualAccents, 1)[0];
+  const listen1BaseAccent = pickRandom(examAccents, 1)[0];
+  const listen2BaseAccent = pickRandom(casualAccents.filter(a => a.id !== listen1BaseAccent.id), 1)[0];
+  const dramaBaseAccent = pickRandom(casualAccents, 1)[0];
+
+  const l1Resolved = resolveAccentAndCity(listen1BaseAccent, personas[0].sameRegion);
+  const l2Resolved = resolveAccentAndCity(listen2BaseAccent, personas[1].sameRegion);
+  const d1Resolved = resolveAccentAndCity(dramaBaseAccent, personas[2].sameRegion);
+
+  const pickVibeLabel = () => {
+    const v = pickRandom(VIBE_FILTERS, 1)[0];
+    return v?.label || String(v || '');
+  };
 
   const getIdiomsForLocales = (locales) => {
-    const pool = locales.flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => `${expr} (${loc})`));
+    const pool = Array.from(new Set(locales)).flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => `${expr} (${loc})`));
     return pickRandom(pool, 4);
   };
 
@@ -444,12 +264,13 @@ function main() {
         slot: 'W_LISTEN',
         examType: listenType,
         level: 'B2',
-        accentPair: listen1Accent,
+        accentPair: l1Resolved.accentPair,
+        settingCity: l1Resolved.settingCity,
         speakers: [names[0], names[1], names[2]],
-        persona: personas[0],
-        cultureCues: [getCultureCue(listen1Accent.locales[0]), getCultureCue(listen1Accent.locales[1])],
-        vibe: pickRandom(VIBE_FILTERS, 1)[0],
-        positiveIdiomCandidates: getIdiomsForLocales(listen1Accent.locales),
+        persona: personas[0].persona,
+        cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
+        vibe: pickVibeLabel(),
+        positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
         topicAngle: pickRandom([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture], 1)[0],
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.listening.slice(0, 6)
@@ -511,16 +332,17 @@ function main() {
         level: 'B1',
         domain: 'workplace',
         topicAngle: l1Topic,
-        accentPair: listen1Accent,
+        accentPair: l1Resolved.accentPair,
+        settingCity: l1Resolved.settingCity,
         speakers: [names[0], names[1]],
-        persona: personas[0],
-        cultureCues: [getCultureCue(listen1Accent.locales[0]), getCultureCue(listen1Accent.locales[1])],
-        vibe: pickRandom(VIBE_FILTERS, 1)[0],
-        positiveIdiomCandidates: getIdiomsForLocales(listen1Accent.locales),
+        persona: personas[0].persona,
+        cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
+        vibe: pickVibeLabel(),
+        positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
         targetGrammar: pickedGrammar[2],
         avoidTitles: recentTitles.listening.slice(0, 5),
         rhythmPlan: pickRhythmPlan(),
-        brief: `[職場] ${listen1Accent.label} ｜ ${personas[0]} ｜ 主題：${l1Topic}`
+        brief: `[職場] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona} ｜ 主題：${l1Topic}`
       },
       {
         slot: 'L2',
@@ -528,16 +350,17 @@ function main() {
         level: 'B2',
         domain: 'slang',
         topicAngle: l2Topic,
-        accentPair: listen2Accent,
+        accentPair: l2Resolved.accentPair,
+        settingCity: l2Resolved.settingCity,
         speakers: [names[2], names[3]],
-        persona: personas[1],
-        cultureCues: [getCultureCue(listen2Accent.locales[0]), getCultureCue(listen2Accent.locales[1])],
-        vibe: pickRandom(VIBE_FILTERS, 1)[0],
-        positiveIdiomCandidates: getIdiomsForLocales(listen2Accent.locales),
+        persona: personas[1].persona,
+        cultureCues: [getCultureCue(l2Resolved.accentPair.locales[0]), getCultureCue(l2Resolved.accentPair.locales[1])],
+        vibe: pickVibeLabel(),
+        positiveIdiomCandidates: getIdiomsForLocales(l2Resolved.accentPair.locales),
         targetGrammar: pickedGrammar[3],
         avoidTitles: recentTitles.listening.slice(0, 5),
         rhythmPlan: pickRhythmPlan(),
-        brief: `[日常] ${listen2Accent.label} ｜ ${personas[1]} ｜ 主題：${l2Topic}`
+        brief: `[日常] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona} ｜ 主題：${l2Topic}`
       }
     ],
     drama: {
@@ -546,16 +369,17 @@ function main() {
       level: 'B1',
       domain: dramaDomain,
       topicAngle: d1Topic,
-      accentPair: dramaAccent,
+      accentPair: d1Resolved.accentPair,
+      settingCity: d1Resolved.settingCity,
       speakers: [names[4], names[5]],
-      persona: personas[2],
-      cultureCues: [getCultureCue(dramaAccent.locales[0]), getCultureCue(dramaAccent.locales[1])],
-      vibe: pickRandom(VIBE_FILTERS, 1)[0],
-      positiveIdiomCandidates: getIdiomsForLocales(dramaAccent.locales),
+      persona: personas[2].persona,
+      cultureCues: [getCultureCue(d1Resolved.accentPair.locales[0]), getCultureCue(d1Resolved.accentPair.locales[1])],
+      vibe: pickVibeLabel(),
+      positiveIdiomCandidates: getIdiomsForLocales(d1Resolved.accentPair.locales),
       targetGrammar: pickedGrammar[0],
       avoidTitles: recentTitles.drama.slice(0, 5),
       rhythmPlan: pickRhythmPlan(),
-      brief: `[${domainZh[dramaDomain] || '綜合'}] ${dramaAccent.label} ｜ ${personas[2]} ｜ 主題：${d1Topic}`
+      brief: `[${domainZh[dramaDomain] || '綜合'}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ 主題：${d1Topic}`
     },
     blockedNormKeysCount: normKeySet.size,
     blockedNormKeysSample: Array.from(normKeySet).slice(-120)
@@ -620,6 +444,7 @@ function buildPromptMarkdown(seed) {
     const cueLine = cueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${cueParts.join(' | ')}` : '';
     return `### ${l.slot} (${l.track} · ${l.level})
 - Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
+- Setting / City: ${l.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${l.persona}${cueLine}
 - Vibe: ${l.vibe}
 - Topic / Angle: ${l.topicAngle}
@@ -649,6 +474,7 @@ function buildPromptMarkdown(seed) {
   const dramaCueLine = dramaCueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${dramaCueParts.join(' | ')}` : '';
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
+- Setting / City: ${d.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${d.persona}${dramaCueLine}
 - Vibe: ${d.vibe}
 - Topic / Angle: ${d.topicAngle}
@@ -748,6 +574,7 @@ function buildWeekendPromptMarkdown(seed) {
 
 ## 2. Weekend Long Listening (\`${ll.slot}\` · ${ll.examType} · ${ll.level})
 - Speakers & Accents: ${ll.speakers.join(', ')} (Accents: ${ll.accentPair.locales.join(', ')})
+- Setting / City: ${ll.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${ll.persona}
 - Vibe: ${ll.vibe}
 - Topic / Angle: ${ll.topicAngle}
