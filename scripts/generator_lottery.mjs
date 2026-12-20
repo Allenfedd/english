@@ -374,11 +374,12 @@ function main() {
   const namePoolToUse = freshNames.length >= 8 ? freshNames : NAME_POOL;
   const names = pickRandom(namePoolToUse, 8);
 
+  const dramaDomain = pickRandom(['slang', 'workplace', 'culture'], 1)[0];
   const usedPersonas = new Set(recentPersonas);
   const personas = [
     pickCombinatorialPersona('workplace', usedPersonas),
     pickCombinatorialPersona('slang', usedPersonas),
-    pickCombinatorialPersona(Math.random() < 0.5 ? 'slang' : 'culture', usedPersonas)
+    pickCombinatorialPersona(dramaDomain, usedPersonas)
   ];
 
   const examAccents = ACCENT_PAIRS.filter(a => a.examSafe);
@@ -440,6 +441,13 @@ function main() {
   const r1UseNews = newsRoll < 0.15;
   const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
 
+  const domainZh = { workplace: '職場', slang: '日常', culture: '文化' };
+  const r1Topic = pickRandom(TOPIC_DOMAINS.culture, 1)[0];
+  const r2Topic = pickRandom(TOPIC_DOMAINS.workplace, 1)[0];
+  const l1Topic = pickRandom(TOPIC_DOMAINS.workplace, 1)[0];
+  const l2Topic = pickRandom(TOPIC_DOMAINS.slang, 1)[0];
+  const d1Topic = pickRandom(TOPIC_DOMAINS[dramaDomain] || TOPIC_DOMAINS.slang, 1)[0];
+
   const seed = {
     mode: 'daily',
     date: today,
@@ -451,9 +459,10 @@ function main() {
         domain: 'culture',
         useNews: r1UseNews,
         newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
-        topicAngle: pickRandom(TOPIC_DOMAINS.culture, 1)[0],
+        topicAngle: r1Topic,
         targetGrammar: pickedGrammar[0],
-        avoidTitles: recentTitles.reading.slice(0, 5)
+        avoidTitles: recentTitles.reading.slice(0, 5),
+        brief: `[文化] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id}）`
       },
       {
         slot: 'R2',
@@ -462,9 +471,10 @@ function main() {
         domain: 'workplace',
         useNews: r2UseNews,
         newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
-        topicAngle: pickRandom(TOPIC_DOMAINS.workplace, 1)[0],
+        topicAngle: r2Topic,
         targetGrammar: pickedGrammar[1],
-        avoidTitles: recentTitles.reading.slice(0, 5)
+        avoidTitles: recentTitles.reading.slice(0, 5),
+        brief: `[職場] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2Topic}（${pickedGrammar[1].id}）`
       }
     ],
     listening: [
@@ -473,7 +483,7 @@ function main() {
         track: 'TOEIC',
         level: 'B1',
         domain: 'workplace',
-        topicAngle: pickRandom(TOPIC_DOMAINS.workplace, 1)[0],
+        topicAngle: l1Topic,
         accentPair: listen1Accent,
         speakers: [names[0], names[1]],
         persona: personas[0],
@@ -481,14 +491,15 @@ function main() {
         vibe: pickRandom(VIBE_FILTERS, 1)[0],
         positiveIdiomCandidates: getIdiomsForLocales(listen1Accent.locales),
         targetGrammar: pickedGrammar[2],
-        avoidTitles: recentTitles.listening.slice(0, 5)
+        avoidTitles: recentTitles.listening.slice(0, 5),
+        brief: `[職場] ${listen1Accent.label} ｜ ${personas[0]} ｜ 主題：${l1Topic}`
       },
       {
         slot: 'L2',
         track: 'CASUAL',
         level: 'B2',
         domain: 'slang',
-        topicAngle: pickRandom(TOPIC_DOMAINS.slang, 1)[0],
+        topicAngle: l2Topic,
         accentPair: listen2Accent,
         speakers: [names[2], names[3]],
         persona: personas[1],
@@ -496,15 +507,16 @@ function main() {
         vibe: pickRandom(VIBE_FILTERS, 1)[0],
         positiveIdiomCandidates: getIdiomsForLocales(listen2Accent.locales),
         targetGrammar: pickedGrammar[3],
-        avoidTitles: recentTitles.listening.slice(0, 5)
+        avoidTitles: recentTitles.listening.slice(0, 5),
+        brief: `[日常] ${listen2Accent.label} ｜ ${personas[1]} ｜ 主題：${l2Topic}`
       }
     ],
     drama: {
       slot: 'D1',
       track: '職場／生活微短劇',
       level: 'B1',
-      domain: 'slang',
-      topicAngle: pickRandom([...TOPIC_DOMAINS.slang, ...TOPIC_DOMAINS.workplace], 1)[0],
+      domain: dramaDomain,
+      topicAngle: d1Topic,
       accentPair: dramaAccent,
       speakers: [names[4], names[5]],
       persona: personas[2],
@@ -512,7 +524,8 @@ function main() {
       vibe: pickRandom(VIBE_FILTERS, 1)[0],
       positiveIdiomCandidates: getIdiomsForLocales(dramaAccent.locales),
       targetGrammar: pickedGrammar[0],
-      avoidTitles: recentTitles.drama.slice(0, 5)
+      avoidTitles: recentTitles.drama.slice(0, 5),
+      brief: `[${domainZh[dramaDomain] || '綜合'}] ${dramaAccent.label} ｜ ${personas[2]} ｜ 主題：${d1Topic}`
     },
     blockedNormKeysCount: normKeySet.size,
     blockedNormKeysSample: Array.from(normKeySet).slice(-120)
@@ -525,6 +538,7 @@ function main() {
   console.log(`Generated prompt -> ${PROMPT_OUT_PATH}`);
   console.log(`Blocked normKeys in ledger: ${normKeySet.size}`);
   console.log(`Grammar targets: ${pickedGrammar.map(g => `${g.id}(${g.title})`).join(', ')}`);
+  console.log(`Drama brief: ${seed.drama.brief}`);
 }
 
 function buildPromptMarkdown(seed) {
@@ -619,9 +633,18 @@ function buildPromptMarkdown(seed) {
   4. Include "bonus_improv_line" spoken by Speaker A at the end.
   5. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
 
+  const briefSummaryLines = [
+    ...seed.reading.map(r => `- **${r.slot} (${r.track})**：${r.brief}`),
+    ...seed.listening.map(l => `- **${l.slot} (${l.track})**：${l.brief}`),
+    `- **${d.slot} (微短劇)**：${d.brief}`
+  ].join('\n');
+
   return `# Daily Pack Generation Prompts (${seed.date})
 
 > Full Schema & Field Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\`
+
+## 今日抽籤簡述（Scenario & Persona Brief）
+${briefSummaryLines}
 
 ## System Baseline (\`coachProfile: 'full+'\` Conversation Mode)
 1. ANTI-LITERAL THINKING & DUAL-TRACK EXPLANATION: Silently anticipate stiff Chinglish that a Taiwanese learner would translate first; contrast authentic native idioms/collocations with plain everyday equivalents and reusable sentence patterns.

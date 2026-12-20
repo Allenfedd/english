@@ -447,7 +447,8 @@ window.DTReading = (() => {
         ? C().buildDiversityDirective('reading', {
             useNews,
             customTopic: customKeyword || C().getDiversityOptions?.('reading')?.customTopic || '',
-            suppressRegionalSlang: isA2Plus
+            suppressRegionalSlang: isA2Plus,
+            domainHint: aiTrack === 'TOEIC' ? 'workplace' : ''
           })
         : { promptBlock: '', pickedSeed: { locales: ['en-US'] } };
 

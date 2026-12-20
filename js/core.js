@@ -3430,6 +3430,16 @@ window.DTCore = (() => {
       ['趕時間但保持禮貌', '慢條斯理照表操課'],
       ['嘴硬心軟的吐槽派', '容易緊張的新手']
     ],
+    CULTURE_HABITS: {
+      'en-US': ['溝通偏好：直切重點、重視具體時間與行動方案', '溝通偏好：用小故事或隨性寒暄開場再切入正題'],
+      'en-GB': ['溝通偏好：常用委婉反話或低調自嘲（Understatement）表達不滿', '溝通偏好：表面極度客氣但立場堅定、愛用緩衝語'],
+      'en-AU': ['溝通偏好：隨性不拘小節、喜歡把嚴肅問題輕描淡寫帶過', '溝通偏好：直爽帶點幽默吐槽、重視實質解決方案'],
+      'en-CA': ['溝通偏好：習慣先體貼顧及對方立場再委婉提出異議', '溝通偏好：務實溫和、偶爾帶一點對氣候或生活細節的共鳴'],
+      'en-NZ': ['溝通偏好：低調不愛吹噓、對人際摩擦保持和氣與務實'],
+      'en-IE': ['溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛'],
+      'en-IN': ['溝通偏好：職場語氣禮貌周全、重視層級與細節確認'],
+      'en-ZA': ['溝通偏好：語氣隨和友善、面對變動時從容彈性']
+    },
     PERSONA_ARCHETYPES: {
       hs_student: '國高中生（15–18歲）', teen_parttimer: '飲料店／超商打工高中生（16–18歲）', club_senior: '高中社團學長姐（17–18歲）',
       undergrad: '大學生（19–22歲）', intern_new: '剛報到的實習生（21–24歲）', grad_student: '研究生（23–27歲）',
@@ -3700,10 +3710,10 @@ window.DTCore = (() => {
     const recent8 = history.slice(0, 8);
     const s = getState();
 
-    // 1. Respect state.accentStrategy when picking accent pair
+    // 1. Respect state.accentStrategy (and options.examSafeOnly) when picking accent pair
     const strat = s.accentStrategy || 'ai_random';
     let accentPool = DIVERSITY_MATRIX.ACCENT_CULTURE_PAIRS;
-    if (strat === 'exam_pool') {
+    if (strat === 'exam_pool' || options.examSafeOnly) {
       accentPool = accentPool.filter(p => p.examSafe);
     } else if (strat === 'locked_single') {
       accentPool = [{ id: 'us_us', locales: ['en-US', 'en-US'], label: '🇺🇸 美式單一口音', examSafe: true, slangHints: 'Natural American English' }];
@@ -3722,9 +3732,11 @@ window.DTCore = (() => {
     const recentIdioms = [...new Set(recent8.flatMap(h => h.regional_idioms || []).filter(Boolean))];
 
     const mood = options.softMood || getDiversityOptions(mod).mood || 'random';
+    const domainHint = options.domainHint || (mood === 'random' ? '' : mood);
     const customTopic = String(options.customTopic ?? getDiversityOptions(mod).customTopic ?? '').trim();
 
     let topicSeed = '';
+    let resolvedDomain = domainHint || 'random';
     if (flip && flip.topic) {
       topicSeed = `SAME TOPIC, FLIPPED PERSPECTIVE: Keep the core topic "${flip.topic}" and weave in some of these expressions (${(flip.regional_idioms || []).join(', ') || 'natural situational phrasing'}), but COMPLETELY FLIP the perspective!`;
     } else if (options.useNews) {
@@ -3734,7 +3746,7 @@ window.DTCore = (() => {
     } else if (customTopic) {
       topicSeed = `USER INSPIRATION SEED (HIGHEST PRIORITY): "${customTopic}". Build an authentic scenario around this.`;
     } else {
-      const domainKeys = mood === 'random' ? ['slang', 'workplace', 'culture'] : [mood];
+      const domainKeys = domainHint ? [domainHint] : ['slang', 'workplace', 'culture'];
       const pool = domainKeys.flatMap(k => DIVERSITY_MATRIX.TOPIC_DOMAINS[k] || []);
       const freshTopics = pool.filter(t => !recentTopics.includes(t));
       topicSeed = pickRandom(freshTopics.length ? freshTopics : pool, 1)[0];
@@ -3744,12 +3756,12 @@ window.DTCore = (() => {
     if (flip && flip.persona_dynamic) {
       personaSeed = `FLIPPED PERSONA DYNAMIC: Reverse the roles/stances from "${flip.persona_dynamic}" so Speaker B now holds the opposite side of the situation!`;
     } else {
-      const domainHint = mood === 'random' ? '' : mood;
       const frames = DIVERSITY_MATRIX.SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
       const framePool = frames.length ? frames : DIVERSITY_MATRIX.SCENARIO_FRAMES;
       const recentSet = new Set(recent8.map(h => h.persona_dynamic).filter(Boolean));
       for (let attempt = 0; attempt < 20; attempt++) {
         const fr = pickRandom(framePool, 1)[0];
+        if (!domainHint && fr?.domain) resolvedDomain = fr.domain;
         const rA = pickRandom(fr.roleA, 1)[0];
         const rB = pickRandom(fr.roleB, 1)[0];
         if (rA === rB) continue;
@@ -3770,6 +3782,14 @@ window.DTCore = (() => {
     const conflict = pickRandom(conflictPool, 1)[0];
     const vibe = homeSeed?.vibe || pickRandom(DIVERSITY_MATRIX.VIBE_FILTERS, 1)[0];
     if (homeSeed) _pinnedHomeSeed = null;
+
+    // 40% subtle cultural habit cue (60% blank so persona leads naturally without stereotypes)
+    const cultureCues = (pickedAccent.locales || ['en-US']).map((loc, idx) => {
+      if (Math.random() > 0.4) return '';
+      const pool = DIVERSITY_MATRIX.CULTURE_HABITS?.[loc] || [];
+      if (!pool.length) return '';
+      return `Speaker ${idx === 0 ? 'A' : 'B'} (${loc}) ${pickRandom(pool, 1)[0]}`;
+    }).filter(Boolean);
 
     // 3. Constraint Budget = 1 (Grammar Mission OR 1 Map Blindspot/Unseen OR 1 Vault Familiar Item)
     const REGIONAL_EXPR_BANK = {
@@ -3821,10 +3841,16 @@ window.DTCore = (() => {
       ? `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: Clear everyday international English (NO obscure regional slang; max 1 common phrasal verb).`
       : `- Accent & Culture Pair: ${pickedAccent.label} (${pickedAccent.locales.join(' / ')}). Hints: ${pickedAccent.slangHints}`;
 
+    const domainZhMap = { workplace: '職場', slang: '日常', culture: '文化' };
+    const domainLabel = domainZhMap[resolvedDomain] || '綜合';
+    const briefZh = `[${domainLabel}] ${personaSeed} ｜ 衝突：${conflict}`;
+
     const promptBlock = [
       `[MULTI-CULTURAL DIVERSITY SEED]`,
       accentHintsLine,
       `- Persona Dynamic: ${personaSeed}`,
+      mod === 'speaking' ? `- Role Assignment: AI plays Speaker A, User plays Speaker B.` : '',
+      cultureCues.length ? `- Subtle Cultural Nuance (do NOT stereotype): ${cultureCues.join(' ; ')}` : '',
       `- Character Names: ${names.join(' & ')}`,
       `- Topic / Scenario: ${topicSeed}`,
       `- Narrative Conflict (Break A-asks/B-solves cliché): ${conflict}`,
@@ -3837,9 +3863,12 @@ window.DTCore = (() => {
     return {
       promptBlock,
       pickedSeed: {
+        domain: resolvedDomain,
+        briefZh,
         accentPair: pickedAccent,
         locales: pickedAccent.locales,
         persona: personaSeed,
+        cultureCues,
         names,
         topic: topicSeed,
         conflict,

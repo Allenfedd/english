@@ -501,7 +501,12 @@ window.DTListening = (() => {
       const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
 
       const div = C().buildDiversityDirective
-        ? C().buildDiversityDirective('listening', { useNews, customTopic: customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '' })
+        ? C().buildDiversityDirective('listening', {
+            useNews,
+            customTopic: customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '',
+            examSafeOnly: examTrack === 'TOEIC' || examTrack === 'IELTS',
+            domainHint: examTrack === 'TOEIC' ? 'workplace' : (examTrack === 'IELTS' ? 'culture' : '')
+          })
         : { promptBlock: '', pickedSeed: { locales: ['en-GB', 'en-AU'] } };
 
       const grammarNodesRef = (C().GRAMMAR_MASTER_NODES || []).map(n => `${n.id}:${n.title}`).join(' | ');
@@ -611,6 +616,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
       const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
       if (res.speakers?.A) res.speakers.A.accent = normLoc(res.speakers.A.accent || div.pickedSeed?.locales?.[0]);
       if (res.speakers?.B) res.speakers.B.accent = normLoc(res.speakers.B.accent || div.pickedSeed?.locales?.[1]);
+      res._scene_brief = div.pickedSeed?.briefZh || '';
       res.meta_tags = {
         accent_pair: div.pickedSeed?.accentPair?.id || 'gb_au',
         voice_locales: [res.speakers?.A?.accent || 'en-GB', res.speakers?.B?.accent || 'en-AU'],
@@ -1648,6 +1654,10 @@ Return ONLY pure JSON:
           ` : ''}
         </div>
       </div>
+      ${(() => {
+        const brief = pack._scene_brief || (pack._scene_card ? [pack._scene_card.relationship, pack._scene_card.friction_or_goal].filter(Boolean).join(' ｜ ') : '');
+        return brief ? `<div class="mb-3 px-3 py-1.5 rounded-xl text-[12px]" style="background:var(--elevated);color:var(--muted);">🎭 ${C().escapeHtml(brief)}</div>` : '';
+      })()}
     `;
 
     if (stage === 1) {

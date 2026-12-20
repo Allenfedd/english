@@ -7,10 +7,11 @@ window.DTDrama = (() => {
   const V = () => window.DTVoice;
 
   const SCENE_TAGS = [
-    { id: '茶水間吐槽', label: '茶水間吐槽', desc: '輕鬆職場抱怨與八卦' },
-    { id: '週末閒聊', label: '週末閒聊', desc: '朋友聚餐聊生活與趨勢' },
-    { id: '職場談判', label: '職場談判', desc: '跨部門溝通與資源協調' },
-    { id: '美劇輕喜劇', label: '美劇輕喜劇', desc: '快節奏幽默反轉日常' }
+    { id: '隨機驚喜', label: '🎲 隨機驚喜', domain: '', desc: '從全生活光譜隨機抽取情境與人設' },
+    { id: '職場日常', label: '💼 職場日常', domain: 'workplace', desc: '職場溝通、同事協作與資源協調' },
+    { id: '朋友與生活', label: '🍻 朋友與生活', domain: 'slang', desc: '朋友聚餐、合租室友與日常吐槽' },
+    { id: '服務與旅遊', label: '✈️ 服務與旅遊', domain: 'slang', desc: '咖啡廳、診所、機場、租車與櫃檯交涉' },
+    { id: '文化與跨世代', label: '🏡 文化與跨世代', domain: 'culture', desc: '社區鄰里、老店、校園與跨世代互動' }
   ];
 
   const LEVEL_SPECS = {
@@ -429,8 +430,13 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
       ? `\nTarget spoken idioms/chunks to weave naturally into Speaker B's lines: ${targetIdiomsList}.`
       : '';
     const flipMeta = (extSignalOrOpts && typeof extSignalOrOpts === 'object') ? extSignalOrOpts.flipFromMeta : null;
+    const pickedSceneObj = SCENE_TAGS.find(t => t.id === selectedScene);
     const div = C().buildDiversityDirective
-      ? C().buildDiversityDirective('drama', { isSitcom: dramaMode === 'sitcom', flipFromMeta: flipMeta || null })
+      ? C().buildDiversityDirective('drama', {
+          isSitcom: dramaMode === 'sitcom',
+          flipFromMeta: flipMeta || null,
+          domainHint: pickedSceneObj?.domain || ''
+        })
       : { promptBlock: '', pickedSeed: { locales: ['en-US', 'en-GB'] } };
 
     const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
@@ -541,6 +547,7 @@ Return strict JSON ONLY matching this exact schema:
       const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
       if (data.speakers?.A) data.speakers.A.accent = normLoc(data.speakers.A.accent || div.pickedSeed?.locales?.[0]);
       if (data.speakers?.B) data.speakers.B.accent = normLoc(data.speakers.B.accent || div.pickedSeed?.locales?.[1]);
+      data._scene_brief = div.pickedSeed?.briefZh || '';
       data.meta_tags = {
         accent_pair: div.pickedSeed?.accentPair?.id || 'us_gb',
         voice_locales: [data.speakers?.A?.accent || 'en-US', data.speakers?.B?.accent || 'en-GB'],
@@ -1668,6 +1675,10 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
                   <span>·</span>
                   <span>B (你演): ${C().escapeHtml(spkB.name)} (${C().escapeHtml(spkB.accent_label || '英國')})</span>
                 </div>
+                ${(() => {
+                  const brief = episode._scene_brief || (episode._scene_card ? [episode._scene_card.relationship, episode._scene_card.friction_or_goal].filter(Boolean).join(' ｜ ') : '');
+                  return brief ? `<div class="mt-1.5 px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--muted);">🎭 ${C().escapeHtml(brief)}</div>` : '';
+                })()}
               </div>
               <div class="inline-flex items-center gap-1 p-1 rounded-xl shrink-0" style="background:var(--elevated);">
                 <button onclick="DTDrama.setPracticeMode('broadcast')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5"
