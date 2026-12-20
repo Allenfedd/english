@@ -13,10 +13,10 @@ const args = process.argv.slice(2);
 
 if (args.includes('--help') || args.includes('-h') || args.length === 0) {
   console.log(`
-外部產包器（External Pack Generator）一鍵小幫手
+每日產包器（Daily Pack Generator）一鍵小幫手
 
 用法：
-  node scripts/pack.mjs 平日標準包 [--import-backup <備份檔.json>]
+  node scripts/pack.mjs 今日標準包 [--import-backup <備份檔.json>]
   node scripts/pack.mjs 週末深度包 [--import-backup <備份檔.json>]
   （也支援英文別名：daily / weekend，以及 --clean 清除暫存檔）
 
@@ -33,11 +33,11 @@ if (args.includes('--help') || args.includes('-h') || args.length === 0) {
 
 const modeArg = args[0] || '';
 const isWeekend = ['週末深度包', '周末深度包', 'weekend', '--weekend'].includes(modeArg) || args.includes('--weekend');
-const isDaily = ['平日標準包', '平日标准包', 'daily', '--daily'].includes(modeArg);
+const isDaily = ['今日標準包', '今日标准包', '平日標準包', '平日标准包', 'daily', '--daily'].includes(modeArg);
 
 if (!isWeekend && !isDaily && !args.includes('--clean')) {
   console.error(`❌ 無法辨識的模式：「${modeArg}」`);
-  console.error('請輸入「平日標準包」或「週末深度包」（或 daily / weekend）。');
+  console.error('請輸入「今日標準包」或「週末深度包」（或 daily / weekend）。');
   process.exit(1);
 }
 
@@ -57,7 +57,7 @@ if (args.includes('--clean')) {
 
 const backupIdx = args.indexOf('--import-backup');
 const backupPath = backupIdx !== -1 ? args[backupIdx + 1] : null;
-const modeLabel = isWeekend ? '週末深度包' : '平日標準包';
+const modeLabel = isWeekend ? '週末深度包' : '今日標準包';
 
 // Step 2: 若 raw_pack.json 已存在，執行校驗與打包
 if (fs.existsSync(RAW_PACK_PATH) && !args.includes('--force-lottery')) {
