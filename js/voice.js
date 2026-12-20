@@ -227,22 +227,29 @@ window.DTVoice = (() => {
   ];
 
   const AGE_BANDS = [
-    { id: 'teen', min: 18, max: 21, label: '青年學生', prompt: 'young college-age speaker' },
+    { id: 'teen', min: 15, max: 21, label: '青少年／大學生', prompt: 'teenager or college-age speaker' },
     { id: 'young', min: 22, max: 28, label: '青年', prompt: 'young adult in their mid-20s' },
     { id: 'adult', min: 29, max: 41, label: '青壯年', prompt: 'adult in their 30s' },
-    { id: 'middle', min: 42, max: 55, label: '中年', prompt: 'experienced adult in their late 40s' },
-    { id: 'senior', min: 58, max: 67, label: '資深長者', prompt: 'older seasoned speaker in their early 60s' }
+    { id: 'middle', min: 42, max: 58, label: '中年', prompt: 'experienced adult in their late 40s or 50s' },
+    { id: 'senior', min: 60, max: 75, label: '資深長者', prompt: 'older seasoned speaker in their 60s or early 70s' }
   ];
 
   const ROLES_CATALOG = [
+    { role: '國高中生', minAge: 15, maxAge: 18, tracks: ['CASUAL'], texture: 'bright', acousticPrompt: 'natural, expressive high-schooler intonation without forced slang' },
+    { role: '打工學生', minAge: 16, maxAge: 23, tracks: ['CASUAL'], texture: 'bright', acousticPrompt: 'friendly, brisk service-counter cadence' },
     { role: '大學生實習生', minAge: 18, maxAge: 25, tracks: ['TOEIC', 'IELTS', 'CASUAL'], texture: 'bright', acousticPrompt: 'eager, casual youthful intonation with upbeat phrasing' },
     { role: '研究生', minAge: 22, maxAge: 31, tracks: ['IELTS'], texture: 'warm', acousticPrompt: 'thoughtful, inquisitive academic tone with natural pauses' },
     { role: '助教', minAge: 23, maxAge: 34, tracks: ['IELTS'], texture: 'bright', acousticPrompt: 'helpful, clear explanatory cadence' },
     { role: '咖啡廳好友', minAge: 18, maxAge: 52, tracks: ['CASUAL'], texture: 'airy', acousticPrompt: 'warm, relaxed everyday banter with natural pitch swings' },
+    { role: '同居伴侶／家人', minAge: 22, maxAge: 72, tracks: ['CASUAL'], texture: 'warm', acousticPrompt: 'intimate, unguarded everyday domestic cadence with natural pauses' },
     { role: 'Podcaster', minAge: 23, maxAge: 50, tracks: ['CASUAL'], texture: 'bright', acousticPrompt: 'engaging broadcast energy with dynamic emphasis' },
     { role: '產品設計師', minAge: 23, maxAge: 48, tracks: ['CASUAL', 'TOEIC'], texture: 'warm', acousticPrompt: 'expressive, collaborative studio tone' },
     { role: '工程師', minAge: 22, maxAge: 55, tracks: ['CASUAL', 'TOEIC'], texture: 'airy', acousticPrompt: 'matter-of-fact, concise analytical phrasing' },
     { role: '自由工作者', minAge: 22, maxAge: 55, tracks: ['CASUAL'], texture: 'airy', acousticPrompt: 'laid-back, unhurried conversational flow' },
+    { role: '美髮／健身服務業', minAge: 22, maxAge: 48, tracks: ['CASUAL'], texture: 'bright', acousticPrompt: 'warm, chatty, upbeat customer-facing rhythm' },
+    { role: '診所護理／獸醫', minAge: 26, maxAge: 58, tracks: ['CASUAL', 'TOEIC'], texture: 'warm', acousticPrompt: 'reassuring, clear, empathetic professional cadence' },
+    { role: '機場／車站地勤', minAge: 24, maxAge: 55, tracks: ['TOEIC', 'CASUAL'], texture: 'authoritative', acousticPrompt: 'crisp, polite, efficient service-desk pacing' },
+    { role: '水電師傅／計程車司機', minAge: 32, maxAge: 65, tracks: ['CASUAL'], texture: 'raspy', acousticPrompt: 'grounded, practical, plainspoken everyday delivery' },
     { role: '雜誌編輯', minAge: 25, maxAge: 58, tracks: ['CASUAL', 'IELTS'], texture: 'warm', acousticPrompt: 'articulate, expressive storytelling cadence' },
     { role: '業務代表', minAge: 22, maxAge: 50, tracks: ['TOEIC'], texture: 'bright', acousticPrompt: 'persuasive, energetic client-facing tone' },
     { role: '採購專員', minAge: 24, maxAge: 54, tracks: ['TOEIC'], texture: 'warm', acousticPrompt: 'practical, negotiation-focused business cadence' },
@@ -252,8 +259,9 @@ window.DTVoice = (() => {
     { role: '技術主管', minAge: 32, maxAge: 62, tracks: ['TOEIC'], texture: 'authoritative', acousticPrompt: 'confident leadership tone with crisp stress on key metrics' },
     { role: '法務顧問', minAge: 32, maxAge: 65, tracks: ['TOEIC'], texture: 'authoritative', acousticPrompt: 'precise, measured and formal advisory cadence' },
     { role: '營運總監', minAge: 35, maxAge: 67, tracks: ['TOEIC'], texture: 'authoritative', acousticPrompt: 'seasoned executive authority with unhurried, commanding pauses' },
-    { role: '指導教授', minAge: 38, maxAge: 67, tracks: ['IELTS'], texture: 'authoritative', acousticPrompt: 'wise, articulate scholarly cadence with deliberate emphasis' },
-    { role: '社區代表', minAge: 30, maxAge: 67, tracks: ['IELTS'], texture: 'raspy', acousticPrompt: 'grounded, earnest civic tone' }
+    { role: '指導教授', minAge: 38, maxAge: 70, tracks: ['IELTS'], texture: 'authoritative', acousticPrompt: 'wise, articulate scholarly cadence with deliberate emphasis' },
+    { role: '社區代表', minAge: 30, maxAge: 72, tracks: ['IELTS'], texture: 'raspy', acousticPrompt: 'grounded, earnest civic tone' },
+    { role: '退休長輩／老店老闆', minAge: 60, maxAge: 75, tracks: ['CASUAL', 'IELTS'], texture: 'warm', acousticPrompt: 'unhurried, seasoned, conversational warmth with lived-in cadence' }
   ];
 
   const PACES = [
@@ -268,8 +276,8 @@ window.DTVoice = (() => {
     { id: 'mumbled', label: '略帶含糊吞音', prompt: 'relaxed, fast-casual articulation with frequent elision, dropped final stops, glottal stops, and heavy weak-form reductions' }
   ];
 
-  const FEMALE_NAMES = new Set(['claire', 'sarah', 'emma', 'elena', 'chloe', 'maya', 'hannah', 'olivia', 'sophia', 'mia', 'rachel', 'zoe', 'grace', 'lily', 'anna', 'emily', 'ava', 'amy', 'lisa', 'kate', 'nina']);
-  const MALE_NAMES = new Set(['marcus', 'liam', 'alex', 'daniel', 'david', 'james', 'tom', 'ben', 'oliver', 'ethan', 'noah', 'lucas', 'ryan', 'jack', 'leo', 'sam', 'mark', 'eric', 'adam', 'chris', 'kevin']);
+  const FEMALE_NAMES = new Set(['claire', 'sarah', 'emma', 'elena', 'chloe', 'maya', 'hannah', 'olivia', 'sophia', 'mia', 'rachel', 'zoe', 'grace', 'lily', 'anna', 'emily', 'ava', 'amy', 'lisa', 'kate', 'nina', 'freya', 'sienna', 'maeve', 'imogen', 'gemma', 'nadia', 'priya', 'clara', 'pippa', 'sora', 'tessa', 'mina', 'ruby', 'phoebe', 'iris']);
+  const MALE_NAMES = new Set(['marcus', 'liam', 'alex', 'daniel', 'david', 'james', 'tom', 'ben', 'oliver', 'ethan', 'noah', 'lucas', 'ryan', 'jack', 'leo', 'sam', 'mark', 'eric', 'adam', 'chris', 'kevin', 'callum', 'lachlan', 'declan', 'toby', 'alistair', 'mateo', 'kieran', 'owen', 'rowan', 'theo', 'caleb', 'gideon', 'hugo', 'connor', 'julian', 'nolan', 'finn']);
 
   function inferGenderFromName(name, fallbackIdx = 0) {
     const first = String(name || '').trim().toLowerCase().split(/\s+/)[0];

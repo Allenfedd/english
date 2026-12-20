@@ -50,7 +50,9 @@ const ACCENT_PAIRS = [
   { id: 'us_gb', locales: ['en-US', 'en-GB'], label: '🇺🇸 美式 × 🇬🇧 英式', examSafe: true },
   { id: 'au_ca', locales: ['en-AU', 'en-CA'], label: '🇦🇺 澳式 × 🇨🇦 加式', examSafe: true },
   { id: 'nz_au', locales: ['en-NZ', 'en-AU'], label: '🇳🇿 紐式 × 🇦🇺 澳式', examSafe: false },
-  { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭 × 🇬🇧 英式', examSafe: false }
+  { id: 'ie_gb', locales: ['en-IE', 'en-GB'], label: '🇮🇪 愛爾蘭 × 🇬🇧 英式', examSafe: false },
+  { id: 'in_gb', locales: ['en-IN', 'en-GB'], label: '🇮🇳 印度 × 🇬🇧 英式', examSafe: false },
+  { id: 'za_au', locales: ['en-ZA', 'en-AU'], label: '🇿🇦 南非 × 🇦🇺 澳式', examSafe: false }
 ];
 
 const REGIONAL_IDIOM_POOLS = {
@@ -59,7 +61,9 @@ const REGIONAL_IDIOM_POOLS = {
   'en-AU': ['no worries', 'flat out', 'reckon', 'heaps', 'suss out', 'no dramas', 'keen as', 'arvo', 'fair dinkum', 'hang on a sec'],
   'en-CA': ['fair enough', 'no doubt', 'sorry to bug you', 'low-key', 'touch base', 'for sure', 'double-check', 'hang tight'],
   'en-NZ': ['sweet as', 'chuffed', 'keen', 'yeah nah', 'heaps good', 'choice'],
-  'en-IE': ['grand', 'craic', 'fierce', 'fair play', 'sure look', 'deadly']
+  'en-IE': ['grand', 'craic', 'fierce', 'fair play', 'sure look', 'deadly'],
+  'en-IN': ['prepone', 'do the needful', 'revert back', 'out of station', 'good name', 'adjust a bit'],
+  'en-ZA': ['howzit', 'just now', 'now-now', 'is it', 'lekker', 'braai']
 };
 
 const CULTURE_HABITS = {
@@ -84,6 +88,12 @@ const CULTURE_HABITS = {
   ],
   'en-IE': [
     '溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛'
+  ],
+  'en-IN': [
+    '溝通偏好：職場語氣禮貌周全、重視層級與細節確認'
+  ],
+  'en-ZA': [
+    '溝通偏好：語氣隨和友善、面對變動時從容彈性'
   ]
 };
 
