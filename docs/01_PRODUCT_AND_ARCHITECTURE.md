@@ -48,7 +48,7 @@
 | :--- | :--- | :--- |
 | `index.html` | `DTApp` | App Shell、Dark Lavender CSS 變數、導覽列、設定抽屜（API Key、模型、口音、麥克風測試、教練微調面板、儲存診斷、**匯出 / 覆蓋還原 / 合併匯入**）、共用 Modals。 |
 | `js/data.js` | `DTData` | 靜態種子資料（`INITIAL_TODAY_WORDS`、`RESERVE_POOL`、`A1_A2_BLOCKLIST`、`SPEAKING_MISSIONS`、`GRAMMAR_TAGS`、`TOEIC_PART5_BANK`）。 |
-| `js/config.js` | `DTConfig` | `LEVEL_PROFILES`、`SCAFFOLD_PROFILES`、`MODULE_REGISTRY`、`API_TUNING`、`UI_PREFS` 及 `dt_coach_config_overrides_v1` 覆寫。 |
+| `js/config.js` | `DTConfig` | `LEVEL_PROFILES`（含對齊真實語料之 `sentenceWordsTarget`：A2+ 8–13 至 C1+ 18–28 字、B1 起 `thinkingLevel: 'medium'`）、`SCAFFOLD_PROFILES`、`MODULE_REGISTRY`、`API_TUNING`、`UI_PREFS` 及 `dt_coach_config_overrides_v1` 覆寫。 |
 | `js/shared_matrix.js` | `DT_SHARED_MATRIX` | 瀏覽器與 Node.js 共用之**單一多樣性矩陣來源**（口音配對、`SETTING_CITIES`、51 職人設、23 情境框架、`sameRegion` 鎖定、30% 中性話題、地區慣用語庫、節奏藍圖）。 |
 | `js/core.js` | `DTCore` | 狀態持久化（`dual_track_english_os_v6`）、`storageAdapter`（IndexedDB offload）、備份/覆蓋/合併（`buildBackupPayload` / `restoreBackupPayload` / `mergeBackupPayload`）、雲端同步（`syncStaticPacks` + `syncWithGist`）、15–75 歲全齡多樣性引擎、24 文法節點、Coach `full+`（7 條規則）、`callGeminiJSON()`、共用 UI 元件。 |
 | `js/voice.js` | `DTVoice` | 統一語音引擎：Gemini Native TTS（4 模型備援 + 雙人多角色合成 + 15–75 歲年齡提示鎖定）、`HTMLAudioElement`（`preservesPitch = true`）、IndexedDB 音訊快取、Web Speech API fallback、`transcribeWithGemini`（`gemini-transcribe-1`）。 |

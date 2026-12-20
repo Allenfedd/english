@@ -155,7 +155,7 @@ Transcribe the spoken English verbatim. Preserve omitted endings (-ed, -s), omit
 - **檔案路徑 / 函式名稱**：`js/reading.js` / `generateAIArticle`
 - **用途**：生成每日/TOEIC/IELTS 精讀短文（含分句斷詞、核心主幹標記、中英對照、理解測驗、長難句 X-ray 與精選詞庫）
 - **是否沿用全域 Coach**：是（可選附加 `systemInstruction`）
-- **`thinkingLevel`**：`resolvedThinking`（`thinkingOverride !== 'auto'` 時依覆寫值；否則 `lvlProfile.thinkingLevel`，預設 A2+/B1 為 `'low'`、B2/C1 為 `'medium'`）
+- **`thinkingLevel`**：`resolvedThinking`（`thinkingOverride !== 'auto'` 時依覆寫值；否則 `lvlProfile.thinkingLevel`，預設 A2+ 為 `'low'`、B1/B2/C1 為 `'medium'`）
 
 **`systemInstruction`（額外附加）**：
 ```text
@@ -164,7 +164,7 @@ ${isA2Plus ? 'For A2+, prioritize high-frequency everyday international English 
 
 **`userPrompt`**：
 ```text
-Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and ${isA2Plus ? 'key takeaways' : 'X-ray sentence breakdowns'}.
+Generate a ${aiTrack} reading passage (${aiLevel} level, ${wordMin}-${wordMax} words, ${isA2Plus ? '2-3 short paragraphs' : '3 paragraphs'}) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
 ${topicRule}
 ${personalizationBlock}
 ${div.promptBlock}
@@ -173,9 +173,9 @@ CRITICAL RULES:
 2. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
 3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
-5. In "highlights", output 5-8 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker"' : '2-3 "blocker"'} for pre-reading, and 3-5 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
+5. In "highlights", output ${isA2Plus ? '3-4' : '5-8'} high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker" and 2 "curated"' : '2-3 "blocker" for pre-reading, and 3-5 "curated"'} with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
 6. For "questions", output "answerIndex" (0-based integer into "options"), "evidence_sentence_idx" (0-based index into "sentences"), and optional "evidence_quote".
-7. ${isA2Plus ? 'For A2+: generate 1-2 simple, practical items in "xray_sentences" referencing 0-based "sentence_idx", keep "highlights" to 3-4 items, and omit "paraphrase_pairs".' : 'Generate 2-3 high-value items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array.'} Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \" (or use single quotes).
+7. Generate ${isA2Plus ? '1-2 simple, practical' : '2-3 high-value'} items in "xray_sentences" referencing 0-based "sentence_idx" of the "sentences" array. Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \" (or use single quotes).
 Return ONLY pure JSON:
 {
   "_angle_card": {
@@ -948,18 +948,18 @@ Return ONLY pure JSON:
 
 ### 6.1 `restockFromGemini`
 - **檔案路徑 / 函式名稱**：`js/vocab.js` / `restockFromGemini`
-- **用途**：依 70/20/10 難度比例（17 B1 / 5 B2 / 3 C1）批量補貨 25 個不重複的高價值職場/學術單字
+- **用途**：依使用者 CEFR 等級（`UI_PREFS.defaultReadingLevel`）動態調整難度比例（A2+ 偏日常、B1 70/20/10、B2+ 40/40/20）批量補貨 25 個不重複單字
 - **是否沿用全域 Coach**：是
 - **`thinkingLevel`**：`'low'`（`maxOutputTokens: 8192`）
 
 ```text
-Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner aiming for TOEIC 900 + IELTS 8.0 (${trackBias}).
+Generate exactly 25 practical high-value English vocabulary items for a Taiwanese learner at CEFR ${userLvl} (${trackBias}).
 ${topicLine}
-Difficulty mix (70/20/10): 17 B1 practical words/phrasal verbs, 5 B2 high-frequency words, 3 C1 precise words.
-NEVER include basic A1-A2 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
+${mixSpec}
+NEVER include basic A1 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
 ${existingSample}
 
-For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). For formal items ("register": "正式"), keep crisp TOEIC/IELTS C1 formality.
+For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). STRUCTURAL OPENER RULE: Distribute sentence openings across the 25 examples (~10 direct subject/action, ~6 questions, ~5 time/conditional clauses, ~4 imperatives/short fragments)—at most ONE example in the entire batch may begin with a discourse-filler + comma/dash (Honestly, Actually, Well, So, Look, Wait, I mean, To be honest, Oh, Yeah). For formal items ("register": "正式"), keep crisp TOEIC/IELTS formality.
 
 Return strict JSON ONLY:
 {

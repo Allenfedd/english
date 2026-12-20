@@ -446,8 +446,8 @@ window.DTReading = (() => {
       const isDaily = aiTrack === 'DAILY';
       const topicRule = isA2Plus
         ? (aiTrack === 'TOEIC'
-          ? 'Style: short, clear everyday workplace email/notice (A2+ level, 10-15 words per sentence, avoid multi-clause nesting). Questions: 3 straightforward MC questions.'
-          : 'Style: relatable modern adult everyday micro-column or personal observation note (A2+ level, 10-15 words per sentence, clear vocabulary, grounded in a real habit, small annoyance, or practical trade-off—NO heartwarming fairy-tale moral endings). Questions: 3 straightforward MC questions.')
+          ? 'Style: short, clear everyday workplace email/notice (A2+ level, 8-13 words per sentence, avoid multi-clause nesting). Questions: 3 straightforward MC questions.'
+          : 'Style: relatable modern adult everyday micro-column or personal observation note (A2+ level, 8-13 words per sentence, clear vocabulary, grounded in a real habit, small annoyance, or practical trade-off—NO heartwarming fairy-tale moral endings). Questions: 3 straightforward MC questions.')
         : (aiTrack === 'IELTS'
           ? 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.'
           : aiTrack === 'TOEIC'
