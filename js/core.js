@@ -510,12 +510,27 @@ window.DTCore = (() => {
     } catch (e) {}
   }
 
+  const GIST_AUTO_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+  function isGistAutoSyncDue() {
+    try {
+      const lastRaw = localStorage.getItem(GIST_LAST_SYNC_KEY) || '';
+      if (!lastRaw) return true;
+      const lastMs = Date.parse(lastRaw);
+      if (!Number.isFinite(lastMs)) return true;
+      return (Date.now() - lastMs) >= GIST_AUTO_SYNC_INTERVAL_MS;
+    } catch (e) {
+      return true;
+    }
+  }
+
   function scheduleGistPush() {
     if (_isSyncingGist || _isRestoringFromSync) return;
     try {
       const gid = localStorage.getItem(GIST_ID_KEY);
       const tok = localStorage.getItem(GIST_TOKEN_KEY);
       if (!gid || !tok) return;
+      if (!isGistAutoSyncDue()) return;
       clearTimeout(_gistPushTimer);
       _gistPushTimer = setTimeout(() => {
         syncWithGist({ silent: true }).catch(() => {});
@@ -4114,10 +4129,8 @@ window.DTCore = (() => {
         if (!w || typeof w !== 'object') return;
         const k = normalizeKey(w.normKey || w.word || '');
         if (!k) return;
-        wordsStatus[k] = {
-          status: w.status || 'unreviewed',
-          updatedAt: w.statusUpdatedAt || w.addedDate || '1970-01-01T00:00:00.000Z'
-        };
+        const ts = w.statusUpdatedAt || w.addedDate || '';
+        wordsStatus[k] = ts ? { status: w.status || 'unreviewed', updatedAt: ts } : { status: w.status || 'unreviewed' };
         if (w.type === 'sentence_fix' || (Array.isArray(w.sources) && w.sources.some(src => /lookup|manual|reading|listening|drama/i.test(src)))) {
           customWords.push(stripLegacySrsFields(JSON.parse(JSON.stringify(w))));
         }
@@ -4125,6 +4138,11 @@ window.DTCore = (() => {
     }
     let grammarMapState = {};
     try { grammarMapState = JSON.parse(localStorage.getItem(GRAMMAR_MAP_STATE_KEY) || '{}') || {}; } catch (e) {}
+    let genHistory = {};
+    try {
+      const parsed = JSON.parse(localStorage.getItem(GEN_HISTORY_KEY) || '{}');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) genHistory = parsed;
+    } catch (e) {}
     return {
       _schema: 'dt_sync_state_v1',
       updatedAt: new Date().toISOString(),
@@ -4132,8 +4150,43 @@ window.DTCore = (() => {
       customWords: customWords.slice(-150),
       grammarMapState,
       grammarStats: s.grammarStats || {},
-      genHistory: getGenHistory ? getGenHistory() : {}
+      genHistory
     };
+  }
+
+  function buildCompactGeneratorState() {
+    const s = getState();
+    let grammarMapState = {};
+    try { grammarMapState = JSON.parse(localStorage.getItem(GRAMMAR_MAP_STATE_KEY) || '{}') || {}; } catch (e) {}
+    const extraKeys = new Set();
+    if (Array.isArray(s.words)) {
+      s.words.forEach(w => {
+        if (!w || typeof w !== 'object' || w.type === 'sentence_fix') return;
+        const isManualOrCustom = Array.isArray(w.sources) && w.sources.some(src => /lookup|manual|reading|listening|drama|vocab_ai/i.test(src));
+        if (!isManualOrCustom) return;
+        const k = normalizeKey(w.normKey || w.word || '');
+        if (k) extraKeys.add(k);
+      });
+    }
+    return {
+      _schema: 'dt_gen_state_v1',
+      exportedAt: new Date().toISOString(),
+      grammarMapState,
+      grammarStats: s.grammarStats || {},
+      extraNormKeys: Array.from(extraKeys).slice(-120)
+    };
+  }
+
+  async function copyGeneratorStateCode() {
+    const txt = JSON.stringify(buildCompactGeneratorState());
+    try {
+      await navigator.clipboard.writeText(txt);
+      if (typeof showToast === 'function') showToast(`已複製產包狀態碼（${(txt.length / 1024).toFixed(1)} KB）`);
+      return { ok: true, size: txt.length };
+    } catch (e) {
+      window.prompt('請手動複製以下產包狀態碼：', txt);
+      return { ok: false };
+    }
   }
 
   function mergeSyncStateSnapshot(remote) {
@@ -4248,9 +4301,11 @@ window.DTCore = (() => {
 
   async function syncWithGist(opts = {}) {
     const silent = Boolean(opts.silent);
+    const force = Boolean(opts.force);
     const { gistId, token } = getGistConfig();
     if (!gistId || !token) return { skipped: true };
     if (_isSyncingGist) return { skipped: true };
+    if (!force && !isGistAutoSyncDue()) return { skipped: true, reason: 'cooldown' };
 
     _isSyncingGist = true;
     try {
@@ -4716,6 +4771,8 @@ window.DTCore = (() => {
     getGistConfig,
     saveGistConfig,
     syncWithGist,
+    buildCompactGeneratorState,
+    copyGeneratorStateCode,
     reloadStateFromStorage,
     GRAMMAR_VAULT_TAGS,
     IDIOM_VAULT_TAGS,

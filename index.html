@@ -490,10 +490,14 @@
           <span id="sync-status-badge" class="text-[10px] font-normal" style="color:var(--muted);">僅本機</span>
         </summary>
         <div class="mt-3 space-y-2.5 text-xs">
-          <div class="flex items-center justify-between text-[11px]" style="color:var(--muted);">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color:var(--muted);">
             <span>已自動匯入教材包：<strong id="sync-packs-count" style="color:var(--fg);">0</strong> 份</span>
-            <button onclick="DTApp.checkStaticPacksNow()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium"
-              style="background:var(--card);color:var(--accent-hover);">檢查新教材</button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="DTCore.copyGeneratorStateCode?.()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium"
+                style="background:var(--card);color:var(--fg-soft);" title="複製輕量狀態碼（盲點文法與手動單字）">複製狀態碼</button>
+              <button onclick="DTApp.checkStaticPacksNow()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium"
+                style="background:var(--card);color:var(--accent-hover);">檢查新教材</button>
+            </div>
           </div>
           <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
             <label class="text-[11px]" style="color:var(--muted);">Secret Gist ID（同步學習進度用）</label>
@@ -1153,7 +1157,7 @@
           C().showToast('已清除或儲存空白 Gist 設定');
           return;
         }
-        const res = await C().syncWithGist?.({ silent: false });
+        const res = await C().syncWithGist?.({ silent: false, force: true });
         syncDrawerUI();
         if (res && res.ok) {
           refreshActiveView();
