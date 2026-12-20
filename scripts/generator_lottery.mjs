@@ -70,30 +70,92 @@ const NAME_POOL = [
   'Julian', 'Elena', 'Nolan', 'Phoebe', 'Finn', 'Iris', 'Sam', 'Maya'
 ];
 
-const PERSONA_DYNAMICS = [
-  '繞彎子的英式房東 vs. 有話直說的澳洲租客',
-  '厭世資深設計師 vs. 過度樂觀的新創 PM',
-  '隨性說走就走的背包客 vs. 極度焦慮的細節控旅伴',
-  '冷靜數據派分析師 vs. 感性故事派行銷總監',
-  '厭世咖啡師 vs. 剛搬來城市的數位遊牧民族',
-  '精打細算的自由接案者 vs. 臨時改需求的甲方窗口',
-  '愛吐槽的急診室護理師 vs. 堅持照表操課的實習生',
-  '熱衷極簡主義的室友 vs. 囤積癖網購達人',
-  '嘴硬心軟的獨立書店老闆 vs. 只看演算法推薦的年輕讀者',
-  '熬夜趕論文的博士生 vs. 早起晨跑的室友',
-  '想提早下班的資深工程師 vs. 週五下午突然開會的主管',
-  '對美食極度挑剔的在地人 vs. 只看網紅打卡的觀光客',
-  '怕衝突的和事佬同事 vs. 愛當場拆台的直白業務',
-  '剛離職準備 Gap Year 的朋友 vs. 勸人考公職/求穩的親友',
-  '講究儀式感的茶道/手沖愛好者 vs. 只喝超商冰美式的效率派',
-  '容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問',
-  '退休後自學剪輯的長輩（60歲+） vs. 耐心教他用雲端硬碟的年輕鄰居',
-  '講話慢條斯理的資深圖書館員（55歲） vs. 趕著交報告的大學生',
-  '剛升小主管的謹慎工程師 vs. 說話直接爽朗的資深業務總監（45歲）',
-  '第一次租車的旅人 vs. 見過各種狀況的機場櫃檯老手',
-  '對城市歷史如數家珍的計程車司機 vs. 剛搬來出差的科技業顧問',
-  '嚴謹但幽默的大學指導教授 vs. 試圖為進度落後找理由的研究生'
+// Combinatorial Persona Engine with strict age/role/domain guardrails
+const TEMPERAMENT_PAIRS = [
+  ['講話直接不繞彎', '禮貌委婉愛繞彎'],
+  ['極度注重細節的焦慮派', '隨性說走就走的樂觀派'],
+  ['厭世但專業的冷面派', '過度熱血的理想派'],
+  ['精打細算的效率控', '講究儀式感的慢活派'],
+  ['怕衝突的和事佬', '愛當場拆台的務實派'],
+  ['趕時間但保持禮貌', '慢條斯理照表操課'],
+  ['嘴硬心軟的吐槽派', '容易緊張的新手']
 ];
+
+const PERSONA_ARCHETYPES = {
+  // Workplace
+  pm_startup: { label: '新創 PM（28–34歲）' },
+  eng_senior: { label: '資深工程師（35–42歲）' },
+  designer_sr: { label: '資深設計師（32–40歲）' },
+  client_rep: { label: '甲方窗口（30–45歲）' },
+  freelancer: { label: '自由接案者（26–38歲）' },
+  sales_dir: { label: '資深業務總監（45歲左右）' },
+  intern_new: { label: '剛報到的實習生（21–24歲）' },
+  analyst_data: { label: '數據分析師（27–35歲）' },
+  hr_lead: { label: '人資主管（38–48歲）' },
+  // Home & Neighborhood
+  landlord_sr: { label: '房東（50–60歲）' },
+  tenant_young: { label: '租客（24–32歲）' },
+  roommate_min: { label: '極簡主義室友（25–32歲）' },
+  roommate_shop: { label: '網購達人室友（24–31歲）' },
+  neighbor_retiree: { label: '退休鄰居（62歲+）' },
+  neighbor_young: { label: '上班族鄰居（27–35歲）' },
+  plumber_vet: { label: '資深水電師傅（45–55歲）' },
+  // Service & Retail
+  barista: { label: '獨立咖啡廳店員（23–30歲）' },
+  nomad_remote: { label: '遠端工作者（26–35歲）' },
+  bookstore_owner: { label: '獨立書店老闆（48–58歲）' },
+  airport_staff: { label: '機場／租車櫃檯老手（32–45歲）' },
+  first_traveler: { label: '第一次自駕／單獨出差旅人（23–29歲）' },
+  clinic_nurse: { label: '診所資深護理師（35–45歲）' },
+  patient_busy: { label: '趕著回去開會的上班族病患（28–38歲）' },
+  // Campus & Social
+  prof_advisor: { label: '大學指導教授（48–60歲）' },
+  grad_student: { label: '趕論文的研究生（23–27歲）' },
+  librarian_vet: { label: '資深圖書館員（52–58歲）' },
+  undergrad: { label: '趕報告的大學生（19–22歲）' },
+  foodie_local: { label: '對美食挑剔的在地朋友（28–38歲）' },
+  tourist_friend: { label: '只看網紅打卡的觀光客朋友（25–34歲）' },
+  taxi_driver: { label: '健談計程車司機（45–58歲）' },
+  consultant_fly: { label: '常飛科技業顧問（33–42歲）' }
+};
+
+const SCENARIO_FRAMES = [
+  // Workplace frames
+  { domain: 'workplace', roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
+  { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
+  { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
+  // Home / Everyday Slang frames
+  { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
+  { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
+  { domain: 'slang', roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
+  // Service / Travel / Culture frames
+  { domain: 'slang', roleA: ['barista', 'clinic_nurse', 'airport_staff'], roleB: ['nomad_remote', 'patient_busy', 'first_traveler', 'consultant_fly'] },
+  { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor'], roleB: ['undergrad', 'grad_student', 'nomad_remote'] },
+  { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler'] }
+];
+
+function pickCombinatorialPersona(domainHint, usedSet) {
+  const matchingFrames = SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
+  const framePool = matchingFrames.length ? matchingFrames : SCENARIO_FRAMES;
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const frame = framePool[Math.floor(Math.random() * framePool.length)];
+    const rAKey = frame.roleA[Math.floor(Math.random() * frame.roleA.length)];
+    const rBKey = frame.roleB[Math.floor(Math.random() * frame.roleB.length)];
+    if (rAKey === rBKey) continue;
+    const tPair = TEMPERAMENT_PAIRS[Math.floor(Math.random() * TEMPERAMENT_PAIRS.length)];
+    const flipTemp = Math.random() < 0.5;
+    const tA = flipTemp ? tPair[0] : tPair[1];
+    const tB = flipTemp ? tPair[1] : tPair[0];
+    const roleA = PERSONA_ARCHETYPES[rAKey].label;
+    const roleB = PERSONA_ARCHETYPES[rBKey].label;
+    const candidate = `${tA}的${roleA} vs. ${tB}的${roleB}`;
+    if (!usedSet.has(candidate)) {
+      usedSet.add(candidate);
+      return candidate;
+    }
+  }
+  return '講話直接不繞彎的資深工程師（35–42歲） vs. 禮貌委婉愛繞彎的新創 PM（28–34歲）';
+}
 
 const TOPIC_DOMAINS = {
   slang: [
@@ -230,9 +292,12 @@ function main() {
   const namePoolToUse = freshNames.length >= 8 ? freshNames : NAME_POOL;
   const names = pickRandom(namePoolToUse, 8);
 
-  const freshPersonas = PERSONA_DYNAMICS.filter(p => !recentPersonas.has(p));
-  const personaPoolToUse = freshPersonas.length >= 3 ? freshPersonas : PERSONA_DYNAMICS;
-  const personas = pickRandom(personaPoolToUse, 3);
+  const usedPersonas = new Set(recentPersonas);
+  const personas = [
+    pickCombinatorialPersona('workplace', usedPersonas),
+    pickCombinatorialPersona('slang', usedPersonas),
+    pickCombinatorialPersona(Math.random() < 0.5 ? 'slang' : 'culture', usedPersonas)
+  ];
 
   const examAccents = ACCENT_PAIRS.filter(a => a.examSafe);
   const casualAccents = ACCENT_PAIRS;
