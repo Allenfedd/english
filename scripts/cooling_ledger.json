@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-20T07:12:54.624Z",
+  "lastUpdated": "2026-12-20T09:53:09.322Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -13,10 +13,36 @@
     "fortnightly",
     "compensate for",
     "unverified",
-    "sequestration"
+    "sequestration",
+    "spontaneous",
+    "reschedule",
+    "reliable",
+    "harmless",
+    "blunt",
+    "delegate",
+    "priority",
+    "unspoken",
+    "provision",
+    "disengage",
+    "momentum",
+    "mitigate"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Why Day-One Access and Shared Lunches Shape New-Hire Success",
+        "savedAt": "2026-12-20",
+        "grammar_ids": [
+          "G17"
+        ]
+      },
+      {
+        "topic": "The Nine-Dollar Trap: How Cheap Subscriptions Quietly Drain Your Wallet",
+        "savedAt": "2026-12-20",
+        "grammar_ids": [
+          "G12"
+        ]
+      },
       {
         "topic": "Annual Performance Review: Scope Expansion & Compensation",
         "savedAt": "2026-12-20"
@@ -41,6 +67,28 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Unspoken Rules of the Morning Yoga Class in London",
+        "savedAt": "2026-12-20",
+        "characters": [
+          "Gemma",
+          "Ruby"
+        ],
+        "grammar_ids": [
+          "G04"
+        ]
+      },
+      {
+        "topic": "Extra Dashboard Requests on a Fixed Boston Contract",
+        "savedAt": "2026-12-20",
+        "characters": [
+          "Nadia",
+          "Finn"
+        ],
+        "grammar_ids": [
+          "G18"
+        ]
+      },
       {
         "topic": "Client Scope Creep vs. Fixed Budget Pushback",
         "savedAt": "2026-12-20"
@@ -71,6 +119,17 @@
       }
     ],
     "drama": [
+      {
+        "topic": "Flaked Out on Saturday: A Quick Portland Backup Plan",
+        "savedAt": "2026-12-20",
+        "characters": [
+          "Hannah",
+          "Lachlan"
+        ],
+        "grammar_ids": [
+          "G12"
+        ]
+      },
       {
         "topic": "Time Zones, Tea & One Dodgy Invite",
         "savedAt": "2026-12-20",

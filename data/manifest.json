@@ -1,18 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T07:12:54.624Z",
+  "updatedAt": "2026-12-20T09:53:09.322Z",
   "packs": [
-    {
-      "id": "pack_2026-12-20",
-      "date": "2026-12-20",
-      "file": "2026-12-20.json",
-      "counts": {
-        "words": 12,
-        "reading": 2,
-        "listening": 2,
-        "drama": 1
-      }
-    },
     {
       "id": "pack_2026-12-20_weekend",
       "date": "2026-12-20",
@@ -23,6 +12,17 @@
         "reading": 1,
         "listening": 1,
         "drama": 0
+      }
+    },
+    {
+      "id": "pack_2026-12-20",
+      "date": "2026-12-20",
+      "file": "2026-12-20.json",
+      "counts": {
+        "words": 12,
+        "reading": 2,
+        "listening": 2,
+        "drama": 1
       }
     }
   ]
