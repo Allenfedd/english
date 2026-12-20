@@ -313,6 +313,7 @@ window.DTReading = (() => {
 
   let examLongPassageIdx = 0;
   let examLongDrawerOpen = false;
+  let examLongMobileTab = 'passage'; // 'passage' | 'questions'
   let examLongHighlightQuote = '';
   let examLongSentenceNote = null;
   let examLongOpenGists = new Set();
@@ -333,6 +334,7 @@ window.DTReading = (() => {
     article = upgraded;
     examLongPassageIdx = 0;
     examLongDrawerOpen = false;
+    examLongMobileTab = 'passage';
     examLongHighlightQuote = '';
     examLongSentenceNote = null;
     examLongOpenGists = new Set();
@@ -656,9 +658,22 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     render();
   }
 
+  function setExamLongMobileTab(tab) {
+    examLongMobileTab = tab === 'questions' ? 'questions' : 'passage';
+    render();
+  }
+
+  function scrollToExamLongNote() {
+    setTimeout(() => {
+      const el = document.getElementById('exam-long-note-box');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 40);
+  }
+
   function locateExamLongEvidence(pIdx, quote) {
     examLongPassageIdx = Number(pIdx) || 0;
     examLongHighlightQuote = String(quote || '').trim();
+    examLongMobileTab = 'passage';
     render();
     setTimeout(() => {
       const el = document.querySelector('.exam-long-evidence');
@@ -697,6 +712,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
       data: formatBreakdownToNote(ks)
     };
     render();
+    scrollToExamLongNote();
   }
 
   function showExamLongBreakdown(qIdx) {
@@ -712,9 +728,13 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         data: bd
       };
       render();
+      scrollToExamLongNote();
       return;
     }
-    if (q.evidenceQuote) explainExamLongSentence(q.evidenceQuote);
+    if (q.evidenceQuote) {
+      explainExamLongSentence(q.evidenceQuote);
+      scrollToExamLongNote();
+    }
   }
 
   async function explainExamLongSentence(sentence) {
@@ -824,17 +844,6 @@ Return ONLY pure JSON:
 
     const questionsHtml = `
       <div class="space-y-3">
-        ${quizSubmitted ? `
-          <div class="p-3.5 rounded-2xl flex items-center justify-between gap-2" style="background:var(--success-bg);border:1px solid rgba(52,211,153,0.35);">
-            <div>
-              <div class="text-sm font-bold" style="color:var(--success);">得分 ${correctCount} / ${qs.length} 題</div>
-              ${lastWPM ? `<div class="text-[11px]" style="color:var(--fg-soft);">參考閱讀速度：${lastWPM} WPM</div>` : ''}
-            </div>
-            <button type="button" onclick="DTReading.finishExamLongReading()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-              style="background:var(--success);color:#fff;">完成本次長篇閱讀 ✓</button>
-          </div>
-        ` : ''}
-
         ${qs.map((q, qIdx) => {
           const picked = userAnswers[q.id];
           const isOk = picked === q.answerIndex;
@@ -884,7 +893,7 @@ Return ONLY pure JSON:
         }).join('')}
 
         ${!quizSubmitted ? `
-          <button type="button" onclick="DTReading.submitExamLongQuiz()" ${answeredCount < qs.length ? '' : ''}
+          <button type="button" onclick="DTReading.submitExamLongQuiz()"
             class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
             style="background:var(--accent);color:var(--accent-fg);">
             交卷對答案（已答 ${answeredCount} / ${qs.length}）
@@ -898,10 +907,36 @@ Return ONLY pure JSON:
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button onclick="DTReading.backToLanding()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
           <div class="flex items-center gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-full font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(article.level || 'A2+')} 長篇實戰</span>
+            <span class="px-2.5 py-1 rounded-full font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">📖 長篇閱讀 · ${C().escapeHtml(article.level || 'B2')}</span>
             <span id="read-timer-clock" class="font-mono tabular-nums px-2 py-1 rounded-lg bg-white/[0.05]" style="color:var(--fg-soft);">${formatSec(elapsedSec)}</span>
           </div>
         </div>
+
+        ${quizSubmitted ? `
+          <div class="p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2.5" style="background:var(--success-bg);border:1px solid rgba(52,211,153,0.35);">
+            <div>
+              <div class="text-sm font-bold" style="color:var(--success);">得分 ${correctCount} / ${qs.length} 題</div>
+              ${lastWPM ? `<div class="text-[11px]" style="color:var(--fg-soft);">參考閱讀速度：${lastWPM} WPM</div>` : ''}
+            </div>
+            <button type="button" onclick="DTReading.finishExamLongReading()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+              style="background:var(--success);color:#fff;">完成本次長篇閱讀 ✓</button>
+          </div>
+        ` : ''}
+
+        ${examLongSentenceNote ? `
+          <div id="exam-long-note-box" class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.45);box-shadow:0 4px 16px rgba(0,0,0,0.22);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold" style="color:var(--accent-hover);">💡 單句深度拆解</span>
+              <button type="button" onclick="DTReading.clearExamLongNote()" class="btn-press px-2 py-0.5 rounded-lg text-[11px]" style="background:var(--card);color:var(--muted);">✕ 關閉</button>
+            </div>
+            <div class="font-en italic" style="color:var(--fg);">"${C().escapeHtml(examLongSentenceNote.sentence)}"</div>
+            ${examLongSentenceNote.loading ? `<div style="color:var(--muted);">解析中...</div>` : `
+              <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(examLongSentenceNote.data?.zh || '')}</div>
+              ${examLongSentenceNote.data?.key_vocab ? `<div class="font-zh" style="color:var(--warning);">🔑 ${C().escapeHtml(examLongSentenceNote.data.key_vocab)}</div>` : ''}
+              ${examLongSentenceNote.data?.grammar_tip ? `<div class="font-zh" style="color:var(--muted);">📐 ${C().escapeHtml(examLongSentenceNote.data.grammar_tip)}</div>` : ''}
+            `}
+          </div>
+        ` : ''}
 
         ${passages.length > 1 ? `
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -914,8 +949,22 @@ Return ONLY pure JSON:
           </div>
         ` : ''}
 
+        <!-- Mobile Segmented View Switcher (PC uses 2-column split below) -->
+        <div class="lg:hidden grid grid-cols-2 gap-1 p-1 rounded-xl border border-white/[0.06]" style="background:var(--elevated);">
+          <button type="button" onclick="DTReading.setExamLongMobileTab('passage')"
+            class="btn-press py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors"
+            style="${examLongMobileTab === 'passage' ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+            📖 原文與重點
+          </button>
+          <button type="button" onclick="DTReading.setExamLongMobileTab('questions')"
+            class="btn-press py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors"
+            style="${examLongMobileTab === 'questions' ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+            📝 ${quizSubmitted ? `題目詳解 (${correctCount}/${qs.length})` : `題目作答 (${answeredCount}/${qs.length})`}
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="v5-card p-5 sm:p-6 space-y-4 lg:col-span-7">
+          <div class="${examLongMobileTab === 'passage' ? 'block' : 'hidden'} lg:block v5-card p-5 sm:p-6 space-y-4 lg:col-span-7">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <div class="text-[11px] font-semibold" style="color:var(--muted);">${C().escapeHtml(curP.label || '')}</div>
@@ -952,7 +1001,7 @@ Return ONLY pure JSON:
 
             ${quizSubmitted && curKeySents.length ? `
               <div class="pt-3 border-t border-white/[0.06] space-y-2">
-                <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">🔍 本篇重點長難句（點擊即看拆解 · 0 API）</div>
+                <div class="text-[11px] font-semibold" style="color:var(--accent-hover);">🔍 本篇重點長難句（點擊即看上方拆解 · 0 API）</div>
                 <div class="flex flex-wrap gap-1.5">
                   ${curKeySents.map((ks, idx) => `
                     <button type="button" onclick="DTReading.showExamLongKeySentence(${ks._idx})"
@@ -964,32 +1013,10 @@ Return ONLY pure JSON:
                 </div>
               </div>
             ` : ''}
-
-            ${examLongSentenceNote ? `
-              <div class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.4);">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold" style="color:var(--accent-hover);">💡 單句按需精解（已快取）</span>
-                  <button type="button" onclick="DTReading.clearExamLongNote()" class="text-[11px]" style="color:var(--muted);">關閉</button>
-                </div>
-                <div class="font-en italic" style="color:var(--fg);">"${C().escapeHtml(examLongSentenceNote.sentence)}"</div>
-                ${examLongSentenceNote.loading ? `<div style="color:var(--muted);">解析中...</div>` : `
-                  <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(examLongSentenceNote.data?.zh || '')}</div>
-                  ${examLongSentenceNote.data?.key_vocab ? `<div class="font-zh" style="color:var(--warning);">🔑 ${C().escapeHtml(examLongSentenceNote.data.key_vocab)}</div>` : ''}
-                  ${examLongSentenceNote.data?.grammar_tip ? `<div class="font-zh" style="color:var(--muted);">📐 ${C().escapeHtml(examLongSentenceNote.data.grammar_tip)}</div>` : ''}
-                `}
-              </div>
-            ` : ''}
           </div>
 
-          <div class="lg:col-span-5 space-y-3">
-            <div class="lg:hidden">
-              <button type="button" onclick="DTReading.toggleExamLongDrawer()" class="btn-press w-full py-3 px-4 rounded-2xl text-xs font-semibold flex items-center justify-between"
-                style="background:var(--elevated);color:var(--fg);border:1px solid var(--border-strong);">
-                <span>📝 題目作答區（${answeredCount} / ${qs.length}）</span>
-                <span>${examLongDrawerOpen ? '收合 ▴' : '展開作答 ▾'}</span>
-              </button>
-            </div>
-            <div class="${examLongDrawerOpen ? 'block' : 'hidden'} lg:block v5-card p-4 sm:p-5">
+          <div class="${examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 lg:sticky lg:top-4 space-y-3">
+            <div class="v5-card p-4 sm:p-5">
               ${questionsHtml}
             </div>
           </div>
@@ -1220,6 +1247,7 @@ ${raw}
                 <div class="flex items-center gap-1.5 text-[12px]" style="color:var(--muted);">
                   <span>${C().escapeHtml(rec.track === 'DAILY' ? '專欄' : rec.track)} · ${C().escapeHtml(rec.level)}</span>
                   <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
+                  ${rec._examLong ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">📖 長篇閱讀</span>` : ''}
                 </div>
                 <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
               </button>
@@ -3287,6 +3315,7 @@ Return pure JSON ONLY:
     setExamLongAns,
     submitExamLongQuiz,
     locateExamLongEvidence,
+    setExamLongMobileTab,
     toggleExamLongGist,
     showExamLongKeySentence,
     showExamLongBreakdown,

@@ -173,6 +173,8 @@ window.DTListening = (() => {
   let examLongPaused = false;
   let examLongSubmitted = false;
   let examLongTranscriptOpen = false;
+  let examLongMobileTab = 'questions'; // 'questions' | 'transcript'
+  let examLongTranscriptSetIdx = 0;
   let examLongSentenceNote = null;
   let examLongOpenGists = new Set();
   let examLongPlaySeq = 0;
@@ -369,6 +371,8 @@ window.DTListening = (() => {
       examLongPaused = false;
       examLongSubmitted = false;
       examLongTranscriptOpen = false;
+      examLongMobileTab = 'questions';
+      examLongTranscriptSetIdx = 0;
       examLongSentenceNote = null;
       examLongOpenGists = new Set();
       render();
@@ -919,6 +923,23 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     };
   }
 
+  function scrollToExamLongNote() {
+    setTimeout(() => {
+      const el = document.getElementById('exam-long-note-box');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 40);
+  }
+
+  function setExamLongMobileTab(tab) {
+    examLongMobileTab = tab === 'transcript' ? 'transcript' : 'questions';
+    render();
+  }
+
+  function setExamLongTranscriptSet(idx) {
+    examLongTranscriptSetIdx = Math.max(0, Number(idx) || 0);
+    render();
+  }
+
   function showExamLongBreakdown(sIdx, qIdx) {
     const set = (pack?.sets || [])[sIdx];
     const q = (set?.questions || [])[qIdx];
@@ -929,9 +950,13 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
       examLongSentenceNote = { key: `s${sIdx}_q${qIdx}`, sentence: segText, loading: false, data: bd };
       render();
+      scrollToExamLongNote();
       return;
     }
-    if (segText) explainExamLongSentence(segText, sIdx, segIdx);
+    if (segText) {
+      explainExamLongSentence(segText, sIdx, segIdx);
+      scrollToExamLongNote();
+    }
   }
 
   function toggleExamLongTranscript() {
@@ -1024,7 +1049,10 @@ Return ONLY pure JSON:
   function renderExamLong() {
     const sets = pack.sets || [];
     const curSet = sets[Math.min(examLongSetIdx, Math.max(0, sets.length - 1))] || { segments: [], questions: [] };
+    const tSetIdx = Math.min(examLongTranscriptSetIdx, Math.max(0, sets.length - 1));
+    const curTSet = sets[tSetIdx] || { segments: [], questions: [] };
     const allQs = sets.flatMap((st, sIdx) => (st.questions || []).map(q => ({ ...q, _sIdx: sIdx })));
+    const answeredCount = allQs.filter(q => q.type === 'blank' ? String(userAnswers[q.id] || '').trim().length > 0 : userAnswers[q.id] !== undefined).length;
     const isQCorrect = (q) => {
       if (q.type === 'blank') {
         const u = String(userAnswers[q.id] || '').trim().toLowerCase();
@@ -1035,22 +1063,163 @@ Return ONLY pure JSON:
     };
     const correctCount = allQs.filter(isQCorrect).length;
 
+    const transcriptPanelHtml = !examLongSubmitted ? `
+      <div class="v5-card p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-en text-lg font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
+          ${C().renderFallbackBadge?.(pack) || ''}
+        </div>
+        <div class="p-4 rounded-2xl space-y-2 text-xs" style="background:var(--elevated);color:var(--fg-soft);">
+          <div class="font-semibold" style="color:var(--accent-hover);">🎧 專注盲聽作答中（共 ${sets.length} 組音檔）</div>
+          <p class="leading-relaxed" style="color:var(--muted);">點擊上方「開始播放」後會連續播放全部題組，建議邊聽邊在右側直接選答；交卷後此區將自動解鎖完整逐字稿、組別大意與單句深度拆解。</p>
+        </div>
+        ${sets.length > 1 ? `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            ${sets.map((st, sIdx) => `
+              <div class="p-2.5 rounded-xl text-xs border" style="background:${sIdx === examLongSetIdx && examLongPlaying ? 'var(--accent-soft)' : 'var(--elevated)'};border-color:${sIdx === examLongSetIdx && examLongPlaying ? 'var(--accent)' : 'var(--border)'};">
+                <div class="font-semibold truncate" style="color:${sIdx === examLongSetIdx && examLongPlaying ? 'var(--accent-hover)' : 'var(--fg-soft)'};">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</div>
+                <div class="text-[11px] mt-0.5" style="color:var(--muted);">${(st.questions || []).length} 題 ${sIdx === examLongSetIdx && examLongPlaying ? '· ● 播放中' : ''}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    ` : `
+      <div class="v5-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-[11px] font-semibold" style="color:var(--muted);">${C().escapeHtml(curTSet.contextLabel || `Set ${tSetIdx + 1}`)}</div>
+            <h2 class="font-en text-lg font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</h2>
+          </div>
+          ${C().renderFallbackBadge?.(pack) || ''}
+        </div>
+
+        ${sets.length > 1 ? `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${sets.map((st, sIdx) => `
+              <button type="button" onclick="DTListening.setExamLongTranscriptSet(${sIdx})" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
+                style="${tSetIdx === sIdx ? 'background:var(--accent);color:var(--accent-fg);' : 'background:var(--elevated);color:var(--muted);'}">
+                🎧 ${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${curTSet.setGistZh ? (() => {
+          const gistOpen = examLongOpenGists.has(tSetIdx);
+          return `
+            <div class="space-y-1.5">
+              <button type="button" onclick="DTListening.toggleExamLongGist(${tSetIdx})"
+                class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
+                style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
+                💡 ${gistOpen ? '收合本組大意' : '看本組大意'}
+              </button>
+              ${gistOpen ? `
+                <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
+                  ${C().escapeHtml(curTSet.setGistZh)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        })() : ''}
+
+        <div class="space-y-2.5">
+          ${(curTSet.segments || []).map((seg, gIdx) => `
+            <div class="p-3 rounded-xl space-y-2 text-xs" style="background:var(--elevated);">
+              <div class="font-en text-[14px] leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(seg.text)}</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="DTListening.playExamLongSegment(${tSetIdx}, ${gIdx})" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium" style="background:var(--card);color:var(--accent-hover);">🔊 重聽</button>
+                <button type="button" onclick="DTListening.saveExamLongLineToVocab(${tSetIdx}, ${gIdx})" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium" style="background:var(--card);color:var(--fg-soft);">+ 收藏</button>
+                <button type="button" onclick="DTListening.explainExamLongSentence('${C().escapeAttr(seg.text)}', ${tSetIdx}, ${gIdx}); DTListening.scrollToExamLongNote?.()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-medium" style="background:var(--card);color:var(--warning);">💡 深度拆解這句</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    const questionsPanelHtml = `
+      <div class="space-y-3">
+        ${sets.map((st, sIdx) => `
+          <div class="space-y-2.5 ${sIdx > 0 ? 'pt-3 border-t border-white/[0.06]' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</span>
+              ${!examLongSubmitted && sIdx === examLongSetIdx && examLongPlaying ? `<span class="text-[11px] font-semibold" style="color:var(--success);">● 播放中</span>` : ''}
+            </div>
+            ${(st.questions || []).map((q, qIdx) => {
+              const ok = isQCorrect(q);
+              const picked = userAnswers[q.id];
+              return `
+                <div class="v5-elevated p-3.5 space-y-2.5 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
+                    ${examLongSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>` : ''}
+                  </div>
+                  ${q.type === 'blank' ? `
+                    <input type="text" ${examLongSubmitted ? 'disabled' : ''} value="${C().escapeAttr(picked || '')}"
+                      oninput="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', this.value)"
+                      placeholder="輸入關鍵字..." class="dt-field w-full px-3 py-2 text-xs font-en outline-none" />
+                    ${examLongSubmitted ? `<div class="text-[11px]" style="color:var(--success);">正解：${C().escapeHtml(q.answerText || '')}</div>` : ''}
+                  ` : `
+                    <div class="space-y-1.5">
+                      ${(q.options || []).map((opt, oIdx) => {
+                        let stCss = 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);';
+                        if (examLongSubmitted) {
+                          if (oIdx === q.answerIndex) stCss = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);font-weight:600;';
+                          else if (picked === oIdx) stCss = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
+                        } else if (picked === oIdx) {
+                          stCss = 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);font-weight:600;';
+                        }
+                        return `
+                          <button type="button" ${examLongSubmitted ? 'disabled' : ''} onclick="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', ${oIdx})"
+                            class="btn-press w-full text-left px-3 py-2 rounded-xl font-en text-xs transition" style="${stCss}">
+                            ${C().escapeHtml(opt)}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  `}
+                  ${examLongSubmitted ? `
+                    <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+                      <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
+                      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
+                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                          🔊 重聽出題那一句
+                        </button>
+                        <button type="button" onclick="DTListening.showExamLongBreakdown(${sIdx}, ${qIdx})"
+                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
+                          💡 深度拆解這句
+                        </button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('')}
+
+        ${!examLongSubmitted ? `
+          <button type="button" onclick="DTListening.submitExamLongQuiz()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
+            style="background:var(--accent);color:var(--accent-fg);">交卷對答案（已答 ${answeredCount} / ${allQs.length}）</button>
+        ` : ''}
+      </div>
+    `;
+
     return `
       <div class="space-y-4">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <button onclick="DTListening.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
           <span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-            ${C().escapeHtml(pack.level || 'A2+')} 長篇連播 · 第 ${Math.min(examLongSetIdx + 1, sets.length)} / ${sets.length} 組
+            🎧 長篇聽力 · ${C().escapeHtml(pack.level || 'B2')} · 第 ${Math.min(examLongSetIdx + 1, sets.length)} / ${sets.length} 組
           </span>
         </div>
 
-        <!-- Minimal Top Playback Bar -->
+        <!-- Top Playback Bar -->
         <div class="v5-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
-              ${C().renderFallbackBadge?.(pack) || ''}
-            </div>
+            <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
             <div id="exam-long-status" class="text-[11px] truncate" style="color:var(--muted);">
               ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '選擇語音模式後開始連播測驗'))}
             </div>
@@ -1071,140 +1240,62 @@ Return ONLY pure JSON:
                 </button>
               `}
             </div>
-          ` : `
+          ` : ''}
+        </div>
+
+        ${examLongSubmitted ? `
+          <div class="p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2.5" style="background:var(--success-bg);border:1px solid rgba(52,211,153,0.35);">
+            <div>
+              <div class="text-sm font-bold" style="color:var(--success);">得分 ${correctCount} / ${allQs.length} 題</div>
+              <div class="text-[11px]" style="color:var(--fg-soft);">左側（或切換逐字稿分頁）可重聽與查看大意</div>
+            </div>
             <button type="button" onclick="DTListening.finishExamLongListening()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
               style="background:var(--success);color:#fff;">完成本次長篇聽力 ✓</button>
-          `}
-        </div>
-
-        <!-- Questions by Set -->
-        <div class="space-y-3">
-          ${sets.map((st, sIdx) => `
-            <div class="v5-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</span>
-                ${!examLongSubmitted && sIdx === examLongSetIdx && examLongPlaying ? `<span class="text-[11px] font-semibold" style="color:var(--success);">● 播放中</span>` : ''}
-              </div>
-              <div class="space-y-2.5">
-                ${(st.questions || []).map((q, qIdx) => {
-                  const ok = isQCorrect(q);
-                  const picked = userAnswers[q.id];
-                  return `
-                    <div class="v5-elevated p-3 space-y-2 text-xs">
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
-                        ${examLongSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>` : ''}
-                      </div>
-                      ${q.type === 'blank' ? `
-                        <input type="text" ${examLongSubmitted ? 'disabled' : ''} value="${C().escapeAttr(picked || '')}"
-                          oninput="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', this.value)"
-                          placeholder="輸入關鍵字..." class="dt-field w-full px-3 py-2 text-xs font-en outline-none" />
-                        ${examLongSubmitted ? `<div class="text-[11px]" style="color:var(--success);">正解：${C().escapeHtml(q.answerText || '')}</div>` : ''}
-                      ` : `
-                        <div class="space-y-1.5">
-                          ${(q.options || []).map((opt, oIdx) => {
-                            let stCss = 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);';
-                            if (examLongSubmitted) {
-                              if (oIdx === q.answerIndex) stCss = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);font-weight:600;';
-                              else if (picked === oIdx) stCss = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
-                            } else if (picked === oIdx) {
-                              stCss = 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);font-weight:600;';
-                            }
-                            return `
-                              <button type="button" ${examLongSubmitted ? 'disabled' : ''} onclick="DTListening.setExamLongAns('${C().escapeAttr(String(q.id))}', ${oIdx})"
-                                class="btn-press w-full text-left px-3 py-2 rounded-xl font-en text-xs transition" style="${stCss}">
-                                ${C().escapeHtml(opt)}
-                              </button>
-                            `;
-                          }).join('')}
-                        </div>
-                      `}
-                      ${examLongSubmitted ? `
-                        <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
-                          <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
-                          <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
-                              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                              🔊 重聽出題那一句
-                            </button>
-                            <button type="button" onclick="DTListening.showExamLongBreakdown(${sIdx}, ${qIdx})"
-                              class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
-                              💡 深度拆解這句
-                            </button>
-                          </div>
-                        </div>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        ${!examLongSubmitted ? `
-          <button type="button" onclick="DTListening.submitExamLongQuiz()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
-            style="background:var(--accent);color:var(--accent-fg);">交卷對答案</button>
-        ` : `
-          <div class="v5-card p-4 space-y-3">
-            <button type="button" onclick="DTListening.toggleExamLongTranscript()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between px-3"
-              style="background:var(--elevated);color:var(--fg);">
-              <span>👁 ${examLongTranscriptOpen ? '收合完整逐字稿' : '展開完整逐字稿（可重聽／收藏／單句拆解）'}</span>
-              <span>${examLongTranscriptOpen ? '▴' : '▾'}</span>
-            </button>
-            ${examLongTranscriptOpen ? `
-              <div class="space-y-3 pt-1">
-                ${sets.map((st, sIdx) => {
-                  const gistOpen = examLongOpenGists.has(sIdx);
-                  return `
-                  <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <div class="text-[11px] font-bold" style="color:var(--accent-hover);">${C().escapeHtml(st.contextLabel || `Set ${sIdx + 1}`)}</div>
-                      ${st.setGistZh ? `
-                        <button type="button" onclick="DTListening.toggleExamLongGist(${sIdx})"
-                          class="btn-press px-2 py-0.5 rounded-lg text-[11px] font-semibold"
-                          style="background:${gistOpen ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--accent-hover);">
-                          💡 ${gistOpen ? '收合本組大意' : '看本組大意'}
-                        </button>
-                      ` : ''}
-                    </div>
-                    ${st.setGistZh && gistOpen ? `
-                      <div class="p-2.5 rounded-xl font-zh text-xs leading-relaxed" style="background:var(--elevated);color:var(--fg-soft);border-left:2px solid var(--accent);">
-                        ${C().escapeHtml(st.setGistZh)}
-                      </div>
-                    ` : ''}
-                    ${(st.segments || []).map((seg, gIdx) => `
-                      <div class="p-2.5 rounded-xl space-y-1.5 text-xs" style="background:var(--elevated);">
-                        <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(seg.text)}</div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <button type="button" onclick="DTListening.playExamLongSegment(${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--accent-hover);">🔊 重聽</button>
-                          <button type="button" onclick="DTListening.saveExamLongLineToVocab(${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--fg-soft);">+ 收藏</button>
-                          <button type="button" onclick="DTListening.explainExamLongSentence('${C().escapeAttr(seg.text)}', ${sIdx}, ${gIdx})" class="btn-press px-2 py-0.5 rounded-md text-[11px]" style="background:var(--card);color:var(--warning);">💡 深度拆解這句</button>
-                        </div>
-                      </div>
-                    `).join('')}
-                  </div>
-                `;
-                }).join('')}
-              </div>
-            ` : ''}
-
-            ${examLongSentenceNote ? `
-              <div class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.4);">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold" style="color:var(--accent-hover);">💡 單句按需精解（已快取）</span>
-                  <button type="button" onclick="DTListening.clearExamLongNote()" class="text-[11px]" style="color:var(--muted);">關閉</button>
-                </div>
-                <div class="font-en italic" style="color:var(--fg);">"${C().escapeHtml(examLongSentenceNote.sentence)}"</div>
-                ${examLongSentenceNote.loading ? `<div style="color:var(--muted);">解析中...</div>` : `
-                  <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(examLongSentenceNote.data?.zh || '')}</div>
-                  ${examLongSentenceNote.data?.key_vocab ? `<div class="font-zh" style="color:var(--warning);">🔑 ${C().escapeHtml(examLongSentenceNote.data.key_vocab)}</div>` : ''}
-                  ${examLongSentenceNote.data?.grammar_tip ? `<div class="font-zh" style="color:var(--muted);">📐 ${C().escapeHtml(examLongSentenceNote.data.grammar_tip)}</div>` : ''}
-                `}
-              </div>
-            ` : ''}
           </div>
-        `}
+        ` : ''}
+
+        ${examLongSentenceNote ? `
+          <div id="exam-long-note-box" class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.45);box-shadow:0 4px 16px rgba(0,0,0,0.22);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold" style="color:var(--accent-hover);">💡 單句深度拆解</span>
+              <button type="button" onclick="DTListening.clearExamLongNote()" class="btn-press px-2 py-0.5 rounded-lg text-[11px]" style="background:var(--card);color:var(--muted);">✕ 關閉</button>
+            </div>
+            <div class="font-en italic" style="color:var(--fg);">"${C().escapeHtml(examLongSentenceNote.sentence)}"</div>
+            ${examLongSentenceNote.loading ? `<div style="color:var(--muted);">解析中...</div>` : `
+              <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(examLongSentenceNote.data?.zh || '')}</div>
+              ${examLongSentenceNote.data?.key_vocab ? `<div class="font-zh" style="color:var(--warning);">🔑 ${C().escapeHtml(examLongSentenceNote.data.key_vocab)}</div>` : ''}
+              ${examLongSentenceNote.data?.grammar_tip ? `<div class="font-zh" style="color:var(--muted);">📐 ${C().escapeHtml(examLongSentenceNote.data.grammar_tip)}</div>` : ''}
+            `}
+          </div>
+        ` : ''}
+
+        ${examLongSubmitted ? `
+          <!-- Mobile Segmented View Switcher (PC uses 2-column split below) -->
+          <div class="lg:hidden grid grid-cols-2 gap-1 p-1 rounded-xl border border-white/[0.06]" style="background:var(--elevated);">
+            <button type="button" onclick="DTListening.setExamLongMobileTab('questions')"
+              class="btn-press py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors"
+              style="${examLongMobileTab === 'questions' ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+              📝 題目詳解 (${correctCount}/${allQs.length})
+            </button>
+            <button type="button" onclick="DTListening.setExamLongMobileTab('transcript')"
+              class="btn-press py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors"
+              style="${examLongMobileTab === 'transcript' ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+              📄 逐字稿與大意
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="${examLongSubmitted && examLongMobileTab === 'transcript' ? 'block' : 'hidden'} lg:block lg:col-span-7">
+            ${transcriptPanelHtml}
+          </div>
+
+          <div class="${!examLongSubmitted || examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 lg:sticky lg:top-4 space-y-3">
+            <div class="v5-card p-4 sm:p-5">
+              ${questionsPanelHtml}
+            </div>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -1490,6 +1581,7 @@ Return ONLY pure JSON:
                   <div class="flex items-center gap-1.5 text-[12px]" style="color:var(--muted);">
                     <span>${C().escapeHtml(rec.track)} · ${C().escapeHtml(rec.level)}</span>
                     <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
+                    ${rec._examLong ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎧 長篇聽力</span>` : ''}
                     ${rec.hasAudio ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--success-bg);color:var(--success);">真人音質</span>` : ''}
                   </div>
                   <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
@@ -2998,6 +3090,9 @@ Return ONLY pure JSON:
     playExamLongSegment,
     toggleExamLongGist,
     showExamLongBreakdown,
+    setExamLongMobileTab,
+    setExamLongTranscriptSet,
+    scrollToExamLongNote,
     toggleExamLongTranscript,
     saveExamLongLineToVocab,
     explainExamLongSentence,
