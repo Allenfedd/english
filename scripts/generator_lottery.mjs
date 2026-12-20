@@ -86,7 +86,13 @@ const PERSONA_DYNAMICS = [
   '怕衝突的和事佬同事 vs. 愛當場拆台的直白業務',
   '剛離職準備 Gap Year 的朋友 vs. 勸人考公職/求穩的親友',
   '講究儀式感的茶道/手沖愛好者 vs. 只喝超商冰美式的效率派',
-  '容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問'
+  '容易緊張的第一次單獨出差者 vs. 老神在在的常飛顧問',
+  '退休後自學剪輯的長輩（60歲+） vs. 耐心教他用雲端硬碟的年輕鄰居',
+  '講話慢條斯理的資深圖書館員（55歲） vs. 趕著交報告的大學生',
+  '剛升小主管的謹慎工程師 vs. 說話直接爽朗的資深業務總監（45歲）',
+  '第一次租車的旅人 vs. 見過各種狀況的機場櫃檯老手',
+  '對城市歷史如數家珍的計程車司機 vs. 剛搬來出差的科技業顧問',
+  '嚴謹但幽默的大學指導教授 vs. 試圖為進度落後找理由的研究生'
 ];
 
 const TOPIC_DOMAINS = {
@@ -240,13 +246,54 @@ function main() {
     return pickRandom(pool, 4);
   };
 
+  const isWeekend = args.includes('--weekend');
   const today = new Date().toISOString().slice(0, 10);
+
+  if (isWeekend) {
+    const readType = Math.random() < 0.5 ? 'ielts_long' : 'toeic_multi';
+    const listenType = Math.random() < 0.5 ? 'ielts_long' : 'toeic_sets';
+    const weekendNews = Math.random() < 0.35;
+    const weekendSeed = {
+      mode: 'weekend',
+      date: today,
+      longReading: {
+        slot: 'W_READ',
+        examType: readType,
+        level: 'B2',
+        useNews: weekendNews,
+        topicAngle: pickRandom([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace], 1)[0],
+        targetGrammar: pickedGrammar[0],
+        avoidTitles: recentTitles.reading.slice(0, 6)
+      },
+      longListening: {
+        slot: 'W_LISTEN',
+        examType: listenType,
+        level: 'B2',
+        accentPair: listen1Accent,
+        speakers: [names[0], names[1], names[2]],
+        persona: personas[0],
+        vibe: pickRandom(VIBE_FILTERS, 1)[0],
+        positiveIdiomCandidates: getIdiomsForLocales(listen1Accent.locales),
+        topicAngle: pickRandom([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture], 1)[0],
+        targetGrammar: pickedGrammar[1],
+        avoidTitles: recentTitles.listening.slice(0, 6)
+      }
+    };
+    fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(weekendSeed, null, 2));
+    fs.writeFileSync(PROMPT_OUT_PATH, buildWeekendPromptMarkdown(weekendSeed));
+    console.log(`Generated WEEKEND seed for ${today} -> ${SEED_OUT_PATH}`);
+    console.log(`Generated WEEKEND prompt -> ${PROMPT_OUT_PATH}`);
+    console.log(`Weekend Reading: ${readType} (B2) | Weekend Listening: ${listenType} (B2)`);
+    return;
+  }
+
   // Random news lottery: ~30% chance one reading slot uses recent 7-14 day real-world news
   const newsRoll = Math.random();
   const r1UseNews = newsRoll < 0.15;
   const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
 
   const seed = {
+    mode: 'daily',
     date: today,
     reading: [
       {
@@ -444,6 +491,56 @@ ${dramaPrompt}
 - For spoken/colloquial items (\`"register": "口語"\`), make \`exampleEn\` sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). For formal items (\`"register": "正式"\`), keep crisp TOEIC/IELTS C1 formality.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
+`;
+}
+
+function buildWeekendPromptMarkdown(seed) {
+  const lr = seed.longReading;
+  const ll = seed.longListening;
+  const readSpec = lr.examType === 'toeic_multi'
+    ? '3 linked workplace documents (e.g. announcement + complaint email + schedule/refund table) totaling 550-700 words, with 5-6 MCQs testing multi-document synthesis.'
+    : '1 full academic/editorial passage (650-850 words across 5 paragraphs), with 6 questions (T/F/NG, paragraph main idea, and paraphrase MCQs).';
+  const listenSpec = ll.examType === 'toeic_sets'
+    ? '3 full TOEIC Part 3/4 sets (110-140 words per set, 3 MCQs per set with distractor/reversal traps = 9 questions total).'
+    : '1 full IELTS Part 3/4 discussion or immersive deep-dive podcast (6-10 segments, 450-600 words total) with 6-8 questions (note keyword blanks + MCQs).';
+
+  return `# Weekend Deep Pack Generation Prompts (${seed.date})
+
+> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`)
+> Full Schema Reference: \`docs/02_AI_PROMPTS_REFERENCE.md\` (§2.2 & §3.2) & \`docs/04_DAILY_GENERATOR_SPEC.md\`
+
+## System Baseline (\`coachProfile: 'full+'\`)
+1. ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars (and \`explanationZh\` under 60 chars).
+2. STRICT ACCENT & LEXICAL ISOLATION: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
+3. REALISM & SPECIFICITY: Ground arguments and workplace scenarios in concrete numbers, dates, and realistic viewpoints—avoid filler openers.
+
+---
+
+## 1. Weekend Long Reading (\`${lr.slot}\` · ${lr.examType} · ${lr.level})
+- Topic / Angle: ${lr.topicAngle}
+- Target Grammar Node: ${lr.targetGrammar.id} (${lr.targetGrammar.title})
+- Avoid Overlapping Recent Titles: ${lr.avoidTitles.length ? lr.avoidTitles.join(' | ') : '(none)'}${lr.useNews ? '\n- **NEWS MODE: ON** (Ground in verified recent news facts from the last 7-14 days via web search).' : ''}
+- Prompt Instruction:
+  Generate a rich ${lr.examType === 'toeic_multi' ? 'TOEIC multi-passage' : 'IELTS long'} reading pack (${lr.level} level).
+  SPEC: ${readSpec}
+  Include 4-6 high-value \`keySentences\` across the passages with full breakdowns, 1 \`paragraphGistsZh\` per paragraph, and \`evidenceBreakdown\` on every question.
+  \`evidenceQuote\` and \`keySentences[].sentence\` MUST be exact verbatim sentences from the passages.
+
+---
+
+## 2. Weekend Long Listening (\`${ll.slot}\` · ${ll.examType} · ${ll.level})
+- Speakers & Accents: ${ll.speakers.join(', ')} (Accents: ${ll.accentPair.locales.join(', ')})
+- Persona Dynamic: ${ll.persona}
+- Vibe: ${ll.vibe}
+- Topic / Angle: ${ll.topicAngle}
+- Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${ll.positiveIdiomCandidates.join(' | ')}
+- Target Grammar Node: ${ll.targetGrammar.id} (${ll.targetGrammar.title})
+- Avoid Overlapping Recent Titles: ${ll.avoidTitles.length ? ll.avoidTitles.join(' | ') : '(none)'}
+- Prompt Instruction:
+  Generate a rich ${ll.examType === 'toeic_sets' ? 'TOEIC multi-set' : 'IELTS long'} listening pack (${ll.level} level).
+  SPEC: ${listenSpec}
+  3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
+  Include \`keySentences\` and \`evidenceBreakdown\` with natural Taiwanese Mandarin explanations and connected-speech tips.
 `;
 }
 

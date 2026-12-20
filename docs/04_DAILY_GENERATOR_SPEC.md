@@ -187,10 +187,16 @@
 
 ## 4. 驗證與發布指令（Repo 內工作流）
 
+### 平日標準包（2 精讀 + 2 精聽 + 1 微短劇 + 10–15 新字）
 1. 抽籤產生今日 Seed：`node scripts/generator_lottery.mjs`（首次可加 `--import-backup <backup.json>`）。
 2. 將生成結果（`{ readings, listenings, dramas, words }`）存成 `scripts/raw_pack.json`。
 3. 執行校驗與打包：`node scripts/validate_and_pack.mjs --input scripts/raw_pack.json`。
 4. 腳本會自動產生 `data/packs/YYYY-MM-DD.json`（含 `_backupFormat: "dt_english_os_v6"`、`mode: "merge"`、`hasAudio: false`、`customMission: null` 與 `_idbBlobs`）、更新 `data/manifest.json` 與 `scripts/cooling_ledger.json`。
+
+### 週末深讀包（獨立執行 `--weekend`：1 長篇閱讀 + 1 長篇聽力）
+1. 抽籤：`node scripts/generator_lottery.mjs --weekend`。
+2. 將生成結果（`{ longReadings, longListenings }`）存成 `scripts/raw_pack.json`。
+3. 校驗打包：`node scripts/validate_and_pack.mjs --input scripts/raw_pack.json --weekend`（產出 `data/packs/YYYY-MM-DD-weekend.json`，自動標記 `_examLong: true` 供 App 週末模式唯讀播放）。
 
 ---
 

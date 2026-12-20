@@ -141,18 +141,126 @@ function validateDrama(d, idx, errors) {
   assert(!('meta_tags' in d), `${label}: meta_tags must be omitted`, errors);
 }
 
+function validateLongReading(lr, idx, errors) {
+  const label = `LongReading[${idx}]`;
+  assert(lr.examType === 'toeic_multi' || lr.examType === 'ielts_long', `${label}: invalid examType`, errors);
+  assert(typeof lr.title === 'string' && lr.title.trim(), `${label}: missing title`, errors);
+  assert(Array.isArray(lr.passages) && lr.passages.length > 0, `${label}: passages required`, errors);
+  assert(Array.isArray(lr.questions) && lr.questions.length > 0, `${label}: questions required`, errors);
+  (lr.questions || []).forEach((q, qi) => {
+    assert(typeof q.answerIndex === 'number', `${label}.questions[${qi}]: answerIndex required`, errors);
+  });
+}
+
+function validateLongListening(ll, idx, errors) {
+  const label = `LongListening[${idx}]`;
+  assert(ll.examType === 'toeic_sets' || ll.examType === 'ielts_long', `${label}: invalid examType`, errors);
+  assert(typeof ll.title === 'string' && ll.title.trim(), `${label}: missing title`, errors);
+  assert(Array.isArray(ll.sets) && ll.sets.length > 0, `${label}: sets required`, errors);
+  ll.sets.forEach((s, si) => {
+    assert(Array.isArray(s.segments) && s.segments.length > 0, `${label}.sets[${si}]: segments required`, errors);
+    assert(Array.isArray(s.questions) && s.questions.length > 0, `${label}.sets[${si}]: questions required`, errors);
+  });
+}
+
 function main() {
   const args = process.argv.slice(2);
   const inIdx = args.indexOf('--input');
   const dateIdx = args.indexOf('--date');
+  const isWeekend = args.includes('--weekend');
   if (inIdx === -1 || !args[inIdx + 1]) {
-    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD]');
+    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend]');
     process.exit(1);
   }
 
   const raw = readJson(path.resolve(args[inIdx + 1]));
   const dateStr = (dateIdx !== -1 && args[dateIdx + 1]) ? args[dateIdx + 1] : new Date().toISOString().slice(0, 10);
   const errors = [];
+
+  if (isWeekend || (Array.isArray(raw.longReadings) || Array.isArray(raw.longListenings))) {
+    const longReadings = Array.isArray(raw.longReadings) ? raw.longReadings : [];
+    const longListenings = Array.isArray(raw.longListenings) ? raw.longListenings : [];
+    assert(longReadings.length >= 1 || longListenings.length >= 1, 'At least 1 longReading or longListening required for weekend pack', errors);
+    longReadings.forEach((lr, i) => validateLongReading(lr, i, errors));
+    longListenings.forEach((ll, i) => validateLongListening(ll, i, errors));
+    if (errors.length) {
+      console.error('WEEKEND VALIDATION FAILED:\n- ' + errors.join('\n- '));
+      process.exit(2);
+    }
+
+    const idbBlobs = {};
+    const readingHistory = longReadings.map((lr, i) => {
+      const id = `reading_wk_${dateStr.replace(/-/g, '')}_${i + 1}`;
+      const idbKey = `hist_reading_${id}`;
+      idbBlobs[idbKey] = lr;
+      return {
+        id,
+        savedAt: dateStr,
+        title: lr.title,
+        _examLong: true,
+        track: lr.examType === 'toeic_multi' ? 'TOEIC' : 'IELTS',
+        level: lr.level || 'B2',
+        pinned: false,
+        hasAudio: false,
+        idbKey
+      };
+    });
+
+    const listeningHistory = longListenings.map((ll, i) => ({
+      id: `listening_wk_${dateStr.replace(/-/g, '')}_${i + 1}`,
+      savedAt: dateStr,
+      title: ll.title,
+      _examLong: true,
+      track: ll.examType === 'toeic_sets' ? 'TOEIC' : 'IELTS',
+      level: ll.level || 'B2',
+      pinned: false,
+      hasAudio: false,
+      data: ll
+    }));
+
+    const packPayload = {
+      _backupFormat: 'dt_english_os_v6',
+      mode: 'merge',
+      hasAudio: false,
+      customMission: null,
+      words: [],
+      recentHistory: { reading: readingHistory, listening: listeningHistory, drama: [], speaking: [] },
+      _idbBlobs: idbBlobs
+    };
+
+    if (!fs.existsSync(PACKS_DIR)) fs.mkdirSync(PACKS_DIR, { recursive: true });
+    const packFile = `${dateStr}-weekend.json`;
+    const packPath = path.join(PACKS_DIR, packFile);
+    fs.writeFileSync(packPath, JSON.stringify(packPayload, null, 2));
+
+    const manifest = fs.existsSync(MANIFEST_PATH)
+      ? readJson(MANIFEST_PATH)
+      : { version: 1, updatedAt: new Date().toISOString(), packs: [] };
+    const packId = `pack_${dateStr}_weekend`;
+    manifest.packs = (manifest.packs || []).filter(p => p.id !== packId);
+    manifest.packs.push({
+      id: packId,
+      date: dateStr,
+      type: 'weekend',
+      file: packFile,
+      counts: { words: 0, reading: readingHistory.length, listening: listeningHistory.length, drama: 0 }
+    });
+    manifest.updatedAt = new Date().toISOString();
+    fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+
+    const ledger = fs.existsSync(LEDGER_PATH)
+      ? readJson(LEDGER_PATH)
+      : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
+    ledger.lastUpdated = new Date().toISOString();
+    readingHistory.forEach(rh => ledger.recentHistory.reading.unshift({ topic: rh.title, savedAt: dateStr }));
+    listeningHistory.forEach(lh => ledger.recentHistory.listening.unshift({ topic: lh.title, savedAt: dateStr }));
+    ['reading', 'listening'].forEach(m => { ledger.recentHistory[m] = (ledger.recentHistory[m] || []).slice(0, 20); });
+    fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
+
+    console.log(`SUCCESS! Packed WEEKEND ${packPath}`);
+    console.log(`Long Reading: ${readingHistory.length}, Long Listening: ${listeningHistory.length}`);
+    return;
+  }
 
   const readings = Array.isArray(raw.readings) ? raw.readings : [];
   const listenings = Array.isArray(raw.listenings) ? raw.listenings : [];

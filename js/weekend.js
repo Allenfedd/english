@@ -1,13 +1,8 @@
 /* ============================================================================
-   Dual-Track English OS — Weekend / Deep Mode (4-Step Checklist + Exam Long)
+   Dual-Track English OS — Weekend / Deep Mode (Read-Only Pack Player + Checklist)
    ============================================================================ */
 window.DTWeekend = (() => {
   const C = () => window.DTCore;
-
-  let listenType = 'toeic_sets'; // 'toeic_sets' | 'ielts_long'
-  let listenLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
-  let readType = 'toeic_multi'; // 'toeic_multi' | 'ielts_long'
-  let readLevel = (window.DTConfig && window.DTConfig.get('UI_PREFS.defaultReadingLevel', 'A2+')) || 'A2+';
 
   function isOpen() {
     const m = document.getElementById('modal-weekend');
@@ -35,11 +30,6 @@ window.DTWeekend = (() => {
     if (isOpen()) render();
   }
 
-  function setListenType(t) { listenType = t; render(); }
-  function setListenLevel(l) { listenLevel = l; render(); }
-  function setReadType(t) { readType = t; render(); }
-  function setReadLevel(l) { readLevel = l; render(); }
-
   function toggleStep(key) {
     const wk = C().getWeekendState();
     C().markWeekendStep(key, !wk.steps[key]);
@@ -63,43 +53,75 @@ window.DTWeekend = (() => {
     window.DTVocab?.startSourceReview?.('real');
   }
 
-  function prepLongListening() {
-    C().touchWeekendStart();
-    window.DTListening?.generateExamLong?.({ examType: listenType, level: listenLevel, openOnFinish: false });
-  }
-
-  function startLongListening() {
-    C().touchWeekendStart();
-    close();
-    window.DTApp?.switchTab('listening');
-    window.DTListening?.generateExamLong?.({ examType: listenType, level: listenLevel, openOnFinish: true });
-  }
-
-  function prepLongReading() {
-    C().touchWeekendStart();
-    window.DTReading?.generateExamLong?.({ examType: readType, level: readLevel, openOnFinish: false });
-  }
-
-  function startLongReading() {
-    C().touchWeekendStart();
-    close();
-    window.DTApp?.switchTab('reading');
-    window.DTReading?.generateExamLong?.({ examType: readType, level: readLevel, openOnFinish: true });
-  }
-
-  function openRecentLong(kind) {
+  function openLongPack(kind, id) {
     const list = (C().getRecentHistory?.(kind) || []).filter(r => r._examLong);
-    if (!list.length) return;
+    const target = id ? list.find(r => r.id === id) : list[0];
+    if (!target) {
+      C().showToast('尚未匯入週末長篇教材，請先同步最新教材包');
+      return;
+    }
+    C().touchWeekendStart();
     close();
     window.DTApp?.switchTab(kind);
-    if (kind === 'reading') window.DTReading?.loadRecent?.(list[0].id);
-    else window.DTListening?.loadRecent?.(list[0].id);
+    if (kind === 'reading') window.DTReading?.loadRecent?.(target.id);
+    else window.DTListening?.loadRecent?.(target.id);
+  }
+
+  async function syncWeekendPacks() {
+    await window.DTApp?.checkStaticPacksNow?.();
+    render();
   }
 
   async function exportAndCompleteBackup() {
     C().touchWeekendStart();
     await window.DTApp?.exportBackupJson?.();
     C().markWeekendStep('backup', true);
+  }
+
+  function renderPackList(kind, items, emptyText, primaryLabel) {
+    if (!items.length) {
+      return `
+        <div class="rounded-xl p-3 text-[11px] flex flex-wrap items-center justify-between gap-2" style="background:var(--card);color:var(--muted);border:1px dashed var(--border);">
+          <span>${C().escapeHtml(emptyText)}</span>
+          <button type="button" onclick="DTWeekend.syncWeekendPacks()" class="btn-press px-2.5 py-1 rounded-lg font-medium"
+            style="background:var(--elevated);color:var(--accent-hover);">🔄 檢查新教材包</button>
+        </div>
+      `;
+    }
+    const latest = items[0];
+    const others = items.slice(1, 4);
+    const badgeText = (it) => {
+      const et = it.data?.examType || it.track || '';
+      const lv = it.level || '';
+      const tag = et === 'toeic_multi' ? 'TOEIC 跨篇' : (et === 'toeic_sets' ? 'TOEIC 組題' : (et === 'ielts_long' ? 'IELTS 長篇' : (it.track || '長篇')));
+      return [tag, lv, it.savedAt].filter(Boolean).join(' · ');
+    };
+    return `
+      <div class="space-y-2">
+        <div class="rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5" style="background:var(--card);border:1px solid var(--border-strong);">
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="text-xs font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(latest.title || '週末長篇實戰')}</div>
+            <div class="text-[10px] font-mono" style="color:var(--accent-hover);">${C().escapeHtml(badgeText(latest))}</div>
+          </div>
+          <button type="button" onclick="DTWeekend.openLongPack('${kind}','${C().escapeAttr(latest.id)}')" class="btn-press h-8 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+            style="background:var(--accent);color:var(--accent-fg);">${primaryLabel}</button>
+        </div>
+        ${others.length ? `
+          <div class="space-y-1">
+            <div class="text-[10px]" style="color:var(--muted);">歷史長篇（點擊直接切換）：</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${others.map(it => `
+                <button type="button" onclick="DTWeekend.openLongPack('${kind}','${C().escapeAttr(it.id)}')"
+                  class="btn-press px-2.5 py-1 rounded-lg text-[11px] truncate max-w-[220px]"
+                  style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);" title="${C().escapeAttr(it.title || '')}">
+                  ${C().escapeHtml(it.title || it.savedAt || '長篇')}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
   }
 
   function render() {
@@ -123,13 +145,15 @@ window.DTWeekend = (() => {
     if (rep.newWords > 0) metricItems.push(`新收藏 ${rep.newWords} 字`);
     if (rep.avgWpm) metricItems.push(`均速 ${rep.avgWpm} WPM`);
 
-    const lvPills = ['A2+', 'B1', 'B2'];
+    const focusNote = rep.focusMins
+      ? (rep.focusMins > 180 ? '⏱ 本週已進入深度複習節奏' : `⏱ 本次深度專注約 ${rep.focusMins} 分鐘`)
+      : '';
 
     body.innerHTML = `
       <div class="space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div style="color:var(--fg-soft);">
-            完成 <strong class="tabular-nums" style="color:var(--accent-hover);">${doneCount} / 4</strong> 步 · 可隨時暫停接續
+            完成 <strong class="tabular-nums" style="color:var(--accent-hover);">${doneCount} / 4</strong> 步 · 週末長篇由雲端教材包自動同步（0 API 消耗）
           </div>
           <div class="flex items-center gap-2">
             ${blindNode ? `
@@ -160,70 +184,36 @@ window.DTWeekend = (() => {
               style="background:var(--accent);color:var(--accent-fg);">
               ${dueReal > 0 ? '開始清倉複習' : '標記完成 ✓'}
             </button>
-            <button type="button" onclick="DTWeekend.prepLongListening()" class="btn-press h-9 px-3 rounded-xl text-[11px] font-medium whitespace-nowrap"
-              style="background:var(--card);color:var(--accent-hover);border:1px solid var(--border);">⏳ 先背景準備長篇聽力</button>
           </div>
         </div>
 
-        <!-- Step 2: Long Listening -->
+        <!-- Step 2: Long Listening (Read-Only from Imported Packs) -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.longListening ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
-          <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.longListening ? 'var(--success)' : 'var(--fg)'};">
-            <button type="button" onclick="DTWeekend.toggleStep('longListening')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
-              style="${steps.longListening ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-            <span>步驟 2｜長篇聽力連播實戰（約 12–15 分鐘）</span>
+          <div class="text-xs font-bold flex items-center justify-between gap-2" style="color:${steps.longListening ? 'var(--success)' : 'var(--fg)'};">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="DTWeekend.toggleStep('longListening')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
+                style="${steps.longListening ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
+              <span>步驟 2｜長篇聽力連播實戰（約 12–15 分鐘）</span>
+            </div>
+            <span class="text-[10px] font-mono" style="color:var(--muted);">${recentLongListen.length} 份可用</span>
           </div>
-          <div class="pl-7 space-y-2">
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <button type="button" onclick="DTWeekend.setListenType('toeic_sets')" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
-                style="${listenType === 'toeic_sets' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--muted);'}">TOEIC 職場組題</button>
-              <button type="button" onclick="DTWeekend.setListenType('ielts_long')" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
-                style="${listenType === 'ielts_long' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--muted);'}">IELTS 討論與獨白</button>
-              <span class="mx-0.5 opacity-30">|</span>
-              ${lvPills.map(lv => `
-                <button type="button" onclick="DTWeekend.setListenLevel('${lv}')" class="btn-press px-2 py-1 rounded-lg font-mono font-semibold"
-                  style="${listenLevel === lv ? 'background:var(--card);color:var(--fg);border:1px solid var(--border-strong);' : 'color:var(--muted);'}">${lv}</button>
-              `).join('')}
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="DTWeekend.startLongListening()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-                style="background:var(--accent);color:var(--accent-fg);">開始長篇聽力</button>
-              ${recentLongListen.length ? `
-                <button type="button" onclick="DTWeekend.openRecentLong('listening')" class="btn-press h-9 px-3 rounded-xl text-[11px] font-medium whitespace-nowrap"
-                  style="background:var(--card);color:var(--fg-soft);">重溫歷史長篇 (${recentLongListen.length})</button>
-              ` : ''}
-            </div>
+          <div class="pl-7">
+            ${renderPackList('listening', recentLongListen, '尚未匯入週末長篇聽力包（請透過對話小工具以 --weekend 產出並發布）', '開始長篇聽力 →')}
           </div>
         </div>
 
-        <!-- Step 3: Long Reading -->
+        <!-- Step 3: Long Reading (Read-Only from Imported Packs) -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.longReading ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
-          <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.longReading ? 'var(--success)' : 'var(--fg)'};">
-            <button type="button" onclick="DTWeekend.toggleStep('longReading')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
-              style="${steps.longReading ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-            <span>步驟 3｜長篇閱讀實戰（約 12–15 分鐘）</span>
+          <div class="text-xs font-bold flex items-center justify-between gap-2" style="color:${steps.longReading ? 'var(--success)' : 'var(--fg)'};">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="DTWeekend.toggleStep('longReading')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
+                style="${steps.longReading ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
+              <span>步驟 3｜長篇閱讀實戰（約 12–15 分鐘）</span>
+            </div>
+            <span class="text-[10px] font-mono" style="color:var(--muted);">${recentLongRead.length} 份可用</span>
           </div>
-          <div class="pl-7 space-y-2">
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <button type="button" onclick="DTWeekend.setReadType('toeic_multi')" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
-                style="${readType === 'toeic_multi' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--muted);'}">TOEIC 跨篇交叉閱讀</button>
-              <button type="button" onclick="DTWeekend.setReadType('ielts_long')" class="btn-press px-2.5 py-1 rounded-lg font-semibold"
-                style="${readType === 'ielts_long' ? 'background:var(--accent-soft);color:var(--accent-hover);' : 'background:var(--card);color:var(--muted);'}">IELTS 長文與 T/F/NG</button>
-              <span class="mx-0.5 opacity-30">|</span>
-              ${lvPills.map(lv => `
-                <button type="button" onclick="DTWeekend.setReadLevel('${lv}')" class="btn-press px-2 py-1 rounded-lg font-mono font-semibold"
-                  style="${readLevel === lv ? 'background:var(--card);color:var(--fg);border:1px solid var(--border-strong);' : 'color:var(--muted);'}">${lv}</button>
-              `).join('')}
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="DTWeekend.startLongReading()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-                style="background:var(--accent);color:var(--accent-fg);">開始長篇閱讀</button>
-              <button type="button" onclick="DTWeekend.prepLongReading()" class="btn-press h-9 px-3 rounded-xl text-[11px] font-medium whitespace-nowrap"
-                style="background:var(--card);color:var(--accent-hover);border:1px solid var(--border);">⏳ 背景準備</button>
-              ${recentLongRead.length ? `
-                <button type="button" onclick="DTWeekend.openRecentLong('reading')" class="btn-press h-9 px-3 rounded-xl text-[11px] font-medium whitespace-nowrap"
-                  style="background:var(--card);color:var(--fg-soft);">重溫歷史長篇 (${recentLongRead.length})</button>
-              ` : ''}
-            </div>
+          <div class="pl-7">
+            ${renderPackList('reading', recentLongRead, '尚未匯入週末長篇閱讀包（請透過對話小工具以 --weekend 產出並發布）', '開始長篇閱讀 →')}
           </div>
         </div>
 
@@ -232,7 +222,7 @@ window.DTWeekend = (() => {
           <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.backup ? 'var(--success)' : 'var(--fg)'};">
             <button type="button" onclick="DTWeekend.toggleStep('backup')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
               style="${steps.backup ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-            <span>步驟 4｜本週小結 ＋ 一鍵備份（約 2 分鐘 · 0 Token）</span>
+            <span>步驟 4｜本週小結 ＋ 備份同步（約 2 分鐘 · 0 Token）</span>
           </div>
           <div class="pl-7 space-y-2">
             ${metricItems.length ? `
@@ -240,9 +230,13 @@ window.DTWeekend = (() => {
                 ${metricItems.map(txt => `<span class="px-2 py-0.5 rounded-md" style="background:var(--card);color:var(--fg-soft);">${C().escapeHtml(txt)}</span>`).join('')}
               </div>
             ` : `<div class="text-[11px]" style="color:var(--muted);">本週尚無練習紀錄，完成任一模組後將自動統計。</div>`}
-            ${rep.focusMins ? `<div class="text-[11px]" style="color:var(--success);">⏱ 本次深度專注約 ${rep.focusMins} 分鐘</div>` : ''}
-            <button type="button" onclick="DTWeekend.exportAndCompleteBackup()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-              style="background:var(--card);color:var(--fg);border:1px solid var(--border-strong);">📦 匯出本週備份 JSON</button>
+            ${focusNote ? `<div class="text-[11px]" style="color:var(--success);">${focusNote}</div>` : ''}
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="DTWeekend.syncWeekendPacks()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap"
+                style="background:var(--card);color:var(--accent-hover);border:1px solid var(--border);">🔄 檢查新教材包</button>
+              <button type="button" onclick="DTWeekend.exportAndCompleteBackup()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+                style="background:var(--card);color:var(--fg);border:1px solid var(--border-strong);">📦 匯出本週備份 JSON</button>
+            </div>
           </div>
         </div>
       </div>
@@ -254,18 +248,11 @@ window.DTWeekend = (() => {
     close,
     render,
     renderIfOpen,
-    setListenType,
-    setListenLevel,
-    setReadType,
-    setReadLevel,
     toggleStep,
     resetWeek,
     startVocabClear,
-    prepLongListening,
-    startLongListening,
-    prepLongReading,
-    startLongReading,
-    openRecentLong,
+    openLongPack,
+    syncWeekendPacks,
     exportAndCompleteBackup
   };
 })();
