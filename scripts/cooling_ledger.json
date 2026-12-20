@@ -1,11 +1,80 @@
 {
   "version": 1,
-  "lastUpdated": null,
-  "normKeys": [],
+  "lastUpdated": "2026-12-20T06:11:10.674Z",
+  "normKeys": [
+    "salvage",
+    "pivotal",
+    "retention",
+    "backlog",
+    "burnout",
+    "overlap",
+    "caution against",
+    "flatten",
+    "fortnightly",
+    "compensate for",
+    "unverified",
+    "sequestration"
+  ],
   "recentHistory": {
-    "reading": [],
-    "listening": [],
-    "drama": []
+    "reading": [
+      {
+        "topic": "Rising Carbon Boosts Leaf Efficiency, Yet Forests Still Struggle to Grow",
+        "savedAt": "2026-12-20",
+        "grammar_ids": [
+          "G15",
+          "G12",
+          "G18"
+        ]
+      },
+      {
+        "topic": "Why Every Fifteen-Second Clip Looks Strangely Familiar",
+        "savedAt": "2026-12-20",
+        "grammar_ids": [
+          "G23",
+          "G12",
+          "G05"
+        ]
+      }
+    ],
+    "listening": [
+      {
+        "topic": "Ditched Before the Weekend Hike: Time for Plan B",
+        "savedAt": "2026-12-20",
+        "characters": [
+          "Sora",
+          "Freya"
+        ],
+        "grammar_ids": [
+          "G16",
+          "G24"
+        ]
+      },
+      {
+        "topic": "Last-Minute Deck Pivot Before Tomorrow's Briefing",
+        "savedAt": "2026-12-20",
+        "characters": [
+          "Mateo",
+          "Imogen"
+        ],
+        "grammar_ids": [
+          "G10",
+          "G08"
+        ]
+      }
+    ],
+    "drama": [
+      {
+        "topic": "Time Zones, Tea & One Dodgy Invite",
+        "savedAt": "2026-12-20",
+        "characters": [
+          "Connor",
+          "Zoe"
+        ],
+        "grammar_ids": [
+          "G23"
+        ]
+      }
+    ]
   },
   "grammarMapState": {},
   "grammarStats": {}

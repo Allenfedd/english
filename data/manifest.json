@@ -1,5 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T02:18:00.000Z",
-  "packs": []
+  "updatedAt": "2026-12-20T06:11:10.674Z",
+  "packs": [
+    {
+      "id": "pack_2026-12-20",
+      "date": "2026-12-20",
+      "file": "2026-12-20.json",
+      "counts": {
+        "words": 12,
+        "reading": 2,
+        "listening": 2,
+        "drama": 1
+      }
+    }
+  ]
 }

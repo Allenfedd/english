@@ -1,0 +1,2482 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_0_salvage",
+      "word": "salvage",
+      "pos": "v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "To save or rescue parts of a failing plan, project, or situation before it is completely lost.",
+      "zhDef": "搶救、挽回（殘局或可用部分）",
+      "collocation": "salvage what we can",
+      "synonyms": [
+        "rescue",
+        "recover",
+        "save"
+      ],
+      "exampleEn": "Half the slides got cut, so let's see what we can salvage before five.",
+      "exampleZh": "簡報一半都被砍了，我們趕在五點前看能搶救多少算多少。",
+      "normKey": "salvage",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_1_pivotal",
+      "word": "pivotal",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "Of crucial importance in determining the outcome or direction of a process.",
+      "zhDef": "關鍵性的、舉足輕重的",
+      "collocation": "play a pivotal role",
+      "synonyms": [
+        "crucial",
+        "decisive",
+        "key"
+      ],
+      "exampleEn": "Photosynthesis played a pivotal role in boosting trees' water efficiency.",
+      "exampleZh": "光合作用在提升樹木用水效率上扮演了關鍵角色。",
+      "normKey": "pivotal",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_2_retention",
+      "word": "retention",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "The continued keeping of employees, customers, or information over time.",
+      "zhDef": "留任率、保留（員工／客戶）",
+      "collocation": "staff retention metrics",
+      "synonyms": [
+        "keeping",
+        "preservation"
+      ],
+      "exampleEn": "Management shifted the quarterly review to focus on employee retention.",
+      "exampleZh": "管理層把季度檢討的重點轉向員工留任率。",
+      "normKey": "retention",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_3_backlog",
+      "word": "backlog",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "An accumulation of unfinished tasks or unaddressed work waiting to be handled.",
+      "zhDef": "積壓待辦的工作、未處理清單",
+      "collocation": "clear out the backlog",
+      "synonyms": [
+        "pile-up",
+        "queue"
+      ],
+      "exampleEn": "Since the meeting got pushed, I'm finally clearing out my ticket backlog.",
+      "exampleZh": "會議延後了，我終於有空把積壓的工單清一清。",
+      "normKey": "backlog",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_4_burnout",
+      "word": "burnout",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "Physical or mental exhaustion caused by prolonged stress or overwork.",
+      "zhDef": "職業倦怠、身心過勞",
+      "collocation": "prevent team burnout",
+      "synonyms": [
+        "exhaustion",
+        "fatigue"
+      ],
+      "exampleEn": "Two late-night calls a week is a fast track to burnout.",
+      "exampleZh": "一週兩次深夜會議根本是通往過勞的快車道。",
+      "normKey": "burnout",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_5_overlap",
+      "word": "overlap",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "A shared period of time, responsibility, or area between two things.",
+      "zhDef": "重疊時段、交集部分",
+      "collocation": "time-zone overlap",
+      "synonyms": [
+        "intersection",
+        "common ground"
+      ],
+      "exampleEn": "London and Sydney barely get an hour of overlap during business hours.",
+      "exampleZh": "倫敦跟雪梨在上班時間幾乎只有一小時的重疊空檔。",
+      "normKey": "overlap",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_6_caution_against",
+      "word": "caution against",
+      "pos": "phr. v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "To advise someone carefully not to do or assume something risky.",
+      "zhDef": "提醒切勿、謹慎警告不要",
+      "collocation": "caution against overreacting",
+      "synonyms": [
+        "warn against",
+        "advise against"
+      ],
+      "exampleEn": "Researchers cautioned against treating one positive metric as total recovery.",
+      "exampleZh": "研究人員提醒，切勿把單一正向指標當作全面復原。",
+      "normKey": "caution against",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_7_flatten",
+      "word": "flatten",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "To make something uniform, dull, or stripped of its distinctive edges or variety.",
+      "zhDef": "磨平、使單一扁平化",
+      "collocation": "flatten cultural variety",
+      "synonyms": [
+        "level",
+        "homogenize"
+      ],
+      "exampleEn": "Chasing the same trends ends up flattening everyone's personal style.",
+      "exampleZh": "盲目追同款潮流最後只會把每個人的個人風格磨平。",
+      "normKey": "flatten",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_8_fortnightly",
+      "word": "fortnightly",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "Happening or scheduled once every two weeks (common in UK/AU English).",
+      "zhDef": "每兩週一次的、雙週的",
+      "collocation": "a fortnightly sync",
+      "synonyms": [
+        "biweekly"
+      ],
+      "exampleEn": "Let's move the design critique to a fortnightly slot instead of every Monday.",
+      "exampleZh": "我們把設計評圖改成雙週一次，不要每個週一都開。",
+      "normKey": "fortnightly",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_9_compensate_for",
+      "word": "compensate for",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "To make up for a loss, weakness, or negative effect with something else.",
+      "zhDef": "彌補、抵銷",
+      "collocation": "compensate for heat stress",
+      "synonyms": [
+        "offset",
+        "make up for"
+      ],
+      "exampleEn": "Higher carbon levels cannot compensate for prolonged summer droughts.",
+      "exampleZh": "更高的碳濃度無法彌補長期夏季乾旱造成的影響。",
+      "normKey": "compensate for",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_10_unverified",
+      "word": "unverified",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "Not yet checked or confirmed to be accurate or true.",
+      "zhDef": "未經查核的、尚未確認的",
+      "collocation": "unverified figures",
+      "synonyms": [
+        "unconfirmed",
+        "untested"
+      ],
+      "exampleEn": "Finance asked us to pull the unverified Q3 numbers from the deck.",
+      "exampleZh": "財務部請我們先把簡報裡未經查核的第三季數字拿掉。",
+      "normKey": "unverified",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261220_11_sequestration",
+      "word": "sequestration",
+      "pos": "n.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "The long-term natural or artificial capture and storage of carbon dioxide.",
+      "zhDef": "（碳的）封存、隔離固定",
+      "collocation": "long-term carbon sequestration",
+      "synonyms": [
+        "capture",
+        "storage"
+      ],
+      "exampleEn": "Woody biomass and soils remain vital for long-term carbon sequestration.",
+      "exampleZh": "木質生物量與土壤依然是長期碳封存的關鍵。",
+      "normKey": "sequestration",
+      "addedDate": "2026-12-20",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261220_1",
+        "savedAt": "2026-12-20",
+        "title": "Why Every Fifteen-Second Clip Looks Strangely Familiar",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261220_1"
+      },
+      {
+        "id": "reading_20261220_2",
+        "savedAt": "2026-12-20",
+        "title": "Rising Carbon Boosts Leaf Efficiency, Yet Forests Still Struggle to Grow",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261220_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261220_1",
+        "savedAt": "2026-12-20",
+        "title": "Last-Minute Deck Pivot Before Tomorrow's Briefing",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "禮貌委婉的人資主管 Mateo 與講話直白的自由接案顧問 Imogen",
+            "friction_or_goal": "跨部門簡報前一天高層突然大改方向，必須在幾小時內重新分工",
+            "vibe": "突發緊急 (Urgent Triage)"
+          },
+          "title": "Last-Minute Deck Pivot Before Tomorrow's Briefing",
+          "track": "TOEIC",
+          "level": "B1",
+          "register_tone": "跨部門緊急協調 · 美式直白×加式溫和",
+          "grammar_ids": [
+            "G10",
+            "G08"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Mateo",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Imogen",
+              "accent": "en-CA",
+              "accent_label": "🇨🇦 加拿大"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hey Imogen, thanks for hopping on so fast. Look, I'll get straight to the point—the VP just reviewed tomorrow's cross-team deck and wants us to cut the hiring forecast completely. The revised outline from the regional directors actually focuses on retention metrics instead. I know you're probably swamped, so let's figure out what we can salvage before 5 p.m.",
+              "cloze_words": [
+                "hopping on",
+                "get straight to",
+                "probably swamped"
+              ],
+              "pronunciation_breakdown": "🎧 I'll get straight 連音滑過 t，before 5 p.m. 重音落在數字 5。",
+              "portable_pattern": {
+                "grammar_tag": "#長修飾語主謂一致",
+                "grammar_node_id": "G10",
+                "formula": "Head Noun (singular) + prep. phrase + singular Verb (-s)",
+                "why_used_zh": "主詞是單數 outline，不被後面的複數 directors 干擾動詞單複數。",
+                "anti_literal_tip_zh": "別看到 directors 就誤用 focus，真正主詞是前面的 outline。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "The summary of our quarterly surveys shows a clear drop.",
+                    "zh": "我們季度調查的摘要顯示明顯下滑。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "The box of old cables in the closet belongs to my brother.",
+                    "zh": "衣櫃裡那箱舊充電線是我弟的。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The updated schedule for all three regional branches _____ to be approved by noon.",
+                "options": [
+                  "need",
+                  "needs",
+                  "needing",
+                  "are needing"
+                ],
+                "answerIndex": 1,
+                "tip": "主詞為單數 schedule，介係詞片語後動詞須用單數 needs。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Fair enough, Mateo—thanks for the heads-up before I built out the final charts. I appreciate the VP's push for clarity, though dropping six slides at four o'clock is tight. Tell you what: the data from both Toronto and Vancouver offices looks solid, so I can rebuild slides four through seven if your HR team handles the executive summary.",
+              "cloze_words": [
+                "Fair enough",
+                "heads-up",
+                "handles the executive"
+              ],
+              "pronunciation_breakdown": "🎧 Fair enough 連成 fair-enough，Tell you what 弱讀成 tell-ya-what。",
+              "portable_pattern": {
+                "grammar_tag": "#長修飾語主謂一致",
+                "grammar_node_id": "G10",
+                "formula": "the data from A and B + singular Verb (looks)",
+                "why_used_zh": "data 在商業英文常作單數集合概念，搭配單數動詞 looks。",
+                "anti_literal_tip_zh": "別看到 Toronto and Vancouver 兩個城市就自動改成 look。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Feedback from both clients points to the same bottleneck.",
+                    "zh": "兩位客戶的回饋都指向同一個瓶頸。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "The traffic around the bridge and tunnel gets crazy after five.",
+                    "zh": "五點後橋樑跟隧道周邊的車流會變超可怕。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "A complete list of the new onboarding requirements _____ attached to this email.",
+                "options": [
+                  "are",
+                  "were",
+                  "is",
+                  "have been"
+                ],
+                "answerIndex": 2,
+                "tip": "真正主詞是單數 list，與後面的 requirements 無關。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Deal. Wait—let me double-check one thing. Earlier, I told marketing we'd keep the Q3 budget slide in the appendix, right? Actually, scratch that—finance just flagged those numbers as unverified, so please leave Q3 out entirely. Oh, and the list of guest speakers for Friday's town hall still needs your bio by noon tomorrow.",
+              "cloze_words": [
+                "scratch that",
+                "leave Q3 out",
+                "still needs"
+              ],
+              "pronunciation_breakdown": "🎧 scratch that 尾音 t 幾乎不爆破；leave it/Q3 out 連讀明顯。",
+              "portable_pattern": {
+                "grammar_tag": "#長修飾語主謂一致",
+                "grammar_node_id": "G10",
+                "formula": "the list of + plural nouns + singular Verb (needs)",
+                "why_used_zh": "list 才是主詞，後面的 guest speakers 只是修飾語。",
+                "anti_literal_tip_zh": "口說與多益 Part 5 考題最愛在 of 後放複數名詞當陷阱。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "A series of unexpected delays has pushed the launch back.",
+                    "zh": "一連串意外延誤讓上線時間往後延了。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "A bunch of old photos from college was sitting in my inbox.",
+                    "zh": "一堆大學舊照片一直躺在我的收件匣裡。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Every member of the project committees _____ required to sign the updated NDA.",
+                "options": [
+                  "are",
+                  "is",
+                  "were",
+                  "have"
+                ],
+                "answerIndex": 1,
+                "tip": "Every member 為單數主詞，不隨複數 committees 變化。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Got it, no Q3 budget slide, and I'll send my bio right after we hang up. Look, I'm happy to pull an extra hour tonight so we're not scrambling at eight a.m., as long as we wrap up the final review by seven. Does that work for your team, or should I loop in Priya for backup?",
+              "cloze_words": [
+                "right after",
+                "wrap up",
+                "loop in"
+              ],
+              "pronunciation_breakdown": "🎧 wrap up 連讀為 wra-pup，loop in 連讀成 loo-pin。",
+              "portable_pattern": {
+                "grammar_tag": "#條件與界線表達",
+                "grammar_node_id": "G13",
+                "formula": "happy to + V, as long as + boundary condition",
+                "why_used_zh": "禮貌答應加班幫忙的同時，用 as long as 畫出清楚時間底線。",
+                "anti_literal_tip_zh": "比直接說 If you finish by 7, I help 更有成熟職場分寸。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I'm happy to cover the early call as long as we lock the deck tonight.",
+                    "zh": "只要今晚能把簡報定案，我很樂意支援明早的會議。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "We can take my car as long as someone else handles navigation.",
+                    "zh": "可以開我的車，只要有人負責看導航就好。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Neither the revised budget nor the updated staffing numbers _____ ready for distribution yet.",
+                "options": [
+                  "is",
+                  "are",
+                  "was",
+                  "has been"
+                ],
+                "answerIndex": 1,
+                "tip": "Neither A nor B 採就近原則，動詞配合較近的複數 numbers。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "swamped",
+              "lemma": "swamp",
+              "pos": "adj.",
+              "zh": "忙到淹沒、工作量爆表的",
+              "collocation": "I know you're probably swamped",
+              "casual_alt": "super busy",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G08",
+              "why_used_zh": "體貼對方很忙的道地說法，比 very busy 更有同理心。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "Fair enough",
+              "lemma": "fair enough",
+              "pos": "phr.",
+              "zh": "好吧、這樣也合理",
+              "collocation": "Fair enough, thanks for the heads-up",
+              "casual_alt": "That makes sense",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G24",
+              "why_used_zh": "接招突發改動時，先穩住氣氛再談分工的黃金開場白。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "scratch that",
+              "lemma": "scratch that",
+              "pos": "v. phr.",
+              "zh": "當我沒說、把剛才那句劃掉",
+              "collocation": "Actually, scratch that",
+              "casual_alt": "never mind that",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G24",
+              "why_used_zh": "開會臨時更正指令的標準口語，也是多益聽力反轉陷阱常見訊號。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "wrap up",
+              "lemma": "wrap up",
+              "pos": "phr. v.",
+              "zh": "收尾完成、結束會議或工作",
+              "collocation": "wrap up the final review",
+              "casual_alt": "finish up",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G13",
+              "why_used_zh": "職場高頻動詞片語，常用在設定結束時間。",
+              "roles": [
+                "glossary",
+                "collocation"
+              ]
+            },
+            {
+              "expr": "loop in",
+              "lemma": "loop in",
+              "pos": "phr. v.",
+              "zh": "把某人拉進討論／信件群組",
+              "collocation": "loop in Priya for backup",
+              "casual_alt": "add someone to the chat",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G08",
+              "why_used_zh": "跨部門協作必備口語，比 include someone 更自然。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why does Mateo call Imogen?",
+              "options": [
+                "To ask her to postpone tomorrow's briefing until next week",
+                "To update her on major changes requested for a presentation",
+                "To request missing hiring numbers from Toronto",
+                "To complain about finance's late report"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What does Mateo tell Imogen to exclude from the appendix?",
+              "options": [
+                "The retention metrics",
+                "The Toronto office data",
+                "The Q3 budget slide",
+                "Her speaker bio"
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "Under what condition does Imogen agree to work an extra hour tonight?",
+              "options": [
+                "If HR builds the charts for Vancouver",
+                "If they complete the final review by 7 p.m.",
+                "If Priya takes over tomorrow's 8 a.m. meeting",
+                "If the VP approves her overtime pay"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Urgent Deck Rework",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Drop the ",
+                "blank_answer": "hiring",
+                "accepted_variants": [
+                  "hiring"
+                ],
+                "suffix": " forecast completely",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Imogen rebuilds slides four through ",
+                "blank_answer": "seven",
+                "accepted_variants": [
+                  "seven",
+                  "7"
+                ],
+                "suffix": "",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Leave Q3 budget out because numbers are ",
+                "blank_answer": "unverified",
+                "accepted_variants": [
+                  "unverified"
+                ],
+                "suffix": "",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Finish final review by ",
+                "blank_answer": "seven",
+                "accepted_variants": [
+                  "seven",
+                  "7"
+                ],
+                "suffix": " p.m.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "cut the hiring forecast completely",
+              "note_zh": "同義替換考題：cut completely 對應選項裡的 remove / drop。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "Actually, scratch that",
+              "note_zh": "反轉訊號詞：推翻前一句「要放進附錄」的說法，多益最愛考。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "as long as we wrap up the final review by seven",
+              "note_zh": "連讀 wrap up 與設定條件界線的關鍵句。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "scratch that",
+              "meaning_zh": "算了當我沒說、取消剛才那句",
+              "tone_tag": "口語即時更正",
+              "plain_alt": "ignore what I just said",
+              "prompt_en": "Let's book the 2 p.m. room—actually, scratch that, it's already taken.",
+              "prompt_zh": "我們訂兩點的會議室吧——算了當我沒說，那間已經被訂走了。",
+              "reply_en": "No worries, I'll check the fourth-floor booth instead.",
+              "reply_zh": "沒事，那我改看四樓的小隔間。"
+            },
+            {
+              "phrase": "loop in",
+              "meaning_zh": "把某人加進對話或副本",
+              "tone_tag": "職場協作",
+              "plain_alt": "add someone to the thread",
+              "prompt_en": "Should we loop in design before sending this to the client?",
+              "prompt_zh": "寄給客戶前，我們要不要先把設計團隊拉進來確認？",
+              "reply_en": "Definitely, CC Maya so she can sign off on the layout.",
+              "reply_zh": "一定要，副本給 Maya 讓她確認一下排版。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "wrap up",
+              "sound_hint": "wra-pup",
+              "tip_zh": "子音 p 連到後面的元音 u，唸起來像一個字。"
+            },
+            {
+              "phrase": "scratch that",
+              "sound_hint": "scrat(ch) that",
+              "tip_zh": "尾音 t 遇上 th 常弱化不爆破，聽起來偏短促。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Actually, scratch that—",
+              "explanation_zh": "講者即時推翻剛才說的 Q3 預算附錄，是標準的聽力答案反轉點。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261220_2",
+        "savedAt": "2026-12-20",
+        "title": "Ditched Before the Weekend Hike: Time for Plan B",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "隨和體貼的南非裔美髮師 Sora 與直爽的澳洲退休早泳會長輩 Freya",
+            "friction_or_goal": "週末約好的登山被朋友臨時放鴿子，兩人邊吹頭髮邊想備案順便吐槽",
+            "vibe": "犀利剖析 (Investigative)"
+          },
+          "title": "Ditched Before the Weekend Hike: Time for Plan B",
+          "track": "CASUAL",
+          "level": "B2",
+          "register_tone": "生活日常吐槽 · 南非隨和×澳式直爽",
+          "grammar_ids": [
+            "G16",
+            "G24"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Sora",
+              "accent": "en-ZA",
+              "accent_label": "🇿🇦 南非"
+            },
+            "B": {
+              "name": "Freya",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "So, hold on—your niece cancelled Saturday's coastal hike at nine o'clock last night? That's rough, Freya, especially since you already packed your boots and bought snacks. How are you feeling about it—are you annoyed, or just relieved you get to sleep in?",
+              "cloze_words": [
+                "hold on",
+                "cancelled Saturday's",
+                "sleep in"
+              ],
+              "pronunciation_breakdown": "🎧 hold on 連讀為 hol-don；sleep in 連讀為 slee-pin。",
+              "portable_pattern": {
+                "grammar_tag": "#平行結構與對等連接詞",
+                "grammar_node_id": "G16",
+                "formula": "both A and B / neither A nor B / packed X and bought Y",
+                "why_used_zh": "用兩個過去式動詞 packed... and bought... 平行對齊，節奏俐落。",
+                "anti_literal_tip_zh": "平行連接詞前後詞性與時態必須一致，不可寫 packed and buying。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "She grabbed her keys, locked the door, and sprinted for the bus.",
+                    "zh": "她抓起鑰匙、鎖上門，然後衝去趕公車。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "We reviewed the logs, fixed the bug, and deployed the patch.",
+                    "zh": "我們檢查紀錄、修好臭蟲，並部署了更新。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Before the hike was cancelled, Freya had cleaned her boots, checked the tide chart, and _____ extra water.",
+                "options": [
+                  "packing",
+                  "packed",
+                  "packs",
+                  "to pack"
+                ],
+                "answerIndex": 1,
+                "tip": "與前面 cleaned、checked 形成過去完成式平行結構，選 packed。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Honestly? A bit of both, love. I mean, I'm seventy-one, not made of glass—if you're keen to bail, just tell me by Thursday instead of texting me a lame excuse about your cat. Still, hang on a sec, it actually frees up my whole morning to hit the ocean pool and grab a proper flat white.",
+              "cloze_words": [
+                "hang on a sec",
+                "frees up",
+                "proper flat white"
+              ],
+              "pronunciation_breakdown": "🎧 hang on a sec 幾乎連成一個節奏塊 hang-on-a-sec，澳式 flat white 尾音 t 輕。",
+              "portable_pattern": {
+                "grammar_tag": "#平行結構與對等連接詞",
+                "grammar_node_id": "G16",
+                "formula": "to V1 (hit...) and (to) V2 (grab...)",
+                "why_used_zh": "不定詞片語並列時，第二個 to 常省略，口語聽起來更順。",
+                "anti_literal_tip_zh": "注意前後都用原形動詞 hit 與 grab，別變成 grabbing。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "I just want to drop off my bag and grab some lunch.",
+                    "zh": "我只想先放好包包再去吃個午餐。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "Let's test the mic and share the screen before they join.",
+                    "zh": "在他們進來前我們先測麥克風跟分享畫面。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Freya prefers swimming early in the morning and _____ coffee with her neighbors afterward.",
+                "options": [
+                  "drink",
+                  "to drinking",
+                  "drinking",
+                  "drank"
+                ],
+                "answerIndex": 2,
+                "tip": "與前面的動名詞 swimming 對稱，故選 drinking。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "That sounds lekker, actually—there's a new bakery two blocks down from your swim club that does flaky cardamom buns and cold-brew tonic. Between you and me, solo mornings can be way better than babysitting someone who complains about uphill stairs, right?",
+              "cloze_words": [
+                "sounds lekker",
+                "two blocks down",
+                "Between you and me"
+              ],
+              "pronunciation_breakdown": "🎧 lekker 為南非日常用語（音近 LEK-uh，意指超讚）；Between you and me 連讀輕快。",
+              "portable_pattern": {
+                "grammar_tag": "#語氣緩衝與平行對比",
+                "grammar_node_id": "G16",
+                "formula": "A can be way better than B (gerund vs. gerund)",
+                "why_used_zh": "用兩個名詞化結構對比「獨自早晨」與「照顧愛抱怨的旅伴」。",
+                "anti_literal_tip_zh": "Between you and me 固定用受格 me，千萬別說 between you and I。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Staying home with takeout beats waiting an hour for a crowded table.",
+                    "zh": "在家叫外送比去人擠人的餐廳排一小時好多了。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "Between you and me, a quick call beats twenty back-and-forth emails.",
+                    "zh": "私下說一句，打通短電話比來回寫二十封信快多了。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The new café offers not only freshly baked pastries _____ locally roasted coffee.",
+                "options": [
+                  "and also",
+                  "but also",
+                  "or else",
+                  "as well"
+                ],
+                "answerIndex": 1,
+                "tip": "not only... but also... 為固定平行連接詞組。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Spot on! Look, I'm keen as for a quiet pastry and a swim without anyone checking their phone every five minutes. Wait—you're off Saturday too, aren't you? Swing by after ten if you fancy a coffee; I've got heaps of leftover sourdough at home anyway.",
+              "cloze_words": [
+                "keen as",
+                "Swing by",
+                "heaps of"
+              ],
+              "pronunciation_breakdown": "🎧 澳式口語 keen as 省略比較對象（超想／超期待），heaps of 連讀成 heap-sof。",
+              "portable_pattern": {
+                "grammar_tag": "#平行結構與對等連接詞",
+                "grammar_node_id": "G16",
+                "formula": "a + Noun1 and a + Noun2 (a quiet pastry and a swim)",
+                "why_used_zh": "兩個名詞片語對稱並列，語氣輕鬆俐落。",
+                "anti_literal_tip_zh": "澳紐口語的 keen as 結尾就是停在 as，不是漏字喔！",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "I'm up for a quick walk and a late lunch.",
+                    "zh": "我想先去散個小步再去吃頓晚一點的午餐。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "She's responsible for both client onboarding and quarterly renewals.",
+                    "zh": "她同時負責新客戶導入與季度續約。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "He enjoys both hiking along coastal trails _____ discovering hidden neighborhood bakeries.",
+                "options": [
+                  "and",
+                  "or",
+                  "but",
+                  "nor"
+                ],
+                "answerIndex": 0,
+                "tip": "both A and B 固定搭配 and。"
+              }
+            },
+            {
+              "seg_id": "s5",
+              "speaker": "A",
+              "text": "Wait, really? Done—let's lock that in before someone else claims the sourdough. Just promise you won't make me jump into icy ocean water at seven in the morning, and I'll bring the cardamom buns.",
+              "cloze_words": [
+                "lock that in",
+                "icy ocean",
+                "cardamom buns"
+              ],
+              "pronunciation_breakdown": "🎧 lock that in 連成 lock-tha-tin；won't make me 中 t 輕輕收住。",
+              "portable_pattern": {
+                "grammar_tag": "#條件承諾句",
+                "grammar_node_id": "G16",
+                "formula": "Promise you won't X, and I'll Y",
+                "why_used_zh": "用祈使句 + and 接未來結果，朋友間開玩笑談條件最道地。",
+                "anti_literal_tip_zh": "英文常用「祈使句 + and + I'll...」代替冗長的 If you promise...。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Skip the small talk and I'll buy the first round.",
+                    "zh": "別客套廢話，第一輪我請。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "Send me the raw CSV and I'll clean up the formatting.",
+                    "zh": "把原始 CSV 檔寄給我，我來整理格式。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Arrive ten minutes early, _____ we can grab the window seats before the rush.",
+                "options": [
+                  "or",
+                  "and",
+                  "but",
+                  "so that"
+                ],
+                "answerIndex": 1,
+                "tip": "祈使句 + and + 結果子句，表示「只要做到前面，就會發生後面」。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "bail",
+              "lemma": "bail",
+              "pos": "v.",
+              "zh": "臨時放鴿子、臨陣退縮",
+              "collocation": "keen to bail",
+              "casual_alt": "cancel last minute",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G24",
+              "why_used_zh": "比 cancel 更口語、更有被放鴿子的無奈吐槽感。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "frees up",
+              "lemma": "free up",
+              "pos": "phr. v.",
+              "zh": "騰出（時間或空間）",
+              "collocation": "frees up my whole morning",
+              "casual_alt": "gives me extra time",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G16",
+              "why_used_zh": "形容行程取消後反而「多出一整段空檔」的標準片語。",
+              "roles": [
+                "glossary",
+                "collocation"
+              ]
+            },
+            {
+              "expr": "keen as",
+              "lemma": "keen as",
+              "pos": "phr.",
+              "zh": "超想、非常期待（澳紐口語）",
+              "collocation": "keen as for a quiet pastry",
+              "casual_alt": "really excited",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G24",
+              "why_used_zh": "澳洲與紐西蘭超常見的語尾強調，等於 keen as mustard 的省略版。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "Swing by",
+              "lemma": "swing by",
+              "pos": "phr. v.",
+              "zh": "順道過來坐坐／拿東西",
+              "collocation": "Swing by after ten",
+              "casual_alt": "come over",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G24",
+              "why_used_zh": "語氣比 visit 輕鬆隨興，暗示不需要太正式準備。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "heaps of",
+              "lemma": "heaps of",
+              "pos": "quantifier",
+              "zh": "一大堆、超多（澳紐／英式口語）",
+              "collocation": "heaps of leftover sourdough",
+              "casual_alt": "a lot of",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G09",
+              "why_used_zh": "澳式日常取代 lots of 的高頻詞。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Freya's Saturday morning plan fall through?",
+              "options": [
+                "The coastal trail was closed due to high tides.",
+                "Her niece backed out late Friday night.",
+                "She injured her ankle at the ocean pool.",
+                "The bakery ran out of supplies."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What do Sora and Freya agree to do after ten on Saturday?",
+              "options": [
+                "Go on a shorter coastal hike together",
+                "Meet for coffee and baked goods",
+                "Swim at the ocean pool at 7 a.m.",
+                "Visit Freya's niece at home"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s5"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Weekend Plan B Catch-up",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Friend cancelled at ",
+                "blank_answer": "nine",
+                "accepted_variants": [
+                  "nine",
+                  "9"
+                ],
+                "suffix": " o'clock last night",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Freya says: ",
+                "blank_answer": "hang on a sec",
+                "accepted_variants": [
+                  "hang on a sec"
+                ],
+                "suffix": ", it frees up my morning",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Sora suggests trying a new ",
+                "blank_answer": "bakery",
+                "accepted_variants": [
+                  "bakery"
+                ],
+                "suffix": " near the swim club",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Freya invites Sora to ",
+                "blank_answer": "swing by",
+                "accepted_variants": [
+                  "swing by"
+                ],
+                "suffix": " after ten",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "Still, hang on a sec",
+              "note_zh": "情緒轉折訊號：從吐槽被放鴿子轉成發現「反而賺到一個悠閒早晨」。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "That sounds lekker",
+              "note_zh": "南非英語高頻讚美詞 lekker，相當於 awesome / delicious。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "I'm keen as for a quiet pastry",
+              "note_zh": "澳式弱讀與省略：keen as 後不接名詞直接加 for，初聽容易漏抓。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "frees up",
+              "meaning_zh": "把時間空出來",
+              "tone_tag": "日常／職場萬用",
+              "plain_alt": "gives me free time",
+              "prompt_en": "Client moved the demo to Monday, so that frees up Friday afternoon.",
+              "prompt_zh": "客戶把展示改到週一，這樣週五下午就空出來了。",
+              "reply_en": "Nice! Let's use that block to clear out the bug backlog.",
+              "reply_zh": "太好了，我們剛好趁那段時間把積壓的 bug 清一清。"
+            },
+            {
+              "phrase": "swing by",
+              "meaning_zh": "順路經過／過來一下",
+              "tone_tag": "輕鬆邀約",
+              "plain_alt": "stop by quickly",
+              "prompt_en": "I'll swing by your desk around three to drop off the charger.",
+              "prompt_zh": "我三點左右順路去你座位放充電器。",
+              "reply_en": "Sounds good, I'll be here all afternoon.",
+              "reply_zh": "好喔，我整個下午都在。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "hang on a sec",
+              "sound_hint": "hang-o-na-sec",
+              "tip_zh": "母音與子音全部連成一氣，聽起來像四個音節快節奏滑過去。"
+            },
+            {
+              "phrase": "heaps of",
+              "sound_hint": "heap-sof",
+              "tip_zh": "of 弱讀成輕微的 əv，與前面的 s 連音。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Still, hang on a sec—",
+              "explanation_zh": "語氣從抱怨瞬間轉向樂觀，帶出週六上午的全新備案。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261220_1",
+        "savedAt": "2026-12-20",
+        "title": "Time Zones, Tea & One Dodgy Invite",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "精打細算、痛恨無效加班的英籍資深工程師 Connor vs. 講究儀式感與團隊氣氛的澳籍新創 PM Zoe",
+            "friction_or_goal": "倫敦與雪梨跨時區遠端同步會議時間喬不攏，一方想直接砍會改非同步，一方想保留碰面溫度",
+            "vibe": "犀利剖析 (Investigative)"
+          },
+          "episode_title": "Time Zones, Tea & One Dodgy Invite",
+          "mode": "single",
+          "register_tone": "職場遠端協調 · 效率派 vs. 儀式派",
+          "speakers": {
+            "A": {
+              "name": "Connor",
+              "gender": "M",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Zoe",
+              "gender": "F",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "target_words": [
+            "overlap",
+            "async",
+            "burnout"
+          ],
+          "target_idioms": [
+            "reckon",
+            "meet halfway"
+          ],
+          "grammar_ids": [
+            "G23"
+          ],
+          "core_idiom": {
+            "phrase": "meet halfway",
+            "zh_def": "各退一步、折衷妥協",
+            "register_contrast": "普通平替：compromise",
+            "collocation_chunk": "meet halfway on the schedule"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "dodgy",
+              "nuance_zh": "不太靠譜、有點怪怪的（英澳口語，帶點吐槽感）",
+              "plain_alt": "questionable",
+              "collocation_chunk": "a dodgy time slot"
+            },
+            {
+              "phrase": "reckon",
+              "nuance_zh": "我覺得、我猜想（澳式高頻口語，比 think 更隨興）",
+              "plain_alt": "think",
+              "collocation_chunk": "I reckon we can"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "盯著行事曆無奈嘆氣",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Zoe, I just saw your 9 p.m. London calendar invite. Are you taking the mickey, or is that slot genuinely a bit dodgy?",
+              "zh": "Zoe，我剛看到你發的倫敦晚上九點會議邀請。你是在開玩笑，還是那個時段真的有點不太靠譜？"
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "捧著咖啡笑著打圓場",
+              "acting_cue_zh": "語氣輕快溫和，在 overlap 與 async 稍加重音",
+              "l2_anti_literal_hint": "「時間重疊」直接講 overlap，別直譯成 same free time",
+              "en": "Okay, fair call—it's eight a.m. my side in Sydney, which is the only overlap on Tuesdays. I reckon a live check-in stops people from feeling isolated, though we could go async twice a month.",
+              "zh": "好啦算你說得對——雪梨這邊是早上八點，那是週二唯一重疊的時段。我覺得即時碰面能避免大家覺得孤立，但每月有兩次改非同步也行。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "邊敲鍵盤邊務實回應",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Look, I like catching up, honestly. It's just that half my squad already worked ten hours by eight p.m., so another live call feels rough.",
+              "zh": "老實說我也很喜歡跟大家聊聊。只是我這組半數人到晚上八點都已經上滿十小時班了，再加一場視訊真的吃不消。"
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "點頭理解、語氣放軟",
+              "acting_cue_zh": "先放慢認同對方，到 whereby 時語氣轉為提出方案的俐落感",
+              "l2_anti_literal_hint": "「藉此機制避免過勞」用 whereby ... prevents burnout，比 so that 更有條理",
+              "en": "Yeah, I hear you—nobody wants early burnout over a fifteen-minute status update. What if we test a setup whereby London drops a two-minute Loom video instead?",
+              "zh": "嗯，我懂你的點——沒人想為了一個十五分鐘的進度更新搞到過勞。不如我們試個機制，讓倫敦團隊改錄兩分鐘 Loom 影片就好？"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "眼睛一亮、挑眉確認",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Now you're talking. Though wait—doesn't your Monday sprint kickoff still need someone from engineering live on the call?",
+              "zh": "這提議太讚了。不過等等——你們週一衝刺啟動會不還是得有個工程師現場連線嗎？"
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "笑著比出折衷手勢",
+              "acting_cue_zh": "重音落在 meet halfway 與 in which，展現解決問題的自信",
+              "l2_anti_literal_hint": "「各退一步」直接用 meet halfway，別直譯成 both sides step back",
+              "en": "We can meet halfway there: let's rotate a fortnightly slot in which one engineer joins at 7:30 a.m. London, and I'll handle the late shift next cycle.",
+              "zh": "那邊我們可以各退一步：輪流排一個雙週時段，其中一次由一位工程師倫敦時間早上七點半上線，下一輪就換我配合晚班。"
+            },
+            {
+              "turn": 7,
+              "speaker": "A",
+              "emotion_zh": "點頭認可並準備改邀請",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "A rotating shift actually sounds fair—especially if we keep Friday afternoons strictly meeting-free. Deal?",
+              "zh": "輪班制聽起來確實公平——尤其如果週五下午能嚴格維持零會議的話。成交？"
+            },
+            {
+              "turn": 8,
+              "speaker": "B",
+              "emotion_zh": "舉杯致意、俐落拍板",
+              "acting_cue_zh": "語氣爽朗乾脆，結尾帶點澳式幽默",
+              "l2_anti_literal_hint": "「就這麼說定」直接講 Deal / Sorted，輕鬆又道地",
+              "en": "Deal—no Friday calls, and a quick async Loom on off-weeks. I'll update the invite right now before you accuse me of ruining your dinner again!",
+              "zh": "成交——週五零會議，輪空週改發非同步 Loom。我現在就去改邀請，免得你又說我毀了你的晚餐！"
+            }
+          ],
+          "episode_summary": "英籍工程師 Connor 抗議倫敦晚間九點開會太硬，澳籍 PM Zoe 提出 Loom 非同步與雙週輪班制各退一步解決。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Cheers! Just one last thing—if Sydney changes daylight saving next month, are we shifting the clock or keeping London fixed?",
+            "zh": "謝啦！最後確認一件事——下個月雪梨切換日光節約時間時，我們要跟著調還是固定倫敦時間？"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "word",
+              "expr": "overlap",
+              "zh": "（時段／領域的）重疊部分",
+              "casual_alt": "same free window",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G09",
+              "example_en": "There's barely an hour of overlap between Taipei and New York.",
+              "why_used_zh": "跨時區遠端工作必備名詞，精準又省字。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "meet halfway",
+              "zh": "各退一步、折衷妥協",
+              "casual_alt": "compromise",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G23",
+              "example_en": "We can meet halfway on the deadline if you trim two features.",
+              "why_used_zh": "談判協調時聽起來比 compromise 更具合作誠意。",
+              "is_regional_slang": false
+            },
+            {
+              "target_vault": "grammar",
+              "expr": "a setup whereby + S + V",
+              "zh": "藉以運作某件事的機制／安排",
+              "casual_alt": "a plan where we",
+              "reason_badge": "📐 句型升級公式",
+              "grammar_node_id": "G23",
+              "example_en": "Let's try a setup whereby whoever finishes first reviews the PR.",
+              "why_used_zh": "在職場提案時瞬間拉高邏輯感。",
+              "is_regional_slang": false
+            }
+          ]
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261220_1": {
+      "_angle_card": {
+        "tension": "演算法用「個人化驚喜」留住我們，卻在不知不覺中把所有創作者逼進同一個模子",
+        "tone": "機智帶點微刺的專欄筆觸，像跟聰明朋友喝咖啡聊數位疲勞"
+      },
+      "title": "Why Every Fifteen-Second Clip Looks Strangely Familiar",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "文化科技專欄 · 機智反諷",
+      "grammar_ids": [
+        "G23",
+        "G12",
+        "G05"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Open any short-video app at 11 p.m.,",
+            "and you will see a magic trick",
+            "in which twenty strangers somehow share the exact same living room."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "晚上十一點打開任何短影音 app，/ 你就會看到一場魔術，/ 在其中二十個陌生人不知怎麼地共用同一間客廳。",
+          "nat_zh": "晚上十一點隨便打開一個短影音 app，你會看到一個奇觀：二十個陌生人竟拍著幾乎一模一樣的客廳。",
+          "g": [
+            "G23"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "The warm beige couch,",
+            "the overhead ring light,",
+            "and the identical two-second pause before the punchline",
+            "are not accidents."
+          ],
+          "core_idx": [
+            0,
+            3
+          ],
+          "lit_zh": "暖米色的沙發、/ 頭頂上的環形燈，/ 以及笑點前那一模一樣的兩秒停頓，/ 都不是巧合。",
+          "nat_zh": null,
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "They are the quiet side effects of recommendation engines,",
+            "whereby novelty is rewarded only",
+            "when it wears a familiar coat."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "它們是推薦引擎安靜的副作用，/ 藉由這個機制，新意只有在 / 穿著熟悉外衣時才會被獎勵。",
+          "nat_zh": "這些都是推薦演算法暗自造成的副作用——創意只有在套上熟悉模板時，才會獲得流量青睞。",
+          "g": [
+            "G23"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At first,",
+            "this steady stream of bite-sized clips",
+            "feels like effortless relief after a long day."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "起初，/ 這股穩定的一口大小短片洪流，/ 在漫長的一天後感覺像不費力的解脫。",
+          "nat_zh": "一開始，這種源源不絕的短片在累了一天後，確實像是不費腦力的舒壓管道。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Yet researchers studying visual attention",
+            "point out a subtle trap",
+            "into which heavy scrollers frequently walk."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "然而研究視覺專注力的學者 / 指出一個微妙的陷阱，/ 重度滑手機的人經常走進這個陷阱。",
+          "nat_zh": "但研究視覺專注力的學者指出，重度滑片者常在不知不覺中掉進一個微妙的陷阱。",
+          "g": [
+            "G23"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Because every clip peaks within three seconds,",
+            "our brains gradually lose patience",
+            "for slow-burn stories or quiet imperfections."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "因為每支短片都在三秒內衝上高潮，/ 我們的大腦漸漸失去耐心 / 去面對慢熱的故事或安靜的瑕疵。",
+          "nat_zh": null,
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Even worse,",
+            "once we have swiped past forty polished kitchens in ten minutes,",
+            "real life starts looking slightly under-edited."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "更糟的是，/ 一旦我們在十分鐘內滑過四十間精修過的廚房，/ 現實生活就開始顯得有點沒剪輯好。",
+          "nat_zh": "更糟的是，十分鐘內滑完四十間精緻裝潢的廚房後，真實生活反而顯得有點粗糙。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Creators feel this pressure too,",
+            "spending hours trimming away messy pauses",
+            "for fear that a single slow beat will cost them the feed."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "創作者也感受到這股壓力，/ 花好幾個小時剪掉凌亂的停頓，/ 唯恐一個慢半拍就會讓他們丟掉推薦流量。",
+          "nat_zh": null,
+          "g": [
+            "G18"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "The irony is hard to miss:",
+            "an algorithm designed to find our unique taste",
+            "often flattens what makes culture interesting",
+            "in the first place."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這份諷刺很難錯過：/ 一個設計來尋找我們獨特品味的演算法，/ 往往把原本讓文化有趣的元素 / 夷平了。",
+          "nat_zh": "這背後的諷刺顯而易見：原本號稱要發掘個人品味的演算法，最後反而把文化最迷人的稜角磨平了。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Taking back your attention",
+            "does not require deleting your account;",
+            "it simply means noticing when a ten-minute break",
+            "quietly turns into an hour of aesthetic déjà vu."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "奪回你的專注力 / 不需要刪除帳號；/ 它只是意味著察覺何時十分鐘休息 / 悄悄變成一小時的審美既視感。",
+          "nat_zh": "想奪回專注力不必刪帳號，只要察覺十分鐘的小憩何時悄悄變成了一小時的審美既視感。",
+          "g": [
+            "G17"
+          ]
+        }
+      ],
+      "summary_zh": "短影音演算法透過獎賞熟悉模板製造審美疲勞，也悄悄壓縮大腦對慢節奏與真實瑕疵的耐性。",
+      "highlights": [
+        {
+          "expr": "bite-sized",
+          "lemma": "bite-sized",
+          "pos": "adj.",
+          "zh": "一口大小的、極短小精簡的",
+          "collocation": "bite-sized clips",
+          "casual_alt": "super short",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G09",
+          "why_used_zh": "比 very short 更有畫面感，精準形容碎片化內容。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "aesthetic déjà vu",
+          "lemma": "aesthetic déjà vu",
+          "pos": "n. phr.",
+          "zh": "審美既視感（看到膩的相似美感）",
+          "collocation": "an hour of aesthetic déjà vu",
+          "casual_alt": "seeing the same vibe everywhere",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G09",
+          "why_used_zh": "用既視感點出滑到最後每支片長得都一樣的疲勞感。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "slow-burn",
+          "lemma": "slow-burn",
+          "pos": "adj.",
+          "zh": "慢熱的、需要時間醞釀的",
+          "collocation": "slow-burn stories",
+          "casual_alt": "slow to get going",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G09",
+          "why_used_zh": "常用於影評與專欄，形容不靠前三秒吸睛的深層作品。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "side effects",
+          "lemma": "side effect",
+          "pos": "n. phr.",
+          "zh": "連帶副作用",
+          "collocation": "quiet side effects of recommendation engines",
+          "casual_alt": "unwanted results",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G23",
+          "why_used_zh": "把演算法比喻成藥物，暗示它伴隨而來的隱性代價。",
+          "roles": [
+            "glossary",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "wears a familiar coat",
+          "lemma": "wear a familiar coat",
+          "pos": "v. phr.",
+          "zh": "套上熟悉的外衣／模板",
+          "collocation": "novelty wears a familiar coat",
+          "casual_alt": "looks like what already works",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G23",
+          "why_used_zh": "具象化「舊瓶裝新酒」的創作妥協，語氣機智。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "trimming away",
+          "lemma": "trim away",
+          "pos": "phr. v.",
+          "zh": "修剪掉、刪去多餘部分",
+          "collocation": "trimming away messy pauses",
+          "casual_alt": "cutting out",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G18",
+          "why_used_zh": "比 cut out 更能傳達為了迎合演算法而一修再修的細節。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "under-edited",
+          "lemma": "under-edited",
+          "pos": "adj.",
+          "zh": "未經精修的、略顯粗糙的",
+          "collocation": "looking slightly under-edited",
+          "casual_alt": "kind of messy",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G02",
+          "why_used_zh": "用剪輯術語反諷人類看習慣濾鏡後對真實生活的錯覺。",
+          "roles": [
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "想像朋友問你為什麼最近很少滑短影音，用一句話說出「看太多相似影片覺得膩」的觀察。",
+      "read_to_speak_starter": "Honestly, I took a step back because...",
+      "read_to_speak_anti_literal_zh": "別直譯 I feel tired of watching same style；試著用 aesthetic fatigue 或 everything starts blending together。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why do so many short videos feature similar rooms and pacing, according to paragraph 1?",
+          "options": [
+            "Creators usually rent the same studio spaces in major cities.",
+            "Recommendation systems tend to favor fresh ideas only when they match proven formats.",
+            "Most viewers refuse to watch videos filmed in natural daylight.",
+            "Editing apps limit creators to a fixed two-second opening."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "novelty is rewarded only when it wears a familiar coat.",
+          "logic_explanation_zh": "第一段指出演算法只獎勵「披著熟悉外衣的新意」，導致大家越拍越像。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What does the writer mean by saying real life starts looking 'under-edited' in paragraph 2?",
+          "options": [
+            "People are spending too much money renovating their kitchens.",
+            "After seeing overly polished clips, ordinary daily life feels less appealing by comparison.",
+            "Smartphones are losing the ability to capture accurate colors.",
+            "Researchers believe home cooking videos are misleading."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "once we have swiped past forty polished kitchens in ten minutes, real life starts looking slightly under-edited.",
+          "logic_explanation_zh": "看慣過度精修的短片後，反而會覺得平凡真實的生活顯得粗糙乏味。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What is the main irony highlighted in the final paragraph?",
+          "options": [
+            "Algorithms meant to reflect individual taste end up making content feel uniform.",
+            "Deleting social media accounts rarely improves people's sleep quality.",
+            "Creators earn less money when they edit their videos carefully.",
+            "Long-form documentaries are replacing short clips online."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 8,
+          "evidence_quote": "an algorithm designed to find our unique taste often flattens what makes culture interesting in the first place.",
+          "logic_explanation_zh": "第三段點出諷刺：號稱找尋獨特品味的演算法，反而磨平了文化的多樣性。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 0,
+          "grammar_tag": "#進階關係詞 in which",
+          "formula": "noun + in which + S + V",
+          "core_trunk_en": "you will see a magic trick",
+          "core_trunk_zh": "你會看到一場魔術",
+          "sentence_evolution": {
+            "basic_version": "You see a trick where strangers share the same room.",
+            "upgrade_steps_zh": [
+              "① 將地點感模糊的 where 升級為更精準的 in which",
+              "② 用 somehow 帶出荒謬又寫實的觀察語氣"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Open any short-video app at 11 p.m.,",
+              "zh": "晚上十一點打開任一款短影音 app",
+              "role": "modifier"
+            },
+            {
+              "en": "and you will see a magic trick",
+              "zh": "你就會看到一場魔術",
+              "role": "core"
+            },
+            {
+              "en": "in which twenty strangers somehow share the exact same living room.",
+              "zh": "二十個陌生人竟共用同一間客廳",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用 in which 修飾抽象場景「魔術」，語氣比 where 更像專欄作家。",
+          "anti_literal_tip_zh": "避免寫成 a magic trick that twenty strangers...，漏掉介係詞會讓關係子句不完整。",
+          "grammar_tip_zh": "介係詞 + which 可精準交代「在該事件／情境中」。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "It's one of those meetings in which nobody actually reads the agenda.",
+              "zh": "這就是那種根本沒人看議程的會議之一。"
+            }
+          ]
+        },
+        {
+          "p": "p1",
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "grammar_tag": "#進階關係詞 whereby",
+          "formula": "system/process + whereby + S + V",
+          "core_trunk_en": "They are the quiet side effects of recommendation engines",
+          "core_trunk_zh": "它們是推薦引擎安靜的副作用",
+          "sentence_evolution": {
+            "basic_version": "Engines have a rule that rewards familiar ideas.",
+            "upgrade_steps_zh": [
+              "① 用 whereby 取代笨重的 by which",
+              "② 補上條件子句 when it wears a familiar coat"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "They are the quiet side effects of recommendation engines,",
+              "zh": "它們是推薦引擎的隱性副作用",
+              "role": "core"
+            },
+            {
+              "en": "whereby novelty is rewarded only",
+              "zh": "透過這套機制，新意只會被獎勵",
+              "role": "connector"
+            },
+            {
+              "en": "when it wears a familiar coat.",
+              "zh": "在它披上熟悉外衣的時候",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "whereby 專用來說明「某個機制／規則藉以運作的方式」，極為道地。",
+          "anti_literal_tip_zh": "不要硬翻成「透過哪裡」，whereby 在此意為「藉此機制」。",
+          "grammar_tip_zh": "whereby = by which / according to which，後面接完整子句。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "We set up a system whereby every draft gets peer-reviewed before launch.",
+              "zh": "我們建了一套機制，每份草稿上線前都要經過同儕審閱。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "grammar_tag": "#介係詞提前 into which",
+          "formula": "a trap + into which + S + V",
+          "core_trunk_en": "researchers point out a subtle trap",
+          "core_trunk_zh": "學者指出一個微妙的陷阱",
+          "sentence_evolution": {
+            "basic_version": "Researchers point out a trap that people walk into.",
+            "upgrade_steps_zh": [
+              "① 把片尾懸空的 into 移到 which 前面",
+              "② 用 frequently 修飾動作增加說服力"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Yet researchers studying visual attention",
+              "zh": "但研究視覺專注力的學者",
+              "role": "modifier"
+            },
+            {
+              "en": "point out a subtle trap",
+              "zh": "指出一個微妙的陷阱",
+              "role": "core"
+            },
+            {
+              "en": "into which heavy scrollers frequently walk.",
+              "zh": "重度滑片者常掉進這個陷阱",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "將 walk into 的介係詞提前成 into which，句子收尾更乾淨有力。",
+          "anti_literal_tip_zh": "若寫成 into that 會是文法錯誤，介係詞後只能接 which。",
+          "grammar_tip_zh": "介係詞 + which 不能改寫為介係詞 + that。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Comparison is an easy trap into which almost everyone falls online.",
+              "zh": "比較心態是個幾乎每個人上網都會掉進去的陷阱。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Open any short-video app at 11 p.m., and you will see a magic trick in which twenty strangers somehow share the exact same living room. The warm beige couch, the overhead ring light, and the identical two-second pause before the punchline are not accidents. They are the quiet side effects of recommendation engines, whereby novelty is rewarded only when it wears a familiar coat.",
+          "zh": "晚上十一點隨便打開一個短影音 app，你會看到一個奇觀：二十個陌生人竟拍著幾乎一模一樣的客廳。暖米色的沙發、頭頂上的環形燈，以及笑點前那一模一樣的兩秒停頓，都不是巧合。這些都是推薦演算法暗自造成的副作用——創意只有在套上熟悉模板時，才會獲得流量青睞。"
+        },
+        {
+          "p_id": "p2",
+          "text": "At first, this steady stream of bite-sized clips feels like effortless relief after a long day. Yet researchers studying visual attention point out a subtle trap into which heavy scrollers frequently walk. Because every clip peaks within three seconds, our brains gradually lose patience for slow-burn stories or quiet imperfections. Even worse, once we have swiped past forty polished kitchens in ten minutes, real life starts looking slightly under-edited.",
+          "zh": "一開始，這種源源不絕的短片在累了一天後，確實像是不費腦力的舒壓管道。但研究視覺專注力的學者指出，重度滑片者常在不知不覺中掉進一個微妙的陷阱。因為每支短片都在三秒內衝上高潮，我們的大腦漸漸失去耐心去面對慢熱的故事或安靜的瑕疵。更糟的是，十分鐘內滑完四十間精緻裝潢的廚房後，真實生活反而顯得有點粗糙。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Creators feel this pressure too, spending hours trimming away messy pauses for fear that a single slow beat will cost them the feed. The irony is hard to miss: an algorithm designed to find our unique taste often flattens what makes culture interesting in the first place. Taking back your attention does not require deleting your account; it simply means noticing when a ten-minute break quietly turns into an hour of aesthetic déjà vu.",
+          "zh": "創作者也感受到這股壓力，花好幾個小時剪掉凌亂的停頓，唯恐一個慢半拍就會讓他們丟掉推薦流量。這背後的諷刺顯而易見：原本號稱要發掘個人品味的演算法，最後反而把文化最迷人的稜角磨平了。想奪回專注力不必刪帳號，只要察覺十分鐘的小憩何時悄悄變成了一小時的審美既視感。"
+        }
+      ],
+      "word_count": 207,
+      "vocab_glossary": [
+        {
+          "t": "bite-sized",
+          "l": "bite-sized",
+          "pos": "adj.",
+          "zh": "一口大小的、極短小精簡的",
+          "hl": 1
+        },
+        {
+          "t": "aesthetic déjà vu",
+          "l": "aesthetic déjà vu",
+          "pos": "n. phr.",
+          "zh": "審美既視感（看到膩的相似美感）",
+          "hl": 1
+        },
+        {
+          "t": "slow-burn",
+          "l": "slow-burn",
+          "pos": "adj.",
+          "zh": "慢熱的、需要時間醞釀的",
+          "hl": 1
+        },
+        {
+          "t": "side effects",
+          "l": "side effect",
+          "pos": "n. phr.",
+          "zh": "連帶副作用",
+          "hl": 1
+        },
+        {
+          "t": "trimming away",
+          "l": "trim away",
+          "pos": "phr. v.",
+          "zh": "修剪掉、刪去多餘部分",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261220_2": {
+      "_angle_card": {
+        "tension": "樹輪研究顯示樹木因二氧化碳升高而提升光合作用與省水效率，但乾旱與高溫卻同時縮短了樹木真正長出木質的時間",
+        "tone": "客觀嚴謹、先揚後抑的環境科學評論"
+      },
+      "title": "Rising Carbon Boosts Leaf Efficiency, Yet Forests Still Struggle to Grow",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "IELTS 學術環境評論 · 辯證平衡",
+      "grammar_ids": [
+        "G15",
+        "G12",
+        "G18"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Encouraging findings published in The Guardian on December 18, 2026,",
+            "suggest that forests have quietly adapted",
+            "to more than a century of rising carbon pollution."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "2026 年 12 月 18 日刊登於《衛報》的鼓舞人心研究結果，/ 顯示森林已悄悄適應 / 超過一個世紀不斷上升的碳污染。",
+          "nat_zh": "2026 年 12 月 18 日《衛報》報導的一項研究指出，森林在過去百餘年間已悄悄對持續攀升的碳污染產生適應。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Drawing on tree-ring records from 144 species worldwide,",
+            "researchers discovered that leaf photosynthesis rose by 25 percent",
+            "between 1901 and 2014."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "取自全球 144 個物種的樹輪紀錄，/ 研究人員發現葉片光合作用上升了 25%，/ 在 1901 年至 2014 年之間。",
+          "nat_zh": "研究團隊分析全球 144 種樹木的樹輪後發現，1901 至 2014 年間葉片的光合作用效率提升了 25%。",
+          "g": [
+            "G18"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "This shift made trees use water far more efficiently,",
+            "accounting for over 60 percent of the total improvement",
+            "observed across those decades."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這個轉變使樹木更有效率地使用水分，/ 佔了總體改善超過 60%，/ 在那數十年間被觀察到的。",
+          "nat_zh": "這項變化讓樹木的用水效率大幅提升，佔數十年來整體改善幅度的六成以上。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Previously,",
+            "many climate scientists had assumed",
+            "that reduced water loss resulted mainly from stressed leaves closing their microscopic pores."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "過去，/ 許多氣候科學家曾假設 / 水分流失減少主要來自承受壓力的葉片關閉了微小的氣孔。",
+          "nat_zh": "過去許多氣候學者原以為，樹木減少水分流失主要是因為受壓的葉片關閉了微小氣孔。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "However,",
+            "Marja Haagsma, a water engineer at Oregon State University,",
+            "explained that stronger photosynthesis played the leading role."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "然而，/ 奧勒岡州立大學的水資源工程師 Marja Haagsma，/ 解釋說更強的光合作用扮演了主導角色。",
+          "nat_zh": null,
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "While the revised physiological model looks promising,",
+            "Haagsma cautioned against treating this single advantage",
+            "as proof that global heating benefits forests overall."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "雖然修正後的生理模型看起來很有希望，/ Haagsma 警告不要把這項單一優勢 / 當作全球暖化整體有利於森林的證據。",
+          "nat_zh": "儘管修正後的生理模型看似樂觀，Haagsma 仍提醒，不能把單一優勢誤解為暖化對森林整體有利。",
+          "g": [
+            "G12"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "The broader picture remains sobering,",
+            "as worsening droughts and extreme heatwaves",
+            "have northern ecosystems releasing more carbon since 2016 than they absorb."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "更廣泛的局面依然令人清醒，/ 因為惡化中的乾旱與極端熱浪，/ 讓北方生態系自 2016 年起釋放比吸收更多的碳。",
+          "nat_zh": "整體現況依舊嚴峻：惡化的乾旱與極端熱浪，已使北方生態系自 2016 年起排出的碳多於吸收的碳。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "In June 2026,",
+            "a separate study of 137 sites across the United States",
+            "revealed that trees stopped forming new wood months before photosynthesis ceased."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在 2026 年 6 月，/ 一項針對全美 137 個地點的獨立研究，/ 揭露樹木在光合作用停止前幾個月就停止形成新木材。",
+          "nat_zh": "2026 年 6 月另一項涵蓋全美 137 個觀測站的研究也顯示，樹木往往在光合作用停止前幾個月就已停止長出新木質。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Columbia University carbon scientist Mukund Palat Rao noted",
+            "that higher atmospheric carbon cannot compensate for prolonged heat stress",
+            "when woody biomass fails to expand."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "哥倫比亞大學碳循環科學家 Mukund Palat Rao 指出 / 較高的大氣碳濃度無法彌補長期的熱壓力 / 當木質生物量無法擴張時。",
+          "nat_zh": "哥倫比亞大學碳循環科學家 Mukund Palat Rao 指出，當木質部無法生長時，再高的大氣二氧化碳濃度也補不回熱壓力造成的損失。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Consequently,",
+            "protecting old-growth forests and cutting emissions",
+            "remain essential to keeping planetary warming near the 1.5C threshold."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "因此，/ 保護原始林與削減排放，/ 依然是將地球升溫維持在 1.5°C 門檻附近的關鍵。",
+          "nat_zh": null,
+          "g": [
+            "G17"
+          ]
+        }
+      ],
+      "summary_zh": "2026 年《衛報》報導樹輪研究發現百年來葉片光合與省水率提升 25%，但熱浪與乾旱仍阻礙樹木長出固碳木質。",
+      "highlights": [
+        {
+          "expr": "encouraging",
+          "lemma": "encourage",
+          "pos": "adj.",
+          "zh": "令人鼓舞的、帶來希望的",
+          "collocation": "encouraging findings",
+          "casual_alt": "good news",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G15",
+          "why_used_zh": "V-ing 分詞形容詞，指「這份研究讓研究者感到鼓舞」。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "water-use efficiency",
+          "lemma": "water-use efficiency",
+          "pos": "n. phr.",
+          "zh": "水分利用效率",
+          "collocation": "improve water-use efficiency",
+          "casual_alt": "save more water",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G09",
+          "why_used_zh": "IELTS 環境類高頻學術名詞組，精準取代口語的 save water。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "collocation"
+          ]
+        },
+        {
+          "expr": "sobering",
+          "lemma": "sober",
+          "pos": "adj.",
+          "zh": "令人警醒的、嚴肅冷靜的",
+          "collocation": "the broader picture remains sobering",
+          "casual_alt": "pretty worrying",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G15",
+          "why_used_zh": "V-ing 分詞形容詞，精準傳達從樂觀拉回現實的轉折語氣。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "stressed leaves",
+          "lemma": "stress",
+          "pos": "n. phr.",
+          "zh": "承受環境壓力的葉片",
+          "collocation": "stressed leaves closing their pores",
+          "casual_alt": "dry leaves",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G15",
+          "why_used_zh": "過去分詞當形容詞，表示「受到高溫／缺水脅迫的」。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "cautioned against",
+          "lemma": "caution against",
+          "pos": "v. phr.",
+          "zh": "警告切勿、提醒不要",
+          "collocation": "cautioned against treating this as proof",
+          "casual_alt": "warned people not to",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G20",
+          "why_used_zh": "學術報導中極穩重的 Hedging 動詞，語氣客觀不武斷。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "compensate for",
+          "lemma": "compensate for",
+          "pos": "v. phr.",
+          "zh": "彌補、抵銷……的損失",
+          "collocation": "cannot compensate for prolonged heat stress",
+          "casual_alt": "make up for",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G11",
+          "why_used_zh": "比 make up for 更適合寫進 IELTS Task 2 與學術閱讀。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "woody biomass",
+          "lemma": "woody biomass",
+          "pos": "n. phr.",
+          "zh": "木質生物量（樹幹與枝幹固碳量）",
+          "collocation": "woody biomass fails to expand",
+          "casual_alt": "tree trunks",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G09",
+          "why_used_zh": "環境生態類考題常見精準術語，對應長期碳封存概念。",
+          "roles": [
+            "glossary"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "用一兩句話跟同事總結這篇新聞：樹雖然更省水了，但遇到極端高溫還是長不大。",
+      "read_to_speak_starter": "Even though trees are using water more efficiently now, ...",
+      "read_to_speak_anti_literal_zh": "別直譯 trees can't big；用 trees stop forming new wood 或 fail to grow。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Before the 2026 tree-ring study, scientists were unaware that trees had become better at conserving water.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "many climate scientists had assumed that reduced water loss resulted mainly from stressed leaves closing their microscopic pores.",
+          "logic_explanation_zh": "第二段指出科學家早就知道水分流失減少，只是原本誤以為主因是氣孔關閉，故選 FALSE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What happened in northern ecosystems starting in 2016?",
+          "options": [
+            "Tree-ring growth accelerated due to higher rainfall.",
+            "Vegetation began emitting more carbon than it stored.",
+            "All 144 studied tree species stopped photosynthesis.",
+            "Governments banned logging across boreal forests."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "have northern ecosystems releasing more carbon since 2016 than they absorb.",
+          "logic_explanation_zh": "第三段明確指出自 2016 年起，北方生態系因乾旱與野火而「釋放多於吸收」。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "Why did Mukund Palat Rao say higher photosynthesis does not guarantee long-term carbon storage?",
+          "options": [
+            "Heat stress can halt wood growth well before photosynthesis ends.",
+            "Most carbon is absorbed exclusively by ocean algae.",
+            "Tree rings cannot measure carbon levels accurately.",
+            "Leaves release all stored carbon each autumn."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "trees stopped forming new wood months before photosynthesis ceased.",
+          "logic_explanation_zh": "美國 137 處觀測發現熱浪與乾旱會讓樹木提早停止長出木質，使長期固碳打折。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "grammar_tag": "#使役動詞 make + O + V",
+          "formula": "S + made + O + bare infinitive (use)",
+          "core_trunk_en": "This shift made trees use water far more efficiently",
+          "core_trunk_zh": "這項轉變讓樹木更有效率地用水",
+          "sentence_evolution": {
+            "basic_version": "This change helped trees save water.",
+            "upgrade_steps_zh": [
+              "① 用使役動詞 made trees use 呈現因果推動力",
+              "② 補上分詞構句 accounting for over 60% 交代數據比例"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "This shift made trees use water far more efficiently,",
+              "zh": "這項轉變讓樹木大幅提升用水效率",
+              "role": "core"
+            },
+            {
+              "en": "accounting for over 60 percent of the total improvement",
+              "zh": "佔總體改善幅度的六成以上",
+              "role": "modifier"
+            },
+            {
+              "en": "observed across those decades.",
+              "zh": "這幾十年間所觀測到的",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "主句用 make + O + 原形動詞，後半再接 observed 過去分詞精準收尾。",
+          "anti_literal_tip_zh": "make 後面千萬別加 to（不可寫 made trees to use）。",
+          "grammar_tip_zh": "主動使役：make + O + V；被動修飾名詞用過去分詞 observed。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The new workflow made the team cut review time in half.",
+              "zh": "新工作流程讓團隊把審核時間砍半。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 6,
+          "grammar_tag": "#使役動詞 have + O + V-ing",
+          "formula": "S + have + O + V-ing (ongoing state)",
+          "core_trunk_en": "The broader picture remains sobering",
+          "core_trunk_zh": "整體局面依然令人警醒",
+          "sentence_evolution": {
+            "basic_version": "Droughts caused forests to release more carbon.",
+            "upgrade_steps_zh": [
+              "① 用 worsening 形容詞傳達進行中的惡化趨勢",
+              "② 用 have ecosystems releasing... 描寫持續處於某狀態"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "The broader picture remains sobering,",
+              "zh": "更廣泛的局面依然令人警醒",
+              "role": "core"
+            },
+            {
+              "en": "as worsening droughts and extreme heatwaves",
+              "zh": "因為持續惡化的乾旱與極端熱浪",
+              "role": "connector"
+            },
+            {
+              "en": "have northern ecosystems releasing more carbon since 2016 than they absorb.",
+              "zh": "讓北方生態系自 2016 年起排碳大於吸碳",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "have + 受詞 + V-ing 強調「使某對象持續處於某種運作狀態」。",
+          "anti_literal_tip_zh": "此處 have 不是「擁有」，而是使役用法「讓……一直處於……」。",
+          "grammar_tip_zh": "have + O + V-ing 表示持續進行的效果。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "That sudden outage had everyone scrambling to back up their files.",
+              "zh": "那次突然斷電讓所有人手忙腳亂搶著備份檔案。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 3,
+          "grammar_tag": "#過去分詞修飾 stressed leaves",
+          "formula": "past participle (stressed) + noun",
+          "core_trunk_en": "many climate scientists had assumed that...",
+          "core_trunk_zh": "許多氣候科學家曾假設……",
+          "sentence_evolution": {
+            "basic_version": "Leaves under stress closed their pores.",
+            "upgrade_steps_zh": [
+              "① 用過去完成式 had assumed 標記「後來被推翻的舊觀點」",
+              "② 用 stressed leaves 精簡取代 leaves that were stressed"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Previously,",
+              "zh": "過去",
+              "role": "modifier"
+            },
+            {
+              "en": "many climate scientists had assumed",
+              "zh": "許多氣候科學家曾假設",
+              "role": "core"
+            },
+            {
+              "en": "that reduced water loss resulted mainly from stressed leaves closing their microscopic pores.",
+              "zh": "水分流失減少主要源於受壓葉片關閉氣孔",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "IELTS 常見「舊假設 vs. 新發現」句型，過去完成式是黃金訊號詞。",
+          "anti_literal_tip_zh": "不要寫成 stressing leaves（那會變成「讓別人有壓力的葉子」）。",
+          "grammar_tip_zh": "事物「承受壓力／被減少」用過去分詞 stressed / reduced。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Overwhelmed managers often default to micromanaging.",
+              "zh": "壓力過大的主管常會不自覺變成微觀管理。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Encouraging findings published in The Guardian on December 18, 2026, suggest that forests have quietly adapted to more than a century of rising carbon pollution. Drawing on tree-ring records from 144 species worldwide, researchers discovered that leaf photosynthesis rose by 25 percent between 1901 and 2014. This shift made trees use water far more efficiently, accounting for over 60 percent of the total improvement observed across those decades.",
+          "zh": "2026 年 12 月 18 日《衛報》報導的一項研究指出，森林在過去百餘年間已悄悄對持續攀升的碳污染產生適應。研究團隊分析全球 144 種樹木的樹輪後發現，1901 至 2014 年間葉片的光合作用效率提升了 25%。這項變化讓樹木的用水效率大幅提升，佔數十年來整體改善幅度的六成以上。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Previously, many climate scientists had assumed that reduced water loss resulted mainly from stressed leaves closing their microscopic pores. However, Marja Haagsma, a water engineer at Oregon State University, explained that stronger photosynthesis played the leading role. While the revised physiological model looks promising, Haagsma cautioned against treating this single advantage as proof that global heating benefits forests overall.",
+          "zh": "過去許多氣候學者原以為，樹木減少水分流失主要是因為受壓的葉片關閉了微小氣孔。然而，奧勒岡州立大學的水資源工程師 Marja Haagsma，解釋說更強的光合作用扮演了主導角色。儘管修正後的生理模型看似樂觀，Haagsma 仍提醒，不能把單一優勢誤解為暖化對森林整體有利。"
+        },
+        {
+          "p_id": "p3",
+          "text": "The broader picture remains sobering, as worsening droughts and extreme heatwaves have northern ecosystems releasing more carbon since 2016 than they absorb. In June 2026, a separate study of 137 sites across the United States revealed that trees stopped forming new wood months before photosynthesis ceased.",
+          "zh": "整體現況依舊嚴峻：惡化的乾旱與極端熱浪，已使北方生態系自 2016 年起排出的碳多於吸收的碳。2026 年 6 月另一項涵蓋全美 137 個觀測站的研究也顯示，樹木往往在光合作用停止前幾個月就已停止長出新木質。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Columbia University carbon scientist Mukund Palat Rao noted that higher atmospheric carbon cannot compensate for prolonged heat stress when woody biomass fails to expand. Consequently, protecting old-growth forests and cutting emissions remain essential to keeping planetary warming near the 1.5C threshold.",
+          "zh": "哥倫比亞大學碳循環科學家 Mukund Palat Rao 指出，當木質部無法生長時，再高的大氣二氧化碳濃度也補不回熱壓力造成的損失。因此，保護原始林與削減排放，依然是將地球升溫維持在 1.5°C 門檻附近的關鍵。"
+        }
+      ],
+      "word_count": 214,
+      "vocab_glossary": [
+        {
+          "t": "encouraging",
+          "l": "encourage",
+          "pos": "adj.",
+          "zh": "令人鼓舞的、帶來希望的",
+          "hl": 1
+        },
+        {
+          "t": "water-use efficiency",
+          "l": "water-use efficiency",
+          "pos": "n. phr.",
+          "zh": "水分利用效率",
+          "hl": 1
+        },
+        {
+          "t": "sobering",
+          "l": "sober",
+          "pos": "adj.",
+          "zh": "令人警醒的、嚴肅冷靜的",
+          "hl": 1
+        },
+        {
+          "t": "cautioned against",
+          "l": "caution against",
+          "pos": "v. phr.",
+          "zh": "警告切勿、提醒不要",
+          "hl": 1
+        },
+        {
+          "t": "compensate for",
+          "l": "compensate for",
+          "pos": "v. phr.",
+          "zh": "彌補、抵銷……的損失",
+          "hl": 1
+        },
+        {
+          "t": "woody biomass",
+          "l": "woody biomass",
+          "pos": "n. phr.",
+          "zh": "木質生物量（樹幹與枝幹固碳量）",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    }
+  }
+}
