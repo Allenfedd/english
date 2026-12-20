@@ -1179,14 +1179,12 @@ Return strict JSON ONLY:
           { id: 'all', label: '全部', count: scopedWordsOnly.length },
           { id: 'active', label: '待學習', count: reviewTotal + unreviewedTotal },
           { id: 'review', label: '需複習', count: reviewTotal },
-          { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
           { id: 'mastered', label: '已學會', count: scopedMasteredTotal },
           ...(fixTotal > 0 || vocabFilter === 'sentence_fix' ? [{ id: 'sentence_fix', label: '口說錯句', count: fixTotal }] : [])
         ]
       : [
           { id: 'active', label: '待學習', count: reviewTotal + unreviewedTotal },
           { id: 'review', label: '需複習', count: reviewTotal },
-          { id: 'unreviewed', label: '未練習', count: unreviewedTotal },
           { id: 'mastered', label: '已學會', count: scopedMasteredTotal }
         ];
 
