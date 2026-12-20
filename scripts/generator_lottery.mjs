@@ -64,36 +64,31 @@ const REGIONAL_IDIOM_POOLS = {
 
 const CULTURE_HABITS = {
   'en-US': [
-    '直奔重點、重視時間效率與明確行動項',
-    '習慣分開算帳、對小費或服務體驗有明確標準',
-    '通勤或遠端協作節奏快、常以具體時間點或進度對齊'
+    '溝通偏好：直奔重點、習慣先講結論再補細節',
+    '溝通偏好：重視時間點與分工明確，語氣務實直接'
   ],
   'en-GB': [
-    '重視排隊秩序與個人邊界、批評時習慣委婉留餘地（understatement）',
-    '常用天氣或泡茶寒暄作為緩衝，不喜歡當面把話說死',
-    '對公共禮儀與細節講究、帶點冷面自嘲'
+    '溝通偏好：委婉留餘地（understatement），不喜歡當面把話說死',
+    '溝通偏好：帶點冷面自嘲、用客氣反問表達不同意'
   ],
   'en-AU': [
-    '早起戶外／咖啡文化（如晨跑後順手買 flat white）、講話直爽不拘小節',
-    '重視公平與輪流請客（shout）、不喜歡過度客套',
-    '面對突發狀況態度務實隨性、先解決眼前問題再說'
+    '溝通偏好：講話直爽不拘小節、不愛過度客套',
+    '溝通偏好：態度務實隨性，傾向先把眼前問題簡單處理掉'
   ],
   'en-CA': [
-    '習慣先禮貌緩衝再提需求、對他人不便很敏感',
-    '重視冬季日常／戶外生活平衡與多元文化禮節',
-    '討論分歧時傾向尋求共識、語氣溫和但立場清楚'
+    '溝通偏好：習慣先顧及對方感受做緩衝，再清楚表達立場',
+    '溝通偏好：語氣溫和有禮，但對原則或界線依然清楚'
   ],
   'en-NZ': [
-    '步調從容務實、不愛誇張吹捧（低調不搶風頭）',
-    '重視自然環境與日常戶外活動、互動真誠不造作'
+    '溝通偏好：步調從容務實、低調不愛誇張吹捧'
   ],
   'en-IE': [
-    '喜歡用簡短小故事或自嘲幽默化解尷尬',
-    '重視鄰里與熟人情分、聊起天來有人情味且節奏活潑'
+    '溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛'
   ]
 };
 
 function getCultureCue(locale) {
+  if (Math.random() > 0.4) return ''; // ~40% subtle cue, ~60% let persona lead naturally
   const pool = CULTURE_HABITS[locale] || CULTURE_HABITS['en-US'];
   return pool[Math.floor(Math.random() * pool.length)];
 }
@@ -564,10 +559,14 @@ function buildPromptMarkdown(seed) {
 
   const listeningPrompts = seed.listening.map(l => {
     const formatRule = listeningFormatMap[l.track] || listeningFormatMap.CASUAL;
+    const cueParts = [
+      l.cultureCues?.[0] ? `${l.speakers[0]} (${l.cultureCues[0]})` : '',
+      l.cultureCues?.[1] ? `${l.speakers[1]} (${l.cultureCues[1]})` : ''
+    ].filter(Boolean);
+    const cueLine = cueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${cueParts.join(' | ')}` : '';
     return `### ${l.slot} (${l.track} · ${l.level})
 - Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
-- Persona Dynamic: ${l.persona}
-- Cultural & Habit Context: ${l.speakers[0]} (${l.cultureCues?.[0] || ''}) | ${l.speakers[1]} (${l.cultureCues?.[1] || ''})
+- Persona Dynamic: ${l.persona}${cueLine}
 - Vibe: ${l.vibe}
 - Topic / Angle: ${l.topicAngle}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
@@ -587,10 +586,14 @@ function buildPromptMarkdown(seed) {
 
   const d = seed.drama;
   const dramaSpec = d.level === 'B2' ? { turns: '10', wordsRange: '160-210' } : { turns: '8', wordsRange: '110-140' };
+  const dramaCueParts = [
+    d.cultureCues?.[0] ? `${d.speakers[0]} (${d.cultureCues[0]})` : '',
+    d.cultureCues?.[1] ? `${d.speakers[1]} (${d.cultureCues[1]})` : ''
+  ].filter(Boolean);
+  const dramaCueLine = dramaCueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${dramaCueParts.join(' | ')}` : '';
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
-- Persona Dynamic: ${d.persona}
-- Cultural & Habit Context: ${d.speakers[0]} (${d.cultureCues?.[0] || ''}) | ${d.speakers[1]} (${d.cultureCues?.[1] || ''})
+- Persona Dynamic: ${d.persona}${dramaCueLine}
 - Vibe: ${d.vibe}
 - Topic / Angle: ${d.topicAngle}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
