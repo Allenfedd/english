@@ -407,7 +407,7 @@ Difficulty mix (70/20/10): 17 B1 practical words/phrasal verbs, 5 B2 high-freque
 NEVER include basic A1-A2 words (apple, good, important, time, etc.) and DO NOT repeat any of these existing words:
 ${existingSample}
 
-For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). For formal items ("register": "正式"), keep crisp TOEIC/IELTS C1 formality.
+For spoken/colloquial items ("register": "口語"), make exampleEn sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone—do NOT start multiple examples with stock filler openers like "Honestly," / "Actually," / "Look," / "So,"). For formal items ("register": "正式"), keep crisp TOEIC/IELTS C1 formality.
 
 Return strict JSON ONLY:
 {

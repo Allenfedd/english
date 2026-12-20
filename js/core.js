@@ -984,7 +984,7 @@ window.DTCore = (() => {
 6. CONCISE UI LENGTH CAP (字數上限防呆):
    - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.
 7. CONVERSATIONAL REALISM & ADULT VOICE (真實語流與大人感):
-   - Avoid robotic symmetry or textbook Q&A; allow natural brief reactions, self-corrections, or unspoken subtext, varying openings and transitions across sessions instead of repeating stock filler words.
+   - Avoid robotic symmetry or textbook Q&A; allow natural brief reactions, self-corrections, or unspoken subtext. Never open consecutive turns with discourse-filler openers (e.g. Honestly / Actually / Fair enough / Look / Wait / Well / So / I mean / Spot on): at most ONE turn per dialogue may open with such a marker, while all other turns jump straight into a direct action, question, or concrete detail.
    - Even at A2+, keep situations grounded in realistic adult life (time pressure, small trade-offs, concrete details like prices or times)—NEVER write fairy-tale or heartwarming moral endings.`;
 
   function buildCoachSystemInstruction(extra = '', coachProfile = 'full') {
