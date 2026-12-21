@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-20T14:01:36.288Z",
+  "lastUpdated": "2026-12-21T10:45:22.152Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -37,10 +37,38 @@
     "logistics",
     "erode",
     "intentional",
-    "untangle"
+    "untangle",
+    "standoff",
+    "punctual",
+    "friction",
+    "lag behind",
+    "credentials",
+    "downtime",
+    "settle in",
+    "racket",
+    "diplomatic",
+    "compromise",
+    "straightforward",
+    "concede"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Beyond the Welcome Handbook: Account Setup and Team Lunches in Week One",
+        "topic_angle": "新同事報到第一週的工具帳號開通與團隊午餐安排",
+        "savedAt": "2026-12-21",
+        "grammar_ids": [
+          "G22"
+        ]
+      },
+      {
+        "topic": "Seen at 2:14 PM: Why Punctuality and Read Receipts Split Generations",
+        "topic_angle": "不同世代對「準時」與「已讀不回」的文化認知差異",
+        "savedAt": "2026-12-21",
+        "grammar_ids": [
+          "G16"
+        ]
+      },
       {
         "topic": "Before the Meeting Starts: Why Travel Rosters and AV Checks Save Hours",
         "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
@@ -95,6 +123,50 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Cold Brew, Podcasts, and One Overhyped Tote Bag in Mumbai",
+        "topic_angle": "朋友交換最近聽的 Podcast、好物推薦與週末出遊清單",
+        "accent_pair": "in_gb",
+        "setting_city": "Mumbai",
+        "persona_dynamic": "獨立咖啡廳店員（23–30歲）（重視儀式感與步調） vs. 遠端工作者（26–35歲）（講求效率與時間）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Rowan",
+          "Owen"
+        ],
+        "regional_idioms": [
+          "touch base (en-IN)",
+          "pop over (en-GB)",
+          "at the earliest (en-IN)",
+          "circle back (en-IN)"
+        ],
+        "savedAt": "2026-12-21",
+        "grammar_ids": [
+          "G11"
+        ]
+      },
+      {
+        "topic": "Extra Churn Reports Before Friday in Brisbane",
+        "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
+        "accent_pair": "au_ca",
+        "setting_city": "Brisbane",
+        "persona_dynamic": "數據分析師（27–35歲）（重視儀式感與步調） vs. 資深業務總監（45歲左右）（講求效率與時間）",
+        "vibe": "突發緊急 (Urgent Triage)",
+        "characters": [
+          "Clara",
+          "Elena"
+        ],
+        "regional_idioms": [
+          "line up (en-CA)",
+          "hang tight (en-CA)",
+          "sounds solid (en-CA)",
+          "no drama (en-AU)"
+        ],
+        "savedAt": "2026-12-21",
+        "grammar_ids": [
+          "G01"
+        ]
+      },
       {
         "topic": "Aisle Four Price Checks and Tonight's Stew in Dublin",
         "topic_angle": "週末一起逛超市比價、討論今晚要煮什麼的日常閒聊",
@@ -192,6 +264,28 @@
     ],
     "drama": [
       {
+        "topic": "Midnight Scales and the Apartment Chat in Bengaluru",
+        "topic_angle": "鄰居深夜練琴與社區群組的禮貌交鋒",
+        "accent_pair": "in_gb",
+        "setting_city": "Bengaluru",
+        "persona_dynamic": "動物醫院獸醫（32–48歲）（愛開玩笑吐槽） vs. 帶毛孩看診的飼主（25–65歲）（比較容易緊張）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Declan",
+          "Priya"
+        ],
+        "regional_idioms": [
+          "straightforward (en-GB)",
+          "on priority (en-IN)",
+          "take it on board (en-GB)",
+          "chuffed (en-GB)"
+        ],
+        "savedAt": "2026-12-21",
+        "grammar_ids": [
+          "G16"
+        ]
+      },
+      {
         "topic": "Forgotten Plans and Morning Swims in Auckland",
         "topic_angle": "看似省錢的訂閱制與隱形成本悖論",
         "accent_pair": "nz_au",
@@ -240,24 +334,6 @@
   "grammarMapState": {},
   "grammarStats": {},
   "plannedQueue": [
-    {
-      "unitId": "u_20261220_2",
-      "grammarIds": [
-        "G16",
-        "G22",
-        "G01",
-        "G11"
-      ],
-      "dramaDomain": "slang",
-      "l1AccentId": "au_ca",
-      "l2AccentId": "in_gb",
-      "dramaAccentId": "in_gb",
-      "recycleWords": [
-        "salvage",
-        "spontaneous",
-        "overlap"
-      ]
-    },
     {
       "unitId": "u_20261220_3",
       "grammarIds": [
