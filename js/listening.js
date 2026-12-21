@@ -2157,14 +2157,16 @@ Return ONLY pure JSON:
       const hasRichInsights = Boolean(pronBreakdown || segVocabList.length || portablePat || colNuances.length || domVocab.length || pracPatterns.length || fallbackCards.length);
 
       const segRateVal = segLast || 1.0;
-      const segMenuOpen = openSegMenuId === seg.seg_id;
+      const canSaveSeg = Boolean(isTeacherPick || portablePat || diagDone === 'revealed' || isSaved);
+      const hasSegZh = Boolean(String(seg.zh || '').trim());
+      const isZhOpen = zhRevealedSegs.has(seg.seg_id);
       return `
         <div data-seg-id="${C().escapeAttr(seg.seg_id)}" data-teacher-pick="${isTeacherPick ? '1' : '0'}" class="v5-elevated p-4 sm:p-5 space-y-3 transition-colors"
           style="${isPlayingThis ? 'border-left: 3px solid var(--accent); background: var(--card);' : (isTeacherPick ? 'border-left: 3px solid var(--warning);' : 'border-left: 3px solid transparent;')}">
           <div class="flex flex-wrap items-center justify-between gap-2 text-[0.84375rem]">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="font-semibold truncate">${C().escapeHtml(segAccentLabel)} ${C().escapeHtml(spk.name)}</span>
-              ${isTeacherPick ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap" style="background:var(--warning-bg);color:var(--warning);">✨ 語感亮點</span>` : ''}
+              ${isTeacherPick ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap" style="background:var(--warning-bg);color:var(--warning);">✨ 必收重點</span>` : ''}
               ${diagDone ? `<span class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold whitespace-nowrap" style="background:${diagDone === 'understood' ? 'var(--success-bg)' : 'var(--accent-soft)'};color:${diagDone === 'understood' ? 'var(--success)' : 'var(--accent-hover)'};">${diagDone === 'understood' ? '✓ 已聽懂' : '已記錄弱項'}</span>` : ''}
               <span class="seg-playing-badge inline-flex items-center gap-1 text-xs font-medium ${isPlayingThis ? '' : 'hidden'}" style="color:var(--accent);"><span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>播放中</span>
             </div>
@@ -2183,27 +2185,6 @@ Return ONLY pure JSON:
               <button onclick="DTListening.revealSegment('${C().escapeAttr(seg.seg_id)}', ${isRevealed ? 'true' : 'false'})"
                 class="btn-press h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap"
                 style="background:${isRevealed ? 'var(--accent-soft)' : 'var(--card)'};color:var(--accent-hover);">👁 ${isRevealed ? '收合' : '逐字稿'}</button>
-              <div class="relative">
-                <button onclick="DTListening.toggleSegMenu('${C().escapeAttr(seg.seg_id)}')"
-                  class="btn-press w-8 h-8 rounded-lg flex items-center justify-center text-sm"
-                  style="background:${segMenuOpen ? 'var(--accent-soft)' : 'var(--card)'};color:var(--muted);" aria-label="更多操作">⋯</button>
-                ${segMenuOpen ? `
-                  <div class="absolute right-0 mt-1 w-40 rounded-xl p-1.5 shadow-xl z-20 border fade-in space-y-1" style="background:var(--card);border-color:var(--border-strong);">
-                    <button onclick="DTListening.saveSegmentToSRS('${C().escapeAttr(seg.seg_id)}')"
-                      class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium"
-                      style="background:var(--elevated);color:${isSaved ? 'var(--success)' : 'var(--fg-soft)'};">
-                      ${isSaved ? '✓ 已收這句' : '+ 收藏此句'}
-                    </button>
-                    ${hasRichInsights ? `
-                      <button onclick="DTListening.toggleSegInsight('${C().escapeAttr(seg.seg_id)}')"
-                        class="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium"
-                        style="background:var(--elevated);color:var(--accent-hover);">
-                        ${isInsightOpen ? '收合深度解析' : '💡 深度語感解析'}
-                      </button>
-                    ` : ''}
-                  </div>
-                ` : ''}
-              </div>
             </div>
           </div>
 
@@ -2218,19 +2199,34 @@ Return ONLY pure JSON:
 
           ${isRevealed ? `
             <p class="font-en text-base md:text-[1.0625rem] leading-[1.7]">${segHtml}</p>
-            ${String(seg.zh || '').trim() ? (() => {
-              const isZhOpen = zhRevealedSegs.has(seg.seg_id);
-              return `
-                <div class="space-y-2 pt-0.5">
-                  <button type="button" onclick="DTListening.toggleSegZh('${C().escapeAttr(seg.seg_id)}')"
-                    class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
-                    style="background:${isZhOpen ? 'var(--accent-soft)' : 'var(--card)'};color:${isZhOpen ? 'var(--accent-hover)' : 'var(--muted)'};">
-                    ${isZhOpen ? '隱藏中譯' : '顯示中譯'}
-                  </button>
-                  ${isZhOpen ? `<p class="font-zh text-sm leading-relaxed pl-2.5 border-l-2" style="color:var(--fg-soft);border-color:var(--border-strong);">${C().escapeHtml(String(seg.zh).trim())}</p>` : ''}
+            ${(hasSegZh || hasRichInsights || canSaveSeg) ? `
+              <div class="space-y-2 pt-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${hasSegZh ? `
+                    <button type="button" onclick="DTListening.toggleSegZh('${C().escapeAttr(seg.seg_id)}')"
+                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
+                      style="background:${isZhOpen ? 'var(--accent-soft)' : 'var(--card)'};color:${isZhOpen ? 'var(--accent-hover)' : 'var(--muted)'};">
+                      ${isZhOpen ? '隱藏中譯' : '顯示中譯'}
+                    </button>
+                  ` : ''}
+                  ${hasRichInsights ? `
+                    <button type="button" onclick="DTListening.toggleSegInsight('${C().escapeAttr(seg.seg_id)}')"
+                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
+                      style="background:${isInsightOpen ? 'var(--accent-soft)' : 'var(--card)'};color:${isInsightOpen ? 'var(--accent-hover)' : 'var(--fg-soft)'};">
+                      ${isInsightOpen ? '收合解析' : '💡 深度解析'}
+                    </button>
+                  ` : ''}
+                  ${canSaveSeg ? `
+                    <button type="button" onclick="DTListening.saveSegmentToSRS('${C().escapeAttr(seg.seg_id)}')"
+                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
+                      style="background:${isSaved ? 'var(--success-bg)' : 'var(--card)'};color:${isSaved ? 'var(--success)' : 'var(--fg-soft)'};">
+                      ${isSaved ? '✓ 已收這句' : '+ 收藏此句'}
+                    </button>
+                  ` : ''}
                 </div>
-              `;
-            })() : ''}
+                ${(hasSegZh && isZhOpen) ? `<p class="font-zh text-sm leading-relaxed pl-2.5 border-l-2" style="color:var(--fg-soft);border-color:var(--border-strong);">${C().escapeHtml(String(seg.zh).trim())}</p>` : ''}
+              </div>
+            ` : ''}
           ` : ''}
 
           ${isInsightOpen && hasRichInsights ? `
@@ -2341,7 +2337,7 @@ Return ONLY pure JSON:
         <div class="v5-card p-5 space-y-4 lg:col-span-5 lg:sticky lg:top-20">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-mono uppercase" style="color: var(--success);">STAGE 3 · 路標與陷阱複盤</div>
+              <div class="text-xs font-mono uppercase" style="color: var(--success);">逐段複盤</div>
               <h2 class="text-base font-bold mt-0.5">答對 ${correct} / ${total} 題 · ${showGeminiCast ? '口音揭曉' : '角色與解答'}</h2>
               ${pack.register_tone ? `
                 <div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium"
@@ -2410,7 +2406,7 @@ Return ONLY pure JSON:
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-xs">
                   <button onclick="DTListening.toggleHl('signpost')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
-                    style="${showSignpost ? 'background:var(--warning-bg);color:var(--warning);' : 'background:var(--elevated);color:var(--muted);'}">🚧 路標詞 ${signpostCount}</button>
+                    style="${showSignpost ? 'background:var(--warning-bg);color:var(--warning);' : 'background:var(--elevated);color:var(--muted);'}">🚧 轉場／訊號 ${signpostCount}</button>
                   <button onclick="DTListening.toggleHl('trap')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
                     style="${showTrap ? 'background:var(--error-bg);color:var(--error);' : 'background:var(--elevated);color:var(--muted);'}">⚠️ 改口／連音 ${trapCount}</button>
                   <button onclick="DTListening.toggleHl('paraphrase')" class="btn-press px-2.5 py-1 rounded-xl tabular-nums whitespace-nowrap"
@@ -2668,12 +2664,27 @@ Return ONLY pure JSON:
     if (!pack) return false;
     const seg = (pack.segments || []).find(s => s.seg_id === segId);
     if (!seg) return false;
+    const s = C().getState();
+    const norm = C().normalizeKey(seg.text);
+    const existingIdx = (s.words || []).findIndex(w => w.type === 'sentence_fix' && w.normKey === norm);
+    if (!silent && existingIdx >= 0) {
+      s.words.splice(existingIdx, 1);
+      C().saveState();
+      C().renderGlobalMetrics?.();
+      C().showToast('已取消收藏此句');
+      render();
+      return false;
+    }
     const speakers = pack.speakers || {};
     const spk = speakers[seg.speaker] || { accent: 'en-US' };
     const cast = spk.casting || {};
     const pace = getPaceSpec();
     const hls = (pack.xray_highlights || []).filter(h => h.seg_id === segId);
-    const tipText = hls.length ? hls.map(h => h.note_zh).join(' ｜ ') : `來自精聽《${pack.title}》`;
+    const tipParts = [];
+    if (hls.length) tipParts.push(hls.map(h => h.note_zh).filter(Boolean).join(' ｜ '));
+    const pron = String(seg.pronunciation_breakdown || '').trim();
+    if (pron) tipParts.push(`聽感：${pron}`);
+    const tipText = tipParts.length ? tipParts.join(' ／ ') : `來自精聽《${pack.title}》`;
     const isTeacher = hls.some(h => h.type === 'paraphrase' || h.type === 'trap');
 
     C().addSentenceFix({
@@ -2746,7 +2757,7 @@ Return ONLY pure JSON:
     (pack.segments || []).forEach(seg => {
       if (teacherSegIds.has(seg.seg_id) && saveSegmentToSRS(seg.seg_id, true)) cnt++;
     });
-    C().showToast(`✨ 已一鍵收藏 ${cnt} 句語感亮點到複習池！`);
+    C().showToast(`✨ 已一鍵收藏 ${cnt} 句重點到複習池！`);
     render();
   }
 
