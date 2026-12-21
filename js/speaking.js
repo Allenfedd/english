@@ -20,6 +20,8 @@ window.DTSpeaking = (() => {
   let homeGrammarPick = null; // { tag, picked, correct }
   let currentStage = 1;
   let s2Selected = [];
+  let s2ShowAnswer = false;
+  let s2HintCount = 0;
   let s3Turn = 1;
   let s3Messages = []; // { who, text, zh, showZh, fix }
   let s3PendingFix = null; // { original, natural, tip, saved } -> locks bottom input when active!
@@ -741,15 +743,25 @@ window.DTSpeaking = (() => {
                   </button>
                 `).join('')}
               </div>
+              <p class="text-[11px] leading-relaxed" style="color:var(--muted);">點擊任意語塊可聽發音，第 3 關盡量用出 1–2 個。</p>
             </div>
 
             <div class="v5-card p-4 space-y-2">
-              <div class="text-xs font-bold" style="color:var(--fg-soft);">💬 Stage 3 動態開頭提示</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${starterPreview.map(fc => `
-                  <span class="px-2 py-1 rounded-lg text-[11px] font-en" style="background:var(--elevated);color:var(--fg-soft);">${C().escapeHtml(fc)}</span>
-                `).join('')}
-              </div>
+              ${currentStage === 1 ? `
+                <div class="text-xs font-bold" style="color:var(--fg-soft);">💡 第 1 關怎麼練</div>
+                <p class="text-[11px] leading-relaxed" style="color:var(--muted);">先聽示範 → 按「跟著唸一遍」，每唸過一次會遮掉一層文字，幫你從「看字唸」練到「看中文脫口而出」。</p>
+              ` : currentStage === 2 ? `
+                <div class="text-xs font-bold" style="color:var(--fg-soft);">🧩 拼句進度與提示</div>
+                <div class="text-xs font-semibold tabular-nums" style="color:var(--fg);">已選 ${s2Selected.length} / ${(m.s2.answer || []).length} 塊${(m.s2.chips || []).length > (m.s2.answer || []).length ? `（含 ${(m.s2.chips || []).length - (m.s2.answer || []).length} 個干擾塊）` : ''}</div>
+                <p class="text-[11px] leading-relaxed" style="color:var(--muted);">干擾塊通常是書面語（如 Moreover）或語意相反的詞。卡關可隨時點「提示下一塊」或「看正確答案」。</p>
+              ` : `
+                <div class="text-xs font-bold" style="color:var(--fg-soft);">💬 迷你對話怎麼玩</div>
+                <ul class="text-[11px] space-y-1 leading-relaxed list-disc pl-4" style="color:var(--muted);">
+                  <li>聽完對方的英文（可點「翻譯」看中義）</li>
+                  <li>用 <strong>🎤 口說</strong> 或 <strong>打字</strong> 回覆 1–2 句，卡詞可直接夾中文</li>
+                  <li>共 2 回合，結束可聽雙人合併真人回放與存錯句本</li>
+                </ul>
+              `}
             </div>
 
             ${nextStageNum ? `
@@ -826,48 +838,99 @@ window.DTSpeaking = (() => {
     }
 
     if (currentStage === 2) {
-      const builtHtml = s2Selected.length
-        ? s2Selected.map((chipIdx, pos) => `
-            <button onclick="DTSpeaking.s2Remove(${pos})" class="btn-press px-3 py-1.5 rounded-xl font-en text-sm font-semibold fade-in"
-              style="background: var(--accent-soft); color: var(--accent);">${C().escapeHtml(m.s2.chips[chipIdx])}</button>
-          `).join('')
-        : `<span class="text-xs" style="color: var(--muted);">依序點擊下方語塊積木拼出完整句子（點錯可點上方退回）</span>`;
+      const answerArr = Array.isArray(m.s2.answer) ? m.s2.answer : [];
+      const chipsArr = Array.isArray(m.s2.chips) ? m.s2.chips : [];
+      const distractorCount = Math.max(0, chipsArr.length - answerArr.length);
+      const curArr = s2Selected.map(i => chipsArr[i]);
+      const isFull = curArr.length === answerArr.length;
+      const isAllRight = isFull && curArr.every((v, i) => v === answerArr[i]);
+      const fullAnswer = answerArr.join(' ');
 
-      const poolHtml = m.s2.chips.map((txt, idx) => {
+      const builtHtml = s2Selected.length
+        ? s2Selected.map((chipIdx, pos) => {
+            const txt = chipsArr[chipIdx];
+            const showCheck = isFull || pos < s2HintCount;
+            const isCorrectPos = txt === answerArr[pos];
+            const style = !showCheck
+              ? 'background: var(--accent-soft); color: var(--accent); border: 1px solid transparent;'
+              : (isCorrectPos
+                  ? 'background: var(--chunk-soft); color: var(--chunk-fg); border: 1px solid var(--success);'
+                  : 'background: var(--warning-bg); color: var(--warning); border: 1px dashed var(--warning);');
+            const badge = showCheck ? (isCorrectPos ? ' ✓' : ' ✗') : '';
+            return `<button onclick="DTSpeaking.s2Remove(${pos})" class="btn-press px-3 py-1.5 rounded-xl font-en text-sm font-semibold fade-in" style="${style}">${C().escapeHtml(txt)}${badge}</button>`;
+          }).join('')
+        : `<span class="text-xs" style="color: var(--muted);">依序點擊下方積木拼出完整句子（需選 ${answerArr.length} 塊${distractorCount > 0 ? `，另有 ${distractorCount} 個干擾塊` : ''}；點錯可點上方退回）</span>`;
+
+      const poolHtml = chipsArr.map((txt, idx) => {
         const used = s2Selected.includes(idx);
         return `<button ${used ? 'disabled' : ''} onclick="DTSpeaking.s2Add(${idx})" class="btn-press v5-elevated px-3.5 py-2.5 font-en text-sm font-medium ${used ? 'opacity-20' : ''}">${C().escapeHtml(txt)}</button>`;
       }).join('');
 
-      const curArr = s2Selected.map(i => m.s2.chips[i]);
       let fbHtml = '';
-      if (curArr.length === m.s2.answer.length) {
-        const ok = curArr.every((v, i) => v === m.s2.answer[i]);
-        if (ok) {
-          const full = m.s2.answer.join(' ');
-          fbHtml = `
-            <div class="p-4 rounded-2xl space-y-1.5 fade-in" style="background: var(--chunk-soft);">
-              <div class="text-xs font-semibold" style="color: var(--chunk-fg);">拼對了！請跟著大聲唸一遍：</div>
-              <div class="font-en text-base font-bold">${C().escapeHtml(full)}</div>
+      if (isAllRight) {
+        fbHtml = `
+          <div class="p-4 rounded-2xl space-y-2 fade-in" style="background: var(--chunk-soft); border: 1px solid var(--success);">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold" style="color: var(--chunk-fg);">✓ 拼對了！請跟著大聲唸一遍</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(fullAnswer)}', 0.8)" class="btn-press px-2 py-1 rounded-lg text-[11px] font-mono" style="background:var(--card);color:var(--muted);">0.8x</button>
+                <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(fullAnswer)}', 0.96)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1" style="background:var(--card);color:var(--fg);">${C().icon('volume', 'w-3 h-3')}<span>重聽</span></button>
+              </div>
             </div>
-            <div class="flex gap-2">
-              <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(full)}', 0.95)" class="btn-press v5-elevated px-4 py-3 text-xs font-semibold">重聽</button>
-              <button onclick="DTSpeaking.completeStage2()" class="btn-press flex-1 py-3 rounded-2xl text-sm font-semibold" style="background: var(--accent); color: var(--accent-fg);">我唸完了 · 解鎖 Stage 3 →</button>
-            </div>
-          `;
-        } else {
-          fbHtml = `<div class="text-xs" style="color: var(--warning);">順序不太對（或選到了干擾塊），點上方積木退回重拼。</div>`;
-        }
-      }
-      return `
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-medium" style="color: var(--muted);">第 2 關 · ${C().escapeHtml(m.s2.title)}</div>
-            <button onclick="DTSpeaking.micStage2OralFirst()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎤 先口說試講 → 再拼積木驗證</button>
+            <div class="font-en text-base font-bold leading-relaxed">${C().escapeHtml(fullAnswer)}</div>
           </div>
-          <h2 class="font-zh text-base font-semibold leading-relaxed">${C().escapeHtml(m.s2.zhPrompt)}</h2>
+          <button onclick="DTSpeaking.completeStage2()" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold" style="background: var(--accent); color: var(--accent-fg);">我唸完了 · 前往第 3 關迷你對話 →</button>
+        `;
+      } else if (isFull) {
+        const wrongCount = curArr.filter((v, i) => v !== answerArr[i]).length;
+        fbHtml = `
+          <div class="p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs fade-in" style="background: var(--warning-bg); color: var(--warning);">
+            <span>還有 <strong>${wrongCount}</strong> 塊位置不對或選到干擾塊（標記 ✗ 的積木點一下即可退回）。</span>
+            <button onclick="DTSpeaking.s2HintNext()" class="btn-press px-2.5 py-1 rounded-lg font-semibold" style="background:var(--card);color:var(--fg);">自動修正下一塊</button>
+          </div>
+        `;
+      }
+
+      const answerCardHtml = s2ShowAnswer && !isAllRight ? `
+        <div class="p-4 rounded-2xl space-y-2 fade-in" style="background: var(--elevated); border: 1px solid var(--border-strong);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold" style="color: var(--accent-hover);">📖 正確答案</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(fullAnswer)}', 0.85)" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1" style="background:var(--card);color:var(--fg);">${C().icon('volume', 'w-3 h-3')}<span>慢速唸</span></button>
+              <button onclick="DTSpeaking.s2ApplyAnswer()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">一鍵套用</button>
+            </div>
+          </div>
+          <div class="font-en text-[15px] font-bold leading-relaxed">${C().escapeHtml(fullAnswer)}</div>
+          <div class="font-zh text-xs" style="color: var(--muted);">正確積木順序：${answerArr.map((a, i) => `${i + 1}. ${C().escapeHtml(a)}`).join(' → ')}</div>
         </div>
-        <div class="v5-elevated p-4 min-h-[84px] flex flex-wrap gap-2 items-start content-start">${builtHtml}</div>
+      ` : '';
+
+      return `
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-medium" style="color: var(--muted);">第 2 關 · ${C().escapeHtml(m.s2.title)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums" style="background:var(--elevated);color:var(--fg-soft);">已選 ${s2Selected.length} / ${answerArr.length}${distractorCount > 0 ? ` · ${distractorCount} 干擾` : ''}</span>
+            </div>
+            <button onclick="DTSpeaking.micStage2OralFirst()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎤 先口說試講 → 再拼積木</button>
+          </div>
+          <h2 class="font-zh text-base sm:text-lg font-semibold leading-relaxed">${C().escapeHtml(m.s2.zhPrompt)}</h2>
+        </div>
+
+        <div class="v5-elevated p-4 min-h-[88px] flex flex-wrap gap-2 items-start content-start">${builtHtml}</div>
+
         <div class="flex flex-wrap gap-2">${poolHtml}</div>
+
+        ${!isAllRight ? `
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t v5-divider">
+            <button onclick="DTSpeaking.s2HintNext()" class="btn-press v5-elevated px-3 py-2 text-xs font-semibold" style="color:var(--accent-hover);">💡 提示下一塊</button>
+            <button onclick="DTSpeaking.s2ToggleAnswer()" class="btn-press v5-elevated px-3 py-2 text-xs font-semibold" style="color:var(--fg-soft);">${s2ShowAnswer ? '🙈 隱藏答案' : '👀 看正確答案'}</button>
+            <button onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(fullAnswer)}', 0.92)" class="btn-press v5-elevated px-3 py-2 text-xs font-semibold inline-flex items-center gap-1" style="color:var(--fg-soft);">${C().icon('volume', 'w-3 h-3')}<span>聽音提示</span></button>
+            ${s2Selected.length > 0 ? `<button onclick="DTSpeaking.s2Clear()" class="btn-press px-3 py-2 rounded-xl text-xs font-medium ml-auto" style="color:var(--muted);">↺ 清空重拼</button>` : ''}
+          </div>
+        ` : ''}
+
+        ${answerCardHtml}
         <div class="space-y-2.5">${fbHtml}</div>
       `;
     }
@@ -924,24 +987,14 @@ window.DTSpeaking = (() => {
     ` : '';
 
     // Starter Ideas Area (Emergency Helper)
-    const ideasHtml = !s3Settled && !s3PendingFix ? `
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <button id="btn-s3-ideas" onclick="DTSpeaking.requestStarterChunks()" class="btn-press text-xs font-semibold" style="color: var(--accent);">
-            給 2 個開頭語塊
+    const ideasHtml = !s3Settled && !s3PendingFix && s3Ideas.length ? `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 fade-in">
+        ${s3Ideas.map(it => `
+          <button onclick="DTSpeaking.insertStarter('${C().escapeAttr(it.en)}')" class="btn-press v5-elevated p-2.5 text-left space-y-0.5">
+            <div class="font-zh text-xs" style="color: var(--muted);">${C().escapeHtml(it.zh)}</div>
+            <div class="font-en text-xs font-semibold" style="color: var(--accent);">${C().escapeHtml(it.en)}</div>
           </button>
-          <span class="text-[11px]" style="color: var(--muted);">卡詞可直接夾雜中文詞彙</span>
-        </div>
-        ${s3Ideas.length ? `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 fade-in">
-            ${s3Ideas.map(it => `
-              <button onclick="DTSpeaking.insertStarter('${C().escapeAttr(it.en)}')" class="btn-press v5-elevated p-2.5 text-left space-y-0.5">
-                <div class="font-zh text-xs" style="color: var(--muted);">${C().escapeHtml(it.zh)}</div>
-                <div class="font-en text-xs font-semibold" style="color: var(--accent);">${C().escapeHtml(it.en)}</div>
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
+        `).join('')}
       </div>
     ` : '';
 
@@ -949,7 +1002,7 @@ window.DTSpeaking = (() => {
     const learnedTargets = getS3LearnedTargets();
     const targetsBarHtml = (!s3Settled && learnedTargets.length) ? `
       <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-        <span style="color:var(--muted);">試著用出今日所學：</span>
+        <span style="color:var(--muted);">加分挑戰（用出今日詞）：</span>
         ${learnedTargets.map(w => {
           const hit = s3HitTargets.has(w.normKey);
           return `<span class="px-2 py-0.5 rounded-full font-en font-medium inline-flex items-center gap-1"
@@ -961,16 +1014,21 @@ window.DTSpeaking = (() => {
     ` : '';
 
     const fillerChips = s3StarterChips.length ? s3StarterChips : pickStage3Starters();
+    const ringText = s3RingLeft > 0 ? `⏱ 3秒起口：${s3RingLeft}s` : (s3LastLatencyMs ? `⚡ 上次反應：${s3LastLatencyMs} ms` : '⏱ 聽完立刻接話');
     const ringHtml = !s3Settled ? `
-      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono font-semibold"
+      <div class="space-y-2 pt-2 border-t v5-divider">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span id="s3-ring-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono font-semibold"
             style="background:${s3RingLeft > 0 ? 'var(--warning-bg)' : 'var(--elevated)'};color:${s3RingLeft > 0 ? 'var(--warning)' : 'var(--muted)'};">
-            ${s3RingLeft > 0 ? `⏱ 3秒內起口：${s3RingLeft}s` : (s3LastLatencyMs ? `⚡ 上次反應：${s3LastLatencyMs} ms` : '⏱ 聽完立刻接話')}
+            ${ringText}
           </span>
+          <button id="btn-s3-ideas" onclick="DTSpeaking.requestStarterChunks()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+            💡 不知怎麼回？給我 2 個靈感
+          </button>
         </div>
-        <div class="flex flex-wrap items-center gap-1">
-          ${fillerChips.map(fc => `<button onclick="DTSpeaking.insertStarter('${C().escapeAttr(fc)}')" class="btn-press px-2 py-0.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] font-en" style="color:var(--fg-soft);">${C().escapeHtml(fc)}</button>`).join('')}
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span style="color:var(--muted);">點一下填入開頭：</span>
+          ${fillerChips.map(fc => `<button onclick="DTSpeaking.insertStarter('${C().escapeAttr(fc)}')" class="btn-press px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] font-en" style="color:var(--fg-soft);">${C().escapeHtml(fc)}</button>`).join('')}
         </div>
       </div>
     ` : '';
@@ -978,9 +1036,9 @@ window.DTSpeaking = (() => {
     const inputHtml = !s3Settled ? `
       ${ringHtml}
       <div class="flex items-center gap-2 ${locked ? 'opacity-40 pointer-events-none' : ''}">
-        <button onclick="DTSpeaking.micStage3Input()" aria-label="語音輸入" class="btn-press v5-elevated p-3 shrink-0 inline-flex items-center" style="color: var(--accent);">${C().icon('mic', 'w-4 h-4')}</button>
+        <button onclick="DTSpeaking.micStage3Input()" title="按我開口說" aria-label="語音輸入" class="btn-press v5-elevated p-3 shrink-0 inline-flex items-center gap-1 text-xs font-semibold" style="color: var(--accent);">${C().icon('mic', 'w-4 h-4')}<span class="hidden sm:inline">口說</span></button>
         <input id="s3-chat-input" type="text" ${locked ? 'disabled' : ''}
-          placeholder="${locked ? '請先完成上方修正重說以解鎖...' : '用英文接話（卡詞可夾雜中文，例如 push back 這個報價）'}"
+          placeholder="${locked ? '請先完成上方修正重說以解鎖...' : '輸入或口說你的英文回覆（卡詞可直接夾中文）'}"
           onkeydown="if(event.key==='Enter') DTSpeaking.sendStage3()"
           class="v5-elevated flex-1 px-3.5 py-3 text-sm outline-none" style="color: var(--fg);" />
         <button id="s3-send-btn" onclick="DTSpeaking.sendStage3()" ${locked ? 'disabled' : ''}
@@ -992,14 +1050,24 @@ window.DTSpeaking = (() => {
     const settlementHtml = s3Settled && s3SettlementData ? renderSettlementCard(s3SettlementData, accent) : '';
 
     return `
-      <div class="flex items-start justify-between gap-2">
-        <div class="space-y-0.5">
-          <div class="text-xs font-medium" style="color: var(--muted);">第 3 關 · ${C().escapeHtml(m.s3.roleDesc || '2 回合實戰')}</div>
-          <h2 class="text-base font-bold">${C().escapeHtml(m.s3.title)}</h2>
+      <div class="space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="text-xs font-medium" style="color: var(--muted);">第 3 關 · ${C().escapeHtml(m.s3.roleDesc || '2 回合情境對話')}</div>
+            <h2 class="text-base sm:text-lg font-bold">${C().escapeHtml(m.s3.title)}</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="v5-elevated px-2.5 py-1 text-xs font-semibold tabular-nums" style="color: var(--fg-soft);">
+              ${s3Settled ? '✓ 已完成' : `回合 ${s3Turn} / 2`}
+            </span>
+            ${!s3Settled && s3Messages.length > 1 ? `<button onclick="DTSpeaking.restartStage3()" class="btn-press px-2 py-1 rounded-lg text-[11px]" style="color:var(--muted);" title="重新開始對話">↺</button>` : ''}
+          </div>
         </div>
-        <span class="v5-elevated px-2.5 py-1 text-xs tabular-nums shrink-0" style="color: var(--fg-soft);">
-          ${s3Settled ? '已完成' : `回合 ${s3Turn} / 2`}
-        </span>
+        ${!s3Settled ? `
+          <div class="px-3 py-2 rounded-xl text-xs leading-relaxed" style="background:var(--elevated);color:var(--muted);">
+            怎麼玩：先聽對方第一句（看不懂點「顯示翻譯」），再用 <strong>🎤 口說</strong> 或 <strong>打字</strong> 回 1–2 句，卡詞可直接夾中文或點下方開頭語塊。
+          </div>
+        ` : ''}
       </div>
       <div class="space-y-3">${chatHtml}</div>
       ${fixCardHtml}
@@ -1100,21 +1168,93 @@ window.DTSpeaking = (() => {
 
   function s2Add(idx) {
     if (s2Selected.includes(idx)) return;
-    s2Selected.push(idx);
     const m = getActiveMission();
+    const answerArr = Array.isArray(m.s2.answer) ? m.s2.answer : [];
+    if (s2Selected.length >= answerArr.length) {
+      C().showToast('積木格已滿，請先點上方標記 ✗ 的積木退回或按「清空重拼」');
+      return;
+    }
+    s2Selected.push(idx);
     const curArr = s2Selected.map(i => m.s2.chips[i]);
-    if (curArr.length === m.s2.answer.length && curArr.every((v, i) => v === m.s2.answer[i])) {
-      speakStage3Line(m.s2.answer.join(' '), 0.95);
+    if (curArr.length === answerArr.length && curArr.every((v, i) => v === answerArr[i])) {
+      s2ShowAnswer = false;
+      speakStage3Line(answerArr.join(' '), 0.95);
     }
     render();
   }
-  function s2Remove(pos) { s2Selected.splice(pos, 1); render(); }
+  function s2Remove(pos) {
+    s2Selected.splice(pos, 1);
+    if (s2HintCount > s2Selected.length) s2HintCount = s2Selected.length;
+    render();
+  }
+  function s2Clear() {
+    s2Selected = [];
+    s2HintCount = 0;
+    render();
+  }
+  function s2ToggleAnswer() {
+    s2ShowAnswer = !s2ShowAnswer;
+    render();
+  }
+  function s2HintNext() {
+    const m = getActiveMission();
+    const answerArr = Array.isArray(m.s2.answer) ? m.s2.answer : [];
+    const chipsArr = Array.isArray(m.s2.chips) ? m.s2.chips : [];
+    // Find the first position that doesn't match the answer
+    let mismatchPos = 0;
+    while (mismatchPos < answerArr.length && mismatchPos < s2Selected.length && chipsArr[s2Selected[mismatchPos]] === answerArr[mismatchPos]) {
+      mismatchPos++;
+    }
+    if (mismatchPos >= answerArr.length) return;
+    // Keep only the valid prefix, then insert the next correct chip
+    const nextText = answerArr[mismatchPos];
+    const nextChipIdx = chipsArr.findIndex((txt, idx) => txt === nextText && !s2Selected.slice(0, mismatchPos).includes(idx));
+    if (nextChipIdx === -1) return;
+    s2Selected = [...s2Selected.slice(0, mismatchPos), nextChipIdx];
+    s2HintCount = s2Selected.length;
+    if (s2Selected.length === answerArr.length) {
+      s2ShowAnswer = false;
+      speakStage3Line(answerArr.join(' '), 0.95);
+    } else {
+      C().showToast(`已填入第 ${mismatchPos + 1} 塊：${nextText}`);
+    }
+    render();
+  }
+  function s2ApplyAnswer() {
+    const m = getActiveMission();
+    const answerArr = Array.isArray(m.s2.answer) ? m.s2.answer : [];
+    const chipsArr = Array.isArray(m.s2.chips) ? m.s2.chips : [];
+    const used = new Set();
+    s2Selected = answerArr.map(ans => {
+      const idx = chipsArr.findIndex((c, i) => c === ans && !used.has(i));
+      if (idx !== -1) used.add(idx);
+      return idx;
+    }).filter(i => i !== -1);
+    s2HintCount = s2Selected.length;
+    s2ShowAnswer = false;
+    speakStage3Line(answerArr.join(' '), 0.95);
+    render();
+  }
+
+  function updateRingBadgeDOM() {
+    const el = document.getElementById('s3-ring-badge');
+    if (!el) return;
+    if (s3RingLeft > 0) {
+      el.textContent = `⏱ 3秒起口：${s3RingLeft}s`;
+      el.style.background = 'var(--warning-bg)';
+      el.style.color = 'var(--warning)';
+    } else {
+      el.textContent = s3LastLatencyMs ? `⚡ 上次反應：${s3LastLatencyMs} ms` : '⏱ 聽完立刻接話';
+      el.style.background = 'var(--elevated)';
+      el.style.color = 'var(--muted)';
+    }
+  }
 
   function startStage3Countdown() {
     if (s3RingTimer) { clearInterval(s3RingTimer); s3RingTimer = null; }
     s3AiEndedAt = performance.now();
     s3RingLeft = 3;
-    render();
+    updateRingBadgeDOM();
     s3RingTimer = setInterval(() => {
       if (s3RingLeft > 1) {
         s3RingLeft -= 1;
@@ -1123,7 +1263,7 @@ window.DTSpeaking = (() => {
         clearInterval(s3RingTimer);
         s3RingTimer = null;
       }
-      if (activeQuestOpen && currentStage === 3) render();
+      if (activeQuestOpen && currentStage === 3) updateRingBadgeDOM();
     }, 1000);
   }
 
@@ -1581,6 +1721,8 @@ Return ONLY pure JSON:
     C().pushRecentHistory('speaking', mission);
     C().saveState();
     s2Selected = [];
+    s2ShowAnswer = false;
+    s2HintCount = 0;
     resetStage3();
     activeQuestOpen = true;
     currentStage = 1;
@@ -1818,6 +1960,8 @@ Return ONLY pure JSON:
     activeChunkPreview = null;
     C().saveState();
     s2Selected = [];
+    s2ShowAnswer = false;
+    s2HintCount = 0;
     resetStage3();
     render();
   }
@@ -1829,6 +1973,8 @@ Return ONLY pure JSON:
     activeChunkPreview = null;
     C().saveState();
     s2Selected = [];
+    s2ShowAnswer = false;
+    s2HintCount = 0;
     resetStage3();
     render();
   }
@@ -1838,6 +1984,8 @@ Return ONLY pure JSON:
     activeQuestOpen = false;
     activeChunkPreview = null;
     s2Selected = [];
+    s2ShowAnswer = false;
+    s2HintCount = 0;
     resetStage3();
     render();
   }
@@ -1872,6 +2020,8 @@ Return ONLY pure JSON:
     activeChunkPreview = null;
     C().saveState();
     s2Selected = [];
+    s2ShowAnswer = false;
+    s2HintCount = 0;
     resetStage3();
     activeQuestOpen = true;
     currentStage = 1;
@@ -1921,6 +2071,10 @@ Return ONLY pure JSON:
     completeStage1,
     s2Add,
     s2Remove,
+    s2Clear,
+    s2ToggleAnswer,
+    s2HintNext,
+    s2ApplyAnswer,
     completeStage2,
     toggleMsgZh,
     requestStarterChunks,

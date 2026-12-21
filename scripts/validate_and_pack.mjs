@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeKey } from './generator_lottery.mjs';
+import { buildTutorPackForFile } from './build_tutor_pack.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LEDGER_PATH = path.join(ROOT, 'scripts', 'cooling_ledger.json');
@@ -414,6 +415,8 @@ function main() {
 
     console.log(`SUCCESS! Packed WEEKEND ${packPath}`);
     console.log(`Long Reading: ${readingHistory.length}, Long Listening: ${listeningHistory.length}`);
+    const tutorRes = buildTutorPackForFile(packPath);
+    console.log(`Tutor handouts generated in data/tutor/: ${tutorRes.generatedFiles.map(f => f.file).join(', ')}`);
     return;
   }
 
@@ -614,6 +617,8 @@ function main() {
 
   console.log(`SUCCESS! Packed ${packPath}`);
   console.log(`Words added (after normKey dedup): ${cleanWords.length}, Reading: ${readingHistory.length}, Listening: ${listeningHistory.length}, Drama: ${dramaHistory.length}`);
+  const tutorRes = buildTutorPackForFile(packPath);
+  console.log(`Tutor handouts generated in data/tutor/: ${tutorRes.generatedFiles.map(f => f.file).join(', ')}`);
 }
 
 main();
