@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文讀寫教練講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 色票：黃=單字與重點、藍=公式與序號、橘=文法點、紅綠=錯與對 ===== */
+:root{--paper:#fff;--ink:#1d2740;--soft:#5b657c;--line:#d8deea;--card:#fafbfe;--word:#ffe45c;--main:#1f55ad;--blue:#eaf1fc;--gram:#c2500a;--warn:#fff1e6;--good:#e6f5ea;--bad:#c24141}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171c28;--ink:#e8ecf5;--soft:#a5aec2;--line:#333c52;--card:#1e2433;--word:#6d5a00;--main:#8db9ff;--blue:#202c45;--gram:#ffa45c;--warn:#3a2a1d;--good:#1d3628}}
+/* ===== 雜誌版面基礎 ===== */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 Literata,Georgia,'Noto Sans TC','PingFang TC','Microsoft JhengHei',serif}
+main{max-width:46rem;margin:auto;padding:24px 20px 64px}
+h1{font-size:2rem;line-height:1.4;text-align:center;margin:0.5rem 0 0.75rem}
+.intro{text-align:center;color:var(--soft);font-size:.95rem;margin:0 0 1.25rem}
+/* ===== 頂部今日學習概覽 ===== */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 1.25rem}
+.dash div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--main);border-radius:6px;padding:10px 8px;text-align:center}
+.dash b{display:block;font-size:1.35rem;line-height:1.3;color:var(--main)}
+.dash span{font-size:.78rem;color:var(--soft)}
+@media (max-width:520px){.dash{grid-template-columns:repeat(2,1fr)}}
+/* ===== 導覽與工具列（列印自動隱藏） ===== */
+nav{position:sticky;top:0;z-index:2;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
+nav a:hover{color:var(--main)}
+.print-btn{margin-left:auto;border:1px solid var(--main);background:var(--blue);color:var(--main);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.print-btn:hover{opacity:.85}
+h2{margin:3.25rem 0 1rem;padding:14px 0;border-top:6px double var(--ink);text-align:center;font-size:1.4rem;scroll-margin-top:52px}
+h3{margin:2.25rem 0 .85rem;padding-bottom:6px;border-bottom:2px solid var(--ink);line-height:1.5;font-size:1.15rem}
+article{padding:20px 0;border-bottom:1px solid var(--line)}
+mark{background:linear-gradient(transparent 50%,var(--word) 50%);color:inherit;font-weight:700;padding:0 2px}
+.g{color:var(--gram);font-weight:700}
+.tag{color:var(--soft);font-size:.85rem}
+/* ===== 文法：大代號、公式帶、錯對與盲點、深度選填 ===== */
+.badge{display:inline-block;font-size:2.4rem;line-height:1.1;font-weight:700;color:var(--main);margin-right:10px;vertical-align:middle}
+.ghead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:6px}
+.f{padding:8px 12px;border-block:1px solid var(--main);background:var(--blue);color:var(--main);font-weight:700;text-align:center;border-radius:4px;margin:10px 0}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:560px){.xo{grid-template-columns:1fr}}
+.x,.o,.w,.deep{margin:8px 0;padding:6px 14px;border-left:3px solid var(--bad);border-radius:0 4px 4px 0;background:var(--card)}
+.xo .x,.xo .o{margin:0}
+.x{text-decoration:line-through var(--bad)}
+.o{border-color:#2f8f4e;background:var(--good)}
+.w{border-color:var(--gram);background:var(--warn)}
+.deep{border-color:var(--main)}
+/* ===== 單字：雙欄卡片 ===== */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media (max-width:600px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--word);border-radius:6px;padding:12px 14px;font-size:.93rem;line-height:1.65}
+.word{font-size:1.45rem;font-weight:700;color:var(--ink)}
+.vzh{margin:4px 0}
+.vdef{color:var(--soft);font-style:italic;font-size:.86rem}
+.vmeta{font-size:.84rem;margin-top:4px}
+.vex{margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.88rem}
+/* ===== 軌跡色塊標籤 ===== */
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:700;margin-right:6px;background:var(--blue);color:var(--main)}
+.pill.daily{background:#e4f4ea;color:#1f6f3f}
+.pill.ielts{background:#efe8fb;color:#5a339c}
+/* ===== 精讀：邊欄段落號、意群色塊、拆解卡、語塊卡 ===== */
+.struct{background:var(--blue);border-left:4px solid var(--main);padding:8px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.92rem}
+.p{position:relative;padding-left:2.8rem;font-size:1.05rem;margin:12px 0}
+.pn{position:absolute;left:0;top:2px;font-weight:700;font-size:.88rem;color:var(--gram);border-top:3px solid var(--gram);padding-top:2px}
+.chunks{padding:0;list-style:none;counter-reset:n}
+.chunks li{counter-increment:n;position:relative;padding:14px 0 14px 2.8rem;border-bottom:1px solid var(--line);color:var(--soft);font-size:.94rem}
+.chunks li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:1.3rem;font-weight:700;color:var(--main)}
+.en{color:var(--ink);line-height:2.1;margin-bottom:4px}
+.seg{display:inline-block;background:var(--blue);padding:2px 8px;margin:0 5px 4px 0;border-radius:4px;font-size:.92rem;line-height:1.5}
+.seg:nth-of-type(even){background:var(--warn)}
+.nat{margin-top:6px;padding:4px 12px;border-left:4px solid var(--word);color:var(--ink)}
+.xray{margin:20px 0;padding:10px 18px 12px;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:0 0 6px 6px;background:var(--card)}
+.quote{font-size:1.1rem;font-weight:700;text-align:center;border-bottom:1px solid var(--line);padding:8px 0 12px;margin:0 0 10px}
+.lab{display:block;font-size:.78rem;font-weight:700;color:var(--soft);margin-top:8px}
+.step{margin:6px 0;padding:5px 12px;border-left:3px solid var(--main);font-size:.92rem}
+.step:last-of-type{background:var(--blue)}
+.eg{background:var(--good);padding:7px 12px;border-radius:6px;margin:6px 0;font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px}
+.cards div{border:1px solid var(--line);border-bottom:4px solid var(--word);border-radius:6px;padding:12px;background:var(--card);font-size:.9rem;line-height:1.6}
+.cards .better{font-size:1.25rem;font-weight:700}
+/* ===== 附錄與列印保護 ===== */
+.appendix-sec{break-before:page}
+.back-top{display:block;text-align:center;margin-top:2rem;color:var(--soft);font-size:.86rem;text-decoration:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  nav,.back-top,.print-btn{display:none!important}
+  body{font-size:10.5pt;line-height:1.65;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{max-width:none;padding:0}
+  article,.vcard,.xray,.cards div,.dash div{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .appendix-sec{break-before:page}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!-- ★ agent 或腳本只替換下面這段 JSON，其他部分不要改。 -->
+<script type="application/json" id="data">
+{
+  "title": "英文讀寫教練講義｜2026-12-22",
+  "intro": "本檔為 2026-12-22 零刪減完整精編版（雙色雜誌風可列印講義）。已補齊文法深度（①底層邏輯 ②考點代價 ③3句全新補充例句 ④口訣 ⑤易混對比）、單字誤用與近義辨析、精讀篇章結構公式，並完整保留 21 句逐句切塊、6 句 X-Ray 與文末附錄題庫（含 A–D 選項與證據）。",
+  "grammar": [
+    {
+      "code": "G01",
+      "name": "五大基本骨架與受詞補語",
+      "level": "Lv.1 總文法 · 基礎核心",
+      "formula": "S + V + O + OC (V-ing / adj. / p.p.)",
+      "logic": "英文一句只能有一個核心動詞。想表達「讓某人／某物保持某種狀態」，直接用 leave / keep / find + 受詞 + 形容詞或分詞當補語，不要連用兩個動詞。",
+      "wrong": "The noise made me cannot focus.",
+      "right": "The noise left me unable to focus.",
+      "blind": "避免中式連用兩個動詞（make me cannot）；leave / keep / find 後常接 adj. 或 V-ing 描述持續狀態。",
+      "whyNeed": "中文可以說「噪音讓我不能專心」，把兩個動詞直接串在一起；但英文一句只能有一個核心限定動詞，所以必須用 <mark>受詞補語（OC）</mark> 來交代受詞後來變成什麼狀態，才不會一直生出 Chinglish 雙動詞句。",
+      "whyImportant": "多益 Part 5 極愛考 <code>find / keep / leave / make + O + adj. / V-ing</code> 後面該填形容詞還是副詞（常見陷阱：<code>helpfully</code> vs. <code>helpful</code>）；雅思寫作也常靠這招把零碎短句濃縮成高密度長句。",
+      "extraExamples": [
+        "（補充例句｜日常）Leaving the wet umbrella by the door kept the living room floor dry.",
+        "（補充例句｜職場）The automated checklist keeps quarterly audits surprisingly manageable.",
+        "（補充例句｜學術）Long-term sleep debt often leaves shift workers unable to concentrate."
+      ],
+      "mnemonic": "看到 <code>make / leave / keep / find + 人或物</code>，心裡問「它現在怎麼樣？」——答狀態就放 <strong>形容詞／分詞</strong>，絕不硬塞第二個動詞。",
+      "compareWith": "易混對比：<code>make + O + V(原形)</code>（表強迫動作，如 <em>make me wait</em>）vs. <code>leave / keep + O + adj./V-ing</code>（表維持或造成狀態，如 <em>leave me waiting</em>）；今日精聽 L2 s1 <em>leaves you pacing</em> 就是經典範例。"
+    },
+    {
+      "code": "G02",
+      "name": "基礎時態與進行式畫面感",
+      "level": "Lv.1 總文法 · 基礎核心",
+      "formula": "常態事實 V / V-s ｜ 當下畫面 be + V-ing",
+      "logic": "現在簡單式表達長期事實與習慣；進行式則把鏡頭拉近到「此刻正在發生的畫面」。但表認知、擁有、感受的狀態動詞不放進行式。",
+      "wrong": "I am knowing the answer to this question.",
+      "right": "I know the answer to this question.",
+      "blind": "狀態動詞（know, belong, understand, consist）極少用進行式；若用進行式往往帶有「暫時性」特殊語氣。",
+      "whyNeed": "中文幾乎沒有「時態變化」，只靠時間副詞（昨天、現在、正在）區分；但英文強迫說話者每一句都用動詞告訴對方「這是常態事實，還是此刻畫面正在上演」。",
+      "whyImportant": "多益 Part 3/5 常靠 <code>right now / currently</code> vs. <code>every week / yesterday</code> 秒判時態，也考「狀態動詞（know / want / own）不加 -ing」；口語中用對進行式會立刻讓畫面感變強、語氣更自然。",
+      "extraExamples": [
+        "（補充例句｜日常）I usually drink black coffee, though I'm trying oat milk this week.",
+        "（補充例句｜職場）Our vendor is actively rechecking the colour proof right now.",
+        "（補充例句｜學術）Several coastal cities are currently testing lower speed limits near schools."
+      ],
+      "mnemonic": "<strong>常態習慣用現在簡單，鏡頭正在拍就用進行式</strong>；<code>yesterday / last week</code> 一出現，立刻切回過去式。",
+      "compareWith": "易混對比：<code>Do you update the file?</code>（問習慣：你平常會更新嗎？）vs. <code>Are you updating the file?</code>（問當下：你現在正在改嗎？）。今日精聽 L1 s1 就是靠進行式確認外包商此刻到底有沒有在動。"
+    },
+    {
+      "code": "G03",
+      "name": "完成式時間軸 (have/had + p.p.)",
+      "level": "Lv.1 總文法 · 🎯 多益 / 🏆 雅思",
+      "formula": "have/has + p.p.（累積至今） ｜ had + p.p.（過去的過去）",
+      "logic": "現在完成式不是「過去做過」，而是把「過去累積到現在的影響」綁在一起；過去完成式則是替兩個過去動作排出先後順序。",
+      "wrong": "Remote work became a norm in the past decade.",
+      "right": "Remote work has emerged as a norm over the past decade.",
+      "blind": "看到 over the past decade / since + 過去時間點，務必優先用現在完成式而非單純過去式。",
+      "whyNeed": "中文講「已經」「過」「了」全塞在同一個時間感裡；英文則需要 <mark>完成式時間軸</mark> 來回答兩件事：① 過去某動作到現在是否還有影響（<code>have + p.p.</code>），② 過去兩件事到底誰先發生（<code>had + p.p.</code>）。",
+      "whyImportant": "多益 Part 5 必考 <code>by the time / before + 過去式</code> 搭配過去完成式 <code>had + p.p.</code>；雅思寫作 Task 1/2 描述趨勢演變（「過去十年已改變」）時，誤用過去式會直接拉低文法多樣性與準確度。",
+      "extraExamples": [
+        "（補充例句｜日常）I've already paid for both tickets, so just transfer me later.",
+        "（補充例句｜職場）By the time the client logged in, our analyst had already restored the backup.",
+        "（補充例句｜學術）Digital payment systems have reshaped how urban residents tip small vendors."
+      ],
+      "mnemonic": "<strong>過去連現在 → <code>have + p.p.</code>；過去的過去 → <code>had + p.p.</code></strong>。",
+      "compareWith": "易混對比：<code>switched</code>（單純陳述過去某時切換了，跟現在無必然連結）vs. <code>have switched</code>（已切換且目前仍在使用中）。呼應今日精讀 1 p1 <em>have already switched</em> 與 p3 <em>By the time they had switched</em>。"
+    },
+    {
+      "code": "G04",
+      "name": "主動 vs. 被動語態與焦點轉換",
+      "level": "Lv.1 總文法 · 🎯 多益 / 🏆 雅思",
+      "formula": "S(受影響者) + be + p.p. (by 執行者)",
+      "logic": "英文靠主詞決定資訊焦點：當執行者不重要、顯而易見或想客觀報告結果時，就把受影響的對象推到主詞位置改用被動。",
+      "wrong": "A power outage was happened during the live stream.",
+      "right": "A power outage occurred during the live stream.",
+      "blind": "微盲點：不及物動詞（happen, occur, arrive, consist of, belong to）沒有受詞，絕對不能寫成被動語態！",
+      "whyNeed": "中文常省略主詞，不需要特別改動詞型態；但英文句子必須有主詞。當你想把焦點放在「事件本身」或想「對事不對人、委婉避開指責」時，就必須切換成 <mark>被動語態（be + p.p.）</mark>。",
+      "whyImportant": "雅思 Task 1（流程圖／地圖題）與職場正式郵件極度依賴被動語態控制語氣；反過來，在績效面談講「個人功勞」時，若誤用太多被動語態，反而會把自己的貢獻藏起來，削弱談判籌碼。",
+      "extraExamples": [
+        "（補充例句｜日常）My parcel was dropped off at the lobby before noon.",
+        "（補充例句｜職場）Three extra slides were requested after the agenda had been finalized.",
+        "（補充例句｜學術）Carbon emissions are closely tracked across all participating districts."
+      ],
+      "mnemonic": "<strong>講功勞用主動（誰做的），談敏感問題或流程用被動（發生了什麼事）。</strong>",
+      "compareWith": "易混對比：主動 <em>You added three projects.</em>（聽起來像指責主管）vs. 被動 <em>Three deliverables were added after the scope was signed.</em>（客觀談資源交換）。呼應今日精讀 2 p3！"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常口語高頻",
+      "words": [
+        {
+          "word": "busker",
+          "meta": "n. · B1 · 口語",
+          "zh": "街頭藝人",
+          "def": "a musician or performer who plays in public places for tips",
+          "colloc": "street busker",
+          "syn": "street performer, busking musician",
+          "ex": "A sax <mark>busker</mark> near the ferry pier got half the evening crowd tapping their feet.",
+          "exZh": "渡輪碼頭旁有個薩克斯風街頭藝人，讓一半下班路人都在跟著打拍子。"
+        },
+        {
+          "word": "pocket change",
+          "meta": "n. · B1 · 口語",
+          "zh": "零錢、口袋硬幣",
+          "def": "small coins carried loosely in one's pocket or bag",
+          "colloc": "drop spare pocket change",
+          "syn": "loose coins, spare change",
+          "ex": "Does anyone still carry actual <mark>pocket change</mark> besides drivers at old toll booths?",
+          "exZh": "除了在舊收費站的駕駛以外，現在還有人會帶真的零錢嗎？"
+        },
+        {
+          "word": "scramble",
+          "meta": "v. · B1 · 口語",
+          "zh": "倉促拼湊、手忙腳亂趕辦",
+          "def": "to rush awkwardly or desperately to find or complete something",
+          "colloc": "scramble for a backup plan",
+          "syn": "rush, hurry",
+          "ex": "We had to <mark>scramble</mark> for a rainy-day cafe after the park picnic got cancelled.",
+          "exZh": "公園野餐取消後，我們只好手忙腳亂臨時找一間雨天咖啡廳。"
+        }
+      ],
+      "pitfalls": [
+        "✗ <em>do a pocket change</em> → ✓ <strong>drop spare pocket change</strong>（給／投零錢用 drop / carry，不用 do）",
+        "✗ <em>scramble to find a plan B very nervously</em> → ✓ <strong>scramble for a backup plan</strong>（<code>scramble for + N</code> 本身就含「手忙腳亂」意思，不必重複副詞）"
+      ],
+      "nuances": [
+        "<strong>busker</strong> vs. <strong>street performer</strong>：<code>busker</code> 專指在街頭／地鐵「靠小費演出」的藝人（英澳紐尤常用），<code>street performer</code> 較廣義中性。",
+        "<strong>pocket change</strong> vs. <strong>spare change</strong>：<code>pocket change</code> 強調「口袋裡的零錢（金額小）」，<code>spare change</code> 常用來問「有沒有多餘的零錢」。"
+      ]
+    },
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "vendor",
+          "meta": "n. · B1 · 正式",
+          "zh": "供應商、外包廠商",
+          "def": "a company or person that supplies goods or services to an organization",
+          "colloc": "external print vendor",
+          "syn": "supplier, contractor",
+          "ex": "Please notify the logistics <mark>vendor</mark> immediately if the delivery address changes before noon.",
+          "exZh": "若送貨地址在中午之前有異動，請立即通知物流供應商。"
+        },
+        {
+          "word": "handover",
+          "meta": "n. · B1 · 正式",
+          "zh": "交接、移交",
+          "def": "the organized transfer of tasks, files, or responsibility to another person",
+          "colloc": "smooth project handover",
+          "syn": "transfer, transition",
+          "ex": "A written checklist ensures a smooth <mark>handover</mark> whenever a colleague takes extended leave.",
+          "exZh": "書面檢核表能確保同事請長假時工作交接順暢。"
+        },
+        {
+          "word": "deliverable",
+          "meta": "n. · B2 · 正式",
+          "zh": "交付項目、約定產出",
+          "def": "a concrete item, document, or result promised as part of a project",
+          "colloc": "key project deliverables",
+          "syn": "output, milestone item",
+          "ex": "All Phase Two deliverables must receive client sign-off prior to final billing.",
+          "exZh": "第二階段所有交付項目都必須在最終請款前獲得客戶簽核。"
+        },
+        {
+          "word": "ballpark",
+          "meta": "adj. · B1 · 口語",
+          "zh": "大概的、粗估的",
+          "def": "approximately accurate; giving a rough estimate rather than an exact number",
+          "colloc": "ballpark figure",
+          "syn": "approximate, rough",
+          "ex": "Just send me a <mark>ballpark</mark> timeline today so I can brief the team before lunch.",
+          "exZh": "今天先丟個大概的時程給我就好，這樣午飯前我才能跟團隊簡報。"
+        },
+        {
+          "word": "glitch",
+          "meta": "n. · B1 · 口語",
+          "zh": "小故障、系統小錯誤",
+          "def": "a minor, usually temporary malfunction in software or equipment",
+          "colloc": "fix a minor glitch",
+          "syn": "bug, hiccup",
+          "ex": "Wait two minutes before refreshing—the checkout page just hit a tiny <mark>glitch</mark>.",
+          "exZh": "等兩分鐘再重新整理吧，結帳頁面剛剛碰到一個小故障。"
+        },
+        {
+          "word": "reconcile",
+          "meta": "v. · B2 · 正式",
+          "zh": "核對一致、對帳",
+          "def": "to check and make two sets of numbers, accounts, or records match accurately",
+          "colloc": "reconcile monthly statements",
+          "syn": "balance, align",
+          "ex": "Finance will <mark>reconcile</mark> the invoice totals against the updated purchase order this afternoon.",
+          "exZh": "財務部門將於今天下午核對發票總額與更新後的採購單是否一致。"
+        }
+      ],
+      "pitfalls": [
+        "✗ <em>give me a ballpark about money</em> → ✓ <strong>give me a ballpark figure / estimate</strong>（<code>ballpark</code> 常作形容詞修飾 figure / number / timeline）",
+        "✗ <em>reconcile the two books same</em> → ✓ <strong>reconcile the totals against the invoice</strong>（<code>reconcile A with / against B</code> 已包含「核對一致」，不可再加 same）"
+      ],
+      "nuances": [
+        "<strong>vendor</strong> vs. <strong>supplier</strong>：<code>vendor</code> 多指「外部服務／軟硬體／印刷廠商」，<code>supplier</code> 偏重「原物料／貨品供應商」。",
+        "<strong>glitch</strong> vs. <strong>outage</strong>：<code>glitch</code> 是「短暫、可快速排除的小故障」，<code>outage</code> 則是「系統大停擺／斷線」。"
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "leverage",
+          "meta": "n. · B2 · 正式",
+          "zh": "談判籌碼、影響力",
+          "def": "strategic advantage or influence used to achieve a desired outcome",
+          "colloc": "negotiation leverage",
+          "syn": "influence, bargaining power",
+          "ex": "Documented performance metrics give employees stronger <mark>leverage</mark> during annual compensation reviews.",
+          "exZh": "有紀錄的績效數據能讓員工在年度調薪面談中擁有更大的談判籌碼。"
+        },
+        {
+          "word": "benchmark",
+          "meta": "n. · B2 · 正式",
+          "zh": "衡量基準、參考標準",
+          "def": "a clear standard or reference point against which results are measured",
+          "colloc": "set a clear benchmark",
+          "syn": "standard, yardstick",
+          "ex": "Industry salary surveys provide an objective <mark>benchmark</mark> for evaluating proposed pay adjustments.",
+          "exZh": "產業薪資調查能為評估調薪提案提供客觀的衡量基準。"
+        },
+        {
+          "word": "uncompensated",
+          "meta": "adj. · C1 · 正式",
+          "zh": "未獲報酬的、無償的",
+          "def": "not paid or rewarded for work, effort, or time invested",
+          "colloc": "uncompensated overtime",
+          "syn": "unpaid, unrewarded",
+          "ex": "Prolonged <mark>uncompensated</mark> responsibilities gradually undermine motivation across high-performing teams.",
+          "exZh": "長期未獲報酬的額外職責，會逐漸削弱高績效團隊的工作動機。"
+        }
+      ],
+      "pitfalls": [
+        "✗ <em>take a big leverage in salary</em> → ✓ <strong>gain / have leverage in negotiations</strong>（<code>leverage</code> 多為不可數名詞，不用 a big leverage）",
+        "✗ <em>make a benchmark for pay</em> → ✓ <strong>set / establish a clear benchmark</strong>（正式寫作固定搭配 set / establish / serve as a benchmark）"
+      ],
+      "nuances": [
+        "<strong>uncompensated</strong> vs. <strong>unpaid</strong>：<code>uncompensated</code> 更正式、帶「未獲應有補償」的評論色彩（雅思 C1 加分）；<code>unpaid</code> 則是日常中性詞（如 unpaid intern）。",
+        "<strong>leverage</strong> vs. <strong>advantage</strong>：<code>advantage</code> 泛指好處或優勢，<code>leverage</code> 特指「能在談判中用來影響對方的籌碼」。"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "精讀 1：No Coins Left: How Street Performers Adapted to a Tap-to-Pay World",
+      "meta": [
+        "軌道與難度：DAILY · B1 · 文化觀察專欄 · 輕鬆帶畫面感",
+        "綁定文法呼應：G03（X-Ray 共 3 句）",
+        "核心衝突視角：無現金支付讓生活變快了，卻讓街頭藝人的「順手投零錢」衝動瞬間歸零。",
+        "文章摘要：手機錢包讓路人少了順手丟零錢的衝動；街頭藝人改用固定金額感應與保留舊帽雙軌並行，才讓小費收入慢慢回溫。"
+      ],
+      "paragraphs": [
+        "Five years ago, passing a violinist in a subway tunnel almost guaranteed the clink of loose coins. Today, most commuters have already switched to phone wallets and forgotten what a two-dollar coin feels like. For street buskers, that quiet shift has wiped out the easiest tip of all: the spare change at the bottom of a coat pocket.",
+        "Before contactless cards took over, a passerby could drop a coin without breaking stride. Tipping was an impulse, not a checkout process. Once a card reader or QR sticker replaces the open guitar case, the moment turns slightly awkward. People stop, unlock their screens, and wonder if tapping five dollars feels too generous or two dollars looks cheap.",
+        "Still, veteran performers have learned a few clever fixes. Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists. By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did."
+      ],
+      "chunks": [
+        {
+          "en": "Five years ago, / passing a violinist in a subway tunnel / almost guaranteed / the clink of loose coins.",
+          "literal": "五年前，/ 經過地鐵通道的小提琴手 / 幾乎保證了 / 零錢清脆的碰撞聲。",
+          "natural": "五年前，走過地鐵通道裡的小提琴手旁邊，幾乎都能聽到銅板叮噹落下的聲音。"
+        },
+        {
+          "en": "Today, most commuters / have already switched / to phone wallets / and forgotten what a two-dollar coin feels like.",
+          "literal": "今天，多數通勤族 / 已經切換 / 到手機錢包 / 並且忘了兩元硬幣摸起來什麼感覺。",
+          "natural": "現在多數通勤族早就改用手機感應付款，連硬幣摸起來什麼感覺都快忘了。"
+        },
+        {
+          "en": "For street buskers, / that quiet shift / has wiped out / the easiest tip of all: / the spare change at the bottom of a coat pocket.",
+          "literal": "對街頭藝人來說，/ 那個安靜的轉變 / 已經抹掉 / 最容易得到的小費：/ 外套口袋底部剩下的零錢。",
+          "natural": ""
+        },
+        {
+          "en": "Before contactless cards took over, / a passerby could drop a coin / without breaking stride.",
+          "literal": "在感應卡接管之前，/ 路人可以丟下一枚硬幣 / 不需要打斷腳步。",
+          "natural": "在感應卡普及之前，路人不用停下腳步就能順手丟個銅板。"
+        },
+        {
+          "en": "Tipping was an impulse, / not a checkout process.",
+          "literal": "給小費是一種衝動，/ 而不是結帳流程。",
+          "natural": ""
+        },
+        {
+          "en": "Once a card reader or QR sticker replaces the open guitar case, / the moment turns slightly awkward.",
+          "literal": "一旦讀卡機或 QR 貼紙取代敞開的吉他盒，/ 那個瞬間變得有點尷尬。",
+          "natural": ""
+        },
+        {
+          "en": "People stop, / unlock their screens, / and wonder if tapping five dollars feels too generous / or two dollars looks cheap.",
+          "literal": "人們停下來，/ 解鎖他們的螢幕，/ 然後疑惑感應五塊錢會不會太慷慨 / 或是兩塊錢看起來很小氣。",
+          "natural": ""
+        },
+        {
+          "en": "Still, veteran performers / have learned / a few clever fixes.",
+          "literal": "不過，資深表演者 / 已經學到 / 幾個聰明的小解法。",
+          "natural": ""
+        },
+        {
+          "en": "Many now set a flat three-dollar tap / right beside a friendly sign / that leaves the old hat out for tourists.",
+          "literal": "許多人現在設定固定三元感應 / 就在友善標牌旁邊 / 把舊帽子留給觀光客。",
+          "natural": "現在很多人會把感應金額直接設成固定三美元，旁邊仍擺著舊帽子給觀光客投現。"
+        },
+        {
+          "en": "By the time they had switched / to preset amounts, / weekend tips climbed back up— / even if the clink never did.",
+          "literal": "等到他們已經切換 / 到預設金額時，/ 週末小費又爬回來了——/ 即使叮噹聲再也沒有。",
+          "natural": "自從改成預設金額後，週末小費收入就慢慢回升了——只是再也聽不見銅板聲。"
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Today, most commuters have already switched to phone wallets and forgotten what a two-dollar coin feels like.",
+          "formula": "#G03_現在完成式 ｜ S + have already + p.p.1 ... and + p.p.2",
+          "trunk": "Most commuters have switched to phone wallets.（多數通勤族已經改用手機錢包。）",
+          "blocks": [
+            "Today, most commuters（今天，多數通勤族）",
+            "have already switched to phone wallets（已經切換到手機錢包）",
+            "and forgotten what a two-dollar coin feels like.（而且忘了硬幣摸起來的感覺）"
+          ],
+          "steps": [
+            "Most commuters changed to phone wallets.",
+            "Today, most commuters have already switched to phone wallets and forgotten what a two-dollar coin feels like."
+          ],
+          "logic": "用現在完成式交代「早就換了、現在依然如此」。",
+          "avoid": "表達「已經…而且影響至今」，別只用過去式。",
+          "blind": "G03：have 後接兩個過去分詞 switched 和 forgotten。",
+          "examples": [
+            "Most friends have already switched to group calendars and stopped asking for dates.（多數朋友都改用共用行事曆，不再一直問日期了。）"
+          ]
+        },
+        {
+          "sentence": "For street buskers, that quiet shift has wiped out the easiest tip of all: the spare change at the bottom of a coat pocket.",
+          "formula": "#G03_現在完成式影響 ｜ that quiet shift + has + wiped out + O",
+          "trunk": "That quiet shift has wiped out the easiest tip.（那個無聲的轉變抹掉了最容易得到的小費。）",
+          "blocks": [
+            "For street buskers,（對街頭藝人來說）",
+            "that quiet shift has wiped out the easiest tip of all:（那無聲轉變抹掉了最容易的小費）",
+            "the spare change at the bottom of a coat pocket.（外套口袋底部的零錢）"
+          ],
+          "steps": [
+            "That change removed easy tips.",
+            "For street buskers, that quiet shift has wiped out the easiest tip of all: the spare change at the bottom of a coat pocket."
+          ],
+          "logic": "冒號後面給出具體物件，讓抽象趨勢瞬間有畫面。",
+          "avoid": "wipe out 指徹底歸零，比 delete 更適合真實情境。",
+          "blind": "G03：主詞 that quiet shift 為單數，助動詞用 has。",
+          "examples": [
+            "Remote tools have wiped out the need for daily paper memos.（遠端工具徹底免除了每日紙本備忘錄的需求。）"
+          ]
+        },
+        {
+          "sentence": "By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did.",
+          "formula": "#G03_過去完成式排序 ｜ By the time + S + had + p.p., S + V(過去式)",
+          "trunk": "Weekend tips climbed back up.（週末小費又爬回來了。）",
+          "blocks": [
+            "By the time they had switched to preset amounts,（等到他們改用預設金額後）",
+            "weekend tips climbed back up—（週末小費又回升了）",
+            "even if the clink never did.（即使銅板叮噹聲再也沒有）"
+          ],
+          "steps": [
+            "They used fixed amounts, and tips went up.",
+            "By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did."
+          ],
+          "logic": "過去完成式清楚排出「先改做法，後有成果」。",
+          "avoid": "did 代替前文的 climbed back up，避免重複。",
+          "blind": "G03：過去兩個動作分先後，先發生的用 had + p.p.。",
+          "examples": [
+            "By the time we had fixed the checkout bug, sales climbed back up.（等我們修好結帳錯誤時，銷售額就回升了。）"
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "street singers",
+          "better": "buskers",
+          "note": "(n.) 街頭藝人",
+          "colloc": "street buskers",
+          "why": "專指在地鐵或廣場表演賺小費的藝人，最精準。"
+        },
+        {
+          "plain": "removed",
+          "better": "wiped out",
+          "note": "(phr. v.) 徹底抹掉、讓…歸零",
+          "colloc": "wipe out the easiest tip",
+          "why": "比 removed 更有畫面感，強調一次歸零。"
+        },
+        {
+          "plain": "without stopping",
+          "better": "without breaking stride",
+          "note": "(phr.) 不用打斷腳步、順勢不停",
+          "colloc": "drop a coin without breaking stride",
+          "why": "生動描寫路人邊走邊投幣的流暢感。"
+        },
+        {
+          "plain": "changed before",
+          "better": "have already switched",
+          "note": "(v.) 已經切換到（現在仍維持）",
+          "colloc": "switch to phone wallets",
+          "why": "G03 現在完成式，強調「已轉換且影響延續至今」。"
+        },
+        {
+          "plain": "small money",
+          "better": "spare change",
+          "note": "(n.) 口袋裡剩下的零錢",
+          "colloc": "a pocket of spare change",
+          "why": "英文說「多餘零錢」固定用 spare change。"
+        },
+        {
+          "plain": "after they changed",
+          "better": "By the time they had switched",
+          "note": "(phr.) 等到他們已經轉換完成時",
+          "colloc": "by the time + had + p.p.",
+          "why": "G03 過去完成式，排定「先轉換、後回升」順序。"
+        }
+      ],
+      "prompt": {
+        "question": "用 2–3 句英文說說：你現在出門還會帶現金或零錢嗎？看到街頭藝人用 QR code 感應收小費感覺怎麼樣？",
+        "starter": "Honestly, I've stopped carrying cash most days, so seeing a QR sticker feels...",
+        "avoid": "別直譯成 brush phone pay，道地說法是 tap to pay 或 use a phone wallet。"
+      },
+      "structureFormula": "p1 無現金改變小費現況（G03） → p2 感應支付造成心理猶豫 → p3 固定金額＋舊帽雙軌解法（G03 過去完成式）"
+    },
+    {
+      "title": "精讀 2：Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage",
+      "meta": [
+        "軌道與難度：IELTS · B2 · 職場趨勢分析 · 雅思閱讀風格",
+        "綁定文法呼應：G04（X-Ray 共 3 句）",
+        "核心衝突視角：年度績效面談裡，多數員工以為「把功勞講滿」就會加薪，但真正決定空間的是誰掌控敘事焦點與權責範圍。",
+        "文章摘要：績效談判中，講功勞要用「主動語態」凸顯個人貢獻，提超額工作則可用「被動語態」避開指責，把焦點拉回資源與薪資交換。"
+      ],
+      "paragraphs": [
+        "Annual performance reviews are often treated as a polite formality rather than a real negotiation. Yet the language used during those thirty minutes can quietly determine whether extra responsibilities are rewarded or simply absorbed.",
+        "Many employees rely on passive statements when summarizing their achievements, claiming that a major client issue was resolved or that quarterly targets were met ahead of schedule. While passive voice sounds modest, it hides the exact person who made the outcome happen. By contrast, active phrasing places concrete ownership on the table: saying 'I shortened onboarding time by forty percent' gives managers a clear benchmark to defend a raise.",
+        "Passive voice still earns its place, however, when sensitive budget limits must be raised without sounding defensive. Instead of saying 'You added three extra projects without pay,' an employee can note that 'Three additional deliverables were added after the original scope was signed.' That subtle shift moves the focus away from personal blame and toward measurable trade-offs.",
+        "Ultimately, effective salary negotiations are rarely won by the loudest voice in the room. They are won by professionals who know exactly when to highlight their own actions and when to let the facts be presented neutrally."
+      ],
+      "chunks": [
+        {
+          "en": "Annual performance reviews / are often treated / as a polite formality / rather than a real negotiation.",
+          "literal": "年度績效面談 / 經常被對待 / 如同禮貌的形式 / 而不是真正的談判。",
+          "natural": "年度績效面談常被當成禮貌性的過場，而不是一場真正的談判。"
+        },
+        {
+          "en": "Yet the language used during those thirty minutes / can quietly determine / whether extra responsibilities / are rewarded or simply absorbed.",
+          "literal": "然而那三十分鐘裡用的語言 / 可以悄悄決定 / 額外的職責是否 / 被獎勵或只是被吸收。",
+          "natural": "但那三十分鐘裡的措辭，往往悄悄決定了你多扛的職責會換來加薪，還是被理所當然收編。"
+        },
+        {
+          "en": "Many employees rely on passive statements / when summarizing their achievements,",
+          "literal": "許多員工依賴被動句型 / 當他們總結成就時，",
+          "natural": ""
+        },
+        {
+          "en": "claiming that a major client issue / was resolved / or that quarterly targets / were met ahead of schedule.",
+          "literal": "宣稱一個重大客戶問題 / 被解決了 / 或季度目標 / 被提前達成了。",
+          "natural": "例如只說某個大客戶問題「被解決了」，或季度目標「被提前達成了」。"
+        },
+        {
+          "en": "While passive voice sounds modest, / it hides the exact person / who made the outcome happen.",
+          "literal": "雖然被動語態聽起來很謙虛，/ 它隱藏了確切的那個人 / 讓結果發生的。",
+          "natural": "被動語態聽起來雖然謙虛，卻把真正促成結果的人藏起來了。"
+        },
+        {
+          "en": "By contrast, active phrasing / places concrete ownership on the table: / saying 'I shortened onboarding time by forty percent' / gives managers a clear benchmark to defend a raise.",
+          "literal": "相比之下，主動措辭 / 把具體責任放到桌上：/ 說「我把報到時間縮短了四成」 / 給主管一個清楚基準去爭取加薪。",
+          "natural": "相較之下，主動句能清楚攤開功勞：說「我把新人報到時間縮短四成」，主管才拿得出具體依據幫你爭取加薪。"
+        },
+        {
+          "en": "Passive voice still earns its place, / however, / when sensitive budget limits / must be raised / without sounding defensive.",
+          "literal": "不過被動語態仍有它的位置，/ 然而，/ 當敏感的預算限制 / 必須被提出 / 而不聽起來像在防守時。",
+          "natural": "不過，當你必須提出敏感的預算限制又不想顯得太防衛時，被動語態反而很好用。"
+        },
+        {
+          "en": "Instead of saying 'You added three extra projects without pay,' / an employee can note that / 'Three additional deliverables / were added after the original scope was signed.'",
+          "literal": "與其說「你在沒加薪下塞了三個額外專案」，/ 員工可以指出 / 「三個額外的交付項目 / 在原始範圍簽核後被加上了。」",
+          "natural": "與其直接指責「你沒加薪還多塞三個專案」，不如委婉說「原訂範圍簽核後，又額外新增了三項交付項目」。"
+        },
+        {
+          "en": "That subtle shift moves the focus / away from personal blame / and toward measurable trade-offs.",
+          "literal": "那個微妙的轉換把焦點移開 / 遠離個人指責 / 並轉向可衡量的權衡。",
+          "natural": "這個細微的切換，把焦點從「指責主管」轉向「討論可衡量的資源交換」。"
+        },
+        {
+          "en": "Ultimately, effective salary negotiations / are rarely won / by the loudest voice in the room.",
+          "literal": "最終，有效的薪資談判 / 很少被贏得 / 靠房間裡最大聲的聲音。",
+          "natural": "說到底，成功的薪資談判從來不是靠誰講得比較大聲。"
+        },
+        {
+          "en": "They are won by professionals / who know exactly when to highlight their own actions / and when to let the facts / be presented neutrally.",
+          "literal": "它們是由專業人士贏得的 / 知道何時該凸顯自己行動 / 以及何時該讓事實 / 被中立地呈現。",
+          "natural": "真正談得下來的人，懂得什麼時候該亮出自己的行動，什麼時候該讓事實中立發聲。"
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Yet the language used during those thirty minutes can quietly determine whether extra responsibilities are rewarded or simply absorbed.",
+          "formula": "#G04_被動焦點轉換 ｜ S + can determine + whether + [S2 + be p.p.1 or p.p.2]",
+          "trunk": "The language can determine whether extra duties are rewarded or absorbed.（措辭決定了額外職責會被獎勵還是被吸收。）",
+          "blocks": [
+            "Yet the language used during those thirty minutes（然而那三十分鐘裡的措辭）",
+            "can quietly determine（能悄悄決定）",
+            "whether extra responsibilities are rewarded or simply absorbed.（額外職責會被獎勵還是理所當然吸收）"
+          ],
+          "steps": [
+            "Words decide if bosses pay you for extra work.",
+            "Yet the language used during those thirty minutes can quietly determine whether extra responsibilities are rewarded or simply absorbed."
+          ],
+          "logic": "用被動平行結構精準呈現兩種相反結局。",
+          "avoid": "be absorbed 在職場指額外工作被默默吞掉、沒另算錢。",
+          "blind": "G04：兩組被動共用助動詞 are，後面動詞都用 p.p.。",
+          "examples": [
+            "The memo determines whether feedback is acted on or quietly ignored.（那份備忘錄決定了意見會被執行還是默默忽略。）"
+          ]
+        },
+        {
+          "sentence": "Three additional deliverables were added after the original scope was signed.",
+          "formula": "#G04_去指責被動句 ｜ S + were added + after + S2 + was signed",
+          "trunk": "Three additional deliverables were added after the scope was signed.（原始範圍簽核後又新增了三項交付項目。）",
+          "blocks": [
+            "Three additional deliverables were added（額外新增了三項交付項目）",
+            "after the original scope was signed.（在原始範圍簽核之後）"
+          ],
+          "steps": [
+            "You added three projects after we signed.",
+            "Three additional deliverables were added after the original scope was signed."
+          ],
+          "logic": "職場高情商核心：對事不對人，先立客觀時間點。",
+          "avoid": "避免寫 You gave me extra work，改用被動更專業。",
+          "blind": "G04：deliverables 為複數配 were，scope 為單數配 was。",
+          "examples": [
+            "Two extra features were requested after the budget was locked.（預算鎖定後又多了兩個額外需求。）"
+          ]
+        },
+        {
+          "sentence": "They are won by professionals who know exactly when to highlight their own actions and when to let the facts be presented neutrally.",
+          "formula": "#G04_主被動切換 ｜ when to [主動 V] and when to let + O + be p.p.",
+          "trunk": "Professionals know when to act and when to let facts be presented neutrally.（專業人士懂得何時主動出擊、何時中立陳述。）",
+          "blocks": [
+            "They are won by professionals（它們是由專業人士贏得的）",
+            "who know exactly when to highlight their own actions（知道何時該凸顯自身行動）",
+            "and when to let the facts be presented neutrally.（以及何時讓事實中立地被呈現）"
+          ],
+          "steps": [
+            "Good speakers know when to talk about themselves and when to stay calm.",
+            "They are won by professionals who know exactly when to highlight their own actions and when to let the facts be presented neutrally."
+          ],
+          "logic": "一句話同時總結主被動語態的戰略分工。",
+          "avoid": "let 後接被動必須用原形 be + p.p.，不可用 let facts presented。",
+          "blind": "G04：主動強調「誰做的」，被動強調「客觀事件」。",
+          "examples": [
+            "Writers should know when to let data be interpreted objectively.（作者該懂得何時讓數據被客觀解讀。）"
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "people see it as",
+          "better": "are often treated",
+          "note": "(v.) 常被視為、常被當作",
+          "colloc": "be treated as a formality",
+          "why": "G04 被動語態，先聚焦在主題「面談」本身。"
+        },
+        {
+          "plain": "bargaining power",
+          "better": "leverage",
+          "note": "(n.) 談判籌碼、影響力",
+          "colloc": "lose negotiation leverage",
+          "why": "商務談判與雅思高分核心詞。"
+        },
+        {
+          "plain": "a number to compare",
+          "better": "benchmark",
+          "note": "(n.) 衡量基準、參考標準",
+          "colloc": "a clear benchmark",
+          "why": "職場報告與爭取加薪必備正式用語。"
+        },
+        {
+          "plain": "extra tasks",
+          "better": "deliverables",
+          "note": "(n.) 交付項目、產出成果",
+          "colloc": "additional deliverables",
+          "why": "比 extra tasks 更精準指專案約定的成果。"
+        },
+        {
+          "plain": "fair deals",
+          "better": "measurable trade-offs",
+          "note": "(n.) 可衡量的權衡取捨",
+          "colloc": "measurable trade-offs",
+          "why": "展現客觀商業思維，適合雅思寫作。"
+        },
+        {
+          "plain": "say facts nicely",
+          "better": "let the facts be presented neutrally",
+          "note": "(phr.) 讓事實以中立方式呈現",
+          "colloc": "be presented neutrally",
+          "why": "G04 let + O + be p.p. 被動焦點收尾。"
+        }
+      ],
+      "prompt": {
+        "question": "用 2–3 句英文分享：在績效面談爭取加薪或調整工作量時，你覺得應該直接講自己做得多好，還是委婉陳述事實？",
+        "starter": "When it comes to talking about my own work in a review, I usually prefer to...",
+        "avoid": "別直譯成 talk add salary，道地說法是 negotiate a raise 或 ask for a pay adjustment。"
+      },
+      "structureFormula": "p1 績效面談不只是過場（G04 被動定錨） → p2 講功勞要用主動句展現貢獻 → p3 提超額職責用被動去指責化 → p4 主被動切換總結"
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "[G01 五大基本骨架與受詞補語] We found the new onboarding manual surprisingly _____.",
+        "options": [
+          "A. help",
+          "B. helpful",
+          "C. helpfully",
+          "D. helped"
+        ],
+        "answer": "B. helpful",
+        "explain": "find + O + OC（形容詞），描述手冊的狀態用 helpful。"
+      },
+      {
+        "q": "[G02 基礎時態與進行式畫面感] This heritage building _____ to the city council since 1985.",
+        "options": [
+          "A. is belonging",
+          "B. belongs",
+          "C. has belonged",
+          "D. was belong"
+        ],
+        "answer": "C. has belonged",
+        "explain": "belong 為狀態動詞不用進行式，且搭配 since 1985 需用完成式 has belonged。"
+      },
+      {
+        "q": "[G03 完成式時間軸 (have/had + p.p.)] By the time the CEO arrived, the board _____ the merger terms.",
+        "options": [
+          "A. already approved",
+          "B. had already approved",
+          "C. has already approved",
+          "D. was approving"
+        ],
+        "answer": "B. had already approved",
+        "explain": "arrived 為過去時間點，在這之前已發生的動作須用過去完成式 had already approved。"
+      },
+      {
+        "q": "[G04 主動 vs. 被動語態與焦點轉換] Unexpected server downtime _____ right after the midnight update.",
+        "options": [
+          "A. was occurred",
+          "B. occurred",
+          "C. has been occurred",
+          "D. occurring"
+        ],
+        "answer": "B. occurred",
+        "explain": "occur 為不及物動詞，沒有被動語態，故選主動 occurred。"
+      }
+    ],
+    "reading": [
+      {
+        "title": "精讀 1：No Coins Left: How Street Performers Adapted to a Tap-to-Pay World",
+        "items": [
+          {
+            "q": "[MC] Why does the author say tipping used to be an 'impulse'?",
+            "options": [
+              "A. Performers charged a fixed fee before every song.",
+              "B. Passersby could drop loose coins without stopping or unlocking a phone.",
+              "C. Subway stations banned digital payments until recently.",
+              "D. Tourists always preferred paying five dollars at a time."
+            ],
+            "answer": "B. Passersby could drop loose coins without stopping or unlocking a phone.",
+            "evidence": "a passerby could drop a coin without breaking stride. Tipping was an impulse, not a checkout process.",
+            "explain": "以前路人不用停步就能順手丟硬幣，像反射動作一樣自然。"
+          },
+          {
+            "q": "[MC] What makes QR codes and card readers feel slightly awkward on the street?",
+            "options": [
+              "A. They make loud beeping noises that ruin the music.",
+              "B. They force pedestrians to stop and overthink how much to give.",
+              "C. Most commuters do not know how to unlock their screens.",
+              "D. Bank apps reject payments smaller than ten dollars."
+            ],
+            "answer": "B. They force pedestrians to stop and overthink how much to give.",
+            "evidence": "People stop, unlock their screens, and wonder if tapping five dollars feels too generous or two dollars looks cheap.",
+            "explain": "掏手機讓人停下來思考金額合不合適，打破了原本的隨興。"
+          },
+          {
+            "q": "[MC] How did experienced buskers bring weekend tips back up?",
+            "options": [
+              "A. By removing every sign and asking only for bills.",
+              "B. By setting a simple fixed tap amount while keeping a hat for cash.",
+              "C. By refusing to play in subway tunnels during weekdays.",
+              "D. By streaming their concerts only on paid apps."
+            ],
+            "answer": "B. By setting a simple fixed tap amount while keeping a hat for cash.",
+            "evidence": "Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists.",
+            "explain": "固定三美元感應降低猶豫門檻，同時保留帽子給觀光客投現。"
+          }
+        ]
+      },
+      {
+        "title": "精讀 2：Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage",
+        "items": [
+          {
+            "q": "[MC] Why does the author discourage using passive voice to describe personal achievements?",
+            "options": [
+              "A. Managers prefer employees to speak as loudly as possible.",
+              "B. It obscures who actually drove the result, weakening the case for a raise.",
+              "C. Passive sentences are grammatically incorrect in business English.",
+              "D. It makes quarterly targets sound smaller than they really are."
+            ],
+            "answer": "B. It obscures who actually drove the result, weakening the case for a raise.",
+            "evidence": "While passive voice sounds modest, it hides the exact person who made the outcome happen.",
+            "explain": "被動語態會把真正的執行者藏起來，削弱爭取加薪的依據。"
+          },
+          {
+            "q": "[TFNG] The writer argues that passive voice should never be used during salary negotiations.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "B. FALSE",
+            "evidence": "Passive voice still earns its place, however, when sensitive budget limits must be raised without sounding defensive.",
+            "explain": "原文明確指出談敏感預算或新增職責時被動語態依然有用，故選 FALSE。"
+          },
+          {
+            "q": "[TFNG] Companies in the study automatically raise salaries whenever employees shorten onboarding time by forty percent.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "C. NOT GIVEN",
+            "evidence": "saying 'I shortened onboarding time by forty percent' gives managers a clear benchmark to defend a raise.",
+            "explain": "原文只說能提供主管爭取加薪的基準，沒說會「自動加薪」，故選 NOT GIVEN。"
+          }
+        ]
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
+const row = (label, body, cls = '') => body ? `<div class="${cls}"><span class="lab">${label}</span>${body}</div>` : '';
+const seg = s => String(s || '').split(' / ').filter(Boolean).map(t => `<span class="seg">${t}</span>`).join('');
+const trackCls = t => /DAILY/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : '');
+
+const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
+const A = D.appendix || {};
+const totalQuiz = ((A.grammar || []).length) + (A.reading || []).reduce((n, s) => n + ((s.items || []).length), 0);
+
+// 頂部今日概覽條
+const dash = `<div class="dash">
+  <div><b>${(D.grammar || []).length}</b><span>文法實驗室</span></div>
+  <div><b>${totalWords}</b><span>核心單字</span></div>
+  <div><b>${(D.reading || []).length}</b><span>精讀篇章</span></div>
+  <div><b>${totalQuiz}</b><span>附錄題庫</span></div>
+</div>`;
+
+// 第一部分：文法（相容選填深度欄位）
+const grammar = map(D.grammar, g => {
+  const extra = [
+    g.whyNeed ? row('為什麼需要這個文法', g.whyNeed, 'deep') : '',
+    g.whyImportant ? row('考點與誤用代價', g.whyImportant, 'deep') : '',
+    Array.isArray(g.extraExamples) && g.extraExamples.length
+      ? `<span class="lab">補充場景例句</span>${map(g.extraExamples, e => `<p class="eg">${e}</p>`)}`
+      : '',
+    g.mnemonic ? row('一句話記憶口訣', g.mnemonic, 'deep') : '',
+    g.compareWith ? row('易混文法對比', g.compareWith, 'deep') : ''
+  ].join('');
+  return `<article>
+    <div class="ghead"><span class="badge">${g.code || ''}</span><div><b>${g.name || ''}</b><div class="tag">${g.level || ''}</div></div></div>
+    ${g.formula ? `<p class="f">${g.formula}</p>` : ''}
+    ${g.logic ? `<p>${g.logic}</p>` : ''}
+    ${(g.wrong || g.right) ? `<div class="xo"><div class="x">✗ ${g.wrong || ''}</div><div class="o">✓ ${g.right || ''}</div></div>` : ''}
+    ${g.blind ? `<div class="w">⚠️ ${g.blind}</div>` : ''}
+    ${extra}
+  </article>`;
+});
+
+// 第二部分：單字（按軌道分組＋雙欄卡片＋相容選填誤用／辨析）
+const vocab = map(D.vocab, t => {
+  const cls = trackCls(t.track || '');
+  const extras = [
+    Array.isArray(t.pitfalls) && t.pitfalls.length
+      ? row('中式搭配誤用（✗ → ✓）', map(t.pitfalls, p => `<div>${p}</div>`), 'w')
+      : '',
+    Array.isArray(t.nuances) && t.nuances.length
+      ? row('近義詞辨析', map(t.nuances, n => `<div>${n}</div>`), 'deep')
+      : ''
+  ].join('');
+  return `<h3><span class="pill ${cls}">${(t.track || '').split('｜')[0]}</span>${(t.track || '').split('｜')[1] || ''}</h3>
+    <div class="vgrid">${map(t.words, w => `<div class="vcard">
+      <div><span class="word">${w.word || ''}</span> <span class="tag">${w.meta || ''}</span></div>
+      <div class="vzh"><mark>${w.zh || ''}</mark></div>
+      ${w.def ? `<div class="vdef">${w.def}</div>` : ''}
+      <div class="vmeta">${w.colloc ? `<b>搭配</b>：${w.colloc}` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：${w.syn}` : ''}</div>
+      ${w.ex ? `<p class="vex">${w.ex}${w.exZh ? `<br><span class="tag">${w.exZh}</span>` : ''}</p>` : ''}
+    </div>`)}</div>${extras}`;
+});
+
+// 第三部分：精讀（原文、切塊、X-Ray、語塊、口說）
+const reading = map(D.reading, r => `<h3>${r.title || ''}</h3>
+  ${map(r.meta, m => `<div class="tag">${m}</div>`)}
+  ${r.structureFormula ? `<div class="struct"><b>篇章結構公式</b>：${r.structureFormula}</div>` : ''}
+  ${map(r.paragraphs, (p, i) => `<p class="p" id="p-${i + 1}"><span class="pn">p${i + 1}</span>${p}</p>`)}
+  ${Array.isArray(r.chunks) && r.chunks.length ? `<h3>逐句意群切塊</h3><ol class="chunks">${map(r.chunks, c => `<li><div class="en">${seg(c.en)}</div>${c.literal ? `直譯：${c.literal}` : ''}${c.natural ? `<div class="nat">自然譯：${c.natural}</div>` : ''}</li>`)}</ol>` : ''}
+  ${Array.isArray(r.xray) && r.xray.length ? `<h3>長難句拆解 X-Ray</h3>${map(r.xray, x => `<div class="xray">
+    <p class="quote">${x.sentence || ''}</p>
+    ${x.formula ? `<p class="f">${x.formula}</p>` : ''}
+    ${row('句子主幹', x.trunk)}
+    ${Array.isArray(x.blocks) && x.blocks.length ? row('結構區塊', x.blocks.join('<br>＋ ')) : ''}
+    ${Array.isArray(x.steps) && x.steps.length ? `<span class="lab">句型升級對照</span>${map(x.steps, (s, i) => row(['基礎', '進階', '高分'][i] || '', s, 'step'))}` : ''}
+    ${row('寫作邏輯', x.logic)}
+    ${row('避坑提示', x.avoid, 'w')}
+    ${row('考點盲點', x.blind, 'w')}
+    ${Array.isArray(x.examples) && x.examples.length ? `<span class="lab">可套用遷移例句</span>${map(x.examples, e => `<p class="eg">${e}</p>`)}` : ''}
+  </div>`)}` : ''}
+  ${Array.isArray(r.upgrades) && r.upgrades.length ? `<h3>重點語塊與選詞升級</h3><div class="cards">${map(r.upgrades, u => `<div>${u.plain ? `${u.plain} →<br>` : ''}<span class="better">${u.better || ''}</span><br>${u.note || ''}${u.colloc ? `｜搭配：${u.colloc}` : ''}${u.why ? `<br><span class="tag">${u.why}</span>` : ''}</div>`)}</div>` : ''}
+  ${r.prompt ? `<h3>讀後口說輸出</h3><div class="w"><b>${r.prompt.question || ''}</b>${r.prompt.starter ? `<br>起手式：${r.prompt.starter}` : ''}${r.prompt.avoid ? `<br>避開中式直譯：${r.prompt.avoid}` : ''}</div>` : ''}`);
+
+// 附錄：題目與解析（列印自動獨立分頁）；單字清單沿用 D.vocab
+const quiz = q => `<article><b>${q.q || ''}</b><div>${(q.options || []).join(' ｜ ')}</div><div>正解：<mark>${q.answer || ''}</mark></div>${q.evidence ? `<div>原文證據：${q.evidence}</div>` : ''}${q.explain ? `<div class="tag">解析：${q.explain}</div>` : ''}</article>`;
+const appendix = `<h3>A. 文法題</h3>${map(A.grammar, quiz)}<h3>B. 單字清單</h3><div class="vgrid">${map(D.vocab, t => map(t.words, w => `<div class="vcard"><b>${w.word || ''}</b>：${w.zh || ''}${w.colloc ? `｜${w.colloc}` : ''}${w.ex ? `<br><span class="tag">${w.ex}${w.exZh ? `（${w.exZh}）` : ''}</span>` : ''}</div>`))}</div><h3>C. 閱讀理解</h3>${map(A.reading, s => `<h3>${s.title || ''}</h3>${map(s.items, quiz)}`)}`;
+
+const parts = [
+  ['文法', '第一部分｜文法實驗室', grammar, ''],
+  ['單字', '第二部分｜核心單字', vocab, ''],
+  ['精讀', '第三部分｜精讀拆解', reading, ''],
+  ['附錄', '附錄｜題庫與解析', appendix, 'appendix-sec']
+];
+document.getElementById('app').innerHTML =
+  `<div id="top"></div><h1>${D.title || '英文讀寫教練講義'}</h1><p class="intro">${D.intro || ''}</p>${dash}` +
+  `<nav>${map(parts, (p, i) => `<a href="#s${i}">${p[0]}</a>`)}<button class="print-btn" onclick="window.print()">列印／存 PDF</button></nav>` +
+  map(parts, (p, i) => `<section class="${p[3]}"><h2 id="s${i}">${p[1]}</h2>${p[2]}</section>`) +
+  `<a class="back-top" href="#top">↑ 回到頂部</a>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,2307 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_0_busker",
+      "word": "busker",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a musician or performer who plays in public places for tips",
+      "zhDef": "街頭藝人",
+      "collocation": "street busker",
+      "synonyms": [
+        "street performer",
+        "busking musician"
+      ],
+      "exampleEn": "A sax busker near the ferry pier got half the evening crowd tapping their feet.",
+      "exampleZh": "渡輪碼頭旁有個薩克斯風街頭藝人，讓一半下班路人都在跟著打拍子。",
+      "normKey": "busker",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_1_pocket_change",
+      "word": "pocket change",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "small coins carried loosely in one's pocket or bag",
+      "zhDef": "零錢、口袋硬幣",
+      "collocation": "drop spare pocket change",
+      "synonyms": [
+        "loose coins",
+        "spare change"
+      ],
+      "exampleEn": "Does anyone still carry actual pocket change besides drivers at old toll booths?",
+      "exampleZh": "除了在舊收費站的駕駛以外，現在還有人會帶真的零錢嗎？",
+      "normKey": "pocket change",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_2_scramble",
+      "word": "scramble",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "to rush awkwardly or desperately to find or complete something",
+      "zhDef": "倉促拼湊、手忙腳亂趕辦",
+      "collocation": "scramble for a backup plan",
+      "synonyms": [
+        "rush",
+        "hurry"
+      ],
+      "exampleEn": "We had to scramble for a rainy-day cafe after the park picnic got cancelled.",
+      "exampleZh": "公園野餐取消後，我們只好手忙腳亂臨時找一間雨天咖啡廳。",
+      "normKey": "scramble",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_3_leverage",
+      "word": "leverage",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "strategic advantage or influence used to achieve a desired outcome",
+      "zhDef": "談判籌碼、影響力",
+      "collocation": "negotiation leverage",
+      "synonyms": [
+        "influence",
+        "bargaining power"
+      ],
+      "exampleEn": "Documented performance metrics give employees stronger leverage during annual compensation reviews.",
+      "exampleZh": "有紀錄的績效數據能讓員工在年度調薪面談中擁有更大的談判籌碼。",
+      "normKey": "leverage",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_4_benchmark",
+      "word": "benchmark",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "a clear standard or reference point against which results are measured",
+      "zhDef": "衡量基準、參考標準",
+      "collocation": "set a clear benchmark",
+      "synonyms": [
+        "standard",
+        "yardstick"
+      ],
+      "exampleEn": "Industry salary surveys provide an objective benchmark for evaluating proposed pay adjustments.",
+      "exampleZh": "產業薪資調查能為評估調薪提案提供客觀的衡量基準。",
+      "normKey": "benchmark",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_5_uncompensated",
+      "word": "uncompensated",
+      "pos": "adj.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "not paid or rewarded for work, effort, or time invested",
+      "zhDef": "未獲報酬的、無償的",
+      "collocation": "uncompensated overtime",
+      "synonyms": [
+        "unpaid",
+        "unrewarded"
+      ],
+      "exampleEn": "Prolonged uncompensated responsibilities gradually undermine motivation across high-performing teams.",
+      "exampleZh": "長期未獲報酬的額外職責，會逐漸削弱高績效團隊的工作動機。",
+      "normKey": "uncompensated",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_6_vendor",
+      "word": "vendor",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "a company or person that supplies goods or services to an organization",
+      "zhDef": "供應商、外包廠商",
+      "collocation": "external print vendor",
+      "synonyms": [
+        "supplier",
+        "contractor"
+      ],
+      "exampleEn": "Please notify the logistics vendor immediately if the delivery address changes before noon.",
+      "exampleZh": "若送貨地址在中午之前有異動，請立即通知物流供應商。",
+      "normKey": "vendor",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_7_handover",
+      "word": "handover",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "the organized transfer of tasks, files, or responsibility to another person",
+      "zhDef": "交接、移交",
+      "collocation": "smooth project handover",
+      "synonyms": [
+        "transfer",
+        "transition"
+      ],
+      "exampleEn": "A written checklist ensures a smooth handover whenever a colleague takes extended leave.",
+      "exampleZh": "書面檢核表能確保同事請長假時工作交接順暢。",
+      "normKey": "handover",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_8_deliverable",
+      "word": "deliverable",
+      "pos": "n.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "a concrete item, document, or result promised as part of a project",
+      "zhDef": "交付項目、約定產出",
+      "collocation": "key project deliverables",
+      "synonyms": [
+        "output",
+        "milestone item"
+      ],
+      "exampleEn": "All Phase Two deliverables must receive client sign-off prior to final billing.",
+      "exampleZh": "第二階段所有交付項目都必須在最終請款前獲得客戶簽核。",
+      "normKey": "deliverable",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_9_ballpark",
+      "word": "ballpark",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "approximately accurate; giving a rough estimate rather than an exact number",
+      "zhDef": "大概的、粗估的",
+      "collocation": "ballpark figure",
+      "synonyms": [
+        "approximate",
+        "rough"
+      ],
+      "exampleEn": "Just send me a ballpark timeline today so I can brief the team before lunch.",
+      "exampleZh": "今天先丟個大概的時程給我就好，這樣午飯前我才能跟團隊簡報。",
+      "normKey": "ballpark",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_10_glitch",
+      "word": "glitch",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "a minor, usually temporary malfunction in software or equipment",
+      "zhDef": "小故障、系統小錯誤",
+      "collocation": "fix a minor glitch",
+      "synonyms": [
+        "bug",
+        "hiccup"
+      ],
+      "exampleEn": "Wait two minutes before refreshing—the checkout page just hit a tiny glitch.",
+      "exampleZh": "等兩分鐘再重新整理吧，結帳頁面剛剛碰到一個小故障。",
+      "normKey": "glitch",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261222_11_reconcile",
+      "word": "reconcile",
+      "pos": "v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "to check and make two sets of numbers, accounts, or records match accurately",
+      "zhDef": "核對一致、對帳",
+      "collocation": "reconcile monthly statements",
+      "synonyms": [
+        "balance",
+        "align"
+      ],
+      "exampleEn": "Finance will reconcile the invoice totals against the updated purchase order this afternoon.",
+      "exampleZh": "財務部門將於今天下午核對發票總額與更新後的採購單是否一致。",
+      "normKey": "reconcile",
+      "addedDate": "2026-12-22",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261222_1",
+        "savedAt": "2026-12-22",
+        "title": "No Coins Left: How Street Performers Adapted to a Tap-to-Pay World",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261222_1"
+      },
+      {
+        "id": "reading_20261222_2",
+        "savedAt": "2026-12-22",
+        "title": "Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261222_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261222_1",
+        "savedAt": "2026-12-22",
+        "title": "Sorting Out the Vendor Slip Before Launch in Brooklyn",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "資深工程師（35–42歲，Brooklyn） vs. 自由接案者（26–38歲）",
+            "friction_or_goal": "外包廠商延誤交件，兩人要釐清目前卡關點並拍板替代時程。",
+            "vibe": "犀利剖析 (Investigative)"
+          },
+          "title": "Sorting Out the Vendor Slip Before Launch in Brooklyn",
+          "track": "TOEIC",
+          "level": "B1",
+          "register_tone": "職場進度對齊 · 務實直球",
+          "grammar_ids": [
+            "G02"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Toby",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Maeve",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hey Maeve, quick check before stand-up. Our Brooklyn print vendor was supposed to send the final packaging files on Tuesday, and we're still waiting on Thursday morning. Are they actively updating the barcode layout right now, or did the whole handover just stall after the price quote went out?",
+              "zh": "嘿 Maeve，晨會前快速確認一下。布魯克林那家印刷外包商原本週二該交最終包裝檔，但今天都週四早上了我們還在等。他們現在是在更新條碼排版，還是報價出去後整個交接就卡住了？",
+              "cloze_words": [
+                "still waiting",
+                "actively updating"
+              ],
+              "pronunciation_breakdown": "🎧 was supposed to 連讀成 /wəz səˈpoʊst tə/，t 常吃音。",
+              "portable_pattern": {
+                "grammar_tag": "#G02_進行式現況",
+                "grammar_node_id": "G02",
+                "formula": "be actively + V-ing right now",
+                "why_used_zh": "用進行式抓出「此刻到底有沒有在動」。",
+                "anti_literal_tip_zh": "問現在進度用 are they updating，別只問 do they update。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Is IT actively checking the server right now?",
+                    "zh": "IT 現在正在檢查伺服器嗎？"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I'm still waiting for the bus at the corner.",
+                    "zh": "我還在轉角等公車。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The vendor _____ the layout right now while we wait for approval.",
+                "options": [
+                  "updates",
+                  "is updating",
+                  "updated",
+                  "has update"
+                ],
+                "answerIndex": 1,
+                "tip": "right now 搭配現在進行式 is updating。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "I spoke with their account lead an hour ago, and they're not cutting corners—they actually spotted a colour mismatch on the label draft yesterday afternoon. Rather than rushing out a faulty batch, they held the file while their designer fixes the shade. To be fair, they probably should've flagged that earlier instead of leaving your inbox silent.",
+              "zh": "我一小時前跟他們的業務窗口聊過，他們並不是在偷工減料——其實他們昨天下午發現標籤初稿有色差。與其趕出一批有瑕疵的貨，他們先扣住檔案讓設計師調整色號。說真的，他們確實該早點講一聲，而不是讓你信箱一直沒消息。",
+              "cloze_words": [
+                "cutting corners",
+                "colour mismatch"
+              ],
+              "pronunciation_breakdown": "🎧 should've flagged 弱讀成 /ˈʃʊdəv flæɡd/。",
+              "portable_pattern": {
+                "grammar_tag": "#G02_過去事實vs進行",
+                "grammar_node_id": "G02",
+                "formula": "spotted (過去事實) vs. they're not V-ing (當前狀態)",
+                "why_used_zh": "先否定對方猜測，再用過去式交代確切原因。",
+                "anti_literal_tip_zh": "偷工減料道地說法是 cut corners，別說 steal work。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "We're not cutting corners; we simply split the work in two.",
+                    "zh": "我們沒偷工減料，只是把工作拆成兩段。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "He spotted a small scratch right before leaving.",
+                    "zh": "他出門前剛好發現一個小刮痕。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Their team _____ a colour error during yesterday's review.",
+                "options": [
+                  "spots",
+                  "spotted",
+                  "is spotting",
+                  "will spot"
+                ],
+                "answerIndex": 1,
+                "tip": "yesterday's review 鎖定過去簡單式 spotted。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Okay, that actually makes sense, though I still need a ballpark figure on time so I don't surprise the client at noon. If they upload the corrected draft by three o'clock today, can we keep Friday's shipping window open? Or are we looking at pushing the whole delivery into next Monday?",
+              "zh": "好，這樣講就合理多了，不過我中午報告前還是需要一個大概的時間範圍，才不會讓客戶傻眼。如果他們今天下午三點前上傳修正稿，我們還能保住週五的出貨時段嗎？還是得把整個交期延到下週一？",
+              "cloze_words": [
+                "ballpark figure",
+                "shipping window"
+              ],
+              "pronunciation_breakdown": "🎧 ballpark figure 中 k 與 f 連接輕停，語速快易糊。",
+              "portable_pattern": {
+                "grammar_tag": "#G02_未來推估進行",
+                "grammar_node_id": "G02",
+                "formula": "Are we looking at + V-ing?",
+                "why_used_zh": "商務確認「是不是要面臨某種結果」超道地。",
+                "anti_literal_tip_zh": "大概數字用 ballpark figure，別只說 guess number。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Give me a ballpark figure for the venue cost.",
+                    "zh": "給我一個場地費的大概數字。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Are we looking at leaving before seven?",
+                    "zh": "我們是不是七點前就要出門？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Are we looking at _____ the launch until next Monday?",
+                "options": [
+                  "push",
+                  "pushing",
+                  "pushed",
+                  "to push"
+                ],
+                "answerIndex": 1,
+                "tip": "look at 後面為介係詞結構，接動名詞 pushing。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Friday's still safe as long as they hit three o'clock—I'll stay on their back until the proof lands in my drive. Once I've checked the Pantone swatch, I'll forward the clean sign-off straight to your team. Let's call it a day on the panic emails and regroup at three-thirty sharp.",
+              "zh": "只要他們三點準時交，週五就還來得及——檔案進我雲端之前我會盯緊他們。我確認完潘通色票，就會把最終核可檔直接轉給你們團隊。先別再狂寄緊急信了，我們三點半準時再對一次。",
+              "cloze_words": [
+                "hit three o'clock",
+                "call it a day"
+              ],
+              "pronunciation_breakdown": "🎧 call it a day 連讀成 /ˈkɔːlɪtə deɪ/，t 輕拍化。",
+              "portable_pattern": {
+                "grammar_tag": "#G02_現在簡單條件",
+                "grammar_node_id": "G02",
+                "formula": "as long as + S + V(現在式), S + will + V",
+                "why_used_zh": "只要條件達成就能保住時程，商務收尾萬用。",
+                "anti_literal_tip_zh": "今日先到此為止用 call it a day。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "We can keep the slot as long as payment arrives today.",
+                    "zh": "只要今天入帳，我們就能保留名額。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Let's call it a day and grab dinner downstairs.",
+                    "zh": "今天就先這樣，下樓吃晚餐吧。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Friday remains safe as long as the vendor _____ the 3 p.m. target.",
+                "options": [
+                  "hit",
+                  "hits",
+                  "will hit",
+                  "hitting"
+                ],
+                "answerIndex": 1,
+                "tip": "as long as 條件子句表達未來，動詞用現在簡單式 hits。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "cutting corners",
+              "lemma": "cut corners",
+              "pos": "phr.",
+              "zh": "偷工減料",
+              "collocation": "not cutting corners",
+              "casual_alt": "doing cheap work",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G02",
+              "why_used_zh": "比 doing cheap work 道地非常多。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "ballpark figure",
+              "lemma": "ballpark figure",
+              "pos": "n.",
+              "zh": "粗估數字、大概範圍",
+              "collocation": "need a ballpark figure",
+              "casual_alt": "rough guess",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G02",
+              "why_used_zh": "美式職場高頻詞，講預算與時間皆可用。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "call it a day",
+              "lemma": "call it a day",
+              "pos": "phr.",
+              "zh": "先到此為止、收工",
+              "collocation": "call it a day on emails",
+              "casual_alt": "stop for now",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G02",
+              "why_used_zh": "自然緩和緊張氣氛，結束某段討論。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why has the print vendor delayed sending the final packaging files?",
+              "options": [
+                "They are still waiting for Brooklyn office keys.",
+                "They found a colour discrepancy on the label draft.",
+                "Toby rejected their original price quote on Tuesday.",
+                "Maeve asked them to cancel the barcode layout."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "When is the delivery likely to be pushed if the vendor misses 3:00 p.m.?",
+              "options": [
+                "Thursday noon",
+                "Friday morning",
+                "Next Monday",
+                "The end of the month"
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What will Toby and Maeve do at 3:30 p.m.?",
+              "options": [
+                "Send another round of urgent emails to the client.",
+                "Check back in together after the 3:00 p.m. upload target.",
+                "Visit the vendor's warehouse in person.",
+                "Approve a faulty batch to save time."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Vendor Delay Check-in",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Original deadline: ",
+                "blank_answer": "Tuesday",
+                "accepted_variants": [
+                  "tuesday"
+                ],
+                "suffix": "",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Issue spotted: label ",
+                "blank_answer": "colour",
+                "accepted_variants": [
+                  "color"
+                ],
+                "suffix": " mismatch",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Upload target today: ",
+                "blank_answer": "three",
+                "accepted_variants": [
+                  "3",
+                  "3:00"
+                ],
+                "suffix": " o'clock",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Follow-up meeting: ",
+                "blank_answer": "three-thirty",
+                "accepted_variants": [
+                  "3:30"
+                ],
+                "suffix": " sharp",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "cutting corners",
+              "note_zh": "偷工減料，職場否認疏失常用。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "ballpark figure",
+              "note_zh": "請求粗估時間或預算。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "call it a day",
+              "note_zh": "適時收尾、停止無效焦慮。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "ballpark figure",
+              "meaning_zh": "大概數字、粗估範圍",
+              "tone_tag": "美式職場",
+              "plain_alt": "rough number",
+              "prompt_en": "Can you give me a ballpark figure for the repairs?",
+              "prompt_zh": "維修費大概是多少？",
+              "reply_en": "Probably around four hundred, give or take fifty.",
+              "reply_zh": "大概四百左右，上下差個五十。"
+            },
+            {
+              "phrase": "cut corners",
+              "meaning_zh": "偷工減料",
+              "tone_tag": "通用口語",
+              "plain_alt": "skip important steps",
+              "prompt_en": "Why did the new chair break so fast?",
+              "prompt_zh": "新椅子怎麼這麼快壞？",
+              "reply_en": "I bet the factory cut corners on the screws.",
+              "reply_zh": "我敢說工廠在螺絲上偷工減料。"
+            },
+            {
+              "phrase": "call it a day",
+              "meaning_zh": "先到此為止、下班",
+              "tone_tag": "通用口語",
+              "plain_alt": "stop working now",
+              "prompt_en": "It's already seven-thirty—should we keep editing?",
+              "prompt_zh": "都七點半了還要繼續改嗎？",
+              "reply_en": "Nah, let's call it a day and finish fresh tomorrow.",
+              "reply_zh": "不用了，今天先這樣，明天再接。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "was supposed to",
+              "sound_hint": "wəz-sə-POH-stə",
+              "tip_zh": "to 弱讀，ed 與 t 合併輕滑過。"
+            },
+            {
+              "phrase": "should've flagged",
+              "sound_hint": "SHOOD-əv flagged",
+              "tip_zh": "have 縮成弱讀 /əv/，別聽成 of。"
+            },
+            {
+              "phrase": "call it a day",
+              "sound_hint": "KAW-li-tə-DAY",
+              "tip_zh": "四個單字連成單一節拍。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "To be fair...",
+              "explanation_zh": "先替對方講公道話，再點出對方確實疏漏之處。"
+            },
+            {
+              "signal": "as long as...",
+              "explanation_zh": "條件轉折：把危機收斂成單一可控門檻。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261222_2",
+        "savedAt": "2026-12-22",
+        "title": "Flaked Out Again: A Cape Town Backup Braai",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "退休爸媽（Kieran，65–72歲，愛吐槽） vs. 成年子女（Marcus，24–32歲，易緊張）",
+            "friction_or_goal": "Marcus 週末臨時被放鴿子很懊惱，爸媽輕鬆吐槽並提議在家烤肉當備案。",
+            "vibe": "走心深聊 (Heartfelt & Candid)"
+          },
+          "title": "Flaked Out Again: A Cape Town Backup Braai",
+          "track": "CASUAL",
+          "level": "B2",
+          "register_tone": "家庭日常聊天 · 幽默暖心",
+          "grammar_ids": [
+            "G01"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Kieran",
+              "accent": "en-ZA",
+              "accent_label": "🇿🇦 南非"
+            },
+            "B": {
+              "name": "Marcus",
+              "accent": "en-ZA",
+              "accent_label": "🇿🇦 南非"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Howzit, Marcus—you look like someone just cancelled your whole weekend. Let me guess, your hiking mate sent a last-minute message blaming a sudden headache? That always leaves you pacing around the kitchen with two backpacks already packed.",
+              "zh": "嗨 Marcus，你看起來像有人剛取消了你整個週末。我猜一下，你那位爬山朋友是不是又臨時傳訊說突然頭痛？那總是害你背著兩個已經收好的背包在廚房繞圈圈。",
+              "cloze_words": [
+                "last-minute message",
+                "pacing around"
+              ],
+              "pronunciation_breakdown": "🎧 howzit 是南非超常見打招呼，連唸成 /ˈhaʊzɪt/。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_受詞補語",
+                "grammar_node_id": "G01",
+                "formula": "leave + O + V-ing",
+                "why_used_zh": "表達「讓某人處於一直做某事的狀態」。",
+                "anti_literal_tip_zh": "別說 make you keep walk，直接用 leave you pacing。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "The cancelled train left us waiting on the platform.",
+                    "zh": "停駛的火車害我們在月台乾等。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "The vague brief left everyone guessing the deadline.",
+                    "zh": "模糊的簡報讓大家只能亂猜截止日。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The sudden cancellation left Marcus _____ around the kitchen.",
+                "options": [
+                  "pace",
+                  "pacing",
+                  "paced",
+                  "to pacing"
+                ],
+                "answerIndex": 1,
+                "tip": "leave + O + V-ing 表示持續進行的動作狀態。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Ha, spot on—he literally bailed twenty minutes ago while I was lacing up my boots. I kept my whole Saturday clear just for Table Mountain, and now the quiet flat makes me restless. I honestly hate scrambling for a backup plan at nine in the morning.",
+              "zh": "哈哈，全中——他二十分鐘前才放我鴿子，我那時候鞋帶都綁好了。我為了桌山把整個週六都空出來，現在安靜的公寓反而讓我坐立難安。我真的很討厭早上九點才急著找備案。",
+              "cloze_words": [
+                "kept my whole",
+                "scrambling for"
+              ],
+              "pronunciation_breakdown": "🎧 spot on 南非與英式語氣都愛重讀兩個字。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_受詞補語形容詞",
+                "grammar_node_id": "G01",
+                "formula": "keep + O + adj. / make + O + adj.",
+                "why_used_zh": "一口氣描繪維持某狀態（keep clear）或引發情緒（makes me restless）。",
+                "anti_literal_tip_zh": "別直譯 make me cannot sit，直接用 makes me restless。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "I keep Sunday afternoons clear for laundry.",
+                    "zh": "我把週日下午空出來洗衣服。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "Clear notes keep the whole project smooth.",
+                    "zh": "清楚的筆記讓整個專案順暢。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The quiet apartment makes me feel _____ on Saturday morning.",
+                "options": [
+                  "restless",
+                  "restlessly",
+                  "restlessness",
+                  "rest"
+                ],
+                "answerIndex": 0,
+                "tip": "make + O + feel + adj.，接形容詞 restless。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Relax, boykie—you don't need a mountain to rescue a Saturday. I'm lighting a braai in the backyard now-now, and your mum already found two spare camping chairs in the garage. Come over, grab a cold drink, and let the morning disappointment blow over.",
+              "zh": "放輕鬆啦——不用非得爬山才能拯救週六。我等一下就在後院起火烤肉了，你媽已經在車庫翻出兩張備用露營椅。過來喝杯冰飲料，讓早上的掃興感慢慢過去。",
+              "cloze_words": [
+                "lighting a braai",
+                "blow over"
+              ],
+              "pronunciation_breakdown": "🎧 now-now 在南非英語指「等一下／待會就做」。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_發現狀態補語",
+                "grammar_node_id": "G01",
+                "formula": "let + O + V(原形)",
+                "why_used_zh": "讓情緒自然淡去，口語非常溫柔有力。",
+                "anti_literal_tip_zh": "讓不高興的事過去，用 blow over 最道地。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Give it an hour and the frustration will blow over.",
+                    "zh": "給它一小時，煩躁感就會過去。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "Let the minor misunderstanding blow over naturally.",
+                    "zh": "讓這場小誤會自然過去吧。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Just give yourself time and let the disappointment _____.",
+                "options": [
+                  "blows over",
+                  "blow over",
+                  "blowing over",
+                  "blew over"
+                ],
+                "answerIndex": 1,
+                "tip": "使役動詞 let + O 後接原形動詞 blow。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "You know what, that actually sounds ten times better than arguing with crowds on a trail. I'll find something tasty at the corner bakery and pop by before noon. Thanks for making a messy morning feel oddly calm.",
+              "zh": "說真的，這聽起來比在步道上跟人擠人好十倍。我去轉角烘焙坊買點好吃的，中午前過去。謝謝你讓這個亂糟糟的早上莫名平靜下來。",
+              "cloze_words": [
+                "pop by before",
+                "feel oddly calm"
+              ],
+              "pronunciation_breakdown": "🎧 make a messy morning feel... 連讀注意 morning 與 feel 節奏。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_make_O_V_adj",
+                "grammar_node_id": "G01",
+                "formula": "make + O + feel + adj.",
+                "why_used_zh": "G01 經典句型，表達某事帶來的情感轉變。",
+                "anti_literal_tip_zh": "順道過去拜訪說 pop by，比 go to your home 自然。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "A short walk always makes a busy afternoon feel calm.",
+                    "zh": "散個小步總能讓忙碌的下午變平靜。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I'll pop by your desk right after lunch.",
+                    "zh": "午飯後我順道去你位子找你。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Thanks for making a stressful week _____ manageable.",
+                "options": [
+                  "feels",
+                  "feel",
+                  "feeling",
+                  "felt"
+                ],
+                "answerIndex": 1,
+                "tip": "make + O + 原形動詞 feel。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "bailed",
+              "lemma": "bail",
+              "pos": "v.",
+              "zh": "臨時放鴿子、退出",
+              "collocation": "bailed twenty minutes ago",
+              "casual_alt": "cancelled suddenly",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G01",
+              "why_used_zh": "日常吐槽朋友爽約最常見的動詞。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "scrambling for",
+              "lemma": "scramble",
+              "pos": "v.",
+              "zh": "倉促拼湊、手忙腳亂找",
+              "collocation": "scramble for a backup plan",
+              "casual_alt": "hurry to find",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G01",
+              "why_used_zh": "比 hurry to find 更有手忙腳亂畫面感。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "blow over",
+              "lemma": "blow over",
+              "pos": "phr. v.",
+              "zh": "風波過去、不再放在心上",
+              "collocation": "let disappointment blow over",
+              "casual_alt": "go away",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G01",
+              "why_used_zh": "形容情緒或小風波自然散去。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "What originally ruined Marcus's Saturday morning?",
+              "options": [
+                "His hiking boots broke on the trail.",
+                "His friend cancelled their Table Mountain hike at the last minute.",
+                "Heavy rain closed the backyard in Cape Town.",
+                "The bakery ran out of breakfast sandwiches."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What backup plan does Kieran suggest?",
+              "options": [
+                "Driving to another mountain alone",
+                "Hosting a backyard braai at home",
+                "Going straight back to sleep until Sunday",
+                "Booking a hotel downtown"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Spoken Idioms & Linking",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Friend cancelled suddenly: he ",
+                "blank_answer": "bailed",
+                "accepted_variants": [
+                  "bailed"
+                ],
+                "suffix": " twenty minutes ago",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Rushing for plan B: ",
+                "blank_answer": "scrambling",
+                "accepted_variants": [
+                  "scrambling"
+                ],
+                "suffix": " for a backup plan",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "SA BBQ word: lighting a ",
+                "blank_answer": "braai",
+                "accepted_variants": [
+                  "braai"
+                ],
+                "suffix": " in the backyard",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Stop by casually: ",
+                "blank_answer": "pop by",
+                "accepted_variants": [
+                  "pop by"
+                ],
+                "suffix": " before noon",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "Howzit",
+              "note_zh": "南非日常問候語，等同 How's it going。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "now-now",
+              "note_zh": "南非英語指「等一下、待會很快」。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "trap",
+              "exact_quote": "blow over",
+              "note_zh": "連音成 /bloʊˈoʊvər/，指風波消散。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "bail on someone",
+              "meaning_zh": "臨時放人鴿子",
+              "tone_tag": "口語吐槽",
+              "plain_alt": "cancel on someone",
+              "prompt_en": "Are we still meeting Sam for lunch?",
+              "prompt_zh": "我們還跟 Sam 吃午餐嗎？",
+              "reply_en": "Nope, he bailed ten minutes ago—work blew up.",
+              "reply_zh": "沒了，他十分鐘前放我鴿子，說工作炸了。"
+            },
+            {
+              "phrase": "blow over",
+              "meaning_zh": "過去、平息下來",
+              "tone_tag": "通用口語",
+              "plain_alt": "pass naturally",
+              "prompt_en": "Is your boss still mad about the typo?",
+              "prompt_zh": "你主管還在氣那個錯字嗎？",
+              "reply_en": "Nah, it blew over by the end of the afternoon.",
+              "reply_zh": "沒了，下午結束前就沒事了。"
+            },
+            {
+              "phrase": "pop by",
+              "meaning_zh": "順道過來一下",
+              "tone_tag": "英/澳/南非",
+              "plain_alt": "visit briefly",
+              "prompt_en": "Want to pick up the charger tonight?",
+              "prompt_zh": "今晚要來拿充電器嗎？",
+              "reply_en": "Sure, I'll pop by right after dinner.",
+              "reply_zh": "好啊，吃完晚餐我順道過去。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "Howzit",
+              "sound_hint": "HOW-zit",
+              "tip_zh": "How is it 三字縮合為南非招牌招呼。"
+            },
+            {
+              "phrase": "pacing around",
+              "sound_hint": "PAY-sing ə-ROUND",
+              "tip_zh": "ng 與 a 順滑連音，語氣帶焦躁感。"
+            },
+            {
+              "phrase": "blow over",
+              "sound_hint": "BLOH-woh-vər",
+              "tip_zh": "o 接 o 出現自然 /w/ 滑音。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Relax, boykie...",
+              "explanation_zh": "爸爸用輕鬆稱呼打斷焦慮，帶出備案。"
+            },
+            {
+              "signal": "You know what...",
+              "explanation_zh": "Marcus 放下懊惱，轉念接受後院烤肉。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261222_1",
+        "savedAt": "2026-12-22",
+        "title": "Two Dashboards, One Missing Tuesday in Boston",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "資深業務總監（Liam，45歲，隨性樂觀） vs. 數據分析師（Mateo，27–35歲，注重細節）",
+            "friction_or_goal": "新舊系統切換出現數據落差，兩人要在 Boston 客戶早會前現場救火。",
+            "vibe": "英式冷幽默 (Dry Humor)"
+          },
+          "episode_title": "Two Dashboards, One Missing Tuesday in Boston",
+          "mode": "single",
+          "register_tone": "職場救火微短劇 · 冷幽默",
+          "speakers": {
+            "A": {
+              "name": "Liam",
+              "gender": "M",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Mateo",
+              "gender": "M",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "target_words": [
+            "glitch",
+            "rollback",
+            "reconcile"
+          ],
+          "target_idioms": [
+            "bit of a faff",
+            "ring a bell"
+          ],
+          "grammar_ids": [
+            "G03"
+          ],
+          "core_idiom": {
+            "phrase": "bit of a faff",
+            "zh_def": "有點麻煩又折騰人的事",
+            "register_contrast": "普通平替：a bit annoying / troublesome",
+            "collocation_chunk": "a bit of a faff to fix"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "ring a bell",
+              "nuance_zh": "聽起來耳熟、有印象",
+              "plain_alt": "sound familiar",
+              "collocation_chunk": "does that ring a bell"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "輕鬆催促",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Morning Mateo—Boston client dial-in starts in twenty minutes. The new sales dashboard looks super slick!",
+              "zh": "早啊 Mateo，波士頓客戶二十分鐘後就要連線了。新的業績儀表板看起來超讚！"
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "冷面幽默",
+              "acting_cue_zh": "語速平穩略帶無奈，重讀 glitch 與 vanished。",
+              "l2_anti_literal_hint": "別把系統小故障說成 small broken，道地說 glitch。",
+              "en": "Lovely colours, yes—sadly a tiny glitch has wiped Tuesday's totals. We've had to freeze the live feed.",
+              "zh": "配色確實很美，但可惜一個小故障把週二總額抹掉了。我們已經先凍結即時資料了。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "瞬間緊張",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Wait, Tuesday vanished? Can we just flash last night's spreadsheet and hope nobody checks the timestamp?",
+              "zh": "等等，週二不見了？我們能先秀昨晚的試算表，希望沒人看時間戳記嗎？"
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "客氣反問",
+              "acting_cue_zh": "語氣禮貌但堅定，反問句尾微上揚。",
+              "l2_anti_literal_hint": "對帳用 reconcile，別直譯成 match money book。",
+              "en": "Bold strategy, though their CFO spots missing numbers fast. I've already begun a quick rollback to reconcile the export.",
+              "zh": "這招挺大膽的，不過他們財務長抓漏超快。我已經開始做快速回滾來核對匯出資料了。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "鬆口氣問",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Appreciate that—does the old CSV export still have Tuesday? Need a quick heads up before I talk.",
+              "zh": "謝了——舊版 CSV 匯出裡還有週二嗎？我開口前先給我個心理準備。"
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "淡定收尾",
+              "acting_cue_zh": "語氣輕鬆带自嘲，重讀 faff。",
+              "l2_anti_literal_hint": "有點折騰用 bit of a faff，英式職場超道地。",
+              "en": "Yes, Tuesday's safe there—it's a bit of a faff, honestly, and does the test account ring a bell? That caused the duplicate.",
+              "zh": "有，週二在那裡好好的——說真的挺折騰人的，對了測試帳號聽起來耳熟嗎？就是它造成重複寫入的。"
+            }
+          ],
+          "episode_summary": "波士頓客戶連線前二十分鐘，新儀表板因小故障弄丟週二數據；Mateo 已啟動回滾核對舊檔，並抓出測試帳號是禍首。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Oh no—that test account was mine! Fix it quietly and coffee's on me for a week.",
+            "zh": "糟了——那個測試帳號是我的！安靜幫我修好，這禮拜咖啡我請。"
+          },
+          "curated_picks": []
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261222_1": {
+      "_angle_card": {
+        "tension": "無現金支付讓生活變快了，卻讓街頭藝人的「順手投零錢」衝動瞬間歸零。",
+        "tone": "witty, observant cultural newsletter column (warm, concrete, zero preachy ending)"
+      },
+      "title": "No Coins Left: How Street Performers Adapted to a Tap-to-Pay World",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "文化觀察專欄 · 輕鬆帶畫面感",
+      "grammar_ids": [
+        "G03"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Five years ago,",
+            "passing a violinist in a subway tunnel",
+            "almost guaranteed",
+            "the clink of loose coins."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "五年前，/ 經過地鐵通道的小提琴手 / 幾乎保證了 / 零錢清脆的碰撞聲。",
+          "nat_zh": "五年前，走過地鐵通道裡的小提琴手旁邊，幾乎都能聽到銅板叮噹落下的聲音。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Today, most commuters",
+            "have already switched",
+            "to phone wallets",
+            "and forgotten what a two-dollar coin feels like."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "今天，多數通勤族 / 已經切換 / 到手機錢包 / 並且忘了兩元硬幣摸起來什麼感覺。",
+          "nat_zh": "現在多數通勤族早就改用手機感應付款，連硬幣摸起來什麼感覺都快忘了。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "For street buskers,",
+            "that quiet shift",
+            "has wiped out",
+            "the easiest tip of all:",
+            "the spare change at the bottom of a coat pocket."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "對街頭藝人來說，/ 那個安靜的轉變 / 已經抹掉 / 最容易得到的小費：/ 外套口袋底部剩下的零錢。",
+          "nat_zh": null,
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Before contactless cards took over,",
+            "a passerby could drop a coin",
+            "without breaking stride."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在感應卡接管之前，/ 路人可以丟下一枚硬幣 / 不需要打斷腳步。",
+          "nat_zh": "在感應卡普及之前，路人不用停下腳步就能順手丟個銅板。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Tipping was an impulse,",
+            "not a checkout process."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "給小費是一種衝動，/ 而不是結帳流程。",
+          "nat_zh": null,
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Once a card reader or QR sticker replaces the open guitar case,",
+            "the moment turns slightly awkward."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "一旦讀卡機或 QR 貼紙取代敞開的吉他盒，/ 那個瞬間變得有點尷尬。",
+          "nat_zh": null,
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "People stop,",
+            "unlock their screens,",
+            "and wonder if tapping five dollars feels too generous",
+            "or two dollars looks cheap."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "人們停下來，/ 解鎖他們的螢幕，/ 然後疑惑感應五塊錢會不會太慷慨 / 或是兩塊錢看起來很小氣。",
+          "nat_zh": null,
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Still, veteran performers",
+            "have learned",
+            "a few clever fixes."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "不過，資深表演者 / 已經學到 / 幾個聰明的小解法。",
+          "nat_zh": null,
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Many now set a flat three-dollar tap",
+            "right beside a friendly sign",
+            "that leaves the old hat out for tourists."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "許多人現在設定固定三元感應 / 就在友善標牌旁邊 / 把舊帽子留給觀光客。",
+          "nat_zh": "現在很多人會把感應金額直接設成固定三美元，旁邊仍擺著舊帽子給觀光客投現。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "By the time they had switched",
+            "to preset amounts,",
+            "weekend tips climbed back up—",
+            "even if the clink never did."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "等到他們已經切換 / 到預設金額時，/ 週末小費又爬回來了——/ 即使叮噹聲再也沒有。",
+          "nat_zh": "自從改成預設金額後，週末小費收入就慢慢回升了——只是再也聽不見銅板聲。",
+          "g": [
+            "G03"
+          ]
+        }
+      ],
+      "summary_zh": "手機錢包讓路人少了順手丟零錢的衝動；街頭藝人改用固定金額感應與保留舊帽雙軌並行，才讓小費收入慢慢回溫。",
+      "highlights": [
+        {
+          "expr": "buskers",
+          "lemma": "busker",
+          "pos": "n.",
+          "zh": "街頭藝人",
+          "collocation": "street buskers",
+          "casual_alt": "street singers",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "專指在地鐵或廣場表演賺小費的藝人，最精準。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "wiped out",
+          "lemma": "wipe out",
+          "pos": "phr. v.",
+          "zh": "徹底抹掉、讓…歸零",
+          "collocation": "wipe out the easiest tip",
+          "casual_alt": "removed",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "比 removed 更有畫面感，強調一次歸零。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "without breaking stride",
+          "lemma": "break stride",
+          "pos": "phr.",
+          "zh": "不用打斷腳步、順勢不停",
+          "collocation": "drop a coin without breaking stride",
+          "casual_alt": "without stopping",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G03",
+          "why_used_zh": "生動描寫路人邊走邊投幣的流暢感。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "have already switched",
+          "lemma": "switch",
+          "pos": "v.",
+          "zh": "已經切換到（現在仍維持）",
+          "collocation": "switch to phone wallets",
+          "casual_alt": "changed before",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G03",
+          "why_used_zh": "G03 現在完成式，強調「已轉換且影響延續至今」。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "spare change",
+          "lemma": "spare change",
+          "pos": "n.",
+          "zh": "口袋裡剩下的零錢",
+          "collocation": "a pocket of spare change",
+          "casual_alt": "small money",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "英文說「多餘零錢」固定用 spare change。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "By the time they had switched",
+          "lemma": "switch",
+          "pos": "phr.",
+          "zh": "等到他們已經轉換完成時",
+          "collocation": "by the time + had + p.p.",
+          "casual_alt": "after they changed",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G03",
+          "why_used_zh": "G03 過去完成式，排定「先轉換、後回升」順序。",
+          "roles": [
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "用 2–3 句英文說說：你現在出門還會帶現金或零錢嗎？看到街頭藝人用 QR code 感應收小費感覺怎麼樣？",
+      "read_to_speak_starter": "Honestly, I've stopped carrying cash most days, so seeing a QR sticker feels...",
+      "read_to_speak_anti_literal_zh": "別直譯成 brush phone pay，道地說法是 tap to pay 或 use a phone wallet。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why does the author say tipping used to be an 'impulse'?",
+          "options": [
+            "Performers charged a fixed fee before every song.",
+            "Passersby could drop loose coins without stopping or unlocking a phone.",
+            "Subway stations banned digital payments until recently.",
+            "Tourists always preferred paying five dollars at a time."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "a passerby could drop a coin without breaking stride. Tipping was an impulse, not a checkout process.",
+          "logic_explanation_zh": "以前路人不用停步就能順手丟硬幣，像反射動作一樣自然。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What makes QR codes and card readers feel slightly awkward on the street?",
+          "options": [
+            "They make loud beeping noises that ruin the music.",
+            "They force pedestrians to stop and overthink how much to give.",
+            "Most commuters do not know how to unlock their screens.",
+            "Bank apps reject payments smaller than ten dollars."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "People stop, unlock their screens, and wonder if tapping five dollars feels too generous or two dollars looks cheap.",
+          "logic_explanation_zh": "掏手機讓人停下來思考金額合不合適，打破了原本的隨興。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "How did experienced buskers bring weekend tips back up?",
+          "options": [
+            "By removing every sign and asking only for bills.",
+            "By setting a simple fixed tap amount while keeping a hat for cash.",
+            "By refusing to play in subway tunnels during weekdays.",
+            "By streaming their concerts only on paid apps."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 8,
+          "evidence_quote": "Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists.",
+          "logic_explanation_zh": "固定三美元感應降低猶豫門檻，同時保留帽子給觀光客投現。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G03_現在完成式",
+          "formula": "S + have already + p.p.1 ... and + p.p.2",
+          "core_trunk_en": "Most commuters have switched to phone wallets.",
+          "core_trunk_zh": "多數通勤族已經改用手機錢包。",
+          "sentence_evolution": {
+            "basic_version": "Most commuters changed to phone wallets.",
+            "upgrade_steps_zh": [
+              "① 用 have switched 綁定過去動作與現在習慣",
+              "② 平行接 and forgotten 強化時間跨度"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Today, most commuters",
+              "zh": "今天，多數通勤族",
+              "role": "core"
+            },
+            {
+              "en": "have already switched to phone wallets",
+              "zh": "已經切換到手機錢包",
+              "role": "core"
+            },
+            {
+              "en": "and forgotten what a two-dollar coin feels like.",
+              "zh": "而且忘了硬幣摸起來的感覺",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用現在完成式交代「早就換了、現在依然如此」。",
+          "anti_literal_tip_zh": "表達「已經…而且影響至今」，別只用過去式。",
+          "grammar_tip_zh": "G03：have 後接兩個過去分詞 switched 和 forgotten。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Most friends have already switched to group calendars and stopped asking for dates.",
+              "zh": "多數朋友都改用共用行事曆，不再一直問日期了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "grammar_tag": "#G03_現在完成式影響",
+          "formula": "that quiet shift + has + wiped out + O",
+          "core_trunk_en": "That quiet shift has wiped out the easiest tip.",
+          "core_trunk_zh": "那個無聲的轉變抹掉了最容易得到的小費。",
+          "sentence_evolution": {
+            "basic_version": "That change removed easy tips.",
+            "upgrade_steps_zh": [
+              "① 用 has wiped out 強調至今仍造成的衝擊",
+              "② 用冒號補出 spare change 具體畫面"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "For street buskers,",
+              "zh": "對街頭藝人來說",
+              "role": "connector"
+            },
+            {
+              "en": "that quiet shift has wiped out the easiest tip of all:",
+              "zh": "那無聲轉變抹掉了最容易的小費",
+              "role": "core"
+            },
+            {
+              "en": "the spare change at the bottom of a coat pocket.",
+              "zh": "外套口袋底部的零錢",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "冒號後面給出具體物件，讓抽象趨勢瞬間有畫面。",
+          "anti_literal_tip_zh": "wipe out 指徹底歸零，比 delete 更適合真實情境。",
+          "grammar_tip_zh": "G03：主詞 that quiet shift 為單數，助動詞用 has。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Remote tools have wiped out the need for daily paper memos.",
+              "zh": "遠端工具徹底免除了每日紙本備忘錄的需求。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 9,
+          "grammar_tag": "#G03_過去完成式排序",
+          "formula": "By the time + S + had + p.p., S + V(過去式)",
+          "core_trunk_en": "Weekend tips climbed back up.",
+          "core_trunk_zh": "週末小費又爬回來了。",
+          "sentence_evolution": {
+            "basic_version": "They used fixed amounts, and tips went up.",
+            "upgrade_steps_zh": [
+              "① 用 By the time + had switched 排定先後",
+              "② 尾句 even if 補上俐落餘韻"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "By the time they had switched to preset amounts,",
+              "zh": "等到他們改用預設金額後",
+              "role": "connector"
+            },
+            {
+              "en": "weekend tips climbed back up—",
+              "zh": "週末小費又回升了",
+              "role": "core"
+            },
+            {
+              "en": "even if the clink never did.",
+              "zh": "即使銅板叮噹聲再也沒有",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "過去完成式清楚排出「先改做法，後有成果」。",
+          "anti_literal_tip_zh": "did 代替前文的 climbed back up，避免重複。",
+          "grammar_tip_zh": "G03：過去兩個動作分先後，先發生的用 had + p.p.。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "By the time we had fixed the checkout bug, sales climbed back up.",
+              "zh": "等我們修好結帳錯誤時，銷售額就回升了。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Five years ago, passing a violinist in a subway tunnel almost guaranteed the clink of loose coins. Today, most commuters have already switched to phone wallets and forgotten what a two-dollar coin feels like. For street buskers, that quiet shift has wiped out the easiest tip of all: the spare change at the bottom of a coat pocket.",
+          "zh": "五年前，走過地鐵通道裡的小提琴手旁邊，幾乎都能聽到銅板叮噹落下的聲音。現在多數通勤族早就改用手機感應付款，連硬幣摸起來什麼感覺都快忘了。對街頭藝人來說，那個安靜的轉變已經抹掉最容易得到的小費：外套口袋底部剩下的零錢。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Before contactless cards took over, a passerby could drop a coin without breaking stride. Tipping was an impulse, not a checkout process. Once a card reader or QR sticker replaces the open guitar case, the moment turns slightly awkward. People stop, unlock their screens, and wonder if tapping five dollars feels too generous or two dollars looks cheap.",
+          "zh": "在感應卡普及之前，路人不用停下腳步就能順手丟個銅板。給小費是一種衝動，而不是結帳流程。一旦讀卡機或 QR 貼紙取代敞開的吉他盒，那個瞬間變得有點尷尬。人們停下來，解鎖他們的螢幕，然後疑惑感應五塊錢會不會太慷慨或是兩塊錢看起來很小氣。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Still, veteran performers have learned a few clever fixes. Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists. By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did.",
+          "zh": "不過，資深表演者已經學到幾個聰明的小解法。現在很多人會把感應金額直接設成固定三美元，旁邊仍擺著舊帽子給觀光客投現。自從改成預設金額後，週末小費收入就慢慢回升了——只是再也聽不見銅板聲。"
+        }
+      ],
+      "word_count": 165,
+      "vocab_glossary": [
+        {
+          "t": "buskers",
+          "l": "busker",
+          "pos": "n.",
+          "zh": "街頭藝人",
+          "hl": 1
+        },
+        {
+          "t": "wiped out",
+          "l": "wipe out",
+          "pos": "phr. v.",
+          "zh": "徹底抹掉、讓…歸零",
+          "hl": 1
+        },
+        {
+          "t": "without breaking stride",
+          "l": "break stride",
+          "pos": "phr.",
+          "zh": "不用打斷腳步、順勢不停",
+          "hl": 1
+        },
+        {
+          "t": "spare change",
+          "l": "spare change",
+          "pos": "n.",
+          "zh": "口袋裡剩下的零錢",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261222_2": {
+      "_angle_card": {
+        "tension": "年度績效面談裡，多數員工以為「把功勞講滿」就會加薪，但真正決定空間的是誰掌控敘事焦點與權責範圍。",
+        "tone": "crisp, balanced IELTS workplace analysis highlighting active vs. passive voice framing"
+      },
+      "title": "Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "職場趨勢分析 · 雅思閱讀風格",
+      "grammar_ids": [
+        "G04"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Annual performance reviews",
+            "are often treated",
+            "as a polite formality",
+            "rather than a real negotiation."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "年度績效面談 / 經常被對待 / 如同禮貌的形式 / 而不是真正的談判。",
+          "nat_zh": "年度績效面談常被當成禮貌性的過場，而不是一場真正的談判。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Yet the language used during those thirty minutes",
+            "can quietly determine",
+            "whether extra responsibilities",
+            "are rewarded or simply absorbed."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "然而那三十分鐘裡用的語言 / 可以悄悄決定 / 額外的職責是否 / 被獎勵或只是被吸收。",
+          "nat_zh": "但那三十分鐘裡的措辭，往往悄悄決定了你多扛的職責會換來加薪，還是被理所當然收編。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Many employees rely on passive statements",
+            "when summarizing their achievements,"
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "許多員工依賴被動句型 / 當他們總結成就時，",
+          "nat_zh": null,
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "claiming that a major client issue",
+            "was resolved",
+            "or that quarterly targets",
+            "were met ahead of schedule."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "宣稱一個重大客戶問題 / 被解決了 / 或季度目標 / 被提前達成了。",
+          "nat_zh": "例如只說某個大客戶問題「被解決了」，或季度目標「被提前達成了」。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "While passive voice sounds modest,",
+            "it hides the exact person",
+            "who made the outcome happen."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "雖然被動語態聽起來很謙虛，/ 它隱藏了確切的那個人 / 讓結果發生的。",
+          "nat_zh": "被動語態聽起來雖然謙虛，卻把真正促成結果的人藏起來了。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "By contrast, active phrasing",
+            "places concrete ownership on the table:",
+            "saying 'I shortened onboarding time by forty percent'",
+            "gives managers a clear benchmark to defend a raise."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "相比之下，主動措辭 / 把具體責任放到桌上：/ 說「我把報到時間縮短了四成」 / 給主管一個清楚基準去爭取加薪。",
+          "nat_zh": "相較之下，主動句能清楚攤開功勞：說「我把新人報到時間縮短四成」，主管才拿得出具體依據幫你爭取加薪。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Passive voice still earns its place,",
+            "however,",
+            "when sensitive budget limits",
+            "must be raised",
+            "without sounding defensive."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "不過被動語態仍有它的位置，/ 然而，/ 當敏感的預算限制 / 必須被提出 / 而不聽起來像在防守時。",
+          "nat_zh": "不過，當你必須提出敏感的預算限制又不想顯得太防衛時，被動語態反而很好用。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Instead of saying 'You added three extra projects without pay,'",
+            "an employee can note that",
+            "'Three additional deliverables",
+            "were added after the original scope was signed.'"
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "與其說「你在沒加薪下塞了三個額外專案」，/ 員工可以指出 / 「三個額外的交付項目 / 在原始範圍簽核後被加上了。」",
+          "nat_zh": "與其直接指責「你沒加薪還多塞三個專案」，不如委婉說「原訂範圍簽核後，又額外新增了三項交付項目」。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "That subtle shift moves the focus",
+            "away from personal blame",
+            "and toward measurable trade-offs."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "那個微妙的轉換把焦點移開 / 遠離個人指責 / 並轉向可衡量的權衡。",
+          "nat_zh": "這個細微的切換，把焦點從「指責主管」轉向「討論可衡量的資源交換」。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Ultimately, effective salary negotiations",
+            "are rarely won",
+            "by the loudest voice in the room."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "最終，有效的薪資談判 / 很少被贏得 / 靠房間裡最大聲的聲音。",
+          "nat_zh": "說到底，成功的薪資談判從來不是靠誰講得比較大聲。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "They are won by professionals",
+            "who know exactly when to highlight their own actions",
+            "and when to let the facts",
+            "be presented neutrally."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "它們是由專業人士贏得的 / 知道何時該凸顯自己行動 / 以及何時該讓事實 / 被中立地呈現。",
+          "nat_zh": "真正談得下來的人，懂得什麼時候該亮出自己的行動，什麼時候該讓事實中立發聲。",
+          "g": [
+            "G04"
+          ]
+        }
+      ],
+      "summary_zh": "績效談判中，講功勞要用「主動語態」凸顯個人貢獻，提超額工作則可用「被動語態」避開指責，把焦點拉回資源與薪資交換。",
+      "highlights": [
+        {
+          "expr": "are often treated",
+          "lemma": "treat",
+          "pos": "v.",
+          "zh": "常被視為、常被當作",
+          "collocation": "be treated as a formality",
+          "casual_alt": "people see it as",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G04",
+          "why_used_zh": "G04 被動語態，先聚焦在主題「面談」本身。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "leverage",
+          "lemma": "leverage",
+          "pos": "n.",
+          "zh": "談判籌碼、影響力",
+          "collocation": "lose negotiation leverage",
+          "casual_alt": "bargaining power",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "商務談判與雅思高分核心詞。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "benchmark",
+          "lemma": "benchmark",
+          "pos": "n.",
+          "zh": "衡量基準、參考標準",
+          "collocation": "a clear benchmark",
+          "casual_alt": "a number to compare",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "職場報告與爭取加薪必備正式用語。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "deliverables",
+          "lemma": "deliverable",
+          "pos": "n.",
+          "zh": "交付項目、產出成果",
+          "collocation": "additional deliverables",
+          "casual_alt": "extra tasks",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "比 extra tasks 更精準指專案約定的成果。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "measurable trade-offs",
+          "lemma": "trade-off",
+          "pos": "n.",
+          "zh": "可衡量的權衡取捨",
+          "collocation": "measurable trade-offs",
+          "casual_alt": "fair deals",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "展現客觀商業思維，適合雅思寫作。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "let the facts be presented neutrally",
+          "lemma": "present",
+          "pos": "phr.",
+          "zh": "讓事實以中立方式呈現",
+          "collocation": "be presented neutrally",
+          "casual_alt": "say facts nicely",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G04",
+          "why_used_zh": "G04 let + O + be p.p. 被動焦點收尾。",
+          "roles": [
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "用 2–3 句英文分享：在績效面談爭取加薪或調整工作量時，你覺得應該直接講自己做得多好，還是委婉陳述事實？",
+      "read_to_speak_starter": "When it comes to talking about my own work in a review, I usually prefer to...",
+      "read_to_speak_anti_literal_zh": "別直譯成 talk add salary，道地說法是 negotiate a raise 或 ask for a pay adjustment。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why does the author discourage using passive voice to describe personal achievements?",
+          "options": [
+            "Managers prefer employees to speak as loudly as possible.",
+            "It obscures who actually drove the result, weakening the case for a raise.",
+            "Passive sentences are grammatically incorrect in business English.",
+            "It makes quarterly targets sound smaller than they really are."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 4,
+          "evidence_quote": "While passive voice sounds modest, it hides the exact person who made the outcome happen.",
+          "logic_explanation_zh": "被動語態會把真正的執行者藏起來，削弱爭取加薪的依據。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "TFNG",
+          "question": "The writer argues that passive voice should never be used during salary negotiations.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "Passive voice still earns its place, however, when sensitive budget limits must be raised without sounding defensive.",
+          "logic_explanation_zh": "原文明確指出談敏感預算或新增職責時被動語態依然有用，故選 FALSE。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "TFNG",
+          "question": "Companies in the study automatically raise salaries whenever employees shorten onboarding time by forty percent.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "saying 'I shortened onboarding time by forty percent' gives managers a clear benchmark to defend a raise.",
+          "logic_explanation_zh": "原文只說能提供主管爭取加薪的基準，沒說會「自動加薪」，故選 NOT GIVEN。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G04_被動焦點轉換",
+          "formula": "S + can determine + whether + [S2 + be p.p.1 or p.p.2]",
+          "core_trunk_en": "The language can determine whether extra duties are rewarded or absorbed.",
+          "core_trunk_zh": "措辭決定了額外職責會被獎勵還是被吸收。",
+          "sentence_evolution": {
+            "basic_version": "Words decide if bosses pay you for extra work.",
+            "upgrade_steps_zh": [
+              "① 主詞升級為 the language used...",
+              "② whether 子句改用平行被動 are rewarded or absorbed"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Yet the language used during those thirty minutes",
+              "zh": "然而那三十分鐘裡的措辭",
+              "role": "core"
+            },
+            {
+              "en": "can quietly determine",
+              "zh": "能悄悄決定",
+              "role": "core"
+            },
+            {
+              "en": "whether extra responsibilities are rewarded or simply absorbed.",
+              "zh": "額外職責會被獎勵還是理所當然吸收",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用被動平行結構精準呈現兩種相反結局。",
+          "anti_literal_tip_zh": "be absorbed 在職場指額外工作被默默吞掉、沒另算錢。",
+          "grammar_tip_zh": "G04：兩組被動共用助動詞 are，後面動詞都用 p.p.。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The memo determines whether feedback is acted on or quietly ignored.",
+              "zh": "那份備忘錄決定了意見會被執行還是默默忽略。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 7,
+          "grammar_tag": "#G04_去指責被動句",
+          "formula": "S + were added + after + S2 + was signed",
+          "core_trunk_en": "Three additional deliverables were added after the scope was signed.",
+          "core_trunk_zh": "原始範圍簽核後又新增了三項交付項目。",
+          "sentence_evolution": {
+            "basic_version": "You added three projects after we signed.",
+            "upgrade_steps_zh": [
+              "① 拿掉指責主詞 You，改用被動 were added",
+              "② 用時間副詞子句 after... was signed 呈現客觀事實"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Three additional deliverables were added",
+              "zh": "額外新增了三項交付項目",
+              "role": "core"
+            },
+            {
+              "en": "after the original scope was signed.",
+              "zh": "在原始範圍簽核之後",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "職場高情商核心：對事不對人，先立客觀時間點。",
+          "anti_literal_tip_zh": "避免寫 You gave me extra work，改用被動更專業。",
+          "grammar_tip_zh": "G04：deliverables 為複數配 were，scope 為單數配 was。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Two extra features were requested after the budget was locked.",
+              "zh": "預算鎖定後又多了兩個額外需求。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 10,
+          "grammar_tag": "#G04_主被動切換",
+          "formula": "when to [主動 V] and when to let + O + be p.p.",
+          "core_trunk_en": "Professionals know when to act and when to let facts be presented neutrally.",
+          "core_trunk_zh": "專業人士懂得何時主動出擊、何時中立陳述。",
+          "sentence_evolution": {
+            "basic_version": "Good speakers know when to talk about themselves and when to stay calm.",
+            "upgrade_steps_zh": [
+              "① 用平行疑問詞不定詞 when to... and when to...",
+              "② 後半段用 let + O + be p.p. 呼應中性焦點"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "They are won by professionals",
+              "zh": "它們是由專業人士贏得的",
+              "role": "core"
+            },
+            {
+              "en": "who know exactly when to highlight their own actions",
+              "zh": "知道何時該凸顯自身行動",
+              "role": "modifier"
+            },
+            {
+              "en": "and when to let the facts be presented neutrally.",
+              "zh": "以及何時讓事實中立地被呈現",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "一句話同時總結主被動語態的戰略分工。",
+          "anti_literal_tip_zh": "let 後接被動必須用原形 be + p.p.，不可用 let facts presented。",
+          "grammar_tip_zh": "G04：主動強調「誰做的」，被動強調「客觀事件」。",
+          "portable_examples": [
+            {
+              "scene": "學術",
+              "en": "Writers should know when to let data be interpreted objectively.",
+              "zh": "作者該懂得何時讓數據被客觀解讀。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Annual performance reviews are often treated as a polite formality rather than a real negotiation. Yet the language used during those thirty minutes can quietly determine whether extra responsibilities are rewarded or simply absorbed.",
+          "zh": "年度績效面談常被當成禮貌性的過場，而不是一場真正的談判。但那三十分鐘裡的措辭，往往悄悄決定了你多扛的職責會換來加薪，還是被理所當然收編。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Many employees rely on passive statements when summarizing their achievements, claiming that a major client issue was resolved or that quarterly targets were met ahead of schedule. While passive voice sounds modest, it hides the exact person who made the outcome happen. By contrast, active phrasing places concrete ownership on the table: saying 'I shortened onboarding time by forty percent' gives managers a clear benchmark to defend a raise.",
+          "zh": "許多員工依賴被動句型當他們總結成就時，例如只說某個大客戶問題「被解決了」，或季度目標「被提前達成了」。被動語態聽起來雖然謙虛，卻把真正促成結果的人藏起來了。相較之下，主動句能清楚攤開功勞：說「我把新人報到時間縮短四成」，主管才拿得出具體依據幫你爭取加薪。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Passive voice still earns its place, however, when sensitive budget limits must be raised without sounding defensive. Instead of saying 'You added three extra projects without pay,' an employee can note that 'Three additional deliverables were added after the original scope was signed.' That subtle shift moves the focus away from personal blame and toward measurable trade-offs.",
+          "zh": "不過，當你必須提出敏感的預算限制又不想顯得太防衛時，被動語態反而很好用。與其直接指責「你沒加薪還多塞三個專案」，不如委婉說「原訂範圍簽核後，又額外新增了三項交付項目」。這個細微的切換，把焦點從「指責主管」轉向「討論可衡量的資源交換」。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Ultimately, effective salary negotiations are rarely won by the loudest voice in the room. They are won by professionals who know exactly when to highlight their own actions and when to let the facts be presented neutrally.",
+          "zh": "說到底，成功的薪資談判從來不是靠誰講得比較大聲。真正談得下來的人，懂得什麼時候該亮出自己的行動，什麼時候該讓事實中立發聲。"
+        }
+      ],
+      "word_count": 197,
+      "vocab_glossary": [
+        {
+          "t": "are often treated",
+          "l": "treat",
+          "pos": "v.",
+          "zh": "常被視為、常被當作",
+          "hl": 1
+        },
+        {
+          "t": "leverage",
+          "l": "leverage",
+          "pos": "n.",
+          "zh": "談判籌碼、影響力",
+          "hl": 1
+        },
+        {
+          "t": "benchmark",
+          "l": "benchmark",
+          "pos": "n.",
+          "zh": "衡量基準、參考標準",
+          "hl": 1
+        },
+        {
+          "t": "deliverables",
+          "l": "deliverable",
+          "pos": "n.",
+          "zh": "交付項目、產出成果",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    }
+  }
+}
