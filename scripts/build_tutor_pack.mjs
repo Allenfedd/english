@@ -188,12 +188,17 @@ function renderDailyReading(reading, idx) {
   if (xrays.length) {
     lines.push('#### 長難句拆解（X-Ray）');
     xrays.forEach((x, xi) => {
-      const fullSent = Array.isArray(x.chunks) ? x.chunks.map(c => c.en).join(' ') : (x.core_trunk_en || '');
+      const fullSent = Array.isArray(x.chunks) && x.chunks.length
+        ? x.chunks.map(c => (typeof c === 'string' ? c : (c?.en || ''))).filter(Boolean).join(' ')
+        : (x.core_trunk_en || '');
       lines.push(`${xi + 1}. **原句**：${fullSent}`);
       if (x.core_trunk_en) lines.push(`   - 主幹：${x.core_trunk_en}（${x.core_trunk_zh || ''}）`);
       if (Array.isArray(x.chunks) && x.chunks.length) {
         const roleMap = { connector: '連接', core: '主幹', modifier: '修飾' };
-        const roleStr = x.chunks.map(c => `[${roleMap[c.role] || c.role || '區塊'}] ${c.en}（${c.zh || ''}）`).join(' ＋ ');
+        const roleStr = x.chunks.map(c => {
+          if (typeof c === 'string') return `[區塊] ${c}`;
+          return `[${roleMap[c?.role] || c?.role || '區塊'}] ${c?.en || ''}${c?.zh ? `（${c.zh}）` : ''}`;
+        }).join(' ＋ ');
         lines.push(`   - 結構區塊：${roleStr}`);
       }
       if (x.grammar_tag || x.formula) {
@@ -203,7 +208,9 @@ function renderDailyReading(reading, idx) {
       if (x.why_used_zh) lines.push(`   - 寫作邏輯：${x.why_used_zh}`);
       if (x.anti_literal_tip_zh) lines.push(`   - 避坑提示：${x.anti_literal_tip_zh}`);
       if (x.grammar_tip_zh) lines.push(`   - 考點提醒：${x.grammar_tip_zh}`);
-      if (x.sentence_evolution?.basic_version) {
+      if (Array.isArray(x.sentence_evolution) && x.sentence_evolution.length) {
+        lines.push(`   - 句型升級對照：${x.sentence_evolution.join(' → ')}`);
+      } else if (x.sentence_evolution?.basic_version) {
         lines.push(`   - 句型升級對照：${x.sentence_evolution.basic_version} → ${fullSent}`);
         if (Array.isArray(x.sentence_evolution.upgrade_steps_zh) && x.sentence_evolution.upgrade_steps_zh.length) {
           lines.push(`   - 升級步驟：${x.sentence_evolution.upgrade_steps_zh.join(' / ')}`);
@@ -211,7 +218,11 @@ function renderDailyReading(reading, idx) {
       }
       if (Array.isArray(x.portable_examples) && x.portable_examples.length) {
         x.portable_examples.forEach(pe => {
-          lines.push(`   - 可套用遷移例句（${pe.scene || '生活'}）：${pe.en}${pe.zh ? `（${pe.zh}）` : ''}`);
+          if (typeof pe === 'string') {
+            lines.push(`   - 可套用遷移例句：${pe}`);
+          } else if (pe?.en) {
+            lines.push(`   - 可套用遷移例句（${pe.scene || '生活'}）：${pe.en}${pe.zh ? `（${pe.zh}）` : ''}`);
+          }
         });
       }
     });
@@ -287,7 +298,11 @@ function renderDailyListening(listening, idx) {
   if (cs.length) {
     lines.push('#### 連音／弱讀／聲音解碼重點');
     cs.forEach(c => {
-      lines.push(`- **${c.phrase}**（\`${c.sound_hint || ''}\`）：${c.tip_zh || ''}`);
+      if (typeof c === 'string') {
+        lines.push(`- ${c}`);
+      } else if (c?.phrase) {
+        lines.push(`- **${c.phrase}**（\`${c.sound_hint || ''}\`）：${c.tip_zh || ''}`);
+      }
     });
     lines.push('');
   }
@@ -296,7 +311,11 @@ function renderDailyListening(listening, idx) {
   if (tp.length) {
     lines.push('#### 語氣轉折訊號');
     tp.forEach(t => {
-      lines.push(`- **${t.signal}**：${t.explanation_zh || ''}`);
+      if (typeof t === 'string') {
+        lines.push(`- ${t}`);
+      } else if (t?.signal) {
+        lines.push(`- **${t.signal}**：${t.explanation_zh || ''}`);
+      }
     });
     lines.push('');
   }
@@ -493,7 +512,11 @@ function renderListeningCheatSheetForLive(listening, idx) {
   if (cs.length) {
     lines.push('#### 連音／弱讀／聲音解碼重點');
     cs.forEach(c => {
-      lines.push(`- **${c.phrase}**（\`${c.sound_hint || ''}\`）：${c.tip_zh || ''}`);
+      if (typeof c === 'string') {
+        lines.push(`- ${c}`);
+      } else if (c?.phrase) {
+        lines.push(`- **${c.phrase}**（\`${c.sound_hint || ''}\`）：${c.tip_zh || ''}`);
+      }
     });
     lines.push('');
   }
@@ -502,7 +525,11 @@ function renderListeningCheatSheetForLive(listening, idx) {
   if (tp.length) {
     lines.push('#### 語氣轉折訊號');
     tp.forEach(t => {
-      lines.push(`- **${t.signal}**：${t.explanation_zh || ''}`);
+      if (typeof t === 'string') {
+        lines.push(`- ${t}`);
+      } else if (t?.signal) {
+        lines.push(`- **${t.signal}**：${t.explanation_zh || ''}`);
+      }
     });
     lines.push('');
   }

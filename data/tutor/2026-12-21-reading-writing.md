@@ -139,33 +139,36 @@
    - 自然譯：順手按個讚就能少掉一半誤會，把抵達時間講白一點，也能免去大家在雨裡乾猜。
 
 #### 長難句拆解（X-Ray）
-1. **原句**：   
+1. **原句**：To my younger cousins, leaving a text on read is neither an insult nor a promise to drop everything.
    - 主幹：Leaving a text on read is neither an insult nor a promise.（已讀不回既不是冒犯，也不是承諾。）
-   - 結構區塊：[區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（）
+   - 結構區塊：[區塊] To my younger cousins, ＋ [區塊] leaving a text on read ＋ [區塊] is neither an insult nor a promise ＋ [區塊] to drop everything.
    - 公式標籤：G16 平行結構 ｜ S + is + neither [名詞片語] nor [名詞片語]
    - 寫作邏輯：用 neither...nor... 對稱否定兩件事，語氣俐落有說服力。
    - 避坑提示：別寫 not...also not，要用 neither...nor。
    - 考點提醒：G16 重點：neither 與 nor 後面必須保持相同詞性與結構。
-   - 可套用遷移例句（生活）：undefined
-   - 可套用遷移例句（生活）：undefined
-2. **原句**：  
+   - 句型升級對照：Leaving a text on read is not an insult. → Leaving a text on read is neither an insult nor a promise. → To my younger cousins, leaving a text on read is neither an insult nor a promise to drop everything.
+   - 可套用遷移例句：That reply is neither rude nor overly formal.
+   - 可套用遷移例句：The update is neither urgent nor ready to share.
+2. **原句**：Texting "running ten late" feels both polite and practical, not like breaking a serious rule.
    - 主幹：Texting "running ten late" feels both polite and practical.（傳訊說「晚十分鐘」感覺既禮貌又實際。）
-   - 結構區塊：[區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（）
+   - 結構區塊：[區塊] Texting "running ten late" ＋ [區塊] feels both polite and practical, ＋ [區塊] not like breaking a serious rule.
    - 公式標籤：G16 對等連接詞 ｜ V-ing + feels + both [adj.] and [adj.]
    - 寫作邏輯：兩個形容詞平行並列，一口氣講完這個行為的兩種好處。
    - 避坑提示：遲到十分鐘直接說 running ten late 最自然。
    - 考點提醒：G16 重點：both...and... 後方連接的詞性要完全一致。
-   - 可套用遷移例句（生活）：undefined
-   - 可套用遷移例句（生活）：undefined
-3. **原句**：   
+   - 句型升級對照：Texting feels polite. → Texting "running ten late" feels both polite and practical. → Texting "running ten late" feels both polite and practical, not like breaking a serious rule.
+   - 可套用遷移例句：A short summary is both clear and reassuring.
+   - 可套用遷移例句：Her reminder sounded both firm and friendly.
+3. **原句**：A two-second thumbs-up reaction solves half the friction, and stating arrival time plainly saves everyone from guessing in the rain.
    - 主幹：A thumbs-up solves friction, and stating time plainly saves everyone.（按個讚能減少摩擦，講明時間也能省大家猜測。）
-   - 結構區塊：[區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（）
+   - 結構區塊：[區塊] A two-second thumbs-up reaction ＋ [區塊] solves half the friction, ＋ [區塊] and stating arrival time plainly ＋ [區塊] saves everyone from guessing in the rain.
    - 公式標籤：G16 平行子句 ｜ [主詞 A + V1], and [動名詞主詞 B + V2]
    - 寫作邏輯：用兩個平衡的動作結尾，畫面感強又務實。
    - 避坑提示：save someone from + V-ing 表示「省去某人做…的麻煩」。
    - 考點提醒：對等連接詞 and 連接兩個完整獨立子句時，前面要加逗號。
-   - 可套用遷移例句（生活）：undefined
-   - 可套用遷移例句（生活）：undefined
+   - 句型升級對照：A quick reaction solves friction. → A thumbs-up solves friction, and stating arrival time saves guessing. → A two-second thumbs-up reaction solves half the friction, and stating arrival time plainly saves everyone from guessing in the rain.
+   - 可套用遷移例句：Sending the link early avoids confusion, and adding two bullets saves ten minutes.
+   - 可套用遷移例句：Labeling the folders clearly keeps things tidy, and backing them up prevents panic.
 
 #### 重點語塊與選詞解析
 - **standoff** (n.) [✨ 替換平庸詞]：僵局、無聲對峙（平替：awkward silence）｜搭配：quiet standoff
@@ -255,33 +258,36 @@
    - 直譯：當登入帳號九點就能用 / 而且中午有訂好小聚餐，/ 新同事適應得更快 / 也能更早提出關鍵問題。
 
 #### 長難句拆解（X-Ray）
-1. **原句**：  
+1. **原句**：Not only does that delay stall real work, it also makes newcomers feel like a burden before they have written a single note.
    - 主幹：Not only does that delay stall work, it also makes newcomers feel like a burden.（那項延誤不只拖慢工作，還讓新人覺得像個負擔。）
-   - 結構區塊：[區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（）
+   - 結構區塊：[區塊] Not only does that delay stall real work, ＋ [區塊] it also makes newcomers feel like a burden ＋ [區塊] before they have written a single note.
    - 公式標籤：G22 否定副詞倒裝 ｜ Not only + does/do/did + S + V, (but) S + also + V
    - 寫作邏輯：用 Not only 倒裝把兩層負面影響拉開層次，寫作加分明顯。
    - 避坑提示：倒裝時後面的動詞要還原原形（stall，不可加 s）。
    - 考點提醒：G22 鐵律：否定片語置於句首，必須借用助動詞並放到主詞前面。
-   - 可套用遷移例句（生活）：undefined
-   - 可套用遷移例句（生活）：undefined
-2. **原句**：  
+   - 句型升級對照：That delay stalls real work. → Not only does that delay stall real work, it also hurts morale. → Not only does that delay stall real work, it also makes newcomers feel like a burden before they have written a single note.
+   - 可套用遷移例句：Not only does the checklist save time, it also prevents silly mistakes.
+   - 可套用遷移例句：Not only did he reply promptly, he also sent the missing link.
+2. **原句**：Never should a new hire have to wander to the office cafeteria alone on day one, wondering which table is safe to join.
    - 主幹：Never should a new hire wander alone on day one.（新人絕不該在第一天獨自徘徊。）
-   - 結構區塊：[區塊] undefined（） ＋ [區塊] undefined（） ＋ [區塊] undefined（）
+   - 結構區塊：[區塊] Never should a new hire have to wander ＋ [區塊] to the office cafeteria alone on day one, ＋ [區塊] wondering which table is safe to join.
    - 公式標籤：G22 Never 倒裝 ｜ Never + should/can/will + S + V
    - 寫作邏輯：把 Never 推到句首，明確傳達「絕不能這樣做」的強調語氣。
    - 避坑提示：後面搭配分詞片語 wondering... 自然補出內心戲。
    - 考點提醒：有情態助動詞（should/can/must）時，直接把助動詞移到主詞前即可。
-   - 可套用遷移例句（生活）：undefined
-   - 可套用遷移例句（生活）：undefined
-3. **原句**： 
+   - 句型升級對照：A new hire should never eat alone. → Never should a new hire wander alone on day one. → Never should a new hire have to wander to the office cafeteria alone on day one, wondering which table is safe to join.
+   - 可套用遷移例句：Never should a client hear bad news after the deadline.
+   - 可套用遷移例句：Never will we launch a tool without testing access first.
+3. **原句**：Rarely does a noisy table of twelve help a shy newcomer speak up.
    - 主幹：Rarely does a noisy table help a shy newcomer.（吵雜的大桌很少能幫到害羞的新人。）
-   - 結構區塊：[區塊] undefined（） ＋ [區塊] undefined（）
+   - 結構區塊：[區塊] Rarely does a noisy table of twelve ＋ [區塊] help a shy newcomer speak up.
    - 公式標籤：G22 Rarely 倒裝 ｜ Rarely + does/do/did + S + V
    - 寫作邏輯：用 Rarely 倒裝取代平淡語氣，寫作更有力。
    - 避坑提示：中文說「很少…」在英文中屬於否定頻率副詞，放句首一樣要倒裝。
    - 考點提醒：類似的否定/半否定副詞還有 seldom、hardly、little。
-   - 可套用遷移例句（生活）：undefined
-   - 可套用遷移例句（生活）：undefined
+   - 句型升級對照：A noisy table rarely helps. → Rarely does a noisy table of twelve help a shy newcomer. → Rarely does a noisy table of twelve help a shy newcomer speak up.
+   - 可套用遷移例句：Rarely does an overly long meeting produce a clear decision.
+   - 可套用遷移例句：Rarely do first drafts read well without a quick edit.
 
 #### 重點語塊與選詞解析
 - **lag behind** (phr. v.) [🔗 黃金搭配詞]：落後、進度延遲（平替：are late）｜搭配：permissions lag behind
