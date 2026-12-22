@@ -1,218 +1,423 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英文讀寫教練講義</title>
-<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ===== 色票：黃=單字與重點、藍=公式與序號、橘=文法點、紅綠=錯與對 ===== */
-:root{--paper:#fff;--ink:#1d2740;--soft:#5b657c;--line:#d8deea;--card:#fafbfe;--word:#ffe45c;--main:#1f55ad;--blue:#eaf1fc;--gram:#c2500a;--warn:#fff1e6;--good:#e6f5ea;--bad:#c24141}
-@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171c28;--ink:#e8ecf5;--soft:#a5aec2;--line:#333c52;--card:#1e2433;--word:#6d5a00;--main:#8db9ff;--blue:#202c45;--gram:#ffa45c;--warn:#3a2a1d;--good:#1d3628}}
-/* ===== 雜誌版面基礎 ===== */
+/* ===== 深炭黑編輯部色票（預設 Dark，可一鍵切換 Light） ===== */
+:root{
+  --bg:#13161b;--surface:#1a1e25;--surface-2:#20252e;--surface-3:#161a20;
+  --ink:#e6e9ef;--muted:#9aa3b2;--subtle:#768092;--line:#2d3440;
+  --accent:#df7b4d;--accent-soft:rgba(223,123,77,.14);--accent-line:rgba(223,123,77,.45);
+  --blue:#89b4f8;--blue-bg:#1b2534;--blue-line:#2f4769;
+  --green:#5cc992;--green-bg:rgba(92,201,146,.12);
+  --amber:#f0c36d;--amber-bg:rgba(240,195,109,.16);--amber-line:rgba(240,195,109,.45);
+  --violet:#b39ddb;--violet-bg:rgba(179,157,219,.15);
+  --red:#f28b82;--red-bg:rgba(242,139,130,.12);--red-line:rgba(242,139,130,.32);
+  --code-bg:#272d38;--code-ink:#f0c36d;
+  --daily:#5cc992;--daily-bg:rgba(92,201,146,.14);
+  --toeic:#89b4f8;--toeic-bg:rgba(137,180,248,.14);
+  --ielts:#c4a7f5;--ielts-bg:rgba(196,167,245,.15);
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+  --sans:'Inter','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f1f4f8;--surface-3:#fafbfd;
+  --ink:#1b2330;--muted:#4d586a;--subtle:#6d788a;--line:#dde2ea;
+  --accent:#c85a2b;--accent-soft:rgba(200,90,43,.09);--accent-line:rgba(200,90,43,.38);
+  --blue:#1d56a8;--blue-bg:#edf3fc;--blue-line:#bfd4f2;
+  --green:#1f7a4c;--green-bg:#e8f6ee;
+  --amber:#8a5a00;--amber-bg:#fff2cc;--amber-line:#e6c25b;
+  --violet:#5d3fa0;--violet-bg:#f0ebfb;
+  --red:#b8322a;--red-bg:#fceceb;--red-line:#ebc0bd;
+  --code-bg:#eef1f6;--code-ink:#9a4c00;
+  --daily:#1f7a4c;--daily-bg:#e8f6ee;
+  --toeic:#1d56a8;--toeic-bg:#edf3fc;
+  --ielts:#5d3fa0;--ielts-bg:#f0ebfb;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 Literata,Georgia,'Noto Sans TC','PingFang TC','Microsoft JhengHei',serif}
-main{max-width:46rem;margin:auto;padding:24px 20px 64px}
-h1{font-size:2rem;line-height:1.4;text-align:center;margin:0.5rem 0 0.75rem}
-.intro{text-align:center;color:var(--soft);font-size:.95rem;margin:0 0 1.25rem}
-/* ===== 頂部今日學習概覽 ===== */
-.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 1.25rem}
-.dash div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--main);border-radius:6px;padding:10px 8px;text-align:center}
-.dash b{display:block;font-size:1.35rem;line-height:1.3;color:var(--main)}
-.dash span{font-size:.78rem;color:var(--soft)}
-@media (max-width:520px){.dash{grid-template-columns:repeat(2,1fr)}}
-/* ===== 導覽與工具列（列印自動隱藏） ===== */
-nav{position:sticky;top:0;z-index:2;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 0;background:var(--paper);border-bottom:1px solid var(--line)}
-nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
-nav a:hover{color:var(--main)}
-.print-btn{margin-left:auto;border:1px solid var(--main);background:var(--blue);color:var(--main);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
-.print-btn:hover{opacity:.85}
-h2{margin:3.25rem 0 1rem;padding:14px 0;border-top:6px double var(--ink);text-align:center;font-size:1.4rem;scroll-margin-top:52px}
-h3{margin:2.25rem 0 .85rem;padding-bottom:6px;border-bottom:2px solid var(--ink);line-height:1.5;font-size:1.15rem}
-article{padding:20px 0;border-bottom:1px solid var(--line)}
-mark{background:linear-gradient(transparent 50%,var(--word) 50%);color:inherit;font-weight:700;padding:0 2px}
-.g{color:var(--gram);font-weight:700}
-.tag{color:var(--soft);font-size:.85rem}
-/* ===== 文法：大代號、公式帶、錯對與盲點、深度選填 ===== */
-.badge{display:inline-block;font-size:2.4rem;line-height:1.1;font-weight:700;color:var(--main);margin-right:10px;vertical-align:middle}
-.ghead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:6px}
-.f{padding:8px 12px;border-block:1px solid var(--main);background:var(--blue);color:var(--main);font-weight:700;text-align:center;border-radius:4px;margin:10px 0}
-.xo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-@media (max-width:560px){.xo{grid-template-columns:1fr}}
-.x,.o,.w,.deep{margin:8px 0;padding:6px 14px;border-left:3px solid var(--bad);border-radius:0 4px 4px 0;background:var(--card)}
-.xo .x,.xo .o{margin:0}
-.x{text-decoration:line-through var(--bad)}
-.o{border-color:#2f8f4e;background:var(--good)}
-.w{border-color:var(--gram);background:var(--warn)}
-.deep{border-color:var(--main)}
-/* ===== 單字：雙欄卡片 ===== */
-.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-@media (max-width:600px){.vgrid{grid-template-columns:1fr}}
-.vcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--word);border-radius:6px;padding:12px 14px;font-size:.93rem;line-height:1.65}
-.word{font-size:1.45rem;font-weight:700;color:var(--ink)}
-.vzh{margin:4px 0}
-.vdef{color:var(--soft);font-style:italic;font-size:.86rem}
-.vmeta{font-size:.84rem;margin-top:4px}
-.vex{margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.88rem}
-/* ===== 軌跡色塊標籤 ===== */
-.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:700;margin-right:6px;background:var(--blue);color:var(--main)}
-.pill.daily{background:#e4f4ea;color:#1f6f3f}
-.pill.ielts{background:#efe8fb;color:#5a339c}
-/* ===== 精讀：邊欄段落號、意群色塊、拆解卡、語塊卡 ===== */
-.struct{background:var(--blue);border-left:4px solid var(--main);padding:8px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.92rem}
-.p{position:relative;padding-left:2.8rem;font-size:1.05rem;margin:12px 0}
-.pn{position:absolute;left:0;top:2px;font-weight:700;font-size:.88rem;color:var(--gram);border-top:3px solid var(--gram);padding-top:2px}
-.chunks{padding:0;list-style:none;counter-reset:n}
-.chunks li{counter-increment:n;position:relative;padding:14px 0 14px 2.8rem;border-bottom:1px solid var(--line);color:var(--soft);font-size:.94rem}
-.chunks li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:1.3rem;font-weight:700;color:var(--main)}
-.en{color:var(--ink);line-height:2.1;margin-bottom:4px}
-.seg{display:inline-block;background:var(--blue);padding:2px 8px;margin:0 5px 4px 0;border-radius:4px;font-size:.92rem;line-height:1.5}
-.seg:nth-of-type(even){background:var(--warn)}
-.nat{margin-top:6px;padding:4px 12px;border-left:4px solid var(--word);color:var(--ink)}
-.xray{margin:20px 0;padding:10px 18px 12px;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:0 0 6px 6px;background:var(--card)}
-.quote{font-size:1.1rem;font-weight:700;text-align:center;border-bottom:1px solid var(--line);padding:8px 0 12px;margin:0 0 10px}
-.lab{display:block;font-size:.78rem;font-weight:700;color:var(--soft);margin-top:8px}
-.step{margin:6px 0;padding:5px 12px;border-left:3px solid var(--main);font-size:.92rem}
-.step:last-of-type{background:var(--blue)}
-.eg{background:var(--good);padding:7px 12px;border-radius:6px;margin:6px 0;font-size:.92rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px}
-.cards div{border:1px solid var(--line);border-bottom:4px solid var(--word);border-radius:6px;padding:12px;background:var(--card);font-size:.9rem;line-height:1.6}
-.cards .better{font-size:1.25rem;font-weight:700}
-/* ===== 附錄與列印保護 ===== */
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+.top-accent{height:3px;background:linear-gradient(90deg,var(--accent),#f0a06b 45%,var(--blue))}
+main{max-width:52rem;margin:0 auto;padding:24px 22px 72px}
+
+/* ===== 雜誌編輯部刊頭 ===== */
+.masthead{padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.eyebrow-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 .72rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.eyebrow-row .meta-right{color:var(--muted);letter-spacing:.04em}
+h1{font-size:1.85rem;line-height:1.3;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.subtitle{font-size:.9rem;font-style:italic;color:var(--subtle);margin:0 0 16px}
+.intro-box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 16px;font-size:.88rem;color:var(--muted);line-height:1.7}
+.intro-box strong{color:var(--ink)}
+
+/* ===== 4 欄摘要儀表板表格 ===== */
+.dash-table{width:100%;border-collapse:collapse;margin:16px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:.83rem}
+.dash-table th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);font-size:.76rem;letter-spacing:.04em}
+.dash-table td{padding:9px 12px;border-right:1px solid var(--line);vertical-align:top;color:var(--muted);line-height:1.5}
+.dash-table td:last-child{border-right:0}
+.dash-table td b{color:var(--blue);font-weight:700}
+@media (max-width:600px){
+  .dash-table thead{display:none}
+  .dash-table tr{display:grid;grid-template-columns:1fr 1fr}
+  .dash-table td{border-bottom:1px solid var(--line)}
+}
+
+/* ===== 螢幕導覽與工具列（列印隱藏） ===== */
+nav.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;margin:16px 0 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toolbar a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+nav.toolbar a:hover{color:var(--ink);background:var(--surface);border-color:var(--line)}
+.tool-actions{margin-left:auto;display:flex;gap:6px}
+.tool-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;font:600 .76rem/1.4 var(--sans);cursor:pointer}
+.tool-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tool-btn.primary{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+
+/* ===== 章節標題（PART 01 / 02 / 03 / APPENDIX） ===== */
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:2.6rem 0 1.1rem;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:54px}
+.sec-head .part-no{font:700 .78rem/1 var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.sec-head h2{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:.01em}
+
+/* ===== 畫重點與行內代碼 ===== */
+mark,.hl-w{background:var(--amber-bg);color:var(--amber);border-bottom:1.5px solid var(--amber-line);border-radius:3px;padding:0 3px;font-weight:600}
+.hl-g{background:var(--accent-soft);color:var(--ink);border-bottom:1.5px solid var(--accent-line);border-radius:3px;padding:0 2px;font-weight:500}
+code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-ink);padding:1px 5px;border-radius:4px}
+
+/* ===== PART 01：一體成形文法卡片 ===== */
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 14px}
+.gcard-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.lv-pill{font:700 .72rem/1.3 var(--sans);padding:3px 9px;border-radius:4px;letter-spacing:.02em}
+.lv-1{background:var(--green-bg);color:var(--green);border:1px solid rgba(92,201,146,.28)}
+.lv-2{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(223,123,77,.28)}
+.lv-3{background:var(--violet-bg);color:var(--violet);border:1px solid rgba(179,157,219,.28)}
+.gcard-title{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.gcard-title .gcode{font-family:var(--mono);color:var(--muted);margin-right:4px}
+.formula-bar{font:600 .84rem/1.55 var(--mono);background:var(--blue-bg);border:1px solid var(--blue-line);color:var(--blue);border-radius:5px;padding:8px 12px;margin:0 0 11px;overflow-x:auto}
+.g-block{font-size:.9rem;color:var(--ink);margin:0 0 8px;line-height:1.7}
+.g-block strong.lbl{color:var(--muted);font-weight:700;margin-right:4px}
+.g-examples{margin:8px 0 11px;padding-left:1.25rem;font-size:.87rem;color:var(--ink)}
+.g-examples li{margin:4px 0;line-height:1.6}
+.g-examples li b{color:var(--muted);font-weight:700}
+.xo-bar{background:var(--red-bg);border:1px solid var(--red-line);border-left:3px solid var(--red);border-radius:5px;padding:8px 12px;margin:10px 0;font-size:.85rem;line-height:1.65}
+.xo-row{margin:3px 0}
+.xo-row .bad{color:var(--red);text-decoration:line-through;opacity:.92}
+.xo-row .arr{color:var(--muted);margin:0 6px}
+.xo-row .good{color:var(--green);font-weight:600}
+.callout{background:var(--surface-2);border-left:3px solid var(--blue);border-radius:0 5px 5px 0;padding:8px 13px;margin:9px 0 0;font-size:.85rem;color:var(--ink);line-height:1.65}
+.callout.warn{border-left-color:var(--accent);background:var(--accent-soft)}
+.callout.gold{border-left-color:var(--amber);background:var(--amber-bg)}
+.callout b.lbl{color:var(--blue);margin-right:4px}
+.callout.warn b.lbl{color:var(--accent)}
+.callout.gold b.lbl{color:var(--amber)}
+
+/* ===== PART 02：質感雙欄單字卡片（依軌跡分組） ===== */
+.track-head{display:flex;align-items:center;gap:8px;margin:1.5rem 0 .7rem;font-size:.98rem;font-weight:700}
+.track-pill{font:700 .7rem/1.3 var(--mono);padding:2px 8px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase}
+.track-pill.daily{background:var(--daily-bg);color:var(--daily)}
+.track-pill.toeic{background:var(--toeic-bg);color:var(--toeic)}
+.track-pill.ielts{background:var(--ielts-bg);color:var(--ielts)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 10px}
+@media (max-width:640px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--blue-line);border-radius:7px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.86rem;line-height:1.6}
+.vcard.daily{border-top-color:var(--daily)}
+.vcard.toeic{border-top-color:var(--toeic)}
+.vcard.ielts{border-top-color:var(--ielts)}
+.vcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vword{font-size:1.12rem;font-weight:700;color:var(--ink)}
+.vmeta{font:500 .72rem/1.3 var(--mono);color:var(--subtle)}
+.vzh{color:var(--amber);font-weight:600;font-size:.88rem}
+.vdef{color:var(--muted);font-style:italic;font-size:.8rem;line-height:1.5}
+.vcolloc{font-size:.8rem;color:var(--muted);margin-top:2px}
+.vcolloc b{color:var(--blue);font-weight:600}
+.vex{margin-top:6px;padding-top:7px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink);line-height:1.55}
+.vex .vzh-ex{display:block;color:var(--subtle);font-size:.78rem;margin-top:2px}
+.v-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+@media (max-width:640px){.v-notes{grid-template-columns:1fr}}
+.v-notes .callout{margin:0;font-size:.82rem}
+.v-notes ul{margin:4px 0 0;padding-left:1.1rem}
+.v-notes li{margin:3px 0}
+
+/* ===== PART 03：精讀文章與深度拆解 ===== */
+.reading-title{font-size:1.15rem;font-weight:700;color:var(--blue);margin:1.8rem 0 .65rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.r-meta-bar{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:4px;padding:9px 13px;font-size:.83rem;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.r-meta-bar b{color:var(--ink)}
+.passage-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px}
+.passage-box p{position:relative;padding-left:2.3rem;margin:0 0 12px;font-size:.94rem;line-height:1.82;color:var(--ink)}
+.passage-box p:last-child{margin-bottom:0}
+.p-badge{position:absolute;left:0;top:4px;font:700 .7rem/1.3 var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:3px;padding:1px 5px}
+.sub-head{font-size:.9rem;font-weight:700;color:var(--ink);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.sub-head span{color:var(--muted);font-weight:500;font-size:.8rem}
+
+/* 逐句切塊（克制高級風） */
+.chunk-list{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 16px;margin:0 0 16px}
+.chunk-item{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.8rem 1fr;gap:8px;font-size:.84rem;line-height:1.6}
+.chunk-item:last-child{border-bottom:0}
+.chunk-num{font:700 .74rem/1.6 var(--mono);color:var(--subtle)}
+.chunk-en{color:var(--ink);margin-bottom:3px}
+.chunk-en .sep{color:var(--accent);opacity:.65;margin:0 4px}
+.chunk-lit{color:var(--muted);font-size:.8rem}
+.chunk-nat{color:var(--green);font-size:.81rem;margin-top:2px;font-weight:500}
+
+/* X-Ray 拆解卡片 */
+.xray-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 7px 7px 0;padding:12px 15px;margin:0 0 11px;font-size:.84rem;line-height:1.65}
+.xray-quote{font-size:.94rem;font-weight:700;color:var(--ink);margin:0 0 8px;font-style:italic}
+.xray-grid{display:grid;grid-template-columns:1fr;gap:5px}
+.xray-row b.lbl{color:var(--blue);font-size:.78rem;margin-right:6px;letter-spacing:.02em}
+.xray-steps{margin:4px 0;padding:6px 10px;background:var(--surface-3);border:1px solid var(--line);border-radius:5px;font-size:.81rem;color:var(--muted)}
+.xray-steps .cur{color:var(--ink);font-weight:600}
+.xray-egs{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.xray-eg{background:var(--green-bg);border-radius:4px;padding:4px 9px;font-size:.8rem;color:var(--ink)}
+
+/* 三欄語塊升級表 */
+table.clean-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:.83rem;margin:0 0 12px}
+table.clean-table th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);font-size:.76rem}
+table.clean-table td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;color:var(--muted)}
+table.clean-table tr:last-child td{border-bottom:0}
+table.clean-table td.better{color:var(--ink);font-weight:700}
+
+/* ===== APPENDIX：附錄題庫 ===== */
 .appendix-sec{break-before:page}
-.back-top{display:block;text-align:center;margin-top:2rem;color:var(--soft);font-size:.86rem;text-decoration:none}
+.quiz-item{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:11px 14px;margin:0 0 9px;font-size:.84rem;line-height:1.6}
+.quiz-q{font-weight:700;color:var(--ink);margin-bottom:4px}
+.quiz-opts{color:var(--muted);font-size:.81rem;margin-bottom:4px}
+.quiz-ans{color:var(--green);font-weight:700;font-size:.82rem}
+.quiz-meta{color:var(--subtle);font-size:.79rem;margin-top:2px}
+.quiz-ev{color:var(--amber);font-size:.79rem;margin-top:2px}
+.footer-note{text-align:center;color:var(--subtle);font:500 .74rem/1.5 var(--mono);margin-top:2.5rem;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ===== 列印保護（保留目前深/淺色主題） ===== */
 @media print{
-  @page{size:A4;margin:14mm 12mm}
-  nav,.back-top,.print-btn{display:none!important}
-  body{font-size:10.5pt;line-height:1.65;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  main{max-width:none;padding:0}
-  article,.vcard,.xray,.cards div,.dash div{break-inside:avoid}
-  h2,h3{break-after:avoid}
+  @page{size:A4;margin:11mm 11mm 13mm}
+  nav.toolbar,.tool-actions{display:none!important}
+  html,body{font-size:9.3pt;line-height:1.52;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .top-accent{height:2px}
+  main{max-width:none;padding:0 2px 6px}
+  .gcard,.vcard,.xray-card,.quiz-item,.passage-box,table.clean-table tr,.chunk-item,.callout,.xo-bar{break-inside:avoid}
+  .sec-head,.track-head,.reading-title,.sub-head{break-after:avoid}
   .appendix-sec{break-before:page}
 }
 </style>
 </head>
 <body>
+<div class="top-accent"></div>
 <main id="app"></main>
 
 <!-- ★ agent 或腳本只替換下面這段 JSON，其他部分不要改。 -->
 <script type="application/json" id="data">
 {
- "title":"英文讀寫教練講義｜YYYY-MM-DD",
- "intro":"講義說明文字",
- "grammar":[{"code":"G17","name":"非限定關係子句","level":"Lv.2","formula":"完整句子, which + V","logic":"用 <mark>逗號＋which</mark> 補充整件事。","wrong":"He was late, that annoyed us.","right":"He was late, <mark>which</mark> annoyed us.","blind":"逗號後不能接 that。"}],
- "vocab":[{"track":"DAILY｜日常口語高頻","words":[{"word":"errand","meta":"n. · B2 · 口語","zh":"雜事","def":"a short trip to do a practical task","colloc":"run errands","syn":"chore","ex":"I need to run an <mark>errand</mark>.","exZh":"我得去辦件事。"}]}],
- "reading":[{
-  "title":"精讀 1：標題","meta":["軌道與難度：…","核心摘要：…"],
-  "paragraphs":["Many people squeeze chores into one day, <span class='g'>which turns</span> rest into work."],
-  "chunks":[{"en":"Many people squeeze chores / into one day.","literal":"很多人擠壓雜事 / 進一天。","natural":"很多人把雜事塞進一天。"}],
-  "xray":[{"sentence":"原句","formula":"核心公式","trunk":"句子主幹","blocks":["區塊一","區塊二"],"steps":["基礎句","進階句","高分句"],"logic":"寫作邏輯","avoid":"避坑提示","blind":"考點盲點","examples":["例句一","例句二"]}],
-  "upgrades":[{"plain":"small things to do","better":"errand","note":"(n.) 雜事","colloc":"run errands","why":"選詞理由"}],
-  "prompt":{"question":"口說題目","starter":"起手式","avoid":"避開中式直譯"}
- }],
- "appendix":{
-  "grammar":[{"q":"題幹 _____ .","options":["A. …","B. …"],"answer":"B","explain":"解析"}],
-  "reading":[{"title":"精讀 1","items":[{"q":"題目","options":["A. …","B. …"],"answer":"A","evidence":"原文證據","explain":"邏輯解析"}]}]
- }
+ "title":"英文讀寫教練講義（深度精編版）",
+ "date":"YYYY-MM-DD",
+ "target":"TOEIC 900+ / IELTS 8.0",
+ "intro":"使用定位：本講義專供「英文家教」與 NotebookLM 週複習使用。主體前三部分採「純吸收、零作答干擾」設計；完整文法題、單字清單與閱讀理解題解析統一收錄於文末附錄，方便週末混排週考。",
+ "grammar":[],
+ "vocab":[],
+ "reading":[],
+ "appendix":{"grammar":[],"reading":[]}
 }
 </script>
 
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
-const row = (label, body, cls = '') => body ? `<div class="${cls}"><span class="lab">${label}</span>${body}</div>` : '';
-const seg = s => String(s || '').split(' / ').filter(Boolean).map(t => `<span class="seg">${t}</span>`).join('');
-const trackCls = t => /DAILY/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : '');
+const esc = s => String(s ?? '');
+const lvCls = lv => /Lv\.?3|雅思/i.test(lv) ? 'lv-3' : (/Lv\.?2|多益必考|多益專攻/i.test(lv) ? 'lv-2' : 'lv-1');
+const trackCls = t => /DAILY/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : 'toeic');
 
+const dateStr = D.date || (String(D.title || '').match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+const displayTitle = String(D.title || '英文讀寫教練講義').replace(/｜\d{4}-\d{2}-\d{2}/, '');
 const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
+const totalXrays = (D.reading || []).reduce((n, r) => n + ((r.xray || []).length), 0);
 const A = D.appendix || {};
 const totalQuiz = ((A.grammar || []).length) + (A.reading || []).reduce((n, s) => n + ((s.items || []).length), 0);
+const gCodes = (D.grammar || []).map(g => g.code).filter(Boolean).join(' · ');
 
-// 頂部今日概覽條
-const dash = `<div class="dash">
-  <div><b>${(D.grammar || []).length}</b><span>文法實驗室</span></div>
-  <div><b>${totalWords}</b><span>核心單字</span></div>
-  <div><b>${(D.reading || []).length}</b><span>精讀篇章</span></div>
-  <div><b>${totalQuiz}</b><span>附錄題庫</span></div>
-</div>`;
+// 自動在精讀原文中輕量標註今日單字（深琥珀底，溫潤不刺眼）
+const vocabWordList = (D.vocab || [])
+  .flatMap(t => (t.words || []).map(w => String(w.word || '').trim()))
+  .filter(w => w.length >= 4)
+  .sort((a, b) => b.length - a.length);
 
-// 第一部分：文法（相容選填深度欄位）
-const grammar = map(D.grammar, g => {
-  const extra = [
-    g.whyNeed ? row('為什麼需要這個文法', g.whyNeed, 'deep') : '',
-    g.whyImportant ? row('考點與誤用代價', g.whyImportant, 'deep') : '',
-    Array.isArray(g.extraExamples) && g.extraExamples.length
-      ? `<span class="lab">補充場景例句</span>${map(g.extraExamples, e => `<p class="eg">${e}</p>`)}`
-      : '',
-    g.mnemonic ? row('一句話記憶口訣', g.mnemonic, 'deep') : '',
-    g.compareWith ? row('易混文法對比', g.compareWith, 'deep') : ''
-  ].join('');
-  return `<article>
-    <div class="ghead"><span class="badge">${g.code || ''}</span><div><b>${g.name || ''}</b><div class="tag">${g.level || ''}</div></div></div>
-    ${g.formula ? `<p class="f">${g.formula}</p>` : ''}
-    ${g.logic ? `<p>${g.logic}</p>` : ''}
-    ${(g.wrong || g.right) ? `<div class="xo"><div class="x">✗ ${g.wrong || ''}</div><div class="o">✓ ${g.right || ''}</div></div>` : ''}
-    ${g.blind ? `<div class="w">⚠️ ${g.blind}</div>` : ''}
-    ${extra}
+function highlightPassageText(htmlText) {
+  if (!htmlText || /<mark|class=['"]hl-/.test(htmlText)) return htmlText;
+  let out = String(htmlText);
+  const used = new Set();
+  for (const w of vocabWordList) {
+    const key = w.toLowerCase();
+    if (used.has(key)) continue;
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`\\b(${escaped}(?:s|es|ed|ing)?)\\b`, 'i');
+    if (re.test(out)) {
+      out = out.replace(re, '<mark class="hl-w">$1</mark>');
+      used.add(key);
+    }
+  }
+  return out;
+}
+
+// ===== 刊頭與 4 欄摘要儀表板 =====
+const masthead = `<header class="masthead">
+  <div class="eyebrow-row">
+    <span>ENGLISH READING &amp; WRITING STUDIO</span>
+    <span class="meta-right">${dateStr ? `${dateStr} ｜ ` : ''}${D.target || 'TOEIC 900+ / IELTS 8.0'}</span>
+  </div>
+  <h1>${esc(displayTitle)}</h1>
+  <p class="subtitle">Grammar Lab · Core Vocabulary · Intensive Reading &amp; X-Ray · NotebookLM Quiz Archive</p>
+  <div class="intro-box">${D.intro || ''}</div>
+  <table class="dash-table">
+    <thead><tr><th>文法實驗室</th><th>核心單字庫</th><th>精讀文章</th><th>附錄題庫</th></tr></thead>
+    <tbody><tr>
+      <td><b>${(D.grammar || []).length} 核心節點</b>${gCodes ? `<br>${gCodes}` : ''}</td>
+      <td><b>${totalWords} 關鍵字</b><br>按軌跡分組・含誤用與辨析</td>
+      <td><b>${(D.reading || []).length} 篇全拆解</b><br>${totalXrays} 句 X-Ray 深度分析</td>
+      <td><b>${totalQuiz} 題 + 詞庫</b><br>含 A–D 選項、正解與證據</td>
+    </tr></tbody>
+  </table>
+</header>`;
+
+// ===== PART 01：文法實驗室 =====
+const grammarHtml = map(D.grammar, g => {
+  const shortLv = String(g.level || '').replace(/·\s*/g, '').replace(/🎯|🏆/g, '').trim();
+  const hasPairs = Array.isArray(g.wrongRightPairs) && g.wrongRightPairs.length;
+  const xoRows = hasPairs
+    ? map(g.wrongRightPairs, p => `<div class="xo-row"><span class="bad">✗ ${p.wrong}</span><span class="arr">→</span><span class="good">✓ ${p.right}</span></div>`)
+    : ((g.wrong || g.right) ? `<div class="xo-row"><span class="bad">✗ ${g.wrong || ''}</span><span class="arr">→</span><span class="good">✓ ${g.right || ''}</span></div>` : '');
+  return `<article class="gcard">
+    <div class="gcard-head">
+      <span class="lv-pill ${lvCls(g.level || '')}">${shortLv || '核心'}</span>
+      <span class="gcard-title"><span class="gcode">${g.code || ''}</span>｜${g.name || ''}</span>
+    </div>
+    ${g.formula ? `<div class="formula-bar">${g.formula}</div>` : ''}
+    ${g.logic ? `<p class="g-block"><strong class="lbl">核心邏輯：</strong>${g.logic}</p>` : ''}
+    ${g.whyNeed ? `<p class="g-block"><strong class="lbl">為什麼需要這文法：</strong>${g.whyNeed}</p>` : ''}
+    ${g.whyImportant ? `<p class="g-block"><strong class="lbl">考點與誤用代價：</strong>${g.whyImportant}</p>` : ''}
+    ${Array.isArray(g.extraExamples) && g.extraExamples.length ? `<ul class="g-examples">${map(g.extraExamples, e => `<li>${e.replace(/^（補充例句｜([^）]+)）/, '<b>$1：</b>')}</li>`)}</ul>` : ''}
+    ${xoRows ? `<div class="xo-bar">${xoRows}</div>` : ''}
+    ${g.blind ? `<div class="callout warn"><b class="lbl">考點盲點：</b>${g.blind}</div>` : ''}
+    ${g.mnemonic ? `<div class="callout"><b class="lbl">考點口訣：</b>${g.mnemonic}</div>` : ''}
+    ${g.compareWith ? `<div class="callout"><b class="lbl">易混對比：</b>${g.compareWith}</div>` : ''}
   </article>`;
 });
 
-// 第二部分：單字（按軌道分組＋雙欄卡片＋相容選填誤用／辨析）
-const vocab = map(D.vocab, t => {
+// ===== PART 02：質感雙欄單字卡片（依軌跡分組） =====
+const vocabHtml = map(D.vocab, t => {
   const cls = trackCls(t.track || '');
-  const extras = [
-    Array.isArray(t.pitfalls) && t.pitfalls.length
-      ? row('中式搭配誤用（✗ → ✓）', map(t.pitfalls, p => `<div>${p}</div>`), 'w')
-      : '',
-    Array.isArray(t.nuances) && t.nuances.length
-      ? row('近義詞辨析', map(t.nuances, n => `<div>${n}</div>`), 'deep')
-      : ''
-  ].join('');
-  return `<h3><span class="pill ${cls}">${(t.track || '').split('｜')[0]}</span>${(t.track || '').split('｜')[1] || ''}</h3>
-    <div class="vgrid">${map(t.words, w => `<div class="vcard">
-      <div><span class="word">${w.word || ''}</span> <span class="tag">${w.meta || ''}</span></div>
-      <div class="vzh"><mark>${w.zh || ''}</mark></div>
-      ${w.def ? `<div class="vdef">${w.def}</div>` : ''}
-      <div class="vmeta">${w.colloc ? `<b>搭配</b>：${w.colloc}` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：${w.syn}` : ''}</div>
-      ${w.ex ? `<p class="vex">${w.ex}${w.exZh ? `<br><span class="tag">${w.exZh}</span>` : ''}</p>` : ''}
-    </div>`)}</div>${extras}`;
+  const parts = String(t.track || '').split('｜');
+  const cards = map(t.words, w => `<div class="vcard ${cls}">
+    <div class="vcard-top">
+      <span class="vword">${w.word || ''}</span>
+      <span class="vmeta">${w.meta || ''}</span>
+    </div>
+    <div class="vzh">${w.zh || ''}</div>
+    ${w.def ? `<div class="vdef">${w.def}</div>` : ''}
+    <div class="vcolloc">${w.colloc ? `<b>搭配</b>：${w.colloc}` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：${w.syn}` : ''}</div>
+    ${w.ex ? `<div class="vex">${w.ex}${w.exZh ? `<span class="vzh-ex">${w.exZh}</span>` : ''}</div>` : ''}
+  </div>`);
+  const notes = (Array.isArray(t.pitfalls) && t.pitfalls.length) || (Array.isArray(t.nuances) && t.nuances.length)
+    ? `<div class="v-notes">
+        ${Array.isArray(t.pitfalls) && t.pitfalls.length ? `<div class="callout warn"><b class="lbl">搭配誤用提醒（✗ → ✓）</b><ul>${map(t.pitfalls, p => `<li>${p}</li>`)}</ul></div>` : ''}
+        ${Array.isArray(t.nuances) && t.nuances.length ? `<div class="callout"><b class="lbl">近義詞辨析</b><ul>${map(t.nuances, n => `<li>${n}</li>`)}</ul></div>` : ''}
+      </div>`
+    : '';
+  return `<div class="track-head"><span class="track-pill ${cls}">${parts[0] || ''}</span><span>${parts[1] || ''}（${(t.words || []).length} 字）</span></div>
+    <div class="vgrid">${cards}</div>${notes}`;
 });
 
-// 第三部分：精讀（原文、切塊、X-Ray、語塊、口說）
-const reading = map(D.reading, r => `<h3>${r.title || ''}</h3>
-  ${map(r.meta, m => `<div class="tag">${m}</div>`)}
-  ${r.structureFormula ? `<div class="struct"><b>篇章結構公式</b>：${r.structureFormula}</div>` : ''}
-  ${map(r.paragraphs, (p, i) => `<p class="p" id="p-${i + 1}"><span class="pn">p${i + 1}</span>${p}</p>`)}
-  ${Array.isArray(r.chunks) && r.chunks.length ? `<h3>逐句意群切塊</h3><ol class="chunks">${map(r.chunks, c => `<li><div class="en">${seg(c.en)}</div>${c.literal ? `直譯：${c.literal}` : ''}${c.natural ? `<div class="nat">自然譯：${c.natural}</div>` : ''}</li>`)}</ol>` : ''}
-  ${Array.isArray(r.xray) && r.xray.length ? `<h3>長難句拆解 X-Ray</h3>${map(r.xray, x => `<div class="xray">
-    <p class="quote">${x.sentence || ''}</p>
-    ${x.formula ? `<p class="f">${x.formula}</p>` : ''}
-    ${row('句子主幹', x.trunk)}
-    ${Array.isArray(x.blocks) && x.blocks.length ? row('結構區塊', x.blocks.join('<br>＋ ')) : ''}
-    ${Array.isArray(x.steps) && x.steps.length ? `<span class="lab">句型升級對照</span>${map(x.steps, (s, i) => row(['基礎', '進階', '高分'][i] || '', s, 'step'))}` : ''}
-    ${row('寫作邏輯', x.logic)}
-    ${row('避坑提示', x.avoid, 'w')}
-    ${row('考點盲點', x.blind, 'w')}
-    ${Array.isArray(x.examples) && x.examples.length ? `<span class="lab">可套用遷移例句</span>${map(x.examples, e => `<p class="eg">${e}</p>`)}` : ''}
-  </div>`)}` : ''}
-  ${Array.isArray(r.upgrades) && r.upgrades.length ? `<h3>重點語塊與選詞升級</h3><div class="cards">${map(r.upgrades, u => `<div>${u.plain ? `${u.plain} →<br>` : ''}<span class="better">${u.better || ''}</span><br>${u.note || ''}${u.colloc ? `｜搭配：${u.colloc}` : ''}${u.why ? `<br><span class="tag">${u.why}</span>` : ''}</div>`)}</div>` : ''}
-  ${r.prompt ? `<h3>讀後口說輸出</h3><div class="w"><b>${r.prompt.question || ''}</b>${r.prompt.starter ? `<br>起手式：${r.prompt.starter}` : ''}${r.prompt.avoid ? `<br>避開中式直譯：${r.prompt.avoid}` : ''}</div>` : ''}`);
+// ===== PART 03：精讀文章與深度拆解（原文自動畫重點＋零刪減） =====
+const readingHtml = map(D.reading, r => {
+  const metaHtml = `<div class="r-meta-bar">
+    ${map(r.meta, m => `<div>${m}</div>`)}
+    ${r.structureFormula ? `<div><b>篇章結構</b>：${r.structureFormula}</div>` : ''}
+  </div>`;
+  const passageHtml = `<div class="passage-box">${map(r.paragraphs, (p, i) => `<p><span class="p-badge">p${i + 1}</span>${highlightPassageText(p)}</p>`)}</div>`;
+  const chunksHtml = Array.isArray(r.chunks) && r.chunks.length
+    ? `<div class="sub-head">逐句意群切塊 <span>（直譯 vs. 自然中譯）</span></div>
+       <div class="chunk-list">${map(r.chunks, (c, ci) => `<div class="chunk-item">
+         <div class="chunk-num">${String(ci + 1).padStart(2, '0')}</div>
+         <div>
+           <div class="chunk-en">${String(c.en || '').split(' / ').join('<span class="sep">/</span>')}</div>
+           ${c.literal ? `<div class="chunk-lit">${c.natural ? '✗ 直譯：' : '直譯：'}${c.literal}</div>` : ''}
+           ${c.natural ? `<div class="chunk-nat">✓ 自然譯：${c.natural}</div>` : ''}
+         </div>
+       </div>`)}</div>`
+    : '';
+  const xrayHtml = Array.isArray(r.xray) && r.xray.length
+    ? `<div class="sub-head">長難句拆解 <span>（X-Ray｜呼應文法實驗室）</span></div>
+       ${map(r.xray, (x, xi) => `<div class="xray-card">
+         <div class="xray-quote">${xi + 1}. ${x.sentence || ''}</div>
+         ${x.formula ? `<div class="formula-bar" style="margin:6px 0 8px;padding:6px 10px;font-size:.8rem">${x.formula}</div>` : ''}
+         <div class="xray-grid">
+           ${x.trunk ? `<div class="xray-row"><b class="lbl">主幹</b>${x.trunk}</div>` : ''}
+           ${Array.isArray(x.blocks) && x.blocks.length ? `<div class="xray-row"><b class="lbl">區塊</b>${x.blocks.join(' <span style="color:var(--accent)">＋</span> ')}</div>` : ''}
+           ${Array.isArray(x.steps) && x.steps.length ? `<div class="xray-steps">升級對照：${x.steps.map((s, si) => si === x.steps.length - 1 ? `<span class="cur">${s}</span>` : s).join(' <span style="color:var(--accent)">→</span> ')}</div>` : ''}
+           ${x.logic ? `<div class="xray-row"><b class="lbl">邏輯</b>${x.logic}</div>` : ''}
+           ${x.avoid ? `<div class="xray-row"><b class="lbl" style="color:var(--accent)">避坑</b>${x.avoid}</div>` : ''}
+           ${x.blind ? `<div class="xray-row"><b class="lbl" style="color:var(--accent)">盲點</b>${x.blind}</div>` : ''}
+         </div>
+         ${Array.isArray(x.examples) && x.examples.length ? `<div class="xray-egs">${map(x.examples, e => `<div class="xray-eg">遷移例句：${e}</div>`)}</div>` : ''}
+       </div>`)}`
+    : '';
+  const upgradesHtml = Array.isArray(r.upgrades) && r.upgrades.length
+    ? `<table class="clean-table">
+         <thead><tr><th style="width:26%">平庸說法</th><th style="width:30%">高分替換</th><th>選詞理由與搭配</th></tr></thead>
+         <tbody>${map(r.upgrades, u => `<tr>
+           <td>${u.plain || ''}</td>
+           <td class="better">${u.better || ''}${u.note ? `<br><span style="color:var(--subtle);font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>
+           <td>${u.why || ''}${u.colloc ? `<br><code>${u.colloc}</code>` : ''}</td>
+         </tr>`)}</tbody>
+       </table>`
+    : '';
+  const promptHtml = r.prompt
+    ? `<div class="callout gold"><b class="lbl">讀後口說提示：</b>${r.prompt.question || ''}${r.prompt.starter ? `<br><b>起手式：</b><em>${r.prompt.starter}</em>` : ''}${r.prompt.avoid ? `<br><span style="color:var(--muted)">避開直譯：${r.prompt.avoid}</span>` : ''}</div>`
+    : '';
+  return `<div class="reading-title">${r.title || ''}</div>${metaHtml}${passageHtml}${chunksHtml}${xrayHtml}${upgradesHtml}${promptHtml}`;
+});
 
-// 附錄：題目與解析（列印自動獨立分頁）；單字清單沿用 D.vocab
-const quiz = q => `<article><b>${q.q || ''}</b><div>${(q.options || []).join(' ｜ ')}</div><div>正解：<mark>${q.answer || ''}</mark></div>${q.evidence ? `<div>原文證據：${q.evidence}</div>` : ''}${q.explain ? `<div class="tag">解析：${q.explain}</div>` : ''}</article>`;
-const appendix = `<h3>A. 文法題</h3>${map(A.grammar, quiz)}<h3>B. 單字清單</h3><div class="vgrid">${map(D.vocab, t => map(t.words, w => `<div class="vcard"><b>${w.word || ''}</b>：${w.zh || ''}${w.colloc ? `｜${w.colloc}` : ''}${w.ex ? `<br><span class="tag">${w.ex}${w.exZh ? `（${w.exZh}）` : ''}</span>` : ''}</div>`))}</div><h3>C. 閱讀理解</h3>${map(A.reading, s => `<h3>${s.title || ''}</h3>${map(s.items, quiz)}`)}`;
+// ===== APPENDIX：附錄題庫（完整保留 A–D 選項、證據與解析） =====
+const quizCard = (q, idx) => `<div class="quiz-item">
+  <div class="quiz-q">${idx + 1}. ${q.q || ''}</div>
+  ${Array.isArray(q.options) && q.options.length ? `<div class="quiz-opts">${q.options.join(' ｜ ')}</div>` : ''}
+  <div class="quiz-ans">正解：${q.answer || ''}</div>
+  ${q.evidence ? `<div class="quiz-ev">原文證據：「${q.evidence}」</div>` : ''}
+  ${q.explain ? `<div class="quiz-meta">解析：${q.explain}</div>` : ''}
+</div>`;
 
-const parts = [
-  ['文法', '第一部分｜文法實驗室', grammar, ''],
-  ['單字', '第二部分｜核心單字', vocab, ''],
-  ['精讀', '第三部分｜精讀拆解', reading, ''],
-  ['附錄', '附錄｜題庫與解析', appendix, 'appendix-sec']
+const appendixHtml = `
+  <div class="sub-head">A. 今日文法題 <span>（含正解與解析）</span></div>
+  ${map(A.grammar, quizCard)}
+  <div class="sub-head">B. 今日單字清單 <span>（供 NotebookLM 變換出題）</span></div>
+  <div class="vgrid">${map(D.vocab, t => map(t.words, w => `<div class="vcard ${trackCls(t.track || '')}" style="padding:9px 12px">
+    <div class="vcard-top"><span class="vword" style="font-size:.98rem">${w.word || ''}</span><span class="vmeta">${w.meta || ''}</span></div>
+    <div style="font-size:.81rem;color:var(--muted)">${w.zh || ''}${w.colloc ? ` ｜ 搭配：<code>${w.colloc}</code>` : ''}</div>
+    ${w.ex ? `<div style="font-size:.78rem;color:var(--subtle);margin-top:3px">${w.ex}${w.exZh ? `（${w.exZh}）` : ''}</div>` : ''}
+  </div>`))}</div>
+  <div class="sub-head">C. 今日閱讀理解題 <span>（含 A–D 選項、正解、原文證據與邏輯解析）</span></div>
+  ${map(A.reading, s => `<div style="font-size:.86rem;font-weight:700;color:var(--blue);margin:10px 0 6px">${s.title || ''}</div>${map(s.items, quizCard)}`)}`;
+
+const sections = [
+  ['PART 01', 'M1 文法實驗室（核心邏輯 × 避坑指南）', '文法', grammarHtml, ''],
+  ['PART 02', `今日核心單字（共 ${totalWords} 字・按軌跡分組）`, '單字', vocabHtml, ''],
+  ['PART 03', '精讀文章與深度拆解', '精讀', readingHtml, ''],
+  ['APPENDIX', '附錄｜今日題庫與解析存檔（供 NotebookLM 週考用）', '附錄', appendixHtml, 'appendix-sec']
 ];
+
 document.getElementById('app').innerHTML =
-  `<div id="top"></div><h1>${D.title || '英文讀寫教練講義'}</h1><p class="intro">${D.intro || ''}</p>${dash}` +
-  `<nav>${map(parts, (p, i) => `<a href="#s${i}">${p[0]}</a>`)}<button class="print-btn" onclick="window.print()">列印／存 PDF</button></nav>` +
-  map(parts, (p, i) => `<section class="${p[3]}"><h2 id="s${i}">${p[1]}</h2>${p[2]}</section>`) +
-  `<a class="back-top" href="#top">↑ 回到頂部</a>`;
+  masthead +
+  `<nav class="toolbar">
+    ${map(sections, (s, i) => `<a href="#s${i}">${s[2]}</a>`)}
+    <div class="tool-actions">
+      <button class="tool-btn" id="themeBtn" type="button">切換淺色</button>
+      <button class="tool-btn primary" type="button" onclick="window.print()">列印／存 PDF</button>
+    </div>
+  </nav>` +
+  map(sections, (s, i) => `<section class="${s[4]}"><div class="sec-head" id="s${i}"><span class="part-no">${s[0]}</span><h2>${s[1]}</h2></div>${s[3]}</section>`) +
+  `<div class="footer-note">英文讀寫教練講義${dateStr ? ` ｜ ${dateStr}` : ''} · Zero-Truncation Editorial Edition</div>`;
+
+document.getElementById('themeBtn').addEventListener('click', e => {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  e.target.textContent = next === 'dark' ? '切換淺色' : '切換深色';
+});
 </script>
 </body>
 </html>
