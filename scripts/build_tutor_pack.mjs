@@ -79,9 +79,14 @@ function collectGrammarIds(readings, listenings, dramas) {
   return Array.from(set).sort();
 }
 
-function renderGrammarSection(grammarIds, { detailed = true } = {}) {
+function renderGrammarSection(grammarIds, { detailed = true, includeQuiz = true } = {}) {
   if (!grammarIds.length) return '';
-  const lines = [detailed ? '## M1 文法實驗室節點（含核心邏輯、中式錯句與隨堂考）' : '## 文法節點速查（今日教材涵蓋）', ''];
+  const heading = detailed
+    ? (includeQuiz
+      ? '## M1 文法實驗室節點（含核心邏輯、中式錯句與隨堂考）'
+      : '## 第一部分｜M1 文法實驗室（核心邏輯 × 避坑指南）')
+    : '## 文法節點速查（今日教材涵蓋）';
+  const lines = [heading, ''];
   for (const gid of grammarIds) {
     const info = GRAMMAR_NODE_MAP[gid];
     if (!info) {
@@ -90,19 +95,22 @@ function renderGrammarSection(grammarIds, { detailed = true } = {}) {
     }
     const tags = Array.isArray(info.examTags) && info.examTags.length ? ` · ${info.examTags.join(' / ')}` : '';
     const levelLabel = info.levelLabel || '';
-    lines.push(`### ${gid}｜${info.title}（${levelLabel}${tags}）`);
-    lines.push(`- 核心公式：\`${info.formula || ''}\``);
+    lines.push(`### ${gid}｜${info.title}`);
+    if (levelLabel || tags) lines.push(`- **難度與目標**：${levelLabel}${tags}`);
+    lines.push(`- **核心公式**：\`${info.formula || ''}\``);
     if (detailed && info.logicZh) {
-      lines.push(`- 為什麼有這文法（核心邏輯）：${info.logicZh}`);
+      lines.push(`- **核心邏輯**：${info.logicZh}`);
     }
     if (info.wrongEn && info.rightEn) {
-      lines.push(`- 中式英文錯句 vs. 道地修正：~~${info.wrongEn}~~ → **${info.rightEn}**`);
+      lines.push('- **中式錯句 vs. 道地修正**：');
+      lines.push(`  - ✗ *${info.wrongEn}*`);
+      lines.push(`  - ✓ **${info.rightEn}**`);
     }
     if (info.trapNoteZh) {
-      lines.push(`- 容易誤用與考點盲點：${info.trapNoteZh}`);
+      lines.push(`- **考點盲點**：${info.trapNoteZh}`);
     }
-    if (detailed && info.quiz?.q) {
-      lines.push(`- 隨堂抽考題：${info.quiz.q}`);
+    if (detailed && includeQuiz && info.quiz?.q) {
+      lines.push(`- **隨堂抽考題**：${info.quiz.q}`);
       if (Array.isArray(info.quiz.opts)) {
         const optsStr = info.quiz.opts
           .map((opt, oi) => `${optionLetter(oi)}. ${opt}${opt === info.quiz.ans ? ' ✓' : ''}`)
@@ -120,15 +128,41 @@ function renderGrammarSection(grammarIds, { detailed = true } = {}) {
 
 function renderWordsSection(words) {
   if (!Array.isArray(words) || !words.length) return '';
-  const lines = [`## 今日單字清單（共 ${words.length} 字）`, ''];
-  words.forEach((w, i) => {
-    const meta = [w.pos, w.track, w.level, w.register].filter(Boolean).join(' · ');
-    lines.push(`${i + 1}. **${w.word}**（${meta}）：${w.zhDef || w.enDef || ''}`);
-    if (w.collocation) lines.push(`   - 搭配詞：${w.collocation}`);
-    if (w.synonyms) lines.push(`   - 同義替換：${w.synonyms}`);
-    if (w.exampleEn) lines.push(`   - 例句：${w.exampleEn}${w.exampleZh ? `（${w.exampleZh}）` : ''}`);
+  const trackOrder = ['DAILY', 'TOEIC', 'IELTS'];
+  const trackLabelMap = {
+    DAILY: 'DAILY｜日常口語高頻',
+    TOEIC: 'TOEIC｜職場商務核心',
+    IELTS: 'IELTS｜學術寫作加分'
+  };
+  const grouped = new Map();
+  for (const w of words) {
+    const key = (w.track || 'OTHER').toUpperCase();
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(w);
+  }
+  const sortedKeys = Array.from(grouped.keys()).sort((a, b) => {
+    const ia = trackOrder.indexOf(a);
+    const ib = trackOrder.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
-  lines.push('');
+
+  const lines = [`## 第二部分｜今日核心單字（共 ${words.length} 字・按軌跡分組）`, ''];
+  for (const key of sortedKeys) {
+    const group = grouped.get(key);
+    lines.push(`### ${trackLabelMap[key] || key}（${group.length} 字）`);
+    group.forEach((w, i) => {
+      const meta = [w.pos, w.level, w.register].filter(Boolean).join(' · ');
+      const syns = Array.isArray(w.synonyms) ? w.synonyms.join(', ') : (w.synonyms || '');
+      lines.push(`${i + 1}. **${w.word}**（${meta}）：${w.zhDef || ''}`);
+      if (w.enDef) lines.push(`   - **英文定義**：*${w.enDef}*`);
+      const pairs = [];
+      if (w.collocation) pairs.push(`**搭配詞**：${w.collocation}`);
+      if (syns) pairs.push(`**同義替換**：${syns}`);
+      if (pairs.length) lines.push(`   - ${pairs.join(' ｜ ')}`);
+      if (w.exampleEn) lines.push(`   - **情境例句**：${w.exampleEn}${w.exampleZh ? `（${w.exampleZh}）` : ''}`);
+    });
+    lines.push('');
+  }
   return lines.join('\n');
 }
 
@@ -150,17 +184,22 @@ function reconstructParagraphs(reading) {
   return Array.from(pMap.entries()).map(([id, arr]) => ({ id, text: arr.join(' ') }));
 }
 
-function renderDailyReading(reading, idx) {
+function renderDailyReading(reading, idx, { includeQuestions = true } = {}) {
   const lines = [];
-  const gids = (reading.grammar_ids || []).join(', ');
+  const gidsArr = Array.isArray(reading.grammar_ids) ? reading.grammar_ids : [];
+  const xrays = Array.isArray(reading.xray_sentences) ? reading.xray_sentences : [];
+  const gids = gidsArr.join(', ');
   lines.push(`### 精讀 ${idx + 1}：${reading.title || 'Untitled'}`);
-  lines.push(`- 軌道與難度：${reading.track || ''} · ${reading.level || ''}${gids ? ` · 文法：${gids}` : ''}${reading.register_tone ? ` · 語氣：${reading.register_tone}` : ''}`);
+  lines.push(`- **軌道與難度**：${reading.track || ''} · ${reading.level || ''}${reading.register_tone ? ` · 語氣：${reading.register_tone}` : ''}`);
+  if (gids) {
+    lines.push(`- **綁定文法呼應**：${gids}${xrays.length ? `（本文精選 ${xrays.length} 句 X-Ray 拆解，呼應第一部分）` : ''}`);
+  }
   if (reading._angle_card) {
     const ac = reading._angle_card;
-    if (ac.tension) lines.push(`- 核心衝突視角：${ac.tension}`);
-    if (ac.tone) lines.push(`- 行文調性：${ac.tone}`);
+    if (ac.tension) lines.push(`- **核心衝突視角**：${ac.tension}`);
+    if (ac.tone) lines.push(`- **行文調性**：${ac.tone}`);
   }
-  if (reading.summary_zh) lines.push(`- 文章核心摘要：${reading.summary_zh}`);
+  if (reading.summary_zh) lines.push(`- **文章核心摘要**：${reading.summary_zh}`);
   lines.push('');
 
   const paras = reconstructParagraphs(reading);
@@ -174,54 +213,59 @@ function renderDailyReading(reading, idx) {
 
   const sents = Array.isArray(reading.sentences) ? reading.sentences : [];
   if (sents.length) {
-    lines.push('#### 逐句意群切塊（直譯 vs. 自然中譯，供聽覺剝洋蔥）');
+    lines.push('#### 逐句意群切塊（直譯 vs. 自然中譯）');
     sents.forEach((s, si) => {
       const chunkStr = Array.isArray(s.chunks) ? s.chunks.join(' / ') : '';
       lines.push(`${si + 1}. [${s.p || 'p1'}] ${chunkStr}`);
-      if (s.lit_zh) lines.push(`   - 直譯：${s.lit_zh}`);
-      if (s.nat_zh) lines.push(`   - 自然譯：${s.nat_zh}`);
+      if (s.lit_zh && s.nat_zh) {
+        lines.push(`   - ✗ *直譯*：${s.lit_zh}`);
+        lines.push(`   - ✓ **自然譯**：${s.nat_zh}`);
+      } else if (s.lit_zh) {
+        lines.push(`   - 直譯：${s.lit_zh}`);
+      } else if (s.nat_zh) {
+        lines.push(`   - 自然譯：${s.nat_zh}`);
+      }
     });
     lines.push('');
   }
 
-  const xrays = Array.isArray(reading.xray_sentences) ? reading.xray_sentences : [];
   if (xrays.length) {
-    lines.push('#### 長難句拆解（X-Ray）');
+    lines.push('#### 長難句拆解（X-Ray｜對齊文法實驗室節奏）');
     xrays.forEach((x, xi) => {
       const fullSent = Array.isArray(x.chunks) && x.chunks.length
         ? x.chunks.map(c => (typeof c === 'string' ? c : (c?.en || ''))).filter(Boolean).join(' ')
         : (x.core_trunk_en || '');
       lines.push(`${xi + 1}. **原句**：${fullSent}`);
-      if (x.core_trunk_en) lines.push(`   - 主幹：${x.core_trunk_en}（${x.core_trunk_zh || ''}）`);
+      if (x.grammar_tag || x.formula) {
+        const structText = [x.grammar_tag, x.formula].filter(Boolean).join(' ｜ ');
+        lines.push(`   - **核心公式**：${structText}`);
+      }
+      if (x.core_trunk_en) lines.push(`   - **句子主幹**：${x.core_trunk_en}${x.core_trunk_zh ? `（${x.core_trunk_zh}）` : ''}`);
       if (Array.isArray(x.chunks) && x.chunks.length) {
         const roleMap = { connector: '連接', core: '主幹', modifier: '修飾' };
         const roleStr = x.chunks.map(c => {
           if (typeof c === 'string') return `[區塊] ${c}`;
           return `[${roleMap[c?.role] || c?.role || '區塊'}] ${c?.en || ''}${c?.zh ? `（${c.zh}）` : ''}`;
         }).join(' ＋ ');
-        lines.push(`   - 結構區塊：${roleStr}`);
+        lines.push(`   - **結構區塊**：${roleStr}`);
       }
-      if (x.grammar_tag || x.formula) {
-        const structText = [x.grammar_tag, x.formula].filter(Boolean).join(' ｜ ');
-        lines.push(`   - 公式標籤：${structText}`);
-      }
-      if (x.why_used_zh) lines.push(`   - 寫作邏輯：${x.why_used_zh}`);
-      if (x.anti_literal_tip_zh) lines.push(`   - 避坑提示：${x.anti_literal_tip_zh}`);
-      if (x.grammar_tip_zh) lines.push(`   - 考點提醒：${x.grammar_tip_zh}`);
       if (Array.isArray(x.sentence_evolution) && x.sentence_evolution.length) {
-        lines.push(`   - 句型升級對照：${x.sentence_evolution.join(' → ')}`);
+        lines.push(`   - **句型升級對照**：${x.sentence_evolution.join(' → ')}`);
       } else if (x.sentence_evolution?.basic_version) {
-        lines.push(`   - 句型升級對照：${x.sentence_evolution.basic_version} → ${fullSent}`);
+        lines.push(`   - **句型升級對照**：${x.sentence_evolution.basic_version} → **${fullSent}**`);
         if (Array.isArray(x.sentence_evolution.upgrade_steps_zh) && x.sentence_evolution.upgrade_steps_zh.length) {
-          lines.push(`   - 升級步驟：${x.sentence_evolution.upgrade_steps_zh.join(' / ')}`);
+          lines.push(`   - **升級步驟**：${x.sentence_evolution.upgrade_steps_zh.join(' / ')}`);
         }
       }
+      if (x.why_used_zh) lines.push(`   - **寫作邏輯**：${x.why_used_zh}`);
+      if (x.anti_literal_tip_zh) lines.push(`   - **避坑提示**：${x.anti_literal_tip_zh}`);
+      if (x.grammar_tip_zh) lines.push(`   - **考點盲點**：${x.grammar_tip_zh}`);
       if (Array.isArray(x.portable_examples) && x.portable_examples.length) {
         x.portable_examples.forEach(pe => {
           if (typeof pe === 'string') {
-            lines.push(`   - 可套用遷移例句：${pe}`);
+            lines.push(`   - **可套用遷移例句**：${pe}`);
           } else if (pe?.en) {
-            lines.push(`   - 可套用遷移例句（${pe.scene || '生活'}）：${pe.en}${pe.zh ? `（${pe.zh}）` : ''}`);
+            lines.push(`   - **可套用遷移例句（${pe.scene || '生活'}）**：${pe.en}${pe.zh ? `（${pe.zh}）` : ''}`);
           }
         });
       }
@@ -231,37 +275,112 @@ function renderDailyReading(reading, idx) {
 
   const highlights = Array.isArray(reading.highlights) ? reading.highlights : [];
   if (highlights.length) {
-    lines.push('#### 重點語塊與選詞解析');
+    lines.push('#### 重點語塊與選詞升級（平庸 → 高分）');
     highlights.forEach(h => {
-      const alt = h.casual_alt ? `（平替：${h.casual_alt}）` : '';
       const badge = h.reason_badge ? ` [${h.reason_badge}]` : '';
-      lines.push(`- **${h.expr}**${h.pos ? ` (${h.pos})` : ''}${badge}：${h.zh || ''}${alt}${h.collocation ? `｜搭配：${h.collocation}` : ''}`);
+      const exprText = h.casual_alt
+        ? `${h.casual_alt}（平庸） → **${h.expr}**（高分）`
+        : `**${h.expr}**`;
+      lines.push(`- ${exprText}${h.pos ? ` (${h.pos})` : ''}${badge}：${h.zh || ''}${h.collocation ? `｜搭配：${h.collocation}` : ''}`);
       if (h.why_used_zh) lines.push(`  - 選詞理由：${h.why_used_zh}`);
     });
     lines.push('');
   }
 
-  const questions = Array.isArray(reading.questions) ? reading.questions : [];
-  if (questions.length) {
-    lines.push('#### 理解與陷阱題（家教抽考用）');
-    questions.forEach((q, qi) => {
-      lines.push(`${qi + 1}. **${q.question}**`);
-      (q.options || []).forEach((opt, oi) => {
-        const mark = oi === q.answerIndex ? ' ✓' : '';
-        lines.push(`   - ${optionLetter(oi)}. ${opt}${mark}`);
+  if (includeQuestions) {
+    const questions = Array.isArray(reading.questions) ? reading.questions : [];
+    if (questions.length) {
+      lines.push('#### 理解與陷阱題（家教抽考用）');
+      questions.forEach((q, qi) => {
+        lines.push(`${qi + 1}. **${q.question}**`);
+        (q.options || []).forEach((opt, oi) => {
+          const mark = oi === q.answerIndex ? ' ✓' : '';
+          lines.push(`   - ${optionLetter(oi)}. ${opt}${mark}`);
+        });
+        if (q.evidence_quote) lines.push(`   - 原文證據：「${q.evidence_quote}」`);
+        if (q.logic_explanation_zh) lines.push(`   - 解析：${q.logic_explanation_zh}`);
       });
-      if (q.evidence_quote) lines.push(`   - 原文證據：「${q.evidence_quote}」`);
-      if (q.logic_explanation_zh) lines.push(`   - 解析：${q.logic_explanation_zh}`);
-    });
-    lines.push('');
+      lines.push('');
+    }
   }
 
   if (reading.read_to_speak_prompt_zh) {
-    lines.push('#### 讀後口說輸出題');
+    lines.push('#### 讀後口說輸出提示');
     lines.push(`- 題目：${reading.read_to_speak_prompt_zh}`);
     if (reading.read_to_speak_starter) lines.push(`- 起手式：${reading.read_to_speak_starter}`);
     if (reading.read_to_speak_anti_literal_zh) lines.push(`- 避開中式直譯：${reading.read_to_speak_anti_literal_zh}`);
     lines.push('');
+  }
+
+  return lines.join('\n');
+}
+
+function renderQuizBankAppendix(grammarIds, words, readings) {
+  const lines = [
+    '## 附錄｜今日題庫與解析存檔（供 NotebookLM 週複習與出題用）',
+    '> 主體前三部分已移除作答干擾，方便純吸收閱讀。週末請直接將本週多份講義匯入 NotebookLM，依本附錄的**完整題目、正解、原文證據與解析**混排產出週考與複盤。',
+    ''
+  ];
+
+  // A. Grammar questions
+  const gQuizItems = grammarIds
+    .map(gid => ({ gid, info: GRAMMAR_NODE_MAP[gid] }))
+    .filter(({ info }) => info?.quiz?.q);
+  if (gQuizItems.length) {
+    lines.push('### A. 今日文法題（含正解與解析）');
+    gQuizItems.forEach(({ gid, info }, i) => {
+      lines.push(`${i + 1}. **[${gid} ${info.title}]** ${info.quiz.q}`);
+      if (Array.isArray(info.quiz.opts)) {
+        lines.push(`   - 選項：${info.quiz.opts.map((opt, oi) => `${optionLetter(oi)}. ${opt}`).join(' ｜ ')}`);
+      }
+      if (info.quiz.ans) {
+        const ansIdx = Array.isArray(info.quiz.opts) ? info.quiz.opts.indexOf(info.quiz.ans) : -1;
+        const ansLabel = ansIdx >= 0 ? `${optionLetter(ansIdx)}. ${info.quiz.ans}` : info.quiz.ans;
+        lines.push(`   - 正解：**${ansLabel}**`);
+      }
+      if (info.quiz.tip) lines.push(`   - 解析：${info.quiz.tip}`);
+    });
+    lines.push('');
+  }
+
+  // B. Vocab bank for NotebookLM dynamic quizzing
+  if (Array.isArray(words) && words.length) {
+    lines.push('### B. 今日單字核心清單（供 NotebookLM 變換克漏字／選擇題）');
+    words.forEach((w, i) => {
+      const meta = [w.track, w.level, w.pos].filter(Boolean).join(' · ');
+      const parts = [`**${w.word}**`];
+      if (meta) parts.push(`（${meta}）`);
+      if (w.zhDef) parts.push(`：${w.zhDef}`);
+      if (w.enDef) parts.push(`｜EN: *${w.enDef}*`);
+      if (w.collocation) parts.push(`｜搭配：${w.collocation}`);
+      lines.push(`${i + 1}. ${parts.join('')}`);
+      if (w.exampleEn) lines.push(`   - 原句：${w.exampleEn}${w.exampleZh ? `（${w.exampleZh}）` : ''}`);
+    });
+    lines.push('');
+  }
+
+  // C. Reading comprehension questions
+  const hasReadingQs = readings.some(r => Array.isArray(r.questions) && r.questions.length);
+  if (hasReadingQs) {
+    lines.push('### C. 今日閱讀理解題（含正解、原文證據與邏輯解析）');
+    readings.forEach((r, ri) => {
+      const qs = Array.isArray(r.questions) ? r.questions : [];
+      if (!qs.length) return;
+      lines.push(`#### 精讀 ${ri + 1}：${r.title || 'Untitled'}`);
+      qs.forEach((q, qi) => {
+        const qType = q.type ? `[${String(q.type).toUpperCase()}] ` : '';
+        lines.push(`${qi + 1}. ${qType}**${q.question}**`);
+        (q.options || []).forEach((opt, oi) => {
+          lines.push(`   - ${optionLetter(oi)}. ${opt}`);
+        });
+        if (typeof q.answerIndex === 'number' && q.options?.[q.answerIndex] !== undefined) {
+          lines.push(`   - 正解：**${optionLetter(q.answerIndex)}. ${q.options[q.answerIndex]}**`);
+        }
+        if (q.evidence_quote) lines.push(`   - 原文證據：「${q.evidence_quote}」`);
+        if (q.logic_explanation_zh) lines.push(`   - 邏輯解析：${q.logic_explanation_zh}`);
+      });
+      lines.push('');
+    });
   }
 
   return lines.join('\n');
@@ -758,20 +877,22 @@ export function buildTutorPackForFile(packFilePath) {
     writeTutorFile('speaking', speaking);
   } else {
     const grammarIds = collectGrammarIds(readings, listenings, dramas);
-    const grammarFull = renderGrammarSection(grammarIds, { detailed: true });
+    const grammarFull = renderGrammarSection(grammarIds, { detailed: true, includeQuiz: false });
     const wordsBlock = renderWordsSection(words);
+    const quizAppendix = renderQuizBankAppendix(grammarIds, words, readings);
     const speakingBridge = renderSpeakingBridge(readings, listenings);
 
     const readingWriting = [
       `# 英文讀寫教練講義｜${baseName}（文法、句型、單字、片語與精讀）`,
-      `> 本檔專供 **「英文讀寫教練」技能（純文字＋高階模型／開 Thinking）** 使用。`,
-      `> 包含完整文法節點（核心邏輯、中式錯句、盲點與隨堂考）、今日單字片語、以及 2 篇精讀的逐句切塊（直譯 vs. 自然譯）、長難句 X-Ray 與閱讀理解題。`,
+      `> 本檔專供 **「英文讀寫教練」技能（純文字＋高階模型／開 Thinking）** 與 **NotebookLM 週複習** 使用。`,
+      `> 主體前三部分採「純吸收、零作答干擾」設計；完整文法題、單字原句與閱讀題解析統一收在文末 **附錄**，供週末丟進 NotebookLM 混排週考。`,
       '',
       grammarFull,
       wordsBlock,
-      '## 精讀文章與深度拆解',
+      '## 第三部分｜精讀文章與深度拆解（方案 B：原文＋逐句切塊＋X-Ray）',
       '',
-      ...readings.map((r, i) => renderDailyReading(r, i))
+      ...readings.map((r, i) => renderDailyReading(r, i, { includeQuestions: false })),
+      quizAppendix
     ].join('\n');
 
     const liveWordsBlock = words.length
