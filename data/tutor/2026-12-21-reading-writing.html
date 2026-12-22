@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文讀寫教練講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 色票：黃=單字與重點、藍=公式與序號、橘=文法點、紅綠=錯與對 ===== */
+:root{--paper:#fff;--ink:#1d2740;--soft:#5b657c;--line:#d8deea;--card:#fafbfe;--word:#ffe45c;--main:#1f55ad;--blue:#eaf1fc;--gram:#c2500a;--warn:#fff1e6;--good:#e6f5ea;--bad:#c24141}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171c28;--ink:#e8ecf5;--soft:#a5aec2;--line:#333c52;--card:#1e2433;--word:#6d5a00;--main:#8db9ff;--blue:#202c45;--gram:#ffa45c;--warn:#3a2a1d;--good:#1d3628}}
+/* ===== 雜誌版面基礎 ===== */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 Literata,Georgia,'Noto Sans TC','PingFang TC','Microsoft JhengHei',serif}
+main{max-width:46rem;margin:auto;padding:24px 20px 64px}
+h1{font-size:2rem;line-height:1.4;text-align:center;margin:0.5rem 0 0.75rem}
+.intro{text-align:center;color:var(--soft);font-size:.95rem;margin:0 0 1.25rem}
+/* ===== 頂部今日學習概覽 ===== */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 1.25rem}
+.dash div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--main);border-radius:6px;padding:10px 8px;text-align:center}
+.dash b{display:block;font-size:1.35rem;line-height:1.3;color:var(--main)}
+.dash span{font-size:.78rem;color:var(--soft)}
+@media (max-width:520px){.dash{grid-template-columns:repeat(2,1fr)}}
+/* ===== 導覽與工具列（列印自動隱藏） ===== */
+nav{position:sticky;top:0;z-index:2;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
+nav a:hover{color:var(--main)}
+.print-btn{margin-left:auto;border:1px solid var(--main);background:var(--blue);color:var(--main);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.print-btn:hover{opacity:.85}
+h2{margin:3.25rem 0 1rem;padding:14px 0;border-top:6px double var(--ink);text-align:center;font-size:1.4rem;scroll-margin-top:52px}
+h3{margin:2.25rem 0 .85rem;padding-bottom:6px;border-bottom:2px solid var(--ink);line-height:1.5;font-size:1.15rem}
+article{padding:20px 0;border-bottom:1px solid var(--line)}
+mark{background:linear-gradient(transparent 50%,var(--word) 50%);color:inherit;font-weight:700;padding:0 2px}
+.g{color:var(--gram);font-weight:700}
+.tag{color:var(--soft);font-size:.85rem}
+/* ===== 文法：大代號、公式帶、錯對與盲點、深度選填 ===== */
+.badge{display:inline-block;font-size:2.4rem;line-height:1.1;font-weight:700;color:var(--main);margin-right:10px;vertical-align:middle}
+.ghead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:6px}
+.f{padding:8px 12px;border-block:1px solid var(--main);background:var(--blue);color:var(--main);font-weight:700;text-align:center;border-radius:4px;margin:10px 0}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:560px){.xo{grid-template-columns:1fr}}
+.x,.o,.w,.deep{margin:8px 0;padding:6px 14px;border-left:3px solid var(--bad);border-radius:0 4px 4px 0;background:var(--card)}
+.xo .x,.xo .o{margin:0}
+.x{text-decoration:line-through var(--bad)}
+.o{border-color:#2f8f4e;background:var(--good)}
+.w{border-color:var(--gram);background:var(--warn)}
+.deep{border-color:var(--main)}
+/* ===== 單字：雙欄卡片 ===== */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media (max-width:600px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--word);border-radius:6px;padding:12px 14px;font-size:.93rem;line-height:1.65}
+.word{font-size:1.45rem;font-weight:700;color:var(--ink)}
+.vzh{margin:4px 0}
+.vdef{color:var(--soft);font-style:italic;font-size:.86rem}
+.vmeta{font-size:.84rem;margin-top:4px}
+.vex{margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.88rem}
+/* ===== 軌跡色塊標籤 ===== */
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:700;margin-right:6px;background:var(--blue);color:var(--main)}
+.pill.daily{background:#e4f4ea;color:#1f6f3f}
+.pill.ielts{background:#efe8fb;color:#5a339c}
+/* ===== 精讀：邊欄段落號、意群色塊、拆解卡、語塊卡 ===== */
+.struct{background:var(--blue);border-left:4px solid var(--main);padding:8px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.92rem}
+.p{position:relative;padding-left:2.8rem;font-size:1.05rem;margin:12px 0}
+.pn{position:absolute;left:0;top:2px;font-weight:700;font-size:.88rem;color:var(--gram);border-top:3px solid var(--gram);padding-top:2px}
+.chunks{padding:0;list-style:none;counter-reset:n}
+.chunks li{counter-increment:n;position:relative;padding:14px 0 14px 2.8rem;border-bottom:1px solid var(--line);color:var(--soft);font-size:.94rem}
+.chunks li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:1.3rem;font-weight:700;color:var(--main)}
+.en{color:var(--ink);line-height:2.1;margin-bottom:4px}
+.seg{display:inline-block;background:var(--blue);padding:2px 8px;margin:0 5px 4px 0;border-radius:4px;font-size:.92rem;line-height:1.5}
+.seg:nth-of-type(even){background:var(--warn)}
+.nat{margin-top:6px;padding:4px 12px;border-left:4px solid var(--word);color:var(--ink)}
+.xray{margin:20px 0;padding:10px 18px 12px;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:0 0 6px 6px;background:var(--card)}
+.quote{font-size:1.1rem;font-weight:700;text-align:center;border-bottom:1px solid var(--line);padding:8px 0 12px;margin:0 0 10px}
+.lab{display:block;font-size:.78rem;font-weight:700;color:var(--soft);margin-top:8px}
+.step{margin:6px 0;padding:5px 12px;border-left:3px solid var(--main);font-size:.92rem}
+.step:last-of-type{background:var(--blue)}
+.eg{background:var(--good);padding:7px 12px;border-radius:6px;margin:6px 0;font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px}
+.cards div{border:1px solid var(--line);border-bottom:4px solid var(--word);border-radius:6px;padding:12px;background:var(--card);font-size:.9rem;line-height:1.6}
+.cards .better{font-size:1.25rem;font-weight:700}
+/* ===== 附錄與列印保護 ===== */
+.appendix-sec{break-before:page}
+.back-top{display:block;text-align:center;margin-top:2rem;color:var(--soft);font-size:.86rem;text-decoration:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  nav,.back-top,.print-btn{display:none!important}
+  body{font-size:10.5pt;line-height:1.65;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{max-width:none;padding:0}
+  article,.vcard,.xray,.cards div,.dash div{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .appendix-sec{break-before:page}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!-- ★ agent 或腳本只替換下面這段 JSON，其他部分不要改。 -->
+<script type="application/json" id="data">
+{
+  "title": "英文讀寫教練講義｜2026-12-21",
+  "intro": "本檔為雙色雜誌風可列印講義（由本機腳本免費產生，0 AI 額度）。主體採純吸收設計，完整題庫與解析集中在文末附錄；搭配 Gemini「導讀陪讀模式」邊看邊補深度最省力。",
+  "grammar": [
+    {
+      "code": "G01",
+      "name": "五大基本骨架與受詞補語",
+      "level": "Lv.1 總文法 · 基礎核心",
+      "formula": "S + V + O + OC (V-ing / adj. / p.p.)",
+      "logic": "英文一句只能有一個核心動詞。想表達「讓某人／某物保持某種狀態」，直接用 leave / keep / find + 受詞 + 形容詞或分詞當補語，不要連用兩個動詞。",
+      "wrong": "The noise made me cannot focus.",
+      "right": "The noise left me unable to focus.",
+      "blind": "避免中式連用兩個動詞（make me cannot）；leave / keep / find 後常接 adj. 或 V-ing 描述持續狀態。"
+    },
+    {
+      "code": "G11",
+      "name": "介係詞 vs. 連接詞陷阱",
+      "level": "Lv.2 多益專攻 · 🎯 多益必考",
+      "formula": "Although / While / Because + [S + V] ｜ Despite / During / Because of + [N / V-ing]",
+      "logic": "中文都翻成「雖然／因為／在…期間」，但英文嚴格區分後方接「完整子句（有主詞動詞）」還是「名詞片語」。看懂空格後方有沒有動詞就秒解。",
+      "wrong": "Despite the budget was cut, the team delivered.",
+      "right": "Despite the budget cut, the team delivered.",
+      "blind": "高頻對照組：despite / in spite of vs. although；during vs. while；due to / because of vs. because / since。"
+    },
+    {
+      "code": "G16",
+      "name": "平行結構與對等連接詞",
+      "level": "Lv.2 多益專攻 · 🎯 多益 / 🏆 雅思",
+      "formula": "not only A but also B ｜ both A and B ｜ A rather than B（A、B 詞性對稱）",
+      "logic": "對等連接詞就像天平兩端：左邊放名詞、右邊就得放名詞；左邊是 V-ing、右邊也要是 V-ing，對稱齊整句子才有力道。",
+      "wrong": "The app focuses on speed, security, and to save battery.",
+      "right": "The app focuses on speed, security, and battery efficiency.",
+      "blind": "檢查清單：看到 and / or / rather than / not only... but also，立刻回頭核對前後詞性與不定詞/動名詞是否一致。"
+    },
+    {
+      "code": "G22",
+      "name": "否定副詞與強調倒裝",
+      "level": "Lv.3 雅思高分 · 🏆 雅思 7.5+",
+      "formula": "Not only / Rarely / Seldom / Under no circumstances + 助動詞 + S + V",
+      "logic": "把否定或極端頻率副詞搬到句首，後面立刻像問句一樣把助動詞（do/did/have/should）提到主詞前，在寫作中適度使用 1 句即可拉高句型多樣性。",
+      "wrong": "Rarely we see such a decisive shift in consumer habits.",
+      "right": "Rarely do we see such a decisive shift in consumer habits.",
+      "blind": "注意時態與助動詞一致：一般動詞現在式要補 do/does，過去式補 did，後方動詞必須還原成原形。"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常口語高頻",
+      "words": [
+        {
+          "word": "standoff",
+          "meta": "n. · B2 · 口語",
+          "zh": "僵局、無聲對峙",
+          "def": "a situation where neither side is willing to move first or compromise",
+          "colloc": "quiet standoff",
+          "syn": "deadlock, impasse",
+          "ex": "Every group chat hits a weird <mark>standoff</mark> when nobody wants to pick the restaurant first.",
+          "exZh": "只要沒人想先選餐廳，每個群組都會陷入一種詭異的僵局。"
+        },
+        {
+          "word": "settle in",
+          "meta": "phr. v. · B1 · 口語",
+          "zh": "適應下來、安頓好",
+          "def": "to become comfortable and familiar with a new job or place",
+          "colloc": "settle in quickly",
+          "syn": "adjust, get comfortable",
+          "ex": "Did you get a chance to <mark>settle in</mark> before the team dragged you into three meetings?",
+          "exZh": "在團隊拖你進三場會議前，你有時間先熟悉一下環境嗎？"
+        },
+        {
+          "word": "racket",
+          "meta": "n. · B2 · 口語",
+          "zh": "吵雜聲、喧鬧聲",
+          "def": "a loud, unpleasant, continuing noise",
+          "colloc": "make a terrible racket",
+          "syn": "din, commotion",
+          "ex": "The delivery scooter outside made such a <mark>racket</mark> that it woke the entire hallway.",
+          "exZh": "外面那台外送機車吵到整條走廊都被吵醒了。"
+        }
+      ]
+    },
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "punctual",
+          "meta": "adj. · B1 · 正式",
+          "zh": "準時的",
+          "def": "arriving or happening at the agreed time without delay",
+          "colloc": "be punctual for meetings",
+          "syn": "prompt, on time",
+          "ex": "Consistent, <mark>punctual</mark> updates build trust across teams working in different time zones.",
+          "exZh": "穩定又準時的進度更新，能在跨時區團隊之間建立信任。"
+        },
+        {
+          "word": "lag behind",
+          "meta": "phr. v. · B1 · 口語",
+          "zh": "落後、進度慢一拍",
+          "def": "to move or progress more slowly than expected",
+          "colloc": "lag behind schedule",
+          "syn": "fall behind, trail",
+          "ex": "IT approvals always <mark>lag behind</mark> when a new hire starts right before a holiday.",
+          "exZh": "只要新人剛好在連假前報到，IT 權限審核就一定會慢一拍。"
+        },
+        {
+          "word": "credentials",
+          "meta": "n. · B2 · 正式",
+          "zh": "登入憑證、帳號資訊",
+          "def": "login details or proof required to access a system or verify identity",
+          "colloc": "issue login credentials",
+          "syn": "logins, access details",
+          "ex": "Please confirm that all staging <mark>credentials</mark> were issued prior to the onboarding session.",
+          "exZh": "請確認所有測試環境的登入憑證都已在報到說明會前核發完畢。"
+        },
+        {
+          "word": "downtime",
+          "meta": "n. · B1 · 正式",
+          "zh": "空轉時間、停擺時間",
+          "def": "time when a worker or system is unable to operate productively",
+          "colloc": "cut downtime in half",
+          "syn": "idle time, outage",
+          "ex": "Preparing laptops ahead of Monday cuts first-week <mark>downtime</mark> significantly.",
+          "exZh": "週一前先把筆電準備好，能大幅減少第一週的空轉時間。"
+        },
+        {
+          "word": "compromise",
+          "meta": "n. · B1 · 口語",
+          "zh": "折衷方案、妥協",
+          "def": "an agreement reached when each side gives up a little of what they want",
+          "colloc": "reach a fair compromise",
+          "syn": "middle ground, trade-off",
+          "ex": "Can we find a fair <mark>compromise</mark> so nobody gets stuck working past nine?",
+          "exZh": "我們能不能找個折衷方案，不要讓任何人加班到九點後？"
+        },
+        {
+          "word": "straightforward",
+          "meta": "adj. · B1 · 口語",
+          "zh": "直截了當、簡單明瞭",
+          "def": "clear, honest, and easy to understand or complete",
+          "colloc": "keep the note straightforward",
+          "syn": "direct, simple",
+          "ex": "Just send a <mark>straightforward</mark> two-line message instead of overthinking the wording.",
+          "exZh": "直接傳個簡單明瞭的兩行訊息就好，別再一直糾結措辭了。"
+        }
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "friction",
+          "meta": "n. · B2 · 正式",
+          "zh": "摩擦、小疙瘩",
+          "def": "disagreement or tension between people caused by differing habits or views",
+          "colloc": "reduce daily friction",
+          "syn": "tension, conflict",
+          "ex": "Clear response expectations eliminate unnecessary <mark>friction</mark> during remote project handoffs.",
+          "exZh": "先講清楚回覆預期，能減少遠端專案交接時不必要的摩擦。"
+        },
+        {
+          "word": "diplomatic",
+          "meta": "adj. · B1 · 正式",
+          "zh": "圓融的、顧及對方感受的",
+          "def": "skilled at handling sensitive conversations without offending others",
+          "colloc": "a diplomatic reply",
+          "syn": "tactful, graceful",
+          "ex": "A <mark>diplomatic</mark> response can protect the client relationship while setting realistic limits.",
+          "exZh": "圓融的回覆既能顧及客戶關係，也能同時劃出合理的界線。"
+        },
+        {
+          "word": "concede",
+          "meta": "v. · C1 · 正式",
+          "zh": "勉強承認、讓步",
+          "def": "to admit reluctantly that something is true or grant a point in discussion",
+          "colloc": "concede a valid point",
+          "syn": "admit, acknowledge",
+          "ex": "Even sceptical managers eventually <mark>concede</mark> that automated testing saves review hours.",
+          "exZh": "就連原本持懷疑態度的主管，最後也承認自動化測試確實省下審核時間。"
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "精讀 1：Seen at 2:14 PM: Why Punctuality and Read Receipts Split Generations",
+      "meta": [
+        "軌道與難度：DAILY · B1 · 文化觀察專欄 · 輕鬆帶點機智",
+        "綁定文法呼應：G16（X-Ray 共 3 句）",
+        "核心衝突視角：老一輩認為五分鐘內沒回覆就是失禮，年輕世代卻把「已讀」當成收到，把回訊息留到有空好好處理。",
+        "文章摘要：不同世代對「已讀不回」與「準時」的標準其實來自不同的通訊工具習慣；只要用簡短回應和明確時間補上預期差，就能少掉大半誤會。"
+      ],
+      "paragraphs": [
+        "Every family group chat has the same quiet standoff. Someone drops a dinner link at noon, the little blue ticks turn on, and then silence stretches until five. To my parents, ignoring a message after reading it feels rude and careless. To my younger cousins, leaving a text on read is neither an insult nor a promise to drop everything.",
+        "The exact same split shows up around showing up on time. For people who grew up calling landlines, being punctual means arriving five minutes early and waiting by the door without checking a screen. Younger friends treat clock time as a flexible window because live map pins update every minute. Texting \"running ten late\" feels both polite and practical, not like breaking a serious rule.",
+        "Still, digital habits carry different costs at work than at a weekend brunch. Older managers often expect a fast \"got it\", a clear deadline, or a brief reschedule note. When silence lasts too long, they assume nobody is taking ownership.",
+        "Neither side actually wants to annoy the other. A two-second thumbs-up reaction solves half the friction, and stating arrival time plainly saves everyone from guessing in the rain."
+      ],
+      "chunks": [
+        {
+          "en": "Every family group chat / has the same quiet standoff. / Someone drops a dinner link at noon, / the little blue ticks turn on, / and then silence stretches until five.",
+          "literal": "每個家庭群組 / 都有同樣的無聲對峙。/ 有人中午丟了晚餐連結，/ 小小的藍勾勾亮起來，/ 然後沉默一直延伸到五點。",
+          "natural": "幾乎每個家庭群組都上演過這種無聲僵局：中午丟了聚餐連結，藍勾勾亮了，卻一路安靜到下午五點。"
+        },
+        {
+          "en": "To my parents, / ignoring a message after reading it / feels rude and careless.",
+          "literal": "對我爸媽來說，/ 讀完訊息卻不理會 / 感覺很沒禮貌又敷衍。",
+          "natural": ""
+        },
+        {
+          "en": "To my younger cousins, / leaving a text on read / is neither an insult nor a promise / to drop everything.",
+          "literal": "對我年紀較小的表弟妹來說，/ 把訊息已讀放著 / 既不是冒犯也不是承諾 / 要放下手邊所有事。",
+          "natural": "對年輕一點的表弟妹來說，已讀不回既不是沒禮貌，也不代表必須立刻放下手邊的事去回。"
+        },
+        {
+          "en": "The exact same split / shows up / around showing up on time.",
+          "literal": "一模一樣的認知落差 / 也出現在 / 準時到場這件事上。",
+          "natural": ""
+        },
+        {
+          "en": "For people who grew up calling landlines, / being punctual means arriving five minutes early / and waiting by the door without checking a screen.",
+          "literal": "對靠打室內電話長大的人來說，/ 準時代表提早五分鐘到 / 而且不滑手機地在門口等待。",
+          "natural": "對打市話長大的人來說，準時就是提早五分鐘到門口等，不會一直低頭滑手機。"
+        },
+        {
+          "en": "Younger friends treat clock time / as a flexible window / because live map pins update every minute.",
+          "literal": "年輕朋友把時間 / 當成彈性的區間 / 因為即時定位每分鐘都在更新。",
+          "natural": ""
+        },
+        {
+          "en": "Texting \"running ten late\" / feels both polite and practical, / not like breaking a serious rule.",
+          "literal": "傳訊說「晚十分鐘到」 / 感覺既禮貌又實際，/ 不像是違反了什麼嚴重規定。",
+          "natural": ""
+        },
+        {
+          "en": "Still, digital habits / carry different costs / at work than at a weekend brunch.",
+          "literal": "不過，數位習慣 / 在職場上帶來的代價 / 跟週末早午餐完全不同。",
+          "natural": ""
+        },
+        {
+          "en": "Older managers often expect / a fast \"got it\", / a clear deadline, / or a brief reschedule note.",
+          "literal": "年長一點的主管通常期待 / 一句簡短的「收到」、/ 一個明確期限，/ 或一則簡短的改期通知。",
+          "natural": ""
+        },
+        {
+          "en": "When silence lasts too long, / they assume nobody is taking ownership.",
+          "literal": "當沉默拖得太久，/ 他們會以為沒有人要負責接手。",
+          "natural": ""
+        },
+        {
+          "en": "Neither side actually wants / to annoy the other.",
+          "literal": "其實兩邊都不是故意 / 想要惹惱對方。",
+          "natural": ""
+        },
+        {
+          "en": "A two-second thumbs-up reaction / solves half the friction, / and stating arrival time plainly / saves everyone from guessing in the rain.",
+          "literal": "一個兩秒的按讚貼圖 / 能解決一半的摩擦，/ 而直接講清楚抵達時間 / 能省下大家在雨中乾等的猜測。",
+          "natural": "順手按個讚就能少掉一半誤會，把抵達時間講白一點，也能免去大家在雨裡乾猜。"
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "To my younger cousins, leaving a text on read is neither an insult nor a promise to drop everything.",
+          "formula": "G16 平行結構 ｜ S + is + neither [名詞片語] nor [名詞片語]",
+          "trunk": "Leaving a text on read is neither an insult nor a promise.（已讀不回既不是冒犯，也不是承諾。）",
+          "blocks": [
+            "To my younger cousins,",
+            "leaving a text on read",
+            "is neither an insult nor a promise",
+            "to drop everything."
+          ],
+          "steps": [
+            "Leaving a text on read is not an insult.",
+            "Leaving a text on read is neither an insult nor a promise.",
+            "To my younger cousins, leaving a text on read is neither an insult nor a promise to drop everything."
+          ],
+          "logic": "用 neither...nor... 對稱否定兩件事，語氣俐落有說服力。",
+          "avoid": "別寫 not...also not，要用 neither...nor。",
+          "blind": "G16 重點：neither 與 nor 後面必須保持相同詞性與結構。",
+          "examples": [
+            "That reply is neither rude nor overly formal.",
+            "The update is neither urgent nor ready to share."
+          ]
+        },
+        {
+          "sentence": "Texting \"running ten late\" feels both polite and practical, not like breaking a serious rule.",
+          "formula": "G16 對等連接詞 ｜ V-ing + feels + both [adj.] and [adj.]",
+          "trunk": "Texting \"running ten late\" feels both polite and practical.（傳訊說「晚十分鐘」感覺既禮貌又實際。）",
+          "blocks": [
+            "Texting \"running ten late\"",
+            "feels both polite and practical,",
+            "not like breaking a serious rule."
+          ],
+          "steps": [
+            "Texting feels polite.",
+            "Texting \"running ten late\" feels both polite and practical.",
+            "Texting \"running ten late\" feels both polite and practical, not like breaking a serious rule."
+          ],
+          "logic": "兩個形容詞平行並列，一口氣講完這個行為的兩種好處。",
+          "avoid": "遲到十分鐘直接說 running ten late 最自然。",
+          "blind": "G16 重點：both...and... 後方連接的詞性要完全一致。",
+          "examples": [
+            "A short summary is both clear and reassuring.",
+            "Her reminder sounded both firm and friendly."
+          ]
+        },
+        {
+          "sentence": "A two-second thumbs-up reaction solves half the friction, and stating arrival time plainly saves everyone from guessing in the rain.",
+          "formula": "G16 平行子句 ｜ [主詞 A + V1], and [動名詞主詞 B + V2]",
+          "trunk": "A thumbs-up solves friction, and stating time plainly saves everyone.（按個讚能減少摩擦，講明時間也能省大家猜測。）",
+          "blocks": [
+            "A two-second thumbs-up reaction",
+            "solves half the friction,",
+            "and stating arrival time plainly",
+            "saves everyone from guessing in the rain."
+          ],
+          "steps": [
+            "A quick reaction solves friction.",
+            "A thumbs-up solves friction, and stating arrival time saves guessing.",
+            "A two-second thumbs-up reaction solves half the friction, and stating arrival time plainly saves everyone from guessing in the rain."
+          ],
+          "logic": "用兩個平衡的動作結尾，畫面感強又務實。",
+          "avoid": "save someone from + V-ing 表示「省去某人做…的麻煩」。",
+          "blind": "對等連接詞 and 連接兩個完整獨立子句時，前面要加逗號。",
+          "examples": [
+            "Sending the link early avoids confusion, and adding two bullets saves ten minutes.",
+            "Labeling the folders clearly keeps things tidy, and backing them up prevents panic."
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "awkward silence",
+          "better": "standoff",
+          "note": "(n.) 僵局、無聲對峙",
+          "colloc": "quiet standoff",
+          "why": "比 silence 更生動寫出雙方都不先說話的張力。"
+        },
+        {
+          "plain": "not rude and not a yes",
+          "better": "neither an insult nor a promise",
+          "note": "(phr.) 既不是冒犯也不是承諾",
+          "colloc": "neither A nor B",
+          "why": "示範 G16 平行結構：nor 前後都接名詞片語。"
+        },
+        {
+          "plain": "on time",
+          "better": "punctual",
+          "note": "(adj.) 準時的",
+          "colloc": "be punctual for a meeting",
+          "why": "比 on time 更適合正式場合與寫作描述習慣。"
+        },
+        {
+          "plain": "nice and useful",
+          "better": "both polite and practical",
+          "note": "(phr.) 既禮貌又實際",
+          "colloc": "both A and B",
+          "why": "G16 對等連接詞前後保持同樣詞性（形容詞）。"
+        },
+        {
+          "plain": "handling it",
+          "better": "taking ownership",
+          "note": "(phr.) 扛起責任、主動接手",
+          "colloc": "take ownership of a task",
+          "why": "職場高頻片語，表達誰負責把事做完。"
+        },
+        {
+          "plain": "small arguments",
+          "better": "friction",
+          "note": "(n.) 摩擦、溝通上的小疙瘩",
+          "colloc": "reduce team friction",
+          "why": "用來形容日常小摩擦比 fights 自然很多。"
+        }
+      ],
+      "prompt": {
+        "question": "用 2–3 句英文說說：你平常看到別人「已讀不回」或晚到十分鐘，會不會在意？怎麼回覆比較舒服？",
+        "starter": "I don't really mind if someone reads a message and replies later, as long as...",
+        "avoid": "別直譯成 read no reply，地道說法是 leave a message on read。"
+      }
+    },
+    {
+      "title": "精讀 2：Beyond the Welcome Handbook: Account Setup and Team Lunches in Week One",
+      "meta": [
+        "軌道與難度：IELTS · B2 · 職場觀察分析 · 雅思閱讀風格",
+        "綁定文法呼應：G22（X-Ray 共 3 句）",
+        "核心衝突視角：許多公司以為發完手冊就完成報到，其實真正決定第一週順不順的，是帳號權限準時開通與有人帶去吃午餐。",
+        "文章摘要：真正決定新同事第一週適應快慢的不是精美簡報，而是提前開通帳號減少空轉，以及人數精簡、沒有壓力的團隊小午餐。"
+      ],
+      "paragraphs": [
+        "Most companies pour effort into polished welcome decks, yet new hires rarely remember a single slide by Friday. What actually determines whether week one feels smooth or exhausting is far more ordinary: working software logins and an invite to lunch.",
+        "When tool permissions lag behind, new employees spend their first mornings staring at locked dashboards and pinging busy managers for access. Not only does that delay stall real work, it also makes newcomers feel like a burden before they have written a single note. By contrast, teams that issue email, chat, and project-board credentials two days ahead of start date cut first-week downtime nearly in half.",
+        "Technical readiness solves half the problem, while social belonging quietly handles the rest. Never should a new hire have to wander to the office cafeteria alone on day one, wondering which table is safe to join. Scheduling a casual, unhurried lunch with two teammates on Monday gives newcomers an easy chance to pick up unwritten office norms.",
+        "Crucially, these lunches work best when attendance stays small and voluntary. Rarely does a noisy table of twelve help a shy newcomer speak up. When logins work by nine and a small lunch is booked by noon, new colleagues settle in faster and ask sharper questions earlier."
+      ],
+      "chunks": [
+        {
+          "en": "Most companies pour effort / into polished welcome decks, / yet new hires rarely remember / a single slide by Friday.",
+          "literal": "多數公司投入心力 / 在精美的歡迎簡報上，/ 但新同事到週五幾乎不記得 / 任何一張投影片。",
+          "natural": "多數公司花很多心力做漂亮的報到簡報，但新同事到週五幾乎一張都記不住。"
+        },
+        {
+          "en": "What actually determines / whether week one feels smooth or exhausting / is far more ordinary: / working software logins / and an invite to lunch.",
+          "literal": "真正決定 / 第一週是順暢還是精疲力盡的 / 其實平凡得多：/ 能正常登入的軟體帳號 / 以及一頓午餐邀請。",
+          "natural": ""
+        },
+        {
+          "en": "When tool permissions lag behind, / new employees spend their first mornings / staring at locked dashboards / and pinging busy managers for access.",
+          "literal": "當工具權限延遲開通，/ 新員工會把最初幾個早上 / 花在盯著鎖住的後台 / 以及一直傳訊拜託忙碌主管開權限。",
+          "natural": "只要帳號權限拖延，新人頭幾個早上就只能盯著鎖住的後台，不停私訊忙碌的主管求開通。"
+        },
+        {
+          "en": "Not only does that delay stall real work, / it also makes newcomers feel like a burden / before they have written a single note.",
+          "literal": "那樣的延誤不僅拖慢實際工作，/ 也會讓新人覺得自己像個負擔 / 甚至還沒寫下一句筆記前。",
+          "natural": "這種拖延不只卡住正事，還讓新人在還沒真正開工前就覺得自己很添麻煩。"
+        },
+        {
+          "en": "By contrast, teams that issue / email, chat, and project-board credentials / two days ahead of start date / cut first-week downtime nearly in half.",
+          "literal": "相比之下，提前發放 / 信箱、通訊軟體與專案看板帳號的團隊 / 在報到日前兩天就準備好 / 讓第一週的空轉時間少掉將近一半。",
+          "natural": "相較之下，提前兩天把信箱、聊天軟體和專案看板帳號開好的團隊，能讓第一週空轉時間少掉近一半。"
+        },
+        {
+          "en": "Technical readiness solves half the problem, / while social belonging quietly handles the rest.",
+          "literal": "技術就緒解決了一半問題，/ 而人際歸屬感默默處理剩下的一半。",
+          "natural": ""
+        },
+        {
+          "en": "Never should a new hire have to wander / to the office cafeteria alone on day one, / wondering which table is safe to join.",
+          "literal": "絕不應該讓一位新人 / 第一天獨自在員工餐廳晃來晃去，/ 煩惱哪一桌可以坐過去。",
+          "natural": "新人絕不該在報到第一天一個人站在餐廳發呆，不確定坐哪一桌才不尷尬。"
+        },
+        {
+          "en": "Scheduling a casual, unhurried lunch / with two teammates on Monday / gives newcomers an easy chance / to pick up unwritten office norms.",
+          "literal": "在週一安排一頓輕鬆、不趕時間的午餐 / 和兩位同事一起 / 能給新人一個自然的機會 / 去吸收辦公室沒寫下來的默契。",
+          "natural": ""
+        },
+        {
+          "en": "Crucially, these lunches work best / when attendance stays small and voluntary.",
+          "literal": "關鍵在於，這類午餐效果最好 / 當人數保持精簡且出於自願時。",
+          "natural": ""
+        },
+        {
+          "en": "Rarely does a noisy table of twelve / help a shy newcomer speak up.",
+          "literal": "一張吵雜的十二人大桌很少能 / 幫助害羞的新人開口說話。",
+          "natural": "十二個人的吵雜大桌，反而很難讓比較內向的新人自在開口。"
+        },
+        {
+          "en": "When logins work by nine / and a small lunch is booked by noon, / new colleagues settle in faster / and ask sharper questions earlier.",
+          "literal": "當登入帳號九點就能用 / 而且中午有訂好小聚餐，/ 新同事適應得更快 / 也能更早提出關鍵問題。",
+          "natural": ""
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Not only does that delay stall real work, it also makes newcomers feel like a burden before they have written a single note.",
+          "formula": "G22 否定副詞倒裝 ｜ Not only + does/do/did + S + V, (but) S + also + V",
+          "trunk": "Not only does that delay stall work, it also makes newcomers feel like a burden.（那項延誤不只拖慢工作，還讓新人覺得像個負擔。）",
+          "blocks": [
+            "Not only does that delay stall real work,",
+            "it also makes newcomers feel like a burden",
+            "before they have written a single note."
+          ],
+          "steps": [
+            "That delay stalls real work.",
+            "Not only does that delay stall real work, it also hurts morale.",
+            "Not only does that delay stall real work, it also makes newcomers feel like a burden before they have written a single note."
+          ],
+          "logic": "用 Not only 倒裝把兩層負面影響拉開層次，寫作加分明顯。",
+          "avoid": "倒裝時後面的動詞要還原原形（stall，不可加 s）。",
+          "blind": "G22 鐵律：否定片語置於句首，必須借用助動詞並放到主詞前面。",
+          "examples": [
+            "Not only does the checklist save time, it also prevents silly mistakes.",
+            "Not only did he reply promptly, he also sent the missing link."
+          ]
+        },
+        {
+          "sentence": "Never should a new hire have to wander to the office cafeteria alone on day one, wondering which table is safe to join.",
+          "formula": "G22 Never 倒裝 ｜ Never + should/can/will + S + V",
+          "trunk": "Never should a new hire wander alone on day one.（新人絕不該在第一天獨自徘徊。）",
+          "blocks": [
+            "Never should a new hire have to wander",
+            "to the office cafeteria alone on day one,",
+            "wondering which table is safe to join."
+          ],
+          "steps": [
+            "A new hire should never eat alone.",
+            "Never should a new hire wander alone on day one.",
+            "Never should a new hire have to wander to the office cafeteria alone on day one, wondering which table is safe to join."
+          ],
+          "logic": "把 Never 推到句首，明確傳達「絕不能這樣做」的強調語氣。",
+          "avoid": "後面搭配分詞片語 wondering... 自然補出內心戲。",
+          "blind": "有情態助動詞（should/can/must）時，直接把助動詞移到主詞前即可。",
+          "examples": [
+            "Never should a client hear bad news after the deadline.",
+            "Never will we launch a tool without testing access first."
+          ]
+        },
+        {
+          "sentence": "Rarely does a noisy table of twelve help a shy newcomer speak up.",
+          "formula": "G22 Rarely 倒裝 ｜ Rarely + does/do/did + S + V",
+          "trunk": "Rarely does a noisy table help a shy newcomer.（吵雜的大桌很少能幫到害羞的新人。）",
+          "blocks": [
+            "Rarely does a noisy table of twelve",
+            "help a shy newcomer speak up."
+          ],
+          "steps": [
+            "A noisy table rarely helps.",
+            "Rarely does a noisy table of twelve help a shy newcomer.",
+            "Rarely does a noisy table of twelve help a shy newcomer speak up."
+          ],
+          "logic": "用 Rarely 倒裝取代平淡語氣，寫作更有力。",
+          "avoid": "中文說「很少…」在英文中屬於否定頻率副詞，放句首一樣要倒裝。",
+          "blind": "類似的否定/半否定副詞還有 seldom、hardly、little。",
+          "examples": [
+            "Rarely does an overly long meeting produce a clear decision.",
+            "Rarely do first drafts read well without a quick edit."
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "are late",
+          "better": "lag behind",
+          "note": "(phr. v.) 落後、進度延遲",
+          "colloc": "permissions lag behind",
+          "why": "描述系統或流程跟不上時程時比 slow 精準。"
+        },
+        {
+          "plain": "that delay slows things down too",
+          "better": "Not only does that delay stall",
+          "note": "(phr.) 那項延誤不僅拖慢（強調倒裝）",
+          "colloc": "not only does X verb",
+          "why": "G22 否定副詞放句首時，助動詞 does 要移到主詞前。"
+        },
+        {
+          "plain": "passwords and logins",
+          "better": "credentials",
+          "note": "(n.) 帳號憑證、登入資訊",
+          "colloc": "login credentials",
+          "why": "IT 與職場正式文件常用，比 passwords 專業。"
+        },
+        {
+          "plain": "wasted waiting time",
+          "better": "downtime",
+          "note": "(n.) 空轉時間、系統停擺時間",
+          "colloc": "cut downtime in half",
+          "why": "雅思/多益高頻商務字，一個字涵蓋等待與停工。"
+        },
+        {
+          "plain": "a new hire should never",
+          "better": "Never should a new hire",
+          "note": "(phr.) 新人絕不應該（強調倒裝）",
+          "colloc": "never should + subject",
+          "why": "把 Never 拉到句首並倒裝 should，語氣更有立場。"
+        },
+        {
+          "plain": "get used to the job",
+          "better": "settle in",
+          "note": "(phr. v.) 適應下來、熟悉新環境",
+          "colloc": "settle in faster",
+          "why": "談新工作、搬家或入學時最道地的動詞片語。"
+        }
+      ],
+      "prompt": {
+        "question": "用 2–3 句英文分享：你最希望新工作報到第一天先搞定哪兩件事？為什麼？",
+        "starter": "On day one at a new job, nothing helps more than having...",
+        "avoid": "帳號權限開通別說 open my account power，道地說法是 set up access 或 issue credentials。"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "[G01 五大基本骨架與受詞補語] We found the new onboarding manual surprisingly _____.",
+        "options": [
+          "A. help",
+          "B. helpful",
+          "C. helpfully",
+          "D. helped"
+        ],
+        "answer": "B. helpful",
+        "explain": "find + O + OC（形容詞），描述手冊的狀態用 helpful。"
+      },
+      {
+        "q": "[G11 介係詞 vs. 連接詞陷阱] _____ several minor delays, the construction wrapped up ahead of schedule.",
+        "options": [
+          "A. Although",
+          "B. Even though",
+          "C. Despite",
+          "D. Whereas"
+        ],
+        "answer": "C. Despite",
+        "explain": "空格後方為名詞片語 several minor delays（無動詞），須選介係詞 Despite。"
+      },
+      {
+        "q": "[G16 平行結構與對等連接詞] The workshop aims to boost confidence rather than _____ grammar rules.",
+        "options": [
+          "A. memorize",
+          "B. memorizing",
+          "C. memorized",
+          "D. to memorizing"
+        ],
+        "answer": "A. memorize",
+        "explain": "rather than 連接前後對稱動詞，前方為 to boost（不定詞），後方對稱省略 to 用原形 memorize。"
+      },
+      {
+        "q": "[G22 否定副詞與強調倒裝] Under no circumstances _____ confidential client data be shared externally.",
+        "options": [
+          "A. should",
+          "B. must to",
+          "C. does",
+          "D. are"
+        ],
+        "answer": "A. should",
+        "explain": "否定片語 Under no circumstances 置句首須倒裝，搭配被動原形 be shared 選情態助動詞 should。"
+      }
+    ],
+    "reading": [
+      {
+        "title": "精讀 1：Seen at 2:14 PM: Why Punctuality and Read Receipts Split Generations",
+        "items": [
+          {
+            "q": "[MC] Why do younger friends see clock time as flexible?",
+            "options": [
+              "A. They never own wristwatches.",
+              "B. Live map pins keep updating their arrival time.",
+              "C. They prefer cancelling plans at the last minute.",
+              "D. They dislike checking messages during dinner."
+            ],
+            "answer": "B. Live map pins keep updating their arrival time.",
+            "evidence": "because live map pins update every minute.",
+            "explain": "文中明確提到即時定位每分鐘更新，讓年輕人把時間看成彈性區間。"
+          },
+          {
+            "q": "[MC] What do older managers typically assume when a work message goes unanswered?",
+            "options": [
+              "A. The Wi-Fi in the office is down.",
+              "B. The task has already been finished.",
+              "C. Nobody is taking responsibility for the task.",
+              "D. Everyone wants to move the meeting online."
+            ],
+            "answer": "C. Nobody is taking responsibility for the task.",
+            "evidence": "they assume nobody is taking ownership.",
+            "explain": "主管把長沉默誤解成沒人要負責接手（taking ownership）。"
+          },
+          {
+            "q": "[MC] What is the writer's practical fix for generational friction?",
+            "options": [
+              "A. Turning off all group chats permanently.",
+              "B. Giving a quick reaction and stating clear arrival times.",
+              "C. Refusing to reply outside office hours.",
+              "D. Replacing text messages with landline calls."
+            ],
+            "answer": "B. Giving a quick reaction and stating clear arrival times.",
+            "evidence": "A two-second thumbs-up reaction solves half the friction, and stating arrival time plainly saves everyone from guessing",
+            "explain": "作者建議用簡短按讚＋明確講出抵達時間來減少誤會。"
+          }
+        ]
+      },
+      {
+        "title": "精讀 2：Beyond the Welcome Handbook: Account Setup and Team Lunches in Week One",
+        "items": [
+          {
+            "q": "[TFNG] Teams that prepare software credentials two days before a hire starts completely eliminate first-week downtime.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "B. FALSE",
+            "evidence": "cut first-week downtime nearly in half.",
+            "explain": "原文說減少近一半，不是完全消除，故選 FALSE。"
+          },
+          {
+            "q": "[MC] Why does the author prefer a small team lunch over a large group of twelve?",
+            "options": [
+              "A. Large tables are too expensive for company budgets.",
+              "B. Smaller groups make it easier for quiet newcomers to join in.",
+              "C. Managers are usually absent from larger lunches.",
+              "D. Cafeterias rarely reserve tables for twelve people."
+            ],
+            "answer": "B. Smaller groups make it easier for quiet newcomers to join in.",
+            "evidence": "Rarely does a noisy table of twelve help a shy newcomer speak up.",
+            "explain": "作者指出吵雜的十二人大桌不利於內向新人開口，精簡自願的小桌效果更好。"
+          },
+          {
+            "q": "[TFNG] Most companies survey new hires every Friday about the quality of their welcome slides.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "C. NOT GIVEN",
+            "evidence": "yet new hires rarely remember a single slide by Friday.",
+            "explain": "文中沒提到公司每週五發問卷，故為 NOT GIVEN。"
+          }
+        ]
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
+const row = (label, body, cls = '') => body ? `<div class="${cls}"><span class="lab">${label}</span>${body}</div>` : '';
+const seg = s => String(s || '').split(' / ').filter(Boolean).map(t => `<span class="seg">${t}</span>`).join('');
+const trackCls = t => /DAILY/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : '');
+
+const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
+const A = D.appendix || {};
+const totalQuiz = ((A.grammar || []).length) + (A.reading || []).reduce((n, s) => n + ((s.items || []).length), 0);
+
+// 頂部今日概覽條
+const dash = `<div class="dash">
+  <div><b>${(D.grammar || []).length}</b><span>文法實驗室</span></div>
+  <div><b>${totalWords}</b><span>核心單字</span></div>
+  <div><b>${(D.reading || []).length}</b><span>精讀篇章</span></div>
+  <div><b>${totalQuiz}</b><span>附錄題庫</span></div>
+</div>`;
+
+// 第一部分：文法（相容選填深度欄位）
+const grammar = map(D.grammar, g => {
+  const extra = [
+    g.whyNeed ? row('為什麼需要這個文法', g.whyNeed, 'deep') : '',
+    g.whyImportant ? row('考點與誤用代價', g.whyImportant, 'deep') : '',
+    Array.isArray(g.extraExamples) && g.extraExamples.length
+      ? `<span class="lab">補充場景例句</span>${map(g.extraExamples, e => `<p class="eg">${e}</p>`)}`
+      : '',
+    g.mnemonic ? row('一句話記憶口訣', g.mnemonic, 'deep') : '',
+    g.compareWith ? row('易混文法對比', g.compareWith, 'deep') : ''
+  ].join('');
+  return `<article>
+    <div class="ghead"><span class="badge">${g.code || ''}</span><div><b>${g.name || ''}</b><div class="tag">${g.level || ''}</div></div></div>
+    ${g.formula ? `<p class="f">${g.formula}</p>` : ''}
+    ${g.logic ? `<p>${g.logic}</p>` : ''}
+    ${(g.wrong || g.right) ? `<div class="xo"><div class="x">✗ ${g.wrong || ''}</div><div class="o">✓ ${g.right || ''}</div></div>` : ''}
+    ${g.blind ? `<div class="w">⚠️ ${g.blind}</div>` : ''}
+    ${extra}
+  </article>`;
+});
+
+// 第二部分：單字（按軌道分組＋雙欄卡片＋相容選填誤用／辨析）
+const vocab = map(D.vocab, t => {
+  const cls = trackCls(t.track || '');
+  const extras = [
+    Array.isArray(t.pitfalls) && t.pitfalls.length
+      ? row('中式搭配誤用（✗ → ✓）', map(t.pitfalls, p => `<div>${p}</div>`), 'w')
+      : '',
+    Array.isArray(t.nuances) && t.nuances.length
+      ? row('近義詞辨析', map(t.nuances, n => `<div>${n}</div>`), 'deep')
+      : ''
+  ].join('');
+  return `<h3><span class="pill ${cls}">${(t.track || '').split('｜')[0]}</span>${(t.track || '').split('｜')[1] || ''}</h3>
+    <div class="vgrid">${map(t.words, w => `<div class="vcard">
+      <div><span class="word">${w.word || ''}</span> <span class="tag">${w.meta || ''}</span></div>
+      <div class="vzh"><mark>${w.zh || ''}</mark></div>
+      ${w.def ? `<div class="vdef">${w.def}</div>` : ''}
+      <div class="vmeta">${w.colloc ? `<b>搭配</b>：${w.colloc}` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：${w.syn}` : ''}</div>
+      ${w.ex ? `<p class="vex">${w.ex}${w.exZh ? `<br><span class="tag">${w.exZh}</span>` : ''}</p>` : ''}
+    </div>`)}</div>${extras}`;
+});
+
+// 第三部分：精讀（原文、切塊、X-Ray、語塊、口說）
+const reading = map(D.reading, r => `<h3>${r.title || ''}</h3>
+  ${map(r.meta, m => `<div class="tag">${m}</div>`)}
+  ${r.structureFormula ? `<div class="struct"><b>篇章結構公式</b>：${r.structureFormula}</div>` : ''}
+  ${map(r.paragraphs, (p, i) => `<p class="p" id="p-${i + 1}"><span class="pn">p${i + 1}</span>${p}</p>`)}
+  ${Array.isArray(r.chunks) && r.chunks.length ? `<h3>逐句意群切塊</h3><ol class="chunks">${map(r.chunks, c => `<li><div class="en">${seg(c.en)}</div>${c.literal ? `直譯：${c.literal}` : ''}${c.natural ? `<div class="nat">自然譯：${c.natural}</div>` : ''}</li>`)}</ol>` : ''}
+  ${Array.isArray(r.xray) && r.xray.length ? `<h3>長難句拆解 X-Ray</h3>${map(r.xray, x => `<div class="xray">
+    <p class="quote">${x.sentence || ''}</p>
+    ${x.formula ? `<p class="f">${x.formula}</p>` : ''}
+    ${row('句子主幹', x.trunk)}
+    ${Array.isArray(x.blocks) && x.blocks.length ? row('結構區塊', x.blocks.join('<br>＋ ')) : ''}
+    ${Array.isArray(x.steps) && x.steps.length ? `<span class="lab">句型升級對照</span>${map(x.steps, (s, i) => row(['基礎', '進階', '高分'][i] || '', s, 'step'))}` : ''}
+    ${row('寫作邏輯', x.logic)}
+    ${row('避坑提示', x.avoid, 'w')}
+    ${row('考點盲點', x.blind, 'w')}
+    ${Array.isArray(x.examples) && x.examples.length ? `<span class="lab">可套用遷移例句</span>${map(x.examples, e => `<p class="eg">${e}</p>`)}` : ''}
+  </div>`)}` : ''}
+  ${Array.isArray(r.upgrades) && r.upgrades.length ? `<h3>重點語塊與選詞升級</h3><div class="cards">${map(r.upgrades, u => `<div>${u.plain ? `${u.plain} →<br>` : ''}<span class="better">${u.better || ''}</span><br>${u.note || ''}${u.colloc ? `｜搭配：${u.colloc}` : ''}${u.why ? `<br><span class="tag">${u.why}</span>` : ''}</div>`)}</div>` : ''}
+  ${r.prompt ? `<h3>讀後口說輸出</h3><div class="w"><b>${r.prompt.question || ''}</b>${r.prompt.starter ? `<br>起手式：${r.prompt.starter}` : ''}${r.prompt.avoid ? `<br>避開中式直譯：${r.prompt.avoid}` : ''}</div>` : ''}`);
+
+// 附錄：題目與解析（列印自動獨立分頁）；單字清單沿用 D.vocab
+const quiz = q => `<article><b>${q.q || ''}</b><div>${(q.options || []).join(' ｜ ')}</div><div>正解：<mark>${q.answer || ''}</mark></div>${q.evidence ? `<div>原文證據：${q.evidence}</div>` : ''}${q.explain ? `<div class="tag">解析：${q.explain}</div>` : ''}</article>`;
+const appendix = `<h3>A. 文法題</h3>${map(A.grammar, quiz)}<h3>B. 單字清單</h3><div class="vgrid">${map(D.vocab, t => map(t.words, w => `<div class="vcard"><b>${w.word || ''}</b>：${w.zh || ''}${w.colloc ? `｜${w.colloc}` : ''}${w.ex ? `<br><span class="tag">${w.ex}${w.exZh ? `（${w.exZh}）` : ''}</span>` : ''}</div>`))}</div><h3>C. 閱讀理解</h3>${map(A.reading, s => `<h3>${s.title || ''}</h3>${map(s.items, quiz)}`)}`;
+
+const parts = [
+  ['文法', '第一部分｜文法實驗室', grammar, ''],
+  ['單字', '第二部分｜核心單字', vocab, ''],
+  ['精讀', '第三部分｜精讀拆解', reading, ''],
+  ['附錄', '附錄｜題庫與解析', appendix, 'appendix-sec']
+];
+document.getElementById('app').innerHTML =
+  `<div id="top"></div><h1>${D.title || '英文讀寫教練講義'}</h1><p class="intro">${D.intro || ''}</p>${dash}` +
+  `<nav>${map(parts, (p, i) => `<a href="#s${i}">${p[0]}</a>`)}<button class="print-btn" onclick="window.print()">列印／存 PDF</button></nav>` +
+  map(parts, (p, i) => `<section class="${p[3]}"><h2 id="s${i}">${p[1]}</h2>${p[2]}</section>`) +
+  `<a class="back-top" href="#top">↑ 回到頂部</a>`;
+</script>
+</body>
+</html>

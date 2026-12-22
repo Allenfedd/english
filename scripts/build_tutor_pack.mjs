@@ -8,6 +8,7 @@ const CORE_JS_PATH = path.join(ROOT, 'js', 'core.js');
 const PACKS_DIR = path.join(ROOT, 'data', 'packs');
 const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
 const TUTOR_DIR = path.join(ROOT, 'data', 'tutor');
+const HTML_TEMPLATE_PATH = path.join(ROOT, 'scripts', 'handout_template.html');
 
 function loadGrammarNodeMap() {
   const map = {};
@@ -384,6 +385,194 @@ function renderQuizBankAppendix(grammarIds, words, readings) {
   }
 
   return lines.join('\n');
+}
+
+function escapeRegExp(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlightWordInSentence(sentence, word) {
+  if (!sentence || !word) return sentence || '';
+  const re = new RegExp(`\\b(${escapeRegExp(word)})\\b`, 'i');
+  return String(sentence).replace(re, '<mark>$1</mark>');
+}
+
+function buildReadingWritingHtmlData(baseName, grammarIds, words, readings) {
+  const trackOrder = ['DAILY', 'TOEIC', 'IELTS'];
+  const trackLabelMap = {
+    DAILY: 'DAILY｜日常口語高頻',
+    TOEIC: 'TOEIC｜職場商務核心',
+    IELTS: 'IELTS｜學術寫作加分'
+  };
+
+  const grammar = grammarIds
+    .map(gid => {
+      const info = GRAMMAR_NODE_MAP[gid];
+      if (!info) return null;
+      const tags = Array.isArray(info.examTags) && info.examTags.length ? ` · ${info.examTags.join(' / ')}` : '';
+      return {
+        code: gid,
+        name: info.title || '',
+        level: `${info.levelLabel || ''}${tags}`.trim(),
+        formula: info.formula || '',
+        logic: info.logicZh || '',
+        wrong: info.wrongEn || '',
+        right: info.rightEn || '',
+        blind: info.trapNoteZh || ''
+      };
+    })
+    .filter(Boolean);
+
+  const grouped = new Map();
+  for (const w of (words || [])) {
+    const key = (w.track || 'OTHER').toUpperCase();
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(w);
+  }
+  const vocab = Array.from(grouped.keys())
+    .sort((a, b) => {
+      const ia = trackOrder.indexOf(a);
+      const ib = trackOrder.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    })
+    .map(key => ({
+      track: trackLabelMap[key] || key,
+      words: grouped.get(key).map(w => ({
+        word: w.word || '',
+        meta: [w.pos, w.level, w.register].filter(Boolean).join(' · '),
+        zh: w.zhDef || '',
+        def: w.enDef || '',
+        colloc: w.collocation || '',
+        syn: Array.isArray(w.synonyms) ? w.synonyms.join(', ') : (w.synonyms || ''),
+        ex: highlightWordInSentence(w.exampleEn || '', w.word),
+        exZh: w.exampleZh || ''
+      }))
+    }));
+
+  const reading = (readings || []).map((r, ri) => {
+    const gidsArr = Array.isArray(r.grammar_ids) ? r.grammar_ids : [];
+    const xrays = Array.isArray(r.xray_sentences) ? r.xray_sentences : [];
+    const meta = [];
+    meta.push(`軌道與難度：${r.track || ''} · ${r.level || ''}${r.register_tone ? ` · ${r.register_tone}` : ''}`);
+    if (gidsArr.length) meta.push(`綁定文法呼應：${gidsArr.join(', ')}${xrays.length ? `（X-Ray 共 ${xrays.length} 句）` : ''}`);
+    if (r._angle_card?.tension) meta.push(`核心衝突視角：${r._angle_card.tension}`);
+    if (r.summary_zh) meta.push(`文章摘要：${r.summary_zh}`);
+
+    const paras = reconstructParagraphs(r).map(p => p.text);
+    const chunks = (r.sentences || []).map(s => ({
+      en: Array.isArray(s.chunks) ? s.chunks.join(' / ') : '',
+      literal: s.lit_zh || '',
+      natural: s.nat_zh || ''
+    }));
+    const xray = xrays.map(x => {
+      const fullSent = Array.isArray(x.chunks) && x.chunks.length
+        ? x.chunks.map(c => (typeof c === 'string' ? c : (c?.en || ''))).filter(Boolean).join(' ')
+        : (x.core_trunk_en || '');
+      const blocks = Array.isArray(x.chunks)
+        ? x.chunks.map(c => (typeof c === 'string' ? c : `${c?.en || ''}${c?.zh ? `（${c.zh}）` : ''}`)).filter(Boolean)
+        : [];
+      let steps = [];
+      if (Array.isArray(x.sentence_evolution) && x.sentence_evolution.length) {
+        steps = x.sentence_evolution;
+      } else if (x.sentence_evolution?.basic_version) {
+        steps = [x.sentence_evolution.basic_version, fullSent];
+      }
+      const examples = (x.portable_examples || []).map(pe =>
+        typeof pe === 'string'
+          ? pe
+          : `${pe?.en || ''}${pe?.zh ? `（${pe.zh}）` : ''}`
+      ).filter(Boolean);
+      return {
+        sentence: fullSent,
+        formula: [x.grammar_tag, x.formula].filter(Boolean).join(' ｜ '),
+        trunk: `${x.core_trunk_en || ''}${x.core_trunk_zh ? `（${x.core_trunk_zh}）` : ''}`,
+        blocks,
+        steps,
+        logic: x.why_used_zh || '',
+        avoid: x.anti_literal_tip_zh || '',
+        blind: x.grammar_tip_zh || '',
+        examples
+      };
+    });
+    const upgrades = (r.highlights || []).map(h => ({
+      plain: h.casual_alt || '',
+      better: h.expr || '',
+      note: `${h.pos ? `(${h.pos}) ` : ''}${h.zh || ''}`,
+      colloc: h.collocation || '',
+      why: h.why_used_zh || ''
+    }));
+    const prompt = r.read_to_speak_prompt_zh
+      ? {
+          question: r.read_to_speak_prompt_zh,
+          starter: r.read_to_speak_starter || '',
+          avoid: r.read_to_speak_anti_literal_zh || ''
+        }
+      : null;
+
+    return {
+      title: `精讀 ${ri + 1}：${r.title || 'Untitled'}`,
+      meta,
+      paragraphs: paras,
+      chunks,
+      xray,
+      upgrades,
+      prompt
+    };
+  });
+
+  const appendixGrammar = grammarIds
+    .map(gid => ({ gid, info: GRAMMAR_NODE_MAP[gid] }))
+    .filter(({ info }) => info?.quiz?.q)
+    .map(({ gid, info }) => {
+      const opts = Array.isArray(info.quiz.opts) ? info.quiz.opts : [];
+      const ansIdx = info.quiz.ans ? opts.indexOf(info.quiz.ans) : -1;
+      return {
+        q: `[${gid} ${info.title}] ${info.quiz.q}`,
+        options: opts.map((opt, oi) => `${optionLetter(oi)}. ${opt}`),
+        answer: ansIdx >= 0 ? `${optionLetter(ansIdx)}. ${info.quiz.ans}` : (info.quiz.ans || ''),
+        explain: info.quiz.tip || ''
+      };
+    });
+
+  const appendixReading = (readings || [])
+    .map((r, ri) => {
+      const qs = Array.isArray(r.questions) ? r.questions : [];
+      if (!qs.length) return null;
+      return {
+        title: `精讀 ${ri + 1}：${r.title || 'Untitled'}`,
+        items: qs.map(q => ({
+          q: `${q.type ? `[${String(q.type).toUpperCase()}] ` : ''}${q.question || ''}`,
+          options: (q.options || []).map((opt, oi) => `${optionLetter(oi)}. ${opt}`),
+          answer: (typeof q.answerIndex === 'number' && q.options?.[q.answerIndex] !== undefined)
+            ? `${optionLetter(q.answerIndex)}. ${q.options[q.answerIndex]}`
+            : '',
+          evidence: q.evidence_quote || '',
+          explain: q.logic_explanation_zh || ''
+        }))
+      };
+    })
+    .filter(Boolean);
+
+  return {
+    title: `英文讀寫教練講義｜${baseName}`,
+    intro: '本檔為雙色雜誌風可列印講義（由本機腳本免費產生，0 AI 額度）。主體採純吸收設計，完整題庫與解析集中在文末附錄；搭配 Gemini「導讀陪讀模式」邊看邊補深度最省力。',
+    grammar,
+    vocab,
+    reading,
+    appendix: {
+      grammar: appendixGrammar,
+      reading: appendixReading
+    }
+  };
+}
+
+function renderReadingWritingHtml(data) {
+  const tpl = fs.readFileSync(HTML_TEMPLATE_PATH, 'utf8');
+  const safeJson = JSON.stringify(data, null, 2).replace(/<\/script/gi, '<\\/script');
+  return tpl.replace(
+    /(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,
+    (_, open, close) => `${open}\n${safeJson}\n${close}`
+  );
 }
 
 function renderDailyListening(listening, idx) {
@@ -822,8 +1011,8 @@ export function buildTutorPackForFile(packFilePath) {
   fs.mkdirSync(TUTOR_DIR, { recursive: true });
   const generatedFiles = [];
 
-  const writeTutorFile = (suffix, content) => {
-    const outName = `${baseName}-${suffix}.md`;
+  const writeTutorFile = (suffix, content, ext = 'md') => {
+    const outName = `${baseName}-${suffix}.${ext}`;
     const outPath = path.join(TUTOR_DIR, outName);
     const finalContent = content.trim() + '\n';
     fs.writeFileSync(outPath, finalContent, 'utf8');
@@ -918,6 +1107,8 @@ export function buildTutorPackForFile(packFilePath) {
     ].join('\n');
 
     writeTutorFile('reading-writing', readingWriting);
+    const htmlData = buildReadingWritingHtmlData(baseName, grammarIds, words, readings);
+    writeTutorFile('reading-writing', renderReadingWritingHtml(htmlData), 'html');
     writeTutorFile('speaking', speaking);
   }
 

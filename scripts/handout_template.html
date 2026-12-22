@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文讀寫教練講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 色票：黃=單字與重點、藍=公式與序號、橘=文法點、紅綠=錯與對 ===== */
+:root{--paper:#fff;--ink:#1d2740;--soft:#5b657c;--line:#d8deea;--card:#fafbfe;--word:#ffe45c;--main:#1f55ad;--blue:#eaf1fc;--gram:#c2500a;--warn:#fff1e6;--good:#e6f5ea;--bad:#c24141}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171c28;--ink:#e8ecf5;--soft:#a5aec2;--line:#333c52;--card:#1e2433;--word:#6d5a00;--main:#8db9ff;--blue:#202c45;--gram:#ffa45c;--warn:#3a2a1d;--good:#1d3628}}
+/* ===== 雜誌版面基礎 ===== */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 Literata,Georgia,'Noto Sans TC','PingFang TC','Microsoft JhengHei',serif}
+main{max-width:46rem;margin:auto;padding:24px 20px 64px}
+h1{font-size:2rem;line-height:1.4;text-align:center;margin:0.5rem 0 0.75rem}
+.intro{text-align:center;color:var(--soft);font-size:.95rem;margin:0 0 1.25rem}
+/* ===== 頂部今日學習概覽 ===== */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 1.25rem}
+.dash div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--main);border-radius:6px;padding:10px 8px;text-align:center}
+.dash b{display:block;font-size:1.35rem;line-height:1.3;color:var(--main)}
+.dash span{font-size:.78rem;color:var(--soft)}
+@media (max-width:520px){.dash{grid-template-columns:repeat(2,1fr)}}
+/* ===== 導覽與工具列（列印自動隱藏） ===== */
+nav{position:sticky;top:0;z-index:2;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
+nav a:hover{color:var(--main)}
+.print-btn{margin-left:auto;border:1px solid var(--main);background:var(--blue);color:var(--main);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.print-btn:hover{opacity:.85}
+h2{margin:3.25rem 0 1rem;padding:14px 0;border-top:6px double var(--ink);text-align:center;font-size:1.4rem;scroll-margin-top:52px}
+h3{margin:2.25rem 0 .85rem;padding-bottom:6px;border-bottom:2px solid var(--ink);line-height:1.5;font-size:1.15rem}
+article{padding:20px 0;border-bottom:1px solid var(--line)}
+mark{background:linear-gradient(transparent 50%,var(--word) 50%);color:inherit;font-weight:700;padding:0 2px}
+.g{color:var(--gram);font-weight:700}
+.tag{color:var(--soft);font-size:.85rem}
+/* ===== 文法：大代號、公式帶、錯對與盲點、深度選填 ===== */
+.badge{display:inline-block;font-size:2.4rem;line-height:1.1;font-weight:700;color:var(--main);margin-right:10px;vertical-align:middle}
+.ghead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:6px}
+.f{padding:8px 12px;border-block:1px solid var(--main);background:var(--blue);color:var(--main);font-weight:700;text-align:center;border-radius:4px;margin:10px 0}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:560px){.xo{grid-template-columns:1fr}}
+.x,.o,.w,.deep{margin:8px 0;padding:6px 14px;border-left:3px solid var(--bad);border-radius:0 4px 4px 0;background:var(--card)}
+.xo .x,.xo .o{margin:0}
+.x{text-decoration:line-through var(--bad)}
+.o{border-color:#2f8f4e;background:var(--good)}
+.w{border-color:var(--gram);background:var(--warn)}
+.deep{border-color:var(--main)}
+/* ===== 單字：雙欄卡片 ===== */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media (max-width:600px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--word);border-radius:6px;padding:12px 14px;font-size:.93rem;line-height:1.65}
+.word{font-size:1.45rem;font-weight:700;color:var(--ink)}
+.vzh{margin:4px 0}
+.vdef{color:var(--soft);font-style:italic;font-size:.86rem}
+.vmeta{font-size:.84rem;margin-top:4px}
+.vex{margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.88rem}
+/* ===== 軌跡色塊標籤 ===== */
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:700;margin-right:6px;background:var(--blue);color:var(--main)}
+.pill.daily{background:#e4f4ea;color:#1f6f3f}
+.pill.ielts{background:#efe8fb;color:#5a339c}
+/* ===== 精讀：邊欄段落號、意群色塊、拆解卡、語塊卡 ===== */
+.struct{background:var(--blue);border-left:4px solid var(--main);padding:8px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.92rem}
+.p{position:relative;padding-left:2.8rem;font-size:1.05rem;margin:12px 0}
+.pn{position:absolute;left:0;top:2px;font-weight:700;font-size:.88rem;color:var(--gram);border-top:3px solid var(--gram);padding-top:2px}
+.chunks{padding:0;list-style:none;counter-reset:n}
+.chunks li{counter-increment:n;position:relative;padding:14px 0 14px 2.8rem;border-bottom:1px solid var(--line);color:var(--soft);font-size:.94rem}
+.chunks li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:1.3rem;font-weight:700;color:var(--main)}
+.en{color:var(--ink);line-height:2.1;margin-bottom:4px}
+.seg{display:inline-block;background:var(--blue);padding:2px 8px;margin:0 5px 4px 0;border-radius:4px;font-size:.92rem;line-height:1.5}
+.seg:nth-of-type(even){background:var(--warn)}
+.nat{margin-top:6px;padding:4px 12px;border-left:4px solid var(--word);color:var(--ink)}
+.xray{margin:20px 0;padding:10px 18px 12px;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:0 0 6px 6px;background:var(--card)}
+.quote{font-size:1.1rem;font-weight:700;text-align:center;border-bottom:1px solid var(--line);padding:8px 0 12px;margin:0 0 10px}
+.lab{display:block;font-size:.78rem;font-weight:700;color:var(--soft);margin-top:8px}
+.step{margin:6px 0;padding:5px 12px;border-left:3px solid var(--main);font-size:.92rem}
+.step:last-of-type{background:var(--blue)}
+.eg{background:var(--good);padding:7px 12px;border-radius:6px;margin:6px 0;font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px}
+.cards div{border:1px solid var(--line);border-bottom:4px solid var(--word);border-radius:6px;padding:12px;background:var(--card);font-size:.9rem;line-height:1.6}
+.cards .better{font-size:1.25rem;font-weight:700}
+/* ===== 附錄與列印保護 ===== */
+.appendix-sec{break-before:page}
+.back-top{display:block;text-align:center;margin-top:2rem;color:var(--soft);font-size:.86rem;text-decoration:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  nav,.back-top,.print-btn{display:none!important}
+  body{font-size:10.5pt;line-height:1.65;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{max-width:none;padding:0}
+  article,.vcard,.xray,.cards div,.dash div{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .appendix-sec{break-before:page}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!-- ★ agent 或腳本只替換下面這段 JSON，其他部分不要改。 -->
+<script type="application/json" id="data">
+{
+ "title":"英文讀寫教練講義｜YYYY-MM-DD",
+ "intro":"講義說明文字",
+ "grammar":[{"code":"G17","name":"非限定關係子句","level":"Lv.2","formula":"完整句子, which + V","logic":"用 <mark>逗號＋which</mark> 補充整件事。","wrong":"He was late, that annoyed us.","right":"He was late, <mark>which</mark> annoyed us.","blind":"逗號後不能接 that。"}],
+ "vocab":[{"track":"DAILY｜日常口語高頻","words":[{"word":"errand","meta":"n. · B2 · 口語","zh":"雜事","def":"a short trip to do a practical task","colloc":"run errands","syn":"chore","ex":"I need to run an <mark>errand</mark>.","exZh":"我得去辦件事。"}]}],
+ "reading":[{
+  "title":"精讀 1：標題","meta":["軌道與難度：…","核心摘要：…"],
+  "paragraphs":["Many people squeeze chores into one day, <span class='g'>which turns</span> rest into work."],
+  "chunks":[{"en":"Many people squeeze chores / into one day.","literal":"很多人擠壓雜事 / 進一天。","natural":"很多人把雜事塞進一天。"}],
+  "xray":[{"sentence":"原句","formula":"核心公式","trunk":"句子主幹","blocks":["區塊一","區塊二"],"steps":["基礎句","進階句","高分句"],"logic":"寫作邏輯","avoid":"避坑提示","blind":"考點盲點","examples":["例句一","例句二"]}],
+  "upgrades":[{"plain":"small things to do","better":"errand","note":"(n.) 雜事","colloc":"run errands","why":"選詞理由"}],
+  "prompt":{"question":"口說題目","starter":"起手式","avoid":"避開中式直譯"}
+ }],
+ "appendix":{
+  "grammar":[{"q":"題幹 _____ .","options":["A. …","B. …"],"answer":"B","explain":"解析"}],
+  "reading":[{"title":"精讀 1","items":[{"q":"題目","options":["A. …","B. …"],"answer":"A","evidence":"原文證據","explain":"邏輯解析"}]}]
+ }
+}
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
+const row = (label, body, cls = '') => body ? `<div class="${cls}"><span class="lab">${label}</span>${body}</div>` : '';
+const seg = s => String(s || '').split(' / ').filter(Boolean).map(t => `<span class="seg">${t}</span>`).join('');
+const trackCls = t => /DAILY/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : '');
+
+const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
+const A = D.appendix || {};
+const totalQuiz = ((A.grammar || []).length) + (A.reading || []).reduce((n, s) => n + ((s.items || []).length), 0);
+
+// 頂部今日概覽條
+const dash = `<div class="dash">
+  <div><b>${(D.grammar || []).length}</b><span>文法實驗室</span></div>
+  <div><b>${totalWords}</b><span>核心單字</span></div>
+  <div><b>${(D.reading || []).length}</b><span>精讀篇章</span></div>
+  <div><b>${totalQuiz}</b><span>附錄題庫</span></div>
+</div>`;
+
+// 第一部分：文法（相容選填深度欄位）
+const grammar = map(D.grammar, g => {
+  const extra = [
+    g.whyNeed ? row('為什麼需要這個文法', g.whyNeed, 'deep') : '',
+    g.whyImportant ? row('考點與誤用代價', g.whyImportant, 'deep') : '',
+    Array.isArray(g.extraExamples) && g.extraExamples.length
+      ? `<span class="lab">補充場景例句</span>${map(g.extraExamples, e => `<p class="eg">${e}</p>`)}`
+      : '',
+    g.mnemonic ? row('一句話記憶口訣', g.mnemonic, 'deep') : '',
+    g.compareWith ? row('易混文法對比', g.compareWith, 'deep') : ''
+  ].join('');
+  return `<article>
+    <div class="ghead"><span class="badge">${g.code || ''}</span><div><b>${g.name || ''}</b><div class="tag">${g.level || ''}</div></div></div>
+    ${g.formula ? `<p class="f">${g.formula}</p>` : ''}
+    ${g.logic ? `<p>${g.logic}</p>` : ''}
+    ${(g.wrong || g.right) ? `<div class="xo"><div class="x">✗ ${g.wrong || ''}</div><div class="o">✓ ${g.right || ''}</div></div>` : ''}
+    ${g.blind ? `<div class="w">⚠️ ${g.blind}</div>` : ''}
+    ${extra}
+  </article>`;
+});
+
+// 第二部分：單字（按軌道分組＋雙欄卡片＋相容選填誤用／辨析）
+const vocab = map(D.vocab, t => {
+  const cls = trackCls(t.track || '');
+  const extras = [
+    Array.isArray(t.pitfalls) && t.pitfalls.length
+      ? row('中式搭配誤用（✗ → ✓）', map(t.pitfalls, p => `<div>${p}</div>`), 'w')
+      : '',
+    Array.isArray(t.nuances) && t.nuances.length
+      ? row('近義詞辨析', map(t.nuances, n => `<div>${n}</div>`), 'deep')
+      : ''
+  ].join('');
+  return `<h3><span class="pill ${cls}">${(t.track || '').split('｜')[0]}</span>${(t.track || '').split('｜')[1] || ''}</h3>
+    <div class="vgrid">${map(t.words, w => `<div class="vcard">
+      <div><span class="word">${w.word || ''}</span> <span class="tag">${w.meta || ''}</span></div>
+      <div class="vzh"><mark>${w.zh || ''}</mark></div>
+      ${w.def ? `<div class="vdef">${w.def}</div>` : ''}
+      <div class="vmeta">${w.colloc ? `<b>搭配</b>：${w.colloc}` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：${w.syn}` : ''}</div>
+      ${w.ex ? `<p class="vex">${w.ex}${w.exZh ? `<br><span class="tag">${w.exZh}</span>` : ''}</p>` : ''}
+    </div>`)}</div>${extras}`;
+});
+
+// 第三部分：精讀（原文、切塊、X-Ray、語塊、口說）
+const reading = map(D.reading, r => `<h3>${r.title || ''}</h3>
+  ${map(r.meta, m => `<div class="tag">${m}</div>`)}
+  ${r.structureFormula ? `<div class="struct"><b>篇章結構公式</b>：${r.structureFormula}</div>` : ''}
+  ${map(r.paragraphs, (p, i) => `<p class="p" id="p-${i + 1}"><span class="pn">p${i + 1}</span>${p}</p>`)}
+  ${Array.isArray(r.chunks) && r.chunks.length ? `<h3>逐句意群切塊</h3><ol class="chunks">${map(r.chunks, c => `<li><div class="en">${seg(c.en)}</div>${c.literal ? `直譯：${c.literal}` : ''}${c.natural ? `<div class="nat">自然譯：${c.natural}</div>` : ''}</li>`)}</ol>` : ''}
+  ${Array.isArray(r.xray) && r.xray.length ? `<h3>長難句拆解 X-Ray</h3>${map(r.xray, x => `<div class="xray">
+    <p class="quote">${x.sentence || ''}</p>
+    ${x.formula ? `<p class="f">${x.formula}</p>` : ''}
+    ${row('句子主幹', x.trunk)}
+    ${Array.isArray(x.blocks) && x.blocks.length ? row('結構區塊', x.blocks.join('<br>＋ ')) : ''}
+    ${Array.isArray(x.steps) && x.steps.length ? `<span class="lab">句型升級對照</span>${map(x.steps, (s, i) => row(['基礎', '進階', '高分'][i] || '', s, 'step'))}` : ''}
+    ${row('寫作邏輯', x.logic)}
+    ${row('避坑提示', x.avoid, 'w')}
+    ${row('考點盲點', x.blind, 'w')}
+    ${Array.isArray(x.examples) && x.examples.length ? `<span class="lab">可套用遷移例句</span>${map(x.examples, e => `<p class="eg">${e}</p>`)}` : ''}
+  </div>`)}` : ''}
+  ${Array.isArray(r.upgrades) && r.upgrades.length ? `<h3>重點語塊與選詞升級</h3><div class="cards">${map(r.upgrades, u => `<div>${u.plain ? `${u.plain} →<br>` : ''}<span class="better">${u.better || ''}</span><br>${u.note || ''}${u.colloc ? `｜搭配：${u.colloc}` : ''}${u.why ? `<br><span class="tag">${u.why}</span>` : ''}</div>`)}</div>` : ''}
+  ${r.prompt ? `<h3>讀後口說輸出</h3><div class="w"><b>${r.prompt.question || ''}</b>${r.prompt.starter ? `<br>起手式：${r.prompt.starter}` : ''}${r.prompt.avoid ? `<br>避開中式直譯：${r.prompt.avoid}` : ''}</div>` : ''}`);
+
+// 附錄：題目與解析（列印自動獨立分頁）；單字清單沿用 D.vocab
+const quiz = q => `<article><b>${q.q || ''}</b><div>${(q.options || []).join(' ｜ ')}</div><div>正解：<mark>${q.answer || ''}</mark></div>${q.evidence ? `<div>原文證據：${q.evidence}</div>` : ''}${q.explain ? `<div class="tag">解析：${q.explain}</div>` : ''}</article>`;
+const appendix = `<h3>A. 文法題</h3>${map(A.grammar, quiz)}<h3>B. 單字清單</h3><div class="vgrid">${map(D.vocab, t => map(t.words, w => `<div class="vcard"><b>${w.word || ''}</b>：${w.zh || ''}${w.colloc ? `｜${w.colloc}` : ''}${w.ex ? `<br><span class="tag">${w.ex}${w.exZh ? `（${w.exZh}）` : ''}</span>` : ''}</div>`))}</div><h3>C. 閱讀理解</h3>${map(A.reading, s => `<h3>${s.title || ''}</h3>${map(s.items, quiz)}`)}`;
+
+const parts = [
+  ['文法', '第一部分｜文法實驗室', grammar, ''],
+  ['單字', '第二部分｜核心單字', vocab, ''],
+  ['精讀', '第三部分｜精讀拆解', reading, ''],
+  ['附錄', '附錄｜題庫與解析', appendix, 'appendix-sec']
+];
+document.getElementById('app').innerHTML =
+  `<div id="top"></div><h1>${D.title || '英文讀寫教練講義'}</h1><p class="intro">${D.intro || ''}</p>${dash}` +
+  `<nav>${map(parts, (p, i) => `<a href="#s${i}">${p[0]}</a>`)}<button class="print-btn" onclick="window.print()">列印／存 PDF</button></nav>` +
+  map(parts, (p, i) => `<section class="${p[3]}"><h2 id="s${i}">${p[1]}</h2>${p[2]}</section>`) +
+  `<a class="back-top" href="#top">↑ 回到頂部</a>`;
+</script>
+</body>
+</html>
