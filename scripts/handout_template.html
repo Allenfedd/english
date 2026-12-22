@@ -137,43 +137,60 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .v-notes ul{margin:4px 0 0;padding-left:1.1rem}
 .v-notes li{margin:3px 0}
 
-/* ===== PART 03：精讀文章與深度拆解 ===== */
-.reading-title{font-size:1.15rem;font-weight:700;color:var(--blue);margin:1.8rem 0 .65rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.r-meta-bar{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:4px;padding:9px 13px;font-size:.83rem;color:var(--muted);line-height:1.6;margin:0 0 12px}
-.r-meta-bar b{color:var(--ink)}
-.passage-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px}
-.passage-box p{position:relative;padding-left:2.3rem;margin:0 0 12px;font-size:.94rem;line-height:1.82;color:var(--ink)}
+/* ===== PART 03：精讀文章與深度拆解（對齊網頁版編輯風格） ===== */
+.reading-title{font-size:1.12rem;font-weight:700;color:#7aa2e8;margin:1.85rem 0 .6rem;padding-bottom:0;border-bottom:0}
+.r-meta-bar{background:#182624;border:1px solid #263f3b;border-left:3px solid #4db685;border-radius:4px;padding:8px 13px;font-size:.82rem;color:#c9d3d1;line-height:1.58;margin:0 0 14px}
+.r-meta-bar b{color:#eef3f2;font-weight:700}
+.r-meta-bar .meta-sep{color:#4d7a72;margin:0 7px}
+html[data-theme="light"] .r-meta-bar{background:#edf7f3;border-color:#c6e4d8;border-left-color:#1f7a4c;color:#27443a}
+html[data-theme="light"] .r-meta-bar b{color:#122b22}
+.passage-box{background:#1b1f26;border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:0 0 18px}
+html[data-theme="light"] .passage-box{background:#fff}
+.passage-box p{position:relative;padding-left:2.3rem;margin:0 0 13px;font-family:Georgia,'Literata','Times New Roman',serif;font-size:.97rem;line-height:1.86;color:#d8dde6;letter-spacing:.005em}
+html[data-theme="light"] .passage-box p{color:#1e2633}
 .passage-box p:last-child{margin-bottom:0}
-.p-badge{position:absolute;left:0;top:4px;font:700 .7rem/1.3 var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:3px;padding:1px 5px}
-.sub-head{font-size:.9rem;font-weight:700;color:var(--ink);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
-.sub-head span{color:var(--muted);font-weight:500;font-size:.8rem}
+.passage-box mark,.passage-box .hl-w{background:rgba(168,128,62,.32);color:#f6e3ba;border-bottom:none;border-radius:3px;padding:1px 4px;font-weight:700;font-family:Georgia,'Literata',serif}
+html[data-theme="light"] .passage-box mark,html[data-theme="light"] .passage-box .hl-w{background:#fff0be;color:#6e4500}
+.p-badge{position:absolute;left:0;top:5px;font:700 .68rem/1.25 var(--mono);background:#3a231b;color:#e28056;border:1px solid rgba(226,128,86,.35);border-radius:3px;padding:1px 5px}
+html[data-theme="light"] .p-badge{background:#fdeee7;color:#c04d1f;border-color:#f0c6b2}
+.sub-head{font-size:.9rem;font-weight:700;color:#7aa2e8;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.sub-head span{color:#7aa2e8;font-weight:600;font-size:.86rem}
+html[data-theme="light"] .sub-head,html[data-theme="light"] .sub-head span{color:#1d56a8}
 
-/* 逐句切塊（克制高級風） */
-.chunk-list{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 16px;margin:0 0 16px}
-.chunk-item{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.8rem 1fr;gap:8px;font-size:.84rem;line-height:1.6}
-.chunk-item:last-child{border-bottom:0}
-.chunk-num{font:700 .74rem/1.6 var(--mono);color:var(--subtle)}
-.chunk-en{color:var(--ink);margin-bottom:3px}
-.chunk-en .sep{color:var(--accent);opacity:.65;margin:0 4px}
-.chunk-lit{color:var(--muted);font-size:.8rem}
-.chunk-nat{color:var(--green);font-size:.81rem;margin-top:2px;font-weight:500}
-
-/* X-Ray 拆解卡片 */
-.xray-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 7px 7px 0;padding:12px 15px;margin:0 0 11px;font-size:.84rem;line-height:1.65}
-.xray-quote{font-size:.94rem;font-weight:700;color:var(--ink);margin:0 0 8px;font-style:italic}
-.xray-grid{display:grid;grid-template-columns:1fr;gap:5px}
-.xray-row b.lbl{color:var(--blue);font-size:.78rem;margin-right:6px;letter-spacing:.02em}
-.xray-steps{margin:4px 0;padding:6px 10px;background:var(--surface-3);border:1px solid var(--line);border-radius:5px;font-size:.81rem;color:var(--muted)}
-.xray-steps .cur{color:var(--ink);font-weight:600}
-.xray-egs{margin-top:6px;display:flex;flex-direction:column;gap:4px}
-.xray-eg{background:var(--green-bg);border-radius:4px;padding:4px 9px;font-size:.8rem;color:var(--ink)}
+/* 統一藍灰 X-Ray 拆解盒 */
+.xray-box{background:#1b2330;border:1px solid #2d3c52;border-left:3px solid #6b9ce8;border-radius:5px;padding:13px 16px;margin:0 0 14px}
+html[data-theme="light"] .xray-box{background:#f2f6fc;border-color:#cdddf3;border-left-color:#1d56a8}
+.xray-item{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.84rem;line-height:1.65}
+html[data-theme="light"] .xray-item{border-bottom-color:#dbe5f2}
+.xray-item:first-child{padding-top:0}
+.xray-item:last-child{padding-bottom:0;border-bottom:0}
+.xray-quote{font-family:Georgia,'Literata',serif;font-size:.92rem;font-style:italic;color:#e6ebf3;margin:0 0 5px}
+html[data-theme="light"] .xray-quote{color:#1b2330}
+.xray-grid{display:grid;grid-template-columns:1fr;gap:3px}
+.xray-row{font-size:.82rem;color:#c5cedb}
+html[data-theme="light"] .xray-row{color:#334155}
+.xray-row b.lbl{color:#e6e9ef;font-size:.8rem;margin-right:5px}
+html[data-theme="light"] .xray-row b.lbl{color:#0f172a}
+.xray-row code{background:#283140;color:#d6b274;padding:1px 6px;border-radius:3px;font-size:.8em}
+html[data-theme="light"] .xray-row code{background:#e4ecf7;color:#1d4e89}
+.xray-steps{margin:5px 0 3px;padding:5px 10px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:4px;font-size:.8rem;color:#a4b0c2}
+html[data-theme="light"] .xray-steps{background:#fff;border-color:#d6e1f0;color:#475569}
+.xray-steps .cur{color:#eef2f7;font-weight:600}
+html[data-theme="light"] .xray-steps .cur{color:#0f172a}
+.xray-egs{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.xray-eg{background:rgba(92,201,146,.1);border-radius:4px;padding:3px 9px;font-size:.79rem;color:#cde8da}
+html[data-theme="light"] .xray-eg{background:#e8f6ee;color:#1a4731}
 
 /* 三欄語塊升級表 */
-table.clean-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:.83rem;margin:0 0 12px}
-table.clean-table th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);font-size:.76rem}
-table.clean-table td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;color:var(--muted)}
+table.clean-table{width:100%;border-collapse:collapse;background:#1a1e25;border:1px solid var(--line);border-radius:5px;overflow:hidden;font-size:.82rem;margin:0 0 12px}
+html[data-theme="light"] table.clean-table{background:#fff}
+table.clean-table th{background:#242a34;color:#e6e9ef;font-weight:700;text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);font-size:.78rem}
+html[data-theme="light"] table.clean-table th{background:#eef2f7;color:#1e293b}
+table.clean-table td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;color:#b8c0ce}
+html[data-theme="light"] table.clean-table td{color:#475569}
 table.clean-table tr:last-child td{border-bottom:0}
-table.clean-table td.better{color:var(--ink);font-weight:700}
+table.clean-table td.better{color:#ffffff;font-weight:700}
+html[data-theme="light"] table.clean-table td.better{color:#0f172a}
 
 /* ===== APPENDIX：附錄題庫 ===== */
 .appendix-sec{break-before:page}
@@ -192,7 +209,7 @@ table.clean-table td.better{color:var(--ink);font-weight:700}
   html,body{font-size:9.3pt;line-height:1.52;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .top-accent{height:2px}
   main{max-width:none;padding:0 2px 6px}
-  .gcard,.vcard,.xray-card,.quiz-item,.passage-box,table.clean-table tr,.chunk-item,.callout,.xo-bar{break-inside:avoid}
+  .gcard,.vcard,.xray-item,.quiz-item,.passage-box,table.clean-table tr,.callout,.xo-bar{break-inside:avoid}
   .sec-head,.track-head,.reading-title,.sub-head{break-after:avoid}
   .appendix-sec{break-before:page}
 }
@@ -322,62 +339,82 @@ const vocabHtml = map(D.vocab, t => {
     <div class="vgrid">${cards}</div>${notes}`;
 });
 
-// ===== PART 03：精讀文章與深度拆解（原文自動畫重點＋零刪減） =====
+// ===== PART 03：精讀文章與深度拆解（對齊網頁版風格・移除逐句切塊） =====
+function highlightReadingPassage(htmlText, readingItem) {
+  if (!htmlText || /<mark|class=['"]hl-/.test(htmlText)) return htmlText;
+  const phrases = [
+    ...((readingItem.upgrades || []).map(u => String(u.better || '').trim())),
+    ...vocabWordList
+  ]
+    .filter(w => w.length >= 4)
+    .sort((a, b) => b.length - a.length);
+  let out = String(htmlText);
+  const used = new Set();
+  for (const phrase of phrases) {
+    const key = phrase.toLowerCase();
+    if (used.has(key)) continue;
+    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?<!<[^>]*)(?:\\b)(${escaped}(?:s|es|ed|ing)?)(?:\\b)`, 'i');
+    if (re.test(out)) {
+      out = out.replace(re, '<mark class="hl-w">$1</mark>');
+      used.add(key);
+    }
+  }
+  return out;
+}
+
 const readingHtml = map(D.reading, r => {
-  const metaHtml = `<div class="r-meta-bar">
-    ${map(r.meta, m => `<div>${m}</div>`)}
-    ${r.structureFormula ? `<div><b>篇章結構</b>：${r.structureFormula}</div>` : ''}
-  </div>`;
-  const passageHtml = `<div class="passage-box">${map(r.paragraphs, (p, i) => `<p><span class="p-badge">p${i + 1}</span>${highlightPassageText(p)}</p>`)}</div>`;
-  const chunksHtml = Array.isArray(r.chunks) && r.chunks.length
-    ? `<div class="sub-head">逐句意群切塊 <span>（直譯 vs. 自然中譯）</span></div>
-       <div class="chunk-list">${map(r.chunks, (c, ci) => `<div class="chunk-item">
-         <div class="chunk-num">${String(ci + 1).padStart(2, '0')}</div>
-         <div>
-           <div class="chunk-en">${String(c.en || '').split(' / ').join('<span class="sep">/</span>')}</div>
-           ${c.literal ? `<div class="chunk-lit">${c.natural ? '✗ 直譯：' : '直譯：'}${c.literal}</div>` : ''}
-           ${c.natural ? `<div class="chunk-nat">✓ 自然譯：${c.natural}</div>` : ''}
-         </div>
-       </div>`)}</div>`
+  const inlineMeta = [];
+  if (Array.isArray(r.meta)) {
+    r.meta.forEach(m => {
+      if (/^軌道與難度|^綁定文法/.test(m)) {
+        inlineMeta.push(String(m).replace(/^([^：]+)：/, '<b>$1：</b>'));
+      }
+    });
+  }
+  if (r.structureFormula) inlineMeta.push(`<b>篇章結構：</b>${r.structureFormula}`);
+  const metaHtml = inlineMeta.length
+    ? `<div class="r-meta-bar">${inlineMeta.join('<span class="meta-sep">｜</span>')}</div>`
+    : '';
+  const passageHtml = `<div class="passage-box">${map(r.paragraphs, (p, i) => `<p><span class="p-badge">p${i + 1}</span>${highlightReadingPassage(p, r)}</p>`)}</div>`;
+  const xrayLabel = (Array.isArray(r.meta) && r.meta.find(m => /^綁定文法/.test(m)))
+    ? String(r.meta.find(m => /^綁定文法/.test(m))).replace(/^綁定文法[^：]*：/, '').replace(/（.*?）/, '').trim()
     : '';
   const xrayHtml = Array.isArray(r.xray) && r.xray.length
-    ? `<div class="sub-head">長難句拆解 <span>（X-Ray｜呼應文法實驗室）</span></div>
-       ${map(r.xray, (x, xi) => {
-         const hasZhBlocks = Array.isArray(x.blocks) && x.blocks.some(b => /（/.test(b));
+    ? `<div class="sub-head">長難句拆解 <span>（X-Ray${xrayLabel ? `｜呼應 ${xrayLabel}` : ''}）</span></div>
+       <div class="xray-box">${map(r.xray, (x, xi) => {
          const stepsArr = Array.isArray(x.steps) ? x.steps : [];
-         return `<div class="xray-card">
-         <div class="xray-quote">${xi + 1}. ${x.sentence || ''}</div>
-         ${x.formula ? `<div class="formula-bar" style="margin:6px 0 8px;padding:6px 10px;font-size:.8rem">${x.formula}</div>` : ''}
-         <div class="xray-grid">
-           ${x.trunk ? `<div class="xray-row"><b class="lbl">主幹</b>${x.trunk}</div>` : ''}
-           ${hasZhBlocks ? `<div class="xray-row"><b class="lbl">區塊</b>${x.blocks.join(' <span style="color:var(--accent)">＋</span> ')}</div>` : ''}
-           ${stepsArr.length ? `<div class="xray-steps">${stepsArr.map((s, si) => {
-             const tag = stepsArr.length === 3 ? ['基礎', '進階', '原句'][si] : (si === stepsArr.length - 1 ? '原句' : '基礎');
-             const cls = si === stepsArr.length - 1 ? 'cur' : '';
-             return `<div><b style="color:var(--blue);font-size:.74rem;margin-right:6px">${tag}</b><span class="${cls}">${s}</span></div>`;
-           }).join('')}</div>` : ''}
-           ${x.logic ? `<div class="xray-row"><b class="lbl">邏輯</b>${x.logic}</div>` : ''}
-           ${x.avoid ? `<div class="xray-row"><b class="lbl" style="color:var(--accent)">避坑</b>${x.avoid}</div>` : ''}
-           ${x.blind ? `<div class="xray-row"><b class="lbl" style="color:var(--accent)">盲點</b>${x.blind}</div>` : ''}
-         </div>
-         ${Array.isArray(x.examples) && x.examples.length ? `<div class="xray-egs">${map(x.examples, e => `<div class="xray-eg">遷移例句：${e}</div>`)}</div>` : ''}
-       </div>`;
-       })}`
+         return `<div class="xray-item">
+           <div class="xray-quote">${xi + 1}. ${x.sentence || ''}</div>
+           <div class="xray-grid">
+             ${x.formula ? `<div class="xray-row"><b class="lbl">公式：</b><code>${x.formula}</code>${x.logic ? `　${x.logic}` : ''}</div>` : (x.logic ? `<div class="xray-row"><b class="lbl">邏輯：</b>${x.logic}</div>` : '')}
+             ${x.trunk ? `<div class="xray-row"><b class="lbl">主幹：</b>${x.trunk}</div>` : ''}
+             ${stepsArr.length ? `<div class="xray-steps">${stepsArr.map((s, si) => {
+               const tag = stepsArr.length === 3 ? ['基礎', '進階', '原句'][si] : (si === stepsArr.length - 1 ? '原句' : '基礎');
+               const cls = si === stepsArr.length - 1 ? 'cur' : '';
+               return `<div><b style="color:#7aa2e8;font-size:.74rem;margin-right:6px">${tag}</b><span class="${cls}">${s}</span></div>`;
+             }).join('')}</div>` : ''}
+             ${x.avoid ? `<div class="xray-row"><b class="lbl" style="color:#e28056">避坑：</b>${x.avoid}</div>` : ''}
+             ${x.blind ? `<div class="xray-row"><b class="lbl" style="color:#e28056">盲點：</b>${x.blind}</div>` : ''}
+           </div>
+           ${Array.isArray(x.examples) && x.examples.length ? `<div class="xray-egs">${map(x.examples, e => `<div class="xray-eg">遷移例句：${e}</div>`)}</div>` : ''}
+         </div>`;
+       })}</div>`
     : '';
   const upgradesHtml = Array.isArray(r.upgrades) && r.upgrades.length
     ? `<table class="clean-table">
-         <thead><tr><th style="width:26%">平庸說法</th><th style="width:30%">高分替換</th><th>選詞理由與搭配</th></tr></thead>
+         <thead><tr><th style="width:24%">平庸說法</th><th style="width:28%">高分替換</th><th>選詞理由</th></tr></thead>
          <tbody>${map(r.upgrades, u => `<tr>
            <td>${u.plain || ''}</td>
-           <td class="better">${u.better || ''}${u.note ? `<br><span style="color:var(--subtle);font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>
-           <td>${u.why || ''}${u.colloc ? `<br><code>${u.colloc}</code>` : ''}</td>
+           <td class="better">${u.better || ''}${u.note ? ` <span style="color:#9aa3b2;font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>
+           <td>${u.why || ''}${u.colloc ? `　<code>${u.colloc}</code>` : ''}</td>
          </tr>`)}</tbody>
        </table>`
     : '';
   const promptHtml = r.prompt
     ? `<div class="callout gold"><b class="lbl">讀後口說提示：</b>${r.prompt.question || ''}${r.prompt.starter ? `<br><b>起手式：</b><em>${r.prompt.starter}</em>` : ''}${r.prompt.avoid ? `<br><span style="color:var(--muted)">避開直譯：${r.prompt.avoid}</span>` : ''}</div>`
     : '';
-  return `<div class="reading-title">${r.title || ''}</div>${metaHtml}${passageHtml}${chunksHtml}${xrayHtml}${upgradesHtml}${promptHtml}`;
+  return `<div class="reading-title">${r.title || ''}</div>${metaHtml}${passageHtml}${xrayHtml}${upgradesHtml}${promptHtml}`;
 });
 
 // ===== APPENDIX：附錄題庫（完整保留 A–D 選項、證據與解析） =====
