@@ -47,10 +47,10 @@
    - **英文定義**：*a musician or performer who plays in public places for tips*
    - **搭配詞**：street busker ｜ **同義替換**：street performer, busking musician
    - **情境例句**：A sax busker near the ferry pier got half the evening crowd tapping their feet.（渡輪碼頭旁有個薩克斯風街頭藝人，讓一半下班路人都在跟著打拍子。）
-2. **pocket change**（n. · B1 · 口語）：零錢、口袋硬幣
-   - **英文定義**：*small coins carried loosely in one's pocket or bag*
-   - **搭配詞**：drop spare pocket change ｜ **同義替換**：loose coins, spare change
-   - **情境例句**：Does anyone still carry actual pocket change besides drivers at old toll booths?（除了在舊收費站的駕駛以外，現在還有人會帶真的零錢嗎？）
+2. **spare change**（n. · B1 · 口語）：多餘的零錢、口袋硬幣
+   - **英文定義**：*extra loose coins carried in a pocket or bag after buying something*
+   - **搭配詞**：a pocket of spare change ｜ **同義替換**：loose coins, pocket change
+   - **情境例句**：Does anyone still carry actual spare change besides drivers at old toll booths?（除了舊收費站的駕駛以外，現在還有人會帶著多餘的零錢嗎？）
 3. **scramble**（v. · B1 · 口語）：倉促拼湊、手忙腳亂趕辦
    - **英文定義**：*to rush awkwardly or desperately to find or complete something*
    - **搭配詞**：scramble for a backup plan ｜ **同義替換**：rush, hurry
@@ -110,7 +110,7 @@
 
 [p2] Before contactless cards took over, a passerby could drop a coin without breaking stride. Tipping was an impulse, not a checkout process. Once a card reader or QR sticker replaces the open guitar case, the moment turns slightly awkward. People stop, unlock their screens, and wonder if tapping five dollars feels too generous or two dollars looks cheap.
 
-[p3] Still, veteran performers have learned a few clever fixes. Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists. By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did.
+[p3] Still, veteran performers have learned a few clever fixes. Many now set a flat three-dollar tap beside a friendly sign, and still leave the old hat out for tourists. By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did.
 
 #### 逐句意群切塊（直譯 vs. 自然中譯）
 1. [p1] Five years ago, / passing a violinist in a subway tunnel / almost guaranteed / the clink of loose coins.
@@ -132,9 +132,9 @@
    - 直譯：人們停下來，/ 解鎖他們的螢幕，/ 然後疑惑感應五塊錢會不會太慷慨 / 或是兩塊錢看起來很小氣。
 8. [p3] Still, veteran performers / have learned / a few clever fixes.
    - 直譯：不過，資深表演者 / 已經學到 / 幾個聰明的小解法。
-9. [p3] Many now set a flat three-dollar tap / right beside a friendly sign / that leaves the old hat out for tourists.
-   - ✗ *直譯*：許多人現在設定固定三元感應 / 就在友善標牌旁邊 / 把舊帽子留給觀光客。
-   - ✓ **自然譯**：現在很多人會把感應金額直接設成固定三美元，旁邊仍擺著舊帽子給觀光客投現。
+9. [p3] Many now set a flat three-dollar tap / beside a friendly sign, / and still leave the old hat out for tourists.
+   - ✗ *直譯*：許多人現在設定固定三元感應 / 在友善標牌旁邊，/ 並且仍然把舊帽子留在外面給觀光客。
+   - ✓ **自然譯**：現在很多人會在友善標牌旁把感應金額設成固定三美元，同時還是留著舊帽子給觀光客投現。
 10. [p3] By the time they had switched / to preset amounts, / weekend tips climbed back up— / even if the clink never did.
    - ✗ *直譯*：等到他們已經切換 / 到預設金額時，/ 週末小費又爬回來了——/ 即使叮噹聲再也沒有。
    - ✓ **自然譯**：自從改成預設金額後，週末小費收入就慢慢回升了——只是再也聽不見銅板聲。
@@ -315,8 +315,8 @@
 ### B. 今日單字核心清單（供 NotebookLM 變換克漏字／選擇題）
 1. **busker**（DAILY · B1 · n.）：街頭藝人｜EN: *a musician or performer who plays in public places for tips*｜搭配：street busker
    - 原句：A sax busker near the ferry pier got half the evening crowd tapping their feet.（渡輪碼頭旁有個薩克斯風街頭藝人，讓一半下班路人都在跟著打拍子。）
-2. **pocket change**（DAILY · B1 · n.）：零錢、口袋硬幣｜EN: *small coins carried loosely in one's pocket or bag*｜搭配：drop spare pocket change
-   - 原句：Does anyone still carry actual pocket change besides drivers at old toll booths?（除了在舊收費站的駕駛以外，現在還有人會帶真的零錢嗎？）
+2. **spare change**（DAILY · B1 · n.）：多餘的零錢、口袋硬幣｜EN: *extra loose coins carried in a pocket or bag after buying something*｜搭配：a pocket of spare change
+   - 原句：Does anyone still carry actual spare change besides drivers at old toll booths?（除了舊收費站的駕駛以外，現在還有人會帶著多餘的零錢嗎？）
 3. **scramble**（DAILY · B1 · v.）：倉促拼湊、手忙腳亂趕辦｜EN: *to rush awkwardly or desperately to find or complete something*｜搭配：scramble for a backup plan
    - 原句：We had to scramble for a rainy-day cafe after the park picnic got cancelled.（公園野餐取消後，我們只好手忙腳亂臨時找一間雨天咖啡廳。）
 4. **leverage**（IELTS · B2 · n.）：談判籌碼、影響力｜EN: *strategic advantage or influence used to achieve a desired outcome*｜搭配：negotiation leverage
@@ -362,7 +362,7 @@
    - C. By refusing to play in subway tunnels during weekdays.
    - D. By streaming their concerts only on paid apps.
    - 正解：**B. By setting a simple fixed tap amount while keeping a hat for cash.**
-   - 原文證據：「Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists.」
+   - 原文證據：「Many now set a flat three-dollar tap beside a friendly sign, and still leave the old hat out for tourists.」
    - 邏輯解析：固定三美元感應降低猶豫門檻，同時保留帽子給觀光客投現。
 
 #### 精讀 2：Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage

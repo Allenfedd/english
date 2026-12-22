@@ -36,22 +36,22 @@
       "sources": [
         "vocab_daily"
       ],
-      "id": "w_20261222_1_pocket_change",
-      "word": "pocket change",
+      "id": "w_20261222_1_spare_change",
+      "word": "spare change",
       "pos": "n.",
       "level": "B1",
       "track": "DAILY",
       "register": "口語",
-      "enDef": "small coins carried loosely in one's pocket or bag",
-      "zhDef": "零錢、口袋硬幣",
-      "collocation": "drop spare pocket change",
+      "enDef": "extra loose coins carried in a pocket or bag after buying something",
+      "zhDef": "多餘的零錢、口袋硬幣",
+      "collocation": "a pocket of spare change",
       "synonyms": [
         "loose coins",
-        "spare change"
+        "pocket change"
       ],
-      "exampleEn": "Does anyone still carry actual pocket change besides drivers at old toll booths?",
-      "exampleZh": "除了在舊收費站的駕駛以外，現在還有人會帶真的零錢嗎？",
-      "normKey": "pocket change",
+      "exampleEn": "Does anyone still carry actual spare change besides drivers at old toll booths?",
+      "exampleZh": "除了舊收費站的駕駛以外，現在還有人會帶著多餘的零錢嗎？",
+      "normKey": "spare change",
       "addedDate": "2026-12-22",
       "status": "unreviewed",
       "reviews": []
@@ -1426,14 +1426,15 @@
           "p": "p3",
           "chunks": [
             "Many now set a flat three-dollar tap",
-            "right beside a friendly sign",
-            "that leaves the old hat out for tourists."
+            "beside a friendly sign,",
+            "and still leave the old hat out for tourists."
           ],
           "core_idx": [
-            0
+            0,
+            2
           ],
-          "lit_zh": "許多人現在設定固定三元感應 / 就在友善標牌旁邊 / 把舊帽子留給觀光客。",
-          "nat_zh": "現在很多人會把感應金額直接設成固定三美元，旁邊仍擺著舊帽子給觀光客投現。",
+          "lit_zh": "許多人現在設定固定三元感應 / 在友善標牌旁邊，/ 並且仍然把舊帽子留在外面給觀光客。",
+          "nat_zh": "現在很多人會在友善標牌旁把感應金額設成固定三美元，同時還是留著舊帽子給觀光客投現。",
           "g": []
         },
         {
@@ -1597,7 +1598,7 @@
           "answerIndex": 1,
           "evidence_p_id": "p3",
           "evidence_sentence_idx": 8,
-          "evidence_quote": "Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists.",
+          "evidence_quote": "Many now set a flat three-dollar tap beside a friendly sign, and still leave the old hat out for tourists.",
           "logic_explanation_zh": "固定三美元感應降低猶豫門檻，同時保留帽子給觀光客投現。"
         }
       ],
@@ -1742,7 +1743,7 @@
         },
         {
           "p_id": "p3",
-          "text": "Still, veteran performers have learned a few clever fixes. Many now set a flat three-dollar tap right beside a friendly sign that leaves the old hat out for tourists. By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did.",
+          "text": "Still, veteran performers have learned a few clever fixes. Many now set a flat three-dollar tap beside a friendly sign, and still leave the old hat out for tourists. By the time they had switched to preset amounts, weekend tips climbed back up— even if the clink never did.",
           "zh": "不過，資深表演者已經學到幾個聰明的小解法。現在很多人會把感應金額直接設成固定三美元，旁邊仍擺著舊帽子給觀光客投現。自從改成預設金額後，週末小費收入就慢慢回升了——只是再也聽不見銅板聲。"
         }
       ],

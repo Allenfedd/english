@@ -342,19 +342,27 @@ const readingHtml = map(D.reading, r => {
     : '';
   const xrayHtml = Array.isArray(r.xray) && r.xray.length
     ? `<div class="sub-head">長難句拆解 <span>（X-Ray｜呼應文法實驗室）</span></div>
-       ${map(r.xray, (x, xi) => `<div class="xray-card">
+       ${map(r.xray, (x, xi) => {
+         const hasZhBlocks = Array.isArray(x.blocks) && x.blocks.some(b => /（/.test(b));
+         const stepsArr = Array.isArray(x.steps) ? x.steps : [];
+         return `<div class="xray-card">
          <div class="xray-quote">${xi + 1}. ${x.sentence || ''}</div>
          ${x.formula ? `<div class="formula-bar" style="margin:6px 0 8px;padding:6px 10px;font-size:.8rem">${x.formula}</div>` : ''}
          <div class="xray-grid">
            ${x.trunk ? `<div class="xray-row"><b class="lbl">主幹</b>${x.trunk}</div>` : ''}
-           ${Array.isArray(x.blocks) && x.blocks.length ? `<div class="xray-row"><b class="lbl">區塊</b>${x.blocks.join(' <span style="color:var(--accent)">＋</span> ')}</div>` : ''}
-           ${Array.isArray(x.steps) && x.steps.length ? `<div class="xray-steps">升級對照：${x.steps.map((s, si) => si === x.steps.length - 1 ? `<span class="cur">${s}</span>` : s).join(' <span style="color:var(--accent)">→</span> ')}</div>` : ''}
+           ${hasZhBlocks ? `<div class="xray-row"><b class="lbl">區塊</b>${x.blocks.join(' <span style="color:var(--accent)">＋</span> ')}</div>` : ''}
+           ${stepsArr.length ? `<div class="xray-steps">${stepsArr.map((s, si) => {
+             const tag = stepsArr.length === 3 ? ['基礎', '進階', '原句'][si] : (si === stepsArr.length - 1 ? '原句' : '基礎');
+             const cls = si === stepsArr.length - 1 ? 'cur' : '';
+             return `<div><b style="color:var(--blue);font-size:.74rem;margin-right:6px">${tag}</b><span class="${cls}">${s}</span></div>`;
+           }).join('')}</div>` : ''}
            ${x.logic ? `<div class="xray-row"><b class="lbl">邏輯</b>${x.logic}</div>` : ''}
            ${x.avoid ? `<div class="xray-row"><b class="lbl" style="color:var(--accent)">避坑</b>${x.avoid}</div>` : ''}
            ${x.blind ? `<div class="xray-row"><b class="lbl" style="color:var(--accent)">盲點</b>${x.blind}</div>` : ''}
          </div>
          ${Array.isArray(x.examples) && x.examples.length ? `<div class="xray-egs">${map(x.examples, e => `<div class="xray-eg">遷移例句：${e}</div>`)}</div>` : ''}
-       </div>`)}`
+       </div>`;
+       })}`
     : '';
   const upgradesHtml = Array.isArray(r.upgrades) && r.upgrades.length
     ? `<table class="clean-table">
