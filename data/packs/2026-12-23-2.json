@@ -1,0 +1,2386 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_0_turnover",
+      "word": "turnover",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "the rate at which customers, tables, or employees are replaced",
+      "zhDef": "翻桌率、流動率；營業額",
+      "collocation": "improve table turnover",
+      "synonyms": "rotation, flow",
+      "exampleEn": "Faster table turnover helped the lunch-hour café recover its margins.",
+      "exampleZh": "較快的翻桌率幫助那家午餐時段咖啡廳找回利潤。",
+      "normKey": "turnover",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_1_occupy",
+      "word": "occupy",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "to take up or stay inside a seat, room, or space",
+      "zhDef": "佔據、使用（空間或座位）",
+      "collocation": "occupy a corner table",
+      "synonyms": "take up, fill",
+      "exampleEn": "Laptop users occupied most of the window seats throughout the afternoon.",
+      "exampleZh": "筆電族整個下午都佔據了大部分的靠窗座位。",
+      "normKey": "occupy",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_2_socket",
+      "word": "socket",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a wall device where you plug in electrical cords (UK)",
+      "zhDef": "電源插座（英式常用）",
+      "collocation": "plug socket by the wall",
+      "synonyms": "outlet, power point",
+      "exampleEn": "Can we grab the table by the socket? My battery's down to five percent.",
+      "exampleZh": "我們可以搶插座旁那桌嗎？我手機只剩 5% 電了。",
+      "normKey": "socket",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_3_pivot",
+      "word": "pivot",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "a sudden change in strategy, plan, or direction",
+      "zhDef": "策略轉向、臨時大改方向",
+      "collocation": "last-minute pivot",
+      "synonyms": "shift, turnaround",
+      "exampleEn": "Heads up—leadership just called a quick pivot before tomorrow's pitch.",
+      "exampleZh": "先跟大家提醒一下，高層剛在明天提案前決定臨時改方向。",
+      "normKey": "pivot",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_4_projector",
+      "word": "projector",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "a machine that displays images or slides onto a screen or wall",
+      "zhDef": "投影機",
+      "collocation": "book the spare projector",
+      "synonyms": "display unit",
+      "exampleEn": "Does Room B's projector take USB-C, or should I bring my old adapter?",
+      "exampleZh": "B 會議室的投影機支援 USB-C 嗎，還是我要帶舊轉接頭？",
+      "normKey": "projector",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_5_hesitate",
+      "word": "hesitate",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "to pause briefly before speaking or acting because of doubt",
+      "zhDef": "猶豫、遲疑",
+      "collocation": "hesitate to speak up",
+      "synonyms": "pause, hold back",
+      "exampleEn": "Don't hesitate to ask for separate checks right when you order.",
+      "exampleZh": "點餐的時候別猶豫，直接問能不能分開結就好。",
+      "normKey": "hesitate",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_6_receipt",
+      "word": "receipt",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a printed or digital note proving what you paid for",
+      "zhDef": "收據、明細",
+      "collocation": "keep the receipt",
+      "synonyms": "proof of purchase, slip",
+      "exampleEn": "Snap a photo of the receipt before tossing it so finance can reimburse you.",
+      "exampleZh": "丟掉前先拍張收據照片，財務才能幫你報帳。",
+      "normKey": "receipt",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_7_etiquette",
+      "word": "etiquette",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "the informal rules of polite behavior in a group or space",
+      "zhDef": "禮儀、潛規則",
+      "collocation": "gym etiquette / email etiquette",
+      "synonyms": "manners, protocol",
+      "exampleEn": "Basic gym etiquette includes wiping down machines after each set.",
+      "exampleZh": "基本的健身房禮儀包括每組做完把器材擦乾淨。",
+      "normKey": "etiquette",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_8_renegotiate",
+      "word": "renegotiate",
+      "pos": "v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "to discuss and revise the terms of an existing agreement",
+      "zhDef": "重新協商（合約或默契）",
+      "collocation": "renegotiate the terms",
+      "synonyms": "revise, rework",
+      "exampleEn": "Independent cafés are attempting to renegotiate unwritten rules around laptop use.",
+      "exampleZh": "獨立咖啡廳正試著重新協商使用筆電的不成文規定。",
+      "normKey": "renegotiate",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_9_courtesy",
+      "word": "courtesy",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "polite and considerate behavior toward other people",
+      "zhDef": "禮貌、體貼",
+      "collocation": "common courtesy",
+      "synonyms": "politeness, consideration",
+      "exampleEn": "Giving advance notice of schedule changes is a matter of basic courtesy.",
+      "exampleZh": "提前通知行程變動是基本的職場禮貌。",
+      "normKey": "courtesy",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_10_align",
+      "word": "align",
+      "pos": "v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to agree on shared goals, plans, or expectations with others",
+      "zhDef": "對齊、取得共識",
+      "collocation": "align on priorities",
+      "synonyms": "sync up, agree",
+      "exampleEn": "Let's jump on a five-minute call to align on the deck before sending it out.",
+      "exampleZh": "寄出去前我們先花五分鐘通個話，把簡報方向對齊一下。",
+      "normKey": "align",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_11_unwritten",
+      "word": "unwritten",
+      "pos": "adj.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "understood by people in practice even though not officially written down",
+      "zhDef": "不成文的、默契形成的",
+      "collocation": "an unwritten rule",
+      "synonyms": "unspoken, implicit",
+      "exampleEn": "The studio relies on unwritten rules regarding where regular members place their mats.",
+      "exampleZh": "這間教室仰賴一套不成文的規則來決定熟客的墊子放哪。",
+      "normKey": "unwritten",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261223_2_1",
+        "savedAt": "2026-12-23",
+        "title": "No Laptops After 11 AM: The Quiet Renegotiation Over Café Tables",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261223_2_1"
+      },
+      {
+        "id": "reading_20261223_2_2",
+        "savedAt": "2026-12-23",
+        "title": "The Eve of the Pivot: Coordinating Cross-Department Briefings Under Sudden Shifts",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261223_2_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261223_2_1",
+        "savedAt": "2026-12-23",
+        "title": "Before the Team Huddle: Travel Rosters and the Spare Projector in Seattle",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "資深業務總監（Julian）與剛報到的實習生（Gemma）",
+            "friction_or_goal": "例會開始前十分鐘，快速對齊下週出差班表與投影設備清單",
+            "vibe": "快節奏鬥嘴、職場禮貌中帶一點英美風格反差"
+          },
+          "title": "Before the Team Huddle: Travel Rosters and the Spare Projector in Seattle",
+          "track": "TOEIC",
+          "level": "B1",
+          "register_tone": "職場例會 · B1 · 俐落帶委婉",
+          "grammar_ids": [
+            "G20"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Julian",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Gemma",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hey Gemma, before the nine-thirty huddle in our Seattle office, could we quickly check next week's travel roster? I think we're supposed to leave on Tuesday morning, right? Also, please tell me the projector for Room B is ready so we don't scramble in front of clients.",
+              "zh": "嗨 Gemma，西雅圖辦公室九點半例會前，我們能快速對一下下週出差班表嗎？我記得應該是週二早上出發吧？還有拜託告訴我 B 會議室的投影機已經準備好了，免得在客戶面前手忙腳亂。",
+              "cloze_words": [
+                "travel roster",
+                "projector",
+                "scramble"
+              ],
+              "pronunciation_breakdown": "🎧 quickly check 連讀；supposed to 弱讀",
+              "portable_pattern": {
+                "grammar_tag": "#G20委婉確認",
+                "grammar_node_id": "G20",
+                "formula": "could we quickly check + N?",
+                "why_used_zh": "用 could we 比 let's 柔和，趕時間仍顯禮貌。",
+                "anti_literal_tip_zh": "「手忙腳亂」別直譯 busy and messy，用 scramble。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Could we quickly check the guest list before noon?",
+                    "zh": "中午前我們能快速對一下賓客名單嗎？"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Could we quickly check the train times?",
+                    "zh": "我們能快速看一下火車時刻嗎？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Before the client arrives, please verify that the ______ in Room B works.",
+                "options": [
+                  "projector",
+                  "project",
+                  "projected",
+                  "projectionally"
+                ],
+                "answerIndex": 0,
+                "tip": "the 後方接名詞，指設備「投影機」。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "It might be worth noting that the flight schedule changed late yesterday. We're actually flying out Monday evening instead of Tuesday morning, just to stay ahead of the rain. As for Room B, the main projector appears to be flickering a bit, so I booked the spare unit from IT.",
+              "zh": "有件事可能值得提醒，班機表昨天傍晚改了。我們其實是週一晚上飛，不是週二早上，剛好避開大雨。至於 B 會議室，主投影機看起來有點閃爍，所以我已經跟 IT 借了備用機。",
+              "cloze_words": [
+                "might be worth",
+                "appears to be",
+                "spare unit"
+              ],
+              "pronunciation_breakdown": "🎧 might be 停頓輕；appears to 弱讀連音",
+              "portable_pattern": {
+                "grammar_tag": "#G20職場委婉語氣Hedging",
+                "grammar_node_id": "G20",
+                "formula": "It might be worth noting that + S + V",
+                "why_used_zh": "實習生糾正總監時用委婉緩衝，不顯冒犯。",
+                "anti_literal_tip_zh": "糾正上司別直說 You're wrong, it changed。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "It might be worth noting that the client moved the deadline.",
+                    "zh": "可能值得提醒一下，客戶把截止日提前了。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "It might be worth checking if the café is still open.",
+                    "zh": "可能值得先看一下咖啡廳還開著沒。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The main screen ______ to be flickering, so IT brought a backup.",
+                "options": [
+                  "appears",
+                  "appear",
+                  "appearing",
+                  "appearedly"
+                ],
+                "answerIndex": 0,
+                "tip": "主詞 screen 為單數，搭配 appears to be 委婉表達。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Good catch! Wait—did IT include the USB-C adapter? My laptop only takes those now, and I really don't want to cut corners five minutes before we walk in. If we're missing a cable, I can swing by the desk downstairs right after we circle back on the agenda.",
+              "zh": "抓得好！等等——IT 有附 USB-C 轉接頭嗎？我筆電現在只支援那種，進場前五分鐘我可不想將就敷衍。如果少一條線，我們對完議程後我馬上繞去樓下櫃檯拿。",
+              "cloze_words": [
+                "cut corners",
+                "circle back",
+                "adapter"
+              ],
+              "pronunciation_breakdown": "🎧 cut corners 尾音 t 弱化；circle back 連讀",
+              "portable_pattern": {
+                "grammar_tag": "#美式職場片語",
+                "grammar_node_id": "G20",
+                "formula": "don't want to cut corners + 時間",
+                "why_used_zh": "美式慣用語，強調不想偷工減料或敷衍準備。",
+                "anti_literal_tip_zh": "「回頭再談」說 circle back，別直譯 turn back to talk。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Let's circle back on the budget after lunch.",
+                    "zh": "我們午飯後再回頭對預算。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I don't want to cut corners on packing for a long trip.",
+                    "zh": "長途旅行收行李我不想隨便亂塞。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "We shouldn't ______ corners when checking client safety gear.",
+                "options": [
+                  "cut",
+                  "cuts",
+                  "cutting",
+                  "cutted"
+                ],
+                "answerIndex": 0,
+                "tip": "shouldn't 後接原形動詞 cut，固定片語 cut corners。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "I'd say we're nearly sorted—there's an adapter taped right inside the carry bag, and two spare HDMI leads as well. I'll test everything in Room B after the huddle and keep you posted before ten. You probably won't need to pop downstairs at all.",
+              "zh": "我覺得我們差不多搞定了——收納袋裡直接貼著一顆轉接頭，還有兩條備用 HDMI 線。例會結束後我會去 B 會議室全測一遍，十點前回報你。你大概完全不用跑樓下。",
+              "cloze_words": [
+                "nearly sorted",
+                "keep you posted",
+                "spare HDMI"
+              ],
+              "pronunciation_breakdown": "🎧 I'd say 輕柔起音；keep you posted 連讀",
+              "portable_pattern": {
+                "grammar_tag": "#G20英式委婉與回報",
+                "grammar_node_id": "G20",
+                "formula": "I'd say + 子句 / keep sb. posted",
+                "why_used_zh": "用 I'd say 留點餘地，展現英式沉穩專業感。",
+                "anti_literal_tip_zh": "「隨時通知你」別說 always tell you，用 keep you posted。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I'll keep you posted once the vendor confirms.",
+                    "zh": "廠商一確認我就隨時回報你。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Keep me posted if your bus runs late.",
+                    "zh": "如果公車誤點再傳訊息跟我說。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Thanks for handling IT; please keep me ______ before ten.",
+                "options": [
+                  "posted",
+                  "post",
+                  "posting",
+                  "poster"
+                ],
+                "answerIndex": 0,
+                "tip": "固定搭配 keep someone posted，用過去分詞。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "travel roster",
+              "lemma": "roster",
+              "pos": "n.",
+              "zh": "出差班表、輪值表",
+              "collocation": "check the travel roster",
+              "casual_alt": "trip schedule",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G20",
+              "why_used_zh": "商務必學，指包含人員與日期的班表。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "might be worth noting",
+              "lemma": "worth noting",
+              "pos": "phr.",
+              "zh": "可能值得提醒一下",
+              "collocation": "it might be worth noting that...",
+              "casual_alt": "by the way",
+              "reason_badge": "📐 句型升級公式",
+              "grammar_node_id": "G20",
+              "why_used_zh": "G20 委婉提醒公式，糾正主管必備。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "cut corners",
+              "lemma": "cut corners",
+              "pos": "idiom",
+              "zh": "偷工減料、敷衍了事",
+              "collocation": "never cut corners",
+              "casual_alt": "do it cheaply",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G20",
+              "why_used_zh": "高頻多益與職場慣用語，表達省事卻降質。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "keep you posted",
+              "lemma": "keep someone posted",
+              "pos": "idiom",
+              "zh": "隨時向你回報進度",
+              "collocation": "keep me posted on...",
+              "casual_alt": "update you later",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G20",
+              "why_used_zh": "Email 與口語結尾最自然的承諾句。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "When are Julian and Gemma actually scheduled to fly out?",
+              "options": [
+                "Monday morning",
+                "Monday evening",
+                "Tuesday morning",
+                "Tuesday evening"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What problem did Gemma discover about Room B?",
+              "options": [
+                "The room had no HDMI cables available.",
+                "The primary projector showed slight flickering.",
+                "IT refused to lend out any backup units.",
+                "The travel roster was missing Julian's name."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What will Gemma most likely do right after the huddle?",
+              "options": [
+                "Go downstairs to buy a new USB-C adapter.",
+                "Reschedule the flight back to Tuesday morning.",
+                "Test the booked equipment in Room B and update Julian.",
+                "Send the client a copy of the spare agenda."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Meeting Prep Checklist",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Updated flight: ",
+                "blank_answer": "Monday",
+                "accepted_variants": [
+                  "monday"
+                ],
+                "suffix": " evening",
+                "answer_seg_id": "s2"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "It might be worth noting",
+              "note_zh": "實習生糾正主管時的委婉緩衝開場。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "cut corners",
+              "note_zh": "口語表「敷衍偷工」，對應簡報不能隨便準備。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "keep you posted",
+              "note_zh": "道地回報進度句型，取代 update you。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "It might be worth noting",
+              "meaning_zh": "委婉提醒對方漏看的重點",
+              "tone_tag": "職場禮貌",
+              "plain_alt": "Don't forget that",
+              "prompt_en": "Did we finalize the venue yet?",
+              "prompt_zh": "我們已經確定場地了嗎？",
+              "reply_en": "It might be worth noting that deposit is due Friday.",
+              "reply_zh": "可能值得提醒一下，訂金週五到期。"
+            },
+            {
+              "phrase": "circle back",
+              "meaning_zh": "稍後再回頭討論某件事",
+              "tone_tag": "美式職場",
+              "plain_alt": "talk about it later",
+              "prompt_en": "Should we debate the slides now?",
+              "prompt_zh": "我們現在要討論投影片嗎？",
+              "reply_en": "Let's circle back after the client call.",
+              "reply_zh": "我們跟客戶通完電話再回頭談吧。"
+            },
+            {
+              "phrase": "keep you posted",
+              "meaning_zh": "有消息隨時跟你說",
+              "tone_tag": "通用",
+              "plain_alt": "tell you updates",
+              "prompt_en": "When will the printer be fixed?",
+              "prompt_zh": "印表機什麼時候會修好？",
+              "reply_en": "IT is on it—I'll keep you posted.",
+              "reply_zh": "IT 在處理了，有進度我隨時跟你說。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "supposed to",
+              "sound_hint": "/səˈpoʊstə/",
+              "tip_zh": "d 跟 t 合併弱讀，聽起來像 sposta。"
+            },
+            {
+              "phrase": "appears to be",
+              "sound_hint": "/əˈpɪərz tə bi/",
+              "tip_zh": "to 弱讀成輕快的 /tə/。"
+            },
+            {
+              "phrase": "cut corners",
+              "sound_hint": "/kʌʔ ˈkɔːrnərz/",
+              "tip_zh": "cut 尾音 t 常以聲門塞音停頓帶過。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "actually ... instead of",
+              "explanation_zh": "點破出差時間從週二早上反轉為週一晚上，屬考題陷阱。"
+            },
+            {
+              "signal": "Good catch! Wait—",
+              "explanation_zh": "主題從「班機與投影機」轉向確認 USB-C 轉接頭。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261223_2_2",
+        "savedAt": "2026-12-23",
+        "title": "Yoga Mats and Unspoken Rules in Galway",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "住在 Galway 的退休媽媽（Phoebe）與成年兒子（Finn）",
+            "friction_or_goal": "聊聊社區瑜伽課與健身房裡那些沒說出口的微妙社交規則",
+            "vibe": "走心深聊、帶點愛爾蘭自嘲幽默"
+          },
+          "title": "Yoga Mats and Unspoken Rules in Galway",
+          "track": "CASUAL",
+          "level": "B2",
+          "register_tone": "生活 Podcast · B2 · 愛爾蘭口語",
+          "grammar_ids": [
+            "G21"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Phoebe",
+              "accent": "en-IE",
+              "accent_label": "🇮🇪 愛爾蘭"
+            },
+            "B": {
+              "name": "Finn",
+              "accent": "en-IE",
+              "accent_label": "🇮🇪 愛爾蘭"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "I walked into Tuesday's community yoga class in Galway and nearly sat on Mrs. Byrne's favourite spot by the window. Nobody says anything out loud, of course, but it's the quiet staring that gives the whole rule away straight away.",
+              "zh": "我週二走進高威的社區瑜伽課，差點坐到伯恩太太最愛的那個靠窗位置。當然沒人會大聲講出來，但那種安靜盯著你的眼神，當場就把整套潛規則洩漏光了。",
+              "cloze_words": [
+                "gives the whole",
+                "out loud",
+                "straight away"
+              ],
+              "pronunciation_breakdown": "🎧 out loud 連讀；straight away 唸起來連貫",
+              "portable_pattern": {
+                "grammar_tag": "#G21強調句焦點",
+                "grammar_node_id": "G21",
+                "formula": "it's + [焦點名詞] + that + V",
+                "why_used_zh": "把「安靜的眼神」抓到前面放大強調。",
+                "anti_literal_tip_zh": "「立刻」英愛口語常說 straight away。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "It's the long silence that tells you they're annoyed.",
+                    "zh": "正是那陣長沉默，讓你知道對方不開心了。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "It's the tone that makes feedback easy to accept.",
+                    "zh": "真正讓建議容易被接受的是語氣。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "It's the quiet staring ______ reveals the unspoken gym rule.",
+                "options": [
+                  "that",
+                  "what",
+                  "who",
+                  "when"
+                ],
+                "answerIndex": 0,
+                "tip": "G21 分裂強調句 It is + 事物 + that。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Fair play to you for noticing! Last month I dropped into the spin room and parked my bottle near the front bike. What threw me off wasn't the workout—it was how everyone pretended not to look while silently counting down till I moved.",
+              "zh": "妳有發現算妳厲害！上個月我走進飛輪教室，把水壺放在最前面那台腳踏車旁。真正讓我傻眼的不是運動本身，而是每個人假裝沒看、心裡卻默默倒數等我搬走。",
+              "cloze_words": [
+                "Fair play",
+                "threw me off",
+                "counting down"
+              ],
+              "pronunciation_breakdown": "🎧 threw me off 連讀；wasn't 尾音 t 弱化",
+              "portable_pattern": {
+                "grammar_tag": "#G21What分裂強調句",
+                "grammar_node_id": "G21",
+                "formula": "What + V + wasn't A — it was B",
+                "why_used_zh": "用 What 引出真正讓人嚇一跳的原因，戲劇感滿分。",
+                "anti_literal_tip_zh": "「算你厲害／讚喔」愛爾蘭口語常用 fair play。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "What surprised me wasn't the rain—it was the wind.",
+                    "zh": "嚇到我的不是雨，而是風。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "What helped us wasn't the budget—it was the clear deadline.",
+                    "zh": "真正幫到我們的不是預算，而是明確的期限。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "______ threw me off was the sudden silence in the studio.",
+                "options": [
+                  "What",
+                  "That",
+                  "It",
+                  "Which"
+                ],
+                "answerIndex": 0,
+                "tip": "G21 句首無先行詞且作主詞，用 What。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "You're dead right about that invisible map. Still, I do like how friendly people turn once the stretching wraps up. No bother chatting over herbal tea afterwards, even if nobody dares swap their mat spot beforehand.",
+              "zh": "你講那張隱形地圖講得一點都沒錯。不過我還是很喜歡拉筋結束後大家變得多熱情。事後配花草茶聊天完全沒問題，雖然事前沒人敢換瑜伽墊位置。",
+              "cloze_words": [
+                "dead right",
+                "wraps up",
+                "No bother"
+              ],
+              "pronunciation_breakdown": "🎧 wraps up 連讀 /ræps ʌp/；No bother 愛爾蘭輕快",
+              "portable_pattern": {
+                "grammar_tag": "#愛爾蘭口語慣用",
+                "grammar_node_id": "G21",
+                "formula": "You're dead right about + N",
+                "why_used_zh": "比 You're very right 自然生動十倍。",
+                "anti_literal_tip_zh": "「完全沒關係／不麻煩」愛爾蘭人愛講 no bother。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "No bother, I can bring an extra mat tomorrow.",
+                    "zh": "沒事，我明天多帶一張墊子就好。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "You're dead right about testing the file first.",
+                    "zh": "你說先測檔案這點完全沒錯。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Once the stretching class ______ up, everyone chats over tea.",
+                "options": [
+                  "wraps",
+                  "wrap",
+                  "wrapped",
+                  "wrapping"
+                ],
+                "answerIndex": 0,
+                "tip": "class 為單數，時間副詞子句用現在簡單式 wraps。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "So the rule is simple: claim a dull corner early and earn tea rights later. It's only the newcomers who try sitting by the bright window on day one, and I've clearly paid my dues for that rookie mistake already.",
+              "zh": "所以規則很簡單：早點卡個不起眼的角落，晚點就能獲得聊天喝茶權。只有第一天來的菜鳥才會想去坐靠窗亮區，而且我顯然已經為那個新手失誤付出代價了。",
+              "cloze_words": [
+                "paid my dues",
+                "rookie mistake",
+                "bright window"
+              ],
+              "pronunciation_breakdown": "🎧 paid my dues 連讀；It's only 強調重音",
+              "portable_pattern": {
+                "grammar_tag": "#G21It_is強調人",
+                "grammar_node_id": "G21",
+                "formula": "It's only + [人] + who + V",
+                "why_used_zh": "強調「只有菜鳥」才會犯這種錯，帶出自嘲幽默。",
+                "anti_literal_tip_zh": "「繳學費／付出代價」道地說法是 pay one's dues。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "It's only tourists who stand in the bike lane for photos.",
+                    "zh": "只有觀光客會站在腳踏車道上拍照。"
+                  },
+                  {
+                    "scene": "職場",
+                    "en": "She definitely paid her dues before becoming team lead.",
+                    "zh": "她當上組長前確實歷練了不少。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "It's only the newcomers ______ sit by the window on day one.",
+                "options": [
+                  "who",
+                  "which",
+                  "whose",
+                  "where"
+                ],
+                "answerIndex": 0,
+                "tip": "G21 強調對象為人（newcomers），用 who。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "fair play",
+              "lemma": "fair play",
+              "pos": "excl.",
+              "zh": "算你厲害、做得好（愛爾蘭）",
+              "collocation": "fair play to you for...",
+              "casual_alt": "good on you",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G21",
+              "why_used_zh": "愛爾蘭超常用，稱讚對方機靈或做得好。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "threw me off",
+              "lemma": "throw someone off",
+              "pos": "phr. v.",
+              "zh": "讓人一時愣住、打亂節奏",
+              "collocation": "that really threw me off",
+              "casual_alt": "surprised me",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G21",
+              "why_used_zh": "比 surprised me 更精準形容「突然不知所措」。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "dead right",
+              "lemma": "dead right",
+              "pos": "adj. phr.",
+              "zh": "完全正確、講到點子上",
+              "collocation": "be dead right about...",
+              "casual_alt": "totally right",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G21",
+              "why_used_zh": "英愛日常超道地強調詞，語氣自然。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "paid my dues",
+              "lemma": "pay one's dues",
+              "pos": "idiom",
+              "zh": "繳過學費、吃過苦頭歷練過",
+              "collocation": "pay your dues",
+              "casual_alt": "learned the hard way",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G21",
+              "why_used_zh": "幽默表示自己已經為菜鳥失誤付出代價。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "How did Phoebe realize she nearly took someone else's yoga spot?",
+              "options": [
+                "The instructor read out a seating chart.",
+                "Someone placed a name card on the mat.",
+                "The quiet staring from regulars gave it away.",
+                "Her son texted her a warning beforehand."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What actually bothered Finn during his visit to the spin room?",
+              "options": [
+                "The workout routine was far too exhausting.",
+                "People silently waited for him to move away.",
+                "There were no bottles of water left outside.",
+                "The bright window made the room too warm."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "When do the class regulars become noticeably friendlier?",
+              "options": [
+                "Before the room opens on Tuesday mornings.",
+                "Right after stretching ends and tea starts.",
+                "Whenever a newcomer leaves early.",
+                "During the middle of the spin class."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Spoken Idioms & Chunks Dictation",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Nothing said ",
+                "blank_answer": "out loud",
+                "accepted_variants": [
+                  "out loud"
+                ],
+                "suffix": ", just quiet staring.",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Irish praise: ",
+                "blank_answer": "Fair play",
+                "accepted_variants": [
+                  "fair play"
+                ],
+                "suffix": " to you!",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Once stretching ",
+                "blank_answer": "wraps up",
+                "accepted_variants": [
+                  "wraps up"
+                ],
+                "suffix": ", people chat.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Already ",
+                "blank_answer": "paid my dues",
+                "accepted_variants": [
+                  "paid my dues"
+                ],
+                "suffix": " for that mistake.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "straight away",
+              "note_zh": "英愛日常連讀極快，易聽成 stray-duh-way。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "What threw me off wasn't",
+              "note_zh": "G21 轉折強調開場，準備帶出真正的重點。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "paid my dues",
+              "note_zh": "慣用語指為新手錯誤付出過代價。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "threw me off",
+              "meaning_zh": "一時愣住、節奏被打亂",
+              "tone_tag": "日常",
+              "plain_alt": "confused me",
+              "prompt_en": "How did the interview go?",
+              "prompt_zh": "面試進行得怎樣？",
+              "reply_en": "Fine, though the first question threw me off a bit.",
+              "reply_zh": "還不錯，只是第一題讓我稍微愣了一下。"
+            },
+            {
+              "phrase": "No bother",
+              "meaning_zh": "沒事、一點都不麻煩",
+              "tone_tag": "愛爾蘭口語",
+              "plain_alt": "No problem",
+              "prompt_en": "Sorry for making you wait outside.",
+              "prompt_zh": "抱歉讓你在外面等。",
+              "reply_en": "No bother at all, the sun is finally out.",
+              "reply_zh": "完全沒關係，太陽終於出來了。"
+            },
+            {
+              "phrase": "wraps up",
+              "meaning_zh": "收尾、結束",
+              "tone_tag": "通用",
+              "plain_alt": "finishes",
+              "prompt_en": "Want to grab coffee after the talk?",
+              "prompt_zh": "講座結束要去喝杯咖啡嗎？",
+              "reply_en": "Sure, text me as soon as it wraps up.",
+              "reply_zh": "好啊，一結束就傳訊息給我。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "threw me off",
+              "sound_hint": "/θruː mi jɔf/",
+              "tip_zh": "me 與 off 之間自然滑入輕微 y 音。"
+            },
+            {
+              "phrase": "wraps up",
+              "sound_hint": "/ræps ʌp/",
+              "tip_zh": "s 跟母音 u 連讀，像 rap-sup。"
+            },
+            {
+              "phrase": "straight away",
+              "sound_hint": "/streɪtəˈweɪ/",
+              "tip_zh": "兩字緊密黏合，中間不留停頓。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "What threw me off wasn't",
+              "explanation_zh": "否認表面原因（運動太累），強調真正的尷尬是大家默默倒數。"
+            },
+            {
+              "signal": "Still, I do like how",
+              "explanation_zh": "從吐槽潛規則轉回欣賞課程結束後的溫暖互動。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261223_2_1",
+        "savedAt": "2026-12-23",
+        "title": "Equal Splits and Vet Receipts in Sydney",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "雪梨動物醫院獸醫（Freya）與趕時間但禮貌的飼主（Mina）",
+            "friction_or_goal": "看診結束前順口聊起昨晚朋友聚餐各自點餐卻被迫均分帳單的尷尬",
+            "vibe": "走心深聊、澳洲 × 加拿大的輕鬆同理感"
+          },
+          "episode_title": "Equal Splits and Vet Receipts in Sydney",
+          "mode": "single",
+          "register_tone": "生活微短劇 · B1 · 澳洲 × 加拿大",
+          "speakers": {
+            "A": {
+              "name": "Freya",
+              "gender": "F",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            },
+            "B": {
+              "name": "Mina",
+              "gender": "F",
+              "accent": "en-CA",
+              "accent_label": "🇨🇦 加拿大"
+            }
+          },
+          "target_words": [
+            "receipt",
+            "hesitate",
+            "overcharge"
+          ],
+          "target_idioms": [
+            "for sure",
+            "run it by you"
+          ],
+          "grammar_ids": [
+            "G03"
+          ],
+          "core_idiom": {
+            "phrase": "for sure",
+            "zh_def": "當然、絕對沒問題（加拿大高頻口語）",
+            "register_contrast": "普通平替：Yes, definitely / Of course",
+            "collocation_chunk": "For sure, I'll check first."
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "run it by you",
+              "nuance_zh": "先跟你過目／確認一下意見",
+              "plain_alt": "ask you first",
+              "collocation_chunk": "can I run it by you?"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "溫和確認",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "I've finished Milo's check-up—his paws look fine, so no dramas today. You looked a bit tense at the desk, though. Rough night?",
+              "zh": "我幫 Milo 檢查完了，牠腳掌沒事，今天不用擔心。不過妳剛剛在櫃檯看起來有點緊繃，昨晚沒睡好嗎？"
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "無奈苦笑",
+              "acting_cue_zh": "語氣輕嘆略快，重音放在 receipt 和 overcharge",
+              "l2_anti_literal_hint": "「收據」讀音 p 不發音，別照拼字唸出 p。",
+              "en": "Oh, thanks for asking. At dinner last night, everyone ordered steak and wine while I just had soup—then they split the bill evenly. I've still got the receipt right here, and it feels like an overcharge.",
+              "zh": "謝謝關心啦。昨晚聚餐大家都點牛排配紅酒，我只喝了湯，結果最後大家均分帳單。我收據還留著呢，感覺根本被多收了。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "同理微笑",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Ugh, that's always tricky. Sometimes friends don't mean anything bad, they just rush the bill to leave quickly.",
+              "zh": "喔，那種情況真的很尷尬。有時候朋友不是故意的，只是趕著結帳走人。"
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "猶豫坦言",
+              "acting_cue_zh": "先放慢再吐露心聲，重音落在 hesitate 和 had paid",
+              "l2_anti_literal_hint": "「過去已付完」用 had paid 交代時間先後。",
+              "en": "For sure, I know they weren't trying to be unfair. I just didn't want to hesitate next time—I'd already paid my share before realizing I'd covered someone's pricey cocktail too.",
+              "zh": "確實啦，我知道他們不是想佔便宜。我只是希望下次別再猶豫了——我付完自己那份後，才發現我連別人的貴調酒都一起分攤了。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "務實建議",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Easy fix for next time: mention separate tabs when you order, before the first drink hits the table. Ready to settle Milo's bill?",
+              "zh": "下次很簡單，點餐時就先說好分開結，在第一杯飲料上桌前講清楚就好。準備好結 Milo 的診費了嗎？"
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "釋然俐落",
+              "acting_cue_zh": "語氣轉輕快，重音放在 run it by you",
+              "l2_anti_literal_hint": "「跟你確認」講 run it by you，別直譯 ask you again。",
+              "en": "Yes, please! I've got to rush back to work, so can I run it by you if I book Milo's booster for next Friday at nine?",
+              "zh": "好啊！我得趕回公司了，如果我幫 Milo 預約下週五九點打加強針，可以先跟妳確認一下時間嗎？"
+            }
+          ],
+          "episode_summary": "看診結束後，Mina 向獸醫 Freya 吐露聚餐 AA 制卻意外分攤到調酒錢的無奈，Freya 建議下次點餐前就先說好分開結。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Next Friday at nine is wide open—I'll pencil Milo in right now.",
+            "zh": "下週五九點完全空著，我現在就先幫 Milo 記下來。"
+          },
+          "curated_picks": [
+            "receipt",
+            "hesitate",
+            "overcharge",
+            "for sure",
+            "run it by you"
+          ]
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261223_2_1": {
+      "_angle_card": {
+        "tension": "遠距工作者需要平價安靜的辦公角落，獨立咖啡廳卻得靠翻桌率與社交氛圍撐住營運",
+        "tone": "機智冷靜的文化觀察，兩邊立場都講透、不說教"
+      },
+      "title": "No Laptops After 11 AM: The Quiet Renegotiation Over Café Tables",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "文化專欄 · B1 · 輕鬆犀利",
+      "grammar_ids": [
+        "G03"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Walk into an independent café in the UK this year,",
+            "and you might spot a small sign",
+            "taped right beside the plug sockets:"
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "今年走進英國的獨立咖啡廳， / 你可能會看到一張小牌子 / 剛好貼在插座旁邊：",
+          "nat_zh": "今年走進英國的獨立咖啡廳，插座旁很可能多了一張小告示：",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "no laptops after 11 a.m.",
+            "Another shop has capped its free Wi-Fi",
+            "at forty-five minutes."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "早上十一點後禁止使用筆電。 / 另一家店已經把免費 Wi-Fi / 限制在四十五分鐘。",
+          "nat_zh": "十一點過後禁開筆電；另一家甚至把免費 Wi-Fi 限縮到四十五分鐘。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "For years, cafés had quietly acted",
+            "as spare offices",
+            "for remote workers with nowhere else to go."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "多年來，咖啡廳一直默默充當 / 備用辦公室 / 給沒有其他地方可去的遠距工作者。",
+          "nat_zh": "過去好幾年，咖啡廳一直默默當著遠距工作者的免費辦公室。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Now, many owners say",
+            "that unwritten deal has finally stopped working."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "如今，許多老闆表示 / 那份不成文的默契終於不再奏效。",
+          "nat_zh": null,
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "The math behind the signs",
+            "is surprisingly blunt.",
+            "A four-seat table normally turns over",
+            "three or four times during a busy lunch hour."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "告示背後的算盤 / 出乎意料地直白。 / 一張四人桌通常會翻桌 / 在忙碌的午餐時段三到四次。",
+          "nat_zh": "告示背後的帳很好算：一張四人桌在尖峰午餐時段，原本能翻桌三到四次。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Yet one person with a £3.60 filter coffee",
+            "can occupy that same table",
+            "for four straight hours."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而一個只點了 3.6 英鎊濾掛咖啡的人 / 卻能佔住同一張桌子 / 連續四個小時。",
+          "nat_zh": "但只要有一個人點杯 3.6 英鎊的濾壓咖啡，就能連坐四小時。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Berlin-based roaster The Barn reported",
+            "that laptop users had occupied over 70 percent of seats",
+            "at its Neukölln café, cutting revenue by 25 percent."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "柏林烘豆品牌 The Barn 回報 / 筆電族曾經佔據超過七成座位 / 在其新克爾恩分店，讓營收掉了兩成五。",
+          "nat_zh": "柏林的 The Barn 就指出，筆電客一度佔走七成以上座位，讓營收大減 25%。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Elsewhere, cafés that restricted laptops",
+            "have actually seen stronger sales and livelier rooms."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在其他地方，限制筆電的咖啡廳 / 實際上已經看到更好的業績與更熱鬧的空間。",
+          "nat_zh": "而其他實施限令的店家，營收跟店內氣氛反而都變好了。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Still, remote workers are not",
+            "simply freeloaders chasing free electricity.",
+            "Many freelancers live in cramped city flats",
+            "and rely on cafés for a change of scene."
+          ],
+          "core_idx": [
+            0,
+            3
+          ],
+          "lit_zh": "不過，遠距工作者並不是 / 單純來蹭免費電的白吃白喝族。 / 許多自由工作者住在擁擠的城市公寓 / 並仰賴咖啡廳換個環境。",
+          "nat_zh": "話說回來，遠距客也不全是在蹭電——不少人住在狹小公寓，只是想出來換個空氣。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "That is why the smartest shops",
+            "have skipped blanket bans",
+            "and tried zoning instead."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "那就是為什麼最聰明的店家 / 已經跳過全面禁止 / 而改試分區管理。",
+          "nat_zh": "所以最聰明的店不搞全面封殺，而是改用分區規則。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "One corner keeps sockets and a clear 90-minute limit,",
+            "while window tables stay reserved for conversation."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "一個角落保留插座並訂出清楚的 90 分鐘限時， / 而靠窗座位則保留給聊天。",
+          "nat_zh": "一角留給有插座、限時 90 分鐘的筆電族，靠窗桌則留給純聊天的客人。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Customers can usually accept a firm rule",
+            "once the shop has posted it clearly on the menu."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "客人通常能接受明確的規則 / 只要店家已經清楚地寫在菜單上。",
+          "nat_zh": "只要規則先白紙黑字寫在菜單上，客人通常都願意配合。",
+          "g": [
+            "G03"
+          ]
+        }
+      ],
+      "summary_zh": "面對遠距工作者久坐拉低翻桌率，愈來愈多咖啡廳開始設限時或分區；只要規則講清楚，就能兼顧營收與人情味。",
+      "highlights": [
+        {
+          "expr": "plug sockets",
+          "lemma": "plug socket",
+          "pos": "n.",
+          "zh": "電源插座",
+          "collocation": "beside the plug sockets",
+          "casual_alt": "outlets (US)",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G03",
+          "why_used_zh": "英式日常講插座用 socket，美式則用 outlet。",
+          "roles": [
+            "blocker",
+            "glossary"
+          ]
+        },
+        {
+          "expr": "unwritten deal",
+          "lemma": "unwritten deal",
+          "pos": "n. phr.",
+          "zh": "不成文的默契",
+          "collocation": "break an unwritten deal",
+          "casual_alt": "unspoken rule",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "比 secret rule 更自然地描述社會預設習慣。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "turns over",
+          "lemma": "turn over",
+          "pos": "phr. v.",
+          "zh": "翻桌、流轉",
+          "collocation": "a table turns over",
+          "casual_alt": "gets new guests",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "餐飲與商務必備，形容座位或資金流轉速度。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "four straight hours",
+          "lemma": "straight",
+          "pos": "phr.",
+          "zh": "連續四個小時",
+          "collocation": "for four straight hours",
+          "casual_alt": "for four hours nonstop",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "名詞前加 straight 比 continuously 更有畫面感。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "change of scene",
+          "lemma": "change of scene",
+          "pos": "n. phr.",
+          "zh": "換個環境、轉換心情",
+          "collocation": "need a change of scene",
+          "casual_alt": "go somewhere new",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G03",
+          "why_used_zh": "講想出門換空氣時最道地的英語片語。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "blanket bans",
+          "lemma": "blanket ban",
+          "pos": "n. phr.",
+          "zh": "全面禁止、一刀切",
+          "collocation": "impose a blanket ban",
+          "casual_alt": "total ban",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "新聞高頻詞，指不分時段對象的全面禁令。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "capped its free Wi-Fi",
+          "lemma": "cap",
+          "pos": "v.",
+          "zh": "為……設定上限",
+          "collocation": "cap Wi-Fi at 45 minutes",
+          "casual_alt": "limited the Wi-Fi",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G03",
+          "why_used_zh": "動詞 cap 精準表達時間或價格上限，極省字。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你覺得咖啡廳該不該限制用筆電的時間？如果是你，會比較喜歡分區還是限時？",
+      "read_to_speak_starter": "I think zoning makes more sense than a blanket ban, because [理由].",
+      "read_to_speak_anti_literal_zh": "講「翻桌率」別直譯 turn table rate，自然說法是 table turnover。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why did The Barn restrict laptop use at its Neukölln café?",
+          "options": [
+            "Customers were making loud video calls all afternoon.",
+            "Long laptop stays occupied most seats and reduced revenue.",
+            "Free Wi-Fi equipment had stopped working properly.",
+            "Local housing rules banned working in public spaces."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "laptop users had occupied over 70 percent of seats at its Neukölln café, cutting revenue by 25 percent.",
+          "logic_explanation_zh": "原文直指筆電族佔走逾七成座位，導致營收減少 25%。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What does the author mean by the 'unwritten deal' in paragraph 1?",
+          "options": [
+            "A government subsidy given to independent coffee shops.",
+            "A rule requiring customers to buy two drinks per hour.",
+            "The informal habit of letting remote workers use cafés like offices.",
+            "An agreement between cafés and phone carriers on Wi-Fi speed."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "For years, cafés had quietly acted as spare offices for remote workers",
+          "logic_explanation_zh": "指過去多年咖啡廳默許遠距工作者當備用辦公室的習慣。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "According to the passage, what helps customers accept café seating rules?",
+          "options": [
+            "Playing louder music during peak lunch hours.",
+            "Posting the policy clearly on the menu beforehand.",
+            "Removing all power sockets from the entire shop.",
+            "Asking baristas to warn guests after twenty minutes."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 11,
+          "evidence_quote": "Customers can usually accept a firm rule once the shop has posted it clearly on the menu.",
+          "logic_explanation_zh": "只要店家事先在菜單把規則寫清楚，客人多半能接受。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "grammar_tag": "#G03過去完成式時間軸",
+          "formula": "For years, S + had + p.p. + as + N",
+          "core_trunk_en": "Cafés had acted as spare offices.",
+          "core_trunk_zh": "咖啡廳過去一直充當備用辦公室。",
+          "sentence_evolution": {
+            "basic_version": "Cafés were like offices for remote workers.",
+            "upgrade_steps_zh": [
+              "① 改用 had quietly acted 帶出「過去持續多年但現在快變了」的時間軸。",
+              "② 補上 with nowhere else to go，點出遠距客的現實無奈。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "For years,",
+              "zh": "多年來",
+              "role": "modifier"
+            },
+            {
+              "en": "cafés had quietly acted as spare offices",
+              "zh": "咖啡廳一直默默當著備用辦公室",
+              "role": "core"
+            },
+            {
+              "en": "for remote workers with nowhere else to go.",
+              "zh": "給沒別處可去的遠距工作者",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用 had acted 鋪陳「舊常態結束」，下一句順勢轉到 Now。",
+          "anti_literal_tip_zh": "「沒別處去」用 nowhere else 最簡潔。",
+          "grammar_tip_zh": "G03：過去持續到另一個過去／轉折點前，用 had + p.p.。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "For months, my balcony had acted as a storage room before I cleared it out.",
+              "zh": "在清乾淨前，我的陽台一直被當成儲藏室好幾個月。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 6,
+          "grammar_tag": "#G03間接引述與分詞結果",
+          "formula": "S + reported that S + had + p.p., V-ing (結果)",
+          "core_trunk_en": "The Barn reported that laptop users had occupied seats.",
+          "core_trunk_zh": "The Barn 回報筆電客佔走了座位。",
+          "sentence_evolution": {
+            "basic_version": "The Barn said laptop users took 70% of seats and sales fell 25%.",
+            "upgrade_steps_zh": [
+              "① 因為 reported 是過去式，更早發生的動作退一格用 had occupied。",
+              "② 用逗號加 cutting revenue 交代結果，取代平淡的 and。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Berlin-based roaster The Barn reported",
+              "zh": "柏林烘豆商 The Barn 回報",
+              "role": "core"
+            },
+            {
+              "en": "that laptop users had occupied over 70 percent of seats",
+              "zh": "筆電族曾佔據超過七成座位",
+              "role": "modifier"
+            },
+            {
+              "en": "cutting revenue by 25 percent.",
+              "zh": "導致營收減少 25%",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "報導體常見「過去式動詞＋had p.p.＋分詞結果」一次交代因果。",
+          "anti_literal_tip_zh": "營收「減少 25%」介係詞用 by，不是 to（to 是降到剩 25%）。",
+          "grammar_tip_zh": "G03：事件發生在 reported 之前，所以用過去完成式。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The manager reported that a delay had slowed testing, pushing launch back a week.",
+              "zh": "主管回報延誤拖慢了測試，讓上線延後一週。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 11,
+          "grammar_tag": "#G03現在完成式條件結果",
+          "formula": "S + can V + once + S + has + p.p.",
+          "core_trunk_en": "Customers can accept a rule.",
+          "core_trunk_zh": "客人能接受明確的規則。",
+          "sentence_evolution": {
+            "basic_version": "Customers accept rules if shops write them on the menu.",
+            "upgrade_steps_zh": [
+              "① 把 if 換成 once，強調「只要完成這個前提」。",
+              "② 搭配 has posted 強調公告已經張貼完成、處於可見狀態。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Customers can usually accept a firm rule",
+              "zh": "客人通常能接受明確的規則",
+              "role": "core"
+            },
+            {
+              "en": "once the shop has posted it clearly on the menu.",
+              "zh": "只要店家已清楚寫在菜單上",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "once + 現在完成式比一般 if 更強調「先把這一步做好」。",
+          "anti_literal_tip_zh": "明確規則用 firm rule，別直譯 hard rule。",
+          "grammar_tip_zh": "G03：時間或條件副詞子句常用完成式表「先完成」。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Teams move faster once everyone has signed off on the outline.",
+              "zh": "只要大家都確認過大綱，團隊推進就會快很多。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Walk into an independent café in the UK this year, and you might spot a small sign taped right beside the plug sockets: no laptops after 11 a.m. Another shop has capped its free Wi-Fi at forty-five minutes. For years, cafés had quietly acted as spare offices for remote workers with nowhere else to go. Now, many owners say that unwritten deal has finally stopped working.",
+          "zh": "今年走進英國的獨立咖啡廳，插座旁很可能多了一張小告示：十一點過後禁開筆電；另一家甚至把免費 Wi-Fi 限縮到四十五分鐘。過去好幾年，咖啡廳一直默默當著遠距工作者的免費辦公室。如今，許多老闆表示那份不成文的默契終於不再奏效。"
+        },
+        {
+          "p_id": "p2",
+          "text": "The math behind the signs is surprisingly blunt. A four-seat table normally turns over three or four times during a busy lunch hour. Yet one person with a £3.60 filter coffee can occupy that same table for four straight hours. Berlin-based roaster The Barn reported that laptop users had occupied over 70 percent of seats at its Neukölln café, cutting revenue by 25 percent. Elsewhere, cafés that restricted laptops have actually seen stronger sales and livelier rooms.",
+          "zh": "告示背後的帳很好算：一張四人桌在尖峰午餐時段，原本能翻桌三到四次。但只要有一個人點杯 3.6 英鎊的濾壓咖啡，就能連坐四小時。柏林的 The Barn 就指出，筆電客一度佔走七成以上座位，讓營收大減 25%。而其他實施限令的店家，營收跟店內氣氛反而都變好了。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Still, remote workers are not simply freeloaders chasing free electricity. Many freelancers live in cramped city flats and rely on cafés for a change of scene. That is why the smartest shops have skipped blanket bans and tried zoning instead. One corner keeps sockets and a clear 90-minute limit, while window tables stay reserved for conversation. Customers can usually accept a firm rule once the shop has posted it clearly on the menu.",
+          "zh": "話說回來，遠距客也不全是在蹭電——不少人住在狹小公寓，只是想出來換個空氣。所以最聰明的店不搞全面封殺，而是改用分區規則。一角留給有插座、限時 90 分鐘的筆電族，靠窗桌則留給純聊天的客人。只要規則先白紙黑字寫在菜單上，客人通常都願意配合。"
+        }
+      ],
+      "word_count": 216,
+      "vocab_glossary": [
+        {
+          "t": "plug sockets",
+          "l": "plug socket",
+          "pos": "n.",
+          "zh": "電源插座",
+          "hl": 1
+        },
+        {
+          "t": "unwritten deal",
+          "l": "unwritten deal",
+          "pos": "n. phr.",
+          "zh": "不成文的默契",
+          "hl": 1
+        },
+        {
+          "t": "turns over",
+          "l": "turn over",
+          "pos": "phr. v.",
+          "zh": "翻桌、流轉",
+          "hl": 1
+        },
+        {
+          "t": "four straight hours",
+          "l": "straight",
+          "pos": "phr.",
+          "zh": "連續四個小時",
+          "hl": 1
+        },
+        {
+          "t": "change of scene",
+          "l": "change of scene",
+          "pos": "n. phr.",
+          "zh": "換個環境、轉換心情",
+          "hl": 1
+        },
+        {
+          "t": "blanket bans",
+          "l": "blanket ban",
+          "pos": "n. phr.",
+          "zh": "全面禁止、一刀切",
+          "hl": 1
+        },
+        {
+          "t": "capped its free Wi-Fi",
+          "l": "cap",
+          "pos": "v.",
+          "zh": "為……設定上限",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261223_2_2": {
+      "_angle_card": {
+        "tension": "跨部門簡報前一天突然被要求改方向，團隊要在有限時間內重分工而不犧牲品質",
+        "tone": "冷靜客觀的雅思論證，層次清楚、重視職場實務與邏輯轉折"
+      },
+      "title": "The Eve of the Pivot: Coordinating Cross-Department Briefings Under Sudden Shifts",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "職場論述 · B2 · 客觀嚴謹",
+      "grammar_ids": [
+        "G05"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Few workplace moments test a team's composure more severely",
+            "than a strategic pivot",
+            "that arrives the afternoon before a major briefing."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "很少有職場時刻比這更考驗團隊冷靜 / 比一場策略轉向 / 它在重要簡報前一天下午突然到來。",
+          "nat_zh": "很少有什麼事比重要簡報前一天下午突然改方向，更考驗團隊的定力。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "When executives decide to highlight cost resilience",
+            "instead of rapid growth,",
+            "the slides that analysts have polished for two weeks",
+            "suddenly lose their central thread."
+          ],
+          "core_idx": [
+            2,
+            3
+          ],
+          "lit_zh": "當高層決定改強調成本韌性 / 而不是快速成長， / 分析師已經打磨兩週的投影片 / 突然失去了主軸。",
+          "nat_zh": "一旦高層決定改談成本韌性而非高速成長，分析師打磨兩週的簡報瞬間就失焦了。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "In cross-department projects,",
+            "the panic rarely stems from the extra typing alone;",
+            "it stems from overlapping assumptions",
+            "about who owns which decision."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在跨部門專案裡， / 恐慌很少單純來自額外打字； / 它源自重疊的假設 / 關於誰負責哪一項決定。",
+          "nat_zh": "在跨部門專案中，慌亂往往不是因為要多做幾頁，而是大家對「誰拍板什麼」各說各話。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Teams that survive these eleventh-hour revisions",
+            "usually resist the urge to rebuild everything from scratch."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "撐過這些最後一刻修改的團隊 / 通常會抗拒從零重做的衝動。",
+          "nat_zh": "能順利撐過臨時大改的團隊，通常不會一股腦把簡報全部砍掉重練。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Instead, the project lead calls a twenty-minute triage meeting",
+            "that separates the deck into three clear piles:",
+            "data that stays intact, claims that need reframing,",
+            "and charts that can wait for an appendix."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "相反地，專案負責人會召開二十分鐘的分類會議 / 它把簡報分成三疊清楚的東西： / 維持不動的數據、需要重新定調的論點， / 以及可以先放進附錄的圖表。",
+          "nat_zh": "他們會先開一場二十分鐘的分流會，把內容拆成三類：保留不動的數據、需改寫角度的論點，以及移去附錄的圖表。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "This triage protects specialists",
+            "who otherwise waste hours polishing numbers",
+            "that leadership may never read aloud."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這種分流能保護專家 / 他們否則會浪費數小時修飾數字 / 那些高層可能根本不會唸出來的。",
+          "nat_zh": "這麼一分流，專業人員就不會白花好幾個小時去美化高層根本不會講到的數字。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Equally vital is appointing a single editor",
+            "who checks the revised narrative from start to finish."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "同樣關鍵的是指派一位單一編輯 / 他會從頭到尾檢查修改後的敘事。",
+          "nat_zh": "同樣關鍵的是指派一位總編輯，從頭到尾把關改版後的故事線。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "When finance, product, and marketing all patch separate slides",
+            "at midnight,",
+            "contradictory percentages creep in",
+            "that can quietly undermine credibility during the question session."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "當財務、產品和行銷各自修補不同投影片 / 在半夜， / 互相矛盾的百分比會偷偷混進來 / 它們可能在問答時段默默削弱可信度。",
+          "nat_zh": "如果三個部門半夜各改各的，前後打架的數字很容易混進去，一到 Q&A 就會重傷可信度。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "By setting a firm lock time",
+            "two hours before the briefing,",
+            "teams give presenters space to rehearse transitions",
+            "and handle tough questions with clarity."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "藉由訂出一個明確的定稿時間 / 在簡報前兩小時， / 團隊給講者空間練習銜接 / 並清楚地應對尖銳問題。",
+          "nat_zh": "只要在開場前兩小時定下鎖檔時間，講者就能好好順過過場並從容應付提問。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Ultimately, an unexpected shift before a presentation",
+            "is less a test of late-night endurance",
+            "than a measure of structural courtesy."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "歸根究柢，簡報前意外的轉向 / 與其說是熬夜耐力的考驗 / 不如說是結構性體貼的指標。",
+          "nat_zh": "說到底，簡報前夕的臨時轉向考驗的不是熬夜功力，而是團隊分工有沒有顧及彼此。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Organisations that document ownership clearly",
+            "and agree on what stays untouched",
+            "tend to deliver sharper arguments",
+            "even when the brief changes overnight."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "清楚記錄權責的組織 / 並對哪些內容維持不動達成共識 / 往往能端出更犀利的論點 / 即使任務要求在一夕之間改變。",
+          "nat_zh": "那些平常就講清楚分工與保留項目的團隊，就算題目一夜翻盤，也能講得既俐落又有力。",
+          "g": [
+            "G05"
+          ]
+        }
+      ],
+      "summary_zh": "簡報前夕突然改方向，最忌諱各部門各改各的；透過二十分鐘分流、單一總編與鎖檔時間，才能保住品質與可信度。",
+      "highlights": [
+        {
+          "expr": "eleventh-hour revisions",
+          "lemma": "eleventh-hour",
+          "pos": "adj.",
+          "zh": "最後一刻的修改",
+          "collocation": "eleventh-hour decision / revision",
+          "casual_alt": "last-minute changes",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G05",
+          "why_used_zh": "雅思高分替換詞，比 last-minute 更正式精準。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "triage meeting",
+          "lemma": "triage",
+          "pos": "n.",
+          "zh": "優先級分流會議",
+          "collocation": "run a quick triage meeting",
+          "casual_alt": "quick sorting meeting",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G05",
+          "why_used_zh": "原指醫療檢傷分類，現廣泛用於職場決定先後。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "stays intact",
+          "lemma": "intact",
+          "pos": "adj.",
+          "zh": "保持完整、維持原狀",
+          "collocation": "data that stays intact",
+          "casual_alt": "stays the same",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G05",
+          "why_used_zh": "精準表達沒有被改動或破壞的資料與架構。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "from scratch",
+          "lemma": "from scratch",
+          "pos": "phr.",
+          "zh": "從零開始、砍掉重練",
+          "collocation": "rebuild everything from scratch",
+          "casual_alt": "start over",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G05",
+          "why_used_zh": "高頻商務與日常片語，強調完全重新來過。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "creep in",
+          "lemma": "creep in",
+          "pos": "phr. v.",
+          "zh": "悄悄混入、不知不覺出現",
+          "collocation": "errors creep in",
+          "casual_alt": "show up accidentally",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G05",
+          "why_used_zh": "動詞生動形容矛盾數字在不注意時滲進簡報。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "undermine credibility",
+          "lemma": "undermine",
+          "pos": "v.",
+          "zh": "削弱可信度",
+          "collocation": "undermine credibility / trust",
+          "casual_alt": "hurt trust",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G05",
+          "why_used_zh": "IELTS 寫作黃金動賓搭配，展現精準度。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "structural courtesy",
+          "lemma": "courtesy",
+          "pos": "n.",
+          "zh": "制度上的體貼與顧及",
+          "collocation": "show structural courtesy",
+          "casual_alt": "respectful planning",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G05",
+          "why_used_zh": "把抽象的「體貼」拉升為職場流程設計概念。",
+          "roles": [
+            "glossary"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果明天簡報今天下午突然改題目，你會先做哪件事來避免團隊大亂？",
+      "read_to_speak_starter": "The first thing I would do is hold a quick meeting that separates [要留的] from [要改的].",
+      "read_to_speak_anti_literal_zh": "「砍掉重練」別直譯 cut and re-practice，道地講法是 rebuild from scratch。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "According to the passage, teams that handle last-minute revisions well usually rebuild their entire slide deck from scratch.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "Cannot be determined"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "usually resist the urge to rebuild everything from scratch.",
+          "logic_explanation_zh": "原文明確寫會「抗拒」從零重做，因此為 FALSE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "Why does the writer recommend appointing a single editor during sudden revisions?",
+          "options": [
+            "To reduce the total number of slides required by executives.",
+            "To prevent conflicting figures across departments from weakening trust.",
+            "To replace presenters who feel uncomfortable during Q&A sessions.",
+            "To allow analysts to work past midnight without interruptions."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "contradictory percentages creep in that can quietly undermine credibility",
+          "logic_explanation_zh": "單一總編能防止不同部門改出彼此矛盾的數據而傷及可信度。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "TFNG",
+          "question": "Most finance departments prefer receiving briefing lock times at least one day in advance.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "Cannot be determined"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 8,
+          "evidence_quote": "By setting a firm lock time two hours before the briefing",
+          "logic_explanation_zh": "文章僅建議開場前兩小時鎖檔，未提及財務部門的偏好，故 NOT GIVEN。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G05關係子句長主詞",
+          "formula": "the N + that + S + have p.p. + V (主動詞)",
+          "core_trunk_en": "The slides suddenly lose their central thread.",
+          "core_trunk_zh": "投影片突然失去了主軸。",
+          "sentence_evolution": {
+            "basic_version": "Analysts polished the slides for two weeks, and now they lost focus.",
+            "upgrade_steps_zh": [
+              "① 用關係子句 that analysts have polished 把兩句合併。",
+              "② 把 lose their central thread 留在最後，突顯前功盡棄的反差。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "When executives decide to highlight cost resilience instead of rapid growth,",
+              "zh": "當高層決定改強調成本韌性而非高速成長",
+              "role": "connector"
+            },
+            {
+              "en": "the slides that analysts have polished for two weeks",
+              "zh": "分析師打磨兩週的那些投影片",
+              "role": "core"
+            },
+            {
+              "en": "suddenly lose their central thread.",
+              "zh": "突然失去了核心主軸",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "關係子句精準修飾 the slides，讓主詞本身帶有「投入很多心血」的畫面。",
+          "anti_literal_tip_zh": "簡報「失焦」用 lose their central thread。",
+          "grammar_tip_zh": "G05：修飾複數名詞 slides，後方動詞 lose 不可加 s。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The proposal that we drafted on Monday already needs a revised budget.",
+              "zh": "我們週一起草的那份提案已經需要更新預算了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "#G05雙層關係子句",
+          "formula": "S + V + N1 + who + V + N2 + that + S + V",
+          "core_trunk_en": "This triage protects specialists.",
+          "core_trunk_zh": "這種分流能保護專業人員。",
+          "sentence_evolution": {
+            "basic_version": "This sorting helps specialists save time on unused numbers.",
+            "upgrade_steps_zh": [
+              "① 先用 who 修飾人（specialists），交代他們原本會浪費時間。",
+              "② 再用 that 修飾物（numbers），點破為什麼這些工作沒價值。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "This triage protects specialists",
+              "zh": "這種分流能保護專家",
+              "role": "core"
+            },
+            {
+              "en": "who otherwise waste hours polishing numbers",
+              "zh": "否則他們會白花數小時修飾數字",
+              "role": "modifier"
+            },
+            {
+              "en": "that leadership may never read aloud.",
+              "zh": "高層可能根本不會唸出來的",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "兩層關係子句一層扣一層，精準交代「保護誰＋免於哪種白工」。",
+          "anti_literal_tip_zh": "「高層不會講出來」講 read aloud，比 say out 符合簡報語境。",
+          "grammar_tip_zh": "G05：人用 who、物用 that，切勿混用。",
+          "portable_examples": [
+            {
+              "scene": "學術",
+              "en": "Clear outlines protect students who spend days writing sections that examiners barely skim.",
+              "zh": "清楚的大綱能幫學生省下花好幾天寫考官幾乎不看段落的時間。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 7,
+          "grammar_tag": "#G05後位修飾長距離關代",
+          "formula": "S + V + [隔開] + that + V (修飾 S)",
+          "core_trunk_en": "Contradictory percentages creep in.",
+          "core_trunk_zh": "互相矛盾的百分比會混進來。",
+          "sentence_evolution": {
+            "basic_version": "Wrong numbers enter the deck and hurt credibility.",
+            "upgrade_steps_zh": [
+              "① 動詞用 creep in 帶出「不知不覺混入」的危機感。",
+              "② 後置 that can quietly undermine credibility，避免主詞太臃腫。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "When finance, product, and marketing all patch separate slides at midnight,",
+              "zh": "當財務產品行銷半夜各自修補投影片",
+              "role": "connector"
+            },
+            {
+              "en": "contradictory percentages creep in",
+              "zh": "互相矛盾的百分比會混進來",
+              "role": "core"
+            },
+            {
+              "en": "that can quietly undermine credibility during the question session.",
+              "zh": "它們會在問答時段默默削弱可信度",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "英文常把長關係子句移到短動詞（creep in）後面，讀起來更平衡。",
+          "anti_literal_tip_zh": "「矛盾數據」用 contradictory percentages。",
+          "grammar_tip_zh": "G05：關係子句不一定緊貼名詞，有時會移到短不及物動詞後。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Small typos slip in that can distract clients during a contract review.",
+              "zh": "一些小錯字會混進來，在審約時讓客戶分心。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Few workplace moments test a team's composure more severely than a strategic pivot that arrives the afternoon before a major briefing. When executives decide to highlight cost resilience instead of rapid growth, the slides that analysts have polished for two weeks suddenly lose their central thread. In cross-department projects, the panic rarely stems from the extra typing alone; it stems from overlapping assumptions about who owns which decision.",
+          "zh": "很少有什麼事比重要簡報前一天下午突然改方向，更考驗團隊的定力。一旦高層決定改談成本韌性而非高速成長，分析師打磨兩週的簡報瞬間就失焦了。在跨部門專案中，慌亂往往不是因為要多做幾頁，而是大家對「誰拍板什麼」各說各話。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Teams that survive these eleventh-hour revisions usually resist the urge to rebuild everything from scratch. Instead, the project lead calls a twenty-minute triage meeting that separates the deck into three clear piles: data that stays intact, claims that need reframing, and charts that can wait for an appendix. This triage protects specialists who otherwise waste hours polishing numbers that leadership may never read aloud.",
+          "zh": "能順利撐過臨時大改的團隊，通常不會一股腦把簡報全部砍掉重練。他們會先開一場二十分鐘的分流會，把內容拆成三類：保留不動的數據、需改寫角度的論點，以及移去附錄的圖表。這麼一分流，專業人員就不會白花好幾個小時去美化高層根本不會講到的數字。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Equally vital is appointing a single editor who checks the revised narrative from start to finish. When finance, product, and marketing all patch separate slides at midnight, contradictory percentages creep in that can quietly undermine credibility during the question session. By setting a firm lock time two hours before the briefing, teams give presenters space to rehearse transitions and handle tough questions with clarity.",
+          "zh": "同樣關鍵的是指派一位總編輯，從頭到尾把關改版後的故事線。如果三個部門半夜各改各的，前後打架的數字很容易混進去，一到 Q&A 就會重傷可信度。只要在開場前兩小時定下鎖檔時間，講者就能好好順過過場並從容應付提問。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Ultimately, an unexpected shift before a presentation is less a test of late-night endurance than a measure of structural courtesy. Organisations that document ownership clearly and agree on what stays untouched tend to deliver sharper arguments even when the brief changes overnight.",
+          "zh": "說到底，簡報前夕的臨時轉向考驗的不是熬夜功力，而是團隊分工有沒有顧及彼此。那些平常就講清楚分工與保留項目的團隊，就算題目一夜翻盤，也能講得既俐落又有力。"
+        }
+      ],
+      "word_count": 238,
+      "vocab_glossary": [
+        {
+          "t": "eleventh-hour revisions",
+          "l": "eleventh-hour",
+          "pos": "adj.",
+          "zh": "最後一刻的修改",
+          "hl": 1
+        },
+        {
+          "t": "triage meeting",
+          "l": "triage",
+          "pos": "n.",
+          "zh": "優先級分流會議",
+          "hl": 1
+        },
+        {
+          "t": "stays intact",
+          "l": "intact",
+          "pos": "adj.",
+          "zh": "保持完整、維持原狀",
+          "hl": 1
+        },
+        {
+          "t": "from scratch",
+          "l": "from scratch",
+          "pos": "phr.",
+          "zh": "從零開始、砍掉重練",
+          "hl": 1
+        },
+        {
+          "t": "creep in",
+          "l": "creep in",
+          "pos": "phr. v.",
+          "zh": "悄悄混入、不知不覺出現",
+          "hl": 1
+        },
+        {
+          "t": "undermine credibility",
+          "l": "undermine",
+          "pos": "v.",
+          "zh": "削弱可信度",
+          "hl": 1
+        },
+        {
+          "t": "structural courtesy",
+          "l": "courtesy",
+          "pos": "n.",
+          "zh": "制度上的體貼與顧及",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    }
+  }
+}

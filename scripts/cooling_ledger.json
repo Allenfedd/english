@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-23T03:03:43.861Z",
+  "lastUpdated": "2026-12-23T13:11:23.037Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -73,10 +73,38 @@
     "slot",
     "time zone",
     "congested",
-    "levy"
+    "levy",
+    "turnover",
+    "occupy",
+    "socket",
+    "pivot",
+    "projector",
+    "hesitate",
+    "receipt",
+    "etiquette",
+    "renegotiate",
+    "courtesy",
+    "align",
+    "unwritten"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "The Eve of the Pivot: Coordinating Cross-Department Briefings Under Sudden Shifts",
+        "topic_angle": "跨部門簡報前一天突然改方向的分工協調",
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G05"
+        ]
+      },
+      {
+        "topic": "No Laptops After 11 AM: The Quiet Renegotiation Over Café Tables",
+        "topic_angle": "城市咖啡廳限時與筆電禁令的雙面拉鋸",
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G03"
+        ]
+      },
       {
         "topic": "Shared Notes, Faster Teams: How Lightweight Documentation Doubles Clarity",
         "topic_angle": "同事之間互相分享好用的筆記流程與工作小技巧",
@@ -179,6 +207,50 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Yoga Mats and Unspoken Rules in Galway",
+        "topic_angle": "健身房或社區瑜伽課的微妙社交規則",
+        "accent_pair": "ie_gb",
+        "setting_city": "Galway",
+        "persona_dynamic": "退休爸媽（65–72歲）（傾向緩和氣氛） vs. 成年子女（24–32歲）（實事求是直說）",
+        "vibe": "走心深聊 (Heartfelt & Candid)",
+        "characters": [
+          "Phoebe",
+          "Finn"
+        ],
+        "regional_idioms": [
+          "fair play (en-IE)",
+          "keep tabs on (en-IE)",
+          "no bother (en-IE)",
+          "dead right (en-IE)"
+        ],
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G21"
+        ]
+      },
+      {
+        "topic": "Before the Team Huddle: Travel Rosters and the Spare Projector in Seattle",
+        "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
+        "accent_pair": "us_gb",
+        "setting_city": "Seattle",
+        "persona_dynamic": "資深業務總監（45歲左右）（趕時間但保持禮貌） vs. 剛報到的實習生（21–24歲）（不疾不徐照步驟來）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Julian",
+          "Gemma"
+        ],
+        "regional_idioms": [
+          "keep me posted (en-GB)",
+          "low-key (en-US)",
+          "cut corners (en-US)",
+          "circle back (en-US)"
+        ],
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G20"
+        ]
+      },
       {
         "topic": "Cold Radiators and Split Bills in London",
         "topic_angle": "合租公寓的暖氣與水電分攤摩擦",
@@ -408,6 +480,28 @@
     ],
     "drama": [
       {
+        "topic": "Equal Splits and Vet Receipts in Sydney",
+        "topic_angle": "朋友聚餐各自點餐卻遇到 AA 制尷尬",
+        "accent_pair": "au_ca",
+        "setting_city": "Sydney",
+        "persona_dynamic": "動物醫院獸醫（32–48歲）（不疾不徐照步驟來） vs. 帶毛孩看診的飼主（25–65歲）（趕時間但保持禮貌）",
+        "vibe": "走心深聊 (Heartfelt & Candid)",
+        "characters": [
+          "Freya",
+          "Mina"
+        ],
+        "regional_idioms": [
+          "for sure (en-CA)",
+          "give it a crack (en-AU)",
+          "suss out (en-AU)",
+          "run it by you (en-CA)"
+        ],
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G03"
+        ]
+      },
+      {
         "topic": "Tourist Tax and the Morning Swim Queue in Austin",
         "topic_angle": "旅遊稅與觀光客過載引發的在地反彈",
         "accent_pair": "us_gb",
@@ -521,5 +615,60 @@
   },
   "grammarMapState": {},
   "grammarStats": {},
-  "plannedQueue": []
+  "plannedQueue": [
+    {
+      "unitId": "u_20261223_2",
+      "grammarIds": [
+        "G11",
+        "G04",
+        "G08",
+        "G23"
+      ],
+      "dramaDomain": "workplace",
+      "l1AccentId": "gb_au",
+      "l2AccentId": "za_au",
+      "dramaAccentId": "nz_au",
+      "recycleWords": [
+        "straightforward",
+        "fortnightly",
+        "leverage"
+      ]
+    },
+    {
+      "unitId": "u_20261223_3",
+      "grammarIds": [
+        "G22",
+        "G13",
+        "G09",
+        "G12"
+      ],
+      "dramaDomain": "culture",
+      "l1AccentId": "us_gb",
+      "l2AccentId": "nz_au",
+      "dramaAccentId": "ie_gb",
+      "recycleWords": [
+        "handy",
+        "diplomatic",
+        "settle in"
+      ]
+    },
+    {
+      "unitId": "u_20261223_4",
+      "grammarIds": [
+        "G15",
+        "G14",
+        "G06",
+        "G21"
+      ],
+      "dramaDomain": "slang",
+      "l1AccentId": "us_gb",
+      "l2AccentId": "gb_us",
+      "dramaAccentId": "nz_au",
+      "recycleWords": [
+        "appendix",
+        "priority",
+        "spontaneous"
+      ]
+    }
+  ]
 }
