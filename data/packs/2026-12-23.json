@@ -1,0 +1,2272 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_0_unhurried",
+      "word": "unhurried",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "calm and relaxed without rushing or feeling pressed for time",
+      "zhDef": "從容的、不慌不忙的",
+      "collocation": "an unhurried morning",
+      "synonyms": [
+        "relaxed",
+        "leisurely"
+      ],
+      "exampleEn": "We finally grabbed an unhurried Saturday lunch without checking our phones once.",
+      "exampleZh": "我們終於吃了一頓從容的週六午餐，一次手機都沒看。",
+      "normKey": "unhurried",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_1_browse",
+      "word": "browse",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "to look casually through items, shelves, or pages with no urgent goal",
+      "zhDef": "隨意逛逛、瀏覽",
+      "collocation": "browse comic shelves",
+      "synonyms": [
+        "scan",
+        "look around"
+      ],
+      "exampleEn": "Stop by the bookshop anytime—you can just browse even if you aren't buying.",
+      "exampleZh": "隨時來書店坐坐，不買也可以隨便翻翻逛逛。",
+      "normKey": "browse",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_2_radiator",
+      "word": "radiator",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a metal wall unit that warms a room using hot water or steam",
+      "zhDef": "暖氣片、散熱器",
+      "collocation": "turn down the radiator",
+      "synonyms": [
+        "heater"
+      ],
+      "exampleEn": "My bedroom radiator clicked loudly all night after the landlord turned it on.",
+      "exampleZh": "房東開暖氣後，我房間的暖氣片一整晚都在喀喀響。",
+      "normKey": "radiator",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_3_thermostat",
+      "word": "thermostat",
+      "pos": "n.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a wall device that controls and maintains the temperature of a room",
+      "zhDef": "溫控器、恆溫開關",
+      "collocation": "adjust the thermostat",
+      "synonyms": [
+        "temperature dial"
+      ],
+      "exampleEn": "Can we agree not to bump the thermostat past twenty degrees this winter?",
+      "exampleZh": "這個冬天我們能說好別把溫控調超過二十度嗎？",
+      "normKey": "thermostat",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_4_split_the_bill",
+      "word": "split the bill",
+      "pos": "phr.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "to divide the total cost of a meal or utility between everyone involved",
+      "zhDef": "平分帳單、分攤費用",
+      "collocation": "split the bill fifty-fifty",
+      "synonyms": [
+        "share the cost",
+        "go Dutch"
+      ],
+      "exampleEn": "Splitting the bill evenly saves ten awkward minutes at the counter.",
+      "exampleZh": "直接平分帳單可以省掉在櫃檯尷尬算錢的十分鐘。",
+      "normKey": "split the bill",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_5_template",
+      "word": "template",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "a standardized file or outline reused to keep documents consistent",
+      "zhDef": "範本、模板",
+      "collocation": "one-page template",
+      "synonyms": [
+        "format",
+        "layout"
+      ],
+      "exampleEn": "Please use the updated invoice template when submitting expenses this quarter.",
+      "exampleZh": "本季報帳請務必使用更新後的發票範本。",
+      "normKey": "template",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_6_summarize",
+      "word": "summarize",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "to state the main points or decisions briefly and clearly",
+      "zhDef": "總結、濃縮整理",
+      "collocation": "summarize key decisions",
+      "synonyms": [
+        "recap",
+        "condense"
+      ],
+      "exampleEn": "Could you summarize the meeting outcomes in three bullets before Friday noon?",
+      "exampleZh": "能在週五中午前用三個重點總結會議結論嗎？",
+      "normKey": "summarize",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_7_searchable",
+      "word": "searchable",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "organized or saved in a way that lets you find keywords quickly",
+      "zhDef": "可搜尋的、好查的",
+      "collocation": "searchable meeting notes",
+      "synonyms": [
+        "indexed",
+        "easy to find"
+      ],
+      "exampleEn": "Keep our client feedback searchable so nobody loses that link again.",
+      "exampleZh": "把客戶回饋存成好搜尋的格式，大家才不會又弄丟連結。",
+      "normKey": "searchable",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_8_slot",
+      "word": "slot",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "a fixed period of time reserved in a schedule or calendar",
+      "zhDef": "時段、空檔",
+      "collocation": "an open meeting slot",
+      "synonyms": [
+        "opening",
+        "window"
+      ],
+      "exampleEn": "Grab the four o'clock slot before the sales team fills up the calendar.",
+      "exampleZh": "趁業務團隊塞滿行事曆前趕快搶下四點的時段。",
+      "normKey": "slot",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_9_time_zone",
+      "word": "time zone",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "a geographic region sharing the same standard clock time",
+      "zhDef": "時區",
+      "collocation": "cross-time-zone call",
+      "synonyms": [
+        "local clock"
+      ],
+      "exampleEn": "Double-check the time zone on the invite—we don't want another 6 a.m. mistake.",
+      "exampleZh": "再確認一下邀請函上的時區，我們可不想再犯一次早上六點的錯。",
+      "normKey": "time zone",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_10_congested",
+      "word": "congested",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "overcrowded with traffic, visitors, or people so movement slows down",
+      "zhDef": "擁擠的、堵塞的",
+      "collocation": "congested city streets",
+      "synonyms": [
+        "overcrowded",
+        "jammed"
+      ],
+      "exampleEn": "Popular coastal towns become heavily congested during peak summer holidays.",
+      "exampleZh": "熱門海濱小鎮在暑假旺季會變得非常擁擠堵塞。",
+      "normKey": "congested",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261223_11_levy",
+      "word": "levy",
+      "pos": "n.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "an official fee, charge, or tax collected by a government or council",
+      "zhDef": "徵收費、地方稅",
+      "collocation": "a modest tourist levy",
+      "synonyms": [
+        "tax",
+        "surcharge"
+      ],
+      "exampleEn": "City councils increasingly introduce a small visitor levy to fund local public transport.",
+      "exampleZh": "市議會越來越常開徵小額觀光稅，以補貼當地大眾運輸。",
+      "normKey": "levy",
+      "addedDate": "2026-12-23",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261223_1",
+        "savedAt": "2026-12-23",
+        "title": "Saturday Tomatoes and Quiet Corners: Why Local Markets Still Beat Delivery Apps",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261223_1"
+      },
+      {
+        "id": "reading_20261223_2",
+        "savedAt": "2026-12-23",
+        "title": "Shared Notes, Faster Teams: How Lightweight Documentation Doubles Clarity",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261223_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261223_1",
+        "savedAt": "2026-12-23",
+        "title": "Juggling Time Zones Without Losing Friday in Bristol",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "資深業務總監（Sienna，45歲，Bristol） vs. 自由接案者（Tessa，26–38歲）",
+            "friction_or_goal": "跨時區遠端會議時間一直喬不攏，兩人快節奏鬥嘴後敲定折衷時段。",
+            "vibe": "快節奏鬥嘴 (Witty Banter)"
+          },
+          "title": "Juggling Time Zones Without Losing Friday in Bristol",
+          "track": "TOEIC",
+          "level": "B1",
+          "register_tone": "跨時區喬時間 · 俐落帶幽默",
+          "grammar_ids": [
+            "G24"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Sienna",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Tessa",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Got a minute, Tessa? Bristol HQ just moved our client review into Thursday afternoon, which lands right in the middle of your California dawn. Not sure I'm brave enough to suggest a 6 a.m. slot—sounds awful even to me, right?",
+              "zh": "Tessa 有空一分鐘嗎？布里斯托總部剛把客戶檢討會改到週四下午，剛好撞上你加州的清晨。我不太敢厚臉皮提議早上六點——連我自己聽了都覺得超慘，對吧？",
+              "cloze_words": [
+                "Got a minute",
+                "6 a.m. slot"
+              ],
+              "pronunciation_breakdown": "🎧 Got a minute 省略主詞 Have you，連讀成 /ɡɒtə ˈmɪnɪt/。",
+              "portable_pattern": {
+                "grammar_tag": "#G24_口語主詞省略",
+                "grammar_node_id": "G24",
+                "formula": "(Have you) Got a minute? / (I'm) Not sure...",
+                "why_used_zh": "真實口語常省略開頭主詞與助動詞，聽起來更道地。",
+                "anti_literal_tip_zh": "時間空檔直接說 slot，不用一直講 empty time。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Got a second to double-check this slide?",
+                    "zh": "有空幫我看一下這張投影片嗎？"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Not sure I'm ready for an early train.",
+                    "zh": "我不確定我起不起得來搭早班火車。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Is there an open _____ on Thursday afternoon for our sync?",
+                "options": [
+                  "slot",
+                  "slots",
+                  "slotted",
+                  "slotting"
+                ],
+                "answerIndex": 0,
+                "tip": "an open 後接單數可數名詞 slot。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Six a.m. definitely gets a rain check from me unless someone mails espresso ahead of time. Looking at our time zone overlap, I can do 8:30 my time, which puts you at 4:30 in Bristol. Quick heads up though—I've got a hard stop at nine sharp.",
+              "zh": "早上六點我絕對先說下次再約，除非有人提前寄濃縮咖啡來。看我們兩邊的時區重疊，我這邊八點半可以，也就是你布里斯托下午四點半。先提醒一下——我九點整一定得準時下線。",
+              "cloze_words": [
+                "rain check",
+                "hard stop"
+              ],
+              "pronunciation_breakdown": "🎧 hard stop 中 d 輕停頓，連出俐落節奏。",
+              "portable_pattern": {
+                "grammar_tag": "#G24_口語提示語塊",
+                "grammar_node_id": "G24",
+                "formula": "Quick heads up though—I've got a hard stop at...",
+                "why_used_zh": "先打預防針交代離線時間，美式職場極常用。",
+                "anti_literal_tip_zh": "必須準時結束會議說 hard stop。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Quick heads up—I have a hard stop at noon.",
+                    "zh": "先說一下，我中午十二點必須離開。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Can we take a rain check on dinner tonight?",
+                    "zh": "今晚吃飯我們能改天嗎？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "I have to take a rain _____ on Friday's meeting.",
+                "options": [
+                  "check",
+                  "card",
+                  "pass",
+                  "slip"
+                ],
+                "answerIndex": 0,
+                "tip": "固定片語 take a rain check 表改天再約。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Thirty minutes? Bit tight for three regions, wouldn't you say? Still, better than dragging everyone onto a sleepy dawn call. Tell you what—I'll trim the slide deck down to the numbers that matter and circulate a short summary before we dial in.",
+              "zh": "只有三十分鐘？三個地區一起對好像有點趕，你覺得呢？不過總比逼大家睡眼惺忪開早會好。這樣吧——我把簡報砍到只剩關鍵數字，連線前先寄一份簡短摘要。",
+              "cloze_words": [
+                "Bit tight",
+                "Tell you what"
+              ],
+              "pronunciation_breakdown": "🎧 Bit tight 省略 It's a，英式口語極高頻。",
+              "portable_pattern": {
+                "grammar_tag": "#G24_口語省略轉折",
+                "grammar_node_id": "G24",
+                "formula": "(It's a) Bit tight / Tell you what—...",
+                "why_used_zh": "用 Tell you what 自然引出你的折衷提案。",
+                "anti_literal_tip_zh": "簡短先說「有點趕」直接講 Bit tight。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Sounds fair. Tell you what—I'll book the room.",
+                    "zh": "很合理，這樣吧我來訂會議室。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Bit chilly out today, isn't it?",
+                    "zh": "今天外面有點冷，對吧？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Thirty minutes is a _____ tight for covering all three topics.",
+                "options": [
+                  "bit",
+                  "lot",
+                  "very",
+                  "many"
+                ],
+                "answerIndex": 0,
+                "tip": "a bit + 形容詞表「有點…」。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Works for me. Send that summary by Wednesday afternoon and I'll add my estimates straight into the shared doc before logging off. That way we actually spend Thursday making decisions instead of reading slides aloud.",
+              "zh": "這樣很可以。週三下午前把摘要寄來，我下線前直接把預估數字填進共用文件。這樣週四我們就能真正做決定，而不是照著簡報唸稿。",
+              "cloze_words": [
+                "Works for me",
+                "reading slides aloud"
+              ],
+              "pronunciation_breakdown": "🎧 Works for me 省略 That，弱讀 /wɜːrks fər miː/。",
+              "portable_pattern": {
+                "grammar_tag": "#G24_省略拍板",
+                "grammar_node_id": "G24",
+                "formula": "(That) Works for me. / That way + S + V",
+                "why_used_zh": "俐落答應並用 That way 點出好處。",
+                "anti_literal_tip_zh": "「我可以／沒問題」最自然說法是 Works for me。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Four-thirty works for me—I'll send the invite.",
+                    "zh": "四點半我可以，我來發邀請。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Let's meet early; that way we skip the line.",
+                    "zh": "我們早點約，這樣不用排隊。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Thursday at 4:30 _____ for me; go ahead and book it.",
+                "options": [
+                  "work",
+                  "works",
+                  "working",
+                  "worked"
+                ],
+                "answerIndex": 1,
+                "tip": "主詞為單數時段，用 works for me。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "rain check",
+              "lemma": "rain check",
+              "pos": "n.",
+              "zh": "改天再約、先婉拒",
+              "collocation": "take a rain check",
+              "casual_alt": "do it another time",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G24",
+              "why_used_zh": "禮貌婉拒這次邀約或時段的超實用慣用語。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "hard stop",
+              "lemma": "hard stop",
+              "pos": "n.",
+              "zh": "必須準時離開的時間",
+              "collocation": "have a hard stop at nine",
+              "casual_alt": "must leave at nine",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G24",
+              "why_used_zh": "遠端會議先講清楚時間底線最專業。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "slot",
+              "lemma": "slot",
+              "pos": "n.",
+              "zh": "時段、空檔",
+              "collocation": "a 6 a.m. slot",
+              "casual_alt": "free time",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G24",
+              "why_used_zh": "排會議行事曆最簡潔的說法。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why does Tessa reject the 6:00 a.m. meeting slot?",
+              "options": [
+                "She will be flying to Bristol on Thursday morning.",
+                "It is too early in her California time zone.",
+                "Her client requested a three-hour workshop instead.",
+                "She has no internet access until Friday."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What time will the meeting take place in Bristol?",
+              "options": [
+                "6:00 a.m.",
+                "8:30 a.m.",
+                "4:30 p.m.",
+                "9:00 p.m."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Sienna promise to send before the call?",
+              "options": [
+                "An espresso machine for Tessa's desk",
+                "A short summary trimmed to key numbers",
+                "The full 40-page slide deck",
+                "A recording of last week's meeting"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Cross-Time-Zone Sync",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Rejected early time: ",
+                "blank_answer": "6 a.m.",
+                "accepted_variants": [
+                  "6",
+                  "six"
+                ],
+                "suffix": " slot",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Tessa's start time: ",
+                "blank_answer": "8:30",
+                "accepted_variants": [
+                  "8:30 a.m."
+                ],
+                "suffix": " California",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Meeting ends strictly at: ",
+                "blank_answer": "nine",
+                "accepted_variants": [
+                  "9",
+                  "9:00"
+                ],
+                "suffix": " sharp",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Summary due: ",
+                "blank_answer": "Wednesday",
+                "accepted_variants": [
+                  "wednesday"
+                ],
+                "suffix": " afternoon",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "Got a minute",
+              "note_zh": "省略 Have you，口語連音超快。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "Quick heads up though",
+              "note_zh": "先打預防針，後面緊接限制條件。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "Tell you what",
+              "note_zh": "英美皆常用來丟出折衷提案。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "rain check",
+              "meaning_zh": "改天再約",
+              "tone_tag": "美式口語",
+              "plain_alt": "maybe next time",
+              "prompt_en": "Want to grab ramen right after work?",
+              "prompt_zh": "下班要去吃拉麵嗎？",
+              "reply_en": "Mind if I take a rain check? I'm wiped today.",
+              "reply_zh": "可以改天嗎？我今天累翻了。"
+            },
+            {
+              "phrase": "hard stop",
+              "meaning_zh": "死線下線時間",
+              "tone_tag": "職場必用",
+              "plain_alt": "must finish by",
+              "prompt_en": "Can we push the chat to 3:30?",
+              "prompt_zh": "能把討論延到三點半嗎？",
+              "reply_en": "Sure, though I've got a hard stop at four.",
+              "reply_zh": "可以，不過我四點整一定要離開。"
+            },
+            {
+              "phrase": "Works for me",
+              "meaning_zh": "我可以／沒問題",
+              "tone_tag": "通用口語",
+              "plain_alt": "That is okay",
+              "prompt_en": "How about Tuesday morning for coffee?",
+              "prompt_zh": "週二早上喝咖啡如何？",
+              "reply_en": "Works for me—see you at nine.",
+              "reply_zh": "可以啊，九點見。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "Got a minute",
+              "sound_hint": "GA-də MI-nit",
+              "tip_zh": "t 輕拍化成 d，省略開頭 Have you。"
+            },
+            {
+              "phrase": "Tell you what",
+              "sound_hint": "TEL-yə wət",
+              "tip_zh": "you 弱讀，常接折衷方案。"
+            },
+            {
+              "phrase": "Works for me",
+              "sound_hint": "WURKS fər MEE",
+              "tip_zh": "for 弱讀成 /fər/。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Looking at our time zone overlap...",
+              "explanation_zh": "拒絕六點後立刻拿出具體可行替代時間。"
+            },
+            {
+              "signal": "Tell you what...",
+              "explanation_zh": "從抱怨時間太短轉為主動精簡議程。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261223_2",
+        "savedAt": "2026-12-23",
+        "title": "Cold Radiators and Split Bills in London",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "合租室友：Sora（en-GB，務實冷靜學長姐） vs. Chloe（en-GB，熱心積極）",
+            "friction_or_goal": "倫敦冬天的暖氣費爆表，兩人邊吐槽邊敲定溫控與帳單分攤規則。",
+            "vibe": "快節奏鬥嘴 (Witty Banter)"
+          },
+          "title": "Cold Radiators and Split Bills in London",
+          "track": "CASUAL",
+          "level": "B2",
+          "register_tone": "倫敦合租日常 · 幽默帶微摩擦",
+          "grammar_ids": [
+            "G01"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Sora",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Chloe",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Chloe, the gas bill just landed and it nearly gave me a shock. Last month kept my jumper permanently glued on, yet we still owe nearly two hundred quid. Did the hallway radiator stay blazing all week?",
+              "zh": "Chloe，瓦斯帳單剛寄到，差點嚇死我。上個月我毛衣幾乎都黏在身上了，結果還是要繳快兩百英鎊。走廊暖氣是不是整週都開超強？",
+              "cloze_words": [
+                "nearly two hundred",
+                "stay blazing"
+              ],
+              "pronunciation_breakdown": "🎧 nearly gave me 連讀輕快，quid 是英式「英鎊」。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_keep_O_p.p.",
+                "grammar_node_id": "G01",
+                "formula": "keep + O + p.p. / adj.",
+                "why_used_zh": "生動描寫衣服一直穿在身上的誇張畫面。",
+                "anti_literal_tip_zh": "英式口語講英鎊常用 quid（單複數同形）。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "The rain kept everyone stuck inside.",
+                    "zh": "大雨害大家全被困在室內。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Please keep the front door locked.",
+                    "zh": "請把大門保持鎖好。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "The chilly flat kept my thick jumper _____ on all evening.",
+                "options": [
+                  "glue",
+                  "glued",
+                  "gluing",
+                  "to glue"
+                ],
+                "answerIndex": 1,
+                "tip": "jumper 被黏在身上，補語用過去分詞 glued。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Oh, guilty—I bumped the thermostat up to twenty-two when my mates popped round to study. Leaving the balcony window cracked probably didn't help either. Honestly, I didn't realize those tiny tweaks made the meter spin so fast.",
+              "zh": "啊，我自首——朋友來家裡讀書時我把溫控調到 22 度了。陽台窗戶沒關緊可能也沒幫到忙。老實說我沒想到那點小調整會讓電錶轉那麼快。",
+              "cloze_words": [
+                "bumped the thermostat",
+                "meter spin"
+              ],
+              "pronunciation_breakdown": "🎧 bumped the thermostat 中 p 與 t 輕滑接 th。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_make_O_V",
+                "grammar_node_id": "G01",
+                "formula": "make + O + V(原形)",
+                "why_used_zh": "交代原因導致某物件狂轉的畫面感。",
+                "anti_literal_tip_zh": "調高溫度常用 bump up / turn up。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "He bumped the heater up two degrees.",
+                    "zh": "他把暖氣調高兩度。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Leaving lights on makes the bill jump.",
+                    "zh": "不關燈會讓帳單飆高。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Small heating tweaks make the meter _____ surprisingly fast.",
+                "options": [
+                  "spins",
+                  "spin",
+                  "spinning",
+                  "spun"
+                ],
+                "answerIndex": 1,
+                "tip": "使役動詞 make + O 後接原形動詞 spin。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "No drama—I just want a rule that keeps us both warm without ruining our savings. How about nineteen degrees during the day, timer off after eleven? We can still split the bill fifty-fifty and keep me posted if the flat feels freezing.",
+              "zh": "沒事啦——我只想要個讓我們都暖和又不破產的規則。白天固定 19 度、十一點後定時關掉怎麼樣？帳單還是五五分，覺得冷再跟我說。",
+              "cloze_words": [
+                "split the bill",
+                "keep me posted"
+              ],
+              "pronunciation_breakdown": "🎧 fifty-fifty 節奏俐落，keep me posted 連讀滑順。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_keep_O_adj",
+                "grammar_node_id": "G01",
+                "formula": "keep + O + adj. (keeps us warm / keep me posted)",
+                "why_used_zh": "一句話同時示範兩種 G01 超高頻用法。",
+                "anti_literal_tip_zh": "有消息跟我說用 keep me posted，超道地。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Keep me posted on when you land.",
+                    "zh": "降落後跟我報個平安。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Let's split the bill evenly tonight.",
+                    "zh": "今晚我們平分帳單吧。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Let's set a rule that keeps both flatmates _____.",
+                "options": [
+                  "warm",
+                  "warmly",
+                  "warmth",
+                  "warming"
+                ],
+                "answerIndex": 0,
+                "tip": "keep + O + adj.，補語用形容詞 warm。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Deal—and I'll have a word with myself before touching the dial again! I'm actually chuffed you brought it up calmly instead of sticking angry notes on the fridge. I'll transfer my half tonight.",
+              "zh": "成交——我下次碰旋鈕前會先管好自己！我還蠻開心你心平氣和提出來，而不是在冰箱貼憤怒便條。我今晚就把我那一半轉給你。",
+              "cloze_words": [
+                "have a word",
+                "sticking angry notes"
+              ],
+              "pronunciation_breakdown": "🎧 chuffed 是英式口語「蠻開心／得意」。",
+              "portable_pattern": {
+                "grammar_tag": "#G01_受詞補語狀態",
+                "grammar_node_id": "G01",
+                "formula": "find / keep / be chuffed (that)...",
+                "why_used_zh": "英式幽默收尾，緩和合租摩擦。",
+                "anti_literal_tip_zh": "好好溝通講一下可用 have a word with。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "I'm chuffed the new flat has good sunlight.",
+                    "zh": "我蠻開心新公寓採光不錯。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I'll have a word with our landlord tomorrow.",
+                    "zh": "明天我會跟房東講一下。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "She was chuffed you brought the issue up _____.",
+                "options": [
+                  "calm",
+                  "calmly",
+                  "calmness",
+                  "calmed"
+                ],
+                "answerIndex": 1,
+                "tip": "修飾動作 brought up，需用副詞 calmly。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "radiator",
+              "lemma": "radiator",
+              "pos": "n.",
+              "zh": "暖氣片、散熱器",
+              "collocation": "the hallway radiator",
+              "casual_alt": "heater",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G01",
+              "why_used_zh": "英國公寓最常見的牆面暖氣設備。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "thermostat",
+              "lemma": "thermostat",
+              "pos": "n.",
+              "zh": "溫控器、恆溫開關",
+              "collocation": "bump the thermostat up",
+              "casual_alt": "temp button",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G01",
+              "why_used_zh": "合租與住宿生活必知實用名詞。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "keep me posted",
+              "lemma": "keep posted",
+              "pos": "phr.",
+              "zh": "有消息隨時通知我",
+              "collocation": "keep me posted",
+              "casual_alt": "tell me later",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G01",
+              "why_used_zh": "G01 keep + O + p.p. 最經典口語句。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why was the gas bill higher than expected last month?",
+              "options": [
+                "The flat's front door stayed broken for weeks.",
+                "Chloe raised the thermostat while leaving a window cracked.",
+                "The landlord doubled the monthly rent.",
+                "Sora forgot to turn off the oven overnight."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What daytime temperature do the flatmates agree on?",
+              "options": [
+                "16 degrees",
+                "19 degrees",
+                "22 degrees",
+                "24 degrees"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "London Flatmate Bill Split",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Monthly gas bill: nearly ",
+                "blank_answer": "two hundred",
+                "accepted_variants": [
+                  "200"
+                ],
+                "suffix": " quid",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Raised thermostat to: ",
+                "blank_answer": "twenty-two",
+                "accepted_variants": [
+                  "22"
+                ],
+                "suffix": " degrees",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Keep updates coming: ",
+                "blank_answer": "keep me posted",
+                "accepted_variants": [
+                  "keep me posted"
+                ],
+                "suffix": "",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "British 'pleased': ",
+                "blank_answer": "chuffed",
+                "accepted_variants": [
+                  "chuffed"
+                ],
+                "suffix": "",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "quid",
+              "note_zh": "英式口語的英鎊，等同 pounds。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "trap",
+              "exact_quote": "keep me posted",
+              "note_zh": "p 爆破弱化，指隨時跟我更新。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "chuffed",
+              "note_zh": "英式口語表「挺開心、滿意」。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "split the bill",
+              "meaning_zh": "平分帳單",
+              "tone_tag": "日常必用",
+              "plain_alt": "share the cost",
+              "prompt_en": "Should we split the bill fifty-fifty?",
+              "prompt_zh": "我們要五五分嗎？",
+              "reply_en": "Yep, just send me the total later.",
+              "reply_zh": "好啊，總額等一下傳給我。"
+            },
+            {
+              "phrase": "keep me posted",
+              "meaning_zh": "隨時通知我",
+              "tone_tag": "通用高頻",
+              "plain_alt": "update me",
+              "prompt_en": "The parcel might arrive late tonight.",
+              "prompt_zh": "包裹今晚可能晚點到。",
+              "reply_en": "All good, just keep me posted.",
+              "reply_zh": "沒關係，有消息再跟我說。"
+            },
+            {
+              "phrase": "have a word",
+              "meaning_zh": "好好談一下／提醒",
+              "tone_tag": "英式口語",
+              "plain_alt": "talk briefly",
+              "prompt_en": "The upstairs flat was super loud again.",
+              "prompt_zh": "樓上又超吵了。",
+              "reply_en": "I'll have a word with them tomorrow morning.",
+              "reply_zh": "我明天早上跟他們講一聲。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "bumped the thermostat",
+              "sound_hint": "BUMP-thə THER-mə-stat",
+              "tip_zh": "p 與 t 接 th 時幾乎合併滑過。"
+            },
+            {
+              "phrase": "split the bill",
+              "sound_hint": "SPLIT-thə-bil",
+              "tip_zh": "the 弱讀成 /ðə/。"
+            },
+            {
+              "phrase": "have a word",
+              "sound_hint": "HAV-ə WURD",
+              "tip_zh": "a 弱讀，常接 with someone。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Oh, guilty—",
+              "explanation_zh": "Chloe 爽快認錯自首，立刻降溫氣氛。"
+            },
+            {
+              "signal": "No drama—",
+              "explanation_zh": "Sora 給台階下，直接進入定規則。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261223_1",
+        "savedAt": "2026-12-23",
+        "title": "Tourist Tax and the Morning Swim Queue in Austin",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "獨立書店老闆（Imogen，48–58歲，愛吐槽） vs. 早泳會退休長輩（Maya，65–74歲，易緊張）",
+            "friction_or_goal": "Austin 討論旅遊稅與觀光客過載，Maya 擔心早泳池與巷弄太擠，兩人快節奏鬥嘴。",
+            "vibe": "快節奏鬥嘴 (Witty Banter)"
+          },
+          "episode_title": "Tourist Tax and the Morning Swim Queue in Austin",
+          "mode": "single",
+          "register_tone": "社區時事吐槽 · 機智幽默",
+          "speakers": {
+            "A": {
+              "name": "Imogen",
+              "gender": "F",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Maya",
+              "gender": "F",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "target_words": [
+            "levy",
+            "congested",
+            "unhurried"
+          ],
+          "target_idioms": [
+            "sorted",
+            "call it a day"
+          ],
+          "grammar_ids": [
+            "G02"
+          ],
+          "core_idiom": {
+            "phrase": "sorted",
+            "zh_def": "搞定了、處理妥當（英式超常用）",
+            "register_contrast": "普通平替：fixed / taken care of",
+            "collocation_chunk": "that gets the queue sorted"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "call it a day",
+              "nuance_zh": "今天就先這樣、收工",
+              "plain_alt": "stop for now",
+              "collocation_chunk": "call it a day before noon"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "笑著吐槽",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Maya, did you see Austin's debating a new five-dollar tourist tax? Half my bookshop queue is holding giant suitcases right now.",
+              "zh": "Maya，你有看到奧斯汀在討論新的五美元旅遊稅嗎？我書店排隊一半的人現在都拉著大行李箱。"
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "略顯緊張",
+              "acting_cue_zh": "語速偏快，重讀 levy 與 congested。",
+              "l2_anti_literal_hint": "別把擁擠只說 too many people，用 congested。",
+              "en": "About time! A modest levy helps when every lane is getting congested—I'm queuing twenty minutes just for my morning swim.",
+              "zh": "早就該了！每條路都越來越塞時收點小稅很有用——我光早泳就排了二十分鐘。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "順勢接虧",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "True, though tourists buy my pricey coffee mugs! Won't a higher fee scare away half the weekend crowd?",
+              "zh": "也是啦，不過觀光客會買我貴鬆鬆的馬克杯！費用變高不會嚇跑一半週末客人嗎？"
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "客氣反問",
+              "acting_cue_zh": "英式反問微上揚，重讀 unhurried。",
+              "l2_anti_literal_hint": "從容慢步調用 unhurried，別只說 slow。",
+              "en": "Oh, would five dollars stop anyone booking Austin flights? The pool stays unhurried, and your till still rings.",
+              "zh": "哎呀，五美元會擋住誰訂來奧斯汀的機票嗎？泳池還能維持從容，你的收銀機照樣叮噹響。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "務實提議",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Fair point—let's ask council to fund local shuttle buses with that cash. Then we can call it a day on parking drama.",
+              "zh": "有道理——我們乾脆請市議會把錢拿去補貼在地接駁車。這樣停車亂象就能先告一段落。"
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "滿意收尾",
+              "acting_cue_zh": "語氣放鬆帶笑，重讀 sorted。",
+              "l2_anti_literal_hint": "英式說「搞定了」常用 sorted。",
+              "en": "Now you're talking! Early locals get shuttles sorted by seven, and I'm backing your bookshop pitch tomorrow.",
+              "zh": "這就對了！早起的在地人七點就有接駁車搭，明天我挺你的書店提案。"
+            }
+          ],
+          "episode_summary": "奧斯汀擬收五美元旅遊稅，書店老闆 Imogen 擔心客流變少，早泳會長輩 Maya 反問並拍板一起提案將稅收拿去補貼接駁車。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Deal—sign the petition after your swim and grab a free bookmark!",
+            "zh": "成交——游完泳順道來簽連署，送你一張免費書籤！"
+          },
+          "curated_picks": []
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261223_1": {
+      "_angle_card": {
+        "tension": "外送 App 幫大家省下出門時間，卻也讓越來越多城市人懷念週末市集與圖書館那種「慢半拍」的真實感。",
+        "tone": "warm, wry weekend culture column (grounded concrete details, zero preachy ending)"
+      },
+      "title": "Saturday Tomatoes and Quiet Corners: Why Local Markets Still Beat Delivery Apps",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "生活文化專欄 · 輕鬆帶畫面感",
+      "grammar_ids": [
+        "G02"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Every Saturday at eight,",
+            "the square behind our train station",
+            "wakes up with canvas tents",
+            "and the smell of toasted sourdough."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "每個週六八點，/ 火車站後面的廣場 / 隨著帆布帳篷醒來 / 還有烤酸種麵包的香味。",
+          "nat_zh": "每到週六早上八點，火車站後的廣場就會支起帆布帳篷，飄出烤酸種麵包的香氣。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "By nine, neighbours",
+            "are already balancing crates of peaches,",
+            "trading recipes,",
+            "and chatting with bakers they know by name."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "到九點時，鄰居們 / 已經在平衡整箱水蜜桃，/ 交換食譜，/ 並且跟叫得出名字的烘焙師聊天。",
+          "nat_zh": "才九點，鄰居們就提著水蜜桃、交換食譜，還跟叫得出名字的麵包師傅寒暄。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Nothing here",
+            "tries to rush you out the door."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這裡沒有任何東西 / 試著把你趕出門。",
+          "nat_zh": null,
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Right across the street,",
+            "the neighbourhood library",
+            "runs on the exact same unhurried clock."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "就在馬路對面，/ 社區圖書館 / 照著完全一樣的不慌不忙時鐘運作。",
+          "nat_zh": "馬路對面的社區圖書館，也維持著一樣慢條斯理的節奏。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Retirees are reading paper newspapers",
+            "by the sunny window,",
+            "while teenagers browse comic shelves",
+            "without buying a single coffee."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "退休長輩正在讀紙本報紙 / 在陽光灑落的窗邊，/ 而青少年瀏覽漫畫書架 / 不需要買任何一杯咖啡。",
+          "nat_zh": "退休長輩在窗邊翻紙本報紙，青少年則安靜逛漫畫架，完全不用點咖啡消費。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "When delivery apps promise groceries in twenty minutes,",
+            "a morning spent walking and browsing",
+            "feels oddly refreshing."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "當外送 App 承諾二十分鐘送達生鮮時，/ 一個花在走路與逛街的早上 / 感覺奇異地清爽。",
+          "nat_zh": null,
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Of course, weekday life",
+            "still belongs to quick online orders",
+            "and late-night pickups."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "當然，平日生活 / 仍然屬於快速的網路下單 / 和深夜取貨。",
+          "nat_zh": null,
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Nobody is giving up convenience forever."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "沒有人正在永遠放棄便利性。",
+          "nat_zh": "沒有人打算從此放棄便利。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Yet keeping one slow morning a week",
+            "gives people a break from glowing screens",
+            "and reminds them what their own street actually sounds like."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "然而每週保留一個慢早上 / 給了人們從發光螢幕喘口氣的機會 / 並提醒他們自己的街道實際上聽起來像什麼。",
+          "nat_zh": "不過每週保留一個慢下來的早上，能讓人暫時離開螢幕，重新聽見自家街區的真實聲音。",
+          "g": [
+            "G02"
+          ]
+        }
+      ],
+      "summary_zh": "平日生活離不開快速外送，但週末的農夫市集與社區圖書館提供難得的慢步調空間，讓人暫離螢幕、重新連結街坊。",
+      "highlights": [
+        {
+          "expr": "unhurried",
+          "lemma": "unhurried",
+          "pos": "adj.",
+          "zh": "不慌不忙的、從容的",
+          "collocation": "an unhurried clock",
+          "casual_alt": "slow",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G02",
+          "why_used_zh": "比 slow 多出「從容自在、不趕時間」的質感。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "browse",
+          "lemma": "browse",
+          "pos": "v.",
+          "zh": "隨意瀏覽、漫逛",
+          "collocation": "browse comic shelves",
+          "casual_alt": "look at",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G02",
+          "why_used_zh": "形容沒有購買壓力地輕鬆逛書架或市集。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "wakes up with",
+          "lemma": "wake up",
+          "pos": "phr. v.",
+          "zh": "隨著…熱鬧甦醒",
+          "collocation": "the square wakes up with tents",
+          "casual_alt": "gets busy with",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G02",
+          "why_used_zh": "擬人寫法讓早晨廣場瞬間有畫面。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "are already balancing",
+          "lemma": "balance",
+          "pos": "v.",
+          "zh": "正穩穩端著／提著",
+          "collocation": "balance crates of peaches",
+          "casual_alt": "are holding",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G02",
+          "why_used_zh": "G02 現在進行式，像鏡頭拍下熱鬧瞬間。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "giving up convenience",
+          "lemma": "give up",
+          "pos": "phr. v.",
+          "zh": "放棄便利",
+          "collocation": "give up convenience forever",
+          "casual_alt": "stop using apps",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G02",
+          "why_used_zh": "討論數位生活與慢活時的萬用搭配。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "glowing screens",
+          "lemma": "glowing screen",
+          "pos": "n.",
+          "zh": "發光的螢幕",
+          "collocation": "a break from glowing screens",
+          "casual_alt": "phones",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G02",
+          "why_used_zh": "視覺化呈現現代人盯著螢幕的疲憊感。",
+          "roles": [
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "用 2–3 句英文說說：週末你喜歡去實體市集／圖書館逛逛，還是更偏好叫外送在家休息？",
+      "read_to_speak_starter": "During the week I rely on delivery, but on Saturdays I love...",
+      "read_to_speak_anti_literal_zh": "隨便逛逛別說 randomly see，道地說法是 browse。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "What do the weekend market and the neighbourhood library have in common?",
+          "options": [
+            "Both require visitors to pay an entry fee at eight o'clock.",
+            "Both move at a relaxed pace without pressuring people to hurry.",
+            "Both offer twenty-minute home delivery across the city.",
+            "Both close completely before nine in the morning."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "the neighbourhood library runs on the exact same unhurried clock.",
+          "logic_explanation_zh": "市集與圖書館都保持從容不迫的步調，不催促人趕快離開。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What does the writer say about weekday shopping habits?",
+          "options": [
+            "People have permanently deleted all delivery apps.",
+            "Quick online orders remain useful on busy weekdays.",
+            "Most supermarkets only accept cash on Mondays.",
+            "Teenagers refuse to use phones during the week."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "Of course, weekday life still belongs to quick online orders and late-night pickups.",
+          "logic_explanation_zh": "作者並未否定便利性，平日依然仰賴快速網購。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G02_進行式畫面",
+          "formula": "By + 時間, S + are already + V-ing1, V-ing2, and V-ing3",
+          "core_trunk_en": "Neighbours are balancing crates, trading recipes, and chatting.",
+          "core_trunk_zh": "鄰居們提著箱子、交換食譜並聊天。",
+          "sentence_evolution": {
+            "basic_version": "Neighbours buy fruit and talk at nine.",
+            "upgrade_steps_zh": [
+              "① 用 are already V-ing 拉出現場畫面",
+              "② 串聯三個平行動詞片語增加熱鬧感"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "By nine,",
+              "zh": "到了九點",
+              "role": "connector"
+            },
+            {
+              "en": "neighbours are already balancing crates of peaches,",
+              "zh": "鄰居已提著一箱箱水蜜桃",
+              "role": "core"
+            },
+            {
+              "en": "trading recipes, and chatting with bakers they know by name.",
+              "zh": "交換食譜並跟熟識的麵包師傅聊天",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "進行式讓市集像正在播放的電影畫面。",
+          "anti_literal_tip_zh": "know someone by name 指叫得出對方名字、頗熟。",
+          "grammar_tip_zh": "G02：三個 V-ing 共用助動詞 are。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "By noon, friends are already grilling food and trading playlists.",
+              "zh": "到了中午，朋友們已經在烤肉和分享歌單了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "grammar_tag": "#G02_對比畫面",
+          "formula": "S1 + are V-ing, while + S2 + V(現在式)",
+          "core_trunk_en": "Retirees are reading while teenagers browse shelves.",
+          "core_trunk_zh": "長輩在看報，同時青少年在逛書架。",
+          "sentence_evolution": {
+            "basic_version": "Old people read and young people look at books.",
+            "upgrade_steps_zh": [
+              "① 用 while 並排兩個畫面",
+              "② 把 look at 升級成 browse 強化隨興感"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Retirees are reading paper newspapers by the sunny window,",
+              "zh": "退休長輩在窗邊看紙本報",
+              "role": "core"
+            },
+            {
+              "en": "while teenagers browse comic shelves",
+              "zh": "同時青少年逛著漫畫書架",
+              "role": "connector"
+            },
+            {
+              "en": "without buying a single coffee.",
+              "zh": "不用買任何一杯咖啡",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "while 並置不同世代的動作，對比生動。",
+          "anti_literal_tip_zh": "這裡 while 表「而／同時」，非「雖然」。",
+          "grammar_tip_zh": "G02：進行式聚焦當下畫面，簡單式表常態。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Kids are drawing at the table while parents sort groceries.",
+              "zh": "小孩在桌邊畫畫，爸媽同時整理食材。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "#G02_動名詞主詞",
+          "formula": "Keeping + O + gives + sb. + sth. and reminds + sb. + what...",
+          "core_trunk_en": "Keeping one slow morning gives a break and reminds people.",
+          "core_trunk_zh": "保留慢早上能讓人喘口氣並喚回感受。",
+          "sentence_evolution": {
+            "basic_version": "A slow morning helps people rest from phones.",
+            "upgrade_steps_zh": [
+              "① 改用動名詞主詞 Keeping one slow morning",
+              "② 補上平行動詞 gives 與 reminds"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Yet keeping one slow morning a week",
+              "zh": "然而每週保留一個慢早上",
+              "role": "core"
+            },
+            {
+              "en": "gives people a break from glowing screens",
+              "zh": "讓人從發光螢幕喘口氣",
+              "role": "core"
+            },
+            {
+              "en": "and reminds them what their own street actually sounds like.",
+              "zh": "並提醒他們自家街道的真實聲音",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "單數動名詞主詞搭配平行動詞，結尾餘韻十足。",
+          "anti_literal_tip_zh": "take/get a break from 表「暫時遠離…」。",
+          "grammar_tip_zh": "動名詞當主詞一律接單數動詞 gives/reminds。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Taking a quiet lunch gives teams a break from Slack notifications.",
+              "zh": "安靜吃頓午飯能讓團隊暫離訊息通知。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Every Saturday at eight, the square behind our train station wakes up with canvas tents and the smell of toasted sourdough. By nine, neighbours are already balancing crates of peaches, trading recipes, and chatting with bakers they know by name. Nothing here tries to rush you out the door.",
+          "zh": "每到週六早上八點，火車站後的廣場就會支起帆布帳篷，飄出烤酸種麵包的香氣。才九點，鄰居們就提著水蜜桃、交換食譜，還跟叫得出名字的麵包師傅寒暄。這裡沒有任何東西試著把你趕出門。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Right across the street, the neighbourhood library runs on the exact same unhurried clock. Retirees are reading paper newspapers by the sunny window, while teenagers browse comic shelves without buying a single coffee. When delivery apps promise groceries in twenty minutes, a morning spent walking and browsing feels oddly refreshing.",
+          "zh": "馬路對面的社區圖書館，也維持著一樣慢條斯理的節奏。退休長輩在窗邊翻紙本報紙，青少年則安靜逛漫畫架，完全不用點咖啡消費。當外送 App 承諾二十分鐘送達生鮮時，一個花在走路與逛街的早上感覺奇異地清爽。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Of course, weekday life still belongs to quick online orders and late-night pickups. Nobody is giving up convenience forever. Yet keeping one slow morning a week gives people a break from glowing screens and reminds them what their own street actually sounds like.",
+          "zh": "當然，平日生活仍然屬於快速的網路下單和深夜取貨。沒有人打算從此放棄便利。不過每週保留一個慢下來的早上，能讓人暫時離開螢幕，重新聽見自家街區的真實聲音。"
+        }
+      ],
+      "word_count": 142,
+      "vocab_glossary": [
+        {
+          "t": "unhurried",
+          "l": "unhurried",
+          "pos": "adj.",
+          "zh": "不慌不忙的、從容的",
+          "hl": 1
+        },
+        {
+          "t": "browse",
+          "l": "browse",
+          "pos": "v.",
+          "zh": "隨意瀏覽、漫逛",
+          "hl": 1
+        },
+        {
+          "t": "wakes up with",
+          "l": "wake up",
+          "pos": "phr. v.",
+          "zh": "隨著…熱鬧甦醒",
+          "hl": 1
+        },
+        {
+          "t": "giving up convenience",
+          "l": "give up",
+          "pos": "phr. v.",
+          "zh": "放棄便利",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261223_2": {
+      "_angle_card": {
+        "tension": "團隊常常花大錢買最強筆記軟體，但真正讓協作速度翻倍的，卻是人人肯遵守的一頁式簡單範本。",
+        "tone": "crisp, analytical IELTS workplace essay illustrating comparatives and multipliers"
+      },
+      "title": "Shared Notes, Faster Teams: How Lightweight Documentation Doubles Clarity",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "職場趨勢分析 · 雅思閱讀風格",
+      "grammar_ids": [
+        "G14"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Modern offices rarely suffer",
+            "from a lack of note-taking software."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "現代辦公室很少受苦 / 於缺乏筆記軟體。",
+          "nat_zh": "現代辦公室從來不缺筆記軟體。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Instead, projects slow down",
+            "because every colleague stores updates",
+            "in a completely different format,",
+            "making simple handoffs twice as slow as they need to be."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "相反地，專案會變慢 / 因為每位同事儲存進度更新 / 用完全不同的格式，/ 讓簡單交接變得比必要速度慢兩倍。",
+          "nat_zh": "反而因為每位同事記錄格式各不相同，原本簡單的交接硬是多花了一倍時間。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "When notes live across chat threads, slides, and personal docs,",
+            "new team members spend far more energy searching",
+            "than actually solving problems."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "當筆記散落在聊天串、簡報與個人文件中，/ 新團隊成員花多得多的精力在搜尋 / 而不是真正解決問題。",
+          "nat_zh": "資料散在聊天室、簡報跟個人文件時，新人花在找資料的力氣遠比解問題還多。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Teams that swap messy pages",
+            "for a shared, one-page template",
+            "report dramatically clearer alignment."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "把雜亂頁面換成 / 共用一頁式範本的團隊 / 回報了大幅更清楚的對齊。",
+          "nat_zh": "改用共用一頁式範本的團隊，協作共識明顯清楚許多。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "The simpler the structure is,",
+            "the more likely colleagues are",
+            "to summarize decisions right after a call."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "架構越簡單，/ 同事就越有可能 / 在通話結束後立刻總結決策。",
+          "nat_zh": "架構越簡單，同事開完會就越願意順手把決策整理好。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "One practical habit—putting action items and dates",
+            "in the top three lines—",
+            "makes weekly logs significantly easier to scan",
+            "than dense paragraphs of meeting transcripts."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "一個務實習慣——把待辦與日期 / 放在前三行——/ 讓每週紀錄比 / 密密麻麻的會議逐字稿明顯更容易掃讀。",
+          "nat_zh": "只要把待辦事項跟日期固定放前三行，週報就比塞滿文字的逐字稿好掃讀得多。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Admittedly, fancy knowledge hubs",
+            "offer three times as many buttons and plug-ins",
+            "as a plain document."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "誠然，華麗的知識庫平台 / 提供三倍多的按鈕與外掛 / 相較於純文件。",
+          "nat_zh": "不可否認，華麗的知識庫功能按鈕是純文件的三倍多。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Yet extra features rarely guarantee better writing."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "然而額外功能很少保證更好的寫作。",
+          "nat_zh": null,
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "As a rule, searchable notes",
+            "updated in real time",
+            "are far more valuable",
+            "than elaborate folders nobody opens twice."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "一般而言，可搜尋的筆記 / 即時更新的 / 遠比…更有價值 / 沒人會開第二次的精緻資料夾。",
+          "nat_zh": "通常能即時更新又方便搜尋的筆記，遠比那些沒人再點開的精美資料夾實用。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Building a smoother workflow",
+            "does not require switching platforms every quarter."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "建立更順暢的工作流程 / 不需要每季都更換平台。",
+          "nat_zh": null,
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Often, sharing two reliable habits",
+            "cuts meeting follow-ups by nearly half."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "通常，分享兩個可靠的習慣 / 就能讓會後追蹤少掉將近一半。",
+          "nat_zh": null,
+          "g": [
+            "G14"
+          ]
+        }
+      ],
+      "summary_zh": "與其每季換新筆記軟體，團隊改用共用一頁式範本並把待辦放前三行，反而讓資料更容易搜尋、溝通清楚度大幅提升。",
+      "highlights": [
+        {
+          "expr": "twice as slow as",
+          "lemma": "slow",
+          "pos": "phr.",
+          "zh": "慢了一倍（兩倍慢）",
+          "collocation": "twice as slow as needed",
+          "casual_alt": "two times slower",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G14",
+          "why_used_zh": "G14 倍數標準句型：倍數 + as + 原級 + as。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "template",
+          "lemma": "template",
+          "pos": "n.",
+          "zh": "範本、模板",
+          "collocation": "one-page template",
+          "casual_alt": "example page",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G14",
+          "why_used_zh": "職場文件與流程標準化的核心用語。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "summarize",
+          "lemma": "summarize",
+          "pos": "v.",
+          "zh": "總結、濃縮整理",
+          "collocation": "summarize decisions",
+          "casual_alt": "write down shortly",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G14",
+          "why_used_zh": "商務開會必用動詞，比 write shortly 精準。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "far more energy",
+          "lemma": "much",
+          "pos": "phr.",
+          "zh": "多得多的精力",
+          "collocation": "spend far more energy",
+          "casual_alt": "very more energy",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G14",
+          "why_used_zh": "修飾比較級用 far/much，禁用 very more。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "searchable",
+          "lemma": "searchable",
+          "pos": "adj.",
+          "zh": "可搜尋的、好查的",
+          "collocation": "searchable notes",
+          "casual_alt": "easy to find",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G14",
+          "why_used_zh": "數位協作高頻形容詞，一字講清優勢。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "three times as many",
+          "lemma": "many",
+          "pos": "phr.",
+          "zh": "三倍多的（可數）",
+          "collocation": "three times as many plug-ins",
+          "casual_alt": "triple buttons",
+          "reason_badge": "📐 句型升級公式",
+          "grammar_node_id": "G14",
+          "why_used_zh": "可數名詞倍數比較：three times as many + N。",
+          "roles": [
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "用 2–3 句英文分享：你在工作或讀書時會用什麼簡單方法整理筆記？覺得簡單範本還是功能多的軟體好用？",
+      "read_to_speak_starter": "I used to try complex apps, but a simple template is far easier to...",
+      "read_to_speak_anti_literal_zh": "遠比…好用別說 very more good，要用 far better 或 much more useful。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why do handoffs slow down in many modern offices according to paragraph 1?",
+          "options": [
+            "Employees refuse to use any digital software at all.",
+            "Different note formats scatter updates across multiple tools.",
+            "Managers ban sharing action items after meetings.",
+            "Most computers lack enough memory for plain documents."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 1,
+          "evidence_quote": "every colleague stores updates in a completely different format, making simple handoffs twice as slow as they need to be.",
+          "logic_explanation_zh": "同事各自用不同格式記筆記，造成交接速度變慢一倍。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "TFNG",
+          "question": "The writer believes teams must switch note-taking platforms every quarter to stay efficient.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 9,
+          "evidence_quote": "Building a smoother workflow does not require switching platforms every quarter.",
+          "logic_explanation_zh": "原文直接否定需要每季換平台，故選 FALSE。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "TFNG",
+          "question": "One-page templates are required by law for all publicly listed companies.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "Teams that swap messy pages for a shared, one-page template report dramatically clearer alignment.",
+          "logic_explanation_zh": "全文未提及法律規定，故選 NOT GIVEN。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "grammar_tag": "#G14_The_more結構",
+          "formula": "The + 比較級1 + S + V, the + 比較級2 + S + V",
+          "core_trunk_en": "The simpler the structure is, the more likely colleagues are to summarize.",
+          "core_trunk_zh": "架構越簡單，同事就越可能整理摘要。",
+          "sentence_evolution": {
+            "basic_version": "If the structure is simple, people write notes.",
+            "upgrade_steps_zh": [
+              "① 改成 The simpler..., the more likely... 雙比較",
+              "② 補出 summarize decisions 具體動作"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "The simpler the structure is,",
+              "zh": "架構越簡單",
+              "role": "connector"
+            },
+            {
+              "en": "the more likely colleagues are",
+              "zh": "同事就越有可能",
+              "role": "core"
+            },
+            {
+              "en": "to summarize decisions right after a call.",
+              "zh": "在通話後立刻總結決策",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "雅思寫作萬用高分句，因果張力極強。",
+          "anti_literal_tip_zh": "別翻成 more simple, more possible。",
+          "grammar_tip_zh": "G14：simple 比較級為 simpler，前方必加 the。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The clearer the deadline is, the faster teams deliver.",
+              "zh": "期限越明確，團隊交付就越快。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "#G14_程度副詞修飾",
+          "formula": "make + O + significantly / far / much + 比較級 + than...",
+          "core_trunk_en": "That habit makes logs significantly easier to scan.",
+          "core_trunk_zh": "那習慣讓紀錄明顯更容易掃讀。",
+          "sentence_evolution": {
+            "basic_version": "That habit makes logs very easier to read.",
+            "upgrade_steps_zh": [
+              "① 把錯用 very 換成 significantly",
+              "② 加上 than dense paragraphs 拉開對比"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "One practical habit—putting action items and dates in the top three lines—",
+              "zh": "把待辦與日期放前三行的習慣",
+              "role": "core"
+            },
+            {
+              "en": "makes weekly logs significantly easier to scan",
+              "zh": "讓每週紀錄明顯更容易掃讀",
+              "role": "core"
+            },
+            {
+              "en": "than dense paragraphs of meeting transcripts.",
+              "zh": "比起密密麻麻的會議逐字稿",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "破折號插入具體做法，讓論點更有說服力。",
+          "anti_literal_tip_zh": "禁止用 very 修飾比較級（very easier ✗）。",
+          "grammar_tip_zh": "G14：用 much/far/significantly 修飾比較級。",
+          "portable_examples": [
+            {
+              "scene": "學術",
+              "en": "Clear charts make findings far easier to compare.",
+              "zh": "清楚圖表讓研究結果遠更容易比較。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 6,
+          "grammar_tag": "#G14_倍數比較",
+          "formula": "倍數 + as many/much + N + as...",
+          "core_trunk_en": "Fancy hubs offer three times as many buttons as a plain doc.",
+          "core_trunk_zh": "華麗平台的按鈕是純文件的三倍多。",
+          "sentence_evolution": {
+            "basic_version": "Fancy apps have more buttons than plain docs.",
+            "upgrade_steps_zh": [
+              "① 補上具體倍數 three times",
+              "② 套入 as many + 可數名詞 + as"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Admittedly, fancy knowledge hubs",
+              "zh": "誠然，華麗的知識庫",
+              "role": "core"
+            },
+            {
+              "en": "offer three times as many buttons and plug-ins",
+              "zh": "提供三倍多的按鈕與外掛",
+              "role": "core"
+            },
+            {
+              "en": "as a plain document.",
+              "zh": "相較於純文件",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用 Admittedly 先讓步再轉折，論證更立體。",
+          "anti_literal_tip_zh": "可數名詞用 as many，不可數才用 as much。",
+          "grammar_tip_zh": "G14：倍數固定放在第一個 as 前面。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The redesigned dashboard needs half as many clicks as before.",
+              "zh": "改版後的儀表板點擊次數只需原本一半。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Modern offices rarely suffer from a lack of note-taking software. Instead, projects slow down because every colleague stores updates in a completely different format, making simple handoffs twice as slow as they need to be. When notes live across chat threads, slides, and personal docs, new team members spend far more energy searching than actually solving problems.",
+          "zh": "現代辦公室從來不缺筆記軟體。反而因為每位同事記錄格式各不相同，原本簡單的交接硬是多花了一倍時間。資料散在聊天室、簡報跟個人文件時，新人花在找資料的力氣遠比解問題還多。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Teams that swap messy pages for a shared, one-page template report dramatically clearer alignment. The simpler the structure is, the more likely colleagues are to summarize decisions right after a call. One practical habit—putting action items and dates in the top three lines— makes weekly logs significantly easier to scan than dense paragraphs of meeting transcripts.",
+          "zh": "改用共用一頁式範本的團隊，協作共識明顯清楚許多。架構越簡單，同事開完會就越願意順手把決策整理好。只要把待辦事項跟日期固定放前三行，週報就比塞滿文字的逐字稿好掃讀得多。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Admittedly, fancy knowledge hubs offer three times as many buttons and plug-ins as a plain document. Yet extra features rarely guarantee better writing. As a rule, searchable notes updated in real time are far more valuable than elaborate folders nobody opens twice.",
+          "zh": "不可否認，華麗的知識庫功能按鈕是純文件的三倍多。然而額外功能很少保證更好的寫作。通常能即時更新又方便搜尋的筆記，遠比那些沒人再點開的精美資料夾實用。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Building a smoother workflow does not require switching platforms every quarter. Often, sharing two reliable habits cuts meeting follow-ups by nearly half.",
+          "zh": "建立更順暢的工作流程不需要每季都更換平台。通常，分享兩個可靠的習慣就能讓會後追蹤少掉將近一半。"
+        }
+      ],
+      "word_count": 177,
+      "vocab_glossary": [
+        {
+          "t": "twice as slow as",
+          "l": "slow",
+          "pos": "phr.",
+          "zh": "慢了一倍（兩倍慢）",
+          "hl": 1
+        },
+        {
+          "t": "template",
+          "l": "template",
+          "pos": "n.",
+          "zh": "範本、模板",
+          "hl": 1
+        },
+        {
+          "t": "summarize",
+          "l": "summarize",
+          "pos": "v.",
+          "zh": "總結、濃縮整理",
+          "hl": 1
+        },
+        {
+          "t": "searchable",
+          "l": "searchable",
+          "pos": "adj.",
+          "zh": "可搜尋的、好查的",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    }
+  }
+}

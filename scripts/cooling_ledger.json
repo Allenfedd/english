@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-22T12:33:18.072Z",
+  "lastUpdated": "2026-12-23T03:03:43.861Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -61,10 +61,38 @@
     "deliverable",
     "ballpark",
     "glitch",
-    "reconcile"
+    "reconcile",
+    "unhurried",
+    "browse",
+    "radiator",
+    "thermostat",
+    "split the bill",
+    "template",
+    "summarize",
+    "searchable",
+    "slot",
+    "time zone",
+    "congested",
+    "levy"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Shared Notes, Faster Teams: How Lightweight Documentation Doubles Clarity",
+        "topic_angle": "同事之間互相分享好用的筆記流程與工作小技巧",
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G14"
+        ]
+      },
+      {
+        "topic": "Saturday Tomatoes and Quiet Corners: Why Local Markets Still Beat Delivery Apps",
+        "topic_angle": "在地週末農夫市集與社區圖書館的慢步調觀察",
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G02"
+        ]
+      },
       {
         "topic": "Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage",
         "topic_angle": "年度績效面談中的加薪與職責談判",
@@ -151,6 +179,50 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Cold Radiators and Split Bills in London",
+        "topic_angle": "合租公寓的暖氣與水電分攤摩擦",
+        "accent_pair": "gb_au",
+        "setting_city": "London",
+        "persona_dynamic": "高中社團學長姐（17–18歲）（務實冷靜） vs. 國高中生（15–18歲）（熱心積極）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Sora",
+          "Chloe"
+        ],
+        "regional_idioms": [
+          "keep me posted (en-GB)",
+          "chuffed (en-GB)",
+          "have a word (en-GB)",
+          "ring a bell (en-GB)"
+        ],
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G01"
+        ]
+      },
+      {
+        "topic": "Juggling Time Zones Without Losing Friday in Bristol",
+        "topic_angle": "跨時區遠端會議的時間喬不攏",
+        "accent_pair": "gb_us",
+        "setting_city": "Bristol",
+        "persona_dynamic": "資深業務總監（45歲左右）（趕時間但保持禮貌） vs. 自由接案者（26–38歲）（不疾不徐照步驟來）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Sienna",
+          "Tessa"
+        ],
+        "regional_idioms": [
+          "pop over (en-GB)",
+          "chuffed (en-GB)",
+          "rain check (en-US)",
+          "heads up (en-US)"
+        ],
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G24"
+        ]
+      },
       {
         "topic": "Flaked Out Again: A Cape Town Backup Braai",
         "topic_angle": "臨時被放鴿子後的週末備案",
@@ -336,6 +408,28 @@
     ],
     "drama": [
       {
+        "topic": "Tourist Tax and the Morning Swim Queue in Austin",
+        "topic_angle": "旅遊稅與觀光客過載引發的在地反彈",
+        "accent_pair": "us_gb",
+        "setting_city": "Austin",
+        "persona_dynamic": "獨立書店老闆（48–58歲）（愛開玩笑吐槽） vs. 愛逛公園／早泳會的退休長輩（65–74歲）（比較容易緊張）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Imogen",
+          "Maya"
+        ],
+        "regional_idioms": [
+          "call it a day (en-US)",
+          "circle back (en-US)",
+          "cut corners (en-US)",
+          "sorted (en-GB)"
+        ],
+        "savedAt": "2026-12-23",
+        "grammar_ids": [
+          "G02"
+        ]
+      },
+      {
         "topic": "Two Dashboards, One Missing Tuesday in Boston",
         "topic_angle": "新舊系統切換出包時的現場救火",
         "accent_pair": "us_gb",
@@ -427,24 +521,5 @@
   },
   "grammarMapState": {},
   "grammarStats": {},
-  "plannedQueue": [
-    {
-      "unitId": "u_20261220_4",
-      "grammarIds": [
-        "G02",
-        "G14",
-        "G24",
-        "G01"
-      ],
-      "dramaDomain": "culture",
-      "l1AccentId": "gb_us",
-      "l2AccentId": "gb_au",
-      "dramaAccentId": "us_gb",
-      "recycleWords": [
-        "caution against",
-        "salvage",
-        "sequestration"
-      ]
-    }
-  ]
+  "plannedQueue": []
 }
