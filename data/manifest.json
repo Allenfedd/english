@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T13:11:23.037Z",
+  "updatedAt": "2026-12-24T14:27:44.366Z",
   "packs": [
     {
       "id": "pack_2026-12-20_weekend",
@@ -78,6 +78,18 @@
       "date": "2026-12-23",
       "seq": 2,
       "file": "2026-12-23-2.json",
+      "counts": {
+        "words": 12,
+        "reading": 2,
+        "listening": 2,
+        "drama": 1
+      }
+    },
+    {
+      "id": "pack_2026-12-24",
+      "date": "2026-12-24",
+      "seq": 1,
+      "file": "2026-12-24.json",
       "counts": {
         "words": 12,
         "reading": 2,

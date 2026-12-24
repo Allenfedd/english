@@ -1,0 +1,2350 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_0_commuter",
+      "word": "commuter",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a person who travels regularly between home and work or school",
+      "zhDef": "通勤族",
+      "collocation": "morning commuter",
+      "synonyms": "daily rider, passenger",
+      "exampleEn": "Every commuter on the 8:15 train already knows which door opens beside the stairs.",
+      "exampleZh": "搭八點十五那班車的每個通勤族，早就知道哪扇門一開就是樓梯。",
+      "normKey": "commuter",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_1_timetable",
+      "word": "timetable",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "an official schedule listing departure and arrival times for trains, buses, or classes",
+      "zhDef": "時刻表、班表",
+      "collocation": "updated railway timetable",
+      "synonyms": "schedule, roster",
+      "exampleEn": "The revised Sunday timetable adds seventy additional regional trains across northern England.",
+      "exampleZh": "新版週日時刻表在英格蘭北部加開了七十班區域列車。",
+      "normKey": "timetable",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_2_fare",
+      "word": "fare",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "the money you pay to travel on a train, bus, ferry, or taxi",
+      "zhDef": "車資、票價",
+      "collocation": "weekly fare cap",
+      "synonyms": "ticket price, toll",
+      "exampleEn": "Tap the same card every time so the weekly fare cap kicks in automatically.",
+      "exampleZh": "每次都刷同一張卡，每週票價上限才會自動生效。",
+      "normKey": "fare",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_3_amend",
+      "word": "amend",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "to formally change or add details to a contract, policy, or document",
+      "zhDef": "修訂、增補（合約或文件）",
+      "collocation": "amend the agreement",
+      "synonyms": "revise, modify",
+      "exampleEn": "Both parties agreed to amend the original contract before adding Phase Two deliverables.",
+      "exampleZh": "雙方同意在加入第二階段交付物前，先修訂原始合約。",
+      "normKey": "amend",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_4_flaw",
+      "word": "flaw",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a crack, mistake, or defect that makes something less safe or effective",
+      "zhDef": "瑕疵、缺陷",
+      "collocation": "spot a hidden flaw",
+      "synonyms": "defect, fault",
+      "exampleEn": "Check the zipper for any flaw before you hand over cash at a weekend stall.",
+      "exampleZh": "週末在攤位付現前，記得先檢查拉鍊有沒有瑕疵。",
+      "normKey": "flaw",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_5_haggle",
+      "word": "haggle",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "to negotiate back and forth over the price of something",
+      "zhDef": "殺價、討價還價",
+      "collocation": "haggle over the price",
+      "synonyms": "bargain, negotiate",
+      "exampleEn": "I don't usually haggle at shops, but second-hand markets practically expect it.",
+      "exampleZh": "我平常在商店不太殺價，但二手市集基本上本來就會讓你喊價。",
+      "normKey": "haggle",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_6_appraisal",
+      "word": "appraisal",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "a formal workplace meeting to review an employee's performance and pay",
+      "zhDef": "績效考評、年度面談",
+      "collocation": "annual performance appraisal",
+      "synonyms": "review, evaluation",
+      "exampleEn": "Managers should circulate written goals one week before the annual appraisal.",
+      "exampleZh": "主管應在年度績效考評前一週先發出書面目標。",
+      "normKey": "appraisal",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_7_workload",
+      "word": "workload",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "the total amount of work a person or team is expected to handle",
+      "zhDef": "工作量、業務負擔",
+      "collocation": "manage a heavy workload",
+      "synonyms": "caseload, burden",
+      "exampleEn": "If we take on that extra client without hiring, our team's workload is gonna explode.",
+      "exampleZh": "如果我們不補人又接下那個額外客戶，團隊工作量會直接炸掉。",
+      "normKey": "workload",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_8_scope_creep",
+      "word": "scope creep",
+      "pos": "n. phr.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "the gradual addition of unplanned tasks to a project without extra time or budget",
+      "zhDef": "需求蔓延、專案範疇失控",
+      "collocation": "prevent unfunded scope creep",
+      "synonyms": "mission drift, feature bloat",
+      "exampleEn": "Clear milestone sign-offs are the most reliable way to prevent scope creep.",
+      "exampleZh": "明確的階段簽核是防止需求蔓延最可靠的做法。",
+      "normKey": "scope creep",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_9_concession",
+      "word": "concession",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "something you agree to give up or adjust in order to reach an agreement",
+      "zhDef": "讓步、妥協條件",
+      "collocation": "make a strategic concession",
+      "synonyms": "trade-off, compromise",
+      "exampleEn": "Offering a small concession on delivery order helped both sides close the deal.",
+      "exampleZh": "在交付順序上做一點小讓步，讓雙方順利談成合作。",
+      "normKey": "concession",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_10_transparent",
+      "word": "transparent",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "open, clear, and easy for everyone involved to understand without hidden terms",
+      "zhDef": "透明的、公開清楚的",
+      "collocation": "transparent pricing options",
+      "synonyms": "open, clear",
+      "exampleEn": "Presenting two transparent options prevents clients from feeling pressured during negotiations.",
+      "exampleZh": "端出兩個公開透明的選項，能避免客戶在談判時覺得被施壓。",
+      "normKey": "transparent",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261224_11_stipulate",
+      "word": "stipulate",
+      "pos": "v.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "to state clearly as an official requirement in a contract or rule",
+      "zhDef": "（合約中）明文規定、載明",
+      "collocation": "stipulate in the agreement",
+      "synonyms": "specify, require",
+      "exampleEn": "The service contract stipulates that revisions outside Phase One require written approval.",
+      "exampleZh": "服務合約明文規定，第一階段以外的修改皆須經過書面核准。",
+      "normKey": "stipulate",
+      "addedDate": "2026-12-24",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261224_1",
+        "savedAt": "2026-12-24",
+        "title": "New Timetables, Fewer Familiar Faces: How City Commuters Adapt in Transit",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261224_1"
+      },
+      {
+        "id": "reading_20261224_2",
+        "savedAt": "2026-12-24",
+        "title": "Holding the Line Politely: Managing Unfunded Scope Creep Without Losing Clients",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261224_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261224_1",
+        "savedAt": "2026-12-24",
+        "title": "Rehearsing the Annual Appraisal in Manchester",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "曼徹斯特分部容易緊張的資深業務總監（Theo）與愛吐槽的新進實習生（Caleb）",
+            "friction_or_goal": "年度績效面談前夕，實習生反過來幫緊張的總監預演如何跟總部談加薪與職責",
+            "vibe": "英式冷幽默、上下級反差逗趣"
+          },
+          "title": "Rehearsing the Annual Appraisal in Manchester",
+          "track": "TOEIC",
+          "level": "B1",
+          "register_tone": "職場對話 · B1 · 英式冷幽默",
+          "grammar_ids": [
+            "G08"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Theo",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Caleb",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Caleb, have you got five minutes before my two o'clock appraisal with London HQ? I've been rehearsing my pay rise pitch since breakfast, and it still feels a bit of a faff. Should I mention the new Manchester client accounts first, or might that sound too pushy?",
+              "zh": "Caleb，我兩點要跟倫敦總部做年度績效面談，你方便借我五分鐘嗎？我從吃完早餐就一直在練加薪說詞，還是覺得好折騰。我該先提曼徹斯特新簽的客戶，還是那樣聽起來會太強勢？",
+              "cloze_words": [
+                "appraisal",
+                "bit of a faff",
+                "too pushy"
+              ],
+              "pronunciation_breakdown": "🎧 have you got 連讀；bit of a 弱讀極快",
+              "portable_pattern": {
+                "grammar_tag": "#G08情態動詞問建議",
+                "grammar_node_id": "G08",
+                "formula": "Should I + V, or might that sound + adj.?",
+                "why_used_zh": "should 問建議、might 猜測語氣風險，分寸拿捏精準。",
+                "anti_literal_tip_zh": "「很麻煩折騰」英式常用 a bit of a faff。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Should I email the board today, or might that seem rushed?",
+                    "zh": "我該今天寄信給董事會，還是會顯得太倉促？"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Should we bring wine, or might that be too formal?",
+                    "zh": "我們該帶酒去，還是會太正式？"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Asking for a bonus on day one ______ sound a bit too pushy.",
+                "options": [
+                  "might",
+                  "musts",
+                  "ought",
+                  "shoulds"
+                ],
+                "answerIndex": 0,
+                "tip": "G08 委婉推測語氣用情態助動詞 might + 原形。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Mate, you brought in three huge accounts last quarter—you definitely shouldn't hide them at the bottom of page four. You could open with the revenue jump and then say your workload has grown. Honestly, HQ must know they're getting a bargain right now.",
+              "zh": "老大，你上季拉進三個大客戶耶，絕對不該把它們藏在第四頁最下面啦。你可以直接用營收成長開場，再順勢說工作量變大了。老實說，總部一定知道他們現在根本撿到便宜。",
+              "cloze_words": [
+                "shouldn't hide",
+                "workload",
+                "must know"
+              ],
+              "pronunciation_breakdown": "🎧 brought in 連讀；shouldn't 尾音 t 弱化",
+              "portable_pattern": {
+                "grammar_tag": "#G08建議與合理推測",
+                "grammar_node_id": "G08",
+                "formula": "You could open with... / S + must know",
+                "why_used_zh": "could 給溫和建議，must know 表「肯定心裡有數」。",
+                "anti_literal_tip_zh": "「撿到便宜／超划算」口語說 getting a bargain。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "You could open with the client feedback before showing costs.",
+                    "zh": "你可以先用客戶回饋開場，再秀成本。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "She must know we're planning a surprise party.",
+                    "zh": "她一定早就知道我們在籌備驚喜派對了。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "You ______ hide your strongest sales numbers at the back of the report.",
+                "options": [
+                  "shouldn't",
+                  "mustn't to",
+                  "couldn't to",
+                  "mightn't to"
+                ],
+                "answerIndex": 0,
+                "tip": "情態助動詞後直接接原形動詞，不加 to。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "If I ask for an eight percent raise right away, they might say the Q1 budget is frozen. Would it be safer to ask for five percent plus an extra coordinator instead? Mind you, I'd be chuffed just to get the headcount approved before spring.",
+              "zh": "等等——如果我一開口就要求調薪 8%，他們可能會說第一季預算凍結。改要求 5% 再加一位協調人員會不會比較保險？不過話說回來，春天前能核准補人我就超開心了。",
+              "cloze_words": [
+                "might say",
+                "Would it be",
+                "chuffed"
+              ],
+              "pronunciation_breakdown": "🎧 Would it be 連讀；chuffed 短促",
+              "portable_pattern": {
+                "grammar_tag": "#G08假設語氣試探",
+                "grammar_node_id": "G08",
+                "formula": "Would it be safer to + V + instead?",
+                "why_used_zh": "用 Would it be 試探折衷方案，語氣客氣留餘地。",
+                "anti_literal_tip_zh": "「超開心」英式超道地說法是 be chuffed。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Would it be safer to split the rollout into two phases?",
+                    "zh": "把上線拆成兩階段會不會比較保險？"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "I'd be chuffed if we finish before six.",
+                    "zh": "六點前能弄完我就超開心了。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "______ it be safer to request extra staff alongside a modest raise?",
+                "options": [
+                  "Would",
+                  "Does",
+                  "Is",
+                  "Has"
+                ],
+                "answerIndex": 0,
+                "tip": "G08 委婉徵詢假設方案用 Would it be + adj. + to V。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "No worries—ask for eight first so five feels like a compromise. And don't start apologizing for taking up their time, or I'll have to sit in and negotiate for you. Grab a proper tea, take a breath, and you'll have it sorted by half two.",
+              "zh": "別擔心，先開 8%，這樣 5% 聽起來才像你讓步。而且千萬別一開口就為佔用他們時間道歉，不然我就得進去幫你談了。去泡杯熱茶深呼吸，兩點半前就能搞定啦。",
+              "cloze_words": [
+                "No worries",
+                "have to",
+                "sorted"
+              ],
+              "pronunciation_breakdown": "🎧 taking up 連讀；have to 弱讀成 /hæftə/",
+              "portable_pattern": {
+                "grammar_tag": "#G08幽默施壓語氣",
+                "grammar_node_id": "G08",
+                "formula": "don't + V, or I'll have to + V",
+                "why_used_zh": "用 have to 輕鬆開玩笑吐槽，展現實習生幽默感。",
+                "anti_literal_tip_zh": "英澳說「兩點半」常簡稱 half two。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Send the slides by four, or I'll have to present from memory.",
+                    "zh": "四點前把簡報寄來，不然我只好憑記憶講了。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "We should have the tickets sorted by tonight.",
+                    "zh": "我們今晚前應該就能把票搞定。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "If you apologize first, I will ______ to negotiate on your behalf.",
+                "options": [
+                  "have",
+                  "must",
+                  "should",
+                  "might"
+                ],
+                "answerIndex": 0,
+                "tip": "will 後方不能接 must/should，須改用 have to。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "bit of a faff",
+              "lemma": "faff",
+              "pos": "n. phr.",
+              "zh": "有點麻煩折騰（英式）",
+              "collocation": "it's a bit of a faff",
+              "casual_alt": "a hassle",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G08",
+              "why_used_zh": "道地英式口語，形容瑣碎又耗神的準備。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "chuffed",
+              "lemma": "chuffed",
+              "pos": "adj.",
+              "zh": "非常開心、滿意（英式）",
+              "collocation": "be chuffed to get...",
+              "casual_alt": "really pleased",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G08",
+              "why_used_zh": "曼徹斯特與英國職場常聽見的高興說法。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "headcount",
+              "lemma": "headcount",
+              "pos": "n.",
+              "zh": "員額、人力編制",
+              "collocation": "get headcount approved",
+              "casual_alt": "extra staff",
+              "reason_badge": "🔗 黃金搭配詞",
+              "grammar_node_id": "G08",
+              "why_used_zh": "多益與跨國企業談補人必考商務名詞。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "have it sorted",
+              "lemma": "sorted",
+              "pos": "adj.",
+              "zh": "搞定、處理妥當",
+              "collocation": "have everything sorted by...",
+              "casual_alt": "get it done",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G08",
+              "why_used_zh": "英澳職場收尾超高頻，聽起來俐落安心。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why is Theo nervous before his two o'clock meeting?",
+              "options": [
+                "He lost three Manchester client accounts last quarter.",
+                "He is unsure how to pitch his pay rise and staffing request.",
+                "London HQ canceled his annual appraisal at the last minute.",
+                "Caleb forgot to print page four of the sales report."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What does Theo worry London HQ might say if he asks for an 8% raise?",
+              "options": [
+                "That his Manchester team has too many coordinators.",
+                "That the first-quarter budget is currently frozen.",
+                "That Caleb should lead the regional accounts instead.",
+                "That his appraisal will be moved to spring."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What strategy does Caleb advise Theo to use?",
+              "options": [
+                "Open with 5% so HQ approves the request faster.",
+                "Apologize for taking time before showing revenue figures.",
+                "Start at 8% so 5% looks like a reasonable compromise.",
+                "Wait until spring to mention the three new accounts."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Appraisal Prep Notes",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Opening raise target: ",
+                "blank_answer": "eight",
+                "accepted_variants": [
+                  "8",
+                  "8%"
+                ],
+                "suffix": " percent",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "a bit of a faff",
+              "note_zh": "英式口語形容麻煩費事，對應 hassle。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "Mind you",
+              "note_zh": "英式轉折話語，用來補一句坦白心裡話。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "half two",
+              "note_zh": "英澳指 2:30（half past two），不是 1:30。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "a bit of a faff",
+              "meaning_zh": "有點折騰麻煩",
+              "tone_tag": "英式口語",
+              "plain_alt": "a bit of a hassle",
+              "prompt_en": "Did you switch banks online?",
+              "prompt_zh": "你在線上換銀行了嗎？",
+              "reply_en": "Yeah, uploading all the IDs was a bit of a faff.",
+              "reply_zh": "對啊，上傳一堆證件真的有點折騰。"
+            },
+            {
+              "phrase": "chuffed",
+              "meaning_zh": "超開心、很滿意",
+              "tone_tag": "英式日常",
+              "plain_alt": "really happy",
+              "prompt_en": "Did your proposal pass?",
+              "prompt_zh": "你的提案過了嗎？",
+              "reply_en": "It did—I'm honestly chuffed.",
+              "reply_zh": "過了，我真的超開心的。"
+            },
+            {
+              "phrase": "have it sorted",
+              "meaning_zh": "把事情處理妥當",
+              "tone_tag": "英澳職場",
+              "plain_alt": "get it fixed",
+              "prompt_en": "Is the slide deck ready for tomorrow?",
+              "prompt_zh": "明天的簡報準備好了嗎？",
+              "reply_en": "Almost—I'll have it sorted before five.",
+              "reply_zh": "快了，五點前我會全部搞定。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "bit of a faff",
+              "sound_hint": "/bɪtəvə fæf/",
+              "tip_zh": "of a 弱讀連成輕快的 /əvə/。"
+            },
+            {
+              "phrase": "Would it be",
+              "sound_hint": "/wʊdɪt bi/",
+              "tip_zh": "d 與 it 連讀，t 輕聲收住。"
+            },
+            {
+              "phrase": "have to",
+              "sound_hint": "/hæftə/",
+              "tip_zh": "v 清化成 f，to 弱讀成 /tə/。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "If I ask for",
+              "explanation_zh": "從準備開場白轉為擔心開價 8% 會碰壁。"
+            },
+            {
+              "signal": "Mind you",
+              "explanation_zh": "說完加薪數字後，順勢吐露其實更在意補人額度。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261224_2",
+        "savedAt": "2026-12-24",
+        "title": "Haggling Over a Cracked Dumbbell Clip in Johannesburg",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "約翰尼斯堡健身房教練（Hugo）與細心有條理的高中生學員（Alistair）",
+            "friction_or_goal": "訓練空檔聊起週末去二手市集殺價買啞鈴，卻發現卡榫有瑕疵該怎麼交涉",
+            "vibe": "犀利剖析、南非 × 澳洲自然生活感"
+          },
+          "title": "Haggling Over a Cracked Dumbbell Clip in Johannesburg",
+          "track": "CASUAL",
+          "level": "B2",
+          "register_tone": "生活剖析 · B2 · 南非 × 澳洲",
+          "grammar_ids": [
+            "G23"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Hugo",
+              "accent": "en-ZA",
+              "accent_label": "🇿🇦 南非"
+            },
+            "B": {
+              "name": "Alistair",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Got five minutes before my next client, Alistair—did you score those adjustable dumbbells at the Johannesburg weekend market? You looked keen as to haggle, though second-hand gear can be a trap if you rush.",
+              "zh": "我離下位學員還有五分鐘，Alistair——你週末在約翰尼斯堡二手市集有搶到那組可調式啞鈴嗎？看你當時超想殺價的，不過二手器材沒看仔細很容易踩雷喔。",
+              "cloze_words": [
+                "keen as",
+                "haggle",
+                "second-hand"
+              ],
+              "pronunciation_breakdown": "🎧 Got five 省去主詞；keen as 澳式連讀",
+              "portable_pattern": {
+                "grammar_tag": "#口語省略與議價",
+                "grammar_node_id": "G23",
+                "formula": "score + [戰利品] / keen as to + V",
+                "why_used_zh": "score 表划算搶到，keen as 是澳紐超熱血說法。",
+                "anti_literal_tip_zh": "「殺價」用 haggle，比 argue the price 道地。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "I scored a vintage lamp at the flea market.",
+                    "zh": "我在跳蚤市場搶到一盞復古檯燈。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Don't be shy to haggle over second-hand bikes.",
+                    "zh": "買二手腳踏車別害羞，可以殺價。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Shoppers often ______ over prices at outdoor second-hand markets.",
+                "options": [
+                  "haggle",
+                  "haggles",
+                  "haggling",
+                  "haggledly"
+                ],
+                "answerIndex": 0,
+                "tip": "主詞 shoppers 為複數，現在式用原形 haggle。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "I did grab them, and the price was lekker at first—until I noticed the tiny crack on the locking clip. That's the exact flaw by which the whole weight plate could slip mid-set, so I paused before handing over cash.",
+              "zh": "我有買到，一開始價格超讚——直到我看到固定卡榫上有條細裂痕。那就是整片槓片可能在訓練途中滑掉的關鍵瑕疵，所以我掏錢前先停手了。",
+              "cloze_words": [
+                "lekker",
+                "flaw",
+                "by which"
+              ],
+              "pronunciation_breakdown": "🎧 locking clip 連讀；by which 語氣停頓強調",
+              "portable_pattern": {
+                "grammar_tag": "#G23介係詞加which",
+                "grammar_node_id": "G23",
+                "formula": "the flaw + by which + S + could V",
+                "why_used_zh": "by which 精準交代「透過這個瑕疵會引發的風險」。",
+                "anti_literal_tip_zh": "南非口語 lekker 就是超棒、超划算的意思。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "That is the exact step by which errors enter the sheet.",
+                    "zh": "那就是錯誤混進表格的那個關鍵步驟。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "Check the latch by which the helmet locks shut.",
+                    "zh": "檢查一下安全帽扣緊的那個卡榫。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "That hairline crack is the flaw ______ which the clip could snap.",
+                "options": [
+                  "by",
+                  "who",
+                  "what",
+                  "where"
+                ],
+                "answerIndex": 0,
+                "tip": "G23 進階關係詞：表示「藉此／因而」用 by which。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Smart move checking the lock! Most stallholders only accept returns under conditions in which you spot the fault right at the table. Did he push back, or did you work out a fairer deal?",
+              "zh": "有檢查卡榫很聰明！大多數攤主只接受「當場發現瑕疵」的退換條件。他有跟你硬凹，還是你們談出比較合理的價錢？",
+              "cloze_words": [
+                "in which",
+                "spot the fault",
+                "work out"
+              ],
+              "pronunciation_breakdown": "🎧 in which 輕快銜接；work out 連讀 /wɜːrkaʊt/",
+              "portable_pattern": {
+                "grammar_tag": "#G23in_which限定條件",
+                "grammar_node_id": "G23",
+                "formula": "conditions + in which + S + V",
+                "why_used_zh": "in which 取代口語鬆散的 where，條理更銳利。",
+                "anti_literal_tip_zh": "「當場抓出瑕疵」用 spot the fault。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "We agreed on terms in which deposits remain refundable.",
+                    "zh": "我們談定了訂金可退還的條件。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "This is a market in which cash gets better discounts.",
+                    "zh": "這是個付現折扣比較好的市集。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Vendors only accept exchanges under terms ______ which defects are reported immediately.",
+                "options": [
+                  "in",
+                  "that",
+                  "who",
+                  "whose"
+                ],
+                "answerIndex": 0,
+                "tip": "G23：conditions / terms 後面常接 in which 表條件範圍。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "I stayed calm and showed him replacement clips cost eighty rand online. We reached a concession whereby he knocked a hundred rand off the tag, and he's messaging me just now with a spare collar he found at home.",
+              "zh": "我保持冷靜，給他看網購替換卡榫要八十蘭特。最後我們達成讓步，他直接折價一百蘭特，而且他剛剛才說要傳訊給我，說家裡找到一個備用鎖環。",
+              "cloze_words": [
+                "concession",
+                "whereby",
+                "just now"
+              ],
+              "pronunciation_breakdown": "🎧 knocked a hundred 連讀；just now 指等下",
+              "portable_pattern": {
+                "grammar_tag": "#G23whereby達成協議",
+                "grammar_node_id": "G23",
+                "formula": "reach a concession + whereby + S + V",
+                "why_used_zh": "whereby 專門用來說明協議、方案的「具體內容」。",
+                "anti_literal_tip_zh": "南非英語 just now 常指「待會兒／很快」，不一定是剛才。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "They signed a plan whereby fees drop after six months.",
+                    "zh": "他們簽了方案，約定六個月後調降費用。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "We made a deal whereby I cook and he washes up.",
+                    "zh": "我們說好我煮飯、他洗碗。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Both sides reached a compromise ______ the seller reduced the price.",
+                "options": [
+                  "whereby",
+                  "who",
+                  "whom",
+                  "whose"
+                ],
+                "answerIndex": 0,
+                "tip": "G23：說明協議或妥協的具體機制，選 whereby。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "haggle",
+              "lemma": "haggle",
+              "pos": "v.",
+              "zh": "討價還價、殺價",
+              "collocation": "haggle over the price",
+              "casual_alt": "bargain",
+              "reason_badge": "✨ 替換平庸詞",
+              "grammar_node_id": "G23",
+              "why_used_zh": "比 bargain 更生動描寫市集來回議價。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "lekker",
+              "lemma": "lekker",
+              "pos": "adj.",
+              "zh": "超讚、超划算（南非口語）",
+              "collocation": "a lekker deal",
+              "casual_alt": "awesome / great",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G23",
+              "why_used_zh": "南非英語最具代表性的萬用正面形容詞。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "concession whereby",
+              "lemma": "whereby",
+              "pos": "adv.",
+              "zh": "藉此約定……的讓步",
+              "collocation": "reach a concession whereby...",
+              "casual_alt": "deal where",
+              "reason_badge": "📐 句型升級公式",
+              "grammar_node_id": "G23",
+              "why_used_zh": "G23 雅思高分連接詞，精準交代協議條款。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "knocked a hundred rand off",
+              "lemma": "knock off",
+              "pos": "phr. v.",
+              "zh": "折價、從標價扣掉",
+              "collocation": "knock 10% off the price",
+              "casual_alt": "gave a discount",
+              "reason_badge": "💬 母語口頭禪",
+              "grammar_node_id": "G23",
+              "why_used_zh": "母語者談殺價折扣最常用的動詞片語。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Alistair hesitate before paying for the dumbbells?",
+              "options": [
+                "The seller refused to accept cash at the stall.",
+                "He spotted a small crack on the locking clip.",
+                "The weights were heavier than he expected.",
+                "Hugo advised him to buy new ones online instead."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "How did Alistair convince the seller to lower the price?",
+              "options": [
+                "He threatened to leave a bad online review.",
+                "He showed the online price of replacement clips.",
+                "He offered to buy two more sets of weights.",
+                "He asked Hugo to call the market manager."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What extra item is the seller planning to follow up about?",
+              "options": [
+                "A gym membership voucher.",
+                "A spare collar found at home.",
+                "A written one-year warranty.",
+                "A second dumbbell handle."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Spoken Idioms & G23 Dictation",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Very eager (AU): ",
+                "blank_answer": "keen as",
+                "accepted_variants": [
+                  "keen as"
+                ],
+                "suffix": " to haggle.",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "The flaw ",
+                "blank_answer": "by which",
+                "accepted_variants": [
+                  "by which"
+                ],
+                "suffix": " the plate could slip.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Conditions ",
+                "blank_answer": "in which",
+                "accepted_variants": [
+                  "in which"
+                ],
+                "suffix": " you spot the fault.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "A concession ",
+                "blank_answer": "whereby",
+                "accepted_variants": [
+                  "whereby"
+                ],
+                "suffix": " he knocked 100 rand off.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "keen as",
+              "note_zh": "澳紐口語省略後面名詞，直接連讀成 keen-as。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "conditions in which",
+              "note_zh": "G23 精準引出退換貨前提條件。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "knocked a hundred rand off",
+              "note_zh": "口語表直接減價一百蘭特。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "knocked ... off",
+              "meaning_zh": "從標價直接折掉多少錢",
+              "tone_tag": "日常議價",
+              "plain_alt": "took ... off the price",
+              "prompt_en": "Did you pay full price for that scratched desk?",
+              "prompt_zh": "那張有刮痕的桌子你付原價嗎？",
+              "reply_en": "No way—the shop knocked twenty bucks off.",
+              "reply_zh": "怎麼可能，店家直接折了二十塊。"
+            },
+            {
+              "phrase": "keen as",
+              "meaning_zh": "超級有興趣、超期待",
+              "tone_tag": "澳紐口語",
+              "plain_alt": "really excited",
+              "prompt_en": "Coming to the Saturday market?",
+              "prompt_zh": "週六市集要一起去嗎？",
+              "reply_en": "Yeah, I'm keen as—let's go early.",
+              "reply_zh": "要啊，超想去，我們早點出門。"
+            },
+            {
+              "phrase": "spot the fault",
+              "meaning_zh": "當場看出瑕疵問題",
+              "tone_tag": "通用",
+              "plain_alt": "find the problem",
+              "prompt_en": "Why didn't you buy the second-hand lens?",
+              "prompt_zh": "你怎麼沒買那顆二手鏡頭？",
+              "reply_en": "Glad I checked—I spotted a fault on the focus ring.",
+              "reply_zh": "還好有檢查，我發現對焦環有瑕疵。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "work out",
+              "sound_hint": "/wɜːrkaʊt/",
+              "tip_zh": "k 與 out 連讀，像 workout。"
+            },
+            {
+              "phrase": "knocked a hundred",
+              "sound_hint": "/nɒktə ˈhʌndrəd/",
+              "tip_zh": "ed 發 /t/ 音，緊接弱讀 a。"
+            },
+            {
+              "phrase": "keen as",
+              "sound_hint": "/kiːnæz/",
+              "tip_zh": "n 與 as 連音，語氣上揚輕快。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "until I noticed",
+              "explanation_zh": "語氣從划算撿到寶瞬間轉折為發現卡榫裂痕。"
+            },
+            {
+              "signal": "We reached a concession whereby",
+              "explanation_zh": "從提出證據切入最後談妥折價與補零件。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261224_1",
+        "savedAt": "2026-12-24",
+        "title": "Ten Minutes to the Appraisal in Wellington",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "威靈頓重視步調的資深工程師（Ruby）與講求效率的新創 PM（Nadia）",
+            "friction_or_goal": "年度績效面談前十分鐘臨時被主管提前，兩人緊急對齊加薪與職責分工",
+            "vibe": "突發緊急中帶著紐澳職場互挺默契"
+          },
+          "episode_title": "Ten Minutes to the Appraisal in Wellington",
+          "mode": "single",
+          "register_tone": "職場微短劇 · B1 · 紐西蘭 × 澳洲",
+          "speakers": {
+            "A": {
+              "name": "Ruby",
+              "gender": "F",
+              "accent": "en-NZ",
+              "accent_label": "🇳🇿 紐西蘭"
+            },
+            "B": {
+              "name": "Nadia",
+              "gender": "F",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "target_words": [
+            "appraisal",
+            "workload",
+            "concession"
+          ],
+          "target_idioms": [
+            "duck out",
+            "sweet as"
+          ],
+          "grammar_ids": [
+            "G11"
+          ],
+          "core_idiom": {
+            "phrase": "duck out",
+            "zh_def": "暫時溜出去一下、抽身片刻（澳紐常用）",
+            "register_contrast": "普通平替：step out quickly",
+            "collocation_chunk": "duck out for five minutes"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "Sweet as",
+              "nuance_zh": "沒問題、讚喔（紐西蘭經典口語）",
+              "plain_alt": "all good / sounds great",
+              "collocation_chunk": "Sweet as, I'll send it now."
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "冷靜提醒",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Nadia, our VP just bumped your annual review up by twenty minutes—are your numbers ready, or should I grab us flat whites first?",
+              "zh": "Nadia，副總剛把妳的年度面談提前二十分鐘了——妳的數據準備好了嗎，還是我先去幫我們買兩杯小白咖啡？"
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "俐落急切",
+              "acting_cue_zh": "語速偏快有條理，重音放 Despite 和 appraisal",
+              "l2_anti_literal_hint": "Despite 後直接接名詞片語，絕不加動詞。",
+              "en": "Skip the coffee—I'll duck out after! Despite the sudden change, my appraisal sheet is ready, and it clearly shows my workload doubled this quarter.",
+              "zh": "咖啡先跳過，結束我再溜出去買！儘管時間突然改了，我的績效表都準備好了，上面清楚寫著我這季工作量翻倍。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "關切確認",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Good call. Are you pushing for the full ten percent raise, or keeping room to trade on project scope?",
+              "zh": "做得好。妳打算直接爭取完整的 10% 加薪，還是留點空間拿專案範圍來交換？"
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "果斷務實",
+              "acting_cue_zh": "語氣穩健，重音落在 Although、concession、During",
+              "l2_anti_literal_hint": "Although 接子句；During 接名詞，兩者別混用。",
+              "en": "Although I want ten percent, I'll offer a smart concession if they freeze pay: during Q1, someone else takes the client support queue.",
+              "zh": "雖然我想要 10%，但如果公司凍薪，我會提出聰明的讓步方案：第一季期間，客戶支援排程改交給別人接手。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "認可鼓勵",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Sweet as—that sounds super fair. Want me to ping HR so your updated scope note is in their inbox before you walk in?",
+              "zh": "超讚，聽起來非常公平。要我先敲一下人資，讓妳更新後的職責備忘在妳進門前就進他們信箱嗎？"
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "感激俐落",
+              "acting_cue_zh": "語氣轉輕快，重音放在 Because of",
+              "l2_anti_literal_hint": "Because of 接名詞片語 your help，不可接子句。",
+              "en": "Yes, please! Because of your quick help, I won't walk in empty-handed—let's grab those flat whites at three.",
+              "zh": "拜託了！多虧妳火速幫忙，我才不會空手進場——我們三點再去喝那杯小白咖啡。"
+            }
+          ],
+          "episode_summary": "威靈頓新創 PM Nadia 的年度績效面談被臨時提前二十分鐘，她在工程師 Ruby 協助下快速敲定「加薪或移轉客服排程」的談判底線。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Deal—first round of flat whites is on me once you nail that scope trade.",
+            "zh": "一言為定，等妳談成職責分工，第一輪小白咖啡我請客。"
+          },
+          "curated_picks": [
+            "appraisal",
+            "workload",
+            "concession",
+            "duck out",
+            "sweet as"
+          ]
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261224_1": {
+      "_angle_card": {
+        "tension": "各國大眾運輸雖加開班次、升級感應付費，但混合辦公讓固定通勤面孔變少，車廂裡的小習慣也在悄悄重組",
+        "tone": "觀察敏銳又帶生活溫度的文化專欄，不說教"
+      },
+      "title": "New Timetables, Fewer Familiar Faces: How City Commuters Adapt in Transit",
+      "track": "DAILY",
+      "level": "B1",
+      "register_tone": "文化專欄 · B1 · 細膩觀察",
+      "grammar_ids": [
+        "G11"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Despite fresh rail upgrades across major cities,",
+            "the morning commute feels strangely different",
+            "from five years ago."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "儘管各大城市推出了新的鐵路升級， / 早上的通勤感覺莫名不同 / 跟五年前相比。",
+          "nat_zh": "儘管各大城市陸續升級鐵路，早上的通勤氣氛卻和五年前截然不同。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "On December 13, 2026, publicly owned UK rail operators",
+            "added over 700,000 extra seats a week,",
+            "including roughly 70 extra Northern trains",
+            "serving Manchester, Liverpool, and Sheffield."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "2026 年 12 月 13 日，英國國營鐵路營運商 / 每週新增超過七十萬個座位， / 包含大約七十班額外的北方線列車 / 服務曼徹斯特、利物浦與雪菲爾。",
+          "nat_zh": "2026 年 12 月 13 日，英國國營鐵路每週新增逾七十萬個座位，北方線也在曼徹斯特等城市加開約七十班車。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Nine days later, Paris transit officials unveiled 2027 plans",
+            "to roll out contactless tap payments",
+            "and unify metro, bus, and tram tickets."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "九天後，巴黎交通局公布了 2027 年計畫 / 要全面推出感應刷卡付費 / 並整合地鐵、公車與電車車票。",
+          "nat_zh": "九天後，巴黎交通單位也宣布 2027 年起導入感應付費並整合各式車票。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Although trains and ferries are full again,",
+            "the crowd inside them has quietly changed."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "雖然火車和渡輪再次坐滿了人， / 車廂裡的人群已經悄悄改變。",
+          "nat_zh": "雖然火車與渡輪又擠滿人，裡面的乘客組成卻悄悄換了模樣。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Because of hybrid schedules,",
+            "regulars rarely ride at the exact same hour",
+            "five mornings in a row."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "因為混合辦公排班， / 熟面孔很少在完全相同的時間搭車 / 連續五個早上。",
+          "nat_zh": "受混合辦公影響，固定通勤族很少再連續五天都在同一班車碰頭。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "A December 2026 transit report noted",
+            "that occasional travelers now make up",
+            "a far larger share of bus, rail, and ferry passengers."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "一份 2026 年 12 月的交通報告指出 / 偶爾搭車的旅客現在佔了 / 公車、鐵路與渡輪乘客中大得多的比例。",
+          "nat_zh": "2026 年 12 月的交通報告指出，非固定搭車的旅客在各類大眾運輸佔比大幅提高。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "During a 25-minute crossing on New York's free Staten Island Ferry,",
+            "tourists snap harbour photos",
+            "while office workers guard the same corner benches."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在紐約免費史坦頓島渡輪 25 分鐘的航程期間， / 觀光客拍著港口照片 / 而上班族守著同樣的角落長椅。",
+          "nat_zh": "在紐約免費的史坦頓島渡輪上，觀光客忙著拍海景，上班族則默默守住慣坐的角落長椅。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Because every ride feels slightly less predictable,",
+            "commuters have built tiny personal habits",
+            "to anchor the trip."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "因為每趟車程感覺稍微沒那麼可預測， / 通勤族已經建立起微小的個人習慣 / 來穩住這段旅程。",
+          "nat_zh": "正因為每趟車程變數變多，通勤族紛紛養出固定小習慣來安頓自己。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "In London, some riders still stand by the third door",
+            "so they exit right beside the escalator."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "在倫敦，有些乘客仍站在第三扇門旁 / 好讓他們出車廂剛好在手扶梯旁邊。",
+          "nat_zh": "在倫敦，有人依然習慣站第三個車門，一出門就對準手扶梯。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "In Tokyo or Taipei, passengers tuck backpacks in front",
+            "and finish one podcast chapter",
+            "before the doors slide open."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "在東京或台北，乘客會把後背包背到胸前 / 並聽完一集 Podcast 章節 / 在車門滑開之前。",
+          "nat_zh": "在東京或台北，大家會把背包背胸前，趁車門滑開前聽完一段 Podcast。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "While technology keeps speeding up the fare gates,",
+            "those quiet rituals remain",
+            "how people claim a calm pocket of time."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "雖然科技持續加快驗票閘門速度， / 那些安靜的小儀式依然是 / 人們替自己搶下一小段平靜時間的方式。",
+          "nat_zh": "儘管閘門愈刷愈快，這些安靜的小習慣仍是通勤族留給自己的喘息角落。",
+          "g": [
+            "G11"
+          ]
+        }
+      ],
+      "summary_zh": "歐美各大城市持續升級鐵路班次與感應付費，但混合辦公讓偶爾搭車的旅客大增，通勤族也靠各種車廂小習慣找回步調。",
+      "highlights": [
+        {
+          "expr": "contactless tap payments",
+          "lemma": "contactless",
+          "pos": "adj.",
+          "zh": "感應式刷卡付費",
+          "collocation": "roll out contactless payments",
+          "casual_alt": "tap to pay",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G11",
+          "why_used_zh": "多益與新聞高頻詞，指免插卡感應支付。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "occasional travelers",
+          "lemma": "occasional",
+          "pos": "adj.",
+          "zh": "偶爾搭車的旅客",
+          "collocation": "occasional travelers / riders",
+          "casual_alt": "people who ride sometimes",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G11",
+          "why_used_zh": "精準對比每天搭車的 regular commuters。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "anchor the trip",
+          "lemma": "anchor",
+          "pos": "v.",
+          "zh": "穩住行程步調",
+          "collocation": "anchor the morning routine",
+          "casual_alt": "make the trip feel steady",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G11",
+          "why_used_zh": "名詞當動詞用，比喻小習慣讓人安定。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "five mornings in a row",
+          "lemma": "in a row",
+          "pos": "phr.",
+          "zh": "連續五個早上",
+          "collocation": "three days in a row",
+          "casual_alt": "five days straight",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G11",
+          "why_used_zh": "比 continuously 更口語自然。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "fare gates",
+          "lemma": "fare gate",
+          "pos": "n.",
+          "zh": "驗票閘門",
+          "collocation": "pass through the fare gates",
+          "casual_alt": "ticket machines",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G11",
+          "why_used_zh": "捷運與鐵路進站刷卡閘門的標準說法。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "calm pocket of time",
+          "lemma": "pocket of time",
+          "pos": "n. phr.",
+          "zh": "一小段平靜的空檔",
+          "collocation": "find a quiet pocket of time",
+          "casual_alt": "short quiet break",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G11",
+          "why_used_zh": "專欄愛用畫面詞，指夾縫中的片刻喘息。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你每天通勤搭車時，有沒有固定會做的小習慣（例如站特定車門或聽 Podcast）？",
+      "read_to_speak_starter": "Despite the morning rush, I always [習慣] during my commute because [理由].",
+      "read_to_speak_anti_literal_zh": "「驗票閘門」別直譯 check ticket door，標準說法是 fare gate。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "What major change did UK publicly owned rail operators introduce on December 13, 2026?",
+          "options": [
+            "They replaced all paper tickets with free ferry passes.",
+            "They added more than 700,000 weekly train seats.",
+            "They banned backpacks on northern commuter routes.",
+            "They closed stations across Manchester and Liverpool."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 1,
+          "evidence_quote": "added over 700,000 extra seats a week, including roughly 70 extra Northern trains",
+          "logic_explanation_zh": "原文寫英國國營鐵路於 12/13 每週新增逾七十萬個座位。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "Why do commuters see fewer familiar faces on the same morning train?",
+          "options": [
+            "Ticket prices doubled after contactless gates arrived.",
+            "Hybrid work schedules mean regulars no longer ride five days straight.",
+            "Most office workers switched permanently to private cars.",
+            "Ferry crossings now take twice as long as before."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 4,
+          "evidence_quote": "Because of hybrid schedules, regulars rarely ride at the exact same hour five mornings in a row.",
+          "logic_explanation_zh": "混合辦公排班讓熟面孔不再連續五天同時段搭車。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "According to paragraph 3, what purpose do small commuter habits serve?",
+          "options": [
+            "They help riders avoid paying peak-hour fares.",
+            "They create a calm, predictable moment during an unpredictable trip.",
+            "They speed up boarding times for ferry crews.",
+            "They encourage strangers to chat more on crowded trains."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 10,
+          "evidence_quote": "those quiet rituals remain how people claim a calm pocket of time.",
+          "logic_explanation_zh": "小習慣讓通勤族在變動的車程中保有一段安穩時間。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 0,
+          "grammar_tag": "#G11Despite接名詞片語",
+          "formula": "Despite + [名詞片語], S + V",
+          "core_trunk_en": "The morning commute feels different.",
+          "core_trunk_zh": "早上的通勤感覺不一樣了。",
+          "sentence_evolution": {
+            "basic_version": "Cities upgraded trains, but commuting feels different.",
+            "upgrade_steps_zh": [
+              "① 用 Despite + 名詞片語壓縮背景，比 Although 句更精煉。",
+              "② 補上 strangely different from five years ago 拉出時間對比。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Despite fresh rail upgrades across major cities,",
+              "zh": "儘管大城市推出新的鐵路升級",
+              "role": "connector"
+            },
+            {
+              "en": "the morning commute feels strangely different",
+              "zh": "早上通勤感覺莫名不同",
+              "role": "core"
+            },
+            {
+              "en": "from five years ago.",
+              "zh": "和五年前相比",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "多益最愛考 Despite 後面只能接名詞，絕不能接子句。",
+          "anti_literal_tip_zh": "別寫 Despite cities upgraded，要接名詞。",
+          "grammar_tip_zh": "G11：無動詞名詞片語選 Despite；有動詞選 Although。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Despite the tight schedule, the team shipped the update on Friday.",
+              "zh": "儘管行程很緊，團隊仍在週五如期推出更新。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "grammar_tag": "#G11Because_of接名詞",
+          "formula": "Because of + [N], S + rarely + V",
+          "core_trunk_en": "Regulars rarely ride at the same hour.",
+          "core_trunk_zh": "固定通勤族很少在同一時間搭車。",
+          "sentence_evolution": {
+            "basic_version": "People have hybrid work, so they do not ride daily.",
+            "upgrade_steps_zh": [
+              "① 把原因收成名詞片語 Because of hybrid schedules。",
+              "② 加上 five mornings in a row 讓畫面更具體。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Because of hybrid schedules,",
+              "zh": "因為混合辦公排班",
+              "role": "connector"
+            },
+            {
+              "en": "regulars rarely ride at the exact same hour",
+              "zh": "熟面孔很少在完全同時間搭車",
+              "role": "core"
+            },
+            {
+              "en": "five mornings in a row.",
+              "zh": "連續五個早上",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "對照後文 Because + 子句，練習兩者差異。",
+          "anti_literal_tip_zh": "「連續五天」說 five days in a row。",
+          "grammar_tip_zh": "G11：Because of 是介係詞片語，後方不可出現動詞。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Because of the sudden rain, the ferry ran ten minutes behind schedule.",
+              "zh": "因為突然下大雨，渡輪晚了十分鐘開船。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 6,
+          "grammar_tag": "#G11During對比While",
+          "formula": "During + [N], S1 + V1 + while + S2 + V2",
+          "core_trunk_en": "Tourists snap photos while workers guard benches.",
+          "core_trunk_zh": "觀光客拍照，上班族守著長椅。",
+          "sentence_evolution": {
+            "basic_version": "On the ferry, tourists take photos and workers sit in corners.",
+            "upgrade_steps_zh": [
+              "① 用 During + 25-minute crossing 精準界定時間段。",
+              "② 用 while 連接兩個完整子句，呈現鮮明對比。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "During a 25-minute crossing on New York's free Staten Island Ferry,",
+              "zh": "在紐約免費渡輪 25 分鐘航程期間",
+              "role": "connector"
+            },
+            {
+              "en": "tourists snap harbour photos",
+              "zh": "觀光客拍著港口照片",
+              "role": "core"
+            },
+            {
+              "en": "while office workers guard the same corner benches.",
+              "zh": "而上班族守著同樣的角落長椅",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "同一句示範 During（介係詞＋名詞）與 while（連接詞＋子句）。",
+          "anti_literal_tip_zh": "別寫 During the ferry crosses，用名詞。",
+          "grammar_tip_zh": "G11：During 接名詞期間；while 接完整子句或表對比。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "During the lunch break, designers sketched ideas while engineers checked logs.",
+              "zh": "午休期間，設計師畫草圖，工程師則查系統紀錄。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Despite fresh rail upgrades across major cities, the morning commute feels strangely different from five years ago. On December 13, 2026, publicly owned UK rail operators added over 700,000 extra seats a week, including roughly 70 extra Northern trains serving Manchester, Liverpool, and Sheffield. Nine days later, Paris transit officials unveiled 2027 plans to roll out contactless tap payments and unify metro, bus, and tram tickets.",
+          "zh": "儘管各大城市陸續升級鐵路，早上的通勤氣氛卻和五年前截然不同。2026 年 12 月 13 日，英國國營鐵路每週新增逾七十萬個座位，北方線也在曼徹斯特等城市加開約七十班車。九天後，巴黎交通單位也宣布 2027 年起導入感應付費並整合各式車票。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Although trains and ferries are full again, the crowd inside them has quietly changed. Because of hybrid schedules, regulars rarely ride at the exact same hour five mornings in a row. A December 2026 transit report noted that occasional travelers now make up a far larger share of bus, rail, and ferry passengers. During a 25-minute crossing on New York's free Staten Island Ferry, tourists snap harbour photos while office workers guard the same corner benches.",
+          "zh": "雖然火車與渡輪又擠滿人，裡面的乘客組成卻悄悄換了模樣。受混合辦公影響，固定通勤族很少再連續五天都在同一班車碰頭。2026 年 12 月的交通報告指出，非固定搭車的旅客在各類大眾運輸佔比大幅提高。在紐約免費的史坦頓島渡輪上，觀光客忙著拍海景，上班族則默默守住慣坐的角落長椅。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Because every ride feels slightly less predictable, commuters have built tiny personal habits to anchor the trip. In London, some riders still stand by the third door so they exit right beside the escalator. In Tokyo or Taipei, passengers tuck backpacks in front and finish one podcast chapter before the doors slide open. While technology keeps speeding up the fare gates, those quiet rituals remain how people claim a calm pocket of time.",
+          "zh": "正因為每趟車程變數變多，通勤族紛紛養出固定小習慣來安頓自己。在倫敦，有人依然習慣站第三個車門，一出門就對準手扶梯。在東京或台北，大家會把背包背胸前，趁車門滑開前聽完一段 Podcast。儘管閘門愈刷愈快，這些安靜的小習慣仍是通勤族留給自己的喘息角落。"
+        }
+      ],
+      "word_count": 215,
+      "vocab_glossary": [
+        {
+          "t": "contactless tap payments",
+          "l": "contactless",
+          "pos": "adj.",
+          "zh": "感應式刷卡付費",
+          "hl": 1
+        },
+        {
+          "t": "occasional travelers",
+          "l": "occasional",
+          "pos": "adj.",
+          "zh": "偶爾搭車的旅客",
+          "hl": 1
+        },
+        {
+          "t": "anchor the trip",
+          "l": "anchor",
+          "pos": "v.",
+          "zh": "穩住行程步調",
+          "hl": 1
+        },
+        {
+          "t": "five mornings in a row",
+          "l": "in a row",
+          "pos": "phr.",
+          "zh": "連續五個早上",
+          "hl": 1
+        },
+        {
+          "t": "fare gates",
+          "l": "fare gate",
+          "pos": "n.",
+          "zh": "驗票閘門",
+          "hl": 1
+        },
+        {
+          "t": "calm pocket of time",
+          "l": "pocket of time",
+          "pos": "n. phr.",
+          "zh": "一小段平靜的空檔",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261224_2": {
+      "_angle_card": {
+        "tension": "客戶中途不斷追加需求卻不加預算，專案團隊得在不傷合作關係的前提下守住邊界",
+        "tone": "冷靜專業的雅思職場論述，善用被動語態柔化衝突、用主動語態釐清責任"
+      },
+      "title": "Holding the Line Politely: Managing Unfunded Scope Creep Without Losing Clients",
+      "track": "IELTS",
+      "level": "B2",
+      "register_tone": "職場論述 · B2 · 客觀策略",
+      "grammar_ids": [
+        "G04"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "In agency and consulting work,",
+            "few conversations are dreaded more",
+            "than telling an enthusiastic client",
+            "that a new request cannot be absorbed under the current fee."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在代理商與顧問業裡， / 很少有對話比這更讓人害怕 / 比告訴一位熱心的客戶 / 一項新需求無法在現行費用下被吸收。",
+          "nat_zh": "在代理與顧問業中，最讓人頭痛的莫過於告訴興致勃勃的客戶：新需求無法含在原預算裡。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Midway through a project,",
+            "extra landing pages, custom reports, or urgent revisions",
+            "are often introduced as minor favours."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "在專案進行到一半時， / 額外的到達頁、客製報表或緊急修改 / 常被包裝成小忙提出來。",
+          "nat_zh": "專案做到一半，額外網頁、客製報表或急件修改常被說成只是「順手幫個小忙」。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "When these additions are accepted informally",
+            "to preserve goodwill,",
+            "profit margins shrink",
+            "and delivery schedules are quietly stretched beyond repair."
+          ],
+          "core_idx": [
+            2,
+            3
+          ],
+          "lit_zh": "當這些追加項目被非正式地接受 / 為了維持好感， / 利潤率會縮水 / 而交付時程也被悄悄拉長到無法挽回。",
+          "nat_zh": "一旦為了顧及交情就口頭答應，不僅利潤縮水，交付時程也會悄悄被拖垮。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Seasoned project managers rarely reject these requests",
+            "with a flat refusal."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "老練的專案經理很少拒絕這些要求 / 用一句生硬的回絕。",
+          "nat_zh": "經驗豐富的專案經理很少直接一口回絕。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Instead, the original contract is referenced",
+            "as a neutral anchor",
+            "rather than a personal complaint."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "相反地，原合約會被拿來引用 / 作為一個中立的基準點 / 而不是私人的抱怨。",
+          "nat_zh": "他們會把原本的合約當作中立基準拿出來對照，而不是把話講成私人抱怨。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "By framing the limitation around agreed resources,",
+            "the team avoids accusing the client of pushing boundaries."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "藉由把限制框在已講好的資源上， / 團隊避免了指責客戶得寸進尺。",
+          "nat_zh": "把限制歸因於既定資源，團隊就能避免聽起來像在指責客戶越界。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "For instance, an account lead might explain",
+            "that every engineering hour has already been allocated",
+            "to the core features stipulated in Phase One."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "舉例來說，客戶經理可能會解釋 / 每一小時的工程工時都已經被分配完 / 給第一階段明訂的核心功能。",
+          "nat_zh": "例如客戶經理可以說明，目前所有工程工時都已全數排給第一階段明訂的核心功能。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Once the constraint is stated calmly,",
+            "constructive trade-offs should be offered immediately."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "一旦限制被冷靜地說出來， / 有建設性的取捨方案應該立刻被提出。",
+          "nat_zh": "冷靜講完限制後，應該馬上端出有建設性的取捨選項。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Typically, clients are given two transparent paths:",
+            "either an existing deliverable is swapped out",
+            "to keep the fee unchanged,",
+            "or the new feature is priced as a separate Phase Two amendment."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "通常，客戶會得到兩條透明的路： / 要嘛把一項既有交付物替換掉 / 以維持費用不變， / 要嘛把新功能計價為獨立的第二階段增補。",
+          "nat_zh": "通常會給客戶兩個透明選項：替換掉某個既有項目以維持原價，或另開第二階段增補報價。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "This approach shifts the decision back to the buyer,",
+            "who can then weigh urgency against cost",
+            "without feeling cornered."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這個做法把決定權交回給買方， / 對方就能權衡急迫性與成本 / 而不會覺得被逼到牆角。",
+          "nat_zh": "這套做法把選擇權還給客戶，讓他們自己衡量急迫性與預算，而不會感到被刁難。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Over time, firms that practise disciplined scope control",
+            "earn stronger respect than those",
+            "that say yes to everything and miss deadlines."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "久而久之，落實嚴謹範疇控管的公司 / 比那些公司贏得更多尊重 / 那些什麼都答應卻錯過死線的。",
+          "nat_zh": "長遠來看，守住需求邊界的團隊，遠比來者不拒卻頻頻延期的公司更受尊重。",
+          "g": [
+            "G04"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "When clear boundaries are maintained consistently,",
+            "trust is strengthened rather than damaged."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "當清楚的界線被一致地維持， / 信任會被強化而非受損。",
+          "nat_zh": "只要界線維持得一致且清楚，雙方的信任只會更穩，不會受損。",
+          "g": [
+            "G04"
+          ]
+        }
+      ],
+      "summary_zh": "面對客戶臨時加需求卻不加預算，與其硬碰硬拒絕，不如引用原合約並提供「替換既有項目」或「另行報價」兩條透明選項。",
+      "highlights": [
+        {
+          "expr": "absorbed under the current fee",
+          "lemma": "absorb",
+          "pos": "v.",
+          "zh": "含括在現行費用內自行吸收",
+          "collocation": "absorb extra costs",
+          "casual_alt": "included for free",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "商務必備動詞，指不加價自行承擔額外成本。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "flat refusal",
+          "lemma": "flat refusal",
+          "pos": "n. phr.",
+          "zh": "一口回絕、生硬拒絕",
+          "collocation": "meet with a flat refusal",
+          "casual_alt": "saying straight no",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "flat 在這裡指「毫無轉圜餘地的」。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "allocated",
+          "lemma": "allocate",
+          "pos": "v.",
+          "zh": "分配（工時、預算、資源）",
+          "collocation": "hours have been allocated to...",
+          "casual_alt": "assigned",
+          "reason_badge": "🔗 黃金搭配詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "多益與雅思商務高頻動詞，配被動語態超常用。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "stipulated",
+          "lemma": "stipulate",
+          "pos": "v.",
+          "zh": "（合約中）明文規定",
+          "collocation": "features stipulated in the contract",
+          "casual_alt": "written down",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "C1 正式合約用語，精準表達白紙黑字的條款。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "swapped out",
+          "lemma": "swap out",
+          "pos": "phr. v.",
+          "zh": "替換掉、以物易物置換",
+          "collocation": "swap out an existing item",
+          "casual_alt": "replace",
+          "reason_badge": "💬 母語口頭禪",
+          "grammar_node_id": "G04",
+          "why_used_zh": "職場專案討論「換掉原本項目」最自然說法。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "feeling cornered",
+          "lemma": "corner",
+          "pos": "v.",
+          "zh": "覺得被逼到牆角、沒有退路",
+          "collocation": "without feeling cornered",
+          "casual_alt": "feeling trapped",
+          "reason_badge": "✨ 替換平庸詞",
+          "grammar_node_id": "G04",
+          "why_used_zh": "畫面感極強，形容談判時對方被逼急的感受。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果客戶或主管臨時加工作但死線不變，你會怎麼委婉提出交換條件？",
+      "read_to_speak_starter": "Since our hours are already allocated to [原項目], we could either [選項A] or [選項B].",
+      "read_to_speak_anti_literal_zh": "「自行吸收成本」別直譯 eat the cost（太口語），正式講 absorb the cost。",
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "According to the passage, experienced project managers usually turn down unfunded client requests with a direct, firm refusal.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "Cannot be determined"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "Seasoned project managers rarely reject these requests with a flat refusal.",
+          "logic_explanation_zh": "原文寫老練的 PM「很少」用生硬回絕，因此為 FALSE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "Why does referencing the original contract help during scope negotiations?",
+          "options": [
+            "It lets the agency charge penalty fees automatically.",
+            "It frames the boundary as an agreed standard instead of a personal complaint.",
+            "It allows junior staff to avoid speaking with clients directly.",
+            "It guarantees that Phase Two will always be approved."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 4,
+          "evidence_quote": "the original contract is referenced as a neutral anchor rather than a personal complaint.",
+          "logic_explanation_zh": "把合約當成中立基準，可避免聽起來像私人抱怨。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "TFNG",
+          "question": "Most agencies offer a 15 percent discount when clients agree to move new requests to Phase Two.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "Cannot be determined"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 8,
+          "evidence_quote": "or the new feature is priced as a separate Phase Two amendment.",
+          "logic_explanation_zh": "文章未提及第二階段提供折扣，故為 NOT GIVEN。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 0,
+          "grammar_tag": "#G04雙重被動柔化語氣",
+          "formula": "few N + are p.p. + than + V-ing + that S + cannot be p.p.",
+          "core_trunk_en": "Few conversations are dreaded more.",
+          "core_trunk_zh": "很少有對話更讓人害怕。",
+          "sentence_evolution": {
+            "basic_version": "People hate telling clients we cannot do free work.",
+            "upgrade_steps_zh": [
+              "① 改用被動 are dreaded 讓語氣客觀，不指涉特定個人。",
+              "② 受詞子句用 cannot be absorbed under the current fee，專業又委婉。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "In agency and consulting work,",
+              "zh": "在代理與顧問業中",
+              "role": "modifier"
+            },
+            {
+              "en": "few conversations are dreaded more",
+              "zh": "很少有對話更讓人頭痛",
+              "role": "core"
+            },
+            {
+              "en": "than telling an enthusiastic client that a new request cannot be absorbed under the current fee.",
+              "zh": "比告知客戶新需求無法含在現行費用內",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "被動語態把焦點放在「制度與費用」，避免說成「我們不想做」。",
+          "anti_literal_tip_zh": "「含在原費用內」用 absorbed under the fee。",
+          "grammar_tip_zh": "G04：委婉表達限制時，用被動語態能大幅降低對立感。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Additional shipping fees cannot be absorbed under our standard quote.",
+              "zh": "額外運費無法包含在我們的標準報價內。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 6,
+          "grammar_tag": "#G04現在完成被動語態",
+          "formula": "S + has already been + p.p. + to + N",
+          "core_trunk_en": "Every engineering hour has already been allocated.",
+          "core_trunk_zh": "每一小時工時都已經被分配完了。",
+          "sentence_evolution": {
+            "basic_version": "We already used all our hours on Phase One.",
+            "upgrade_steps_zh": [
+              "① 把主詞換成 every engineering hour 搭配被動，語氣更客觀。",
+              "② 句尾補上過去分詞 stipulated in Phase One 點出合約依據。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "For instance, an account lead might explain",
+              "zh": "例如客戶經理可能會解釋",
+              "role": "core"
+            },
+            {
+              "en": "that every engineering hour has already been allocated",
+              "zh": "每一小時工程工時都已分配完畢",
+              "role": "modifier"
+            },
+            {
+              "en": "to the core features stipulated in Phase One.",
+              "zh": "給第一階段明訂的核心功能",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "every 配單數與被動，展現職場客觀感。",
+          "anti_literal_tip_zh": "別說 We have no time for you，改說工時已被分配最得體。",
+          "grammar_tip_zh": "G04：has already been + p.p. 強調資源早已排滿的既成事實。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The Q3 budget has already been allocated to the regional launch.",
+              "zh": "第三季預算已經全數分配給區域上市案了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "#G04被動語態呈現選項",
+          "formula": "S + are given + N: either A is p.p., or B is p.p.",
+          "core_trunk_en": "Clients are given two transparent paths.",
+          "core_trunk_zh": "客戶會獲得兩條透明選項。",
+          "sentence_evolution": {
+            "basic_version": "We give clients two choices: swap an item or pay more.",
+            "upgrade_steps_zh": [
+              "① 改以 clients 為焦點主詞（are given），突出客戶擁有選擇權。",
+              "② 冒號後用兩個對稱被動句，結構工整俐落。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Typically, clients are given two transparent paths:",
+              "zh": "通常客戶會拿到兩條透明選項：",
+              "role": "core"
+            },
+            {
+              "en": "either an existing deliverable is swapped out to keep the fee unchanged,",
+              "zh": "要嘛替換掉既有項目以維持原價",
+              "role": "connector"
+            },
+            {
+              "en": "or the new feature is priced as a separate Phase Two amendment.",
+              "zh": "要嘛將新功能另計為第二階段增補",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "雅思高分寫作善用「被動語態＋平行結構」條理分明列出方案。",
+          "anti_literal_tip_zh": "「維持費用不變」用 keep the fee unchanged 最自然。",
+          "grammar_tip_zh": "G04：聚焦在受惠者 clients 時，用 are given 比 we give 更流暢。",
+          "portable_examples": [
+            {
+              "scene": "學術",
+              "en": "Applicants are given two options: either submit online, or mail certified copies.",
+              "zh": "申請者有兩個選項：線上送件，或郵寄認證影本。"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "In agency and consulting work, few conversations are dreaded more than telling an enthusiastic client that a new request cannot be absorbed under the current fee. Midway through a project, extra landing pages, custom reports, or urgent revisions are often introduced as minor favours. When these additions are accepted informally to preserve goodwill, profit margins shrink and delivery schedules are quietly stretched beyond repair.",
+          "zh": "在代理與顧問業中，最讓人頭痛的莫過於告訴興致勃勃的客戶：新需求無法含在原預算裡。專案做到一半，額外網頁、客製報表或急件修改常被說成只是「順手幫個小忙」。一旦為了顧及交情就口頭答應，不僅利潤縮水，交付時程也會悄悄被拖垮。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Seasoned project managers rarely reject these requests with a flat refusal. Instead, the original contract is referenced as a neutral anchor rather than a personal complaint. By framing the limitation around agreed resources, the team avoids accusing the client of pushing boundaries. For instance, an account lead might explain that every engineering hour has already been allocated to the core features stipulated in Phase One.",
+          "zh": "經驗豐富的專案經理很少直接一口回絕。他們會把原本的合約當作中立基準拿出來對照，而不是把話講成私人抱怨。把限制歸因於既定資源，團隊就能避免聽起來像在指責客戶越界。例如客戶經理可以說明，目前所有工程工時都已全數排給第一階段明訂的核心功能。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Once the constraint is stated calmly, constructive trade-offs should be offered immediately. Typically, clients are given two transparent paths: either an existing deliverable is swapped out to keep the fee unchanged, or the new feature is priced as a separate Phase Two amendment. This approach shifts the decision back to the buyer, who can then weigh urgency against cost without feeling cornered.",
+          "zh": "冷靜講完限制後，應該馬上端出有建設性的取捨選項。通常會給客戶兩個透明選項：替換掉某個既有項目以維持原價，或另開第二階段增補報價。這套做法把選擇權還給客戶，讓他們自己衡量急迫性與預算，而不會感到被刁難。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Over time, firms that practise disciplined scope control earn stronger respect than those that say yes to everything and miss deadlines. When clear boundaries are maintained consistently, trust is strengthened rather than damaged.",
+          "zh": "長遠來看，守住需求邊界的團隊，遠比來者不拒卻頻頻延期的公司更受尊重。只要界線維持得一致且清楚，雙方的信任只會更穩，不會受損。"
+        }
+      ],
+      "word_count": 224,
+      "vocab_glossary": [
+        {
+          "t": "absorbed under the current fee",
+          "l": "absorb",
+          "pos": "v.",
+          "zh": "含括在現行費用內自行吸收",
+          "hl": 1
+        },
+        {
+          "t": "flat refusal",
+          "l": "flat refusal",
+          "pos": "n. phr.",
+          "zh": "一口回絕、生硬拒絕",
+          "hl": 1
+        },
+        {
+          "t": "allocated",
+          "l": "allocate",
+          "pos": "v.",
+          "zh": "分配（工時、預算、資源）",
+          "hl": 1
+        },
+        {
+          "t": "stipulated",
+          "l": "stipulate",
+          "pos": "v.",
+          "zh": "（合約中）明文規定",
+          "hl": 1
+        },
+        {
+          "t": "swapped out",
+          "l": "swap out",
+          "pos": "phr. v.",
+          "zh": "替換掉、以物易物置換",
+          "hl": 1
+        },
+        {
+          "t": "feeling cornered",
+          "l": "corner",
+          "pos": "v.",
+          "zh": "覺得被逼到牆角、沒有退路",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-23T13:11:23.037Z",
+  "lastUpdated": "2026-12-24T14:27:44.366Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -85,10 +85,38 @@
     "renegotiate",
     "courtesy",
     "align",
-    "unwritten"
+    "unwritten",
+    "commuter",
+    "timetable",
+    "fare",
+    "amend",
+    "flaw",
+    "haggle",
+    "appraisal",
+    "workload",
+    "scope creep",
+    "concession",
+    "transparent",
+    "stipulate"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Holding the Line Politely: Managing Unfunded Scope Creep Without Losing Clients",
+        "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
+        "savedAt": "2026-12-24",
+        "grammar_ids": [
+          "G04"
+        ]
+      },
+      {
+        "topic": "New Timetables, Fewer Familiar Faces: How City Commuters Adapt in Transit",
+        "topic_angle": "不同城市通勤族在電車或渡輪上的日常小習慣",
+        "savedAt": "2026-12-24",
+        "grammar_ids": [
+          "G11"
+        ]
+      },
       {
         "topic": "The Eve of the Pivot: Coordinating Cross-Department Briefings Under Sudden Shifts",
         "topic_angle": "跨部門簡報前一天突然改方向的分工協調",
@@ -207,6 +235,50 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Haggling Over a Cracked Dumbbell Clip in Johannesburg",
+        "topic_angle": "二手市集議價與買到瑕疵品的交涉",
+        "accent_pair": "za_au",
+        "setting_city": "Johannesburg",
+        "persona_dynamic": "健身房教練（25–35歲）（趕時間但保持禮貌） vs. 國高中生（15–18歲）（不疾不徐照步驟來）",
+        "vibe": "犀利剖析 (Investigative)",
+        "characters": [
+          "Hugo",
+          "Alistair"
+        ],
+        "regional_idioms": [
+          "keen as (en-AU)",
+          "lekker (en-ZA)",
+          "flat out (en-AU)",
+          "just now (en-ZA)"
+        ],
+        "savedAt": "2026-12-24",
+        "grammar_ids": [
+          "G23"
+        ]
+      },
+      {
+        "topic": "Rehearsing the Annual Appraisal in Manchester",
+        "topic_angle": "年度績效面談中的加薪與職責談判",
+        "accent_pair": "gb_au",
+        "setting_city": "Manchester",
+        "persona_dynamic": "資深業務總監（45歲左右）（比較容易緊張） vs. 剛報到的實習生（21–24歲）（愛開玩笑吐槽）",
+        "vibe": "英式冷幽默 (Dry Humor)",
+        "characters": [
+          "Theo",
+          "Caleb"
+        ],
+        "regional_idioms": [
+          "chuffed (en-GB)",
+          "sorted (en-GB)",
+          "ring a bell (en-GB)",
+          "bit of a faff (en-GB)"
+        ],
+        "savedAt": "2026-12-24",
+        "grammar_ids": [
+          "G08"
+        ]
+      },
       {
         "topic": "Yoga Mats and Unspoken Rules in Galway",
         "topic_angle": "健身房或社區瑜伽課的微妙社交規則",
@@ -480,6 +552,28 @@
     ],
     "drama": [
       {
+        "topic": "Ten Minutes to the Appraisal in Wellington",
+        "topic_angle": "年度績效面談中的加薪與職責談判",
+        "accent_pair": "nz_au",
+        "setting_city": "Wellington",
+        "persona_dynamic": "資深工程師（35–42歲）（重視儀式感與步調） vs. 新創 PM（28–34歲）（講求效率與時間）",
+        "vibe": "突發緊急 (Urgent Triage)",
+        "characters": [
+          "Ruby",
+          "Nadia"
+        ],
+        "regional_idioms": [
+          "sweet as (en-NZ)",
+          "keen (en-NZ)",
+          "heaps good (en-NZ)",
+          "duck out (en-AU)"
+        ],
+        "savedAt": "2026-12-24",
+        "grammar_ids": [
+          "G11"
+        ]
+      },
+      {
         "topic": "Equal Splits and Vet Receipts in Sydney",
         "topic_angle": "朋友聚餐各自點餐卻遇到 AA 制尷尬",
         "accent_pair": "au_ca",
@@ -616,24 +710,6 @@
   "grammarMapState": {},
   "grammarStats": {},
   "plannedQueue": [
-    {
-      "unitId": "u_20261223_2",
-      "grammarIds": [
-        "G11",
-        "G04",
-        "G08",
-        "G23"
-      ],
-      "dramaDomain": "workplace",
-      "l1AccentId": "gb_au",
-      "l2AccentId": "za_au",
-      "dramaAccentId": "nz_au",
-      "recycleWords": [
-        "straightforward",
-        "fortnightly",
-        "leverage"
-      ]
-    },
     {
       "unitId": "u_20261223_3",
       "grammarIds": [
