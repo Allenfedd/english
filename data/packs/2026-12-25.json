@@ -1,0 +1,2912 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_0_fatigue",
+      "word": "fatigue",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "Extreme physical or mental tiredness caused by prolonged effort or stimulation.",
+      "zhDef": "疲勞、倦怠（身心或視覺長期消耗）",
+      "collocation": "visual fatigue / decision fatigue",
+      "synonyms": "exhaustion",
+      "exampleEn": "Scrolling through identical clips for an hour quickly leads to visual fatigue.",
+      "exampleZh": "連續滑一小時大同小異的短影音，很快就會讓人產生視覺疲勞。",
+      "confusables": [
+        {
+          "word": "tiredness",
+          "diff_zh": "tiredness 偏日常想睡的累；fatigue 強調長期消耗或審美、決策倦怠。",
+          "wrong_en": "Too many pop-ups caused serious visual tiredness.",
+          "right_en": "Too many pop-ups caused serious visual fatigue."
+        }
+      ],
+      "upgrade_from": "tiredness",
+      "normKey": "fatigue",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_1_algorithm",
+      "word": "algorithm",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "A set of computer rules used to sort, recommend, or calculate information.",
+      "zhDef": "演算法",
+      "collocation": "recommendation algorithm / feed algorithm",
+      "synonyms": "",
+      "exampleEn": "The app's recommendation algorithm favors clips that hook viewers in two seconds.",
+      "exampleZh": "這款 App 的推薦演算法偏愛前兩秒就能抓住眼球的短片。",
+      "normKey": "algorithm",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_2_fragment",
+      "word": "fragment",
+      "pos": "v.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "To break something unified into smaller, disconnected pieces.",
+      "zhDef": "使碎裂、切碎（專注力／市場）",
+      "collocation": "fragment our attention / fragment the market",
+      "synonyms": "splinter",
+      "exampleEn": "Constant phone alerts fragment our attention throughout the workday.",
+      "exampleZh": "不停跳出的手機通知，會把我們一整天上班的專注力切得支離破碎。",
+      "upgrade_from": "break up",
+      "normKey": "fragment",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_3_scroll",
+      "word": "scroll",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "To move text or media up and down on a screen using a finger or mouse.",
+      "zhDef": "滑動螢幕、刷動態",
+      "collocation": "scroll through feeds / endless scrolling",
+      "synonyms": "",
+      "exampleEn": "She meant to check one message but ended up scrolling for half an hour.",
+      "exampleZh": "她本來只想看一則訊息，結果一滑就是半小時。",
+      "normKey": "scroll",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_4_onboarding",
+      "word": "onboarding",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "The process of integrating a new employee into a company's tools and culture.",
+      "zhDef": "新人入職引導流程",
+      "collocation": "effective onboarding / onboarding checklist",
+      "synonyms": "",
+      "exampleEn": "Smooth onboarding helps new hires contribute with confidence during week one.",
+      "exampleZh": "順暢的入職引導能讓新人在第一週就更有信心地投入工作。",
+      "confusables": [
+        {
+          "word": "orientation",
+          "diff_zh": "orientation 多指報到首日說明會；onboarding 涵蓋整個第一週到上手的長期引導。",
+          "wrong_en": "Our three-month orientation includes tool access and peer mentoring.",
+          "right_en": "Our three-month onboarding includes tool access and peer mentoring."
+        }
+      ],
+      "normKey": "onboarding",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_5_permission",
+      "word": "permission",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "Official approval or digital access rights granted to view or edit a resource.",
+      "zhDef": "許可；系統存取權限（常用複數）",
+      "collocation": "software permissions / grant permission",
+      "synonyms": "authorization",
+      "exampleEn": "IT updated her folder permissions before her first team meeting.",
+      "exampleZh": "IT 在她第一次團隊會議前，就把她的資料夾權限開通好了。",
+      "confusables": [
+        {
+          "word": "permit",
+          "diff_zh": "permit 作名詞指實體執照／通行證（如停車證）；抽象許可或系統權限用 permission。",
+          "wrong_en": "Ask the admin for cloud permit to edit this sheet.",
+          "right_en": "Ask the admin for cloud permission to edit this sheet."
+        }
+      ],
+      "normKey": "permission",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_6_sidelines",
+      "word": "sidelines",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "A position outside the main action where someone observes rather than participates.",
+      "zhDef": "場邊、局外（只能旁觀無法參與）",
+      "collocation": "watch from the sidelines / sit on the sidelines",
+      "synonyms": "",
+      "exampleEn": "Without login access, newcomers feel stuck watching projects from the sidelines.",
+      "exampleZh": "少了系統登入權限，新人會覺得自己被晾在場邊乾看專案進行。",
+      "normKey": "sidelines",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_7_outage",
+      "word": "outage",
+      "pos": "n.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "A period when a power supply, network, or software service stops working.",
+      "zhDef": "服務中斷、停電、系統當機",
+      "collocation": "partial outage / power outage",
+      "synonyms": "disruption",
+      "exampleEn": "A midnight billing outage affected three regional distributor accounts.",
+      "exampleZh": "一場午夜帳務系統中斷影響了三個區域經銷商帳戶。",
+      "confusables": [
+        {
+          "word": "shortage",
+          "diff_zh": "shortage 指物資或人力「短缺」；outage 專指電力、網路或系統「中斷當機」。",
+          "wrong_en": "The sudden server shortage locked everyone out of email.",
+          "right_en": "The sudden server outage locked everyone out of email."
+        }
+      ],
+      "normKey": "outage",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_8_patch",
+      "word": "patch",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "To apply a quick software fix to resolve a bug or technical error.",
+      "zhDef": "修補（程式漏洞／系統錯誤）",
+      "collocation": "patch a bug / patch the mapping rule",
+      "synonyms": "fix",
+      "exampleEn": "Engineers managed to patch the tax column error before the client call.",
+      "exampleZh": "工程師趕在客戶電話前成功修補了稅額欄位的錯誤。",
+      "normKey": "patch",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_9_shortcut",
+      "word": "shortcut",
+      "pos": "n.",
+      "level": "B1",
+      "track": "CASUAL",
+      "register": "口語",
+      "enDef": "A quicker route or faster method of getting somewhere or finishing a task.",
+      "zhDef": "捷徑、快速鍵",
+      "collocation": "take a shortcut / keyboard shortcut",
+      "synonyms": "",
+      "exampleEn": "The flat shortcut past the tennis courts shaves five minutes off the walk.",
+      "exampleZh": "經過網球場那條平路捷徑可以少走五分鐘。",
+      "normKey": "shortcut",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_10_acknowledge",
+      "word": "acknowledge",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "To show that you have received a message or accept that something is true.",
+      "zhDef": "回覆確認收到、承認",
+      "collocation": "acknowledge a message / acknowledge receipt",
+      "synonyms": "confirm",
+      "exampleEn": "A quick reply helps acknowledge a message when someone is waiting on you.",
+      "exampleZh": "有人在等你時，簡短回一句就能讓對方知道你收到訊息了。",
+      "confusables": [
+        {
+          "word": "admit",
+          "diff_zh": "admit 常帶有「勉強承認錯誤」的語氣；acknowledge 較中性，常用於「確認收到訊息／認可事實」。",
+          "wrong_en": "Please admit this email so we know you got the ticket.",
+          "right_en": "Please acknowledge this email so we know you got the ticket."
+        }
+      ],
+      "normKey": "acknowledge",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261225_11_understatement",
+      "word": "understatement",
+      "pos": "n.",
+      "level": "C1",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "A statement that describes something as much smaller or less serious than it really is.",
+      "zhDef": "輕描淡寫、保守說法（英式冷幽默常見）",
+      "collocation": "a classic understatement / be an understatement",
+      "synonyms": "",
+      "exampleEn": "Calling a morning billing crash 'lively' was a classic British understatement.",
+      "exampleZh": "把早上的帳務系統當機形容成「很熱鬧」，真是經典的英式輕描淡寫。",
+      "normKey": "understatement",
+      "addedDate": "2026-12-25",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-25",
+      "date": "2026-12-25",
+      "idbKey": "hist_grammar_drills_pack_2026-12-25",
+      "grammarIds": [
+        "G22",
+        "G13",
+        "G09",
+        "G12"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261225_1",
+        "savedAt": "2026-12-25",
+        "title": "The Fifteen-Second Blur: How Short-Video Feeds Quietly Exhaust Our Taste",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261225_1"
+      },
+      {
+        "id": "reading_20261225_2",
+        "savedAt": "2026-12-25",
+        "title": "Beyond the Welcome Email: How Day-One Tool Access and Team Lunches Shape Onboarding",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261225_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261225_1",
+        "savedAt": "2026-12-25",
+        "title": "Cutover Crisis on Wacker Drive: Patching the Billing Migration in Chicago",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "芝加哥分部直來直往的資深業務總監（Pippa，45歲）與剛報到、擅長委婉降溫的英國實習生（Clara，22歲）",
+            "friction_or_goal": "新舊帳務系統切換當場出包，兩人在客戶電話前緊急核對出錯原因並補救",
+            "vibe": "緊急救火中夾雜英式冷幽默與反差默契"
+          },
+          "title": "Cutover Crisis on Wacker Drive: Patching the Billing Migration in Chicago",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 10,
+          "register_tone": "職場實戰救火（美式明快直球 × 英式委婉冷幽默）",
+          "grammar_ids": [
+            "G09"
+          ],
+          "review_hits": [
+            "diplomatic"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Pippa",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Clara",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Clara, grab your laptop—the midnight cutover to our new billing platform just triggered a partial outage across three Midwest accounts. Our Chicago distributor called at eight-fifteen asking why their December invoice shows zero dollars. IT promised a smooth switch, yet the legacy export clearly failed to sync cleanly. Give me a quick read on what you're seeing on the staging dashboard.",
+              "zh": "Clara，快拿筆電——午夜切換到新帳務系統剛造成三個中西部帳戶局部中斷。我們芝加哥的經銷商八點十五分就打來問，為什麼十二月帳單顯示零元。IT 明明保證無縫切換，結果舊系統匯出明顯沒同步好。快跟我講一下你在測試後台看到什麼。",
+              "cloze_words": [
+                "partial outage",
+                "sync cleanly",
+                "quick read"
+              ],
+              "pronunciation_breakdown": "🎧 grab your 連讀；outage 重音在第一音節",
+              "portable_pattern": {
+                "grammar_tag": "#G09副詞修飾動詞",
+                "grammar_node_id": "G09",
+                "formula": "S + clearly + failed to + V + adv.",
+                "why_used_zh": "動詞後接副詞 cleanly 修飾動作狀態，別誤用形容詞 clean。",
+                "anti_literal_tip_zh": "「沒順利同步」別說 sync clean，副詞 cleanly 才合文法。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "The backup file failed to upload cleanly after the update.",
+                    "zh": "更新之後，備份檔沒有順利完整上傳。"
+                  },
+                  {
+                    "scene": "日常",
+                    "en": "The sliding door never closes cleanly in humid weather.",
+                    "zh": "這扇拉門一到潮濕天氣就關不順。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "After the overnight update, the legacy export failed to sync ______ with the new billing dashboard.",
+                "options": [
+                  "clean",
+                  "cleanly",
+                  "cleanliness",
+                  "cleaner"
+                ],
+                "answerIndex": 1,
+                "tip": "G09 修飾不及物動詞 sync 的方式，須選副詞 cleanly。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Right, I wouldn't call it a total disaster, though it's certainly keeping our morning lively. The tax column shifted one cell to the left during the overnight upload, so the system read every subtotal as blank. Fortunately, the raw order totals are still completely intact in the archive. If we patch that single mapping rule, the figures should recalculate accurately within ten minutes.",
+              "zh": "好，我倒不會說這是全面災難，雖然確實讓我們今早夠熱鬧的。昨晚匯入時稅額那一欄往左移了一格，系統就把所有小計都讀成空白。幸好原始訂單金額在封存檔裡完全沒壞。只要修補那條對應規則，數字應該十分鐘內就能準確重算。",
+              "cloze_words": [
+                "total disaster",
+                "completely intact",
+                "recalculate accurately"
+              ],
+              "pronunciation_breakdown": "🎧 wouldn't call 弱讀 t；intact 重音在第二音節",
+              "portable_pattern": {
+                "grammar_tag": "#G09副詞修飾形容詞",
+                "grammar_node_id": "G09",
+                "formula": "S + are + still + adv. + adj.",
+                "why_used_zh": "be 動詞後接形容詞 intact，前面再用副詞 completely 修飾程度。",
+                "anti_literal_tip_zh": "「完好無缺」用 completely intact，別用 complete intact。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "The original contract terms remain completely intact.",
+                    "zh": "原本的合約條款依然完好無缺。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Fortunately, all archived customer records remained ______ intact during the system outage.",
+                "options": [
+                  "complete",
+                  "completion",
+                  "completely",
+                  "completing"
+                ],
+                "answerIndex": 2,
+                "tip": "G09 修飾形容詞 intact 必須使用副詞 completely。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Good catch—that saves us from pulling the whole migration back. I was about to push our ten o'clock client briefing to Thursday, but if a ten-minute patch really fixes the alignment, I'd rather keep the slot and send a brief heads-up instead. Let's circle back with Devon in engineering first so he confirms the fix before we touch the live invoices.",
+              "zh": "抓得好——這省得我們把整個系統搬遷撤回。我本來差點把十點的客戶簡報改到週四，但如果十分鐘修補真的能對齊欄位，我寧可照原訂時段開，先發個簡短預告就好。我們先跟工程部的 Devon 確認一下，等他點頭我們再動正式帳單。",
+              "cloze_words": [
+                "Good catch",
+                "brief heads-up",
+                "circle back"
+              ],
+              "pronunciation_breakdown": "🎧 about to 連讀 /əˈbaʊtə/；circle back 俐落",
+              "portable_pattern": {
+                "grammar_tag": "#G09名詞位置判斷",
+                "grammar_node_id": "G09",
+                "formula": "the + N (alignment) / a + adj. + N (brief heads-up)",
+                "why_used_zh": "冠詞 the 後面接名詞 alignment，快速鎖定詞性秒選不猶豫。",
+                "anti_literal_tip_zh": "「先提醒一下」職場常用 send a heads-up，比 give a warning 親切多了。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "Thanks for the quick heads-up before the client walked in.",
+                    "zh": "謝啦，在客戶進來前先跟我提個醒。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Engineers applied a ten-minute patch to restore proper column ______ across all invoices.",
+                "options": [
+                  "align",
+                  "aligned",
+                  "alignment",
+                  "aligning"
+                ],
+                "answerIndex": 2,
+                "tip": "G09 形容詞 proper + 名詞 column 後須接核心名詞 alignment。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "I've already pinged Devon, and he's running the test batch right now. Meanwhile, I drafted a diplomatic two-line note for the Chicago distributor so they know a corrected PDF is on the way without sounding alarmed. Grab a coffee downstairs if you like, and I'll keep you posted the moment the numbers turn green.",
+              "zh": "我已經敲 Devon 了，他正在跑測試批次。同時我也幫芝加哥經銷商草擬了一封措辭委婉的兩行短訊，讓他們知道修正版 PDF 馬上寄出，又不會顯得太慌張。妳想的話先去樓下買杯咖啡，數字一轉綠燈我馬上跟妳回報。",
+              "cloze_words": [
+                "test batch",
+                "diplomatic",
+                "keep you posted"
+              ],
+              "pronunciation_breakdown": "🎧 on the way 連音流暢；keep you 連讀成 /kiːpju/",
+              "portable_pattern": {
+                "grammar_tag": "#G09形容詞修飾名詞",
+                "grammar_node_id": "G09",
+                "formula": "a + adj. (diplomatic / corrected) + N",
+                "why_used_zh": "名詞前用形容詞 diplomatic 與過去分詞形容詞 corrected，精準限定語氣與狀態。",
+                "anti_literal_tip_zh": "「隨時回報進度」直接說 keep you posted，不用直譯 report to you anytime。",
+                "portable_examples": [
+                  {
+                    "scene": "職場",
+                    "en": "I'll keep you posted as soon as the warehouse confirms dispatch.",
+                    "zh": "倉庫一確認出貨，我馬上跟妳回報。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "Clara drafted a ______ message to reassure the distributor while IT finished the test run.",
+                "options": [
+                  "diplomacy",
+                  "diplomat",
+                  "diplomatic",
+                  "diplomatically"
+                ],
+                "answerIndex": 2,
+                "tip": "G09 冠詞 a 與名詞 message 中間須填入形容詞 diplomatic。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "partial outage",
+              "lemma": "outage",
+              "pos": "n.",
+              "zh": "局部服務中斷",
+              "collocation": "trigger a partial outage",
+              "casual_alt": "part of the system went down",
+              "reason_badge": "IT高頻",
+              "grammar_node_id": "G09",
+              "why_used_zh": "系統斷線、停電都用 outage，精準又專業。",
+              "roles": [
+                "blocker",
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "circle back",
+              "lemma": "circle back",
+              "pos": "phr. v.",
+              "zh": "回頭再確認、待會再跟進",
+              "collocation": "circle back with engineering",
+              "casual_alt": "check back with them later",
+              "reason_badge": "美式職場",
+              "grammar_node_id": "G09",
+              "why_used_zh": "美國辦公室超高頻慣用語，表示先暫停或轉去跟人對齊。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "keep you posted",
+              "lemma": "keep someone posted",
+              "pos": "phr.",
+              "zh": "隨時向你更新進度",
+              "collocation": "keep you posted the moment...",
+              "casual_alt": "let you know right away",
+              "reason_badge": "英美通用",
+              "grammar_node_id": "G09",
+              "why_used_zh": "比 update you 更自然親切，職場回報進度必備。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "What caused the Chicago distributor's invoice to display zero dollars?",
+              "options": [
+                "The distributor canceled their December order at eight-fifteen.",
+                "A column shifted during the overnight data upload.",
+                "All archived order totals were permanently deleted.",
+                "Devon forgot to renew the Chicago office's software license."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What does Pippa decide to do about the ten o'clock client briefing?",
+              "options": [
+                "Move it to Thursday afternoon.",
+                "Cancel it and roll back the entire billing migration.",
+                "Keep the original time and send a short advance notice.",
+                "Ask Clara to host the briefing alone."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What has Clara already done to manage the situation?",
+              "options": [
+                "She sent the corrected PDF to all three Midwest accounts.",
+                "She messaged Devon and prepared a calm note for the distributor.",
+                "She went downstairs to buy coffee for the engineering team.",
+                "She switched the billing dashboard back to the legacy platform."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Billing Cutover Recovery Log",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Affected scope: three ",
+                "blank_answer": "Midwest",
+                "accepted_variants": [
+                  "midwest"
+                ],
+                "suffix": " accounts",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Root cause: the ",
+                "blank_answer": "tax",
+                "accepted_variants": [
+                  "tax column"
+                ],
+                "suffix": " column shifted left by one cell",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Estimated fix time: within ",
+                "blank_answer": "ten",
+                "accepted_variants": [
+                  "10"
+                ],
+                "suffix": " minutes",
+                "answer_seg_id": "s2"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "keeping our morning lively",
+              "note_zh": "典型英式冷幽默低調說法，其實就是「今早夠刺激混亂的」。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "trap",
+              "exact_quote": "push our ten o'clock client briefing to Thursday",
+              "note_zh": "多益經典反轉陷阱：Pippa 本來想改到週四，但下句決定維持原時段。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "the moment the numbers turn green",
+              "note_zh": "the moment 當連接詞等於 as soon as，語氣更俐落有畫面。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "give me a quick read",
+              "meaning_zh": "快速跟我講一下你的判斷／現況",
+              "tone_tag": "美式職場",
+              "plain_alt": "tell me briefly what you think",
+              "prompt_en": "Did you open the Q4 numbers yet?",
+              "prompt_zh": "你打開第四季報表了嗎？",
+              "reply_en": "Just glanced at them—give me two minutes and I'll give you a quick read.",
+              "reply_zh": "剛瞄了一眼——給我兩分鐘，我馬上跟你講重點。"
+            },
+            {
+              "phrase": "good catch",
+              "meaning_zh": "抓得好、好險你有發現",
+              "tone_tag": "職場萬用",
+              "plain_alt": "thanks for noticing that mistake",
+              "prompt_en": "Hey, the date on slide four still says November.",
+              "prompt_zh": "欸，第四頁簡報的日期還寫十一月。",
+              "reply_en": "Good catch! Fixing it before we export the PDF.",
+              "reply_zh": "抓得好！我匯出 PDF 前馬上改掉。"
+            },
+            {
+              "phrase": "send a brief heads-up",
+              "meaning_zh": "先發個簡短預告／提醒",
+              "tone_tag": "商務日常",
+              "plain_alt": "warn someone in advance",
+              "prompt_en": "Should we tell the vendor our delivery dock is closed Friday?",
+              "prompt_zh": "我們該先跟廠商說週五卸貨區不開放嗎？",
+              "reply_en": "Definitely—let's send a brief heads-up this afternoon.",
+              "reply_zh": "當然，我們今天下午先發個簡短提醒。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "grab your laptop",
+              "sound_hint": "/ɡræb jər ˈlæptɑːp/",
+              "tip_zh": "your 弱讀成 /jər/，與前面 grab 緊密相連。"
+            },
+            {
+              "phrase": "keep you posted",
+              "sound_hint": "/kiːp ju ˈpoʊstɪd/",
+              "tip_zh": "keep 與 you 連讀自然，重音落在 posted 上。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Fortunately, the raw order totals",
+              "explanation_zh": "從系統出包轉折到「原始資料沒壞」，確認不用撤回升級。"
+            },
+            {
+              "signal": "but if a ten-minute patch",
+              "explanation_zh": "推翻原本延後十點會議的念頭，改為維持原時段並發預告。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261225_2",
+        "savedAt": "2026-12-25",
+        "title": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New Roastery in Auckland",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "奧克蘭 Ponsonby 區隨性樂觀的退休鄰居（Rowan，67歲）與剛搬來、注重細節的租客（Iris，28歲）",
+            "friction_or_goal": "Iris 打聽社區新開烘焙咖啡廳的捷徑與營業時間，兩人一來一往互相吐槽步調差異",
+            "vibe": "紐西蘭日常輕鬆鬥嘴、實用又帶生活感"
+          },
+          "title": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New Roastery in Auckland",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 10,
+          "register_tone": "紐西蘭社區日常閒聊（自然口語、略帶機智吐槽）",
+          "grammar_ids": [
+            "G12"
+          ],
+          "review_hits": [
+            "settle in"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Rowan",
+              "accent": "en-NZ",
+              "accent_label": "🇳🇿 紐西蘭"
+            },
+            "B": {
+              "name": "Iris",
+              "accent": "en-NZ",
+              "accent_label": "🇳🇿 紐西蘭"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Morning, Iris—heading out with a keep-cup already? If you're hunting for decent espresso while you settle in, skip the main strip on Ponsonby Road. That new roastery behind the bowling club does a flat white that's heaps good, and it's barely six minutes away if you cut through the reserve.",
+              "zh": "早啊 Iris，這麼早就拿著環保杯出門啦？要是妳剛搬來想找杯像樣的義式咖啡，別去 Ponsonby 大街了。保齡球俱樂部後面那間新開的烘焙咖啡館，小白咖啡超好喝，而且穿過公園綠地走捷徑，六分鐘就到了。",
+              "cloze_words": [
+                "keep-cup",
+                "heaps good",
+                "cut through"
+              ],
+              "pronunciation_breakdown": "🎧 heaps good 紐西蘭元音偏緊；cut through 連讀",
+              "portable_pattern": {
+                "grammar_tag": "#G12While時間與讓步",
+                "grammar_node_id": "G12",
+                "formula": "If you're + V-ing + while you + V, ...",
+                "why_used_zh": "while 帶出「剛安頓下來這段期間」，比 during the time 更自然道地。",
+                "anti_literal_tip_zh": "紐西蘭人說「超級讚」常講 heaps good，比 very good 有本地味。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Let me know if you need a spare heater while you settle in.",
+                    "zh": "剛搬來這陣子如果需要備用電暖器，隨時跟我說。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "If you want a quiet walk ______ you settle into the neighborhood, try the path behind the reserve.",
+                "options": [
+                  "while",
+                  "during",
+                  "despite",
+                  "unless"
+                ],
+                "answerIndex": 0,
+                "tip": "G12 後接完整子句 you settle in，必須使用連接詞 while。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Six minutes by your relaxed walking pace, Rowan, or six minutes uphill in actual rain? I checked their map pin last night—whereas the big chain opens at six-thirty, this roastery apparently shuts its espresso machine at two-thirty sharp. Do they at least stay open on Sundays?",
+              "zh": "Rowan，那是你散步悠閒腳程的六分鐘，還是真的下雨爬坡的六分鐘啊？我昨晚查過他們地圖標記了——連鎖大店六點半就開，這間烘焙館卻好像兩點半準時關咖啡機。他們週日至少有開吧？",
+              "cloze_words": [
+                "map pin",
+                "whereas",
+                "two-thirty sharp"
+              ],
+              "pronunciation_breakdown": "🎧 whereas 重音在第二音節；two-thirty 連讀俐落",
+              "portable_pattern": {
+                "grammar_tag": "#G12Whereas鮮明對比",
+                "grammar_node_id": "G12",
+                "formula": "Whereas + S1 + V1, S2 + V2",
+                "why_used_zh": "用 whereas 精準對比兩家店的營業時間差異，條理分明。",
+                "anti_literal_tip_zh": "「準時兩點半」用 two-thirty sharp，別說 two-thirty on time。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "Whereas the bakery opens at seven, the bookshop stays shut until ten.",
+                    "zh": "麵包店七點就開，書店卻要到十點才營業。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "______ the main-road chain serves coffee until five, the side-street roastery closes at two-thirty.",
+                "options": [
+                  "Because",
+                  "Whereas",
+                  "Unless",
+                  "Until"
+                ],
+                "answerIndex": 1,
+                "tip": "G12 前後兩店營業時間形成鮮明對比，選對比連接詞 Whereas。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Sweet as—they're open Sundays from seven-thirty till three, and the shortcut stays completely flat past the tennis courts. While the tiny window looks unassuming from the alley, they roast their own beans right out back. I'm keen to grab a cinnamon brioche before the nine o'clock rush clears the tray.",
+              "zh": "沒問題啦——他們週日七點半開到三點，而且經過網球場那條捷徑全程都是平路。雖然從巷子看那扇小窗戶很不起眼，他們可是直接在後面自己烘豆的。我超想趁九點尖峰把盤子掃空前，先去搶一顆肉桂布里歐。",
+              "cloze_words": [
+                "Sweet as",
+                "completely flat",
+                "I'm keen"
+              ],
+              "pronunciation_breakdown": "🎧 Sweet as 連成 /swiːt æz/；out back 弱讀 t",
+              "portable_pattern": {
+                "grammar_tag": "#G12While讓步對比",
+                "grammar_node_id": "G12",
+                "formula": "While + 表面印象/讓步事實, 核心亮點",
+                "why_used_zh": "While 放句首表達「雖然外表不起眼，但其實很厲害」，自然不生硬。",
+                "anti_literal_tip_zh": "紐澳說「我很想去／很想買」常用 I'm keen to...，超道地。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "While the noodle stall looks tiny, the broth is worth the queue.",
+                    "zh": "雖然那間麵攤看起來小小的，但湯頭完全值得排隊。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "______ the side-street café looks plain from outside, its house-roasted beans draw regulars all week.",
+                "options": [
+                  "While",
+                  "Despite",
+                  "However",
+                  "Therefore"
+                ],
+                "answerIndex": 0,
+                "tip": "G12 連接兩個完整子句表達「雖然……但是」，選 While。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Flat path and fresh brioche? Now you're speaking my language. While I normally refuse to trust a neighbor's time estimate without checking the bus app, I'll take the gamble today. Let's walk over together—and if it actually takes twelve minutes, the first flat white's on you.",
+              "zh": "平路加新鮮布里歐？這才像話嘛。雖然我平常沒查公車 App 絕不輕信鄰居估的時間，但今天我就賭一把。我們一起走過去吧——要是真的走了十二分鐘，第一杯小白咖啡你請客喔。",
+              "cloze_words": [
+                "speaking my language",
+                "time estimate",
+                "on you"
+              ],
+              "pronunciation_breakdown": "🎧 speaking my 語速輕快；flat white's 連音流暢",
+              "portable_pattern": {
+                "grammar_tag": "#G12While對比破例",
+                "grammar_node_id": "G12",
+                "formula": "While I normally + V, I'll + 這次破例",
+                "why_used_zh": "用 While 帶出平常原則再轉折到今天破例，口語鬥嘴超有節奏。",
+                "anti_literal_tip_zh": "「你請客」直接說 it's on you，千萬別講 you invite me。",
+                "portable_examples": [
+                  {
+                    "scene": "日常",
+                    "en": "While I normally skip dessert, I'll make an exception for tiramisu.",
+                    "zh": "我平常不太吃甜點，但提拉米蘇我可以破例。"
+                  }
+                ]
+              },
+              "part5_quiz": {
+                "question": "______ Iris usually double-checks every route online, she decided to trust Rowan's shortcut.",
+                "options": [
+                  "Whereas",
+                  "While",
+                  "Unless",
+                  "Since"
+                ],
+                "answerIndex": 1,
+                "tip": "G12 句首表達「雖然平常……但這次破例」最自然的是 While。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "heaps good",
+              "lemma": "heaps",
+              "pos": "adv.",
+              "zh": "超級讚、非常棒（紐西蘭口語）",
+              "collocation": "a flat white that's heaps good",
+              "casual_alt": "really great",
+              "reason_badge": "紐西蘭味",
+              "grammar_node_id": "G12",
+              "why_used_zh": "紐西蘭人超愛用 heaps 當副詞「非常」，聽懂就能秒融入當地。",
+              "roles": [
+                "blocker",
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "cut through",
+              "lemma": "cut through",
+              "pos": "phr. v.",
+              "zh": "抄捷徑穿過",
+              "collocation": "cut through the reserve",
+              "casual_alt": "take a shortcut across",
+              "reason_badge": "問路必備",
+              "grammar_node_id": "G12",
+              "why_used_zh": "日常指路「穿過公園／巷子」最自然的片語動詞。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            },
+            {
+              "expr": "speaking my language",
+              "lemma": "speak someone's language",
+              "pos": "phr.",
+              "zh": "說到我心坎裡、這才對味",
+              "collocation": "now you're speaking my language",
+              "casual_alt": "that sounds right up my alley",
+              "reason_badge": "口語反應",
+              "grammar_node_id": "G12",
+              "why_used_zh": "聽到對方拋出誘人條件時的絕佳幽默回應。",
+              "roles": [
+                "glossary",
+                "curated"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why is Iris initially hesitant about Rowan's coffee recommendation?",
+              "options": [
+                "She thinks the roastery is located on a steep hill and closes early.",
+                "She prefers the large coffee chain on Ponsonby Road.",
+                "She forgot to bring her reusable keep-cup this morning.",
+                "The bowling club does not allow non-members to enter the alley."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What are the roastery's opening hours on Sundays?",
+              "options": [
+                "6:30 a.m. to 2:30 p.m.",
+                "7:30 a.m. to 3:00 p.m.",
+                "8:00 a.m. to 2:30 p.m.",
+                "7:30 a.m. to 9:00 a.m."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What deal does Iris propose at the end of the conversation?",
+              "options": [
+                "Rowan will buy her a cinnamon brioche if the shop is closed.",
+                "She will check the bus app before they leave the building.",
+                "Rowan pays for her first coffee if the walk actually takes twelve minutes.",
+                "They will split a flat white at the main strip instead."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Ponsonby Roastery Quick Guide",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Location: behind the ",
+                "blank_answer": "bowling club",
+                "accepted_variants": [
+                  "bowling"
+                ],
+                "suffix": " via the reserve shortcut",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Weekday espresso cut-off: ",
+                "blank_answer": "two-thirty",
+                "accepted_variants": [
+                  "2:30",
+                  "2.30"
+                ],
+                "suffix": " sharp",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Sunday hours: 7:30 a.m. until ",
+                "blank_answer": "three",
+                "accepted_variants": [
+                  "3",
+                  "3:00",
+                  "3pm"
+                ],
+                "suffix": " p.m.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Popular morning pastry: cinnamon ",
+                "blank_answer": "brioche",
+                "accepted_variants": [
+                  "cinnamon brioche"
+                ],
+                "suffix": " (often sells out by nine)",
+                "answer_seg_id": "s3"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "cut through the reserve",
+              "note_zh": "紐澳稱社區公園綠地為 reserve，cut through 指抄捷徑穿過。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "While the tiny window looks unassuming",
+              "note_zh": "While 讓步轉折，先承認外觀低調，再帶出自家烘豆賣點。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "if it actually takes twelve minutes",
+              "note_zh": "語氣反串打賭：六分鐘翻倍成十二分鐘，呼應前段對腳程的吐槽。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "Sweet as",
+              "meaning_zh": "沒問題、太棒了（紐西蘭經典口語）",
+              "tone_tag": "紐西蘭口語",
+              "plain_alt": "no worries / sounds great",
+              "prompt_en": "Can I leave my bike by the side gate for an hour?",
+              "prompt_zh": "我可以把腳踏車暫停在側門一小時嗎？",
+              "reply_en": "Sweet as, just don't block the bins.",
+              "reply_zh": "沒問題啦，別擋到垃圾桶就好。"
+            },
+            {
+              "phrase": "be keen to",
+              "meaning_zh": "很有興趣、滿想做某事",
+              "tone_tag": "英紐澳日常",
+              "plain_alt": "really want to",
+              "prompt_en": "Anyone up for dumplings after the movie?",
+              "prompt_zh": "看完電影有人想吃水餃嗎？",
+              "reply_en": "Yeah, I'm keen to grab a quick bite.",
+              "reply_zh": "好啊，我滿想吃點東西的。"
+            },
+            {
+              "phrase": "take the gamble",
+              "meaning_zh": "賭一把、冒一次險試試看",
+              "tone_tag": "自然口語",
+              "plain_alt": "take a chance",
+              "prompt_en": "No reviews yet on this new ramen place—still going?",
+              "prompt_zh": "這間新拉麵店還沒評價耶，還要去嗎？",
+              "reply_en": "It smells amazing, so I'll take the gamble.",
+              "reply_zh": "聞起來超香，我就賭一把啦。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "heading out with a",
+              "sound_hint": "/ˈhedɪŋ aʊt wɪðə/",
+              "tip_zh": "with a 弱讀連成輕快的 /wɪðə/。"
+            },
+            {
+              "phrase": "on you",
+              "sound_hint": "/ɒn juː/",
+              "tip_zh": "重音落在 you 上，帶出開玩笑「你請客」的語氣。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Flat path and fresh brioche?",
+              "explanation_zh": "從原本懷疑鄰居亂估時間，瞬間被平路與剛出爐麵包收買。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261225_1",
+        "savedAt": "2026-12-25",
+        "title": "Blue Ticks at Ten Past Nine: Read Receipts and Closing Time in Dublin",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "都柏林經營三十年的老派裁縫店老闆（Sam，68歲）與樓上不疾不徐的租客（Elena，27歲）",
+            "friction_or_goal": "Elena 晚了十分鐘來取修改大衣，而且看過簡訊卻沒秒回，兩人對「準時」與「已讀不回」的世代認知直接交鋒",
+            "vibe": "都柏林老派禮貌趕時間 vs. 年輕世代冷靜條理鬥嘴"
+          },
+          "episode_title": "Blue Ticks at Ten Past Nine: Read Receipts and Closing Time in Dublin",
+          "mode": "職場／生活微短劇",
+          "register_tone": "愛爾蘭老派人情味 × 英式冷靜條理（日常口語混 B1–B2 精準詞）",
+          "speakers": {
+            "A": {
+              "name": "Sam",
+              "accent": "en-IE",
+              "accent_label": "🇮🇪 愛爾蘭"
+            },
+            "B": {
+              "name": "Elena",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "target_words": [
+            "considerate",
+            "acknowledge",
+            "assure"
+          ],
+          "target_idioms": [
+            "grand",
+            "sort it out",
+            "give us a shout"
+          ],
+          "grammar_ids": [
+            "G22"
+          ],
+          "review_hits": [
+            "handy"
+          ],
+          "est_minutes": 8,
+          "core_idiom": {
+            "phrase": "in a rush",
+            "zh_def": "急匆匆地、趕時間隨便應付",
+            "register_contrast": "普通平替：too quickly",
+            "collocation_chunk": "reply in a rush"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "grand",
+              "nuance_zh": "沒事、挺好的（愛爾蘭最經典萬用口語）",
+              "plain_alt": "fine / all good",
+              "collocation_chunk": "It's grand, I'll hold the shutter."
+            },
+            {
+              "phrase": "give us a shout",
+              "nuance_zh": "跟我們說一聲、打個招呼（愛爾蘭口語常用 us 代指 me）",
+              "plain_alt": "let me know",
+              "collocation_chunk": "Just give us a shout next time."
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "emotion_zh": "趕時間但克制禮貌",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Ten past nine, Elena—I saw those two blue ticks at eight-thirty, so I figured you'd be down on the dot. My bus leaves Grafton Street in twelve minutes.",
+              "zh": "Elena，九點十分了——我八點半就看到那兩個已讀藍勾勾，還以為妳會準點下樓。我的公車十二分鐘後從 Grafton 街發車。"
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "emotion_zh": "冷靜有禮解釋",
+              "acting_cue_zh": "語速沉穩不慌張，重音放在 Not once 與 assure",
+              "l2_anti_literal_hint": "Not once 置句首必倒裝 did I，別漏掉助動詞！",
+              "en": "I'm sorry to hold you up, Sam. Not once did I mean to leave you hanging, and I assure you I checked your coat ticket before stepping out.",
+              "zh": "Sam，不好意思耽誤你時間。我一次也沒打算放你鴿子，我保證我出門前還特地核對了大衣領取單。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "emotion_zh": "老派疑惑反問",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Fair enough, but why read a text at eight-thirty and send nothing back? In my book, a two-word reply is handy when someone's locking up.",
+              "zh": "好吧，那為什麼八點半看了訊息卻什麼都沒回？照我的規矩，別人準備打烊時回個兩字訊息很管用啊。"
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "emotion_zh": "條理分明反擊",
+              "acting_cue_zh": "語氣溫和帶笑意，重音放 Seldom 與 acknowledge",
+              "l2_anti_literal_hint": "「體貼」用 considerate，別跟 considerable（相當大的）搞混。",
+              "en": "Seldom do I reply in a rush because half-written texts cause more confusion. To me, arriving with the exact cash is more considerate than tapping a quick thumb just to acknowledge a message.",
+              "zh": "我很少在趕路時倉促回訊息，因為打一半的字更容易搞混。對我來說，備好剛好現金到場，比隨手按個讚表示已讀更有誠意。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "emotion_zh": "被說服帶點無奈笑",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Look at you with exact change, alright—it's grand, let's sort it out quick. Next time you're running ten minutes late, just give us a shout, yeah?",
+              "zh": "哎唷，還真的備好剛好的零錢——好啦沒事，我們趕快結一結。下次要是會晚十分鐘，還是跟我們說一聲，好嗎？"
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "emotion_zh": "俐落拍板",
+              "acting_cue_zh": "乾脆收尾，語尾上揚顯得友善不敷衍",
+              "l2_anti_literal_hint": "「一言為定、就這麼說定」直接說 Deal，簡短最道地。",
+              "en": "Deal—thirty-five euro right here, and next time I'll text an exact arrival time before I even lock my door.",
+              "zh": "成交——三十五歐元剛剛好，下次我還沒鎖門前就先傳準確到達時間給你。"
+            }
+          ],
+          "episode_summary": "老派愛爾蘭裁縫師 Sam 介意租客 Elena 已讀不回又晚十分鐘，Elena 則認為帶齊現金比敷衍秒回更體貼；兩人拌嘴後達成共識，下次出門前先傳明確時間。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Mind the hem in this Dublin drizzle—and thanks for the exact coins!",
+            "zh": "都柏林毛毛雨小心別弄濕大衣下擺——也謝啦，零錢剛剛好！"
+          },
+          "curated_picks": [
+            {
+              "expr": "leave you hanging",
+              "zh": "放你乾等、吊你胃口不回",
+              "why_used_zh": "形容已讀不回讓人乾等的超道地口語，比 ignore you 更有畫面。"
+            },
+            {
+              "expr": "on the dot",
+              "zh": "一分不差、準時到點",
+              "why_used_zh": "強調準時到分秒不差，比 on time 更具老派講究感。"
+            }
+          ]
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261225_1": {
+      "_angle_card": {
+        "tension": "短影音演算法看似幫我們省下挑選時間，卻在不知不覺中把專注力切碎，還讓視覺審美越來越麻木。",
+        "tone": "現代生活觀察專欄、自然帶點微諷但不說教"
+      },
+      "title": "The Fifteen-Second Blur: How Short-Video Feeds Quietly Exhaust Our Taste",
+      "track": "DAILY",
+      "level": "B1",
+      "est_minutes": 11,
+      "register_tone": "文化生活專欄（現代流暢口語混精準書面詞）",
+      "grammar_ids": [
+        "G22"
+      ],
+      "review_hits": [
+        "handy",
+        "diplomatic"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Most commuters open a short-video app",
+            "for a quick five-minute break,",
+            "yet forty minutes vanish",
+            "before they even notice."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "多數通勤族打開短影音應用程式 / 為了短暫的五分鐘休息， / 但四十分鐘就消失了 / 在他們甚至察覺之前。",
+          "nat_zh": "多數通勤族打開短影音 App 本來只想放鬆五分鐘，結果連察覺都還沒察覺，四十分鐘就沒了。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Behind that effortless swipe sits a recommendation algorithm",
+            "built to reward instant hooks",
+            "rather than lasting curiosity."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "在那個輕鬆一滑的背後藏著一個推薦演算法 / 專為獎勵即時吸睛點而設計 / 而不是持久的好奇心。",
+          "nat_zh": "在輕鬆一滑的背後，是一個專門獎勵「前幾秒就抓眼球」、而不是培養長久好奇心的推薦演算法。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Because every clip competes for the first two seconds,",
+            "creators pack each frame",
+            "with loud captions, rapid cuts, and recycled audio."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "因為每支影片都在爭奪前兩秒， / 創作者塞滿每個畫面 / 用吵雜字幕、快速剪輯和重複使用的音效。",
+          "nat_zh": "因為每支短片都在搶前兩秒的注意力，創作者只好把畫面塞滿大字卡、快節奏剪接和聽到爛的背景音。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At first,",
+            "the feed feels handy",
+            "when you want a fast recipe",
+            "or a thirty-second gadget review."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "一開始， / 動態牆感覺很方便順手 / 當你想要快速食譜 / 或三十秒的科技小物開箱。",
+          "nat_zh": "剛開始，想看快速食譜或三十秒開箱時，這種動態牆確實很順手好用。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Rarely do viewers notice",
+            "how fast that same convenience",
+            "turns into visual fatigue."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "很少有觀眾會注意到 / 那份同樣的便利有多快 / 轉變成視覺疲勞。",
+          "nat_zh": "觀眾很少會注意到，那份便利竟然這麼快就變成視覺疲勞。",
+          "g": [
+            "G22"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Once your brain gets used to constant novelty,",
+            "every café looks identical,",
+            "every travel reel uses the same pastel filter,",
+            "and even clever jokes blur together."
+          ],
+          "core_idx": [
+            1,
+            2,
+            3
+          ],
+          "lit_zh": "一旦你的大腦習慣了持續的新鮮感， / 每間咖啡廳看起來都一模一樣， / 每支旅遊短片都套用同樣的粉彩濾鏡， / 連聰明的笑話都糊成一團。",
+          "nat_zh": "一旦大腦習慣了源源不絕的新鮮刺激，每間咖啡廳看起來都像複製貼上，旅遊短片全套同一種粉彩濾鏡，連好笑的梗都全糊在一起。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Not only does endless scrolling fragment our attention,",
+            "but it also dulls our appetite",
+            "for slower books, films, and conversations."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "無止盡地滑手機不僅切碎我們的專注力， / 而且它也鈍化我們的胃口 / 對於較慢節奏的書、電影與對話。",
+          "nat_zh": "無止盡地滑短影音不只把專注力切得支離破碎，還讓我們對慢節奏的書、電影和聊天提不起勁。",
+          "g": [
+            "G22"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Designers and editors are starting to push back",
+            "in surprisingly quiet ways."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "設計師與編輯們開始反彈 / 用出乎意料低調的方式。",
+          "nat_zh": "設計師和文字編輯正用一種出奇低調的方式開始反擊。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Some readers now mute autoplay",
+            "or keep a diplomatic distance from trending tabs",
+            "during weekday evenings."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "有些讀者現在關掉自動播放 / 或與熱門標籤頁保持禮貌距離 / 在平日晚上。",
+          "nat_zh": "有些讀者現在會把自動播放關掉，平日晚上也刻意跟熱門推薦頁保持一段禮貌的距離。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Others return to weekly newsletters",
+            "and single-topic podcasts",
+            "that let an idea breathe",
+            "for twenty full minutes."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "其他人回到每週電子報 / 與單一主題的 Podcast / 讓一個想法有空間呼吸 / 整整二十分鐘。",
+          "nat_zh": "也有人回頭訂閱週報或單一主題的 Podcast，讓一個觀點能好好展開整整二十分鐘。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Independent film clubs and print magazines",
+            "are even reporting a modest rebound",
+            "among young professionals",
+            "who miss finishing something without skipping ahead."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "獨立電影社與紙本雜誌 / 甚至回報出現小幅回溫 / 在年輕上班族之間 / 懷念能完整看完一件事而不快轉的人。",
+          "nat_zh": "獨立電影社團和紙本雜誌甚至發現，年輕上班族間出現一波小回溫，大家開始懷念不用快轉、能從頭看到尾的體驗。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Even a quiet ten-minute walk without earbuds",
+            "can reset a restless mind",
+            "far better than fifty clipped highlights",
+            "played back to back."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "就算是一趟不戴耳機的安靜十分鐘散步 / 也能重置躁動的大腦 / 比五十支剪接精華片段好得多 / 接連不斷播放的。",
+          "nat_zh": "就算只是不戴耳機安靜走個十分鐘，讓躁動的大腦重開機的效果，也遠勝連刷五十支精華短片。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Breaking the endless-scroll habit",
+            "does not require throwing away your smartphone",
+            "or abandoning modern platforms altogether."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "打破無止盡滑手機的習慣 / 不需要把你的智慧型手機丟掉 / 或完全放棄現代平台。",
+          "nat_zh": "要戒掉無止盡滑動態的習慣，倒也不用把手機整個扔了或完全退出社群平台。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Simple habits—like leaving the screen outside the bedroom",
+            "or saving longer essays for Sunday morning—",
+            "slowly rebuild our patience",
+            "for texture, silence, and surprise."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "簡單的習慣——像是把螢幕留在臥室外面 / 或把長篇散文留到週日早上讀—— / 會慢慢重建我們的耐心 / 去感受細節、留白與驚喜。",
+          "nat_zh": "只要建立幾個小習慣，像睡前把手機放房外，或把長文章留到週日早上讀，就能慢慢養回欣賞細節、留白與驚喜的耐心。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Never before have audiences had",
+            "so many polished clips at their fingertips,",
+            "yet good taste still grows",
+            "from choosing where to pause."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "以前從未有過觀眾擁有 / 如此多精緻短片在指尖， / 但好品味依然成長於 / 選擇在哪裡停下來。",
+          "nat_zh": "觀眾從來沒有像現在這樣隨手就能滑到這麼多精緻短片，但真正的好品味，終究來自於懂得在哪裡停下來。",
+          "g": [
+            "G22"
+          ]
+        }
+      ],
+      "summary_zh": "短影音演算法靠前兩秒強刺激留住觀眾，卻在不知不覺中切碎專注力並造成審美疲勞；越來越多人選擇關掉自動播放、回歸長篇閱讀，找回停下來的餘裕。",
+      "highlights": [
+        {
+          "expr": "recommendation algorithm",
+          "lemma": "algorithm",
+          "pos": "n.",
+          "zh": "推薦演算法",
+          "collocation": "recommendation algorithm",
+          "casual_alt": "the app's feed system",
+          "reason_badge": "科技高頻",
+          "grammar_node_id": "G22",
+          "why_used_zh": "精準點出推播背後的運算邏輯，比 system 更具新聞專欄感。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "instant hooks",
+          "lemma": "hook",
+          "pos": "n.",
+          "zh": "即時吸睛點、開頭亮點",
+          "collocation": "reward instant hooks",
+          "casual_alt": "quick attention grabbers",
+          "reason_badge": "媒體實戰",
+          "grammar_node_id": "G22",
+          "why_used_zh": "hook 像釣魚鉤一樣抓住觀眾，畫面感遠勝 attractive start。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "visual fatigue",
+          "lemma": "fatigue",
+          "pos": "n.",
+          "zh": "視覺疲勞、審美麻木",
+          "collocation": "turn into visual fatigue",
+          "casual_alt": "tired eyes from watching too much",
+          "reason_badge": "精準名詞",
+          "grammar_node_id": "G22",
+          "why_used_zh": "fatigue 比 tiredness 更有長期消耗、審美麻木的專業力道。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "blur together",
+          "lemma": "blur",
+          "pos": "v.",
+          "zh": "糊成一團、分不清彼此",
+          "collocation": "jokes blur together",
+          "casual_alt": "start to feel all the same",
+          "reason_badge": "地道動詞",
+          "grammar_node_id": "G22",
+          "why_used_zh": "生動描寫刷太多同質影片後記憶重疊、分不清誰是誰的狀態。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "fragment our attention",
+          "lemma": "fragment",
+          "pos": "v.",
+          "zh": "切碎專注力",
+          "collocation": "fragment our attention",
+          "casual_alt": "break up our focus",
+          "reason_badge": "高階動詞",
+          "grammar_node_id": "G22",
+          "why_used_zh": "把名詞 fragment 當動詞用，瞬間呈現專注力被切成碎片的畫面。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "dulls our appetite",
+          "lemma": "dull",
+          "pos": "v.",
+          "zh": "鈍化胃口、讓人提不起勁",
+          "collocation": "dull our appetite for",
+          "casual_alt": "makes us less interested in",
+          "reason_badge": "修辭加分",
+          "grammar_node_id": "G22",
+          "why_used_zh": "用味覺的「鈍化胃口」比喻對長篇內容失去耐心，自然又高級。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "let an idea breathe",
+          "lemma": "breathe",
+          "pos": "v.",
+          "zh": "讓觀點有空間展開",
+          "collocation": "let an idea breathe",
+          "casual_alt": "give a topic enough time",
+          "reason_badge": "專欄金句",
+          "grammar_node_id": "G22",
+          "why_used_zh": "英文編輯愛用說法，比 explain slowly 更具文化品味。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你覺得短影音滑久了會影響你看長文章或電影的耐心嗎？你平常怎麼控制滑手機的時間？",
+      "read_to_speak_starter": "To be fair, short clips are handy for [你最常看的用途], yet [長期刷下來對你的影響].",
+      "read_to_speak_anti_literal_zh": "別直譯成 make my focus broken，直接說 fragment my attention 或 shorten my attention span。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I love quick cooking clips on the train. After twenty minutes, though, every video looks the same.",
+          "moves": [
+            "生活例子",
+            "真實轉折"
+          ]
+        },
+        "exam": {
+          "en": "While short videos offer quick entertainment, endless feeds can fragment our attention and trigger visual fatigue. Consequently, setting deliberate screen boundaries helps preserve our patience for deeper reading and thoughtful discussion.",
+          "used_collocations": [
+            "fragment our attention",
+            "visual fatigue"
+          ],
+          "moves": [
+            "讓步",
+            "核心機制",
+            "實務解法"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why do short-video creators fill their clips with loud captions and fast cuts?",
+          "options": [
+            "Because editing apps automatically add captions to every upload.",
+            "Because clips must grab viewers within the opening two seconds.",
+            "Because most commuters watch videos without headphones on trains.",
+            "Because long podcasts have banned recycled background audio."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "Because every clip competes for the first two seconds, creators pack each frame with loud captions, rapid cuts, and recycled audio.",
+          "logic_explanation_zh": "前兩秒就要搶注意力，創作者才把畫面塞滿強刺激元素。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "According to the passage, what is one unintended result of constant novelty on video feeds?",
+          "options": [
+            "Cafés and travel destinations become far more expensive to visit.",
+            "Viewers lose interest in slower formats like books and conversations.",
+            "Audiences stop buying smartphones with high-resolution screens.",
+            "Newsletters become shorter than thirty-second gadget reviews."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "Not only does endless scrolling fragment our attention, but it also dulls our appetite for slower books, films, and conversations.",
+          "logic_explanation_zh": "第二段明確指出滑久了會鈍化對書籍、電影與對話的興趣。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What does the author conclude about rebuilding good taste?",
+          "options": [
+            "People must delete every social app and throw away their phones.",
+            "Only professional editors can resist recommendation algorithms.",
+            "Viewers should consciously decide when to stop scrolling and pause.",
+            "Short videos should be banned during weekday evenings."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 14,
+          "evidence_quote": "Never before have audiences had so many polished clips at their fingertips, yet good taste still grows from choosing where to pause.",
+          "logic_explanation_zh": "結尾強調不用丟手機，重點在於主動選擇在哪裡停下來。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "grammar_tag": "#G22否定副詞倒裝",
+          "formula": "Rarely + do/does/did + S + V + how + adv./adj. + S + V",
+          "core_trunk_en": "Rarely do viewers notice ...",
+          "core_trunk_zh": "觀眾很少會注意到……",
+          "sentence_evolution": {
+            "basic_version": "Viewers rarely notice that the app makes their eyes tired quickly.",
+            "mid_version": "Viewers rarely notice how fast that same convenience turns into visual fatigue.",
+            "upgrade_steps_zh": [
+              "① 改用 how fast 間接問句，精準點出便利轉為疲勞的速度感",
+              "② 將 Rarely 移到句首並倒裝 do viewers，強調「幾乎沒人察覺」"
+            ],
+            "word_order_restore_zh": "中文習慣先講主詞，英文把 Rarely 提前並借助動詞 do 倒裝。"
+          },
+          "chunks": [
+            {
+              "en": "Rarely do viewers notice",
+              "zh": "觀眾很少注意到",
+              "role": "core"
+            },
+            {
+              "en": "how fast that same convenience",
+              "zh": "那份同樣的便利有多快",
+              "role": "modifier"
+            },
+            {
+              "en": "turns into visual fatigue.",
+              "zh": "變成視覺疲勞。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "把 Rarely 放句首倒裝，瞬間強化「大家都在不知不覺中陷進去」的語氣。",
+          "anti_literal_tip_zh": "Rarely 放句首別漏助動詞 do，不可直寫 Rarely viewers！",
+          "grammar_tip_zh": "否定副詞 Rarely/Seldom/Never 置句首，主詞前必借助動詞倒裝。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Rarely do we realize how loud the room is until the fan stops.",
+              "zh": "我們很少意識到房間有多吵，直到電風扇停下來。"
+            },
+            {
+              "scene": "職場",
+              "en": "Rarely does a quick patch fix the root cause for good.",
+              "zh": "臨時補丁很少能徹底解決根本問題。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 6,
+          "grammar_tag": "#G22NotOnly倒裝句",
+          "formula": "Not only + does/do + S + V, but S + also + V",
+          "core_trunk_en": "Not only does scrolling fragment attention, but it also dulls appetite.",
+          "core_trunk_zh": "無止盡滑手機不只切碎專注力，還鈍化胃口。",
+          "sentence_evolution": {
+            "basic_version": "Endless scrolling hurts our focus, and it also makes slow books boring.",
+            "mid_version": "Endless scrolling not only fragments our attention, but it also dulls our appetite for slower media.",
+            "upgrade_steps_zh": [
+              "① 用 not only...but also 串雙重後果並升級動詞",
+              "② 將 Not only 提句首並倒裝 does，增強論述力道"
+            ],
+            "word_order_restore_zh": "Not only 移到句首時，只有前半句需要助動詞倒裝，後半句維持正常語序。"
+          },
+          "chunks": [
+            {
+              "en": "Not only does endless scrolling fragment our attention,",
+              "zh": "無止盡滑手機不只切碎專注力，",
+              "role": "core"
+            },
+            {
+              "en": "but it also dulls our appetite",
+              "zh": "而且也鈍化我們的胃口",
+              "role": "core"
+            },
+            {
+              "en": "for slower books, films, and conversations.",
+              "zh": "對慢節奏的書、電影與對話。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "雙重影響層層遞進，寫作與口說論述最有說服力的倒裝模板。",
+          "anti_literal_tip_zh": "Not only 倒裝後，原動詞 fragment 要回原形，別再加 s！",
+          "grammar_tip_zh": "Not only + 助動詞 + 主詞 + 原形動詞，後半句 but also 照常不倒裝。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Not only does this tool save time, but it also cuts manual errors.",
+              "zh": "這套工具不只省時間，還減少人工出錯。"
+            },
+            {
+              "scene": "日常",
+              "en": "Not only did the café raise prices, but it also shrank the portions.",
+              "zh": "這間咖啡廳不只漲價，連份量都縮水了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 14,
+          "grammar_tag": "#G22NeverBefore倒裝",
+          "formula": "Never before + have/has + S + p.p., yet + S + V",
+          "core_trunk_en": "Never before have audiences had so many clips, yet taste grows from pausing.",
+          "core_trunk_zh": "觀眾前所未有地擁有這麼多短片，但好品味來自懂得停下。",
+          "sentence_evolution": {
+            "basic_version": "Audiences have more videos now than before, but they still need to pause.",
+            "mid_version": "Audiences have never had so many polished clips at their fingertips, yet good taste still requires pausing.",
+            "upgrade_steps_zh": [
+              "① 改用現在完成式與 at their fingertips 呈現唾手可得的畫面",
+              "② 將 Never before 提前並倒裝 have，拉開結尾格局"
+            ],
+            "word_order_restore_zh": "Never before 置句首，助動詞 have 搬到主詞前面。"
+          },
+          "chunks": [
+            {
+              "en": "Never before have audiences had",
+              "zh": "觀眾前所未有地擁有",
+              "role": "core"
+            },
+            {
+              "en": "so many polished clips at their fingertips,",
+              "zh": "這麼多精緻短片在指尖，",
+              "role": "modifier"
+            },
+            {
+              "en": "yet good taste still grows",
+              "zh": "但好品味依然成長於",
+              "role": "core"
+            },
+            {
+              "en": "from choosing where to pause.",
+              "zh": "選擇在哪裡停下來。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用 Never before 倒裝做全文收尾，對比「極度豐富」與「主動暫停」。",
+          "anti_literal_tip_zh": "「唾手可得」別翻 on fingers，道地說法是 at their fingertips。",
+          "grammar_tip_zh": "Never before 搭配現在完成式時，have/has 直接提到主詞前面。",
+          "portable_examples": [
+            {
+              "scene": "生活",
+              "en": "Never before have travelers had such cheap access to offline maps.",
+              "zh": "旅客從未像現在這樣能如此便宜地取得離線地圖。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 4,
+          "prompt_zh": "觀眾很少會注意到，那份便利竟然這麼快就變成視覺疲勞。",
+          "scaffold_en": "___ how fast that same convenience ___.",
+          "answer_en": "Rarely do viewers notice how fast that same convenience turns into visual fatigue.",
+          "key_chunks": [
+            "Rarely do viewers notice",
+            "turns into visual fatigue"
+          ],
+          "grammar_id": "G22",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 6,
+          "prompt_zh": "無止盡地滑短影音不只把專注力切得支離破碎，還讓我們對慢節奏的書、電影和聊天提不起勁。",
+          "scaffold_en": "___ our attention, but it also ___ for slower books, films, and conversations.",
+          "answer_en": "Not only does endless scrolling fragment our attention, but it also dulls our appetite for slower books, films, and conversations.",
+          "key_chunks": [
+            "Not only does endless scrolling fragment",
+            "dulls our appetite"
+          ],
+          "grammar_id": "G22",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 14,
+          "prompt_zh": "觀眾從來沒有像現在這樣隨手就能滑到這麼多精緻短片，但真正的好品味，終究來自於懂得在哪裡停下來。",
+          "scaffold_en": null,
+          "answer_en": "Never before have audiences had so many polished clips at their fingertips, yet good taste still grows from choosing where to pause.",
+          "key_chunks": [
+            "Never before have audiences had",
+            "at their fingertips",
+            "choosing where to pause"
+          ],
+          "grammar_id": "G22",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Most commuters open a short-video app for a quick five-minute break, yet forty minutes vanish before they even notice. Behind that effortless swipe sits a recommendation algorithm built to reward instant hooks rather than lasting curiosity. Because every clip competes for the first two seconds, creators pack each frame with loud captions, rapid cuts, and recycled audio.",
+          "zh": "多數通勤族打開短影音 App 本來只想放鬆五分鐘，結果連察覺都還沒察覺，四十分鐘就沒了。在輕鬆一滑的背後，是一個專門獎勵「前幾秒就抓眼球」、而不是培養長久好奇心的推薦演算法。因為每支短片都在搶前兩秒的注意力，創作者只好把畫面塞滿大字卡、快節奏剪接和聽到爛的背景音。"
+        },
+        {
+          "p_id": "p2",
+          "text": "At first, the feed feels handy when you want a fast recipe or a thirty-second gadget review. Rarely do viewers notice how fast that same convenience turns into visual fatigue. Once your brain gets used to constant novelty, every café looks identical, every travel reel uses the same pastel filter, and even clever jokes blur together. Not only does endless scrolling fragment our attention, but it also dulls our appetite for slower books, films, and conversations.",
+          "zh": "剛開始，想看快速食譜或三十秒開箱時，這種動態牆確實很順手好用。觀眾很少會注意到，那份便利竟然這麼快就變成視覺疲勞。一旦大腦習慣了源源不絕的新鮮刺激，每間咖啡廳看起來都像複製貼上，旅遊短片全套同一種粉彩濾鏡，連好笑的梗都全糊在一起。無止盡地滑短影音不只把專注力切得支離破碎，還讓我們對慢節奏的書、電影和聊天提不起勁。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Designers and editors are starting to push back in surprisingly quiet ways. Some readers now mute autoplay or keep a diplomatic distance from trending tabs during weekday evenings. Others return to weekly newsletters and single-topic podcasts that let an idea breathe for twenty full minutes. Independent film clubs and print magazines are even reporting a modest rebound among young professionals who miss finishing something without skipping ahead. Even a quiet ten-minute walk without earbuds can reset a restless mind far better than fifty clipped highlights played back to back.",
+          "zh": "設計師和文字編輯正用一種出奇低調的方式開始反擊。有些讀者現在會把自動播放關掉，平日晚上也刻意跟熱門推薦頁保持一段禮貌的距離。也有人回頭訂閱週報或單一主題的 Podcast，讓一個觀點能好好展開整整二十分鐘。獨立電影社團和紙本雜誌甚至發現，年輕上班族間出現一波小回溫，大家開始懷念不用快轉、能從頭看到尾的體驗。就算只是不戴耳機安靜走個十分鐘，讓躁動的大腦重開機的效果，也遠勝連刷五十支精華短片。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Breaking the endless-scroll habit does not require throwing away your smartphone or abandoning modern platforms altogether. Simple habits—like leaving the screen outside the bedroom or saving longer essays for Sunday morning— slowly rebuild our patience for texture, silence, and surprise. Never before have audiences had so many polished clips at their fingertips, yet good taste still grows from choosing where to pause.",
+          "zh": "要戒掉無止盡滑動態的習慣，倒也不用把手機整個扔了或完全退出社群平台。只要建立幾個小習慣，像睡前把手機放房外，或把長文章留到週日早上讀，就能慢慢養回欣賞細節、留白與驚喜的耐心。觀眾從來沒有像現在這樣隨手就能滑到這麼多精緻短片，但真正的好品味，終究來自於懂得在哪裡停下來。"
+        }
+      ],
+      "word_count": 284,
+      "vocab_glossary": [
+        {
+          "t": "recommendation algorithm",
+          "l": "algorithm",
+          "pos": "n.",
+          "zh": "推薦演算法",
+          "hl": 1
+        },
+        {
+          "t": "instant hooks",
+          "l": "hook",
+          "pos": "n.",
+          "zh": "即時吸睛點、開頭亮點",
+          "hl": 1
+        },
+        {
+          "t": "visual fatigue",
+          "l": "fatigue",
+          "pos": "n.",
+          "zh": "視覺疲勞、審美麻木",
+          "hl": 1
+        },
+        {
+          "t": "blur together",
+          "l": "blur",
+          "pos": "v.",
+          "zh": "糊成一團、分不清彼此",
+          "hl": 1
+        },
+        {
+          "t": "fragment our attention",
+          "l": "fragment",
+          "pos": "v.",
+          "zh": "切碎專注力",
+          "hl": 1
+        },
+        {
+          "t": "dulls our appetite",
+          "l": "dull",
+          "pos": "v.",
+          "zh": "鈍化胃口、讓人提不起勁",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261225_2": {
+      "_angle_card": {
+        "tension": "許多企業以為報到第一週只要寄出歡迎信與手冊就夠了，卻忽略了「第一天能不能順利登入工具」與「有沒有一起吃頓飯」才是新人真正融入的關鍵。",
+        "tone": "雅思職場管理論述文、條理清晰、邏輯嚴謹"
+      },
+      "title": "Beyond the Welcome Email: How Day-One Tool Access and Team Lunches Shape Onboarding",
+      "track": "IELTS",
+      "level": "B2",
+      "est_minutes": 14,
+      "register_tone": "IELTS 職場組織行為論述（正式精準、客觀分析）",
+      "grammar_ids": [
+        "G13"
+      ],
+      "review_hits": [
+        "settle in",
+        "handy"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "When companies hire experienced staff,",
+            "executives often invest months in interviews",
+            "yet treat the employee's first week",
+            "as an administrative afterthought."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "當企業招募有經驗的員工時， / 高層常花數個月在面試上 / 卻把員工的第一週當成 / 行政上的事後補救。",
+          "nat_zh": "企業找資深人才時，往往願意花好幾個月面試，卻常把新人報到的第一週當成瑣碎的行政配角。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "A new recruit may receive a branded mug",
+            "and a forty-page handbook on Monday morning,",
+            "only to discover that their email, shared drive, and project tracker",
+            "remain locked until midweek."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "一位新進人員可能在週一早上收到印有商標的馬克杯 / 與一份四十頁的手冊， / 結果卻發現他們的信箱、共用雲端與專案追蹤系統 / 直到週中都還是鎖住的。",
+          "nat_zh": "新人週一早上可能收到了印著公司 Logo 的馬克杯和四十頁手冊，結果卻發現信箱、共用雲端跟專案系統要到週三才開通。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Workplace researchers argue that these early bottlenecks",
+            "carry far more weight",
+            "than managers typically assume."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "職場研究人員主張這些早期瓶頸 / 帶有遠比想像更大的份量 / 相較於主管通常假設的。",
+          "nat_zh": "職場研究人員指出，這些報到初期的卡關所造成的影響，遠比主管以為的還要深遠。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Technical readiness forms the first pillar",
+            "of effective onboarding."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "技術就緒度構成第一根支柱 / 有效新人入職訓練的。",
+          "nat_zh": "工具與帳號事先準備到位，是有效入職流程的第一大支柱。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Should IT departments delay basic software permissions until Wednesday,",
+            "newcomers inevitably spend their opening forty-eight hours",
+            "watching colleagues work from the sidelines."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "萬一資訊部門將基本軟體權限拖到週三， / 新人無可避免地會花掉頭四十八小時 / 在場邊看著同事工作。",
+          "nat_zh": "要是 IT 部門把基本軟體權限拖到週三才開，新人頭兩天就只能在旁邊乾看同事忙進忙出。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "By contrast,",
+            "organizations that pre-configure laptops and single sign-on accounts",
+            "the Friday before arrival",
+            "allow hires to complete a small, visible task",
+            "within their first afternoon."
+          ],
+          "core_idx": [
+            1,
+            3
+          ],
+          "lit_zh": "相較之下， / 那些預先設定好筆電與單一登入帳號的組織 / 在報到前的週五 / 讓新進員工完成一項小而可見的任務 / 在他們第一個下午內。",
+          "nat_zh": "相反地，如果在報到前的週五就先把筆電和單一登入帳號設定好，新人第一天下午就能完成一件具體的小任務。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "A handy one-page checklist",
+            "listing key Slack channels and document owners",
+            "also prevents newcomers from hesitating",
+            "over simple operational questions."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "一份實用的單頁檢核表 / 列出主要 Slack 頻道與文件負責人 / 也能防止新人猶豫不決 / 針對簡單的操作問題。",
+          "nat_zh": "附上一份好用的單頁清單，寫明常用 Slack 頻道和各文件窗口，也能避免新人連簡單的操作問題都不敢開口問。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Equally decisive,",
+            "though frequently underestimated,",
+            "is the social rhythm of week one."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "同樣具決定性的， / 雖然經常被低估， / 是第一週的社交節奏。",
+          "nat_zh": "同樣關鍵、卻常被低估的，還有第一週的團隊社交節奏。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Had managers arranged an informal team lunch on day two,",
+            "many unspoken doubts about meeting habits and daily routines",
+            "would have surfaced naturally",
+            "over casual conversation."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "如果主管當時在第二天安排一場非正式團隊午餐， / 許多關於開會習慣與日常步調的隱性疑問 / 原本就會自然浮現 / 在輕鬆聊天中。",
+          "nat_zh": "要是主管在第二天就安排一場輕鬆的團隊午餐，許多關於開會習慣和工作步調的疑問，原本就能在閒聊中自然化解。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Without such shared meals,",
+            "remote and hybrid employees in particular",
+            "can take months to settle in",
+            "because every interaction feels scheduled and transactional."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "沒有這類共餐機會， / 特別是遠距與混合辦公員工 / 可能需要好幾個月才能安頓融入 / 因為每次互動都像排程好的公事往來。",
+          "nat_zh": "如果少了這種一起吃飯的機會，遠距或混合辦公的員工往往得花好幾個月才能真正融入，因為每次對話都像照表操課談公事。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Even a modest budget for a welcome lunch",
+            "or a paired coffee chat with a peer buddy",
+            "signals that the team values the person,",
+            "not merely their output."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "即使是一筆不高的迎新午餐預算 / 或與同儕導師的一對一咖啡閒聊 / 也傳遞出團隊重視這個人， / 不只是他們的產出。",
+          "nat_zh": "就算只是小額的迎新午餐補助，或安排一位同儕小天使喝杯咖啡，都能讓新人感受到團隊重視的是他這個人，而不只是產出。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Informal tables also lower the invisible barrier",
+            "that stops newcomers from asking",
+            "who approves expense reports",
+            "or how urgent messages are handled after five."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "非正式餐桌也能降低無形門檻 / 阻止新人不敢開口問的 / 誰負責核准報帳單 / 或五點後的緊急訊息怎麼處理。",
+          "nat_zh": "輕鬆的飯局也能降低無形門檻，讓新人敢自然開口問報帳找誰簽核、五點後的急件平常怎麼處理。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Once those small social cues become clear,",
+            "new employees spend far less mental energy",
+            "guessing unwritten office norms",
+            "and far more energy solving real problems."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "一旦這些細微社交線索變得清楚， / 新進員工就會花少得多的心力 / 猜測不成文的辦公室潛規則 / 並把更多心力用在解決真正問題。",
+          "nat_zh": "一旦摸清這些細微的相處默契，新人就能少花心力猜測辦公室潛規則，把專注力真正放回解決工作問題上。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Were firms to audit their onboarding process",
+            "with the same rigor they apply to sales funnels,",
+            "they would see that early friction is rarely inevitable."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "假使企業檢視自家新人入職流程 / 用他們套用在銷售漏斗上的同等嚴謹度， / 他們就會看到初期摩擦很少是無可避免的。",
+          "nat_zh": "如果企業願意用檢視銷售漏斗的嚴謹態度來盤點入職流程，就會發現報到初期的混亂根本不是無解。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Assigning clear ownership between IT, human resources, and hiring managers",
+            "costs far less than replacing a capable specialist",
+            "who quietly starts job-hunting after ninety days."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "在資訊部、人資與用人主管之間劃分清楚權責 / 成本遠低於替換一位有能力的專業人才 / 在九十天後默默開始重新找工作的。",
+          "nat_zh": "把 IT、人資和用人主管的權責切分清楚，成本遠低於三個月後眼睜睜看著優秀人才默默離職再重找。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "A brief thirty-minute check-in on Friday afternoon",
+            "lets managers catch missing permissions early",
+            "while reinforcing the goodwill built over Tuesday's shared lunch."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "週五下午一場簡短的三十分鐘對談 / 讓主管及早抓出遺漏的權限 / 同時延續週二團隊午餐建立的好感。",
+          "nat_zh": "週五下午安排三十分鐘簡短回顧，既能及早補齊漏掉的權限，也能延續週二迎新午餐建立起的團隊向心力。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Pairing ready-to-use digital accounts",
+            "with genuine human connection",
+            "turns an awkward first week",
+            "into a durable foundation for collaboration."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "把即開即用的數位帳號 / 搭配真誠的人際連結 / 將尷尬的第一週轉化為 / 長久合作的穩固基石。",
+          "nat_zh": "把即開即用的工作帳號配上真誠的人際互動，就能把尷尬的第一週變成日後長久合作的穩固起點。",
+          "g": []
+        }
+      ],
+      "summary_zh": "本文指出新人入職不該只靠歡迎信與手冊：提前開通軟體權限能讓新人第一天就有參與感，而第二天安排輕鬆的團隊午餐或同儕咖啡聊，則能大幅縮短融入期。",
+      "highlights": [
+        {
+          "expr": "administrative afterthought",
+          "lemma": "afterthought",
+          "pos": "n.",
+          "zh": "事後隨手補辦的行政瑣事",
+          "collocation": "treat ... as an administrative afterthought",
+          "casual_alt": "something planned at the last minute",
+          "reason_badge": "雅思精準",
+          "grammar_node_id": "G13",
+          "why_used_zh": "精準批判企業重招募、輕入職的心態，雅思 Task 2 也極好用。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "effective onboarding",
+          "lemma": "onboarding",
+          "pos": "n.",
+          "zh": "有效的新人入職引導",
+          "collocation": "effective onboarding",
+          "casual_alt": "helping new staff get started",
+          "reason_badge": "職場必考",
+          "grammar_node_id": "G13",
+          "why_used_zh": "現代外商標準用語，專指新人從報到到上手的整套引導流程。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "software permissions",
+          "lemma": "permission",
+          "pos": "n.",
+          "zh": "軟體存取權限",
+          "collocation": "delay basic software permissions",
+          "casual_alt": "app login access",
+          "reason_badge": "IT實戰",
+          "grammar_node_id": "G13",
+          "why_used_zh": "在系統與雲端情境下，開通權限固定用複數 permissions。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "from the sidelines",
+          "lemma": "sidelines",
+          "pos": "n.",
+          "zh": "在場邊乾看、無法參與",
+          "collocation": "watch from the sidelines",
+          "casual_alt": "sit around with nothing to do",
+          "reason_badge": "地道片語",
+          "grammar_node_id": "G13",
+          "why_used_zh": "借用球場邊線的意象，生動描寫新人沒權限只能乾等的窘境。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "scheduled and transactional",
+          "lemma": "transactional",
+          "pos": "adj.",
+          "zh": "照表操課、純公事往來的",
+          "collocation": "feel scheduled and transactional",
+          "casual_alt": "feel stiff and strictly business",
+          "reason_badge": "高分形容",
+          "grammar_node_id": "G13",
+          "why_used_zh": "精準點出遠距職場「有事才約會議、毫無溫度」的痛點。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "durable foundation",
+          "lemma": "durable",
+          "pos": "adj.",
+          "zh": "長久穩固的基礎",
+          "collocation": "a durable foundation for collaboration",
+          "casual_alt": "a strong long-term start",
+          "reason_badge": "寫作加分",
+          "grammar_node_id": "G13",
+          "why_used_zh": "比 strong start 更具長期韌性與正式論述質感。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你到新公司報到第一週時，最在意「帳號工具馬上能用」還是「團隊帶你吃迎新午餐」？為什麼？",
+      "read_to_speak_starter": "For me, [你覺得更重要的項目] matters first because [具體理由], whereas [另一個項目的角色].",
+      "read_to_speak_anti_literal_zh": "「沒事做只能乾看」別直譯成 sit and see people work，用 watch from the sidelines 更自然。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "Working logins matter most on day one. Still, a casual team lunch makes asking questions way easier.",
+          "moves": [
+            "直接表態",
+            "補充平衡"
+          ]
+        },
+        "exam": {
+          "en": "Although a welcome lunch helps newcomers relax, ready software permissions are equally vital for effective onboarding. Should organizations neglect early tool access, hires end up watching from the sidelines instead of building a durable foundation with their team.",
+          "used_collocations": [
+            "effective onboarding",
+            "from the sidelines"
+          ],
+          "moves": [
+            "讓步",
+            "核心觀點",
+            "反面機制"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Companies usually spend more money on branded welcome mugs than on IT security software.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 1,
+          "evidence_quote": "A new recruit may receive a branded mug and a forty-page handbook on Monday morning, only to discover that their email, shared drive, and project tracker remain locked until midweek.",
+          "logic_explanation_zh": "文中只提過發馬克杯與帳號延遲，完全沒比較兩者的花費金額。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What benefit does pre-configuring laptops before a new hire arrives provide?",
+          "options": [
+            "It removes the need for a forty-page company handbook.",
+            "It enables the newcomer to finish a concrete task on their first afternoon.",
+            "It allows IT teams to skip single sign-on security checks.",
+            "It guarantees the employee will never need to ask operational questions."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "By contrast, organizations that pre-configure laptops and single sign-on accounts the Friday before arrival allow hires to complete a small, visible task within their first afternoon.",
+          "logic_explanation_zh": "週五先配好設備，能讓新人第一天下午就完成一件看得到的小任務。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "Why does the passage highlight remote and hybrid staff in paragraph 3?",
+          "options": [
+            "They generally dislike attending informal team lunches.",
+            "They receive smaller coffee chat budgets than office-based staff.",
+            "Without shared meals, their workplace exchanges stay overly formal and slow to warm up.",
+            "They are more likely to audit the company's sales funnel."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 9,
+          "evidence_quote": "Without such shared meals, remote and hybrid employees in particular can take months to settle in because every interaction feels scheduled and transactional.",
+          "logic_explanation_zh": "少了輕鬆共餐，每次互動都像排程談公事，導致遠距新人更難融入。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 4,
+          "grammar_tag": "#G13Should假設省略",
+          "formula": "Should + S + V (原形), S + V ...",
+          "core_trunk_en": "Should IT delay permissions, newcomers spend hours watching.",
+          "core_trunk_zh": "萬一 IT 延遲開通權限，新人就只能乾看。",
+          "sentence_evolution": {
+            "basic_version": "If IT teams delay basic software permissions until Wednesday, newcomers just watch colleagues work.",
+            "mid_version": "If IT departments should delay basic software permissions until Wednesday, newcomers inevitably spend their first two days on the sidelines.",
+            "upgrade_steps_zh": [
+              "① 加 should 與 inevitably 強化商務因果",
+              "② 省去 If 並將 Should 提前倒裝，語氣更正式"
+            ],
+            "word_order_restore_zh": "Should 放句首等於「萬一」，後面接原形動詞。"
+          },
+          "chunks": [
+            {
+              "en": "Should IT departments delay basic software permissions until Wednesday,",
+              "zh": "萬一 IT 部門把基本軟體權限拖到週三，",
+              "role": "connector"
+            },
+            {
+              "en": "newcomers inevitably spend their opening forty-eight hours",
+              "zh": "新人無可避免地會花掉頭四十八小時",
+              "role": "core"
+            },
+            {
+              "en": "watching colleagues work from the sidelines.",
+              "zh": "在場邊看著同事工作。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "商務與雅思最常見的 If 省略倒裝，比平鋪直敘的 If 更有政策警示感。",
+          "anti_literal_tip_zh": "看到句首 Should 別誤翻成「應該」，這裡其實是「萬一、如果」！",
+          "grammar_tip_zh": "If S should V → 省去 If 變 Should S V，用於未來低機率或商務假設。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Should any client request an extension, please notify legal first.",
+              "zh": "萬一有客戶要求延期，請先通知法務部門。"
+            },
+            {
+              "scene": "商務信件",
+              "en": "Should you need further details, feel free to reply to this thread.",
+              "zh": "若您需要進一步資訊，歡迎直接回覆這封信。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "#G13Had過去假設省略",
+          "formula": "Had + S + p.p., S + would have + p.p.",
+          "core_trunk_en": "Had managers arranged lunch, doubts would have surfaced.",
+          "core_trunk_zh": "如果主管當時安排午餐，疑問早就會浮現。",
+          "sentence_evolution": {
+            "basic_version": "If managers had a team lunch on day two, new hires would ask their questions earlier.",
+            "mid_version": "If managers had arranged an informal team lunch on day two, many unspoken doubts would have surfaced naturally.",
+            "upgrade_steps_zh": [
+              "① 改用第三條件句表達與過去事實相反的惋惜",
+              "② 省去 If 並把 Had 提到句首倒裝，讓論述更精鍊有力"
+            ],
+            "word_order_restore_zh": "Had 置句首即 If ... had（當初要是……），絕非疑問句。"
+          },
+          "chunks": [
+            {
+              "en": "Had managers arranged an informal team lunch on day two,",
+              "zh": "要是主管在第二天安排輕鬆的團隊午餐，",
+              "role": "connector"
+            },
+            {
+              "en": "many unspoken doubts about meeting habits and daily routines",
+              "zh": "許多關於開會習慣與日常步調的隱性疑問",
+              "role": "core"
+            },
+            {
+              "en": "would have surfaced naturally",
+              "zh": "原本就會自然浮現",
+              "role": "core"
+            },
+            {
+              "en": "over casual conversation.",
+              "zh": "在輕鬆聊天中。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "事後復盤必用句型，精準點出「當初只要多做一步，結果就完全不同」。",
+          "anti_literal_tip_zh": "別漏掉後句的 have，過去假設固定配 would have + p.p.。",
+          "grammar_tip_zh": "If S had p.p. → 省 If 變 Had S p.p.，後句配 would/could have p.p.。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Had we tested the login flow on Friday, Monday's rollout would have gone smoothly.",
+              "zh": "要是我們週五先測過登入流程，週一上線就會很順利。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 13,
+          "grammar_tag": "#G13WereTo假設省略",
+          "formula": "Were + S + to V, S + would + V",
+          "core_trunk_en": "Were firms to audit onboarding, they would see friction is avoidable.",
+          "core_trunk_zh": "假使企業檢視入職流程，就會看到摩擦是可以避免的。",
+          "sentence_evolution": {
+            "basic_version": "If firms checked their onboarding carefully, they would fix early problems easily.",
+            "mid_version": "If firms were to audit their onboarding process with sales-funnel rigor, they would see early friction is rarely inevitable.",
+            "upgrade_steps_zh": [
+              "① 用 were to audit 配銷售漏斗類比，升級結構",
+              "② 省去 If 並將 Were 提前倒裝，收尾語氣更具說服力"
+            ],
+            "word_order_restore_zh": "Were S to V 等於「假使真這麼做」，語氣正式。"
+          },
+          "chunks": [
+            {
+              "en": "Were firms to audit their onboarding process",
+              "zh": "假使企業檢視自家入職流程",
+              "role": "connector"
+            },
+            {
+              "en": "with the same rigor they apply to sales funnels,",
+              "zh": "用套用在銷售漏斗的同等嚴謹度，",
+              "role": "modifier"
+            },
+            {
+              "en": "they would see that early friction is rarely inevitable.",
+              "zh": "他們就會看到初期摩擦很少是無可避免的。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "雅思高分經典倒裝，用來提出前瞻性建議或假設情境。",
+          "anti_literal_tip_zh": "主詞就算是單數（a firm），假設語氣倒裝也一律用 Were，不用 Was。",
+          "grammar_tip_zh": "If S were to V → Were S to V，後句搭 would/could + 原形動詞。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Were the team to adopt a shared checklist, handoffs would take half the time.",
+              "zh": "如果團隊採用共用清單，交接時間就能少一半。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 4,
+          "prompt_zh": "要是 IT 部門把基本軟體權限拖到週三才開，新人頭兩天就只能在旁邊乾看同事忙進忙出。",
+          "scaffold_en": "___ basic software permissions until Wednesday, newcomers inevitably spend their opening forty-eight hours ___.",
+          "answer_en": "Should IT departments delay basic software permissions until Wednesday, newcomers inevitably spend their opening forty-eight hours watching colleagues work from the sidelines.",
+          "key_chunks": [
+            "Should IT departments delay",
+            "watching colleagues work from the sidelines"
+          ],
+          "grammar_id": "G13",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "要是主管在第二天就安排一場輕鬆的團隊午餐，許多關於開會習慣和工作步調的疑問，原本就能在閒聊中自然化解。",
+          "scaffold_en": "___ an informal team lunch on day two, many unspoken doubts about meeting habits and daily routines ___ over casual conversation.",
+          "answer_en": "Had managers arranged an informal team lunch on day two, many unspoken doubts about meeting habits and daily routines would have surfaced naturally over casual conversation.",
+          "key_chunks": [
+            "Had managers arranged",
+            "would have surfaced naturally"
+          ],
+          "grammar_id": "G13",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 13,
+          "prompt_zh": "如果企業願意用檢視銷售漏斗的嚴謹態度來盤點入職流程，就會發現報到初期的混亂根本不是無解。",
+          "scaffold_en": null,
+          "answer_en": "Were firms to audit their onboarding process with the same rigor they apply to sales funnels, they would see that early friction is rarely inevitable.",
+          "key_chunks": [
+            "Were firms to audit",
+            "with the same rigor",
+            "rarely inevitable"
+          ],
+          "grammar_id": "G13",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "When companies hire experienced staff, executives often invest months in interviews yet treat the employee's first week as an administrative afterthought. A new recruit may receive a branded mug and a forty-page handbook on Monday morning, only to discover that their email, shared drive, and project tracker remain locked until midweek. Workplace researchers argue that these early bottlenecks carry far more weight than managers typically assume.",
+          "zh": "企業找資深人才時，往往願意花好幾個月面試，卻常把新人報到的第一週當成瑣碎的行政配角。新人週一早上可能收到了印著公司 Logo 的馬克杯和四十頁手冊，結果卻發現信箱、共用雲端跟專案系統要到週三才開通。職場研究人員指出，這些報到初期的卡關所造成的影響，遠比主管以為的還要深遠。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Technical readiness forms the first pillar of effective onboarding. Should IT departments delay basic software permissions until Wednesday, newcomers inevitably spend their opening forty-eight hours watching colleagues work from the sidelines. By contrast, organizations that pre-configure laptops and single sign-on accounts the Friday before arrival allow hires to complete a small, visible task within their first afternoon. A handy one-page checklist listing key Slack channels and document owners also prevents newcomers from hesitating over simple operational questions.",
+          "zh": "工具與帳號事先準備到位，是有效入職流程的第一大支柱。要是 IT 部門把基本軟體權限拖到週三才開，新人頭兩天就只能在旁邊乾看同事忙進忙出。相反地，如果在報到前的週五就先把筆電和單一登入帳號設定好，新人第一天下午就能完成一件具體的小任務。附上一份好用的單頁清單，寫明常用 Slack 頻道和各文件窗口，也能避免新人連簡單的操作問題都不敢開口問。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Equally decisive, though frequently underestimated, is the social rhythm of week one. Had managers arranged an informal team lunch on day two, many unspoken doubts about meeting habits and daily routines would have surfaced naturally over casual conversation. Without such shared meals, remote and hybrid employees in particular can take months to settle in because every interaction feels scheduled and transactional. Even a modest budget for a welcome lunch or a paired coffee chat with a peer buddy signals that the team values the person, not merely their output. Informal tables also lower the invisible barrier that stops newcomers from asking who approves expense reports or how urgent messages are handled after five. Once those small social cues become clear, new employees spend far less mental energy guessing unwritten office norms and far more energy solving real problems.",
+          "zh": "同樣關鍵、卻常被低估的，還有第一週的團隊社交節奏。要是主管在第二天就安排一場輕鬆的團隊午餐，許多關於開會習慣和工作步調的疑問，原本就能在閒聊中自然化解。如果少了這種一起吃飯的機會，遠距或混合辦公的員工往往得花好幾個月才能真正融入，因為每次對話都像照表操課談公事。就算只是小額的迎新午餐補助，或安排一位同儕小天使喝杯咖啡，都能讓新人感受到團隊重視的是他這個人，而不只是產出。輕鬆的飯局也能降低無形門檻，讓新人敢自然開口問報帳找誰簽核、五點後的急件平常怎麼處理。一旦摸清這些細微的相處默契，新人就能少花心力猜測辦公室潛規則，把專注力真正放回解決工作問題上。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Were firms to audit their onboarding process with the same rigor they apply to sales funnels, they would see that early friction is rarely inevitable. Assigning clear ownership between IT, human resources, and hiring managers costs far less than replacing a capable specialist who quietly starts job-hunting after ninety days. A brief thirty-minute check-in on Friday afternoon lets managers catch missing permissions early while reinforcing the goodwill built over Tuesday's shared lunch. Pairing ready-to-use digital accounts with genuine human connection turns an awkward first week into a durable foundation for collaboration.",
+          "zh": "如果企業願意用檢視銷售漏斗的嚴謹態度來盤點入職流程，就會發現報到初期的混亂根本不是無解。把 IT、人資和用人主管的權責切分清楚，成本遠低於三個月後眼睜睜看著優秀人才默默離職再重找。週五下午安排三十分鐘簡短回顧，既能及早補齊漏掉的權限，也能延續週二迎新午餐建立起的團隊向心力。把即開即用的工作帳號配上真誠的人際互動，就能把尷尬的第一週變成日後長久合作的穩固起點。"
+        }
+      ],
+      "word_count": 372,
+      "vocab_glossary": [
+        {
+          "t": "administrative afterthought",
+          "l": "afterthought",
+          "pos": "n.",
+          "zh": "事後隨手補辦的行政瑣事",
+          "hl": 1
+        },
+        {
+          "t": "effective onboarding",
+          "l": "onboarding",
+          "pos": "n.",
+          "zh": "有效的新人入職引導",
+          "hl": 1
+        },
+        {
+          "t": "software permissions",
+          "l": "permission",
+          "pos": "n.",
+          "zh": "軟體存取權限",
+          "hl": 1
+        },
+        {
+          "t": "from the sidelines",
+          "l": "sidelines",
+          "pos": "n.",
+          "zh": "在場邊乾看、無法參與",
+          "hl": 1
+        },
+        {
+          "t": "scheduled and transactional",
+          "l": "transactional",
+          "pos": "adj.",
+          "zh": "照表操課、純公事往來的",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-25": [
+      {
+        "grammar_id": "G22",
+        "logic_zh": "英文把否定或極低頻率副詞搬到句首強調時，會借助動詞提前倒裝，讓語氣立刻拉高聚焦。",
+        "mnemonic_zh": "否定副詞放句首，助動詞先衝前頭",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 4
+          },
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 6
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 1
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Rarely users realize how much time they lose on autoplay.",
+            "error_span": "Rarely users realize",
+            "correct_en": "Rarely do users realize how much time they lose on autoplay.",
+            "why_zh": "Rarely 置句首須借助動詞 do 倒裝，變成 Rarely do users realize。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Not only ___ our focus, but constant alerts also raise evening stress.",
+            "options": [
+              "do notifications fragment",
+              "notifications fragment",
+              "fragment notifications",
+              "does notifications fragment"
+            ],
+            "answerIndex": 0,
+            "why_zh": "主詞 notifications 為複數，Not only 倒裝配助動詞 do + 原形。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "I have never before seen such a fast turnaround from the tailor.",
+            "target_pattern": "Never before + have/has + S + p.p.",
+            "answer_en": "Never before have I seen such a fast turnaround from the tailor.",
+            "why_zh": "將 Never before 提前並把完成式助動詞 have 移到主詞 I 之前。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G13",
+        "logic_zh": "正式商務與學術英文常省去條件句的 If，直接將 Should、Had 或 Were 提到句首倒裝，簡潔又具權威感。",
+        "mnemonic_zh": "省If提句首：Should/Had/Were",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 4
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 8
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Should the vendor delays shipment, our launch will slip by a week.",
+            "error_span": "delays",
+            "correct_en": "Should the vendor delay shipment, our launch will slip by a week.",
+            "why_zh": "句首已有助動詞 Should，主詞後的動詞必須維持原形 delay。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ the team tested the login script on Friday, Monday's rollout would have succeeded.",
+            "options": [
+              "Had",
+              "Should",
+              "Were",
+              "Did"
+            ],
+            "answerIndex": 0,
+            "why_zh": "後句 would have succeeded 為過去假設，前句省 If 倒裝須用 Had。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "If the company were to fund weekly team lunches, new hires would adapt faster.",
+            "target_pattern": "Were + S + to V, ...",
+            "answer_en": "Were the company to fund weekly team lunches, new hires would adapt faster.",
+            "why_zh": "省去 If 並將假設語氣 Were 搬到主詞 the company 前面。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G09",
+        "logic_zh": "看懂空格前後的冠詞、be動詞與一般動詞，就能秒判該填名詞、形容詞還是副詞，不必逐字翻譯。",
+        "mnemonic_zh": "修飾動詞形容詞用副，冠詞後面找名詞",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 0
+          },
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 1
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The patched billing script calculated every Midwest invoice accurate.",
+            "error_span": "accurate",
+            "correct_en": "The patched billing script calculated every Midwest invoice accurately.",
+            "why_zh": "修飾動詞 calculated 的執行方式，必須改用副詞 accurately。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Engineering confirmed that all archived billing records stayed ___ intact.",
+            "options": [
+              "complete",
+              "completely",
+              "completion",
+              "completed"
+            ],
+            "answerIndex": 1,
+            "why_zh": "修飾形容詞 intact 的程度，空格內必須填入副詞 completely。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "Clara spoke in a diplomatic way to calm the distributor.",
+            "target_pattern": "Use a single -ly adverb to replace 'in a ... way'",
+            "answer_en": "Clara spoke diplomatically to calm the distributor.",
+            "why_zh": "直接用副詞 diplomatically 修飾動詞 spoke，句型更簡潔俐落。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G12",
+        "logic_zh": "英文常用 While 表「雖然……但是」或「同時」，用 Whereas 專門做兩組事實的鮮明對照，兩者皆須接完整子句。",
+        "mnemonic_zh": "While讓步兼同時，Whereas專打對比牌",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "While the rainy shortcut, we still reached the café in six minutes.",
+            "error_span": "While",
+            "correct_en": "Despite the rainy shortcut, we still reached the café in six minutes.",
+            "why_zh": "後面接名詞片語而非子句，應用介系詞 Despite 而非 While。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ the chain café opens at 6:30 a.m., the local roastery starts serving at 7:30.",
+            "options": [
+              "Whereas",
+              "Despite",
+              "Because of",
+              "During"
+            ],
+            "answerIndex": 0,
+            "why_zh": "前後兩間店營業時間形成明確對比且均為完整子句，選 Whereas。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "The alley shop looks tiny, but its beans are roasted fresh daily.",
+            "target_pattern": "While + concessive clause, main clause",
+            "answer_en": "While the alley shop looks tiny, its beans are roasted fresh daily.",
+            "why_zh": "把讓步句移至句首用 While 帶出，省去 but，語氣更流暢自然。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      }
+    ]
+  }
+}

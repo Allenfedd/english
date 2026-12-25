@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T14:27:44.366Z",
+  "lastUpdated": "2026-12-25T07:53:14.388Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -97,10 +97,38 @@
     "scope creep",
     "concession",
     "transparent",
-    "stipulate"
+    "stipulate",
+    "fatigue",
+    "algorithm",
+    "fragment",
+    "scroll",
+    "onboarding",
+    "permission",
+    "sidelines",
+    "outage",
+    "patch",
+    "shortcut",
+    "acknowledge",
+    "understatement"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Beyond the Welcome Email: How Day-One Tool Access and Team Lunches Shape Onboarding",
+        "topic_angle": "新同事報到第一週的工具帳號開通與團隊午餐安排",
+        "savedAt": "2026-12-25",
+        "grammar_ids": [
+          "G13"
+        ]
+      },
+      {
+        "topic": "The Fifteen-Second Blur: How Short-Video Feeds Quietly Exhaust Our Taste",
+        "topic_angle": "短影音演算法對專注力與審美疲勞的影響",
+        "savedAt": "2026-12-25",
+        "grammar_ids": [
+          "G22"
+        ]
+      },
       {
         "topic": "Holding the Line Politely: Managing Unfunded Scope Creep Without Losing Clients",
         "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
@@ -235,6 +263,50 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New Roastery in Auckland",
+        "topic_angle": "向鄰居或店員打聽附近新開咖啡廳／社區路線與營業時間",
+        "accent_pair": "nz_au",
+        "setting_city": "Auckland",
+        "persona_dynamic": "退休鄰居（62–72歲）（隨性樂觀） vs. 租客（24–32歲）（偏注重細節）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Rowan",
+          "Iris"
+        ],
+        "regional_idioms": [
+          "keen (en-NZ)",
+          "choice (en-NZ)",
+          "heaps good (en-NZ)",
+          "sweet as (en-NZ)"
+        ],
+        "savedAt": "2026-12-25",
+        "grammar_ids": [
+          "G12"
+        ]
+      },
+      {
+        "topic": "Cutover Crisis on Wacker Drive: Patching the Billing Migration in Chicago",
+        "topic_angle": "新舊系統切換出包時的現場救火",
+        "accent_pair": "us_gb",
+        "setting_city": "Chicago",
+        "persona_dynamic": "資深業務總監（45歲左右）（實事求是直說） vs. 剛報到的實習生（21–24歲）（傾向緩和氣氛）",
+        "vibe": "英式冷幽默 (Dry Humor)",
+        "characters": [
+          "Pippa",
+          "Clara"
+        ],
+        "regional_idioms": [
+          "call it a day (en-US)",
+          "circle back (en-US)",
+          "ballpark figure (en-US)",
+          "keep me posted (en-GB)"
+        ],
+        "savedAt": "2026-12-25",
+        "grammar_ids": [
+          "G09"
+        ]
+      },
       {
         "topic": "Haggling Over a Cracked Dumbbell Clip in Johannesburg",
         "topic_angle": "二手市集議價與買到瑕疵品的交涉",
@@ -552,6 +624,28 @@
     ],
     "drama": [
       {
+        "topic": "Blue Ticks at Ten Past Nine: Read Receipts and Closing Time in Dublin",
+        "topic_angle": "不同世代對「準時」與「已讀不回」的文化認知差異",
+        "accent_pair": "ie_gb",
+        "setting_city": "Dublin",
+        "persona_dynamic": "經營三十年的老派五金／裁縫店老闆（64–72歲）（趕時間但保持禮貌） vs. 租客（24–32歲）（不疾不徐照步驟來）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Sam",
+          "Elena"
+        ],
+        "regional_idioms": [
+          "sort it out (en-IE)",
+          "give us a shout (en-IE)",
+          "grand (en-IE)",
+          "pop down (en-IE)"
+        ],
+        "savedAt": "2026-12-25",
+        "grammar_ids": [
+          "G22"
+        ]
+      },
+      {
         "topic": "Ten Minutes to the Appraisal in Wellington",
         "topic_angle": "年度績效面談中的加薪與職責談判",
         "accent_pair": "nz_au",
@@ -710,24 +804,6 @@
   "grammarMapState": {},
   "grammarStats": {},
   "plannedQueue": [
-    {
-      "unitId": "u_20261223_3",
-      "grammarIds": [
-        "G22",
-        "G13",
-        "G09",
-        "G12"
-      ],
-      "dramaDomain": "culture",
-      "l1AccentId": "us_gb",
-      "l2AccentId": "nz_au",
-      "dramaAccentId": "ie_gb",
-      "recycleWords": [
-        "handy",
-        "diplomatic",
-        "settle in"
-      ]
-    },
     {
       "unitId": "u_20261223_4",
       "grammarIds": [
