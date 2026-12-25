@@ -1,72 +1,1486 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英語實戰｜口說與精聽講義 v2.1</title>
-<style>
-  :root { --bg:#0f1117; --card:#171a24; --border:#2a2f42; --text:#e8eaf2; --muted:#9aa3b8; --accent:#8b7cf6; --warn:#fbbf24; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding-bottom:64px; }
-  .topbar { position:sticky; top:0; z-index:20; background:rgba(15,17,23,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .btn { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
-  .btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .wrap { max-width:920px; margin:0 auto; padding:20px 16px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
-  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#23283b; color:#c4b5fd; margin-right:6px; }
-  .line-card { background:#131620; border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
-  .line-en { font-size:16px; font-weight:600; }
-  .phonetic-box { font-family:monospace; font-size:13px; color:var(--warn); margin:4px 0; }
-  /* Edge 導讀模式：隱藏音標框、編號與互動提示，展開快問快答 */
-  body.edge-mode .phonetic-box,
-  body.edge-mode .line-num,
-  body.edge-mode .emoji-icon,
-  body.edge-mode .interactive-only { display:none !important; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文口說教練講義 v2（家教精講版）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 深炭黑編輯部色票（與讀寫講義 v2 統一，預設 Dark，可切換 Light） ===== */
+    :root {
+      --bg: #13161b;
+      --surface: #1a1e25;
+      --surface-2: #20252e;
+      --surface-3: #161a20;
+      --border: #2d3440;
+      --text: #e6e9ef;
+      --text-muted: #9aa3b2;
+      --subtle: #768092;
+      --accent: #df7b4d;
+      --accent-soft: rgba(223, 123, 77, 0.14);
+      --accent-line: rgba(223, 123, 77, 0.45);
+      --cyan: #89b4f8;
+      --cyan-bg: #1b2534;
+      --cyan-line: #2f4769;
+      --cyan-soft: rgba(137, 180, 248, 0.14);
+      --amber: #f0c36d;
+      --amber-soft: rgba(240, 195, 109, 0.16);
+      --amber-line: rgba(240, 195, 109, 0.45);
+      --rose: #f28b82;
+      --rose-soft: rgba(242, 139, 130, 0.14);
+      --rose-line: rgba(242, 139, 130, 0.34);
+      --emerald: #5cc992;
+      --emerald-soft: rgba(92, 201, 146, 0.14);
+      --emerald-line: rgba(92, 201, 146, 0.35);
+      --violet: #b39ddb;
+      --violet-soft: rgba(179, 157, 219, 0.15);
+      --violet-line: rgba(179, 157, 219, 0.38);
+      --radius: 10px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f4f8;
+      --surface-3: #fafbfd;
+      --border: #dde2ea;
+      --text: #1b2330;
+      --text-muted: #4d586a;
+      --subtle: #6d788a;
+      --accent: #c85a2b;
+      --accent-soft: rgba(200, 90, 43, 0.1);
+      --accent-line: rgba(200, 90, 43, 0.38);
+      --cyan: #1d56a8;
+      --cyan-bg: #edf3fc;
+      --cyan-line: #bfd4f2;
+      --cyan-soft: #edf3fc;
+      --amber: #8a5a00;
+      --amber-soft: #fff2cc;
+      --amber-line: #e6c25b;
+      --rose: #b8322a;
+      --rose-soft: #fceceb;
+      --rose-line: #ebc0bd;
+      --emerald: #1f7a4c;
+      --emerald-soft: #e8f6ee;
+      --emerald-line: #a7dec0;
+      --violet: #5d3fa0;
+      --violet-soft: #f0ebfb;
+      --violet-line: #cfc0ee;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-accent { height: 3px; background: linear-gradient(90deg, var(--accent), #f0a06b 45%, var(--cyan)); }
+
+    .container {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    mark {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-bottom: 1.5px solid var(--amber-line);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* ===== 刊頭與「今日 3 大必帶走口說武器」 ===== */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge.gold { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-line); }
+    .badge.cyan { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan-line); }
+    .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-line); }
+    .badge.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-line); }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 29px);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .hero-intro {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .weapons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 700px) {
+      .weapons-grid { grid-template-columns: 1fr; }
+    }
+    .weapon-card {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan-line);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .weapon-card.w-1 { border-top-color: var(--cyan); }
+    .weapon-card.w-2 { border-top-color: var(--accent); }
+    .weapon-card.w-3 { border-top-color: var(--emerald); }
+    .weapon-label {
+      font: 700 11.5px/1.3 var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .weapon-main {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .weapon-tip {
+      color: var(--subtle);
+      font-size: 12.2px;
+    }
+
+    /* ===== 置頂工具列與快速導覽 ===== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .toolbar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+      font-family: var(--mono);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-line);
+    }
+    .btn.cyan-active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan-line);
+    }
+    .btn.primary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-line);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .quick-nav a:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ===== 章節標題 ===== */
+    .section { margin-bottom: 34px; scroll-margin-top: 64px; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 13px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      margin: 0;
+      font-size: 18.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .part-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .section-sub { font-size: 12.8px; color: var(--text-muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .muted { color: var(--text-muted); font-size: 13.3px; }
+
+    /* ===== 共用公式列與細節條（比照讀寫講義） ===== */
+    .formula-bar {
+      font: 600 13px/1.55 var(--mono);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-line);
+      color: var(--cyan);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin: 6px 0 10px;
+      overflow-x: auto;
+    }
+    .detail-box {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .detail-box.warn { border-left: 2.5px solid var(--accent); }
+    .detail-box.info { border-left: 2.5px solid var(--cyan); }
+    .detail-box.good { border-left: 2.5px solid var(--emerald); }
+    .detail-box b.lbl { margin-right: 5px; font-size: 12.5px; }
+    .detail-box.info b.lbl { color: var(--cyan); }
+    .detail-box.warn b.lbl { color: var(--accent); }
+    .detail-box.good b.lbl { color: var(--emerald); }
+
+    /* ===== PART 01：萬用口說骨架實驗室（1 句改 3 句替換練） ===== */
+    .pattern-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 15px 17px;
+      margin-bottom: 13px;
+    }
+    .pattern-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pattern-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .drill-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    .drill-head-title {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .drill-item {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(92, 201, 146, 0.24);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .drill-tag {
+      display: inline-block;
+      font: 700 11px/1.25 var(--sans);
+      color: var(--emerald);
+      background: var(--surface);
+      border: 1px solid var(--emerald-line);
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .drill-en { transition: filter 0.16s, opacity 0.16s; }
+    .drill-zh { display: block; color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+    .pattern-card.drill-quiz .drill-en:not(.peeked) {
+      filter: blur(6px);
+      opacity: 0.36;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.hide-zh .drill-zh,
+    body.hide-zh .line-zh { display: none !important; }
+
+    /* ===== PART 02：實戰對戲腳本（支援多篇：微短劇 ＋ 精聽對話全收錄） ===== */
+    .script-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .script-block {
+      margin-bottom: 22px;
+    }
+    .script-block:last-child { margin-bottom: 0; }
+    .script-block.is-hidden { display: none; }
+    .script-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .script-block-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .script-meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+    .dialogue-list { display: flex; flex-direction: column; gap: 10px; }
+    .line-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      border-left: 4px solid var(--border);
+    }
+    .line-card.role-A { border-left-color: var(--accent); }
+    .line-card.role-B { border-left-color: var(--cyan); }
+    .line-card.is-bonus { border-left-color: var(--violet); background: var(--surface-3); }
+    .line-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .speaker-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .role-pill.A { background: var(--accent-soft); color: var(--accent); }
+    .role-pill.B { background: var(--cyan-soft); color: var(--cyan); }
+    .role-pill.BONUS { background: var(--violet-soft); color: var(--violet); }
+
+    .line-en {
+      font-size: 15.2px;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 4px 0 6px;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .phonetic-box {
+      font-family: var(--mono);
+      font-size: 12.6px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--cyan);
+      color: var(--cyan);
+      padding: 6px 10px;
+      border-radius: 5px;
+      margin: 6px 0;
+      word-break: break-word;
+    }
+    body.hide-phonetics .phonetic-line,
+    body.hide-phonetics .phonetic-only { display: none !important; }
+    .line-zh { font-size: 13.2px; color: var(--text-muted); margin-bottom: 5px; }
+
+    /* Roleplay Masking */
+    body[data-mask="A"] .line-card.role-A .mask-target:not(.peeked),
+    body[data-mask="B"] .line-card.role-B .mask-target:not(.peeked),
+    body[data-mask="ALL"] .line-card .mask-target:not(.peeked) {
+      filter: blur(6px);
+      opacity: 0.35;
+      cursor: pointer;
+      user-select: none;
+    }
+    .peek-hint {
+      display: none;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    body[data-mask="A"] .line-card.role-A .peek-hint,
+    body[data-mask="B"] .line-card.role-B .peek-hint,
+    body[data-mask="ALL"] .line-card .peek-hint { display: inline-block; }
+
+    .tutor-notes {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tn-row {
+      font-size: 12.6px;
+      line-height: 1.55;
+      background: var(--surface-2);
+      border-radius: 5px;
+      padding: 5px 10px;
+      color: var(--text-muted);
+    }
+    .tn-row.core { border-left: 2.5px solid var(--cyan); color: var(--text); }
+    .tn-row.avoid { border-left: 2.5px solid var(--accent); background: var(--accent-soft); color: var(--text); }
+    .tn-row b { margin-right: 4px; }
+    .tn-row.core b { color: var(--cyan); }
+    .tn-row.avoid b { color: var(--accent); }
+
+    /* ===== PART 03：道地表達升級表 ===== */
+    .upgrade-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .upgrade-table th, .upgrade-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13.3px;
+    }
+    .upgrade-table th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .upgrade-table tr:last-child td { border-bottom: none; }
+    .plain-text { color: var(--text-muted); }
+    .better-text { color: var(--emerald); font-weight: 600; }
+    .pitfall-text { color: var(--rose); font-size: 12.2px; margin-top: 4px; }
+
+    /* ===== PART 04：3 步展開任務卡（比照讀寫 X-Ray 階梯） ===== */
+    .mission-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--violet);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .mission-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mission-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 7px 0 11px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid var(--violet-line);
+    }
+
+    .ladder-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .ladder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ladder-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ladder-step {
+      padding: 8px 11px;
+      border-left: 2.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 0 6px 6px 0;
+    }
+    .ladder-step.is-final {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .ladder-step-en {
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .ladder-step.is-final .ladder-step-en { font-weight: 500; }
+    .ladder-tag {
+      display: inline-block;
+      font: 700 11px/1.25 var(--mono);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .ladder-step.is-final .ladder-tag {
+      color: var(--emerald);
+      background: var(--surface);
+      border-color: var(--emerald-line);
+    }
+    .ladder-note {
+      margin-top: 4px;
+      font-size: 12.2px;
+      color: var(--subtle);
+      line-height: 1.5;
+    }
+    .ladder-summary {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-top: 1px dashed var(--border);
+      background: var(--amber-soft);
+      border-left: 2.5px solid var(--amber);
+      border-radius: 0 4px 4px 0;
+      color: var(--amber);
+      font-size: 12.4px;
+      line-height: 1.6;
+    }
+    .ladder-summary b { font-weight: 700; margin-right: 4px; }
+    .ladder-box.practice-mode .ladder-step.is-hidden { display: none; }
+    .ladder-reveal-btn {
+      display: none;
+      margin-top: 7px;
+      border: 1px dashed var(--accent-line);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 5px;
+      padding: 4px 11px;
+      font: 600 12px/1.4 var(--sans);
+      cursor: pointer;
+    }
+    .ladder-box.practice-mode .ladder-reveal-btn.show { display: inline-block; }
+
+    /* Legacy fallback model box */
+    .model-reveal {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .model-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .model-box.c1 { border-color: var(--emerald-line); background: var(--emerald-soft); }
+
+    /* ===== PART 05：發音實驗室與口音雷達 ===== */
+    .sub-head {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-head span { color: var(--text-muted); font-weight: 500; font-size: 12.5px; }
+    .rule-example {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px;
+    }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .radar-term {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .accent-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .accent-row:last-of-type { border-bottom: none; }
+    .accent-flag { font-weight: 700; font-size: 12px; color: var(--cyan); }
+    .trap-note {
+      margin-top: 9px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 12.2px;
+    }
+
+    /* ===== APPENDIX：3 秒中翻英暖身 ＋ 檢核清單 ＋ 快問快答 ===== */
+    .quick-drill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .qd-row {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .qd-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .qd-zh { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .qd-en {
+      color: var(--emerald);
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.16s, opacity 0.16s;
+    }
+    .qd-hint { font-size: 12px; color: var(--subtle); margin-left: 6px; font-weight: 400; }
+    .quick-drill-card.masked .qd-en:not(.revealed) {
+      filter: blur(6px);
+      opacity: 0.35;
+      user-select: none;
+    }
+
+    .checklist-ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .checklist-ul li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qa-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    .qa-q { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+    details summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 12.8px;
+      font-weight: 600;
+      user-select: none;
+    }
+    .qa-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.3px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .qa-sample-daily {
+      background: var(--surface-2);
+      border-left: 2.5px solid var(--amber);
+      border-radius: 0 5px 5px 0;
+      padding: 6px 10px;
+    }
+    .qa-sample-exam {
+      background: var(--emerald-soft);
+      border-left: 2.5px solid var(--emerald);
+      border-radius: 0 5px 5px 0;
+      padding: 6px 10px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--subtle);
+      font: 500 11.5px/1.5 var(--mono);
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== v6.1+ 螺旋複習語塊與週末長獨白樣式 ===== */
+    .review-hits-bar {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .review-hits-bar b { color: var(--amber); }
+    .review-hit-chip {
+      font: 600 11.8px/1.3 var(--mono);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .role-pill.MONO { background: var(--emerald-soft); color: var(--emerald); }
+    .signpost-pill {
+      font: 600 11.5px/1.3 var(--mono);
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-line);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ===== MS Edge 導讀淨化模式 ===== */
+    body.edge-mode .phonetic-box,
+    body.edge-mode .line-num,
+    body.edge-mode .peek-hint,
+    body.edge-mode .emoji-hide { display: none !important; }
+    body.edge-mode .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
+    body.edge-mode .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
+    body.edge-mode[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
+
+    @media print {
+      @page { size: A4; margin: 11mm 11mm 13mm; }
+      .toolbar, .quick-nav, .peek-hint, .btn, .ladder-reveal-btn, .script-tabs { display: none !important; }
+      .script-block.is-hidden { display: block !important; }
+      .ladder-box.practice-mode .ladder-step.is-hidden { display: block !important; }
+      .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
+      .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
+      body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
+      details { open: true; }
+      html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card { break-inside: avoid; }
+    }
+  </style>
 </head>
-<body>
-<div class="topbar">
-  <div><strong id="hdr-title">英語實戰｜口說與精聽講義</strong></div>
-  <div class="interactive-only">
-    <button id="btn-edge-mode" class="btn" type="button" onclick="toggleEdgeMode()">🎧 Edge 導讀：關</button>
-  </div>
-</div>
-<main class="wrap" id="app"></main>
-<script>
-const DATA = __HANDOUT_DATA__;
-function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function toggleEdgeMode(){
-  const on = document.body.classList.toggle('edge-mode');
-  const btn = document.getElementById('btn-edge-mode');
-  if (btn) { btn.textContent = on ? '🎧 Edge 導讀：開' : '🎧 Edge 導讀：關'; btn.classList.toggle('active', on); }
-  document.querySelectorAll('details').forEach(d => { if (on) d.open = true; });
-}
-function render(){
-  document.getElementById('hdr-title').textContent = DATA.title || '英語實戰｜口說與精聽講義';
-  const scripts = Array.isArray(DATA.scripts) ? DATA.scripts : (DATA.script ? [DATA.script] : []);
-  const parts = [];
-  if (Array.isArray(DATA.reviewHits) && DATA.reviewHits.length){
-    parts.push(`<div class="card"><strong>本回重現複習語塊：</strong> ${DATA.reviewHits.map(h=>`<span class="tag" lang="en">${esc(h)}</span>`).join('')}</div>`);
-  }
-  scripts.forEach(sc => {
-    const isMono = !!sc.isMonologue;
-    parts.push(`<section class="card">
-      <h2>${esc(sc.title || '精講腳本')} ${isMono ? '<span class="tag">長獨白分段精講</span>' : ''}</h2>
-      ${(sc.lines||[]).map((ln, idx)=>`
-        <div class="line-card">
-          <div><span class="line-num">#${idx+1} </span>${isMono ? (ln.signpost ? `<span class="tag">轉折訊號：<span lang="en">${esc(ln.signpost)}</span></span>`:'') : `<span class="tag">${esc(ln.role||'Speaker')}</span>`}</div>
-          <div class="line-en" lang="en">${esc(ln.en)}</div>
-          ${ln.phonetic ? `<div class="phonetic-box">${esc(ln.phonetic)}</div>` : ''}
-          <div style="color:var(--muted)">${esc(ln.zh)}</div>
-          <div style="font-size:13px;margin-top:4px"><strong>教練點評：</strong>${esc(ln.tutorPoint)}</div>
-        </div>`).join('')}
-      ${Array.isArray(sc.quickQA) && sc.quickQA.length ? `<details><summary class="interactive-only">展開快問快答示範</summary>${sc.quickQA.map(q=>`
-        <div style="margin-top:8px"><div lang="en"><strong>Q:</strong> ${esc(q.q)}</div><div class="ladder-step-en" lang="en"><strong>A:</strong> ${esc(q.a)}</div></div>`).join('')}</details>` : ''}
-    </section>`);
-  });
-  document.getElementById('app').innerHTML = parts.join('');
-}
-render();
-</script>
+<body data-mask="NONE">
+  <div class="top-accent"></div>
+  <div class="container" id="app"></div>
+
+  <!-- ★ 腳本只替換下方 script#data 標籤內的佔位符，勿修改其他 HTML/CSS/JS -->
+  <script type="application/json" id="data">
+__JSON_DATA__
+  </script>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById("data").textContent);
+
+    function esc(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function allowMark(str) {
+      return esc(str).replace(/&lt;mark&gt;(.*?)&lt;\/mark&gt;/g, "<mark>$1</mark>");
+    }
+
+    function parseStepParts(rawStep, si, total) {
+      const str = String(rawStep ?? "").trim();
+      const m = str.match(/^([^：:]{1,26})[：:]\s*(.+)$/);
+      if (m) return { tag: m[1].trim(), text: m[2].trim() };
+      const fallback = si === total - 1 ? `Step ${si + 1}｜高分完整版` : `Step ${si + 1}`;
+      return { tag: fallback, text: str };
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      document.title = `${DATA.title || "英文口說教練講義 v2"}${DATA.date ? "｜" + DATA.date : ""}`;
+
+      // ===== 刊頭：今日 3 大必帶走口說武器 ＋ 本回重現複習語塊 =====
+      const weaponsArr = Array.isArray(DATA.topWeapons) ? DATA.topWeapons : [];
+      const weaponsHtml = weaponsArr.length ? `
+        <div class="weapons-grid">
+          ${weaponsArr.map((w, idx) => `
+            <div class="weapon-card w-${(idx % 3) + 1}">
+              <div class="weapon-label">${esc(w.label || `今日武器 #${idx + 1}`)}</div>
+              <div class="weapon-main">${allowMark(w.content || "")}</div>
+              ${w.tip ? `<div class="weapon-tip">${esc(w.tip)}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const reviewHitsArr = Array.isArray(DATA.reviewHits) ? DATA.reviewHits : [];
+      const reviewHitsHtml = reviewHitsArr.length ? `
+        <div class="review-hits-bar">
+          <b><span class="emoji-hide">🔁 </span>本回重現複習語塊：</b>
+          ${reviewHitsArr.map(h => `<span class="review-hit-chip" lang="en">${esc(h)}</span>`).join("")}
+        </div>
+      ` : "";
+
+      // ===== PART 01：萬用口說骨架實驗室 =====
+      const patternsArr = Array.isArray(DATA.patternLab) ? DATA.patternLab : [];
+      const patternLabHtml = patternsArr.length ? patternsArr.map((p, pi) => `
+        <article class="pattern-card" id="pat-${pi}">
+          <div class="pattern-head">
+            <div class="pattern-title">
+              <span class="badge cyan">${esc(p.tag || `骨架 #${pi + 1}`)}</span>
+              <span>${esc(p.name)}</span>
+            </div>
+            ${p.whenToUse ? `<span class="badge gold">${esc(p.whenToUse)}</span>` : ""}
+          </div>
+          ${p.formula ? `<div class="formula-bar" lang="en">${esc(p.formula)}</div>` : ""}
+          ${p.logic ? `<div class="detail-box info"><b class="lbl">家教拆解</b>${esc(p.logic)}</div>` : ""}
+          ${p.avoid ? `<div class="detail-box warn"><b class="lbl">避開直譯</b>${esc(p.avoid)}</div>` : ""}
+          ${p.soundTip ? `<div class="phonetic-box phonetic-only">🗣️ 順口唸法：${esc(p.soundTip)}</div>` : ""}
+          ${Array.isArray(p.drills) && p.drills.length ? `
+            <div class="drill-head">
+              <span class="drill-head-title">1 句改 ${p.drills.length} 句替換練（鎖定黃底骨架，只換情境詞）</span>
+              <button class="btn" type="button" onclick="togglePatternQuiz('pat-${pi}', this)">遮英文練中翻英：關</button>
+            </div>
+            <div class="drill-list">
+              ${p.drills.map(d => `
+                <div class="drill-item">
+                  <div class="drill-en" onclick="peekDrillEn(this)">
+                    ${d.scene ? `<span class="drill-tag">${esc(d.scene)}</span>` : ""}<span lang="en">${allowMark(d.en || "")}</span>
+                  </div>
+                  ${d.zh ? `<span class="drill-zh">${esc(d.zh)}</span>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `).join("") : `<div class="card muted">（本篇尚未配置口說骨架實驗室資料）</div>`;
+
+      // ===== PART 02：實戰對戲腳本（支援多篇 scripts 陣列、單篇 script 及週末 isMonologue 長獨白） =====
+      const scriptsArr = Array.isArray(DATA.scripts) && DATA.scripts.length
+        ? DATA.scripts
+        : (DATA.script ? [DATA.script] : []);
+
+      const totalScriptLines = scriptsArr.reduce((sum, sc) => sum + ((sc.lines || []).length), 0);
+
+      const scriptTabsHtml = scriptsArr.length > 1 ? `
+        <div class="script-tabs" id="script-tabs">
+          <button class="btn active" type="button" data-sc="ALL" onclick="filterScripts('ALL', this)">全部展開（${scriptsArr.length} 篇・共 ${totalScriptLines} 句）</button>
+          ${scriptsArr.map((sc, si) => `
+            <button class="btn" type="button" data-sc="${si}" onclick="filterScripts('${si}', this)">${esc(sc.kind || `對話 ${si + 1}`)}：${esc(sc.shortTitle || sc.title || `第 ${si + 1} 篇`)}</button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const scriptsHtml = scriptsArr.map((sc, si) => {
+        const isMono = Boolean(sc.isMonologue);
+        const linesHtml = (sc.lines || []).map((line, idx) => {
+          const role = (line.role || "A").toUpperCase() === "B" ? "B" : "A";
+          const hasRichNotes = Boolean(line.tutorPoint || line.avoid || line.toneNote);
+          return `
+            <div class="line-card ${isMono ? "role-B" : `role-${role}`}">
+              <div class="line-top">
+                <div class="speaker-name">
+                  ${isMono
+                    ? `<span class="role-pill MONO">第 ${idx + 1} 段</span>${line.signpost ? `<span class="signpost-pill">轉折訊號：<span lang="en">${esc(line.signpost)}</span></span>` : ""}`
+                    : `<span class="role-pill ${role}">角色 ${role}</span><span>${esc(line.speaker)}</span><span class="muted line-num" style="font-weight:400;">#${idx + 1}</span>`}
+                </div>
+                <span class="peek-hint" onclick="togglePeek(this)">點擊偷看／隱藏</span>
+              </div>
+              <div class="line-en mask-target" lang="en" onclick="togglePeekFromText(this)">${allowMark(line.en)}</div>
+              ${line.phonetic ? `<div class="phonetic-box phonetic-line mask-target" onclick="togglePeekFromText(this)"><span class="emoji-hide">🔊 </span>${esc(line.phonetic)}</div>` : ""}
+              <div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(line.zh)}</div>
+              ${hasRichNotes ? `
+                <div class="tutor-notes">
+                  ${line.tutorPoint ? `<div class="tn-row core"><b>家教拆解：</b>${esc(line.tutorPoint)}</div>` : ""}
+                  ${line.avoid ? `<div class="tn-row avoid"><b>避開直譯：</b>${esc(line.avoid)}</div>` : ""}
+                  ${line.toneNote ? `<div class="tn-row"><b>語氣與重音：</b>${esc(line.toneNote)}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        const bonus = sc.bonusLine;
+        const bonusHtml = bonus && bonus.en ? `
+          <div class="line-card is-bonus">
+            <div class="line-top">
+              <div class="speaker-name">
+                <span class="role-pill BONUS">彩蛋延伸句</span>
+                <span>${esc(bonus.speaker || "加碼回應")}</span>
+              </div>
+            </div>
+            <div class="line-en" lang="en">${allowMark(bonus.en)}</div>
+            ${bonus.phonetic ? `<div class="phonetic-box phonetic-line"><span class="emoji-hide">🔊 </span>${esc(bonus.phonetic)}</div>` : ""}
+            ${bonus.zh ? `<div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(bonus.zh)}</div>` : ""}
+            ${bonus.tutorPoint ? `<div class="tutor-notes"><div class="tn-row core"><b>加碼亮點：</b>${esc(bonus.tutorPoint)}</div></div>` : ""}
+          </div>
+        ` : "";
+
+        const badgeCls = isMono ? "emerald" : (/微短劇|短劇/.test(sc.kind || "") ? "accent" : "cyan");
+        return `
+          <div class="script-block" data-sc-idx="${si}">
+            <div class="script-block-head">
+              <div class="script-block-title">
+                <span class="badge ${badgeCls}">${esc(sc.kind || (isMono ? "長獨白分段精講" : `對話 ${si + 1}`))}</span>
+                <span>${esc(sc.title || `今日情境對戲 ${si + 1}`)}</span>
+              </div>
+              <span class="badge gold">${(sc.lines || []).length} ${isMono ? "段" : "句"}${bonus && bonus.en ? " ＋ 1 彩蛋" : ""}</span>
+            </div>
+            <div class="script-meta">
+              <div>
+                <strong>情境設定：</strong>${esc(sc.setting || "")}
+                ${isMono
+                  ? `<div class="muted" style="margin-top:4px;">單人長獨白模式（聚焦段落轉折訊號詞與語氣節奏）</div>`
+                  : `<div class="muted" style="margin-top:4px;">角色 A：${esc(sc.roleA || "Speaker A")} ｜ 角色 B：${esc(sc.roleB || "Speaker B")}</div>`}
+              </div>
+              <span class="badge gold">遮罩模式下點擊台詞可單句偷看</span>
+            </div>
+            <div class="dialogue-list">${linesHtml}${bonusHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      // ===== PART 03：道地表達升級表 =====
+      const upgradesHtml = (DATA.speakingUpgrades || []).map(u => `
+        <tr>
+          <td class="plain-text" lang="en">${esc(u.plain || u.b1)}</td>
+          <td>
+            <div class="better-text" lang="en">${allowMark(u.better || u.c1)}</div>
+            ${u.phonetic ? `<div class="phonetic-box phonetic-only" style="margin:6px 0 0;padding:4px 8px;font-size:12px;">${esc(u.phonetic)}</div>` : ""}
+          </td>
+          <td>
+            <div><span class="badge emerald" style="margin-bottom:4px;">${esc(u.register || "道地自然")}</span></div>
+            <div>${esc(u.note)}</div>
+            ${u.pitfall ? `<div class="pitfall-text"><span class="emoji-hide">⚠️ </span>${esc(u.pitfall)}</div>` : ""}
+          </td>
+        </tr>
+      `).join("");
+
+      // ===== PART 04：3 步展開任務卡 =====
+      const missionsHtml = (DATA.adaptationCards || []).map((m, idx) => {
+        const stepsArr = Array.isArray(m.steps) ? m.steps : [];
+        const notesArr = Array.isArray(m.stepNotes) ? m.stepNotes : [];
+        const upArr = Array.isArray(m.upgradeSteps) ? m.upgradeSteps : [];
+        const hasLadder = stepsArr.length > 0;
+        const noteOffset = notesArr.length === stepsArr.length - 1 ? 1 : 0;
+
+        const ladderHtml = hasLadder ? `
+          <div class="ladder-box" id="ml-${idx}" data-total="${stepsArr.length}">
+            <div class="ladder-head">
+              <span class="ladder-title">3 步展開階梯（黃底標記＝該步新增語塊與加分結構）</span>
+              ${stepsArr.length > 1 ? `<button class="btn" type="button" onclick="toggleLadderPractice('ml-${idx}', this)">逐步練習：關</button>` : ""}
+            </div>
+            <div class="ladder-list">
+              ${stepsArr.map((s, si) => {
+                const parts = parseStepParts(s, si, stepsArr.length);
+                const isFinal = si === stepsArr.length - 1;
+                const note = si >= noteOffset ? (notesArr[si - noteOffset] || "") : "";
+                return `
+                  <div class="ladder-step${isFinal ? " is-final" : ""}" data-step-idx="${si}">
+                    <div class="ladder-step-en"><span class="ladder-tag">${esc(parts.tag)}</span><span lang="en">${allowMark(parts.text)}</span></div>
+                    ${note ? `<div class="ladder-note">${esc(note)}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            ${stepsArr.length > 1 ? `<button class="ladder-reveal-btn" type="button" onclick="revealNextStep('ml-${idx}', this)">顯示 Step 2 提示</button>` : ""}
+            ${upArr.length ? `<div class="ladder-summary"><b>展開思路：</b>${upArr.map(esc).join(' <span style="opacity:.65">｜</span> ')}</div>` : ""}
+          </div>
+        ` : `
+          <div class="model-reveal">
+            <div class="model-box">
+              <div style="font-weight:700;color:var(--text-muted);margin-bottom:4px;">基礎自然版</div>
+              <div lang="en">${esc(m.b1Model)}</div>
+            </div>
+            <div class="model-box c1">
+              <div style="font-weight:700;color:var(--emerald);margin-bottom:4px;">考試高分版（IELTS 8.0）</div>
+              <div lang="en">${allowMark(m.c1Model)}</div>
+              ${m.c1Note ? `<div class="muted" style="margin-top:6px;font-size:12.5px;"><span class="emoji-hide">✨ </span><strong>加分關鍵：</strong>${esc(m.c1Note)}</div>` : ""}
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="mission-card">
+            <div class="mission-head">
+              <h3 style="margin:0;font-size:16px;"><span class="emoji-hide">🎬 </span>任務 ${idx + 1}：${esc(m.title)}</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge violet">${esc(m.context || "情境改編")}</span>
+                <span class="badge gold"><span class="emoji-hide">⏱️ </span>${esc(m.timeLimit || "60–90 秒")}</span>
+              </div>
+            </div>
+            <p style="margin:6px 0 9px;font-size:13.8px;">${esc(m.scenario)}</p>
+            <div class="muted" style="font-size:12.2px;font-weight:600;">必用骨架／語塊：</div>
+            <div class="mission-chips">
+              ${(m.mustUse || []).map(c => `<span class="chip" lang="en">${esc(c)}</span>`).join("")}
+            </div>
+            ${ladderHtml}
+          </div>
+        `;
+      }).join("");
+
+      // ===== PART 05：發音連音實驗室 ＋ 口音雷達 =====
+      const rulesHtml = (DATA.pronunciationLab?.rules || []).map(r => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <h3>${esc(r.name)}</h3>
+            <span class="badge cyan">${esc(r.type || "音變規則")}</span>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">${esc(r.explanation)}</p>
+          <div class="phonetic-box phonetic-only">${esc(r.pattern)}</div>
+          <div class="rule-example">
+            <div><strong>例句：</strong><span lang="en">${allowMark(r.example)}</span></div>
+            <div class="phonetic-box phonetic-only" style="margin-top:6px;"><span class="emoji-hide">🗣️ </span>${esc(r.phonetic)}</div>
+            <div class="muted" style="margin-top:4px;"><span class="emoji-hide">💡 </span>${esc(r.tip)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const radarHtml = (DATA.accentRadar || []).map(item => `
+        <div class="radar-card">
+          <div class="radar-term">
+            <span lang="en">${esc(item.expression)}</span>
+            <span class="badge gold">${esc(item.focus || "口音差異")}</span>
+          </div>
+          <div class="accent-row"><span class="accent-flag"><span class="emoji-hide">🇺🇸 </span>US</span><span>${esc(item.us)}</span></div>
+          <div class="accent-row"><span class="accent-flag"><span class="emoji-hide">🇬🇧 </span>UK</span><span>${esc(item.uk)}</span></div>
+          <div class="accent-row"><span class="accent-flag"><span class="emoji-hide">🇦🇺 </span>AU</span><span>${esc(item.au)}</span></div>
+          <div class="trap-note"><span class="emoji-hide">🎯 </span><strong>聽力／口說陷阱：</strong>${esc(item.trap)}</div>
+        </div>
+      `).join("");
+
+      // ===== APPENDIX：3 秒中翻英開口暖身 ＋ 跟讀檢核 ＋ 延伸快問快答 =====
+      const qdArr = Array.isArray(DATA.appendix?.quickDrills) ? DATA.appendix.quickDrills : [];
+      const quickDrillsHtml = qdArr.length ? `
+        <div class="quick-drill-card masked" id="qd-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;"><span class="emoji-hide">⚡ </span>3 秒中翻英開口暖身（先看中文說出口，點英文揭曉）</h3>
+            <button class="btn" type="button" onclick="toggleAllQuickDrills(this)">顯示全部答案</button>
+          </div>
+          ${qdArr.map((q, i) => `
+            <div class="qd-row">
+              <div class="qd-zh">${i + 1}. ${esc(q.zh)}</div>
+              <div class="qd-en" onclick="this.classList.toggle('revealed')"><span lang="en">${allowMark(q.en)}</span>${q.hint ? `<span class="qd-hint">（${esc(q.hint)}）</span>` : ""}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const checklistHtml = (DATA.appendix?.shadowingChecklist || []).map(item => `
+        <li><input type="checkbox" /> <span>${esc(item)}</span></li>
+      `).join("");
+
+      const qaHtml = (DATA.appendix?.qaBank || []).map((q, idx) => `
+        <div class="qa-item">
+          <div class="qa-q">Q${idx + 1}. <span lang="en">${esc(q.question)}</span></div>
+          <details>
+            <summary>展開家教切入框架與雙層示範</summary>
+            <div class="qa-body">
+              <div><strong><span class="emoji-hide">🎯 </span>思考框架：</strong>${esc(q.angle)}</div>
+              <div><strong><span class="emoji-hide">💬 </span>起手式：</strong><em lang="en">${allowMark(q.starter)}</em></div>
+              ${q.dailySample ? `<div class="qa-sample-daily"><strong>日常口語示範：</strong><span lang="en">${allowMark(q.dailySample)}</span></div>` : ""}
+              ${q.examSample ? `<div class="qa-sample-exam"><strong>考試升級示範：</strong><span lang="en">${allowMark(q.examSample)}</span></div>` : ""}
+              <div class="muted"><strong><span class="emoji-hide">🚫 </span>避雷提醒：</strong>${esc(q.avoid)}</div>
+            </div>
+          </details>
+        </div>
+      `).join("");
+
+      app.innerHTML = `
+        <header class="hero">
+          <div class="hero-badges">
+            <span class="badge gold"><span class="emoji-hide">🎙️ </span>SPEAKING STUDIO · V2 家教精講版</span>
+            <span class="badge cyan"><span class="emoji-hide">📅 </span>${esc(DATA.date)}</span>
+            <span class="badge emerald"><span class="emoji-hide">🎯 </span>${esc(DATA.target || "TOEIC 900+ / IELTS 8.0")}</span>
+          </div>
+          <h1>${esc(DATA.title || "英文口說教練講義（v2 家教精講版）")}</h1>
+          <p class="hero-intro">${esc(DATA.intro)}</p>
+          ${reviewHitsHtml}
+          ${weaponsHtml}
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">對戲遮罩</span>
+            <button class="btn active" id="mask-NONE" onclick="setMask('NONE')">完整</button>
+            <button class="btn" id="mask-A" onclick="setMask('A')">扮演 A</button>
+            <button class="btn" id="mask-B" onclick="setMask('B')">扮演 B</button>
+            <button class="btn" id="mask-ALL" onclick="setMask('ALL')">全遮</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn" id="btn-edge" onclick="toggleEdgeMode()">🎧 Edge 導讀：關</button>
+            <button class="btn cyan-active" id="btn-phonetics" onclick="togglePhonetics()">🔊 拆音：開</button>
+            <button class="btn cyan-active" id="btn-zh" onclick="toggleZh()">🇹🇼 中譯：開</button>
+            <button class="btn" id="btn-theme" onclick="toggleTheme()">切換淺色</button>
+            <button class="btn primary" onclick="window.print()">列印／PDF</button>
+          </div>
+        </div>
+
+        <nav class="quick-nav">
+          <a href="#part1">PART 01 口說骨架</a>
+          <a href="#part2">PART 02 實戰對戲</a>
+          <a href="#part3">PART 03 表達升級</a>
+          <a href="#part4">PART 04 3步展開任務</a>
+          <a href="#part5">PART 05 發音與口音</a>
+          <a href="#appendix">APPENDIX 暖身與快問快答</a>
+        </nav>
+
+        <section class="section" id="part1">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 01</span> 萬用口說骨架實驗室（1 句改 3 句）</h2>
+            <span class="section-sub">先掌握今日最高頻的開口公式，再做三場景替換練習</span>
+          </div>
+          ${patternLabHtml}
+        </section>
+
+        <section class="section" id="part2">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 02</span> 實戰對戲腳本（微短劇 ＋ 精聽全收錄）</h2>
+            <span class="section-sub">共 ${scriptsArr.length} 篇・${totalScriptLines} 句逐句家教三層精講，支援 A/B 遮罩對戲與長獨白精講</span>
+          </div>
+          ${scriptTabsHtml}
+          ${scriptsHtml}
+        </section>
+
+        <section class="section" id="part3">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 03</span> 道地表達升級表（基礎自然 → 高分升級）</h2>
+            <span class="section-sub">把「文法對但平庸」升級成母語者高分口語</span>
+          </div>
+          <table class="upgrade-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">基礎自然說法</th>
+                <th style="width:36%;">高分道地升級</th>
+                <th style="width:36%;">適用場合 &amp; 中式英文避雷</th>
+              </tr>
+            </thead>
+            <tbody>${upgradesHtml}</tbody>
+          </table>
+        </section>
+
+        <section class="section" id="part4">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 04</span> 3 步展開任務卡（防句點實戰）</h2>
+            <span class="section-sub">從 1 句立場 → 2 句理由 → 考試高分版，一步步把話撐長</span>
+          </div>
+          ${missionsHtml}
+        </section>
+
+        <section class="section" id="part5">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 05</span> 發音連音實驗室 ＋ 口音雷達</h2>
+            <span class="section-sub">解決唸起來卡頓與多益／雅思多國口音辨音陷阱</span>
+          </div>
+          <div class="sub-head">A. 核心音變與連音拆解 <span>（連音 ‿ · 弱讀 · 省音 · 重音）</span></div>
+          <div class="grid-2">${rulesHtml}</div>
+          <div class="sub-head">B. 口音雷達 <span>（US / UK / AU 實戰辨音差異）</span></div>
+          <div class="radar-grid">${radarHtml}</div>
+        </section>
+
+        <section class="section" id="appendix">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">APPENDIX</span> 3 秒開口暖身、跟讀檢核與快問快答</h2>
+            <span class="section-sub">供自我快測與週末 NotebookLM 週考</span>
+          </div>
+          ${quickDrillsHtml}
+          <div class="card" style="margin-bottom:14px;">
+            <h3 style="margin-bottom:10px;"><span class="emoji-hide">🎧 </span>跟讀（Shadowing）三輪檢核清單</h3>
+            <ul class="checklist-ul">${checklistHtml}</ul>
+          </div>
+          ${qaHtml}
+        </section>
+
+        <div class="footer-note">英語實戰｜口說教練講義 v2${DATA.date ? " ｜ " + esc(DATA.date) : ""} · 1-on-1 Tutor &amp; IELTS 8.0 Studio Edition</div>
+      `;
+    }
+
+    function toggleEdgeMode() {
+      const on = document.body.classList.toggle("edge-mode");
+      const btn = document.getElementById("btn-edge");
+      if (btn) {
+        btn.textContent = on ? "🎧 Edge 導讀：開" : "🎧 Edge 導讀：關";
+        btn.classList.toggle("cyan-active", on);
+      }
+      if (on) {
+        document.querySelectorAll("details").forEach(d => { d.open = true; });
+      }
+    }
+
+    function setMask(mode) {
+      document.body.setAttribute("data-mask", mode);
+      document.querySelectorAll(".mask-target.peeked").forEach(el => el.classList.remove("peeked"));
+      ["NONE", "A", "B", "ALL"].forEach(m => {
+        const btn = document.getElementById("mask-" + m);
+        if (btn) btn.classList.toggle("active", m === mode);
+      });
+    }
+
+    function togglePeek(hintEl) {
+      const card = hintEl.closest(".line-card");
+      if (!card) return;
+      card.querySelectorAll(".mask-target").forEach(el => el.classList.toggle("peeked"));
+    }
+
+    function togglePeekFromText(el) {
+      const mode = document.body.getAttribute("data-mask");
+      if (mode === "NONE") return;
+      const card = el.closest(".line-card");
+      if (!card) return;
+      card.querySelectorAll(".mask-target").forEach(t => t.classList.toggle("peeked"));
+    }
+
+    function togglePhonetics() {
+      const hidden = document.body.classList.toggle("hide-phonetics");
+      const btn = document.getElementById("btn-phonetics");
+      btn.textContent = hidden ? "🔊 拆音：關" : "🔊 拆音：開";
+      btn.classList.toggle("cyan-active", !hidden);
+    }
+
+    function toggleZh() {
+      const hidden = document.body.classList.toggle("hide-zh");
+      const btn = document.getElementById("btn-zh");
+      btn.textContent = hidden ? "🇹🇼 中譯：關" : "🇹🇼 中譯：開";
+      btn.classList.toggle("cyan-active", !hidden);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      document.getElementById("btn-theme").textContent = next === "dark" ? "切換淺色" : "切換深色";
+    }
+
+    function togglePatternQuiz(id, btn) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      const on = card.classList.toggle("drill-quiz");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "遮英文練中翻英：開" : "遮英文練中翻英：關";
+      if (!on) card.querySelectorAll(".drill-en.peeked").forEach(el => el.classList.remove("peeked"));
+    }
+
+    function peekDrillEn(el) {
+      const card = el.closest(".pattern-card");
+      if (!card || !card.classList.contains("drill-quiz")) return;
+      el.classList.toggle("peeked");
+    }
+
+    function toggleLadderPractice(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const on = box.classList.toggle("practice-mode");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "逐步練習：開" : "逐步練習：關";
+      const steps = box.querySelectorAll(".ladder-step");
+      const revBtn = box.querySelector(".ladder-reveal-btn");
+      if (on) {
+        steps.forEach((el, idx) => el.classList.toggle("is-hidden", idx > 0));
+        if (revBtn && steps.length > 1) {
+          revBtn.textContent = "顯示 Step 2 提示";
+          revBtn.classList.add("show");
+        }
+      } else {
+        steps.forEach(el => el.classList.remove("is-hidden"));
+        if (revBtn) revBtn.classList.remove("show");
+      }
+    }
+
+    function revealNextStep(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const hidden = box.querySelectorAll(".ladder-step.is-hidden");
+      if (hidden.length > 0) {
+        hidden[0].classList.remove("is-hidden");
+        const nextHidden = box.querySelectorAll(".ladder-step.is-hidden");
+        if (nextHidden.length > 0) {
+          const nextIdx = Number(nextHidden[0].dataset.stepIdx) + 1;
+          btn.textContent = `顯示 Step ${nextIdx} 提示`;
+        } else {
+          btn.classList.remove("show");
+        }
+      }
+    }
+
+    function toggleAllQuickDrills(btn) {
+      const box = document.getElementById("qd-box");
+      if (!box) return;
+      const isMasked = box.classList.toggle("masked");
+      box.querySelectorAll(".qd-en.revealed").forEach(el => el.classList.remove("revealed"));
+      btn.textContent = isMasked ? "顯示全部答案" : "全部遮罩自測";
+      btn.classList.toggle("active", !isMasked);
+    }
+
+    function filterScripts(target, btn) {
+      document.querySelectorAll("#script-tabs .btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".script-block").forEach(blk => {
+        const show = target === "ALL" || blk.dataset.scIdx === String(target);
+        blk.classList.toggle("is-hidden", !show);
+      });
+    }
+
+    render();
+  </script>
 </body>
 </html>
