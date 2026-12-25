@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A0A10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Dual-Track English OS v6 · TOEIC 900 + IELTS 8.0</title>
+  <title>英語實戰 v6.1+ · TOEIC 900 + IELTS 8.0</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1c19'/%3E%3Cpath d='M18 20h12c7 0 12 5 12 12s-5 12-12 12H18V20zm6 6v12h6c3.5 0 6-2.5 6-6s-2.5-6-6-6h-6z' fill='%23d4a373'/%3E%3Ccircle cx='46' cy='40' r='5' fill='%2384b392'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -369,7 +369,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h3 class="text-base font-bold" style="color:var(--fg);">系統設定與 AI 引擎</h3>
-          <p class="text-[11px]" style="color:var(--muted);">Dual-Track OS v6 · 累計掌握 <span id="drawer-mastered" class="font-mono" style="color:var(--accent);">1,000</span> / 8,000</p>
+          <p class="text-[11px]" style="color:var(--muted);">英語實戰 v6.1+ · 累計掌握 <span id="drawer-mastered" class="font-mono" style="color:var(--accent);">1,000</span> / 8,000</p>
         </div>
         <button onclick="DTApp.closeDrawer()" class="btn-press w-9 h-9 rounded-xl shrink-0 flex items-center justify-center" style="background:var(--elevated);color:var(--muted);" aria-label="關閉設定選單">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -470,6 +470,12 @@
               style="background:var(--card);color:var(--fg);">一鍵清理快取與已歸檔資料（保留進度）</button>
             <button onclick="DTApp.clearOfflineAudioCache()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
               style="background:var(--card);color:var(--fg);">清空本機 AI 語音快取（IndexedDB）</button>
+            <label class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl cursor-pointer" style="background:var(--card);color:var(--fg);">
+              <span>🙈 隱藏預估分數（僅看最該改的修正點）</span>
+              <input id="drawer-hide-score" type="checkbox" class="accent-purple-400" onchange="DTCore.setHideEstimatedScore(this.checked);DTWriting?.render?.();" />
+            </label>
+            <button onclick="DTWriting.open('40m_essay').then(()=>DTWriting.runCalibration())" class="btn-press py-2 px-3 rounded-xl text-left font-semibold"
+              style="background:var(--card);color:var(--accent-hover);">🎯 跑寫作評分校準（3 篇公開範文）</button>
           </div>
         </div>
       </details>
@@ -628,14 +634,46 @@
     <div class="v5-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
         <div class="min-w-0">
-          <h3 class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">🌿 深度／週末模式（30–40m）</h3>
-          <p class="text-[11px] truncate" style="color:var(--muted);">4 步深度練習：清倉 → 長篇聽力 → 長篇閱讀 → 週報備份</p>
+          <h3 class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">🌿 週末深讀實戰（5 步閉環）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">清倉間隔複習與錯題 → 長篇聽力 → 長篇閱讀 → 限時寫作 → 週報備份</p>
         </div>
         <button onclick="DTWeekend.close()" aria-label="關閉週末模式" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div id="weekend-modal-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Extensive Input Hub (#modal-input) -->
+  <div id="modal-input" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTInput.close()">
+    <div class="v5-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">🎧 泛聽泛讀中心（Extensive Input）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">30 秒快登 · 18 個免費無付費牆分級來源 · 摘錄直入間隔複習</p>
+        </div>
+        <button onclick="DTInput.close()" aria-label="關閉泛聽泛讀" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-input-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Writing Coach Center (#modal-writing) -->
+  <div id="modal-writing" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4" style="background:rgba(0,0,0,0.74);" onclick="if(event.target===this) DTWriting.close()">
+    <div class="v5-card w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">✍️ 寫作批改中心（3 階限時實戰）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">10m PEEL / 20m Email & Task 1 / 40m Task 2 · 官方 IELTS Rubric · 防幻覺逐字查核</p>
+        </div>
+        <button onclick="DTWriting.close()" aria-label="關閉寫作批改" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-writing-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5"></div>
     </div>
   </div>
 
@@ -656,17 +694,20 @@
        Modular Scripts (Zero-Build GitHub Pages Architecture)
        ====================================================================== -->
   <script src="./js/data.js?v=20261218b"></script>
-  <script src="./js/config.js?v=20261220b"></script>
+  <script src="./js/config.js?v=20261225a"></script>
   <script src="./js/shared_matrix.js?v=20261220a"></script>
-  <script src="./js/core.js?v=20261220b"></script>
+  <script src="./js/core.js?v=20261225a"></script>
+  <script src="./js/chunk_srs.js?v=20261225a"></script>
   <script src="./js/voice.js?v=20261220b"></script>
-  <script src="./js/speaking.js?v=20261220b"></script>
-  <script src="./js/reading.js?v=20261220b"></script>
-  <script src="./js/listening.js?v=20261221a"></script>
+  <script src="./js/speaking.js?v=20261225a"></script>
+  <script src="./js/reading.js?v=20261225a"></script>
+  <script src="./js/listening.js?v=20261225a"></script>
   <script src="./js/drama.js?v=20261220c"></script>
-  <script src="./js/vocab.js?v=20261220b"></script>
-  <script src="./js/grammar.js?v=20261218a"></script>
-  <script src="./js/weekend.js?v=20261220b"></script>
+  <script src="./js/vocab.js?v=20261225a"></script>
+  <script src="./js/grammar.js?v=20261225a"></script>
+  <script src="./js/extensive_input.js?v=20261225a"></script>
+  <script src="./js/writing_coach.js?v=20261225a"></script>
+  <script src="./js/weekend.js?v=20261225a"></script>
 
   <script>
     window.DTApp = (() => {

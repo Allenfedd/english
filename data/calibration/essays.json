@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "maxAllowedDeviation": 0.5,
+  "essays": [
+    {
+      "id": "cal_55",
+      "expected_band": 5.5,
+      "tier": "40m_essay",
+      "prompt": "Some people think public transport should be free. Do you agree or disagree?",
+      "essay": "Nowadays, traffic jam is a very big problem in many big city. Some people think public transport should be free for everyone. I partly agree with this idea because it can help people save money, although government may have money problem.\n\nFirst of all, free bus and train will make more people stop driving car. Many workers drive to company every day because ticket is expensive and not convenient. If transport become free, they can save much money every month. Also, less car on the road means air pollution will be lower and city will be more clean.\n\nHowever, running public transport need a lot of money. Government have to pay driver salary, buy new bus, and fix train. If nobody buy ticket, the money must come from tax. Some people who live in countryside do not use city bus, so they might feel it is unfair to pay higher tax.\n\nIn conclusion, free public transport has good points for traffic and environment, but it is hard to pay the cost. I think discount for students and old people is a better way."
+    },
+    {
+      "id": "cal_65",
+      "expected_band": 6.5,
+      "tier": "40m_essay",
+      "prompt": "Some people think public transport should be free. Do you agree or disagree?",
+      "essay": "Urban congestion has prompted several cities to debate whether public transportation should be provided free of charge. While zero-fare transit could encourage more commuters to leave their cars at home, I believe that maintaining affordable fares while investing in service quality is a more sustainable approach.\n\nOn the one hand, eliminating ticket prices removes a clear financial barrier for low-income residents and students. When buses and trains are free, daily commuting becomes significantly cheaper, and occasional riders may try public transit instead of driving. Furthermore, boarding becomes faster because passengers do not need to tap cards or purchase tickets, which can reduce minor delays during rush hour.\n\nOn the other hand, fare revenue plays an essential role in funding maintenance and network expansion. If a municipality removes fares without securing a stable alternative budget, transit agencies may struggle to replace aging vehicles or add new routes. In practice, many drivers avoid public transport not because of the ticket price, but because services are infrequent or overcrowded. Making a slow system free does not necessarily persuade car owners to switch.\n\nIn conclusion, although free public transit offers immediate savings for riders, the long-term risk of underfunding outweighs the benefits. Targeted subsidies for vulnerable groups combined with reliable, frequent service would achieve better results."
+    },
+    {
+      "id": "cal_75",
+      "expected_band": 7.5,
+      "tier": "40m_essay",
+      "prompt": "Some people think public transport should be free. Do you agree or disagree?",
+      "essay": "As metropolitan areas grapple with worsening gridlock and rising carbon emissions, the proposal to abolish public transit fares has gained considerable political traction. Although fare-free policies carry undeniable social appeal, I contend that redirecting public funds toward frequency and reliability yields far greater environmental and economic returns than eliminating tickets outright.\n\nProponents rightly point out that zero-fare transit functions as an immediate, universal relief measure for households squeezed by living costs. Beyond easing household budgets, removing fare gates streamlines boarding times and spares transit authorities the administrative overhead of ticketing infrastructure. In smaller cities where farebox recovery already accounts for a modest share of operating costs, free transit can meaningfully boost ridership on underutilized routes.\n\nNevertheless, empirical evidence from cities that have piloted fare-free schemes suggests that most newly generated trips replace walking and cycling rather than private car journeys. Drivers typically cite unpredictable schedules, sparse suburban coverage, and overcrowded carriages—not ticket prices—as their primary deterrents. Stripping away fare revenue deprives agencies of a vital funding stream needed to electrify fleets and expand off-peak frequency. Consequently, a free yet unreliable network risks alienating the very motorists policymakers hope to convert.\n\nUltimately, while targeted fare caps and means-tested passes are indispensable for equity, universal free transit is an inefficient instrument for reducing car dependency. Prioritizing dependable, well-funded infrastructure while keeping fares modest represents a far more pragmatic path forward."
+    }
+  ]
+}

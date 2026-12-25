@@ -356,7 +356,7 @@ window.DTListening = (() => {
     V().unlockAudio?.();
     clearAllTimers();
     examLongPlaySeq++;
-    if (data && !data._examLong && Array.isArray(data.sets) && (data.examType === 'toeic_sets' || data.examType === 'ielts_long')) {
+    if (data && !data._examLong && Array.isArray(data.sets) && (data.examType === 'toeic_sets' || data.examType === 'ielts_long' || data.examType === 'ielts_monologue')) {
       data._examLong = true;
     }
     if (data?._examLong) {
@@ -1059,9 +1059,7 @@ Return ONLY pure JSON:
     const answeredCount = allQs.filter(q => q.type === 'blank' ? String(userAnswers[q.id] || '').trim().length > 0 : userAnswers[q.id] !== undefined).length;
     const isQCorrect = (q) => {
       if (q.type === 'blank') {
-        const u = String(userAnswers[q.id] || '').trim().toLowerCase();
-        const a = String(q.answerText || '').trim().toLowerCase();
-        return Boolean(u && a && (u === a || a.includes(u) && u.length >= 3));
+        return gradeLongBlankAnswer(userAnswers[q.id], q);
       }
       return userAnswers[q.id] === q.answerIndex;
     };
@@ -2223,6 +2221,13 @@ Return ONLY pure JSON:
                       ${isSaved ? '✓ 已收這句' : '+ 收藏此句'}
                     </button>
                   ` : ''}
+                  ${seg.text && C().shadowCheckSentence ? `
+                    <button type="button" onclick="DTCore.shadowCheckSentence('${C().escapeAttr(seg.text)}')"
+                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
+                      style="background:var(--card);color:var(--accent-hover);">
+                      🎙️ 跟讀
+                    </button>
+                  ` : ''}
                 </div>
                 ${(hasSegZh && isZhOpen) ? `<p class="font-zh text-sm leading-relaxed pl-2.5 border-l-2" style="color:var(--fg-soft);border-color:var(--border-strong);">${C().escapeHtml(String(seg.zh).trim())}</p>` : ''}
               </div>
@@ -3090,7 +3095,23 @@ Return ONLY pure JSON:
     render();
   }
 
+  function gradeLongBlankAnswer(userAns, q) {
+    const norm = (s) => String(s || '')
+      .toLowerCase()
+      .replace(/['’`]/g, "'")
+      .replace(/[^a-z0-9\s'-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const u = norm(userAns);
+    if (!u) return false;
+    const pool = [q?.answerText, ...(Array.isArray(q?.acceptedVariants) ? q.acceptedVariants : [])]
+      .map(norm)
+      .filter(Boolean);
+    return pool.includes(u);
+  }
+
   return {
+    gradeLongBlankAnswer,
     clearGrammarMission,
     answerPart5MicroQuiz,
     render,

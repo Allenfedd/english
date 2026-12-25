@@ -133,7 +133,41 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
-function ingestStatePayloadIntoLedger(ledger, payload) {
+export const WAVE_MATRIX = {
+  1: [
+    { r1: 'B1', r2: 'B2' },
+    { r1: 'B1', r2: 'B2' },
+    { r1: 'B1', r2: 'B2+' },
+    { r1: 'B2', r2: 'B2' }
+  ],
+  2: [
+    { r1: 'B1', r2: 'B2' },
+    { r1: 'B2', r2: 'C1' },
+    { r1: 'B1', r2: 'B2+' },
+    { r1: 'B2', r2: 'C1' }
+  ],
+  3: [
+    { r1: 'B2', r2: 'B2+' },
+    { r1: 'B2', r2: 'C1' },
+    { r1: 'B2', r2: 'B2+' },
+    { r1: 'B2+', r2: 'C1' }
+  ]
+};
+
+export function getWaveLevelsForUnit(tier = 1, unitIdx = 0) {
+  const t = [1, 2, 3].includes(Number(tier)) ? Number(tier) : 1;
+  const row = WAVE_MATRIX[t];
+  return row[((unitIdx % row.length) + row.length) % row.length];
+}
+
+export function getWeekendLevelsForTier(tier = 1) {
+  const t = [1, 2, 3].includes(Number(tier)) ? Number(tier) : 1;
+  if (t === 1) return { reading: 'B2', listening: 'B2' };
+  if (t === 2) return { reading: 'C1', listening: 'B2' };
+  return { reading: 'C1', listening: 'C1' };
+}
+
+export function ingestStatePayloadIntoLedger(ledger, payload) {
   if (!payload || typeof payload !== 'object') return false;
   const keySet = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
   const extraKeys = Array.isArray(payload.extraNormKeys) ? payload.extraNormKeys : [];
@@ -153,6 +187,18 @@ function ingestStatePayloadIntoLedger(ledger, payload) {
   }
   if (payload.grammarStats && typeof payload.grammarStats === 'object') {
     ledger.grammarStats = payload.grammarStats;
+  }
+  if (Array.isArray(payload.targetErrors)) {
+    ledger.targetErrors = payload.targetErrors.slice(0, 6);
+  }
+  if (Array.isArray(payload.dueChunks)) {
+    ledger.dueChunks = payload.dueChunks.slice(0, 8);
+  }
+  if (Array.isArray(payload.inputThemes)) {
+    ledger.inputThemes = payload.inputThemes.slice(0, 3);
+  }
+  if ([1, 2, 3].includes(Number(payload.difficultyTier))) {
+    ledger.difficultyTier = Number(payload.difficultyTier);
   }
   return true;
 }
@@ -230,7 +276,26 @@ function main() {
   const casualAccents = ACCENT_PAIRS;
 
   const isWeekend = args.includes('--weekend');
+  const tierIdx = args.indexOf('--tier');
+  const difficultyTier = (tierIdx !== -1 && [1, 2, 3].includes(Number(args[tierIdx + 1])))
+    ? Number(args[tierIdx + 1])
+    : ([1, 2, 3].includes(Number(ledger.difficultyTier)) ? Number(ledger.difficultyTier) : 1);
   const today = new Date().toISOString().slice(0, 10);
+
+  const buildReviewWords = (pool, dueChunks, count = 7) => {
+    const out = [];
+    const seen = new Set();
+    for (const c of (dueChunks || [])) {
+      const k = normalizeKey(c);
+      if (k && !seen.has(k)) { seen.add(k); out.push(c); }
+      if (out.length >= Math.min(4, count)) break;
+    }
+    const candidates = pool.filter(w => !seen.has(w));
+    for (const w of pickRandom(candidates, Math.max(0, count - out.length))) {
+      out.push(w);
+    }
+    return out.slice(0, count);
+  };
 
   if (!Array.isArray(ledger.plannedQueue)) ledger.plannedQueue = [];
   if (!isWeekend) {
@@ -243,23 +308,30 @@ function main() {
         const l2Pool = casualAccents.filter(a => a.id !== l1a.id);
         const l2a = pickRandom(l2Pool.length ? l2Pool : casualAccents, 1)[0];
         const da = pickRandom(casualAccents, 1)[0];
+        const wave = getWaveLevelsForUnit(difficultyTier, q);
         ledger.plannedQueue.push({
           unitId: `u_${today.replace(/-/g, '')}_${q + 1}`,
+          unitIdx: q,
+          r1Level: wave.r1,
+          r2Level: wave.r2,
           grammarIds: qGrammar,
           dramaDomain: domainsCycle[q % domainsCycle.length],
           l1AccentId: l1a.id,
           l2AccentId: l2a.id,
           dramaAccentId: da.id,
-          recycleWords: recentWords.length ? pickRandom(recentWords, Math.min(3, recentWords.length)) : []
+          recycleWords: buildReviewWords(recentWords, ledger.dueChunks || [], 7)
         });
       }
     }
-    // Blindspot priority jump-the-line on front unit
+    // Blindspot & targetErrors priority jump-the-line on front unit
     const currentUnit = ledger.plannedQueue[0];
-    if (currentUnit && blindNodes.length > 0) {
+    if (currentUnit) {
+      const errGids = (ledger.targetErrors || []).map(e => e.grammar_id).filter(Boolean);
       const blindIds = blindNodes.map(n => n.id);
-      const merged = Array.from(new Set([...blindIds, ...(currentUnit.grammarIds || [])]));
-      currentUnit.grammarIds = merged.slice(0, 4);
+      if (errGids.length || blindIds.length) {
+        const merged = Array.from(new Set([...errGids, ...blindIds, ...(currentUnit.grammarIds || [])]));
+        currentUnit.grammarIds = merged.slice(0, 4);
+      }
     }
     ledger.lastUpdated = new Date().toISOString();
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
@@ -338,16 +410,23 @@ function main() {
   };
 
   if (isWeekend) {
+    const wkLevels = getWeekendLevelsForTier(difficultyTier);
     const readType = Math.random() < 0.5 ? 'ielts_long' : 'toeic_multi';
-    const listenType = Math.random() < 0.5 ? 'ielts_long' : 'toeic_sets';
+    const listenRoll = Math.random();
+    const listenType = listenRoll < 0.34 ? 'ielts_monologue' : (listenRoll < 0.67 ? 'ielts_long' : 'toeic_sets');
     const weekendNews = Math.random() < 0.35;
+    const weekReviewWords = buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
     const weekendSeed = {
       mode: 'weekend',
       date: today,
+      difficultyTier,
+      weekReviewWords,
+      targetErrors: (ledger.targetErrors || []).slice(0, 4),
       longReading: {
         slot: 'W_READ',
         examType: readType,
-        level: 'B2',
+        level: wkLevels.reading,
+        time_limit_min: 20,
         useNews: weekendNews,
         topicAngle: pickFreshTopic([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace]),
         targetGrammar: pickedGrammar[0],
@@ -356,10 +435,10 @@ function main() {
       longListening: {
         slot: 'W_LISTEN',
         examType: listenType,
-        level: 'B2',
+        level: wkLevels.listening,
         accentPair: l1Resolved.accentPair,
         settingCity: l1Resolved.settingCity,
-        speakers: [names[0], names[1], names[2]],
+        speakers: listenType === 'ielts_monologue' ? [names[0]] : [names[0], names[1], names[2]],
         persona: personas[0].persona,
         cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
         vibe: pickVibeLabel(),
@@ -371,9 +450,9 @@ function main() {
     };
     fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(weekendSeed, null, 2));
     fs.writeFileSync(PROMPT_OUT_PATH, buildWeekendPromptMarkdown(weekendSeed));
-    console.log(`Generated WEEKEND seed for ${today} -> ${SEED_OUT_PATH}`);
+    console.log(`Generated WEEKEND seed for ${today} (Tier ${difficultyTier}) -> ${SEED_OUT_PATH}`);
     console.log(`Generated WEEKEND prompt -> ${PROMPT_OUT_PATH}`);
-    console.log(`Weekend Reading: ${readType} (B2) | Weekend Listening: ${listenType} (B2)`);
+    console.log(`Weekend Reading: ${readType} (${wkLevels.reading}) | Weekend Listening: ${listenType} (${wkLevels.listening})`);
     return;
   }
 
@@ -389,34 +468,45 @@ function main() {
   const l2Topic = pickFreshTopic(TOPIC_DOMAINS.slang);
   const d1Topic = pickFreshTopic(TOPIC_DOMAINS[dramaDomain] || TOPIC_DOMAINS.slang);
 
+  const waveLvl = activeUnit?.r1Level && activeUnit?.r2Level
+    ? { r1: activeUnit.r1Level, r2: activeUnit.r2Level }
+    : getWaveLevelsForUnit(difficultyTier, 0);
+  const reviewWords = (activeUnit?.recycleWords && activeUnit.recycleWords.length)
+    ? activeUnit.recycleWords
+    : buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
+
   const seed = {
     mode: 'daily',
     date: today,
-    plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length, recycleWords: activeUnit.recycleWords || [] } : null,
+    difficultyTier,
+    reviewWords,
+    targetErrors: (ledger.targetErrors || []).slice(0, 4),
+    inputThemes: (ledger.inputThemes || []).slice(0, 3),
+    plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length, recycleWords: reviewWords } : null,
     reading: [
       {
         slot: 'R1',
         track: 'DAILY',
-        level: 'B1',
+        level: waveLvl.r1,
         domain: 'culture',
         useNews: r1UseNews,
         newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
         topicAngle: r1Topic,
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[文化] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id}）`
+        brief: `[文化] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id} · ${waveLvl.r1}）`
       },
       {
         slot: 'R2',
         track: 'IELTS',
-        level: 'B2',
+        level: waveLvl.r2,
         domain: 'workplace',
         useNews: r2UseNews,
         newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
         topicAngle: r2Topic,
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[職場] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2Topic}（${pickedGrammar[1].id}）`
+        brief: `[職場] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2Topic}（${pickedGrammar[1].id} · ${waveLvl.r2}）`
       }
     ],
     listening: [
@@ -624,64 +714,79 @@ ${dramaPrompt}
 
 ---
 
-## New Vocabulary (10–15 B1–C1 Words)
+## New Vocabulary (10–15 B1–C1 Words · R7)
 - Curate 10–15 practical high-value English vocabulary items (difficulty mix: ~70% B1, ~20% B2, ~10% C1; NEVER include A1–A2 basic words; no \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
-- For spoken/colloquial items (\`"register": "口語"\`), make \`exampleEn\` sound like a real 30-year-old native speaker on Slack/Podcast (contractions, natural phrasing, zero textbook tone). Vary sentence openings (direct subject/action, question, conditional clause, imperative)—at most ONE \`exampleEn\` in the whole batch may open with a 1–3 word discourse-filler/interjection + comma/dash. For formal items (\`"register": "正式"\`), keep crisp TOEIC/IELTS C1 formality.
+- \`register\` MUST be one of \`"口語" | "通用" | "正式"\` (use \`"通用"\` for neutral words). \`synonyms\` <= 2 strictly interchangeable words. Provide \`confusables\` (\`word\`, \`diff_zh\`, \`wrong_en\`, \`right_en\`) on 4–6 words in the pack, plus optional \`upgrade_from\`.
+- **R6 Spiral Review Words (weaved naturally: Reading >= 2 each, Listening >= 1 each, Drama >= 1; report in \`review_hits[]\`; NEVER place in today's new \`words[]\`)**:
+  ${Array.isArray(seed.reviewWords) && seed.reviewWords.length ? seed.reviewWords.join(', ') : '(none yet)'}
+${Array.isArray(seed.targetErrors) && seed.targetErrors.length ? `- **R4/D3 Target Errors (re-test in NEW contexts; >= 30% of \`grammar_drills\` + \`recall_drills\` must use \`"source": "error_log"\` + \`"e_ref"\`, never copy \`wrong_en\` verbatim)**:
+${seed.targetErrors.map(e => `  - [${e.e_id}] (${e.grammar_id || e.kind}): avoid "${e.wrong_en}" -> "${e.correct_en}"`).join('\n')}` : ''}
+${Array.isArray(seed.inputThemes) && seed.inputThemes.length ? `- **B5 Extensive Input Themes**: Echo at least 1 theme (${seed.inputThemes.join(', ')}) in one reading and include optional \`input_suggestion: { source_id, search_keywords, why_zh }\`.` : ''}
+- **R1 / R2 / R3 / R5 / R9 Requirements**:
+  - R1: Every \`xray_sentences[].sentence_evolution\` MUST have \`mid_version\` (different from \`basic_version\` and original), 2 \`upgrade_steps_zh\`, and optional \`word_order_restore_zh\`.
+  - R2: Every reading MUST include 3 \`recall_drills\` (Q1/Q2 with \`scaffold_en\`, Q3 allows \`null\`; >= 2 overlap with \`xray_sentences\`).
+  - R3: Top-level \`grammar_drills[]\` MUST cover 100% union of today's \`grammar_ids\` (\`logic_zh <= 70\`, \`mnemonic_zh <= 25\`, \`linked_refs >= 1\`, 2–3 \`fix\`/\`choose\`/\`rewrite\` items).
+  - R5: \`read_to_speak_starter\` must use \`[中文槽]\` (no \`...\`) and include \`read_to_speak_models\` (\`casual\` + \`exam\` with \`used_collocations\`).
+  - R9: Optional \`est_minutes\` per module (total weekday target 35–55 min).
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
 `;
 }
 
-function buildWeekendPromptMarkdown(seed) {
+export function buildWeekendPromptMarkdown(seed) {
   const lr = seed.longReading;
   const ll = seed.longListening;
   const readSpec = lr.examType === 'toeic_multi'
-    ? '3 linked workplace documents (e.g. announcement + complaint email + schedule/refund table) totaling 550-700 words, with 5-6 MCQs testing multi-document synthesis.'
-    : '1 full academic/editorial passage (650-850 words across 5 paragraphs), with 6 questions (T/F/NG, paragraph main idea, and paraphrase MCQs).';
+    ? '3 linked workplace documents totaling 500-750 words, with 6-8 MCQs including >= 1 cross-document multi_passage question with evidenceRefs (length >= 2).'
+    : '1 full academic/editorial passage (650-900 words across 5 paragraphs), with 6-8 questions including >= 1 match_heading (with headingPool & targetParagraphIdx) and >= 1 tfng.';
   const listenSpec = ll.examType === 'toeic_sets'
-    ? '3 full TOEIC Part 3/4 sets (110-140 words per set, 3 MCQs per set with distractor/reversal traps = 9 questions total).'
-    : '1 full IELTS Part 3/4 discussion or immersive deep-dive podcast (6-10 segments, 450-600 words total) with 6-8 questions (note keyword blanks + MCQs).';
+    ? '3 full TOEIC Part 3/4 sets (total 330-650 words, 3 MCQs per set with distractor/reversal traps).'
+    : (ll.examType === 'ielts_monologue'
+      ? '1 single-speaker IELTS Section 4 academic monologue/briefing (450-600 words across 6-8 segments) with 6-8 structured note-completion blanks (answerText + acceptedVariants[]) and MCQs.'
+      : '1 full IELTS Section 3 multi-speaker academic discussion (6-10 segments, 400-600 words total) with 6-8 questions (blanks with acceptedVariants[] + MCQs).');
 
-  return `# Weekend Deep Pack Generation Prompts (${seed.date})
+  return `# Weekend Deep Pack Generation Prompts (${seed.date} · Tier ${seed.difficultyTier || 1})
 
-> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`)
-> Full Schema Reference: \`docs/02_AI_PROMPTS_REFERENCE.md\` (§2.2 & §3.2) & \`docs/04_DAILY_GENERATOR_SPEC.md\`
+> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`; W2/W5 v6.1+)
+> Full Schema Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\` (§4)
 
 ## System Baseline (\`coachProfile: 'full+'\`)
-1. ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars (and \`explanationZh\` under 60 chars).
+1. ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars.
 2. STRICT ACCENT & LEXICAL ISOLATION: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
-3. REALISM & SPECIFICITY: Ground arguments and workplace scenarios in concrete numbers, dates, and realistic viewpoints—avoid filler openers.
+3. W2 WEEKLY SPIRAL REVIEW: Naturally weave these weekReviewWords into the long reading & listening and list them in \`weekReviewWords[]\`: ${Array.isArray(seed.weekReviewWords) && seed.weekReviewWords.length ? seed.weekReviewWords.join(', ') : '(none)'}.
 
 ---
 
 ## 1. Weekend Long Reading (\`${lr.slot}\` · ${lr.examType} · ${lr.level})
 - Topic / Angle: ${lr.topicAngle}
 - Target Grammar Node: ${lr.targetGrammar.id} (${lr.targetGrammar.title})
+- Time Limit: ${lr.time_limit_min || 20} minutes
 - Avoid Overlapping Recent Titles: ${lr.avoidTitles.length ? lr.avoidTitles.join(' | ') : '(none)'}${lr.useNews ? '\n- **NEWS MODE: ON** (Ground in verified recent news facts from the last 7-14 days via web search).' : ''}
 - Prompt Instruction:
   Generate a rich ${lr.examType === 'toeic_multi' ? 'TOEIC multi-passage' : 'IELTS long'} reading pack (${lr.level} level).
   SPEC: ${readSpec}
-  Include 4-6 high-value \`keySentences\` across the passages with full breakdowns, 1 \`paragraphGistsZh\` per paragraph, and \`evidenceBreakdown\` on every question.
-  \`evidenceQuote\` and \`keySentences[].sentence\` MUST be exact verbatim sentences from the passages.
+  Include 4-6 high-value \`keySentences\` across the passages, 1 \`paragraphGistsZh\` per paragraph, and \`evidenceBreakdown\` on every question.
+  \`evidenceQuote\`, \`evidenceRefs[].quote\`, and \`keySentences[].sentence\` MUST be exact verbatim substrings from the passages.
 
 ---
 
 ## 2. Weekend Long Listening (\`${ll.slot}\` · ${ll.examType} · ${ll.level})
 - Speakers & Accents: ${ll.speakers.join(', ')} (Accents: ${ll.accentPair.locales.join(', ')})
-- Setting / City: ${ll.settingCity} (ground everyday details in this city naturally)
+- Setting / City: ${ll.settingCity}
 - Persona Dynamic: ${ll.persona}
 - Vibe: ${ll.vibe}
 - Topic / Angle: ${ll.topicAngle}
-- Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${ll.positiveIdiomCandidates.join(' | ')}
+- Positive Regional Idiom Candidates: ${ll.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${ll.targetGrammar.id} (${ll.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${ll.avoidTitles.length ? ll.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:
-  Generate a rich ${ll.examType === 'toeic_sets' ? 'TOEIC multi-set' : 'IELTS long'} listening pack (${ll.level} level).
+  Generate a rich ${ll.examType} listening pack (${ll.level} level).
   SPEC: ${listenSpec}
-  3-SPEAKER GROUPING RULE (if 3 speakers appear): Let 2 speakers exchange 2-4 turns before the 3rd speaker joins—avoid rapid A->B->C->A->B->C cycling.
-  Include \`keySentences\` and \`evidenceBreakdown\` with natural Taiwanese Mandarin explanations and connected-speech tips.
+  Include \`xray_highlights\` (\`signpost\`/\`trap\`), \`keySentences\`, and \`acceptedVariants[]\` on all \`blank\` questions.
 `;
 }
+
+export { buildPromptMarkdown };
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (isDirectRun) {

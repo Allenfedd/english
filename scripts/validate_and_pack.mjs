@@ -114,6 +114,25 @@ function checkUiLengthWarn(label, val, warnings, maxLen = 40) {
   }
 }
 
+const VALID_REGISTERS = new Set(['口語', '通用', '正式']);
+
+const LEVEL_WORD_RANGES = {
+  'A2+': [120, 180],
+  B1: [260, 350],
+  B2: [350, 480],
+  'B2+': [350, 480],
+  C1: [450, 600],
+  C1_PRO: [450, 600]
+};
+
+function normTextLoose(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function countWords(text) {
+  return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+}
+
 function deriveReadingBlob(raw) {
   const sentences = Array.isArray(raw.sentences) ? raw.sentences : [];
   const pMap = new Map();
@@ -153,13 +172,15 @@ function deriveReadingBlob(raw) {
   return {
     ...raw,
     paragraphs,
-    word_count: raw.word_count || wordCount,
+    word_count: wordCount || raw.word_count || 0,
     vocab_glossary: raw.vocab_glossary || vocabGlossary,
     schemaVersion: 2
   };
 }
 
-function validateReading(r, idx, errors, warnings) {
+function validateReading(r, idx, errors, warnings, opts = {}) {
+  const { legacyPack = false } = opts;
+  const strictList = legacyPack ? warnings : errors;
   const label = `Reading[${idx}]`;
   const keys = Object.keys(r);
   assert(keys[0] === '_angle_card', `${label}: first key must be _angle_card`, errors);
@@ -177,21 +198,252 @@ function validateReading(r, idx, errors, warnings) {
     (s.g || []).forEach(gid => assert(VALID_GRAMMAR_IDS.has(gid), `${label}.sentences[${si}]: invalid grammar id ${gid}`, errors));
   });
 
+  // R10: derived word count check
+  const derived = deriveReadingBlob(r);
+  const lvl = String(r.level || 'B1').trim();
+  const range = LEVEL_WORD_RANGES[lvl] || LEVEL_WORD_RANGES.B2;
+  if (derived.word_count < range[0] || derived.word_count > range[1]) {
+    strictList.push(`${label}: R10 word_count ${derived.word_count} out of ${lvl} range [${range[0]}, ${range[1]}]`);
+  }
+
   (r.questions || []).forEach((q, qi) => {
     assert(typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < (q.options || []).length, `${label}.questions[${qi}]: invalid answerIndex`, errors);
     assert(typeof q.evidence_sentence_idx === 'number' && q.evidence_sentence_idx >= 0 && q.evidence_sentence_idx < r.sentences.length, `${label}.questions[${qi}]: invalid evidence_sentence_idx`, errors);
     checkUiLengthWarn(`${label}.questions[${qi}].logic_explanation_zh`, q.logic_explanation_zh, warnings);
   });
 
+  // R1: xray_sentences 3-step evolution
   (r.xray_sentences || []).forEach((x, xi) => {
     assert(typeof x.sentence_idx === 'number' && x.sentence_idx >= 0 && x.sentence_idx < r.sentences.length, `${label}.xray_sentences[${xi}]: invalid sentence_idx`, errors);
     checkUiLengthWarn(`${label}.xray_sentences[${xi}].why_used_zh`, x.why_used_zh, warnings);
     checkUiLengthWarn(`${label}.xray_sentences[${xi}].anti_literal_tip_zh`, x.anti_literal_tip_zh, warnings);
+
+    const evo = x.sentence_evolution || {};
+    const origSent = r.sentences[x.sentence_idx]?.chunks?.join(' ') || '';
+    const basicNorm = normTextLoose(evo.basic_version);
+    const midNorm = normTextLoose(evo.mid_version);
+    const origNorm = normTextLoose(origSent);
+    if (!evo.mid_version || typeof evo.mid_version !== 'string' || !evo.mid_version.trim()) {
+      strictList.push(`${label}.xray_sentences[${xi}]: R1 sentence_evolution.mid_version is required`);
+    } else {
+      if (midNorm === basicNorm) {
+        strictList.push(`${label}.xray_sentences[${xi}]: R1 mid_version must differ from basic_version`);
+      }
+      if (origNorm && midNorm === origNorm) {
+        strictList.push(`${label}.xray_sentences[${xi}]: R1 mid_version must differ from original sentence`);
+      }
+    }
+    if (!Array.isArray(evo.upgrade_steps_zh) || evo.upgrade_steps_zh.length !== 2) {
+      strictList.push(`${label}.xray_sentences[${xi}]: R1 upgrade_steps_zh must have exactly 2 items`);
+    } else {
+      evo.upgrade_steps_zh.forEach((st, sti) => checkUiLengthWarn(`${label}.xray_sentences[${xi}].upgrade_steps_zh[${sti}]`, st, warnings));
+    }
+    if (evo.word_order_restore_zh !== undefined && evo.word_order_restore_zh !== null) {
+      if (typeof evo.word_order_restore_zh !== 'string') {
+        strictList.push(`${label}.xray_sentences[${xi}]: R1 word_order_restore_zh must be string or null`);
+      } else {
+        checkUiLengthWarn(`${label}.xray_sentences[${xi}].word_order_restore_zh`, evo.word_order_restore_zh, warnings);
+      }
+    }
   });
 
   assert(Array.isArray(r.highlights) && r.highlights.length > 0, `${label}: highlights must be non-empty array`, errors);
   (r.highlights || []).forEach((h, hi) => checkUiLengthWarn(`${label}.highlights[${hi}].why_used_zh`, h.why_used_zh, warnings));
+
+  // R5: read_to_speak_starter & read_to_speak_models
+  if (typeof r.read_to_speak_starter === 'string' && r.read_to_speak_starter.trim()) {
+    if (/\.{3}|…/.test(r.read_to_speak_starter)) {
+      strictList.push(`${label}: R5 read_to_speak_starter must not contain '...'`);
+    }
+    if (!/\[[^\]]+\]/.test(r.read_to_speak_starter)) {
+      strictList.push(`${label}: R5 read_to_speak_starter must contain at least one [Chinese slot]`);
+    }
+  } else if (!legacyPack) {
+    strictList.push(`${label}: R5 read_to_speak_starter is required`);
+  }
+
+  if (r.read_to_speak_models) {
+    const models = r.read_to_speak_models;
+    const casualEn = String(models.casual?.en || '').trim();
+    if (casualEn) {
+      const casualSents = casualEn.split(/(?<=[.!?])\s+/).filter(Boolean);
+      if (casualSents.length !== 2) {
+        warnings.push(`⚠️ ${label}: R5 read_to_speak_models.casual.en 建議為 2 句（目前 ${casualSents.length} 句）`);
+      }
+      casualSents.forEach((cs, csi) => {
+        const wc = countWords(cs);
+        if (wc > 14) warnings.push(`⚠️ ${label}: R5 casual.en 第 ${csi + 1} 句超過 14 字（目前 ${wc} 字）`);
+      });
+    } else if (!legacyPack) {
+      strictList.push(`${label}: R5 read_to_speak_models.casual.en is required`);
+    }
+    const examCols = Array.isArray(models.exam?.used_collocations) ? models.exam.used_collocations : [];
+    if (!legacyPack && (examCols.length < 1 || examCols.length > 2)) {
+      strictList.push(`${label}: R5 read_to_speak_models.exam.used_collocations must have 1-2 items`);
+    }
+    const hlPool = (r.highlights || []).flatMap(h => [h.collocation, h.expr, h.lemma].filter(Boolean).map(normTextLoose));
+    examCols.forEach(col => {
+      const nc = normTextLoose(col);
+      const matched = hlPool.some(hp => hp && nc && (hp.includes(nc) || nc.includes(hp)));
+      if (!matched) {
+        strictList.push(`${label}: R5 exam.used_collocations "${col}" does not match any highlight collocation/expr/lemma`);
+      }
+    });
+  } else if (!legacyPack) {
+    strictList.push(`${label}: R5 read_to_speak_models is required`);
+  }
+
   assert(!('meta_tags' in r), `${label}: meta_tags must be omitted`, errors);
+}
+
+function validateWords(rawWords, errors, warnings, opts = {}) {
+  const { legacyPack = false } = opts;
+  const strictList = legacyPack ? warnings : errors;
+  let confusableWordCount = 0;
+
+  (rawWords || []).forEach((w, wi) => {
+    const label = `Words[${wi}](${w?.word || ''})`;
+    if (!VALID_REGISTERS.has(w?.register)) {
+      strictList.push(`${label}: R7 register must be one of 口語|通用|正式 (got "${w?.register}")`);
+    }
+    const synList = Array.isArray(w?.synonyms)
+      ? w.synonyms.filter(Boolean)
+      : String(w?.synonyms || '').split(/[,、;]/).map(s => s.trim()).filter(Boolean);
+    if (synList.length > 2) {
+      warnings.push(`⚠️ ${label}: R7 synonyms 超過 2 個（目前 ${synList.length} 個），請僅保留可直接替換進例句的 1–2 個`);
+    }
+    if (w?.confusables !== undefined && w?.confusables !== null) {
+      if (!Array.isArray(w.confusables)) {
+        strictList.push(`${label}: R7 confusables must be an array`);
+      } else {
+        let validGroup = w.confusables.length > 0;
+        w.confusables.forEach((c, ci) => {
+          ['word', 'diff_zh', 'wrong_en', 'right_en'].forEach(field => {
+            if (typeof c?.[field] !== 'string' || !c[field].trim()) {
+              strictList.push(`${label}.confusables[${ci}]: R7 missing ${field}`);
+              validGroup = false;
+            }
+          });
+        });
+        if (validGroup) confusableWordCount++;
+      }
+    }
+  });
+
+  if (!legacyPack && (rawWords || []).length >= 6 && (confusableWordCount < 4 || confusableWordCount > 6)) {
+    warnings.push(`⚠️ R7 全包附有 confusables 的單字數為 ${confusableWordCount} 個（建議 4–6 個）`);
+  }
+}
+
+function validateRecallDrills(r, idx, errors, warnings) {
+  const label = `Reading[${idx}].recall_drills`;
+  const drills = r?.recall_drills;
+  if (!Array.isArray(drills)) {
+    errors.push(`${label}: R2 recall_drills must be an array of 3 items`);
+    return;
+  }
+  if (drills.length !== 3) {
+    errors.push(`${label}: R2 must have exactly 3 items (got ${drills.length})`);
+  }
+  const xrayIdxSet = new Set((r.xray_sentences || []).map(x => x?.sentence_idx));
+  let overlapCount = 0;
+  drills.forEach((d, di) => {
+    const dl = `${label}[${di}]`;
+    const sIdx = d?.sentence_idx;
+    if (typeof sIdx !== 'number' || sIdx < 0 || sIdx >= (r.sentences || []).length) {
+      errors.push(`${dl}: invalid sentence_idx ${sIdx}`);
+      return;
+    }
+    if (xrayIdxSet.has(sIdx)) overlapCount++;
+    const expectedEn = (r.sentences[sIdx]?.chunks || []).join(' ');
+    if (normTextLoose(d.answer_en) !== normTextLoose(expectedEn)) {
+      errors.push(`${dl}: R2 answer_en must match sentences[${sIdx}].chunks.join(' ')`);
+    }
+    if (di < 2 && (typeof d.scaffold_en !== 'string' || !d.scaffold_en.trim())) {
+      errors.push(`${dl}: R2 Q1/Q2 must provide non-empty scaffold_en`);
+    }
+    if (!Array.isArray(d.key_chunks) || d.key_chunks.length === 0) {
+      errors.push(`${dl}: R2 key_chunks must be non-empty array`);
+    } else {
+      const ansLow = String(d.answer_en || '').toLowerCase();
+      d.key_chunks.forEach(kc => {
+        if (!kc || !ansLow.includes(String(kc).trim().toLowerCase())) {
+          errors.push(`${dl}: R2 key_chunk "${kc}" must appear verbatim in answer_en`);
+        }
+      });
+    }
+  });
+  if (drills.length >= 2 && overlapCount < 2) {
+    errors.push(`${label}: R2 at least 2 recall_drills must overlap with xray_sentences (got ${overlapCount})`);
+  }
+}
+
+function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
+  const union = new Set();
+  for (const mod of ['readings', 'listenings', 'dramas']) {
+    (packParts?.[mod] || []).forEach(it => {
+      (it?.grammar_ids || []).forEach(gid => { if (VALID_GRAMMAR_IDS.has(gid)) union.add(gid); });
+    });
+  }
+  if (!Array.isArray(grammarDrills) || grammarDrills.length === 0) {
+    if (union.size > 0) errors.push(`R3 grammar_drills is required to cover union [${Array.from(union).join(', ')}]`);
+    return;
+  }
+  const covered = new Set();
+  grammarDrills.forEach((gd, gi) => {
+    const gl = `grammar_drills[${gi}](${gd?.grammar_id || ''})`;
+    if (!VALID_GRAMMAR_IDS.has(gd?.grammar_id)) {
+      errors.push(`${gl}: invalid grammar_id`);
+    } else {
+      covered.add(gd.grammar_id);
+    }
+    if (!gd?.logic_zh || String(gd.logic_zh).trim().length > 70) {
+      errors.push(`${gl}: R3 logic_zh required and must be <= 70 chars`);
+    }
+    if (!gd?.mnemonic_zh || String(gd.mnemonic_zh).trim().length > 25) {
+      errors.push(`${gl}: R3 mnemonic_zh required and must be <= 25 chars`);
+    }
+    if (!Array.isArray(gd?.linked_refs) || gd.linked_refs.length < 1) {
+      errors.push(`${gl}: R3 linked_refs must have at least 1 reference`);
+    }
+    const items = Array.isArray(gd?.items) ? gd.items : [];
+    if (items.length < 2 || items.length > 3) {
+      errors.push(`${gl}: R3 items must have 2-3 questions (got ${items.length})`);
+    }
+    items.forEach((it, ii) => {
+      const il = `${gl}.items[${ii}]`;
+      if (it?.type === 'fix') {
+        if (!it.wrong_en || !it.correct_en || it.wrong_en.trim() === it.correct_en.trim()) {
+          errors.push(`${il}: R3 fix requires wrong_en !== correct_en`);
+        }
+        if (!it.error_span || !String(it.wrong_en || '').includes(String(it.error_span))) {
+          errors.push(`${il}: R3 fix error_span must appear verbatim in wrong_en`);
+        }
+      } else if (it?.type === 'choose') {
+        if (!String(it.stem_en || '').includes('___')) {
+          errors.push(`${il}: R3 choose stem_en must contain ___`);
+        }
+        if (!Array.isArray(it.options) || it.options.length !== 4) {
+          errors.push(`${il}: R3 choose must have 4 options`);
+        }
+        if (typeof it.answerIndex !== 'number' || it.answerIndex < 0 || it.answerIndex >= (it.options || []).length) {
+          errors.push(`${il}: R3 choose invalid answerIndex`);
+        }
+      } else if (it?.type === 'rewrite') {
+        if (!it.source_en || !it.target_pattern || !it.answer_en) {
+          errors.push(`${il}: R3 rewrite requires source_en, target_pattern, answer_en`);
+        }
+      } else {
+        errors.push(`${il}: R3 unknown drill type "${it?.type}"`);
+      }
+    });
+  });
+
+  for (const gid of union) {
+    if (!covered.has(gid)) {
+      errors.push(`R3 grammar_drills missing union grammar_id ${gid}`);
+    }
+  }
 }
 
 function validateListening(l, idx, errors, warnings) {
@@ -252,26 +504,160 @@ function validateDrama(d, idx, errors, warnings) {
   assert(!('meta_tags' in d), `${label}: meta_tags must be omitted`, errors);
 }
 
+function hasInflectedPhrase(text, phrase) {
+  const clean = String(phrase || '').trim();
+  if (!clean) return false;
+  if (hasWholePhrase(text, clean)) return true;
+  const parts = clean.split(/\s+/);
+  const last = parts[parts.length - 1];
+  const prefix = parts.slice(0, -1).join(' ');
+  const forms = new Set([
+    `${last}s`, `${last}es`, `${last}ed`, `${last}d`, `${last}ing`,
+    last.endsWith('e') ? `${last.slice(0, -1)}ing` : '',
+    last.endsWith('y') ? `${last.slice(0, -1)}ies` : '',
+    last.endsWith('y') ? `${last.slice(0, -1)}ied` : ''
+  ].filter(Boolean));
+  for (const f of forms) {
+    const cand = prefix ? `${prefix} ${f}` : f;
+    if (hasWholePhrase(text, cand)) return true;
+  }
+  return false;
+}
+
+function validateReviewHitsAndErrors(raw, seed, errors, warnings) {
+  const reviewSet = new Set((seed?.reviewWords || []).map(normalizeKey).filter(Boolean));
+  // R6: reviewWords must NEVER appear in today's new words
+  if (reviewSet.size > 0) {
+    (raw.words || []).forEach((w, wi) => {
+      const k = normalizeKey(w?.normKey || w?.word || '');
+      if (k && reviewSet.has(k)) {
+        errors.push(`Words[${wi}](${w.word}): R6 reviewWord cannot be duplicated as today's new word`);
+      }
+    });
+  }
+
+  // R6: check review_hits appear in module text (allowing basic inflections)
+  const checkHits = (label, text, hits) => {
+    (hits || []).forEach(h => {
+      if (!hasInflectedPhrase(text, h)) {
+        errors.push(`${label}: R6 review_hit "${h}" not found (even inflected) in module text`);
+      }
+    });
+  };
+  (raw.readings || []).forEach((r, i) => {
+    const txt = (r.sentences || []).map(s => (s.chunks || []).join(' ')).join(' ');
+    checkHits(`Reading[${i}]`, txt, r.review_hits);
+  });
+  (raw.listenings || []).forEach((l, i) => {
+    const txt = (l.segments || []).map(s => s.text || '').join(' ');
+    checkHits(`Listening[${i}]`, txt, l.review_hits);
+  });
+  (raw.dramas || []).forEach((d, i) => {
+    const txt = (d.dialogue || []).map(t => t.en || '').join(' ');
+    checkHits(`Drama[${i}]`, txt, d.review_hits);
+  });
+
+  // R4/D3: targetErrors coverage >= 30% (at least 1-2 items) in grammar_drills + recall_drills, no verbatim wrong_en copy
+  const targetErrors = Array.isArray(seed?.targetErrors) ? seed.targetErrors : [];
+  if (targetErrors.length > 0) {
+    const errById = new Map(targetErrors.map(e => [e.e_id, e]));
+    const allItems = [];
+    (raw.grammar_drills || []).forEach(gd => (gd.items || []).forEach(it => allItems.push(it)));
+    (raw.readings || []).forEach(r => (r.recall_drills || []).forEach(rc => allItems.push(rc)));
+    if (allItems.length > 0) {
+      const fromErrLog = allItems.filter(it => it?.source === 'error_log' && it?.e_ref && errById.has(it.e_ref));
+      const minRequired = Math.max(1, Math.min(2, Math.ceil(allItems.length * 0.3)));
+      if (fromErrLog.length < minRequired) {
+        errors.push(`R4/D3: expected at least ${minRequired} items with source="error_log" & valid e_ref (got ${fromErrLog.length}/${allItems.length})`);
+      }
+      fromErrLog.forEach(it => {
+        const refErr = errById.get(it.e_ref);
+        if (refErr?.wrong_en && it.wrong_en && normTextLoose(it.wrong_en) === normTextLoose(refErr.wrong_en)) {
+          errors.push(`R4/D3: item referencing ${it.e_ref} must use a NEW context instead of copying wrong_en verbatim`);
+        }
+      });
+    }
+  }
+}
+
+function checkEstMinutesWarn(items, isWeekend, warnings) {
+  const mins = items.map(x => Number(x?.est_minutes || 0)).filter(n => n > 0);
+  if (!mins.length) return;
+  const total = mins.reduce((a, b) => a + b, 0);
+  if (isWeekend) {
+    if (total > 60) warnings.push(`⚠️ R9 週末包預估總時間 ${total} 分鐘超過上限 60 分鐘`);
+  } else if (total < 35 || total > 55) {
+    warnings.push(`⚠️ R9 平日包預估總時間 ${total} 分鐘超出建議區間 35–55 分鐘`);
+  }
+}
+
 function validateLongReading(lr, idx, errors) {
   const label = `LongReading[${idx}]`;
   assert(lr.examType === 'toeic_multi' || lr.examType === 'ielts_long', `${label}: invalid examType`, errors);
   assert(typeof lr.title === 'string' && lr.title.trim(), `${label}: missing title`, errors);
   assert(Array.isArray(lr.passages) && lr.passages.length > 0, `${label}: passages required`, errors);
   assert(Array.isArray(lr.questions) && lr.questions.length > 0, `${label}: questions required`, errors);
-  (lr.questions || []).forEach((q, qi) => {
+
+  const passageTexts = (lr.passages || []).map(p => (p.paragraphs || []).join(' '));
+  const fullText = passageTexts.join(' ');
+  const totalWords = countWords(fullText);
+
+  // W5 strict word count & structure checks
+  if (lr.examType === 'ielts_long') {
+    assert(totalWords >= 650 && totalWords <= 900, `${label}: W5 ielts_long word_count ${totalWords} must be in [650, 900]`, errors);
+  } else if (lr.examType === 'toeic_multi') {
+    assert((lr.passages || []).length >= 2, `${label}: W5 toeic_multi requires passages.length >= 2`, errors);
+    assert(totalWords >= 500 && totalWords <= 750, `${label}: W5 toeic_multi word_count ${totalWords} must be in [500, 750]`, errors);
+  }
+
+  const qs = lr.questions || [];
+  assert(qs.length >= 6 && qs.length <= 8, `${label}: W5 questions count ${qs.length} must be 6-8`, errors);
+  if (lr.examType === 'ielts_long') {
+    assert(qs.some(q => q.type === 'match_heading'), `${label}: W5 ielts_long must include >= 1 match_heading question`, errors);
+    assert(qs.some(q => String(q.type || '').toLowerCase() === 'tfng'), `${label}: W5 ielts_long must include >= 1 tfng question`, errors);
+  } else if (lr.examType === 'toeic_multi') {
+    assert(qs.some(q => q.type === 'multi_passage' && Array.isArray(q.evidenceRefs) && q.evidenceRefs.length >= 2), `${label}: W5 toeic_multi must include >= 1 multi_passage question with evidenceRefs.length >= 2`, errors);
+  }
+
+  const normFull = normTextLoose(fullText);
+  qs.forEach((q, qi) => {
     assert(typeof q.answerIndex === 'number', `${label}.questions[${qi}]: answerIndex required`, errors);
+    if (q.evidenceQuote) {
+      const pIdx = typeof q.evidencePassageIndex === 'number' ? q.evidencePassageIndex : -1;
+      const targetText = pIdx >= 0 && passageTexts[pIdx] ? normTextLoose(passageTexts[pIdx]) : normFull;
+      assert(targetText.includes(normTextLoose(q.evidenceQuote)), `${label}.questions[${qi}]: W5 evidenceQuote not found verbatim in passage`, errors);
+    }
+    if (Array.isArray(q.evidenceRefs)) {
+      q.evidenceRefs.forEach((ref, ri) => {
+        const pt = passageTexts[ref?.passageIndex];
+        assert(typeof pt === 'string' && normTextLoose(pt).includes(normTextLoose(ref?.quote)), `${label}.questions[${qi}].evidenceRefs[${ri}]: W5 quote not found verbatim in passage ${ref?.passageIndex}`, errors);
+      });
+    }
+  });
+
+  (lr.keySentences || []).forEach((ks, ki) => {
+    if (ks?.sentence) {
+      assert(normFull.includes(normTextLoose(ks.sentence)), `${label}.keySentences[${ki}]: W5 sentence not found verbatim in passages`, errors);
+    }
   });
 }
 
 function validateLongListening(ll, idx, errors) {
   const label = `LongListening[${idx}]`;
-  assert(ll.examType === 'toeic_sets' || ll.examType === 'ielts_long', `${label}: invalid examType`, errors);
+  assert(
+    ll.examType === 'toeic_sets' || ll.examType === 'ielts_long' || ll.examType === 'ielts_monologue',
+    `${label}: invalid examType`,
+    errors
+  );
   assert(typeof ll.title === 'string' && ll.title.trim(), `${label}: missing title`, errors);
   assert(Array.isArray(ll.sets) && ll.sets.length > 0, `${label}: sets required`, errors);
+  let totalWords = 0;
   ll.sets.forEach((s, si) => {
     assert(Array.isArray(s.segments) && s.segments.length > 0, `${label}.sets[${si}]: segments required`, errors);
     assert(Array.isArray(s.questions) && s.questions.length > 0, `${label}.sets[${si}]: questions required`, errors);
+    (s.segments || []).forEach(seg => { totalWords += countWords(seg?.text || ''); });
   });
+  assert(totalWords >= 330 && totalWords <= 650, `${label}: W5 total word count ${totalWords} must be in [330, 650]`, errors);
 }
 
 function resolveDailyPackSlot(dateStr, overwrite = false) {
@@ -302,8 +688,9 @@ function main() {
   const isWeekend = args.includes('--weekend');
   const skipOpenerCheck = args.includes('--skip-opener-check');
   const overwrite = args.includes('--overwrite');
+  const legacyPack = args.includes('--legacy-pack');
   if (inIdx === -1 || !args[inIdx + 1]) {
-    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend] [--skip-opener-check] [--overwrite]');
+    console.error('Usage: node scripts/validate_and_pack.mjs --input <raw_json> [--date YYYY-MM-DD] [--weekend] [--skip-opener-check] [--overwrite] [--legacy-pack]');
     process.exit(1);
   }
 
@@ -428,7 +815,22 @@ function main() {
   assert(rawWords.length >= 1, 'At least 1 word required', errors);
 
   const recentOpeners = loadRecentOpeners(dateStr, 5);
-  readings.forEach((r, i) => validateReading(r, i, errors, warnings));
+  const valOpts = { legacyPack };
+  const activeSeed = readSeedSafe();
+  readings.forEach((r, i) => {
+    validateReading(r, i, errors, warnings, valOpts);
+    if (!legacyPack && Array.isArray(r.recall_drills)) {
+      validateRecallDrills(r, i, errors, warnings);
+    }
+  });
+  validateWords(rawWords, errors, warnings, valOpts);
+  if (!legacyPack && Array.isArray(raw.grammar_drills)) {
+    validateGrammarDrills(raw.grammar_drills, { readings, listenings, dramas }, errors, warnings);
+  }
+  if (!legacyPack) {
+    validateReviewHitsAndErrors(raw, activeSeed, errors, warnings);
+  }
+  checkEstMinutesWarn([...readings, ...listenings, ...dramas], false, warnings);
   listenings.forEach((l, i) => {
     validateListening(l, i, errors, warnings);
     checkDialogueOpeners(`Listening[${i}]`, l.segments, s => s.text, (s, si) => s.seg_id || `s${si + 1}`, errors, warnings, skipOpenerCheck, recentOpeners);
@@ -517,12 +919,25 @@ function main() {
     data: d
   }));
 
+  const grammarDrillsIndex = [];
+  if (Array.isArray(raw.grammar_drills) && raw.grammar_drills.length) {
+    const gdKey = `hist_grammar_drills_${slot.packId}`;
+    idbBlobs[gdKey] = raw.grammar_drills;
+    grammarDrillsIndex.push({
+      packId: slot.packId,
+      date: dateStr,
+      idbKey: gdKey,
+      grammarIds: raw.grammar_drills.map(g => g.grammar_id).filter(Boolean)
+    });
+  }
+
   const packPayload = {
     _backupFormat: 'dt_english_os_v6',
     mode: 'merge',
     hasAudio: false,
     customMission: null,
     words: cleanWords,
+    grammarDrillsIndex,
     recentHistory: {
       reading: readingHistory,
       listening: listeningHistory,
@@ -616,4 +1031,27 @@ function main() {
   console.log(`Words added (after normKey dedup): ${cleanWords.length}, Reading: ${readingHistory.length}, Listening: ${listeningHistory.length}, Drama: ${dramaHistory.length}`);
 }
 
-main();
+export {
+  deriveReadingBlob,
+  validateReading,
+  validateWords,
+  validateRecallDrills,
+  validateGrammarDrills,
+  validateReviewHitsAndErrors,
+  hasInflectedPhrase,
+  checkEstMinutesWarn,
+  validateListening,
+  validateDrama,
+  validateLongReading,
+  validateLongListening,
+  LEVEL_WORD_RANGES,
+  VALID_REGISTERS,
+  normTextLoose,
+  countWords
+};
+
+import { fileURLToPath } from 'node:url';
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
+

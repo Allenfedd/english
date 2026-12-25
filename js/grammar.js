@@ -416,6 +416,144 @@ window.DTGrammar = (() => {
     ]
   };
 
+  let dailyPackDrills = [];
+  let dailyDrillAnswers = {};
+  let dailyDrillResults = {};
+
+  async function loadDailyPackDrills() {
+    try {
+      const idxList = C().getState().grammarDrillsIndex || [];
+      if (!idxList.length) { dailyPackDrills = []; return; }
+      const latest = idxList[0];
+      const blob = await C().storageAdapter?.getBlob?.(latest.idbKey);
+      dailyPackDrills = Array.isArray(blob) ? blob : [];
+    } catch (e) { dailyPackDrills = []; }
+  }
+
+  function renderDailyPackDrillsSection() {
+    if (!Array.isArray(dailyPackDrills) || !dailyPackDrills.length) return '';
+    return `
+      <div class="v5-elevated p-4 space-y-3 border border-purple-400/25">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold" style="color:var(--accent-hover);">📌 今日教材連動改錯實戰（${dailyPackDrills.length} 個文法節點）</div>
+          <span class="text-[10.5px]" style="color:var(--muted);">與今日精讀／精聽／微短劇同步</span>
+        </div>
+        ${dailyPackDrills.map((gd, gi) => `
+          <div class="p-3 rounded-xl space-y-2.5 text-xs" style="background:var(--card);">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded font-mono font-bold text-[11px]" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(gd.grammar_id)}</span>
+                <strong style="color:var(--fg);">${C().escapeHtml(gd.mnemonic_zh || '')}</strong>
+              </div>
+              ${(gd.linked_refs || []).slice(0, 1).map(ref => `
+                <button type="button" onclick="DTGrammar.jumpToLinkedRef('${C().escapeAttr(ref.module || 'reading')}', ${Number(ref.index || 0)})" class="text-[11px] underline" style="color:var(--accent-hover);">跳回今日原句 →</button>
+              `).join('')}
+            </div>
+            <div class="font-zh text-[11.5px]" style="color:var(--muted);">${C().escapeHtml(gd.logic_zh || '')}</div>
+            <div class="space-y-2">
+              ${(gd.items || []).map((it, ii) => {
+                const key = `${gi}_${ii}`;
+                const res = dailyDrillResults[key];
+                if (it.type === 'choose') {
+                  return `
+                    <div class="p-2.5 rounded-lg space-y-1.5" style="background:var(--elevated);">
+                      <div class="font-en" style="color:var(--fg);">${C().escapeHtml(it.stem_en)}</div>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        ${(it.options || []).map((opt, oi) => `
+                          <button type="button" onclick="DTGrammar.submitDailyDrillChoose(${gi}, ${ii}, ${oi})" class="px-2.5 py-1.5 rounded-lg text-left font-en text-[11.5px]"
+                            style="background:${res ? (oi === it.answerIndex ? 'rgba(52,211,153,0.18)' : (res.picked === oi ? 'rgba(248,113,113,0.18)' : 'var(--card)')) : 'var(--card)'};color:var(--fg);">
+                            ${String.fromCharCode(65 + oi)}. ${C().escapeHtml(opt)}
+                          </button>
+                        `).join('')}
+                      </div>
+                      ${res ? `<div class="font-zh text-[11px]" style="color:${res.ok ? 'var(--ok)' : 'var(--warning)'};">${res.ok ? '✓ 答對！' : '✗ 解析：'}${C().escapeHtml(it.why_zh || '')}</div>` : ''}
+                    </div>
+                  `;
+                }
+                const promptText = it.type === 'fix' ? `✗ 找出並修正：${it.wrong_en}` : `改寫（${it.target_pattern}）：${it.source_en}`;
+                const expected = it.type === 'fix' ? it.correct_en : it.answer_en;
+                return `
+                  <div class="p-2.5 rounded-lg space-y-1.5" style="background:var(--elevated);">
+                    <div class="font-en" style="color:${it.type === 'fix' ? 'var(--danger)' : 'var(--fg)'};">${C().escapeHtml(promptText)}</div>
+                    <div class="flex gap-1.5">
+                      <input id="gd-inp-${key}" type="text" value="${C().escapeAttr(dailyDrillAnswers[key] || '')}" placeholder="輸入修正後的正確句子..."
+                        onkeydown="if(event.key==='Enter') DTGrammar.submitDailyDrillText(${gi}, ${ii})"
+                        class="flex-1 rounded-lg px-2.5 py-1.5 font-en text-xs outline-none" style="background:var(--card);color:var(--fg);" />
+                      <button type="button" onclick="DTGrammar.submitDailyDrillText(${gi}, ${ii})" class="px-3 py-1 rounded-lg font-semibold text-xs" style="background:var(--accent);color:var(--accent-fg);">檢查</button>
+                    </div>
+                    ${res ? `
+                      <div class="text-[11px] space-y-0.5">
+                        <div style="color:${res.ok ? 'var(--ok)' : 'var(--warning)'};">${res.ok ? '✓ 正確！' : '參考寫法：'}<span class="font-en">${C().escapeHtml(expected)}</span></div>
+                        ${it.why_zh ? `<div class="font-zh" style="color:var(--muted);">${C().escapeHtml(it.why_zh)}</div>` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function recordDailyDrillOutcome(gd, it, ok) {
+    const s = C().getState();
+    if (!s.grammarStats) s.grammarStats = {};
+    const tag = gd.grammar_id;
+    const prev = s.grammarStats[tag] || { correct: 0, wrong: 0, lastPracticed: '' };
+    if (ok) prev.correct = Number(prev.correct || 0) + 1;
+    else prev.wrong = Number(prev.wrong || 0) + 1;
+    prev.lastPracticed = C().getTodayStr();
+    s.grammarStats[tag] = prev;
+    C().saveState();
+    if (ok) C().recordGrammarNodeOutput?.(tag);
+    else C().setGrammarNodeBlindspot?.(tag, true);
+    if (it.e_ref && C().recordErrorLogHit) {
+      C().recordErrorLogHit(it.e_ref, ok);
+    } else if (!ok && C().recordErrorLogEntry) {
+      C().recordErrorLogEntry({
+        kind: 'grammar',
+        grammar_id: tag,
+        wrong_en: it.wrong_en || it.stem_en || it.source_en || '',
+        correct_en: it.correct_en || it.answer_en || (it.options ? it.options[it.answerIndex] : ''),
+        origin: { module: 'grammar_drill', ref: tag }
+      });
+    }
+  }
+
+  function submitDailyDrillChoose(gi, ii, optIdx) {
+    const gd = dailyPackDrills[gi];
+    const it = gd?.items?.[ii];
+    if (!it) return;
+    const ok = optIdx === it.answerIndex;
+    dailyDrillResults[`${gi}_${ii}`] = { ok, picked: optIdx };
+    recordDailyDrillOutcome(gd, it, ok);
+    render();
+  }
+
+  function submitDailyDrillText(gi, ii) {
+    const gd = dailyPackDrills[gi];
+    const it = gd?.items?.[ii];
+    if (!it) return;
+    const key = `${gi}_${ii}`;
+    const inp = document.getElementById(`gd-inp-${key}`);
+    const val = inp ? inp.value.trim() : '';
+    dailyDrillAnswers[key] = val;
+    const expected = String(it.type === 'fix' ? it.correct_en : it.answer_en || '').trim();
+    const norm = (x) => x.toLowerCase().replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    const ok = norm(val) === norm(expected);
+    dailyDrillResults[key] = { ok };
+    recordDailyDrillOutcome(gd, it, ok);
+    render();
+  }
+
+  function jumpToLinkedRef(mod, index) {
+    close();
+    if (mod === 'listening') window.DTApp?.switchTab?.('listening');
+    else window.DTApp?.switchTab?.('reading');
+  }
+
   function open(tab = 'map', focusTag = null) {
     C().hideToast?.();
     const reqTab = tab === 'lessons' ? 'map' : (tab || 'map');
@@ -434,6 +572,7 @@ window.DTGrammar = (() => {
       modal.classList.remove('hidden');
       modal.style.display = 'flex';
     }
+    loadDailyPackDrills().then(() => render());
     render();
   }
 
@@ -1571,6 +1710,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
       const curHint = LESSONS[curTag]?.toeicEye || '觀察空格前後詞性、時態訊號與固定介係詞搭配。';
       contentHtml = `
         <div class="space-y-3.5">
+          ${renderDailyPackDrillsSection()}
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-1.5 flex-wrap">
               <select onchange="DTGrammar.selectTag(this.value);DTGrammar.startDrill(this.value, false)" class="v5-elevated px-2.5 py-1.5 text-xs outline-none" style="color:var(--fg);">
@@ -1656,7 +1796,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="inline-flex p-0.5 rounded-xl border" style="background:var(--elevated);border-color:var(--border);">
               <button onclick="DTGrammar.setSurgeryMode('spot')" class="px-3 py-1 rounded-lg font-medium"
-                style="${surgeryMode === 'spot' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">句子手術台 (揪錯)</button>
+                style="${surgeryMode === 'spot' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">改錯實戰 (揪錯)</button>
               <button onclick="DTGrammar.setSurgeryMode('combine')" class="px-3 py-1 rounded-lg font-medium"
                 style="${surgeryMode === 'combine' ? 'background:var(--card);color:var(--fg);' : 'color:var(--muted);'}">句型合併 (IELTS)</button>
             </div>
@@ -1907,6 +2047,9 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     saveSurgeryToSRS,
     generateAISurgery,
     sendWeaknessToDrama,
+    submitDailyDrillChoose,
+    submitDailyDrillText,
+    jumpToLinkedRef,
     render
   };
 })();

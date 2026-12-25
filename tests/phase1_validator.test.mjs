@@ -1,0 +1,185 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import {
+  validateReading,
+  validateWords,
+  deriveReadingBlob
+} from '../scripts/validate_and_pack.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+
+function makeFillerSentences(targetWords, p = 'p1') {
+  const words = [];
+  for (let i = 0; i < targetWords; i++) words.push(`word${i}`);
+  // Split into 2 chunks per sentence of 20 words
+  const sentences = [];
+  for (let i = 0; i < words.length; i += 20) {
+    const slice = words.slice(i, i + 20);
+    const half = Math.max(1, Math.floor(slice.length / 2));
+    sentences.push({
+      p,
+      chunks: [slice.slice(0, half).join(' '), slice.slice(half).join(' ') + '.'],
+      core_idx: [0],
+      lit_zh: '前半 / 後半',
+      nat_zh: null,
+      g: ['G11']
+    });
+  }
+  return sentences;
+}
+
+function makeValidReading(level = 'B1', wordCount = 280) {
+  const sentences = makeFillerSentences(wordCount);
+  const origSent = sentences[0].chunks.join(' ');
+  return {
+    _angle_card: { tension: 'Budget vs service quality', tone: 'Analytical' },
+    title: 'Transit Pricing Reform',
+    track: 'DAILY',
+    level,
+    grammar_ids: ['G11'],
+    sentences,
+    summary_zh: '探討通勤票價改革的取捨。',
+    highlights: [
+      { expr: 'fare cap', lemma: 'fare cap', pos: 'n.', zh: '票價上限', collocation: 'set a fare cap', casual_alt: 'price limit', why_used_zh: '常見交通政策用語', roles: ['blocker', 'glossary'] }
+    ],
+    read_to_speak_prompt_zh: '你贊成尖峰時段加價嗎？',
+    read_to_speak_starter: 'Honestly, I think [你的立場] because [具體原因].',
+    read_to_speak_models: {
+      casual: { en: 'I support a fare cap. It helps daily riders save money.', moves: ['立場', '原因'] },
+      exam: { en: 'Although peak pricing sounds harsh, setting a fare cap protects commuters.', used_collocations: ['set a fare cap'], moves: ['讓步', '觀點'] }
+    },
+    questions: [
+      { q_id: 'Q1', type: 'MC', question: 'What is discussed?', options: ['A', 'B', 'C', 'D'], answerIndex: 0, evidence_p_id: 'p1', evidence_sentence_idx: 0, evidence_quote: 'word0', logic_explanation_zh: '首句即點明主旨。' }
+    ],
+    xray_sentences: [
+      {
+        p_id: 'p1',
+        sentence_idx: 0,
+        grammar_tag: '#轉折與對比',
+        formula: 'Because of + N, S + V',
+        core_trunk_en: 'word0',
+        core_trunk_zh: '主幹',
+        sentence_evolution: {
+          basic_version: 'Commuters pay more every morning.',
+          mid_version: 'Because of peak demand, commuters pay more each morning.',
+          upgrade_steps_zh: ['① 加入介係詞片語交代原因', '② 精煉動詞與名詞搭配'],
+          word_order_restore_zh: '英文把原因置於句首，中文順譯即可。'
+        },
+        why_used_zh: '展現因果邏輯。',
+        anti_literal_tip_zh: '別把 because of 後面放完整子句。'
+      }
+    ]
+  };
+}
+
+test('R10: rejects short reading (215 words for B1) and accepts 280 words', () => {
+  const shortR = makeValidReading('B1', 215);
+  const errs1 = [];
+  const warns1 = [];
+  validateReading(shortR, 0, errs1, warns1);
+  assert.ok(errs1.some(e => e.includes('R10')), `Expected R10 error, got: ${errs1}`);
+
+  const okR = makeValidReading('B1', 280);
+  const errs2 = [];
+  const warns2 = [];
+  validateReading(okR, 0, errs2, warns2);
+  assert.equal(errs2.length, 0, `Expected 0 errors, got: ${errs2}`);
+});
+
+test('R1: rejects missing or duplicate mid_version in sentence_evolution', () => {
+  const r1 = makeValidReading('B1', 280);
+  delete r1.xray_sentences[0].sentence_evolution.mid_version;
+  const errs1 = [];
+  validateReading(r1, 0, errs1, []);
+  assert.ok(errs1.some(e => e.includes('mid_version is required')));
+
+  const r2 = makeValidReading('B1', 280);
+  r2.xray_sentences[0].sentence_evolution.mid_version = r2.xray_sentences[0].sentence_evolution.basic_version;
+  const errs2 = [];
+  validateReading(r2, 0, errs2, []);
+  assert.ok(errs2.some(e => e.includes('must differ from basic_version')));
+});
+
+test('R5: rejects ellipsis in starter and unmatched used_collocations', () => {
+  const r = makeValidReading('B1', 280);
+  r.read_to_speak_starter = 'I think ... because ...';
+  r.read_to_speak_models.exam.used_collocations = ['nonexistent phrase'];
+  const errs = [];
+  validateReading(r, 0, errs, []);
+  assert.ok(errs.some(e => e.includes("must not contain '...'")));
+  assert.ok(errs.some(e => e.includes('does not match any highlight')));
+});
+
+test('R7: validates register three-way enum and confusables structure', () => {
+  const words = [
+    { word: 'fare', register: '中性', synonyms: 'a, b, c', confusables: [{ word: 'toll', diff_zh: '', wrong_en: 'x', right_en: 'y' }] },
+    { word: 'flaw', register: '通用', synonyms: 'defect', confusables: [{ word: 'fault', diff_zh: '差異', wrong_en: 'bad', right_en: 'good' }] }
+  ];
+  const errs = [];
+  const warns = [];
+  validateWords(words, errs, warns);
+  assert.ok(errs.some(e => e.includes('R7 register')));
+  assert.ok(errs.some(e => e.includes('missing diff_zh')));
+  assert.ok(warns.some(w => w.includes('synonyms 超過 2 個')));
+});
+
+test('Legacy packs in data/packs/ remain valid JSON and 2026-12-24 has patched 6 words', () => {
+  const packDir = path.join(ROOT, 'data', 'packs');
+  const files = fs.readdirSync(packDir).filter(f => f.endsWith('.json'));
+  assert.ok(files.length >= 1);
+  for (const f of files) {
+    const obj = JSON.parse(fs.readFileSync(path.join(packDir, f), 'utf8'));
+    assert.equal(obj._backupFormat, 'dt_english_os_v6', `${f} format mismatch`);
+  }
+  const p24 = JSON.parse(fs.readFileSync(path.join(packDir, '2026-12-24.json'), 'utf8'));
+  const byKey = new Map(p24.words.map(w => [w.word.toLowerCase(), w]));
+  for (const k of ['commuter', 'timetable', 'fare', 'flaw', 'workload', 'scope creep']) {
+    assert.equal(byKey.get(k)?.register, '通用', `${k} should have register=通用`);
+  }
+  assert.ok(Array.isArray(byKey.get('fare')?.confusables) && byKey.get('fare').confusables.length >= 1);
+});
+
+test('handout_v2 Python gates (common, rw, multi-script speaking) and template injection pass', () => {
+  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout_v2', 'SKILL.md'), 'utf8');
+  const pyMatch = skillMd.match(/```python\n([\s\S]*?)```/);
+  assert.ok(pyMatch, 'Python gate code block not found in SKILL.md');
+
+  const script = `
+${pyMatch[1]}
+
+rw_payload = {
+  "title": "英語實戰｜2026-12-25 讀寫講義",
+  "reviewWordsBanner": ["fare", "flaw"],
+  "words": [{"word": "fare", "register": "通用", "zhDef": "車資", "exampleEn": "The fare rose.", "exampleZh": "車資漲了。"}],
+  "readings": [{
+    "title": "Transit Reform",
+    "xrays": [{"basic": "A", "mid": "B", "advanced": "C", "wordOrderRestore": "還原語序"}],
+    "recallDrills": [{"prompt_zh": "測驗", "scaffold_en": "___", "answer_en": "The fare rose."}]
+  }]
+}
+assert run_rw_gate(rw_payload) == [], f"RW gate failed: {run_rw_gate(rw_payload)}"
+
+spk_payload = {
+  "title": "英語實戰｜口說與精聽講義",
+  "reviewHits": ["fare"],
+  "scripts": [
+    {"title": "Drama", "lines": [{"role": "A", "en": "Got a sec?", "zh": "有空嗎？", "phonetic": "/gɑt ə sɛk/", "tutorPoint": "連音"}]},
+    {"title": "IELTS Monologue", "isMonologue": True, "lines": [{"en": "First, let us examine transit.", "zh": "首先檢視交通。", "tutorPoint": "轉折訊號", "signpost": "First"}]}
+  ]
+}
+assert run_speaking_gate(spk_payload) == [], f"Speaking gate failed: {run_speaking_gate(spk_payload)}"
+
+rw_tpl = open("${path.join(ROOT, 'tools', 'handout_v2', 'rw_template_v2.html')}", encoding="utf-8").read()
+spk_tpl = open("${path.join(ROOT, 'tools', 'handout_v2', 'speaking_template_v2.html')}", encoding="utf-8").read()
+rw_out = inject_template(rw_tpl, rw_payload)
+spk_out = inject_template(spk_tpl, spk_payload)
+assert "toggleEdgeMode" in rw_out and 'lang="en"' in rw_out
+assert "toggleEdgeMode" in spk_out and 'phonetic-box' in spk_out
+print("PYTHON_GATE_OK")
+`;
+  const out = execFileSync('python3', ['-c', script], { encoding: 'utf8' });
+  assert.match(out, /PYTHON_GATE_OK/);
+});

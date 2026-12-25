@@ -1088,9 +1088,22 @@ Return strict JSON ONLY:
         </div>
 
         ${detailsOpen ? `
-          <div class="p-3 rounded-xl space-y-1 text-xs" style="background:var(--elevated);color:var(--muted);">
+          <div class="p-3 rounded-xl space-y-2 text-xs" style="background:var(--elevated);color:var(--muted);">
             <div><strong style="color:var(--fg);">EN:</strong> <span class="font-en">${C().escapeHtml(item.enDef)}</span></div>
-            ${item.synonyms ? `<div><strong style="color:var(--fg);">同義升級:</strong> ${C().escapeHtml(item.synonyms)}</div>` : ''}
+            ${item.upgrade_from ? `<div><strong style="color:var(--accent-hover);">✨ 平庸講法升級：</strong> <span class="font-en line-through opacity-75">${C().escapeHtml(item.upgrade_from)}</span> → <strong class="font-en" style="color:var(--fg);">${C().escapeHtml(item.word)}</strong></div>` : ''}
+            ${item.synonyms ? `<div><strong style="color:var(--fg);">同義替換:</strong> ${C().escapeHtml(Array.isArray(item.synonyms) ? item.synonyms.join(', ') : item.synonyms)}</div>` : ''}
+            ${Array.isArray(item.confusables) && item.confusables.length ? `
+              <div class="pt-1.5 border-t border-white/[0.06] space-y-1.5">
+                <div class="font-semibold" style="color:var(--warning);">⚖️ 易混詞辨析</div>
+                ${item.confusables.map(cf => `
+                  <div class="p-2 rounded-lg space-y-0.5" style="background:var(--card);">
+                    <div><strong class="font-en" style="color:var(--fg);">${C().escapeHtml(cf.word)}</strong> — <span class="font-zh">${C().escapeHtml(cf.diff_zh)}</span></div>
+                    <div class="font-en text-[11px]" style="color:var(--danger);">✗ ${C().escapeHtml(cf.wrong_en)}</div>
+                    <div class="font-en text-[11px]" style="color:var(--ok);">✓ ${C().escapeHtml(cf.right_en)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
         ` : ''}
       </article>
@@ -1203,9 +1216,12 @@ Return strict JSON ONLY:
     const grammarList = C().getGrammarVault ? C().getGrammarVault() : [];
     const grammarTotalCount = grammarList.length + sentenceFixesAll.length;
 
+    const chunkDueInfo = window.DTChunkSRS?.getDueQueue ? window.DTChunkSRS.getDueQueue() : { queue: [] };
+    const chunkDueCount = chunkDueInfo.queue.length;
     const vaultTabsHtml = `
-      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl border border-white/[0.06]" style="background:var(--elevated);">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-2xl border border-white/[0.06]" style="background:var(--elevated);">
         ${[
+          { id: 'srs', label: `🧠 間隔複習 (${chunkDueCount})` },
           { id: 'words', label: `單字片語 (${wordOnlyCount})` },
           { id: 'idiom', label: `口語語塊 (${idiomList.length})` },
           { id: 'grammar', label: `文法句型 (${grammarTotalCount})` }
@@ -1217,6 +1233,16 @@ Return strict JSON ONLY:
         `).join('')}
       </div>
     `;
+
+    if (vaultTab === 'srs') {
+      root.innerHTML = `
+        <div class="space-y-4">
+          ${vaultTabsHtml}
+          ${window.DTChunkSRS?.renderTab ? window.DTChunkSRS.renderTab() : ''}
+        </div>
+      `;
+      return;
+    }
 
     if (vaultTab === 'idiom') {
       const iTags = C().IDIOM_VAULT_TAGS || [];

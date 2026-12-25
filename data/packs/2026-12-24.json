@@ -15,17 +15,18 @@
       "pos": "n.",
       "level": "B1",
       "track": "DAILY",
-      "register": "口語",
+      "register": "通用",
       "enDef": "a person who travels regularly between home and work or school",
       "zhDef": "通勤族",
       "collocation": "morning commuter",
-      "synonyms": "daily rider, passenger",
+      "synonyms": "daily rider",
       "exampleEn": "Every commuter on the 8:15 train already knows which door opens beside the stairs.",
       "exampleZh": "搭八點十五那班車的每個通勤族，早就知道哪扇門一開就是樓梯。",
       "normKey": "commuter",
       "addedDate": "2026-12-24",
       "status": "unreviewed",
-      "reviews": []
+      "reviews": [],
+      "upgrade_from": "person who goes to work by train"
     },
     {
       "type": "word",
@@ -38,17 +39,25 @@
       "pos": "n.",
       "level": "B1",
       "track": "TOEIC",
-      "register": "正式",
+      "register": "通用",
       "enDef": "an official schedule listing departure and arrival times for trains, buses, or classes",
       "zhDef": "時刻表、班表",
       "collocation": "updated railway timetable",
-      "synonyms": "schedule, roster",
+      "synonyms": "schedule",
       "exampleEn": "The revised Sunday timetable adds seventy additional regional trains across northern England.",
       "exampleZh": "新版週日時刻表在英格蘭北部加開了七十班區域列車。",
       "normKey": "timetable",
       "addedDate": "2026-12-24",
       "status": "unreviewed",
-      "reviews": []
+      "reviews": [],
+      "confusables": [
+        {
+          "word": "schedule",
+          "diff_zh": "timetable 偏向大眾運輸或學校固定時刻表（英澳常用）；schedule 泛指工作或個人行程表。",
+          "wrong_en": "Let me check my personal timetable for tomorrow.",
+          "right_en": "Let me check my schedule for tomorrow."
+        }
+      ]
     },
     {
       "type": "word",
@@ -61,17 +70,31 @@
       "pos": "n.",
       "level": "B1",
       "track": "DAILY",
-      "register": "口語",
+      "register": "通用",
       "enDef": "the money you pay to travel on a train, bus, ferry, or taxi",
       "zhDef": "車資、票價",
       "collocation": "weekly fare cap",
-      "synonyms": "ticket price, toll",
+      "synonyms": "ticket price",
       "exampleEn": "Tap the same card every time so the weekly fare cap kicks in automatically.",
       "exampleZh": "每次都刷同一張卡，每週票價上限才會自動生效。",
       "normKey": "fare",
       "addedDate": "2026-12-24",
       "status": "unreviewed",
-      "reviews": []
+      "reviews": [],
+      "confusables": [
+        {
+          "word": "toll",
+          "diff_zh": "fare 指搭乘交通工具的車資／船票；toll 指高速公路過路費或橋梁通行費。",
+          "wrong_en": "The subway toll went up this month.",
+          "right_en": "The subway fare went up this month."
+        },
+        {
+          "word": "fee",
+          "diff_zh": "fee 指專業服務費、報名費或手續費，不用於車票。",
+          "wrong_en": "How much is the bus fee?",
+          "right_en": "How much is the bus fare?"
+        }
+      ]
     },
     {
       "type": "word",
@@ -107,17 +130,26 @@
       "pos": "n.",
       "level": "B1",
       "track": "DAILY",
-      "register": "口語",
+      "register": "通用",
       "enDef": "a crack, mistake, or defect that makes something less safe or effective",
       "zhDef": "瑕疵、缺陷",
       "collocation": "spot a hidden flaw",
-      "synonyms": "defect, fault",
+      "synonyms": "defect",
       "exampleEn": "Check the zipper for any flaw before you hand over cash at a weekend stall.",
       "exampleZh": "週末在攤位付現前，記得先檢查拉鍊有沒有瑕疵。",
       "normKey": "flaw",
       "addedDate": "2026-12-24",
       "status": "unreviewed",
-      "reviews": []
+      "reviews": [],
+      "confusables": [
+        {
+          "word": "fault",
+          "diff_zh": "flaw 強調系統、設計或邏輯的結構性漏洞；fault 常指人的過失或責任歸屬。",
+          "wrong_en": "There is a serious fault in the argument.",
+          "right_en": "There is a serious flaw in the argument."
+        }
+      ],
+      "upgrade_from": "problem / mistake"
     },
     {
       "type": "word",
@@ -176,17 +208,18 @@
       "pos": "n.",
       "level": "B1",
       "track": "TOEIC",
-      "register": "口語",
+      "register": "通用",
       "enDef": "the total amount of work a person or team is expected to handle",
       "zhDef": "工作量、業務負擔",
       "collocation": "manage a heavy workload",
-      "synonyms": "caseload, burden",
+      "synonyms": "work volume",
       "exampleEn": "If we take on that extra client without hiring, our team's workload is gonna explode.",
       "exampleZh": "如果我們不補人又接下那個額外客戶，團隊工作量會直接炸掉。",
       "normKey": "workload",
       "addedDate": "2026-12-24",
       "status": "unreviewed",
-      "reviews": []
+      "reviews": [],
+      "upgrade_from": "too much work"
     },
     {
       "type": "word",
@@ -199,17 +232,25 @@
       "pos": "n. phr.",
       "level": "B2",
       "track": "TOEIC",
-      "register": "正式",
+      "register": "通用",
       "enDef": "the gradual addition of unplanned tasks to a project without extra time or budget",
       "zhDef": "需求蔓延、專案範疇失控",
       "collocation": "prevent unfunded scope creep",
-      "synonyms": "mission drift, feature bloat",
+      "synonyms": "project drift",
       "exampleEn": "Clear milestone sign-offs are the most reliable way to prevent scope creep.",
       "exampleZh": "明確的階段簽核是防止需求蔓延最可靠的做法。",
       "normKey": "scope creep",
       "addedDate": "2026-12-24",
       "status": "unreviewed",
-      "reviews": []
+      "reviews": [],
+      "confusables": [
+        {
+          "word": "overload",
+          "diff_zh": "scope creep 特指專案需求未經核准就不斷膨脹；overload 僅指單純負荷過重。",
+          "wrong_en": "Adding five extra features caused simple overload.",
+          "right_en": "Adding five extra features without budget is classic scope creep."
+        }
+      ]
     },
     {
       "type": "word",

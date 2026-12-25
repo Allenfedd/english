@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "tiers": [
+    {
+      "id": "10m_peel",
+      "label": "10 分鐘單段精寫（PEEL）",
+      "minutes": 10,
+      "min_words": 90,
+      "prompts": [
+        { "id": "peel_1", "title": "遠距工作對團隊信任的影響", "prompt_en": "Write ONE cohesive PEEL body paragraph (Point, Evidence, Explanation, Link, >= 90 words) explaining either one major benefit or one hidden drawback of hybrid work policies.", "topic_tags": ["workplace", "remote_work"] },
+        { "id": "peel_2", "title": "尖峰時段大眾運輸差別定價", "prompt_en": "Write ONE cohesive PEEL paragraph (>= 90 words) arguing whether cities should charge higher transit fares during rush hour to ease overcrowding.", "topic_tags": ["transit", "policy"] },
+        { "id": "peel_3", "title": "AI 工具與職場初階人才培養", "prompt_en": "Write ONE cohesive PEEL paragraph (>= 90 words) explaining how AI automation changes the way junior employees build core skills.", "topic_tags": ["ai", "career"] }
+      ]
+    },
+    {
+      "id": "20m_practical",
+      "label": "20 分鐘實務／圖表寫作（TOEIC Email / IELTS T1）",
+      "minutes": 20,
+      "min_words": 150,
+      "prompts": [
+        { "id": "prac_toeic_1", "title": "TOEIC 商務 Email：專案時程延期與替代方案", "prompt_en": "You are a project lead at a logistics software firm. A third-party API delay has pushed your client launch back by 10 days. Write a professional email (>= 150 words) to the client: (1) explain the cause transparently without blaming, (2) propose a phased rollout, and (3) offer two concrete meeting slots.", "topic_tags": ["workplace", "email"] },
+        { "id": "prac_ielts_t1", "title": "IELTS Task 1：四城市通勤方式變化數據表", "prompt_en": "Summarize the key trends and make relevant comparisons (>= 150 words).\n\nCommuter Mode Share (%) — 2015 vs. 2025:\n- Taipei: Public Transit 42% -> 49% | Private Car 24% -> 19% | Scooter/Bike 34% -> 32%\n- London: Public Transit 45% -> 47% | Private Car 38% -> 31% | Bike/Walk 17% -> 22%\n- Sydney: Public Transit 27% -> 33% | Private Car 65% -> 58% | Bike/Walk 8% -> 9%", "topic_tags": ["transit", "data"] }
+      ]
+    },
+    {
+      "id": "40m_essay",
+      "label": "40 分鐘完整論說文（IELTS Task 2）",
+      "minutes": 40,
+      "min_words": 250,
+      "prompts": [
+        { "id": "t2_1", "title": "雙邊討論：政府補貼公共交通 vs. 擴建道路", "prompt_en": "Some people believe governments should invest heavily in subsidizing public transportation, while others argue expanding road networks is more practical for economic growth. Discuss both views and give your own opinion. (>= 250 words)", "topic_tags": ["transit", "policy"] },
+        { "id": "t2_2", "title": "同意與否：四天工作制是否提升長期生產力", "prompt_en": "A four-day workweek with no reduction in pay is increasingly proposed as a way to improve employee well-being and productivity. To what extent do you agree or disagree? (>= 250 words)", "topic_tags": ["workplace", "productivity"] }
+      ]
+    }
+  ]
+}

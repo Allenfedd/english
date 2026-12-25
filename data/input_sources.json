@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sources": [
+    { "id": "bbc_6min", "name": "BBC 6 Minute English", "type": "listening", "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english", "level": "B1-B2", "track": ["DAILY", "IELTS"], "accent": "en-GB", "minutes": 6, "why_zh": "每集 6 分鐘英式對話＋完整逐字稿，通勤暖耳首選" },
+    { "id": "voa_learning", "name": "VOA Learning English", "type": "listening", "url": "https://learningenglish.voanews.com/", "level": "B1", "track": ["DAILY", "TOEIC"], "accent": "en-US", "minutes": 8, "why_zh": "美式清晰慢速新聞，適合建立無字幕連續聽力信心" },
+    { "id": "news_in_levels", "name": "News in Levels (Level 3)", "type": "reading", "url": "https://www.newsinlevels.com/", "level": "B1-B2", "track": ["DAILY"], "accent": "mixed", "minutes": 5, "why_zh": "短篇時事分級閱讀，零付費牆，快速累積閱讀量" },
+    { "id": "breaking_news_eng", "name": "Breaking News English", "type": "reading", "url": "https://breakingnewsenglish.com/", "level": "B1-B2", "track": ["DAILY", "IELTS"], "accent": "en-GB", "minutes": 8, "why_zh": "同一新聞提供多級篇幅與音檔，適合泛讀配速" },
+    { "id": "npr_planet_money", "name": "NPR Planet Money", "type": "listening", "url": "https://www.npr.org/sections/money/", "level": "B2", "track": ["TOEIC", "IELTS"], "accent": "en-US", "minutes": 20, "why_zh": "用生活故事拆解經濟與商業現象，極貼合多益與雅思商務題" },
+    { "id": "npr_short_wave", "name": "NPR Short Wave", "type": "listening", "url": "https://www.npr.org/podcasts/510351/short-wave", "level": "B2", "track": ["IELTS", "DAILY"], "accent": "en-US", "minutes": 12, "why_zh": "10–15 分鐘科普 Podcast，語速自然且生字友善" },
+    { "id": "npr_indicator", "name": "The Indicator from Planet Money", "type": "listening", "url": "https://www.npr.org/podcasts/510325/the-indicator-from-planet-money", "level": "B2", "track": ["TOEIC", "IELTS"], "accent": "en-US", "minutes": 9, "why_zh": "每日 9 分鐘財經指標速評，短小精悍" },
+    { "id": "ted_talks", "name": "TED Talks (Official)", "type": "listening", "url": "https://www.ted.com/talks", "level": "B2", "track": ["IELTS", "DAILY"], "accent": "mixed", "minutes": 12, "why_zh": "免費多國口音演講，對齊 IELTS Section 4 長獨白節奏" },
+    { "id": "guardian_news", "name": "The Guardian", "type": "reading", "url": "https://www.theguardian.com/international", "level": "B2", "track": ["IELTS", "DAILY"], "accent": "en-GB", "minutes": 15, "why_zh": "全程免費無付費牆，英式深度報導與評論用語極佳" },
+    { "id": "bbc_news", "name": "BBC News", "type": "reading", "url": "https://www.bbc.com/news", "level": "B2", "track": ["IELTS", "TOEIC"], "accent": "en-GB", "minutes": 10, "why_zh": "簡潔準確的國際與科技新聞，快速練抓主旨與同義替換" },
+    { "id": "abc_australia", "name": "ABC News Australia", "type": "reading", "url": "https://www.abc.net.au/news", "level": "B2", "track": ["IELTS", "DAILY"], "accent": "en-AU", "minutes": 10, "why_zh": "免費澳洲公共媒體，熟悉澳式用語與亞太議題" },
+    { "id": "cbc_news", "name": "CBC News Canada", "type": "reading", "url": "https://www.cbc.ca/news", "level": "B2", "track": ["DAILY", "TOEIC"], "accent": "en-CA", "minutes": 10, "why_zh": "加拿大公共廣播新聞，清晰北美職場與社會語域" },
+    { "id": "freakonomics", "name": "Freakonomics Radio", "type": "listening", "url": "https://freakonomics.com/podcasts/", "level": "B2-C1", "track": ["IELTS", "DAILY"], "accent": "en-US", "minutes": 30, "why_zh": "反直覺經濟與行為研究訪談，免費附完整逐字稿" },
+    { "id": "bbc_radio4_moreorless", "name": "BBC Radio 4: More or Less", "type": "listening", "url": "https://www.bbc.co.uk/programmes/p02nrss1/episodes/downloads", "level": "B2-C1", "track": ["IELTS"], "accent": "en-GB", "minutes": 10, "why_zh": "10 分鐘拆解新聞數據真偽，極適合雅思 Task 1/2 邏輯訓練" },
+    { "id": "the_conversation", "name": "The Conversation", "type": "reading", "url": "https://theconversation.com/global", "level": "B2-C1", "track": ["IELTS"], "accent": "mixed", "minutes": 12, "why_zh": "學者撰寫的免費大眾學術短文，完美對接 IELTS Academic 閱讀" },
+    { "id": "hbr_ideacast", "name": "HBR IdeaCast", "type": "listening", "url": "https://hbr.org/2018/01/podcast-ideacast", "level": "B2-C1", "track": ["TOEIC", "IELTS"], "accent": "en-US", "minutes": 25, "why_zh": "高階管理與職場策略對談，大量 C1 商業搭配詞" },
+    { "id": "marketplace", "name": "Marketplace (APM)", "type": "listening", "url": "https://www.marketplace.org/shows/marketplace/", "level": "B2-C1", "track": ["TOEIC"], "accent": "en-US", "minutes": 25, "why_zh": "每日商務財經廣播，真實高語速職場與消費趨勢" },
+    { "id": "aeon_essays", "name": "Aeon Essays", "type": "reading", "url": "https://aeon.co/essays", "level": "C1", "track": ["IELTS"], "accent": "mixed", "minutes": 20, "why_zh": "免費深度長篇思想散文，訓練 C1 長文耐力與精密句構" }
+  ]
+}

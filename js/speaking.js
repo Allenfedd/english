@@ -402,8 +402,53 @@ window.DTSpeaking = (() => {
       const grammarVaultTotal = (s.words || []).filter(w => w.type === 'sentence_fix').length + (C().getGrammarVault ? C().getGrammarVault().length : 0);
       const curDisplayLevel = m.level || 'A2+';
 
+      // v6.1+ Non-intrusive 7-day Four-Strand Balance Diagnostic
+      const todayStr = C().getTodayStr();
+      const cutoff7 = (() => {
+        const d = new Date(todayStr + 'T12:00:00');
+        d.setDate(d.getDate() - 7);
+        return d.toISOString().slice(0, 10);
+      })();
+      const sIntensive = ((s.recentHistory?.reading || []).filter(x => String(x?.savedAt || '') >= cutoff7).length * 15)
+        + ((s.recentHistory?.listening || []).filter(x => String(x?.savedAt || '') >= cutoff7).length * 12);
+      const sExtensive = (C().getInputLog?.().entries || []).filter(e => String(e?.date || '') >= cutoff7).reduce((acc, e) => acc + Number(e.minutes || 0), 0);
+      const sOutput = ((C().getOutputLog?.().entries || []).filter(e => String(e?.date || '') >= cutoff7).length * 20)
+        + ((s.recentHistory?.drama || []).filter(x => String(x?.savedAt || '') >= cutoff7).length * 10);
+      const sSrs = (C().getChunkSrsStore?.().cards || []).reduce((acc, c) => acc + ((c.history || []).filter(h => String(h.d || '') >= cutoff7).length * 2), 0);
+      const strandSum = sIntensive + sExtensive + sOutput + sSrs;
+      const strands = [
+        { label: '精學輸入', val: sIntensive, pct: strandSum ? Math.round((sIntensive / strandSum) * 100) : 0, color: '#8b7cf6' },
+        { label: '泛聽泛讀', val: sExtensive, pct: strandSum ? Math.round((sExtensive / strandSum) * 100) : 0, color: '#38bdf8' },
+        { label: '主動產出', val: sOutput, pct: strandSum ? Math.round((sOutput / strandSum) * 100) : 0, color: '#34d399' },
+        { label: '間隔複習', val: sSrs, pct: strandSum ? Math.round((sSrs / strandSum) * 100) : 0, color: '#fbbf24' }
+      ];
+      const lowStrands = strandSum > 0 ? strands.filter(st => st.pct < 10).map(st => st.label) : [];
+      const srsDueInfo = window.DTChunkSRS?.getDueQueue ? window.DTChunkSRS.getDueQueue() : { queue: [], suspendedCount: 0 };
+
       root.innerHTML = `
         <div class="space-y-4">
+          <!-- Four-Strand 7-Day Balance Diagnostic + Quick Hub Links (Non-intrusive) -->
+          <div class="v5-card p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="font-semibold" style="color:var(--fg);">📊 近 7 天四股均衡診斷</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="DTApp.switchTab('vocab');DTVocab.setVaultTab('srs');" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--elevated);color:var(--accent-hover);">🧠 間隔複習 (${srsDueInfo.queue.length})</button>
+                ${srsDueInfo.suspendedCount > 0 ? `<button type="button" onclick="DTApp.switchTab('vocab');DTVocab.setVaultTab('srs');DTChunkSRS.toggleSuspendedList();" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">⚠️ 常忘卡 ${srsDueInfo.suspendedCount} 張</button>` : ''}
+                <button type="button" onclick="DTInput.open('log')" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--elevated);color:#7dd3fc;">🎧 泛聽泛讀</button>
+                <button type="button" onclick="DTWriting.open('10m_peel')" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--elevated);color:var(--ok);">✍️ 寫作批改</button>
+              </div>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden flex" style="background:var(--elevated);">
+              ${strandSum > 0 ? strands.map(st => st.pct > 0 ? `<div style="width:${st.pct}%;background:${st.color};" title="${st.label} ${st.pct}%"></div>` : '').join('') : `<div style="width:100%;background:var(--border);"></div>`}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color:var(--muted);">
+              <div class="flex flex-wrap gap-3">
+                ${strands.map(st => `<span><span style="color:${st.color};">●</span> ${st.label} ${st.pct}%</span>`).join('')}
+              </div>
+              ${lowStrands.length ? `<span style="color:var(--warning);">💡 近 7 天「${lowStrands.join('、')}」較少，有空時可優先加強</span>` : ''}
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             <!-- Left 7 cols: Main Mission Card + KPI -->
             <div class="lg:col-span-7 space-y-4">

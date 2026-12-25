@@ -1,5 +1,5 @@
 /* ============================================================================
-   Dual-Track English OS v6 — Global Core Engine, Storage & Gemini 4 Hydrogen API
+   英語實戰 v6.1+ (dt_english_os_v6) — Global Core Engine, Storage & Gemini API
    ============================================================================ */
 window.DTCore = (() => {
   const STORAGE_KEY = 'dual_track_english_os_v6';
@@ -10,6 +10,10 @@ window.DTCore = (() => {
   const GIST_TOKEN_KEY = 'dt_gist_sync_token';
   const GIST_LAST_SYNC_KEY = 'dt_gist_last_sync';
   const GIST_SYNC_FILENAME = 'dt_sync_state.json';
+  const ERROR_LOG_KEY = 'dt_error_log';
+  const CHUNK_SRS_KEY = 'dt_chunk_srs';
+  const INPUT_LOG_KEY = 'dt_input_log';
+  const OUTPUT_LOG_KEY = 'dt_output_log';
 
   const MODELS = [
     { id: 'gemini-4-hydrogen', label: 'gemini-4-hydrogen（預設：主力）' },
@@ -3777,6 +3781,334 @@ window.DTCore = (() => {
     return _pinnedHomeSeed;
   }
 
+  /* ============================================================================
+     v6.1+ Storage Base (D1 / D2): dt_error_log, dt_chunk_srs, dt_input_log, dt_output_log
+     ============================================================================ */
+  function safeReadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function safeWriteJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function getErrorLog() {
+    const data = safeReadJson(ERROR_LOG_KEY, { schemaVersion: 1, entries: [] });
+    if (!Array.isArray(data.entries)) data.entries = [];
+    return { schemaVersion: 1, entries: data.entries };
+  }
+
+  function saveErrorLog(log) {
+    const clean = { schemaVersion: 1, entries: Array.isArray(log?.entries) ? log.entries : [] };
+    return safeWriteJson(ERROR_LOG_KEY, clean);
+  }
+
+  function recordErrorLogEntry(input) {
+    if (!input || !String(input.wrong_en || '').trim()) return null;
+    const log = getErrorLog();
+    const today = getTodayStr();
+    const nk = normalizeKey(input.normKey || `${input.grammar_id || 'GEN'} ${input.wrong_en}`);
+    let existing = log.entries.find(e => (input.e_id && e.e_id === input.e_id) || e.normKey === nk);
+    if (existing) {
+      existing.miss_count = Number(existing.miss_count || 0) + 1;
+      existing.hit_streak = 0;
+      existing.last_seen = today;
+      existing.status = 'active';
+      existing.recheck_after = null;
+      if (input.correct_en) existing.correct_en = String(input.correct_en).trim();
+      if (input.grammar_id) existing.grammar_id = String(input.grammar_id).trim();
+      saveErrorLog(log);
+      return existing;
+    }
+    const entry = {
+      e_id: input.e_id || `E-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      kind: ['grammar', 'word', 'collocation'].includes(input.kind) ? input.kind : 'grammar',
+      grammar_id: String(input.grammar_id || '').trim() || null,
+      normKey: nk,
+      wrong_en: String(input.wrong_en || '').trim(),
+      correct_en: String(input.correct_en || '').trim(),
+      origin: {
+        date: input.origin?.date || today,
+        module: input.origin?.module || 'grammar',
+        ref: input.origin?.ref || ''
+      },
+      miss_count: Math.max(1, Number(input.miss_count || 1)),
+      hit_streak: 0,
+      last_seen: today,
+      status: 'active',
+      recheck_after: null
+    };
+    log.entries.unshift(entry);
+    saveErrorLog(log);
+    return entry;
+  }
+
+  function recordErrorLogHit(idOrKey, isCorrect) {
+    const log = getErrorLog();
+    const today = getTodayStr();
+    const targetKey = normalizeKey(idOrKey);
+    const entry = log.entries.find(e => e.e_id === idOrKey || e.normKey === targetKey);
+    if (!entry) return null;
+    entry.last_seen = today;
+    if (isCorrect) {
+      entry.hit_streak = Number(entry.hit_streak || 0) + 1;
+      if (entry.hit_streak >= 3) {
+        entry.status = 'mastered';
+        entry.recheck_after = addDays(today, 30);
+      }
+    } else {
+      entry.miss_count = Number(entry.miss_count || 0) + 1;
+      entry.hit_streak = 0;
+      entry.status = 'active';
+      entry.recheck_after = null;
+    }
+    saveErrorLog(log);
+    return entry;
+  }
+
+  function getChunkSrsStore() {
+    const data = safeReadJson(CHUNK_SRS_KEY, {
+      schemaVersion: 1,
+      settings: { new_per_day: 8, max_reviews_per_day: 30 },
+      cards: []
+    });
+    if (!data.settings || typeof data.settings !== 'object') {
+      data.settings = { new_per_day: 8, max_reviews_per_day: 30 };
+    }
+    if (!Array.isArray(data.cards)) data.cards = [];
+    return { schemaVersion: 1, settings: data.settings, cards: data.cards, offloaded: Boolean(data.offloaded) };
+  }
+
+  function saveChunkSrsStore(store) {
+    const cards = Array.isArray(store?.cards) ? store.cards : [];
+    const settings = store?.settings || { new_per_day: 8, max_reviews_per_day: 30 };
+    if (cards.length > 2000) {
+      const head = cards.slice(0, 2000);
+      const overflow = cards.slice(2000);
+      try { storageAdapter.setBlob('dt_chunk_srs_overflow', overflow); } catch (e) {}
+      return safeWriteJson(CHUNK_SRS_KEY, { schemaVersion: 1, settings, cards: head, offloaded: true });
+    }
+    return safeWriteJson(CHUNK_SRS_KEY, { schemaVersion: 1, settings, cards, offloaded: false });
+  }
+
+  function getInputLog() {
+    const data = safeReadJson(INPUT_LOG_KEY, { schemaVersion: 1, entries: [] });
+    if (!Array.isArray(data.entries)) data.entries = [];
+    return { schemaVersion: 1, entries: data.entries };
+  }
+
+  function saveInputLog(log) {
+    const clean = { schemaVersion: 1, entries: Array.isArray(log?.entries) ? log.entries : [] };
+    return safeWriteJson(INPUT_LOG_KEY, clean);
+  }
+
+  function addInputLogEntry(entry) {
+    const log = getInputLog();
+    const item = {
+      id: entry?.id || `in_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      date: entry?.date || getTodayStr(),
+      source_id: entry?.source_id || 'custom',
+      source_name: entry?.source_name || '',
+      url: entry?.url || '',
+      type: entry?.type || 'listening',
+      accent: entry?.accent || 'mixed',
+      level: entry?.level || 'B2',
+      minutes: Math.max(1, Number(entry?.minutes || 10)),
+      felt_difficulty: ['easy', 'just_right', 'hard'].includes(entry?.felt_difficulty) ? entry.felt_difficulty : 'just_right',
+      topic_tags: Array.isArray(entry?.topic_tags) ? entry.topic_tags : [],
+      summary_en: String(entry?.summary_en || '').trim(),
+      summary_feedback: entry?.summary_feedback || null,
+      chunks: Array.isArray(entry?.chunks) ? entry.chunks.slice(0, 2) : []
+    };
+    log.entries.unshift(item);
+    saveInputLog(log);
+    return item;
+  }
+
+  function getOutputLog() {
+    const data = safeReadJson(OUTPUT_LOG_KEY, { schemaVersion: 1, entries: [] });
+    if (!Array.isArray(data.entries)) data.entries = [];
+    return { schemaVersion: 1, entries: data.entries };
+  }
+
+  function saveOutputLog(log) {
+    const clean = { schemaVersion: 1, entries: Array.isArray(log?.entries) ? log.entries : [] };
+    return safeWriteJson(OUTPUT_LOG_KEY, clean);
+  }
+
+  function addOutputLogEntry(entry) {
+    const log = getOutputLog();
+    const item = {
+      id: entry?.id || `out_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      date: entry?.date || getTodayStr(),
+      ...entry
+    };
+    log.entries.unshift(item);
+    saveOutputLog(log);
+    return item;
+  }
+
+  function mergeErrorLogData(localLog, incomingLog) {
+    const base = { schemaVersion: 1, entries: Array.isArray(localLog?.entries) ? JSON.parse(JSON.stringify(localLog.entries)) : [] };
+    const inc = Array.isArray(incomingLog?.entries) ? incomingLog.entries : [];
+    const byKey = new Map();
+    base.entries.forEach((e, i) => {
+      if (e?.e_id) byKey.set(e.e_id, i);
+      if (e?.normKey) byKey.set(`nk:${e.normKey}`, i);
+    });
+    let added = 0;
+    inc.forEach(item => {
+      if (!item || typeof item !== 'object') return;
+      const idx = (item.e_id && byKey.has(item.e_id))
+        ? byKey.get(item.e_id)
+        : (item.normKey && byKey.has(`nk:${item.normKey}`) ? byKey.get(`nk:${item.normKey}`) : -1);
+      if (idx === -1) {
+        const copy = JSON.parse(JSON.stringify(item));
+        const ni = base.entries.length;
+        base.entries.push(copy);
+        if (copy.e_id) byKey.set(copy.e_id, ni);
+        if (copy.normKey) byKey.set(`nk:${copy.normKey}`, ni);
+        added++;
+      } else {
+        const cur = base.entries[idx];
+        cur.miss_count = Math.max(Number(cur.miss_count || 0), Number(item.miss_count || 0));
+        if (String(item.last_seen || '') > String(cur.last_seen || '')) {
+          cur.last_seen = item.last_seen;
+          cur.hit_streak = Number(item.hit_streak || 0);
+          cur.status = item.status || cur.status;
+          cur.recheck_after = item.recheck_after ?? cur.recheck_after;
+        }
+      }
+    });
+    return { data: base, added };
+  }
+
+  function mergeChunkSrsData(localStore, incomingStore, schedOnly = false) {
+    const base = {
+      schemaVersion: 1,
+      settings: localStore?.settings || incomingStore?.settings || { new_per_day: 8, max_reviews_per_day: 30 },
+      cards: Array.isArray(localStore?.cards) ? JSON.parse(JSON.stringify(localStore.cards)) : []
+    };
+    const incCards = Array.isArray(incomingStore?.cards) ? incomingStore.cards : [];
+    const byId = new Map(base.cards.map((c, i) => [c?.id, i]));
+    const lastHistDate = (c) => {
+      const h = Array.isArray(c?.history) ? c.history : [];
+      if (h.length) return String(h[h.length - 1]?.d || '');
+      return String(c?.sched?.last_review || c?.updatedAt || '');
+    };
+    let added = 0;
+    incCards.forEach(ic => {
+      if (!ic || !ic.id) return;
+      if (!byId.has(ic.id)) {
+        if (!schedOnly) {
+          byId.set(ic.id, base.cards.length);
+          base.cards.push(JSON.parse(JSON.stringify(ic)));
+          added++;
+        }
+      } else {
+        const cur = base.cards[byId.get(ic.id)];
+        const incD = lastHistDate(ic);
+        const curD = lastHistDate(cur);
+        if (ic.sched && (!cur.sched || incD > curD)) {
+          cur.sched = JSON.parse(JSON.stringify(ic.sched));
+        }
+        if (Array.isArray(ic.history) && ic.history.length) {
+          const hist = Array.isArray(cur.history) ? cur.history : [];
+          const seen = new Set(hist.map(h => `${h.d}|${h.g}|${h.ms || 0}`));
+          ic.history.forEach(h => {
+            const sig = `${h.d}|${h.g}|${h.ms || 0}`;
+            if (!seen.has(sig)) {
+              hist.push(JSON.parse(JSON.stringify(h)));
+              seen.add(sig);
+            }
+          });
+          hist.sort((a, b) => String(a.d || '').localeCompare(String(b.d || '')));
+          cur.history = hist;
+        }
+      }
+    });
+    return { data: base, added };
+  }
+
+  function mergeByIdLog(localLog, incomingLog) {
+    const base = { schemaVersion: 1, entries: Array.isArray(localLog?.entries) ? JSON.parse(JSON.stringify(localLog.entries)) : [] };
+    const inc = Array.isArray(incomingLog?.entries) ? incomingLog.entries : [];
+    const seen = new Set(base.entries.map(e => e?.id).filter(Boolean));
+    let added = 0;
+    inc.forEach(item => {
+      if (!item || !item.id || seen.has(item.id)) return;
+      base.entries.push(JSON.parse(JSON.stringify(item)));
+      seen.add(item.id);
+      added++;
+    });
+    base.entries.sort((a, b) => String(b?.date || '').localeCompare(String(a?.date || '')));
+    return { data: base, added };
+  }
+
+  function getAiQuotaStats() {
+    const s = getState();
+    const today = getTodayStr();
+    const month = today.slice(0, 7);
+    if (!s.aiQuotaStats || typeof s.aiQuotaStats !== 'object') {
+      s.aiQuotaStats = { month, totalCalls: 0, date: today, writingCallsToday: 0, dailyWritingLimit: 2 };
+    }
+    if (s.aiQuotaStats.month !== month) {
+      s.aiQuotaStats.month = month;
+      s.aiQuotaStats.totalCalls = 0;
+    }
+    if (s.aiQuotaStats.date !== today) {
+      s.aiQuotaStats.date = today;
+      s.aiQuotaStats.writingCallsToday = 0;
+    }
+    if (!Number.isFinite(Number(s.aiQuotaStats.dailyWritingLimit)) || Number(s.aiQuotaStats.dailyWritingLimit) < 1) {
+      s.aiQuotaStats.dailyWritingLimit = 2;
+    }
+    return s.aiQuotaStats;
+  }
+
+  function recordAiCall(kind = 'general') {
+    const q = getAiQuotaStats();
+    q.totalCalls = Number(q.totalCalls || 0) + 1;
+    if (kind === 'writing') {
+      q.writingCallsToday = Number(q.writingCallsToday || 0) + 1;
+    }
+    saveState();
+    return q;
+  }
+
+  function canRunWritingReview() {
+    const q = getAiQuotaStats();
+    const used = Number(q.writingCallsToday || 0);
+    const limit = Number(q.dailyWritingLimit || 2);
+    return { allowed: used < limit, used, limit };
+  }
+
+  function setDailyWritingLimit(n) {
+    const q = getAiQuotaStats();
+    q.dailyWritingLimit = Math.max(1, Math.min(20, Number(n) || 2));
+    saveState();
+    return q.dailyWritingLimit;
+  }
+
+  function getHideEstimatedScore() {
+    return Boolean(getState().hideEstimatedScore);
+  }
+
+  function setHideEstimatedScore(flag) {
+    const s = getState();
+    s.hideEstimatedScore = Boolean(flag);
+    saveState();
+    return s.hideEstimatedScore;
+  }
+
   async function buildBackupPayload(opts = {}) {
     const syncMode = Boolean(opts.syncMode);
     const s = getState();
@@ -3826,7 +4158,11 @@ window.DTCore = (() => {
         dt_idiom_vault: readJsonKey(IDIOM_VAULT_KEY, []),
         dt_grammar_vault: readJsonKey(GRAMMAR_VAULT_KEY, []),
         dt_grammar_map_state: readJsonKey(GRAMMAR_MAP_STATE_KEY, {}),
-        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {})
+        dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {}),
+        dt_error_log: getErrorLog(),
+        dt_chunk_srs: getChunkSrsStore(),
+        dt_input_log: getInputLog(),
+        dt_output_log: getOutputLog()
       },
       _idbBlobs: idbBlobs
     };
@@ -3867,6 +4203,18 @@ window.DTCore = (() => {
         if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
           localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
         }
+        if (vaults.dt_error_log && typeof vaults.dt_error_log === 'object') {
+          saveErrorLog(vaults.dt_error_log);
+        }
+        if (vaults.dt_chunk_srs && typeof vaults.dt_chunk_srs === 'object') {
+          saveChunkSrsStore(vaults.dt_chunk_srs);
+        }
+        if (vaults.dt_input_log && typeof vaults.dt_input_log === 'object') {
+          saveInputLog(vaults.dt_input_log);
+        }
+        if (vaults.dt_output_log && typeof vaults.dt_output_log === 'object') {
+          saveOutputLog(vaults.dt_output_log);
+        }
       }
       if (idbBlobs) {
         const tasks = Object.keys(idbBlobs).map(k => (idbBlobs[k] != null ? storageAdapter.setBlob(k, idbBlobs[k]) : Promise.resolve()));
@@ -3882,9 +4230,9 @@ window.DTCore = (() => {
       throw new Error('備份檔格式不正確');
     }
     const s = getState();
-    const added = { words: 0, reading: 0, listening: 0, drama: 0, speaking: 0, blobs: 0, customMission: 0 };
+    const added = { words: 0, reading: 0, listening: 0, drama: 0, speaking: 0, blobs: 0, customMission: 0, errorLog: 0, chunkSrs: 0, inputLog: 0, outputLog: 0 };
 
-    // 1. Merge words (dedup by normKey or lowercased word; preserve existing SRS progress)
+    // 1. Merge words (dedup by normKey or lowercased word; preserve existing progress)
     if (Array.isArray(parsed.words)) {
       if (!Array.isArray(s.words)) s.words = [];
       const getWordKey = (w) => String(w?.normKey || String(w?.word || '').toLowerCase().trim()).trim();
@@ -3955,6 +4303,44 @@ window.DTCore = (() => {
       if (!s.customMission) {
         s.customMission = JSON.parse(JSON.stringify(parsed.customMission));
         added.customMission = 1;
+      }
+    }
+
+    // 5. Merge grammarDrillsIndex (Phase 3 pack index)
+    if (Array.isArray(parsed.grammarDrillsIndex) && parsed.grammarDrillsIndex.length) {
+      if (!Array.isArray(s.grammarDrillsIndex)) s.grammarDrillsIndex = [];
+      const seenPackIds = new Set(s.grammarDrillsIndex.map(x => x?.packId).filter(Boolean));
+      parsed.grammarDrillsIndex.forEach(item => {
+        if (item?.packId && !seenPackIds.has(item.packId)) {
+          s.grammarDrillsIndex.unshift(JSON.parse(JSON.stringify(item)));
+          seenPackIds.add(item.packId);
+        }
+      });
+      s.grammarDrillsIndex = s.grammarDrillsIndex.slice(0, 30);
+    }
+
+    // 6. Merge v6.1+ 4 new vault keys (dedup-only, never overwrite progress)
+    const vaults = parsed._vaults && typeof parsed._vaults === 'object' ? parsed._vaults : null;
+    if (vaults) {
+      if (vaults.dt_error_log) {
+        const res = mergeErrorLogData(getErrorLog(), vaults.dt_error_log);
+        saveErrorLog(res.data);
+        added.errorLog = res.added;
+      }
+      if (vaults.dt_chunk_srs) {
+        const res = mergeChunkSrsData(getChunkSrsStore(), vaults.dt_chunk_srs, false);
+        saveChunkSrsStore(res.data);
+        added.chunkSrs = res.added;
+      }
+      if (vaults.dt_input_log) {
+        const res = mergeByIdLog(getInputLog(), vaults.dt_input_log);
+        saveInputLog(res.data);
+        added.inputLog = res.added;
+      }
+      if (vaults.dt_output_log) {
+        const res = mergeByIdLog(getOutputLog(), vaults.dt_output_log);
+        saveOutputLog(res.data);
+        added.outputLog = res.added;
       }
     }
 
@@ -4033,6 +4419,10 @@ window.DTCore = (() => {
       GEN_HISTORY_KEY,
       WORD_CACHE_KEY,
       GIST_LAST_SYNC_KEY,
+      ERROR_LOG_KEY,
+      CHUNK_SRS_KEY,
+      INPUT_LOG_KEY,
+      OUTPUT_LOG_KEY,
       'dt_recent_speaking_missions',
       'dt_s3_recent_starters'
     ];
@@ -4089,6 +4479,10 @@ window.DTCore = (() => {
       const parsed = JSON.parse(localStorage.getItem(GEN_HISTORY_KEY) || '{}');
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) genHistory = parsed;
     } catch (e) {}
+    const cutoff90 = addDays(getTodayStr(), -90);
+    const activeErrors = (getErrorLog().entries || []).filter(e => e && e.status === 'active');
+    const recentInputs = (getInputLog().entries || []).filter(e => e && String(e.date || '') >= cutoff90);
+    const compactChunks = (getChunkSrsStore().cards || []).map(c => ({ id: c.id, sched: c.sched }));
     return {
       _schema: 'dt_sync_state_v1',
       updatedAt: new Date().toISOString(),
@@ -4096,12 +4490,16 @@ window.DTCore = (() => {
       customWords: customWords.slice(-150),
       grammarMapState,
       grammarStats: s.grammarStats || {},
-      genHistory
+      genHistory,
+      dt_error_log: { schemaVersion: 1, entries: activeErrors },
+      dt_input_log: { schemaVersion: 1, entries: recentInputs },
+      dt_chunk_srs: { schemaVersion: 1, cards: compactChunks }
     };
   }
 
   function buildCompactGeneratorState() {
     const s = getState();
+    const today = getTodayStr();
     let grammarMapState = {};
     try { grammarMapState = JSON.parse(localStorage.getItem(GRAMMAR_MAP_STATE_KEY) || '{}') || {}; } catch (e) {}
     const extraKeys = new Set();
@@ -4114,13 +4512,99 @@ window.DTCore = (() => {
         if (k) extraKeys.add(k);
       });
     }
-    return {
+
+    // D3.1: targetErrors — active or due 30-day recheck, weighted, root-cause clustered (max 1 per grammar_id), top 4, <= 140 chars
+    const daysSince = (dStr) => {
+      if (!dStr) return 0;
+      const ms = Date.parse(today + 'T12:00:00Z') - Date.parse(String(dStr).slice(0, 10) + 'T12:00:00Z');
+      return Math.max(0, Math.floor(ms / 86400000));
+    };
+    const rawErrors = (getErrorLog().entries || []).filter(e => {
+      if (!e || !e.wrong_en) return false;
+      if (e.status === 'active') return true;
+      if (e.status === 'mastered' && e.recheck_after && String(e.recheck_after) <= today) return true;
+      return false;
+    }).map(e => ({
+      e,
+      weight: Number(e.miss_count || 1) * 2 + daysSince(e.last_seen) * 0.3
+    })).sort((a, b) => b.weight - a.weight);
+
+    const pickedByGid = new Set();
+    const targetErrors = [];
+    for (const { e } of rawErrors) {
+      const gidKey = e.grammar_id || `NO_GID_${e.e_id}`;
+      if (pickedByGid.has(gidKey)) continue;
+      pickedByGid.add(gidKey);
+      targetErrors.push({
+        e_id: e.e_id,
+        kind: e.kind || 'grammar',
+        grammar_id: e.grammar_id || null,
+        wrong_en: String(e.wrong_en || '').slice(0, 140),
+        correct_en: String(e.correct_en || '').slice(0, 140),
+        miss_count: Number(e.miss_count || 1)
+      });
+      if (targetErrors.length >= 4) break;
+    }
+
+    // D3.2: dueChunks — due within next 3 days, non-suspended, lowest ease first, top 6
+    const cutoff3 = addDays(today, 3);
+    const dueChunks = (getChunkSrsStore().cards || [])
+      .filter(c => c && c.sched?.state !== 'suspended' && String(c.sched?.due || '') <= cutoff3)
+      .sort((a, b) => Number(a.sched?.ease ?? 2.5) - Number(b.sched?.ease ?? 2.5))
+      .slice(0, 6)
+      .map(c => c.norm_key || c.answer_en)
+      .filter(Boolean);
+
+    // D3.3: inputThemes — top 3 topic_tags from last 7 days dt_input_log
+    const cutoff7 = addDays(today, -7);
+    const tagFreq = new Map();
+    (getInputLog().entries || []).forEach(e => {
+      if (!e || String(e.date || '') < cutoff7) return;
+      (e.topic_tags || []).forEach(t => {
+        const clean = String(t || '').trim().toLowerCase();
+        if (clean) tagFreq.set(clean, (tagFreq.get(clean) || 0) + 1);
+      });
+    });
+    const inputThemes = Array.from(tagFreq.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([t]) => t);
+
+    // D3.4: difficultyTier (1 | 2 | 3)
+    const difficultyTier = [1, 2, 3].includes(Number(s.difficultyTier)) ? Number(s.difficultyTier) : 1;
+
+    const payload = {
       _schema: 'dt_gen_state_v1',
       exportedAt: new Date().toISOString(),
+      difficultyTier,
       grammarMapState,
       grammarStats: s.grammarStats || {},
-      extraNormKeys: Array.from(extraKeys).slice(-120)
+      extraNormKeys: Array.from(extraKeys).slice(-120),
+      targetErrors,
+      dueChunks,
+      inputThemes
     };
+
+    // Enforce hard < 2.8 KB (2800 bytes) budget
+    while (JSON.stringify(payload).length >= 2800 && payload.extraNormKeys.length > 10) {
+      payload.extraNormKeys = payload.extraNormKeys.slice(Math.floor(payload.extraNormKeys.length / 2));
+    }
+    if (JSON.stringify(payload).length >= 2800) {
+      payload.extraNormKeys = [];
+    }
+    while (JSON.stringify(payload).length >= 2800 && payload.targetErrors.length > 2) {
+      payload.targetErrors.pop();
+    }
+    if (JSON.stringify(payload).length >= 2800) {
+      // Compact grammarMapState to non-unseen entries only
+      const compactMap = {};
+      Object.entries(payload.grammarMapState || {}).forEach(([k, v]) => {
+        if (v && (v.status !== 'unseen' || v.blindspot)) compactMap[k] = v;
+      });
+      payload.grammarMapState = compactMap;
+    }
+
+    return payload;
   }
 
   async function copyGeneratorStateCode() {
@@ -4199,16 +4683,33 @@ window.DTCore = (() => {
       }
     }
 
+    // Bug 1 fix: merge { correct, wrong, lastPracticed } properly (backwards-compatible with legacy total)
     if (remote.grammarStats && typeof remote.grammarStats === 'object') {
       if (!s.grammarStats || typeof s.grammarStats !== 'object') s.grammarStats = {};
       Object.entries(remote.grammarStats).forEach(([tag, rStat]) => {
         if (!rStat || typeof rStat !== 'object') return;
-        const lStat = s.grammarStats[tag];
-        if (!lStat || Number(rStat.total || 0) > Number(lStat.total || 0)) {
-          s.grammarStats[tag] = {
-            total: Math.max(Number(lStat?.total || 0), Number(rStat.total || 0)),
-            wrong: Math.max(Number(lStat?.wrong || 0), Number(rStat.wrong || 0))
-          };
+        const lStat = s.grammarStats[tag] || {};
+        const lCorrect = Number(lStat.correct ?? Math.max(0, Number(lStat.total || 0) - Number(lStat.wrong || 0)));
+        const rCorrect = Number(rStat.correct ?? Math.max(0, Number(rStat.total || 0) - Number(rStat.wrong || 0)));
+        const lWrong = Number(lStat.wrong || 0);
+        const rWrong = Number(rStat.wrong || 0);
+        const nextCorrect = Math.max(lCorrect, rCorrect);
+        const nextWrong = Math.max(lWrong, rWrong);
+        const nextLast = String(rStat.lastPracticed || '') > String(lStat.lastPracticed || '')
+          ? rStat.lastPracticed
+          : (lStat.lastPracticed || rStat.lastPracticed || '');
+        const merged = {
+          correct: nextCorrect,
+          wrong: nextWrong,
+          lastPracticed: nextLast
+        };
+        if (
+          !s.grammarStats[tag] ||
+          merged.correct !== lCorrect ||
+          merged.wrong !== lWrong ||
+          merged.lastPracticed !== (lStat.lastPracticed || '')
+        ) {
+          s.grammarStats[tag] = merged;
           changed = true;
         }
       });
@@ -4238,6 +4739,31 @@ window.DTCore = (() => {
       });
       if (histChanged) {
         try { localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(localHist)); } catch (e) {}
+        changed = true;
+      }
+    }
+
+    if (remote.dt_error_log && typeof remote.dt_error_log === 'object') {
+      const res = mergeErrorLogData(getErrorLog(), remote.dt_error_log);
+      if (res.added > 0 || JSON.stringify(res.data) !== JSON.stringify(getErrorLog())) {
+        saveErrorLog(res.data);
+        changed = true;
+      }
+    }
+
+    if (remote.dt_input_log && typeof remote.dt_input_log === 'object') {
+      const res = mergeByIdLog(getInputLog(), remote.dt_input_log);
+      if (res.added > 0) {
+        saveInputLog(res.data);
+        changed = true;
+      }
+    }
+
+    if (remote.dt_chunk_srs && typeof remote.dt_chunk_srs === 'object') {
+      const before = JSON.stringify(getChunkSrsStore());
+      const res = mergeChunkSrsData(getChunkSrsStore(), remote.dt_chunk_srs, true);
+      if (JSON.stringify(res.data) !== before) {
+        saveChunkSrsStore(res.data);
         changed = true;
       }
     }
@@ -4710,6 +5236,26 @@ window.DTCore = (() => {
     buildBackupPayload,
     restoreBackupPayload,
     mergeBackupPayload,
+    buildSyncStateSnapshot,
+    mergeSyncStateSnapshot,
+    getErrorLog,
+    saveErrorLog,
+    recordErrorLogEntry,
+    recordErrorLogHit,
+    getChunkSrsStore,
+    saveChunkSrsStore,
+    getInputLog,
+    saveInputLog,
+    addInputLogEntry,
+    getOutputLog,
+    saveOutputLog,
+    addOutputLogEntry,
+    getAiQuotaStats,
+    recordAiCall,
+    canRunWritingReview,
+    setDailyWritingLimit,
+    getHideEstimatedScore,
+    setHideEstimatedScore,
     normalizeKey,
     getLoadedPackIds,
     syncStaticPacks,

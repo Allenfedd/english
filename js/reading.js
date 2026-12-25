@@ -48,6 +48,10 @@ window.DTReading = (() => {
   let quizSubmitted = false;
   let activeEvidence = null; // { p_id, quote, q_id, isCorrect }
   let r2sFeedback = null;
+  let r2sModelsUnlocked = false;
+  let r2sChecklist = [false, false, false, false];
+  let recallInputs = {};
+  let recallResults = {};
 
   // Stage 3 X-ray state
   let showStage1Zh = false;
@@ -657,6 +661,30 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     const correct = qs.filter(q => userAnswers[q.id] === q.answerIndex).length;
     const accPct = qs.length ? Math.round((correct / qs.length) * 100) : 100;
     if (lastWPM > 0) C().recordEffectiveWpm?.(lastWPM, accPct);
+    // W3: write wrong answers with grammar_id into grammarStats and dt_error_log
+    qs.forEach(q => {
+      if (userAnswers[q.id] !== q.answerIndex) {
+        if (q.grammar_id) {
+          const s = C().getState();
+          if (!s.grammarStats) s.grammarStats = {};
+          const prev = s.grammarStats[q.grammar_id] || { correct: 0, wrong: 0, lastPracticed: '' };
+          prev.wrong = Number(prev.wrong || 0) + 1;
+          prev.lastPracticed = C().getTodayStr();
+          s.grammarStats[q.grammar_id] = prev;
+          C().saveState();
+          C().setGrammarNodeBlindspot?.(q.grammar_id, true);
+        }
+        if (q.evidenceQuote && C().recordErrorLogEntry) {
+          C().recordErrorLogEntry({
+            kind: q.grammar_id ? 'grammar' : 'collocation',
+            grammar_id: q.grammar_id || null,
+            wrong_en: q.question || q.id || 'long_reading_miss',
+            correct_en: q.evidenceQuote,
+            origin: { module: 'weekend_long_reading', ref: q.id || '' }
+          });
+        }
+      }
+    });
     C().touchStreakToday();
     render();
   }
@@ -678,9 +706,16 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     }, 40);
   }
 
-  function locateExamLongEvidence(pIdx, quote) {
-    examLongPassageIdx = Number(pIdx) || 0;
-    examLongHighlightQuote = String(quote || '').trim();
+  function locateExamLongEvidence(pIdx, quote, multiRefs) {
+    if (Array.isArray(multiRefs) && multiRefs.length >= 2) {
+      // W3: cross-document simultaneous highlight
+      examLongShowAllPassages = true;
+      examLongPassageIdx = Number(multiRefs[0]?.passageIndex) || 0;
+      examLongHighlightQuote = String(multiRefs[0]?.quote || quote || '').trim();
+    } else {
+      examLongPassageIdx = Number(pIdx) || 0;
+      examLongHighlightQuote = String(quote || '').trim();
+    }
     examLongMobileTab = 'passage';
     render();
     setTimeout(() => {
@@ -1678,7 +1713,58 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             class="v5-elevated flex-1 p-3 text-sm outline-none" style="color:var(--fg);"></textarea>
         </div>
         <button id="btn-r2s-submit" onclick="DTReading.submitR2S()" class="btn-press w-full py-2.5 rounded-xl text-xs font-semibold bg-white/[0.08] hover:bg-white/[0.12]"
-          style="color: var(--fg);">送出並取得口說建議</button>
+          style="color: var(--fg);">送出並取得讀後口說建議</button>
+        <div class="p-3 rounded-xl space-y-1.5" style="background:var(--card);">
+          <div class="text-[11px] font-semibold" style="color:var(--muted);">✅ 讀後口說 4 項自我檢查</div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+            ${['用到至少 1 個轉折／因果連接詞', '自然套用 1–2 個本篇搭配詞', '句型有長短變化不單調', '時態與人稱前後一致'].map((lbl, ci) => `
+              <label class="flex items-center gap-1.5 cursor-pointer font-zh" style="color:var(--fg-soft);">
+                <input type="checkbox" ${r2sChecklist[ci] ? 'checked' : ''} onchange="DTReading.toggleR2SCheck(${ci})" class="accent-purple-400">
+                <span>${lbl}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+        ${article.read_to_speak_models ? (() => {
+          const unlocked = r2sModelsUnlocked || Boolean(r2sFeedback);
+          const m = article.read_to_speak_models;
+          if (!unlocked) {
+            return `
+              <div class="p-3 rounded-xl border border-dashed flex items-center justify-between gap-2" style="background:var(--card);border-color:var(--border);">
+                <span class="font-zh text-[11px]" style="color:var(--muted);">🔒 雙層口說示範（日常版／考試版）已防劇透鎖定，先自己講一次或點擊展開對照</span>
+                <button type="button" onclick="DTReading.unlockR2SModels()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0" style="background:var(--accent-soft);color:var(--accent-hover);">先看示範</button>
+              </div>
+            `;
+          }
+          return `
+            <div class="p-3.5 rounded-xl space-y-2.5 border text-xs" style="background:var(--elevated);border-color:var(--border);">
+              <div class="font-semibold" style="color:var(--accent-hover);">🗣️ 讀後口說雙層示範</div>
+              ${m.casual?.en ? `
+                <div class="p-2.5 rounded-lg space-y-1" style="background:var(--card);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold" style="color:var(--ok);">💬 日常口語版</span>
+                    ${Array.isArray(m.casual.moves) && m.casual.moves.length ? `<span class="text-[10px]" style="color:var(--muted);">${m.casual.moves.map(mv => C().escapeHtml(mv)).join(' → ')}</span>` : ''}
+                  </div>
+                  <div class="font-en leading-relaxed" style="color:var(--fg);">${C().escapeHtml(m.casual.en)}</div>
+                </div>
+              ` : ''}
+              ${m.exam?.en ? `
+                <div class="p-2.5 rounded-lg space-y-1" style="background:var(--card);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold" style="color:var(--accent-hover);">🎓 考試升級版</span>
+                    ${Array.isArray(m.exam.moves) && m.exam.moves.length ? `<span class="text-[10px]" style="color:var(--muted);">${m.exam.moves.map(mv => C().escapeHtml(mv)).join(' → ')}</span>` : ''}
+                  </div>
+                  <div class="font-en leading-relaxed" style="color:var(--fg);">${C().escapeHtml(m.exam.en)}</div>
+                  ${Array.isArray(m.exam.used_collocations) && m.exam.used_collocations.length ? `
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      ${m.exam.used_collocations.map(uc => `<span class="px-1.5 py-0.5 rounded text-[10px] font-en" style="background:var(--accent-soft);color:var(--accent-hover);">🔗 ${C().escapeHtml(uc)}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        })() : ''}
         ${r2sFeedback ? `
           <div class="v5-elevated p-3.5 space-y-2 text-xs fade-in">
             <div class="flex items-center justify-between">
@@ -2154,6 +2240,56 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             </div>
           ` : ''}
 
+          <!-- R2 Active Recall Drills (3-question chunk extraction) -->
+          ${Array.isArray(article.recall_drills) && article.recall_drills.length ? `
+            <div class="v5-elevated p-4 space-y-3 border border-white/[0.08]">
+              <div>
+                <div class="text-xs font-bold" style="color:var(--accent-hover);">🧠 主動回想（看中譯回想關鍵語塊）</div>
+                <div class="text-[11px]" style="color:var(--muted);">不看原文，依提示回想句子的核心搭配與文法骨架（寬鬆比對大小寫與縮寫）</div>
+              </div>
+              <div class="space-y-3">
+                ${article.recall_drills.map((rc, ri) => {
+                  const res = recallResults[ri] || null;
+                  return `
+                    <div class="p-3 rounded-xl space-y-2 text-xs" style="background:var(--card);">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold" style="color:var(--fg);">Q${ri + 1} · ${C().escapeHtml(rc.prompt_zh || '')}</span>
+                        ${rc.grammar_id ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(rc.grammar_id)}</span>` : ''}
+                      </div>
+                      ${rc.scaffold_en ? `<div class="font-en text-[11.5px]" style="color:var(--muted);">骨架提示：${C().escapeHtml(rc.scaffold_en)}</div>` : `<div class="text-[11px]" style="color:var(--warning);">🔥 進階無提示挑戰</div>`}
+                      <div class="flex gap-2">
+                        <input id="rd-recall-inp-${ri}" type="text" value="${C().escapeAttr(recallInputs[ri] || '')}" oninput="DTReading.setRecallInput(${ri}, this.value)"
+                          onkeydown="if(event.key==='Enter') DTReading.submitRecall(${ri})"
+                          placeholder="輸入你的英文句子..." class="flex-1 rounded-lg px-3 py-2 font-en text-xs outline-none" style="background:var(--elevated);color:var(--fg);" />
+                        <button type="button" onclick="DTReading.submitRecall(${ri})" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0" style="background:var(--accent);color:var(--accent-fg);">核對</button>
+                      </div>
+                      ${res ? `
+                        <div class="p-2.5 rounded-lg space-y-1.5" style="background:var(--elevated);">
+                          <div class="font-semibold" style="color:${res.allHit ? 'var(--ok)' : 'var(--warning)'};">
+                            ${res.allHit ? '🎉 關鍵語塊全數命中！' : `命中 ${res.hits.length} / ${(rc.key_chunks || []).length} 個關鍵語塊`}
+                          </div>
+                          <div class="flex flex-wrap gap-1.5">
+                            ${(rc.key_chunks || []).map(kc => {
+                              const hit = res.hits.includes(kc);
+                              return `<span class="px-2 py-0.5 rounded-full font-en text-[11px]" style="background:${hit ? 'rgba(52,211,153,0.16)' : 'rgba(248,113,113,0.16)'};color:${hit ? 'var(--ok)' : 'var(--danger)'};">${hit ? '✓' : '✗'} ${C().escapeHtml(kc)}</span>`;
+                            }).join('')}
+                          </div>
+                          <div class="font-en text-[11.5px]" style="color:var(--fg-soft);">原句：${C().escapeHtml(rc.answer_en || '')}</div>
+                          ${!res.allHit ? `
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                              <button type="button" onclick="DTReading.saveRecallMiss(${ri}, 'srs')" class="px-2 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">+ 漏塊加入間隔複習</button>
+                              <button type="button" onclick="DTReading.saveRecallMiss(${ri}, 'error')" class="px-2 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--warning);">+ 寫入錯誤日誌</button>
+                            </div>
+                          ` : ''}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
           <!-- 10-Min IELTS Micro-Writing Challenge -->
           ${C().renderCoachPicksBox ? C().renderCoachPicksBox(article.curated_picks, { boxId: 'reading_' + (article.id || 'cur'), sourceLabel: '精讀' }) : ''}
           <div class="v5-elevated p-4 space-y-3 border border-white/[0.08]">
@@ -2272,19 +2408,30 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               <button onclick="DTReading.revealXray(${x.idx}, true)" class="text-[11px] font-medium" style="color:var(--muted);">收合 ▴</button>
             </div>
             ${evo?.basic_version ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 ${evo.mid_version ? 'gap-2' : 'sm:grid-cols-2 gap-2'}">
                 <div class="p-2.5 rounded-xl space-y-1" style="background:var(--card);">
-                  <div class="text-[10.5px] font-semibold" style="color:var(--muted);">基礎直白句</div>
+                  <div class="text-[10.5px] font-semibold" style="color:var(--muted);">${evo.mid_version ? 'Step 1 · 基礎直白句' : '基礎直白句'}</div>
                   <div class="font-en leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(evo.basic_version)}</div>
                 </div>
+                ${evo.mid_version ? `
+                  <div class="p-2.5 rounded-xl space-y-1 border border-sky-400/25" style="background:var(--card);">
+                    <div class="text-[10.5px] font-semibold" style="color:#7dd3fc;">Step 2 · 進階過渡句</div>
+                    <div class="font-en leading-relaxed" style="color:var(--fg);">${C().escapeHtml(evo.mid_version)}</div>
+                  </div>
+                ` : ''}
                 <div class="p-2.5 rounded-xl space-y-1 border border-purple-400/30" style="background:var(--card);">
-                  <div class="text-[10.5px] font-semibold" style="color:var(--accent-hover);">✨ 原文高分句</div>
+                  <div class="text-[10.5px] font-semibold" style="color:var(--accent-hover);">${evo.mid_version ? 'Step 3 · ✨ 原文高分句' : '✨ 原文高分句'}</div>
                   <div class="font-en font-medium leading-relaxed" style="color:var(--fg);">${C().escapeHtml(x.original_sentence)}</div>
                 </div>
               </div>
               ${evoSteps.length ? `
                 <div class="space-y-1 pt-0.5">
                   ${evoSteps.map(st => `<div class="font-zh text-[11.5px]" style="color:var(--fg-soft);">${C().escapeHtml(st)}</div>`).join('')}
+                </div>
+              ` : ''}
+              ${evo.word_order_restore_zh ? `
+                <div class="p-2.5 rounded-xl font-zh text-[11.5px]" style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);color:var(--warning);">
+                  🔄 <strong>語序還原：</strong>${C().escapeHtml(evo.word_order_restore_zh)}
                 </div>
               ` : ''}
             ` : `
@@ -3264,8 +3411,108 @@ Return pure JSON ONLY:
     render();
   }
 
+  function unlockR2SModels() {
+    r2sModelsUnlocked = true;
+    render();
+  }
+
+  function toggleR2SCheck(idx) {
+    if (idx >= 0 && idx < r2sChecklist.length) {
+      r2sChecklist[idx] = !r2sChecklist[idx];
+    }
+  }
+
+  function normalizeRecallText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/['’`]/g, "'")
+      .replace(/\bdon't\b/g, 'do not')
+      .replace(/\bdoesn't\b/g, 'does not')
+      .replace(/\bdidn't\b/g, 'did not')
+      .replace(/\bwon't\b/g, 'will not')
+      .replace(/\bcan't\b/g, 'cannot')
+      .replace(/\bisn't\b/g, 'is not')
+      .replace(/\baren't\b/g, 'are not')
+      .replace(/\bwasn't\b/g, 'was not')
+      .replace(/\bweren't\b/g, 'were not')
+      .replace(/\bit's\b/g, 'it is')
+      .replace(/\bthey're\b/g, 'they are')
+      .replace(/\bwe're\b/g, 'we are')
+      .replace(/\bi'm\b/g, 'i am')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function evaluateRecallAttempt(userText, keyChunks) {
+    const normUser = normalizeRecallText(userText);
+    const chunks = Array.isArray(keyChunks) ? keyChunks : [];
+    const hits = [];
+    const misses = [];
+    chunks.forEach(kc => {
+      const nk = normalizeRecallText(kc);
+      if (nk && normUser.includes(nk)) hits.push(kc);
+      else misses.push(kc);
+    });
+    return { hits, misses, allHit: chunks.length > 0 && misses.length === 0 };
+  }
+
+  function setRecallInput(idx, val) {
+    recallInputs[idx] = val;
+  }
+
+  function submitRecall(idx) {
+    const rc = (article?.recall_drills || [])[idx];
+    if (!rc) return;
+    const inp = document.getElementById(`rd-recall-inp-${idx}`);
+    const val = inp ? inp.value : (recallInputs[idx] || '');
+    recallInputs[idx] = val;
+    const res = evaluateRecallAttempt(val, rc.key_chunks);
+    recallResults[idx] = res;
+    if (rc.e_ref && C().recordErrorLogHit) {
+      C().recordErrorLogHit(rc.e_ref, res.allHit);
+    }
+    if (!res.allHit && rc.grammar_id && C().recordGrammarNodeInput) {
+      C().recordGrammarNodeInput(rc.grammar_id);
+    }
+    render();
+  }
+
+  function saveRecallMiss(idx, target) {
+    const rc = (article?.recall_drills || [])[idx];
+    const res = recallResults[idx];
+    if (!rc || !res) return;
+    const firstMiss = res.misses[0] || rc.answer_en;
+    if (target === 'srs' && window.DTChunkSRS) {
+      window.DTChunkSRS.addCard({
+        type: 'chunk_cloze',
+        front_zh: rc.prompt_zh || '精讀主動回想語塊',
+        cloze_en: rc.scaffold_en || String(rc.answer_en || '').replace(firstMiss, '___'),
+        answer_en: firstMiss,
+        grammar_id: rc.grammar_id || null,
+        source: 'reading_recall'
+      });
+      C().showToast?.(`已將「${firstMiss}」加入間隔複習`);
+    } else if (C().recordErrorLogEntry) {
+      C().recordErrorLogEntry({
+        kind: rc.grammar_id ? 'grammar' : 'collocation',
+        grammar_id: rc.grammar_id || null,
+        wrong_en: recallInputs[idx] || firstMiss,
+        correct_en: rc.answer_en || firstMiss,
+        origin: { module: 'reading_recall', ref: rc.r_id || `R${idx + 1}` }
+      });
+      C().showToast?.('已寫入錯誤日誌，將於下次產包換情境重出');
+    }
+  }
+
   return {
     clearGrammarMission,
+    unlockR2SModels,
+    toggleR2SCheck,
+    evaluateRecallAttempt,
+    setRecallInput,
+    submitRecall,
+    saveRecallMiss,
     render,
     setEntryMode,
     setAITrack,

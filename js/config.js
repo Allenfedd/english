@@ -1,5 +1,5 @@
 /* ============================================================================
-   Dual-Track English OS v6 — Centralized Config & Coach Tuning Profiles
+   英語實戰 v6.1+ (dt_english_os_v6) — Centralized Config & Coach Tuning Profiles
    ============================================================================ */
 window.DTConfig = (() => {
   const DEFAULT_CONFIG = {
@@ -18,7 +18,7 @@ window.DTConfig = (() => {
       },
       B1: {
         label: 'B1 進階',
-        wordRange: [220, 300],
+        wordRange: [260, 350],
         sentenceWordsTarget: [12, 18],
         register: 'general_workplace',
         zeroSpoiler: true,
@@ -30,7 +30,7 @@ window.DTConfig = (() => {
       },
       B2: {
         label: 'B2 職場',
-        wordRange: [250, 380],
+        wordRange: [350, 480],
         sentenceWordsTarget: [15, 24],
         register: 'editorial_workplace',
         zeroSpoiler: true,
@@ -40,9 +40,21 @@ window.DTConfig = (() => {
         maxHighValuePhrasalVerbs: 4,
         allowRegionalSlang: true
       },
+      'B2+': {
+        label: 'B2+ 進階職場',
+        wordRange: [350, 480],
+        sentenceWordsTarget: [16, 25],
+        register: 'editorial_workplace',
+        zeroSpoiler: true,
+        defaultScaffold: 'highlight',
+        thinkingLevel: 'medium',
+        maxOutputTokens: 16384,
+        maxHighValuePhrasalVerbs: 5,
+        allowRegionalSlang: true
+      },
       C1: {
         label: 'C1 學術',
-        wordRange: [280, 420],
+        wordRange: [450, 600],
         sentenceWordsTarget: [17, 26],
         register: 'academic_nuanced',
         zeroSpoiler: true,
@@ -54,7 +66,7 @@ window.DTConfig = (() => {
       },
       C1_PRO: {
         label: 'C1+ 考科',
-        wordRange: [320, 480],
+        wordRange: [450, 600],
         sentenceWordsTarget: [18, 28],
         register: 'ielts_high_band',
         zeroSpoiler: true,
@@ -75,7 +87,7 @@ window.DTConfig = (() => {
         showLitZh: true,
         blurLitZhInStage1: true,
         hideWpmPressure: true,
-        autoFadeVocab: { learnedMinSrsBox: 2, includeArchived: true },
+        autoFadeVocab: { includeArchived: true },
         autoFadeGrammar: { requireStatus: 'output', hideIfBlindspot: false }
       },
       structure: {
@@ -86,7 +98,7 @@ window.DTConfig = (() => {
         showLitZh: false,
         blurLitZhInStage1: true,
         hideWpmPressure: false,
-        autoFadeVocab: { learnedMinSrsBox: 2, includeArchived: true },
+        autoFadeVocab: { includeArchived: true },
         autoFadeGrammar: { requireStatus: 'output', hideIfBlindspot: false }
       },
       highlight: {
@@ -97,7 +109,7 @@ window.DTConfig = (() => {
         showLitZh: false,
         blurLitZhInStage1: true,
         hideWpmPressure: false,
-        autoFadeVocab: { learnedMinSrsBox: 2, includeArchived: true },
+        autoFadeVocab: { includeArchived: true },
         autoFadeGrammar: { requireStatus: 'output', hideIfBlindspot: false }
       }
     },
@@ -108,7 +120,7 @@ window.DTConfig = (() => {
       drama: { enabled: true, placement: 'primary', allowA2Plus: true },
       vocab: { enabled: true, placement: 'primary', allowA2Plus: false },
       grammar: { enabled: true, placement: 'primary', allowA2Plus: false },
-      writing: { enabled: false, placement: 'advanced_drawer', allowA2Plus: true },
+      writing: { enabled: true, placement: 'primary', allowA2Plus: true },
       speaking_pro: { enabled: false, placement: 'advanced_drawer', allowA2Plus: true },
       exam: { enabled: false, placement: 'advanced_drawer', allowA2Plus: true }
     },

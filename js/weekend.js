@@ -78,6 +78,19 @@ window.DTWeekend = (() => {
     C().markWeekendStep('backup', true);
   }
 
+  function startWeeklyWriting(tierId = '20m_practical') {
+    C().touchWeekendStart();
+    close();
+    window.DTWriting?.open?.(tierId);
+  }
+
+  function openChunkSrsClear() {
+    C().touchWeekendStart();
+    close();
+    window.DTApp?.switchTab?.('vocab');
+    window.DTVocab?.setVaultTab?.('srs');
+  }
+
   function renderPackList(kind, items, emptyText, primaryLabel) {
     if (!items.length) {
       return `
@@ -93,7 +106,10 @@ window.DTWeekend = (() => {
     const badgeText = (it) => {
       const et = it.data?.examType || it.track || '';
       const lv = it.level || '';
-      const tag = et === 'toeic_multi' ? 'TOEIC 跨篇' : (et === 'toeic_sets' ? 'TOEIC 組題' : (et === 'ielts_long' ? 'IELTS 長篇' : (it.track || '長篇')));
+      const tag = et === 'toeic_multi' ? 'TOEIC 跨篇'
+        : (et === 'toeic_sets' ? 'TOEIC 組題'
+        : (et === 'ielts_monologue' ? 'IELTS Sec4 長獨白'
+        : (et === 'ielts_long' ? 'IELTS 長篇' : (it.track || '長篇'))));
       return [tag, lv, it.savedAt].filter(Boolean).join(' · ');
     };
     return `
@@ -129,8 +145,11 @@ window.DTWeekend = (() => {
     if (!body) return;
     const wk = C().getWeekendState();
     const steps = wk.steps || {};
-    const doneCount = Object.values(steps).filter(Boolean).length;
+    const stepKeys = ['review', 'longListening', 'longReading', 'writing', 'backup'];
+    const doneCount = stepKeys.filter(k => Boolean(steps[k])).length;
     const dueReal = C().getDueBreakdown ? (C().getDueBreakdown().real.active ?? C().getDueBreakdown().real.due) : 0;
+    const chunkDue = window.DTChunkSRS?.getDueQueue ? window.DTChunkSRS.getDueQueue().queue.length : 0;
+    const activeErrs = (C().getErrorLog?.().entries || []).filter(e => e.status === 'active').length;
     const recentLongListen = (C().getRecentHistory?.('listening') || []).filter(r => r._examLong);
     const recentLongRead = (C().getRecentHistory?.('reading') || []).filter(r => r._examLong);
     const rep = C().getWeeklyReportStats ? C().getWeeklyReportStats() : {};
@@ -153,76 +172,88 @@ window.DTWeekend = (() => {
       <div class="space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div style="color:var(--fg-soft);">
-            完成 <strong class="tabular-nums" style="color:var(--accent-hover);">${doneCount} / 4</strong> 步 · 週末長篇由雲端教材包自動同步（0 API 消耗）
+            完成 <strong class="tabular-nums" style="color:var(--accent-hover);">${doneCount} / 5</strong> 步 · 本週螺旋總驗收 ＋ C1 耐力實戰
           </div>
           <div class="flex items-center gap-2">
             ${blindNode ? `
               <button type="button" onclick="DTWeekend.close();DTGrammar.open('map','${C().escapeAttr(blindNode.id)}')" class="btn-press text-[11px] font-semibold hover:underline" style="color:#fda4af;">
-                順手補 1 個文法紅點 (${C().escapeHtml(blindNode.id)}) →
+                補 1 個文法紅點 (${C().escapeHtml(blindNode.id)}) →
               </button>
             ` : ''}
             <button type="button" onclick="DTWeekend.resetWeek()" class="btn-press text-[11px]" style="color:var(--muted);">重置本週</button>
           </div>
         </div>
 
-        <!-- Step 1: Weekly Vocab Clear -->
+        <!-- Step 1: Weekly SRS + Error Log + Vocab Clear -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.review ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
-          <div class="flex items-start justify-between gap-2">
-            <div class="space-y-0.5">
-              <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.review ? 'var(--success)' : 'var(--fg)'};">
-                <button type="button" onclick="DTWeekend.toggleStep('review')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
-                  style="${steps.review ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-                <span>步驟 1｜本週清倉（約 5 分鐘 · 0 Token）</span>
-              </div>
-              <div class="text-[11px] pl-7" style="color:var(--muted);">
-                ${dueReal > 0 ? `實戰收藏目前有 ${dueReal} 筆待複習（本輪上限 15 張）` : '實戰收藏目前全數已學會 ✓'}
-              </div>
-            </div>
+          <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.review ? 'var(--success)' : 'var(--fg)'};">
+            <button type="button" onclick="DTWeekend.toggleStep('review')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
+              style="${steps.review ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
+            <span>步驟 1｜本週錯題與間隔複習清倉（5–8 分鐘 · 0 額度）</span>
+          </div>
+          <div class="text-[11px] pl-7" style="color:var(--muted);">
+            到期語塊卡 ${chunkDue} 張 · 活躍錯題 ${activeErrs} 筆 · 實戰單字待複習 ${dueReal} 筆
           </div>
           <div class="flex flex-wrap items-center gap-2 pl-7">
-            <button type="button" onclick="DTWeekend.startVocabClear()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-              style="background:var(--accent);color:var(--accent-fg);">
-              ${dueReal > 0 ? '開始清倉複習' : '標記完成 ✓'}
-            </button>
+            <button type="button" onclick="DTWeekend.openChunkSrsClear()" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--accent);color:var(--accent-fg);">🧠 清間隔複習 (${chunkDue})</button>
+            <button type="button" onclick="DTWeekend.startVocabClear()" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--card);color:var(--fg);">🔥 清實戰收藏 (${dueReal})</button>
           </div>
         </div>
 
-        <!-- Step 2: Long Listening (Read-Only from Imported Packs) -->
+        <!-- Step 2: Long Listening -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.longListening ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
           <div class="text-xs font-bold flex items-center justify-between gap-2" style="color:${steps.longListening ? 'var(--success)' : 'var(--fg)'};">
             <div class="flex items-center gap-2">
               <button type="button" onclick="DTWeekend.toggleStep('longListening')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
                 style="${steps.longListening ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-              <span>步驟 2｜長篇聽力連播實戰（約 12–15 分鐘）</span>
+              <span>步驟 2｜長篇聽力耐力實戰（12–15 分鐘 · 0 額度）</span>
             </div>
             <span class="text-[10px] font-mono" style="color:var(--muted);">${recentLongListen.length} 份可用</span>
           </div>
           <div class="pl-7">
-            ${renderPackList('listening', recentLongListen, '尚未匯入週末長篇聽力包（請透過對話小工具以 --weekend 產出並發布）', '開始長篇聽力 →')}
+            ${renderPackList('listening', recentLongListen, '尚未匯入週末長篇聽力包（支援 TOEIC 三組 / IELTS 討論 / Section 4 長獨白）', '開始長篇聽力 →')}
           </div>
         </div>
 
-        <!-- Step 3: Long Reading (Read-Only from Imported Packs) -->
+        <!-- Step 3: Long Reading -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.longReading ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
           <div class="text-xs font-bold flex items-center justify-between gap-2" style="color:${steps.longReading ? 'var(--success)' : 'var(--fg)'};">
             <div class="flex items-center gap-2">
               <button type="button" onclick="DTWeekend.toggleStep('longReading')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
                 style="${steps.longReading ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-              <span>步驟 3｜長篇閱讀實戰（約 12–15 分鐘）</span>
+              <span>步驟 3｜長篇閱讀耐力實戰（15–20 分鐘 · 0 額度）</span>
             </div>
             <span class="text-[10px] font-mono" style="color:var(--muted);">${recentLongRead.length} 份可用</span>
           </div>
           <div class="pl-7">
-            ${renderPackList('reading', recentLongRead, '尚未匯入週末長篇閱讀包（請透過對話小工具以 --weekend 產出並發布）', '開始長篇閱讀 →')}
+            ${renderPackList('reading', recentLongRead, '尚未匯入週末長篇閱讀包（支援 IELTS 700–900 字段落配對 / TOEIC 跨篇）', '開始長篇閱讀 →')}
           </div>
         </div>
 
-        <!-- Step 4: Weekly Summary & Backup -->
+        <!-- Step 4: Weekly Timed Writing -->
+        <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.writing ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
+          <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.writing ? 'var(--success)' : 'var(--fg)'};">
+            <button type="button" onclick="DTWeekend.toggleStep('writing')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
+              style="${steps.writing ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
+            <span>步驟 4｜每週限時寫作實戰（20 或 40 分鐘 · 1 次 AI 評分）</span>
+          </div>
+          <div class="text-[11px] pl-7" style="color:var(--muted);">一鍵開啟寫作批改中心，套用官方 IELTS Rubric 與防幻覺查核。</div>
+          <div class="flex flex-wrap items-center gap-2 pl-7">
+            <button type="button" onclick="DTWeekend.startWeeklyWriting('20m_practical')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--accent-soft);color:var(--accent-hover);">✍️ 20m Email / Task 1</button>
+            <button type="button" onclick="DTWeekend.startWeeklyWriting('40m_essay')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--card);color:var(--fg);border:1px solid var(--border);">📝 40m IELTS Task 2</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Weekly Summary & Backup -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.backup ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">
           <div class="text-xs font-bold flex items-center gap-2" style="color:${steps.backup ? 'var(--success)' : 'var(--fg)'};">
             <button type="button" onclick="DTWeekend.toggleStep('backup')" class="w-5 h-5 rounded-md border inline-flex items-center justify-center text-[11px]"
               style="${steps.backup ? 'background:var(--success);border-color:var(--success);color:#fff;' : 'border-color:var(--border-strong);color:transparent;'}">✓</button>
-            <span>步驟 4｜本週小結 ＋ 備份同步（約 2 分鐘 · 0 Token）</span>
+            <span>步驟 5｜本週學習週報 ＋ 備份同步（2 分鐘 · 0 額度）</span>
           </div>
           <div class="pl-7 space-y-2">
             ${metricItems.length ? `
@@ -251,6 +282,8 @@ window.DTWeekend = (() => {
     toggleStep,
     resetWeek,
     startVocabClear,
+    openChunkSrsClear,
+    startWeeklyWriting,
     openLongPack,
     syncWeekendPacks,
     exportAndCompleteBackup

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語實戰｜口說與精聽講義 v2.1</title>
+<style>
+  :root { --bg:#0f1117; --card:#171a24; --border:#2a2f42; --text:#e8eaf2; --muted:#9aa3b8; --accent:#8b7cf6; --warn:#fbbf24; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding-bottom:64px; }
+  .topbar { position:sticky; top:0; z-index:20; background:rgba(15,17,23,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .btn { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .wrap { max-width:920px; margin:0 auto; padding:20px 16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#23283b; color:#c4b5fd; margin-right:6px; }
+  .line-card { background:#131620; border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .line-en { font-size:16px; font-weight:600; }
+  .phonetic-box { font-family:monospace; font-size:13px; color:var(--warn); margin:4px 0; }
+  /* Edge 導讀模式：隱藏音標框、編號與互動提示，展開快問快答 */
+  body.edge-mode .phonetic-box,
+  body.edge-mode .line-num,
+  body.edge-mode .emoji-icon,
+  body.edge-mode .interactive-only { display:none !important; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><strong id="hdr-title">英語實戰｜口說與精聽講義</strong></div>
+  <div class="interactive-only">
+    <button id="btn-edge-mode" class="btn" type="button" onclick="toggleEdgeMode()">🎧 Edge 導讀：關</button>
+  </div>
+</div>
+<main class="wrap" id="app"></main>
+<script>
+const DATA = __HANDOUT_DATA__;
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function toggleEdgeMode(){
+  const on = document.body.classList.toggle('edge-mode');
+  const btn = document.getElementById('btn-edge-mode');
+  if (btn) { btn.textContent = on ? '🎧 Edge 導讀：開' : '🎧 Edge 導讀：關'; btn.classList.toggle('active', on); }
+  document.querySelectorAll('details').forEach(d => { if (on) d.open = true; });
+}
+function render(){
+  document.getElementById('hdr-title').textContent = DATA.title || '英語實戰｜口說與精聽講義';
+  const scripts = Array.isArray(DATA.scripts) ? DATA.scripts : (DATA.script ? [DATA.script] : []);
+  const parts = [];
+  if (Array.isArray(DATA.reviewHits) && DATA.reviewHits.length){
+    parts.push(`<div class="card"><strong>本回重現複習語塊：</strong> ${DATA.reviewHits.map(h=>`<span class="tag" lang="en">${esc(h)}</span>`).join('')}</div>`);
+  }
+  scripts.forEach(sc => {
+    const isMono = !!sc.isMonologue;
+    parts.push(`<section class="card">
+      <h2>${esc(sc.title || '精講腳本')} ${isMono ? '<span class="tag">長獨白分段精講</span>' : ''}</h2>
+      ${(sc.lines||[]).map((ln, idx)=>`
+        <div class="line-card">
+          <div><span class="line-num">#${idx+1} </span>${isMono ? (ln.signpost ? `<span class="tag">轉折訊號：<span lang="en">${esc(ln.signpost)}</span></span>`:'') : `<span class="tag">${esc(ln.role||'Speaker')}</span>`}</div>
+          <div class="line-en" lang="en">${esc(ln.en)}</div>
+          ${ln.phonetic ? `<div class="phonetic-box">${esc(ln.phonetic)}</div>` : ''}
+          <div style="color:var(--muted)">${esc(ln.zh)}</div>
+          <div style="font-size:13px;margin-top:4px"><strong>教練點評：</strong>${esc(ln.tutorPoint)}</div>
+        </div>`).join('')}
+      ${Array.isArray(sc.quickQA) && sc.quickQA.length ? `<details><summary class="interactive-only">展開快問快答示範</summary>${sc.quickQA.map(q=>`
+        <div style="margin-top:8px"><div lang="en"><strong>Q:</strong> ${esc(q.q)}</div><div class="ladder-step-en" lang="en"><strong>A:</strong> ${esc(q.a)}</div></div>`).join('')}</details>` : ''}
+    </section>`);
+  });
+  document.getElementById('app').innerHTML = parts.join('');
+}
+render();
+</script>
+</body>
+</html>
