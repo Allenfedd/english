@@ -684,7 +684,102 @@ function checkEstMinutesWarn(items, isWeekend, warnings) {
   }
 }
 
-function validateLongReading(lr, idx, errors) {
+const VALID_TRAP_TYPES = new Set([
+  'paraphrase', 'verbatim_lure', 'similar_sound', 'self_correction',
+  'not_given_overreach', 'extreme_word', 'partial_match', 'wrong_speaker',
+  'wrong_time', 'opposite', 'word_limit', 'grammar_fit', 'time_pressure'
+]);
+
+const STRATEGY_CARDS_PATH = path.resolve(ROOT, 'data/strategy_cards.json');
+let _cachedStrategyCardIds = null;
+function getValidStrategyCardIds() {
+  if (_cachedStrategyCardIds) return _cachedStrategyCardIds;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(STRATEGY_CARDS_PATH, 'utf8'));
+    _cachedStrategyCardIds = new Set((parsed.cards || []).map(c => c?.id).filter(Boolean));
+  } catch (e) {
+    _cachedStrategyCardIds = new Set();
+  }
+  return _cachedStrategyCardIds;
+}
+
+function tokenOverlapRatio(a, b) {
+  const stop = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'on', 'at', 'for', 'and', 'or', 'is', 'are', 'was', 'were', 'be', 'by', 'as', 'it', 'that', 'this', 'with', 'from']);
+  const toksA = normTextLoose(a).split(' ').filter(t => t.length > 2 && !stop.has(t));
+  if (toksA.length < 4) return 0;
+  const setB = new Set(normTextLoose(b).split(' ').filter(Boolean));
+  const hits = toksA.filter(t => setB.has(t)).length;
+  return hits / toksA.length;
+}
+
+function validateStrategyQuestionMeta(q, ql, normFullText, errors, warnings, isReading) {
+  const validCardIds = getValidStrategyCardIds();
+  if (q.trap_type !== undefined) {
+    assert(VALID_TRAP_TYPES.has(String(q.trap_type)), `${ql}: invalid trap_type "${q.trap_type}"`, errors);
+  }
+  if (q.strategy_card_id !== undefined && validCardIds.size > 0) {
+    assert(validCardIds.has(String(q.strategy_card_id)), `${ql}: unknown strategy_card_id "${q.strategy_card_id}"`, errors);
+  }
+  if (Array.isArray(q.distractor_rationale)) {
+    const opts = Array.isArray(q.options) && q.options.length ? q.options : (String(q.type || '').toLowerCase() === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : []);
+    if (opts.length >= 2) {
+      assert(q.distractor_rationale.length === opts.length - 1, `${ql}: distractor_rationale length ${q.distractor_rationale.length} must equal options.length - 1 (${opts.length - 1})`, errors);
+    }
+    q.distractor_rationale.forEach((dr, di) => {
+      assert(typeof dr?.why_tempting_zh === 'string' && dr.why_tempting_zh.trim().length > 0, `${ql}.distractor_rationale[${di}]: why_tempting_zh required`, errors);
+    });
+  }
+  if (q.paraphrase_pair && typeof q.paraphrase_pair === 'object') {
+    const tq = String(q.paraphrase_pair.text_quote || '').trim();
+    assert(tq.length > 0 && normFullText.includes(normTextLoose(tq)), `${ql}: paraphrase_pair.text_quote not found verbatim in source text`, errors);
+  }
+  if (isReading) {
+    const isTfng = String(q.type || '').toLowerCase() === 'tfng';
+    const opts = Array.isArray(q.options) && q.options.length ? q.options : (isTfng ? ['TRUE', 'FALSE', 'NOT GIVEN'] : []);
+    const ansLabel = String(opts[q.answerIndex] || '').trim().toUpperCase();
+    const isNG = isTfng && (ansLabel === 'NOT GIVEN' || q.answerIndex === 2);
+    const hasStrategyMeta = q.trap_type !== undefined || q.strategy_card_id !== undefined || Array.isArray(q.distractor_rationale);
+    if (isNG && hasStrategyMeta) {
+      assert(typeof q.ng_reason_zh === 'string' && q.ng_reason_zh.trim().length > 0, `${ql}: NOT GIVEN answer requires ng_reason_zh`, errors);
+    } else if (!isNG && hasStrategyMeta) {
+      const hasEv = (typeof q.evidenceQuote === 'string' && q.evidenceQuote.trim().length > 0) || (Array.isArray(q.evidenceRefs) && q.evidenceRefs.length > 0);
+      assert(hasEv, `${ql}: non-NG answer requires evidenceQuote or evidenceRefs`, errors);
+    }
+    if (!isTfng && Array.isArray(q.options) && typeof q.options[q.answerIndex] === 'string') {
+      const ov = tokenOverlapRatio(q.options[q.answerIndex], normFullText);
+      if (ov > 0.75) {
+        warnings.push(`⚠️ ${ql}: 正確選項與原文詞彙重疊率 ${(ov * 100).toFixed(0)}% (>75%)，建議強化同義替換`);
+      }
+    }
+  }
+}
+
+function validateStrategyFlash(r, idx, activeSeed, errors, warnings = []) {
+  const sf = r?.strategy_flash;
+  if (!sf) {
+    if (idx === 0 && activeSeed?.strategyFlashDay === true) {
+      errors.push('Reading[0]: strategyFlashDay=true requires readings[0].strategy_flash (3 items)');
+    }
+    return;
+  }
+  const label = `Reading[${idx}].strategy_flash`;
+  const validCardIds = getValidStrategyCardIds();
+  assert(typeof sf.strategy_card_id === 'string' && sf.strategy_card_id.trim().length > 0, `${label}: strategy_card_id required`, errors);
+  if (validCardIds.size > 0 && sf.strategy_card_id) {
+    assert(validCardIds.has(sf.strategy_card_id), `${label}: unknown strategy_card_id "${sf.strategy_card_id}"`, errors);
+  }
+  assert(Array.isArray(sf.items) && sf.items.length === 3, `${label}: items must contain exactly 3 questions`, errors);
+  (sf.items || []).forEach((it, ii) => {
+    const il = `${label}.items[${ii}]`;
+    assert(typeof (it?.stem || it?.question) === 'string' && String(it.stem || it.question).trim().length > 0, `${il}: stem required`, errors);
+    assert(Array.isArray(it?.options) && it.options.length >= 3, `${il}: options (>= 3) required`, errors);
+    assert(typeof it?.answerIndex === 'number' && it.answerIndex >= 0 && it.answerIndex < (it?.options?.length || 0), `${il}: valid answerIndex required`, errors);
+    assert(VALID_TRAP_TYPES.has(String(it?.trap_type || '')), `${il}: invalid trap_type "${it?.trap_type}"`, errors);
+    assert(typeof it?.explain_zh === 'string' && it.explain_zh.trim().length > 0 && it.explain_zh.trim().length <= 45, `${il}: explain_zh required and <= 45 chars`, errors);
+  });
+}
+
+function validateLongReading(lr, idx, errors, warnings = [], activeSeed = null) {
   const label = `LongReading[${idx}]`;
   assert(lr.examType === 'toeic_multi' || lr.examType === 'ielts_long', `${label}: invalid examType`, errors);
   assert(typeof lr.title === 'string' && lr.title.trim(), `${label}: missing title`, errors);
@@ -713,24 +808,47 @@ function validateLongReading(lr, idx, errors) {
   }
 
   const normFull = normTextLoose(fullText);
+  let sumBudgetSec = 0;
+  let budgetCount = 0;
+  let weeklyMatchCount = 0;
+  const targetCardId = activeSeed?.strategyWeek?.card_id || null;
+
   qs.forEach((q, qi) => {
-    assert(typeof q.prompt === 'string' && q.prompt.trim().length > 0, `${label}.questions[${qi}]: W5 prompt (non-empty string) required`, errors);
+    const ql = `${label}.questions[${qi}]`;
+    assert(typeof q.prompt === 'string' && q.prompt.trim().length > 0, `${ql}: W5 prompt (non-empty string) required`, errors);
     if (String(q.type || '').toLowerCase() !== 'tfng') {
-      assert(Array.isArray(q.options) && q.options.length >= 3, `${label}.questions[${qi}]: W5 options (>= 3 items) required`, errors);
+      assert(Array.isArray(q.options) && q.options.length >= 3, `${ql}: W5 options (>= 3 items) required`, errors);
     }
-    assert(typeof q.answerIndex === 'number', `${label}.questions[${qi}]: answerIndex required`, errors);
+    assert(typeof q.answerIndex === 'number', `${ql}: answerIndex required`, errors);
     if (q.evidenceQuote) {
       const pIdx = typeof q.evidencePassageIndex === 'number' ? q.evidencePassageIndex : -1;
       const targetText = pIdx >= 0 && passageTexts[pIdx] ? normTextLoose(passageTexts[pIdx]) : normFull;
-      assert(targetText.includes(normTextLoose(q.evidenceQuote)), `${label}.questions[${qi}]: W5 evidenceQuote not found verbatim in passage`, errors);
+      assert(targetText.includes(normTextLoose(q.evidenceQuote)), `${ql}: W5 evidenceQuote not found verbatim in passage`, errors);
     }
     if (Array.isArray(q.evidenceRefs)) {
       q.evidenceRefs.forEach((ref, ri) => {
         const pt = passageTexts[ref?.passageIndex];
-        assert(typeof pt === 'string' && normTextLoose(pt).includes(normTextLoose(ref?.quote)), `${label}.questions[${qi}].evidenceRefs[${ri}]: W5 quote not found verbatim in passage ${ref?.passageIndex}`, errors);
+        assert(typeof pt === 'string' && normTextLoose(pt).includes(normTextLoose(ref?.quote)), `${ql}.evidenceRefs[${ri}]: W5 quote not found verbatim in passage ${ref?.passageIndex}`, errors);
       });
     }
+    validateStrategyQuestionMeta(q, ql, normFull, errors, warnings, true);
+    if (Number(q.time_budget_sec) > 0) {
+      sumBudgetSec += Number(q.time_budget_sec);
+      budgetCount++;
+    }
+    if (targetCardId && q.strategy_card_id === targetCardId) weeklyMatchCount++;
   });
+
+  if (targetCardId && qs.some(q => q.strategy_card_id) && (weeklyMatchCount / Math.max(1, qs.length)) < 0.7) {
+    warnings.push(`⚠️ ${label}: 對應本週策略卡 (${targetCardId}) 題目比例僅 ${Math.round((weeklyMatchCount / qs.length) * 100)}%（建議 >= 70%）`);
+  }
+  if (budgetCount === qs.length && Number(lr.time_limit_min) > 0) {
+    const targetSec = Number(lr.time_limit_min) * 60;
+    const diffRatio = Math.abs(sumBudgetSec - targetSec) / targetSec;
+    if (diffRatio > 0.2) {
+      warnings.push(`⚠️ ${label}: 各題 time_budget_sec 加總 ${sumBudgetSec}s 與 time_limit_min (${targetSec}s) 偏差 ${(diffRatio * 100).toFixed(0)}% (>20%)`);
+    }
+  }
 
   (lr.keySentences || []).forEach((ks, ki) => {
     if (ks?.sentence) {
@@ -739,7 +857,7 @@ function validateLongReading(lr, idx, errors) {
   });
 }
 
-function validateLongListening(ll, idx, errors) {
+function validateLongListening(ll, idx, errors, warnings = [], activeSeed = null) {
   const label = `LongListening[${idx}]`;
   assert(
     ll.examType === 'toeic_sets' || ll.examType === 'ielts_long' || ll.examType === 'ielts_monologue',
@@ -752,6 +870,8 @@ function validateLongListening(ll, idx, errors) {
   ll.sets.forEach((s, si) => {
     assert(Array.isArray(s.segments) && s.segments.length > 0, `${label}.sets[${si}]: segments required`, errors);
     assert(Array.isArray(s.questions) && s.questions.length > 0, `${label}.sets[${si}]: questions required`, errors);
+    const setText = (s.segments || []).map(seg => seg?.text || '').join(' ');
+    const normSetText = normTextLoose(setText);
     (s.segments || []).forEach(seg => { totalWords += countWords(seg?.text || ''); });
     (s.questions || []).forEach((q, qi) => {
       const ql = `${label}.sets[${si}].questions[${qi}]`;
@@ -761,6 +881,7 @@ function validateLongListening(ll, idx, errors) {
       } else {
         assert(typeof q?.answerIndex === 'number', `${ql}: W5 non-blank question requires numeric answerIndex`, errors);
       }
+      validateStrategyQuestionMeta(q, ql, normSetText, errors, warnings, false);
     });
   });
   assert(totalWords >= 330 && totalWords <= 650, `${label}: W5 total word count ${totalWords} must be in [330, 650]`, errors);
@@ -809,10 +930,10 @@ function main() {
     const longReadings = Array.isArray(raw.longReadings) ? raw.longReadings : [];
     const longListenings = Array.isArray(raw.longListenings) ? raw.longListenings : [];
     assert(longReadings.length >= 1 || longListenings.length >= 1, 'At least 1 longReading or longListening required for weekend pack', errors);
-    longReadings.forEach((lr, i) => validateLongReading(lr, i, errors));
-    longListenings.forEach((ll, i) => validateLongListening(ll, i, errors));
-    checkEstMinutesWarn([...longReadings, ...longListenings], true, warnings);
     const wkSeed = readSeedSafe();
+    longReadings.forEach((lr, i) => validateLongReading(lr, i, errors, warnings, wkSeed));
+    longListenings.forEach((ll, i) => validateLongListening(ll, i, errors, warnings, wkSeed));
+    checkEstMinutesWarn([...longReadings, ...longListenings], true, warnings);
     if (wkSeed?.mode === 'weekend' && Array.isArray(wkSeed.weekReviewWords) && wkSeed.weekReviewWords.length >= 3) {
       const wkText = [
         ...longReadings.flatMap(lr => (lr.passages || []).flatMap(p => p.paragraphs || [])),
@@ -942,6 +1063,7 @@ function main() {
     validateReading(r, i, errors, warnings, valOpts);
     if (!legacyPack) {
       validateRecallDrills(r, i, errors, warnings);
+      validateStrategyFlash(r, i, activeSeed, errors, warnings);
     }
   });
   validateWords(rawWords, errors, warnings, valOpts);
@@ -1163,6 +1285,8 @@ export {
   validateDrama,
   validateLongReading,
   validateLongListening,
+  validateStrategyFlash,
+  VALID_TRAP_TYPES,
   LEVEL_WORD_RANGES,
   VALID_REGISTERS,
   normTextLoose,

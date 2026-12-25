@@ -200,7 +200,34 @@ export function ingestStatePayloadIntoLedger(ledger, payload) {
   if ([1, 2, 3].includes(Number(payload.difficultyTier))) {
     ledger.difficultyTier = Number(payload.difficultyTier);
   }
+  if (payload.strategyWeek && typeof payload.strategyWeek === 'object' && payload.strategyWeek.card_id) {
+    ledger.strategyWeek = {
+      card_id: String(payload.strategyWeek.card_id).trim(),
+      q_type: String(payload.strategyWeek.q_type || '').trim(),
+      target_exam: String(payload.strategyWeek.target_exam || 'both').trim(),
+      weak_traps: Array.isArray(payload.strategyWeek.weak_traps) ? payload.strategyWeek.weak_traps.slice(0, 3) : []
+    };
+  }
   return true;
+}
+
+export function decideStrategyFlashDay(ledger, todayStr) {
+  const log = Array.isArray(ledger?.strategyFlashLog) ? ledger.strategyFlashLog : [];
+  const todayMs = Date.parse(`${String(todayStr).slice(0, 10)}T12:00:00Z`);
+  if (!Number.isFinite(todayMs)) return false;
+  const recent7 = log.filter(d => {
+    const ms = Date.parse(`${String(d).slice(0, 10)}T12:00:00Z`);
+    if (!Number.isFinite(ms)) return false;
+    const diff = Math.floor((todayMs - ms) / 86400000);
+    return diff >= 0 && diff < 7;
+  });
+  if (recent7.includes(todayStr)) return true;
+  if (recent7.length >= 2) return false;
+  const tooClose = recent7.some(d => {
+    const ms = Date.parse(`${String(d).slice(0, 10)}T12:00:00Z`);
+    return Math.abs(Math.floor((todayMs - ms) / 86400000)) < 2;
+  });
+  return !tooClose;
 }
 
 function ingestBackupIntoLedger(ledger, backupPath) {
@@ -422,6 +449,11 @@ function main() {
       difficultyTier,
       weekReviewWords,
       targetErrors: (ledger.targetErrors || []).slice(0, 4),
+      strategyWeek: ledger.strategyWeek || {
+        card_id: readType === 'ielts_long' ? 'I-R-01' : 'T-P7-01',
+        q_type: readType === 'ielts_long' ? 'TFNG' : 'paraphrase',
+        weak_traps: []
+      },
       longReading: {
         slot: 'W_READ',
         examType: readType,
@@ -565,10 +597,16 @@ function main() {
       rhythmPlan: pickRhythmPlan(),
       brief: `[${domainZh[dramaDomain] || '綜合'}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ 主題：${d1Topic}`
     },
+    strategyWeek: ledger.strategyWeek || { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
+    strategyFlashDay: decideStrategyFlashDay(ledger, today),
     blockedNormKeysCount: normKeySet.size,
     blockedNormKeysSample: Array.from(normKeySet).slice(-120)
   };
 
+  if (seed.strategyFlashDay) {
+    ledger.strategyFlashLog = Array.from(new Set([...(ledger.strategyFlashLog || []), today])).slice(-14);
+    fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
+  }
   fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(seed, null, 2));
   const promptMd = buildPromptMarkdown(seed);
   fs.writeFileSync(PROMPT_OUT_PATH, promptMd);
@@ -799,7 +837,21 @@ ${targetErrBlock}
 - **R6 Spiral Review Exclusion**: NEVER place any of today's \`reviewWords\` (${rw.length ? rw.join(', ') : 'none'}) into \`words[]\`.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
-`;
+${seed.strategyFlashDay ? `
+---
+
+## 6. Weekday Strategy Flash (\`readings[0].strategy_flash\` · 3 Mini Questions)
+- Today is a **Strategy Flash Day** (2x/week). Attach \`strategy_flash\` directly inside \`readings[0]\` (derive all 3 questions from \`readings[0]\`'s existing passage — do NOT write a separate passage):
+  \`\`\`json
+  "strategy_flash": {
+    "strategy_card_id": "${seed.strategyWeek?.card_id || 'I-R-01'}",
+    "items": [
+      { "q_id": "F1", "stem": "...", "options": ["...", "...", "..."], "answerIndex": 0, "trap_type": "paraphrase", "explain_zh": "≤40字台灣口語解析" }
+    ]
+  }
+  \`\`\`
+- Exactly **3 items** (\`F1\`–\`F3\`), each \`trap_type\` from the 13 valid enums (\`paraphrase | verbatim_lure | not_given_overreach | extreme_word | partial_match | wrong_time | opposite | grammar_fit ...\`), and \`explain_zh\` \`<= 45\` chars.
+` : ''}`;
 }
 
 export function buildWeekendPromptMarkdown(seed) {
@@ -814,9 +866,12 @@ export function buildWeekendPromptMarkdown(seed) {
       ? '1 single-speaker IELTS Section 4 academic monologue/briefing (450-600 words across 6-8 segments) wrapped inside `sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [...], "segments": [...], "questions": [...] }]`, with 6-8 questions mixing `type: "blank"` (`answerText` + `acceptedVariants[]`) and `type: "mcq"`.'
       : '1 full IELTS Section 3 multi-speaker academic discussion (6-10 segments, 400-600 words total) wrapped inside `sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [...], "segments": [...], "questions": [...] }]`, with 6-8 questions mixing `type: "blank"` (`answerText` + `acceptedVariants[]`) and `type: "mcq"`.');
 
+  const sw = seed.strategyWeek || { card_id: lr.examType === 'ielts_long' ? 'I-R-01' : 'T-P7-01', q_type: lr.examType === 'ielts_long' ? 'TFNG' : 'paraphrase', weak_traps: [] };
+  const weakTrapsStr = Array.isArray(sw.weak_traps) && sw.weak_traps.length ? sw.weak_traps.join(', ') : '(balanced mix)';
+
   return `# Weekend Deep Pack Generation Prompts (${seed.date} · Tier ${seed.difficultyTier || 1})
 
-> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`; W2/W5 v6.1+)
+> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`; W2/W5 v6.2 Strategy Layer)
 > Full Schema & JSON Skeleton Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\` (§4)
 > **Output JSON Top-Level Contract**: \`{ "longReadings": [ ... ], "longListenings": [ ... ] }\`
 
@@ -824,6 +879,13 @@ export function buildWeekendPromptMarkdown(seed) {
 1. **ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN**: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars.
 2. **STRICT ACCENT & LEXICAL ISOLATION**: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
 3. **W2 WEEKLY SPIRAL REVIEW**: Naturally weave at least 3 of these \`weekReviewWords\` across the long reading & listening and list the used ones in \`weekReviewWords[]\`: ${Array.isArray(seed.weekReviewWords) && seed.weekReviewWords.length ? seed.weekReviewWords.join(', ') : '(none)'}.
+4. **EXAM STRATEGY LAYER (v6.2)**:
+   - Weekly Focus Strategy Card: \`${sw.card_id}\` (\`q_type: ${sw.q_type}\`) · User Weak Traps to Emphasize: ${weakTrapsStr}.
+   - Valid \`trap_type\` enum (13 values): \`paraphrase | verbatim_lure | similar_sound | self_correction | not_given_overreach | extreme_word | partial_match | wrong_speaker | wrong_time | opposite | word_limit | grammar_fit | time_pressure\`.
+   - At least **70%** of questions in the matching module should tag \`strategy_card_id: "${sw.card_id}"\` (others may tag another valid card ID from \`data/strategy_cards.json\`).
+   - Every question MUST include: \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\` (sum ≈ \`time_limit_min * 60\`), and for MCQ/TFNG include \`distractor_rationale: [{ "option_idx": 0, "why_tempting_zh": "..." }]\` (exact count = \`options.length - 1\`, one per wrong option).
+   - If the correct answer uses synonym paraphrase, include \`paraphrase_pair: { "text_quote": "<verbatim from passage>", "option_phrase": "<from correct option>" }\`.
+   - For TFNG where answer is \`NOT GIVEN\`, \`ng_reason_zh\` is REQUIRED (and \`evidenceQuote\` may be empty); for all non-NG reading answers, \`evidenceQuote\` (or \`evidenceRefs\`) is REQUIRED.
 
 ---
 
@@ -837,8 +899,8 @@ export function buildWeekendPromptMarkdown(seed) {
   SPEC: ${readSpec}
   EXACT FIELD NAMES (STRICT — Validator & Frontend will reject mismatched keys):
   - Top-level item: \`title\`, \`examType\`, \`level\`, \`time_limit_min\`, \`est_minutes\`, \`weekReviewWords\`, \`passages: [{ "label": "...", "paragraphs": ["..."] }]\`, \`paragraphGistsZh: ["..."]\`, \`questions: [...]\`, \`keySentences: [{ "sentence": "...", "zh": "...", "grammar": "...", "tip": "..." }]\`.
-  - Every question in \`questions[]\`: \`id\` (e.g. \`"Q1"\`), \`type\` (\`"mcq" | "tfng" | "match_heading" | "multi_passage"\`), \`prompt\` (the question text—NOT \`question\`), \`options\` (array of >= 3 strings), \`answerIndex\` (0-based integer), \`evidenceQuote\` (verbatim substring), \`explanationZh\`, \`evidenceBreakdown\`.
-  - \`evidenceQuote\`, \`evidenceRefs[].quote\`, and \`keySentences[].sentence\` MUST be exact verbatim substrings from \`passages[].paragraphs[]\`.
+  - Every question in \`questions[]\`: \`id\` (e.g. \`"Q1"\`), \`type\` (\`"mcq" | "tfng" | "match_heading" | "multi_passage"\`), \`prompt\` (the question text—NOT \`question\`), \`options\` (array of >= 3 strings), \`answerIndex\` (0-based integer), \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\`, \`distractor_rationale\`, optional \`paraphrase_pair\`, \`ng_reason_zh\` (required if NG), \`evidenceQuote\` (verbatim substring), \`explanationZh\`, \`evidenceBreakdown\`.
+  - \`evidenceQuote\`, \`evidenceRefs[].quote\`, \`paraphrase_pair.text_quote\`, and \`keySentences[].sentence\` MUST be exact verbatim substrings from \`passages[].paragraphs[]\`.
 
 ---
 
@@ -856,8 +918,8 @@ export function buildWeekendPromptMarkdown(seed) {
   SPEC: ${listenSpec}
   EXACT FIELD NAMES (STRICT — Validator & Frontend will reject mismatched keys):
   - Top-level item: \`title\`, \`examType\`, \`level\`, \`est_minutes\`, \`weekReviewWords\`, \`sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [{ "name": "...", "role": "...", "accent": "en-US|en-GB|en-AU" }], "segments": [{ "seg_id": "s1", "speaker": "...", "text": "...", "zh": "..." }], "questions": [...] }]\`, \`xray_highlights: [{ "seg_id": "s1", "type": "signpost|trap", "exact_quote": "...", "tip_zh": "..." }]\`, \`keySentences\`.
-  - Every \`type: "blank"\` question: \`id\`, \`type: "blank"\`, \`prompt\` (containing \`___\`), \`answerText\` (primary answer), \`acceptedVariants\` (array of acceptable string variants), \`explanationZh\`.
-  - Every \`type: "mcq"\` question: \`id\`, \`type: "mcq"\`, \`prompt\`, \`options\` (>= 3 strings), \`answerIndex\` (0-based integer), \`explanationZh\`.
+  - Every \`type: "blank"\` question: \`id\`, \`type: "blank"\`, \`prompt\` (containing \`___\`), \`answerText\` (primary answer), \`acceptedVariants\` (array of acceptable string variants), \`strategy_card_id\`, \`trap_type\`, \`explanationZh\`.
+  - Every \`type: "mcq"\` question: \`id\`, \`type: "mcq"\`, \`prompt\`, \`options\` (>= 3 strings), \`answerIndex\` (0-based integer), \`strategy_card_id\`, \`trap_type\`, \`distractor_rationale\`, \`explanationZh\`.
 `;
 }
 

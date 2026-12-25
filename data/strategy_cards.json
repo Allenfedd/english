@@ -1,0 +1,1626 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25",
+  "trap_types": [
+    {
+      "id": "paraphrase",
+      "label_zh": "同義替換",
+      "desc_zh": "正確答案改用同義詞，沒有照抄原文"
+    },
+    {
+      "id": "verbatim_lure",
+      "label_zh": "原文照抄誘答",
+      "desc_zh": "錯誤選項照抄原文用字，誘人誤選"
+    },
+    {
+      "id": "similar_sound",
+      "label_zh": "相似音陷阱",
+      "desc_zh": "選項發音與題目相近但語意無關"
+    },
+    {
+      "id": "self_correction",
+      "label_zh": "改口／自我修正",
+      "desc_zh": "說話者先講一個資訊隨後改口推翻"
+    },
+    {
+      "id": "not_given_overreach",
+      "label_zh": "腦補過度推論",
+      "desc_zh": "用常識補上原文沒寫的比較或因果"
+    },
+    {
+      "id": "extreme_word",
+      "label_zh": "極端限定詞",
+      "desc_zh": "all/never/only 等字讓範圍與原文不符"
+    },
+    {
+      "id": "partial_match",
+      "label_zh": "只對一半",
+      "desc_zh": "選項前半符合原文但後半細節錯誤"
+    },
+    {
+      "id": "wrong_speaker",
+      "label_zh": "張冠李戴",
+      "desc_zh": "內容其實是另一位說話者說的"
+    },
+    {
+      "id": "wrong_time",
+      "label_zh": "時態／順序錯位",
+      "desc_zh": "混淆原訂計畫、現況與最終決定"
+    },
+    {
+      "id": "opposite",
+      "label_zh": "正反顛倒",
+      "desc_zh": "否定詞或反義詞導致意思完全相反"
+    },
+    {
+      "id": "word_limit",
+      "label_zh": "字數／單複數拼字",
+      "desc_zh": "超過字數上限、漏 s 或拼錯字"
+    },
+    {
+      "id": "grammar_fit",
+      "label_zh": "詞性／文法不合",
+      "desc_zh": "填入後結構或詞性與空格前後衝突"
+    },
+    {
+      "id": "time_pressure",
+      "label_zh": "超時亂猜",
+      "desc_zh": "時間壓力下未讀完而倉促作答"
+    }
+  ],
+  "cards": [
+    {
+      "id": "T-P2-01",
+      "exam": "TOEIC",
+      "section": "listening",
+      "part": "Part 2",
+      "q_type": "indirect_response",
+      "title_zh": "Part 2：間接回答怎麼秒殺",
+      "core_rule_zh": "高分題正解常不直接答 Yes/No，而是轉介、反問或給前提條件。",
+      "time_budget_sec": 22,
+      "steps_zh": [
+        "① 鎖定開頭 2 字（Wh- 疑問詞或助動詞），先決定題目在問什麼。",
+        "② 聽到照抄題目關鍵字的選項先降權，留意語意是否答非所問。",
+        "③ 遇到反問、「我得問主管」、「檔案剛寄出」等合理回應直接保留。",
+        "④ 三選一用刪去法：刪掉 2 個明顯離題的，剩下的就是間接正解。"
+      ],
+      "decision_tree": [
+        {
+          "q": "開頭是 Wh- 疑問詞嗎？",
+          "yes": "先刪掉以 Yes/No 開頭的選項",
+          "no": "next"
+        },
+        {
+          "q": "選項合理推進了對話（轉介／反問／條件）嗎？",
+          "yes": "高機率為正解",
+          "no": "檢查是否為照抄字陷阱"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "verbatim_lure",
+          "example_text": "Q: Did you finalize the venue for the workshop?",
+          "example_statement": "(A) The final train leaves at six.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "借 finalize 誘導出 final train，語意與場地無關。"
+        },
+        {
+          "trap_type": "paraphrase",
+          "example_text": "Q: Has the printer on the third floor been repaired?",
+          "example_statement": "(B) Ask Dana; she called the technician this morning.",
+          "answer": "CORRECT",
+          "how_to_spot_zh": "沒有說 Yes/No，但轉介給負責聯絡技師的人，最符合職場真實回應。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Audio Q1: Why was the shipment to Osaka delayed? (A) By air freight tomorrow. (B) Customs requested extra paperwork. (C) Yes, it arrived early. | Audio Q2: Could you review the draft contract before noon? (A) I am in client meetings all morning. (B) The contract is on the desk. (C) We signed it last year.",
+        "statements": [
+          {
+            "text": "Q1 正解是 (B) 還是 (A)？",
+            "answer": "(B)",
+            "evidence_quote": "Customs requested extra paperwork.",
+            "reasoning_zh": "Why 問原因，(B) 雖沒說 Because 但直接給出海關補件原因。"
+          },
+          {
+            "text": "Q2 哪個是合理的間接婉拒？",
+            "answer": "(A)",
+            "evidence_quote": "I am in client meetings all morning.",
+            "reasoning_zh": "不直接說 No，而是用整個上午都在開會暗示沒空。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有抓到問句前 2 個字嗎？",
+        "有沒有因為沒聽到 Yes/No 就漏選正解？"
+      ],
+      "linked_grammar": [
+        "G01",
+        "G18"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 4,
+        "min_trap_mix": {
+          "verbatim_lure": 3,
+          "paraphrase": 3,
+          "wrong_time": 2
+        }
+      }
+    },
+    {
+      "id": "T-P2-02",
+      "exam": "TOEIC",
+      "section": "listening",
+      "part": "Part 2",
+      "q_type": "similar_sound",
+      "title_zh": "Part 2：相似音與同字根陷阱",
+      "core_rule_zh": "選項出現跟題目發音極像或同字根的字，八成是考官設的音韻誘答。",
+      "time_budget_sec": 22,
+      "steps_zh": [
+        "① 聽題目時記「整體意思」，不要只抓單一發音。",
+        "② 選項冒出與題目押韻或同音字（如 copy/coffee、staff/stuff）立刻打叉。",
+        "③ 聽見同一個字換詞性硬湊（如 order 訂單 vs. in order 整齊）立刻警覺。",
+        "④ 優先選「沒重複原字、但邏輯接得上」的選項。"
+      ],
+      "decision_tree": [
+        {
+          "q": "選項出現與題目發音相近的字嗎？",
+          "yes": "先驗證整句意思是否答非所問",
+          "no": "next"
+        },
+        {
+          "q": "整句語意能自然接續原問句嗎？",
+          "yes": "保留",
+          "no": "判為 similar_sound 陷阱直接刪除"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "similar_sound",
+          "example_text": "Q: Where should I store these extra brochures?",
+          "example_statement": "(A) The corner store closes at nine.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "題目 store 是動詞「存放」，選項換成名詞「商店」。"
+        },
+        {
+          "trap_type": "similar_sound",
+          "example_text": "Q: Is the branch manager attending the briefing?",
+          "example_statement": "(B) Bring the receipt to accounting.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "用 briefing 的近似音 bring 干擾，內容毫無關聯。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Audio Q1: Did you check the boardroom projector? (A) I was bored during the lecture. (B) Yes, the HDMI cable works fine. (C) Please project the sales chart. | Audio Q2: When is the lease renewal due? (A) At least ten copies. (B) By the end of October. (C) She is a new hire.",
+        "statements": [
+          {
+            "text": "Q1 哪個選項利用相似音 bored 設陷阱？",
+            "answer": "(A)",
+            "evidence_quote": "I was bored during the lecture.",
+            "reasoning_zh": "boardroom 與 bored 同音干擾，正解為 (B)。"
+          },
+          {
+            "text": "Q2 哪個選項是唯一回答 When 的正解？",
+            "answer": "(B)",
+            "evidence_quote": "By the end of October.",
+            "reasoning_zh": "(A) 玩 lease/least 諧音、(C) 玩 renewal/new 同字根。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有把同音但離題的選項第一時間刪掉嗎？",
+        "我有確認整句語意而非單字聲音嗎？"
+      ],
+      "linked_grammar": [
+        "G09"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 4,
+        "min_trap_mix": {
+          "similar_sound": 4,
+          "verbatim_lure": 2,
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "T-P34-01",
+      "exam": "TOEIC",
+      "section": "listening",
+      "part": "Part 3/4",
+      "q_type": "preview_questions",
+      "title_zh": "Part 3/4：空檔預讀與順序定位",
+      "core_rule_zh": "利用朗讀前 3 題的時間先看下一組題幹關鍵字，3 題答案多依對話順序出現。",
+      "time_budget_sec": 28,
+      "steps_zh": [
+        "① 上一組播完 3 秒內填完答案，立刻跳讀下一組 3 個題幹。",
+        "② 只抓「誰（man/woman）＋問什麼（problem/next/why）」，不逐字唸選項。",
+        "③ 聽音檔時眼睛停在對應題號，答案通常照第 1→2→3 題順序落地。",
+        "④ 某題漏聽就立刻放手跟緊下一題，絕不拖累整組 3 題。"
+      ],
+      "decision_tree": [
+        {
+          "q": "音檔開始前已看完 3 題題幹嗎？",
+          "yes": "邊聽邊照順序鎖定對應資訊",
+          "no": "先掃第 1 題的對象與問題類型"
+        },
+        {
+          "q": "對話講到下一段但上一題沒聽到？",
+          "yes": "先標記猜一格，立刻跟進下一題",
+          "no": "按順序收網"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "wrong_speaker",
+          "example_text": "Woman: I can email the supplier. Man: Actually, I will update the inventory sheet.",
+          "example_statement": "Q: What will the woman do next? (A) Update the inventory sheet.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "更新庫存表是男士要做，題目問的是女士。"
+        },
+        {
+          "trap_type": "self_correction",
+          "example_text": "We planned to meet in Room 4B, wait—that room is being painted, so let's use 2A.",
+          "example_statement": "Q: Where will the meeting take place? (A) Room 4B.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "聽到 wait/actually/instead 後才是最終正解。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Man: Hi Priya, our delivery van broke down near the harbor, so the catering trays will arrive forty minutes late. Woman: Thanks for calling ahead. The keynote starts at two, so guests can grab coffee first. Could you text me once the driver passes Elm Street? Man: Sure, I will send a message right away.",
+        "statements": [
+          {
+            "text": "Q1: What problem does the man report?",
+            "answer": "A vehicle delayed the food delivery",
+            "evidence_quote": "our delivery van broke down near the harbor",
+            "reasoning_zh": "第 1 句直接交代問題，選項將 delivery van broke down 改寫。"
+          },
+          {
+            "text": "Q2: What does the woman ask the man to do?",
+            "answer": "Send a text update on location",
+            "evidence_quote": "Could you text me once the driver passes Elm Street?",
+            "reasoning_zh": "落在對話後半段，照順序緊接第 1 題出現。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有在音檔開播前看清題目問男士還是女士嗎？",
+        "漏聽時我有果斷放手不連環爆嗎？"
+      ],
+      "linked_grammar": [
+        "G01",
+        "G06"
+      ],
+      "drill_spec": {
+        "q_count": 9,
+        "time_limit_min": 6,
+        "min_trap_mix": {
+          "wrong_speaker": 3,
+          "self_correction": 3,
+          "paraphrase": 3
+        }
+      }
+    },
+    {
+      "id": "T-P34-02",
+      "exam": "TOEIC",
+      "section": "listening",
+      "part": "Part 3/4",
+      "q_type": "graphic_match",
+      "title_zh": "Part 3/4：圖表題雙欄連動鎖定",
+      "core_rule_zh": "先看圖表欄位標題與選項差異，聽的時候只盯著「沒寫在選項裡的那一欄」。",
+      "time_budget_sec": 30,
+      "steps_zh": [
+        "① 預讀時先看「哪一題搭配圖表」，確認選項給的是左欄還是右欄。",
+        "② 反向推斷音檔一定會唸出「另一欄」的線索（如日期、價格或樓層）。",
+        "③ 聽見線索立刻在圖表橫向對照，找出對應答案。",
+        "④ 小心說話者先提舊價格／舊日期又改口換另一列。"
+      ],
+      "decision_tree": [
+        {
+          "q": "選項列出的是圖表右欄名稱嗎？",
+          "yes": "耳朵專心抓左欄數字／時間／條件",
+          "no": "反之亦然，抓另一欄"
+        },
+        {
+          "q": "音檔出現兩個圖表數字？",
+          "yes": "確認哪個被保留、哪個被排除",
+          "no": "直接對應圖表列"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "self_correction",
+          "example_text": "The $45 pass covers weekdays, oh wait, I need weekend access, so I'll take the $60 tier.",
+          "example_statement": "Selected plan: Weekday Basic ($45)",
+          "answer": "TRAP",
+          "how_to_spot_zh": "先報 $45 隨後因週末需求改選 $60 列。"
+        },
+        {
+          "trap_type": "wrong_time",
+          "example_text": "Last month we ran the Tuesday workshop, and this month we shifted to Thursday.",
+          "example_statement": "Current workshop day: Tuesday",
+          "answer": "TRAP",
+          "how_to_spot_zh": "Tuesday 是上個月舊排程，本月已改至 Thursday。"
+        }
+      ],
+      "worked_example": {
+        "passage": "[Chart: Booth A - $300 - Near Entrance | Booth B - $420 - Corner Spot | Booth C - $550 - Main Stage] Woman: We booked the corner spot last year, which worked well, but our marketing budget was trimmed this quarter. We cannot spend over four hundred dollars. Man: Then let's reserve the one closest to the doors before it sells out.",
+        "statements": [
+          {
+            "text": "Look at the graphic. Which booth will the speakers reserve?",
+            "answer": "Booth A",
+            "evidence_quote": "We cannot spend over four hundred dollars.",
+            "reasoning_zh": "預算上限 $400 加上靠近入口，鎖定 $300 的 Booth A。"
+          },
+          {
+            "text": "為什麼 Booth B 是陷阱？",
+            "answer": "去年用過但今年超預算",
+            "evidence_quote": "We booked the corner spot last year",
+            "reasoning_zh": "屬 wrong_time 陷阱，去年用的不代表今年訂的。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有先看選項對應圖表哪一欄嗎？",
+        "我有排除掉過去式或超預算的舊選項嗎？"
+      ],
+      "linked_grammar": [
+        "G01",
+        "G14"
+      ],
+      "drill_spec": {
+        "q_count": 6,
+        "time_limit_min": 5,
+        "min_trap_mix": {
+          "self_correction": 2,
+          "wrong_time": 2,
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "T-P34-03",
+      "exam": "TOEIC",
+      "section": "listening",
+      "part": "Part 3/4",
+      "q_type": "speaker_intent",
+      "title_zh": "Part 3/4：說話意圖題看前後文",
+      "core_rule_zh": "問「為什麼他說 X」絕對不能照字面選，要看「前一句提議＋後一句結果」。",
+      "time_budget_sec": 30,
+      "steps_zh": [
+        "① 預讀看到引號句（What does the speaker mean when she says '...'），記住那句話。",
+        "② 聽見引號句前 1 句的請求或難題，就能預判引號句是婉拒、同意還是提醒。",
+        "③ 聽完引號句後 1 句的動作，驗證說話者的真實意圖。",
+        "④ 優先刪掉「只翻譯引號字面意思」的選項。"
+      ],
+      "decision_tree": [
+        {
+          "q": "選項只是把引號句換字直譯嗎？",
+          "yes": "高機率為 verbatim_lure 陷阱",
+          "no": "next"
+        },
+        {
+          "q": "選項描述的是「語用功能」（婉拒／催促／表達驚訝／同意）嗎？",
+          "yes": "比對前後文確認即為正解",
+          "no": "再檢查語境"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "verbatim_lure",
+          "example_text": "Man: Can we add two more slides? Woman: We only have five minutes before the client logs on.",
+          "example_statement": "Intent: She wants to check the clock.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "提時間不是要看錶，而是婉拒「現在來不及加投影片」。"
+        },
+        {
+          "trap_type": "opposite",
+          "example_text": "Woman: Isn't the courier supposed to pick this up at three? Man: They moved pickup to five.",
+          "example_statement": "Intent: She thinks the courier arrived early.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "她是在確認原定時間並表達疑惑，與早到相反。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Man: Should I rent an extra microphone for the Q&A session? Woman: The auditorium only seats twenty people. Man: Good point—I will cancel the rental order then.",
+        "statements": [
+          {
+            "text": "Why does the woman say, 'The auditorium only seats twenty people'?",
+            "answer": "To indicate an extra microphone is unnecessary",
+            "evidence_quote": "Good point—I will cancel the rental order then.",
+            "reasoning_zh": "下一句男士決定取消租借，證實女士意圖為「不需要」。"
+          },
+          {
+            "text": "為什麼「抱怨場地太小」是錯的？",
+            "answer": "過度腦補語氣",
+            "evidence_quote": "The auditorium only seats twenty people.",
+            "reasoning_zh": "前後文聚焦設備需求，並無抱怨座位不足。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有聽引號句的前一句與後一句嗎？",
+        "我有刪掉純字面翻譯的選項嗎？"
+      ],
+      "linked_grammar": [
+        "G18",
+        "G19"
+      ],
+      "drill_spec": {
+        "q_count": 6,
+        "time_limit_min": 5,
+        "min_trap_mix": {
+          "verbatim_lure": 2,
+          "paraphrase": 2,
+          "opposite": 2
+        }
+      }
+    },
+    {
+      "id": "T-P5-01",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 5",
+      "q_type": "pos_shortcut",
+      "title_zh": "Part 5：詞性題 5 秒秒殺法",
+      "core_rule_zh": "四個選項是同字根不同詞性時，先看空格前後 2 個字判斷結構，不必讀完長句。",
+      "time_budget_sec": 15,
+      "steps_zh": [
+        "① 先掃 4 個選項：若為同字根詞性變化（如 inform/information/informative），直接走文法捷徑。",
+        "② 看空格左邊（冠詞/所有格/介係詞/be動詞）與右邊（名詞/動詞/受詞）。",
+        "③ 套用黃金位置：冠詞＋___＋名詞→形容詞；及物動詞＋___＋名詞→確認名詞或副詞。",
+        "④ 選完花 2 秒確認主詞動詞完整、不缺主動詞即可跳下一題。"
+      ],
+      "decision_tree": [
+        {
+          "q": "4 個選項是同字根不同詞性嗎？",
+          "yes": "直接看空格前後 2 字判詞性",
+          "no": "改讀整句語意（字彙題）"
+        },
+        {
+          "q": "空格左邊是冠詞／所有格，右邊無名詞？",
+          "yes": "填名詞",
+          "no": "若右邊有名詞，通常填形容詞或複合名詞"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "grammar_fit",
+          "example_text": "The board reached a ___ agreement after three hours.",
+          "example_statement": "(A) mutually (B) mutual (C) mutuality",
+          "answer": "B (mutual)",
+          "how_to_spot_zh": "冠詞 a 與名詞 agreement 之間需填形容詞，副詞 mutually 無法直接修飾名詞。"
+        },
+        {
+          "trap_type": "grammar_fit",
+          "example_text": "Sales grew ___ faster than our Q2 forecast.",
+          "example_statement": "(A) significance (B) significant (C) significantly",
+          "answer": "C (significantly)",
+          "how_to_spot_zh": "修飾比較級副詞 faster 必須用副詞 significantly。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Item 1: All lab visitors must follow the safety ___ posted by the door. (A) instruct (B) instructions (C) instructive (D) instructively | Item 2: The updated software runs ___ on older laptops. (A) reliability (B) reliable (C) reliably (D) rely",
+        "statements": [
+          {
+            "text": "Item 1 正解為何？",
+            "answer": "(B) instructions",
+            "evidence_quote": "follow the safety ___ posted by the door",
+            "reasoning_zh": "the safety 後缺複數名詞作 follow 受詞，posted 為後位修飾分詞。"
+          },
+          {
+            "text": "Item 2 正解為何？",
+            "answer": "(C) reliably",
+            "evidence_quote": "runs ___ on older laptops",
+            "reasoning_zh": "修飾一般動詞 runs 需用副詞 reliably。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有先看選項再決定要不要讀整句嗎？",
+        "這題有控制在 15 秒內嗎？"
+      ],
+      "linked_grammar": [
+        "G09",
+        "G07"
+      ],
+      "drill_spec": {
+        "q_count": 10,
+        "time_limit_min": 4,
+        "min_trap_mix": {
+          "grammar_fit": 6,
+          "paraphrase": 2,
+          "wrong_time": 2
+        }
+      }
+    },
+    {
+      "id": "T-P5-02",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 5",
+      "q_type": "part5_triage",
+      "title_zh": "Part 5：題型分流與 20 秒止血",
+      "core_rule_zh": "文法題 10 秒拿分、字彙題 25 秒決斷；卡住超時果斷猜並跳過，守住 Part 7。",
+      "time_budget_sec": 20,
+      "steps_zh": [
+        "① 3 秒辨題：同字根＝詞性題；時態/介係詞/連接詞＝結構題；4 個不同單字＝字彙題。",
+        "② 字彙題先找「搭配詞（動詞＋受詞／形容詞＋名詞）」與轉折訊號（although/however）。",
+        "③ 刪掉 2 個明顯搭配不合的選項後，在剩下 2 個中依語境語域決斷。",
+        "④ 單題超過 25 秒還沒頭緒，立刻猜並做記號，絕不犧牲後面 Part 7。"
+      ],
+      "decision_tree": [
+        {
+          "q": "4 個選項意思完全不同嗎？",
+          "yes": "進字彙題流程：抓主受詞搭配與轉折詞",
+          "no": "走文法結構秒殺"
+        },
+        {
+          "q": "思考超過 25 秒仍剩 2 選 1？",
+          "yes": "依搭配直覺選一個、做記號跳下一題",
+          "no": "確認後作答"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "grammar_fit",
+          "example_text": "___ the heavy snowfall, the regional rail line remained open.",
+          "example_statement": "(A) Although (B) Despite (C) Whereas",
+          "answer": "B (Despite)",
+          "how_to_spot_zh": "空格後是名詞片語 the heavy snowfall，不可用接子句的 Although。"
+        },
+        {
+          "trap_type": "time_pressure",
+          "example_text": "糾結兩個冷門副詞耗掉 75 秒。",
+          "example_statement": "導致 Part 7 最後 5 題來不及讀",
+          "answer": "TRAP",
+          "how_to_spot_zh": "Part 5 每題配分與 Part 7 相同，超時止血才能保總分。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Item 1: The committee will ___ the vendor proposals before Friday's vote. (A) evaluate (B) evaporate (C) elevate (D) evacuate | Item 2: Customers can exchange unopened items ___ thirty days of purchase. (A) among (B) within (C) while (D) during",
+        "statements": [
+          {
+            "text": "Item 1 用搭配詞怎麼秒選？",
+            "answer": "(A) evaluate",
+            "evidence_quote": "the vendor proposals before Friday's vote",
+            "reasoning_zh": "投票前「評估提案」固定搭配 evaluate proposals。"
+          },
+          {
+            "text": "Item 2 為什麼選 within 而非 during？",
+            "answer": "(B) within",
+            "evidence_quote": "___ thirty days of purchase",
+            "reasoning_zh": "within + 時間段 + of + 事件表「在期限內」。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我做完 30 題 Part 5 有控制在 10 分鐘內嗎？",
+        "卡題時我有按紅燈果斷跳過嗎？"
+      ],
+      "linked_grammar": [
+        "G11",
+        "G10"
+      ],
+      "drill_spec": {
+        "q_count": 10,
+        "time_limit_min": 5,
+        "min_trap_mix": {
+          "grammar_fit": 4,
+          "paraphrase": 3,
+          "time_pressure": 3
+        }
+      }
+    },
+    {
+      "id": "T-P6-01",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 6",
+      "q_type": "sentence_insertion",
+      "title_zh": "Part 6：句子插入看代名詞與銜接",
+      "core_rule_zh": "不要整篇重讀！只看空格「前 1 句＋後 1 句」，抓代名詞指涉與轉折邏輯。",
+      "time_budget_sec": 35,
+      "steps_zh": [
+        "① 遇到整句插入題，先把眼睛鎖在空格正前一句與正後一句。",
+        "② 圈出選項中的指涉詞（this/these/they/such/it）與轉折詞（However/Therefore/In addition）。",
+        "③ 檢查選項裡的指涉詞在「前一句」找不找得到對應名詞；找不到直接刪。",
+        "④ 把候選句塞進去默讀「前→中→後」，確認後一句的代名詞或因果也接得順。"
+      ],
+      "decision_tree": [
+        {
+          "q": "選項裡有 this/these/they 等指涉詞嗎？",
+          "yes": "回前一句找對應對象，沒有就淘汰",
+          "no": "next"
+        },
+        {
+          "q": "插入後，後一句的語氣轉折或主題連貫嗎？",
+          "yes": "正解",
+          "no": "檢查是否為離題細節"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "partial_match",
+          "example_text": "前句講「系統週六凌晨維護」，後句講「屆時無法登入」。",
+          "example_statement": "插入句：Our customer service won an award in May.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "同屬公司主題但打斷「維護→無法登入」的因果鏈。"
+        },
+        {
+          "trap_type": "wrong_time",
+          "example_text": "前句為未來式通知（will launch next week），選項用過去式（customers loved it last month）。",
+          "example_statement": "時態與段落時間軸衝突",
+          "answer": "TRAP",
+          "how_to_spot_zh": "尚未上線的服務不可能上個月就獲好評。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Starting May 1, our warehouse will switch to reusable shipping crates for all regional orders. [ ___ ] As a result, drivers will collect empty crates during each weekly drop-off. Please stack them near the loading bay.",
+        "statements": [
+          {
+            "text": "填入 (A) These containers can be folded flat after unloading. 或 (B) Fuel prices rose slightly last winter.？",
+            "answer": "(A)",
+            "evidence_quote": "switch to reusable shipping crates",
+            "reasoning_zh": "These containers 精準回指前句 crates，且順接後句司機回收。"
+          },
+          {
+            "text": "後句的 them 指的是什麼？",
+            "answer": "empty crates",
+            "evidence_quote": "drivers will collect empty crates",
+            "reasoning_zh": "代名詞指涉鏈（crates → These containers → empty crates → them）完全閉合。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有檢查插入句前後的代名詞指涉嗎？",
+        "我有核對插入句的時態是否與上下文一致嗎？"
+      ],
+      "linked_grammar": [
+        "G12",
+        "G11"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 6,
+        "min_trap_mix": {
+          "partial_match": 3,
+          "wrong_time": 2,
+          "grammar_fit": 3
+        }
+      }
+    },
+    {
+      "id": "T-P7-01",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 7",
+      "q_type": "paraphrase_mcq",
+      "title_zh": "Part 7：同義替換辨識與防照抄",
+      "core_rule_zh": "多益高分正解幾乎都是同義改寫；選項如果整塊照抄原文關鍵字，反而要提高警覺。",
+      "time_budget_sec": 55,
+      "steps_zh": [
+        "① 先看題目定位關鍵詞（人名、日期、數字、專有名詞）回文掃讀。",
+        "② 讀懂定位句的「核心意思」，不要只做字面配對。",
+        "③ 看到照抄原文片語的選項，立刻檢查主詞、否定或時間是否被偷換。",
+        "④ 尋找把動詞換名詞、具體換抽象的同義改寫（如 free of charge → complimentary）。"
+      ],
+      "decision_tree": [
+        {
+          "q": "選項幾乎照抄原文 3 個以上實詞？",
+          "yes": "先檢查主詞／時間／否定是否偷換",
+          "no": "next"
+        },
+        {
+          "q": "選項用不同字完整表達了定位句的核心意思？",
+          "yes": "優先鎖定為正解",
+          "no": "檢查是否只對一半"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "verbatim_lure",
+          "example_text": "Original: The renovation will not disrupt weekday classes.",
+          "example_statement": "Option: Weekday classes will be disrupted by the renovation.",
+          "answer": "TRAP",
+          "how_to_spot_zh": "幾乎照抄所有單字，卻偷偷拿掉 not 造成正反顛倒。"
+        },
+        {
+          "trap_type": "paraphrase",
+          "example_text": "Original: Applicants must hold a valid driver's license and speak fluent Spanish.",
+          "example_statement": "Option: Bilingual driving candidates are required.",
+          "answer": "CORRECT",
+          "how_to_spot_zh": "將 speak fluent Spanish 改寫成 Bilingual，語意完全等價。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Memo: Due to rising utility costs, Greenleaf Bakery will shorten its weekday hours starting June 10. Instead of staying open until 8:00 P.M., all retail counters will close at 6:30 P.M. However, online pre-orders for wedding cakes will remain unaffected and can still be picked up until 7:30 P.M. at the side window.",
+        "statements": [
+          {
+            "text": "Why is Greenleaf Bakery adjusting its schedule?",
+            "answer": "Operating expenses have increased.",
+            "evidence_quote": "Due to rising utility costs",
+            "reasoning_zh": "將 rising utility costs 同義替換為 Operating expenses have increased。"
+          },
+          {
+            "text": "選項 'Online cake orders will close at 6:30 P.M.' 屬於哪種陷阱？",
+            "answer": "verbatim_lure + partial_match",
+            "evidence_quote": "online pre-orders for wedding cakes will remain unaffected",
+            "reasoning_zh": "混用 6:30 P.M. 原文字眼，但線上蛋糕訂單不受影響。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有把原文與正解的同義替換組配對出來嗎？",
+        "我有警惕整塊照抄原文的選項嗎？"
+      ],
+      "linked_grammar": [
+        "G04",
+        "G11"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 10,
+        "min_trap_mix": {
+          "paraphrase": 4,
+          "verbatim_lure": 2,
+          "opposite": 2
+        }
+      }
+    },
+    {
+      "id": "T-P7-02",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 7",
+      "q_type": "not_true_elimination",
+      "title_zh": "Part 7：NOT / EXCEPT 刪去法",
+      "core_rule_zh": "看到 NOT / EXCEPT 立刻畫大圈，用「三點打勾刪去法」在原文找出 3 個有出現的項目。",
+      "time_budget_sec": 65,
+      "steps_zh": [
+        "① 題幹看到 NOT 或 EXCEPT，立刻提醒自己「找沒提到或寫錯的那 1 個」。",
+        "② 把 4 個選項的關鍵詞並排記住，一次回原文掃描（特別注意條列清單）。",
+        "③ 原文有對應到就在該選項旁打勾淘汰，切忌找到 1 個對的就興奮誤選。",
+        "④ 剩下最後 1 個沒被勾掉的選項，快速確認它真的沒寫或與原文矛盾。"
+      ],
+      "decision_tree": [
+        {
+          "q": "已在原文找到 3 個選項的對應證據？",
+          "yes": "第 4 個即為 NOT 正解",
+          "no": "回文章條列／括號／附註再掃一次"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "opposite",
+          "example_text": "題目問 What is NOT included in the package?",
+          "example_statement": "誤選第一個在文中看到的 included 項目",
+          "answer": "TRAP",
+          "how_to_spot_zh": "沒看清 NOT，把正確細節當答案選掉。"
+        },
+        {
+          "trap_type": "partial_match",
+          "example_text": "原文說「提供機場接送（限 VIP 會員）」",
+          "example_statement": "選項說「所有房客免費享機場接送」",
+          "answer": "CORRECT (as NOT true)",
+          "how_to_spot_zh": "限制條件被偷換成「所有房客」，因此該項為 NOT true。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Annual Tech Summit Registration includes full access to all keynote talks, digital slide downloads, and catered lunches on both days. Attendees who register before April 1 also receive a complimentary tote bag. Please note that hotel parking vouchers are sold separately at the front desk.",
+        "statements": [
+          {
+            "text": "What is NOT included in standard summit registration? (A) Keynote access (B) Slide downloads (C) Lunch (D) Hotel parking",
+            "answer": "(D) Hotel parking",
+            "evidence_quote": "hotel parking vouchers are sold separately at the front desk.",
+            "reasoning_zh": "(A)(B)(C) 均於首句逐一打勾淘汰，(D) 明確另售。"
+          },
+          {
+            "text": "為什麼 tote bag 也是容易誤判的條件點？",
+            "answer": "限 4 月 1 日前報名者",
+            "evidence_quote": "Attendees who register before April 1 also receive a complimentary tote bag.",
+            "reasoning_zh": "留意限定條件，避免忽略時間門檻。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有逐一勾掉 3 個確實存在的選項嗎？",
+        "我有檢查文末 Please note / 括號裡的小字嗎？"
+      ],
+      "linked_grammar": [
+        "G04",
+        "G14"
+      ],
+      "drill_spec": {
+        "q_count": 6,
+        "time_limit_min": 8,
+        "min_trap_mix": {
+          "opposite": 2,
+          "partial_match": 2,
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "T-P7-03",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 7",
+      "q_type": "multi_passage",
+      "title_zh": "Part 7：多篇閱讀跨文件拼圖",
+      "core_rule_zh": "答案藏在兩份文件的「橋接點」（人名、訂單號、日期、金額），先抓橋接鍵再對照。",
+      "time_budget_sec": 75,
+      "steps_zh": [
+        "① 先花 10 秒看 2–3 份文件的「標題＋寄收件人＋日期」，搞懂時間先後順序。",
+        "② 單篇題直接回對應文件拿分；遇到「某人要付多少／改哪班車」必為跨篇題。",
+        "③ 在文件 A 找到「橋接線索」（如訂單編號 #402 或會員等級 Gold）。",
+        "④ 拿橋接線索跳去文件 B/C 的表格或條款查出最終結果。"
+      ],
+      "decision_tree": [
+        {
+          "q": "單靠第一份文件能直接算出／看出答案嗎？",
+          "yes": "單篇題，直接驗證作答",
+          "no": "找出橋接鍵（姓名／日期／編號）跳另一份文件交叉比對"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "partial_match",
+          "example_text": "文件 1 說訂了 Standard 方案；文件 2 寫滿 5 人打 8 折。",
+          "example_statement": "只看文件 1 原價就選，忘記套用文件 2 的團體折扣",
+          "answer": "TRAP",
+          "how_to_spot_zh": "跨篇題一定同時用到兩邊資訊，只用一邊算出來多半是誘答。"
+        },
+        {
+          "trap_type": "wrong_time",
+          "example_text": "文件 1（3/1 寄出）說 3/10 開會；文件 2（3/8 公告）將會議延到 3/12。",
+          "example_statement": "選 3/10",
+          "answer": "TRAP",
+          "how_to_spot_zh": "永遠以日期較新的文件更新為準。"
+        }
+      ],
+      "worked_example": {
+        "passage": "[Doc 1: Invoice #882 - Client: Marco Lin - Plan: Pro Workshop - Qty: 1] [Doc 2: Email from Marco, May 4: I need to switch my May 12 workshop to the online livestream because my flight was rescheduled.] [Doc 3: Refund Policy: Switching from in-person to livestream at least 5 days before the event receives a $40 credit.]",
+        "statements": [
+          {
+            "text": "What is Marco Lin eligible to receive?",
+            "answer": "A $40 credit",
+            "evidence_quote": "Switching from in-person to livestream at least 5 days before the event receives a $40 credit.",
+            "reasoning_zh": "比對 Doc 2（5/4 寄信改 5/12，提前 8 天）＋ Doc 3（提前 5 天享 $40 抵用金）。"
+          },
+          {
+            "text": "本題的跨篇橋接鍵是哪兩個？",
+            "answer": "日期差（May 4 vs. May 12）與方案變更（in-person → livestream）",
+            "evidence_quote": "switch my May 12 workshop to the online livestream",
+            "reasoning_zh": "兩邊條件同時成立才觸發退款條款。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有先確認多份文件的日期先後嗎？",
+        "跨篇題我有確認兩份文件的證據都用到嗎？"
+      ],
+      "linked_grammar": [
+        "G11",
+        "G06"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 12,
+        "min_trap_mix": {
+          "partial_match": 3,
+          "wrong_time": 2,
+          "paraphrase": 3
+        }
+      }
+    },
+    {
+      "id": "T-P7-04",
+      "exam": "TOEIC",
+      "section": "reading",
+      "part": "Part 7",
+      "q_type": "time_triage",
+      "title_zh": "Part 7：時間分流與 90 秒止損",
+      "core_rule_zh": "單篇每題 55 秒、多篇 68 秒；卡死超 90 秒立刻猜並做記號，先搶送分題。",
+      "time_budget_sec": 60,
+      "steps_zh": [
+        "① 進入 Part 7 時確認剩餘分鐘數（目標 ≥ 55 分鐘）。",
+        "② 每篇先掃題目類型：細節定位題先拿，推論／NOT 題最後收。",
+        "③ 配速條變紅（超過單題預算）且還在二選一，立刻猜一個＋按 Flag 做記號。",
+        "④ 寫完最後一篇若有剩餘時間，只回頭救「已縮小成 2 選 1 的 Flag 題」。"
+      ],
+      "decision_tree": [
+        {
+          "q": "這題已花超過 90 秒仍在兩選項猶豫？",
+          "yes": "立即先猜、按 Flag 跳過",
+          "no": "繼續定位證據"
+        },
+        {
+          "q": "全卷寫完剩 3 分鐘？",
+          "yes": "只回看 Flag 題中剛才 2 選 1 的題目",
+          "no": "確保無任何空白題"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "time_pressure",
+          "example_text": "在第 170 題推論題硬撐 3 分鐘，導致最後三篇（15 題）全用猜的。",
+          "example_statement": "為 1 題賠掉 10 題基本分",
+          "answer": "TRAP",
+          "how_to_spot_zh": "最後三篇多篇閱讀裡常藏 4–5 題簡單細節題，一定要讀到最後。"
+        },
+        {
+          "trap_type": "verbatim_lure",
+          "example_text": "剩 10 秒慌張掃到一個跟題目長一樣的字就亂選。",
+          "example_statement": "時間壓力放大照抄字誘答命中率",
+          "answer": "TRAP",
+          "how_to_spot_zh": "穩定配速才能避開尾段慌張中陷阱。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Scenario: You have 18 minutes left and 3 multi-passage sets (15 questions) remaining. Question 187 is an inference question where options (B) and (D) both look plausible after 85 seconds of reading.",
+        "statements": [
+          {
+            "text": "此時最佳考場決策為何？",
+            "answer": "二選一先填、按 Flag，立刻進 188 題",
+            "evidence_quote": "after 85 seconds of reading",
+            "reasoning_zh": "剩下 15 題平均僅 72 秒／題，止損才能保住後面 14 題。"
+          },
+          {
+            "text": "交卷前 2 分鐘若仍有空白題該怎麼辦？",
+            "answer": "優先補滿所有空白題（不倒扣）",
+            "evidence_quote": "15 questions remaining",
+            "reasoning_zh": "多益答錯不倒扣，絕不可留白。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有嚴守 90 秒止損線嗎？",
+        "交卷前所有 Flag 題都有填答案、沒有留白嗎？"
+      ],
+      "linked_grammar": [
+        "G11"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 10,
+        "min_trap_mix": {
+          "time_pressure": 3,
+          "paraphrase": 3,
+          "verbatim_lure": 2
+        }
+      }
+    },
+    {
+      "id": "I-R-01",
+      "exam": "IELTS",
+      "section": "reading",
+      "part": "all",
+      "q_type": "TFNG",
+      "title_zh": "TFNG：False 和 Not Given 怎麼分",
+      "core_rule_zh": "False＝原文明確說相反；Not Given＝原文沒提到，或只提到一部分無法驗證。",
+      "time_budget_sec": 60,
+      "steps_zh": [
+        "① 圈出題目中的限定詞（all、only、always、比較級、數字、因果詞）。",
+        "② 用主題詞回原文定位，精讀定位句與前後各 1 句。",
+        "③ 套用判斷樹：意思一致→True；明確矛盾→False；找不到或無法驗證→Not Given。",
+        "④ 嚴禁動用背景常識補資訊；原文沒寫就是 Not Given。"
+      ],
+      "decision_tree": [
+        {
+          "q": "原文有談到題目的核心主題嗎？",
+          "no": "NOT GIVEN",
+          "yes": "next"
+        },
+        {
+          "q": "題目的限定詞（only／比較級／因果）原文能驗證嗎？",
+          "no": "NOT GIVEN",
+          "yes": "next"
+        },
+        {
+          "q": "題目陳述與原文意思一致嗎？",
+          "yes": "TRUE",
+          "no": "FALSE"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "not_given_overreach",
+          "example_text": "The harbour ferry carries roughly 70,000 commuters each weekday.",
+          "example_statement": "The harbour ferry is the busiest water route in the country.",
+          "answer": "NOT GIVEN",
+          "how_to_spot_zh": "原文只給人數，沒跟其他路線比較，「最忙」無法驗證。"
+        },
+        {
+          "trap_type": "extreme_word",
+          "example_text": "Most commuters now tap their smartphones at the turnstile.",
+          "example_statement": "All commuters now pay using smartphones.",
+          "answer": "FALSE",
+          "how_to_spot_zh": "原文說 most，題目說 all，範圍明確矛盾，判為 FALSE。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Urban vertical farms use up to 90 percent less water than open-field agriculture because irrigation runoff is filtered and recirculated indoors. Most commercial facilities focus on leafy greens and herbs rather than staple grains, which require far more artificial lighting to mature. Several European municipalities have begun offering tax rebates to convert vacant warehouses into indoor growing sites.",
+        "statements": [
+          {
+            "text": "Vertical farms consume less water than traditional outdoor farms.",
+            "answer": "TRUE",
+            "evidence_quote": "Urban vertical farms use up to 90 percent less water than open-field agriculture",
+            "reasoning_zh": "open-field agriculture 同義替換為 traditional outdoor farms。"
+          },
+          {
+            "text": "Vertical farms now supply the majority of Europe's staple grains.",
+            "answer": "FALSE",
+            "evidence_quote": "Most commercial facilities focus on leafy greens and herbs rather than staple grains",
+            "reasoning_zh": "原文明確寫專注葉菜而非主食穀物，直接矛盾。"
+          },
+          {
+            "text": "Tax rebates have doubled the number of vertical farms in Germany.",
+            "answer": "NOT GIVEN",
+            "evidence_quote": "",
+            "reasoning_zh": "原文只提部分歐洲城市提供減稅，未提及德國或翻倍數據。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有沒有用常識替原文腦補比較或因果？",
+        "限定詞（all/only/more）有沒有逐一核對？"
+      ],
+      "linked_grammar": [
+        "G14",
+        "G20"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 10,
+        "min_trap_mix": {
+          "not_given_overreach": 3,
+          "extreme_word": 2,
+          "paraphrase": 3
+        }
+      }
+    },
+    {
+      "id": "I-R-02",
+      "exam": "IELTS",
+      "section": "reading",
+      "part": "all",
+      "q_type": "match_heading",
+      "title_zh": "段落配對標題：抓主旨別被細節吸走",
+      "core_rule_zh": "標題考的是「整段在幹嘛（首句＋轉折句＋末句）」，看到段中某個單字就選必中細節陷阱。",
+      "time_budget_sec": 75,
+      "steps_zh": [
+        "① 先讀一段（首句、However/Yet 轉折句、末句），用 6 個字寫下自己的段落大意。",
+        "② 拿自己寫的大意去標題池配對，而不是先背 10 個標題再回頭找字。",
+        "③ 刪掉「只涵蓋段中一個小例子」的細節型干擾標題。",
+        "④ 遇到二選一時，檢查哪個標題能包住整段 70% 以上的句子。"
+      ],
+      "decision_tree": [
+        {
+          "q": "這個標題只對應段落裡某一個例子或單字嗎？",
+          "yes": "partial_match 干擾項，刪掉",
+          "no": "next"
+        },
+        {
+          "q": "這個標題能概括段首論點＋段中轉折嗎？",
+          "yes": "配對為該段標題",
+          "no": "重讀該段轉折句與尾句"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "partial_match",
+          "example_text": "整段講建築師如何用竹材降低碳排，中間只順帶舉了一棟京都茶室為例。",
+          "example_statement": "Heading: The history of traditional Kyoto teahouses",
+          "answer": "TRAP",
+          "how_to_spot_zh": "以偏概全，京都茶室只是 1 句配角例證，不是段落主旨。"
+        },
+        {
+          "trap_type": "verbatim_lure",
+          "example_text": "段落提到早年專家曾誤以為深海沒有光就沒有生命，However 後整段都在講熱泉生態系。",
+          "example_statement": "Heading: Why sunlight is essential for ocean survival",
+          "answer": "TRAP",
+          "how_to_spot_zh": "只看第一句沒看 However 轉折，剛好選到被推翻的舊觀點。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Paragraph B: For decades, city planners assumed wider highways would relieve rush-hour bottlenecks. Yet traffic engineers repeatedly observed that expanding lanes simply encouraged more residents to drive, filling the new capacity within three years. Today, many transport boards focus instead on bus rapid transit and congestion pricing to shift commuter behavior.",
+        "statements": [
+          {
+            "text": "Heading Pool: (i) Why building more roads fails to cure traffic (ii) A history of bus design (iii) How congestion pricing funds schools. 哪個最準？",
+            "answer": "(i)",
+            "evidence_quote": "expanding lanes simply encouraged more residents to drive",
+            "reasoning_zh": "首句舊假設＋Yet 反轉＋末句新解方，整段主軸在拓寬道路無效。"
+          },
+          {
+            "text": "為什麼 (iii) 是陷阱？",
+            "answer": "原文沒提資助學校",
+            "evidence_quote": "congestion pricing to shift commuter behavior",
+            "reasoning_zh": "借原文字 congestion pricing 混入無中生有的後半段（partial_match）。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有先用自己的話總結段旨再看標題池嗎？",
+        "我有檢查段落裡的 However / Yet 轉折嗎？"
+      ],
+      "linked_grammar": [
+        "G11",
+        "G12"
+      ],
+      "drill_spec": {
+        "q_count": 7,
+        "time_limit_min": 10,
+        "min_trap_mix": {
+          "partial_match": 3,
+          "verbatim_lure": 2,
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "I-R-03",
+      "exam": "IELTS",
+      "section": "reading",
+      "part": "all",
+      "q_type": "summary_completion",
+      "title_zh": "摘要填空：先判詞性再找同義定位",
+      "core_rule_zh": "填前先看字數上限＋空格詞性單複數；原文中空格前後的字幾乎一定被同義改寫。",
+      "time_budget_sec": 60,
+      "steps_zh": [
+        "① 圈出字數指令（如 ONE WORD ONLY / NO MORE THAN TWO WORDS）。",
+        "② 依空格前後文法先寫下預期詞性（單數名詞／複數名詞／形容詞／動詞原形）。",
+        "③ 用摘要裡不易改寫的錨點字（年份、專有名詞）定位到原文 1–2 段。",
+        "④ 抄完原字後放回摘要整句唸一遍，確認文法與單複數零違合。"
+      ],
+      "decision_tree": [
+        {
+          "q": "填進去的字數符合題目上限嗎？",
+          "no": "立即刪去冠詞或重找核心詞",
+          "yes": "next"
+        },
+        {
+          "q": "放進摘要後詞性、單複數與主詞動詞一致嗎？",
+          "yes": "完成",
+          "no": "回原文重找正確詞性原字"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "word_limit",
+          "example_text": "指令：ONE WORD ONLY；原文：cold coastal currents。",
+          "example_statement": "填入 coastal currents（2 字）",
+          "answer": "TRAP",
+          "how_to_spot_zh": "超過 1 字上限直接 0 分，應只填核心名詞 currents。"
+        },
+        {
+          "trap_type": "grammar_fit",
+          "example_text": "Summary: The device helps farmers measure soil ___.",
+          "example_statement": "原文說 soils remain moist，誤直接照抄形容詞 moist",
+          "answer": "TRAP",
+          "how_to_spot_zh": "measure 後需名詞，應回文找 moisture 而非形容詞 moist。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Ancient Roman concrete has outlasted modern piers for two millennia because seawater reacts with volcanic ash in the mortar to form interlocking mineral crystals. Rather than weakening the structure, microscopic cracks allow moisture to trigger new crystal growth that seals the gaps naturally.",
+        "statements": [
+          {
+            "text": "Summary (ONE WORD ONLY): When seawater meets volcanic ___, interlocking crystals develop.",
+            "answer": "ash",
+            "evidence_quote": "seawater reacts with volcanic ash in the mortar",
+            "reasoning_zh": "meets 同義替換 reacts with，空格前有 volcanic，鎖定 1 字名詞 ash。"
+          },
+          {
+            "text": "Summary (ONE WORD ONLY): Tiny fractures let ___ initiate self-healing crystal formation.",
+            "answer": "moisture",
+            "evidence_quote": "microscopic cracks allow moisture to trigger new crystal growth",
+            "reasoning_zh": "Tiny fractures＝microscopic cracks，let＝allow，填名詞 moisture。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有檢查字數上限（1 字或 2 字）嗎？",
+        "我有確認沒有漏寫複數 s 或抄錯拼字嗎？"
+      ],
+      "linked_grammar": [
+        "G09",
+        "G07"
+      ],
+      "drill_spec": {
+        "q_count": 7,
+        "time_limit_min": 9,
+        "min_trap_mix": {
+          "word_limit": 2,
+          "grammar_fit": 2,
+          "paraphrase": 3
+        }
+      }
+    },
+    {
+      "id": "I-R-04",
+      "exam": "IELTS",
+      "section": "reading",
+      "part": "all",
+      "q_type": "skim_and_scan",
+      "title_zh": "IELTS 閱讀：2 分鐘略讀＋關鍵字掃讀",
+      "core_rule_zh": "不要逐字精讀整篇 900 字！先 2 分鐘抓每段地圖，再依題目錨點精準掃讀定位句。",
+      "time_budget_sec": 65,
+      "steps_zh": [
+        "① 開篇先看標題＋副標＋各段首句（限時 2 分鐘），在腦中標記每段主題。",
+        "② 依題型決定順序：先做有順序性的題（填空、TFNG），最後做配對資訊題。",
+        "③ 用「人名、年份、數字、大寫地名、術語」當掃讀雷達，眼睛 Z 字型快速掃過。",
+        "④ 找到定位點後才放慢速度，精讀該句與前後 1 句確認答案。"
+      ],
+      "decision_tree": [
+        {
+          "q": "這題有專有名詞、數字或年份可掃讀嗎？",
+          "yes": "直接 Z 字掃讀定位，再精讀前後句",
+          "no": "用剛才建好的段落地圖鎖定目標段落"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "time_pressure",
+          "example_text": "前兩篇逐字讀完花掉 48 分鐘，第 3 篇只剩 12 分鐘。",
+          "example_statement": "雅思閱讀沒有額外謄寫時間，時間配比失衡",
+          "answer": "TRAP",
+          "how_to_spot_zh": "嚴守 17 / 20 / 23 分鐘三篇配速節奏。"
+        },
+        {
+          "trap_type": "verbatim_lure",
+          "example_text": "掃到關鍵字所在句沒讀下一句的 However 就作答。",
+          "example_statement": "錯過定位句後方的轉折修正",
+          "answer": "TRAP",
+          "how_to_spot_zh": "掃讀定位後，一定要多讀「後一句」確認有無轉折。"
+        }
+      ],
+      "worked_example": {
+        "passage": "P1: In 1998, marine biologist Dr. Lin began tracking kelp forests along the Pacific coast. P2: Satellite maps initially suggested kelp beds were shrinking uniformly. However, dive surveys in 2016 revealed that cold upwelling zones actually supported denser regrowth than recorded in the 1980s.",
+        "statements": [
+          {
+            "text": "題目問 2016 dive surveys 發現了什麼，最快怎麼定位？",
+            "answer": "掃讀數字 2016 → 精讀 However 後整句",
+            "evidence_quote": "dive surveys in 2016 revealed that cold upwelling zones actually supported denser regrowth",
+            "reasoning_zh": "數字 2016 是最強錨點，直接跳過 P1 鎖定 P2 後半句。"
+          },
+          {
+            "text": "為什麼不能只讀 P2 第一句？",
+            "answer": "後面有 However 反轉",
+            "evidence_quote": "However, dive surveys in 2016 revealed",
+            "reasoning_zh": "首句為最初衛星假設，實際發現正好相反。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有把前兩篇控制在 37 分鐘內嗎？",
+        "定位到關鍵字後我有讀前後各 1 句嗎？"
+      ],
+      "linked_grammar": [
+        "G11",
+        "G06"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 11,
+        "min_trap_mix": {
+          "time_pressure": 2,
+          "paraphrase": 4,
+          "verbatim_lure": 2
+        }
+      }
+    },
+    {
+      "id": "I-L-01",
+      "exam": "IELTS",
+      "section": "listening",
+      "part": "Section 1-4",
+      "q_type": "distractor_correction",
+      "title_zh": "IELTS 聽力：干擾與自我修正反轉",
+      "core_rule_zh": "聽到第一個答案別鬆懈！緊盯 but / actually / sorry 後面的改口。",
+      "time_budget_sec": 45,
+      "steps_zh": [
+        "① 聽見第一個符合題意的數字、日期或名詞時，先輕寫在旁但保持警戒。",
+        "② 耳朵鎖定反轉訊號詞（actually, sorry, hang on, oh wait, instead, used to）。",
+        "③ 雙人討論（Sec 3）要確認「兩人最後達成共識」的那個方案，而非單方提議。",
+        "④ 確認說話者已進下一題錨點字，再把最終答案定稿。"
+      ],
+      "decision_tree": [
+        {
+          "q": "第一個答案後面緊跟 sorry / actually / instead / used to？",
+          "yes": "劃掉第一個，改填改口後的答案",
+          "no": "next"
+        },
+        {
+          "q": "Section 3 裡另一位說話者反駁了這個提議？",
+          "yes": "繼續聽他們最後同意的折衷方案",
+          "no": "定稿"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "self_correction",
+          "example_text": "My postcode is NW4—oh sorry, we moved last month, it's SE9 2BT now.",
+          "example_statement": "填入 NW4",
+          "answer": "TRAP",
+          "how_to_spot_zh": "聽到 oh sorry 立刻作廢前碼，鎖定 SE9 2BT。"
+        },
+        {
+          "trap_type": "wrong_speaker",
+          "example_text": "Tutor: You could survey fifty students. Maya: Fifty is tight; let's interview thirty in depth. Tutor: Fair enough.",
+          "example_statement": "Sample size: 50",
+          "answer": "TRAP",
+          "how_to_spot_zh": "50 只是導師提議，雙方最後同意（Fair enough）的是 30。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Leo: For our field trip on Tuesday, should we book the museum lab at 10:30? Nora: Wait, Dr. Patel rescheduled our seminar to Tuesday morning, so Wednesday at 11:00 works much better. Leo: Good catch—let's lock in Wednesday at 11:00 and cap the group at twelve instead of fifteen.",
+        "statements": [
+          {
+            "text": "Confirmed lab visit day & time: ___",
+            "answer": "Wednesday 11:00",
+            "evidence_quote": "let's lock in Wednesday at 11:00",
+            "reasoning_zh": "Tuesday 10:30 被 Wait 推翻，雙方確認週三 11 點。"
+          },
+          {
+            "text": "Maximum group size: ___",
+            "answer": "12 / twelve",
+            "evidence_quote": "cap the group at twelve instead of fifteen",
+            "reasoning_zh": "instead of fifteen 明確排除 15。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有聽到轉折詞就把第一個答案劃掉嗎？",
+        "Section 3 我有等到第二個人表態同意嗎？"
+      ],
+      "linked_grammar": [
+        "G06",
+        "G11"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 8,
+        "min_trap_mix": {
+          "self_correction": 4,
+          "wrong_speaker": 2,
+          "wrong_time": 2
+        }
+      }
+    },
+    {
+      "id": "I-L-02",
+      "exam": "IELTS",
+      "section": "listening",
+      "part": "Section 1-4",
+      "q_type": "word_limit_spelling",
+      "title_zh": "IELTS 聽力：字數限制、單複數與拼字",
+      "core_rule_zh": "聽懂卻失分最冤！開播前圈字數上限、預判單複數，結束後 2 分鐘只查拼字與 s。",
+      "time_budget_sec": 45,
+      "steps_zh": [
+        "① 拿到題目第一件事：圈出 NO MORE THAN TWO WORDS AND/OR A NUMBER 等上限。",
+        "② 看空格前的冠詞（a/an→單數；many/several/無冠詞可數→常為複數 s）。",
+        "③ 寫下答案時不確定拼字先照音拼，不要停下來想而漏聽下一題。",
+        "④ 音檔結束後 2 分鐘黃金檢查：逐格掃「字數超標、漏 s、雙寫字母拼字」。"
+      ],
+      "decision_tree": [
+        {
+          "q": "答案字數是否超過題目指令上限？",
+          "yes": "立刻刪去多餘修飾詞或冠詞",
+          "no": "next"
+        },
+        {
+          "q": "空格前後文法是否要求複數 s 或特定詞性？",
+          "yes": "補上複數 s 或確認原字詞性",
+          "no": "檢查拼字完成"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "word_limit",
+          "example_text": "指令：ONE WORD ONLY；空格：Bring a warm ___.",
+          "example_statement": "填入 a jacket（2 字）或 warm jacket（重複題幹）",
+          "answer": "TRAP",
+          "how_to_spot_zh": "題幹已有 a warm，只需填 1 字 jacket。"
+        },
+        {
+          "trap_type": "word_limit",
+          "example_text": "空格：The center provides free ___ for beginners. 音檔：free lockers。",
+          "example_statement": "漏聽尾音 s 寫成 locker",
+          "answer": "TRAP",
+          "how_to_spot_zh": "無冠詞的可數名詞在 free ___ 後多半為複數 lockers。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Lecturer: Before entering the greenhouse, students must store their backpacks in the basement lockers and wear protective gloves. Temperature readings are logged every thirty minutes on a digital tablet.",
+        "statements": [
+          {
+            "text": "(ONE WORD ONLY) Leave bags in the basement ___.",
+            "answer": "lockers",
+            "evidence_quote": "store their backpacks in the basement lockers",
+            "reasoning_zh": "無不定冠詞且對應複數 backpacks，必填複數 lockers。"
+          },
+          {
+            "text": "(ONE WORD AND/OR A NUMBER) Record temperature every ___.",
+            "answer": "30 minutes",
+            "evidence_quote": "logged every thirty minutes",
+            "reasoning_zh": "數字 30 算 A NUMBER、minutes 算 ONE WORD，完全合規。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "我有在開播前圈字數上限嗎？",
+        "交卷前我有逐格檢查複數 s 與常見拼字嗎？"
+      ],
+      "linked_grammar": [
+        "G09",
+        "G07"
+      ],
+      "drill_spec": {
+        "q_count": 8,
+        "time_limit_min": 8,
+        "min_trap_mix": {
+          "word_limit": 4,
+          "grammar_fit": 2,
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "I-W-01",
+      "exam": "IELTS",
+      "section": "writing",
+      "part": "Task 2",
+      "q_type": "essay_planning",
+      "title_zh": "IELTS 寫作 Task 2：5 分鐘架構規劃",
+      "core_rule_zh": "先花 5 分鐘定立場＋2 個主論點＋具體例子，再動筆寫滿 265 字，遠勝想到哪寫到哪。",
+      "time_budget_sec": 300,
+      "steps_zh": [
+        "① 1 分鐘審題：圈出題型（同意與否／雙邊討論／優缺點）與全部要回答的子問題。",
+        "② 2 分鐘列大綱：寫下 1 句明確立場＋Body 1 論點與具體例＋Body 2 論點與讓步反駁。",
+        "③ 30 分鐘寫作：每段嚴守 PEEL（主題句→解釋→具體例→回扣立場），字數落在 265–290 字。",
+        "④ 最後 5 分鐘只查 4 件事：主詞動詞一致、冠詞/單複數、逗號拼接、拼字。"
+      ],
+      "decision_tree": [
+        {
+          "q": "大綱是否回答了題目的「每一個部分」？",
+          "no": "先補齊缺漏子題再動筆",
+          "yes": "next"
+        },
+        {
+          "q": "每個 Body 段都只有 1 個核心論點＋1 個具體例子嗎？",
+          "yes": "開寫並留 5 分鐘自查",
+          "no": "砍掉塞太多零碎點子"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "partial_match",
+          "example_text": "題目問「為何發生＋如何解決」，整篇只寫原因，結尾才用 1 句帶過解方。",
+          "example_statement": "TR 任務回應被鎖死在 Band 5.5–6.0",
+          "answer": "TRAP",
+          "how_to_spot_zh": "雙問句必須給兩個等重的主體段。"
+        },
+        {
+          "trap_type": "time_pressure",
+          "example_text": "沒留 5 分鐘檢查，留下 6 個基礎三單 s 與拼字失誤。",
+          "example_statement": "GRA 從 7.0 掉回 6.0",
+          "answer": "TRAP",
+          "how_to_spot_zh": "考前 5 分鐘收尾抓錯字，CP 值高於多寫 40 字。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Prompt: Some cities ban private cars from historic centers. Do the advantages outweigh the disadvantages? | 5-Min Outline: Thesis: Advantages clearly outweigh drawbacks if transit is upgraded. Body 1 (Advantage): Cleaner air & safer pedestrian streets -> higher foot traffic for local shops (e.g., European pedestrian zones). Body 2 (Concession + Rebuttal): Delivery vans & commuters face initial friction, yet off-peak loading windows and park-and-ride hubs resolve this.",
+        "statements": [
+          {
+            "text": "這份大綱如何確保 TR 達 7.0+？",
+            "answer": "立場明確＋優缺點皆談＋明確權衡 outweigh",
+            "evidence_quote": "Advantages clearly outweigh drawbacks if transit is upgraded.",
+            "reasoning_zh": "不只列優缺點，更直接回答「哪一方勝出」。"
+          },
+          {
+            "text": "Body 2 加入 Concession（讓步）的好處是什麼？",
+            "answer": "展現思辨深度且不自相矛盾",
+            "evidence_quote": "Delivery vans & commuters face initial friction, yet off-peak loading windows",
+            "reasoning_zh": "先承認反方合理痛點，再用配套方案收回己方立場。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "動筆前我有寫出 1 句立場＋2 個具體例子嗎？",
+        "最後我有留 5 分鐘檢查三單與冠詞嗎？"
+      ],
+      "linked_grammar": [
+        "G11",
+        "G12",
+        "G20"
+      ],
+      "drill_spec": {
+        "q_count": 4,
+        "time_limit_min": 40,
+        "min_trap_mix": {
+          "partial_match": 2,
+          "time_pressure": 2
+        }
+      }
+    },
+    {
+      "id": "I-S-01",
+      "exam": "IELTS",
+      "section": "speaking",
+      "part": "Part 2/3",
+      "q_type": "speaking_extension",
+      "title_zh": "IELTS 口說 Part 2/3：不句點延伸法",
+      "core_rule_zh": "Part 2 列 4 關鍵字撐滿 2 分鐘；Part 3 用「立場→理由→例子→對比」展開。",
+      "time_budget_sec": 120,
+      "steps_zh": [
+        "① Part 2 準備 1 分鐘絕不寫整句，只列 4 個英文關鍵字（背景／細節／感受／轉折）。",
+        "② 講到一半快沒話時，自動切進「過去 vs. 現在」或「如果重來一次」延伸 30 秒。",
+        "③ Part 3 抽象題一律走 4 步：直接立場 → 核心理由 → 具體生活例 → 反向對比／未來趨勢。",
+        "④ 卡詞時用自然緩衝語（Off the top of my head / Put simply）換句話說，絕不冷場停死。"
+      ],
+      "decision_tree": [
+        {
+          "q": "Part 2 講到 1 分鐘就快沒內容？",
+          "yes": "切入「當時感受＋對現在的影響」再補 45 秒",
+          "no": "照 4 關鍵字自然收尾"
+        },
+        {
+          "q": "Part 3 只講了 1 句立場就停住？",
+          "yes": "立刻接 For instance... 或 By contrast...",
+          "no": "收尾完成"
+        }
+      ],
+      "traps": [
+        {
+          "trap_type": "time_pressure",
+          "example_text": "Part 2 準備 1 分鐘拼命寫完整第一句，上台唸完 40 秒就詞窮。",
+          "example_statement": "流暢度 FC 被評為無法維持長段獨白",
+          "answer": "TRAP",
+          "how_to_spot_zh": "改寫 4 個關鍵詞節點，每個節點講 25–30 秒自然滿 2 分鐘。"
+        },
+        {
+          "trap_type": "partial_match",
+          "example_text": "Part 3 問社會趨勢，卻整題都在講自己家人的小事。",
+          "example_statement": "未拉高到社會／群體視角",
+          "answer": "TRAP",
+          "how_to_spot_zh": "Part 3 主詞多用 Many young professionals / In urban areas。"
+        }
+      ],
+      "worked_example": {
+        "passage": "Part 3 Q: Why do some people prefer working from cafes instead of home? | 4-Step Model: [Position] I think it comes down to separating work from rest. [Reason] At home, chores and comfortable couches quietly chip away at focus. [Example] For instance, many freelancers I know get twice as much done with mild background noise and a two-hour coffee window. [Contrast] By contrast, full-time remote workers with a dedicated home office usually value quiet privacy over cafe buzz.",
+        "statements": [
+          {
+            "text": "這段示範用了哪 4 個延伸步驟？",
+            "answer": "Position → Reason → Example → Contrast",
+            "evidence_quote": "By contrast, full-time remote workers with a dedicated home office",
+            "reasoning_zh": "加上 By contrast 對比另一群人，長度與思辨深度瞬間拉上 Band 7.5+。"
+          },
+          {
+            "text": "如果這題改成 Part 2，1 分鐘筆記該寫哪 4 個關鍵字？",
+            "answer": "location / vibe / focus hack / takeaway",
+            "evidence_quote": "separating work from rest",
+            "reasoning_zh": "4 個單字節點即可撐滿 90–120 秒獨白。"
+          }
+        ]
+      },
+      "self_check_zh": [
+        "Part 2 我有只列 4 個關鍵字而非整句嗎？",
+        "Part 3 每題我有講到例子或對比嗎？"
+      ],
+      "linked_grammar": [
+        "G11",
+        "G19"
+      ],
+      "drill_spec": {
+        "q_count": 4,
+        "time_limit_min": 10,
+        "min_trap_mix": {
+          "partial_match": 2,
+          "time_pressure": 2
+        }
+      }
+    }
+  ]
+}

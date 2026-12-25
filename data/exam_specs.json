@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25",
+  "targets": {
+    "TOEIC": { "total": 900, "listening": 450, "reading": 450 },
+    "IELTS": { "overall": 8.0, "listening": 8.5, "reading": 8.5, "writing": 7.5, "speaking": 7.5 }
+  },
+  "exams": {
+    "TOEIC": {
+      "name": "TOEIC Listening & Reading",
+      "sections": [
+        {
+          "id": "listening",
+          "label": "TOEIC 聽力",
+          "total_questions": 100,
+          "time_limit_min": 45,
+          "pacing_note_zh": "跟隨音檔推進；務必利用每組題間空檔預讀下一組 3 題關鍵字。",
+          "parts": [
+            { "part": "Part 1", "name": "照片描述", "q_count": 6, "budget_sec_per_q": 20 },
+            { "part": "Part 2", "name": "應答問題", "q_count": 25, "budget_sec_per_q": 22 },
+            { "part": "Part 3", "name": "簡短對話", "q_count": 39, "budget_sec_per_q": 28 },
+            { "part": "Part 4", "name": "簡短獨白", "q_count": 30, "budget_sec_per_q": 30 }
+          ]
+        },
+        {
+          "id": "reading",
+          "label": "TOEIC 閱讀",
+          "total_questions": 100,
+          "time_limit_min": 75,
+          "pacing_note_zh": "Part 5 約 10 分鐘（每題 20 秒）、Part 6 約 8 分鐘、Part 7 保留 55 分鐘。",
+          "parts": [
+            { "part": "Part 5", "name": "句子填空", "q_count": 30, "budget_sec_per_q": 20 },
+            { "part": "Part 6", "name": "段落填空", "q_count": 16, "budget_sec_per_q": 30 },
+            { "part": "Part 7 Single", "name": "單篇閱讀", "q_count": 29, "budget_sec_per_q": 55 },
+            { "part": "Part 7 Multi", "name": "多篇閱讀", "q_count": 25, "budget_sec_per_q": 68 }
+          ]
+        }
+      ]
+    },
+    "IELTS": {
+      "name": "IELTS Academic",
+      "sections": [
+        {
+          "id": "listening",
+          "label": "IELTS 聽力",
+          "total_questions": 40,
+          "time_limit_min": 30,
+          "pacing_note_zh": "電腦考僅有約 2 分鐘檢查時間（紙筆考 10 分鐘謄寫）；每個 Section 開始前先預測空格詞性。",
+          "parts": [
+            { "part": "Section 1", "name": "日常交易對話", "q_count": 10, "budget_sec_per_q": 40 },
+            { "part": "Section 2", "name": "生活資訊獨白", "q_count": 10, "budget_sec_per_q": 45 },
+            { "part": "Section 3", "name": "學術多人討論", "q_count": 10, "budget_sec_per_q": 45 },
+            { "part": "Section 4", "name": "學術演講獨白", "q_count": 10, "budget_sec_per_q": 50 }
+          ]
+        },
+        {
+          "id": "reading",
+          "label": "IELTS Academic 閱讀",
+          "total_questions": 40,
+          "time_limit_min": 60,
+          "pacing_note_zh": "沒有額外謄寫時間！建議配速 17 / 20 / 23 分鐘，前兩篇要替第 3 篇搶時間。",
+          "parts": [
+            { "part": "Passage 1", "name": "第 1 篇", "q_count": 13, "budget_sec_per_q": 78 },
+            { "part": "Passage 2", "name": "第 2 篇", "q_count": 13, "budget_sec_per_q": 92 },
+            { "part": "Passage 3", "name": "第 3 篇（最難）", "q_count": 14, "budget_sec_per_q": 98 }
+          ]
+        },
+        {
+          "id": "writing",
+          "label": "IELTS 寫作",
+          "total_questions": 2,
+          "time_limit_min": 60,
+          "pacing_note_zh": "Task 1 用 20 分鐘（≥150字）、Task 2 用 40 分鐘（≥250字，佔分權重為兩倍）。",
+          "parts": [
+            { "part": "Task 1", "name": "圖表報告", "q_count": 1, "budget_sec_per_q": 1200 },
+            { "part": "Task 2", "name": "議論文", "q_count": 1, "budget_sec_per_q": 2400 }
+          ]
+        },
+        {
+          "id": "speaking",
+          "label": "IELTS 口說",
+          "total_questions": 3,
+          "time_limit_min": 14,
+          "pacing_note_zh": "Part 2 準備 1 分鐘、講滿 1–2 分鐘；Part 3 每題用 4 步延伸結構拉長深度。",
+          "parts": [
+            { "part": "Part 1", "name": "日常快問快答", "q_count": 1, "budget_sec_per_q": 240 },
+            { "part": "Part 2", "name": "個人長獨白", "q_count": 1, "budget_sec_per_q": 180 },
+            { "part": "Part 3", "name": "抽象雙向討論", "q_count": 1, "budget_sec_per_q": 300 }
+          ]
+        }
+      ]
+    }
+  }
+}

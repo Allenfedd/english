@@ -323,6 +323,14 @@ window.DTReading = (() => {
   let examLongSentenceNote = null;
   let examLongOpenGists = new Set();
   let examLongRecId = null;
+  let examLongFlagged = new Set();
+  let examLongAttributions = {};
+  let examLongQSec = {};
+  let examLongLastAnsSec = 0;
+  let examLongRuleSummary = '';
+  let examLongDrillSessionId = null;
+  let strategyFlashAnswers = {};
+  let strategyFlashSubmitted = false;
 
   function loadArticle(data, dailyMode = false, skipHistory = false) {
     stopReadTimer();
@@ -344,6 +352,14 @@ window.DTReading = (() => {
     examLongHighlightQuote = '';
     examLongSentenceNote = null;
     examLongOpenGists = new Set();
+    examLongFlagged = new Set();
+    examLongAttributions = {};
+    examLongQSec = {};
+    examLongLastAnsSec = 0;
+    examLongRuleSummary = '';
+    examLongDrillSessionId = null;
+    strategyFlashAnswers = {};
+    strategyFlashSubmitted = false;
     isDailyCustom = dailyMode;
     const hasCompact = Array.isArray(upgraded?.sentences) && upgraded.sentences.length > 0;
     scaffoldMode = hasCompact ? resolveDefaultScaffoldForLevel(upgraded?.level || aiLevel) : 'highlight';
@@ -367,7 +383,31 @@ window.DTReading = (() => {
     readTimerInt = setInterval(() => {
       elapsedSec = Math.floor((Date.now() - readStartTs) / 1000);
       const el = document.getElementById('read-timer-clock');
-      if (el) el.textContent = formatSec(elapsedSec);
+      if (article?._examLong && !quizSubmitted) {
+        const limitSec = getExamLongLimitSec();
+        const rem = Math.max(0, limitSec - elapsedSec);
+        if (el) {
+          el.textContent = `⏳ ${formatSec(rem)}`;
+          el.style.color = rem <= 60 ? '#fb7185' : 'var(--fg-soft)';
+        }
+        const qsLen = Math.max(1, (article.questions || []).length);
+        const avgBudget = Math.max(1, Math.round(limitSec / qsLen));
+        const ratio = Math.max(0, elapsedSec - examLongLastAnsSec) / avgBudget;
+        const bar = document.getElementById('exam-long-pacing-bar');
+        const hint = document.getElementById('exam-long-pace-hint');
+        const col = ratio > 1 ? '#f43f5e' : (ratio >= 0.75 ? '#f59e0b' : '#10b981');
+        if (bar) {
+          bar.style.width = `${Math.min(100, Math.round(ratio * 100))}%`;
+          bar.style.background = col;
+        }
+        if (hint) {
+          hint.style.color = col;
+          hint.textContent = ratio > 1 ? '⚠ 建議先猜並做記號跳過' : (ratio >= 0.75 ? '即將超時' : '節奏良好');
+        }
+        if (rem <= 0) submitExamLongQuiz(true);
+      } else if (el) {
+        el.textContent = formatSec(elapsedSec);
+      }
     }, 500);
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -644,13 +684,132 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     render();
   }
 
-  function setExamLongAns(qId, optIdx) {
+  function getExamLongLimitSec() {
+    const qs = article?.questions || [];
+    if (Number(article?.time_limit_min) > 0) return Math.round(Number(article.time_limit_min) * 60);
+    const sumBudget = qs.reduce((s, q) => s + (Number(q?.time_budget_sec) || 0), 0);
+    if (sumBudget > 0) return sumBudget;
+    return Math.max(480, qs.length * 75);
+  }
+
+  function toggleExamLongFlag(qId) {
     if (quizSubmitted) return;
-    userAnswers[qId] = optIdx;
+    const key = String(qId);
+    if (examLongFlagged.has(key)) examLongFlagged.delete(key);
+    else examLongFlagged.add(key);
     render();
   }
 
-  function submitExamLongQuiz() {
+  function setExamLongAns(qId, optIdx) {
+    if (quizSubmitted) return;
+    userAnswers[qId] = optIdx;
+    examLongQSec[qId] = Math.max(1, elapsedSec - examLongLastAnsSec);
+    examLongLastAnsSec = elapsedSec;
+    render();
+  }
+
+  function buildReadingDrillPayload() {
+    const qs = article?.questions || [];
+    const totalLimitSec = getExamLongLimitSec();
+    const defaultBudget = qs.length ? Math.round(totalLimitSec / qs.length) : 60;
+    const cardId = qs.find(q => q?.strategy_card_id)?.strategy_card_id
+      || article?.strategy_card_id
+      || window.DTStrategy?.pickWeeklyCard?.()?.id
+      || (article?.examType === 'ielts_long' ? 'I-R-01' : 'T-P7-01');
+    const items = qs.map(q => {
+      const picked = userAnswers[q.id];
+      const correct = picked === q.answerIndex;
+      const budget = Number(q.time_budget_sec) || defaultBudget;
+      const sec = Number(examLongQSec[q.id] || Math.round(elapsedSec / Math.max(1, qs.length)));
+      const opts = Array.isArray(q.options) && q.options.length ? q.options : (q.type === 'tfng' ? ['True', 'False', 'Not Given'] : []);
+      return {
+        q_id: String(q.id || ''),
+        correct,
+        sec,
+        flagged: examLongFlagged.has(String(q.id)),
+        overBudget: sec > budget,
+        trap_type: q.trap_type || null,
+        attribution: examLongAttributions[q.id] || null,
+        question: q.prompt || '',
+        userAnswer: picked !== undefined ? (opts[picked] || String(picked)) : '(未作答)',
+        correctAnswer: opts[q.answerIndex] || ''
+      };
+    });
+    return {
+      id: examLongDrillSessionId || (examLongDrillSessionId = `DRL-R-${Date.now().toString(36)}`),
+      cardId,
+      qType: qs.find(q => q?.type)?.type || article?.examType || 'reading_long',
+      source: 'weekend_drill',
+      totalQ: qs.length,
+      correctQ: items.filter(i => i.correct).length,
+      budgetSec: defaultBudget,
+      items
+    };
+  }
+
+  function setExamLongAttribution(qId, attr) {
+    examLongAttributions[qId] = attr;
+    const q = (article?.questions || []).find(item => String(item.id) === String(qId));
+    if (attr === 'vocab' && q && window.DTChunkSRS?.addCard) {
+      const phrase = q.paraphrase_pair?.option_phrase || q.paraphrase_pair?.text_quote || q.evidenceQuote || '';
+      if (phrase) {
+        window.DTChunkSRS.addCard({
+          prompt_zh: q.explanationZh || '長篇閱讀策略錯題單字／片語',
+          answer_en: String(phrase).slice(0, 80),
+          source: 'strategy_drill'
+        });
+        C().showToast?.('✅ 已將關鍵片語加入語塊卡候選清單');
+      }
+    }
+    if (window.DTStrategy?.recordDrillSession) {
+      const res = window.DTStrategy.recordDrillSession(buildReadingDrillPayload());
+      examLongRuleSummary = res?.summary || examLongRuleSummary;
+    }
+    render();
+  }
+
+  function setStrategyFlashAns(qId, optIdx) {
+    if (strategyFlashSubmitted) return;
+    strategyFlashAnswers[qId] = optIdx;
+    render();
+  }
+
+  function submitStrategyFlash() {
+    const sf = article?.strategy_flash;
+    if (!sf || !Array.isArray(sf.items) || !sf.items.length) return;
+    strategyFlashSubmitted = true;
+    const items = sf.items.map(it => {
+      const picked = strategyFlashAnswers[it.q_id];
+      const correct = picked === it.answerIndex;
+      return {
+        q_id: String(it.q_id || ''),
+        correct,
+        sec: 30,
+        flagged: false,
+        overBudget: false,
+        trap_type: it.trap_type || null,
+        attribution: correct ? null : 'trap',
+        question: it.stem || it.question || '',
+        userAnswer: picked !== undefined ? (it.options?.[picked] || '') : '(未作答)',
+        correctAnswer: it.options?.[it.answerIndex] || ''
+      };
+    });
+    if (window.DTStrategy?.recordDrillSession) {
+      window.DTStrategy.recordDrillSession({
+        cardId: sf.strategy_card_id || window.DTStrategy.pickWeeklyCard?.()?.id || 'I-R-01',
+        source: 'weekday_flash',
+        totalQ: items.length,
+        correctQ: items.filter(i => i.correct).length,
+        budgetSec: 45,
+        items
+      });
+    }
+    C().touchStreakToday();
+    render();
+  }
+
+  function submitExamLongQuiz(autoTimeout = false) {
+    if (quizSubmitted) return;
     stopReadTimer();
     const wc = article?.word_count || 300;
     const mins = Math.max(0.4, (elapsedSec || 60) / 60);
@@ -661,6 +820,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     const correct = qs.filter(q => userAnswers[q.id] === q.answerIndex).length;
     const accPct = qs.length ? Math.round((correct / qs.length) * 100) : 100;
     if (lastWPM > 0) C().recordEffectiveWpm?.(lastWPM, accPct);
+    if (autoTimeout) C().showToast?.('⏱ 時間到，系統已自動交卷！');
     // W3: write wrong answers with grammar_id into grammarStats and dt_error_log
     qs.forEach(q => {
       if (userAnswers[q.id] !== q.answerIndex) {
@@ -678,13 +838,17 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
           C().recordErrorLogEntry({
             kind: q.grammar_id ? 'grammar' : 'collocation',
             grammar_id: q.grammar_id || null,
-            wrong_en: q.question || q.id || 'long_reading_miss',
+            wrong_en: q.question || q.prompt || q.id || 'long_reading_miss',
             correct_en: q.evidenceQuote,
             origin: { module: 'weekend_long_reading', ref: q.id || '' }
           });
         }
       }
     });
+    if (window.DTStrategy?.recordDrillSession) {
+      const res = window.DTStrategy.recordDrillSession(buildReadingDrillPayload());
+      examLongRuleSummary = res?.summary || '';
+    }
     C().touchStreakToday();
     render();
   }
@@ -858,12 +1022,15 @@ Return ONLY pure JSON:
 
     const decorateParagraph = (text) => {
       const raw = String(text || '');
-      const tokenize = (str) => str.split(/(\s+)/).map(tok => {
-        if (/^\s+$/.test(tok)) return tok;
-        const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
-        if (clean.length < 2) return C().escapeHtml(tok);
-        return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(raw.slice(0, 200))}')" class="cursor-pointer hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
-      }).join('');
+      const tokenize = (str) => {
+        if (!quizSubmitted) return C().escapeHtml(str); // Exam simulation: lock dictionary before submit
+        return str.split(/(\s+)/).map(tok => {
+          if (/^\s+$/.test(tok)) return tok;
+          const clean = tok.replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
+          if (clean.length < 2) return C().escapeHtml(tok);
+          return `<span onclick="DTReading.lookupWord('${C().escapeAttr(clean)}', '${C().escapeAttr(raw.slice(0, 200))}')" class="cursor-pointer hover:underline decoration-dotted underline-offset-4">${C().escapeHtml(tok)}</span>`;
+        }).join('');
+      };
 
       if (quizSubmitted && examLongHighlightQuote && raw.includes(examLongHighlightQuote)) {
         const parts = raw.split(examLongHighlightQuote);
@@ -885,17 +1052,42 @@ Return ONLY pure JSON:
       return tokenize(raw);
     };
 
+    const totalLimitSec = getExamLongLimitSec();
+    const remainSec = Math.max(0, totalLimitSec - elapsedSec);
+    const avgBudgetSec = qs.length ? Math.round(totalLimitSec / qs.length) : 60;
+    const curQElapsed = Math.max(0, elapsedSec - examLongLastAnsSec);
+    const paceRatio = curQElapsed / Math.max(1, avgBudgetSec);
+    const paceColor = paceRatio > 1 ? '#f43f5e' : (paceRatio >= 0.75 ? '#f59e0b' : '#10b981');
+    const attrBtns = [
+      ['trap', '中陷阱'],
+      ['vocab', '單字不會'],
+      ['misread', '看錯'],
+      ['time', '超時'],
+      ['guess', '純猜']
+    ];
+
     const questionsHtml = `
       <div class="space-y-3">
         ${qs.map((q, qIdx) => {
           const picked = userAnswers[q.id];
           const isOk = picked === q.answerIndex;
+          const isFlagged = examLongFlagged.has(String(q.id));
           const opts = Array.isArray(q.options) && q.options.length ? q.options : (q.type === 'tfng' ? ['True', 'False', 'Not Given'] : []);
+          const trapLabel = q.trap_type ? (window.DTStrategy?.getTrapLabel?.(q.trap_type) || q.trap_type) : '';
+          const curAttr = examLongAttributions[q.id] || '';
           return `
-            <div class="v5-elevated p-3.5 space-y-2.5 text-xs">
+            <div class="v5-elevated p-3.5 space-y-2.5 text-xs" style="${isFlagged && !quizSubmitted ? 'border:1px solid rgba(245,158,11,0.6);' : ''}">
               <div class="flex items-start justify-between gap-2">
                 <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
-                ${quizSubmitted ? `<span class="shrink-0 font-bold" style="color:${isOk ? 'var(--success)' : 'var(--error)'};">${isOk ? '✓ 對' : '✕ 錯'}</span>` : ''}
+                <div class="shrink-0 flex items-center gap-1.5">
+                  ${!quizSubmitted ? `
+                    <button type="button" onclick="DTReading.toggleExamLongFlag('${C().escapeAttr(String(q.id))}')"
+                      class="px-2 py-0.5 rounded-lg text-[11px] font-semibold transition"
+                      style="${isFlagged ? 'background:rgba(245,158,11,0.22);color:#fbbf24;' : 'background:var(--card);color:var(--muted);'}">
+                      ${isFlagged ? '🚩 已標記' : '🏳️ 標記'}
+                    </button>
+                  ` : `<span class="font-bold" style="color:${isOk ? 'var(--success)' : 'var(--error)'};">${isOk ? '✓ 對' : '✕ 錯'}</span>`}
+                </div>
               </div>
               <div class="space-y-1.5">
                 ${opts.map((opt, oIdx) => {
@@ -916,7 +1108,30 @@ Return ONLY pure JSON:
               </div>
               ${quizSubmitted ? `
                 <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+                  ${trapLabel ? `<div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(244,63,94,0.16);color:#fda4af;">🎯 陷阱：${C().escapeHtml(trapLabel)}</span>${q.strategy_card_id ? `<button type="button" onclick="window.DTStrategy?.open('card','${C().escapeAttr(q.strategy_card_id)}')" class="px-2 py-0.5 rounded text-[10.5px] font-mono underline" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(q.strategy_card_id)}</button>` : ''}</div>` : ''}
                   <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
+                  ${q.ng_reason_zh ? `<div class="font-zh text-[11px]" style="color:#fcd34d;">❓ NG 判定理由：${C().escapeHtml(q.ng_reason_zh)}</div>` : ''}
+                  ${q.paraphrase_pair?.text_quote ? `<div class="font-en text-[11px]" style="color:var(--accent-hover);">🔁 同義替換："${C().escapeHtml(q.paraphrase_pair.text_quote)}" → "${C().escapeHtml(q.paraphrase_pair.option_phrase || '')}"</div>` : ''}
+                  ${Array.isArray(q.distractor_rationale) && q.distractor_rationale.length ? `
+                    <div class="p-2 rounded-lg space-y-1 text-[11px]" style="background:var(--card);">
+                      <div class="font-bold" style="color:var(--muted);">🧲 誘答選項拆解：</div>
+                      ${q.distractor_rationale.map(dr => `<div class="font-zh" style="color:var(--fg-soft);">• 選項 ${Number(dr.option_idx) + 1}：${C().escapeHtml(dr.why_tempting_zh || '')}</div>`).join('')}
+                    </div>
+                  ` : ''}
+                  ${!isOk ? `
+                    <div class="p-2 rounded-lg space-y-1.5" style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.25);">
+                      <div class="text-[11px] font-bold" style="color:#fda4af;">1 秒錯題歸因${curAttr ? '（已記錄 ✓）' : '（點選寫入策略追蹤）'}：</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${attrBtns.map(([ak, albl]) => `
+                          <button type="button" onclick="DTReading.setExamLongAttribution('${C().escapeAttr(String(q.id))}', '${ak}')"
+                            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition"
+                            style="${curAttr === ak ? 'background:#e11d48;color:#fff;' : 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);'}">
+                            ${albl}
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
                   ${(q.evidenceQuote || (Array.isArray(q.evidenceRefs) && q.evidenceRefs.length >= 2)) ? `
                     <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                       ${Array.isArray(q.evidenceRefs) && q.evidenceRefs.length >= 2 ? `
@@ -946,7 +1161,7 @@ Return ONLY pure JSON:
           <button type="button" onclick="DTReading.submitExamLongQuiz()"
             class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
             style="background:var(--accent);color:var(--accent-fg);">
-            交卷對答案（已答 ${answeredCount} / ${qs.length}）
+            交卷對答案（已答 ${answeredCount} / ${qs.length}${examLongFlagged.size ? ` · 🚩${examLongFlagged.size}` : ''}）
           </button>
         ` : ''}
       </div>
@@ -958,15 +1173,28 @@ Return ONLY pure JSON:
           <button onclick="DTReading.backToLanding()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
           <div class="flex items-center gap-2 text-xs">
             <span class="px-2.5 py-1 rounded-full font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">📖 長篇閱讀 · ${C().escapeHtml(article.level || 'B2')}</span>
-            <span id="read-timer-clock" class="font-mono tabular-nums px-2 py-1 rounded-lg bg-white/[0.05]" style="color:var(--fg-soft);">${formatSec(elapsedSec)}</span>
+            <span id="read-timer-clock" class="font-mono tabular-nums px-2 py-1 rounded-lg bg-white/[0.05]" style="color:${!quizSubmitted && remainSec <= 60 ? '#fb7185' : 'var(--fg-soft)'};">${!quizSubmitted ? `⏳ ${formatSec(remainSec)}` : formatSec(elapsedSec)}</span>
           </div>
         </div>
 
+        ${!quizSubmitted ? `
+          <div class="p-2.5 rounded-xl space-y-1.5 text-[11px] border" style="background:var(--elevated);border-color:var(--border);">
+            <div class="flex items-center justify-between gap-2">
+              <span style="color:var(--muted);">⏱ 單題配速條（預算 ${avgBudgetSec}s/題 · 考場模擬中已鎖定查字）</span>
+              <span id="exam-long-pace-hint" class="font-semibold" style="color:${paceColor};">${paceRatio > 1 ? '⚠ 建議先猜並做記號跳過' : (paceRatio >= 0.75 ? '即將超時' : '節奏良好')}</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+              <div id="exam-long-pacing-bar" class="h-full transition-all duration-300" style="width:${Math.min(100, Math.round(paceRatio * 100))}%;background:${paceColor};"></div>
+            </div>
+          </div>
+        ` : ''}
+
         ${quizSubmitted ? `
           <div class="p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2.5" style="background:var(--success-bg);border:1px solid rgba(52,211,153,0.35);">
-            <div>
+            <div class="space-y-0.5">
               <div class="text-sm font-bold" style="color:var(--success);">得分 ${correctCount} / ${qs.length} 題</div>
               ${lastWPM ? `<div class="text-[11px]" style="color:var(--fg-soft);">參考閱讀速度：${lastWPM} WPM</div>` : ''}
+              ${examLongRuleSummary ? `<div class="text-[11.5px] font-zh font-medium" style="color:var(--fg);">🧭 ${C().escapeHtml(examLongRuleSummary)}</div>` : ''}
             </div>
             <button type="button" onclick="DTReading.finishExamLongReading()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
               style="background:var(--success);color:#fff;">完成本次長篇閱讀 ✓</button>
@@ -1897,6 +2125,55 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             </summary>
             <div class="pt-3">${r2sBoxHtml}</div>
           </details>
+
+          ${article?.strategy_flash?.items?.length ? (() => {
+            const sf = article.strategy_flash;
+            const sfCard = window.DTStrategy?.getCardById?.(sf.strategy_card_id);
+            const sfCorrect = sf.items.filter(it => strategyFlashAnswers[it.q_id] === it.answerIndex).length;
+            return `
+              <div class="p-4 rounded-2xl border space-y-3" style="background:var(--elevated);border-color:rgba(129,140,248,0.4);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-bold" style="color:var(--accent-hover);">⚡ 週間策略快練（${sf.items.length} 題 · ${C().escapeHtml(sf.strategy_card_id || '')}）</div>
+                  ${sfCard ? `<button type="button" onclick="window.DTStrategy?.open('card','${C().escapeAttr(sf.strategy_card_id)}')" class="text-[11px] underline" style="color:var(--muted);">看口訣</button>` : ''}
+                </div>
+                ${sf.items.map((it, idx) => {
+                  const picked = strategyFlashAnswers[it.q_id];
+                  const ok = strategyFlashSubmitted && picked === it.answerIndex;
+                  return `
+                    <div class="p-3 rounded-xl space-y-2 text-xs" style="background:var(--card);">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="font-en font-semibold" style="color:var(--fg);">${idx + 1}. ${C().escapeHtml(it.stem || it.question || '')}</div>
+                        ${strategyFlashSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓' : '✕'}</span>` : ''}
+                      </div>
+                      <div class="space-y-1">
+                        ${(it.options || []).map((opt, oIdx) => {
+                          let st = 'background:var(--elevated);color:var(--fg-soft);border:1px solid var(--border);';
+                          if (strategyFlashSubmitted) {
+                            if (oIdx === it.answerIndex) st = 'background:var(--success-bg);color:var(--success);border:1px solid var(--success);font-weight:600;';
+                            else if (picked === oIdx) st = 'background:var(--error-bg);color:var(--error);border:1px solid var(--error);';
+                          } else if (picked === oIdx) {
+                            st = 'background:var(--accent-soft);color:var(--accent-hover);border:1px solid var(--accent);font-weight:600;';
+                          }
+                          return `<button type="button" ${strategyFlashSubmitted ? 'disabled' : ''} onclick="DTReading.setStrategyFlashAns('${C().escapeAttr(String(it.q_id))}', ${oIdx})" class="btn-press w-full text-left px-2.5 py-1.5 rounded-lg font-en text-xs" style="${st}">${C().escapeHtml(opt)}</button>`;
+                        }).join('')}
+                      </div>
+                      ${strategyFlashSubmitted ? `
+                        <div class="pt-1.5 border-t border-white/[0.06] space-y-1 text-[11px]">
+                          ${it.trap_type ? `<span class="inline-block px-1.5 py-0.5 rounded font-semibold" style="background:rgba(244,63,94,0.16);color:#fda4af;">陷阱：${C().escapeHtml(window.DTStrategy?.getTrapLabel?.(it.trap_type) || it.trap_type)}</span>` : ''}
+                          <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(it.explain_zh || '')}</div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+                ${!strategyFlashSubmitted ? `
+                  <button type="button" onclick="DTReading.submitStrategyFlash()" class="btn-press w-full py-2.5 rounded-xl text-xs font-bold" style="background:var(--accent);color:var(--accent-fg);">提交策略快練</button>
+                ` : `
+                  <div class="text-xs font-semibold text-center" style="color:var(--success);">✓ 快練完成：${sfCorrect} / ${sf.items.length} 題（已寫入策略覆盤紀錄）</div>
+                `}
+              </div>
+            `;
+          })() : ''}
         </div>
       </div>
     `;
@@ -3604,6 +3881,10 @@ Return pure JSON ONLY:
     showExamLongBreakdown,
     explainExamLongSentence,
     clearExamLongNote,
-    finishExamLongReading
+    finishExamLongReading,
+    toggleExamLongFlag,
+    setExamLongAttribution,
+    setStrategyFlashAns,
+    submitStrategyFlash
   };
 })();

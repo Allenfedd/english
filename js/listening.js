@@ -178,6 +178,10 @@ window.DTListening = (() => {
   let examLongSentenceNote = null;
   let examLongOpenGists = new Set();
   let examLongPlaySeq = 0;
+  let examLongFlagged = new Set();
+  let examLongAttributions = {};
+  let examLongRuleSummary = '';
+  let examLongDrillSessionId = null;
 
   function assignExamLongVoices(data) {
     if (!data || !Array.isArray(data.sets)) return;
@@ -375,6 +379,10 @@ window.DTListening = (() => {
       examLongTranscriptSetIdx = 0;
       examLongSentenceNote = null;
       examLongOpenGists = new Set();
+      examLongFlagged = new Set();
+      examLongAttributions = {};
+      examLongRuleSummary = '';
+      examLongDrillSessionId = null;
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -868,6 +876,70 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     }
   }
 
+  function toggleExamLongFlag(qId) {
+    if (examLongSubmitted) return;
+    const key = String(qId);
+    if (examLongFlagged.has(key)) examLongFlagged.delete(key);
+    else examLongFlagged.add(key);
+    render();
+  }
+
+  function buildListeningDrillPayload() {
+    const sets = pack?.sets || [];
+    const allQs = sets.flatMap(st => st.questions || []);
+    const cardId = allQs.find(q => q?.strategy_card_id)?.strategy_card_id
+      || pack?.strategy_card_id
+      || window.DTStrategy?.pickWeeklyCard?.()?.id
+      || (pack?.examType === 'toeic_sets' ? 'T-P34-01' : 'I-L-01');
+    const items = allQs.map(q => {
+      const correct = q.type === 'blank' ? gradeLongBlankAnswer(userAnswers[q.id], q) : userAnswers[q.id] === q.answerIndex;
+      return {
+        q_id: String(q.id || ''),
+        correct,
+        sec: Number(q.time_budget_sec || 40),
+        flagged: examLongFlagged.has(String(q.id)),
+        overBudget: false,
+        trap_type: q.trap_type || null,
+        attribution: examLongAttributions[q.id] || null,
+        question: q.prompt || '',
+        userAnswer: q.type === 'blank' ? String(userAnswers[q.id] || '') : (userAnswers[q.id] !== undefined ? (q.options?.[userAnswers[q.id]] || '') : '(未作答)'),
+        correctAnswer: q.type === 'blank' ? String(q.answerText || '') : (q.options?.[q.answerIndex] || '')
+      };
+    });
+    return {
+      id: examLongDrillSessionId || (examLongDrillSessionId = `DRL-L-${Date.now().toString(36)}`),
+      cardId,
+      qType: allQs.find(q => q?.type)?.type || pack?.examType || 'listening_long',
+      source: 'weekend_drill',
+      totalQ: allQs.length,
+      correctQ: items.filter(i => i.correct).length,
+      budgetSec: 40,
+      items
+    };
+  }
+
+  function setExamLongAttribution(qId, attr) {
+    examLongAttributions[qId] = attr;
+    const allQs = (pack?.sets || []).flatMap(st => st.questions || []);
+    const q = allQs.find(item => String(item.id) === String(qId));
+    if (attr === 'vocab' && q && window.DTChunkSRS?.addCard) {
+      const phrase = q.paraphrase_pair?.option_phrase || q.answerText || q.options?.[q.answerIndex] || '';
+      if (phrase) {
+        window.DTChunkSRS.addCard({
+          prompt_zh: q.explanationZh || '長篇聽力錯題關鍵詞',
+          answer_en: String(phrase).slice(0, 80),
+          source: 'strategy_drill'
+        });
+        C().showToast?.('✅ 已將關鍵詞加入語塊卡候選清單');
+      }
+    }
+    if (window.DTStrategy?.recordDrillSession) {
+      const res = window.DTStrategy.recordDrillSession(buildListeningDrillPayload());
+      examLongRuleSummary = res?.summary || examLongRuleSummary;
+    }
+    render();
+  }
+
   function setExamLongAns(qId, val) {
     if (examLongSubmitted) return;
     userAnswers[qId] = val;
@@ -880,6 +952,10 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     examLongPlaying = false;
     examLongPaused = false;
     examLongSubmitted = true;
+    if (window.DTStrategy?.recordDrillSession) {
+      const res = window.DTStrategy.recordDrillSession(buildListeningDrillPayload());
+      examLongRuleSummary = res?.summary || '';
+    }
     C().touchStreakToday();
     render();
   }
@@ -1140,6 +1216,14 @@ Return ONLY pure JSON:
       </div>
     `;
 
+    const attrBtns = [
+      ['trap', '中陷阱'],
+      ['vocab', '單字不會'],
+      ['misread', '聽錯'],
+      ['time', '跟不上'],
+      ['guess', '純猜']
+    ];
+
     const questionsPanelHtml = `
       <div class="space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -1149,11 +1233,22 @@ Return ONLY pure JSON:
         ${(curTSet.questions || []).map((q, qIdx) => {
           const ok = isQCorrect(q);
           const picked = userAnswers[q.id];
+          const isFlagged = examLongFlagged.has(String(q.id));
+          const trapLabel = q.trap_type ? (window.DTStrategy?.getTrapLabel?.(q.trap_type) || q.trap_type) : '';
+          const curAttr = examLongAttributions[q.id] || '';
           return `
-            <div class="v5-elevated p-3.5 space-y-2.5 text-xs">
+            <div class="v5-elevated p-3.5 space-y-2.5 text-xs" style="${isFlagged && !examLongSubmitted ? 'border:1px solid rgba(245,158,11,0.6);' : ''}">
               <div class="flex items-start justify-between gap-2">
                 <div class="font-en font-semibold text-[13px] leading-snug" style="color:var(--fg);">${qIdx + 1}. ${C().escapeHtml(q.prompt)}</div>
-                ${examLongSubmitted ? `<span class="shrink-0 font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>` : ''}
+                <div class="shrink-0 flex items-center gap-1.5">
+                  ${!examLongSubmitted ? `
+                    <button type="button" onclick="DTListening.toggleExamLongFlag('${C().escapeAttr(String(q.id))}')"
+                      class="px-2 py-0.5 rounded-lg text-[11px] font-semibold transition"
+                      style="${isFlagged ? 'background:rgba(245,158,11,0.22);color:#fbbf24;' : 'background:var(--card);color:var(--muted);'}">
+                      ${isFlagged ? '🚩 已標記' : '🏳️ 標記'}
+                    </button>
+                  ` : `<span class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'};">${ok ? '✓ 對' : '✕ 錯'}</span>`}
+                </div>
               </div>
               ${q.type === 'blank' ? `
                 <input type="text" ${examLongSubmitted ? 'disabled' : ''} value="${C().escapeAttr(picked || '')}"
@@ -1181,7 +1276,29 @@ Return ONLY pure JSON:
               `}
               ${examLongSubmitted ? `
                 <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+                  ${trapLabel ? `<div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(244,63,94,0.16);color:#fda4af;">🎯 陷阱：${C().escapeHtml(trapLabel)}</span>${q.strategy_card_id ? `<button type="button" onclick="window.DTStrategy?.open('card','${C().escapeAttr(q.strategy_card_id)}')" class="px-2 py-0.5 rounded text-[10.5px] font-mono underline" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(q.strategy_card_id)}</button>` : ''}</div>` : ''}
                   <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
+                  ${q.paraphrase_pair?.text_quote ? `<div class="font-en text-[11px]" style="color:var(--accent-hover);">🔁 同義替換："${C().escapeHtml(q.paraphrase_pair.text_quote)}" → "${C().escapeHtml(q.paraphrase_pair.option_phrase || '')}"</div>` : ''}
+                  ${Array.isArray(q.distractor_rationale) && q.distractor_rationale.length ? `
+                    <div class="p-2 rounded-lg space-y-1 text-[11px]" style="background:var(--card);">
+                      <div class="font-bold" style="color:var(--muted);">🧲 誘答選項拆解：</div>
+                      ${q.distractor_rationale.map(dr => `<div class="font-zh" style="color:var(--fg-soft);">• 選項 ${Number(dr.option_idx) + 1}：${C().escapeHtml(dr.why_tempting_zh || '')}</div>`).join('')}
+                    </div>
+                  ` : ''}
+                  ${!ok ? `
+                    <div class="p-2 rounded-lg space-y-1.5" style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.25);">
+                      <div class="text-[11px] font-bold" style="color:#fda4af;">1 秒錯題歸因${curAttr ? '（已記錄 ✓）' : '（點選寫入策略追蹤）'}：</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${attrBtns.map(([ak, albl]) => `
+                          <button type="button" onclick="DTListening.setExamLongAttribution('${C().escapeAttr(String(q.id))}', '${ak}')"
+                            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition"
+                            style="${curAttr === ak ? 'background:#e11d48;color:#fff;' : 'background:var(--card);color:var(--fg-soft);border:1px solid var(--border);'}">
+                            ${albl}
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
                   <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                     <button type="button" onclick="DTListening.playExamLongSegment(${tSetIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
                       class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
@@ -1212,7 +1329,7 @@ Return ONLY pure JSON:
 
         ${!examLongSubmitted ? `
           <button type="button" onclick="DTListening.submitExamLongQuiz()" class="btn-press w-full py-3 rounded-2xl text-sm font-semibold"
-            style="background:var(--accent);color:var(--accent-fg);">交卷對答案（總進度 ${answeredCount} / ${allQs.length}）</button>
+            style="background:var(--accent);color:var(--accent-fg);">交卷對答案（總進度 ${answeredCount} / ${allQs.length}${examLongFlagged.size ? ` · 🚩${examLongFlagged.size}` : ''}）</button>
         ` : ''}
       </div>
     `;
@@ -1231,7 +1348,7 @@ Return ONLY pure JSON:
           <div class="min-w-0">
             <div class="font-en text-sm font-bold truncate" style="color:var(--fg);">${C().escapeHtml(pack.title || '長篇聽力實戰')}</div>
             <div id="exam-long-status" class="text-[11px] truncate" style="color:var(--muted);">
-              ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '選擇語音模式後開始連播測驗'))}
+              ${examLongSubmitted ? `已交卷 · 答對 ${correctCount} / ${allQs.length} 題${examLongRuleSummary ? ` · ${C().escapeHtml(examLongRuleSummary)}` : ''}` : (examLongPlaying ? `播放中：${C().escapeHtml(curSet.contextLabel || `Set ${examLongSetIdx + 1}`)}` : (examLongPaused ? '已暫停（點擊繼續）' : '選擇語音模式後開始連播測驗'))}
             </div>
           </div>
           ${!examLongSubmitted ? `
@@ -3181,6 +3298,8 @@ Return ONLY pure JSON:
     saveExamLongLineToVocab,
     explainExamLongSentence,
     clearExamLongNote,
-    finishExamLongListening
+    finishExamLongListening,
+    toggleExamLongFlag,
+    setExamLongAttribution
   };
 })();

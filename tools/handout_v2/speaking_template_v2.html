@@ -1034,7 +1034,7 @@ __JSON_DATA__
         const isMono = Boolean(sc.isMonologue);
         const linesHtml = (sc.lines || []).map((line, idx) => {
           const role = (line.role || "A").toUpperCase() === "B" ? "B" : "A";
-          const hasRichNotes = Boolean(line.tutorPoint || line.avoid || line.toneNote);
+          const hasRichNotes = Boolean(line.tutorPoint || line.avoid || line.toneNote || line.trapTag || line.trapNote);
           return `
             <div class="line-card ${isMono ? "role-B" : `role-${role}`}">
               <div class="line-top">
@@ -1042,6 +1042,7 @@ __JSON_DATA__
                   ${isMono
                     ? `<span class="role-pill MONO">第 ${idx + 1} 段</span>${line.signpost ? `<span class="signpost-pill">轉折訊號：<span lang="en">${esc(line.signpost)}</span></span>` : ""}`
                     : `<span class="role-pill ${role}">角色 ${role}</span><span>${esc(line.speaker)}</span><span class="muted line-num" style="font-weight:400;">#${idx + 1}</span>`}
+                  ${line.trapTag ? `<span class="badge accent" style="margin-left:4px;">陷阱：${esc(line.trapTag)}</span>` : ""}
                 </div>
                 <span class="peek-hint" onclick="togglePeek(this)">點擊偷看／隱藏</span>
               </div>
@@ -1051,6 +1052,7 @@ __JSON_DATA__
               ${hasRichNotes ? `
                 <div class="tutor-notes">
                   ${line.tutorPoint ? `<div class="tn-row core"><b>家教拆解：</b>${esc(line.tutorPoint)}</div>` : ""}
+                  ${line.trapNote ? `<div class="tn-row avoid"><b>聽力陷阱提醒：</b>${esc(line.trapNote)}</div>` : ""}
                   ${line.avoid ? `<div class="tn-row avoid"><b>避開直譯：</b>${esc(line.avoid)}</div>` : ""}
                   ${line.toneNote ? `<div class="tn-row"><b>語氣與重音：</b>${esc(line.toneNote)}</div>` : ""}
                 </div>
@@ -1173,6 +1175,10 @@ __JSON_DATA__
             <div class="mission-chips">
               ${(m.mustUse || []).map(c => `<span class="chip" lang="en">${esc(c)}</span>`).join("")}
             </div>
+            ${Array.isArray(m.prepKeywords) && m.prepKeywords.length ? `
+              <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:6px;">⏱ 1 分鐘筆記關鍵字（I-S-01）：</div>
+              <div class="mission-chips">${m.prepKeywords.map(k => `<span class="chip" lang="en">${esc(k)}</span>`).join("")}</div>
+            ` : ""}
             ${ladderHtml}
           </div>
         `;
@@ -1277,6 +1283,7 @@ __JSON_DATA__
           </div>
           <h1>${esc(DATA.title || "英文口說教練講義（v2 家教精講版）")}</h1>
           <p class="hero-intro">${esc(DATA.intro)}</p>
+          ${DATA.strategyFocus && DATA.strategyFocus.title ? `<div class="strategy-banner" style="margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13.5px;"><b><span class="emoji-hide">🎯 </span>本週考場策略焦點（${esc(DATA.strategyFocus.cardId || "")}）：</b>${esc(DATA.strategyFocus.title)}${DATA.strategyFocus.coreRule ? `<div class="muted" style="margin-top:4px;">核心口訣：${esc(DATA.strategyFocus.coreRule)}</div>` : ""}</div>` : ""}
           ${reviewHitsHtml}
           ${weaponsHtml}
         </header>

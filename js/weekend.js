@@ -168,6 +168,29 @@ window.DTWeekend = (() => {
       ? (rep.focusMins > 180 ? '⏱ 本週已進入深度複習節奏' : `⏱ 本次深度專注約 ${rep.focusMins} 分鐘`)
       : '';
 
+    const weeklyCard = window.DTStrategy?.pickWeeklyCard ? window.DTStrategy.pickWeeklyCard() : null;
+    const weeklyStrategyHtml = window.DTStrategy ? `
+        <!-- Weekly Exam Strategy Focus Card -->
+        <div class="v5-elevated p-4 space-y-2 border" style="border-color:rgba(129,140,248,0.45);background:linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.06));">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold flex items-center gap-1.5" style="color:var(--accent-hover);">
+              <span>🎯 本週考場策略焦點卡</span>
+              ${weeklyCard ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono" style="background:var(--accent-soft);">${C().escapeHtml(weeklyCard.id)} · ${C().escapeHtml(weeklyCard.exam)}</span>` : ''}
+            </div>
+            <span class="text-[10.5px]" style="color:var(--muted);">讀卡 5m → 拆解 3m → 限時演練</span>
+          </div>
+          <div class="text-xs font-semibold" style="color:var(--fg);">
+            ${weeklyCard ? `${C().escapeHtml(weeklyCard.title_zh)} — <span style="color:var(--fg-soft);font-weight:400;">${C().escapeHtml(weeklyCard.core_rule_zh)}</span>` : '點擊開啟 20 張 TOEIC × IELTS 題型策略卡庫'}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <button type="button" onclick="DTWeekend.close();DTStrategy.open('card')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--accent);color:var(--accent-fg);">📖 讀卡＋拆解範例 (8m)</button>
+            <button type="button" onclick="DTWeekend.close();DTStrategy.open('stats')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+              style="background:var(--card);color:var(--fg);">📊 陷阱統計＆模考</button>
+          </div>
+        </div>
+    ` : '';
+
     body.innerHTML = `
       <div class="space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -183,6 +206,8 @@ window.DTWeekend = (() => {
             <button type="button" onclick="DTWeekend.resetWeek()" class="btn-press text-[11px]" style="color:var(--muted);">重置本週</button>
           </div>
         </div>
+
+        ${weeklyStrategyHtml}
 
         <!-- Step 1: Weekly SRS + Error Log + Vocab Clear -->
         <div class="v5-elevated p-4 space-y-2.5 border" style="border-color:${steps.review ? 'rgba(52,211,153,0.4)' : 'var(--border)'};">

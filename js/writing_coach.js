@@ -544,6 +544,21 @@ Output STRICT JSON matching this schema:
               </button>
             </div>
           </div>
+          ${currentTierId === '40m_essay' ? `
+            <details class="rounded-xl p-3 text-xs border" style="background:var(--elevated);border-color:rgba(129,140,248,0.35);">
+              <summary class="cursor-pointer font-bold flex items-center justify-between select-none" style="color:var(--accent-hover);">
+                <span>🧭 I-W-01 考前 5 分鐘規劃清單（先寫骨架再動筆）</span>
+                <span class="text-[10px] font-normal" style="color:var(--muted);">展開／收合</span>
+              </summary>
+              <div class="mt-2 space-y-1.5" style="color:var(--fg-soft);">
+                <div>☐ ① 確認題型（Agree/Disagree、Discuss both、Problem/Solution）並決定明確立場句。</div>
+                <div>☐ ② 列出 Body 1 &amp; Body 2 的各 1 個核心論點（每段只講 1 件事）。</div>
+                <div>☐ ③ 為每個論點補上 1 個「原因 (Why)」＋ 1 個「具體例子 (Example)」。</div>
+                <div>☐ ④ 預留最後 3 分鐘專查主詞動詞一致、時態、冠詞與拼字。</div>
+                ${window.DTStrategy ? `<button type="button" onclick="DTWriting.close();DTStrategy.open('card','I-W-01')" class="mt-1 text-[11px] font-semibold underline" style="color:var(--accent-hover);">開啟完整 I-W-01 策略卡 →</button>` : ''}
+              </div>
+            </details>
+          ` : ''}
           <textarea rows="8" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"
             oninput="DTWriting.setDraft(this.value)"
             placeholder="在此作答（不會出現瀏覽器紅線提示，模擬真實考試手感）..."

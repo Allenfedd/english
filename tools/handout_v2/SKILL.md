@@ -200,9 +200,10 @@ import json, re
 EN_ONLY_KEYS = {
     "en", "ex", "wrong", "right", "wrong_en", "right_en", "answer_en",
     "scaffold_en", "dailySample", "examSample", "b1", "c1", "plain",
-    "better", "search_keywords", "signpost", "upgradeFrom", "example"
+    "better", "search_keywords", "signpost", "upgradeFrom", "example",
+    "text_quote", "option_phrase"
 }
-EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits"}
+EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords"}
 
 def run_common_gate(template_html: str, data: dict, out_html: str):
     errors = []
@@ -386,6 +387,21 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
 ```
 
 -----
+
+## v6.2 考場技巧層連動欄位（全部選填，100% 向下相容）
+
+當來源教材包包含本週策略卡、陷阱標記或週間策略快練時，兩份講義可選擇性帶入以下欄位（皆遵守 Edge 導讀防卡頓規則，英文欄位嚴禁夾中文字）：
+
+1. **讀寫講義（Turn 1 · `rw_template_v2.html`）**：
+   - 頂層 `strategyFocus`（選填）：`{ "cardId": "I-R-01", "title": "TFNG：False 和 Not Given 怎麼分", "coreRule": "≤50字核心口訣", "timeBudgetSec": 60 }` → 渲染於頁首 `.strategy-banner`。
+   - `appendix.reading[].items[]` 新增選填欄位：`trapType`（如 `"not_given_overreach"`）、`ngReason`（NG 判定理由）、`paraphrasePair: { "text_quote": "...", "option_phrase": "..." }`、`distractorRationale: [{ "option_idx": 0, "why_tempting_zh": "..." }]`。
+   - `appendix.strategyFlash`（選填，當來源 `readings[0].strategy_flash` 存在時轉入）：`{ "cardId": "I-R-01", "items": [{ "q": "...", "options": [...], "answer": "...", "trapType": "...", "explain": "..." }] }` → 渲染於附錄 D 區。
+
+2. **口說講義（Turn 2 · `speaking_template_v2.html`）**：
+   - 頂層 `strategyFocus`（選填）：`{ "cardId": "I-L-01", "title": "聽力干擾與自我修正", "coreRule": "≤50字核心口訣", "timeBudgetSec": 40 }` → 渲染於頁首 `.strategy-banner`。
+   - `scripts[].lines[]` 新增選填欄位：`trapTag`（如 `"self_correction"` 或 `"similar_sound"`）與 `trapNote`（家教提醒此句聽力／對話轉折陷阱）。
+   - `adaptationCards[]` 新增選填欄位：`prepKeywords`（陣列，4 個純英文關鍵字，供 IELTS Speaking Part 2 一分鐘筆記預演用；已納入 `EN_LIST_KEYS` 檢查）。
+
 
 # 產出與交付規範
 

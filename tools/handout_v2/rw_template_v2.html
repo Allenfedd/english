@@ -412,6 +412,7 @@ const masthead = `<header class="masthead">
   <h1>${esc(D.title || '英文讀寫教練講義（v2 高階精編版）')}</h1>
   <p class="subtitle">Grammar Lab · Core Vocabulary (+Word Family) · Sight-Reading &amp; X-Ray · Writing Micro-Task</p>
   <div class="intro-box">${D.intro || ''}</div>
+  ${D.strategyFocus && D.strategyFocus.title ? `<div class="strategy-banner" style="margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:.86rem;"><b>🎯 本週考場策略焦點（${D.strategyFocus.cardId || ''}）：</b>${D.strategyFocus.title}${D.strategyFocus.coreRule ? `<div style="margin-top:4px;color:var(--muted);">核心口訣：${D.strategyFocus.coreRule}</div>` : ''}</div>` : ''}
   ${reviewBannerHtml}
   <table class="dash-table">
     <thead><tr><th>文法實驗室</th><th>核心單字庫</th><th>精讀與寫作</th><th>附錄題庫</th></tr></thead>
@@ -681,11 +682,14 @@ const readingHtml = map(D.reading, (r, ri) => {
 
 // ===== APPENDIX：附錄題庫 =====
 const quizCard = (q, idx) => `<div class="quiz-item">
-  <div class="quiz-q" lang="en">${idx + 1}. ${q.q || ''}</div>
+  <div class="quiz-q" lang="en">${idx + 1}. ${q.q || ''}${q.trapType ? ` <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(225,29,72,.12);color:var(--accent);">${q.trapType}</span>` : ''}</div>
   ${Array.isArray(q.options) && q.options.length ? `<div class="quiz-opts" lang="en">${q.options.join(' ｜ ')}</div>` : ''}
   <div class="quiz-ans maskable">正解：<span lang="en">${q.answer || ''}</span></div>
   ${q.evidence ? `<div class="quiz-ev maskable">原文證據：「<span lang="en">${q.evidence}</span>」</div>` : ''}
   ${Array.isArray(q.evidenceRefs) && q.evidenceRefs.length ? `<div class="quiz-ev maskable">${map(q.evidenceRefs, (ref, rfi) => `跨篇證據 ${rfi + 1}（Doc ${(Number(ref.passageIndex) || 0) + 1}）：「<span lang="en">${ref.quote || ''}</span>」<br>`)}</div>` : ''}
+  ${q.ngReason ? `<div class="quiz-meta maskable">NG 判定理由：${q.ngReason}</div>` : ''}
+  ${q.paraphrasePair && q.paraphrasePair.text_quote ? `<div class="quiz-ev maskable">同義替換：「<span lang="en">${q.paraphrasePair.text_quote}</span>」→「<span lang="en">${q.paraphrasePair.option_phrase || ''}</span>」</div>` : ''}
+  ${Array.isArray(q.distractorRationale) && q.distractorRationale.length ? `<div class="quiz-meta maskable">誘答拆解：${map(q.distractorRationale, dr => `選項 ${(Number(dr.option_idx) || 0) + 1}（${dr.why_tempting_zh || ''}）`)}</div>` : ''}
   ${q.explain ? `<div class="quiz-meta maskable">解析：${q.explain}</div>` : ''}
 </div>`;
 
@@ -706,6 +710,10 @@ const clozeHtml = Array.isArray(A.vocabCloze) && A.vocabCloze.length
     </div>`)}</div>`
   : '';
 
+const strategyFlashHtml = A.strategyFlash && Array.isArray(A.strategyFlash.items) && A.strategyFlash.items.length
+  ? `<div class="sub-head">D. 週間策略快練 <span>（${A.strategyFlash.cardId || ''} · 3 題題型快測）</span></div>${map(A.strategyFlash.items, quizCard)}`
+  : '';
+
 const appendixHtml = `
   <div class="sub-head">A. 今日文法題 <span>（共 ${totalGrammarQuiz} 題｜含精聽 Part 5 與改錯實戰擴充）</span></div>
   ${map(A.grammar, quizCard)}
@@ -713,7 +721,8 @@ const appendixHtml = `
   ${clozeHtml}
   ${vocabQuickTable}
   <div class="sub-head">C. 今日閱讀理解題 <span>（含 A–D 選項、正解、原文證據與邏輯解析）</span></div>
-  ${map(A.reading, s => `<div style="font-size:.86rem;font-weight:700;color:var(--blue);margin:10px 0 6px">${s.title || ''}</div>${map(s.items, quizCard)}`)}`;
+  ${map(A.reading, s => `<div style="font-size:.86rem;font-weight:700;color:var(--blue);margin:10px 0 6px">${s.title || ''}</div>${map(s.items, quizCard)}`)}
+  ${strategyFlashHtml}`;
 
 const sections = [
   ['PART 01', 'M1 文法實驗室（核心邏輯 × 改錯實戰）', '文法', grammarHtml, ''],

@@ -188,6 +188,25 @@
 }
 ```
 
+### 4.3 Exam Strategy Layer 增修欄位（v6.2）
+- **統一 `trap_type` 列舉（13 值）**：`paraphrase | verbatim_lure | similar_sound | self_correction | not_given_overreach | extreme_word | partial_match | wrong_speaker | wrong_time | opposite | word_limit | grammar_fit | time_pressure`。
+- **週末長篇題目新增欄位**（`longReadings[].questions[]`、`longListenings[].sets[].questions[]`）：
+  - `strategy_card_id`：對應 `data/strategy_cards.json` 卡片 ID（本週焦點卡占比建議 `>= 70%`）。
+  - `trap_type`：13 列舉之一。
+  - `time_budget_sec`：單題配速秒數（全卷加總與 `time_limit_min * 60` 偏差 `<= 20%`）。
+  - `distractor_rationale`：`[{ "option_idx": 0, "why_tempting_zh": "..." }]`（數量須等於 `options.length - 1`）。
+  - `paraphrase_pair`（選填）：`{ "text_quote": "逐字原文", "option_phrase": "正確選項改寫" }`（`text_quote` 須逐字出現於原文）。
+  - `ng_reason_zh`：當 TFNG 答案為 `NOT GIVEN` 時必填；非 NG 題則須有 `evidenceQuote` 或 `evidenceRefs`。
+- **週間策略快練**（當 `seed.strategyFlashDay === true`，附於 `readings[0].strategy_flash`）：
+  ```json
+  "strategy_flash": {
+    "strategy_card_id": "I-R-01",
+    "items": [
+      { "q_id": "F1", "stem": "...", "options": ["...", "...", "..."], "answerIndex": 0, "trap_type": "paraphrase", "explain_zh": "≤45字台灣口語解析" }
+    ]
+  }
+  ```
+
 ---
 
 ## 5. 一鍵操作指令（`scripts/pack.mjs`）

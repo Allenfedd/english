@@ -3830,8 +3830,10 @@ window.DTCore = (() => {
     }
     const entry = {
       e_id: input.e_id || `E-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
-      kind: ['grammar', 'word', 'collocation'].includes(input.kind) ? input.kind : 'grammar',
+      kind: ['grammar', 'word', 'collocation', 'strategy'].includes(input.kind) ? input.kind : 'grammar',
       grammar_id: String(input.grammar_id || '').trim() || null,
+      trap_type: input.trap_type ? String(input.trap_type).trim() : null,
+      q_type: input.q_type ? String(input.q_type).trim() : null,
       normKey: nk,
       wrong_en: String(input.wrong_en || '').trim(),
       correct_en: String(input.correct_en || '').trim(),
@@ -4162,7 +4164,8 @@ window.DTCore = (() => {
         dt_error_log: getErrorLog(),
         dt_chunk_srs: getChunkSrsStore(),
         dt_input_log: getInputLog(),
-        dt_output_log: getOutputLog()
+        dt_output_log: getOutputLog(),
+        dt_exam_strategy_v1: window.DTStrategy?.getStore ? window.DTStrategy.getStore() : null
       },
       _idbBlobs: idbBlobs
     };
@@ -4214,6 +4217,9 @@ window.DTCore = (() => {
         }
         if (vaults.dt_output_log && typeof vaults.dt_output_log === 'object') {
           saveOutputLog(vaults.dt_output_log);
+        }
+        if (vaults.dt_exam_strategy_v1 && typeof vaults.dt_exam_strategy_v1 === 'object' && window.DTStrategy?.saveStore) {
+          window.DTStrategy.saveStore(vaults.dt_exam_strategy_v1);
         }
       }
       if (idbBlobs) {
@@ -4342,6 +4348,11 @@ window.DTCore = (() => {
         saveOutputLog(res.data);
         added.outputLog = res.added;
       }
+      if (vaults.dt_exam_strategy_v1 && window.DTStrategy?.mergeStore) {
+        const res = window.DTStrategy.mergeStore(window.DTStrategy.getStore(), vaults.dt_exam_strategy_v1);
+        window.DTStrategy.saveStore(res.data);
+        added.strategy = res.added;
+      }
     }
 
     saveState();
@@ -4424,7 +4435,8 @@ window.DTCore = (() => {
       INPUT_LOG_KEY,
       OUTPUT_LOG_KEY,
       'dt_recent_speaking_missions',
-      'dt_s3_recent_starters'
+      'dt_s3_recent_starters',
+      'dt_exam_strategy_v1'
     ];
     try {
       learningKeys.forEach(k => {
@@ -4493,7 +4505,8 @@ window.DTCore = (() => {
       genHistory,
       dt_error_log: { schemaVersion: 1, entries: activeErrors },
       dt_input_log: { schemaVersion: 1, entries: recentInputs },
-      dt_chunk_srs: { schemaVersion: 1, cards: compactChunks }
+      dt_chunk_srs: { schemaVersion: 1, cards: compactChunks },
+      dt_exam_strategy_v1: window.DTStrategy?.buildSyncSnapshot ? window.DTStrategy.buildSyncSnapshot() : null
     };
   }
 
@@ -4589,7 +4602,8 @@ window.DTCore = (() => {
       extraNormKeys: Array.from(extraKeys).slice(-120),
       targetErrors,
       dueChunks,
-      inputThemes
+      inputThemes,
+      strategyWeek: window.DTStrategy?.getWeeklyStateCodeFragment ? window.DTStrategy.getWeeklyStateCodeFragment(today) : null
     };
 
     // Enforce hard < 2.8 KB (2800 bytes) budget with priority-preserving trimming order:
@@ -4789,6 +4803,14 @@ window.DTCore = (() => {
       const res = mergeChunkSrsData(getChunkSrsStore(), remote.dt_chunk_srs, true);
       if (JSON.stringify(res.data) !== before) {
         saveChunkSrsStore(res.data);
+        changed = true;
+      }
+    }
+
+    if (remote.dt_exam_strategy_v1 && typeof remote.dt_exam_strategy_v1 === 'object' && window.DTStrategy?.mergeStore) {
+      const res = window.DTStrategy.mergeStore(window.DTStrategy.getStore(), remote.dt_exam_strategy_v1);
+      if (res.added > 0) {
+        window.DTStrategy.saveStore(res.data);
         changed = true;
       }
     }
