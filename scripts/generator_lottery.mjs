@@ -584,48 +584,76 @@ function buildPromptMarkdown(seed) {
     ? seed.blockedNormKeysSample.join(', ')
     : '(none yet)';
 
+  const LEVEL_RANGE_TEXT = {
+    'A2+': '120-180',
+    B1: '260-350',
+    B2: '350-480',
+    'B2+': '350-480',
+    C1: '450-600'
+  };
+
+  // Pre-assign reviewWords across slots: R1(2), R2(2), L1(1), L2(1), D1(1)
+  const rw = Array.isArray(seed.reviewWords) ? seed.reviewWords.filter(Boolean) : [];
+  const pickRw = (start, count) => {
+    if (!rw.length) return [];
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      if (start + i < rw.length) out.push(rw[start + i]);
+      else if (out.length < Math.min(count, rw.length)) out.push(rw[(start + i) % rw.length]);
+    }
+    return Array.from(new Set(out));
+  };
+  const slotRw = {
+    R1: pickRw(0, 2),
+    R2: pickRw(2, 2),
+    L1: pickRw(4, 1),
+    L2: pickRw(5, 1),
+    D1: pickRw(6, 1)
+  };
+
   const readingStyleMap = {
     DAILY: 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.',
     IELTS: 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.',
     TOEIC: 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
   };
 
-  const readingPrompts = seed.reading.map(r => {
-    const wordRange = r.level === 'B1' ? '260-350' : (r.level === 'B2' ? '350-480' : '380-520');
+  const readingPrompts = seed.reading.map((r, idx) => {
+    const wordRange = LEVEL_RANGE_TEXT[r.level] || '350-480';
     const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
     const newsBlock = r.useNews
       ? `\n- **NEWS MODE: ON** (Search recent real-world English news from the last 7-14 days; prefer ${r.newsOutletPref}; ground the passage in 5-7 verified facts with date, outlet, and concrete numbers—never invent dates/events).`
       : '';
-    return `### ${r.slot} (${r.track} · ${r.level})
+    const assignedRw = slotRw[idx === 0 ? 'R1' : 'R2'] || [];
+    const rwLine = assignedRw.length
+      ? `\n- **Required Spiral Review Words (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
+      : '';
+    return `### ${r.slot} (${r.track} · ${r.level} · **${wordRange} words**)
 - Topic / Angle: ${r.topicAngle}
 - Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
-- Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}
-- Prompt Instruction:
-  Generate a ${r.track} reading passage (${r.level} level, ${wordRange} words, 3-4 paragraphs) with sentence-by-sentence scaffolding, comprehension questions, unified highlights, and X-ray sentence breakdowns.
+- Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}${rwLine}
+- Instruction:
+  Generate a ${r.track} reading passage (${r.level} level, STRICTLY **${wordRange} words**, 3-4 paragraphs).
   ${styleRule}
-  ${r.useNews ? 'Base the passage on verified recent news facts (last 7-14 days) retrieved via web search.' : `Ground the angle in "${r.topicAngle}"`} and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.
-  CRITICAL RULES:
-  1. ANGLE CARD FIRST: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés; place "summary_zh" AFTER "sentences".
-  2. Keep punctuation attached to the END of each chunk so chunks.join(" ") reconstructs the exact sentence. Mark ONLY core S+V chunk(s) in "core_idx" (never all chunks).
-  3. "lit_zh" must align "/" count strictly with "chunks" (chunks.length - 1 slashes). Set "nat_zh": null if virtually identical to "lit_zh".
-  4. In "highlights", output 6-10 high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (2-3 "blocker" for pre-reading, and 4-6 "curated" with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
-  5. For "questions", output "answerIndex" (0-based), "evidence_sentence_idx" (0-based), and "evidence_quote".
-  6. Generate 3-4 high-value items in "xray_sentences" referencing 0-based "sentence_idx". Do NOT output "paragraphs" or "meta_tags".`;
+  ${r.useNews ? 'Base the passage on verified recent news facts (last 7-14 days) retrieved via web search.' : `Ground the angle in "${r.topicAngle}"`} and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.`;
   }).join('\n\n');
 
   const listeningFormatMap = {
     TOEIC: 'Format: TOEIC Part 3 dialogue (4 segments, ~60-80 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).',
     IELTS: 'Format: IELTS Section 3 academic discussion (5 segments, ~65-90 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
-    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (4 natural podcast/cafe segments, ~45-55 words each, with 4-5 dictation blanks). Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms), and put 2-3 comprehension questions in "toeic_questions" (0-based "answerIndex").'
+    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (4 natural podcast/cafe segments, ~45-55 words each, with 4-5 dictation blanks). Put key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, linking/idiom/nuance tips in xray_highlights ("trap" for reductions, "signpost" for transitions, "paraphrase" for idioms), and 2-3 MC questions in "toeic_questions" (0-based "answerIndex").'
   };
 
-  const listeningPrompts = seed.listening.map(l => {
+  const listeningPrompts = seed.listening.map((l, idx) => {
     const formatRule = listeningFormatMap[l.track] || listeningFormatMap.CASUAL;
     const cueParts = [
       l.cultureCues?.[0] ? `${l.speakers[0]} (${l.cultureCues[0]})` : '',
       l.cultureCues?.[1] ? `${l.speakers[1]} (${l.cultureCues[1]})` : ''
     ].filter(Boolean);
     const cueLine = cueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${cueParts.join(' | ')}` : '';
+    const assignedRw = slotRw[idx === 0 ? 'L1' : 'L2'] || [];
+    const rwLine = assignedRw.length
+      ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
+      : '';
     return `### ${l.slot} (${l.track} · ${l.level})
 - Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
 - Setting / City: ${l.settingCity} (ground everyday details in this city naturally)
@@ -635,18 +663,11 @@ function buildPromptMarkdown(seed) {
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
 - Conversational Move Blueprint: ${(l.rhythmPlan || []).join(' | ')}
-- Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}
-- Prompt Instruction:
-  Generate a realistic ${l.track} listening practice pack (${l.level} level) between ${l.speakers[0]} (${l.accentPair.locales[0]}) and ${l.speakers[1]} (${l.accentPair.locales[1]}).
+- Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}${rwLine}
+- Instruction:
+  Generate a realistic ${l.track} listening dialogue (${l.level} level) between ${l.speakers[0]} and ${l.speakers[1]}.
   ${formatRule}
-  Ground the conversation in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.
-  CRITICAL RULES:
-  1. Fill "_scene_card" FIRST; keep both speakers' ages, roles, and relationship 100% consistent without over-dramatizing.
-  2. NATURAL CONVERSATIONAL MOVES: Follow the Conversational Move Blueprint above so each turn advances the exchange directly (action, concrete detail, follow-up question, or trade-off). Brief natural reactions are fine, but avoid repeating the same discourse-marker opener across turns (keep to at most 1 turn if truly natural).
-  3. In each segment, include "zh" (natural everyday Taiwanese Mandarin translation, shown collapsed by default) and "cloze_words" (2-3 exact 1-to-3-word substrings copied VERBATIM from that segment's "text"). Do NOT output "cloze_template" or "meta_tags".
-  4. Every "exact_quote" in "xray_highlights" MUST appear VERBATIM inside its "seg_id" text.
-  5. Output "answerIndex" (0-based) on "toeic_questions" and "part5_quiz".
-  6. Include "real_life_uses" (3-4 high-utility expressions with 2-line everyday mini-dialogue), "connected_speech", and "turning_points".`;
+  Ground in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.`;
   }).join('\n\n');
 
   const d = seed.drama;
@@ -656,6 +677,9 @@ function buildPromptMarkdown(seed) {
     d.cultureCues?.[1] ? `${d.speakers[1]} (${d.cultureCues[1]})` : ''
   ].filter(Boolean);
   const dramaCueLine = dramaCueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${dramaCueParts.join(' | ')}` : '';
+  const dramaRwLine = slotRw.D1.length
+    ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${slotRw.D1.join(', ')}`
+    : '';
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
 - Setting / City: ${d.settingCity} (ground everyday details in this city naturally)
@@ -665,13 +689,13 @@ function buildPromptMarkdown(seed) {
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
 - Conversational Move Blueprint: ${(d.rhythmPlan || []).join(' | ')}
-- Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}
-- Prompt Instruction:
+- Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}${dramaRwLine}
+- Instruction:
   Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
   Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Pick 3 practical B1–B2 target_words (outside the excluded normKeys below) and concentrate them in Speaker B (${d.speakers[1]}), who MUST also naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice.
-  CRITICAL RULES:
+  DRAMA RULES:
   1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
-  2. NATURAL CONVERSATIONAL MOVES: Follow the Conversational Move Blueprint above so each turn advances the exchange directly (action, concrete detail, follow-up question, or trade-off). Brief natural reactions are fine, but avoid repeating the same discourse-marker opener across turns (keep to at most 1 turn if truly natural).
+  2. Follow the Conversational Move Blueprint; avoid repeating the same discourse-marker opener across turns (max 1 turn).
   3. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
   4. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
   5. Include "bonus_improv_line" spoken by Speaker A at the end.
@@ -683,51 +707,96 @@ function buildPromptMarkdown(seed) {
     `- **${d.slot} (微短劇)**：${d.brief}`
   ].join('\n');
 
+  const targetErrs = Array.isArray(seed.targetErrors) ? seed.targetErrors : [];
+  const minErrCoverage = Math.min(targetErrs.length, 3);
+  const targetErrBlock = targetErrs.length
+    ? `- **R4/D3 Target Errors (MANDATORY: cover at least ${minErrCoverage} distinct \`e_id\`s across \`grammar_drills\` + \`recall_drills\` using \`"source": "error_log"\` + \`"e_ref": "<e_id>"\`)**:
+  - **Root-Cause Transfer Rule**: Diagnose the Taiwanese L1 Mandarin interference behind each error (e.g. missing passive, tense mismatch, preposition calque, word-order transfer) and test the SAME underlying rule in a **100% NEW topic, subject, and verb context**. NEVER copy \`wrong_en\` verbatim or reuse the original nouns/verbs!
+${targetErrs.map(e => `  - \`${e.e_id}\` (${e.grammar_id || e.kind}): learner wrote "${e.wrong_en}" -> should be "${e.correct_en}"`).join('\n')}`
+    : '';
+
+  const inputThemeBlock = Array.isArray(seed.inputThemes) && seed.inputThemes.length
+    ? `- **B5 Extensive Input Themes**: Echo at least 1 theme (${seed.inputThemes.join(', ')}) in one reading and include optional \`input_suggestion: { source_id, search_keywords, why_zh }\`.`
+    : '';
+
   return `# Daily Pack Generation Prompts (${seed.date})
 
 > Full Schema & Field Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\`
+> **Output JSON Top-Level Contract (EXACT 5 keys)**:
+> \`{ "readings": [R1, R2], "listenings": [L1, L2], "dramas": [D1], "grammar_drills": [...], "words": [...] }\`
 
 ## 今日抽籤簡述（Scenario & Persona Brief）
 ${briefSummaryLines}
 
 ## System Baseline (\`coachProfile: 'full+'\` Conversation Mode)
-1. ANTI-LITERAL THINKING & DUAL-TRACK EXPLANATION: Silently anticipate stiff Chinglish that a Taiwanese learner would translate first; contrast authentic native idioms/collocations with plain everyday equivalents and reusable sentence patterns.
-2. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese (never translate "mate" as 「夥伴」).
-3. STRICT ACCENT & LEXICAL ISOLATION: Differentiate speakers' regions via authentic vocabulary, idioms, and spelling—do NOT restrict casual contractions by region, and use contractions naturally without overusing them.
-4. CONVERSATIONAL REALISM & SPECIFICITY: Avoid robotic Q&A symmetry or stock filler repetition; allow brief reactions, self-corrections, or subtext, include concrete details (times, prices, tools), and NEVER write fairy-tale or uplifting moral endings.
-5. CONCISE UI LENGTH CAP: Keep every single-line note/explanation crisp and under 40 Traditional Chinese characters.
+1. **ANTI-LITERAL THINKING**: Silently anticipate stiff Chinglish that a Taiwanese learner would translate first; contrast authentic native idioms/collocations with plain everyday equivalents.
+2. **NATURAL TAIWANESE MANDARIN**: All Traditional Chinese translations and explanations MUST sound like everyday Taiwanese spoken Mandarin (never translate "mate" as 「夥伴」).
+3. **STRICT ACCENT & LEXICAL ISOLATION**: Differentiate speakers' regions via authentic vocabulary, idioms, and spelling—do NOT restrict casual contractions by region.
+4. **CONVERSATIONAL REALISM**: Avoid robotic Q&A symmetry, discourse-marker repetition, or uplifting moral endings; include concrete details (times, prices, tools).
+5. **CONCISE UI CAP**: Keep single-line notes (\`why_used_zh\`, \`anti_literal_tip_zh\`, \`acting_cue_zh\`, \`logic_explanation_zh\`, \`upgrade_steps_zh[]\`, \`word_order_restore_zh\`) under **40 Traditional Chinese chars**. Optional \`est_minutes\` per module (weekday total target 35–55 min).
 
 ---
 
-## Reading (2 Passages)
+## 1. Readings (\`readings[]\` × 2)
+
+### Shared Reading Rules (Apply to BOTH R1 & R2)
+1. **ANGLE CARD FIRST**: Fill \`_angle_card\` first, then write \`sentences\`, and place \`summary_zh\` AFTER \`sentences\`. Do NOT output \`paragraphs\` or \`meta_tags\`.
+2. **CHUNKS & ALIGNMENT**: Attach punctuation to the END of each chunk so \`chunks.join(" ")\` reconstructs the exact sentence. Mark ONLY core S+V chunk(s) in \`core_idx\` (never all chunks). \`lit_zh\` must have exactly \`chunks.length - 1\` slashes (\`/\`). Set \`nat_zh: null\` if virtually identical to \`lit_zh\`.
+3. **HIGHLIGHTS & QUESTIONS**: Output 6–10 high-value \`highlights\` (no A1 function words) with \`roles\` from \`["blocker", "glossary", "collocation", "curated"]\` (2–3 \`blocker\`, 4–6 \`curated\` with \`casual_alt\`, \`reason_badge\`, \`why_used_zh\`; include \`lemma\` if inflected). For \`questions\`, output 0-based \`answerIndex\`, \`evidence_sentence_idx\`, and verbatim \`evidence_quote\`.
+4. **R1 X-RAY 3-STEP EVOLUTION (Anti-Laziness)**: Output 3–4 \`xray_sentences\` (0-based \`sentence_idx\`). \`sentence_evolution.mid_version\` MUST be a **structural/clause upgrade** from \`basic_version\` (e.g. combining clauses, adding participial/relative/concessive structure—NEVER just swapping synonyms while keeping the same syntax) AND must differ from both \`basic_version\` and the original sentence. Provide exactly 2 \`upgrade_steps_zh\` and optional \`word_order_restore_zh\`.
+5. **R2 RECALL DRILLS (MANDATORY, 3 items per reading)**:
+   - \`prompt_zh\`: Natural Taiwanese Mandarin full sentence (taken from \`nat_zh\`, **STRICTLY NO \`/\` slashes**).
+   - \`answer_en\`: Verbatim equal to \`sentences[sentence_idx].chunks.join(' ')\`.
+   - \`key_chunks\`: **2–4** multi-word key phrases/collocations from \`answer_en\`.
+   - \`scaffold_en\`: For Q1 & Q2, blank out ONLY those \`key_chunks\` with \`___\` (must contain \`___\`, keep function words/anchor frame visible); for Q3, set \`"scaffold_en": null\`.
+   - At least **2** of the 3 \`recall_drills\` MUST overlap with \`xray_sentences[].sentence_idx\`.
+6. **R5 READ-TO-SPEAK (Anti-Laziness)**:
+   - \`read_to_speak_starter\`: Use \`[中文槽]\` placeholders ONLY (NEVER \`...\`).
+   - \`read_to_speak_models\`:
+     - \`casual\`: 2 short spoken sentences (\`<= 14\` words each) using everyday conversational moves (e.g. \`["直覺反應", "生活例子"]\`).
+     - \`exam\`: 2–3 structured formal sentences (**28–50 words total**) using real analytical moves (e.g. \`["讓步", "核心觀點", "機制/後果"]\`)—NOT a word-for-word synonym swap of \`casual\`. Every phrase listed in \`used_collocations\` MUST actually appear inside \`models.exam.en\`.
+${inputThemeBlock ? `7. ${inputThemeBlock}` : ''}
+
 ${readingPrompts}
 
 ---
 
-## Listening (2 Dialogues)
+## 2. Listenings (\`listenings[]\` × 2)
+
+### Shared Listening Rules (Apply to BOTH L1 & L2)
+1. Fill \`_scene_card\` FIRST; keep speakers' ages, roles, and relationship 100% consistent.
+2. Follow the Conversational Move Blueprint; avoid repeating the same discourse-marker opener across turns (max 1 turn).
+3. Each segment includes \`zh\` (everyday Taiwanese Mandarin) and \`cloze_words\` (2–3 exact 1-to-3-word verbatim substrings from \`text\`). Do NOT output \`cloze_template\` or \`meta_tags\`.
+4. Every \`exact_quote\` in \`xray_highlights\` MUST appear VERBATIM inside its \`seg_id\` text.
+5. Output 0-based \`answerIndex\` on \`toeic_questions\` and \`part5_quiz\`.
+6. Include \`real_life_uses\` (3–4 expressions with 2-line mini-dialogue), \`connected_speech\`, and \`turning_points\`.
+
 ${listeningPrompts}
 
 ---
 
-## Micro-Drama (1 Episode)
+## 3. Micro-Drama (\`dramas[]\` × 1)
 ${dramaPrompt}
 
 ---
 
-## New Vocabulary (10–15 B1–C1 Words · R7)
-- Curate 10–15 practical high-value English vocabulary items (difficulty mix: ~70% B1, ~20% B2, ~10% C1; NEVER include A1–A2 basic words; no \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
-- \`register\` MUST be one of \`"口語" | "通用" | "正式"\` (use \`"通用"\` for neutral words). \`synonyms\` <= 2 strictly interchangeable words. Provide \`confusables\` (\`word\`, \`diff_zh\`, \`wrong_en\`, \`right_en\`) on 4–6 words in the pack, plus optional \`upgrade_from\`.
-- **R6 Spiral Review Words (weaved naturally: Reading >= 2 each, Listening >= 1 each, Drama >= 1; report in \`review_hits[]\`; NEVER place in today's new \`words[]\`)**:
-  ${Array.isArray(seed.reviewWords) && seed.reviewWords.length ? seed.reviewWords.join(', ') : '(none yet)'}
-${Array.isArray(seed.targetErrors) && seed.targetErrors.length ? `- **R4/D3 Target Errors (re-test in NEW contexts; >= 30% of \`grammar_drills\` + \`recall_drills\` must use \`"source": "error_log"\` + \`"e_ref"\`, never copy \`wrong_en\` verbatim)**:
-${seed.targetErrors.map(e => `  - [${e.e_id}] (${e.grammar_id || e.kind}): avoid "${e.wrong_en}" -> "${e.correct_en}"`).join('\n')}` : ''}
-${Array.isArray(seed.inputThemes) && seed.inputThemes.length ? `- **B5 Extensive Input Themes**: Echo at least 1 theme (${seed.inputThemes.join(', ')}) in one reading and include optional \`input_suggestion: { source_id, search_keywords, why_zh }\`.` : ''}
-- **R1 / R2 / R3 / R5 / R9 Requirements**:
-  - R1: Every \`xray_sentences[].sentence_evolution\` MUST have \`mid_version\` (different from \`basic_version\` and original), 2 \`upgrade_steps_zh\`, and optional \`word_order_restore_zh\`.
-  - R2: Every reading MUST include 3 \`recall_drills\` (Q1/Q2 with \`scaffold_en\`, Q3 allows \`null\`; >= 2 overlap with \`xray_sentences\`).
-  - R3: Top-level \`grammar_drills[]\` MUST cover 100% union of today's \`grammar_ids\` (\`logic_zh <= 70\`, \`mnemonic_zh <= 25\`, \`linked_refs >= 1\`, 2–3 \`fix\`/\`choose\`/\`rewrite\` items).
-  - R5: \`read_to_speak_starter\` must use \`[中文槽]\` (no \`...\`) and include \`read_to_speak_models\` (\`casual\` + \`exam\` with \`used_collocations\`).
-  - R9: Optional \`est_minutes\` per module (total weekday target 35–55 min).
+## 4. Grammar Drills (\`grammar_drills[]\` · R3 & R4/D3)
+- **MANDATORY TOP-LEVEL ARRAY**: Must cover **100% union** of today's \`grammar_ids\` across \`readings\`, \`listenings\`, and \`dramas\`.
+- Per node:
+  - \`logic_zh\` (\`<= 70\` chars): Core grammatical mechanism explaining WHY native speakers structure it this way.
+  - \`mnemonic_zh\`: Punchy **8–16 char** memory slogan (hard cap \`<= 25\` chars; avoid bland prose).
+  - \`linked_refs\` (\`>= 1\`): Point to today's actual sentence/segment (\`{ "module": "reading|listening|drama", "index": 0, "sentence_idx": 0 }\`).
+  - \`items\` (2–3 items mixing \`fix\`, \`choose\`, \`rewrite\`): Keep each \`why_zh\` \`<= 45\` chars. For \`fix\`, \`error_span\` MUST be a verbatim substring of \`wrong_en\`. For \`choose\`, \`stem_en\` MUST contain \`___\`.
+${targetErrBlock}
+
+---
+
+## 5. New Vocabulary (\`words[]\` · 10–15 B1–C1 Words · R7)
+- Curate **10–15** practical high-value words (~70% B1, ~20% B2, ~10% C1; NEVER A1–A2; omit \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
+- \`register\` MUST be one of \`"口語" | "通用" | "正式"\`.
+- \`synonyms\`: **0–2** words strictly syntactically substitutable into \`exampleEn\` without breaking grammar or nuance; leave \`""\` if no true drop-in synonym exists (never force a rough match).
+- \`confusables\`: Provide on **at least 4 words** in the pack (\`word\`, \`diff_zh\` \`<= 60\` chars, \`wrong_en\`, \`right_en\`), plus optional \`upgrade_from\`.
+- **R6 Spiral Review Exclusion**: NEVER place any of today's \`reviewWords\` (${rw.length ? rw.join(', ') : 'none'}) into \`words[]\`.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
 `;
@@ -737,23 +806,24 @@ export function buildWeekendPromptMarkdown(seed) {
   const lr = seed.longReading;
   const ll = seed.longListening;
   const readSpec = lr.examType === 'toeic_multi'
-    ? '3 linked workplace documents totaling 500-750 words, with 6-8 MCQs including >= 1 cross-document multi_passage question with evidenceRefs (length >= 2).'
-    : '1 full academic/editorial passage (650-900 words across 5 paragraphs), with 6-8 questions including >= 1 match_heading (with headingPool & targetParagraphIdx) and >= 1 tfng.';
+    ? '3 linked workplace documents totaling 500-750 words, with 6-8 MCQs including >= 1 cross-document `type: "multi_passage"` question with BOTH `evidenceQuote` AND `evidenceRefs: [{ "passageIndex": 0, "quote": "..." }, { "passageIndex": 1, "quote": "..." }]` (length >= 2).'
+    : '1 full academic/editorial passage (650-900 words across 5 paragraphs), with 6-8 questions including >= 1 `type: "match_heading"` (put the heading list in BOTH `options` and `headingPool`, plus `targetParagraphIdx` and 0-based `answerIndex`) and >= 1 `type: "tfng"` (with `options: ["TRUE", "FALSE", "NOT GIVEN"]`).';
   const listenSpec = ll.examType === 'toeic_sets'
-    ? '3 full TOEIC Part 3/4 sets (total 330-650 words, 3 MCQs per set with distractor/reversal traps).'
+    ? '3 full TOEIC Part 3/4 sets in `sets[]` (total 330-650 words, 3 MCQs per set with distractor/reversal traps).'
     : (ll.examType === 'ielts_monologue'
-      ? '1 single-speaker IELTS Section 4 academic monologue/briefing (450-600 words across 6-8 segments) with 6-8 structured note-completion blanks (answerText + acceptedVariants[]) and MCQs.'
-      : '1 full IELTS Section 3 multi-speaker academic discussion (6-10 segments, 400-600 words total) with 6-8 questions (blanks with acceptedVariants[] + MCQs).');
+      ? '1 single-speaker IELTS Section 4 academic monologue/briefing (450-600 words across 6-8 segments) wrapped inside `sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [...], "segments": [...], "questions": [...] }]`, with 6-8 questions mixing `type: "blank"` (`answerText` + `acceptedVariants[]`) and `type: "mcq"`.'
+      : '1 full IELTS Section 3 multi-speaker academic discussion (6-10 segments, 400-600 words total) wrapped inside `sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [...], "segments": [...], "questions": [...] }]`, with 6-8 questions mixing `type: "blank"` (`answerText` + `acceptedVariants[]`) and `type: "mcq"`.');
 
   return `# Weekend Deep Pack Generation Prompts (${seed.date} · Tier ${seed.difficultyTier || 1})
 
 > Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`; W2/W5 v6.1+)
-> Full Schema Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\` (§4)
+> Full Schema & JSON Skeleton Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\` (§4)
+> **Output JSON Top-Level Contract**: \`{ "longReadings": [ ... ], "longListenings": [ ... ] }\`
 
 ## System Baseline (\`coachProfile: 'full+'\`)
-1. ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars.
-2. STRICT ACCENT & LEXICAL ISOLATION: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
-3. W2 WEEKLY SPIRAL REVIEW: Naturally weave these weekReviewWords into the long reading & listening and list them in \`weekReviewWords[]\`: ${Array.isArray(seed.weekReviewWords) && seed.weekReviewWords.length ? seed.weekReviewWords.join(', ') : '(none)'}.
+1. **ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN**: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars.
+2. **STRICT ACCENT & LEXICAL ISOLATION**: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
+3. **W2 WEEKLY SPIRAL REVIEW**: Naturally weave at least 3 of these \`weekReviewWords\` across the long reading & listening and list the used ones in \`weekReviewWords[]\`: ${Array.isArray(seed.weekReviewWords) && seed.weekReviewWords.length ? seed.weekReviewWords.join(', ') : '(none)'}.
 
 ---
 
@@ -765,8 +835,10 @@ export function buildWeekendPromptMarkdown(seed) {
 - Prompt Instruction:
   Generate a rich ${lr.examType === 'toeic_multi' ? 'TOEIC multi-passage' : 'IELTS long'} reading pack (${lr.level} level).
   SPEC: ${readSpec}
-  Include 4-6 high-value \`keySentences\` across the passages, 1 \`paragraphGistsZh\` per paragraph, and \`evidenceBreakdown\` on every question.
-  \`evidenceQuote\`, \`evidenceRefs[].quote\`, and \`keySentences[].sentence\` MUST be exact verbatim substrings from the passages.
+  EXACT FIELD NAMES (STRICT — Validator & Frontend will reject mismatched keys):
+  - Top-level item: \`title\`, \`examType\`, \`level\`, \`time_limit_min\`, \`est_minutes\`, \`weekReviewWords\`, \`passages: [{ "label": "...", "paragraphs": ["..."] }]\`, \`paragraphGistsZh: ["..."]\`, \`questions: [...]\`, \`keySentences: [{ "sentence": "...", "zh": "...", "grammar": "...", "tip": "..." }]\`.
+  - Every question in \`questions[]\`: \`id\` (e.g. \`"Q1"\`), \`type\` (\`"mcq" | "tfng" | "match_heading" | "multi_passage"\`), \`prompt\` (the question text—NOT \`question\`), \`options\` (array of >= 3 strings), \`answerIndex\` (0-based integer), \`evidenceQuote\` (verbatim substring), \`explanationZh\`, \`evidenceBreakdown\`.
+  - \`evidenceQuote\`, \`evidenceRefs[].quote\`, and \`keySentences[].sentence\` MUST be exact verbatim substrings from \`passages[].paragraphs[]\`.
 
 ---
 
@@ -782,7 +854,10 @@ export function buildWeekendPromptMarkdown(seed) {
 - Prompt Instruction:
   Generate a rich ${ll.examType} listening pack (${ll.level} level).
   SPEC: ${listenSpec}
-  Include \`xray_highlights\` (\`signpost\`/\`trap\`), \`keySentences\`, and \`acceptedVariants[]\` on all \`blank\` questions.
+  EXACT FIELD NAMES (STRICT — Validator & Frontend will reject mismatched keys):
+  - Top-level item: \`title\`, \`examType\`, \`level\`, \`est_minutes\`, \`weekReviewWords\`, \`sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [{ "name": "...", "role": "...", "accent": "en-US|en-GB|en-AU" }], "segments": [{ "seg_id": "s1", "speaker": "...", "text": "...", "zh": "..." }], "questions": [...] }]\`, \`xray_highlights: [{ "seg_id": "s1", "type": "signpost|trap", "exact_quote": "...", "tip_zh": "..." }]\`, \`keySentences\`.
+  - Every \`type: "blank"\` question: \`id\`, \`type: "blank"\`, \`prompt\` (containing \`___\`), \`answerText\` (primary answer), \`acceptedVariants\` (array of acceptable string variants), \`explanationZh\`.
+  - Every \`type: "mcq"\` question: \`id\`, \`type: "mcq"\`, \`prompt\`, \`options\` (>= 3 strings), \`answerIndex\` (0-based integer), \`explanationZh\`.
 `;
 }
 

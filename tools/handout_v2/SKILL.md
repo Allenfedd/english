@@ -18,10 +18,23 @@ description: 將英語實戰 v6.1+ 每日標準包或週末深讀包 JSON 轉化
 2. **禁止在英文例句內夾雜中文括號註解**（如 `I took a fare (車資)`）；所有中文說明獨立放置於 `note` / `tip` / `zh` 欄位，確保 MS Edge 朗讀英文句不卡頓。
 3. 所有英文內容容器皆具 `lang="en"`，中文區塊維持 `lang="zh-Hant"`。
 
+## 2.5 雙模板注入 JSON Schema 精確契約
+- **讀寫講義 (`rw_template_v2.html`, `__HANDOUT_DATA__`)**：
+  - 頂層：`title`, `isWeekend` (bool), `reviewWordsBanner: string[]`, `grammar: [{ id, title, logic_zh, mnemonic_zh, examples: [{ en, zh }] }]`, `words: [{ word, register, upgradeFrom, zhDef, exampleEn, exampleZh, confusables: [{ word, diff_zh, wrong_en, right_en }] }]`, `readings: [{ title, level, documents?: [{ label, paragraphs: string[] }], paragraphs?: [{ en, zh } | string], xrays: [{ basic, mid, advanced, wordOrderRestore }], recallDrills: [{ prompt_zh, scaffold_en, answer_en }], readToSpeak: { casual: { en }, exam: { en } }, furtherInput?: { search_keywords, why_zh } }]`, `appendixQuiz: [{ question | stem_en | wrong_en, answer | correct_en, why_zh }]`。
+- **口說與精聽講義 (`speaking_template_v2.html`, `__HANDOUT_DATA__`)**：
+  - 頂層：`title`, `reviewHits: string[]`, `scripts: [{ title, isMonologue?: bool, lines: [{ role?, signpost?, en, phonetic?, zh, tutorPoint }], quickQA?: [{ q, a }] }]`。
+
 ## 3. Python 品質檢核閘道（Quality Gate）
 
 ```python
 import json, re
+
+EN_STR_KEYS = {
+    "en", "exampleEn", "basic", "mid", "advanced", "answer_en", "right_en",
+    "wrong_en", "word", "upgradeFrom", "scaffold_en", "question", "stem_en",
+    "answer", "correct_en", "search_keywords", "signpost", "q", "a"
+}
+EN_LIST_KEYS = {"paragraphs", "reviewWordsBanner", "reviewHits"}
 
 def run_common_gate(data: dict) -> list[str]:
     errors = []
@@ -29,13 +42,19 @@ def run_common_gate(data: dict) -> list[str]:
         return ["Root payload must be a JSON object"]
     if not str(data.get("title") or "").strip():
         errors.append("Missing top-level title")
-    # 檢查英文欄位是否誤夾中文括號註解
+    # 檢查所有英文欄位（含 19 個字串鍵與 3 個陣列鍵）是否誤夾中文括號註解
     def scan_en(obj, path=""):
         if isinstance(obj, dict):
             for k, v in obj.items():
-                if k in ("en", "exampleEn", "basic", "mid", "advanced", "answer_en", "right_en", "wrong_en") and isinstance(v, str):
+                if k in EN_STR_KEYS and isinstance(v, str):
                     if re.search(r"[\u4e00-\u9fff]", v):
                         errors.append(f"{path}.{k} contains Chinese characters (breaks Edge TTS)")
+                elif k in EN_LIST_KEYS and isinstance(v, list):
+                    for i, item in enumerate(v):
+                        if isinstance(item, str) and re.search(r"[\u4e00-\u9fff]", item):
+                            errors.append(f"{path}.{k}[{i}] contains Chinese characters (breaks Edge TTS)")
+                        elif isinstance(item, (dict, list)):
+                            scan_en(item, f"{path}.{k}[{i}]")
                 else:
                     scan_en(v, f"{path}.{k}")
         elif isinstance(obj, list):

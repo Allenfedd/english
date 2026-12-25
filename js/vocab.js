@@ -539,17 +539,25 @@ Return strict JSON ONLY:
   function savePart5ToSRS() {
     const item = sprintItems[sprintIdx];
     if (!item || item.type !== 'part5') return;
+    const nat = item.natural_sentence || item.question.replace('_______', item.answer);
     C().addSentenceFix({
       subtype: 'part5',
       grammarTag: item.grammarTag || '#詞性與語態',
       original: item.question,
-      natural: item.natural_sentence || item.question.replace('_______', item.answer),
+      natural: nat,
       tip: item.tip_zh,
       track: 'TOEIC',
       level: 'B2',
       register: 'Part 5 文法'
     });
-    C().showToast('📝 已將這題文法考點收入錯句本');
+    window.DTChunkSRS?.addCard({
+      type: 'error_fix',
+      front_zh: item.tip_zh || 'Part 5 文法考點',
+      wrong_en: item.question,
+      answer_en: nat,
+      source: 'vocab_part5'
+    });
+    C().showToast('📝 已加入間隔複習');
   }
 
   function sprintSpeakWordBonus() {
@@ -624,7 +632,7 @@ Return strict JSON ONLY:
       body.innerHTML = `
         <div class="text-center py-6 space-y-3">
           <div class="text-3xl">⚡</div>
-          <h4 class="text-lg font-bold" style="color:var(--fg);">5 題碎片快刷完成！</h4>
+          <h4 class="text-lg font-bold" style="color:var(--fg);">5 題碎片快測完成！</h4>
           <p class="text-sm font-serif-zh" style="color:var(--muted);">本輪答對／熟記 <strong style="color:var(--sage);">${sprintScore} / ${sprintItems.length}</strong> 題，複習排程與每日任務進度已更新。</p>
           <div class="flex justify-center gap-2 pt-2">
             <button onclick="DTVocab.openSprint5Modal()" class="btn-press px-4 py-2.5 rounded-xl text-xs font-semibold"
@@ -668,7 +676,7 @@ Return strict JSON ONLY:
               <div class="font-semibold" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${isCorrect ? '✅ 答對了！' : `❌ 正解是 ${C().escapeHtml(item.answer)}`}</div>
               <div style="color:var(--fg-soft);">${C().escapeHtml(item.tip_zh)}</div>
               <div class="flex items-center justify-between gap-2 pt-1">
-                <button onclick="DTVocab.savePart5ToSRS()" class="btn-press px-3 py-1.5 rounded-lg font-semibold" style="background:var(--accent-soft);color:var(--accent);">+ 收入錯句本</button>
+                <button onclick="DTVocab.savePart5ToSRS()" class="btn-press px-3 py-1.5 rounded-lg font-semibold" style="background:var(--accent-soft);color:var(--accent);">+ 加入間隔複習</button>
                 <button onclick="DTVocab.answerSprint(false)" class="btn-press px-4 py-1.5 rounded-lg font-semibold" style="background:var(--accent);color:var(--accent-fg);">下一題 →</button>
               </div>
             </div>
@@ -1451,7 +1459,7 @@ Return strict JSON ONLY:
                   <div class="grid grid-cols-2 sm:flex items-center gap-1.5 shrink-0">
                     <button onclick="DTVocab.openSprint5Modal()" class="btn-press h-8 px-3 rounded-lg text-xs font-semibold whitespace-nowrap"
                       style="background:rgba(255,255,255,0.05);color:var(--accent-hover);">
-                      快刷 5 題
+                      ⚡ 5 題快測
                     </button>
                     <button onclick="DTVocab.openQuizModal('mc')" class="btn-press h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap"
                       style="background:rgba(255,255,255,0.05);color:var(--fg-soft);">

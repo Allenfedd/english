@@ -872,17 +872,25 @@ Return strict JSON:
     const lesson = getActiveLesson(tag);
     const chk = lesson?.checks?.[qIdx];
     if (!chk) return;
+    const nat = chk.q.replace('_____', chk.ans);
     C().addSentenceFix({
       subtype: 'part5',
       grammarTag: tag,
       original: chk.q,
-      natural: chk.q.replace('_____', chk.ans),
+      natural: nat,
       tip: chk.tip || '',
       track: 'TOEIC',
       level: 'B2',
       register: '微講義檢核'
     });
-    C().showToast('📝 已收入錯句本');
+    window.DTChunkSRS?.addCard({
+      type: 'error_fix',
+      front_zh: chk.tip || `文法考點（${tag}）`,
+      wrong_en: chk.q,
+      answer_en: nat,
+      source: 'grammar_lesson'
+    });
+    C().showToast('📝 已加入間隔複習');
   }
 
   function toggleDrillHint() { drillHintShown = !drillHintShown; render(); }
@@ -1061,17 +1069,25 @@ Return strict JSON:
   function saveDrillToSRS() {
     const item = drillItems[drillIdx];
     if (!item) return;
+    const nat = item.question.replace('_____', item.answer);
     C().addSentenceFix({
       subtype: 'part5',
       grammarTag: item.grammarTag || selectedTag,
       original: item.question,
-      natural: item.question.replace('_____', item.answer),
+      natural: nat,
       tip: item.tip_zh || '',
       track: 'TOEIC',
       level: 'B2',
       register: '文法實驗室'
     });
-    C().showToast('📝 已將這題文法考點收入錯句本');
+    window.DTChunkSRS?.addCard({
+      type: 'error_fix',
+      front_zh: item.tip_zh || '文法專項考點',
+      wrong_en: item.question,
+      answer_en: nat,
+      source: 'grammar_drill'
+    });
+    C().showToast('📝 已加入間隔複習');
   }
 
   function setSurgeryMode(mode) {
@@ -1235,17 +1251,26 @@ Return JSON: {"passed": "boolean (true|false)", "rule_diagnosis_zh": "1 concise 
     const list = getSurgeryList();
     const item = list[surgeryIdx];
     if (!item) return;
+    const orig = surgeryMode === 'spot' ? item.sentence : `${item.s1} ${item.s2}`;
+    const nat = surgeryResult?.better || (surgeryMode === 'spot' ? item.corrected : item.sample);
     C().addSentenceFix({
       subtype: 'reading',
       grammarTag: item.tag,
-      original: surgeryMode === 'spot' ? item.sentence : `${item.s1} ${item.s2}`,
-      natural: surgeryResult?.better || (surgeryMode === 'spot' ? item.corrected : item.sample),
+      original: orig,
+      natural: nat,
       tip: item.tip,
       track: surgeryMode === 'spot' ? 'TOEIC' : 'IELTS',
       level: 'B2',
-      register: surgeryMode === 'spot' ? '句子手術台' : '句型合併'
+      register: surgeryMode === 'spot' ? '改錯實戰' : '句型合併'
     });
-    C().showToast('📝 已收入錯句本');
+    window.DTChunkSRS?.addCard({
+      type: 'error_fix',
+      front_zh: item.tip || '改錯實戰句型',
+      wrong_en: orig,
+      answer_en: nat,
+      source: 'grammar_surgery'
+    });
+    C().showToast('📝 已加入間隔複習');
   }
 
   async function generateAISurgery() {
@@ -1694,7 +1719,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                   ${st ? `
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                       <div class="text-[11px] leading-relaxed flex-1 min-w-[180px]" style="color:${st.correct ? 'var(--success)' : 'var(--warning)'};">${st.correct ? '✓ 正確：' : '解析：'}${C().escapeHtml(chk.tip)}</div>
-                      <button onclick="DTGrammar.saveLessonCheckToSRS('${C().escapeAttr(selectedTag)}', ${idx})" class="btn-press px-2 py-1 rounded-lg text-[10.5px] shrink-0" style="background:var(--card);color:var(--accent);">收入錯句本</button>
+                      <button onclick="DTGrammar.saveLessonCheckToSRS('${C().escapeAttr(selectedTag)}', ${idx})" class="btn-press px-2 py-1 rounded-lg text-[10.5px] shrink-0" style="background:var(--card);color:var(--accent);">加入間隔複習</button>
                     </div>
                   ` : ''}
                 </div>
@@ -1779,7 +1804,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                     </div>
                   ` : ''}
                   <div class="flex items-center justify-between pt-1">
-                    <button onclick="DTGrammar.saveDrillToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--accent);">📝 收入錯句本</button>
+                    <button onclick="DTGrammar.saveDrillToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--elevated);color:var(--accent);">📝 加入間隔複習</button>
                     <button onclick="DTGrammar.nextDrill()" class="btn-press px-3.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--accent);color:var(--accent-fg);">下一題 →</button>
                   </div>
                 </div>
@@ -1869,7 +1894,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                   ${surgeryResult.anti_literal_register_zh ? `<div style="color:var(--fg-soft);">🛡️ <strong>防直譯與語氣：</strong>${C().escapeHtml(surgeryResult.anti_literal_register_zh)}</div>` : ''}
                   <div class="font-en font-semibold pt-1" style="color:var(--fg);">✨ 母語者示範：${C().escapeHtml(surgeryResult.better)}</div>
                   <div class="pt-1">
-                    <button onclick="DTGrammar.saveSurgeryToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--card);color:var(--accent);">收入錯句本</button>
+                    <button onclick="DTGrammar.saveSurgeryToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-[11px]" style="background:var(--card);color:var(--accent);">加入間隔複習</button>
                   </div>
                 </div>
               ` : ''}

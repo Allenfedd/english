@@ -917,12 +917,19 @@ Return ONLY pure JSON:
               ${quizSubmitted ? `
                 <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
                   <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(q.explanationZh || '')}</div>
-                  ${q.evidenceQuote ? `
+                  ${(q.evidenceQuote || (Array.isArray(q.evidenceRefs) && q.evidenceRefs.length >= 2)) ? `
                     <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <button type="button" onclick="DTReading.locateExamLongEvidence(${Number(q.evidencePassageIndex) || 0}, '${C().escapeAttr(q.evidenceQuote)}')"
-                        class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                        🔍 定位原文證據
-                      </button>
+                      ${Array.isArray(q.evidenceRefs) && q.evidenceRefs.length >= 2 ? `
+                        <button type="button" onclick="DTReading.locateExamLongEvidence(${Number(q.evidenceRefs[0]?.passageIndex) || 0}, '${C().escapeAttr(q.evidenceRefs[0]?.quote || q.evidenceQuote || '')}', ${C().escapeAttr(JSON.stringify(q.evidenceRefs))})"
+                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                          🔍 跨篇雙證據定位 (${q.evidenceRefs.length} 處)
+                        </button>
+                      ` : `
+                        <button type="button" onclick="DTReading.locateExamLongEvidence(${Number(q.evidencePassageIndex) || 0}, '${C().escapeAttr(q.evidenceQuote)}')"
+                          class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
+                          🔍 定位原文證據
+                        </button>
+                      `}
                       <button type="button" onclick="DTReading.showExamLongBreakdown(${qIdx})"
                         class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
                         💡 深度拆解這句
@@ -1769,7 +1776,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
           <div class="v5-elevated p-3.5 space-y-2 text-xs fade-in">
             <div class="flex items-center justify-between">
               <span class="font-bold" style="color: var(--accent);">母語者道地改寫示範</span>
-              <button onclick="DTReading.saveR2SToSRS()" class="px-2.5 py-1 rounded-lg font-semibold" style="background:var(--card);color:var(--accent);">+ 收入錯句本</button>
+              <button onclick="DTReading.saveR2SToSRS()" class="px-2.5 py-1 rounded-lg font-semibold" style="background:var(--card);color:var(--accent);">+ 加入間隔複習</button>
             </div>
             <div class="font-en text-sm font-semibold">${C().escapeHtml(r2sFeedback.natural)}</div>
             ${r2sFeedback.anti_literal_diagnosis ? `<div class="font-zh" style="color:var(--fg-soft);">🔍 防直譯診斷：${C().escapeHtml(r2sFeedback.anti_literal_diagnosis)}</div>` : ''}
@@ -2578,7 +2585,14 @@ ${val}
   function saveR2SToSRS() {
     if (!r2sFeedback) return;
     C().addSentenceFix({ original: r2sFeedback.original, natural: r2sFeedback.natural, tip: r2sFeedback.tip, track: article.track || 'IELTS', level: article.level || 'B2' });
-    C().showToast('已收入錯句本');
+    window.DTChunkSRS?.addCard({
+      type: 'error_fix',
+      front_zh: r2sFeedback.tip || '讀後口說句型修正',
+      wrong_en: r2sFeedback.original,
+      answer_en: r2sFeedback.natural,
+      source: 'reading_r2s'
+    });
+    C().showToast('已加入間隔複習');
   }
 
   /* ---- 4-Layer Funnel Tap-to-Lookup (Glossary -> dt_word_cache/Pool -> Free Dict -> On-Demand AI) ---- */

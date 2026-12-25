@@ -16,15 +16,17 @@
 7. **字數硬下限（R10）**：
    - `B1`：**260–350 字**｜`B2 / B2+`：**350–480 字**｜`C1`：**450–600 字**（由 `validate_and_pack.mjs` 強制 ERROR 退件）。
 8. **長難句 3 步漸進升級（R1）**：
-   - `sentence_evolution` 必須包含 `basic_version`（基礎直白）→ `mid_version`（進階過渡，不可與基礎句或原句相同）→ 原文高分句，`upgrade_steps_zh` 固定 2 筆，並附選填 `word_order_restore_zh`（中文語序還原）。
-9. **主動回想與當日文法改錯（R2 / R3）**：
-   - 每篇精讀必含 3 題 `recall_drills`（第 3 題 `scaffold_en` 可為 `null`）；頂層必含 `grammar_drills` 100% 覆蓋當日 `readings` + `listenings` + `dramas` 的 `grammar_ids` 聯集。
-   - 若 `today_seed.targetErrors` 非空，`grammar_drills` + `recall_drills` 合計至少 `>= 30%`（且至少 1–2 題）必須標記 `"source": "error_log"` 與對應 `"e_ref"`，並**換新情境重出（不可照抄 `wrong_en`）**。
+   - `sentence_evolution` 必須包含 `basic_version`（基礎直白）→ `mid_version`（**結構／子句層級升級**，不可僅換同義字，且異於前後）→ 原文高分句，`upgrade_steps_zh` 固定 2 筆，並附選填 `word_order_restore_zh`（中文語序還原）。
+9. **主動回想與當日文法改錯（R2 / R3 / R4）**：
+   - 每篇精讀必含 3 題 `recall_drills`：`prompt_zh` 為自然整句繁中（**嚴禁出現 `/`**）、`key_chunks` 為 2–4 個多字語塊、Q1/Q2 `scaffold_en` 必含 `___`、Q3 `scaffold_en` 設為 `null`；至少 2 題與 `xray_sentences` 重疊。
+   - 頂層必含 `grammar_drills` 100% 覆蓋當日 `readings` + `listenings` + `dramas` 的 `grammar_ids` 聯集（`logic_zh <= 70`、`mnemonic_zh` 建議 8–16 字金句、硬上限 25 字、`why_zh <= 45`）。
+   - 若 `today_seed.targetErrors` 非空，`grammar_drills` + `recall_drills` 合計至少須覆蓋 `min(targetErrors.length, 3)` 個**不重複 `e_ref`**（標記 `"source": "error_log"`），並**針對台灣學習者中翻英底層根因，在全新主題／主詞／動詞情境重出（不可照抄 `wrong_en`）**。
 10. **螺旋舊字重現（R6）與主題呼應（B5）**：
     - `today_seed.reviewWords`（6–8 個）必須自然穿插：每篇精讀 `>= 2` 個、每篇精聽 `>= 1` 個、微短劇 `>= 1` 個，各模組以 `review_hits: string[]` 回報；**`reviewWords` 絕不可出現在當日新字 `words` 中**。
     - 若有 `inputThemes`，讓 1 篇精讀呼應其中 1 個主題，並附選填 `input_suggestion: { source_id, search_keywords, why_zh }`。
-11. **單字品質三分法與辨析（R7）＋ 時間預算（R9）**：
-    - `words[].register` 僅允許 `"口語" | "通用" | "正式"`；`synonyms` 最多 2 個且須能直接替換進例句；全包須有 4–6 個單字附 `confusables`（易混詞對照）與選填 `upgrade_from`。
+11. **單字品質三分法與辨析（R7）＋ 讀轉說雙示範（R5）＋ 時間預算（R9）**：
+    - `words[].register` 僅允許 `"口語" | "通用" | "正式"`；`synonyms` 為 0–2 個且須能**語法無縫替換進 `exampleEn`**（無真正可替換者留空 `""`）；全包至少 4 個單字附 `confusables`（`diff_zh <= 60`）與選填 `upgrade_from`。
+    - `read_to_speak_models.exam.en` 須為 2–3 句（28–50 字）結構化高分示範，且 `used_collocations[]` 每項都必須實際出現在 `models.exam.en` 內。
     - 選填 `est_minutes`：平日總計建議 35–55 分鐘（週末上限 60 分鐘），超出僅發 WARN。
 
 ---
@@ -64,8 +66,8 @@
   "read_to_speak_starter": "Honestly, I think [你的立場] because [具體原因].",
   "read_to_speak_anti_literal_zh": "",
   "read_to_speak_models": {
-    "casual": { "en": "兩句以內、每句 ≤ 14 字的自然口語示範。", "moves": ["立場", "舉例"] },
-    "exam": { "en": "高分結構化示範。", "used_collocations": ["搭配詞1"], "moves": ["讓步", "觀點", "例證"] }
+    "casual": { "en": "兩句以內、每句 ≤ 14 字的自然口語示範。", "moves": ["直覺反應", "生活例子"] },
+    "exam": { "en": "28-50字結構化高分示範（實際用上 used_collocations）。", "used_collocations": ["搭配詞1"], "moves": ["讓步", "觀點", "機制"] }
   },
   "questions": [
     { "q_id": "Q1", "type": "MC | TFNG", "question": "", "options": ["A", "B", "C", "D"], "answerIndex": 0, "evidence_p_id": "p1", "evidence_sentence_idx": 0, "evidence_quote": "", "logic_explanation_zh": "" }
@@ -76,8 +78,8 @@
       "core_trunk_en": "", "core_trunk_zh": "",
       "sentence_evolution": {
         "basic_version": "基礎直白句",
-        "mid_version": "進階過渡句（必填且異於前後）",
-        "upgrade_steps_zh": ["① 基礎→進階升級點", "② 進階→原句升級點"],
+        "mid_version": "結構升級過渡句（必填且異於前後）",
+        "upgrade_steps_zh": ["① 基礎→進階結構升級點", "② 進階→原句修辭升級點"],
         "word_order_restore_zh": "選填：中英倒裝語序還原提示"
       },
       "chunks": [{ "en": "", "zh": "", "role": "core|modifier|connector" }],
@@ -88,7 +90,7 @@
   "recall_drills": [
     {
       "r_id": "R1", "sentence_idx": 0,
-      "prompt_zh": "取自 nat_zh 自然整句中譯",
+      "prompt_zh": "取自 nat_zh 自然整句中譯（禁止 /）",
       "scaffold_en": "Because of ___, regulars rarely ___.",
       "answer_en": "逐字等於 sentences[sentence_idx].chunks.join(' ')",
       "key_chunks": ["Because of ...", "rarely ..."],
@@ -107,21 +109,21 @@
   {
     "grammar_id": "G11",
     "logic_zh": "70字內底層邏輯",
-    "mnemonic_zh": "25字內一句話記憶口訣",
+    "mnemonic_zh": "8-16字金句口訣（硬上限25字）",
     "linked_refs": [{ "module": "reading", "index": 0, "sentence_idx": 4 }],
     "items": [
-      { "type": "fix", "wrong_en": "", "error_span": "逐字存在於 wrong_en", "correct_en": "", "why_zh": "", "source": "bank|error_log", "e_ref": null },
-      { "type": "choose", "stem_en": "含 ___ 挖空句", "options": ["A","B","C","D"], "answerIndex": 0, "why_zh": "", "source": "bank", "e_ref": null },
-      { "type": "rewrite", "source_en": "", "target_pattern": "", "answer_en": "", "why_zh": "", "source": "bank", "e_ref": null }
+      { "type": "fix", "wrong_en": "", "error_span": "逐字存在於 wrong_en", "correct_en": "", "why_zh": "45字內", "source": "bank|error_log", "e_ref": null },
+      { "type": "choose", "stem_en": "含 ___ 挖空句", "options": ["A","B","C","D"], "answerIndex": 0, "why_zh": "45字內", "source": "bank", "e_ref": null },
+      { "type": "rewrite", "source_en": "", "target_pattern": "", "answer_en": "", "why_zh": "45字內", "source": "bank", "e_ref": null }
     ]
   }
 ]
 ```
 
 ### 3.4 新單字（`words[]` × 10–15，R7）
-- 必填：`word`, `pos`, `level`, `track`, `register`（`"口語" | "通用" | "正式"`）, `enDef`, `zhDef`, `collocation`, `synonyms`（≤ 2 且可直接替換進 `exampleEn`）, `exampleEn`, `exampleZh`。
-- 選填（全包至少 4–6 字附 `confusables`）：
-  - `confusables`: `[{ "word": "", "diff_zh": "", "wrong_en": "", "right_en": "" }]`
+- 必填：`word`, `pos`, `level`, `track`, `register`（`"口語" | "通用" | "正式"`）, `enDef`, `zhDef`, `collocation`, `synonyms`（0–2 個可直接替換進 `exampleEn`，無則留空 `""`）, `exampleEn`, `exampleZh`。
+- 選填（全包至少 4 字附 `confusables`）：
+  - `confusables`: `[{ "word": "", "diff_zh": "60字內", "wrong_en": "", "right_en": "" }]`
   - `upgrade_from`: `"平庸講法"`
 
 ---
@@ -130,18 +132,61 @@
 
 ### 4.1 長篇閱讀（`longReadings[]`）
 - `examType`: `"ielts_long"`（**650–900 字**）或 `"toeic_multi"`（**500–750 字**且 `passages.length >= 2`）。
-- 必填：`title`, `level`（`B2 | C1`）, `time_limit_min`（預設 `20`）, `passages[]`（每篇 `{ label, paragraphs[] }`）, `questions[]`（**6–8 題**）。
-- 題型要求：
-  - `ielts_long` 必含 `>= 1` 題 `type: "match_heading"`（附 `headingPool: string[]`、`targetParagraphIdx`）與 `>= 1` 題 `type: "tfng"`。
-  - `toeic_multi` 必含 `>= 1` 題 `type: "multi_passage"` 且 `evidenceRefs: [{ passageIndex, quote }]` 長度 `>= 2`。
-- 證據嚴格校驗：所有 `evidenceQuote` / `evidenceRefs[].quote` 與 `keySentences[].sentence` 必須逐字存在於對應段落中。
-- 選填：`weekReviewWords: string[]`、`highlights[]`、`keySentences[]`（支援選填 `sentence_evolution`）。
+- 題型與證據：`ielts_long` 必含 `>= 1` 題 `match_heading`（`options` 與 `headingPool` 均放標題池、`targetParagraphIdx`）與 `>= 1` 題 `tfng`；`toeic_multi` 必含 `>= 1` 題 `multi_passage` 且 `evidenceRefs.length >= 2`。所有 `evidenceQuote` / `evidenceRefs[].quote` / `keySentences[].sentence` 必須逐字存在於 `passages[].paragraphs[]`。
+
+```json
+{
+  "title": "",
+  "examType": "ielts_long | toeic_multi",
+  "level": "B2 | C1",
+  "time_limit_min": 20,
+  "est_minutes": 25,
+  "weekReviewWords": ["commuter", "amend"],
+  "passages": [{ "label": "Document 1 / Passage A", "paragraphs": ["Paragraph 1...", "Paragraph 2..."] }],
+  "paragraphGistsZh": ["第一段主旨", "第二段主旨"],
+  "questions": [
+    {
+      "id": "Q1", "type": "mcq | tfng | match_heading | multi_passage",
+      "prompt": "題幹英文（欄位名必為 prompt）",
+      "options": ["A", "B", "C", "D"],
+      "headingPool": ["(僅 match_heading 必填)"],
+      "targetParagraphIdx": 0,
+      "answerIndex": 0,
+      "evidenceQuote": "逐字原文摘錄",
+      "evidenceRefs": [{ "passageIndex": 0, "quote": "跨篇定位1" }, { "passageIndex": 1, "quote": "跨篇定位2" }],
+      "explanationZh": "解析", "evidenceBreakdown": "誘答拆解"
+    }
+  ],
+  "keySentences": [{ "sentence": "逐字原句", "zh": "自然翻譯", "grammar": "核心文法", "tip": "拆解重點" }]
+}
+```
 
 ### 4.2 長篇聽力（`longListenings[]`）
-- `examType`: `"toeic_sets"` | `"ielts_long"` | **`"ielts_monologue"`（單人 450–600 字、6–8 段演講／簡報）**。
-- 合計字數：**330–650 字**。
+- `examType`: `"toeic_sets"` | `"ielts_long"` | **`"ielts_monologue"`（單人 450–600 字、6–8 段演講／簡報）**；合計字數 **330–650 字**；所有題型一律包裝於 `sets[]` 內。
 - 填空題 `type: "blank"` 必填 `answerText` 與 `acceptedVariants: string[]`（嚴格正規化比對）。
-- 支援 `xray_highlights`（`signpost` / `trap`）與 `weekReviewWords: string[]`。
+
+```json
+{
+  "title": "",
+  "examType": "toeic_sets | ielts_long | ielts_monologue",
+  "level": "B2 | C1",
+  "est_minutes": 20,
+  "weekReviewWords": ["commuter"],
+  "sets": [
+    {
+      "setIndex": 1, "contextLabel": "Section 4 Briefing",
+      "speakers": [{ "name": "Dr. Patel", "role": "Urban Planner", "accent": "en-GB" }],
+      "segments": [{ "seg_id": "s1", "speaker": "Dr. Patel", "text": "Verbatim transcript...", "zh": "自然繁中翻譯" }],
+      "questions": [
+        { "id": "Q1", "type": "blank", "prompt": "The city plans to cut ___ by 20%.", "answerText": "emissions", "acceptedVariants": ["carbon emissions"], "explanationZh": "" },
+        { "id": "Q2", "type": "mcq", "prompt": "What is the main concern?", "options": ["A", "B", "C"], "answerIndex": 1, "explanationZh": "" }
+      ]
+    }
+  ],
+  "xray_highlights": [{ "seg_id": "s1", "type": "signpost | trap", "exact_quote": "逐字摘錄", "tip_zh": "" }],
+  "keySentences": [{ "sentence": "逐字原句", "zh": "", "tip": "" }]
+}
+```
 
 ---
 

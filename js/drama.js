@@ -965,7 +965,7 @@ Return strict JSON ONLY matching this exact schema:
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: episode.title || '單字微短劇通勤循環',
-          artist: 'Dual-Track English OS',
+          artist: '英語實戰',
           album: 'Pimsleur 3-Round Commute Loop'
         });
         navigator.mediaSession.setActionHandler('play', () => { if (isPaused) togglePause(); });

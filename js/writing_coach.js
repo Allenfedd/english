@@ -17,28 +17,178 @@ window.DTWriting = (() => {
   let calibrationResult = null;
   let calibrationRunning = false;
 
-  const OFFICIAL_RUBRIC_SPEC = `Official IELTS Writing Band Anchors (5.0 - 8.5):
-- TR/TA (Task Response/Achievement): 5.0 partial/repetitive | 6.0 addresses all parts with occasional leaps | 7.0 clear position with concrete support | 8.0 fully developed, nuanced, zero tangents.
-- CC (Coherence & Cohesion): 5.0 mechanical/abrupt links | 6.0 clear topic sentences but formulaic linkers | 7.0 smooth logical progression & natural referencing | 8.0 seamless cohesion.
-- LR (Lexical Resource): 5.0 basic repetitive vocabulary | 6.0 attempts less common lexis with collocation slips | 7.0 natural collocations & accurate register | 8.0 precise, idiomatic, subtle tone control.
-- GRA (Grammatical Range & Accuracy): 5.0 mostly simple sentences with basic errors | 6.0 mix of simple/complex with non-impeding errors | 7.0 frequent error-free complex structures | 8.0 wide range with rare slips.
+  const RUBRIC_CORE = `Official IELTS Writing Band Anchors (5.0 - 8.5, 0.5 increments):
+- TR/TA (Task Response/Achievement):
+  * 5.0: partial/repetitive; unclear stance or missing key part.
+  * 6.0: addresses all parts; relevant ideas but uneven development or occasional logical leaps.
+  * 6.5: clear position throughout; solid main ideas though one point lacks depth or concrete support.
+  * 7.0: clear, well-supported position across all parts with concrete examples and minimal over-generalization.
+  * 8.0: fully developed, nuanced, tightly focused, zero tangents.
+- CC (Coherence & Cohesion):
+  * 5.0: mechanical/repetitive linkers; weak paragraphing.
+  * 6.0: clear paragraphing and progression, but some formulaic/faulty cohesion or referencing.
+  * 7.0: smooth logical progression, clear central topic per paragraph, natural referencing & substitution.
+  * 8.0: seamless, effortless cohesion and subtle topic transitions.
+- LR (Lexical Resource):
+  * 5.0: basic repetitive vocabulary; noticeable spelling/word-formation errors.
+  * 6.0: adequate range; attempts less common lexis with occasional collocation/register slips.
+  * 7.0: natural collocations, accurate style/register, rare minor word-choice slips.
+  * 8.0: precise, idiomatic, sophisticated lexical control with very rare slips.
+- GRA (Grammatical Range & Accuracy):
+  * 5.0: mostly simple sentences; frequent S-V/tense/article errors that cause strain.
+  * 6.0: mix of simple and complex sentences; noticeable errors (comma splices, prepositions, clauses) that rarely impede meaning.
+  * 7.0: frequent error-free complex structures; good control of punctuation and grammar with only occasional minor slips.
+  * 8.0: wide range of structures; majority error-free with rare, non-systematic slips.
+
 HARD RULES:
-1. Every "evidence" and "wrong_en" MUST be an EXACT verbatim substring copied from the learner's essay. Never fabricate quotes.
+1. QUOTE FIDELITY: Every "evidence" and "wrong_en" MUST copy 4–15 contiguous raw words VERBATIM from the learner's essay, preserving the learner's exact typos and punctuation. NEVER insert "..." ellipsis or "[sic]", and NEVER silently fix a typo inside "wrong_en".
 2. Provide at most 2 concise notes per paragraph in "paragraph_notes".
-3. Provide at most 5 high-impact items in "top_fixes".
-4. In "upgraded_paragraph", upgrade ONLY ONE key paragraph by +1 band while keeping the learner's original argument (do NOT rewrite the whole essay).`;
+3. Provide at most 5 high-impact items in "top_fixes" (prioritize recurring/meaning-impeding errors).
+4. Compute "overall_band_range" tightly anchored to the average of the 4 sub-bands (rounded to nearest 0.5; range width <= 0.5).`;
+
+  const TASK_DIM_SPECS = {
+    '10m_peel': `TASK TYPE: 10-minute Single PEEL Paragraph Drill.
+- Evaluate Topic Sentence (Point), Explanation, concrete Example, and Link/Wrap-up.
+- UPGRADE RULE: In "upgraded_paragraph", upgrade ONLY 1–2 weak sentences inside the paragraph by +1 band (keep the learner's other sentences intact; NEVER rewrite the entire single paragraph from scratch).`,
+    '20m_ielts_t1': `TASK TYPE: IELTS Academic Task 1 (Data / Chart Report).
+- Evaluate clear Overview, accurate key-feature comparisons, and data grouping.
+- STRICT: Penalize personal opinions, recommendations, or outside speculation not shown in the data.
+- UPGRADE RULE: Upgrade ONLY ONE key body paragraph (or the overview) by +1 band using objective reporting language.`,
+    '20m_toeic_email': `TASK TYPE: TOEIC Business Email / Workplace Response.
+- Evaluate clarity, polite workplace register, and whether EVERY requested action item/constraint is addressed.
+- STRICT: Do NOT expect academic IELTS essay phrasing ("In conclusion, it is undeniable..."); reward crisp, actionable workplace English.
+- UPGRADE RULE: Upgrade ONLY ONE key body paragraph (2–3 sentences) for sharper professional tone and clarity.`,
+    '40m_essay': `TASK TYPE: IELTS Writing Task 2 Full Essay (target >= 250 words).
+- Apply full official IELTS Task 2 TR/CC/LR/GRA standards (penalize under-length < 250 words in TR).
+- UPGRADE RULE: In "upgraded_paragraph", upgrade ONLY ONE key body paragraph by +1 band while preserving the learner's original argument (do NOT rewrite the whole essay).`
+  };
+
+  const OFFICIAL_RUBRIC_SPEC = `${RUBRIC_CORE}\n\n${TASK_DIM_SPECS['40m_essay']}`;
+
+  function resolveTaskType(tierId, promptId) {
+    if (tierId === '10m_peel') return '10m_peel';
+    if (tierId === '20m_practical') {
+      return String(promptId || '').startsWith('prac_ielts_t1') ? '20m_ielts_t1' : '20m_toeic_email';
+    }
+    return '40m_essay';
+  }
+
+  const CONTRACTION_MAP = [
+    [/\bdon't\b/g, 'do not'], [/\bdoesn't\b/g, 'does not'], [/\bdidn't\b/g, 'did not'],
+    [/\bcan't\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/\bisn't\b/g, 'is not'],
+    [/\baren't\b/g, 'are not'], [/\bwasn't\b/g, 'was not'], [/\bweren't\b/g, 'were not'],
+    [/\bhaven't\b/g, 'have not'], [/\bhasn't\b/g, 'has not'], [/\bhadn't\b/g, 'had not'],
+    [/\bit's\b/g, 'it is'], [/\bthat's\b/g, 'that is'], [/\bthere's\b/g, 'there is'],
+    [/\bthey're\b/g, 'they are'], [/\bwe're\b/g, 'we are'], [/\byou're\b/g, 'you are'],
+    [/\bi'm\b/g, 'i am'], [/\bi've\b/g, 'i have'], [/\bi'll\b/g, 'i will']
+  ];
 
   function normForSubstr(str) {
-    return String(str || '')
+    let s = String(str || '')
       .toLowerCase()
-      .replace(/['’`]/g, "'")
+      .replace(/['’`]/g, "'");
+    for (const [re, rep] of CONTRACTION_MAP) s = s.replace(re, rep);
+    return s
       .replace(/[^a-z0-9\s']/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  function verifyAntiHallucination(essayText, feedback) {
+  function levenshtein(a, b) {
+    const m = a.length;
+    const n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    let prev = new Array(n + 1);
+    let curr = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      curr[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      }
+      [prev, curr] = [curr, prev];
+    }
+    return prev[n];
+  }
+
+  function matchQuoteInEssay(essayText, rawQuote, allowTypoSnap = false) {
+    const raw = String(rawQuote || '').trim();
+    if (!raw) return { grounded: false, matchedText: '' };
+
+    // Handle ellipsis-segmented quotes (e.g. "phrase A ... phrase B")
+    if (/(?:\.{3}|…)/.test(raw)) {
+      const segs = raw.split(/(?:\.{3}|…)+/).map(s => normForSubstr(s)).filter(s => s.length >= 4);
+      if (!segs.length) return { grounded: false, matchedText: '' };
+      const normEssay = normForSubstr(essayText);
+      let cursor = 0;
+      for (const seg of segs) {
+        const pos = normEssay.indexOf(seg, cursor);
+        if (pos === -1) return { grounded: false, matchedText: '' };
+        cursor = pos + seg.length;
+      }
+      return { grounded: true, matchedText: raw };
+    }
+
+    const nq = normForSubstr(raw);
+    const qWords = nq.split(' ').filter(Boolean);
+    // Block trivial single short words (e.g. "the", "and", "is")
+    if (!nq || (qWords.length < 2 && nq.length < 6)) {
+      return { grounded: false, matchedText: '' };
+    }
+
     const normEssay = normForSubstr(essayText);
+    if (normEssay.includes(nq)) {
+      return { grounded: true, matchedText: raw };
+    }
+
+    // Typo-snap sliding window for wrong_en (in case AI accidentally corrected a typo in wrong_en)
+    if (allowTypoSnap && qWords.length >= 2) {
+      const rawTokens = String(essayText || '').match(/[A-Za-z0-9'’-]+/g) || [];
+      const maxDist = Math.max(1, Math.floor(nq.length * 0.12));
+      const minW = Math.max(1, qWords.length - 1);
+      const maxW = qWords.length + 1;
+      let bestDist = Infinity;
+      let bestSpan = '';
+      for (let wLen = minW; wLen <= maxW; wLen++) {
+        for (let i = 0; i <= rawTokens.length - wLen; i++) {
+          const spanRaw = rawTokens.slice(i, i + wLen).join(' ');
+          const spanNorm = normForSubstr(spanRaw);
+          if (Math.abs(spanNorm.length - nq.length) > maxDist + 2) continue;
+          const d = levenshtein(nq, spanNorm);
+          if (d < bestDist) {
+            bestDist = d;
+            bestSpan = spanRaw;
+          }
+        }
+      }
+      if (bestDist <= maxDist && bestSpan) {
+        return { grounded: true, matchedText: bestSpan, snapped: true };
+      }
+    }
+
+    return { grounded: false, matchedText: '' };
+  }
+
+  function reconcileBandRange(feedback) {
+    if (!feedback?.bands || typeof feedback.bands !== 'object') return;
+    const vals = ['tr_ta', 'cc', 'lr', 'gra']
+      .map(k => Number(feedback.bands[k]?.band))
+      .filter(v => Number.isFinite(v) && v >= 1 && v <= 9);
+    if (vals.length < 4) return;
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const rounded = Math.round(avg * 2) / 2;
+    const range = Array.isArray(feedback.overall_band_range) && feedback.overall_band_range.length >= 2
+      ? [Number(feedback.overall_band_range[0]), Number(feedback.overall_band_range[1])]
+      : [rounded, rounded];
+    const mid = (range[0] + range[1]) / 2;
+    if (!Number.isFinite(mid) || Math.abs(mid - rounded) > 0.5) {
+      feedback.overall_band_range = [Math.max(1, rounded - 0.5), Math.min(9, rounded)];
+    }
+  }
+
+  function verifyAntiHallucination(essayText, feedback) {
     const copy = JSON.parse(JSON.stringify(feedback || {}));
     let ungroundedCount = 0;
 
@@ -46,22 +196,25 @@ HARD RULES:
       for (const dim of ['tr_ta', 'cc', 'lr', 'gra']) {
         const b = copy.bands[dim];
         if (!b || typeof b !== 'object') continue;
-        const ne = normForSubstr(b.evidence);
-        const grounded = Boolean(ne && ne.length >= 3 && normEssay.includes(ne));
-        b._grounded = grounded;
-        if (!grounded) ungroundedCount++;
+        const m = matchQuoteInEssay(essayText, b.evidence, false);
+        b._grounded = m.grounded;
+        if (!m.grounded) ungroundedCount++;
       }
     }
 
     if (Array.isArray(copy.top_fixes)) {
       copy.top_fixes = copy.top_fixes.slice(0, 5).map(fx => {
-        const nw = normForSubstr(fx?.wrong_en);
-        const grounded = Boolean(nw && nw.length >= 3 && normEssay.includes(nw));
-        if (!grounded) ungroundedCount++;
-        return { ...fx, _grounded: grounded };
+        const m = matchQuoteInEssay(essayText, fx?.wrong_en, true);
+        if (!m.grounded) ungroundedCount++;
+        return {
+          ...fx,
+          _grounded: m.grounded,
+          _snapped_wrong_en: m.snapped ? m.matchedText : undefined
+        };
       });
     }
 
+    reconcileBandRange(copy);
     copy._ungroundedCount = ungroundedCount;
     return copy;
   }
@@ -150,14 +303,17 @@ HARD RULES:
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   }
 
-  async function gradeEssayWithAI(promptEn, essayText, extraDirective = '') {
-    const prompt = `${OFFICIAL_RUBRIC_SPEC}
+  async function gradeEssayWithAI(promptEn, essayText, extraDirective = '', taskType = '40m_essay') {
+    const taskSpec = TASK_DIM_SPECS[taskType] || TASK_DIM_SPECS['40m_essay'];
+    const prompt = `${RUBRIC_CORE}
+
+${taskSpec}
 
 Task Prompt:
 ${promptEn}
 ${extraDirective ? `\nAdditional Focus: ${extraDirective}` : ''}
 
-Learner Essay:
+Learner Essay (${countWords(essayText)} words):
 """
 ${essayText}
 """
@@ -166,14 +322,14 @@ Output STRICT JSON matching this schema:
 {
   "overall_band_range": [6.0, 6.5],
   "bands": {
-    "tr_ta": { "band": 6.5, "evidence": "exact quote from essay", "fix_zh": "40字內建議" },
-    "cc":    { "band": 6.0, "evidence": "exact quote from essay", "fix_zh": "40字內建議" },
-    "lr":    { "band": 6.5, "evidence": "exact quote from essay", "fix_zh": "40字內建議" },
-    "gra":   { "band": 6.0, "evidence": "exact quote from essay", "fix_zh": "40字內建議" }
+    "tr_ta": { "band": 6.5, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" },
+    "cc":    { "band": 6.0, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" },
+    "lr":    { "band": 6.5, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" },
+    "gra":   { "band": 6.0, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" }
   },
   "paragraph_notes": [{ "p_idx": 0, "notes_zh": ["簡評1"] }],
   "top_fixes": [
-    { "grammar_id": "G11", "kind": "grammar", "wrong_en": "exact quote from essay", "correct_en": "minimal fix", "why_zh": "40字內原因" }
+    { "grammar_id": "G11", "kind": "grammar", "wrong_en": "4-15 verbatim raw words preserving typos", "correct_en": "minimal fix", "why_zh": "40字內原因" }
   ],
   "upgraded_paragraph": {
     "p_idx": 0,
@@ -215,8 +371,9 @@ Output STRICT JSON matching this schema:
     render();
     try {
       const { tier, prompt } = getSelectedTierAndPrompt();
+      const taskType = resolveTaskType(tier.id, prompt.id);
       const extra = boundGrammarId ? `Check whether the learner accurately applied grammar node ${boundGrammarId}.` : '';
-      const verified = await gradeEssayWithAI(prompt.prompt_en, text, extra);
+      const verified = await gradeEssayWithAI(prompt.prompt_en, text, extra, taskType);
       C().recordAiCall?.('writing');
       lastFeedback = verified;
 
@@ -233,13 +390,13 @@ Output STRICT JSON matching this schema:
         upgraded_paragraph: verified.upgraded_paragraph || null
       });
 
-      // Write grounded top_fixes to dt_error_log
+      // Write grounded top_fixes to dt_error_log (using snapped learner span when available)
       (verified.top_fixes || []).forEach(fx => {
-        if (fx._grounded && fx.wrong_en && fx.correct_en) {
+        if (fx._grounded && (fx._snapped_wrong_en || fx.wrong_en) && fx.correct_en) {
           C().recordErrorLogEntry?.({
             kind: fx.kind || 'grammar',
             grammar_id: fx.grammar_id || null,
-            wrong_en: fx.wrong_en,
+            wrong_en: fx._snapped_wrong_en || fx.wrong_en,
             correct_en: fx.correct_en,
             origin: { module: 'writing', ref: prompt.id }
           });
@@ -474,6 +631,10 @@ Output STRICT JSON matching this schema:
 
   return {
     OFFICIAL_RUBRIC_SPEC,
+    RUBRIC_CORE,
+    TASK_DIM_SPECS,
+    resolveTaskType,
+    matchQuoteInEssay,
     verifyAntiHallucination,
     getMovingAverage8,
     loadPrompts,

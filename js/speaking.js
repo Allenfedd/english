@@ -402,19 +402,29 @@ window.DTSpeaking = (() => {
       const grammarVaultTotal = (s.words || []).filter(w => w.type === 'sentence_fix').length + (C().getGrammarVault ? C().getGrammarVault().length : 0);
       const curDisplayLevel = m.level || 'A2+';
 
-      // v6.1+ Non-intrusive 7-day Four-Strand Balance Diagnostic
+      // v6.1+ Non-intrusive 7-day Four-Strand Balance Diagnostic (counts actually completed/interacted items only)
       const todayStr = C().getTodayStr();
       const cutoff7 = (() => {
         const d = new Date(todayStr + 'T12:00:00');
         d.setDate(d.getDate() - 7);
         return d.toISOString().slice(0, 10);
       })();
-      const sIntensive = ((s.recentHistory?.reading || []).filter(x => String(x?.savedAt || '') >= cutoff7).length * 15)
-        + ((s.recentHistory?.listening || []).filter(x => String(x?.savedAt || '') >= cutoff7).length * 12);
+      const isDoneIn7d = (x) => {
+        const dt = String(x?.completedAt || x?.lastOpenedAt || '');
+        return Boolean(dt && dt.slice(0, 10) >= cutoff7);
+      };
+      const doneRead7d = (s.recentHistory?.reading || []).filter(isDoneIn7d).length;
+      const doneListen7d = (s.recentHistory?.listening || []).filter(isDoneIn7d).length;
+      const doneDrama7d = (s.recentHistory?.drama || []).filter(isDoneIn7d).length;
+      const todayDoneFlags = s.todayDone && s.todayDone.date === todayStr ? s.todayDone : {};
+      const sIntensive = (Math.max(doneRead7d, todayDoneFlags.reading ? 1 : 0) * 15)
+        + (Math.max(doneListen7d, todayDoneFlags.listening ? 1 : 0) * 12);
       const sExtensive = (C().getInputLog?.().entries || []).filter(e => String(e?.date || '') >= cutoff7).reduce((acc, e) => acc + Number(e.minutes || 0), 0);
       const sOutput = ((C().getOutputLog?.().entries || []).filter(e => String(e?.date || '') >= cutoff7).length * 20)
-        + ((s.recentHistory?.drama || []).filter(x => String(x?.savedAt || '') >= cutoff7).length * 10);
-      const sSrs = (C().getChunkSrsStore?.().cards || []).reduce((acc, c) => acc + ((c.history || []).filter(h => String(h.d || '') >= cutoff7).length * 2), 0);
+        + (Math.max(doneDrama7d, todayDoneFlags.drama ? 1 : 0) * 10)
+        + (todayDoneFlags.speaking ? 10 : 0);
+      const rawSrsReviews7d = (C().getChunkSrsStore?.().cards || []).reduce((acc, c) => acc + (c.history || []).filter(h => String(h.d || '') >= cutoff7).length, 0);
+      const sSrs = Math.round(rawSrsReviews7d * 0.4);
       const strandSum = sIntensive + sExtensive + sOutput + sSrs;
       const strands = [
         { label: '精學輸入', val: sIntensive, pct: strandSum ? Math.round((sIntensive / strandSum) * 100) : 0, color: '#8b7cf6' },
@@ -422,7 +432,7 @@ window.DTSpeaking = (() => {
         { label: '主動產出', val: sOutput, pct: strandSum ? Math.round((sOutput / strandSum) * 100) : 0, color: '#34d399' },
         { label: '間隔複習', val: sSrs, pct: strandSum ? Math.round((sSrs / strandSum) * 100) : 0, color: '#fbbf24' }
       ];
-      const lowStrands = strandSum > 0 ? strands.filter(st => st.pct < 10).map(st => st.label) : [];
+      const lowStrands = strandSum >= 45 ? strands.filter(st => st.pct < 10).map(st => st.label) : [];
       const srsDueInfo = window.DTChunkSRS?.getDueQueue ? window.DTChunkSRS.getDueQueue() : { queue: [], suspendedCount: 0 };
 
       root.innerHTML = `
@@ -445,7 +455,9 @@ window.DTSpeaking = (() => {
               <div class="flex flex-wrap gap-3">
                 ${strands.map(st => `<span><span style="color:${st.color};">●</span> ${st.label} ${st.pct}%</span>`).join('')}
               </div>
-              ${lowStrands.length ? `<span style="color:var(--warning);">💡 近 7 天「${lowStrands.join('、')}」較少，有空時可優先加強</span>` : ''}
+              ${lowStrands.length
+                ? `<span style="color:var(--warning);">💡 近 7 天「${lowStrands.join('、')}」較少，有空時可優先加強</span>`
+                : (strandSum > 0 && strandSum < 45 ? `<span>🌱 本週累積 ${strandSum} 分鐘（達 45 分鐘後開啟均衡提醒）</span>` : '')}
             </div>
           </div>
 
@@ -475,7 +487,7 @@ window.DTSpeaking = (() => {
                   <div class="rounded-xl p-3 space-y-2" style="background:var(--elevated);border:1px solid var(--border);">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[11px] font-semibold" style="color:var(--muted);">今日焦點單字</span>
-                      <button type="button" onclick="DTVocab.openSprint5Modal()" class="btn-press text-[11px] font-semibold whitespace-nowrap" style="color:var(--accent-hover);">⚡ 5 題快刷暖身 →</button>
+                      <button type="button" onclick="DTVocab.openSprint5Modal()" class="btn-press text-[11px] font-semibold whitespace-nowrap" style="color:var(--accent-hover);">⚡ 5 題快測暖身 →</button>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                       ${focusWords.map(w => {
@@ -1004,7 +1016,7 @@ window.DTSpeaking = (() => {
           <span class="text-xs font-bold" style="color: var(--accent);">教練即時修正（唸對一遍解鎖下一輪）</span>
           <button onclick="DTSpeaking.savePendingFixToSRS()" class="btn-press px-2.5 py-1 rounded-lg text-xs font-semibold"
             style="${s3PendingFix.saved ? 'background:var(--chunk-soft);color:var(--success);' : 'background:var(--card);color:var(--accent);'}">
-            ${s3PendingFix.saved ? '✓ 已收入錯句本' : '+ 收入錯句本'}
+            ${s3PendingFix.saved ? '✓ 已加入間隔複習' : '+ 加入間隔複習'}
           </button>
         </div>
         <div class="space-y-1.5 text-xs">
@@ -1540,8 +1552,15 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
       track: m.track,
       level: m.level
     });
+    window.DTChunkSRS?.addCard({
+      type: 'error_fix',
+      front_zh: s3PendingFix.tip || '口說句型修正',
+      wrong_en: s3PendingFix.original,
+      answer_en: s3PendingFix.natural,
+      source: 'speaking_s3'
+    });
     s3PendingFix.saved = true;
-    C().showToast('已收入錯句本（1→3→7 天複習）');
+    C().showToast('已加入間隔複習');
     render();
   }
 

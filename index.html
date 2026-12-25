@@ -470,6 +470,15 @@
               style="background:var(--card);color:var(--fg);">一鍵清理快取與已歸檔資料（保留進度）</button>
             <button onclick="DTApp.clearOfflineAudioCache()" class="btn-press py-2 px-3 rounded-xl text-left font-medium"
               style="background:var(--card);color:var(--fg);">清空本機 AI 語音快取（IndexedDB）</button>
+            <label class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl" style="background:var(--card);color:var(--fg);">
+              <span>📈 每日產包難度階梯</span>
+              <select id="drawer-difficulty-tier" class="rounded-lg px-2 py-1 text-xs outline-none" style="background:var(--elevated);color:var(--fg);"
+                onchange="DTCore.setDifficultyTier(Number(this.value));DTCore.showToast('已切換產包難度為 Tier ' + this.value);">
+                <option value="1">Tier 1｜穩健打底</option>
+                <option value="2">Tier 2｜進階交錯</option>
+                <option value="3">Tier 3｜高分衝刺</option>
+              </select>
+            </label>
             <label class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl cursor-pointer" style="background:var(--card);color:var(--fg);">
               <span>🙈 隱藏預估分數（僅看最該改的修正點）</span>
               <input id="drawer-hide-score" type="checkbox" class="accent-purple-400" onchange="DTCore.setHideEstimatedScore(this.checked);DTWriting?.render?.();" />
@@ -588,7 +597,7 @@
   <div id="modal-sprint5" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.72);" onclick="if(event.target===this) DTVocab.closeSprint5Modal()">
     <div class="w-full max-w-md v5-card p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold" style="color:var(--fg);">⚡ 5 題碎片快刷</h3>
+        <h3 class="text-base font-bold" style="color:var(--fg);">⚡ 5 題碎片快測</h3>
         <button onclick="DTVocab.closeSprint5Modal()" class="w-8 h-8 rounded-xl text-sm" style="background:var(--elevated);color:var(--muted);">✕</button>
       </div>
       <div id="sprint5-body"></div>
@@ -783,6 +792,11 @@
         const packsCountEl = document.getElementById('sync-packs-count');
         if (packsCountEl) packsCountEl.textContent = String(loadedPacks.length);
 
+        const tierSel = document.getElementById('drawer-difficulty-tier');
+        if (tierSel) tierSel.value = String([1, 2, 3].includes(Number(s.difficultyTier)) ? Number(s.difficultyTier) : 1);
+        const hideChk = document.getElementById('drawer-hide-score');
+        if (hideChk && C().getHideEstimatedScore) hideChk.checked = Boolean(C().getHideEstimatedScore());
+
         const gCfg = C().getGistConfig ? C().getGistConfig() : { gistId: '', token: '', lastSync: '' };
         const gIdEl = document.getElementById('gist-sync-id');
         const gTokEl = document.getElementById('gist-sync-token');
@@ -949,10 +963,10 @@
           try {
             const parsed = JSON.parse(String(reader.result || ''));
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-              throw new Error('不是有效的 Dual-Track 備份檔');
+              throw new Error('不是有效的英語實戰備份檔');
             }
             if (mode !== 'merge' && !Array.isArray(parsed.words)) {
-              throw new Error('不是有效的 Dual-Track 備份檔');
+              throw new Error('不是有效的英語實戰備份檔');
             }
             const wordCount = Array.isArray(parsed.words) ? parsed.words.filter(w => w && w.type !== 'sentence_fix').length : 0;
             const readingCount = Array.isArray(parsed.recentHistory?.reading) ? parsed.recentHistory.reading.length : 0;
@@ -1013,7 +1027,7 @@
           try {
             const shareFile = new File([blob], fname, { type: 'application/json' });
             if (navigator.canShare({ files: [shareFile] })) {
-              await navigator.share({ files: [shareFile], title: 'Dual-Track English OS 備份' });
+              await navigator.share({ files: [shareFile], title: '英語實戰備份' });
               shared = true;
             }
           } catch (err) {

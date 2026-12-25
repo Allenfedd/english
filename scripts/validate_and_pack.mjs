@@ -277,16 +277,24 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
     } else if (!legacyPack) {
       strictList.push(`${label}: R5 read_to_speak_models.casual.en is required`);
     }
+    const examEn = String(models.exam?.en || '').trim();
+    if (!legacyPack && !examEn) {
+      strictList.push(`${label}: R5 read_to_speak_models.exam.en is required`);
+    }
     const examCols = Array.isArray(models.exam?.used_collocations) ? models.exam.used_collocations : [];
     if (!legacyPack && (examCols.length < 1 || examCols.length > 2)) {
       strictList.push(`${label}: R5 read_to_speak_models.exam.used_collocations must have 1-2 items`);
     }
     const hlPool = (r.highlights || []).flatMap(h => [h.collocation, h.expr, h.lemma].filter(Boolean).map(normTextLoose));
+    const normExamEn = normTextLoose(examEn);
     examCols.forEach(col => {
       const nc = normTextLoose(col);
       const matched = hlPool.some(hp => hp && nc && (hp.includes(nc) || nc.includes(hp)));
       if (!matched) {
         strictList.push(`${label}: R5 exam.used_collocations "${col}" does not match any highlight collocation/expr/lemma`);
+      }
+      if (!legacyPack && examEn && nc && !hasInflectedPhrase(examEn, col) && !normExamEn.includes(nc)) {
+        strictList.push(`${label}: R5 exam.used_collocations "${col}" must actually appear in read_to_speak_models.exam.en`);
       }
     });
   } else if (!legacyPack) {
@@ -310,7 +318,7 @@ function validateWords(rawWords, errors, warnings, opts = {}) {
       ? w.synonyms.filter(Boolean)
       : String(w?.synonyms || '').split(/[,、;]/).map(s => s.trim()).filter(Boolean);
     if (synList.length > 2) {
-      warnings.push(`⚠️ ${label}: R7 synonyms 超過 2 個（目前 ${synList.length} 個），請僅保留可直接替換進例句的 1–2 個`);
+      warnings.push(`⚠️ ${label}: R7 synonyms 超過 2 個（目前 ${synList.length} 個），請僅保留可直接替換進例句的 0–2 個`);
     }
     if (w?.confusables !== undefined && w?.confusables !== null) {
       if (!Array.isArray(w.confusables)) {
@@ -324,14 +332,17 @@ function validateWords(rawWords, errors, warnings, opts = {}) {
               validGroup = false;
             }
           });
+          if (c?.diff_zh) {
+            checkUiLengthWarn(`${label}.confusables[${ci}].diff_zh`, c.diff_zh, warnings, 65);
+          }
         });
         if (validGroup) confusableWordCount++;
       }
     }
   });
 
-  if (!legacyPack && (rawWords || []).length >= 6 && (confusableWordCount < 4 || confusableWordCount > 6)) {
-    warnings.push(`⚠️ R7 全包附有 confusables 的單字數為 ${confusableWordCount} 個（建議 4–6 個）`);
+  if (!legacyPack && (rawWords || []).length >= 6 && confusableWordCount < 4) {
+    warnings.push(`⚠️ R7 全包附有 confusables 的單字數為 ${confusableWordCount} 個（建議至少 4 個）`);
   }
 }
 
@@ -355,15 +366,24 @@ function validateRecallDrills(r, idx, errors, warnings) {
       return;
     }
     if (xrayIdxSet.has(sIdx)) overlapCount++;
+    if (typeof d.prompt_zh !== 'string' || !d.prompt_zh.trim()) {
+      errors.push(`${dl}: R2 prompt_zh is required`);
+    } else if (d.prompt_zh.includes('/')) {
+      errors.push(`${dl}: R2 prompt_zh must be natural full Mandarin without "/" slashes`);
+    }
     const expectedEn = (r.sentences[sIdx]?.chunks || []).join(' ');
     if (normTextLoose(d.answer_en) !== normTextLoose(expectedEn)) {
       errors.push(`${dl}: R2 answer_en must match sentences[${sIdx}].chunks.join(' ')`);
     }
-    if (di < 2 && (typeof d.scaffold_en !== 'string' || !d.scaffold_en.trim())) {
-      errors.push(`${dl}: R2 Q1/Q2 must provide non-empty scaffold_en`);
+    if (di < 2) {
+      if (typeof d.scaffold_en !== 'string' || !d.scaffold_en.trim() || !d.scaffold_en.includes('___')) {
+        errors.push(`${dl}: R2 Q1/Q2 must provide scaffold_en containing "___" blanks`);
+      }
+    } else if (d.scaffold_en !== null && d.scaffold_en !== undefined) {
+      warnings.push(`⚠️ ${dl}: R2 Q3 建議將 scaffold_en 設為 null（全盲回想）`);
     }
-    if (!Array.isArray(d.key_chunks) || d.key_chunks.length === 0) {
-      errors.push(`${dl}: R2 key_chunks must be non-empty array`);
+    if (!Array.isArray(d.key_chunks) || d.key_chunks.length < 2 || d.key_chunks.length > 4) {
+      errors.push(`${dl}: R2 key_chunks must be an array of 2-4 phrases (got ${Array.isArray(d.key_chunks) ? d.key_chunks.length : 0})`);
     } else {
       const ansLow = String(d.answer_en || '').toLowerCase();
       d.key_chunks.forEach(kc => {
@@ -412,6 +432,7 @@ function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
     }
     items.forEach((it, ii) => {
       const il = `${gl}.items[${ii}]`;
+      if (it?.why_zh) checkUiLengthWarn(`${il}.why_zh`, it.why_zh, warnings, 50);
       if (it?.type === 'fix') {
         if (!it.wrong_en || !it.correct_en || it.wrong_en.trim() === it.correct_en.trim()) {
           errors.push(`${il}: R3 fix requires wrong_en !== correct_en`);
@@ -504,22 +525,93 @@ function validateDrama(d, idx, errors, warnings) {
   assert(!('meta_tags' in d), `${label}: meta_tags must be omitted`, errors);
 }
 
+const IRREGULAR_VERBS = {
+  be: ['am', 'is', 'are', 'was', 'were', 'been', 'being'],
+  go: ['goes', 'went', 'gone', 'going'],
+  do: ['does', 'did', 'done', 'doing'],
+  have: ['has', 'had', 'having'],
+  make: ['makes', 'made', 'making'],
+  take: ['takes', 'took', 'taken', 'taking'],
+  give: ['gives', 'gave', 'given', 'giving'],
+  get: ['gets', 'got', 'gotten', 'getting'],
+  put: ['puts', 'putting'],
+  set: ['sets', 'setting'],
+  run: ['runs', 'ran', 'running'],
+  cut: ['cuts', 'cutting'],
+  keep: ['keeps', 'kept', 'keeping'],
+  hold: ['holds', 'held', 'holding'],
+  bring: ['brings', 'brought', 'bringing'],
+  build: ['builds', 'built', 'building'],
+  buy: ['buys', 'bought', 'buying'],
+  catch: ['catches', 'caught', 'catching'],
+  choose: ['chooses', 'chose', 'chosen', 'choosing'],
+  come: ['comes', 'came', 'coming'],
+  draw: ['draws', 'drew', 'drawn', 'drawing'],
+  drive: ['drives', 'drove', 'driven', 'driving'],
+  fall: ['falls', 'fell', 'fallen', 'falling'],
+  feel: ['feels', 'felt', 'feeling'],
+  find: ['finds', 'found', 'finding'],
+  grow: ['grows', 'grew', 'grown', 'growing'],
+  hear: ['hears', 'heard', 'hearing'],
+  know: ['knows', 'knew', 'known', 'knowing'],
+  lead: ['leads', 'led', 'leading'],
+  leave: ['leaves', 'left', 'leaving'],
+  lose: ['loses', 'lost', 'losing'],
+  meet: ['meets', 'met', 'meeting'],
+  pay: ['pays', 'paid', 'paying'],
+  rise: ['rises', 'rose', 'risen', 'rising'],
+  say: ['says', 'said', 'saying'],
+  see: ['sees', 'saw', 'seen', 'seeing'],
+  sell: ['sells', 'sold', 'selling'],
+  send: ['sends', 'sent', 'sending'],
+  show: ['shows', 'showed', 'shown', 'showing'],
+  speak: ['speaks', 'spoke', 'spoken', 'speaking'],
+  spend: ['spends', 'spent', 'spending'],
+  stand: ['stands', 'stood', 'standing'],
+  strike: ['strikes', 'struck', 'striking'],
+  teach: ['teaches', 'taught', 'teaching'],
+  tell: ['tells', 'told', 'telling'],
+  think: ['thinks', 'thought', 'thinking'],
+  throw: ['throws', 'threw', 'thrown', 'throwing'],
+  understand: ['understands', 'understood', 'understanding'],
+  wear: ['wears', 'wore', 'worn', 'wearing'],
+  win: ['wins', 'won', 'winning'],
+  write: ['writes', 'wrote', 'written', 'writing']
+};
+
+function expandWordInflections(word) {
+  const low = String(word || '').toLowerCase();
+  const forms = new Set([
+    low, `${low}s`, `${low}es`, `${low}ed`, `${low}d`, `${low}ing`,
+    low.endsWith('e') ? `${low.slice(0, -1)}ing` : '',
+    low.endsWith('y') ? `${low.slice(0, -1)}ies` : '',
+    low.endsWith('y') ? `${low.slice(0, -1)}ied` : ''
+  ].filter(Boolean));
+  if (IRREGULAR_VERBS[low]) {
+    IRREGULAR_VERBS[low].forEach(f => forms.add(f));
+  }
+  return Array.from(forms);
+}
+
 function hasInflectedPhrase(text, phrase) {
   const clean = String(phrase || '').trim();
   if (!clean) return false;
   if (hasWholePhrase(text, clean)) return true;
   const parts = clean.split(/\s+/);
+  // Inflect last word (e.g. noun/verb at end)
   const last = parts[parts.length - 1];
   const prefix = parts.slice(0, -1).join(' ');
-  const forms = new Set([
-    `${last}s`, `${last}es`, `${last}ed`, `${last}d`, `${last}ing`,
-    last.endsWith('e') ? `${last.slice(0, -1)}ing` : '',
-    last.endsWith('y') ? `${last.slice(0, -1)}ies` : '',
-    last.endsWith('y') ? `${last.slice(0, -1)}ied` : ''
-  ].filter(Boolean));
-  for (const f of forms) {
+  for (const f of expandWordInflections(last)) {
     const cand = prefix ? `${prefix} ${f}` : f;
     if (hasWholePhrase(text, cand)) return true;
+  }
+  // Inflect first word for multi-word phrasal verbs (e.g. "push back on" -> "pushed back on")
+  if (parts.length >= 2) {
+    const first = parts[0];
+    const suffix = parts.slice(1).join(' ');
+    for (const f of expandWordInflections(first)) {
+      if (hasWholePhrase(text, `${f} ${suffix}`)) return true;
+    }
   }
   return false;
 }
@@ -557,7 +649,7 @@ function validateReviewHitsAndErrors(raw, seed, errors, warnings) {
     checkHits(`Drama[${i}]`, txt, d.review_hits);
   });
 
-  // R4/D3: targetErrors coverage >= 30% (at least 1-2 items) in grammar_drills + recall_drills, no verbatim wrong_en copy
+  // R4/D3: distinct e_ref coverage >= min(targetErrors.length, 3), no verbatim wrong_en copy
   const targetErrors = Array.isArray(seed?.targetErrors) ? seed.targetErrors : [];
   if (targetErrors.length > 0) {
     const errById = new Map(targetErrors.map(e => [e.e_id, e]));
@@ -566,9 +658,10 @@ function validateReviewHitsAndErrors(raw, seed, errors, warnings) {
     (raw.readings || []).forEach(r => (r.recall_drills || []).forEach(rc => allItems.push(rc)));
     if (allItems.length > 0) {
       const fromErrLog = allItems.filter(it => it?.source === 'error_log' && it?.e_ref && errById.has(it.e_ref));
-      const minRequired = Math.max(1, Math.min(2, Math.ceil(allItems.length * 0.3)));
-      if (fromErrLog.length < minRequired) {
-        errors.push(`R4/D3: expected at least ${minRequired} items with source="error_log" & valid e_ref (got ${fromErrLog.length}/${allItems.length})`);
+      const distinctRefs = new Set(fromErrLog.map(it => it.e_ref));
+      const minRequired = Math.min(targetErrors.length, 3);
+      if (distinctRefs.size < minRequired) {
+        errors.push(`R4/D3: expected at least ${minRequired} distinct targetError e_refs covered via source="error_log" (got ${distinctRefs.size}: [${Array.from(distinctRefs).join(', ')}])`);
       }
       fromErrLog.forEach(it => {
         const refErr = errById.get(it.e_ref);
@@ -621,6 +714,10 @@ function validateLongReading(lr, idx, errors) {
 
   const normFull = normTextLoose(fullText);
   qs.forEach((q, qi) => {
+    assert(typeof q.prompt === 'string' && q.prompt.trim().length > 0, `${label}.questions[${qi}]: W5 prompt (non-empty string) required`, errors);
+    if (String(q.type || '').toLowerCase() !== 'tfng') {
+      assert(Array.isArray(q.options) && q.options.length >= 3, `${label}.questions[${qi}]: W5 options (>= 3 items) required`, errors);
+    }
     assert(typeof q.answerIndex === 'number', `${label}.questions[${qi}]: answerIndex required`, errors);
     if (q.evidenceQuote) {
       const pIdx = typeof q.evidencePassageIndex === 'number' ? q.evidencePassageIndex : -1;
@@ -656,6 +753,15 @@ function validateLongListening(ll, idx, errors) {
     assert(Array.isArray(s.segments) && s.segments.length > 0, `${label}.sets[${si}]: segments required`, errors);
     assert(Array.isArray(s.questions) && s.questions.length > 0, `${label}.sets[${si}]: questions required`, errors);
     (s.segments || []).forEach(seg => { totalWords += countWords(seg?.text || ''); });
+    (s.questions || []).forEach((q, qi) => {
+      const ql = `${label}.sets[${si}].questions[${qi}]`;
+      if (q?.type === 'blank') {
+        assert(typeof q.answerText === 'string' && q.answerText.trim().length > 0, `${ql}: W5 blank question requires non-empty answerText`, errors);
+        assert(Array.isArray(q.acceptedVariants), `${ql}: W5 blank question requires acceptedVariants[] array`, errors);
+      } else {
+        assert(typeof q?.answerIndex === 'number', `${ql}: W5 non-blank question requires numeric answerIndex`, errors);
+      }
+    });
   });
   assert(totalWords >= 330 && totalWords <= 650, `${label}: W5 total word count ${totalWords} must be in [330, 650]`, errors);
 }
@@ -705,6 +811,21 @@ function main() {
     assert(longReadings.length >= 1 || longListenings.length >= 1, 'At least 1 longReading or longListening required for weekend pack', errors);
     longReadings.forEach((lr, i) => validateLongReading(lr, i, errors));
     longListenings.forEach((ll, i) => validateLongListening(ll, i, errors));
+    checkEstMinutesWarn([...longReadings, ...longListenings], true, warnings);
+    const wkSeed = readSeedSafe();
+    if (wkSeed?.mode === 'weekend' && Array.isArray(wkSeed.weekReviewWords) && wkSeed.weekReviewWords.length >= 3) {
+      const wkText = [
+        ...longReadings.flatMap(lr => (lr.passages || []).flatMap(p => p.paragraphs || [])),
+        ...longListenings.flatMap(ll => (ll.sets || []).flatMap(s => (s.segments || []).map(seg => seg.text || '')))
+      ].join(' ');
+      const hitCount = wkSeed.weekReviewWords.filter(w => hasInflectedPhrase(wkText, w)).length;
+      if (hitCount < 3) {
+        warnings.push(`⚠️ W2 週末螺旋舊字僅在文章／聽力中出現 ${hitCount}/${wkSeed.weekReviewWords.length} 個（建議至少 3 個）`);
+      }
+    }
+    if (warnings.length) {
+      console.warn('\n' + warnings.join('\n') + '\n');
+    }
     if (errors.length) {
       console.error('WEEKEND VALIDATION FAILED:\n- ' + errors.join('\n- '));
       process.exit(2);
@@ -819,15 +940,13 @@ function main() {
   const activeSeed = readSeedSafe();
   readings.forEach((r, i) => {
     validateReading(r, i, errors, warnings, valOpts);
-    if (!legacyPack && Array.isArray(r.recall_drills)) {
+    if (!legacyPack) {
       validateRecallDrills(r, i, errors, warnings);
     }
   });
   validateWords(rawWords, errors, warnings, valOpts);
-  if (!legacyPack && Array.isArray(raw.grammar_drills)) {
-    validateGrammarDrills(raw.grammar_drills, { readings, listenings, dramas }, errors, warnings);
-  }
   if (!legacyPack) {
+    validateGrammarDrills(raw.grammar_drills, { readings, listenings, dramas }, errors, warnings);
     validateReviewHitsAndErrors(raw, activeSeed, errors, warnings);
   }
   checkEstMinutesWarn([...readings, ...listenings, ...dramas], false, warnings);

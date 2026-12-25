@@ -113,22 +113,29 @@ window.DTInput = (() => {
     };
   }
 
-  async function checkSummaryWithAI(summaryText) {
+  async function checkSummaryWithAI(summaryText, contextLabel = '') {
     const txt = String(summaryText || '').trim();
     if (!txt) return null;
     if (!C().getApiKey || !C().getApiKey()) {
       if (C().showToast) C().showToast('請先於設定填入 Gemini API Key 才能使用選用摘要檢查');
       return null;
     }
-    const prompt = `Review this learner's 1-sentence extensive input summary in <= 40 Traditional Chinese characters (Taiwan usage). Focus on 1 natural phrasing improvement only.
-Summary: "${txt}"
-Output JSON: { "feedback_zh": "..." }`;
+    const ctxLine = contextLabel ? `Source/Topic: ${contextLabel}\n` : '';
+    const prompt = `You are a blunt, high-precision English phrasing coach for Taiwanese learners.
+${ctxLine}Learner's 1-sentence summary: "${txt}"
+RULES:
+- Reply in STRICTLY <= 40 Traditional Chinese characters (Taiwan usage).
+- ZERO generic praise or filler (never say 「寫得很好」「不錯喔」「很清楚」).
+- If there is any grammar/Chinglish/collocation upgrade, output ONLY: 「原句片段」改為「更道地說法」（簡因）
+- Only if completely natural already, output: ✓ 道地自然！母語者也常換說：<1 short native paraphrase>
+Output STRICT JSON: { "feedback_zh": "..." }`;
     const res = await C().callGeminiJSON(prompt, {
       coachProfile: 'min',
       preferredModel: 'gemini-3.5-flash-lite',
       temperature: 0.2,
       maxOutputTokens: 256
     });
+    C().recordAiCall?.('general');
     return String(res?.feedback_zh || '').trim().slice(0, 60) || null;
   }
 
@@ -154,7 +161,8 @@ Output JSON: { "feedback_zh": "..." }`;
       aiChecking = true;
       render();
       try {
-        summaryFeedback = await checkSummaryWithAI(summaryEn);
+        const ctxLabel = [srcObj?.name, topicTags.join(', ')].filter(Boolean).join(' · ');
+        summaryFeedback = await checkSummaryWithAI(summaryEn, ctxLabel);
       } catch (e) {
         if (C().showToast) C().showToast('摘要檢查失敗，已先儲存本筆紀錄');
       } finally {

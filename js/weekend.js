@@ -197,6 +197,10 @@ window.DTWeekend = (() => {
           <div class="flex flex-wrap items-center gap-2 pl-7">
             <button type="button" onclick="DTWeekend.openChunkSrsClear()" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
               style="background:var(--accent);color:var(--accent-fg);">🧠 清間隔複習 (${chunkDue})</button>
+            ${activeErrs > 0 ? `
+              <button type="button" onclick="DTWeekend.close();DTGrammar.open('surgery')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
+                style="background:var(--warning-bg);color:var(--warning);">🛠️ 練錯題弱點 (${activeErrs})</button>
+            ` : ''}
             <button type="button" onclick="DTWeekend.startVocabClear()" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
               style="background:var(--card);color:var(--fg);">🔥 清實戰收藏 (${dueReal})</button>
           </div>

@@ -4524,17 +4524,24 @@ window.DTCore = (() => {
       if (e.status === 'active') return true;
       if (e.status === 'mastered' && e.recheck_after && String(e.recheck_after) <= today) return true;
       return false;
-    }).map(e => ({
-      e,
-      weight: Number(e.miss_count || 1) * 2 + daysSince(e.last_seen) * 0.3
-    })).sort((a, b) => b.weight - a.weight);
+    }).map(e => {
+      const ageBonus = Math.min(14, daysSince(e.last_seen)) * 0.25;
+      const weight = (e.status === 'active' ? 3.0 : 0)
+        + Number(e.miss_count || 1) * 2.0
+        + ageBonus
+        - Number(e.hit_streak || 0) * 1.2;
+      return { e, weight };
+    }).sort((a, b) => b.weight - a.weight);
 
     const pickedByGid = new Set();
     const targetErrors = [];
+    let masteredPicked = 0;
     for (const { e } of rawErrors) {
+      if (e.status === 'mastered' && masteredPicked >= 1) continue;
       const gidKey = e.grammar_id || `NO_GID_${e.e_id}`;
       if (pickedByGid.has(gidKey)) continue;
       pickedByGid.add(gidKey);
+      if (e.status === 'mastered') masteredPicked++;
       targetErrors.push({
         e_id: e.e_id,
         kind: e.kind || 'grammar',
@@ -4585,26 +4592,44 @@ window.DTCore = (() => {
       inputThemes
     };
 
-    // Enforce hard < 2.8 KB (2800 bytes) budget
-    while (JSON.stringify(payload).length >= 2800 && payload.extraNormKeys.length > 10) {
-      payload.extraNormKeys = payload.extraNormKeys.slice(Math.floor(payload.extraNormKeys.length / 2));
-    }
+    // Enforce hard < 2.8 KB (2800 bytes) budget with priority-preserving trimming order:
+    // 1. Compact grammarMapState (drop unseen && !blindspot) & grammarStats (top 10 with wrong > 0) FIRST
     if (JSON.stringify(payload).length >= 2800) {
-      payload.extraNormKeys = [];
-    }
-    while (JSON.stringify(payload).length >= 2800 && payload.targetErrors.length > 2) {
-      payload.targetErrors.pop();
-    }
-    if (JSON.stringify(payload).length >= 2800) {
-      // Compact grammarMapState to non-unseen entries only
       const compactMap = {};
       Object.entries(payload.grammarMapState || {}).forEach(([k, v]) => {
         if (v && (v.status !== 'unseen' || v.blindspot)) compactMap[k] = v;
       });
       payload.grammarMapState = compactMap;
+
+      const compactStats = {};
+      Object.entries(payload.grammarStats || {})
+        .filter(([, st]) => st && Number(st.wrong || 0) > 0)
+        .sort((a, b) => Number(b[1].wrong || 0) - Number(a[1].wrong || 0))
+        .slice(0, 10)
+        .forEach(([k, st]) => { compactStats[k] = st; });
+      payload.grammarStats = compactStats;
+    }
+    // 2. Halve extraNormKeys (preserving >= 30 if possible, then emptying if still over)
+    while (JSON.stringify(payload).length >= 2800 && payload.extraNormKeys.length > 30) {
+      payload.extraNormKeys = payload.extraNormKeys.slice(Math.floor(payload.extraNormKeys.length / 2));
+    }
+    if (JSON.stringify(payload).length >= 2800 && payload.extraNormKeys.length > 0) {
+      payload.extraNormKeys = [];
+    }
+    // 3. Only trim targetErrors last (never drop below 2)
+    while (JSON.stringify(payload).length >= 2800 && payload.targetErrors.length > 2) {
+      payload.targetErrors.pop();
     }
 
     return payload;
+  }
+
+  function setDifficultyTier(tier) {
+    const s = getState();
+    const t = [1, 2, 3].includes(Number(tier)) ? Number(tier) : 1;
+    s.difficultyTier = t;
+    saveState();
+    return t;
   }
 
   async function copyGeneratorStateCode() {
@@ -5264,6 +5289,7 @@ window.DTCore = (() => {
     saveGistConfig,
     syncWithGist,
     buildCompactGeneratorState,
+    setDifficultyTier,
     copyGeneratorStateCode,
     reloadStateFromStorage,
     GRAMMAR_VAULT_TAGS,

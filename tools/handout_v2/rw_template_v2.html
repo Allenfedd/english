@@ -62,19 +62,23 @@ function render(){
       </div>`).join('')}</section>`);
   }
   if (Array.isArray(D.words) && D.words.length){
-    parts.push(`<section class="card"><h2>PART 02｜核心單字與辨析</h2>${D.words.map(w=>`
+    parts.push(`<section class="card"><h2>PART 02｜核心單字與辨析</h2>${D.words.map(w=>{
+      const upFrom = w.upgradeFrom || w.upgrade_from || '';
+      const confList = Array.isArray(w.confusables) ? w.confusables : (Array.isArray(w.confusable) ? w.confusable : []);
+      return `
       <div class="vcard">
-        <div><strong lang="en">${esc(w.word)}</strong> <span class="tag">${esc(w.register||'通用')}</span>${w.upgradeFrom ? `<span class="tag"><span class="sym-badge">↑ </span>平庸講法 <span lang="en">${esc(w.upgradeFrom)}</span> 升級</span>`:''}</div>
+        <div><strong lang="en">${esc(w.word)}</strong> <span class="tag">${esc(w.register||'通用')}</span>${upFrom ? `<span class="tag"><span class="sym-badge">↑ </span>平庸講法 <span lang="en">${esc(upFrom)}</span> 升級</span>`:''}</div>
         <div>${esc(w.zhDef)}</div>
         <div class="vex-en" lang="en">${esc(w.exampleEn)}</div>
         <div style="color:var(--muted)">${esc(w.exampleZh)}</div>
-        ${Array.isArray(w.confusable) && w.confusable.length ? w.confusable.map(c=>`
+        ${confList.length ? confList.map(c=>`
           <div style="margin-top:6px;font-size:13px">
             <strong>易混辨析 <span lang="en">${esc(c.word)}</span>：</strong>${esc(c.diff_zh)}<br>
             <span class="wrong"><span class="sym-badge">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${esc(c.wrong_en)}</span></span><br>
             <span class="right"><span class="sym-badge">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${esc(c.right_en)}</span></span>
           </div>`).join('') : ''}
-      </div>`).join('')}</section>`);
+      </div>`;
+    }).join('')}</section>`);
   }
   if (Array.isArray(D.readings) && D.readings.length){
     parts.push(`<section class="card"><h2>PART 03｜精讀與長難句拆解</h2>${D.readings.map((r, ri)=>`

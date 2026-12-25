@@ -128,10 +128,18 @@ window.DTChunkSRS = (() => {
         sched.lapses = Number(sched.lapses || 0) + 1;
         sched.consecutiveGood = 0;
       } else if (sched.reps === 0) {
-        sched.state = 'learning';
-        sched.reps = 1;
-        sched.interval = g === 4 ? 3 : 1;
-        sched.consecutiveGood = g >= 3 ? 1 : 0;
+        if (g === 4 && Number(opts.elapsedMs || 0) > 0 && Number(opts.elapsedMs) < 3500) {
+          // Instant graduation for already-known cards aced quickly
+          sched.state = 'review';
+          sched.reps = 1;
+          sched.interval = 4;
+          sched.consecutiveGood = 1;
+        } else {
+          sched.state = 'learning';
+          sched.reps = 1;
+          sched.interval = g === 4 ? 4 : 1;
+          sched.consecutiveGood = g >= 3 ? 1 : 0;
+        }
       } else {
         sched.state = 'review';
         sched.reps = Number(sched.reps || 0) + 1;
@@ -153,7 +161,7 @@ window.DTChunkSRS = (() => {
       } else if (g === 3) {
         sched.consecutiveGood = Number(sched.consecutiveGood || 0) + 1;
         if (sched.consecutiveGood >= 2 && Number(sched.ease || 2.5) < 2.5) {
-          sched.ease = Math.min(2.5, Number((Number(sched.ease || 2.5) + 0.08).toFixed(2)));
+          sched.ease = Math.min(2.5, Number((Number(sched.ease || 2.5) + 0.12).toFixed(2)));
         }
         sched.interval = Math.max(1, Math.ceil(Math.max(1, Number(sched.interval || 1)) * Number(sched.ease || 2.5)));
         sched.reps = Number(sched.reps || 0) + 1;
@@ -249,6 +257,18 @@ window.DTChunkSRS = (() => {
     const maxNew = Number(store.settings?.new_per_day ?? 8);
     const maxRev = Number(store.settings?.max_reviews_per_day ?? 30);
 
+    // Track real daily quota already consumed today
+    let doneNewToday = 0;
+    let doneRevToday = 0;
+    (store.cards || []).forEach(c => {
+      const hist = Array.isArray(c?.history) ? c.history : [];
+      if (!hist.length) return;
+      if (hist[0]?.d === today) doneNewToday++;
+      else if (hist.some(h => h?.d === today)) doneRevToday++;
+    });
+    const remainingNew = Math.max(0, maxNew - doneNewToday);
+    const remainingRev = Math.max(0, maxRev - doneRevToday);
+
     const active = store.cards.filter(c => c?.sched?.state !== 'suspended');
     const overdueReviews = active
       .filter(c => c.sched?.state !== 'new' && String(c.sched?.due || '') <= today)
@@ -257,14 +277,18 @@ window.DTChunkSRS = (() => {
     const backlogPausedNew = overdueReviews.length > 100;
     const newCards = backlogPausedNew
       ? []
-      : active.filter(c => c.sched?.state === 'new').slice(0, maxNew);
+      : active.filter(c => c.sched?.state === 'new').slice(0, remainingNew);
 
-    const reviews = overdueReviews.slice(0, maxRev);
+    const reviews = overdueReviews.slice(0, remainingRev);
     const suspendedCount = store.cards.filter(c => c?.sched?.state === 'suspended').length;
     return {
       queue: [...reviews, ...newCards],
       dueReviewCount: overdueReviews.length,
       newCount: newCards.length,
+      doneNewToday,
+      doneRevToday,
+      remainingNew,
+      remainingRev,
       backlogPausedNew,
       suspendedCount,
       totalCards: store.cards.length
@@ -358,28 +382,77 @@ window.DTChunkSRS = (() => {
     if (window.DTVocab?.render) window.DTVocab.render();
   }
 
+  const FORMULA_PLACEHOLDERS = new Set(['s', 'v', 'o', 'n', 'adj', 'adv', 'pp', 'p.p.', 'ving', 'v-ing', 'ved', 'v-ed', 'sb', 'sth', 'clause', 'noun', 'verb', 'np', 'vp', 'a', 'b']);
+
+  function gradePatternAnswer(userInput, formula) {
+    const normUser = normalizeAnswer(userInput);
+    const words = normUser.split(' ').filter(Boolean);
+    if (words.length < 4) return 1;
+    const anchors = String(formula || '')
+      .toLowerCase()
+      .split(/[\s+/()[\],~…]+/)
+      .map(t => t.replace(/[^a-z']/g, ''))
+      .filter(t => t.length >= 2 && !FORMULA_PLACEHOLDERS.has(t));
+    if (!anchors.length) return words.length >= 5 ? 3 : 2;
+    const hitAny = anchors.some(a => normUser.includes(a));
+    if (hitAny && words.length >= 5) return 3;
+    if (words.length >= 5) return 2;
+    return 1;
+  }
+
   function submitCurrentAnswer() {
     const card = sessionQueue[sessionIdx];
     if (!card) return;
     const inp = document.getElementById('chunk-srs-input');
     const userVal = inp ? inp.value.trim() : '';
     const elapsedMs = Math.max(100, Date.now() - cardStartTs);
+    // Snapshot schedule BEFORE reviewCard() so overrideLastGrade can cleanly roll back
+    const storeBefore = C().getChunkSrsStore();
+    const liveCard = storeBefore.cards.find(c => c.id === card.id) || card;
+    const prevSched = JSON.parse(JSON.stringify(liveCard.sched || {}));
+
     let grade = 3;
     if (card.type === 'pattern_make') {
-      grade = userVal.split(/\s+/).filter(Boolean).length >= 5 ? 3 : 2;
+      grade = gradePatternAnswer(userVal, card.formula);
     } else {
       grade = gradeTypingAnswer(userVal, card.answer_en, card.accept, elapsedMs);
     }
     const res = reviewCard(card.id, grade, { elapsedMs });
     lastResult = {
       card: res?.card || card,
+      prevSched,
       input: userVal,
       grade,
       autoGrade: grade,
       elapsedMs,
+      aiFeedback: null,
       becameLeech: Boolean(res?.becameLeech)
     };
     if (window.DTVocab?.render) window.DTVocab.render();
+  }
+
+  async function checkPatternWithAI() {
+    if (!lastResult?.card || !lastResult.input) return;
+    if (!C().getApiKey?.()) {
+      C().showToast?.('請先於設定填入 Gemini API Key');
+      return;
+    }
+    try {
+      const prompt = `Check if this learner's sentence accurately uses the pattern "${lastResult.card.formula}". Reply in <= 40 Traditional Chinese chars (Taiwan usage). No generic praise; either give exact fix "「原」改為「正確」" or "✓ 句型正確！更道地可說：...".
+Sentence: "${lastResult.input}"
+Output JSON: { "feedback_zh": "..." }`;
+      const res = await C().callGeminiJSON(prompt, {
+        coachProfile: 'min',
+        preferredModel: 'gemini-3.5-flash-lite',
+        temperature: 0.2,
+        maxOutputTokens: 200
+      });
+      C().recordAiCall?.('general');
+      lastResult.aiFeedback = String(res?.feedback_zh || '').trim().slice(0, 60) || '✓ 檢查完成';
+      if (window.DTVocab?.render) window.DTVocab.render();
+    } catch (e) {
+      C().showToast?.('AI 句型快檢失敗，請稍後再試');
+    }
   }
 
   function overrideLastGrade(newGrade) {
@@ -387,7 +460,10 @@ window.DTChunkSRS = (() => {
     const store = C().getChunkSrsStore();
     const card = store.cards.find(c => c.id === lastResult.card.id);
     if (!card) return;
-    // Re-apply schedule with manually chosen grade
+    // Restore exact pre-review schedule snapshot before re-applying new grade
+    if (lastResult.prevSched) {
+      card.sched = JSON.parse(JSON.stringify(lastResult.prevSched));
+    }
     if (Array.isArray(card.history) && card.history.length) card.history.pop();
     const res = applySm2Schedule(card, newGrade, { elapsedMs: lastResult.elapsedMs });
     C().saveChunkSrsStore(store);
@@ -495,6 +571,13 @@ window.DTChunkSRS = (() => {
                   <div style="color:var(--ok);">參考答案：<span class="font-en font-semibold">${C().escapeHtml(lastResult.card.answer_en || '')}</span></div>
                 </div>
                 ${lastResult.becameLeech ? `<div class="text-xs font-semibold" style="color:var(--warning);">⚠️ 此卡已達 4 次失誤，已標為常忘卡並寫入錯誤日誌供下次產包換情境重教。</div>` : ''}
+                ${lastResult.card.type === 'pattern_make' ? `
+                  <div class="space-y-1.5">
+                    ${lastResult.aiFeedback
+                      ? `<div class="p-2.5 rounded-lg text-xs font-zh" style="background:var(--card);color:var(--accent-hover);">🤖 ${C().escapeHtml(lastResult.aiFeedback)}</div>`
+                      : `<button type="button" onclick="DTChunkSRS.checkPatternWithAI()" class="btn-press px-3 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🤖 AI 句型快檢（≤40字）</button>`}
+                  </div>
+                ` : ''}
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <div class="flex items-center gap-1.5 text-[11px]">
                     <span style="color:var(--muted);">手動改判：</span>
@@ -525,6 +608,7 @@ window.DTChunkSRS = (() => {
     levenshtein,
     makeFirstLetterHint,
     gradeTypingAnswer,
+    gradePatternAnswer,
     applySm2Schedule,
     addCard,
     getDueQueue,
@@ -533,6 +617,7 @@ window.DTChunkSRS = (() => {
     importFromVaults,
     startSession,
     submitCurrentAnswer,
+    checkPatternWithAI,
     overrideLastGrade,
     nextCard,
     toggleSuspendedList,
