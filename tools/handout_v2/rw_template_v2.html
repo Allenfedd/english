@@ -349,7 +349,7 @@ const D = JSON.parse(document.getElementById('data').textContent);
 const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
 const esc = s => String(s ?? '');
 const lvCls = lv => /Lv\.?3|雅思/i.test(lv) ? 'lv-3' : (/Lv\.?2|多益必考|多益專攻/i.test(lv) ? 'lv-2' : 'lv-1');
-const trackCls = t => /DAILY/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : 'toeic');
+const trackCls = t => /DAILY|CASUAL/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : 'toeic');
 const tierBadge = tier => {
   if (!tier) return '';
   const cls = /★|必/.test(tier) ? 'tier-must' : (/↻|複習/.test(tier) ? 'tier-review' : 'tier-bonus');
@@ -822,6 +822,11 @@ document.querySelectorAll('.xray-reveal-btn').forEach(btn => {
       }
     }
   });
+});
+
+// 列印／存 PDF 前自動展開所有 <details>（如主動回想自測解答）
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details').forEach(d => { d.open = true; });
 });
 </script>
 </body>

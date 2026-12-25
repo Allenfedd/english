@@ -916,7 +916,6 @@
       .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
       .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
       body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
-      details { open: true; }
       html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card { break-inside: avoid; }
     }
@@ -1196,18 +1195,41 @@ __JSON_DATA__
         </div>
       `).join("");
 
-      const radarHtml = (DATA.accentRadar || []).map(item => `
+      const ACCENT_META = [
+        ["us", "🇺🇸 ", "US"],
+        ["uk", "🇬🇧 ", "UK"],
+        ["au", "🇦🇺 ", "AU"],
+        ["nz", "🇳🇿 ", "NZ"],
+        ["ie", "🇮🇪 ", "IE"]
+      ];
+      const radarHtml = (DATA.accentRadar || []).map(item => {
+        let rowsHtml = "";
+        if (Array.isArray(item.accents) && item.accents.length) {
+          rowsHtml = item.accents.map(a => {
+            const rawLbl = String(a.label || a.code || "").trim();
+            const m = rawLbl.match(/^([^A-Za-z0-9\u4e00-\u9fff]+)\s*(.+)$/);
+            const flagHtml = m
+              ? `<span class="emoji-hide">${esc(m[1])} </span>${esc(m[2])}`
+              : esc(rawLbl || a.code || "");
+            return `<div class="accent-row"><span class="accent-flag">${flagHtml}</span><span>${esc(a.note || a.text || "")}</span></div>`;
+          }).join("");
+        } else {
+          rowsHtml = ACCENT_META
+            .filter(([k]) => item[k])
+            .map(([k, flag, code]) => `<div class="accent-row"><span class="accent-flag"><span class="emoji-hide">${flag}</span>${code}</span><span>${esc(item[k])}</span></div>`)
+            .join("");
+        }
+        return `
         <div class="radar-card">
           <div class="radar-term">
             <span lang="en">${esc(item.expression)}</span>
             <span class="badge gold">${esc(item.focus || "口音差異")}</span>
           </div>
-          <div class="accent-row"><span class="accent-flag"><span class="emoji-hide">🇺🇸 </span>US</span><span>${esc(item.us)}</span></div>
-          <div class="accent-row"><span class="accent-flag"><span class="emoji-hide">🇬🇧 </span>UK</span><span>${esc(item.uk)}</span></div>
-          <div class="accent-row"><span class="accent-flag"><span class="emoji-hide">🇦🇺 </span>AU</span><span>${esc(item.au)}</span></div>
+          ${rowsHtml}
           <div class="trap-note"><span class="emoji-hide">🎯 </span><strong>聽力／口說陷阱：</strong>${esc(item.trap)}</div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       // ===== APPENDIX：3 秒中翻英開口暖身 ＋ 跟讀檢核 ＋ 延伸快問快答 =====
       const qdArr = Array.isArray(DATA.appendix?.quickDrills) ? DATA.appendix.quickDrills : [];
@@ -1334,7 +1356,7 @@ __JSON_DATA__
           </div>
           <div class="sub-head">A. 核心音變與連音拆解 <span>（連音 ‿ · 弱讀 · 省音 · 重音）</span></div>
           <div class="grid-2">${rulesHtml}</div>
-          <div class="sub-head">B. 口音雷達 <span>（US / UK / AU 實戰辨音差異）</span></div>
+          <div class="sub-head">B. 口音雷達 <span>（US / UK / AU / NZ / IE 多國實戰辨音差異）</span></div>
           <div class="radar-grid">${radarHtml}</div>
         </section>
 
@@ -1479,6 +1501,11 @@ __JSON_DATA__
         blk.classList.toggle("is-hidden", !show);
       });
     }
+
+    // 列印／存 PDF 前自動展開所有 <details>（如延伸快問快答示範）
+    window.addEventListener("beforeprint", () => {
+      document.querySelectorAll("details").forEach(d => { d.open = true; });
+    });
 
     render();
   </script>

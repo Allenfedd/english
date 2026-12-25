@@ -67,7 +67,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 01｜`grammar`（M1 文法實驗室）
 
-從原始 JSON 出現的 `grammar_ids`（涵蓋精讀、精聽、短劇全部不重複節點，依編號排序）展開；**優先直接吸收原始 JSON 頂層 `grammar_drills` 的 `logic_zh`、`mnemonic_zh` 與真實台灣人錯句 `fix` 題（省算力防縮水）**，再補齊每個節點必填欄位：
+從原始 JSON 出現的 `grammar_ids`（涵蓋精讀、精聽、短劇全部不重複節點，依編號排序）展開；**優先直接吸收原始 JSON 的文法練習包——透過頂層 `grammarDrillsIndex[].idbKey` 從 `_idbBlobs[idbKey]` 讀取（並向下相容舊版頂層 `grammar_drills`）——吸收其 `logic_zh`、`mnemonic_zh` 與真實台灣人錯句 `fix` 題（省算力防縮水）**，再補齊每個節點必填欄位：
 
   - `code`, `name`, `tier`（`"★必學"` / `"☆加分"` / `"↻複習"`）, `level`, `formula`, `logic`（2–3 句）, `whyNeed`, `whyImportant`
   - `extraExamples`: **3 句全新分場景補充例句**陣列，採物件格式 `{ "scene": "日常" | "職場" | "學術", "en": "...（必須用 <mark>...</mark> 標出該條文法結構）...", "zh": "自然繁體中譯" }`
@@ -76,7 +76,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 02｜`vocab`（今日核心單字，按軌跡分組）
 
-依原始 JSON 的 `words` 依 `track` 分組（`DAILY｜日常口語高頻`、`TOEIC｜職場商務核心`、`IELTS｜學術寫作加分`）；**支援 `"通用"` 語域，並直接吸收原始 JSON 的 `confusables`（`word`/`diff_zh`/`wrong_en`/`right_en`）與 `upgrade_from`**，每組必填：
+依原始 JSON 的 `words` 依 `track` 分組（`DAILY｜日常口語高頻`、`TOEIC｜職場商務核心`、`IELTS｜學術寫作加分`；**若單字 `track` 為 `CASUAL`，統一併入 `DAILY｜日常口語高頻` 軌**，避免誤判色票或單組字數過少）；**支援 `"通用"` 語域，並直接吸收原始 JSON 的 `confusables`（`word`/`diff_zh`/`wrong_en`/`right_en`）與 `upgrade_from`**，每組必填：
 
   - `track`: 軌跡標題
   - `words`: 該組全部單字（零漏字），每字必填：`word`, `tier`, `meta`（`"{pos} · {level} · {register}"`，`register` 為 `口語` / `通用` / `正式`）, `sourceTag`（跨模組出處如 `"📖 精讀 1"`、`"🎧 精聽 L1"`、`"🎭 短劇"`）, `zh`, `def`, `colloc`, `syn`, `family`（至少 2 個衍生詞性或高頻片語）, `ex`（目標字務必加上 `<mark>...</mark>`）, `exZh`；**選填（v6.1+ 有則必保留）**：`upgradeFrom`（取自 `upgrade_from`）、`confusables`（陣列 `[{ word, diff_zh, wrong_en, right_en }]`）
@@ -110,7 +110,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## APPENDIX｜`appendix`（附錄題庫）
 
-  - `grammar`: 核心文法題（每節點 1 題）＋ 自動搬入原始 JSON `recentHistory.listening` 全部 `part5_quiz` ＋ **自動併入頂層 `grammar_drills` 全部題目**（零遺漏），每題含 `q`, `options`, `answer`, `explain`
+  - `grammar`: 核心文法題（每節點 1 題）＋ 自動搬入原始 JSON `recentHistory.listening` 全部 `part5_quiz` ＋ **自動併入 `_idbBlobs[grammarDrillsIndex[].idbKey]`（向下相容頂層 `grammar_drills`）全部 `fix` / `choose` / `rewrite` 題目**（零遺漏），每題含 `q`, `options`, `answer`, `explain`
   - `vocabCloze`: **8–12 題單字克漏字填空**（若當日總字數少於 8 則等於總字數），每項含 `sentence`（以 `_____` 挖空）、`answer`、`hint`
   - `reading`: **分篇巢狀陣列**（務必符合模板結構，勿扁平化）：每篇為 `{ "title": "篇名", "items": [ { "q", "options", "answer", "evidence", "evidenceRefs"（週末跨篇選填）, "explain" }, ... ] }`，完整保留每篇精讀全部閱讀理解題（含 MC、TFNG、MATCH_HEADING 與跨篇題）
 
@@ -129,7 +129,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 01｜`patternLab`（萬用口說骨架實驗室・1 句改 3 句替換練）
 
-從今日短劇與精聽提煉 **至少 3 組**最高頻萬用口說骨架，每組必填：
+從今日短劇與精聽提煉 **至少 3 組**最高頻萬用口說骨架（**優先直接吸收精聽 `segments[].portable_pattern` 與短劇 `core_idiom` / `bonus_idioms`**），每組必填：
 
   - `tag`: 簡短標籤（如 `"職場委婉糾錯"`、`"聚光燈強調"`、`"事前確認"`）
   - `name`: 骨架名稱
@@ -143,7 +143,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 02｜`scripts`（實戰對戲腳本・微短劇 ＋ 精聽全收錄）
 
-以陣列形式完整收錄原始 JSON 中的 **微短劇（`drama`）＋ 全部精聽對話（`listening`）**（或週末長聽力／單人長獨白），**零刪減台詞**，每篇必填：
+以陣列形式完整收錄原始 JSON 中的 **微短劇（`drama`）＋ 全部精聽對話（`listening`）**（或週末長聽力／單人長獨白），**零刪減台詞**；**優先直接吸收短劇的 `acting_cue_zh`（融入 `toneNote`）、`l2_anti_literal_hint`（融入 `avoid`）、`bonus_improv_line`（融入 `bonusLine`）以及精聽的 `pronunciation_breakdown`、`turning_points` 與 `xray_highlights`**，每篇必填：
 
   - `kind`: 類型標籤（`"微短劇對戲"`、`"精聽對戲 1"`、`"精聽對戲 2"`、`"週末長獨白"`）
   - `shortTitle`: 短標籤（供頂部切換按鈕顯示，如 `"Brooklyn 廠商延誤"`）
@@ -154,7 +154,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 03｜`speakingUpgrades`（道地表達升級表・基礎自然 → 高分升級）
 
-  - **至少 5 組**從今日短劇與精聽提煉的口語升級對照，每組必填：
+  - **至少 5 組**從今日短劇與精聽提煉的口語升級對照（**優先直接吸收精聽 `real_life_uses` 的 `plain_alt` → `phrase` 與短劇 `core_idiom` / `bonus_idioms` / `curated_picks`**），每組必填：
       - `plain`: **文法正確但較平庸**的基礎自然說法（不標 B1，且不可放錯句）
       - `better`: 高分道地表達（亮點語塊加 `<mark>...</mark>`）
       - `phonetic`: 該升級表達的連音／重音拆音提示
@@ -176,8 +176,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 05｜`pronunciationLab` ＋ `accentRadar`（聽說校音區）
 
-  - `pronunciationLab.rules`: **至少 3 條**核心音變規則（Linking 連音 `‿`、Elision 省音、Reduction 弱讀、Flap T、語調重音），每條必填 `name`, `type`, `explanation`, `pattern`, `example`（目標處用 `<mark>...</mark>`）, `phonetic`, `tip`
-  - `accentRadar`: **至少 3 組**跨口音差異，每組必填 `expression`, `focus`, `us`, `uk`, `au`, `trap`
+  - `pronunciationLab.rules`: **至少 3 條**核心音變規則（**優先直接吸收精聽 `connected_speech` 與 `segments[].pronunciation_breakdown`**；涵蓋 Linking 連音 `‿`、Elision 省音、Reduction 弱讀、Flap T、語調重音），每條必填 `name`, `type`, `explanation`, `pattern`, `example`（目標處用 `<mark>...</mark>`）, `phonetic`, `tip`
+  - `accentRadar`: **至少 3 組**跨口音差異，每組必填 `expression`, `focus`, `trap`，以及動態口音陣列 `accents: [{ "code": "US"|"UK"|"AU"|"NZ"|"IE", "label": "🇺🇸 US", "note": "..." }]`（或使用舊欄位 `us` / `uk` / `au` ＋ 選填 `nz` / `ie`，皆 100% 相容；若當日素材含 🇳🇿 紐西蘭 `en-NZ` 或 🇮🇪 愛爾蘭 `en-IE` 口音務必納入比對）
 
 ## APPENDIX｜`appendix`（3 秒開口暖身、跟讀檢核與延伸快問快答）
 
@@ -245,6 +245,7 @@ def run_rw_gate(
     expected_xray_n: int,
     expected_reading_q_n: int,
     expected_part5_n: int,
+    expected_grammar_drills_n: int = 0,
 ):
     errors = []
     g_list = data.get("grammar", [])
@@ -305,7 +306,7 @@ def run_rw_gate(
                     errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句 #{ei} 缺 en(<mark>)/zh/tip")
 
     app = data.get("appendix", {})
-    min_g_quiz = expected_grammar_n + expected_part5_n
+    min_g_quiz = expected_grammar_n + expected_part5_n + expected_grammar_drills_n
     if len(app.get("grammar", [])) < min_g_quiz:
         errors.append(f"附錄文法題不足：{len(app.get('grammar', []))} < {min_g_quiz}")
     min_cloze = min(8, expected_vocab_n)
