@@ -1,0 +1,562 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_wk_20261226_1",
+        "savedAt": "2026-12-26",
+        "title": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
+        "_examLong": true,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_wk_20261226_1"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_wk_20261226_1",
+        "savedAt": "2026-12-26",
+        "title": "From Messy Tabs to Clear Handoffs: Rethinking Team Note-Taking in Bristol",
+        "_examLong": true,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "From Messy Tabs to Clear Handoffs: Rethinking Team Note-Taking in Bristol",
+          "examType": "ielts_monologue",
+          "level": "B2",
+          "est_minutes": 18,
+          "weekReviewWords": [
+            "harmless",
+            "overlook",
+            "cutoff",
+            "diplomatic"
+          ],
+          "sets": [
+            {
+              "setIndex": 1,
+              "contextLabel": "Section 4 Briefing · Bristol Product Operations Workshop",
+              "speakers": [
+                {
+                  "name": "Hannah",
+                  "role": "Product Operations Lead",
+                  "accent": "en-GB"
+                }
+              ],
+              "segments": [
+                {
+                  "seg_id": "s1",
+                  "speaker": "Hannah",
+                  "text": "Good morning, everyone, and thanks for making it across Bristol in this drizzle. Today I want to audit something that looks completely harmless on the surface: how our product and design teams capture meeting notes. Earlier this quarter, I assumed our biggest bottleneck was slow software deployment, but after shadowing twelve sprint handoffs, I realised we were losing nearly four hours a week just hunting for decisions buried in old chat threads.",
+                  "zh": "大家早安，謝謝各位冒著布里斯托的細雨過來。今天我想檢視一件表面上完全無害的事：產品與設計團隊怎麼寫會議筆記。本季初我原本以為最大瓶頸是軟體部署太慢，但跟了十二場衝刺交接後才發現，我們每週光是在舊聊天串翻找決議就浪費近四小時。"
+                },
+                {
+                  "seg_id": "s2",
+                  "speaker": "Hannah",
+                  "text": "You might think copying every single sentence someone speaks makes a thorough record. In reality, verbatim transcripts are the fastest way to make colleagues overlook the one decision that actually matters. When a twenty-minute design critique turns into three pages of raw dialogue, nobody can tell whether a colour change was merely floated as a joke or formally signed off.",
+                  "zh": "你可能以為把每個人說的每一句都逐字抄下來才叫詳盡紀錄。其實逐字稿反而最容易讓同事漏掉真正重要的那項決議。當二十分鐘的設計檢討變成三頁流水帳，根本沒人分得清配色修改只是隨口開玩笑，還是正式拍板了。"
+                },
+                {
+                  "seg_id": "s3",
+                  "speaker": "Hannah",
+                  "text": "So last month we piloted a three-block template across our Harbourside studio. Instead of writing chronological minutes, the note-taker must split every page into three fixed headings: Context, Decisions, and Owners. Each owner line has to list one person's name and a concrete date—never 'the design group' or 'next week'. If a task has two owners, experience shows that neither person will feel responsible.",
+                  "zh": "因此上個月我們在港邊工作室試行了一套三區塊模板。記錄人不再寫流水帳，而是必須把每頁分成三個固定標題：背景脈絡、已定決議、負責人。每條負責人欄位都必須寫出單一姓名與確切日期，絕不能寫「設計組」或「下週」。經驗顯示，一件任務如果掛兩個負責人，最後兩個都不會覺得是自己的事。"
+                },
+                {
+                  "seg_id": "s4",
+                  "speaker": "Hannah",
+                  "text": "Now, here is the trap that nearly derailed our pilot in week two. Originally we asked the most junior member in the room to rotate note-taking every Friday. Sorry—let me correct that—we actually tested a weekly rotation on Mondays first, then realised rotating by meeting host worked far better. When the host owns the summary, they naturally keep the discussion focused so everyone stays on the same page.",
+                  "zh": "接下來是第二週差點讓試行翻車的陷阱。我們原本請會議室裡最資淺的成員每週五輪流做筆記——抱歉，我更正一下，我們其實先試過每週一輪值，後來才發現由「會議主持人」負責效果好得多。由主持人寫總結時，他們自然會把討論收斂在重點上，讓大家資訊同步。"
+                },
+                {
+                  "seg_id": "s5",
+                  "speaker": "Hannah",
+                  "text": "Another habit we had to fix was timing. Previously, summaries drifted into Slack two or three days later, long after people had moved on to new tickets. Under our revised guideline, hosts should publish the three-block note within a strict twenty-four-hour cutoff—ideally before five p.m. the same afternoon. You don't need polished prose; bullet points sent promptly beat a masterpiece sent on Wednesday.",
+                  "zh": "另一個必須修正的習慣是時效。以前會議摘要常拖兩三天才飄進 Slack，大家早就轉去做新工單了。依照新版規範，主持人應在嚴格的 24 小時截止時間內發布三區塊筆記，最好當天下午五點前就發。你不需要華麗文筆；準時發出的條列重點完勝週三才寄出的精修大作。"
+                },
+                {
+                  "seg_id": "s6",
+                  "speaker": "Hannah",
+                  "text": "Tone matters just as much as speed, particularly when documenting disagreements. Rather than writing blunt lines like 'Engineering rejected the layout', a diplomatic summary states the constraint clearly: 'Layout B deferred until Q2 due to mobile load limits.' That phrasing lets absent stakeholders grasp the rationale without triggering defensive emails or forcing someone to pop over to another desk to clarify.",
+                  "zh": "語氣跟速度一樣重要，尤其是記錄意見分歧時。與其寫「工程部否決了版面」這種生硬句子，圓融的摘要會清楚寫出限制條件：「因手機載入限制，B 版面延至第二季。」這種寫法能讓缺席的利害關係人看懂理由，既不會引爆防禦性回信，也不必跑去別人座位旁重新解釋。"
+                },
+                {
+                  "seg_id": "s7",
+                  "speaker": "Hannah",
+                  "text": "To wrap up, we shouldn't treat note-taking as dull clerical admin. Done well, a half-page summary can save an entire sprint from rework. Before we break for coffee, grab one blank sheet from the table and rewrite yesterday's stand-up using only our three headings—I'll circulate for ten minutes to review your drafts.",
+                  "zh": "總結來說，我們不該把寫筆記當成無聊的行政雜務。寫得好，半頁摘要就能救下整輪衝刺免於重工。在我們休息喝咖啡前，請從桌上拿一張空白頁，只用這三個標題改寫昨天的站立會議紀錄，接下來十分鐘我會巡場看看大家的草稿。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "Q1",
+                  "type": "blank",
+                  "prompt": "Shadowing twelve sprint handoffs revealed that teams wasted nearly ___ hours per week searching old chat threads.",
+                  "answerText": "four",
+                  "acceptedVariants": [
+                    "4",
+                    "four hours",
+                    "4 hours"
+                  ],
+                  "strategy_card_id": "I-L-02",
+                  "trap_type": "word_limit",
+                  "explanationZh": "s1 明確提到 losing nearly four hours a week，注意數字與拼字精準度。"
+                },
+                {
+                  "id": "Q2",
+                  "type": "blank",
+                  "prompt": "The three fixed headings in the studio template are Context, ___, and Owners.",
+                  "answerText": "Decisions",
+                  "acceptedVariants": [
+                    "decision",
+                    "decisions"
+                  ],
+                  "strategy_card_id": "I-L-02",
+                  "trap_type": "word_limit",
+                  "explanationZh": "s3 清楚列舉三個固定標題：Context, Decisions, and Owners。"
+                },
+                {
+                  "id": "Q3",
+                  "type": "mcq",
+                  "prompt": "Why does Hannah advise against writing verbatim meeting transcripts?",
+                  "options": [
+                    "They require expensive transcription software.",
+                    "They cause colleagues to miss the actual decisions made.",
+                    "They violate client confidentiality policies.",
+                    "They take too long to upload to Slack."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "paraphrase",
+                  "paraphrase_pair": {
+                    "text_quote": "make colleagues overlook the one decision that actually matters",
+                    "option_phrase": "cause colleagues to miss the actual decisions made"
+                  },
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "s1 提過 software，但未談轉錄軟體費用。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "全文未提及保密條款，屬常識干擾選項。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "s5 提過 Slack 延遲發送，但不是逐字稿的缺點。"
+                    }
+                  ],
+                  "explanationZh": "s2 點出逐字稿會讓同事忽略真正拍板的關鍵決議（overlook = miss）。"
+                },
+                {
+                  "id": "Q4",
+                  "type": "mcq",
+                  "prompt": "Who does Hannah say should be responsible for writing the meeting summary?",
+                  "options": [
+                    "The most junior team member on Fridays",
+                    "A rotating note-taker every Monday",
+                    "The person hosting the meeting",
+                    "Two paired owners from design and engineering"
+                  ],
+                  "answerIndex": 2,
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "self_correction",
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "講者先提到原本方案，馬上用 Sorry—let me correct that 自我修正。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "週一輪值是最初試行方案，後來被更佳做法取代。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "s3 明言不能設兩個負責人，否則沒人會扛責。"
+                    }
+                  ],
+                  "explanationZh": "s4 經過兩次修正後確認由會議主持人（meeting host）寫摘要效果最好。"
+                },
+                {
+                  "id": "Q5",
+                  "type": "blank",
+                  "prompt": "Under the revised guideline, hosts must publish the summary within a ___ cutoff.",
+                  "answerText": "twenty-four-hour",
+                  "acceptedVariants": [
+                    "24-hour",
+                    "24 hour",
+                    "twenty four hour",
+                    "24 hours",
+                    "twenty-four hours"
+                  ],
+                  "strategy_card_id": "I-L-02",
+                  "trap_type": "wrong_time",
+                  "explanationZh": "s5 規定嚴格的 twenty-four-hour cutoff（不可被先前提到的 two or three days 干擾）。"
+                },
+                {
+                  "id": "Q6",
+                  "type": "mcq",
+                  "prompt": "Why does Hannah recommend diplomatic phrasing when recording disagreements?",
+                  "options": [
+                    "It hides technical limits from senior managers.",
+                    "It helps absent colleagues understand the reason without sparking defensive replies.",
+                    "It shortens the meeting from twenty minutes to ten.",
+                    "It removes the need to assign a specific deadline."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "paraphrase",
+                  "paraphrase_pair": {
+                    "text_quote": "lets absent stakeholders grasp the rationale without triggering defensive emails",
+                    "option_phrase": "helps absent colleagues understand the reason without sparking defensive replies"
+                  },
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "原文反而強調要清楚寫出技術限制，不是隱瞞。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "二十分鐘與十分鐘是其他段落數字，屬跨段干擾。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "s3 仍要求明確負責人與期限，語氣圓融不代表拿掉期限。"
+                    }
+                  ],
+                  "explanationZh": "s6 說明寫出技術限制而非生硬否決，能讓缺席者懂理由且避免引發防禦性回信。"
+                }
+              ]
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "I assumed our biggest bottleneck was slow software deployment",
+              "tip_zh": "講者先講最初誤判，聽到 but after shadowing 才是真正瓶頸。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "Sorry—let me correct that",
+              "tip_zh": "IELTS Section 4 經典自我修正訊號，立刻劃掉前面的週五／週一方案。"
+            },
+            {
+              "seg_id": "s5",
+              "type": "signpost",
+              "exact_quote": "Under our revised guideline",
+              "tip_zh": "政策改版轉折詞，後面緊接考題的 24 小時截止規定。"
+            }
+          ],
+          "keySentences": [
+            {
+              "sentence": "Under our revised guideline, hosts should publish the three-block note within a strict twenty-four-hour cutoff—ideally before five p.m. the same afternoon.",
+              "zh": "依照新版規範，主持人應在嚴格的 24 小時截止時間內發布三區塊筆記，最好當天下午五點前就發。",
+              "tip": "G08 情態動詞 should 表規範建議，語氣比 must 更有專業協作分寸。"
+            },
+            {
+              "sentence": "That phrasing lets absent stakeholders grasp the rationale without triggering defensive emails or forcing someone to pop over to another desk to clarify.",
+              "zh": "這種寫法能讓缺席的利害關係人看懂理由，既不會引爆防禦性回信，也不必跑去別人座位旁重新解釋。",
+              "tip": "pop over 為道地英式口語「順道走過去」，自然呼應布里斯托講者背景。"
+            }
+          ],
+          "_examLong": true,
+          "track": "長篇精聽",
+          "_sentenceNotes": {}
+        }
+      }
+    ],
+    "drama": [],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_wk_20261226_1": {
+      "title": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
+      "examType": "ielts_long",
+      "level": "B2",
+      "time_limit_min": 15,
+      "est_minutes": 24,
+      "weekReviewWords": [
+        "cutoff",
+        "diplomatic",
+        "overlook",
+        "displace"
+      ],
+      "passages": [
+        {
+          "label": "Passage A · Workplace Research Feature",
+          "paragraphs": [
+            "Across Europe and North America, distributed teams now treat shared calendar grids as an everyday puzzle. Spanning London, New York, and Singapore, a single product launch can easily require engineers, designers, and regional managers to coordinate across fourteen hours of daylight. Trying to find one overlap slot that offends nobody, project leads frequently default to early-morning check-ins for Asia or late-evening video calls for Europe. On paper, a thirty-minute sync at eight in the evening looks harmless enough, especially when employees have already skipped a tiring commute. Yet organisational researchers warn that these stretched digital schedules quietly erode the mental boundary between working hours and personal recovery. When a designer in Taipei logs back on at nine at night to clarify a minor slide edit, the workday stretches into an invisible second shift that never appears on any official timesheet.",
+            "Fresh empirical evidence published on December 14, 2026 by researchers at the University of Galway sheds clearer light on why late-day digital demands take such a heavy toll. Surveying 405 full-time hybrid workers, Eoin Whelan, Ann O'Brien, and Alma McCarthy tested how constant messaging alerts and cross-time-zone pings translate into exhaustion. Their analysis revealed a striking asymmetry: impaired psychological detachment—being unable to switch off mentally after logging out—strongly mediated the link between technostress and burnout, but this pathway appeared only during remote workdays rather than in-office days. Equally surprising, while greater autonomy over work location cushioned employees against that detachment loss, informal social support from colleagues did not significantly reduce it. In practical terms, employees working from home face fewer physical cues—such as locking an office door or boarding a commuter train—that tell the brain the workday has genuinely ended, allowing a single late notification to linger in memory for hours.",
+            "Managers attempting to fix meeting overload often blame remote work itself, yet broader national data points to coordination habits rather than geography. A 2026 study conducted by the University of Birmingham and the London School of Economics found that 88 percent of surveyed UK businesses had adopted remote or hybrid arrangements, with only 13 percent expecting a full return to five-day office attendance. Notably, 57 percent of firms identified team cohesion and cross-team coordination as their foremost management hurdle. Companies that abruptly discontinued flexible schedules rarely solved the problem: 65 percent of firms scrapping remote work reported negative productivity effects, compared with just 28 percent among employers that maintained it. Researchers led by Dr Davide Rigo emphasised that flexible working is no longer a temporary emergency measure; half of UK firms offering remote schedules now operate a one-to-two-day policy, while one in four allow three to four days away from headquarters.",
+            "Why, then, do some distributed companies thrive while others drown in calendar friction? According to the Birmingham and LSE findings, structured management training makes a decisive difference: organisations investing in systematic remote-management training were more than twice as likely to record productivity gains—42 percent versus 20 percent. Teams trained to work asynchronously replace live status rounds with written briefs, clear decision deadlines, and diplomatic handoff notes. Rather than forcing colleagues in Dublin or Taipei to join a live call simply to hear updates they could read in three minutes, disciplined leaders reserve synchronous overlap exclusively for complex trade-offs and live problem-solving. Rather than treating every minor question as an urgent interruption, these organisations write concise pre-read briefs, record five-minute screen walkthroughs for overseas teammates, and set predictable response windows that respect local dinner hours and family commitments.",
+            "Establishing firm communication norms does not displace spontaneous collaboration; it protects the focus required for deep work. Several global engineering groups now enforce a strict local cutoff for non-urgent notifications, pairing written decision logs with rotating meeting hours so no single region absorbs every inconvenient slot. Managers who overlook these structural guardrails risk mistaking constant online visibility for genuine output. As hybrid schedules settle into a permanent feature of modern employment, the companies outperforming their peers will not be those demanding the longest hours on camera, but those designing calendars that let employees genuinely switch off. Clear rules around quiet hours, realistic itinerary planning for quarterly off-sites, and transparent handoff documents turn geographic distance from a daily source of friction into a sustainable competitive advantage."
+          ]
+        }
+      ],
+      "paragraphGistsZh": [
+        "跨時區團隊為了遷就多地工時常把視訊會議排在清晨或深夜，表面省了通勤卻悄悄侵蝕下班後的心理界線。",
+        "愛爾蘭高威大學 2026 年 12 月 14 日針對 405 位混合辦公者的研究發現，科技壓力透過「無法心理抽離」導致倦怠，但此路徑只出現在遠端工作日，且同事人情支持無法抵銷。",
+        "伯明罕大學與 LSE 的 2026 英國企業研究顯示，88% 企業已採混合／遠端辦公，問題根源在管理協作而非遠端本身；貿然取消遠端的企業有 65% 回報生產力下降。",
+        "有系統投資遠端管理訓練的企業，回報生產力提升的比例超過未訓練者的兩倍（42% vs 20%），關鍵在於改用非同步書面交接，把同步重疊時段留給複雜決策。",
+        "設定在地通知截止時間與輪流承擔冷門時段不會取代真實協作，反而能守住深度工作與下班抽離感；把線上可見度當成產出只會反噬績效。"
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "type": "match_heading",
+          "prompt": "Choose the most suitable heading for Paragraph 2.",
+          "options": [
+            "How digital overload undermines evening recovery at home",
+            "How UK firms reversed hybrid schedules after 2025",
+            "Why office commuting reduces evening fatigue",
+            "The financial cost of international travel"
+          ],
+          "headingPool": [
+            "How digital overload undermines evening recovery at home",
+            "How UK firms reversed hybrid schedules after 2025",
+            "Why office commuting reduces evening fatigue",
+            "The financial cost of international travel"
+          ],
+          "targetParagraphIdx": 1,
+          "answerIndex": 0,
+          "strategy_card_id": "I-R-02",
+          "trap_type": "partial_match",
+          "time_budget_sec": 130,
+          "evidenceQuote": "impaired psychological detachment—being unable to switch off mentally after logging out—strongly mediated the link between technostress and burnout, but this pathway appeared only during remote workdays rather than in-office days.",
+          "paraphrase_pair": {
+            "text_quote": "being unable to switch off mentally after logging out",
+            "option_phrase": "undermines evening recovery at home"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "第 3 段才談英國企業取消遠端，容易跨段混選。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "第 1 段提過通勤，但第 2 段重心在遠端科技壓力。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "全文未討論跨國差旅費用，屬於無中生有選項。"
+            }
+          ],
+          "explanationZh": "第 2 段核心在高威大學研究指出遠端工作日的科技壓力如何阻礙心理抽離並引發倦怠。",
+          "evidenceBreakdown": "抓段落中段核心發現句，避開跨段干擾選項。"
+        },
+        {
+          "id": "Q2",
+          "type": "tfng",
+          "prompt": "In the University of Galway study, workplace social support significantly reduced the negative impact of technostress on psychological detachment.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "opposite",
+          "time_budget_sec": 120,
+          "evidenceQuote": "informal social support from colleagues did not significantly reduce it.",
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "直覺常以為同事支持一定有幫助，沒看清 did not 否定詞。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文已明確交代實驗結果為沒有顯著效果，不是未提及。"
+            }
+          ],
+          "explanationZh": "原文明確寫出同事的社會支持並未顯著降低該負面效應，與題幹相反，判 False。",
+          "evidenceBreakdown": "對比 did not significantly reduce 與題幹 significantly reduced，直接矛盾。"
+        },
+        {
+          "id": "Q3",
+          "type": "tfng",
+          "prompt": "The 405 hybrid workers surveyed by the University of Galway were employed exclusively in the software engineering sector.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "not_given_overreach",
+          "time_budget_sec": 120,
+          "evidenceQuote": "",
+          "ng_reason_zh": "原文只說受訪者是 405 位全職混合辦公者，完全未提及其所屬產業別。",
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "第 1 段舉過工程師例子，容易腦補受訪者全是軟體工程師。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "原文沒說他們來自其他產業，無法證明「非純軟體業」，不能判 False。"
+            }
+          ],
+          "explanationZh": "原文只交代 405 full-time hybrid workers，未說明產業分布，屬 Not Given。",
+          "evidenceBreakdown": "限定詞 exclusively 在原文無任何佐證或反證，直接判 NG。"
+        },
+        {
+          "id": "Q4",
+          "type": "tfng",
+          "prompt": "Businesses that abandoned remote working were more likely to report productivity declines than those that kept flexible policies.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 0,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 130,
+          "evidenceQuote": "65 percent of firms scrapping remote work reported negative productivity effects, compared with just 28 percent among employers that maintained it.",
+          "paraphrase_pair": {
+            "text_quote": "firms scrapping remote work reported negative productivity effects",
+            "option_phrase": "Businesses that abandoned remote working were more likely to report productivity declines"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "若把 65% 與 28% 對象看反會誤判為 False。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文數據對比明確，並非沒有提及。"
+            }
+          ],
+          "explanationZh": "取消遠端的企業有 65% 回報負面生產力影響，遠高於維持遠端的 28%，判 True。",
+          "evidenceBreakdown": "abandoned 對應 scrapping，productivity declines 對應 negative productivity effects。"
+        },
+        {
+          "id": "Q5",
+          "type": "tfng",
+          "prompt": "Most UK companies surveyed by Birmingham and the LSE expect to mandate five days a week in the office soon.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "extreme_word",
+          "time_budget_sec": 120,
+          "evidenceQuote": "with only 13 percent expecting a full return to five-day office attendance.",
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "看到 five-day office attendance 照抄字眼就誤選 True。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文給出明確數字 13%，足以否定 Most，不是沒提到。"
+            }
+          ],
+          "explanationZh": "原文僅 13% 企業預期全面回辦公室五天，與題幹 Most 明確矛盾，判 False。",
+          "evidenceBreakdown": "圈出數量限定詞 Most vs. 原文 only 13 percent。"
+        },
+        {
+          "id": "Q6",
+          "type": "mcq",
+          "prompt": "According to Paragraph 4, how do well-trained distributed teams use their overlapping live hours?",
+          "options": [
+            "To read routine weekly status updates aloud",
+            "To resolve difficult compromises and joint troubleshooting in real time",
+            "To monitor whether remote staff are sitting at their desks",
+            "To replace all written project briefs"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 140,
+          "evidenceQuote": "disciplined leaders reserve synchronous overlap exclusively for complex trade-offs and live problem-solving.",
+          "paraphrase_pair": {
+            "text_quote": "reserve synchronous overlap exclusively for complex trade-offs and live problem-solving",
+            "option_phrase": "resolve difficult compromises and joint troubleshooting in real time"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "原文說應以書面簡報取代例行進度報告，選項 A 剛好相反。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "第 5 段批評把線上可見度當產出，並非受訓團隊的做法。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "受訓團隊反而是增加書面簡報，不是取代它。"
+            }
+          ],
+          "explanationZh": "第 4 段明言自律的主管會把同步重疊時間專門留給複雜權衡與即時解題。",
+          "evidenceBreakdown": "鎖定 reserve synchronous overlap exclusively for 後的受詞。"
+        },
+        {
+          "id": "Q7",
+          "type": "mcq",
+          "prompt": "What is the author's main conclusion in the final paragraph?",
+          "options": [
+            "Global engineering teams should avoid hiring across different continents.",
+            "Setting local notification cutoffs eliminates the need for teamwork.",
+            "Winning hybrid organisations design schedules that protect employees' ability to switch off.",
+            "Camera-on policies are the most reliable measure of genuine output."
+          ],
+          "answerIndex": 2,
+          "strategy_card_id": "I-R-04",
+          "trap_type": "verbatim_lure",
+          "time_budget_sec": 140,
+          "evidenceQuote": "the companies outperforming their peers will not be those demanding the longest hours on camera, but those designing calendars that let employees genuinely switch off.",
+          "paraphrase_pair": {
+            "text_quote": "designing calendars that let employees genuinely switch off",
+            "option_phrase": "design schedules that protect employees' ability to switch off"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "原文支持輪班開會與制度規範，並未反對跨洲招聘。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "原文首句明言規範不會取代協作，選項 B 語意相反。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "照抄 camera 與 genuine output 關鍵字，實為原文否定的反面論點。"
+            }
+          ],
+          "explanationZh": "末句以 not A, but B 對比指出，勝出的企業會設計能讓員工真正關機休息的日程。",
+          "evidenceBreakdown": "注意 not be those... but those... 轉折句，別被照抄字眼的 D 騙走。"
+        }
+      ],
+      "keySentences": [
+        {
+          "sentence": "Surveying 405 full-time hybrid workers, Eoin Whelan, Ann O'Brien, and Alma McCarthy tested how constant messaging alerts and cross-time-zone pings translate into exhaustion.",
+          "zh": "高威大學研究團隊調查了 405 位全職混合辦公者，檢驗持續訊息通知與跨時區敲訊如何轉化為身心耗竭。",
+          "grammar": "G18 分詞構句（Surveying... 主動省略連接詞與主詞）",
+          "tip": "研究類文章常用 V-ing 開頭交代調查樣本，再接主句動詞 tested。"
+        },
+        {
+          "sentence": "Companies that abruptly discontinued flexible schedules rarely solved the problem: 65 percent of firms scrapping remote work reported negative productivity effects, compared with just 28 percent among employers that maintained it.",
+          "zh": "貿然取消彈性工時的公司很少解決問題：廢除遠端的企業有 65% 回報生產力受損，維持遠端的雇主僅佔 28%。",
+          "grammar": "G18 關係子句簡化（firms scrapping... = firms that scrapped...）",
+          "tip": "冒號後用數據對比 compared with... 直接證明前句論點。"
+        }
+      ],
+      "_examLong": true,
+      "track": "長篇精讀",
+      "word_count": 704,
+      "_sentenceNotes": {}
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-25T07:53:14.388Z",
+  "lastUpdated": "2026-12-26T03:23:53.161Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -109,10 +109,46 @@
     "patch",
     "shortcut",
     "acknowledge",
-    "understatement"
+    "understatement",
+    "preset",
+    "fleeting",
+    "displace",
+    "agile",
+    "cohort",
+    "hollow out",
+    "push back",
+    "cutoff",
+    "payroll",
+    "bail out",
+    "itinerary",
+    "refundable"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
+        "topic_angle": "跨時區遠端會議的時間喬不攏",
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G18"
+        ]
+      },
+      {
+        "topic": "The Seniorised Entry Level: What 2026 Revealed About AI and Workplace Judgment",
+        "topic_angle": "外包廠商延誤交件後的責任釐清",
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G14"
+        ]
+      },
+      {
+        "topic": "Tap to Tip: How Contactless Readers Are Quietly Reshaping Street Music",
+        "topic_angle": "無現金社會下街頭藝人與小費文化的轉變",
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G15"
+        ]
+      },
       {
         "topic": "Beyond the Welcome Email: How Day-One Tool Access and Team Lunches Shape Onboarding",
         "topic_angle": "新同事報到第一週的工具帳號開通與團隊午餐安排",
@@ -242,27 +278,74 @@
       {
         "topic": "Annual Performance Review: Scope Expansion & Compensation",
         "savedAt": "2026-12-20"
-      },
-      {
-        "topic": "Rising Carbon Boosts Leaf Efficiency, Yet Forests Still Struggle to Grow",
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G15",
-          "G12",
-          "G18"
-        ]
-      },
-      {
-        "topic": "Why Every Fifteen-Second Clip Looks Strangely Familiar",
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G23",
-          "G12",
-          "G05"
-        ]
       }
     ],
     "listening": [
+      {
+        "topic": "From Messy Tabs to Clear Handoffs: Rethinking Team Note-Taking in Bristol",
+        "topic_angle": "同事之間互相分享好用的筆記流程與工作小技巧",
+        "accent_pair": "gb_us",
+        "setting_city": "Bristol",
+        "persona_dynamic": "新創 PM（28–34歲）（比較容易緊張） vs. 資深設計師（32–40歲）（愛開玩笑吐槽）",
+        "vibe": "犀利剖析 (Investigative)",
+        "characters": [
+          "Hannah"
+        ],
+        "regional_idioms": [
+          "on the same page (en-US)",
+          "rain check (en-US)",
+          "play it by ear (en-US)",
+          "pop over (en-GB)"
+        ],
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G08"
+        ]
+      },
+      {
+        "topic": "Slow Coffee, Fast Podcasts: Trading Weekend Picks Near Waverley Station",
+        "topic_angle": "朋友交換最近聽的 Podcast、好物推薦與週末出遊清單",
+        "accent_pair": "gb_us",
+        "setting_city": "Edinburgh",
+        "persona_dynamic": "車站／機場地勤（28–45歲）（重視儀式感與步調） vs. 常飛科技業顧問（33–42歲）（講求效率與時間）",
+        "vibe": "英式冷幽默 (Dry Humor)",
+        "characters": [
+          "Kieran",
+          "Owen"
+        ],
+        "regional_idioms": [
+          "circle back (en-US)",
+          "touch base (en-US)",
+          "have a word (en-GB)",
+          "call it a day (en-US)"
+        ],
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G21"
+        ]
+      },
+      {
+        "topic": "Before the Six O'Clock Cutoff: Negotiating Pay and Scope in Brooklyn",
+        "topic_angle": "年度績效面談中的加薪與職責談判",
+        "accent_pair": "us_gb",
+        "setting_city": "Brooklyn",
+        "persona_dynamic": "資深業務總監（45歲左右）（熱心積極） vs. 資深工程師（35–42歲）（務實冷靜）",
+        "vibe": "突發緊急 (Urgent Triage)",
+        "characters": [
+          "Callum",
+          "Marcus"
+        ],
+        "regional_idioms": [
+          "low-key (en-US)",
+          "call it a day (en-US)",
+          "sorted (en-GB)",
+          "ring a bell (en-GB)"
+        ],
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G06"
+        ]
+      },
       {
         "topic": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New Roastery in Auckland",
         "topic_angle": "向鄰居或店員打聽附近新開咖啡廳／社區路線與營業時間",
@@ -596,33 +679,31 @@
       {
         "topic": "Client Scope Creep vs. Fixed Budget Pushback",
         "savedAt": "2026-12-20"
-      },
-      {
-        "topic": "Ditched Before the Weekend Hike: Time for Plan B",
-        "savedAt": "2026-12-20",
-        "characters": [
-          "Sora",
-          "Freya"
-        ],
-        "grammar_ids": [
-          "G16",
-          "G24"
-        ]
-      },
-      {
-        "topic": "Last-Minute Deck Pivot Before Tomorrow's Briefing",
-        "savedAt": "2026-12-20",
-        "characters": [
-          "Mateo",
-          "Imogen"
-        ],
-        "grammar_ids": [
-          "G10",
-          "G08"
-        ]
       }
     ],
     "drama": [
+      {
+        "topic": "Fifty Minutes to the Ferry: Salvaging Saturday in Auckland",
+        "topic_angle": "臨時被放鴿子後的週末備案",
+        "accent_pair": "nz_au",
+        "setting_city": "Auckland",
+        "persona_dynamic": "銀行／郵局櫃檯行員（28–45歲）（實事求是直說） vs. 上班族鄰居（27–35歲）（傾向緩和氣氛）",
+        "vibe": "突發緊急 (Urgent Triage)",
+        "characters": [
+          "Maeve",
+          "Zoe"
+        ],
+        "regional_idioms": [
+          "keen (en-NZ)",
+          "give it a crack (en-AU)",
+          "yeah nah (en-NZ)",
+          "hang on a sec (en-AU)"
+        ],
+        "savedAt": "2026-12-26",
+        "grammar_ids": [
+          "G15"
+        ]
+      },
       {
         "topic": "Blue Ticks at Ten Past Nine: Read Receipts and Closing Time in Dublin",
         "topic_angle": "不同世代對「準時」與「已讀不回」的文化認知差異",
@@ -803,24 +884,8 @@
   },
   "grammarMapState": {},
   "grammarStats": {},
-  "plannedQueue": [
-    {
-      "unitId": "u_20261223_4",
-      "grammarIds": [
-        "G15",
-        "G14",
-        "G06",
-        "G21"
-      ],
-      "dramaDomain": "slang",
-      "l1AccentId": "us_gb",
-      "l2AccentId": "gb_us",
-      "dramaAccentId": "nz_au",
-      "recycleWords": [
-        "appendix",
-        "priority",
-        "spontaneous"
-      ]
-    }
+  "plannedQueue": [],
+  "strategyFlashLog": [
+    "2026-12-26"
   ]
 }

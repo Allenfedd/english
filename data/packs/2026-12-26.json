@@ -1,0 +1,2647 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_0_preset",
+      "word": "preset",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "chosen or arranged in advance before use",
+      "zhDef": "預先設定好的",
+      "collocation": "a preset tip amount",
+      "synonyms": "preselected",
+      "exampleEn": "The contactless reader flashes a preset two-dollar prompt on the screen.",
+      "exampleZh": "那台感應刷卡機在螢幕上閃著預設兩美元的提示。",
+      "normKey": "preset",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_1_fleeting",
+      "word": "fleeting",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "lasting for only a very short time",
+      "zhDef": "轉瞬即逝的、短暫的",
+      "collocation": "a fleeting glimpse",
+      "synonyms": "brief",
+      "exampleEn": "The card reader acts as a quiet bridge for a fleeting street song.",
+      "exampleZh": "刷卡機成了這首轉瞬即逝的街頭歌曲的安靜橋樑。",
+      "upgrade_from": "very short",
+      "confusables": [
+        {
+          "word": "floating",
+          "diff_zh": "fleeting 指時間短暫；floating 指漂浮在空中或水面上。",
+          "wrong_en": "We only caught a floating glance at the train timetable.",
+          "right_en": "We only caught a fleeting glance at the train timetable."
+        }
+      ],
+      "normKey": "fleeting",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_2_displace",
+      "word": "displace",
+      "pos": "v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "to force someone or something out of their usual position or job",
+      "zhDef": "取代、使（人力）流失",
+      "collocation": "displace routine roles",
+      "synonyms": "replace",
+      "exampleEn": "New software may displace millions of routine roles over the next decade.",
+      "exampleZh": "新軟體在未來十年可能取代數百萬個例行性職位。",
+      "upgrade_from": "take away jobs",
+      "confusables": [
+        {
+          "word": "misplace",
+          "diff_zh": "displace 是取代或迫使遷移；misplace 是把東西放錯地方弄丟。",
+          "wrong_en": "I displaced my access badge somewhere near the coffee machine.",
+          "right_en": "I misplaced my access badge somewhere near the coffee machine."
+        }
+      ],
+      "normKey": "displace",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_3_agile",
+      "word": "agile",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "able to adapt quickly and easily to new conditions",
+      "zhDef": "靈活敏捷的、應變快的",
+      "collocation": "stay agile in a shifting market",
+      "synonyms": "nimble",
+      "exampleEn": "Smaller teams often prove more agile than layered corporations.",
+      "exampleZh": "規模較小的團隊往往比層級繁複的大公司更靈活。",
+      "normKey": "agile",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_4_cohort",
+      "word": "cohort",
+      "pos": "n.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "a group of people who share a common characteristic or entry year",
+      "zhDef": "同一世代／同梯次群體",
+      "collocation": "an incoming graduate cohort",
+      "synonyms": "",
+      "exampleEn": "This year's graduate cohort faces much higher expectations from day one.",
+      "exampleZh": "今年這屆畢業生從報到第一天起就面臨高得多的期待。",
+      "normKey": "cohort",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_5_hollow_out",
+      "word": "hollow out",
+      "pos": "phr. v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to gradually remove the core strength or value of something",
+      "zhDef": "悄悄掏空、削弱根基",
+      "collocation": "hollow out future expertise",
+      "synonyms": "",
+      "exampleEn": "Cutting every entry-level post could hollow out the firm's future leadership.",
+      "exampleZh": "把初階職缺全砍掉可能會掏空公司未來的領導梯隊。",
+      "normKey": "hollow out",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_6_push_back",
+      "word": "push back",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "to resist or challenge a proposal or demand",
+      "zhDef": "提出異議、幫忙擋回去爭取",
+      "collocation": "push back on an unrealistic deadline",
+      "synonyms": "",
+      "exampleEn": "I appreciate that you pushed back when finance offered only five percent.",
+      "exampleZh": "很感謝你在財務部只開 5% 時幫我提出異議。",
+      "normKey": "push back",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_7_cutoff",
+      "word": "cutoff",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "a fixed time or point beyond which something is no longer accepted",
+      "zhDef": "截止時間、最後期限",
+      "collocation": "before the six o'clock cutoff",
+      "synonyms": "deadline",
+      "exampleEn": "Finance locks the quarterly budget right at the six o'clock cutoff.",
+      "exampleZh": "財務部在六點截止時間一到就會鎖定本季預算。",
+      "normKey": "cutoff",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_8_payroll",
+      "word": "payroll",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "the list of employees paid by a company and the payment cycle",
+      "zhDef": "薪資名冊、發薪週期",
+      "collocation": "the next payroll cycle",
+      "synonyms": "",
+      "exampleEn": "Your revised salary will take effect on the next payroll cycle.",
+      "exampleZh": "你調整後的薪資將從下個發薪週期開始生效。",
+      "confusables": [
+        {
+          "word": "paycheck",
+          "diff_zh": "payroll 指公司整體發薪系統／週期；paycheck 指個人領到的那份薪水。",
+          "wrong_en": "She saves twenty percent of every monthly payroll.",
+          "right_en": "She saves twenty percent of every monthly paycheck."
+        }
+      ],
+      "normKey": "payroll",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_9_bail_out",
+      "word": "bail out",
+      "pos": "phr. v.",
+      "level": "B1",
+      "track": "CASUAL",
+      "register": "口語",
+      "enDef": "to withdraw from a plan or commitment at the last minute",
+      "zhDef": "臨時爽約、臨陣抽腿",
+      "collocation": "bail out at the last minute",
+      "synonyms": "",
+      "exampleEn": "Having a friend bail out right before the ferry leaves is frustrating.",
+      "exampleZh": "朋友在渡輪開船前臨時放鴿子真的很讓人煩躁。",
+      "normKey": "bail out",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_10_itinerary",
+      "word": "itinerary",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "a planned route or schedule for a journey",
+      "zhDef": "旅遊行程表、路線規劃",
+      "collocation": "swap the weekend itinerary",
+      "synonyms": "schedule",
+      "exampleEn": "Let's swap our camping itinerary for a relaxed island day trip.",
+      "exampleZh": "我們把露營行程換成輕鬆的離島一日遊吧。",
+      "confusables": [
+        {
+          "word": "agenda",
+          "diff_zh": "itinerary 專指旅遊或出差路線行程；agenda 指會議議程。",
+          "wrong_en": "Please send the board meeting itinerary before Tuesday.",
+          "right_en": "Please send the board meeting agenda before Tuesday."
+        }
+      ],
+      "normKey": "itinerary",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261226_11_refundable",
+      "word": "refundable",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "able to be paid back if a booking or purchase is cancelled",
+      "zhDef": "可退款的、可退費的",
+      "collocation": "a fully refundable ticket",
+      "synonyms": "",
+      "exampleEn": "Our ferry tickets remain refundable until half past ten.",
+      "exampleZh": "我們的渡輪船票在十點半以前都還能退費。",
+      "normKey": "refundable",
+      "addedDate": "2026-12-26",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-26",
+      "date": "2026-12-26",
+      "idbKey": "hist_grammar_drills_pack_2026-12-26",
+      "grammarIds": [
+        "G15",
+        "G14",
+        "G06",
+        "G21"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261226_1",
+        "savedAt": "2026-12-26",
+        "title": "Tap to Tip: How Contactless Readers Are Quietly Reshaping Street Music",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261226_1"
+      },
+      {
+        "id": "reading_20261226_2",
+        "savedAt": "2026-12-26",
+        "title": "The Seniorised Entry Level: What 2026 Revealed About AI and Workplace Judgment",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261226_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261226_1",
+        "savedAt": "2026-12-26",
+        "title": "Before the Six O'Clock Cutoff: Negotiating Pay and Scope in Brooklyn",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "布魯克林 Dumbo 辦公室會議室，下午四點半，年度績效簽核截止前兩小時",
+            "relationship": "美籍業務總監 Callum（45歲，熱心積極）與英籍資深工程師 Marcus（38歲，務實冷靜）",
+            "stakes": "如果今晚六點前沒把職責邊界與調薪幅度定案，預算會直接鎖進下一季"
+          },
+          "title": "Before the Six O'Clock Cutoff: Negotiating Pay and Scope in Brooklyn",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 9,
+          "register_tone": "💼 跨部門績效談判 ｜ 務實直接的美英商務口語",
+          "grammar_ids": [
+            "G06"
+          ],
+          "review_hits": [
+            "priority"
+          ],
+          "speakers": [
+            {
+              "name": "Callum",
+              "role": "Senior Sales Director",
+              "accent": "en-US"
+            },
+            {
+              "name": "Marcus",
+              "role": "Senior Engineer",
+              "accent": "en-GB"
+            }
+          ],
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "Callum",
+              "text": "Marcus, finance locks our Brooklyn budget at six sharp, so I need to know whether you're signing off on the revised role sheet today. They initially penciled in a five percent raise, which I know falls short of what you expected after leading the checkout rebuild all fall.",
+              "zh": "Marcus，財務部六點整就會鎖定布魯克林這邊的預算，所以我需要確認你今天會不會簽新版職責表。他們原本先暫定加薪 5%，我知道你整個秋天都在帶結帳系統重構，這數字肯定低於你的預期。",
+              "cloze_words": [
+                "locks our",
+                "whether you're",
+                "falls short of"
+              ],
+              "pronunciation_breakdown": "whether you're 弱讀成 /ˈweðər jər/",
+              "portable_pattern": "I need to know whether + S + V（務實確認對方意向）",
+              "part5_quiz": {
+                "question": "The director asked ___ the updated compensation sheet had been approved by finance.",
+                "options": [
+                  "what",
+                  "whether",
+                  "that",
+                  "which"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "ask 後面表達「是否」且子句結構完整，必選名詞子句連接詞 whether。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "Marcus",
+              "text": "I appreciate that you pushed back for me, Callum. Five percent doesn't really reflect what I've been handling since October, especially now that I'm also mentoring two junior developers. Before I agree, I want to be clear on whether the client support queue stays on my plate next quarter.",
+              "zh": "Callum，很感謝你幫我跟上面爭取。5% 確實不太反映我從十月以來扛的工作量，尤其我現在還要帶兩位初階工程師。在我點頭之前，我想先釐清下季客戶支援排程是不是還掛在我頭上。",
+              "cloze_words": [
+                "pushed back",
+                "what I've been",
+                "on my plate"
+              ],
+              "pronunciation_breakdown": "pushed back 尾音 /t/ 吞音成 /pʊʃ bæk/",
+              "portable_pattern": "reflect what + S + have been handling（談判時用事實主張貢獻）",
+              "part5_quiz": {
+                "question": "What matters most to the engineering lead ___ clear ownership of the support queue.",
+                "options": [
+                  "are",
+                  "is",
+                  "were",
+                  "have been"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "What 引導的名詞子句當主詞時，視為單數，動詞配 is。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "Callum",
+              "text": "Fair point—we can't keep piling tickets on you while calling platform stability your top priority. What I got HR to approve twenty minutes ago is an eight percent bump instead of five, plus we're moving the Tier-1 support queue to the Austin desk starting January twelfth.",
+              "zh": "有道理，我們不能一邊把平台穩定當成你的首要任務，一邊又一直塞工單給你。我二十分鐘前讓 HR 核准的是 8% 調薪而非 5%，另外從 1 月 12 號起，第一線支援排程會移交給奧斯汀團隊。",
+              "cloze_words": [
+                "top priority",
+                "What I got",
+                "instead of"
+              ],
+              "pronunciation_breakdown": "What I got 閃音連讀成 /wʌdaɪ ɡɑːt/",
+              "portable_pattern": "What I got HR to approve is...（先亮出爭取到的條件）",
+              "part5_quiz": {
+                "question": "Callum confirmed ___ the Tier-1 support tickets would transfer to Austin on January 12.",
+                "options": [
+                  "that",
+                  "what",
+                  "whether",
+                  "who"
+                ],
+                "answerIndex": 0,
+                "explanation_zh": "confirmed 後接完整陳述事實，用名詞子句連接詞 that。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "Marcus",
+              "text": "Right, that actually gets everything sorted. If HR puts in writing that the Austin handover happens on the twelfth and the eight percent takes effect on the next payroll cycle, I'll sign it by five-thirty so we can both call it a day before six.",
+              "zh": "好，那這樣就真的搞定了。只要 HR 白紙黑字寫明 12 號移交給奧斯汀，而且 8% 調薪從下個發薪週期生效，我五點半前就簽好，這樣我們倆六點前都能準時收工。",
+              "cloze_words": [
+                "gets everything sorted",
+                "puts in writing",
+                "call it a day"
+              ],
+              "pronunciation_breakdown": "call it a day 連讀成 /ˈkɔːlɪɾə deɪ/",
+              "portable_pattern": "put in writing that + 完整子句（要求白紙黑字確認條件）",
+              "part5_quiz": {
+                "question": "Marcus requested that HR put in writing ___ the raise takes effect next cycle.",
+                "options": [
+                  "what",
+                  "that",
+                  "whoever",
+                  "whose"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "put in writing 後接完整子句說明內容，用 that 引導。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "falls short of",
+              "pos": "phr. v.",
+              "zh": "未達標準、低於預期",
+              "casual_alt": "isn't enough for",
+              "why_used_zh": "商務談判婉轉指出報價或調薪不夠的萬用說法。"
+            },
+            {
+              "expr": "on my plate",
+              "pos": "idiom",
+              "zh": "掛在我名下的工作負擔",
+              "casual_alt": "my responsibility",
+              "why_used_zh": "比 in my workload 自然，母語者開會幾乎天天用。"
+            },
+            {
+              "expr": "gets everything sorted",
+              "pos": "phr.",
+              "zh": "把事情都妥善搞定（英式高頻）",
+              "casual_alt": "fixes everything",
+              "why_used_zh": "Marcus 的道地英式收尾語氣，自然展現口音差異。"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "What salary increase did HR finally approve for Marcus?",
+              "options": [
+                "Three percent",
+                "Five percent",
+                "Eight percent",
+                "Twelve percent"
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What responsibility will be moved to the Austin desk on January 12?",
+              "options": [
+                "Mentoring two junior developers",
+                "Handling the Tier-1 client support queue",
+                "Rebuilding the checkout system",
+                "Approving the Brooklyn budget"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Marcus ask for before signing the document by 5:30?",
+              "options": [
+                "Written confirmation of the handover date and payroll start",
+                "An extension of the budget deadline until Monday",
+                "A transfer to the Austin office",
+                "Another meeting with the finance team"
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "title": "Brooklyn Appraisal Negotiation Summary",
+            "bullets": [
+              "Finance locks the Brooklyn budget at ___ sharp.",
+              "HR upgraded the raise from 5% to ___ percent.",
+              "Tier-1 support moves to the ___ desk on January 12."
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "initially penciled in a five percent raise",
+              "tip_zh": "5% 是最初暫定數字，後面 s3 才公布真正核准的 8%，TOEIC 經典改口陷阱。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "an eight percent bump instead of five",
+              "tip_zh": "聽到 instead of 立刻鎖定前面那個數字才是最終答案。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "puts in writing",
+              "tip_zh": "題目選項常同義替換為 written confirmation。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "expr": "push back",
+              "zh": "提出異議、幫忙擋回去爭取",
+              "dialogue": [
+                "A: Did finance accept our timeline?",
+                "B: Not at first, so I had to push back with last quarter's numbers."
+              ]
+            },
+            {
+              "expr": "on my plate",
+              "zh": "手頭上已經扛著的工作",
+              "dialogue": [
+                "A: Can you take over the vendor audit too?",
+                "B: I already have two launches on my plate this month."
+              ]
+            },
+            {
+              "expr": "call it a day",
+              "zh": "今天就到此為止、準備收工",
+              "dialogue": [
+                "A: We've cleared every bug on the checklist.",
+                "B: Great, let's call it a day before the rush hour hits."
+              ]
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "whether you're signing",
+              "tip": "you're 弱讀成 /jər/，重音落在 signing。"
+            },
+            {
+              "phrase": "What I got HR to approve",
+              "tip": "What I 閃音連讀成 /wʌdaɪ/，快速帶過主詞子句。"
+            }
+          ],
+          "turning_points": [
+            {
+              "seg_id": "s3",
+              "cue": "Fair point—",
+              "shift_zh": "Callum 先承認對方論點合理，隨即端出 8% 調薪與移交工單的新方案。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261226_2",
+        "savedAt": "2026-12-26",
+        "title": "Slow Coffee, Fast Podcasts: Trading Weekend Picks Near Waverley Station",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "愛丁堡 Waverley 車站旁的咖啡吧，週五傍晚五點十五分，剛結束一週出差",
+            "relationship": "蘇格蘭車站地勤 Kieran（34歲，重視步調與冷幽默）與常飛美籍科技顧問 Owen（37歲，效率派）",
+            "stakes": "兩人邊喝手沖邊交換 Podcast 與週末去處，Owen 想塞滿行程，Kieran 勸他別把休假過成出差"
+          },
+          "title": "Slow Coffee, Fast Podcasts: Trading Weekend Picks Near Waverley Station",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 8,
+          "register_tone": "☕ 愛丁堡咖啡廳日常閒聊 ｜ 英式冷幽默 × 美式效率派",
+          "grammar_ids": [
+            "G21"
+          ],
+          "review_hits": [
+            "spontaneous"
+          ],
+          "speakers": [
+            {
+              "name": "Kieran",
+              "role": "Station Operations Staff",
+              "accent": "en-GB"
+            },
+            {
+              "name": "Owen",
+              "role": "Tech Consultant",
+              "accent": "en-US"
+            }
+          ],
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "Kieran",
+              "text": "You've got that post-flight glare again, Owen. Let me guess—it was the two-hour podcast at double speed that got you through the Heathrow delay, wasn't it? Sit down properly; the flat white isn't going anywhere.",
+              "zh": "Owen，你又露出那種剛下飛機的眼神了。我猜猜，剛剛是靠兩倍速聽兩小時 Podcast 撐過希斯洛誤點的吧？好好坐下來啦，這杯小白咖啡又不會跑掉。",
+              "cloze_words": [
+                "at double speed",
+                "got you through",
+                "isn't going anywhere"
+              ],
+              "pronunciation_breakdown": "got you through 同化連讀成 /ˈɡɒtʃuː θruː/",
+              "portable_pattern": "It was + 焦點 + that + 動作（G21 強調句吐槽或點出重點）",
+              "part5_quiz": {
+                "question": "It was the unexpected Heathrow delay ___ forced Owen to catch the later train.",
+                "options": [
+                  "what",
+                  "that",
+                  "where",
+                  "whom"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "It is/was + 強調焦點 + that 是標準分裂強調句結構。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "Owen",
+              "text": "Guilty as charged, though I only bumped it to one-point-five speed. What actually hooked me was an episode on tiny Nordic audio gear—I'm already eyeing a pocket recorder. Anyway, I'm trying to stay spontaneous this weekend instead of color-coding every hour.",
+              "zh": "被你抓包了，不過我只調到 1.5 倍速而已。真正迷住我的是一集聊北歐迷你音響器材的節目，我都已經在物色口袋錄音筆了。總之，這週末我想隨性一點，不要每個小時都用色塊排滿。",
+              "cloze_words": [
+                "Guilty as charged",
+                "What actually hooked",
+                "stay spontaneous"
+              ],
+              "pronunciation_breakdown": "instead of 弱讀連音成 /ɪnˈstedəv/",
+              "portable_pattern": "What actually hooked me was...（G21 What 偽分裂句強調亮點）",
+              "part5_quiz": {
+                "question": "___ really impressed Owen about the podcast was its honest review of travel gear.",
+                "options": [
+                  "That",
+                  "What",
+                  "It",
+                  "Which"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "What + 子句 + be 動詞用來強調句尾焦點，符合 G21 偽分裂句。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "Kieran",
+              "text": "Spontaneous for you usually means a three-tab spreadsheet by midnight. If you fancy a genuinely unhurried Saturday, take the 9:40 train out to North Berwick. It's the sea air and the lobster shack by the harbour that clear your head—not another productivity app.",
+              "zh": "你口中的隨性通常代表半夜會生出三頁試算表。如果你真想要一個不趕場的週六，搭九點四十的火車去北貝里克吧。能讓你腦袋清靜的是港邊的海風和龍蝦小攤，才不是又一個效率 App。",
+              "cloze_words": [
+                "fancy a",
+                "clear your head",
+                "productivity app"
+              ],
+              "pronunciation_breakdown": "It's the sea air 連成 /ɪts ðə siː eə/",
+              "portable_pattern": "It's A that clears your head—not B（G21 強調句做對比反差）",
+              "part5_quiz": {
+                "question": "It is the quiet coastal walk, not another app, ___ helps travelers truly unwind.",
+                "options": [
+                  "what",
+                  "that",
+                  "who",
+                  "when"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "強調事物主詞 the quiet coastal walk，連接詞用 that。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "Owen",
+              "text": "Fair enough—9:40 to North Berwick sounds doable. Let me circle back tonight after I check the rain forecast, and I'll send you that podcast link too. Just promise you'll have a word with me if I pull out my laptop on the beach.",
+              "zh": "說得也是，九點四十去北貝里克聽起來很可行。今晚我看完降雨預報再回覆你，順便把那集 Podcast 連結傳給你。但你得答應我，如果我在海邊把筆電拿出來，一定要立刻唸我一頓。",
+              "cloze_words": [
+                "circle back",
+                "have a word",
+                "pull out"
+              ],
+              "pronunciation_breakdown": "have a word with 弱讀成 /hævə wɜːrd wɪð/",
+              "portable_pattern": "Let me circle back tonight after I check...（自然敲定後續聯絡）",
+              "part5_quiz": {
+                "question": "Never ___ Owen imagined enjoying a Saturday without checking his work calendar.",
+                "options": [
+                  "did",
+                  "had",
+                  "was",
+                  "has"
+                ],
+                "answerIndex": 1,
+                "explanation_zh": "否定副詞 Never 置於句首引發倒裝，配合過去完成分詞 imagined 用 had。"
+              }
+            }
+          ],
+          "highlights": [
+            {
+              "expr": "Guilty as charged",
+              "pos": "idiom",
+              "zh": "被你抓包了、我認罪（幽默自嘲）",
+              "casual_alt": "you caught me",
+              "why_used_zh": "朋友開玩笑拆穿自己習慣時，超自然的幽默承認。"
+            },
+            {
+              "expr": "fancy",
+              "pos": "v.",
+              "zh": "想要、對…有興致（英式高頻）",
+              "casual_alt": "feel like",
+              "why_used_zh": "Kieran 的道地英式口語，取代美式 feel like。"
+            },
+            {
+              "expr": "have a word with",
+              "pos": "idiom",
+              "zh": "找某人談談、提醒／唸一下（英式委婉）",
+              "casual_alt": "talk to / warn",
+              "why_used_zh": "帶點英式幽默地說「如果我又開筆電就制止我」。"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "At what speed did Owen actually listen to the podcast?",
+              "options": [
+                "Normal speed",
+                "1.5x speed",
+                "2.0x speed",
+                "2.5x speed"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What does Kieran recommend for Saturday morning?",
+              "options": [
+                "Buying a pocket recorder near Heathrow",
+                "Taking the 9:40 train to North Berwick",
+                "Testing a new productivity app",
+                "Working from a cafe at Waverley Station"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What will Owen check before confirming tonight?",
+              "options": [
+                "Ticket prices",
+                "The rain forecast",
+                "Laptop battery",
+                "Restaurant reservations"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "ielts_notes": {
+            "title": "Podcast & Weekend Trip Notes",
+            "bullets": [
+              "Owen listened at ___ speed during the Heathrow delay.",
+              "The episode reviewed tiny Nordic ___ gear.",
+              "Kieran suggested the ___ train to North Berwick.",
+              "Owen will check the ___ forecast before circling back."
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "at double speed",
+              "tip_zh": "Kieran 猜兩倍速，但 s2 Owen 修正為 1.5 倍速，聽力常見猜測被更正陷阱。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "Guilty as charged",
+              "tip_zh": "口語幽默承認「確實被你猜中」，不是真的法律認罪。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "It's the sea air and the lobster shack by the harbour that clear your head",
+              "tip_zh": "G21 分裂強調句，語氣重音落在海風與龍蝦小攤。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "expr": "Guilty as charged",
+              "zh": "我認了、被你說中了",
+              "dialogue": [
+                "A: Did you stay up watching cooking videos again?",
+                "B: Guilty as charged—I couldn't stop at one episode."
+              ]
+            },
+            {
+              "expr": "clear your head",
+              "zh": "讓腦袋清醒、換口氣放空",
+              "dialogue": [
+                "A: I've been staring at this slide deck for four hours.",
+                "B: Grab a jacket and walk around the block to clear your head."
+              ]
+            },
+            {
+              "expr": "circle back",
+              "zh": "晚點再回頭確認／回覆",
+              "dialogue": [
+                "A: Are you free for dinner on Thursday?",
+                "B: Let me check with Sam and circle back by five."
+              ]
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "got you through",
+              "tip": "t + y 同化成 /tʃ/，聽起來像 gotcha through。"
+            },
+            {
+              "phrase": "have a word with me",
+              "tip": "have a 連成 /hævə/，重音放在 word。"
+            }
+          ],
+          "turning_points": [
+            {
+              "seg_id": "s3",
+              "cue": "If you fancy a genuinely unhurried Saturday,",
+              "shift_zh": "Kieran 吐槽完 Owen 的過度規劃後，轉而拋出具體的北貝里克火車提案。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261226_1",
+        "savedAt": "2026-12-26",
+        "title": "Fifty Minutes to the Ferry: Salvaging Saturday in Auckland",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "奧克蘭 Ponsonby 社區郵局外，週六上午十點十分，原本約好的露營車同行朋友臨時傳訊取消",
+            "relationship": "紐西蘭籍郵局櫃檯行員 Maeve（32歲，實事求是直說）與澳洲籍上班族鄰居 Zoe（29歲，負責救火緩和氣氛）",
+            "conflict": "距離渡輪開船只剩 50 分鐘，臨時被放鴿子該直接退票還是火速改衝懷赫科島"
+          },
+          "episode_title": "Fifty Minutes to the Ferry: Salvaging Saturday in Auckland",
+          "mode": "日常",
+          "register_tone": "🌊 紐澳鄰居緊急應變 ｜ 俐落口語 × 實戰 G15 使役結構",
+          "speakers": [
+            {
+              "name": "Maeve",
+              "role": "A",
+              "accent": "en-NZ"
+            },
+            {
+              "name": "Zoe",
+              "role": "B",
+              "accent": "en-AU"
+            }
+          ],
+          "target_words": [
+            "bail out",
+            "itinerary",
+            "refundable"
+          ],
+          "target_idioms": [
+            "give it a crack",
+            "hang on a sec"
+          ],
+          "grammar_ids": [
+            "G15"
+          ],
+          "review_hits": [
+            "appendix"
+          ],
+          "est_minutes": 6,
+          "core_idiom": "give it a crack",
+          "bonus_idioms": [
+            {
+              "phrase": "Hang on a sec",
+              "zh": "先等一下（澳紐日常緩衝語）"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "Maeve",
+              "emotion_zh": "直球傻眼",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Liam just texted—he's out with a stomach bug, and our ferry leaves in fifty minutes. Are we scrapping the whole Saturday?",
+              "zh": "Liam 剛傳訊說他腸胃炎來不了，我們渡輪五十分鐘後就要開了。這週六整個泡湯了嗎？"
+            },
+            {
+              "turn": 2,
+              "speaker": "Zoe",
+              "emotion_zh": "冷靜救火",
+              "acting_cue_zh": "語速明快但安撫，重音放 bail out 與 refundable",
+              "l2_anti_literal_hint": "「退費」別寫 can get money back，直接用形容詞 refundable。",
+              "en": "Hang on a sec—having a mate bail out last minute is frustrating, sure, but our tickets are still refundable until ten-thirty.",
+              "zh": "先等一下，朋友最後一刻放鴿子確實很煩，但我們的票十點半前都還能退費。"
+            },
+            {
+              "turn": 3,
+              "speaker": "Maeve",
+              "emotion_zh": "務實猶豫",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Yeah nah, I'm still keen to get out of town, though his car had all the camping gear.",
+              "zh": "嗯其實不用退啦，我還是滿想出城走走，只是露營裝備全在他車上。"
+            },
+            {
+              "turn": 4,
+              "speaker": "Zoe",
+              "emotion_zh": "靈機一動",
+              "acting_cue_zh": "語氣上揚帶出解法，重音放 itinerary 與 packed",
+              "l2_anti_literal_hint": "「讓某人動起來」用 get sb + V-ing；「請人備好」用 have sth + p.p.。",
+              "en": "Easy fix: let's swap the camping itinerary for a Waiheke day trip. I can get the deli next door packing two sandwiches while we grab coffee.",
+              "zh": "好解決：我們把露營行程改成懷赫科島一日遊。我們買咖啡的時候，我可以先請隔壁熟食店幫我們裝兩份三明治。"
+            },
+            {
+              "turn": 5,
+              "speaker": "Maeve",
+              "emotion_zh": "被說服確認細節",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": "",
+              "en": "Wait, do we even have the bus map, or is it buried in that travel appendix you sent?",
+              "zh": "等等，我們有島上公車地圖嗎？還是塞在你之前寄的那份旅遊附錄裡？"
+            },
+            {
+              "turn": 6,
+              "speaker": "Zoe",
+              "emotion_zh": "果斷拍板",
+              "acting_cue_zh": "俐落收尾，語尾輕快有行動力，重音放 give it a crack",
+              "l2_anti_literal_hint": "澳洲道地口語「試一把／衝看看」說 give it a crack，別直譯 try it once。",
+              "en": "Already saved offline—I even had my spare sunhat tossed in my tote. Meet me at Pier 2 by 10:45 and let's give it a crack!",
+              "zh": "早就存好離線版了，我連備用遮陽帽都順手塞進托特包裡了。十點四十五在二號碼頭會合，我們就衝這趟吧！"
+            }
+          ],
+          "episode_summary": "同行朋友在渡輪開船前五十分鐘臨時腸胃炎取消，Maeve 與 Zoe 迅速把露營改成懷赫科島一日遊，順手解決午餐與離線地圖，準時在碼頭會合出發。",
+          "bonus_improv_line": {
+            "speaker": "Maeve",
+            "en": "Sweet as—grab me an oat flat white and I'll cover the ferry coffees!",
+            "zh": "太讚了——幫我點一杯燕麥奶小白，渡輪上的咖啡我請！"
+          },
+          "curated_picks": [
+            {
+              "target_vault": "idiom",
+              "expr": "bail out",
+              "zh": "臨時抽腿、放鴿子",
+              "casual_alt": "cancel last minute",
+              "reason_badge": "🔥 口語高頻片語動詞",
+              "example_en": "Having a mate bail out last minute is frustrating.",
+              "why_used_zh": "形容朋友臨時爽約比 cancel 更有情緒畫面。"
+            },
+            {
+              "target_vault": "idiom",
+              "expr": "give it a crack",
+              "zh": "放手一試、衝看看（澳紐道地）",
+              "casual_alt": "give it a try",
+              "reason_badge": "🇦🇺 澳紐實戰口語",
+              "example_en": "Meet me at Pier 2 by 10:45 and let's give it a crack!",
+              "why_used_zh": "澳洲與紐西蘭日常最常說的「試試看」。"
+            },
+            {
+              "target_vault": "grammar",
+              "expr": "had my spare sunhat tossed in",
+              "zh": "把備用遮陽帽順手塞進去了（G15）",
+              "grammar_node_id": "G15",
+              "reason_badge": "📐 G15 使役完成狀態",
+              "example_en": "I even had my spare sunhat tossed in my tote.",
+              "why_used_zh": "have + O + p.p. 快速交代已準備妥當的狀態。"
+            }
+          ]
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261226_1": {
+      "_angle_card": {
+        "tension": "無現金感應刷卡讓街頭藝人能收到更大額小費，卻也讓原本隨手投幣的瞬間衝動變成一場帶點尷尬的微型交易。",
+        "tone": "觀察細膩、帶點都會幽默的文化專欄"
+      },
+      "title": "Tap to Tip: How Contactless Readers Are Quietly Reshaping Street Music",
+      "track": "DAILY",
+      "level": "B1",
+      "est_minutes": 11,
+      "register_tone": "☕ 現代文化觀察專欄 ｜ 自然流暢的日常書面語",
+      "grammar_ids": [
+        "G15"
+      ],
+      "review_hits": [
+        "priority",
+        "appendix"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "On a brisk Saturday afternoon,",
+            "an acoustic guitarist outside a busy station",
+            "seldom relies on an open guitar case alone."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在微涼的週六下午 / 熱鬧車站外的木吉他手 / 很少只靠打開的吉他盒。",
+          "nat_zh": "在微涼的週六下午，熱鬧車站外的木吉他手早就很少只靠敞開的吉他盒討生活了。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Next to his microphone stand,",
+            "a palm-sized card reader flashes a preset two-dollar prompt",
+            "that makes hurried commuters pause for a second."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在他麥克風架旁 / 一台掌上型刷卡機閃著預設兩美元的提示 / 讓趕路的通勤族停頓一秒。",
+          "nat_zh": "他的麥克風架旁立著一台掌上型刷卡機，閃著預設兩美元的提示，讓趕路的通勤族忍不住多看一眼。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Because fewer passersby carry coins anymore,",
+            "keeping a cashless terminal charged",
+            "has become a top priority for street performers."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "因為越來越少路人帶零錢 / 讓無現金刷卡機保持有電 / 已成為街頭藝人的首要任務。",
+          "nat_zh": "現在帶零錢出門的路人越來越少，讓刷卡機隨時保持滿電反而成了街頭藝人的頭等大事。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At first glance,",
+            "the shift sounds encouraging",
+            "for artists who once went home with pockets full of loose metal."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "乍看之下 / 這個轉變聽起來很鼓舞人心 / 對過去常帶著滿口袋銅板回家的藝人而言。",
+          "nat_zh": "乍看之下，這對過去總帶著滿口袋銅板回家的街頭藝人來說，似乎是個好消息。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "A single contactless tap often brings in more",
+            "than three or four casual coins dropped in passing."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "單次感應刷卡通常帶來更多收入 / 比順手丟下的三四枚零錢。",
+          "nat_zh": "路人隨手「嗶」一下的金額，往往比過去順手丟進來的三四枚硬幣還要多。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Yet many musicians admit",
+            "that the new setup leaves them feeling oddly exposed",
+            "whenever a curious listener hesitates beside the glowing screen."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "然而許多音樂人坦言 / 這套新設備讓他們覺得莫名尷尬 / 每當好奇的聽眾在發光螢幕旁猶豫時。",
+          "nat_zh": "但不少音樂人也坦言，每當好奇的聽眾在發光螢幕前猶豫不決時，他們反而覺得莫名彆扭。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Dropping a coin used to feel almost invisible,",
+            "whereas tapping a phone turns a warm gesture",
+            "into a formal checkout moment."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "投硬幣過去感覺幾乎不著痕跡 / 而拿手機感應把一個溫暖的舉動 / 變成正式結帳的瞬間。",
+          "nat_zh": "以前投零錢幾乎不著痕跡，現在掏手機感應卻把原本隨性的打賞變成一場正式結帳。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Some performers even have a small sign printed",
+            "with a QR code and a brief appendix of their social links",
+            "so shy listeners can tip later on the train."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "有些表演者甚至請人印了小立牌 / 附上 QR code 與社群連結的簡短附錄 / 讓害羞的聽眾稍後在火車上再打賞。",
+          "nat_zh": "有些表演者乾脆印製小立牌，附上 QR code 和社群連結清單，讓害羞的聽眾上車後再慢慢打賞。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "That small delay lets listeners stay immersed in the melody",
+            "instead of worrying about holding up the sidewalk."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "那點小緩衝讓聽眾繼續沉浸在旋律裡 / 而不是擔心擋住人行道。",
+          "nat_zh": "多了這點緩衝，聽眾就能專心沉浸在音樂裡，不用一邊聽一邊擔心自己擋到路。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Still, the street economy has not lost its human spark."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "儘管如此，街頭經濟並未失去它的人情火花。",
+          "nat_zh": null,
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "When a violinist gets a tired crowd clapping along at dusk,",
+            "the card reader simply acts as a quiet bridge",
+            "between a fleeting song and a grateful audience."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "當小提琴手在黃昏讓疲憊的人群跟著拍手 / 刷卡機只是一座安靜的橋樑 / 連接轉瞬即逝的歌聲與心存感激的觀眾。",
+          "nat_zh": "當小提琴手在黃昏帶動疲憊的人群跟著打拍子，刷卡機就只是座安靜的橋，接住那份聽完歌後的感謝。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "In London and Melbourne, several city councils now run cashless busking schemes",
+            "that let registered players borrow compact terminals for a modest monthly fee."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "在倫敦與墨爾本，多個市議會現在推動無現金街頭演出計畫 / 讓登記藝人以平實月費租用掌上刷卡機。",
+          "nat_zh": "在倫敦和墨爾本，不少市議會現在推行無現金街頭演出方案，讓登記藝人以低廉月費租用刷卡機。",
+          "g": [
+            "G15"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Performers who once worried about empty guitar cases",
+            "report steadier evening earnings",
+            "once commuters realize a quick tap takes less than two seconds."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "過去擔心吉他盒空空的表演者 / 回報晚間收入更穩定 / 一旦通勤族發現快速感應花不到兩秒。",
+          "nat_zh": "過去總擔心吉他盒空蕩蕩的表演者發現，只要通勤族知道「嗶」一下花不到兩秒，晚間收入反而更穩。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Technology may have changed the sound of a tip from a clink to a beep,",
+            "yet the moment someone stops walking for a live song",
+            "remains just as rewarding as ever."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "科技或許把小費的聲音從叮噹變成嗶一聲 / 但有人為現場歌聲停下腳步的瞬間 / 依然跟過去一樣令人滿足。",
+          "nat_zh": "科技或許把小費的聲音從銅板叮噹變成了刷卡嗶聲，但有人願意為現場歌聲駐足的瞬間，依然一樣動人。",
+          "g": [
+            "G15"
+          ]
+        }
+      ],
+      "summary_zh": "隨著無現金支付普及，街頭藝人紛紛改用感應刷卡機與 QR code 立牌收小費；雖然單筆金額變高，卻也帶來像「結帳」般的心理門檻，促使藝人用延後打賞設計保留街頭音樂的溫度。",
+      "highlights": [
+        {
+          "expr": "preset",
+          "pos": "adj.",
+          "zh": "預先設定好的",
+          "collocation": "a preset two-dollar prompt",
+          "casual_alt": "already set up",
+          "reason_badge": "🎯 職場與科技高頻詞",
+          "why_used_zh": "比 already fixed 更精準形容刷卡機預設金額。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "encouraging",
+          "pos": "adj.",
+          "zh": "令人鼓舞的、樂觀的",
+          "collocation": "sounds encouraging",
+          "casual_alt": "sounds promising / good",
+          "reason_badge": "📐 G15 分詞形容詞",
+          "grammar_node_id": "G15",
+          "why_used_zh": "形容「事情本身」令人振奮，必用 V-ing。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "exposed",
+          "pos": "adj.",
+          "zh": "感覺無處躲藏的、尷尬暴露的",
+          "collocation": "leaves them feeling oddly exposed",
+          "casual_alt": "awkward / put on the spot",
+          "reason_badge": "📐 G15 心理感受分詞",
+          "grammar_node_id": "G15",
+          "why_used_zh": "描述「人的感受」被看穿，用 V-ed 表被動感受。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "checkout moment",
+          "pos": "n. phr.",
+          "zh": "結帳時刻（帶有交易壓力感）",
+          "collocation": "turns a warm gesture into a formal checkout moment",
+          "casual_alt": "paying at a counter",
+          "reason_badge": "🔥 專欄生動比喻",
+          "why_used_zh": "精準點出感應刷卡讓隨手打賞變正式的微妙心理。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "immersed in",
+          "lemma": "immerse",
+          "pos": "adj. phr.",
+          "zh": "完全沉浸在…之中",
+          "collocation": "stay immersed in the melody",
+          "casual_alt": "totally into the music",
+          "reason_badge": "🔗 高分核心搭配",
+          "grammar_node_id": "G15",
+          "why_used_zh": "stay + V-ed 形容聽眾維持專注投入的狀態。",
+          "roles": [
+            "glossary",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "fleeting",
+          "pos": "adj.",
+          "zh": "轉瞬即逝的、短暫的",
+          "collocation": "a fleeting song",
+          "casual_alt": "short / brief",
+          "reason_badge": "✨ 專欄質感修飾語",
+          "why_used_zh": "形容街頭演出稍縱即逝的美感，比 short 有畫面。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你路過街頭藝人表演時，如果對方只有刷卡機或 QR code，你會比較願意打賞，還是反而會不好意思停下來？",
+      "read_to_speak_starter": "Honestly, I feel [你的直覺反應] when I see a card reader because [具體原因].",
+      "read_to_speak_anti_literal_zh": "別直譯成 let me feel pressure，母語者會說 put me on the spot 或 feel like a checkout。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "Honestly, tapping a card feels a bit like paying at a counter. I still tip if the music stops me, though.",
+          "moves": [
+            "直覺感受",
+            "例外補充"
+          ]
+        },
+        "exam": {
+          "en": "Although contactless readers can make street tipping feel oddly exposed, they clearly benefit performers in cashless cities. When artists display a QR code, listeners can stay immersed in the melody and send support afterward without blocking foot traffic.",
+          "used_collocations": [
+            "oddly exposed",
+            "stay immersed in the melody"
+          ],
+          "moves": [
+            "讓步",
+            "核心觀點",
+            "機制與解方"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why do some street musicians feel uncomfortable with contactless card readers?",
+          "options": [
+            "The machines frequently lose battery before noon.",
+            "Listeners hesitate in front of the screen, making the moment feel like a formal checkout.",
+            "Card companies charge higher fees than banks.",
+            "Commuters refuse to listen to acoustic instruments."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "the new setup leaves them feeling oddly exposed whenever a curious listener hesitates beside the glowing screen.",
+          "logic_explanation_zh": "第二、三段指出聽眾在螢幕前猶豫會讓打賞像正式結帳，令藝人尷尬。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What is the main advantage of printing a QR code sign for listeners?",
+          "options": [
+            "It lets shy listeners enjoy the music first and tip later on the train.",
+            "It automatically doubles the preset two-dollar amount.",
+            "It replaces the need for a microphone stand.",
+            "It prevents commuters from taking videos."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "so shy listeners can tip later on the train.",
+          "logic_explanation_zh": "QR code 讓害羞的聽眾先沉浸在音樂裡，搭車時再補打賞。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What is the author's overall attitude toward cashless street tipping?",
+          "options": [
+            "It has completely ruined the charm of street music.",
+            "It should be banned near busy train stations.",
+            "Despite minor awkwardness, it still helps connect performers and appreciative crowds.",
+            "Only violinists benefit from contactless readers."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 10,
+          "evidence_quote": "the card reader simply acts as a quiet bridge between a fleeting song and a grateful audience.",
+          "logic_explanation_zh": "末段點出街頭人情味仍在，刷卡機只是連接表演與聽眾的橋樑。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "#G15使役與分詞形容詞",
+          "formula": "leave + sb + V-ing + adj.(V-ed)",
+          "core_trunk_en": "Many musicians admit that the new setup leaves them feeling exposed.",
+          "core_trunk_zh": "許多音樂人坦言新設備讓他們感到尷尬。",
+          "sentence_evolution": {
+            "basic_version": "Many musicians feel awkward when listeners hesitate near the screen.",
+            "mid_version": "Many musicians say that the new setup makes them feel awkward whenever listeners hesitate near the screen.",
+            "upgrade_steps_zh": [
+              "用 that 子句與 make 呈現因果。",
+              "升級為 leave sb feeling exposed。"
+            ],
+            "word_order_restore_zh": "主句先給結論（讓他們覺得尷尬），再用 whenever 補上觸發場景。"
+          },
+          "chunks": [
+            {
+              "en": "Yet many musicians admit",
+              "zh": "然而許多音樂人坦言",
+              "role": "core"
+            },
+            {
+              "en": "that the new setup leaves them feeling oddly exposed",
+              "zh": "新設備讓他們覺得莫名尷尬",
+              "role": "core"
+            },
+            {
+              "en": "whenever a curious listener hesitates beside the glowing screen.",
+              "zh": "每當好奇聽眾在發光螢幕旁猶豫時",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "leave sb + V-ing 強調某個外在改變讓當事人陷入某種持續狀態。",
+          "anti_literal_tip_zh": "形容人的感受要用 exposed，別寫 exposing。",
+          "grammar_tip_zh": "leave + O + V-ing 屬於廣義使役結構，寫作評論超好用。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The sudden schedule change left the team feeling completely drained.",
+              "zh": "臨時改期讓整個團隊覺得精疲力竭。"
+            },
+            {
+              "scene": "生活",
+              "en": "That awkward silence left everyone staring at their phones.",
+              "zh": "那陣尷尬的沉默讓大家只能低頭滑手機。"
+            }
+          ],
+          "upgrade_steps_zh": [
+            "用 that 子句與 make 呈現因果。",
+            "升級為 leave sb feeling oddly exposed。"
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 7,
+          "grammar_tag": "#G15使役動詞被動",
+          "formula": "have + sth + p.p. (請人做好某事)",
+          "core_trunk_en": "Some performers even have a small sign printed.",
+          "core_trunk_zh": "有些表演者甚至會去印製小立牌。",
+          "sentence_evolution": {
+            "basic_version": "Some performers print a small sign with a QR code so listeners can tip later.",
+            "mid_version": "Some performers have a small sign printed with a QR code so that shy listeners can tip later.",
+            "upgrade_steps_zh": [
+              "用 have + O + printed 表委外印製。",
+              "補上 QR code 與火車上再打賞場景。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Some performers even have a small sign printed",
+              "zh": "有些表演者甚至請人印了小立牌",
+              "role": "core"
+            },
+            {
+              "en": "with a QR code and a brief appendix of their social links",
+              "zh": "附上 QR code 與社群連結簡短附錄",
+              "role": "modifier"
+            },
+            {
+              "en": "so shy listeners can tip later on the train.",
+              "zh": "好讓害羞聽眾稍後在車上打賞",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "have + 受詞 + p.p. 表示委外或請專人處理，不必自己動手。",
+          "anti_literal_tip_zh": "用 have a sign printed，別寫 ask to print。",
+          "grammar_tip_zh": "受詞 sign 是被印的，所以補語必須用過去分詞 printed。",
+          "portable_examples": [
+            {
+              "scene": "商務",
+              "en": "We need to have the brochures printed before Friday.",
+              "zh": "我們必須在週五前把型錄印好。"
+            },
+            {
+              "scene": "生活",
+              "en": "I finally had my bike brakes adjusted at the corner shop.",
+              "zh": "我終於去轉角車行把腳踏車煞車調好了。"
+            }
+          ],
+          "upgrade_steps_zh": [
+            "用 have + O + printed 表委外印製。",
+            "補上 QR code 與火車上再打賞場景。"
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 10,
+          "grammar_tag": "#G15使役get與現在分詞",
+          "formula": "get + sb + V-ing (帶動某人開始做…)",
+          "core_trunk_en": "A violinist gets a tired crowd clapping along at dusk.",
+          "core_trunk_zh": "小提琴手在黃昏帶動疲憊人群跟著拍手。",
+          "sentence_evolution": {
+            "basic_version": "A violinist makes the tired crowd clap, and the card reader helps them tip.",
+            "mid_version": "When a violinist gets a tired crowd clapping along, the card reader serves as a bridge.",
+            "upgrade_steps_zh": [
+              "用 When 與 get sb clapping 呈現動態。",
+              "補上 quiet bridge 與 fleeting song 對比。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "When a violinist gets a tired crowd clapping along at dusk,",
+              "zh": "當小提琴手在黃昏讓疲憊人群跟著拍手",
+              "role": "connector"
+            },
+            {
+              "en": "the card reader simply acts as a quiet bridge",
+              "zh": "刷卡機只是座安靜的橋樑",
+              "role": "core"
+            },
+            {
+              "en": "between a fleeting song and a grateful audience.",
+              "zh": "連接轉瞬即逝的歌聲與感激的聽眾",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "get sb V-ing 強調自然帶動大家動起來。",
+          "anti_literal_tip_zh": "形容疲憊的人群用 tired（人的感受），別誤寫成 tiring crowd。",
+          "grammar_tip_zh": "make sb clap 偏強迫；get sb clapping 強調自然帶動氣氛。",
+          "portable_examples": [
+            {
+              "scene": "簡報",
+              "en": "Her opening story got the whole room laughing right away.",
+              "zh": "她的開場故事立刻把全場逗笑了。"
+            },
+            {
+              "scene": "生活",
+              "en": "A quick stretch gets your blood moving after a long flight.",
+              "zh": "長途飛行後拉拉筋能讓血液循環起來。"
+            }
+          ],
+          "upgrade_steps_zh": [
+            "用 When 與 get sb clapping 呈現動態。",
+            "補上 quiet bridge 與 fleeting song 對比。"
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 5,
+          "prompt_zh": "但不少音樂人也坦言，每當好奇的聽眾在發光螢幕前猶豫不決時，他們反而覺得莫名彆扭。",
+          "scaffold_en": "Yet many musicians admit that the new setup ___ whenever a curious listener ___.",
+          "answer_en": "Yet many musicians admit that the new setup leaves them feeling oddly exposed whenever a curious listener hesitates beside the glowing screen.",
+          "key_chunks": [
+            "leaves them feeling oddly exposed",
+            "hesitates beside the glowing screen"
+          ],
+          "grammar_id": "G15",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 7,
+          "prompt_zh": "有些表演者乾脆印製小立牌，附上 QR code 和社群連結清單，讓害羞的聽眾上車後再慢慢打賞。",
+          "scaffold_en": "Some performers even ___ with a QR code and a brief appendix of their social links so shy listeners can ___.",
+          "answer_en": "Some performers even have a small sign printed with a QR code and a brief appendix of their social links so shy listeners can tip later on the train.",
+          "key_chunks": [
+            "have a small sign printed",
+            "tip later on the train"
+          ],
+          "grammar_id": "G15",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 10,
+          "prompt_zh": "當小提琴手在黃昏帶動疲憊的人群跟著打拍子，刷卡機就只是座安靜的橋，接住那份聽完歌後的感謝。",
+          "scaffold_en": null,
+          "answer_en": "When a violinist gets a tired crowd clapping along at dusk, the card reader simply acts as a quiet bridge between a fleeting song and a grateful audience.",
+          "key_chunks": [
+            "gets a tired crowd clapping along",
+            "acts as a quiet bridge",
+            "between a fleeting song and a grateful audience"
+          ],
+          "grammar_id": "G15",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "strategy_flash": {
+        "strategy_card_id": "I-R-01",
+        "items": [
+          {
+            "q_id": "F1",
+            "stem": "All street performers have completely stopped using open guitar cases for tips.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 1,
+            "trap_type": "extreme_word",
+            "explain_zh": "原文說很少只靠吉他盒，題目改 all，判 False。"
+          },
+          {
+            "q_id": "F2",
+            "stem": "Contactless card readers are legally required for street musicians in major cities.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 2,
+            "trap_type": "not_given_overreach",
+            "explain_zh": "原文完全沒提到法律強制規定，不可用常識腦補，判 Not Given。"
+          },
+          {
+            "q_id": "F3",
+            "stem": "A single card tap generally earns more than several coins tossed by passing pedestrians.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 0,
+            "trap_type": "paraphrase",
+            "explain_zh": "earns more 同義對應 brings in more，判 True。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "On a brisk Saturday afternoon, an acoustic guitarist outside a busy station seldom relies on an open guitar case alone. Next to his microphone stand, a palm-sized card reader flashes a preset two-dollar prompt that makes hurried commuters pause for a second. Because fewer passersby carry coins anymore, keeping a cashless terminal charged has become a top priority for street performers.",
+          "zh": "在微涼的週六下午，熱鬧車站外的木吉他手早就很少只靠敞開的吉他盒討生活了。他的麥克風架旁立著一台掌上型刷卡機，閃著預設兩美元的提示，讓趕路的通勤族忍不住多看一眼。現在帶零錢出門的路人越來越少，讓刷卡機隨時保持滿電反而成了街頭藝人的頭等大事。"
+        },
+        {
+          "p_id": "p2",
+          "text": "At first glance, the shift sounds encouraging for artists who once went home with pockets full of loose metal. A single contactless tap often brings in more than three or four casual coins dropped in passing. Yet many musicians admit that the new setup leaves them feeling oddly exposed whenever a curious listener hesitates beside the glowing screen.",
+          "zh": "乍看之下，這對過去總帶著滿口袋銅板回家的街頭藝人來說，似乎是個好消息。路人隨手「嗶」一下的金額，往往比過去順手丟進來的三四枚硬幣還要多。但不少音樂人也坦言，每當好奇的聽眾在發光螢幕前猶豫不決時，他們反而覺得莫名彆扭。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Dropping a coin used to feel almost invisible, whereas tapping a phone turns a warm gesture into a formal checkout moment. Some performers even have a small sign printed with a QR code and a brief appendix of their social links so shy listeners can tip later on the train. That small delay lets listeners stay immersed in the melody instead of worrying about holding up the sidewalk.",
+          "zh": "以前投零錢幾乎不著痕跡，現在掏手機感應卻把原本隨性的打賞變成一場正式結帳。有些表演者乾脆印製小立牌，附上 QR code 和社群連結清單，讓害羞的聽眾上車後再慢慢打賞。多了這點緩衝，聽眾就能專心沉浸在音樂裡，不用一邊聽一邊擔心自己擋到路。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Still, the street economy has not lost its human spark. When a violinist gets a tired crowd clapping along at dusk, the card reader simply acts as a quiet bridge between a fleeting song and a grateful audience. In London and Melbourne, several city councils now run cashless busking schemes that let registered players borrow compact terminals for a modest monthly fee. Performers who once worried about empty guitar cases report steadier evening earnings once commuters realize a quick tap takes less than two seconds. Technology may have changed the sound of a tip from a clink to a beep, yet the moment someone stops walking for a live song remains just as rewarding as ever.",
+          "zh": "儘管如此，街頭經濟並未失去它的人情火花。當小提琴手在黃昏帶動疲憊的人群跟著打拍子，刷卡機就只是座安靜的橋，接住那份聽完歌後的感謝。在倫敦和墨爾本，不少市議會現在推行無現金街頭演出方案，讓登記藝人以低廉月費租用刷卡機。過去總擔心吉他盒空蕩蕩的表演者發現，只要通勤族知道「嗶」一下花不到兩秒，晚間收入反而更穩。科技或許把小費的聲音從銅板叮噹變成了刷卡嗶聲，但有人願意為現場歌聲駐足的瞬間，依然一樣動人。"
+        }
+      ],
+      "word_count": 303,
+      "vocab_glossary": [
+        {
+          "t": "preset",
+          "l": "",
+          "pos": "adj.",
+          "zh": "預先設定好的",
+          "hl": 1
+        },
+        {
+          "t": "encouraging",
+          "l": "",
+          "pos": "adj.",
+          "zh": "令人鼓舞的、樂觀的",
+          "hl": 1
+        },
+        {
+          "t": "exposed",
+          "l": "",
+          "pos": "adj.",
+          "zh": "感覺無處躲藏的、尷尬暴露的",
+          "hl": 1
+        },
+        {
+          "t": "immersed in",
+          "l": "immerse",
+          "pos": "adj. phr.",
+          "zh": "完全沉浸在…之中",
+          "hl": 1
+        },
+        {
+          "t": "fleeting",
+          "l": "",
+          "pos": "adj.",
+          "zh": "轉瞬即逝的、短暫的",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261226_2": {
+      "_angle_card": {
+        "tension": "2026 年底職場沒有出現全面裁員末日，反而出現更棘手的「初階職缺縮水＋資深門檻提前」結構斷層。",
+        "tone": "冷靜客觀、數據佐證的 IELTS 經濟專題評論"
+      },
+      "title": "The Seniorised Entry Level: What 2026 Revealed About AI and Workplace Judgment",
+      "track": "IELTS",
+      "level": "B2",
+      "est_minutes": 14,
+      "register_tone": "📰 國際財經深度評論 ｜ 學術與新聞交融（IELTS Reading 實戰）",
+      "grammar_ids": [
+        "G14"
+      ],
+      "review_hits": [
+        "spontaneous",
+        "appendix"
+      ],
+      "input_suggestion": {
+        "source_id": "the_guardian_tech",
+        "search_keywords": "The Guardian AI changed work 2026 entry level jobs",
+        "why_zh": "搭配 2026 年 12 月衛報 Reworked 系列追蹤 AI 對初階白領的真實衝擊。"
+      },
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "For much of 2026,",
+            "headlines predicted that artificial intelligence",
+            "would sweep away millions of office jobs almost overnight."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在 2026 年大部分時間裡 / 新聞頭條預測人工智慧 / 會幾乎一夜之間掃光數百萬個辦公室工作。",
+          "nat_zh": "2026 年多數時候，各大頭條都預言 AI 幾乎會在一夜之間掃光數百萬份白領工作。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Yet as a December 22, 2026 review in The Guardian documented,",
+            "the actual workplace shift proved far less sweeping",
+            "and considerably more uneven than early forecasts suggested."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而正如衛報 2026 年 12 月 22 日的回顧所記錄 / 實際的職場轉變證明遠沒那麼全面 / 且比早期預測更加不均。",
+          "nat_zh": "然而《衛報》在 2026 年 12 月 22 日的年度回顧指出，實際的職場變化遠比早期預測來得局部，也更不均衡。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Even though a December 2026 World Economic Forum report",
+            "still projected that technological advances could displace 52 million roles globally by 2032,",
+            "day-to-day disruption this year looked much messier than a simple headcount drop."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "儘管世界經濟論壇 2026 年 12 月報告 / 仍預估科技進展到 2032 年可能取代全球 5,200 萬個職位 / 今年的日常衝擊看起來比單純人力縮減混亂得多。",
+          "nat_zh": "儘管世界經濟論壇在 12 月仍預估科技到 2032 年將取代全球 5,200 萬個職位，今年職場日常的衝擊卻遠比單純裁員複雜得多。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Inside many firms,",
+            "employees complained that rushed AI mandates",
+            "drowned their teams in low-quality output dubbed \"workslop\"."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在許多公司內部 / 員工抱怨倉促推行的 AI 指令 / 讓團隊淹沒在被稱為「AI 垃圾產出」的低品質內容中。",
+          "nat_zh": "在許多公司裡，員工抱怨高層倉促推行的 AI 規定，讓團隊反被大量低品質的「AI 垃圾稿（workslop）」淹沒。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Kory Kantenga, LinkedIn's head of economics for the Americas,",
+            "observed that freelancers increasingly accepted lower-paying gigs",
+            "just to clean up automated errors rather than draft original material."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "LinkedIn 美洲區經濟學負責人 Kory Kantenga / 觀察到自由工作者越來越常接低薪案子 / 只為收拾自動化錯誤而非創作原創內容。",
+          "nat_zh": "LinkedIn 美洲區經濟學負責人康坦加觀察到，越來越多自由工作者被迫接下低薪案，專門幫 AI 收拾爛攤子而非從頭創作。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "By contrast, smaller businesses often proved twice as agile",
+            "as bureaucratic corporations,",
+            "using lightweight tools to speed up routine work without burying staff under an endless appendix of policy rules."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "相較之下，小型企業往往證明靈活兩倍 / 比起官僚大企業 / 用輕量工具加速日常工作而沒讓員工淹沒在無止盡的規範附錄中。",
+          "nat_zh": "相較之下，中小企業的反應往往比官僚大公司靈活一倍，善用輕量工具加快例行事務，也不會用冗長規範把員工綁死。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "The sharpest squeeze,",
+            "however,",
+            "fell on recent graduates trying to land their first desk job."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "最劇烈的擠壓 / 然而 / 落在試圖拿到第一份內勤工作的畢業生身上。",
+          "nat_zh": "不過，衝擊最劇烈的其實是剛出社會、想找第一份辦公室工作的畢業生。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "As automated tools absorbed basic drafting and coding tasks,",
+            "employers raised expectations",
+            "and pushed entry-level hires to \"seniorize\" much earlier than previous cohorts."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "隨著自動化工具吸納基礎草擬與寫程式工作 / 雇主拉高期待 / 並迫使初階新人比前幾屆更早「資深化」。",
+          "nat_zh": "隨著 AI 接手了基礎撰稿與寫程式，雇主大幅拉高標準，逼著菜鳥比過去更早具備資深人員的獨當一面能力。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Nela Richardson, chief economist at payroll firm ADP,",
+            "highlighted a troubling paradox:",
+            "the fewer entry points young workers find, the harder it becomes for them to develop the judgment companies now pay more to hire."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "薪資軟體公司 ADP 首席經濟學家 Nela Richardson / 點出一個令人不安的弔詭 / 年輕人找到的入門機會越少，他們就越難培養出公司如今願出高薪聘請的判斷力。",
+          "nat_zh": "ADP 首席經濟學家理查森點出一個棘手的矛盾：年輕人的入門缺越少，就越難練出企業如今最願意高薪買單的專業判斷力。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Faced with narrower corporate ladders,",
+            "some younger workers made a spontaneous pivot",
+            "toward skilled manual trades or independent micro-ventures less exposed to software disruption."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "面對更窄的企業晉升階梯 / 一些年輕工作者做出即興轉向 / 投入較不受軟體衝擊的技術藍領或獨立微型創業。",
+          "nat_zh": "面對越縮越窄的企業升遷管道，不少年輕人乾脆果斷轉彎，投入較不受軟體取代的技術工種或小型獨立創業。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Meanwhile, Harvard economist Jason Furman cautioned",
+            "that agentic AI is only in its first year,",
+            "meaning organisations remain far earlier in the learning curve than breathless tech hype implies."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "同時，哈佛經濟學家 Jason Furman 提醒 / 代理型 AI 才剛進入第一年 / 意味著各組織在學習曲線上仍遠比誇張科技炒作暗示的更早期。",
+          "nat_zh": "同時，哈佛經濟學家佛曼也提醒，代理型 AI 其實才剛走完第一年，企業的摸索進度遠比科技圈炒作的還要早期得多。",
+          "g": [
+            "G14"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Whether employers rebuild proper training pipelines",
+            "will determine if automation strengthens human expertise",
+            "or quietly hollows it out."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "雇主是否重建完善培訓管道 / 將決定自動化是強化人類專業 / 還是悄悄將其掏空。",
+          "nat_zh": "雇主願不願意重建扎實的新人培訓管道，將決定自動化最終是放大專業實力，還是把人才斷層越挖越深。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Educators are also under growing pressure",
+            "to rethink how universities assess independent thinking",
+            "now that automated drafts can mimic polished essays in seconds."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "教育工作者也面臨越來越大壓力 / 重新思考大學如何評量獨立思考 / 既然自動草稿幾秒就能模仿精修文章。",
+          "nat_zh": "既然 AI 幾秒內就能產出像樣的草稿，教育界也面臨越來越大壓力，必須重新思考怎麼評量學生的獨立思考。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Several European and North American employers have begun pairing junior analysts",
+            "with experienced reviewers on live client briefs",
+            "so newcomers learn why a plausible AI summary still misses commercial context."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "幾家歐美雇主已開始讓初階分析師配對 / 與資深審稿人合作真實客戶簡報 / 讓新人理解看似合理的 AI 摘要為何仍漏掉商業脈絡。",
+          "nat_zh": "不少歐美企業已經開始讓新人跟著資深前輩一起看真實客戶案，學著辨識看似合理卻漏掉商業脈絡的 AI 摘要。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "In that sense, the coming decade may reward companies",
+            "that treat mentorship as a core investment",
+            "rather than an optional cost to trim during an automation wave."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "從這個意義來看，未來十年或許會回報那些企業 / 把師徒培訓視為核心投資 / 而非自動化浪潮中可刪減的選配成本。",
+          "nat_zh": "從這點來看，未來十年真正勝出的，或許是把師徒傳承當成核心投資、而不是拿來省成本的企業。",
+          "g": []
+        }
+      ],
+      "summary_zh": "綜合《衛報》2026 年 12 月報導與 WEF 預測，AI 並未一夜取代所有白領，但大量低品質「AI 垃圾稿」與初階職缺縮水已迫使新人提早承擔資深任務；專家警告若企業不重建培訓梯隊，未來將面臨專業判斷力斷層。",
+      "highlights": [
+        {
+          "expr": "far less sweeping",
+          "pos": "adj. phr.",
+          "zh": "遠沒有那麼全面／劇烈的",
+          "collocation": "proved far less sweeping",
+          "casual_alt": "much smaller than expected",
+          "reason_badge": "📐 G14 程度修飾比較級",
+          "grammar_node_id": "G14",
+          "why_used_zh": "用 far 修飾 less + adj.，IELTS 寫作精準對比預期與現實。",
+          "roles": [
+            "glossary",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "displace",
+          "pos": "v.",
+          "zh": "取代、使（人力）流失",
+          "collocation": "displace 52 million roles",
+          "casual_alt": "replace / push out",
+          "reason_badge": "🎯 IELTS 經濟高頻動詞",
+          "why_used_zh": "比 replace 更正式，常用於自動化或產業結構變動。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "twice as agile as",
+          "pos": "phr.",
+          "zh": "靈活程度是…的兩倍",
+          "collocation": "proved twice as agile as bureaucratic corporations",
+          "casual_alt": "way faster to adapt than",
+          "reason_badge": "📐 G14 倍數比較結構",
+          "grammar_node_id": "G14",
+          "why_used_zh": "倍數 + as + adj. + as，數據與比較評論必備公式。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "cohorts",
+          "lemma": "cohort",
+          "pos": "n.",
+          "zh": "同一世代／同一屆的人",
+          "collocation": "previous cohorts",
+          "casual_alt": "earlier groups / classes",
+          "reason_badge": "🎯 學術與數據分析詞",
+          "why_used_zh": "指同批畢業生或同梯次新人，比 groups 專業得多。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "hollows it out",
+          "lemma": "hollow out",
+          "pos": "phr. v.",
+          "zh": "掏空（實力或基礎）",
+          "collocation": "quietly hollows it out",
+          "casual_alt": "weakens it from the inside",
+          "reason_badge": "🔥 評論收尾神動詞",
+          "why_used_zh": "生動比喻缺了初階歷練會讓高階人才基礎被悄悄掏空。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "learning curve",
+          "pos": "n. phr.",
+          "zh": "學習曲線、摸索階段",
+          "collocation": "far earlier in the learning curve",
+          "casual_alt": "still figuring things out",
+          "reason_badge": "🔗 職場高頻搭配",
+          "why_used_zh": "形容組織導入新科技仍處於摸索初期的道地說法。",
+          "roles": [
+            "glossary",
+            "collocation",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果 AI 接手了公司大部分的基礎工作，你覺得新鮮人該怎麼建立自己的專業判斷力？",
+      "read_to_speak_starter": "The biggest risk is that [你的核心擔憂], so junior hires should [具體對策].",
+      "read_to_speak_anti_literal_zh": "別直譯成 train their thinking ability，母語者會說 build workplace judgment 或 develop real-world judgment。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "AI handles the boring drafts now, so juniors have to learn fast. I'd ask to shadow real client calls early.",
+          "moves": [
+            "現況觀察",
+            "務實做法"
+          ]
+        },
+        "exam": {
+          "en": "While automation has proved far less sweeping than feared, shrinking junior openings could quietly hollow out future expertise. Consequently, firms must pair entry-level staff with mentors so they can build sound judgment much earlier in the learning curve.",
+          "used_collocations": [
+            "far less sweeping",
+            "learning curve"
+          ],
+          "moves": [
+            "讓步",
+            "結構風險",
+            "具體解方"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Small businesses struggled more than large corporations to adopt lightweight AI tools in 2026.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "smaller businesses often proved twice as agile as bureaucratic corporations, using lightweight tools to speed up routine work",
+          "logic_explanation_zh": "原文說中小企業比大企業靈活兩倍，題目說法完全相反，判 False。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What paradox does ADP chief economist Nela Richardson identify?",
+          "options": [
+            "Freelancers earn more fixing AI mistakes than writing original work.",
+            "Companies value workplace judgment more, yet fewer junior roles make it harder to build that judgment.",
+            "Universities refuse to teach any software tools.",
+            "Skilled trades are disappearing faster than coding roles."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 8,
+          "evidence_quote": "the fewer entry points young workers find, the harder it becomes for them to develop the judgment companies now pay more to hire.",
+          "logic_explanation_zh": "入門機會減少，導致年輕人更難培養出企業最願高薪買單的判斷力。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "TFNG",
+          "question": "The World Economic Forum report predicts that European countries will lose more jobs than Asian economies by 2032.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "still projected that technological advances could displace 52 million roles globally by 2032",
+          "logic_explanation_zh": "原文只給全球總數 5,200 萬，完全未比較歐洲與亞洲，判 Not Given。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G14程度修飾比較級",
+          "formula": "far less + adj. + and + considerably more + adj. + than...",
+          "core_trunk_en": "The actual workplace shift proved far less sweeping and considerably more uneven.",
+          "core_trunk_zh": "實際的職場轉變遠沒那麼全面，也更加不均。",
+          "sentence_evolution": {
+            "basic_version": "The actual workplace shift was less big and more uneven than forecasts.",
+            "mid_version": "As a December 2026 review documented, the workplace shift proved less sweeping and more uneven than early forecasts suggested.",
+            "upgrade_steps_zh": [
+              "加 As 來源子句並改用 proved 雙比較級。",
+              "補上 far 與 considerably 控管強弱。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "Yet as a December 22, 2026 review in The Guardian documented,",
+              "zh": "然而正如衛報 2026 年 12 月 22 日回顧所記",
+              "role": "connector"
+            },
+            {
+              "en": "the actual workplace shift proved far less sweeping",
+              "zh": "實際職場轉變遠沒那麼全面",
+              "role": "core"
+            },
+            {
+              "en": "and considerably more uneven than early forecasts suggested.",
+              "zh": "且比早期預測更加不均",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用 far/considerably 修飾比較級更有層次。",
+          "anti_literal_tip_zh": "禁寫 very more uneven，比較級配 far/much。",
+          "grammar_tip_zh": "prove + adj. 等於 turn out to be，是新聞與雅思高分連綴動詞。",
+          "portable_examples": [
+            {
+              "scene": "商業",
+              "en": "The migration proved far less disruptive than our clients feared.",
+              "zh": "這次系統搬遷的干擾遠比客戶擔心的還小。"
+            },
+            {
+              "scene": "生活",
+              "en": "The hiking trail was considerably steeper than the map suggested.",
+              "zh": "這條步道比地圖上看起來陡峭得多。"
+            }
+          ],
+          "upgrade_steps_zh": [
+            "加 As 來源子句並改用 proved 雙比較級。",
+            "補上 far 與 considerably 精準控管強弱。"
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "#G14倍數原級比較",
+          "formula": "twice as + adj. + as + N",
+          "core_trunk_en": "Smaller businesses often proved twice as agile as bureaucratic corporations.",
+          "core_trunk_zh": "中小企業往往比官僚大企業靈活兩倍。",
+          "sentence_evolution": {
+            "basic_version": "Small businesses were faster than big companies and used simple tools.",
+            "mid_version": "By contrast, smaller businesses proved twice as agile as large corporations when adopting lightweight tools.",
+            "upgrade_steps_zh": [
+              "用 By contrast 銜接並改用倍數比較。",
+              "補上分詞片語具體對比中小企與大公司。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "By contrast, smaller businesses often proved twice as agile",
+              "zh": "相較之下，中小企業往往靈活兩倍",
+              "role": "core"
+            },
+            {
+              "en": "as bureaucratic corporations,",
+              "zh": "比起官僚大企業",
+              "role": "modifier"
+            },
+            {
+              "en": "using lightweight tools to speed up routine work without burying staff under an endless appendix of policy rules.",
+              "zh": "用輕量工具加速日常卻不把員工埋在冗長規範附錄裡",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "倍數 + as + 原級 + as 是最清晰、最不易出錯的倍數比較法。",
+          "anti_literal_tip_zh": "別寫 agile two times than，倍數放 as 前。",
+          "grammar_tip_zh": "twice / three times / half 後面接 as + adj. + as。",
+          "portable_examples": [
+            {
+              "scene": "數據",
+              "en": "Online renewals took half as long as paper applications.",
+              "zh": "線上續約花的時間只有紙本申請的一半。"
+            },
+            {
+              "scene": "生活",
+              "en": "This compact heater is twice as quiet as our old model.",
+              "zh": "這台小暖氣比我們舊款安靜兩倍。"
+            }
+          ],
+          "upgrade_steps_zh": [
+            "用 By contrast 銜接並改用 twice as agile as。",
+            "補上分詞片語具體對比中小企與大公司。"
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "#G14越…越…雙比較級",
+          "formula": "the + 比較級..., the + 比較級...",
+          "core_trunk_en": "The fewer entry points young workers find, the harder it becomes to develop judgment.",
+          "core_trunk_zh": "年輕人找到的入門缺越少，就越難培養判斷力。",
+          "sentence_evolution": {
+            "basic_version": "If young workers find fewer entry jobs, it is harder to learn judgment.",
+            "mid_version": "The fewer entry points young workers find, the harder it becomes to develop workplace judgment.",
+            "upgrade_steps_zh": [
+              "將 If 句壓縮成 The fewer...the harder...。",
+              "加上專家引言與高薪反差，張力加倍。"
+            ],
+            "word_order_restore_zh": "中文「越少…越難…」在英文直接把兩組比較級拉到兩個子句最前面。"
+          },
+          "chunks": [
+            {
+              "en": "Nela Richardson, chief economist at payroll firm ADP,",
+              "zh": "薪資軟體公司 ADP 首席經濟學家理查森",
+              "role": "core"
+            },
+            {
+              "en": "highlighted a troubling paradox:",
+              "zh": "點出一個令人不安的矛盾",
+              "role": "core"
+            },
+            {
+              "en": "the fewer entry points young workers find, the harder it becomes for them to develop the judgment companies now pay more to hire.",
+              "zh": "年輕人入門機會越少，就越難培養企業如今願出高薪買單的判斷力",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "the more...the more 適合呈現結構矛盾。",
+          "anti_literal_tip_zh": "後半句別漏掉 the，且動詞 becomes 要用正常主詞＋動詞語序。",
+          "grammar_tip_zh": "可數名詞用 the fewer + 複數名詞；不可數用 the less + 不可數名詞。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The earlier we flag a delay, the easier it is to protect the launch.",
+              "zh": "我們越早回報延誤，就越容易保住上線日。"
+            },
+            {
+              "scene": "學習",
+              "en": "The more actively you recall a phrase, the longer it sticks.",
+              "zh": "你越主動回想一個片語，它就記得越久。"
+            }
+          ],
+          "upgrade_steps_zh": [
+            "將 If 句壓縮成 The fewer...the harder...。",
+            "加上專家引言與高薪反差，張力加倍。"
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 1,
+          "prompt_zh": "然而《衛報》在 2026 年 12 月 22 日的年度回顧指出，實際的職場變化遠比早期預測來得局部，也更不均衡。",
+          "scaffold_en": "Yet as a December 22, 2026 review in The Guardian documented, the actual workplace shift ___ and ___.",
+          "answer_en": "Yet as a December 22, 2026 review in The Guardian documented, the actual workplace shift proved far less sweeping and considerably more uneven than early forecasts suggested.",
+          "key_chunks": [
+            "proved far less sweeping",
+            "considerably more uneven than early forecasts suggested"
+          ],
+          "grammar_id": "G14",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 5,
+          "prompt_zh": "相較之下，中小企業的反應往往比官僚大公司靈活一倍，善用輕量工具加快例行事務，也不會用冗長規範把員工綁死。",
+          "scaffold_en": "By contrast, smaller businesses often ___ bureaucratic corporations, ___ without burying staff under an endless appendix of policy rules.",
+          "answer_en": "By contrast, smaller businesses often proved twice as agile as bureaucratic corporations, using lightweight tools to speed up routine work without burying staff under an endless appendix of policy rules.",
+          "key_chunks": [
+            "proved twice as agile as",
+            "using lightweight tools to speed up routine work"
+          ],
+          "grammar_id": "G14",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 8,
+          "prompt_zh": "ADP 首席經濟學家理查森點出一個棘手的矛盾：年輕人的入門缺越少，就越難練出企業如今最願意高薪買單的專業判斷力。",
+          "scaffold_en": null,
+          "answer_en": "Nela Richardson, chief economist at payroll firm ADP, highlighted a troubling paradox: the fewer entry points young workers find, the harder it becomes for them to develop the judgment companies now pay more to hire.",
+          "key_chunks": [
+            "highlighted a troubling paradox",
+            "the fewer entry points young workers find",
+            "the harder it becomes for them to develop the judgment"
+          ],
+          "grammar_id": "G14",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "For much of 2026, headlines predicted that artificial intelligence would sweep away millions of office jobs almost overnight. Yet as a December 22, 2026 review in The Guardian documented, the actual workplace shift proved far less sweeping and considerably more uneven than early forecasts suggested. Even though a December 2026 World Economic Forum report still projected that technological advances could displace 52 million roles globally by 2032, day-to-day disruption this year looked much messier than a simple headcount drop.",
+          "zh": "2026 年多數時候，各大頭條都預言 AI 幾乎會在一夜之間掃光數百萬份白領工作。然而《衛報》在 2026 年 12 月 22 日的年度回顧指出，實際的職場變化遠比早期預測來得局部，也更不均衡。儘管世界經濟論壇在 12 月仍預估科技到 2032 年將取代全球 5,200 萬個職位，今年職場日常的衝擊卻遠比單純裁員複雜得多。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Inside many firms, employees complained that rushed AI mandates drowned their teams in low-quality output dubbed \"workslop\". Kory Kantenga, LinkedIn's head of economics for the Americas, observed that freelancers increasingly accepted lower-paying gigs just to clean up automated errors rather than draft original material. By contrast, smaller businesses often proved twice as agile as bureaucratic corporations, using lightweight tools to speed up routine work without burying staff under an endless appendix of policy rules.",
+          "zh": "在許多公司裡，員工抱怨高層倉促推行的 AI 規定，讓團隊反被大量低品質的「AI 垃圾稿（workslop）」淹沒。LinkedIn 美洲區經濟學負責人康坦加觀察到，越來越多自由工作者被迫接下低薪案，專門幫 AI 收拾爛攤子而非從頭創作。相較之下，中小企業的反應往往比官僚大公司靈活一倍，善用輕量工具加快例行事務，也不會用冗長規範把員工綁死。"
+        },
+        {
+          "p_id": "p3",
+          "text": "The sharpest squeeze, however, fell on recent graduates trying to land their first desk job. As automated tools absorbed basic drafting and coding tasks, employers raised expectations and pushed entry-level hires to \"seniorize\" much earlier than previous cohorts. Nela Richardson, chief economist at payroll firm ADP, highlighted a troubling paradox: the fewer entry points young workers find, the harder it becomes for them to develop the judgment companies now pay more to hire.",
+          "zh": "不過，衝擊最劇烈的其實是剛出社會、想找第一份辦公室工作的畢業生。隨著 AI 接手了基礎撰稿與寫程式，雇主大幅拉高標準，逼著菜鳥比過去更早具備資深人員的獨當一面能力。ADP 首席經濟學家理查森點出一個棘手的矛盾：年輕人的入門缺越少，就越難練出企業如今最願意高薪買單的專業判斷力。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Faced with narrower corporate ladders, some younger workers made a spontaneous pivot toward skilled manual trades or independent micro-ventures less exposed to software disruption. Meanwhile, Harvard economist Jason Furman cautioned that agentic AI is only in its first year, meaning organisations remain far earlier in the learning curve than breathless tech hype implies. Whether employers rebuild proper training pipelines will determine if automation strengthens human expertise or quietly hollows it out. Educators are also under growing pressure to rethink how universities assess independent thinking now that automated drafts can mimic polished essays in seconds. Several European and North American employers have begun pairing junior analysts with experienced reviewers on live client briefs so newcomers learn why a plausible AI summary still misses commercial context. In that sense, the coming decade may reward companies that treat mentorship as a core investment rather than an optional cost to trim during an automation wave.",
+          "zh": "面對越縮越窄的企業升遷管道，不少年輕人乾脆果斷轉彎，投入較不受軟體取代的技術工種或小型獨立創業。同時，哈佛經濟學家佛曼也提醒，代理型 AI 其實才剛走完第一年，企業的摸索進度遠比科技圈炒作的還要早期得多。雇主願不願意重建扎實的新人培訓管道，將決定自動化最終是放大專業實力，還是把人才斷層越挖越深。既然 AI 幾秒內就能產出像樣的草稿，教育界也面臨越來越大壓力，必須重新思考怎麼評量學生的獨立思考。不少歐美企業已經開始讓新人跟著資深前輩一起看真實客戶案，學著辨識看似合理卻漏掉商業脈絡的 AI 摘要。從這點來看，未來十年真正勝出的，或許是把師徒傳承當成核心投資、而不是拿來省成本的企業。"
+        }
+      ],
+      "word_count": 377,
+      "vocab_glossary": [
+        {
+          "t": "far less sweeping",
+          "l": "",
+          "pos": "adj. phr.",
+          "zh": "遠沒有那麼全面／劇烈的",
+          "hl": 1
+        },
+        {
+          "t": "displace",
+          "l": "",
+          "pos": "v.",
+          "zh": "取代、使（人力）流失",
+          "hl": 1
+        },
+        {
+          "t": "cohorts",
+          "l": "cohort",
+          "pos": "n.",
+          "zh": "同一世代／同一屆的人",
+          "hl": 1
+        },
+        {
+          "t": "hollows it out",
+          "l": "hollow out",
+          "pos": "phr. v.",
+          "zh": "掏空（實力或基礎）",
+          "hl": 1
+        },
+        {
+          "t": "learning curve",
+          "l": "",
+          "pos": "n. phr.",
+          "zh": "學習曲線、摸索階段",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-26": [
+      {
+        "grammar_id": "G15",
+        "logic_zh": "分詞形容詞分物(V-ing)與人(V-ed)；使役動詞接被動受詞必用 p.p.。",
+        "mnemonic_zh": "物ing人ed，委外被動接p.p.",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 5
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 5
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The awkward pause left the street musician feeling very exposing.",
+            "error_span": "exposing",
+            "correct_en": "The awkward pause left the street musician feeling very exposed.",
+            "why_zh": "描述音樂人「感到尷尬無處躲藏」，人的感受必用 V-ed。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Several buskers had a QR code sign ___ before the weekend festival.",
+            "options": [
+              "print",
+              "printing",
+              "printed",
+              "to print"
+            ],
+            "answerIndex": 2,
+            "why_zh": "立牌是「被印製」，have + 受詞 + 過去分詞 printed。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "We asked the corner shop to pack two sandwiches for our ferry trip.",
+            "target_pattern": "get + sb + V-ing / have + sth + p.p.",
+            "answer_en": "We had two sandwiches packed at the corner shop for our ferry trip.",
+            "why_zh": "用 have + O + p.p. 俐落表達請店家備妥，省去贅字。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G14",
+        "logic_zh": "比較級配 far/much（禁 very）；倍數放 as...as 前；雙比較級表連動。",
+        "mnemonic_zh": "倍數放as前，越…越…兩邊the",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 8
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The actual shift proved very more uneven than analysts had predicted.",
+            "error_span": "very more uneven",
+            "correct_en": "The actual shift proved far more uneven than analysts had predicted.",
+            "why_zh": "very 不可修飾比較級，應改用 far / much / considerably。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Smaller firms proved ___ agile as large bureaucratic corporations.",
+            "options": [
+              "twice than",
+              "twice as",
+              "two times more",
+              "as twice"
+            ],
+            "answerIndex": 1,
+            "why_zh": "標準倍數原級比較結構為「倍數 + as + adj. + as」。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "If companies cut more junior roles, it becomes harder to build judgment.",
+            "target_pattern": "The + 比較級..., the + 比較級...",
+            "answer_en": "The more junior roles companies cut, the harder it becomes to build judgment.",
+            "why_zh": "將 If 條件句壓縮為雙比較級，讓論點因果力道更鮮明。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G06",
+        "logic_zh": "名詞子句把整句包裝成主詞或受詞：陳述事實用 that，表達「是否」用 whether，缺主詞或受詞時用 what（且當主詞配單數動詞）。",
+        "mnemonic_zh": "事實that是否whether，缺主受用what",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 0
+          },
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "What I need from HR are written confirmation of the handover date.",
+            "error_span": "are",
+            "correct_en": "What I need from HR is written confirmation of the handover date.",
+            "why_zh": "What 名詞子句當主詞且補語為單數概念時，動詞配單數 is。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Callum asked ___ Marcus would sign the revised sheet before six.",
+            "options": [
+              "that",
+              "what",
+              "whether",
+              "which"
+            ],
+            "answerIndex": 2,
+            "why_zh": "表達不確定的「是否」且後方子句完整，必選 whether。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "The thing that HR approved was an eight percent raise.",
+            "target_pattern": "What + S + V + be...",
+            "answer_en": "What HR approved was an eight percent raise.",
+            "why_zh": "用 What 取代冗長的 The thing that，商務口說更俐落。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G21",
+        "logic_zh": "用 It is/was [焦點] that... 鎖定唯一重點，或 What...is... 留句尾。",
+        "mnemonic_zh": "焦點夾It...that，重頭戲留句尾",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 0
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "It was the quiet sea air what cleared his head after the flight.",
+            "error_span": "what",
+            "correct_en": "It was the quiet sea air that cleared his head after the flight.",
+            "why_zh": "It is/was... 分裂強調句的連接詞固定用 that（人可用 who），禁 what。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ really hooked Owen was the honest review of compact audio gear.",
+            "options": [
+              "It",
+              "That",
+              "What",
+              "Which"
+            ],
+            "answerIndex": 2,
+            "why_zh": "偽分裂句以 What 引導已知背景，be 動詞後拋出核心亮點。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "The sea air, not another app, clears your head.",
+            "target_pattern": "It is... that...",
+            "answer_en": "It is the sea air, not another app, that clears your head.",
+            "why_zh": "套用 It is... that... 凸顯對比焦點，語氣更有說服力。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      }
+    ]
+  }
+}
