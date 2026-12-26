@@ -11,25 +11,25 @@
 |---|---:|---:|---|
 | `js/chunk_srs.js` | 627 | 26.6 KB | 語塊 SRS 間隔重複引擎（SM-2、Leech 暫停、每日配額） |
 | `js/config.js` | 180 | 5.6 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
-| `js/core.js` | 5374 | 242.2 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
+| `js/core.js` | 5461 | 248.6 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
 | `js/drama.js` | 2111 | 98.2 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
 | `js/extensive_input.js` | 433 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
-| `js/grammar.js` | 2081 | 107.7 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
+| `js/grammar.js` | 2122 | 110.5 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/listening.js` | 3306 | 164.0 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
 | `js/reading.js` | 3891 | 202.7 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
-| `js/speaking.js` | 2167 | 108.8 KB | 口說模組（自由對練、customMission、語音輸入整合） |
+| `js/speaking.js` | 2167 | 108.9 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
-| `js/vocab.js` | 1809 | 93.6 KB | 單字庫與複習 UI（state.words、詞彙統計） |
+| `js/vocab.js` | 1809 | 93.7 KB | 單字庫與複習 UI（state.words、詞彙統計） |
 | `js/voice.js` | 2035 | 83.3 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
 | `js/weekend.js` | 321 | 17.8 KB | 週末深讀/長篇精聽入口與狀態整合 |
-| `js/writing_coach.js` | 669 | 31.1 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
+| `js/writing_coach.js` | 680 | 32.0 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
 | `scripts/gen_codemap.mjs` | 112 | 3.8 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
 | `scripts/gen_contract_audit.mjs` | 433 | 18.6 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
-| `scripts/generator_lottery.mjs` | 939 | 52.4 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
+| `scripts/generator_lottery.mjs` | 952 | 53.6 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
-| `scripts/validate_and_pack.mjs` | 1325 | 59.9 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `scripts/validate_and_pack.mjs` | 1327 | 60.1 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
 | `tools/handout_v2/SKILL.md` | 412 | 32.2 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
@@ -83,7 +83,7 @@
 | `GRAMMAR_VAULT_KEY` | `dt_grammar_vault` | `js/core.js:L1226` |
 | `IDIOM_VAULT_KEY` | `dt_idiom_vault` | `js/core.js:L1227` |
 | `GRAMMAR_MAP_STATE_KEY` | `dt_grammar_map_state` | `js/core.js:L2688` |
-| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core.js:L3424` |
+| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core.js:L3507` |
 | `SCAFFOLD_PREF_KEY` | `dt_reading_scaffold_mode_v1` | `js/reading.js:L14` |
 | `STORE_KEY` | `dt_exam_strategy_v1` | `js/strategy.js:L7` |
 
@@ -93,11 +93,11 @@
 
 | 區塊 | 位置 |
 |---|---|
-| Reading 規格 / R2 / R5 | `scripts/generator_lottery.mjs:L778` |
-| Listening 共用規則與 EXACT FIELD NAMES | `scripts/generator_lottery.mjs:L802` |
-| Micro-Drama 規格 | `scripts/generator_lottery.mjs:L823` |
-| Grammar Drills 規格 (R3) | `scripts/generator_lottery.mjs:L828` |
-| 週末產包 Prompt (W2/W5) | `scripts/generator_lottery.mjs:L864` |
+| Reading 規格 / R2 / R5 | `scripts/generator_lottery.mjs:L788` |
+| Listening 共用規則與 EXACT FIELD NAMES | `scripts/generator_lottery.mjs:L815` |
+| Micro-Drama 規格 | `scripts/generator_lottery.mjs:L836` |
+| Grammar Drills 規格 (R3) | `scripts/generator_lottery.mjs:L841` |
+| 週末產包 Prompt (W2/W5) | `scripts/generator_lottery.mjs:L877` |
 | 英文講義 v2（RW / Speaking 雙模板） | `tools/handout_v2/SKILL.md:L1` |
 
 ### 3.2 前端即時 AI 呼叫（共 24 處）
@@ -108,11 +108,11 @@
 | `js/drama.js:L531` | `callGeminiJSON` | `generateEpisode (L361)` | thinking:medium, maxTok:12288 |
 | `js/drama.js:L1214` | `callGeminiJSON` | `evaluateL3Improv (L1194)` | thinking:low, profile:feedback |
 | `js/extensive_input.js:L132` | `callGeminiJSON` | `checkSummaryWithAI (L116)` | profile:min, maxTok:256 |
-| `js/grammar.js:L742` | `callGeminiJSON` | `generateAINodeRefresh (L713)` | thinking:low, profile:min |
-| `js/grammar.js:L813` | `callGeminiJSON` | `generateAILessonRefresh (L763)` | thinking:low |
-| `js/grammar.js:L987` | `callGeminiJSON` | `generateAIDrill (L953)` | thinking:low, profile:feedback |
-| `js/grammar.js:L1207` | `callGeminiJSON` | `submitSurgery (L1176)` | thinking:low, profile:feedback |
-| `js/grammar.js:L1298` | `callGeminiJSON` | `generateAISurgery (L1276)` | thinking:low, profile:feedback |
+| `js/grammar.js:L751` | `callGeminiJSON` | `generateAINodeRefresh (L722)` | thinking:low, profile:min |
+| `js/grammar.js:L822` | `callGeminiJSON` | `generateAILessonRefresh (L772)` | thinking:low |
+| `js/grammar.js:L996` | `callGeminiJSON` | `generateAIDrill (L962)` | thinking:low, profile:feedback |
+| `js/grammar.js:L1216` | `callGeminiJSON` | `submitSurgery (L1185)` | thinking:low, profile:feedback |
+| `js/grammar.js:L1307` | `callGeminiJSON` | `generateAISurgery (L1285)` | thinking:low, profile:feedback |
 | `js/listening.js:L626` | `callGeminiJSON` | `generateExamListening (L463)` | thinking:medium, maxTok:examTrack |
 | `js/listening.js:L1106` | `callGeminiJSON` | `explainExamLongSentence (L1067)` | thinking:low, profile:min, maxTok:400 |
 | `js/reading.js:L606` | `callGeminiJSON` | `generateAIArticle (L440)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
@@ -127,23 +127,23 @@
 | `js/speaking.js:L1493` | `callGeminiJSON` | `sendStage3 (L1460)` | thinking:low, profile:feedback |
 | `js/speaking.js:L1750` | `callGeminiJSON` | `generateCustomScenario (L1676)` | thinking:medium, maxTok:12288 |
 | `js/vocab.js:L438` | `callGeminiJSON` | `restockFromGemini (L384)` | thinking:low, profile:feedback, maxTok:8192 |
-| `js/writing_coach.js:L345` | `callGeminiJSON` | `gradeEssayWithAI (L306)` | profile:feedback, maxTok:4096 |
+| `js/writing_coach.js:L347` | `callGeminiJSON` | `gradeEssayWithAI (L306)` | profile:feedback, maxTok:4096 |
 
 ## 4. 三方欄位契約矩陣（Producer ⇄ Validator ⇄ Consumer）
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Consumer (UI) | 備註 |
 |---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ L814 | ✓ L505 | ✓ L1948 | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ L814 | ✓ L513 | ✓ L1953 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ L812 | ✓ L1261 | ✓ L1471 | 物件鍵 A/B（週末才是陣列） |
-| Listening（平日） | `xray_highlights[].note_zh` | ✓ L815 | ✓ L496 | ✓ L2623 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ L810 | ✓ L522 | ✓ L2636 | 連音提示（搭配 sound_hint） |
-| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ L681 | ✓ L210 | ✓ L334 | 0-based 選擇題索引 |
-| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ L907 | ✓ L953 | ✓ L192 | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ L751 | ✓ L350 | ✓ L2528 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ L792 | ✓ L253 | ✓ L558 | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L738 | ✓ L541 | ✓ L458 | Role B 必填情緒提示與反直譯提示 |
-| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ L751 | ✓ L401 | ✓ L425 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ L827 | ✓ L507 | ✓ L1948 | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ L827 | ✓ L515 | ✓ L1953 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ L825 | ✓ L1263 | ✓ L1471 | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `xray_highlights[].note_zh` | ✓ L828 | ✓ L498 | ✓ L2623 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ L823 | ✓ L524 | ✓ L2636 | 連音提示（搭配 sound_hint） |
+| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ L691 | ✓ L212 | ✓ L334 | 0-based 選擇題索引 |
+| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ L920 | ✓ L955 | ✓ L192 | 長篇精聽獨立 schema（陣列型 speakers） |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ L761 | ✓ L352 | ✓ L2528 | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ L802 | ✓ L255 | ✓ L558 | 讀後轉說鷹架與雙軌範文 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L748 | ✓ L543 | ✓ L458 | Role B 必填情緒提示與反直譯提示 |
+| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ L761 | ✓ L403 | ✓ L427 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
 
@@ -165,7 +165,7 @@
 - DTChunkSRS: daily quota (8 new / 30 review) and >100 backlog pauses new cards (L120)
 - DTCore: mergeBackupPayload idempotency + Bug 1 grammarStats Gist sync fix (L153)
 
-### `tests/phase3_4_5_full_loop.test.mjs` (357 lines)
+### `tests/phase3_4_5_full_loop.test.mjs` (379 lines)
 - R2: active recall loose contraction matching & recall_drills validator (L86)
 - R3: grammar_drills 100% union coverage and item validation (L121)
 - A2/A3: DTWriting tier rubrics, upgraded anti-hallucination (ellipsis, typo-snap, short-word block) & calibrated essays (L159)
@@ -173,6 +173,7 @@
 - DTChunkSRS: real daily quota cap across sessions & clean overrideLastGrade rollback (L249)
 - Wave CEFR + Bug 2 fix (reviewWords/B2+/C1 ranges) + irregular/phrasal inflection + R4 distinct e_ref (L275)
 - Weekend W5 validators (match_heading, multi_passage, ielts_monologue) & blank grading bug fix (L321)
+- Dual-track grammar: G01-G27 + M01-M03 unified lookup, dynamic validation & summary denominator (L358)
 
 ### `tests/phase6_strategy_layer.test.mjs` (292 lines)
 - 1. data/exam_specs.json and data/strategy_cards.json (20 original cards) meet all structural rules (L78)

@@ -1355,7 +1355,7 @@ Return strict JSON ONLY:
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-3">
                 <span class="text-xs font-bold" style="color:var(--accent-hover);">🧩 文法句型（${totalShownGrammar} 筆）</span>
-                <button type="button" onclick="window.DTGrammar?.open('map')" class="btn-press text-[11px] font-semibold hover:underline" style="color:var(--muted);">🗺️ 查看 24 節點文法地圖 →</button>
+                <button type="button" onclick="window.DTGrammar?.open('map')" class="btn-press text-[11px] font-semibold hover:underline" style="color:var(--muted);">🗺️ 查看 ${(C().GRAMMAR_MASTER_NODES || []).length || 27} 節點文法地圖 →</button>
               </div>
               <input type="text" value="${C().escapeAttr(searchQuery)}" oninput="DTVocab.setSearch(this.value)" placeholder="搜尋公式、原句或錯句..." class="dt-field h-8 px-3 text-xs outline-none w-48" />
             </div>
@@ -1395,7 +1395,7 @@ Return strict JSON ONLY:
             ` : `
               <div class="v5-card p-8 text-center text-sm lg:col-span-2 space-y-3" style="color:var(--muted);">
                 <div>尚未收藏文法句型或錯句。在精讀「+ 收藏此長難句複習」、精聽或口說練習中即可累積！</div>
-                <button type="button" onclick="window.DTGrammar?.open('map')" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--accent);">🗺️ 前往 24 節點文法總地圖開啟特訓</button>
+                <button type="button" onclick="window.DTGrammar?.open('map')" class="btn-press px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--accent);">🗺️ 前往 ${(C().GRAMMAR_MASTER_NODES || []).length || 27} 節點文法總地圖開啟特訓</button>
               </div>
             `}
           </div>

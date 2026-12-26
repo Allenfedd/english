@@ -10,6 +10,8 @@ window.DTGrammar = (() => {
   let activeTab = 'map'; // 'map' | 'drill' | 'surgery' | 'radar'
   let mapFilter = 'ALL'; // 'ALL' | 'lv1' | 'toeic' | 'ielts' | 'blindspot'
   let selectedNodeId = 'G01';
+  let microExpanded = false;
+  let focusedMicroId = null;
   let nodeQuizState = {}; // nodeId -> { picked, correct }
   let selectedTag = '#詞性與語態';
   let lessonQuizState = {}; // `${tag}_${idx}` -> { picked, correct }
@@ -558,11 +560,18 @@ window.DTGrammar = (() => {
     C().hideToast?.();
     const reqTab = tab === 'lessons' ? 'map' : (tab || 'map');
     activeTab = ['map', 'drill', 'surgery', 'radar'].includes(reqTab) ? reqTab : 'map';
-    if (focusTag && /^G(0[1-9]|1[0-9]|2[0-4])$/i.test(String(focusTag).trim())) {
+    if (focusTag && C().isValidGrammarId?.(focusTag)) {
       const nid = String(focusTag).trim().toUpperCase();
-      selectedNodeId = nid;
-      C().markGrammarNodeConcept?.(nid);
-      if (activeTab === 'drill') startDrill(nid, false);
+      const targetNode = C().getGrammarNodeById?.(nid) || C().getGrammarNode?.(nid);
+      if (targetNode?.track === 'micro') {
+        microExpanded = true;
+        focusedMicroId = nid;
+      } else {
+        focusedMicroId = null;
+        selectedNodeId = nid;
+        C().markGrammarNodeConcept?.(nid);
+        if (activeTab === 'drill') startDrill(nid, false);
+      }
     } else {
       if (focusTag && LESSONS[focusTag]) selectedTag = focusTag;
       if (activeTab === 'drill') startDrill(focusTag || 'ALL', false);
@@ -925,9 +934,9 @@ Return strict JSON:
   function startDrill(tagFilter = selectedTag, useSavedTag = true) {
     clearDrillTimer();
     const rawFilter = useSavedTag ? selectedTag : tagFilter;
-    const isNode = /^G(0[1-9]|1[0-9]|2[0-4])$/i.test(String(rawFilter || '').trim());
+    const isNode = Boolean(C().isValidGrammarId?.(rawFilter));
     if (isNode) {
-      const node = C().getGrammarNode?.(rawFilter);
+      const node = C().getGrammarNodeById?.(rawFilter) || C().getGrammarNode?.(rawFilter);
       const nodeItem = node?.quiz ? [{
         id: 'node_' + node.id,
         nodeId: node.id,
@@ -1341,10 +1350,11 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
       ` : ''}
     `;
 
+    const masterNodes = C().GRAMMAR_MASTER_NODES || [];
     const tabsHtml = `
       <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl border text-xs" style="background:var(--elevated);border-color:var(--border);">
         ${[
-          { id: 'map', lbl: '24節點總地圖' },
+          { id: 'map', lbl: `${masterNodes.length || 27}節點總地圖` },
           { id: 'drill', lbl: '專項秒殺' },
           { id: 'surgery', lbl: '手術/合併' },
           { id: 'radar', lbl: '弱點雷達' }
@@ -1359,9 +1369,9 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     let contentHtml = '';
 
     if (activeTab === 'map') {
-      const nodes = C().GRAMMAR_MASTER_NODES || [];
+      const nodes = masterNodes;
       const mapState = C().getGrammarMapState ? C().getGrammarMapState() : {};
-      const sum = C().getGrammarMapSummary ? C().getGrammarMapSummary() : { total: 24, output: 0, input: 0, concept: 0, unseen: 24, blindspot: 0 };
+      const sum = C().getGrammarMapSummary ? C().getGrammarMapSummary() : { total: nodes.length || 27, output: 0, input: 0, concept: 0, unseen: nodes.length || 27, blindspot: 0 };
 
       const filteredNodes = nodes.filter(n => {
         const st = mapState[n.id] || { status: 'unseen', blindspot: false };
@@ -1372,7 +1382,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
         return true;
       });
 
-      const activeNode = C().getGrammarNode?.(selectedNodeId) || filteredNodes[0] || nodes[0];
+      const activeNode = nodes.find(n => n.id === selectedNodeId) || filteredNodes[0] || nodes[0];
       const activeSt = activeNode && C().getGrammarNodeState ? C().getGrammarNodeState(activeNode.id) : { status: 'unseen', inputCount: 0, outputCount: 0, blindspot: false };
       const qState = activeNode ? nodeQuizState[activeNode.id] : null;
 
@@ -1385,8 +1395,8 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
 
       const levels = [
         { lv: 1, title: 'Lv.1 英文總文法句型（G01–G08）' },
-        { lv: 2, title: 'Lv.2 多益精準考點（G09–G16）' },
-        { lv: 3, title: 'Lv.3 雅思高分結構（G17–G24）' }
+        { lv: 2, title: 'Lv.2 多益精準考點（G09–G16, G25）' },
+        { lv: 3, title: 'Lv.3 雅思高分結構（G17–G24, G26–G27）' }
       ];
 
       const gridHtml = levels.map(sec => {
@@ -1535,11 +1545,40 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
         </div>
       ` : '';
 
+      const microNodes = C().MICRO_TRAP_NODES || [];
+      const errEntries = (C().getErrorLog?.()?.entries) || [];
+      const microSectionHtml = microNodes.length ? `
+        <details ${microExpanded ? 'open' : ''} class="v5-elevated p-3 border rounded-2xl" style="border-color:rgba(245,158,11,0.32);background:rgba(245,158,11,0.05);">
+          <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style="color:var(--warning);">
+            <span>🛡️ 防扣分微觀地雷（M01–M03）</span>
+            <span class="text-[11px] font-normal" style="color:var(--muted);">獨立於 ${nodes.length} 節點進度 · 專供寫作抓錯與速查</span>
+          </summary>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            ${microNodes.map(m => {
+              const hitCount = errEntries.filter(e => String(e?.grammar_id || '').toUpperCase() === m.id).length;
+              const isFocused = focusedMicroId === m.id;
+              return `
+                <div class="rounded-xl p-3 space-y-2 border transition-colors" style="background:${isFocused ? 'rgba(245,158,11,0.12)' : 'var(--card)'};border-color:${isFocused ? 'var(--warning)' : 'var(--border)'};${isFocused ? 'box-shadow:0 0 0 1px rgba(245,158,11,0.4);' : ''}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold" style="color:var(--fg);">${C().escapeHtml(m.id)} · ${C().escapeHtml(m.title)}</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" style="background:${hitCount ? 'rgba(248,113,113,0.16)' : 'rgba(255,255,255,0.06)'};color:${hitCount ? 'var(--error)' : 'var(--muted)'};">錯題 ${hitCount}</span>
+                  </div>
+                  <div class="font-en text-[11px] leading-snug" style="color:var(--accent-hover);">${C().escapeHtml(m.formula)}</div>
+                  <ul class="space-y-1 text-[11px] leading-relaxed list-disc pl-4" style="color:var(--fg-soft);">
+                    ${(m.traps || []).map(t => `<li>${C().escapeHtml(t)}</li>`).join('')}
+                  </ul>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </details>
+      ` : '';
+
       contentHtml = `
         <div class="space-y-3.5">
           <div class="v5-elevated p-3 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold" style="color:var(--fg);">24 節點文法總進度</span>
+              <span class="font-bold" style="color:var(--fg);">${nodes.length} 節點文法總進度</span>
               <div class="flex flex-wrap items-center gap-2 text-[11px]">
                 <span style="color:var(--success);">已掌握 ${sum.output}</span>
                 <span style="color:var(--warning);">實戰中 ${sum.input}</span>
@@ -1572,6 +1611,8 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
             <div class="lg:col-span-7 space-y-3.5">${gridHtml}</div>
             <div class="lg:col-span-5">${diagPanelHtml}</div>
           </div>
+
+          ${microSectionHtml}
         </div>
       `;
     } else if (activeTab === 'lessons') {
@@ -1982,7 +2023,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
   }
 
   function answerMapNodeQuiz(nodeId, picked) {
-    const node = C().getGrammarNode?.(nodeId);
+    const node = C().getGrammarNodeById?.(nodeId) || C().getGrammarNode?.(nodeId);
     if (!node || !node.quiz) return;
     const correct = picked === node.quiz.ans;
     nodeQuizState[nodeId] = { picked, correct };
@@ -1991,7 +2032,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
   }
 
   function launchMissionToModule(nodeId, targetModule) {
-    const node = C().getGrammarNode?.(nodeId);
+    const node = C().getGrammarNodeById?.(nodeId) || C().getGrammarNode?.(nodeId);
     if (!node) return;
     C().markGrammarNodeConcept?.(node.id);
     C().setActiveGrammarMission?.({

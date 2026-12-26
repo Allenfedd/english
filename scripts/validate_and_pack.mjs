@@ -9,9 +9,11 @@ const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
 const PACKS_DIR = path.join(ROOT, 'data', 'packs');
 const SEED_PATH = path.join(ROOT, 'scripts', 'today_seed.json');
 
-const VALID_GRAMMAR_IDS = new Set(
-  Array.from({ length: 24 }, (_, i) => `G${String(i + 1).padStart(2, '0')}`)
+const VALID_SYNTAX_IDS = new Set(
+  Array.from({ length: 27 }, (_, i) => `G${String(i + 1).padStart(2, '0')}`)
 );
+const VALID_MICRO_IDS = new Set(['M01', 'M02', 'M03']);
+const ALL_VALID_GRAMMAR_IDS = new Set([...VALID_SYNTAX_IDS, ...VALID_MICRO_IDS]);
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -195,7 +197,7 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
     const litParts = String(s.lit_zh || '').split('/');
     assert(litParts.length === s.chunks.length, `${label}.sentences[${si}]: lit_zh '/' count (${litParts.length}) !== chunks.length (${s.chunks.length})`, errors);
     assert(Array.isArray(s.core_idx) && s.core_idx.length > 0 && s.core_idx.length < Math.max(2, s.chunks.length), `${label}.sentences[${si}]: invalid core_idx`, errors);
-    (s.g || []).forEach(gid => assert(VALID_GRAMMAR_IDS.has(gid), `${label}.sentences[${si}]: invalid grammar id ${gid}`, errors));
+    (s.g || []).forEach(gid => assert(ALL_VALID_GRAMMAR_IDS.has(gid), `${label}.sentences[${si}]: invalid grammar id ${gid}`, errors));
   });
 
   // R10: derived word count check
@@ -402,7 +404,7 @@ function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
   const union = new Set();
   for (const mod of ['readings', 'listenings', 'dramas']) {
     (packParts?.[mod] || []).forEach(it => {
-      (it?.grammar_ids || []).forEach(gid => { if (VALID_GRAMMAR_IDS.has(gid)) union.add(gid); });
+      (it?.grammar_ids || []).forEach(gid => { if (ALL_VALID_GRAMMAR_IDS.has(gid)) union.add(gid); });
     });
   }
   if (!Array.isArray(grammarDrills) || grammarDrills.length === 0) {
@@ -412,7 +414,7 @@ function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
   const covered = new Set();
   grammarDrills.forEach((gd, gi) => {
     const gl = `grammar_drills[${gi}](${gd?.grammar_id || ''})`;
-    if (!VALID_GRAMMAR_IDS.has(gd?.grammar_id)) {
+    if (!ALL_VALID_GRAMMAR_IDS.has(gd?.grammar_id)) {
       errors.push(`${gl}: invalid grammar_id`);
     } else {
       covered.add(gd.grammar_id);

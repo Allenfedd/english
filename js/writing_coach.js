@@ -318,6 +318,8 @@ Learner Essay (${countWords(essayText)} words):
 ${essayText}
 """
 
+Grammar ID guide for top_fixes[].grammar_id: use G01-G27 for syntax structures, or M01 (articles/countability), M02 (pronoun reference / one-that-other), M03 (preposition meaning / transitivity / to+V-ing).
+
 Output STRICT JSON matching this schema:
 {
   "overall_band_range": [6.0, 6.5],
@@ -393,9 +395,11 @@ Output STRICT JSON matching this schema:
       // Write grounded top_fixes to dt_error_log (using snapped learner span when available)
       (verified.top_fixes || []).forEach(fx => {
         if (fx._grounded && (fx._snapped_wrong_en || fx.wrong_en) && fx.correct_en) {
+          const rawGid = String(fx.grammar_id || '').trim().toUpperCase();
+          const validGid = rawGid && (C().isValidGrammarId ? C().isValidGrammarId(rawGid) : true) ? rawGid : null;
           C().recordErrorLogEntry?.({
             kind: fx.kind || 'grammar',
-            grammar_id: fx.grammar_id || null,
+            grammar_id: validGid,
             wrong_en: fx._snapped_wrong_en || fx.wrong_en,
             correct_en: fx.correct_en,
             origin: { module: 'writing', ref: prompt.id }
@@ -519,8 +523,15 @@ Output STRICT JSON matching this schema:
           </select>
           ${tier.id === '10m_peel' ? `
             <select onchange="DTWriting.setBoundGrammar(this.value)" class="rounded-xl px-3 py-2 outline-none" style="background:var(--elevated);color:var(--fg);">
-              <option value="">（選填）綁定目標文法節點 G01–G24</option>
-              ${(C().GRAMMAR_MASTER_NODES || []).map(n => `<option value="${n.id}" ${boundGrammarId === n.id ? 'selected' : ''}>${n.id} · ${C().escapeHtml(n.title)}</option>`).join('')}
+              <option value="">（選填）綁定目標文法節點 G / M</option>
+              <optgroup label="句法加分骨架（G01–G${String((C().GRAMMAR_MASTER_NODES || []).length || 27).padStart(2, '0')}）">
+                ${(C().GRAMMAR_MASTER_NODES || []).map(n => `<option value="${n.id}" ${boundGrammarId === n.id ? 'selected' : ''}>${n.id} · ${C().escapeHtml(n.title)}</option>`).join('')}
+              </optgroup>
+              ${(C().MICRO_TRAP_NODES || []).length ? `
+                <optgroup label="防扣分微觀地雷（M01–M03）">
+                  ${(C().MICRO_TRAP_NODES || []).map(n => `<option value="${n.id}" ${boundGrammarId === n.id ? 'selected' : ''}>${n.id} · ${C().escapeHtml(n.title)}</option>`).join('')}
+                </optgroup>
+              ` : ''}
             </select>
           ` : `
             <div class="rounded-xl px-3 py-2 flex items-center justify-between" style="background:var(--elevated);color:var(--muted);">

@@ -354,3 +354,25 @@ test('Weekend W5 validators (match_heading, multi_passage, ielts_monologue) & bl
   validateLongListening(ll, 0, llErrs);
   assert.equal(llErrs.length, 0, `Expected 0 W5 listening errors, got: ${llErrs}`);
 });
+
+test('Dual-track grammar: G01-G27 + M01-M03 unified lookup, dynamic validation & summary denominator', () => {
+  const { window } = createFullBrowserEnv();
+  const Core = window.DTCore;
+
+  assert.equal(Core.GRAMMAR_MASTER_NODES.length, 27);
+  assert.equal(Core.MICRO_TRAP_NODES.length, 3);
+  assert.equal(Core.ALL_GRAMMAR_NODES.length, 30);
+  assert.equal(Core.getGrammarMapSummary().total, 27, 'M01-M03 must not inflate G-track progress denominator');
+
+  assert.equal(Core.isValidGrammarId('G27'), true);
+  assert.equal(Core.isValidGrammarId('M01'), true);
+  assert.equal(Core.isValidGrammarId('m03'), true);
+  assert.equal(Core.isValidGrammarId('G28'), false);
+  assert.equal(Core.isValidGrammarId('M04'), false);
+
+  const m03 = Core.getGrammarNodeById('M03');
+  assert.ok(m03 && m03.track === 'micro' && m03.title.includes('介係詞'));
+  assert.equal(Core.getGrammarNode('M01')?.id, 'M01');
+  assert.deepEqual(Array.from(Core.normalizeGrammarIds(['g13', 'M02', 'g27', 'G99', 'm02'])), ['G13', 'M02', 'G27']);
+});
+

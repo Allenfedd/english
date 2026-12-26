@@ -2795,7 +2795,7 @@ window.DTCore = (() => {
       logicZh: '中文都翻成「雖然／因為／在…期間」，但英文嚴格區分後方接「完整子句（有主詞動詞）」還是「名詞片語」。看懂空格後方有沒有動詞就秒解。',
       wrongEn: 'Despite the budget was cut, the team delivered.',
       rightEn: 'Despite the budget cut, the team delivered.',
-      trapNoteZh: '高頻對照組：despite / in spite of vs. although；during vs. while；due to / because of vs. because / since。',
+      trapNoteZh: '高頻對照組：despite / in spite of vs. although；during vs. while；due to / because of vs. because / since。介係詞語意、誤加介係詞與 to + V-ing 搭配請見微觀地雷 M03。',
       quiz: { q: '_____ several minor delays, the construction wrapped up ahead of schedule.', opts: ['Although', 'Even though', 'Despite', 'Whereas'], ans: 'Despite', tip: '空格後方為名詞片語 several minor delays（無動詞），須選介係詞 Despite。' }
     },
     {
@@ -2809,13 +2809,13 @@ window.DTCore = (() => {
       quiz: { q: 'Eastern branches saw flat sales, _____ western outlets posted a 20% gain.', opts: ['despite', 'whereas', 'however', 'during'], ans: 'whereas', tip: '前後皆為完整子句且中間僅有逗號，須用對比連接詞 whereas（however 無法單獨連接兩子句）。' }
     },
     {
-      id: 'G13', level: 2, levelLabel: 'Lv.2 多益專攻', title: '條件句與商務假設省略',
-      examTags: ['🎯 多益必考'], isToeic: true, isIelts: false, vaultTag: '#因果與條件假設',
-      formula: 'Should you need... (= If you should need...) ｜ recommend/require that S + (should) + V原形',
-      logicZh: '商務書信常把 If 拿掉並將 should 提前倒裝，語氣立刻變正式；另外在「建議／要求」類動詞後的 that 子句，動詞必須保持原形。',
-      wrongEn: 'HR requires that every intern submits a weekly log.',
-      rightEn: 'HR requires that every intern submit a weekly log.',
-      trapNoteZh: '微盲點：require / recommend / suggest / insist that S + V原形（省略 should，第三人稱單數也不加 -s）。',
+      id: 'G13', level: 2, levelLabel: 'Lv.2 多益專攻', title: '條件句與要求／建議假設語氣',
+      examTags: ['🎯 多益必考', '🏆 雅思 7.0+'], isToeic: true, isIelts: true, vaultTag: '#因果與條件假設',
+      formula: 'Should you need... ｜ 觸發字(suggest/insist/essential/imperative/requirement) + that S + (not) V原形 / be p.p.',
+      logicZh: '商務書信常省略 If 將 should 提前倒裝；另外在要求／建議類動詞、形容詞（essential/vital/imperative/crucial）或名詞（recommendation/requirement）後的 that 子句，動詞必須保持原形，不受主詞單複數或過去式影響。',
+      wrongEn: 'HR requires that every intern submits a weekly log; she suggested he doesn\'t rush.',
+      rightEn: 'It is imperative that all data be encrypted and that the team not rush launch.',
+      trapNoteZh: '微盲點：否定直接用 not + 原形（禁加 doesn\'t/didn\'t）；被動用 (not) + be + p.p.。',
       quiz: { q: '_____ you require any further assistance, please contact our support desk.', opts: ['If', 'Should', 'Were', 'Had'], ans: 'Should', tip: '後方條件句用原形動詞 require 且為真實未來條件，If you should require 省略 if 倒裝為 Should you require。' }
     },
     {
@@ -2859,13 +2859,13 @@ window.DTCore = (() => {
       quiz: { q: '_____ public transit subsidies often encourages commuters to leave cars at home.', opts: ['Expand', 'Expanding', 'Expanded', 'To expanding'], ans: 'Expanding', tip: '句子需要名詞化的主詞片語，用動名詞 Expanding 當主詞接單數動詞 encourages。' }
     },
     {
-      id: 'G18', level: 3, levelLabel: 'Lv.3 雅思高分', title: '分詞構句與關係子句簡化',
+      id: 'G18', level: 3, levelLabel: 'Lv.3 雅思高分', title: '分詞構句、獨立結構與 with 附帶狀況',
       examTags: ['🏆 雅思 7.0+'], isToeic: false, isIelts: true, vaultTag: '#分詞與名詞化精簡',
-      formula: 'V-ing / p.p. + ..., S + V ｜ N + V-ing / p.p.（省略 who/which is）',
-      logicZh: '把重複的主詞與關代拆掉，留下最精煉的 V-ing（主動／造成結果）或 p.p.（被動／背景驅動），能大幅拉高長句資訊密度。',
-      wrongEn: 'Because the market was driven by AI, it grew rapidly.',
-      rightEn: 'Driven largely by AI adoption, the market expanded rapidly.',
-      trapNoteZh: '使用句首分詞構句時，後方主要子句的主詞必須就是該分詞動作的發出者或承受者，避免懸垂分詞錯位。',
+      formula: 'V-ing / p.p., S + V ｜ S1 + V-ing/p.p., S2 + V2 ｜ With + O + V-ing / p.p. / adj. / 介片',
+      logicZh: '同主詞省略主詞留下 V-ing/p.p.；若前後主詞不同，保留各自的主詞成為「獨立分詞構句」（Weather permitting / The contract having been signed），或用 With + O + 狀態補充大環境背景。',
+      wrongEn: 'With inflation remained high, households cut spending.',
+      rightEn: 'With inflation remaining stubbornly high, households cut discretionary spending.',
+      trapNoteZh: '句首分詞構句須確保主詞一致避免懸垂分詞；主詞不同時務必補上各自 S1，或改用 With + O + V-ing/p.p.。',
       quiz: { q: '_____ in downtown Taipei, the coworking space attracts freelancers from across Asia.', opts: ['Locating', 'Located', 'To locate', 'Locate'], ans: 'Located', tip: '主詞 the coworking space 與 locate 為被動關係（座落於），故用過去分詞 Located。' }
     },
     {
@@ -2927,12 +2927,95 @@ window.DTCore = (() => {
       rightEn: 'Not that I mind, mind you—come to think of it, we should double-check.',
       trapNoteZh: '口說流暢關鍵在於「邊想邊銜接」：用 Come to think of it（話說回來）、Mind you（不過話說回來）爭取思考時間而不冷場。',
       quiz: { q: 'The café was pricey. _____, the espresso was worth every cent.', opts: ['Mind you', 'Whereby', 'Despite', 'In order that'], ans: 'Mind you', tip: '口語中用來補充「不過說真的／話雖如此」的轉折話語標記，選 Mind you 最道地。' }
+    },
+    {
+      id: 'G25', level: 2, levelLabel: 'Lv.2 多益專攻', title: '間接引語與時態一致',
+      examTags: ['🎯 多益', '🏆 雅思'], isToeic: true, isIelts: true, vaultTag: '#時態與完成式時間軸',
+      formula: 'S + stated/argued (過去式) + that + 從屬子句時態往過去退一格（真理／現況／現在式引述例外）',
+      logicZh: '轉述他人說法時，若主要動詞為過去式（said/stated/found），子句原則上須退一格（V→V-ed、V-ed/have p.p.→had p.p.、will→would）。但遇到普遍真理、至今成立的現況、或主要動詞用現在式／完成式引述研究時，不需退格。',
+      wrongEn: 'The CEO stated that the firm achieved record growth and will expand next year.',
+      rightEn: 'The CEO stated that the firm had achieved record growth and would expand into Europe.',
+      trapNoteZh: '三大不退格例外：1) 客觀真理（chronic stress impairs memory）；2) 至今現況（works in Taipei）；3) 現在式引述研究（Recent findings suggest...）。',
+      quiz: { q: 'The study confirmed that chronic stress _____ memory retention over time.', opts: ['impaired', 'impairs', 'had impaired', 'would impair'], ans: 'impairs', tip: '客觀科學事實屬於不需退格例外，維持現在簡單式 impairs。' }
+    },
+    {
+      id: 'G26', level: 3, levelLabel: 'Lv.3 雅思高分', title: '同位語與同位語子句',
+      examTags: ['🏆 雅思 7.5+'], isToeic: false, isIelts: true, vaultTag: '#分詞與名詞化精簡',
+      formula: 'N, 同位語名詞片語, + V ｜ 抽象名詞(fact/belief/notion/concern/evidence) + that + 完整子句',
+      logicZh: '同位語直接把補充名詞放在旁側省去 who/which is，拉高資訊密度；同位語子句用 that 連接主詞動詞齊全的完整句子來解釋抽象名詞內容。',
+      wrongEn: 'There is mounting evidence which early intervention improves outcomes.',
+      rightEn: 'There is mounting evidence that early intervention significantly improves outcomes.',
+      trapNoteZh: '鐵律：抽象名詞後的同位語子句連接詞必須用 that，不可改用 which，且後方必須是完整句子。',
+      quiz: { q: 'The belief _____ remote work always lowers output has been challenged by recent data.', opts: ['which', 'that', 'what', 'whose'], ans: 'that', tip: 'belief 後接完整子句 remote work always lowers output，為同位語子句，必選 that。' }
+    },
+    {
+      id: 'G27', level: 3, levelLabel: 'Lv.3 雅思高分', title: '插入語與語氣限定',
+      examTags: ['🏆 雅思 7.5+'], isToeic: false, isIelts: true, vaultTag: '#語氣與情態分寸',
+      formula: 'S, while well-intentioned / to a large extent / if not impossible, + V',
+      logicZh: '把讓步、程度評論或語氣遞進安插在主詞與動詞之間，能精準控制論點分寸並展現成熟議論文節奏。',
+      wrongEn: 'This policy although well-intentioned it fails to solve the root cause.',
+      rightEn: 'This policy, while well-intentioned, fails to address the structural root cause.',
+      trapNoteZh: '插入語前後以成對逗號隔離，不可在插入語後方多補重複代名詞（it）；看懂主句時可先跳過插入語抓真主詞＋真動詞。',
+      quiz: { q: 'AI tools, _____ a large extent, augment rather than replace human judgment.', opts: ['in', 'to', 'on', 'at'], ans: 'to', tip: '固定插入程度片語為 to a large extent（在很大程度上）。' }
     }
   ];
 
-  function getGrammarNode(nodeId) {
+  const MICRO_TRAP_NODES = [
+    {
+      id: 'M01',
+      track: 'micro',
+      title: '冠詞與名詞可數性',
+      badge: '防扣分 M01',
+      formula: 'a/an（首次泛指單數）｜ the（已知／後有明確限定）｜ 零冠詞（複數／不可數泛指）',
+      traps: [
+        '超高頻不可數（禁加 a/an 或 -s）：equipment, information, advice, feedback, research, evidence, progress, furniture, luggage, homework, software',
+        '集合名詞 staff 搭複數動詞（The staff are...），不加 -s；單一員工用 a staff member',
+        '同字不同意：experience（經驗／一次經歷）、paper（紙張／論文）、work（工作／作品）',
+        '數量詞：a number of + 複數動詞 vs. the number of + 單數動詞；few/little（幾乎沒有）vs. a few/a little（有一些）'
+      ]
+    },
+    {
+      id: 'M02',
+      track: 'micro',
+      title: '代名詞指代與一致性',
+      badge: '防扣分 M02',
+      formula: 'This + 抽象摘要名詞 ｜ one/ones（泛指可數）vs. that/those（特指 + 介片）',
+      traps: [
+        '避免孤立 This / It 回指整句複雜概念，改用 This widening gap / This trend 鎖定焦點',
+        '比較句替代：泛指可數用 one/ones；特指名詞（常接 of / in）單數或不可數用 that，複數用 those',
+        '四分法：another（無範圍再一個）、the other（兩者中另一個）、others（無範圍其他一些）、the others（限定範圍剩下全部）'
+      ]
+    },
+    {
+      id: 'M03',
+      track: 'micro',
+      title: '介係詞語意與固定搭配',
+      badge: '防扣分 M03',
+      formula: 'by（截止點完成）vs. until（持續到）｜ in（多久後）vs. within（範圍內）｜ to + V-ing',
+      traps: [
+        '及物動詞直接接受詞，禁多加介係詞：discuss (about)、emphasize (on)、approach (to)、reach (to)、address (to)、marry (with)',
+        '因果方向勿顛倒：result in（導致結果）vs. result from（起因於）',
+        '介係詞 to 後接 V-ing / N：be dedicated to、contribute to、object to、be accustomed to、lead to、look forward to',
+        '職場學術高頻：comply with、attribute A to B、cope with、differ from'
+      ]
+    }
+  ];
+
+  const ALL_GRAMMAR_NODES = [...GRAMMAR_MASTER_NODES, ...MICRO_TRAP_NODES];
+  const ALL_GRAMMAR_ID_SET = new Set(ALL_GRAMMAR_NODES.map(n => n.id));
+
+  function getGrammarNodeById(nodeId) {
     const id = String(nodeId || '').trim().toUpperCase();
-    return GRAMMAR_MASTER_NODES.find(n => n.id === id) || null;
+    return ALL_GRAMMAR_NODES.find(n => n.id === id) || null;
+  }
+
+  function isValidGrammarId(nodeId) {
+    const id = String(nodeId || '').trim().toUpperCase();
+    return ALL_GRAMMAR_ID_SET.has(id);
+  }
+
+  function getGrammarNode(nodeId) {
+    return getGrammarNodeById(nodeId);
   }
 
   function normalizeGrammarIds(rawIds) {
@@ -2941,7 +3024,7 @@ window.DTCore = (() => {
     const out = [];
     rawIds.forEach(raw => {
       const id = String(raw || '').trim().toUpperCase();
-      if (/^G(0[1-9]|1[0-9]|2[0-4])$/.test(id) && !seen.has(id)) {
+      if (isValidGrammarId(id) && !seen.has(id)) {
         seen.add(id);
         out.push(id);
       }
@@ -5244,6 +5327,10 @@ window.DTCore = (() => {
     renderVocabCard,
     renderGrammarPatternCard,
     GRAMMAR_MASTER_NODES,
+    MICRO_TRAP_NODES,
+    ALL_GRAMMAR_NODES,
+    getGrammarNodeById,
+    isValidGrammarId,
     getGrammarNode,
     normalizeGrammarIds,
     getGrammarMapState,

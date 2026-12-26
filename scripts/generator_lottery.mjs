@@ -24,7 +24,7 @@ export function normalizeKey(str) {
     .replace(/\s+/g, ' ');
 }
 
-const GRAMMAR_NODES = [
+const SYNTAX_GRAMMAR_NODES = [
   { id: 'G01', title: '五大基本骨架與受詞補語', level: 'Lv.1' },
   { id: 'G02', title: '基礎時態與進行式畫面感', level: 'Lv.1' },
   { id: 'G03', title: '完成式時間軸 (have/had + p.p.)', level: 'Lv.1' },
@@ -37,19 +37,29 @@ const GRAMMAR_NODES = [
   { id: 'G10', title: '長修飾語下的主詞動詞一致', level: 'Lv.2' },
   { id: 'G11', title: '介係詞 vs. 連接詞陷阱', level: 'Lv.2' },
   { id: 'G12', title: '讓步與對比結構 (While / Whereas)', level: 'Lv.2' },
-  { id: 'G13', title: '條件句與商務假設省略', level: 'Lv.2' },
+  { id: 'G13', title: '條件句與要求／建議假設語氣', level: 'Lv.2' },
   { id: 'G14', title: '比較級、倍數與程度修飾', level: 'Lv.2' },
   { id: 'G15', title: '分詞形容詞與使役動詞', level: 'Lv.2' },
   { id: 'G16', title: '平行結構與對等連接詞', level: 'Lv.2' },
   { id: 'G17', title: '動名詞片語當主詞與名詞化', level: 'Lv.3' },
-  { id: 'G18', title: '分詞構句與關係子句簡化', level: 'Lv.3' },
+  { id: 'G18', title: '分詞構句、獨立結構與 with 附帶狀況', level: 'Lv.3' },
   { id: 'G19', title: '非真實假設與遺憾語氣', level: 'Lv.3' },
   { id: 'G20', title: '學術與職場委婉語氣 (Hedging)', level: 'Lv.3' },
   { id: 'G21', title: '強調句與修辭焦點', level: 'Lv.3' },
   { id: 'G22', title: '否定副詞與強調倒裝', level: 'Lv.3' },
   { id: 'G23', title: '進階關係詞與長句銜接', level: 'Lv.3' },
-  { id: 'G24', title: '口語自然省略與話語標記', level: 'Lv.3' }
+  { id: 'G24', title: '口語自然省略與話語標記', level: 'Lv.3' },
+  { id: 'G25', title: '間接引語與時態一致', level: 'Lv.2' },
+  { id: 'G26', title: '同位語與同位語子句', level: 'Lv.3' },
+  { id: 'G27', title: '插入語與語氣限定', level: 'Lv.3' }
 ];
+const MICRO_TRAP_NODES = [
+  { id: 'M01', title: '冠詞與名詞可數性', level: 'Micro' },
+  { id: 'M02', title: '代名詞指代與一致性', level: 'Micro' },
+  { id: 'M03', title: '介係詞語意與固定搭配', level: 'Micro' }
+];
+const GRAMMAR_NODES = SYNTAX_GRAMMAR_NODES; // 例行句型輪抽只抽 G01–G27
+const ALL_GRAMMAR_NODES = [...SYNTAX_GRAMMAR_NODES, ...MICRO_TRAP_NODES];
 
 const ACCENT_PAIRS = SHARED_MATRIX.ACCENT_CULTURE_PAIRS || [];
 const REGIONAL_IDIOM_POOLS = SHARED_MATRIX.REGIONAL_EXPR_BANK || {};
@@ -365,7 +375,7 @@ function main() {
   }
 
   const activeUnit = !isWeekend ? ledger.plannedQueue[0] : null;
-  const resolveGrammarById = (id, fallback) => GRAMMAR_NODES.find(n => n.id === id) || fallback;
+  const resolveGrammarById = (id, fallback) => ALL_GRAMMAR_NODES.find(n => n.id === id) || fallback;
   const pickedGrammar = activeUnit && Array.isArray(activeUnit.grammarIds) && activeUnit.grammarIds.length >= 4
     ? activeUnit.grammarIds.slice(0, 4).map((id, i) => resolveGrammarById(id, grammarPool[i % grammarPool.length]))
     : pickRandom(grammarPool, 4);
@@ -794,6 +804,9 @@ ${briefSummaryLines}
      - \`casual\`: 2 short spoken sentences (\`<= 14\` words each) using everyday conversational moves (e.g. \`["直覺反應", "生活例子"]\`).
      - \`exam\`: 2–3 structured formal sentences (**28–50 words total**) using real analytical moves (e.g. \`["讓步", "核心觀點", "機制/後果"]\`)—NOT a word-for-word synonym swap of \`casual\`. Every phrase listed in \`used_collocations\` MUST actually appear inside \`models.exam.en\`.
 ${inputThemeBlock ? `7. ${inputThemeBlock}` : ''}
+8. **GRAMMAR TAGGING DISCIPLINE (\`G01–G27\` vs \`M01–M03\`)**:
+   - \`sentences[].g\` defaults to **syntax structures \`G01–G27\`** ONLY (0–2 most salient per sentence).
+   - Add **\`M01\`** (articles/countability), **\`M02\`** (pronoun reference/\`one\` vs \`that\`), or **\`M03\`** (preposition meaning/transitivity/\`to + V-ing\`) **only** when a high-value, counter-intuitive trap appears (e.g. *This widening gap*, *contribute to V-ing*, *a number of*). Do NOT spam \`M01–M03\` on routine articles/prepositions.
 
 ${readingPrompts}
 

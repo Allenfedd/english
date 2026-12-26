@@ -17,9 +17,10 @@
 
 ---
 
-## 2. 完整 24 節點文法總地圖（`GRAMMAR_MASTER_NODES`：`G01`–`G24`）
+## 2. 雙軌文法架構：`G01–G27` 句法主軸 + `M01–M03` 防扣分微觀地雷
 
-> 所有 `grammar_ids`、`g`、`grammar_node_id` 必須嚴格使用以下 24 個合法 ID；每個節點追蹤 4 階熟練度（`unseen` → `concept` → `input` → `output`）與實戰盲區（`blindspot`）。
+> - **句法主軸（`GRAMMAR_MASTER_NODES`：`G01`–`G27`）**：用於進度分母、Placement 測驗與每日例行輪抽；每個節點追蹤 4 階熟練度（`unseen` → `concept` → `input` → `output`）與實戰盲區（`blindspot`）。
+> - **微觀地雷軌（`MICRO_TRAP_NODES`：`M01`–`M03`）**：獨立於 27 節點進度之外，專供防扣分速查、`writing_coach.js` 批改歸類與錯題追蹤；統一透過 `getGrammarNodeById(id)` / `isValidGrammarId(id)` 查詢。
 
 | ID | 層級 | 節點標題（`title`） | 核心公式（`formula`） | 預設分類標籤（`vaultTag`） |
 | :--- | :--- | :--- | :--- | :--- |
@@ -33,20 +34,31 @@
 | `G08` | Lv.1 總文法 | 情態助動詞與語氣分寸 | `could / might / would / should + 原形動詞` | `#語氣與情態分寸` |
 | `G09` | Lv.2 多益專攻 | 詞性位置秒判（名／動／形／副） | `限定詞 + [副詞] + [形容詞] + 名詞 ｜ 連綴動詞 + 形容詞` | `#強調與平行結構` |
 | `G10` | Lv.2 多益專攻 | 長修飾語下的主詞動詞一致 | `真主詞 + [介係詞片語 / 關係子句] + 對應單複數動詞` | `#強調與平行結構` |
-| `G11` | Lv.2 多益專攻 | 介係詞 vs. 連接詞陷阱 | `Although / While / Because + [S + V] ｜ Despite / During / Because of + [N / V-ing]` | `#轉折與對比` |
+| `G11` | Lv.2 多益專攻 | 介係詞 vs. 連接詞陷阱 | `Although / While / Because + [S + V] ｜ Despite / During / Because of + [N / V-ing]`（語意與搭配見 `M03`） | `#轉折與對比` |
 | `G12` | Lv.2 多益專攻 | 讓步與對比結構 (`While / Whereas`) | `While / Whereas + 子句 A, 子句 B`（絕不加 `but`） | `#轉折與對比` |
-| `G13` | Lv.2 多益專攻 | 條件句與商務假設省略 | `Should you need... ｜ recommend/require that S + (should) + V原形` | `#因果與條件假設` |
+| `G13` | Lv.2 多益專攻 | 條件句與要求／建議假設語氣 | `Should you need... ｜ 觸發字(動詞/形容詞/名詞) + that S + (not) V原形 / be p.p.` | `#因果與條件假設` |
 | `G14` | Lv.2 多益專攻 | 比較級、倍數與程度修飾 | `much / far / significantly + 比較級 ｜ The + 比較級..., the + 比較級...` | `#強調與平行結構` |
 | `G15` | Lv.2 多益專攻 | 分詞形容詞與使役動詞 | `V-ing（令人…） vs. V-ed（感到…） ｜ make/have/get + O + V / p.p.` | `#因果與條件假設` |
 | `G16` | Lv.2 多益專攻 | 平行結構與對等連接詞 | `not only A but also B ｜ both A and B ｜ A rather than B` | `#強調與平行結構` |
 | `G17` | Lv.3 雅思高分 | 動名詞片語當主詞與名詞化 | `[V-ing + O] + 單數動詞 ｜ 抽象名詞化主詞` | `#分詞與名詞化精簡` |
-| `G18` | Lv.3 雅思高分 | 分詞構句與關係子句簡化 | `V-ing / p.p. + ..., S + V ｜ N + V-ing / p.p.` | `#分詞與名詞化精簡` |
+| `G18` | Lv.3 雅思高分 | 分詞構句、獨立結構與 `with` 附帶狀況 | `V-ing / p.p., S + V ｜ S1 + V-ing/p.p., S2 + V2 ｜ With + O + V-ing/p.p./adj./介片` | `#分詞與名詞化精簡` |
 | `G19` | Lv.3 雅思高分 | 非真實假設與遺憾語氣 | `If S + had + p.p., S + would have + p.p. ｜ I wish S + had + p.p.` | `#因果與條件假設` |
 | `G20` | Lv.3 雅思高分 | 學術與職場委婉語氣 (`Hedging`) | `tend to / is likely to / arguably / to some extent` | `#語氣與情態分寸` |
 | `G21` | Lv.3 雅思高分 | 強調句與修辭焦點 | `It is [焦點] that... ｜ What [主詞做的事] is... ｜ the very + N` | `#強調與平行結構` |
 | `G22` | Lv.3 雅思高分 | 否定副詞與強調倒裝 | `Not only / Rarely / Seldom / Under no circumstances + 助動詞 + S + V` | `#強調與平行結構` |
 | `G23` | Lv.3 雅思高分 | 進階關係詞與長句銜接 | `whereby / in which ｜ 數量詞 + of which / of whom` | `#轉折與對比` |
 | `G24` | Lv.3 雅思口說 | 口語自然省略與話語標記 | `Not that I mind... / Mind you, ... / Come to think of it, ...` | `#語氣與情態分寸` |
+| `G25` | Lv.2 多益專攻 | 間接引語與時態一致 | `S + stated/argued (過去式) + that + 時態退一格`（真理／現況／現在式引述例外） | `#時態與完成式時間軸` |
+| `G26` | Lv.3 雅思高分 | 同位語與同位語子句 | `N, 同位語, + V ｜ 抽象名詞 + that + 完整子句`（禁 `which`） | `#分詞與名詞化精簡` |
+| `G27` | Lv.3 雅思高分 | 插入語與語氣限定 | `S, while well-intentioned / to a large extent / if not impossible, + V` | `#語氣與情態分寸` |
+
+### 防扣分微觀地雷軌（`MICRO_TRAP_NODES`：`M01`–`M03`）
+
+| ID | 標題 | 核心規則摘要 |
+| :--- | :--- | :--- |
+| `M01` | 冠詞與名詞可數性 | `a/an/the/零冠詞`、高頻不可數誤加 `-s`、`staff` 集合名詞、同字不同意、`a/the number of`、`few/little` |
+| `M02` | 代名詞指代與一致性 | `This + 抽象摘要名詞`、比較替代詞 `one/ones` vs. `that/those`、`another/the other/others/the others` |
+| `M03` | 介係詞語意與固定搭配 | `by/until`、`in/within`、及物動詞禁多加介係詞、`result in/from`、介係詞 `to + V-ing`、職場固定搭配 |
 
 ---
 

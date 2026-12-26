@@ -387,8 +387,8 @@ window.DTSpeaking = (() => {
         : null;
 
       const gPreview = window.DTGrammar?.getHomePreview ? window.DTGrammar.getHomePreview() : null;
-      const gSum = gPreview?.summary || { total: 24, output: 0, input: 0, concept: 0, unseen: 24, blindspot: 0 };
       const gNodes = C().GRAMMAR_MASTER_NODES || [];
+      const gSum = gPreview?.summary || { total: gNodes.length || 27, output: 0, input: 0, concept: 0, unseen: gNodes.length || 27, blindspot: 0 };
       const gMap = gPreview?.mapState || {};
       const recNode = gPreview?.recommendedNode || null;
       const recType = gPreview?.recType || 'unseen';
