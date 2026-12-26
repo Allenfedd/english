@@ -993,13 +993,23 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     render();
   }
 
-  function formatBreakdownToNote(bd) {
-    if (!bd || typeof bd !== 'object') return null;
-    const kp = Array.isArray(bd.keyPoints) ? bd.keyPoints.filter(Boolean).join('；') : (bd.key_vocab || '');
+  function formatBreakdownToNote(bd, fallbackZh = '') {
+    if (!bd) return null;
+    if (typeof bd === 'string') {
+      const text = bd.trim();
+      if (!text) return null;
+      return {
+        zh: String(fallbackZh || '').trim(),
+        key_vocab: '',
+        grammar_tip: text
+      };
+    }
+    if (typeof bd !== 'object') return null;
+    const kp = Array.isArray(bd.keyPoints) ? bd.keyPoints.filter(Boolean).join('；') : (bd.key_vocab || bd.grammar || '');
     return {
-      zh: bd.zh || '',
+      zh: bd.zh || String(fallbackZh || '').trim(),
       key_vocab: kp,
-      grammar_tip: bd.structure || bd.grammar_tip || ''
+      grammar_tip: bd.structure || bd.grammar_tip || bd.tip || ''
     };
   }
 
@@ -1026,7 +1036,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     if (!q) return;
     const segIdx = Number(q.evidenceSegmentIndex) || 0;
     const segText = set?.segments?.[segIdx]?.text || q.prompt || '';
-    const bd = formatBreakdownToNote(q.evidenceBreakdown);
+    const bd = formatBreakdownToNote(q.evidenceBreakdown, q.explanationZh || '');
     if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
       examLongSentenceNote = { key: `s${sIdx}_q${qIdx}`, sentence: segText, loading: false, data: bd };
       render();
@@ -1076,7 +1086,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     if (sIdx !== null && gIdx !== null) {
       const matchedQ = (pack.sets?.[sIdx]?.questions || []).find(q => Number(q.evidenceSegmentIndex) === Number(gIdx) && q.evidenceBreakdown);
       const matchedKs = (pack.sets?.[sIdx]?.keySentences || []).find(ks => Number(ks.segIndex) === Number(gIdx));
-      const bd = formatBreakdownToNote(matchedQ?.evidenceBreakdown || matchedKs);
+      const bd = formatBreakdownToNote(matchedQ?.evidenceBreakdown || matchedKs, matchedQ?.explanationZh || '');
       if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
         examLongSentenceNote = { key, sentence: sent, loading: false, data: bd };
         render();
@@ -1105,7 +1115,7 @@ Return ONLY pure JSON:
 {"zh":"自然流暢繁中翻譯","key_vocab":"1-2個核心字詞或連音提示","grammar_tip":"1句點出語氣或考點重點（40字內）"}`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'low',
-        maxOutputTokens: 400,
+        maxOutputTokens: 2048,
         coachProfile: 'min'
       });
       pack._sentenceNotes[key] = res;

@@ -894,13 +894,23 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     render();
   }
 
-  function formatBreakdownToNote(bd) {
-    if (!bd || typeof bd !== 'object') return null;
-    const kp = Array.isArray(bd.keyPoints) ? bd.keyPoints.filter(Boolean).join('；') : (bd.key_vocab || '');
+  function formatBreakdownToNote(bd, fallbackZh = '') {
+    if (!bd) return null;
+    if (typeof bd === 'string') {
+      const text = bd.trim();
+      if (!text) return null;
+      return {
+        zh: String(fallbackZh || '').trim(),
+        key_vocab: '',
+        grammar_tip: text
+      };
+    }
+    if (typeof bd !== 'object') return null;
+    const kp = Array.isArray(bd.keyPoints) ? bd.keyPoints.filter(Boolean).join('；') : (bd.key_vocab || bd.grammar || '');
     return {
-      zh: bd.zh || '',
+      zh: bd.zh || String(fallbackZh || '').trim(),
       key_vocab: kp,
-      grammar_tip: bd.structure || bd.grammar_tip || ''
+      grammar_tip: bd.structure || bd.grammar_tip || bd.tip || ''
     };
   }
 
@@ -925,7 +935,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
   function showExamLongBreakdown(qIdx) {
     const q = (article?.questions || [])[qIdx];
     if (!q) return;
-    const bd = formatBreakdownToNote(q.evidenceBreakdown);
+    const bd = formatBreakdownToNote(q.evidenceBreakdown, q.explanationZh || '');
     if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
       examLongSentenceNote = {
         key: 'q_' + qIdx,
@@ -959,7 +969,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
       return qNorm === sentNorm || sentNorm.includes(qNorm) || qNorm.includes(sentNorm);
     });
     if (matchedQ) {
-      const bd = formatBreakdownToNote(matchedQ.evidenceBreakdown);
+      const bd = formatBreakdownToNote(matchedQ.evidenceBreakdown, matchedQ.explanationZh || '');
       if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
         examLongSentenceNote = { key, sentence: sent, loading: false, fromCache: true, data: bd };
         render();
@@ -988,7 +998,7 @@ Return ONLY pure JSON:
 {"zh":"自然流暢繁中翻譯","key_vocab":"1-2個核心字詞與簡短釋義","grammar_tip":"1句點出句構或考點重點（40字內）"}`;
       const res = await C().callGeminiJSON(prompt, {
         thinkingLevel: 'low',
-        maxOutputTokens: 400,
+        maxOutputTokens: 2048,
         coachProfile: 'min'
       });
       article._sentenceNotes[key] = res;
