@@ -380,22 +380,24 @@
           "review_hits": [
             "priority"
           ],
-          "speakers": [
-            {
+          "speakers": {
+            "A": {
               "name": "Callum",
               "role": "Senior Sales Director",
-              "accent": "en-US"
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
             },
-            {
+            "B": {
               "name": "Marcus",
               "role": "Senior Engineer",
-              "accent": "en-GB"
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
             }
-          ],
+          },
           "segments": [
             {
               "seg_id": "s1",
-              "speaker": "Callum",
+              "speaker": "A",
               "text": "Marcus, finance locks our Brooklyn budget at six sharp, so I need to know whether you're signing off on the revised role sheet today. They initially penciled in a five percent raise, which I know falls short of what you expected after leading the checkout rebuild all fall.",
               "zh": "Marcus，財務部六點整就會鎖定布魯克林這邊的預算，所以我需要確認你今天會不會簽新版職責表。他們原本先暫定加薪 5%，我知道你整個秋天都在帶結帳系統重構，這數字肯定低於你的預期。",
               "cloze_words": [
@@ -419,7 +421,7 @@
             },
             {
               "seg_id": "s2",
-              "speaker": "Marcus",
+              "speaker": "B",
               "text": "I appreciate that you pushed back for me, Callum. Five percent doesn't really reflect what I've been handling since October, especially now that I'm also mentoring two junior developers. Before I agree, I want to be clear on whether the client support queue stays on my plate next quarter.",
               "zh": "Callum，很感謝你幫我跟上面爭取。5% 確實不太反映我從十月以來扛的工作量，尤其我現在還要帶兩位初階工程師。在我點頭之前，我想先釐清下季客戶支援排程是不是還掛在我頭上。",
               "cloze_words": [
@@ -443,7 +445,7 @@
             },
             {
               "seg_id": "s3",
-              "speaker": "Callum",
+              "speaker": "A",
               "text": "Fair point—we can't keep piling tickets on you while calling platform stability your top priority. What I got HR to approve twenty minutes ago is an eight percent bump instead of five, plus we're moving the Tier-1 support queue to the Austin desk starting January twelfth.",
               "zh": "有道理，我們不能一邊把平台穩定當成你的首要任務，一邊又一直塞工單給你。我二十分鐘前讓 HR 核准的是 8% 調薪而非 5%，另外從 1 月 12 號起，第一線支援排程會移交給奧斯汀團隊。",
               "cloze_words": [
@@ -467,7 +469,7 @@
             },
             {
               "seg_id": "s4",
-              "speaker": "Marcus",
+              "speaker": "B",
               "text": "Right, that actually gets everything sorted. If HR puts in writing that the Austin handover happens on the twelfth and the eight percent takes effect on the next payroll cycle, I'll sign it by five-thirty so we can both call it a day before six.",
               "zh": "好，那這樣就真的搞定了。只要 HR 白紙黑字寫明 12 號移交給奧斯汀，而且 8% 調薪從下個發薪週期生效，我五點半前就簽好，這樣我們倆六點前都能準時收工。",
               "cloze_words": [
@@ -552,11 +554,41 @@
             }
           ],
           "ielts_notes": {
-            "title": "Brooklyn Appraisal Negotiation Summary",
+            "topic_heading": "Brooklyn Appraisal Negotiation Summary",
             "bullets": [
-              "Finance locks the Brooklyn budget at ___ sharp.",
-              "HR upgraded the raise from 5% to ___ percent.",
-              "Tier-1 support moves to the ___ desk on January 12."
+              {
+                "b_id": "B1",
+                "prefix": "Finance locks the Brooklyn budget at ",
+                "blank_answer": "six",
+                "accepted_variants": [
+                  "6",
+                  "6:00",
+                  "six o'clock"
+                ],
+                "suffix": " sharp.",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "HR upgraded the raise from 5% to ",
+                "blank_answer": "eight",
+                "accepted_variants": [
+                  "8",
+                  "8%"
+                ],
+                "suffix": " percent.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Tier-1 support moves to the ",
+                "blank_answer": "Dublin",
+                "accepted_variants": [
+                  "dublin"
+                ],
+                "suffix": " desk on January 12.",
+                "answer_seg_id": "s3"
+              }
             ]
           },
           "xray_highlights": [
@@ -564,19 +596,19 @@
               "seg_id": "s1",
               "type": "trap",
               "exact_quote": "initially penciled in a five percent raise",
-              "tip_zh": "5% 是最初暫定數字，後面 s3 才公布真正核准的 8%，TOEIC 經典改口陷阱。"
+              "note_zh": "5% 是最初暫定數字，後面 s3 才公布真正核准的 8%，TOEIC 經典改口陷阱。"
             },
             {
               "seg_id": "s3",
               "type": "signpost",
               "exact_quote": "an eight percent bump instead of five",
-              "tip_zh": "聽到 instead of 立刻鎖定前面那個數字才是最終答案。"
+              "note_zh": "聽到 instead of 立刻鎖定前面那個數字才是最終答案。"
             },
             {
               "seg_id": "s4",
               "type": "paraphrase",
               "exact_quote": "puts in writing",
-              "tip_zh": "題目選項常同義替換為 written confirmation。"
+              "note_zh": "題目選項常同義替換為 written confirmation。"
             }
           ],
           "real_life_uses": [
@@ -608,11 +640,13 @@
           "connected_speech": [
             {
               "phrase": "whether you're signing",
-              "tip": "you're 弱讀成 /jər/，重音落在 signing。"
+              "sound_hint": "/ˈweðər jər ˈsaɪnɪŋ/",
+              "tip_zh": "you're 弱讀成 /jər/，重音落在 signing。"
             },
             {
               "phrase": "What I got HR to approve",
-              "tip": "What I 閃音連讀成 /wʌdaɪ/，快速帶過主詞子句。"
+              "sound_hint": "/wʌdaɪ ɡɑːt/",
+              "tip_zh": "What I 閃音連讀成 /wʌdaɪ/，快速帶過主詞子句。"
             }
           ],
           "turning_points": [
@@ -650,22 +684,24 @@
           "review_hits": [
             "spontaneous"
           ],
-          "speakers": [
-            {
+          "speakers": {
+            "A": {
               "name": "Kieran",
               "role": "Station Operations Staff",
-              "accent": "en-GB"
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
             },
-            {
+            "B": {
               "name": "Owen",
               "role": "Tech Consultant",
-              "accent": "en-US"
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
             }
-          ],
+          },
           "segments": [
             {
               "seg_id": "s1",
-              "speaker": "Kieran",
+              "speaker": "A",
               "text": "You've got that post-flight glare again, Owen. Let me guess—it was the two-hour podcast at double speed that got you through the Heathrow delay, wasn't it? Sit down properly; the flat white isn't going anywhere.",
               "zh": "Owen，你又露出那種剛下飛機的眼神了。我猜猜，剛剛是靠兩倍速聽兩小時 Podcast 撐過希斯洛誤點的吧？好好坐下來啦，這杯小白咖啡又不會跑掉。",
               "cloze_words": [
@@ -689,7 +725,7 @@
             },
             {
               "seg_id": "s2",
-              "speaker": "Owen",
+              "speaker": "B",
               "text": "Guilty as charged, though I only bumped it to one-point-five speed. What actually hooked me was an episode on tiny Nordic audio gear—I'm already eyeing a pocket recorder. Anyway, I'm trying to stay spontaneous this weekend instead of color-coding every hour.",
               "zh": "被你抓包了，不過我只調到 1.5 倍速而已。真正迷住我的是一集聊北歐迷你音響器材的節目，我都已經在物色口袋錄音筆了。總之，這週末我想隨性一點，不要每個小時都用色塊排滿。",
               "cloze_words": [
@@ -713,7 +749,7 @@
             },
             {
               "seg_id": "s3",
-              "speaker": "Kieran",
+              "speaker": "A",
               "text": "Spontaneous for you usually means a three-tab spreadsheet by midnight. If you fancy a genuinely unhurried Saturday, take the 9:40 train out to North Berwick. It's the sea air and the lobster shack by the harbour that clear your head—not another productivity app.",
               "zh": "你口中的隨性通常代表半夜會生出三頁試算表。如果你真想要一個不趕場的週六，搭九點四十的火車去北貝里克吧。能讓你腦袋清靜的是港邊的海風和龍蝦小攤，才不是又一個效率 App。",
               "cloze_words": [
@@ -737,7 +773,7 @@
             },
             {
               "seg_id": "s4",
-              "speaker": "Owen",
+              "speaker": "B",
               "text": "Fair enough—9:40 to North Berwick sounds doable. Let me circle back tonight after I check the rain forecast, and I'll send you that podcast link too. Just promise you'll have a word with me if I pull out my laptop on the beach.",
               "zh": "說得也是，九點四十去北貝里克聽起來很可行。今晚我看完降雨預報再回覆你，順便把那集 Podcast 連結傳給你。但你得答應我，如果我在海邊把筆電拿出來，一定要立刻唸我一頓。",
               "cloze_words": [
@@ -822,12 +858,51 @@
             }
           ],
           "ielts_notes": {
-            "title": "Podcast & Weekend Trip Notes",
+            "topic_heading": "Podcast & Weekend Trip Notes",
             "bullets": [
-              "Owen listened at ___ speed during the Heathrow delay.",
-              "The episode reviewed tiny Nordic ___ gear.",
-              "Kieran suggested the ___ train to North Berwick.",
-              "Owen will check the ___ forecast before circling back."
+              {
+                "b_id": "B1",
+                "prefix": "Owen listened at ",
+                "blank_answer": "one-point-five",
+                "accepted_variants": [
+                  "1.5",
+                  "1.5x",
+                  "one point five"
+                ],
+                "suffix": " speed during the Heathrow delay.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "The episode reviewed tiny Nordic ",
+                "blank_answer": "audio",
+                "accepted_variants": [
+                  "audio gear"
+                ],
+                "suffix": " gear.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Kieran suggested the ",
+                "blank_answer": "9:40",
+                "accepted_variants": [
+                  "9:40am",
+                  "nine forty"
+                ],
+                "suffix": " train to North Berwick.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Owen will check the ",
+                "blank_answer": "rain",
+                "accepted_variants": [
+                  "weather"
+                ],
+                "suffix": " forecast before circling back.",
+                "answer_seg_id": "s4"
+              }
             ]
           },
           "xray_highlights": [
@@ -835,19 +910,19 @@
               "seg_id": "s1",
               "type": "trap",
               "exact_quote": "at double speed",
-              "tip_zh": "Kieran 猜兩倍速，但 s2 Owen 修正為 1.5 倍速，聽力常見猜測被更正陷阱。"
+              "note_zh": "Kieran 猜兩倍速，但 s2 Owen 修正為 1.5 倍速，聽力常見猜測被更正陷阱。"
             },
             {
               "seg_id": "s2",
               "type": "paraphrase",
               "exact_quote": "Guilty as charged",
-              "tip_zh": "口語幽默承認「確實被你猜中」，不是真的法律認罪。"
+              "note_zh": "口語幽默承認「確實被你猜中」，不是真的法律認罪。"
             },
             {
               "seg_id": "s3",
               "type": "signpost",
               "exact_quote": "It's the sea air and the lobster shack by the harbour that clear your head",
-              "tip_zh": "G21 分裂強調句，語氣重音落在海風與龍蝦小攤。"
+              "note_zh": "G21 分裂強調句，語氣重音落在海風與龍蝦小攤。"
             }
           ],
           "real_life_uses": [
@@ -879,11 +954,13 @@
           "connected_speech": [
             {
               "phrase": "got you through",
-              "tip": "t + y 同化成 /tʃ/，聽起來像 gotcha through。"
+              "sound_hint": "/ˈɡɒtʃuː θruː/",
+              "tip_zh": "t + y 同化成 /tʃ/，聽起來像 gotcha through。"
             },
             {
               "phrase": "have a word with me",
-              "tip": "have a 連成 /hævə/，重音放在 word。"
+              "sound_hint": "/hævə wɜːrd wɪð/",
+              "tip_zh": "have a 連成 /hævə/，重音放在 word。"
             }
           ],
           "turning_points": [

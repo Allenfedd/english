@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式行號，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 20 檔、29,340 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、29,804 行）
 
 ## 檔案總覽
 
@@ -24,9 +24,10 @@
 | `js/weekend.js` | 321 | `DTWeekend` | 12 |
 | `js/writing_coach.js` | 669 | `DTWriting` | 19 |
 | `scripts/gen_codemap.mjs` | 112 | — | 5 |
-| `scripts/generator_lottery.mjs` | 932 | — | 1 |
+| `scripts/gen_contract_audit.mjs` | 433 | — | 4 |
+| `scripts/generator_lottery.mjs` | 939 | — | 1 |
 | `scripts/pack.mjs` | 110 | — | 0 |
-| `scripts/validate_and_pack.mjs` | 1301 | — | 18 |
+| `scripts/validate_and_pack.mjs` | 1325 | — | 18 |
 
 ## 函式行號索引
 
@@ -95,13 +96,17 @@
 - **Exports**: `rel`, `lineCount`, `moduleGlobal`, `funcs`, `exportsList`
 - **Functions**: collectFiles:L12 · scanFile:L26 · main:L74
 
-### `scripts/generator_lottery.mjs` (932 lines)
+### `scripts/gen_contract_audit.mjs` (433 lines)
+- **Exports**: `rel`, `lines`, `kb`, `raw`
+- **Functions**: readLines:L126 · fileStats:L132 · findFirstLine:L141 · findEnclosingFunction:L149 · extractConfigSummary:L158 · scanStorageKeys:L166 · scanRuntimeAiCalls:L185 · scanGeneratorPromptSections:L214 · scanPackDrifts:L234 · scanTests:L272 · main:L290
+
+### `scripts/generator_lottery.mjs` (939 lines)
 - **Exports**: `buildPromptMarkdown`
-- **Functions**: normalizeKey:L20 · getCultureCue:L66 · resolveAccentAndCity:L72 · pickCombinatorialPersona:L87 · pickRhythmPlan:L114 · pickRandom:L118 · readJsonSafe:L127 · getWaveLevelsForUnit:L157 · getWeekendLevelsForTier:L163 · ingestStatePayloadIntoLedger:L170 · decideStrategyFlashDay:L214 · ingestBackupIntoLedger:L233 · main:L251 · buildPromptMarkdown:L620 · buildWeekendPromptMarkdown:L857
+- **Functions**: normalizeKey:L20 · getCultureCue:L66 · resolveAccentAndCity:L72 · pickCombinatorialPersona:L87 · pickRhythmPlan:L114 · pickRandom:L118 · readJsonSafe:L127 · getWaveLevelsForUnit:L157 · getWeekendLevelsForTier:L163 · ingestStatePayloadIntoLedger:L170 · decideStrategyFlashDay:L214 · ingestBackupIntoLedger:L233 · main:L251 · buildPromptMarkdown:L620 · buildWeekendPromptMarkdown:L864
 
 ### `scripts/pack.mjs` (110 lines)
 - **Functions**: cleanTempFiles:L44
 
-### `scripts/validate_and_pack.mjs` (1301 lines)
+### `scripts/validate_and_pack.mjs` (1325 lines)
 - **Exports**: `deriveReadingBlob`, `validateReading`, `validateWords`, `validateRecallDrills`, `validateGrammarDrills`, `validateReviewHitsAndErrors`, `hasInflectedPhrase`, `checkEstMinutesWarn`, `validateListening`, `validateDrama`, `validateLongReading`, `validateLongListening`, `validateStrategyFlash`, `VALID_TRAP_TYPES`, `LEVEL_WORD_RANGES`, `VALID_REGISTERS`, `normTextLoose`, `countWords`
-- **Functions**: readJson:L16 · readSeedSafe:L20 · assert:L28 · normalizeOpener:L34 · loadRecentOpeners:L38 · checkDialogueOpeners:L72 · escapeRegExp:L99 · hasWholePhrase:L103 · checkUiLengthWarn:L110 · normTextLoose:L128 · countWords:L132 · deriveReadingBlob:L136 · validateReading:L181 · validateWords:L307 · validateRecallDrills:L349 · validateGrammarDrills:L401 · validateListening:L470 · validateDrama:L504 · expandWordInflections:L582 · hasInflectedPhrase:L596 · validateReviewHitsAndErrors:L619 · checkEstMinutesWarn:L676 · getValidStrategyCardIds:L695 · tokenOverlapRatio:L706 · validateStrategyQuestionMeta:L715 · validateStrategyFlash:L757 · validateLongReading:L782 · validateLongListening:L860 · resolveDailyPackSlot:L890 · main:L911
+- **Functions**: readJson:L16 · readSeedSafe:L20 · assert:L28 · normalizeOpener:L34 · loadRecentOpeners:L38 · checkDialogueOpeners:L72 · escapeRegExp:L99 · hasWholePhrase:L103 · checkUiLengthWarn:L110 · normTextLoose:L128 · countWords:L132 · deriveReadingBlob:L136 · validateReading:L181 · validateWords:L307 · validateRecallDrills:L349 · validateGrammarDrills:L401 · validateListening:L470 · validateDrama:L528 · expandWordInflections:L606 · hasInflectedPhrase:L620 · validateReviewHitsAndErrors:L643 · checkEstMinutesWarn:L700 · getValidStrategyCardIds:L719 · tokenOverlapRatio:L730 · validateStrategyQuestionMeta:L739 · validateStrategyFlash:L781 · validateLongReading:L806 · validateLongListening:L884 · resolveDailyPackSlot:L914 · main:L935

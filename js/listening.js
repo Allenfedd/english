@@ -1909,7 +1909,7 @@ Return ONLY pure JSON:
   }
 
   function renderClickableStem(prefixKey, text, allowClick = true) {
-    return text.split(/(\s+)/).map((tok, i) => {
+    return String(text ?? '').split(/(\s+)/).map((tok, i) => {
       if (/^\s+$/.test(tok)) return tok;
       const k = `${prefixKey}_${i}`;
       const on = !!highlightedStems[k];

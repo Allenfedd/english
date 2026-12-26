@@ -498,6 +498,30 @@ function validateListening(l, idx, errors, warnings) {
     const segText = segTextById.get(xh.seg_id) || '';
     assert(segText.toLowerCase().includes(String(xh.exact_quote || '').trim().toLowerCase()), `${label}.xray_highlights[${xi}]: exact_quote not in ${xh.seg_id}`, errors);
   });
+  if (l.track !== 'TOEIC') {
+    const notes = l.ielts_notes;
+    assert(notes && typeof notes === 'object', `${label}.ielts_notes: required for track ${l.track}`, errors);
+    if (notes && typeof notes === 'object') {
+      assert(typeof notes.topic_heading === 'string' && notes.topic_heading.trim().length > 0, `${label}.ielts_notes: topic_heading required`, errors);
+      assert(Array.isArray(notes.bullets) && notes.bullets.length > 0, `${label}.ielts_notes: non-empty bullets array required`, errors);
+      (notes.bullets || []).forEach((b, bi) => {
+        assert(b && typeof b === 'object', `${label}.ielts_notes.bullets[${bi}]: must be an object with b_id/prefix/blank_answer/suffix`, errors);
+        if (b && typeof b === 'object') {
+          assert(typeof b.b_id === 'string' && b.b_id.trim().length > 0, `${label}.ielts_notes.bullets[${bi}]: b_id required`, errors);
+          assert(typeof b.prefix === 'string', `${label}.ielts_notes.bullets[${bi}]: prefix must be a string`, errors);
+          assert(typeof b.suffix === 'string', `${label}.ielts_notes.bullets[${bi}]: suffix must be a string`, errors);
+          assert(typeof b.blank_answer === 'string' && b.blank_answer.trim().length > 0, `${label}.ielts_notes.bullets[${bi}]: blank_answer required`, errors);
+        }
+      });
+    }
+  }
+  (l.connected_speech || []).forEach((cs, ci) => {
+    assert(cs && typeof cs === 'object', `${label}.connected_speech[${ci}]: must be an object`, errors);
+    if (cs && typeof cs === 'object') {
+      assert(typeof cs.phrase === 'string' && cs.phrase.trim().length > 0, `${label}.connected_speech[${ci}]: phrase required`, errors);
+      assert(typeof cs.tip_zh === 'string' && cs.tip_zh.trim().length > 0, `${label}.connected_speech[${ci}]: tip_zh required (not tip)`, errors);
+    }
+  });
   assert(!('meta_tags' in l), `${label}: meta_tags must be omitted`, errors);
 }
 

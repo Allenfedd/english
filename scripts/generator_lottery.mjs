@@ -808,6 +808,13 @@ ${readingPrompts}
 4. Every \`exact_quote\` in \`xray_highlights\` MUST appear VERBATIM inside its \`seg_id\` text.
 5. Output 0-based \`answerIndex\` on \`toeic_questions\` and \`part5_quiz\`.
 6. Include \`real_life_uses\` (3–4 expressions with 2-line mini-dialogue), \`connected_speech\`, and \`turning_points\`.
+7. **EXACT DAILY LISTENING FIELD NAMES (DO NOT mix with Weekend \`sets[]\` schema!)**:
+   - \`speakers\`: OBJECT keyed by \`A\`/\`B\` (NOT an array!): \`{ "A": { "name": "...", "accent": "en-US", "accent_label": "🇺🇸 美國" }, "B": { "name": "...", "accent": "en-GB", "accent_label": "🇬🇧 英國" } }\` (and \`segments[].speaker\` uses \`"A"\` or \`"B"\` or matches speaker key).
+   - \`ielts_notes\` (**MANDATORY for non-TOEIC tracks like \`CASUAL\` / \`IELTS\`**; bullets MUST be objects, NOT strings!):
+     \`{ "topic_heading": "...", "bullets": [{ "b_id": "B1", "prefix": "... ", "blank_answer": "word", "accepted_variants": ["variant"], "suffix": " ...", "answer_seg_id": "s2" }] }\`
+   - \`xray_highlights\`: \`[{ "seg_id": "s1", "type": "signpost|trap|paraphrase", "exact_quote": "...", "note_zh": "..." }]\` (**use \`note_zh\`, NOT \`tip_zh\`!**)
+   - \`connected_speech\`: \`[{ "phrase": "...", "sound_hint": "/.../", "tip_zh": "..." }]\` (**use \`tip_zh\` + \`sound_hint\`, NOT \`tip\`!**)
+   - \`toeic_questions\`: \`[{ "q_id": "Q1", "question": "...", "options": ["...","...","...","..."], "answerIndex": 0, "answer_seg_id": "s1" }]\`
 
 ${listeningPrompts}
 

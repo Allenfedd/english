@@ -8,8 +8,9 @@
 - 每次修改 `js/*.js` 或 `scripts/*.mjs` 完成後，順手執行：
   ```bash
   node scripts/gen_codemap.mjs
+  node scripts/gen_contract_audit.mjs
   ```
-  更新最新索引（純本機腳本、0 AI 額度）。
+  更新最新索引與系統契約活規格（純本機腳本、0 AI 額度）。
 
 ## 2. 專案核心品質入口（單一事實來源）
 - **每日／週末產包 Prompt**：`scripts/generator_lottery.mjs`
