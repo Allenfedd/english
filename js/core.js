@@ -1071,16 +1071,16 @@ window.DTCore = (() => {
 
   function normalizeVocabItem(item) {
     if (!item || typeof item !== 'object') return null;
-    const word = String(item.word || item.phrase || '').trim();
+    const word = String(item.word || item.phrase || item.t || '').trim();
     if (!word) return null;
-    const lemma = String(item.lemma || lemmatizeWord(word) || word.toLowerCase()).trim();
+    const lemma = String(item.lemma || item.l || lemmatizeWord(word) || word.toLowerCase()).trim();
     return {
       ...item,
       word,
       lemma,
       pos: String(item.pos || '').trim(),
       level: String(item.level || 'B2').trim(),
-      zh_def: String(item.zh_def || item.zhDef || item.meaning_zh || '').trim(),
+      zh_def: String(item.zh_def || item.zhDef || item.meaning_zh || item.zh || '').trim(),
       register_contrast: String(item.register_contrast || item.casual_alt || item.plain_alt || item.nuance_zh || '').trim(),
       collocation_chunk: String(item.collocation_chunk || item.collocation || '').trim()
     };

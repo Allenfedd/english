@@ -1,6 +1,6 @@
 /* ============================================================================
    Exam Strategy Layer Engine (v6.2)
-   20 Strategy Cards × Timed Drills × Trap Attribution × Official Mock Log
+   20 Strategy Cards × Timed Drills × Trap Attribution
    Single localStorage key: dt_exam_strategy_v1 (all I/O wrapped in try/catch)
    ============================================================================ */
 (function () {
@@ -77,12 +77,10 @@
       schemaVersion: 1,
       prefs: {
         targetExam: 'both', // 'both' | 'TOEIC' | 'IELTS'
-        challengeDay: 0,    // 0 = Sunday .. 6 = Saturday
         pinnedCardId: null
       },
       progress: {},
-      drillLog: [],
-      mockLog: []
+      drillLog: []
     };
   }
 
@@ -91,8 +89,6 @@
     if (!raw || typeof raw !== 'object') return base;
     if (raw.prefs && typeof raw.prefs === 'object') {
       if (['both', 'TOEIC', 'IELTS'].includes(raw.prefs.targetExam)) base.prefs.targetExam = raw.prefs.targetExam;
-      const cd = Number(raw.prefs.challengeDay);
-      if (Number.isInteger(cd) && cd >= 0 && cd <= 6) base.prefs.challengeDay = cd;
       if (typeof raw.prefs.pinnedCardId === 'string' && raw.prefs.pinnedCardId.trim()) {
         base.prefs.pinnedCardId = raw.prefs.pinnedCardId.trim();
       }
@@ -102,9 +98,6 @@
     }
     if (Array.isArray(raw.drillLog)) {
       base.drillLog = raw.drillLog.filter(x => x && typeof x === 'object').slice(0, 60);
-    }
-    if (Array.isArray(raw.mockLog)) {
-      base.mockLog = raw.mockLog.filter(x => x && typeof x === 'object').slice(0, 48);
     }
     return base;
   }
@@ -141,10 +134,6 @@
     const store = getStore();
     if (partial && typeof partial === 'object') {
       if (['both', 'TOEIC', 'IELTS'].includes(partial.targetExam)) store.prefs.targetExam = partial.targetExam;
-      if (partial.challengeDay !== undefined) {
-        const cd = Number(partial.challengeDay);
-        if (Number.isInteger(cd) && cd >= 0 && cd <= 6) store.prefs.challengeDay = cd;
-      }
       if (partial.pinnedCardId !== undefined) {
         store.prefs.pinnedCardId = partial.pinnedCardId ? String(partial.pinnedCardId).trim() : null;
       }
@@ -208,7 +197,6 @@
     if (targetExam === 'TOEIC') return fullT;
     if (targetExam === 'IELTS') return fullI;
 
-    // Alternating TOEIC / IELTS for 'both'
     const out = [];
     const maxLen = Math.max(fullT.length, fullI.length);
     for (let i = 0; i < maxLen; i++) {
@@ -218,32 +206,12 @@
     return out;
   }
 
-  function computeMockSectionGap(card, mockLog) {
-    if (!Array.isArray(mockLog) || !mockLog.length) return 0;
-    const latest = mockLog.find(m => m && m.exam === card.exam);
-    if (!latest || !latest.sections) return 0;
-    if (card.exam === 'TOEIC') {
-      const targetPerSec = 450; // 900 / 2
-      const score = Number(card.section === 'listening' ? latest.sections.listening : latest.sections.reading);
-      if (!Number.isFinite(score) || score <= 0) return 0;
-      return Math.max(0, Math.min(1, (targetPerSec - score) / targetPerSec));
-    }
-    if (card.exam === 'IELTS') {
-      const targetBand = 8.0;
-      const score = Number(latest.sections[card.section]);
-      if (!Number.isFinite(score) || score <= 0) return 0;
-      return Math.max(0, Math.min(1, (targetBand - score) / 4.0));
-    }
-    return 0;
-  }
-
   function pickWeeklyCard(today = todayStr()) {
     const cards = getCards();
     if (!cards.length) return null;
     const store = getStore();
     const { targetExam, pinnedCardId } = store.prefs;
 
-    // 1. User manual pin takes priority
     if (pinnedCardId) {
       const pinned = getCardById(pinnedCardId);
       if (pinned) return pinned;
@@ -253,7 +221,6 @@
     const pool = orderedIds.map(id => getCardById(id)).filter(Boolean);
     if (!pool.length) return cards[0];
 
-    // 2. Round 1: unseen cards exist -> follow ordered sequence (respecting TOEIC/IELTS alternation for 'both')
     const unseen = pool.filter(c => {
       const p = store.progress[c.id];
       return !p || !p.status || p.status === 'unseen';
@@ -270,21 +237,17 @@
       return unseen[0];
     }
 
-    // 3. Round 2+: Weakness ranking
-    // weakness(q_type) = (1 - acc30) * 0.6 + timeoutRate * 0.25 + mockGap * 0.15
     const scored = pool.map(card => {
       const p = store.progress[card.id] || {};
       const acc30 = Number.isFinite(p.acc30) ? p.acc30 : 0.7;
       const timeoutRate = Number.isFinite(p.timeoutRate) ? p.timeoutRate : 0;
-      const mockGap = computeMockSectionGap(card, store.mockLog);
-      const weakness = (1 - acc30) * 0.6 + timeoutRate * 0.25 + mockGap * 0.15;
+      const weakness = (1 - acc30) * 0.7 + timeoutRate * 0.3;
       const daysSincePractice = p.lastPracticed ? daysBetween(p.lastPracticed, today) : 999;
       const isMasteredCooling = p.status === 'mastered' && p.recheckAfter && String(p.recheckAfter) > today;
       const isRecent = daysSincePractice < 21;
       return { card, weakness, daysSincePractice, isMasteredCooling, isRecent };
     });
 
-    // Prefer non-cooling & non-recent cards first
     let candidates = scored.filter(x => !x.isMasteredCooling && !x.isRecent);
     if (!candidates.length) candidates = scored.filter(x => !x.isMasteredCooling);
     if (!candidates.length) candidates = scored;
@@ -383,13 +346,11 @@
       }))
     };
 
-    // Upsert by id
     const idx = store.drillLog.findIndex(d => d.id === entry.id);
     if (idx >= 0) store.drillLog[idx] = entry;
     else store.drillLog.unshift(entry);
     store.drillLog = store.drillLog.slice(0, 60);
 
-    // Recompute 30-day progress for cardId
     const cutoff30 = addDays(today, -30);
     const recentForCard = store.drillLog.filter(d => d.cardId === cardId && String(d.date || '') >= cutoff30);
     const sumTotal = recentForCard.reduce((s, d) => s + Number(d.totalQ || 0), 0);
@@ -411,14 +372,12 @@
       recheckAfter: isMastered ? addDays(today, 60) : null
     };
 
-    // Clear pinned card once practiced on weekend drill
     if (store.prefs.pinnedCardId === cardId && entry.source === 'weekend_drill') {
       store.prefs.pinnedCardId = null;
     }
 
     saveStore(store);
 
-    // Write back trap / misread attributions to DTCore dt_error_log
     if (window.DTCore?.recordErrorLogEntry) {
       entry.items.forEach(it => {
         if (!it.correct && (it.attribution === 'trap' || it.attribution === 'misread')) {
@@ -438,34 +397,8 @@
     return { entry, summary: buildRuleSummary(entry) };
   }
 
-  function addMockEntry(input) {
-    if (!input || !['TOEIC', 'IELTS'].includes(input.exam)) return null;
-    const store = getStore();
-    const entry = {
-      id: input.id || `MOCK-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
-      date: input.date || todayStr(),
-      exam: input.exam,
-      book: String(input.book || '').trim().slice(0, 60),
-      round: String(input.round || '').trim().slice(0, 30),
-      total: Number(input.total || 0),
-      sections: input.sections && typeof input.sections === 'object' ? input.sections : {}
-    };
-    store.mockLog.unshift(entry);
-    store.mockLog.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-    store.mockLog = store.mockLog.slice(0, 48);
-    saveStore(store);
-    return entry;
-  }
-
-  function deleteMockEntry(id) {
-    const store = getStore();
-    store.mockLog = store.mockLog.filter(m => m.id !== id);
-    saveStore(store);
-  }
-
   function getDashboardStats(today = todayStr()) {
     const store = getStore();
-    // 1. 4-week heatmap buckets (W-3, W-2, W-1, This Week)
     const buckets = [3, 2, 1, 0].map(w => {
       const start = addDays(today, -(w * 7 + 6));
       const end = addDays(today, -(w * 7));
@@ -518,7 +451,6 @@
       })
       .sort((a, b) => b.ratio - a.ratio);
 
-    // 2. Top 3 trap leaderboard (last 60 days)
     const cutoff60 = addDays(today, -60);
     const trapMap = new Map();
     store.drillLog.forEach(d => {
@@ -544,19 +476,11 @@
     });
     const topTraps = Array.from(trapMap.values()).sort((a, b) => b.count - a.count).slice(0, 3);
 
-    // 3. Mock trends
-    const toeicMocks = store.mockLog.filter(m => m.exam === 'TOEIC').slice(0, 8).reverse();
-    const ieltsMocks = store.mockLog.filter(m => m.exam === 'IELTS').slice(0, 8).reverse();
-
     return {
       buckets: buckets.map(b => b.label),
       heatmapRows,
       topTraps,
       pacing,
-      mockTrends: {
-        TOEIC: { target: 900, entries: toeicMocks },
-        IELTS: { target: 8.0, entries: ieltsMocks }
-      },
       totalDrills: store.drillLog.length,
       masteredCount: Object.values(store.progress).filter(p => p?.status === 'mastered').length
     };
@@ -578,7 +502,6 @@
   function buildSyncSnapshot(today = todayStr()) {
     const store = getStore();
     const cutoff90 = addDays(today, -90);
-    // For Gist sync, keep drillLog compact (last 90 days, summary without bulky item strings)
     const compactDrills = store.drillLog
       .filter(d => d && String(d.date || '') >= cutoff90)
       .slice(0, 40)
@@ -604,8 +527,7 @@
       schemaVersion: 1,
       prefs: store.prefs,
       progress: store.progress,
-      drillLog: compactDrills,
-      mockLog: store.mockLog
+      drillLog: compactDrills
     };
   }
 
@@ -614,7 +536,6 @@
     const remote = sanitizeStore(remoteRaw);
     let added = 0;
 
-    // Progress: keep entry with newer lastPracticed (or lastReadDate)
     const mergedProgress = { ...local.progress };
     Object.entries(remote.progress).forEach(([cid, rp]) => {
       if (!rp || typeof rp !== 'object') return;
@@ -632,7 +553,6 @@
       }
     });
 
-    // drillLog: dedup by id
     const drillMap = new Map();
     local.drillLog.forEach(d => { if (d?.id) drillMap.set(d.id, d); });
     remote.drillLog.forEach(d => {
@@ -645,38 +565,24 @@
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
       .slice(0, 60);
 
-    // mockLog: dedup by id
-    const mockMap = new Map();
-    local.mockLog.forEach(m => { if (m?.id) mockMap.set(m.id, m); });
-    remote.mockLog.forEach(m => {
-      if (m?.id && !mockMap.has(m.id)) {
-        mockMap.set(m.id, m);
-        added++;
-      }
-    });
-    const mergedMocks = Array.from(mockMap.values())
-      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-      .slice(0, 48);
-
     return {
       added,
       data: {
         schemaVersion: 1,
         prefs: local.prefs,
         progress: mergedProgress,
-        drillLog: mergedDrills,
-        mockLog: mergedMocks
+        drillLog: mergedDrills
       }
     };
   }
 
   /* ============================================================================
-     Modal UI (#modal-strategy)
+     Modal UI (#modal-strategy) — App Dark Theme
      ============================================================================ */
   async function open(tab = 'card', cardId = null) {
     const modal = document.getElementById('modal-strategy');
     if (!modal) return;
-    _activeTab = ['card', 'stats', 'mock'].includes(tab) ? tab : 'card';
+    _activeTab = tab === 'stats' ? 'stats' : 'card';
     if (cardId) _viewingCardId = cardId;
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -696,7 +602,7 @@
   }
 
   function switchTab(tab) {
-    _activeTab = tab;
+    _activeTab = tab === 'stats' ? 'stats' : 'card';
     render();
   }
 
@@ -704,6 +610,13 @@
     _viewingCardId = cardId;
     _revealedExamples = new Set();
     _treeOpen = false;
+    render();
+  }
+
+  function changeTargetExam(exam) {
+    setPrefs({ targetExam: exam });
+    const next = pickWeeklyCard();
+    if (next) _viewingCardId = next.id;
     render();
   }
 
@@ -736,44 +649,10 @@
     render();
   }
 
-  function submitMockForm(ev) {
-    if (ev && ev.preventDefault) ev.preventDefault();
-    const form = document.getElementById('strategy-mock-form');
-    if (!form) return;
-    const exam = form.querySelector('[name="exam"]')?.value || 'TOEIC';
-    const date = form.querySelector('[name="date"]')?.value || todayStr();
-    const book = form.querySelector('[name="book"]')?.value || '';
-    const round = form.querySelector('[name="round"]')?.value || '';
-    let total = 0;
-    let sections = {};
-    if (exam === 'TOEIC') {
-      const l = Number(form.querySelector('[name="toeic_l"]')?.value || 0);
-      const r = Number(form.querySelector('[name="toeic_r"]')?.value || 0);
-      total = l + r;
-      sections = { listening: l, reading: r };
-    } else {
-      const l = Number(form.querySelector('[name="ielts_l"]')?.value || 0);
-      const r = Number(form.querySelector('[name="ielts_r"]')?.value || 0);
-      const w = Number(form.querySelector('[name="ielts_w"]')?.value || 0);
-      const s = Number(form.querySelector('[name="ielts_s"]')?.value || 0);
-      const vals = [l, r, w, s].filter(v => v > 0);
-      const rawAvg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
-      total = Math.round(rawAvg * 2) / 2;
-      sections = { listening: l, reading: r, writing: w, speaking: s };
-    }
-    if (total <= 0) {
-      if (window.DTCore?.showToast) window.DTCore.showToast('請輸入至少一項分數');
-      return;
-    }
-    addMockEntry({ exam, date, book, round, total, sections });
-    if (window.DTCore?.showToast) window.DTCore.showToast(`✅ 已登錄 ${exam} 模考成績（${total}）`);
-    render();
-  }
-
   function renderCardTab() {
     const cards = getCards();
     if (!cards.length) {
-      return '<div class="text-sm text-slate-500 p-6 text-center">策略卡資料載入中，請稍候…</div>';
+      return '<div class="text-sm p-6 text-center" style="color:var(--muted);">策略卡資料載入中，請稍候…</div>';
     }
     const weekly = pickWeeklyCard();
     const card = getCardById(_viewingCardId) || weekly || cards[0];
@@ -783,10 +662,10 @@
     const isWeekly = weekly && weekly.id === card.id;
 
     const statusBadge = prog.status === 'mastered'
-      ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700">已熟練</span>'
+      ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full" style="background:rgba(52,211,153,0.18);color:var(--success);">已熟練</span>'
       : prog.status === 'learning'
-        ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-700">演練中</span>'
-        : '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-100 text-slate-600">未讀</span>';
+        ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full" style="background:rgba(251,191,36,0.18);color:var(--warning);">演練中</span>'
+        : '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full" style="background:var(--card);color:var(--muted);">未讀</span>';
 
     const cardOptions = cards.map(c => {
       const mark = store.progress[c.id]?.status === 'mastered' ? '✓ ' : (c.id === weekly?.id ? '★ ' : '');
@@ -794,23 +673,24 @@
     }).join('');
 
     const stepsHtml = (card.steps_zh || []).map(st =>
-      `<li class="text-sm text-slate-700 leading-relaxed">${esc(st)}</li>`
+      `<li class="text-xs sm:text-sm leading-relaxed" style="color:var(--fg-soft);">${esc(st)}</li>`
     ).join('');
 
     const treeHtml = Array.isArray(card.decision_tree) && card.decision_tree.length
-      ? `<div class="mt-3 border border-indigo-200 rounded-xl bg-indigo-50/50 overflow-hidden">
+      ? `<div class="mt-3 border rounded-xl overflow-hidden" style="border-color:var(--border);background:var(--card);">
            <button type="button" onclick="window.DTStrategy.toggleDecisionTree()"
-             class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-indigo-800 hover:bg-indigo-100/60 transition">
+             class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold transition"
+             style="color:var(--accent-hover);">
              <span>🌳 考場秒判流程樹 (${card.decision_tree.length} 步)</span>
              <span>${_treeOpen ? '收合 ▲' : '展開 ▼'}</span>
            </button>
-           ${_treeOpen ? `<div class="px-3.5 pb-3 space-y-2 border-t border-indigo-100 pt-2.5">
+           ${_treeOpen ? `<div class="px-3.5 pb-3 space-y-2 border-t pt-2.5" style="border-color:var(--border);">
              ${card.decision_tree.map((node, i) => `
-               <div class="bg-white rounded-lg p-2.5 border border-indigo-100 text-xs">
-                 <div class="font-bold text-slate-800">Q${i + 1}. ${esc(node.q)}</div>
-                 <div class="mt-1 flex flex-wrap gap-2">
-                   <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">YES → ${esc(node.yes)}</span>
-                   <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold">NO → ${esc(node.no)}</span>
+               <div class="rounded-lg p-2.5 border text-xs" style="background:var(--elevated);border-color:var(--border);">
+                 <div class="font-bold" style="color:var(--fg);">Q${i + 1}. ${esc(node.q)}</div>
+                 <div class="mt-1.5 flex flex-wrap gap-2">
+                   <span class="px-2 py-0.5 rounded font-semibold" style="background:rgba(52,211,153,0.16);color:var(--success);">YES → ${esc(node.yes)}</span>
+                   <span class="px-2 py-0.5 rounded font-semibold" style="background:rgba(244,63,94,0.16);color:#fda4af;">NO → ${esc(node.no)}</span>
                  </div>
                </div>
              `).join('')}
@@ -819,14 +699,14 @@
       : '';
 
     const trapsHtml = (card.traps || []).map(t => `
-      <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-1">
+      <div class="p-3 rounded-xl border space-y-1.5" style="background:rgba(244,63,94,0.08);border-color:rgba(244,63,94,0.28);">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">${esc(getTrapLabel(t.trap_type))}</span>
-          <span class="text-[11px] font-bold text-rose-700">正解：${esc(t.answer)}</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(244,63,94,0.22);color:#fda4af;">${esc(getTrapLabel(t.trap_type))}</span>
+          <span class="text-[11px] font-bold" style="color:#fda4af;">正解：${esc(t.answer)}</span>
         </div>
-        <div class="text-xs text-slate-700 mt-1" lang="en"><span class="font-bold text-slate-500">原文：</span>${esc(t.example_text)}</div>
-        <div class="text-xs text-slate-800 font-medium" lang="en"><span class="font-bold text-slate-500">題目：</span>${esc(t.example_statement)}</div>
-        <div class="text-xs text-rose-800 pt-1 border-t border-rose-200/60">💡 ${esc(t.how_to_spot_zh)}</div>
+        <div class="text-xs font-en" style="color:var(--fg-soft);"><span class="font-bold" style="color:var(--muted);">原文：</span>${esc(t.example_text)}</div>
+        <div class="text-xs font-en font-medium" style="color:var(--fg);"><span class="font-bold" style="color:var(--muted);">題目：</span>${esc(t.example_statement)}</div>
+        <div class="text-xs pt-1.5 border-t" style="border-color:rgba(244,63,94,0.2);color:var(--fg-soft);">💡 ${esc(t.how_to_spot_zh)}</div>
       </div>
     `).join('');
 
@@ -834,85 +714,98 @@
     const statementsHtml = (we.statements || []).map((st, idx) => {
       const revealed = _revealedExamples.has(idx);
       return `
-        <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
+        <div class="p-3 rounded-xl border space-y-1.5" style="background:var(--card);border-color:var(--border);">
           <div class="flex items-start justify-between gap-2">
-            <div class="text-xs sm:text-sm font-semibold text-slate-800" lang="en">${idx + 1}. ${esc(st.text)}</div>
+            <div class="text-xs sm:text-sm font-en font-semibold" style="color:var(--fg);">${idx + 1}. ${esc(st.text)}</div>
             ${!revealed
               ? `<button type="button" onclick="window.DTStrategy.revealExample(${idx})"
-                   class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">揭曉解析</button>`
-              : `<span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">${esc(st.answer)}</span>`
+                   class="btn-press shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold"
+                   style="background:var(--accent);color:var(--accent-fg);">揭曉解析</button>`
+              : `<span class="shrink-0 px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(52,211,153,0.18);color:var(--success);">${esc(st.answer)}</span>`
             }
           </div>
           ${revealed ? `
-            <div class="pt-1.5 border-t border-slate-100 space-y-1 text-xs">
-              ${st.evidence_quote ? `<div class="text-indigo-700 italic" lang="en">📌 證據："${esc(st.evidence_quote)}"</div>` : '<div class="text-slate-500 italic">📌 原文無對應佐證</div>'}
-              <div class="text-slate-700">🧠 ${esc(st.reasoning_zh)}</div>
+            <div class="pt-1.5 border-t space-y-1 text-xs" style="border-color:var(--border);">
+              ${st.evidence_quote ? `<div class="font-en italic" style="color:var(--accent-hover);">📌 證據："${esc(st.evidence_quote)}"</div>` : '<div class="italic" style="color:var(--muted);">📌 原文無對應佐證</div>'}
+              <div style="color:var(--fg-soft);">🧠 ${esc(st.reasoning_zh)}</div>
             </div>
-          ` : `<div class="text-[11px] text-slate-400">先自己判斷答案，再點「揭曉解析」對照考場推理。</div>`}
+          ` : `<div class="text-[11px]" style="color:var(--muted);">先自己判斷答案，再點「揭曉解析」對照考場推理。</div>`}
         </div>
       `;
     }).join('');
 
     return `
       <div class="space-y-4">
-        <!-- Card Selector & Pin -->
-        <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <!-- Card Selector, Target Exam & Pin -->
+        <div class="v5-elevated flex flex-wrap items-center gap-2 p-3 rounded-xl border" style="border-color:var(--border);">
+          <select aria-label="目標考試" onchange="window.DTStrategy.changeTargetExam(this.value)"
+            class="text-xs font-semibold rounded-lg px-2.5 py-2 outline-none border"
+            style="background:var(--card);color:var(--fg);border-color:var(--border);">
+            <option value="both" ${store.prefs.targetExam === 'both' ? 'selected' : ''}>TOEIC＋IELTS</option>
+            <option value="TOEIC" ${store.prefs.targetExam === 'TOEIC' ? 'selected' : ''}>僅 TOEIC</option>
+            <option value="IELTS" ${store.prefs.targetExam === 'IELTS' ? 'selected' : ''}>僅 IELTS</option>
+          </select>
           <select aria-label="選擇策略卡" onchange="window.DTStrategy.selectCard(this.value)"
-            class="flex-1 min-w-[200px] text-xs sm:text-sm font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800">
+            class="flex-1 min-w-[180px] text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-2 outline-none border"
+            style="background:var(--card);color:var(--fg);border-color:var(--border);">
             ${cardOptions}
           </select>
           <button type="button" onclick="window.DTStrategy.togglePinCard('${esc(card.id)}')"
-            class="px-3 py-2 rounded-lg text-xs font-bold border transition ${isPinned ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
-            ${isPinned ? '📌 已鎖定為下週卡' : '📌 設為本週／下週焦點'}
+            class="btn-press px-3 py-2 rounded-lg text-xs font-bold border"
+            style="${isPinned
+              ? 'background:rgba(251,191,36,0.22);color:var(--warning);border-color:rgba(251,191,36,0.5);'
+              : 'background:var(--card);color:var(--fg-soft);border-color:var(--border);'}">
+            ${isPinned ? '📌 已鎖定' : '📌 設為焦點'}
           </button>
         </div>
 
         <!-- Core Banner -->
-        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-sm">
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
-            <span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-white/20">${esc(card.id)}</span>
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-white/15">${esc(card.exam)} · ${esc(card.section.toUpperCase())}</span>
-            ${isWeekly ? '<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-amber-400 text-slate-900">★ 本週主攻</span>' : ''}
+        <div class="p-4 rounded-2xl border space-y-2" style="background:linear-gradient(135deg, rgba(139,92,246,0.22), rgba(99,102,241,0.1));border-color:rgba(167,139,250,0.4);">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full font-mono" style="background:var(--accent-soft);color:var(--accent-hover);">${esc(card.id)}</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full" style="background:var(--card);color:var(--fg-soft);">${esc(card.exam)} · ${esc(card.section.toUpperCase())}</span>
+            ${isWeekly ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full" style="background:rgba(251,191,36,0.22);color:var(--warning);">★ 本週主攻</span>' : ''}
             ${statusBadge}
-            <span class="ml-auto text-xs font-bold text-indigo-100">⏱ 每題預算 ${Number(card.time_budget_sec || 60)} 秒</span>
+            <span class="ml-auto text-xs font-semibold tabular-nums" style="color:var(--fg-soft);">⏱ 每題預算 ${Number(card.time_budget_sec || 60)} 秒</span>
           </div>
-          <h3 class="text-lg font-extrabold tracking-tight">${esc(card.title_zh)}</h3>
-          <p class="mt-1.5 text-sm text-indigo-50 font-medium leading-relaxed bg-white/10 rounded-xl px-3 py-2">
-            🎯 核心口訣：${esc(card.core_rule_zh)}
+          <h3 class="text-base sm:text-lg font-bold tracking-tight" style="color:var(--fg);">${esc(card.title_zh)}</h3>
+          <p class="text-xs sm:text-sm leading-relaxed rounded-xl px-3 py-2 border" style="background:var(--card);border-color:var(--border);color:var(--fg);">
+            🎯 <span class="font-semibold" style="color:var(--accent-hover);">核心口訣：</span>${esc(card.core_rule_zh)}
           </p>
         </div>
 
         <!-- Action Steps + Decision Tree -->
-        <div class="p-4 rounded-2xl bg-white border border-slate-200">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">考場執行步驟 (Step-by-Step)</h4>
+        <div class="v5-elevated p-4 rounded-2xl border" style="border-color:var(--border);">
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color:var(--muted);">考場執行步驟 (Step-by-Step)</h4>
           <ul class="space-y-1.5">${stepsHtml}</ul>
           ${treeHtml}
         </div>
 
         <!-- Common Traps -->
         <div class="space-y-2">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">常見誘答陷阱 (${(card.traps || []).length})</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider" style="color:var(--muted);">常見誘答陷阱 (${(card.traps || []).length})</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${trapsHtml}</div>
         </div>
 
         <!-- Worked Example (Mask -> Reveal) -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div class="v5-elevated p-4 rounded-2xl border space-y-3" style="border-color:var(--border);">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">🔍 拆解範例（先遮答案自行判斷）</h4>
-            <span class="text-[11px] text-slate-400">100% 自製模擬短文</span>
+            <h4 class="text-xs font-bold uppercase tracking-wider" style="color:var(--fg-soft);">🔍 拆解範例（先遮答案自行判斷）</h4>
+            <span class="text-[11px]" style="color:var(--muted);">100% 自製模擬短文</span>
           </div>
-          <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line" lang="en">${esc(we.passage || '')}</div>
+          <div class="p-3 rounded-xl border text-xs sm:text-sm font-en leading-relaxed whitespace-pre-line" style="background:var(--card);border-color:var(--border);color:var(--fg-soft);">${esc(we.passage || '')}</div>
           <div class="space-y-2">${statementsHtml}</div>
         </div>
 
         <!-- Self-check & Complete CTA -->
-        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-          <div class="text-xs text-emerald-900 space-y-0.5">
-            <div class="font-extrabold">考前自檢清單：</div>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border" style="background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.32);">
+          <div class="text-xs space-y-0.5" style="color:var(--fg-soft);">
+            <div class="font-bold" style="color:var(--success);">考前自檢清單：</div>
             ${(card.self_check_zh || []).map(q => `<div>☐ ${esc(q)}</div>`).join('')}
           </div>
           <button type="button" onclick="window.DTStrategy.completeCardStudy('${esc(card.id)}')"
-            class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold hover:bg-emerald-700 transition shadow-sm">
+            class="btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-bold"
+            style="background:var(--success);color:#0b1116;">
             ✅ 完成讀卡與拆解
           </button>
         </div>
@@ -922,31 +815,31 @@
 
   function renderStatsTab() {
     const stats = getDashboardStats();
-    const cellColor = (acc) => {
-      if (acc === null) return 'bg-slate-100 text-slate-400';
-      if (acc >= 85) return 'bg-emerald-100 text-emerald-800 font-bold';
-      if (acc >= 65) return 'bg-amber-100 text-amber-800 font-bold';
-      return 'bg-rose-100 text-rose-800 font-bold';
+    const cellStyle = (acc) => {
+      if (acc === null) return 'background:var(--card);color:var(--muted);';
+      if (acc >= 85) return 'background:rgba(52,211,153,0.2);color:var(--success);font-weight:700;';
+      if (acc >= 65) return 'background:rgba(251,191,36,0.2);color:var(--warning);font-weight:700;';
+      return 'background:rgba(244,63,94,0.22);color:#fda4af;font-weight:700;';
     };
 
     const heatmapHtml = stats.heatmapRows.length
       ? `<div class="overflow-x-auto">
            <table class="w-full text-xs border-collapse">
              <thead>
-               <tr class="text-slate-500 border-b border-slate-200">
+               <tr class="border-b" style="color:var(--muted);border-color:var(--border);">
                  <th class="text-left py-2 pr-2 font-bold">題型</th>
                  ${stats.buckets.map(b => `<th class="py-2 px-1 text-center font-bold">${esc(b)}</th>`).join('')}
                </tr>
              </thead>
-             <tbody class="divide-y divide-slate-100">
+             <tbody class="divide-y" style="border-color:var(--border);">
                ${stats.heatmapRows.map(r => `
                  <tr>
-                   <td class="py-2 pr-2 font-bold text-slate-700 whitespace-nowrap">${esc(r.qType)} <span class="text-[10px] text-slate-400">${esc(r.exam)}</span></td>
+                   <td class="py-2 pr-2 font-bold whitespace-nowrap" style="color:var(--fg);">${esc(r.qType)} <span class="text-[10px]" style="color:var(--muted);">${esc(r.exam)}</span></td>
                    ${r.cells.map(c => `
                      <td class="py-1.5 px-1 text-center">
-                       <div class="rounded-lg py-1 px-1.5 ${cellColor(c.acc)}">
+                       <div class="rounded-lg py-1 px-1.5 tabular-nums" style="${cellStyle(c.acc)}">
                          ${c.acc !== null ? `${c.acc}%` : '—'}
-                         ${c.timeoutRate > 0 ? `<div class="text-[9px] text-rose-600">⏱${c.timeoutRate}%</div>` : ''}
+                         ${c.timeoutRate > 0 ? `<div class="text-[9px]" style="color:#fda4af;">⏱${c.timeoutRate}%</div>` : ''}
                        </div>
                      </td>
                    `).join('')}
@@ -955,226 +848,77 @@
              </tbody>
            </table>
          </div>`
-      : '<div class="text-xs text-slate-500 py-4 text-center">尚無限時演練紀錄。完成一次週末挑戰或週間策略快練後，這裡會自動呈現近 4 週熱力圖。</div>';
+      : '<div class="text-xs py-4 text-center" style="color:var(--muted);">尚無限時演練紀錄。完成一次週末挑戰或週間策略快練後，這裡會自動呈現近 4 週熱力圖。</div>';
 
     const trapsHtml = stats.topTraps.length
       ? stats.topTraps.map((t, idx) => {
           const isOpen = _expandedTrap === t.trapType;
           return `
-            <div class="border border-rose-200 rounded-xl bg-rose-50/40 overflow-hidden">
+            <div class="border rounded-xl overflow-hidden" style="border-color:rgba(244,63,94,0.3);background:rgba(244,63,94,0.06);">
               <button type="button" onclick="window.DTStrategy.toggleTrapExpand('${esc(t.trapType)}')"
-                class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-slate-800 hover:bg-rose-50 transition">
-                <span>#${idx + 1} ${esc(t.labelZh)} <span class="text-slate-400 font-mono">(${esc(t.trapType)})</span></span>
-                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white">${t.count} 次 ${isOpen ? '▲' : '▼'}</span>
+                class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold"
+                style="color:var(--fg);">
+                <span>#${idx + 1} ${esc(t.labelZh)} <span class="font-mono font-normal" style="color:var(--muted);">(${esc(t.trapType)})</span></span>
+                <span class="px-2 py-0.5 rounded-full text-[11px]" style="background:rgba(244,63,94,0.25);color:#fda4af;">${t.count} 次 ${isOpen ? '▲' : '▼'}</span>
               </button>
-              ${isOpen ? `<div class="px-3.5 pb-3 pt-2 border-t border-rose-100 space-y-1.5 bg-white">
+              ${isOpen ? `<div class="px-3.5 pb-3 pt-2 border-t space-y-1.5" style="border-color:rgba(244,63,94,0.2);background:var(--card);">
                 ${t.examples.map(ex => `
-                  <div class="text-xs p-2 rounded-lg bg-slate-50 border border-slate-100">
-                    <div class="text-[10px] text-slate-400">${esc(ex.date)} · ${esc(ex.cardId)} · ${esc(ex.qType)}</div>
-                    ${ex.question ? `<div class="text-slate-700 font-medium mt-0.5" lang="en">${esc(ex.question)}</div>` : ''}
-                    ${ex.correctAnswer ? `<div class="text-emerald-700 mt-0.5">正解：${esc(ex.correctAnswer)}</div>` : ''}
+                  <div class="text-xs p-2 rounded-lg border" style="background:var(--elevated);border-color:var(--border);">
+                    <div class="text-[10px]" style="color:var(--muted);">${esc(ex.date)} · ${esc(ex.cardId)} · ${esc(ex.qType)}</div>
+                    ${ex.question ? `<div class="font-en font-medium mt-0.5" style="color:var(--fg);">${esc(ex.question)}</div>` : ''}
+                    ${ex.correctAnswer ? `<div class="mt-0.5" style="color:var(--success);">正解：${esc(ex.correctAnswer)}</div>` : ''}
                   </div>
                 `).join('')}
               </div>` : ''}
             </div>
           `;
         }).join('')
-      : '<div class="text-xs text-slate-500 py-3 text-center">近 60 天尚無踩雷紀錄，保持敏銳度！</div>';
+      : '<div class="text-xs py-3 text-center" style="color:var(--muted);">近 60 天尚無踩雷紀錄，保持敏銳度！</div>';
 
     const pacingHtml = stats.pacing.length
       ? stats.pacing.map(p => {
           const pct = Math.min(140, Math.round(p.ratio * 100));
-          const barColor = p.ratio > 1 ? 'bg-rose-500' : p.ratio >= 0.75 ? 'bg-amber-500' : 'bg-emerald-500';
+          const barColor = p.ratio > 1 ? '#f43f5e' : p.ratio >= 0.75 ? '#f59e0b' : '#34d399';
           return `
             <div class="space-y-1">
               <div class="flex justify-between text-xs">
-                <span class="font-bold text-slate-700">${esc(p.qType)} (${esc(p.exam)})</span>
-                <span class="font-mono ${p.ratio > 1 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${p.avgSec}s / ${p.budgetSec}s (${pct}%)</span>
+                <span class="font-bold" style="color:var(--fg-soft);">${esc(p.qType)} (${esc(p.exam)})</span>
+                <span class="font-mono tabular-nums" style="color:${p.ratio > 1 ? '#fda4af' : 'var(--muted)'};">${p.avgSec}s / ${p.budgetSec}s (${pct}%)</span>
               </div>
-              <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full ${barColor}" style="width:${Math.min(100, pct)}%"></div>
+              <div class="h-2 rounded-full overflow-hidden" style="background:var(--card);">
+                <div class="h-full rounded-full" style="width:${Math.min(100, pct)}%;background:${barColor};"></div>
               </div>
             </div>
           `;
         }).join('')
-      : '<div class="text-xs text-slate-500 py-2 text-center">尚無配速數據。</div>';
-
-    const renderMockLine = (examName, obj) => {
-      if (!obj.entries.length) {
-        return `<div class="text-xs text-slate-400">尚無 ${examName} 模考紀錄（目標 ${obj.target}）。</div>`;
-      }
-      return `
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-700">
-            <span>${examName} 模考趨勢</span>
-            <span class="text-indigo-600">🎯 目標 ${obj.target}</span>
-          </div>
-          <div class="flex items-end gap-2 h-20 pt-2">
-            ${obj.entries.map(m => {
-              const maxVal = examName === 'TOEIC' ? 990 : 9.0;
-              const hPct = Math.max(12, Math.min(100, Math.round((Number(m.total || 0) / maxVal) * 100)));
-              const hit = Number(m.total || 0) >= obj.target;
-              return `
-                <div class="flex-1 flex flex-col items-center gap-1">
-                  <span class="text-[10px] font-bold ${hit ? 'text-emerald-600' : 'text-slate-700'}">${esc(m.total)}</span>
-                  <div class="w-full max-w-[32px] rounded-t-md ${hit ? 'bg-emerald-500' : 'bg-indigo-500'}" style="height:${hPct}%"></div>
-                  <span class="text-[9px] text-slate-400">${esc(String(m.date || '').slice(5))}</span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    };
+      : '<div class="text-xs py-2 text-center" style="color:var(--muted);">尚無配速數據。</div>';
 
     return `
       <div class="space-y-4">
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
-            <div class="text-lg font-extrabold text-indigo-700">${stats.totalDrills}</div>
-            <div class="text-[11px] font-bold text-indigo-600">累計演練次數</div>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="v5-elevated p-3 rounded-xl border" style="border-color:var(--border);">
+            <div class="text-lg font-extrabold tabular-nums" style="color:var(--accent-hover);">${stats.totalDrills}</div>
+            <div class="text-[11px] font-semibold" style="color:var(--muted);">累計演練次數</div>
           </div>
-          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
-            <div class="text-lg font-extrabold text-emerald-700">${stats.masteredCount} / ${getCards().length || 20}</div>
-            <div class="text-[11px] font-bold text-emerald-600">已熟練策略卡</div>
-          </div>
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
-            <div class="text-lg font-extrabold text-amber-700">${getStore().mockLog.length}</div>
-            <div class="text-[11px] font-bold text-amber-600">官方模考紀錄</div>
+          <div class="v5-elevated p-3 rounded-xl border" style="border-color:var(--border);">
+            <div class="text-lg font-extrabold tabular-nums" style="color:var(--success);">${stats.masteredCount} / ${getCards().length || 20}</div>
+            <div class="text-[11px] font-semibold" style="color:var(--muted);">已熟練策略卡</div>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">📊 題型近 4 週熱力圖（角落標示超時比例）</h4>
+        <div class="v5-elevated p-4 rounded-2xl border space-y-2" style="border-color:var(--border);">
+          <h4 class="text-xs font-bold uppercase tracking-wider" style="color:var(--muted);">📊 題型近 4 週熱力圖（角落標示超時比例）</h4>
           ${heatmapHtml}
         </div>
 
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">🚨 最常中招陷阱 Top 3（點擊展開錯題）</h4>
+        <div class="v5-elevated p-4 rounded-2xl border space-y-2.5" style="border-color:var(--border);">
+          <h4 class="text-xs font-bold uppercase tracking-wider" style="color:var(--muted);">🚨 最常中招陷阱 Top 3（點擊展開錯題）</h4>
           ${trapsHtml}
         </div>
 
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">⏱ 各題型平均配速 vs 考場預算</h4>
+        <div class="v5-elevated p-4 rounded-2xl border space-y-2.5" style="border-color:var(--border);">
+          <h4 class="text-xs font-bold uppercase tracking-wider" style="color:var(--muted);">⏱ 各題型平均配速 vs 考場預算</h4>
           ${pacingHtml}
-        </div>
-
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-4">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">📈 官方模考趨勢線</h4>
-          ${renderMockLine('TOEIC', stats.mockTrends.TOEIC)}
-          <div class="border-t border-slate-100 pt-3">${renderMockLine('IELTS', stats.mockTrends.IELTS)}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderMockTab() {
-    const store = getStore();
-    const listHtml = store.mockLog.length
-      ? store.mockLog.map(m => `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200 text-xs">
-            <div>
-              <div class="font-extrabold text-slate-800">
-                <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 mr-1">${esc(m.exam)}</span>
-                總分 ${esc(m.total)}
-                <span class="text-slate-400 font-normal ml-1">${esc(m.date)}</span>
-              </div>
-              <div class="text-slate-500 mt-0.5">
-                ${esc(m.book || '官方模考題本')} ${m.round ? `· ${esc(m.round)}` : ''}
-                ${m.exam === 'TOEIC'
-                  ? ` · L ${esc(m.sections?.listening ?? '-')} / R ${esc(m.sections?.reading ?? '-')}`
-                  : ` · L ${esc(m.sections?.listening ?? '-')} / R ${esc(m.sections?.reading ?? '-')} / W ${esc(m.sections?.writing ?? '-')} / S ${esc(m.sections?.speaking ?? '-')}`
-                }
-              </div>
-            </div>
-            <button type="button" onclick="window.DTStrategy.deleteMockEntry('${esc(m.id)}'); window.DTStrategy.render();"
-              class="text-slate-400 hover:text-rose-600 px-2 py-1 rounded">刪除</button>
-          </div>
-        `).join('')
-      : '<div class="text-xs text-slate-500 text-center py-4">尚無模考紀錄。建議每月用 ETS 官方題本或 Cambridge IELTS 完整測驗 1 次並登錄分數。</div>';
-
-    return `
-      <div class="space-y-4">
-        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-          ⚠️ <strong>版權與使用原則</strong>：請使用自行購買的 ETS 官方多益題本或 Cambridge IELTS 模考書作答，本頁僅登錄分數與各區塊失分，用來自動加權每週策略卡輪替。
-        </div>
-
-        <form id="strategy-mock-form" onsubmit="window.DTStrategy.submitMockForm(event)"
-          class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">考試別</label>
-              <select name="exam" onchange="document.getElementById('mock-toeic-fields').classList.toggle('hidden', this.value !== 'TOEIC'); document.getElementById('mock-ielts-fields').classList.toggle('hidden', this.value !== 'IELTS');"
-                class="w-full text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-2">
-                <option value="TOEIC">TOEIC L&amp;R (目標 900)</option>
-                <option value="IELTS">IELTS Academic (目標 8.0)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">測驗日期</label>
-              <input type="date" name="date" value="${esc(todayStr())}"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">使用書目</label>
-              <input type="text" name="book" placeholder="例如：ETS 官方 8 / Cambridge 19"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">回次</label>
-              <input type="text" name="round" placeholder="例如：Test 1"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2" />
-            </div>
-          </div>
-
-          <div id="mock-toeic-fields" class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">聽力 Listening (5–495)</label>
-              <input type="number" name="toeic_l" min="5" max="495" step="5" placeholder="420"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">閱讀 Reading (5–495)</label>
-              <input type="number" name="toeic_r" min="5" max="495" step="5" placeholder="395"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2" />
-            </div>
-          </div>
-
-          <div id="mock-ielts-fields" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Listening</label>
-              <input type="number" name="ielts_l" min="0" max="9" step="0.5" placeholder="7.5"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2 py-2" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Reading</label>
-              <input type="number" name="ielts_r" min="0" max="9" step="0.5" placeholder="7.0"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2 py-2" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Writing</label>
-              <input type="number" name="ielts_w" min="0" max="9" step="0.5" placeholder="6.5"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2 py-2" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Speaking</label>
-              <input type="number" name="ielts_s" min="0" max="9" step="0.5" placeholder="6.5"
-                class="w-full text-xs border border-slate-300 rounded-lg px-2 py-2" />
-            </div>
-          </div>
-
-          <button type="submit"
-            class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-extrabold hover:bg-indigo-700 transition">
-            ➕ 儲存官方模考分數
-          </button>
-        </form>
-
-        <div class="space-y-2">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">歷史模考紀錄</h4>
-          ${listHtml}
         </div>
       </div>
     `;
@@ -1187,22 +931,21 @@
 
     const tabs = [
       { id: 'card', label: '📖 本週策略卡' },
-      { id: 'stats', label: '📊 陷阱與熱力圖' },
-      { id: 'mock', label: '📝 官方模考登錄' }
+      { id: 'stats', label: '📊 陷阱與熱力圖' }
     ];
     tabsEl.innerHTML = tabs.map(t => `
       <button type="button" onclick="window.DTStrategy.switchTab('${t.id}')"
-        class="flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${_activeTab === t.id ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+        class="btn-press flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition"
+        style="${_activeTab === t.id
+          ? 'background:var(--accent);color:var(--accent-fg);'
+          : 'background:var(--elevated);color:var(--muted);'}">
         ${t.label}
       </button>
     `).join('');
 
-    if (_activeTab === 'card') body.innerHTML = renderCardTab();
-    else if (_activeTab === 'stats') body.innerHTML = renderStatsTab();
-    else body.innerHTML = renderMockTab();
+    body.innerHTML = _activeTab === 'card' ? renderCardTab() : renderStatsTab();
   }
 
-  // Eagerly prefetch assets in browser environment
   if (typeof window !== 'undefined' && typeof fetch === 'function') {
     setTimeout(() => { loadAssets().catch(() => {}); }, 300);
   }
@@ -1225,8 +968,6 @@
     markCardRead,
     buildRuleSummary,
     recordDrillSession,
-    addMockEntry,
-    deleteMockEntry,
     getDashboardStats,
     getWeeklyStateCodeFragment,
     buildSyncSnapshot,
@@ -1236,11 +977,11 @@
     render,
     switchTab,
     selectCard,
+    changeTargetExam,
     togglePinCard,
     toggleDecisionTree,
     revealExample,
     completeCardStudy,
-    toggleTrapExpand,
-    submitMockForm
+    toggleTrapExpand
   };
 })();

@@ -479,27 +479,6 @@
                 <option value="3">Tier 3｜高分衝刺</option>
               </select>
             </label>
-            <label class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl" style="background:var(--card);color:var(--fg);">
-              <span>🎯 策略卡目標考試</span>
-              <select id="drawer-target-exam" class="rounded-lg px-2 py-1 text-xs outline-none" style="background:var(--elevated);color:var(--fg);"
-                onchange="window.DTStrategy?.setPrefs({targetExam:this.value});DTCore.showToast('已更新目標考試：' + this.options[this.selectedIndex].text);">
-                <option value="both">TOEIC ＋ IELTS 交替</option>
-                <option value="TOEIC">僅 TOEIC L&amp;R</option>
-                <option value="IELTS">僅 IELTS Academic</option>
-              </select>
-            </label>
-            <label class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl" style="background:var(--card);color:var(--fg);">
-              <span>📅 週末挑戰日</span>
-              <select id="drawer-challenge-day" class="rounded-lg px-2 py-1 text-xs outline-none" style="background:var(--elevated);color:var(--fg);"
-                onchange="window.DTStrategy?.setPrefs({challengeDay:Number(this.value)});DTCore.showToast('已更新挑戰日設定');">
-                <option value="0">週日（預設）</option>
-                <option value="6">週六</option>
-                <option value="5">週五</option>
-                <option value="3">週三</option>
-              </select>
-            </label>
-            <button onclick="DTApp.toggleDrawer(false);window.DTStrategy?.open('card')" class="btn-press py-2 px-3 rounded-xl text-left font-semibold"
-              style="background:var(--card);color:var(--accent-hover);">🧭 開啟考場策略卡庫 ＆ 模考儀表板</button>
             <label class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl cursor-pointer" style="background:var(--card);color:var(--fg);">
               <span>🙈 隱藏預估分數（僅看最該改的修正點）</span>
               <input id="drawer-hide-score" type="checkbox" class="accent-purple-400" onchange="DTCore.setHideEstimatedScore(this.checked);DTWriting?.render?.();" />
@@ -709,17 +688,17 @@
 
   <!-- Modal: Exam Strategy Layer (#modal-strategy) -->
   <div id="modal-strategy" class="hidden fixed inset-0 z-50 items-center justify-center p-2.5 sm:p-4" style="background:rgba(0,0,0,0.74);" onclick="if(event.target===this) DTStrategy.close()">
-    <div class="w-full max-w-3xl max-h-[92vh] rounded-2xl bg-slate-50 text-slate-900 shadow-2xl flex flex-col overflow-hidden border border-slate-200">
-      <div class="px-4 sm:px-5 py-3.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
+    <div class="v5-card w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
         <div class="min-w-0">
-          <h3 class="text-sm sm:text-base font-extrabold truncate text-slate-900">🎯 考場技巧層（20 張策略卡 × 陷阱追蹤 × 模考登錄）</h3>
-          <p class="text-[11px] truncate text-slate-500">TOEIC 900 × IELTS 8.0 · 考場動作拆解 · 100% 原創範例</p>
+          <h3 class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">🎯 考場技巧層（20 張策略卡 × 陷阱追蹤）</h3>
+          <p class="text-[11px] truncate" style="color:var(--muted);">TOEIC 900 × IELTS 8.0 · 考場動作拆解 · 100% 原創範例</p>
         </div>
-        <button onclick="DTStrategy.close()" aria-label="關閉考場技巧層" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0 bg-slate-100 text-slate-500 hover:bg-slate-200">
+        <button onclick="DTStrategy.close()" aria-label="關閉考場技巧層" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0" style="background:var(--elevated);color:var(--muted);">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div id="strategy-modal-tabs" class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center gap-2"></div>
+      <div id="strategy-modal-tabs" class="px-4 py-2.5 border-b flex items-center gap-2" style="border-color:var(--border);background:var(--card);"></div>
       <div id="strategy-modal-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5"></div>
     </div>
   </div>
@@ -743,8 +722,8 @@
   <script src="./js/data.js?v=20261218b"></script>
   <script src="./js/config.js?v=20261225a"></script>
   <script src="./js/shared_matrix.js?v=20261220a"></script>
-  <script src="./js/core.js?v=20261225b"></script>
-  <script src="./js/strategy.js?v=20261225a"></script>
+  <script src="./js/core.js?v=20261226a"></script>
+  <script src="./js/strategy.js?v=20261226a"></script>
   <script src="./js/chunk_srs.js?v=20261225a"></script>
   <script src="./js/voice.js?v=20261220b"></script>
   <script src="./js/speaking.js?v=20261225a"></script>
@@ -755,7 +734,7 @@
   <script src="./js/grammar.js?v=20261225a"></script>
   <script src="./js/extensive_input.js?v=20261225a"></script>
   <script src="./js/writing_coach.js?v=20261225a"></script>
-  <script src="./js/weekend.js?v=20261225a"></script>
+  <script src="./js/weekend.js?v=20261226a"></script>
 
   <script>
     window.DTApp = (() => {
@@ -835,13 +814,6 @@
         if (tierSel) tierSel.value = String([1, 2, 3].includes(Number(s.difficultyTier)) ? Number(s.difficultyTier) : 1);
         const hideChk = document.getElementById('drawer-hide-score');
         if (hideChk && C().getHideEstimatedScore) hideChk.checked = Boolean(C().getHideEstimatedScore());
-        if (window.DTStrategy?.getPrefs) {
-          const sp = window.DTStrategy.getPrefs();
-          const exSel = document.getElementById('drawer-target-exam');
-          if (exSel) exSel.value = sp.targetExam || 'both';
-          const cdSel = document.getElementById('drawer-challenge-day');
-          if (cdSel) cdSel.value = String(sp.challengeDay ?? 0);
-        }
 
         const gCfg = C().getGistConfig ? C().getGistConfig() : { gistId: '', token: '', lastSync: '' };
         const gIdEl = document.getElementById('gist-sync-id');

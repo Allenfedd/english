@@ -186,7 +186,7 @@ window.DTWeekend = (() => {
             <button type="button" onclick="DTWeekend.close();DTStrategy.open('card')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
               style="background:var(--accent);color:var(--accent-fg);">📖 讀卡＋拆解範例 (8m)</button>
             <button type="button" onclick="DTWeekend.close();DTStrategy.open('stats')" class="btn-press h-8 px-3 rounded-xl text-xs font-semibold"
-              style="background:var(--card);color:var(--fg);">📊 陷阱統計＆模考</button>
+              style="background:var(--card);color:var(--fg);">📊 陷阱統計與熱力圖</button>
           </div>
         </div>
     ` : '';

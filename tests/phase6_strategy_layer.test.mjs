@@ -162,11 +162,14 @@ test('2. DTStrategy rotation (both alternating, weakness ranking, 60-day mastery
   assert.equal(storeAfter.progress['I-R-01'].status, 'mastered');
   assert.ok(storeAfter.progress['I-R-01'].recheckAfter > '2027-02-01');
 
-  // Official mock log + dashboard stats
-  S.addMockEntry({ exam: 'TOEIC', date: '2026-12-20', book: 'ETS 8', round: 'Test 1', total: 820, sections: { listening: 430, reading: 390 } });
+  // Dashboard stats (no mockLog)
   const stats = S.getDashboardStats('2026-12-27');
   assert.equal(stats.topTraps[0].trapType, 'verbatim_lure');
-  assert.equal(stats.mockTrends.TOEIC.entries.length, 1);
+  assert.equal(S.addMockEntry, undefined, 'Official mock log should be removed');
+
+  // Compact vocab_glossary keys (t, l, zh) must render cleanly
+  const cardHtml = window.DTCore.renderVocabCard({ t: 'visual fatigue', l: 'fatigue', pos: 'n.', zh: '視覺疲勞', hl: 1 }, { compact: true });
+  assert.ok(cardHtml.includes('visual fatigue') && cardHtml.includes('視覺疲勞'), 'Compact vocab_glossary item must render');
 
   // Merge idempotency
   const snap = S.buildSyncSnapshot('2026-12-27');
