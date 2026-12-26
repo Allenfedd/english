@@ -899,6 +899,95 @@
       border-radius: 999px;
     }
 
+    /* ===== 週末長篇聽力減壓鷹架：防卡詞彙 blockerGloss ＋ 陷阱標註 trapAlert ===== */
+    mark.bg-hl {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-bottom: 1.5px dotted var(--violet);
+      border-radius: 2px;
+      padding: 0 2px;
+      font-weight: 500;
+      cursor: help;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    body:not(.show-inline-bg) mark.bg-hl {
+      background: transparent;
+      color: inherit;
+      border-bottom: none;
+      padding: 0;
+      font-weight: inherit;
+      cursor: inherit;
+    }
+    .spk-blocker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 6px;
+      padding: 7px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .spk-blocker-panel {
+      display: none;
+      margin: 0 0 10px;
+      padding: 11px 13px;
+      background: var(--surface-3);
+      border: 1px dashed var(--violet-line);
+      border-radius: 8px;
+    }
+    .script-block.show-blockers .spk-blocker-panel { display: block; }
+    .spk-bgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) { .spk-bgrid { grid-template-columns: 1fr; } }
+    .spk-bchip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2.5px solid var(--violet);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12.3px;
+      line-height: 1.5;
+    }
+    .spk-bchip-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+    .spk-bchip-word { font-weight: 700; color: var(--text); font-size: 13.2px; }
+    .spk-bchip-meta { font: 500 11px/1.3 var(--mono); color: var(--subtle); }
+    .spk-bchip-cefr {
+      font: 700 10.5px/1.2 var(--mono);
+      background: var(--violet-soft);
+      color: var(--violet);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .spk-bchip-zh { color: var(--amber); font-weight: 600; }
+    .spk-bchip-why { color: var(--text-muted); font-size: 11.6px; margin-top: 1px; }
+
+    .trap-alert-box {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-line);
+      border-left: 3px solid var(--rose);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin: 6px 0;
+      font-size: 12.6px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
     /* ===== MS Edge 導讀淨化模式 ===== */
     body.edge-mode .phonetic-box,
     body.edge-mode .line-num,
@@ -910,14 +999,14 @@
 
     @media print {
       @page { size: A4; margin: 11mm 11mm 13mm; }
-      .toolbar, .quick-nav, .peek-hint, .btn, .ladder-reveal-btn, .script-tabs { display: none !important; }
+      .toolbar, .quick-nav, .peek-hint, .btn, .ladder-reveal-btn, .script-tabs, .spk-blocker-bar { display: none !important; }
       .script-block.is-hidden { display: block !important; }
       .ladder-box.practice-mode .ladder-step.is-hidden { display: block !important; }
       .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
       .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
       body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
       html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card { break-inside: avoid; }
+      .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip { break-inside: avoid; }
     }
   </style>
 </head>
@@ -944,6 +1033,28 @@ __JSON_DATA__
 
     function allowMark(str) {
       return esc(str).replace(/&lt;mark&gt;(.*?)&lt;\/mark&gt;/g, "<mark>$1</mark>");
+    }
+
+    function highlightBlockers(htmlStr, list) {
+      let out = String(htmlStr ?? "");
+      if (!Array.isArray(list) || !list.length) return out;
+      const items = list
+        .filter(b => b && typeof b.word === "string" && b.word.trim().length >= 3)
+        .sort((a, b) => b.word.trim().length - a.word.trim().length);
+      for (const b of items) {
+        const w = b.word.trim();
+        const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const stem = w.endsWith("e") && !w.includes(" ")
+          ? `${escaped.slice(0, -1)}(?:e|es|ed|ing)`
+          : `${escaped}(?:s|es|ed|ing)?`;
+        const re = new RegExp(`\\b(${stem})\\b`, "gi");
+        const tip = esc(`${b.zh || ""}${b.cefr ? `（${b.cefr}）` : ""}`);
+        out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
+          if (tag) return tag;
+          return text.replace(re, `<mark class="bg-hl" title="${tip}">$1</mark>`);
+        });
+      }
+      return out;
     }
 
     function parseStepParts(rawStep, si, total) {
@@ -1032,9 +1143,12 @@ __JSON_DATA__
 
       const scriptsHtml = scriptsArr.map((sc, si) => {
         const isMono = Boolean(sc.isMonologue);
+        const blockers = Array.isArray(sc.blockerGloss) ? sc.blockerGloss : [];
+        const hasBlockers = blockers.length > 0;
         const linesHtml = (sc.lines || []).map((line, idx) => {
           const role = (line.role || "A").toUpperCase() === "B" ? "B" : "A";
           const hasRichNotes = Boolean(line.tutorPoint || line.avoid || line.toneNote || line.trapTag || line.trapNote);
+          const lineEnHtml = hasBlockers ? highlightBlockers(allowMark(line.en), blockers) : allowMark(line.en);
           return `
             <div class="line-card ${isMono ? "role-B" : `role-${role}`}">
               <div class="line-top">
@@ -1046,8 +1160,9 @@ __JSON_DATA__
                 </div>
                 <span class="peek-hint" onclick="togglePeek(this)">點擊偷看／隱藏</span>
               </div>
-              <div class="line-en mask-target" lang="en" onclick="togglePeekFromText(this)">${allowMark(line.en)}</div>
+              <div class="line-en mask-target" lang="en" onclick="togglePeekFromText(this)">${lineEnHtml}</div>
               ${line.phonetic ? `<div class="phonetic-box phonetic-line mask-target" onclick="togglePeekFromText(this)"><span class="emoji-hide">🔊 </span>${esc(line.phonetic)}</div>` : ""}
+              ${line.trapAlert ? `<div class="trap-alert-box">${esc(line.trapAlert)}</div>` : ""}
               <div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(line.zh)}</div>
               ${hasRichNotes ? `
                 <div class="tutor-notes">
@@ -1077,6 +1192,28 @@ __JSON_DATA__
           </div>
         ` : "";
 
+        const blockerBarHtml = hasBlockers ? `
+          <div class="spk-blocker-bar">
+            <span>預設關閉以保留裸聽沉浸，檢討時可一鍵展開高階防卡詞彙（只認不背）</span>
+            <button class="btn" type="button" onclick="toggleSpkBlockers(this)">🟣 防卡詞彙：關</button>
+          </div>
+          <div class="spk-blocker-panel">
+            <div style="font-size:12px;font-weight:700;color:var(--violet);margin-bottom:7px;">🟣 隨文防卡詞彙（共 ${blockers.length} 詞・滑鼠移到正文紫色點底線也可直接看中譯）</div>
+            <div class="spk-bgrid">
+              ${blockers.map(b => `
+                <div class="spk-bchip">
+                  <div class="spk-bchip-top">
+                    <span class="spk-bchip-word" lang="en">${esc(b.word || "")}</span>
+                    <span class="spk-bchip-meta">${esc(b.seg || "")}${b.seg && b.pos ? " · " : ""}${esc(b.pos || "")} ${b.cefr ? `<span class="spk-bchip-cefr">${esc(b.cefr)}</span>` : ""}</span>
+                  </div>
+                  <div class="spk-bchip-zh">${esc(b.zh || "")}</div>
+                  ${b.why ? `<div class="spk-bchip-why">${esc(b.why)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
         const badgeCls = isMono ? "emerald" : (/微短劇|短劇/.test(sc.kind || "") ? "accent" : "cyan");
         return `
           <div class="script-block" data-sc-idx="${si}">
@@ -1096,6 +1233,7 @@ __JSON_DATA__
               </div>
               <span class="badge gold">遮罩模式下點擊台詞可單句偷看</span>
             </div>
+            ${blockerBarHtml}
             <div class="dialogue-list">${linesHtml}${bonusHtml}</div>
           </div>
         `;
@@ -1507,6 +1645,16 @@ __JSON_DATA__
         const show = target === "ALL" || blk.dataset.scIdx === String(target);
         blk.classList.toggle("is-hidden", !show);
       });
+    }
+
+    function toggleSpkBlockers(btn) {
+      const blk = btn.closest(".script-block");
+      if (!blk) return;
+      const on = blk.classList.toggle("show-blockers");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "🟣 防卡詞彙：開" : "🟣 防卡詞彙：關";
+      const anyOn = document.querySelectorAll(".script-block.show-blockers").length > 0;
+      document.body.classList.toggle("show-inline-bg", anyOn);
     }
 
     // 列印／存 PDF 前自動展開所有 <details>（如延伸快問快答示範）

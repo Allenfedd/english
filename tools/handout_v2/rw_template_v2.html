@@ -308,6 +308,44 @@ table.clean-table td.para-tgt{color:var(--green);font-weight:600}
 .doc-block:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
 .doc-label{display:inline-block;font:700 .74rem/1.3 var(--mono);color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:4px;padding:2px 8px;margin-bottom:8px}
 
+/* ===== 週末長篇減壓鷹架：防卡詞彙 blockerGloss ＋ 輕量純拆骨 microXray ===== */
+mark.bg-hl{background:var(--violet-bg);color:var(--violet);border-bottom:1.5px dotted var(--violet);border-radius:2px;padding:0 2px;font-weight:500;cursor:help;transition:background .15s,color .15s,border-color .15s}
+body:not(.show-inline-bg) mark.bg-hl{background:transparent;color:inherit;border-bottom:none;padding:0;font-weight:inherit;cursor:inherit}
+.blocker-panel{display:none;border-top:1px dashed var(--line);padding:12px 16px;background:var(--surface-3)}
+.passage-wrap.show-blockers .blocker-panel{display:block}
+.blocker-panel-head{font-size:.76rem;font-weight:700;color:var(--violet);margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.blocker-panel-head span{color:var(--subtle);font-weight:400}
+.blocker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.blocker-grid{grid-template-columns:1fr}}
+.blocker-card{background:var(--surface);border:1px solid var(--line);border-left:2.5px solid var(--violet);border-radius:5px;padding:7px 10px;font-size:.79rem;line-height:1.55}
+.blocker-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.blocker-word{font-weight:700;color:var(--ink);font-size:.86rem}
+.blocker-meta{font:500 .69rem/1.3 var(--mono);color:var(--subtle)}
+.blocker-cefr{font:700 .66rem/1.2 var(--mono);background:var(--violet-bg);color:var(--violet);padding:1px 5px;border-radius:3px}
+.blocker-zh{color:var(--amber);font-weight:600}
+.blocker-why{color:var(--muted);font-size:.74rem;margin-top:1px}
+
+.micro-xray-wrap{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 7px 7px 0;padding:12px 15px;margin:14px 0 12px;font-size:.83rem;line-height:1.65}
+.micro-xray-head{font-size:.9rem;font-weight:700;color:var(--green);margin:0 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.micro-xray-head span{color:var(--muted);font-weight:500;font-size:.78rem}
+.micro-xray-item{background:var(--surface-3);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 10px}
+.micro-xray-item:last-child{margin-bottom:0}
+.mx-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.mx-p{font:700 .7rem/1.25 var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:3px;padding:1px 6px}
+.mx-tag{font:600 .71rem/1.25 var(--sans);background:var(--green-bg);color:var(--green);border:1px solid rgba(92,201,146,.32);border-radius:3px;padding:1px 7px}
+.mx-sent{font-size:.88rem;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.6}
+.mx-trunk{font-size:.81rem;color:var(--ink);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:4px;padding:5px 9px;margin:0 0 7px}
+.mx-trunk b.lbl{color:var(--blue);margin-right:6px}
+.mx-layers{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.mx-layer{background:var(--surface);border:1px solid var(--line);border-left:2.5px solid var(--violet);border-radius:0 5px 5px 0;padding:6px 10px}
+.mx-layer-step{font:700 .72rem/1.3 var(--sans);color:var(--violet);margin-bottom:2px}
+.mx-layer-en{color:var(--ink);font-size:.82rem;line-height:1.55}
+.mx-layer-en span.dim{color:var(--subtle)}
+.mx-layer-note{color:var(--muted);font-size:.76rem;margin-top:2px;line-height:1.5}
+.mx-tutor{background:var(--amber-bg);border-left:2.5px solid var(--amber);border-radius:0 4px 4px 0;padding:6px 10px;margin:7px 0 6px;color:var(--ink);font-size:.79rem;line-height:1.6}
+.mx-zh{color:var(--muted);font-size:.8rem;padding-top:5px;border-top:1px dashed var(--line)}
+.mx-zh b{color:var(--green);margin-right:5px}
+
 /* ===== MS Edge 導讀淨化模式 ===== */
 .sr-prefix{display:none;font-weight:700}
 body.edge-mode .sym-hide,
@@ -329,7 +367,7 @@ body.edge-mode .zh-fold{display:block!important}
   html,body{font-size:9.2pt;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .top-accent{height:2px}
   main{max-width:none;padding:0 2px 6px}
-  .gcard,.vcard,.xray-card,.quiz-item,.passage-wrap,.writing-box,.recall-box,table.clean-table tr,.callout,.xo-bar,.cloze-row,.xray-step{break-inside:avoid}
+  .gcard,.vcard,.xray-card,.quiz-item,.passage-wrap,.writing-box,.recall-box,.micro-xray-item,.mx-layer,.blocker-card,table.clean-table tr,.callout,.xo-bar,.cloze-row,.xray-step{break-inside:avoid}
   .sec-head,.track-head,.reading-title,.sub-head{break-after:avoid}
   .appendix-sec{break-before:page}
 }
@@ -379,13 +417,45 @@ const vocabPatterns = (D.vocab || [])
     return new RegExp(`\\b(${stem})\\b`, 'gi');
   });
 
-function highlightChunkText(rawText) {
+function escapeHtmlAttr(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildBlockerPatterns(blockerGloss) {
+  if (!Array.isArray(blockerGloss) || !blockerGloss.length) return [];
+  return blockerGloss
+    .filter(b => b && typeof b.word === 'string' && b.word.trim().length >= 3)
+    .sort((a, b) => b.word.trim().length - a.word.trim().length)
+    .map(b => {
+      const w = b.word.trim();
+      const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const stem = w.endsWith('e') && !w.includes(' ')
+        ? `${escaped.slice(0, -1)}(?:e|es|ed|ing)`
+        : `${escaped}(?:s|es|ed|ing)?`;
+      const title = escapeHtmlAttr(`${b.zh || ''}${b.cefr ? `（${b.cefr}）` : ''}`);
+      return { re: new RegExp(`\\b(${stem})\\b`, 'gi'), title };
+    });
+}
+
+function highlightChunkText(rawText, blockerPatterns) {
   let out = String(rawText ?? '');
   for (const re of vocabPatterns) {
     out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
       if (tag) return tag;
       return text.replace(re, '<mark class="hl-w">$1</mark>');
     });
+  }
+  if (Array.isArray(blockerPatterns) && blockerPatterns.length) {
+    for (const bp of blockerPatterns) {
+      out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
+        if (tag) return tag;
+        return text.replace(bp.re, `<mark class="bg-hl" title="${bp.title}">$1</mark>`);
+      });
+    }
   }
   return out;
 }
@@ -503,31 +573,38 @@ const readingHtml = map(D.reading, (r, ri) => {
   </div>`;
 
   const hasDocs = Array.isArray(r.documents) && r.documents.length > 0;
+  const hasBlockers = Array.isArray(r.blockerGloss) && r.blockerGloss.length > 0;
+  const blockerPatterns = hasBlockers ? buildBlockerPatterns(r.blockerGloss) : [];
+  const checkHasSentences = ps => Array.isArray(ps) && ps.some(p => p && typeof p === 'object' && Array.isArray(p.sentences) && p.sentences.length > 0);
+  const hasSightChunks = hasDocs
+    ? r.documents.some(doc => checkHasSentences(doc && doc.paragraphs))
+    : checkHasSentences(r.paragraphs);
+
   const renderParagraphs = hasDocs
     ? map(r.documents, (doc, di) => `<div class="doc-block">
         <div class="doc-label">Document ${di + 1}${doc.label ? `｜${doc.label}` : ''}</div>
         ${map(doc.paragraphs, (p, pi) => {
-          if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p)}</p>`;
+          if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>`;
           const sentsHtml = map(p.sentences, s => {
             const coreSet = new Set(s.core_idx || []);
             const chunksHtml = (s.chunks || []).map((ch, ci) => {
               const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
               const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
-              return `<span class="${cls}">${highlightChunkText(ch)}</span>${sep}`;
+              return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
             }).join(' ');
             return `<span class="p-sent">${chunksHtml}</span>`;
           });
-          return `<p class="passage-p" lang="en"><span class="p-badge">${p.p_id || `p${pi+1}`}</span>${sentsHtml || highlightChunkText(p.en || '')}</p>`;
+          return `<p class="passage-p" lang="en"><span class="p-badge">${p.p_id || `p${pi+1}`}</span>${sentsHtml || highlightChunkText(p.en || '', blockerPatterns)}</p>`;
         })}
       </div>`)
     : map(r.paragraphs, (p, pi) => {
-        if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p)}</p>`;
+        if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>`;
         const sentsHtml = map(p.sentences, s => {
           const coreSet = new Set(s.core_idx || []);
           const chunksHtml = (s.chunks || []).map((ch, ci) => {
             const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
             const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
-            return `<span class="${cls}">${highlightChunkText(ch)}</span>${sep}`;
+            return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
           }).join(' ');
           return `<span class="p-sent">${chunksHtml}</span>`;
         });
@@ -540,16 +617,32 @@ const readingHtml = map(D.reading, (r, ri) => {
         `<div class="zh-fold-item"><b>${p.p_id || `p${pi+1}`}</b>${p.zh || ''}</div>`
       );
 
+  const blockerPanelHtml = hasBlockers
+    ? `<div class="blocker-panel">
+        <div class="blocker-panel-head">🟣 隨文防卡詞彙（共 ${r.blockerGloss.length} 詞）<span>只認不背・不進單字卡・滑鼠移到正文紫色點底線也可直接看中譯</span></div>
+        <div class="blocker-grid">${map(r.blockerGloss, b => `<div class="blocker-card">
+          <div class="blocker-card-top">
+            <span class="blocker-word" lang="en">${esc(b.word || '')}</span>
+            <span class="blocker-meta">${esc(b.p || '')}${b.p && b.pos ? ' · ' : ''}${esc(b.pos || '')} ${b.cefr ? `<span class="blocker-cefr">${esc(b.cefr)}</span>` : ''}</span>
+          </div>
+          <div class="blocker-zh">${esc(b.zh || '')}</div>
+          ${b.why ? `<div class="blocker-why">${esc(b.why)}</div>` : ''}
+        </div>`)}</div>
+      </div>`
+    : '';
+
   const passageWrap = `<div class="passage-wrap" id="pw-${ri}">
     <div class="passage-bar">
       <span class="passage-bar-title">精讀原文 <span style="font-weight:400;color:var(--subtle)">（預設純英文沉浸，可隨時開啟視讀輔助）</span></span>
       <div class="passage-controls">
-        ${!hasDocs ? `<button class="p-btn sight-toggle" data-target="pw-${ri}" type="button">視讀斷句：關</button>` : ''}
+        ${hasSightChunks ? `<button class="p-btn sight-toggle" data-target="pw-${ri}" type="button">視讀斷句：關</button>` : ''}
+        ${hasBlockers ? `<button class="p-btn blocker-toggle" data-target="pw-${ri}" type="button">防卡詞彙：關</button>` : ''}
         <button class="p-btn zh-toggle" data-target="pw-${ri}" type="button">整段中譯：收合</button>
       </div>
     </div>
     <div class="sight-legend">視讀模式已開啟：<b>底線加粗＝核心主幹（主詞＋動詞）</b>，淺色＝修飾語，<span style="color:var(--accent);font-weight:700">/</span>＝意群斷句點。</div>
     <div class="passage-box">${renderParagraphs}</div>
+    ${blockerPanelHtml}
     ${zhFoldHtml ? `<div class="zh-fold">${zhFoldHtml}</div>` : ''}
   </div>`;
 
@@ -677,7 +770,32 @@ const readingHtml = map(D.reading, (r, ri) => {
     ? `<div class="further-input"><b>🎧 延伸泛聽泛讀建議：</b>${r.furtherInput.why_zh || ''}${r.furtherInput.search_keywords ? `（搜尋關鍵字：<code lang="en">${r.furtherInput.search_keywords}</code>）` : ''}</div>`
     : '';
 
-  return `<div class="reading-title">${r.title || ''}</div>${metaHtml}${passageWrap}${xrayHtml}${recallHtml}${paraphraseHtml}${upgradesHtml}${writingHtml}${promptHtml}${furtherInputHtml}`;
+  const microXrayHtml = Array.isArray(r.microXray) && r.microXray.length
+    ? `<div class="micro-xray-wrap">
+         <div class="micro-xray-head">🦴 輕量純拆骨｜家教多層次帶讀 <span>（沒進重型 X-Ray、但最易卡句的 ${r.microXray.length} 句）</span></div>
+         ${map(r.microXray, mx => `
+           <div class="micro-xray-item">
+             <div class="mx-top">
+               ${mx.p_id ? `<span class="mx-p">${esc(mx.p_id)}</span>` : ''}
+               ${mx.tag ? `<span class="mx-tag">${esc(mx.tag)}</span>` : ''}
+             </div>
+             ${mx.sentence ? `<div class="mx-sent" lang="en">${esc(mx.sentence)}</div>` : ''}
+             ${mx.trunk ? `<div class="mx-trunk"><b class="lbl">核心主幹</b><span lang="en">${mx.trunk}</span></div>` : ''}
+             ${Array.isArray(mx.layers) && mx.layers.length ? `<div class="mx-layers">${map(mx.layers, ly => `
+               <div class="mx-layer">
+                 ${ly.step ? `<div class="mx-layer-step">${esc(ly.step)}</div>` : ''}
+                 ${ly.en ? `<div class="mx-layer-en" lang="en">${ly.en}</div>` : ''}
+                 ${ly.note ? `<div class="mx-layer-note">${esc(ly.note)}</div>` : ''}
+               </div>
+             `)}</div>` : ''}
+             ${mx.tutorNote ? `<div class="mx-tutor">${mx.tutorNote}</div>` : ''}
+             ${mx.zh ? `<div class="mx-zh"><b>完整白話</b>${esc(mx.zh)}</div>` : ''}
+           </div>
+         `)}
+       </div>`
+    : '';
+
+  return `<div class="reading-title">${r.title || ''}</div>${metaHtml}${passageWrap}${xrayHtml}${microXrayHtml}${recallHtml}${paraphraseHtml}${upgradesHtml}${writingHtml}${promptHtml}${furtherInputHtml}`;
 });
 
 // ===== APPENDIX：附錄題庫 =====
@@ -782,6 +900,18 @@ document.querySelectorAll('.sight-toggle').forEach(btn => {
     const on = wrap.classList.toggle('sight-mode');
     btn.classList.toggle('on', on);
     btn.textContent = on ? '視讀斷句：開' : '視讀斷句：關';
+  });
+});
+
+document.querySelectorAll('.blocker-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = document.getElementById(btn.dataset.target);
+    if (!wrap) return;
+    const on = wrap.classList.toggle('show-blockers');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '防卡詞彙：開' : '防卡詞彙：關';
+    const anyOn = document.querySelectorAll('.passage-wrap.show-blockers').length > 0;
+    document.body.classList.toggle('show-inline-bg', anyOn);
   });
 });
 

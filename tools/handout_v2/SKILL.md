@@ -88,7 +88,11 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 從原始 JSON 的 `_idbBlobs` 讀取每一篇精讀（平日短精讀或週末長篇閱讀），每篇必填：
 
   - `id`, `title`, `meta`（4 行陣列）, `structureFormula`（不得照抄摘要）
-  - `paragraphs`（平日短精讀）或 `documents`（週末多文件長篇 `[{ label, paragraphs: [...] }]`）：每段必填 `p_id`, `zh`（整段自然中譯）, `sentences`（完整保留原始 `chunks` 與 `core_idx`；週末長篇可直接放段落字串陣列）
+  - `paragraphs`（平日短精讀）或 `documents`（週末多文件長篇 `[{ label, paragraphs: [...] }]`）：每段必填 `p_id`, `zh`（**逐句完整自然繁體中譯**；週末長篇 App 端僅存 1 句 `paragraphGistsZh`，講義生成端必須補齊完整自然繁中譯文）, `sentences`（完整保留原始 `chunks` 與 `core_idx`；週末長篇亦須切分 `sentences: [{ chunks: [...], core_idx: [...] }]` 以恢復「視讀斷句」開關，預設關閉）
+  - `blockerGloss`（週末長篇選填／建議 8–12 詞，只認不背・預設關閉）：陣列 `[{ "p": "p2", "word": "mediated", "pos": "v.", "cefr": "C1", "zh": "中介、促成連結", "why": "卡句：核心統計因果動詞" }]`。篩選兩原則：① 排除 A1–B1，鎖定 B2+/C1 學術／商務評論字；② **卡句測試**（決定該句邏輯、因果、態度翻轉的樞紐詞或易誤判熟詞僻義）。**去重規則**：已收錄於 `PART 02` 單字卡或 `reviewWordsBanner` 的字不重複放入 `blockerGloss`。
+  - `microXray`（週末長篇選填／建議 2–3 句，置於重型 X-Ray 正下方、直接展開無收合按鈕）：專門拆解「未進重型 `xray`、但最容易讀卡住」的長難句（嚴格排除 `xray` 已選句）。選句訊號：句長 > 30 字、雙破折號（—…—）或冒號插入、先行詞與關代分離、句首修飾語 > 15–20 字、省略關代、考題直接證據句。結構：`[{ "p_id": "p2", "tag": "破折號定義 ＋ Q1 證據句", "sentence": "原文完整長句", "trunk": "<b>核心主幹</b>", "layers": [{ "step": "Step 1｜...", "en": "...", "note": "..." }], "tutorNote": "💡 家教帶讀心法：...", "zh": "完整自然白話翻譯" }]`。
+    - **輕量文法連結規範**：不新增獨立文法說明欄位、公式或例句，也不重寫 `PART 01` 規則；僅透過 ① `tag`（用 `＋` 串接簡短結構名稱與考點用途，只寫名詞短標籤）與 ② `tutorNote`（若踩到當日 `PART 01` 已教節點，僅順手加短括號如 `（同 G18 分詞結構）`，重點仍放在眼睛掃描技巧）。
+  - **明確排除**：閱讀講義**不要加入**「段落與數據路標（`signpost` / `signpost-card`）」。
   - `xray`: 保留全部 X-Ray 長難句（**優先直接吸收原始 JSON 的 `sentence_evolution.basic_version`、`mid_version`、原句、`upgrade_steps_zh` 與 `word_order_restore_zh`**），每句必填：
       - `sentence`, `formula`
       - `trunk`: 主幹須保留關鍵受詞／對象（如 `gives people a break` 不可省略 `people`），確保句意完整通順
@@ -148,9 +152,11 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `kind`: 類型標籤（`"微短劇對戲"`、`"精聽對戲 1"`、`"精聽對戲 2"`、`"週末長獨白"`）
   - `shortTitle`: 短標籤（供頂部切換按鈕顯示，如 `"Brooklyn 廠商延誤"`）
   - `isMonologue`（選填，週末 IELTS Section 4 單人長獨白設為 `true`）：開啟時改為「分段演講精講卡」，不硬套 A/B 角色，`lines[]` 可附 `signpost`（轉折訊號詞）
+  - `blockerGloss`（週末長獨白選填／建議 7–10 詞，只認不背・預設關閉）：陣列 `[{ "seg": "s4", "word": "derailed", "pos": "v.", "cefr": "C1", "zh": "使脫軌、差點搞砸", "why": "卡句：引出試行翻車的陷阱" }]`。排除 A1–B1，鎖定 B2+/C1 與一聽沒反應就會斷線的樞紐詞／熟詞僻義／在地片語。
   - `title`, `setting`（情境背景）, `roleA`（A 角色定位）, `roleB`（B 角色定位）
-  - `lines`: 逐句陣列，每句必填 `role`（`"A"` / `"B"`；`isMonologue: true` 可省略）、`speaker`、`signpost`（長獨白選填）、`en`（亮點加 `<mark>...</mark>`）、`phonetic`（`isMonologue: true` 選填）、`zh`、`tutorPoint`（家教拆解）、`avoid`（避開直譯）、`toneNote`（語氣與重音）
+  - `lines`: 逐句陣列，每句必填 `role`（`"A"` / `"B"`；`isMonologue: true` 可省略）、`speaker`、`signpost`（長獨白選填）、`en`（亮點加 `<mark>...</mark>`）、`phonetic`（`isMonologue: true` **無須寫滿整段音標**，只需挑 1–2 處最容易聽糊的連音、弱讀或特定口音特徵）、`trapAlert`（週末長獨白直接展開的陷阱與修正標註：優先吸收 `xray_highlights` 與干擾選項，涵蓋 ⚠️ 聽力陷阱、🚨 自我修正陷阱、🎯 同義替換定位、📌 填空／詞義定位）、`zh`、`tutorPoint`（家教拆解）、`avoid`（避開直譯）、`toneNote`（語氣與重音）
   - `bonusLine`（選填，若微短劇含 `bonus_improv_line` 則必保留）: `{ "speaker", "en", "phonetic", "zh", "tutorPoint" }`
+  - **明確排除**：單人長獨白**不要**硬套 A/B 角色遮罩、**不要**加入獨立文法課、**不要**硬寫整段密集音標、**不要**加入「段落與數據路標卡」。
 
 ## PART 03｜`speakingUpgrades`（道地表達升級表・基礎自然 → 高分升級）
 
@@ -201,7 +207,7 @@ EN_ONLY_KEYS = {
     "en", "ex", "wrong", "right", "wrong_en", "right_en", "answer_en",
     "scaffold_en", "dailySample", "examSample", "b1", "c1", "plain",
     "better", "search_keywords", "signpost", "upgradeFrom", "example",
-    "text_quote", "option_phrase"
+    "text_quote", "option_phrase", "word"
 }
 EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords"}
 
@@ -212,6 +218,8 @@ def run_common_gate(template_html: str, data: dict, out_html: str):
         errors.append(f"模板 __JSON_DATA__ 佔位符數量異常：{cnt}（應剛好為 1）")
     if "__JSON_DATA__" in out_html:
         errors.append("輸出檔仍殘留未替換的 __JSON_DATA__")
+    if "signpost-card" in out_html:
+        errors.append("輸出檔不得殘留已排除的 signpost-card 區塊或樣式")
     raw_json = json.dumps(data, ensure_ascii=False)
     for bad in ['"undefined"', "TODO", "待補", "此處省略"]:
         if bad in raw_json:
@@ -281,6 +289,17 @@ def run_rw_gate(
     total_xrays = sum(len(r.get("xray", [])) for r in r_list)
     if total_xrays < expected_xray_n:
         errors.append(f"X-Ray 總句數不足：{total_xrays} < {expected_xray_n}")
+    vocab_word_set = {
+        str(w.get("word", "")).strip().lower()
+        for grp in v_groups for w in grp.get("words", [])
+        if isinstance(w, dict) and w.get("word")
+    }
+    review_word_set = {str(rw).strip().lower() for rw in data.get("reviewWordsBanner", []) if isinstance(rw, str)}
+    is_weekend_rw = bool(data.get("isWeekend")) or any(
+        isinstance(r, dict) and (r.get("_examLong") or r.get("isExamLong") or r.get("blockerGloss") or r.get("microXray"))
+        for r in r_list
+    )
+
     for r in r_list:
         wt = r.get("writingTask", {})
         if not wt.get("b1") or not wt.get("c1") or not wt.get("upgradeTip"):
@@ -288,6 +307,10 @@ def run_rw_gate(
         pr = r.get("prompt", {})
         if not pr.get("dailySample") or not pr.get("examSample"):
             errors.append(f"精讀 {r.get('id')} 缺少 prompt dailySample 或 examSample")
+        xray_sents = {
+            re.sub(r"\s+", " ", str(x.get("sentence", "")).strip().lower())
+            for x in r.get("xray", []) if isinstance(x, dict) and x.get("sentence")
+        }
         for xi, x in enumerate(r.get("xray", []), 1):
             steps = x.get("steps", [])
             if len(steps) != 3:
@@ -305,6 +328,47 @@ def run_rw_gate(
             for ei, ex in enumerate(exs, 1):
                 if not isinstance(ex, dict) or not ex.get("en") or not ex.get("zh") or not ex.get("tip") or "<mark>" not in ex.get("en", ""):
                     errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句 #{ei} 缺 en(<mark>)/zh/tip")
+
+        if is_weekend_rw:
+            all_paras = []
+            if isinstance(r.get("documents"), list) and r.get("documents"):
+                for doc in r.get("documents"):
+                    if isinstance(doc, dict) and isinstance(doc.get("paragraphs"), list):
+                        all_paras.extend(doc["paragraphs"])
+            elif isinstance(r.get("paragraphs"), list):
+                all_paras.extend(r["paragraphs"])
+            for pi, p in enumerate(all_paras, 1):
+                if not isinstance(p, dict) or len(str(p.get("zh", "")).strip()) < 25:
+                    errors.append(f"週末精讀 {r.get('id')} 第 {pi} 段缺少完整自然中譯 zh")
+            bg = r.get("blockerGloss")
+            if bg is not None:
+                if not isinstance(bg, list) or len(bg) < 6:
+                    errors.append(f"週末精讀 {r.get('id')} blockerGloss 建議至少 6 詞")
+                else:
+                    for bi, b in enumerate(bg, 1):
+                        if not isinstance(b, dict) or not all(b.get(k) for k in ("p", "word", "pos", "cefr", "zh", "why")):
+                            errors.append(f"週末精讀 {r.get('id')} blockerGloss[{bi}] 缺少必填鍵 p/word/pos/cefr/zh/why")
+                        else:
+                            bw = str(b.get("word", "")).strip().lower()
+                            if bw in vocab_word_set or bw in review_word_set:
+                                errors.append(f"週末精讀 {r.get('id')} blockerGloss 單字 '{b.get('word')}' 與 PART 02 或複習舊字重複")
+            mx = r.get("microXray")
+            if mx is not None:
+                if not isinstance(mx, list) or not (2 <= len(mx) <= 3):
+                    errors.append(f"週末精讀 {r.get('id')} microXray 建議為 2–3 句")
+                else:
+                    for mi, m in enumerate(mx, 1):
+                        if not isinstance(m, dict) or not all(m.get(k) for k in ("p_id", "tag", "sentence", "trunk", "tutorNote", "zh")):
+                            errors.append(f"週末精讀 {r.get('id')} microXray[{mi}] 缺少必填鍵 p_id/tag/sentence/trunk/tutorNote/zh")
+                        layers = m.get("layers", []) if isinstance(m, dict) else []
+                        if not isinstance(layers, list) or len(layers) < 2:
+                            errors.append(f"週末精讀 {r.get('id')} microXray[{mi}] layers 至少需 2 層")
+                        for li, ly in enumerate(layers if isinstance(layers, list) else [], 1):
+                            if not isinstance(ly, dict) or not all(ly.get(k) for k in ("step", "en", "note")):
+                                errors.append(f"週末精讀 {r.get('id')} microXray[{mi}].layers[{li}] 缺少 step/en/note")
+                        msent = re.sub(r"\s+", " ", str(m.get("sentence", "")).strip().lower()) if isinstance(m, dict) else ""
+                        if msent and msent in xray_sents:
+                            errors.append(f"週末精讀 {r.get('id')} microXray[{mi}] 與重型 xray 句子重複")
 
     app = data.get("appendix", {})
     min_g_quiz = expected_grammar_n + expected_part5_n + expected_grammar_drills_n
@@ -357,6 +421,21 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
                 errors.append(f"scripts[{si}] 第 {li} 句缺少 en、中譯或 tutorPoint 家教拆解")
             if not is_mono and not ln.get("phonetic"):
                 errors.append(f"scripts[{si}] 第 {li} 句缺少拆音標註 phonetic")
+            if is_mono and not ln.get("signpost"):
+                errors.append(f"scripts[{si}]（長獨白）第 {li} 段缺少 signpost 轉折訊號")
+        if is_mono and isinstance(sc, dict) and sc.get("blockerGloss") is not None:
+            sbg = sc.get("blockerGloss")
+            if not isinstance(sbg, list) or len(sbg) < 6:
+                errors.append(f"scripts[{si}]（長獨白）blockerGloss 建議至少 6 詞")
+            else:
+                for bi, b in enumerate(sbg, 1):
+                    if not isinstance(b, dict) or not all(b.get(k) for k in ("seg", "word", "pos", "cefr", "zh", "why")):
+                        errors.append(f"scripts[{si}].blockerGloss[{bi}] 缺少必填鍵 seg/word/pos/cefr/zh/why")
+        if is_mono and sc_lines and any(ln.get("trapAlert") for ln in sc_lines):
+            # 有啟用 trapAlert 時確認非空字串
+            for li, ln in enumerate(sc_lines, 1):
+                if "trapAlert" in ln and not str(ln.get("trapAlert") or "").strip():
+                    errors.append(f"scripts[{si}] 第 {li} 段 trapAlert 不可為空字串")
     if total_lines < expected_lines_n:
         errors.append(f"對戲／精聽台詞總句數有刪減：{total_lines} < {expected_lines_n}")
     if len(data.get("speakingUpgrades", [])) < 5:

@@ -30,7 +30,7 @@
 | `scripts/generator_lottery.mjs` | 952 | 53.6 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1327 | 60.1 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
-| `tools/handout_v2/SKILL.md` | 412 | 32.2 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
+| `tools/handout_v2/SKILL.md` | 491 | 39.9 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
 
@@ -151,13 +151,14 @@
 
 ## 6. 自動化測試與驗證入口
 
-### `tests/phase1_validator.test.mjs` (270 lines)
+### `tests/phase1_validator.test.mjs` (362 lines)
 - R10: rejects short reading (215 words for B1) and accepts 280 words (L78)
 - R1: rejects missing or duplicate mid_version in sentence_evolution (L92)
 - R5: rejects ellipsis in starter and unmatched used_collocations (L106)
 - R7: validates register three-way enum and confusables structure (L116)
 - Legacy packs in data/packs/ remain valid JSON and 2026-12-24 has patched 6 words (L129)
 - handout_v2 Python gates (common, rw, multi-script speaking, Edge scan_en) and template injection pass (L145)
+- 6. handout_v2 template scripts pass syntax check and highlightBlockers preserves HTML tags (L330)
 
 ### `tests/phase2_srs_and_merge.test.mjs` (189 lines)
 - DTChunkSRS: CK-<slug> dedup and Levenshtein auto-grading (L59)

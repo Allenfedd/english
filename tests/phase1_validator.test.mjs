@@ -262,8 +262,100 @@ assert run_common_gate(spk_tpl, spk_payload, spk_out) == [], f"SPK common gate f
 assert run_speaking_gate(spk_payload, 2) == [], f"Speaking gate failed: {run_speaking_gate(spk_payload, 2)}"
 assert 'id="edgeBtn"' in rw_out and 'lang="en"' in rw_out and 'recall-box' in rw_out
 assert 'id="btn-edge"' in spk_out and 'toggleEdgeMode' in spk_out and 'signpost-pill' in spk_out
+
+# Weekend long reading & monologue positive + negative gate checks
+wk_rw = json.loads(json.dumps(rw_payload))
+wk_rw["isWeekend"] = True
+wk_rw["reading"][0]["_examLong"] = True
+wk_rw["reading"][0].pop("paragraphs", None)
+wk_rw["reading"][0]["documents"] = [{
+  "label": "Article",
+  "paragraphs": [{
+    "p_id": "p1",
+    "zh": "儘管票價不斷上漲，通勤族的搭乘人數依然維持穩定，顯示公共運輸服務的可靠性比票價本身更受重視。",
+    "sentences": [{"chunks": ["Despite rising fares,", "ridership stayed steady."], "core_idx": [1]}]
+  }]
+}]
+wk_rw["reading"][0]["blockerGloss"] = [
+  {"p": "p1", "word": w, "pos": "adj.", "cefr": "C1", "zh": "詞義", "why": "卡句測試"}
+  for w in ["empirical", "asymmetry", "mediated", "cushioned", "linger", "abruptly"]
+]
+wk_rw["reading"][0]["microXray"] = [
+  {
+    "p_id": "p1",
+    "tag": "破折號定義 ＋ Q1 證據句",
+    "sentence": f"Long academic sentence {i} with embedded definition — clarifying the term — that drives the conclusion.",
+    "trunk": "<b>Sentence drives conclusion</b>",
+    "layers": [
+      {"step": "Step 1｜先跳過破折號", "en": "<b>Sentence</b> drives conclusion.", "note": "先抓主幹"},
+      {"step": "Step 2｜回補破折號", "en": "— clarifying the term —", "note": "補充定義"}
+    ],
+    "tutorNote": "💡 家教帶讀心法：先跳過破折號抓主詞動詞（同 G18 分詞結構）。",
+    "zh": "這是用來測試輕量純拆骨的完整自然白話翻譯。"
+  } for i in (1, 2)
+]
+wk_rw_out = rw_tpl.replace("__JSON_DATA__", json.dumps(wk_rw, ensure_ascii=False, indent=2))
+assert run_common_gate(rw_tpl, wk_rw, wk_rw_out) == [], f"Weekend RW common gate failed: {run_common_gate(rw_tpl, wk_rw, wk_rw_out)}"
+assert run_rw_gate(wk_rw, 1, 1, 1, 1, 1, 0) == [], f"Weekend RW gate failed: {run_rw_gate(wk_rw, 1, 1, 1, 1, 1, 0)}"
+assert "hasSightChunks" in rw_tpl and "micro-xray-wrap" in rw_tpl and "blocker-panel" in rw_tpl and "signpost-card" not in rw_tpl
+
+# Negative: blockerGloss duplicates PART 02 vocab
+bad_dup_bg = json.loads(json.dumps(wk_rw))
+bad_dup_bg["reading"][0]["blockerGloss"][0]["word"] = "fare"
+assert any("重複" in e for e in run_rw_gate(bad_dup_bg, 1, 1, 1, 1, 1, 0)), "Expected duplicate blockerGloss error"
+
+# Negative: microXray duplicates heavy xray sentence
+bad_dup_mx = json.loads(json.dumps(wk_rw))
+bad_dup_mx["reading"][0]["microXray"][0]["sentence"] = bad_dup_mx["reading"][0]["xray"][0]["sentence"]
+assert any("重複" in e for e in run_rw_gate(bad_dup_mx, 1, 1, 1, 1, 1, 0)), "Expected duplicate microXray error"
+
+# Weekend monologue positive + negative gate checks
+wk_spk = json.loads(json.dumps(spk_payload))
+wk_spk["scripts"][1]["blockerGloss"] = [
+  {"seg": "s1", "word": w, "pos": "v.", "cefr": "C1", "zh": "詞義", "why": "卡句"}
+  for w in ["derailed", "blunt", "deferred", "pop over", "clerical", "circulate"]
+]
+wk_spk["scripts"][1]["lines"][0]["trapAlert"] = "🚨 自我修正陷阱：講者先提舊方案再改口。"
+wk_spk_out = spk_tpl.replace("__JSON_DATA__", json.dumps(wk_spk, ensure_ascii=False, indent=2))
+assert run_common_gate(spk_tpl, wk_spk, wk_spk_out) == [], f"Weekend SPK common gate failed: {run_common_gate(spk_tpl, wk_spk, wk_spk_out)}"
+assert run_speaking_gate(wk_spk, 2) == [], f"Weekend SPK gate failed: {run_speaking_gate(wk_spk, 2)}"
+assert "highlightBlockers" in spk_tpl and "toggleSpkBlockers" in spk_tpl and "trap-alert-box" in spk_tpl
+
 print("PYTHON_GATE_OK")
 `;
   const out = execFileSync('python3', ['-c', script], { encoding: 'utf8' });
   assert.match(out, /PYTHON_GATE_OK/);
+});
+
+test('6. handout_v2 template scripts pass syntax check and highlightBlockers preserves HTML tags', () => {
+  const extractJs = html => {
+    const blocks = [];
+    const re = /<script(?![^>]*type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) blocks.push(m[1]);
+    return blocks;
+  };
+  const rwHtml = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/rw_template_v2.html'), 'utf8');
+  const spHtml = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/speaking_template_v2.html'), 'utf8');
+  for (const [name, html] of [['rw', rwHtml], ['sp', spHtml]]) {
+    const blocks = extractJs(html);
+    assert.ok(blocks.length >= 1, `${name} template should contain executable script`);
+    const tmp = path.join('/tmp', `handout_check_${name}.js`);
+    fs.writeFileSync(tmp, blocks.join('\n;\n'), 'utf8');
+    execFileSync('node', ['--check', tmp], { encoding: 'utf8' });
+    fs.unlinkSync(tmp);
+  }
+  // Unit-check highlightBlockers does not corrupt <mark> tag or attributes
+  const escFn = str => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const fnMatch = spHtml.match(/function highlightBlockers\([\s\S]*?\n    \}/);
+  assert.ok(fnMatch, 'highlightBlockers function not found in speaking_template_v2.html');
+  const highlightBlockers = new Function('esc', `return (${fnMatch[0]});`)(escFn);
+  const input = 'The <mark data-word="derailed">plan</mark> was derailed by a blunt note.';
+  const output = highlightBlockers(input, [
+    { word: 'derailed', zh: '使脫軌', cefr: 'C1' },
+    { word: 'blunt', zh: '直率的', cefr: 'B2' }
+  ]);
+  assert.ok(output.includes('<mark data-word="derailed">plan</mark>'), `Existing tag/attr corrupted: ${output}`);
+  assert.ok(output.includes('<mark class="bg-hl" title="使脫軌（C1）">derailed</mark>'), `Missing blocker mark for derailed: ${output}`);
+  assert.ok(output.includes('<mark class="bg-hl" title="直率的（B2）">blunt</mark>'), `Missing blocker mark for blunt: ${output}`);
 });
