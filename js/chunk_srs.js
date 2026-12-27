@@ -438,17 +438,18 @@ window.DTChunkSRS = (() => {
       return;
     }
     try {
-      const prompt = `Check if this learner's sentence accurately uses the pattern "${lastResult.card.formula}". Reply in <= 40 Traditional Chinese chars (Taiwan usage). No generic praise; either give exact fix "「原」改為「正確」" or "✓ 句型正確！更道地可說：...".
+      const prompt = `Check if this Taiwanese learner's sentence accurately uses the pattern "${lastResult.card.formula}". Reply in 50–110 Traditional Chinese chars (Taiwan 1v1 tutor tone). ZERO generic praise; either diagnose the Chinglish/grammar slip ("「原片段」改為「正確說法」：點出盲點") or confirm ("✓ 句型到位！母語者更順的延伸說法：...").
 Sentence: "${lastResult.input}"
 Output JSON: { "feedback_zh": "..." }`;
       const res = await C().callGeminiJSON(prompt, {
         coachProfile: 'min',
         preferredModel: 'gemini-3.5-flash-lite',
         temperature: 0.2,
-        maxOutputTokens: 200
+        thinkingBudget: 0,
+        maxOutputTokens: 512
       });
       C().recordAiCall?.('general');
-      lastResult.aiFeedback = String(res?.feedback_zh || '').trim().slice(0, 60) || '✓ 檢查完成';
+      lastResult.aiFeedback = String(res?.feedback_zh || '').trim().slice(0, 140) || '✓ 檢查完成';
       if (window.DTVocab?.render) window.DTVocab.render();
     } catch (e) {
       C().showToast?.('AI 句型快檢失敗，請稍後再試');

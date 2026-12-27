@@ -312,12 +312,22 @@ window.DTListening = (() => {
     };
   }
 
+  function isMcQuestionPack(p) {
+    if (!p || typeof p !== 'object') return false;
+    if (p.track === 'TOEIC') return true;
+    const hasMc = Array.isArray(p.toeic_questions) && p.toeic_questions.length > 0;
+    const hasBullets = Array.isArray(p.ielts_notes?.bullets) && p.ielts_notes.bullets.length > 0;
+    if (p.level === 'A2+' && hasMc) return true;
+    return hasMc && !hasBullets;
+  }
+
   function normalizeListeningPack(data) {
     if (!data || typeof data !== 'object') return data;
     if (Array.isArray(data.segments)) {
       data.segments = data.segments.map(seg => {
         if (!seg || typeof seg !== 'object') return seg;
         const out = { ...seg };
+        if (!out.text && typeof out.en === 'string') out.text = out.en;
         if (!out.cloze_template && Array.isArray(out.cloze_words) && out.cloze_words.length && C().buildClozeFromWords) {
           out.cloze_template = C().buildClozeFromWords(out.text, out.cloze_words);
         }
@@ -331,6 +341,16 @@ window.DTListening = (() => {
         return out;
       });
     }
+    if ((!Array.isArray(data.toeic_questions) || !data.toeic_questions.length) && Array.isArray(data.questions) && data.questions.length) {
+      data.toeic_questions = data.questions.map((q, idx) => ({
+        q_id: q?.q_id || q?.id || `Q${idx + 1}`,
+        question: q?.question || q?.prompt || '',
+        options: Array.isArray(q?.options) ? q.options : [],
+        answerIndex: typeof q?.answerIndex === 'number' ? q.answerIndex : 0,
+        answer: q?.answer,
+        answer_seg_id: q?.answer_seg_id || 's1'
+      }));
+    }
     if (Array.isArray(data.toeic_questions) && C().resolveQuestionAnswerIndex) {
       data.toeic_questions = data.toeic_questions.map(q => {
         if (!q || typeof q !== 'object') return q;
@@ -339,6 +359,12 @@ window.DTListening = (() => {
           return { ...q, answerIndex: aIdx, answer: q.options[aIdx] };
         }
         return q;
+      });
+    }
+    if (Array.isArray(data.xray_highlights)) {
+      data.xray_highlights = data.xray_highlights.map(xh => {
+        if (!xh || typeof xh !== 'object') return xh;
+        return { ...xh, note_zh: String(xh.note_zh || xh.tip_zh || '').trim() };
       });
     }
     const hList = C().normalizeHighlights ? C().normalizeHighlights(data) : [];
@@ -505,7 +531,7 @@ window.DTListening = (() => {
 
       const isA2Plus = examLevel === 'A2+';
       const formatRule = isA2Plus
-        ? 'Format: A2+ warm-up clear dialogue (exactly 3 short segments, ~25-35 words each). Keep sentences short and clear with NO obscure slang, but still sound like real adults (allow brief hesitations or gentle self-corrections, not robotic Q&A). Use a single standard accent (en-US or en-GB) for both speakers. Include 2 clear, intuitive multiple-choice questions ("questions" array with 2 items, 4 options each) testing direct comprehension without tricky paraphrase traps.'
+        ? 'Format: A2+ warm-up clear dialogue (exactly 3 short segments, ~25-35 words each). Keep sentences short and clear with NO obscure slang, but still sound like real adults (allow brief hesitations or gentle self-corrections, not robotic Q&A). Use a single standard accent (en-US or en-GB) for both speakers. Output 2 clear, intuitive multiple-choice questions inside "toeic_questions" (2 items, 4 options each, 0-based "answerIndex") testing direct comprehension without tricky paraphrase traps, and set "ielts_notes" to {"topic_heading":"","bullets":[]}.'
         : (examTrack === 'TOEIC'
           ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).'
           : examTrack === 'IELTS'
@@ -1663,7 +1689,7 @@ Return ONLY pure JSON:
     clearAllTimers();
     stage = 3;
     const s = C().getState();
-    const qCount = pack.track === 'TOEIC' ? (pack.toeic_questions?.length || 3) : (pack.ielts_notes?.bullets?.length || 4);
+    const qCount = isMcQuestionPack(pack) ? (pack.toeic_questions?.length || 3) : (pack.ielts_notes?.bullets?.length || 4);
     s.examDrillCount += qCount;
     if (currentSegIdx >= 1 || Object.keys(userAnswers).length > 0) {
       C().markDailyTaskDone('listening');
@@ -1931,7 +1957,7 @@ Return ONLY pure JSON:
 
   /* Flat, high-contrast question block (preserves pre-read highlights during Stage 2 playback!) */
   function renderQuestionsBlock(interactiveAnswer, allowHighlight) {
-    if (pack.track === 'TOEIC') {
+    if (isMcQuestionPack(pack)) {
       return (pack.toeic_questions || []).map(q => `
         <div class="py-4 border-b last:border-b-0 space-y-2.5 text-left" style="border-color: var(--border);">
           <div class="font-en text-base md:text-[1.0625rem] font-semibold leading-[1.6] text-left" style="color: var(--fg);">
@@ -2185,7 +2211,7 @@ Return ONLY pure JSON:
 
     // Score calculation
     let correct = 0, total = 0, resultsHtml = '';
-    if (pack.track === 'TOEIC') {
+    if (isMcQuestionPack(pack)) {
       const qs = pack.toeic_questions || [];
       total = qs.length;
       resultsHtml = qs.map(q => {
@@ -2349,7 +2375,7 @@ Return ONLY pure JSON:
                     </button>
                   ` : ''}
                   ${seg.text && C().shadowCheckSentence ? `
-                    <button type="button" onclick="DTCore.shadowCheckSentence('${C().escapeAttr(seg.text)}')"
+                    <button type="button" onclick="DTCore.shadowCheckSentence(this, '${C().escapeAttr(seg.text)}')"
                       class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap"
                       style="background:var(--card);color:var(--accent-hover);">
                       🎙️ 跟讀
@@ -2946,7 +2972,7 @@ Return ONLY pure JSON:
   }
   function togglePracticeMode() { practicePauseMode = !practicePauseMode; render(); }
   function toggleStemWord(k) { highlightedStems[k] = !highlightedStems[k]; render(); }
-  function setAns(id, val) { userAnswers[id] = val; if (pack?.track === 'TOEIC') render(); }
+  function setAns(id, val) { userAnswers[id] = val; if (isMcQuestionPack(pack)) render(); }
   function toggleHl(t) {
     if (t === 'signpost') showSignpost = !showSignpost;
     if (t === 'trap') showTrap = !showTrap;

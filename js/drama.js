@@ -304,7 +304,7 @@ window.DTDrama = (() => {
     const s = C().getState();
     s.sitcomHistory = [];
     C().saveState();
-    C().showToast('已開啟全新一季，Alex & Maya 故事線已重置');
+    C().showToast('已開啟全新一季，連續劇角色故事線已重置');
     render();
   }
 
@@ -401,7 +401,7 @@ window.DTDrama = (() => {
     const extGrammar = externalConfig?.targetGrammar ? externalConfig.targetGrammar : '';
     const targets = extWords
       ? extWords.map(w => ({ word: w, zhDef: '' }))
-      : pickTargetWords(selectedLevel).slice(0, 2);
+      : pickTargetWords(selectedLevel);
     const dueIdioms = (!extWords && !extGrammar && C().pickDueIdiomItems) ? C().pickDueIdiomItems(2) : [];
     const targetIdiomsRaw = dueIdioms.map(x => x.word);
     const targetIdiomsList = dueIdioms.map(x => `${x.word} (${x.zh_def || ''})`).join(', ');
@@ -968,8 +968,8 @@ Return strict JSON ONLY matching this exact schema:
           artist: '英語實戰',
           album: 'Pimsleur 3-Round Commute Loop'
         });
-        navigator.mediaSession.setActionHandler('play', () => { if (isPaused) togglePause(); });
-        navigator.mediaSession.setActionHandler('pause', () => { if (!isPaused) togglePause(); });
+        navigator.mediaSession.setActionHandler('play', () => { if (isPaused) togglePausePlayback(); });
+        navigator.mediaSession.setActionHandler('pause', () => { if (!isPaused) togglePausePlayback(); });
         navigator.mediaSession.setActionHandler('stop', () => { stopPlayback(); });
       } catch (e) {}
     }
@@ -1210,7 +1210,8 @@ Evaluate 3 things concisely in natural Taiwanese Mandarin:
 1. target_word_check: Did they naturally weave in target words (or target grammar)? Praise or gently point out.
 2. register_check: Does the tone match "${episode.register_tone || '隨性非正式口語'}" without sounding overly formal/textbook?
 3. native_rewrite: One ultra-natural native speaker rewrite of what the learner tried to say.
-Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 short sentence","native_rewrite":"natural English sentence"}`;
+Also set "has_error": true ONLY if <learner_reply> had a real grammar/Chinglish/collocation error (false if already accurate), and tag "grammar_id" (G01-G27 or M01-M03, or "" if none).
+Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 sentences","native_rewrite":"natural English sentence","has_error":false,"grammar_id":""}`;
       const res = await C().callGeminiJSON(prompt, { thinkingLevel: 'low', coachProfile: 'feedback' });
       l3Feedback = {
         loading: false,
@@ -1219,6 +1220,18 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
         register_check: res?.register_check || '語氣符合本劇口語節奏。',
         native_rewrite: res?.native_rewrite || ''
       };
+      if (res?.has_error && res?.native_rewrite && C().normalizeKey(userText) !== C().normalizeKey(res.native_rewrite)) {
+        const gid = C().resolveGrammarIdFromTagOrText
+          ? C().resolveGrammarIdFromTagOrText(res.grammar_id || episode._targetGrammar || (episode.grammar_ids || [])[0], `${userText} ${res.register_check || ''}`)
+          : null;
+        C().recordErrorLogEntry?.({
+          kind: 'grammar',
+          grammar_id: gid,
+          wrong_en: userText,
+          correct_en: res.native_rewrite,
+          origin: { module: 'drama', ref: episode.episode_title || episode.title || 'L3_improv' }
+        });
+      }
     } catch (e) {
       l3Feedback = {
         loading: false,
@@ -1467,6 +1480,12 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
     const nextEpNum = (s.sitcomHistory?.length || 0) + 1;
     const recentList = C().getRecentHistory('drama');
     const sitcomRecent = recentList.filter(r => r.data && r.data.mode === 'sitcom');
+    const latestSitcomSpk = sitcomRecent[0]?.data?.speakers;
+    const sitcomCastLabel = (episode?.mode === 'sitcom' && episode?.speakers?.A?.name && episode?.speakers?.B?.name)
+      ? `${episode.speakers.A.name} & ${episode.speakers.B.name}`
+      : (latestSitcomSpk?.A?.name && latestSitcomSpk?.B?.name
+        ? `${latestSitcomSpk.A.name} & ${latestSitcomSpk.B.name}`
+        : '連續劇雙主角');
     const recentHtml = recentList.length ? `
       <hr style="border-color:var(--elevated);" />
       <div id="drama-history-section" class="space-y-2.5">
@@ -1508,7 +1527,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
     const currentSceneLabel = (SCENE_TAGS.find(sc => sc.id === selectedScene) || SCENE_TAGS[0]).label;
     const collapsedSummary = dramaMode === 'single'
       ? `${currentSceneLabel} · ${selectedLevel} · ${previewTargets.length}字`
-      : `Alex & Maya · 第 ${playedSitcomCount > 0 ? playedSitcomCount : 1} 集`;
+      : `${sitcomCastLabel} · 第 ${playedSitcomCount > 0 ? playedSitcomCount : 1} 集`;
 
     const waitingCardHtml = isGenerating ? `
       <div class="rounded-2xl p-3.5 space-y-2.5 border border-white/[0.08]" style="background:var(--elevated);">
@@ -1576,7 +1595,7 @@ Return strict JSON: {"target_word_check":"1 short sentence","register_check":"1 
             ` : `
               <div class="p-3 rounded-xl space-y-2" style="background:var(--elevated);">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold" style="color:var(--accent-hover);">Alex & Maya 季播記憶（保留近 3 集）</span>
+                  <span class="text-xs font-semibold" style="color:var(--accent-hover);">${C().escapeHtml(sitcomCastLabel)} · 季播記憶（保留近 3 集）</span>
                   <button onclick="DTDrama.resetSeason()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] inline-flex items-center gap-1" style="background:var(--card);color:var(--muted);">
                     ${C().icon('refresh', 'w-3 h-3')}
                     <span>新一季</span>

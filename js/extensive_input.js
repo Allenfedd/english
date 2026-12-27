@@ -121,22 +121,23 @@ window.DTInput = (() => {
       return null;
     }
     const ctxLine = contextLabel ? `Source/Topic: ${contextLabel}\n` : '';
-    const prompt = `You are a blunt, high-precision English phrasing coach for Taiwanese learners.
+    const prompt = `You are a high-precision 1-on-1 English phrasing tutor for Taiwanese learners.
 ${ctxLine}Learner's 1-sentence summary: "${txt}"
 RULES:
-- Reply in STRICTLY <= 40 Traditional Chinese characters (Taiwan usage).
+- Reply in 50–110 Traditional Chinese characters (Taiwan usage).
 - ZERO generic praise or filler (never say 「寫得很好」「不錯喔」「很清楚」).
-- If there is any grammar/Chinglish/collocation upgrade, output ONLY: 「原句片段」改為「更道地說法」（簡因）
-- Only if completely natural already, output: ✓ 道地自然！母語者也常換說：<1 short native paraphrase>
+- If there is any grammar/Chinglish/collocation upgrade, output: 「原句片段」改為「更道地說法」（點出中式盲點與語感差異）
+- Only if completely natural already, output: ✓ 道地自然！母語者同情境也常換說：<1 natural native paraphrase>（語氣亮點）
 Output STRICT JSON: { "feedback_zh": "..." }`;
     const res = await C().callGeminiJSON(prompt, {
       coachProfile: 'min',
       preferredModel: 'gemini-3.5-flash-lite',
       temperature: 0.2,
-      maxOutputTokens: 256
+      thinkingBudget: 0,
+      maxOutputTokens: 512
     });
     C().recordAiCall?.('general');
-    return String(res?.feedback_zh || '').trim().slice(0, 60) || null;
+    return String(res?.feedback_zh || '').trim().slice(0, 140) || null;
   }
 
   async function submitQuickLog(ev) {

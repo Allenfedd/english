@@ -24,7 +24,7 @@ window.DTConfig = (() => {
         zeroSpoiler: true,
         defaultScaffold: 'structure',
         thinkingLevel: 'medium',
-        maxOutputTokens: 8192,
+        maxOutputTokens: 12288,
         maxHighValuePhrasalVerbs: 3,
         allowRegionalSlang: true
       },
@@ -78,41 +78,42 @@ window.DTConfig = (() => {
       }
     },
 
-    SCAFFOLD_PROFILES: {
-      full: {
-        label: '全解',
-        showPreReadMap: true,
-        showChunks: true,
-        showCoreSpan: true,
-        showLitZh: true,
+    SCAFFOLD_PROFILES: (() => {
+      const shared = {
         blurLitZhInStage1: true,
-        hideWpmPressure: true,
         autoFadeVocab: { includeArchived: true },
         autoFadeGrammar: { requireStatus: 'output', hideIfBlindspot: false }
-      },
-      structure: {
-        label: '結構',
-        showPreReadMap: false,
-        showChunks: true,
-        showCoreSpan: true,
-        showLitZh: false,
-        blurLitZhInStage1: true,
-        hideWpmPressure: false,
-        autoFadeVocab: { includeArchived: true },
-        autoFadeGrammar: { requireStatus: 'output', hideIfBlindspot: false }
-      },
-      highlight: {
-        label: '亮點',
-        showPreReadMap: false,
-        showChunks: false,
-        showCoreSpan: false,
-        showLitZh: false,
-        blurLitZhInStage1: true,
-        hideWpmPressure: false,
-        autoFadeVocab: { includeArchived: true },
-        autoFadeGrammar: { requireStatus: 'output', hideIfBlindspot: false }
-      }
-    },
+      };
+      return {
+        full: {
+          ...shared,
+          label: '全解',
+          showPreReadMap: true,
+          showChunks: true,
+          showCoreSpan: true,
+          showLitZh: true,
+          hideWpmPressure: true
+        },
+        structure: {
+          ...shared,
+          label: '結構',
+          showPreReadMap: false,
+          showChunks: true,
+          showCoreSpan: true,
+          showLitZh: false,
+          hideWpmPressure: false
+        },
+        highlight: {
+          ...shared,
+          label: '亮點',
+          showPreReadMap: false,
+          showChunks: false,
+          showCoreSpan: false,
+          showLitZh: false,
+          hideWpmPressure: false
+        }
+      };
+    })(),
 
     MODULE_REGISTRY: {
       reading: { enabled: true, placement: 'primary', allowA2Plus: true },
@@ -128,9 +129,7 @@ window.DTConfig = (() => {
     API_TUNING: {
       enableDecision2: false, // gemini-decision-2:generateContent 目前於 v1beta 回傳 404，預設關閉避免洗紅字
       thinkingLevels: {
-        readingA2Plus: 'low',
-        readingB1: 'low',
-        readingB2C1: 'medium',
+        // Reading thinkingLevel single source of truth lives in LEVEL_PROFILES[level].thinkingLevel
         drama: 'medium',
         listening: 'medium',
         lookupLayer4Budget: 0

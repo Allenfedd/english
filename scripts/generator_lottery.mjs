@@ -17,6 +17,17 @@ const SHARED_MATRIX = (() => {
   return sandbox.DT_SHARED_MATRIX || sandbox.module.exports || {};
 })();
 
+export const LEVEL_PROFILES = (() => {
+  try {
+    const code = fs.readFileSync(path.join(ROOT, 'js', 'config.js'), 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(code, sandbox);
+    return sandbox.window?.DTConfig?.DEFAULT_CONFIG?.LEVEL_PROFILES || {};
+  } catch {
+    return {};
+  }
+})();
+
 export function normalizeKey(str) {
   return String(str || '').toLowerCase().trim()
     .replace(/['’`]/g, "'")
@@ -71,6 +82,7 @@ const PERSONA_ARCHETYPES = SHARED_MATRIX.PERSONA_ARCHETYPES || {};
 const SCENARIO_FRAMES = SHARED_MATRIX.SCENARIO_FRAMES || [];
 const TURN_RHYTHM_BLUEPRINTS = SHARED_MATRIX.TURN_RHYTHM_BLUEPRINTS || [];
 const TOPIC_DOMAINS = SHARED_MATRIX.TOPIC_DOMAINS || {};
+const NARRATIVE_CONFLICTS = SHARED_MATRIX.NARRATIVE_CONFLICTS || {};
 const VIBE_FILTERS = SHARED_MATRIX.VIBE_FILTERS || [];
 
 function getCultureCue(locale) {
@@ -177,9 +189,60 @@ export function getWeekendLevelsForTier(tier = 1) {
   return { reading: 'C1', listening: 'C1' };
 }
 
+export function getAudioDramaLevelsForUnit(tier = 1, unitIdx = 0) {
+  const t = [1, 2, 3].includes(Number(tier)) ? Number(tier) : 1;
+  const odd = ((unitIdx % 2) + 2) % 2 === 1;
+  if (t === 1) return { l1: 'B1', l2: 'B2', d1: odd ? 'B2' : 'B1' };
+  if (t === 2) return { l1: odd ? 'B2' : 'B1', l2: odd ? 'B2+' : 'B2', d1: 'B2' };
+  return { l1: 'B2', l2: odd ? 'C1' : 'B2+', d1: odd ? 'B2+' : 'B2' };
+}
+
+export function assignReviewWordsByRegister(reviewWords = [], wordRegisters = {}) {
+  const rw = Array.isArray(reviewWords) ? reviewWords.filter(Boolean) : [];
+  const slotRw = { R1: [], R2: [], L1: [], L2: [], D1: [] };
+  if (!rw.length) return slotRw;
+
+  const regMap = (wordRegisters && typeof wordRegisters === 'object') ? wordRegisters : {};
+  const hasKnownReg = rw.some(w => Boolean(regMap[normalizeKey(w)]));
+  if (!hasKnownReg) {
+    const pickSeq = (start, count) => {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        if (start + i < rw.length) out.push(rw[start + i]);
+        else if (out.length < Math.min(count, rw.length)) out.push(rw[(start + i) % rw.length]);
+      }
+      return Array.from(new Set(out));
+    };
+    return {
+      R1: pickSeq(0, 2),
+      R2: pickSeq(2, 2),
+      L1: pickSeq(4, 1),
+      L2: pickSeq(5, 1),
+      D1: pickSeq(6, 1)
+    };
+  }
+
+  const caps = { R1: 2, R2: 2, L1: 1, L2: 1, D1: 1 };
+  const routeOrder = {
+    '正式': ['R2', 'L1', 'R1', 'L2', 'D1'],
+    '口語': ['D1', 'L2', 'R1', 'L1', 'R2'],
+    '通用': ['R1', 'R2', 'L1', 'L2', 'D1']
+  };
+  for (const w of rw) {
+    const reg = regMap[normalizeKey(w)] || '通用';
+    const order = routeOrder[reg] || routeOrder['通用'];
+    const targetSlot = order.find(sl => slotRw[sl].length < caps[sl]);
+    if (targetSlot && !slotRw[targetSlot].includes(w)) {
+      slotRw[targetSlot].push(w);
+    }
+  }
+  return slotRw;
+}
+
 export function ingestStatePayloadIntoLedger(ledger, payload) {
   if (!payload || typeof payload !== 'object') return false;
   const keySet = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
+  if (!ledger.wordRegisters || typeof ledger.wordRegisters !== 'object') ledger.wordRegisters = {};
   const extraKeys = Array.isArray(payload.extraNormKeys) ? payload.extraNormKeys : [];
   extraKeys.forEach(raw => {
     const k = normalizeKey(raw);
@@ -188,7 +251,12 @@ export function ingestStatePayloadIntoLedger(ledger, payload) {
   if (Array.isArray(payload.words)) {
     payload.words.forEach(w => {
       const k = normalizeKey(w?.normKey || w?.word || '');
-      if (k) keySet.add(k);
+      if (k) {
+        keySet.add(k);
+        if (w?.register && ['口語', '通用', '正式'].includes(w.register)) {
+          ledger.wordRegisters[k] = w.register;
+        }
+      }
     });
   }
   ledger.normKeys = Array.from(keySet);
@@ -290,8 +358,9 @@ function main() {
     }
   }
 
-  // Also scan existing data/packs/*.json for absolute normKey dedup
+  // Also scan existing data/packs/*.json for absolute normKey dedup & register map
   const normKeySet = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
+  const wordRegisterMap = { ...(ledger.wordRegisters || {}) };
   if (fs.existsSync(PACKS_DIR)) {
     for (const fname of fs.readdirSync(PACKS_DIR)) {
       if (!fname.endsWith('.json')) continue;
@@ -299,10 +368,16 @@ function main() {
       if (!pack) continue;
       (pack.words || []).forEach(w => {
         const k = normalizeKey(w?.normKey || w?.word || '');
-        if (k) normKeySet.add(k);
+        if (k) {
+          normKeySet.add(k);
+          if (w?.register && ['口語', '通用', '正式'].includes(w.register)) {
+            wordRegisterMap[k] = w.register;
+          }
+        }
       });
     }
   }
+  ledger.wordRegisters = wordRegisterMap;
 
   // Grammar priority & rolling 4-unit plannedQueue
   const mapState = ledger.grammarMapState || {};
@@ -336,8 +411,8 @@ function main() {
 
   if (!Array.isArray(ledger.plannedQueue)) ledger.plannedQueue = [];
   if (!isWeekend) {
+    const recentWords = Array.from(normKeySet);
     if (ledger.plannedQueue.length === 0) {
-      const recentWords = Array.from(normKeySet);
       const domainsCycle = pickRandom(['slang', 'workplace', 'culture'], 3);
       for (let q = 0; q < 4; q++) {
         const qGrammar = pickRandom(grammarPool, 4).map(g => g.id);
@@ -346,11 +421,15 @@ function main() {
         const l2a = pickRandom(l2Pool.length ? l2Pool : casualAccents, 1)[0];
         const da = pickRandom(casualAccents, 1)[0];
         const wave = getWaveLevelsForUnit(difficultyTier, q);
+        const adLv = getAudioDramaLevelsForUnit(difficultyTier, q);
         ledger.plannedQueue.push({
           unitId: `u_${today.replace(/-/g, '')}_${q + 1}`,
           unitIdx: q,
           r1Level: wave.r1,
           r2Level: wave.r2,
+          l1Level: adLv.l1,
+          l2Level: adLv.l2,
+          d1Level: adLv.d1,
           grammarIds: qGrammar,
           dramaDomain: domainsCycle[q % domainsCycle.length],
           l1AccentId: l1a.id,
@@ -360,7 +439,7 @@ function main() {
         });
       }
     }
-    // Blindspot & targetErrors priority jump-the-line on front unit
+    // Blindspot & targetErrors priority jump-the-line + dynamic dueChunks refresh on front unit
     const currentUnit = ledger.plannedQueue[0];
     if (currentUnit) {
       const errGids = (ledger.targetErrors || []).map(e => e.grammar_id).filter(Boolean);
@@ -369,6 +448,7 @@ function main() {
         const merged = Array.from(new Set([...errGids, ...blindIds, ...(currentUnit.grammarIds || [])]));
         currentUnit.grammarIds = merged.slice(0, 4);
       }
+      currentUnit.recycleWords = buildReviewWords(recentWords, ledger.dueChunks || [], 7);
     }
     ledger.lastUpdated = new Date().toISOString();
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
@@ -446,6 +526,16 @@ function main() {
     });
   };
 
+  const usedConflicts = new Set();
+  const pickNarrativeConflict = (kind) => {
+    const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
+    if (!pool.length) return '';
+    const fresh = pool.filter(c => !usedConflicts.has(c));
+    const chosen = pickRandom(fresh.length ? fresh : pool, 1)[0] || '';
+    if (chosen) usedConflicts.add(chosen);
+    return chosen;
+  };
+
   if (isWeekend) {
     const wkLevels = getWeekendLevelsForTier(difficultyTier);
     const readType = Math.random() < 0.5 ? 'ielts_long' : 'toeic_multi';
@@ -471,6 +561,7 @@ function main() {
         time_limit_min: 20,
         useNews: weekendNews,
         topicAngle: pickFreshTopic([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace]),
+        narrativeConflict: pickNarrativeConflict('reading'),
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 6)
       },
@@ -486,6 +577,7 @@ function main() {
         vibe: pickVibeLabel(),
         positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
         topicAngle: pickFreshTopic([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture]),
+        narrativeConflict: pickNarrativeConflict('listening'),
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.listening.slice(0, 6)
       }
@@ -513,6 +605,9 @@ function main() {
   const waveLvl = activeUnit?.r1Level && activeUnit?.r2Level
     ? { r1: activeUnit.r1Level, r2: activeUnit.r2Level }
     : getWaveLevelsForUnit(difficultyTier, 0);
+  const adLvl = activeUnit?.l1Level && activeUnit?.l2Level && activeUnit?.d1Level
+    ? { l1: activeUnit.l1Level, l2: activeUnit.l2Level, d1: activeUnit.d1Level }
+    : getAudioDramaLevelsForUnit(difficultyTier, activeUnit?.unitIdx ?? 0);
   const reviewWords = (activeUnit?.recycleWords && activeUnit.recycleWords.length)
     ? activeUnit.recycleWords
     : buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
@@ -522,6 +617,11 @@ function main() {
     date: today,
     difficultyTier,
     reviewWords,
+    wordRegisters: reviewWords.reduce((acc, w) => {
+      const k = normalizeKey(w);
+      if (k && wordRegisterMap[k]) acc[k] = wordRegisterMap[k];
+      return acc;
+    }, {}),
     targetErrors: (ledger.targetErrors || []).slice(0, 4),
     inputThemes: (ledger.inputThemes || []).slice(0, 3),
     plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length, recycleWords: reviewWords } : null,
@@ -534,6 +634,7 @@ function main() {
         useNews: r1UseNews,
         newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
         topicAngle: r1Topic,
+        narrativeConflict: pickNarrativeConflict('reading'),
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 5),
         brief: `[文化] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id} · ${waveLvl.r1}）`
@@ -546,6 +647,7 @@ function main() {
         useNews: r2UseNews,
         newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
         topicAngle: r2Topic,
+        narrativeConflict: pickNarrativeConflict('reading'),
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.reading.slice(0, 5),
         brief: `[職場] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2Topic}（${pickedGrammar[1].id} · ${waveLvl.r2}）`
@@ -555,9 +657,10 @@ function main() {
       {
         slot: 'L1',
         track: 'TOEIC',
-        level: 'B1',
+        level: adLvl.l1,
         domain: 'workplace',
         topicAngle: l1Topic,
+        narrativeConflict: pickNarrativeConflict('listening'),
         accentPair: l1Resolved.accentPair,
         settingCity: l1Resolved.settingCity,
         speakers: [names[0], names[1]],
@@ -568,14 +671,15 @@ function main() {
         targetGrammar: pickedGrammar[2],
         avoidTitles: recentTitles.listening.slice(0, 5),
         rhythmPlan: pickRhythmPlan(),
-        brief: `[職場] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona} ｜ 主題：${l1Topic}`
+        brief: `[職場] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona} ｜ 主題：${l1Topic}（${adLvl.l1}）`
       },
       {
         slot: 'L2',
         track: 'CASUAL',
-        level: 'B2',
+        level: adLvl.l2,
         domain: 'slang',
         topicAngle: l2Topic,
+        narrativeConflict: pickNarrativeConflict('listening'),
         accentPair: l2Resolved.accentPair,
         settingCity: l2Resolved.settingCity,
         speakers: [names[2], names[3]],
@@ -586,15 +690,16 @@ function main() {
         targetGrammar: pickedGrammar[3],
         avoidTitles: recentTitles.listening.slice(0, 5),
         rhythmPlan: pickRhythmPlan(),
-        brief: `[日常] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona} ｜ 主題：${l2Topic}`
+        brief: `[日常] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona} ｜ 主題：${l2Topic}（${adLvl.l2}）`
       }
     ],
     drama: {
       slot: 'D1',
       track: '職場／生活微短劇',
-      level: 'B1',
+      level: adLvl.d1,
       domain: dramaDomain,
       topicAngle: d1Topic,
+      narrativeConflict: pickNarrativeConflict('drama'),
       accentPair: d1Resolved.accentPair,
       settingCity: d1Resolved.settingCity,
       speakers: [names[4], names[5]],
@@ -605,7 +710,7 @@ function main() {
       targetGrammar: pickedGrammar[0],
       avoidTitles: recentTitles.drama.slice(0, 5),
       rhythmPlan: pickRhythmPlan(),
-      brief: `[${domainZh[dramaDomain] || '綜合'}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ 主題：${d1Topic}`
+      brief: `[${domainZh[dramaDomain] || '綜合'}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ 主題：${d1Topic}（${adLvl.d1}）`
     },
     strategyWeek: ledger.strategyWeek || { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
     strategyFlashDay: decideStrategyFlashDay(ledger, today),
@@ -632,32 +737,19 @@ function buildPromptMarkdown(seed) {
     ? seed.blockedNormKeysSample.join(', ')
     : '(none yet)';
 
-  const LEVEL_RANGE_TEXT = {
-    'A2+': '120-180',
-    B1: '260-350',
-    B2: '350-480',
-    'B2+': '350-480',
-    C1: '450-600'
+  const FALLBACK_LEVEL_PROFILES = {
+    'A2+': { wordRange: [120, 180], sentenceWordsTarget: [8, 13], register: 'everyday_clear', maxHighValuePhrasalVerbs: 1, allowRegionalSlang: false },
+    B1: { wordRange: [260, 350], sentenceWordsTarget: [12, 18], register: 'general_workplace', maxHighValuePhrasalVerbs: 3, allowRegionalSlang: true },
+    B2: { wordRange: [350, 480], sentenceWordsTarget: [15, 24], register: 'editorial_workplace', maxHighValuePhrasalVerbs: 4, allowRegionalSlang: true },
+    'B2+': { wordRange: [350, 480], sentenceWordsTarget: [16, 25], register: 'editorial_workplace', maxHighValuePhrasalVerbs: 5, allowRegionalSlang: true },
+    C1: { wordRange: [450, 600], sentenceWordsTarget: [17, 26], register: 'academic_nuanced', maxHighValuePhrasalVerbs: 5, allowRegionalSlang: true },
+    C1_PRO: { wordRange: [450, 600], sentenceWordsTarget: [18, 28], register: 'ielts_high_band', maxHighValuePhrasalVerbs: 6, allowRegionalSlang: true }
   };
+  const resolveLevelSpec = (lvl) => LEVEL_PROFILES[lvl] || FALLBACK_LEVEL_PROFILES[lvl] || FALLBACK_LEVEL_PROFILES.B2;
 
-  // Pre-assign reviewWords across slots: R1(2), R2(2), L1(1), L2(1), D1(1)
+  // Register-aware pre-assignment of reviewWords across slots: R1(2), R2(2), L1(1), L2(1), D1(1)
   const rw = Array.isArray(seed.reviewWords) ? seed.reviewWords.filter(Boolean) : [];
-  const pickRw = (start, count) => {
-    if (!rw.length) return [];
-    const out = [];
-    for (let i = 0; i < count; i++) {
-      if (start + i < rw.length) out.push(rw[start + i]);
-      else if (out.length < Math.min(count, rw.length)) out.push(rw[(start + i) % rw.length]);
-    }
-    return Array.from(new Set(out));
-  };
-  const slotRw = {
-    R1: pickRw(0, 2),
-    R2: pickRw(2, 2),
-    L1: pickRw(4, 1),
-    L2: pickRw(5, 1),
-    D1: pickRw(6, 1)
-  };
+  const slotRw = assignReviewWordsByRegister(rw, seed.wordRegisters || {});
 
   const readingStyleMap = {
     DAILY: 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.',
@@ -665,9 +757,19 @@ function buildPromptMarkdown(seed) {
     TOEIC: 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
   };
 
+  const resolveConflictLine = (item, kind, idx = 0) => {
+    const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
+    const cf = item?.narrativeConflict || (pool.length ? pool[idx % pool.length] : '');
+    return cf ? `\n- Narrative Tension / Conflict Frame: ${cf}` : '';
+  };
+
   const readingPrompts = seed.reading.map((r, idx) => {
-    const wordRange = LEVEL_RANGE_TEXT[r.level] || '350-480';
+    const lSpec = resolveLevelSpec(r.level);
+    const wordRange = Array.isArray(lSpec.wordRange) ? `${lSpec.wordRange[0]}-${lSpec.wordRange[1]}` : '350-480';
+    const sentRange = Array.isArray(lSpec.sentenceWordsTarget) ? `${lSpec.sentenceWordsTarget[0]}-${lSpec.sentenceWordsTarget[1]}` : '15-24';
     const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
+    const conflictLine = resolveConflictLine(r, 'reading', idx);
+    const profileLine = `\n- CEFR Profile (from config.js): avg sentence length ~${sentRange} words · register \`${lSpec.register || 'editorial_workplace'}\` · max phrasal verbs ${lSpec.maxHighValuePhrasalVerbs ?? 4}`;
     const newsBlock = r.useNews
       ? `\n- **NEWS MODE: ON** (Search recent real-world English news from the last 7-14 days; prefer ${r.newsOutletPref}; ground the passage in 5-7 verified facts with date, outlet, and concrete numbers—never invent dates/events).`
       : '';
@@ -676,7 +778,7 @@ function buildPromptMarkdown(seed) {
       ? `\n- **Required Spiral Review Words (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
       : '';
     return `### ${r.slot} (${r.track} · ${r.level} · **${wordRange} words**)
-- Topic / Angle: ${r.topicAngle}
+- Topic / Angle: ${r.topicAngle}${conflictLine}${profileLine}
 - Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}${rwLine}
 - Instruction:
@@ -693,6 +795,7 @@ function buildPromptMarkdown(seed) {
 
   const listeningPrompts = seed.listening.map((l, idx) => {
     const formatRule = listeningFormatMap[l.track] || listeningFormatMap.CASUAL;
+    const conflictLine = resolveConflictLine(l, 'listening', idx);
     const cueParts = [
       l.cultureCues?.[0] ? `${l.speakers[0]} (${l.cultureCues[0]})` : '',
       l.cultureCues?.[1] ? `${l.speakers[1]} (${l.cultureCues[1]})` : ''
@@ -707,7 +810,7 @@ function buildPromptMarkdown(seed) {
 - Setting / City: ${l.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${l.persona}${cueLine}
 - Vibe: ${l.vibe}
-- Topic / Angle: ${l.topicAngle}
+- Topic / Angle: ${l.topicAngle}${conflictLine}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
 - Conversational Move Blueprint: ${(l.rhythmPlan || []).join(' | ')}
@@ -719,7 +822,10 @@ function buildPromptMarkdown(seed) {
   }).join('\n\n');
 
   const d = seed.drama;
-  const dramaSpec = d.level === 'B2' ? { turns: '8', wordsRange: '130-170' } : { turns: '6', wordsRange: '80-110' };
+  const dramaSpec = (d.level === 'B2' || d.level === 'B2+' || d.level === 'C1')
+    ? { turns: '8', wordsRange: '130-170' }
+    : { turns: '6', wordsRange: '80-110' };
+  const dramaConflictLine = resolveConflictLine(d, 'drama', 0);
   const dramaCueParts = [
     d.cultureCues?.[0] ? `${d.speakers[0]} (${d.cultureCues[0]})` : '',
     d.cultureCues?.[1] ? `${d.speakers[1]} (${d.cultureCues[1]})` : ''
@@ -733,7 +839,7 @@ function buildPromptMarkdown(seed) {
 - Setting / City: ${d.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${d.persona}${dramaCueLine}
 - Vibe: ${d.vibe}
-- Topic / Angle: ${d.topicAngle}
+- Topic / Angle: ${d.topicAngle}${dramaConflictLine}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
 - Conversational Move Blueprint: ${(d.rhythmPlan || []).join(' | ')}
@@ -759,7 +865,7 @@ function buildPromptMarkdown(seed) {
   const minErrCoverage = Math.min(targetErrs.length, 3);
   const targetErrBlock = targetErrs.length
     ? `- **R4/D3 Target Errors (MANDATORY: cover at least ${minErrCoverage} distinct \`e_id\`s across \`grammar_drills\` + \`recall_drills\` using \`"source": "error_log"\` + \`"e_ref": "<e_id>"\`)**:
-  - **Root-Cause Transfer Rule**: Diagnose the Taiwanese L1 Mandarin interference behind each error (e.g. missing passive, tense mismatch, preposition calque, word-order transfer) and test the SAME underlying rule in a **100% NEW topic, subject, and verb context**. NEVER copy \`wrong_en\` verbatim or reuse the original nouns/verbs!
+  - **Root-Cause Transfer Rule**: Diagnose the Taiwanese L1 Mandarin interference behind each error (e.g. missing passive, tense mismatch, preposition calque, word-order transfer) and test the SAME underlying rule in a **100% NEW topic, subject, and verb context** (keep content-word overlap with original \`wrong_en\` <= 50%). NEVER copy \`wrong_en\` verbatim or only swap the subject pronoun!
 ${targetErrs.map(e => `  - \`${e.e_id}\` (${e.grammar_id || e.kind}): learner wrote "${e.wrong_en}" -> should be "${e.correct_en}"`).join('\n')}`
     : '';
 
@@ -781,7 +887,17 @@ ${briefSummaryLines}
 2. **NATURAL TAIWANESE MANDARIN**: All Traditional Chinese translations and explanations MUST sound like everyday Taiwanese spoken Mandarin (never translate "mate" as 「夥伴」).
 3. **STRICT ACCENT & LEXICAL ISOLATION**: Differentiate speakers' regions via authentic vocabulary, idioms, and spelling—do NOT restrict casual contractions by region.
 4. **CONVERSATIONAL REALISM**: Avoid robotic Q&A symmetry, discourse-marker repetition, or uplifting moral endings; include concrete details (times, prices, tools).
-5. **CONCISE UI CAP**: Keep single-line notes (\`why_used_zh\`, \`anti_literal_tip_zh\`, \`acting_cue_zh\`, \`logic_explanation_zh\`, \`upgrade_steps_zh[]\`, \`word_order_restore_zh\`) under **40 Traditional Chinese chars**. Optional \`est_minutes\` per module (weekday total target 35–55 min).
+5. **DUAL-LAYER TUTOR DEPTH**: Keep compact UI badges/cues (\`acting_cue_zh\`, \`reason_badge\`, \`tone_tag\`, \`mnemonic_zh\`) crisp (\`<= 35\` Traditional Chinese chars), while giving 1v1 tutor diagnostic fields (\`why_used_zh\`, \`anti_literal_tip_zh\`, \`l2_anti_literal_hint\`, \`xray_highlights[].note_zh\`, \`grammar_drills.items[].why_zh\`) **60–120 Traditional Chinese chars** covering: ① Chinglish trap -> ② native register/boundary -> ③ natural alternative. Optional \`est_minutes\` per module (weekday total target 35–55 min).
+6. **1v1 TUTOR FEW-SHOT QUALITY BAR (Apply across Reading / Listening / Drama)**:
+   - **Reading \`anti_literal_tip_zh\`**:
+     - ❌ Textbook: \`"leave 後面受詞補語要用過去分詞 exposed 表被動。"\`
+     - ✅ 1v1 Tutor: \`"台灣人常直譯成 make commuters feel no protection，又長又像翻譯腔；英文用 leave + 人 + exposed，一個過去分詞就把『被丟在沒有遮蔽的處境』畫面精準立起來，新聞評論極高頻。"\`
+   - **Listening \`connected_speech\` (bind acoustic rule to speaker's accent)**:
+     - ❌ Generic: \`"sort it out 連音唸很快要注意聽。"\`
+     - ✅ 1v1 Tutor: \`"phrase": "sort it out", "sound_hint": "/ˈsɔːtɪtaʊt/ vs /ˈsɔːrɾɪɾaʊt/", "tip_zh": "英式 en-GB 把 sort 的 r 吃掉拉長母音 /ɔː/，尾音 t 緊黏 it out；若用美式耳等捲舌 r 與閃音 /ɾ/ 極易整組漏聽。"\`
+   - **Drama \`l2_anti_literal_hint\`**:
+     - ❌ Generic: \`"這裡不要直譯中文，要用 play it by ear。"\`
+     - ✅ 1v1 Tutor: \`"別把『到時候看情況再說』直譯成 look at the situation then decide！母語者遇到行程還沒定案一律丟 Let's play it by ear，語氣輕鬆又不把話說死。"\`
 
 ---
 
@@ -820,13 +936,15 @@ ${readingPrompts}
 3. Each segment includes \`zh\` (everyday Taiwanese Mandarin) and \`cloze_words\` (2–3 exact 1-to-3-word verbatim substrings from \`text\`). Do NOT output \`cloze_template\` or \`meta_tags\`.
 4. Every \`exact_quote\` in \`xray_highlights\` MUST appear VERBATIM inside its \`seg_id\` text.
 5. Output 0-based \`answerIndex\` on \`toeic_questions\` and \`part5_quiz\`.
-6. Include \`real_life_uses\` (3–4 expressions with 2-line mini-dialogue), \`connected_speech\`, and \`turning_points\`.
+6. Include \`real_life_uses\` (2–3 high-utility expressions with 2-line mini-dialogue), \`connected_speech\` (bind specific linking/assimilation/weak-form phenomenon to speaker's accent), and \`turning_points\`.
 7. **EXACT DAILY LISTENING FIELD NAMES (DO NOT mix with Weekend \`sets[]\` schema!)**:
    - \`speakers\`: OBJECT keyed by \`A\`/\`B\` (NOT an array!): \`{ "A": { "name": "...", "accent": "en-US", "accent_label": "🇺🇸 美國" }, "B": { "name": "...", "accent": "en-GB", "accent_label": "🇬🇧 英國" } }\` (and \`segments[].speaker\` uses \`"A"\` or \`"B"\` or matches speaker key).
    - \`ielts_notes\` (**MANDATORY for non-TOEIC tracks like \`CASUAL\` / \`IELTS\`**; bullets MUST be objects, NOT strings!):
      \`{ "topic_heading": "...", "bullets": [{ "b_id": "B1", "prefix": "... ", "blank_answer": "word", "accepted_variants": ["variant"], "suffix": " ...", "answer_seg_id": "s2" }] }\`
    - \`xray_highlights\`: \`[{ "seg_id": "s1", "type": "signpost|trap|paraphrase", "exact_quote": "...", "note_zh": "..." }]\` (**use \`note_zh\`, NOT \`tip_zh\`!**)
    - \`connected_speech\`: \`[{ "phrase": "...", "sound_hint": "/.../", "tip_zh": "..." }]\` (**use \`tip_zh\` + \`sound_hint\`, NOT \`tip\`!**)
+   - \`real_life_uses\`: \`[{ "phrase": "<verbatim idiom/collocation>", "meaning_zh": "<3-8字繁中>", "tone_tag": "<語氣定位 ≤15字>", "plain_alt": "<everyday plain alternative>", "prompt_en": "<short A line>", "prompt_zh": "<自然繁中>", "reply_en": "<natural B reply using phrase>", "reply_zh": "<自然繁中>" }]\`
+   - \`turning_points\`: \`[{ "signal": "<exact turning/self-correction cue>", "explanation_zh": "<考點或語氣轉折解析>" }]\`
    - \`toeic_questions\`: \`[{ "q_id": "Q1", "question": "...", "options": ["...","...","...","..."], "answerIndex": 0, "answer_seg_id": "s1" }]\`
 
 ${listeningPrompts}
@@ -841,10 +959,10 @@ ${dramaPrompt}
 ## 4. Grammar Drills (\`grammar_drills[]\` · R3 & R4/D3)
 - **MANDATORY TOP-LEVEL ARRAY**: Must cover **100% union** of today's \`grammar_ids\` across \`readings\`, \`listenings\`, and \`dramas\`.
 - Per node:
-  - \`logic_zh\` (\`<= 70\` chars): Core grammatical mechanism explaining WHY native speakers structure it this way.
+  - \`logic_zh\` (\`60–110\` chars): Core grammatical mechanism explaining WHY native speakers structure it this way vs. Taiwanese L1 habits.
   - \`mnemonic_zh\`: Punchy **8–16 char** memory slogan (hard cap \`<= 25\` chars; avoid bland prose).
   - \`linked_refs\` (\`>= 1\`): Point to today's actual sentence/segment (\`{ "module": "reading|listening|drama", "index": 0, "sentence_idx": 0 }\`).
-  - \`items\` (2–3 items mixing \`fix\`, \`choose\`, \`rewrite\`): Keep each \`why_zh\` \`<= 45\` chars. For \`fix\`, \`error_span\` MUST be a verbatim substring of \`wrong_en\`. For \`choose\`, \`stem_en\` MUST contain \`___\`.
+  - \`items\` (2–3 items mixing \`fix\`, \`choose\`, \`rewrite\`): Give each \`why_zh\` **50–100 chars** diagnosing the L1 blindspot and the grammar boundary. For \`fix\`, \`error_span\` MUST be a verbatim substring of \`wrong_en\`. For \`choose\`, \`stem_en\` MUST contain \`___\`.
 ${targetErrBlock}
 
 ---
@@ -853,7 +971,7 @@ ${targetErrBlock}
 - Curate **10–15** practical high-value words (~70% B1, ~20% B2, ~10% C1; NEVER A1–A2; omit \`srsBox\`/\`nextReviewDate\`/\`modeLevel\`).
 - \`register\` MUST be one of \`"口語" | "通用" | "正式"\`.
 - \`synonyms\`: **0–2** words strictly syntactically substitutable into \`exampleEn\` without breaking grammar or nuance; leave \`""\` if no true drop-in synonym exists (never force a rough match).
-- \`confusables\`: Provide on **at least 4 words** in the pack (\`word\`, \`diff_zh\` \`<= 60\` chars, \`wrong_en\`, \`right_en\`), plus optional \`upgrade_from\`.
+- \`confusables\`: Provide on **at least 4 words** in the pack (\`word\`, \`diff_zh\` \`50–100\` chars contrasting collocation/register boundary, \`wrong_en\`, \`right_en\`), plus optional \`upgrade_from\`.
 - **R6 Spiral Review Exclusion**: NEVER place any of today's \`reviewWords\` (${rw.length ? rw.join(', ') : 'none'}) into \`words[]\`.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   ${avoidWords}
@@ -866,11 +984,11 @@ ${seed.strategyFlashDay ? `
   "strategy_flash": {
     "strategy_card_id": "${seed.strategyWeek?.card_id || 'I-R-01'}",
     "items": [
-      { "q_id": "F1", "stem": "...", "options": ["...", "...", "..."], "answerIndex": 0, "trap_type": "paraphrase", "explain_zh": "≤40字台灣口語解析" }
+      { "q_id": "F1", "stem": "...", "options": ["...", "...", "..."], "answerIndex": 0, "trap_type": "paraphrase", "explain_zh": "台灣口語破題解析（50–90字）" }
     ]
   }
   \`\`\`
-- Exactly **3 items** (\`F1\`–\`F3\`), each \`trap_type\` from the 13 valid enums (\`paraphrase | verbatim_lure | not_given_overreach | extreme_word | partial_match | wrong_time | opposite | grammar_fit ...\`), and \`explain_zh\` \`<= 45\` chars.
+- Exactly **3 items** (\`F1\`–\`F3\`), each \`trap_type\` from the 13 valid enums (\`paraphrase | verbatim_lure | not_given_overreach | extreme_word | partial_match | wrong_time | opposite | grammar_fit ...\`), and \`explain_zh\` **40–90 chars**.
 ` : ''}`;
 }
 
@@ -888,15 +1006,23 @@ export function buildWeekendPromptMarkdown(seed) {
 
   const sw = seed.strategyWeek || { card_id: lr.examType === 'ielts_long' ? 'I-R-01' : 'T-P7-01', q_type: lr.examType === 'ielts_long' ? 'TFNG' : 'paraphrase', weak_traps: [] };
   const weakTrapsStr = Array.isArray(sw.weak_traps) && sw.weak_traps.length ? sw.weak_traps.join(', ') : '(balanced mix)';
+  const wkErrs = Array.isArray(seed.targetErrors) ? seed.targetErrors : [];
+  const wkErrBlock = wkErrs.length
+    ? `\n5. **W4 WEEKLY ERROR TRANSFER (Root-Cause Migration)**:
+   - Weave the underlying grammatical structures of these recent learner errors naturally into \`keySentences\` (in a **100% NEW topic and vocabulary context**—never copy \`wrong_en\`) and explain the L1 pitfall inside \`keySentences[].tip\`:
+${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en}" -> "${e.correct_en}"`).join('\n')}`
+    : '';
+  const lrConflictLine = lr.narrativeConflict ? `\n- Narrative Tension / Conflict Frame: ${lr.narrativeConflict}` : '';
+  const llConflictLine = ll.narrativeConflict ? `\n- Narrative Tension / Conflict Frame: ${ll.narrativeConflict}` : '';
 
   return `# Weekend Deep Pack Generation Prompts (${seed.date} · Tier ${seed.difficultyTier || 1})
 
-> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`; W2/W5 v6.2 Strategy Layer)
+> Mode: \`--weekend\` (Standalone Long Reading + Long Listening; \`_examLong: true\`; W2/W4/W5 v6.2 Strategy Layer)
 > Full Schema & JSON Skeleton Reference: \`docs/04_DAILY_GENERATOR_SPEC.md\` (§4)
 > **Output JSON Top-Level Contract**: \`{ "longReadings": [ ... ], "longListenings": [ ... ] }\`
 
 ## System Baseline (\`coachProfile: 'full+'\`)
-1. **ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN**: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; keep single-line notes under 40 chars.
+1. **ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN**: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; give 1v1 tutor notes (\`xray_highlights[].note_zh\`, \`keySentences[].tip\`, \`explanationZh\`) **60–120 chars** diagnosing L1 traps and exam boundaries.
 2. **STRICT ACCENT & LEXICAL ISOLATION**: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
 3. **W2 WEEKLY SPIRAL REVIEW**: Naturally weave at least 3 of these \`weekReviewWords\` across the long reading & listening and list the used ones in \`weekReviewWords[]\`: ${Array.isArray(seed.weekReviewWords) && seed.weekReviewWords.length ? seed.weekReviewWords.join(', ') : '(none)'}.
 4. **EXAM STRATEGY LAYER (v6.2)**:
@@ -905,12 +1031,12 @@ export function buildWeekendPromptMarkdown(seed) {
    - At least **70%** of questions in the matching module should tag \`strategy_card_id: "${sw.card_id}"\` (others may tag another valid card ID from \`data/strategy_cards.json\`).
    - Every question MUST include: \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\` (sum ≈ \`time_limit_min * 60\`), and for MCQ/TFNG include \`distractor_rationale: [{ "option_idx": 0, "why_tempting_zh": "..." }]\` (exact count = \`options.length - 1\`, one per wrong option).
    - If the correct answer uses synonym paraphrase, include \`paraphrase_pair: { "text_quote": "<verbatim from passage>", "option_phrase": "<from correct option>" }\`.
-   - For TFNG where answer is \`NOT GIVEN\`, \`ng_reason_zh\` is REQUIRED (and \`evidenceQuote\` may be empty); for all non-NG reading answers, \`evidenceQuote\` (or \`evidenceRefs\`) is REQUIRED.
+   - For TFNG where answer is \`NOT GIVEN\`, \`ng_reason_zh\` is REQUIRED (and \`evidenceQuote\` may be empty); for all non-NG reading answers, \`evidenceQuote\` (or \`evidenceRefs\`) is REQUIRED.${wkErrBlock}
 
 ---
 
 ## 1. Weekend Long Reading (\`${lr.slot}\` · ${lr.examType} · ${lr.level})
-- Topic / Angle: ${lr.topicAngle}
+- Topic / Angle: ${lr.topicAngle}${lrConflictLine}
 - Target Grammar Node: ${lr.targetGrammar.id} (${lr.targetGrammar.title})
 - Time Limit: ${lr.time_limit_min || 20} minutes
 - Avoid Overlapping Recent Titles: ${lr.avoidTitles.length ? lr.avoidTitles.join(' | ') : '(none)'}${lr.useNews ? '\n- **NEWS MODE: ON** (Ground in verified recent news facts from the last 7-14 days via web search).' : ''}
@@ -928,8 +1054,8 @@ export function buildWeekendPromptMarkdown(seed) {
 - Speakers & Accents: ${ll.speakers.join(', ')} (Accents: ${ll.accentPair.locales.join(', ')})
 - Setting / City: ${ll.settingCity}
 - Persona Dynamic: ${ll.persona}
-- Vibe: ${ll.vibe}
-- Topic / Angle: ${ll.topicAngle}
+- Vibe: ${ll.vibe || 'Balanced analytical'}
+- Topic / Angle: ${ll.topicAngle}${llConflictLine}
 - Positive Regional Idiom Candidates: ${ll.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${ll.targetGrammar.id} (${ll.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${ll.avoidTitles.length ? ll.avoidTitles.join(' | ') : '(none)'}
@@ -937,9 +1063,9 @@ export function buildWeekendPromptMarkdown(seed) {
   Generate a rich ${ll.examType} listening pack (${ll.level} level).
   SPEC: ${listenSpec}
   EXACT FIELD NAMES (STRICT — Validator & Frontend will reject mismatched keys):
-  - Top-level item: \`title\`, \`examType\`, \`level\`, \`est_minutes\`, \`weekReviewWords\`, \`sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [{ "name": "...", "role": "...", "accent": "en-US|en-GB|en-AU" }], "segments": [{ "seg_id": "s1", "speaker": "...", "text": "...", "zh": "..." }], "questions": [...] }]\`, \`xray_highlights: [{ "seg_id": "s1", "type": "signpost|trap", "exact_quote": "...", "tip_zh": "..." }]\`, \`keySentences\`.
-  - Every \`type: "blank"\` question: \`id\`, \`type: "blank"\`, \`prompt\` (containing \`___\`), \`answerText\` (primary answer), \`acceptedVariants\` (array of acceptable string variants), \`strategy_card_id\`, \`trap_type\`, \`explanationZh\`.
-  - Every \`type: "mcq"\` question: \`id\`, \`type: "mcq"\`, \`prompt\`, \`options\` (>= 3 strings), \`answerIndex\` (0-based integer), \`strategy_card_id\`, \`trap_type\`, \`distractor_rationale\`, \`explanationZh\`.
+  - Top-level item: \`title\`, \`examType\`, \`level\`, \`est_minutes\`, \`weekReviewWords\`, \`sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [{ "name": "...", "role": "...", "accent": "en-US|en-GB|en-AU" }], "segments": [{ "seg_id": "s1", "speaker": "...", "text": "...", "zh": "..." }], "questions": [...] }]\`, \`xray_highlights: [{ "seg_id": "s1", "type": "signpost|trap|paraphrase", "exact_quote": "...", "note_zh": "..." }]\` (**use \`note_zh\`, NOT \`tip_zh\`!**), \`connected_speech: [{ "phrase": "...", "sound_hint": "/.../", "tip_zh": "..." }]\`, \`keySentences: [{ "sentence": "...", "zh": "...", "grammar": "...", "tip": "..." }]\`.
+  - Every \`type: "blank"\` question: \`id\`, \`type: "blank"\`, \`prompt\` (containing \`___\`), \`answerText\` (primary answer), \`acceptedVariants\` (array of acceptable string variants), \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\`, \`explanationZh\`.
+  - Every \`type: "mcq"\` question: \`id\`, \`type: "mcq"\`, \`prompt\`, \`options\` (>= 3 strings), \`answerIndex\` (0-based integer), \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\`, \`distractor_rationale\`, \`explanationZh\`.
 `;
 }
 

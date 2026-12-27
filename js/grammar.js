@@ -1221,7 +1221,21 @@ Return JSON: {"passed": "boolean (true|false)", "rule_diagnosis_zh": "1 concise 
           feedback: res?.rule_diagnosis_zh || res?.feedback_zh || item.tip,
           better: res?.better_version || (surgeryMode === 'spot' ? item.corrected : item.sample)
         };
+        const resolvedGid = C().resolveGrammarIdFromTagOrText
+          ? C().resolveGrammarIdFromTagOrText(res?.grammar_id || item.grammar_id || item.nodeId || item.tag, `${val} ${item.tip || ''}`)
+          : null;
         C().recordGrammarAttempt(item.tag, surgeryResult.passed);
+        if (surgeryResult.passed && resolvedGid) {
+          C().recordGrammarNodeOutput?.(resolvedGid, 1);
+        } else if (!surgeryResult.passed && surgeryResult.better && C().normalizeKey(val) !== C().normalizeKey(surgeryResult.better)) {
+          C().recordErrorLogEntry?.({
+            kind: 'grammar',
+            grammar_id: resolvedGid,
+            wrong_en: val,
+            correct_en: surgeryResult.better,
+            origin: { module: 'grammar_surgery', ref: resolvedGid || item.tag || 'surgery' }
+          });
+        }
         render();
         return;
       } catch (e) {
@@ -1249,10 +1263,24 @@ Return JSON: {"passed": "boolean (true|false)", "rule_diagnosis_zh": "1 concise 
       passed,
       rule_diagnosis_zh: passed ? `結構正確！${item.tip}` : `文法規則檢核：${item.tip}`,
       anti_literal_register_zh: '離線模式：建議對照下方母語者高分示範，檢查語氣與用字精簡度。',
-      feedback: passed ? `寫得很好！${item.tip}` : `再檢查看看：${item.tip}`,
+      feedback: passed ? `結構到位！${item.tip}` : `再檢查看看：${item.tip}`,
       better: surgeryMode === 'spot' ? item.corrected : item.sample
     };
+    const offlineGid = C().resolveGrammarIdFromTagOrText
+      ? C().resolveGrammarIdFromTagOrText(item.grammar_id || item.nodeId || item.tag, `${val} ${item.tip || ''}`)
+      : null;
     C().recordGrammarAttempt(item.tag, passed);
+    if (passed && offlineGid) {
+      C().recordGrammarNodeOutput?.(offlineGid, 1);
+    } else if (!passed && surgeryResult.better && C().normalizeKey(val) !== C().normalizeKey(surgeryResult.better)) {
+      C().recordErrorLogEntry?.({
+        kind: 'grammar',
+        grammar_id: offlineGid,
+        wrong_en: val,
+        correct_en: surgeryResult.better,
+        origin: { module: 'grammar_surgery', ref: offlineGid || item.tag || 'surgery' }
+      });
+    }
     render();
   }
 

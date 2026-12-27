@@ -133,7 +133,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 01｜`patternLab`（萬用口說骨架實驗室・1 句改 3 句替換練）
 
-從今日短劇與精聽提煉 **至少 3 組**最高頻萬用口說骨架（**優先直接吸收精聽 `segments[].portable_pattern` 與短劇 `core_idiom` / `bonus_idioms`**），每組必填：
+從今日短劇與精聽提煉 **至少 3 組**最高頻萬用口說骨架（**若為前端單篇即時包，優先吸收 `segments[].portable_pattern`；若為離線每日包，直接從頂層 `highlights`、`xray_highlights` 與短劇 `core_idiom` / `bonus_idioms` 提煉展開**），每組必填：
 
   - `tag`: 簡短標籤（如 `"職場委婉糾錯"`、`"聚光燈強調"`、`"事前確認"`）
   - `name`: 骨架名稱
@@ -147,20 +147,28 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 02｜`scripts`（實戰對戲腳本・微短劇 ＋ 精聽全收錄）
 
-以陣列形式完整收錄原始 JSON 中的 **微短劇（`drama`）＋ 全部精聽對話（`listening`）**（或週末長聽力／單人長獨白），**零刪減台詞**；**優先直接吸收短劇的 `acting_cue_zh`（融入 `toneNote`）、`l2_anti_literal_hint`（融入 `avoid`）、`bonus_improv_line`（融入 `bonusLine`）以及精聽的 `pronunciation_breakdown`、`turning_points` 與 `xray_highlights`**，每篇必填：
+以陣列形式完整收錄原始 JSON 中的 **微短劇（`drama`）＋ 全部精聽對話（`listening`）**（或週末長聽力／單人長獨白），**零刪減台詞**；**優先直接吸收短劇的 `acting_cue_zh`（融入 `toneNote`）、`l2_anti_literal_hint`（融入 `avoid`）、`bonus_improv_line`（融入 `bonusLine`）以及精聽的 `turning_points`、`connected_speech`、`xray_highlights`（讀取 `note_zh`，舊週末包向下相容 `tip_zh`）與前端單篇選填的 `segments[].pronunciation_breakdown`**，每篇必填：
 
   - `kind`: 類型標籤（`"微短劇對戲"`、`"精聽對戲 1"`、`"精聽對戲 2"`、`"週末長獨白"`）
   - `shortTitle`: 短標籤（供頂部切換按鈕顯示，如 `"Brooklyn 廠商延誤"`）
-  - `isMonologue`（選填，週末 IELTS Section 4 單人長獨白設為 `true`）：開啟時改為「分段演講精講卡」，不硬套 A/B 角色，`lines[]` 可附 `signpost`（轉折訊號詞）
-  - `blockerGloss`（週末長獨白選填／建議 7–10 詞，只認不背・預設關閉）：陣列 `[{ "seg": "s4", "word": "derailed", "pos": "v.", "cefr": "C1", "zh": "使脫軌、差點搞砸", "why": "卡句：引出試行翻車的陷阱" }]`。排除 A1–B1，鎖定 B2+/C1 與一聽沒反應就會斷線的樞紐詞／熟詞僻義／在地片語。
+  - `isMonologue`（選填，週末 IELTS Section 4 單人長獨白設為 `true`）：開啟時改為「分段演講精講卡」，不硬套 A/B 角色，`lines[]` 於實際轉折／分點段落選填 `signpost`（全篇至少標註 2 處轉折訊號詞，無轉折段落不硬掰）
+  - `blockerGloss`（週末長獨白選填／啟用時至少 6 詞，只認不背・預設關閉）：陣列 `[{ "seg": "s4", "word": "derailed", "pos": "v.", "cefr": "C1", "zh": "使脫軌、差點搞砸", "why": "卡句：引出試行翻車的陷阱" }]`。排除 A1–B1，鎖定 B2+/C1 與一聽沒反應就會斷線的樞紐詞／熟詞僻義／在地片語。
   - `title`, `setting`（情境背景）, `roleA`（A 角色定位）, `roleB`（B 角色定位）
   - `lines`: 逐句陣列，每句必填 `role`（`"A"` / `"B"`；`isMonologue: true` 可省略）、`speaker`、`signpost`（長獨白選填）、`en`（亮點加 `<mark>...</mark>`）、`phonetic`（`isMonologue: true` **無須寫滿整段音標**，只需挑 1–2 處最容易聽糊的連音、弱讀或特定口音特徵）、`trapAlert`（週末長獨白直接展開的陷阱與修正標註：優先吸收 `xray_highlights` 與干擾選項，涵蓋 ⚠️ 聽力陷阱、🚨 自我修正陷阱、🎯 同義替換定位、📌 填空／詞義定位）、`zh`、`tutorPoint`（家教拆解）、`avoid`（避開直譯）、`toneNote`（語氣與重音）
   - `bonusLine`（選填，若微短劇含 `bonus_improv_line` 則必保留）: `{ "speaker", "en", "phonetic", "zh", "tutorPoint" }`
   - **明確排除**：單人長獨白**不要**硬套 A/B 角色遮罩、**不要**加入獨立文法課、**不要**硬寫整段密集音標、**不要**加入「段落與數據路標卡」。
 
+### 1v1 家教拆解品質紅線（Few-shot 正反對照）
+- ❌ **教科書／空泛翻譯腔**（嚴禁）：
+  - `tutorPoint`: `"這句使用了現在完成式與片語 run it by，語氣很道地，值得多加背誦。"`
+  - `avoid`: `"不要用中文直譯，要注意介係詞搭配。"`
+- ✅ **1v1 真人家教洞察**（必學標準：中式直譯痛點 → 母語者語氣／使用邊界 → 道地替代）：
+  - `tutorPoint`: `"北美人跟主管確認提案很少講生硬的 confirm with my boss，改說 run it by her 畫面感就像『拿過去讓她掃一眼點個頭』，既尊重對方決定權又不會顯得像在拷問。"`
+  - `avoid`: `"✗ Let me confirm this plan with Sarah first.（太像公文審核） → ✓ Let me run this by Sarah first.（自然口語對齊共識）"`
+
 ## PART 03｜`speakingUpgrades`（道地表達升級表・基礎自然 → 高分升級）
 
-  - **至少 5 組**從今日短劇與精聽提煉的口語升級對照（**優先直接吸收精聽 `real_life_uses` 的 `plain_alt` → `phrase` 與短劇 `core_idiom` / `bonus_idioms` / `curated_picks`**），每組必填：
+  - **至少 5 組**從今日短劇與精聽提煉的口語升級對照（**優先直接吸收精聽 `real_life_uses` 的 `plain_alt` → `phrase`、頂層 `highlights` 的 `casual_alt` → `expr`（前端單篇包亦相容 `curated_picks`）與短劇 `core_idiom` / `bonus_idioms`**），每組必填：
       - `plain`: **文法正確但較平庸**的基礎自然說法（不標 B1，且不可放錯句）
       - `better`: 高分道地表達（亮點語塊加 `<mark>...</mark>`）
       - `phonetic`: 該升級表達的連音／重音拆音提示
@@ -182,7 +190,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 05｜`pronunciationLab` ＋ `accentRadar`（聽說校音區）
 
-  - `pronunciationLab.rules`: **至少 3 條**核心音變規則（**優先直接吸收精聽 `connected_speech` 與 `segments[].pronunciation_breakdown`**；涵蓋 Linking 連音 `‿`、Elision 省音、Reduction 弱讀、Flap T、語調重音），每條必填 `name`, `type`, `explanation`, `pattern`, `example`（目標處用 `<mark>...</mark>`）, `phonetic`, `tip`
+  - `pronunciationLab.rules`: **至少 3 條**核心音變規則（**優先直接吸收精聽頂層 `connected_speech`（含 `sound_hint` 與 `tip_zh`），前端單篇包可一併吸收 `segments[].pronunciation_breakdown`**；涵蓋 Linking 連音 `‿`、Elision 省音、Reduction 弱讀、Flap T、語調重音），每條必填 `name`, `type`, `explanation`, `pattern`, `example`（目標處用 `<mark>...</mark>`）, `phonetic`, `tip`
   - `accentRadar`: **至少 3 組**跨口音差異，每組必填 `expression`, `focus`, `trap`，以及動態口音陣列 `accents: [{ "code": "US"|"UK"|"AU"|"NZ"|"IE", "label": "🇺🇸 US", "note": "..." }]`（或使用舊欄位 `us` / `uk` / `au` ＋ 選填 `nz` / `ie`，皆 100% 相容；若當日素材含 🇳🇿 紐西蘭 `en-NZ` 或 🇮🇪 愛爾蘭 `en-IE` 口音務必納入比對）
 
 ## APPENDIX｜`appendix`（3 秒開口暖身、跟讀檢核與延伸快問快答）
@@ -207,7 +215,7 @@ EN_ONLY_KEYS = {
     "en", "ex", "wrong", "right", "wrong_en", "right_en", "answer_en",
     "scaffold_en", "dailySample", "examSample", "b1", "c1", "plain",
     "better", "search_keywords", "signpost", "upgradeFrom", "example",
-    "text_quote", "option_phrase", "word"
+    "text_quote", "option_phrase", "word", "sentence", "trunk"
 }
 EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords"}
 
@@ -227,12 +235,13 @@ def run_common_gate(template_html: str, data: dict, out_html: str):
     if "<!doctype html>" not in out_html.lower() or "</html>" not in out_html.lower():
         errors.append("HTML 結構未完整閉合")
 
-    # Edge 導讀防卡頓：檢查純英文欄位不可夾雜中文括號註解
+    # Edge 導讀防卡頓：檢查純英文欄位（剝除 HTML 標籤後）不可夾雜中文括號註解
     def scan_en(obj, path="root"):
         if isinstance(obj, dict):
             for k, v in obj.items():
                 if k in EN_ONLY_KEYS and isinstance(v, str):
-                    if re.search(r"[\u4e00-\u9fff]", v):
+                    stripped = re.sub(r"<[^>]+>", "", v)
+                    if re.search(r"[\u4e00-\u9fff]", stripped):
                         errors.append(f"{path}.{k} 英文欄位誤夾中文字（會導致 Edge 朗讀卡頓）")
                 elif k in EN_LIST_KEYS and isinstance(v, list):
                     for i, item in enumerate(v):
@@ -307,6 +316,14 @@ def run_rw_gate(
         pr = r.get("prompt", {})
         if not pr.get("dailySample") or not pr.get("examSample"):
             errors.append(f"精讀 {r.get('id')} 缺少 prompt dailySample 或 examSample")
+        rds = r.get("recallDrills")
+        if rds is not None:
+            if not isinstance(rds, list) or len(rds) == 0:
+                errors.append(f"精讀 {r.get('id')} recallDrills 不可為空陣列")
+            else:
+                for rdi, rd in enumerate(rds, 1):
+                    if not isinstance(rd, dict) or not rd.get("prompt_zh") or not rd.get("answer_en") or not rd.get("key_chunks"):
+                        errors.append(f"精讀 {r.get('id')} recallDrills[{rdi}] 缺少 prompt_zh/answer_en/key_chunks")
         xray_sents = {
             re.sub(r"\s+", " ", str(x.get("sentence", "")).strip().lower())
             for x in r.get("xray", []) if isinstance(x, dict) and x.get("sentence")
@@ -343,7 +360,7 @@ def run_rw_gate(
             bg = r.get("blockerGloss")
             if bg is not None:
                 if not isinstance(bg, list) or len(bg) < 6:
-                    errors.append(f"週末精讀 {r.get('id')} blockerGloss 建議至少 6 詞")
+                    errors.append(f"週末精讀 {r.get('id')} blockerGloss 啟用時至少需 6 詞")
                 else:
                     for bi, b in enumerate(bg, 1):
                         if not isinstance(b, dict) or not all(b.get(k) for k in ("p", "word", "pos", "cefr", "zh", "why")):
@@ -355,7 +372,7 @@ def run_rw_gate(
             mx = r.get("microXray")
             if mx is not None:
                 if not isinstance(mx, list) or not (2 <= len(mx) <= 3):
-                    errors.append(f"週末精讀 {r.get('id')} microXray 建議為 2–3 句")
+                    errors.append(f"週末精讀 {r.get('id')} microXray 啟用時須為 2–3 句")
                 else:
                     for mi, m in enumerate(mx, 1):
                         if not isinstance(m, dict) or not all(m.get(k) for k in ("p_id", "tag", "sentence", "trunk", "tutorNote", "zh")):
@@ -389,7 +406,7 @@ def run_rw_gate(
     return errors
 
 def run_speaking_gate(data: dict, expected_lines_n: int):
-    """支援多篇 scripts 陣列並向下相容單數 script，同時相容週末 isMonologue 長獨白。"""
+    """支援多篇 scripts 陣列並向下相容單數 script，同時相容週末 isMonologue 長獨白（signpost 為選填，全篇至少標註 min(2, 總段數) 處）。"""
     errors = []
     if len(data.get("topWeapons", [])) < 3:
         errors.append("今日 3 大必帶走口說武器少於 3 組")
@@ -413,6 +430,7 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
     for si, sc in enumerate(scripts, 1):
         sc_lines = sc.get("lines", []) if isinstance(sc, dict) else []
         is_mono = bool(sc.get("isMonologue")) if isinstance(sc, dict) else False
+        mono_signposts = 0
         for li, ln in enumerate(sc_lines, 1):
             total_lines += 1
             if not is_mono and ln.get("role") not in ("A", "B"):
@@ -421,18 +439,24 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
                 errors.append(f"scripts[{si}] 第 {li} 句缺少 en、中譯或 tutorPoint 家教拆解")
             if not is_mono and not ln.get("phonetic"):
                 errors.append(f"scripts[{si}] 第 {li} 句缺少拆音標註 phonetic")
-            if is_mono and not ln.get("signpost"):
-                errors.append(f"scripts[{si}]（長獨白）第 {li} 段缺少 signpost 轉折訊號")
+            if is_mono and str(ln.get("signpost") or "").strip():
+                mono_signposts += 1
+            if not is_mono and ln.get("role") == "B" and len(sc_lines) >= 2:
+                if not str(ln.get("avoid") or "").strip() or not str(ln.get("toneNote") or "").strip():
+                    errors.append(f"scripts[{si}] 第 {li} 句（Role B）缺少 avoid 反直譯提醒或 toneNote 語氣提示")
+        if is_mono and sc_lines:
+            min_sp = min(2, len(sc_lines))
+            if mono_signposts < min_sp:
+                errors.append(f"scripts[{si}]（長獨白）轉折訊號 signpost 不足：{mono_signposts} < {min_sp}")
         if is_mono and isinstance(sc, dict) and sc.get("blockerGloss") is not None:
             sbg = sc.get("blockerGloss")
             if not isinstance(sbg, list) or len(sbg) < 6:
-                errors.append(f"scripts[{si}]（長獨白）blockerGloss 建議至少 6 詞")
+                errors.append(f"scripts[{si}]（長獨白）blockerGloss 啟用時至少需 6 詞")
             else:
                 for bi, b in enumerate(sbg, 1):
                     if not isinstance(b, dict) or not all(b.get(k) for k in ("seg", "word", "pos", "cefr", "zh", "why")):
                         errors.append(f"scripts[{si}].blockerGloss[{bi}] 缺少必填鍵 seg/word/pos/cefr/zh/why")
         if is_mono and sc_lines and any(ln.get("trapAlert") for ln in sc_lines):
-            # 有啟用 trapAlert 時確認非空字串
             for li, ln in enumerate(sc_lines, 1):
                 if "trapAlert" in ln and not str(ln.get("trapAlert") or "").strip():
                     errors.append(f"scripts[{si}] 第 {li} 段 trapAlert 不可為空字串")
@@ -456,6 +480,8 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
     app = data.get("appendix", {})
     if len(app.get("quickDrills", [])) < 5:
         errors.append("附錄 3 秒中翻英開口暖身少於 5 題")
+    if len(app.get("shadowingChecklist", [])) < 4:
+        errors.append("附錄三輪跟讀檢核點 shadowingChecklist 少於 4 項")
     qa = app.get("qaBank", [])
     if len(qa) < 4:
         errors.append("附錄延伸口說題庫少於 4 題")

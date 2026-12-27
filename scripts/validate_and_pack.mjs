@@ -109,7 +109,7 @@ function hasWholePhrase(text, phrase) {
   return pat.test(String(text || ''));
 }
 
-function checkUiLengthWarn(label, val, warnings, maxLen = 40) {
+function checkUiLengthWarn(label, val, warnings, maxLen = 140) {
   const s = String(val || '').trim();
   if (s.length > maxLen) {
     warnings.push(`⚠️ ${label} 超過 ${maxLen} 字（目前 ${s.length} 字），手機卡片可能換行過長`);
@@ -202,6 +202,8 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
 
   // R10: derived word count check
   const derived = deriveReadingBlob(r);
+  const fullPassageText = (derived.paragraphs || []).map(p => p.text).join(' ');
+  const normPassageText = normTextLoose(fullPassageText);
   const lvl = String(r.level || 'B1').trim();
   const range = LEVEL_WORD_RANGES[lvl] || LEVEL_WORD_RANGES.B2;
   if (derived.word_count < range[0] || derived.word_count > range[1]) {
@@ -211,14 +213,20 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
   (r.questions || []).forEach((q, qi) => {
     assert(typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < (q.options || []).length, `${label}.questions[${qi}]: invalid answerIndex`, errors);
     assert(typeof q.evidence_sentence_idx === 'number' && q.evidence_sentence_idx >= 0 && q.evidence_sentence_idx < r.sentences.length, `${label}.questions[${qi}]: invalid evidence_sentence_idx`, errors);
-    checkUiLengthWarn(`${label}.questions[${qi}].logic_explanation_zh`, q.logic_explanation_zh, warnings);
+    if (!legacyPack && typeof q.evidence_quote === 'string' && q.evidence_quote.trim()) {
+      const normQuote = normTextLoose(q.evidence_quote);
+      if (normQuote && !normPassageText.includes(normQuote)) {
+        strictList.push(`${label}.questions[${qi}]: evidence_quote "${q.evidence_quote}" not found verbatim in passage`);
+      }
+    }
+    checkUiLengthWarn(`${label}.questions[${qi}].logic_explanation_zh`, q.logic_explanation_zh, warnings, 140);
   });
 
   // R1: xray_sentences 3-step evolution
   (r.xray_sentences || []).forEach((x, xi) => {
     assert(typeof x.sentence_idx === 'number' && x.sentence_idx >= 0 && x.sentence_idx < r.sentences.length, `${label}.xray_sentences[${xi}]: invalid sentence_idx`, errors);
-    checkUiLengthWarn(`${label}.xray_sentences[${xi}].why_used_zh`, x.why_used_zh, warnings);
-    checkUiLengthWarn(`${label}.xray_sentences[${xi}].anti_literal_tip_zh`, x.anti_literal_tip_zh, warnings);
+    checkUiLengthWarn(`${label}.xray_sentences[${xi}].why_used_zh`, x.why_used_zh, warnings, 140);
+    checkUiLengthWarn(`${label}.xray_sentences[${xi}].anti_literal_tip_zh`, x.anti_literal_tip_zh, warnings, 140);
 
     const evo = x.sentence_evolution || {};
     const origSent = r.sentences[x.sentence_idx]?.chunks?.join(' ') || '';
@@ -230,6 +238,15 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
     } else {
       if (midNorm === basicNorm) {
         strictList.push(`${label}.xray_sentences[${xi}]: R1 mid_version must differ from basic_version`);
+      } else if (!legacyPack && basicNorm) {
+        const basicToks = basicNorm.split(' ').filter(Boolean);
+        const midToks = midNorm.split(' ').filter(Boolean);
+        if (basicToks.length >= 4 && basicToks.length === midToks.length) {
+          const diffCount = basicToks.filter((t, ti) => t !== midToks[ti]).length;
+          if (diffCount <= 1) {
+            strictList.push(`${label}.xray_sentences[${xi}]: R1 mid_version appears to be a 1-word synonym swap; perform a real clause/structure upgrade`);
+          }
+        }
       }
       if (origNorm && midNorm === origNorm) {
         strictList.push(`${label}.xray_sentences[${xi}]: R1 mid_version must differ from original sentence`);
@@ -238,19 +255,19 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
     if (!Array.isArray(evo.upgrade_steps_zh) || evo.upgrade_steps_zh.length !== 2) {
       strictList.push(`${label}.xray_sentences[${xi}]: R1 upgrade_steps_zh must have exactly 2 items`);
     } else {
-      evo.upgrade_steps_zh.forEach((st, sti) => checkUiLengthWarn(`${label}.xray_sentences[${xi}].upgrade_steps_zh[${sti}]`, st, warnings));
+      evo.upgrade_steps_zh.forEach((st, sti) => checkUiLengthWarn(`${label}.xray_sentences[${xi}].upgrade_steps_zh[${sti}]`, st, warnings, 90));
     }
     if (evo.word_order_restore_zh !== undefined && evo.word_order_restore_zh !== null) {
       if (typeof evo.word_order_restore_zh !== 'string') {
         strictList.push(`${label}.xray_sentences[${xi}]: R1 word_order_restore_zh must be string or null`);
       } else {
-        checkUiLengthWarn(`${label}.xray_sentences[${xi}].word_order_restore_zh`, evo.word_order_restore_zh, warnings);
+        checkUiLengthWarn(`${label}.xray_sentences[${xi}].word_order_restore_zh`, evo.word_order_restore_zh, warnings, 120);
       }
     }
   });
 
   assert(Array.isArray(r.highlights) && r.highlights.length > 0, `${label}: highlights must be non-empty array`, errors);
-  (r.highlights || []).forEach((h, hi) => checkUiLengthWarn(`${label}.highlights[${hi}].why_used_zh`, h.why_used_zh, warnings));
+  (r.highlights || []).forEach((h, hi) => checkUiLengthWarn(`${label}.highlights[${hi}].why_used_zh`, h.why_used_zh, warnings, 140));
 
   // R5: read_to_speak_starter & read_to_speak_models
   if (typeof r.read_to_speak_starter === 'string' && r.read_to_speak_starter.trim()) {
@@ -282,6 +299,14 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
     const examEn = String(models.exam?.en || '').trim();
     if (!legacyPack && !examEn) {
       strictList.push(`${label}: R5 read_to_speak_models.exam.en is required`);
+    } else if (examEn) {
+      const examWc = countWords(examEn);
+      if (examWc < 28 || examWc > 50) {
+        warnings.push(`⚠️ ${label}: R5 read_to_speak_models.exam.en 字數建議為 28–50 詞（目前 ${examWc} 詞）`);
+      }
+      if (!Array.isArray(models.exam?.moves) || models.exam.moves.length < 2) {
+        warnings.push(`⚠️ ${label}: R5 read_to_speak_models.exam.moves 建議至少標註 2 個論述步驟`);
+      }
     }
     const examCols = Array.isArray(models.exam?.used_collocations) ? models.exam.used_collocations : [];
     if (!legacyPack && (examCols.length < 1 || examCols.length > 2)) {
@@ -419,8 +444,8 @@ function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
     } else {
       covered.add(gd.grammar_id);
     }
-    if (!gd?.logic_zh || String(gd.logic_zh).trim().length > 70) {
-      errors.push(`${gl}: R3 logic_zh required and must be <= 70 chars`);
+    if (!gd?.logic_zh || String(gd.logic_zh).trim().length > 140) {
+      errors.push(`${gl}: R3 logic_zh required and must be <= 140 chars`);
     }
     if (!gd?.mnemonic_zh || String(gd.mnemonic_zh).trim().length > 25) {
       errors.push(`${gl}: R3 mnemonic_zh required and must be <= 25 chars`);
@@ -434,7 +459,7 @@ function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
     }
     items.forEach((it, ii) => {
       const il = `${gl}.items[${ii}]`;
-      if (it?.why_zh) checkUiLengthWarn(`${il}.why_zh`, it.why_zh, warnings, 50);
+      if (it?.why_zh) checkUiLengthWarn(`${il}.why_zh`, it.why_zh, warnings, 120);
       if (it?.type === 'fix') {
         if (!it.wrong_en || !it.correct_en || it.wrong_en.trim() === it.correct_en.trim()) {
           errors.push(`${il}: R3 fix requires wrong_en !== correct_en`);
@@ -469,12 +494,25 @@ function validateGrammarDrills(grammarDrills, packParts, errors, warnings) {
   }
 }
 
-function validateListening(l, idx, errors, warnings) {
+function validateListening(l, idx, errors, warnings, opts = {}) {
+  const { legacyPack = false } = opts;
+  const strictList = legacyPack ? warnings : errors;
   const label = `Listening[${idx}]`;
   const keys = Object.keys(l);
   assert(keys[0] === '_scene_card', `${label}: first key must be _scene_card`, errors);
   assert(typeof l.title === 'string' && l.title.trim(), `${label}: missing title`, errors);
   assert(Array.isArray(l.segments) && l.segments.length > 0, `${label}: empty segments`, errors);
+
+  if (!l.speakers || typeof l.speakers !== 'object' || Array.isArray(l.speakers)) {
+    strictList.push(`${label}.speakers: must be an object keyed by A/B (NOT an array)`);
+  } else {
+    ['A', 'B'].forEach(sk => {
+      const sp = l.speakers[sk];
+      if (!sp || typeof sp !== 'object' || !String(sp.name || '').trim() || !String(sp.accent || '').trim()) {
+        strictList.push(`${label}.speakers.${sk}: requires non-empty name and accent`);
+      }
+    });
+  }
 
   const segTextById = new Map();
   l.segments.forEach((seg, si) => {
@@ -485,7 +523,7 @@ function validateListening(l, idx, errors, warnings) {
       assert(hasWholePhrase(seg.text, cw), `${label}.segments[${si}]: cloze_word "${cw}" not found verbatim (whole word/phrase) in text`, errors);
     });
     assert(!('cloze_template' in seg), `${label}.segments[${si}]: cloze_template must be omitted`, errors);
-    checkUiLengthWarn(`${label}.segments[${si}].pronunciation_breakdown`, seg.pronunciation_breakdown, warnings);
+    checkUiLengthWarn(`${label}.segments[${si}].pronunciation_breakdown`, seg.pronunciation_breakdown, warnings, 50);
     if (seg.part5_quiz) {
       assert(typeof seg.part5_quiz.answerIndex === 'number' && seg.part5_quiz.answerIndex >= 0 && seg.part5_quiz.answerIndex < (seg.part5_quiz.options || []).length, `${label}.segments[${si}].part5_quiz: invalid answerIndex`, errors);
     }
@@ -499,6 +537,12 @@ function validateListening(l, idx, errors, warnings) {
     assert(typeof xh.exact_quote === 'string' && xh.exact_quote.trim().length > 0, `${label}.xray_highlights[${xi}]: exact_quote cannot be empty`, errors);
     const segText = segTextById.get(xh.seg_id) || '';
     assert(segText.toLowerCase().includes(String(xh.exact_quote || '').trim().toLowerCase()), `${label}.xray_highlights[${xi}]: exact_quote not in ${xh.seg_id}`, errors);
+    if (typeof xh.note_zh !== 'string' || !xh.note_zh.trim()) {
+      const hint = xh.tip_zh ? ' (found tip_zh instead — use note_zh!)' : '';
+      strictList.push(`${label}.xray_highlights[${xi}]: note_zh required${hint}`);
+    } else {
+      checkUiLengthWarn(`${label}.xray_highlights[${xi}].note_zh`, xh.note_zh, warnings, 140);
+    }
   });
   if (l.track !== 'TOEIC') {
     const notes = l.ielts_notes;
@@ -521,13 +565,38 @@ function validateListening(l, idx, errors, warnings) {
     assert(cs && typeof cs === 'object', `${label}.connected_speech[${ci}]: must be an object`, errors);
     if (cs && typeof cs === 'object') {
       assert(typeof cs.phrase === 'string' && cs.phrase.trim().length > 0, `${label}.connected_speech[${ci}]: phrase required`, errors);
+      if (typeof cs.sound_hint !== 'string' || !cs.sound_hint.trim()) {
+        strictList.push(`${label}.connected_speech[${ci}]: sound_hint required`);
+      }
       assert(typeof cs.tip_zh === 'string' && cs.tip_zh.trim().length > 0, `${label}.connected_speech[${ci}]: tip_zh required (not tip)`, errors);
     }
   });
+  if (!legacyPack) {
+    if (!Array.isArray(l.real_life_uses) || l.real_life_uses.length === 0) {
+      warnings.push(`⚠️ ${label}.real_life_uses: 建議提供 2–3 組實用延伸微對話`);
+    } else {
+      l.real_life_uses.forEach((ru, rui) => {
+        if (!ru || typeof ru !== 'object' || !String(ru.phrase || '').trim() || !String(ru.reply_en || '').trim()) {
+          strictList.push(`${label}.real_life_uses[${rui}]: requires phrase and reply_en`);
+        }
+      });
+    }
+    if (!Array.isArray(l.turning_points) || l.turning_points.length === 0) {
+      warnings.push(`⚠️ ${label}.turning_points: 建議標註聽力轉折／改口訊號`);
+    } else {
+      l.turning_points.forEach((tp, tpi) => {
+        if (!tp || typeof tp !== 'object' || !String(tp.signal || '').trim() || !String(tp.explanation_zh || '').trim()) {
+          strictList.push(`${label}.turning_points[${tpi}]: requires signal and explanation_zh`);
+        }
+      });
+    }
+  }
   assert(!('meta_tags' in l), `${label}: meta_tags must be omitted`, errors);
 }
 
-function validateDrama(d, idx, errors, warnings) {
+function validateDrama(d, idx, errors, warnings, opts = {}) {
+  const { legacyPack = false } = opts;
+  const strictList = legacyPack ? warnings : errors;
   const label = `Drama[${idx}]`;
   const keys = Object.keys(d);
   assert(keys[0] === '_scene_card', `${label}: first key must be _scene_card`, errors);
@@ -541,9 +610,16 @@ function validateDrama(d, idx, errors, warnings) {
     } else if (turn.speaker === 'B') {
       assert(typeof turn.acting_cue_zh === 'string' && turn.acting_cue_zh.trim().length > 0, `${label}.dialogue[${ti}]: Role B acting_cue_zh required`, errors);
       assert(typeof turn.l2_anti_literal_hint === 'string' && turn.l2_anti_literal_hint.trim().length > 0, `${label}.dialogue[${ti}]: Role B l2_anti_literal_hint required`, errors);
-      checkUiLengthWarn(`${label}.dialogue[${ti}].acting_cue_zh`, turn.acting_cue_zh, warnings);
+      checkUiLengthWarn(`${label}.dialogue[${ti}].acting_cue_zh`, turn.acting_cue_zh, warnings, 40);
+      checkUiLengthWarn(`${label}.dialogue[${ti}].l2_anti_literal_hint`, turn.l2_anti_literal_hint, warnings, 140);
     }
   });
+  const corePhrase = typeof d.core_idiom === 'string' ? d.core_idiom : d.core_idiom?.phrase;
+  if (!corePhrase || !String(corePhrase).trim()) {
+    strictList.push(`${label}.core_idiom: phrase required`);
+  } else if (!allEn.toLowerCase().includes(String(corePhrase).trim().toLowerCase()) && !hasInflectedPhrase(allEn, corePhrase)) {
+    strictList.push(`${label}.core_idiom: phrase "${corePhrase}" must appear in dialogue[].en`);
+  }
   (d.bonus_idioms || []).forEach((bi, biIdx) => {
     assert(typeof bi.phrase === 'string' && bi.phrase.trim().length > 0 && allEn.includes(bi.phrase), `${label}.bonus_idioms[${biIdx}]: phrase "${bi.phrase}" must appear verbatim in dialogue[].en`, errors);
   });
@@ -691,12 +767,35 @@ function validateReviewHitsAndErrors(raw, seed, errors, warnings) {
       }
       fromErrLog.forEach(it => {
         const refErr = errById.get(it.e_ref);
-        if (refErr?.wrong_en && it.wrong_en && normTextLoose(it.wrong_en) === normTextLoose(refErr.wrong_en)) {
-          errors.push(`R4/D3: item referencing ${it.e_ref} must use a NEW context instead of copying wrong_en verbatim`);
+        const candidateEn = it.wrong_en || it.answer_en || it.source_en || '';
+        if (refErr?.wrong_en && candidateEn) {
+          if (normTextLoose(candidateEn) === normTextLoose(refErr.wrong_en)) {
+            errors.push(`R4/D3: item referencing ${it.e_ref} must use a NEW context instead of copying wrong_en verbatim`);
+          } else {
+            const ov = r4ContentOverlapRatio(candidateEn, refErr.wrong_en);
+            if (ov > 0.55) {
+              errors.push(`R4/D3: item referencing ${it.e_ref} has ${(ov * 100).toFixed(0)}% content-word overlap with original wrong_en (>55%); migrate to a 100% new topic and vocabulary context`);
+            }
+          }
         }
       });
     }
   }
+}
+
+function r4ContentOverlapRatio(a, b) {
+  const stop = new Set([
+    'the', 'a', 'an', 'of', 'to', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'so',
+    'is', 'are', 'was', 'were', 'be', 'been', 'being', 'by', 'as', 'it', 'that', 'this',
+    'with', 'from', 'he', 'she', 'they', 'we', 'you', 'his', 'her', 'their', 'our', 'your',
+    'not', 'despite', 'although', 'though', 'while', 'whereas', 'because', 'since', 'if', 'unless'
+  ]);
+  const toksA = normTextLoose(a).split(' ').filter(t => t.length > 2 && !stop.has(t));
+  const toksB = normTextLoose(b).split(' ').filter(t => t.length > 2 && !stop.has(t));
+  if (toksA.length < 2 || toksB.length < 2) return 0;
+  const setB = new Set(toksB);
+  const hits = toksA.filter(t => setB.has(t)).length;
+  return hits / Math.min(toksA.length, toksB.length);
 }
 
 function checkEstMinutesWarn(items, isWeekend, warnings) {
@@ -801,7 +900,7 @@ function validateStrategyFlash(r, idx, activeSeed, errors, warnings = []) {
     assert(Array.isArray(it?.options) && it.options.length >= 3, `${il}: options (>= 3) required`, errors);
     assert(typeof it?.answerIndex === 'number' && it.answerIndex >= 0 && it.answerIndex < (it?.options?.length || 0), `${il}: valid answerIndex required`, errors);
     assert(VALID_TRAP_TYPES.has(String(it?.trap_type || '')), `${il}: invalid trap_type "${it?.trap_type}"`, errors);
-    assert(typeof it?.explain_zh === 'string' && it.explain_zh.trim().length > 0 && it.explain_zh.trim().length <= 45, `${il}: explain_zh required and <= 45 chars`, errors);
+    assert(typeof it?.explain_zh === 'string' && it.explain_zh.trim().length > 0 && it.explain_zh.trim().length <= 120, `${il}: explain_zh required and <= 120 chars`, errors);
   });
 }
 
@@ -883,7 +982,8 @@ function validateLongReading(lr, idx, errors, warnings = [], activeSeed = null) 
   });
 }
 
-function validateLongListening(ll, idx, errors, warnings = [], activeSeed = null) {
+function validateLongListening(ll, idx, errors, warnings = [], activeSeed = null, opts = {}) {
+  const { legacyPack = false } = opts;
   const label = `LongListening[${idx}]`;
   assert(
     ll.examType === 'toeic_sets' || ll.examType === 'ielts_long' || ll.examType === 'ielts_monologue',
@@ -893,10 +993,15 @@ function validateLongListening(ll, idx, errors, warnings = [], activeSeed = null
   assert(typeof ll.title === 'string' && ll.title.trim(), `${label}: missing title`, errors);
   assert(Array.isArray(ll.sets) && ll.sets.length > 0, `${label}: sets required`, errors);
   let totalWords = 0;
+  const allSegmentsTextParts = [];
   ll.sets.forEach((s, si) => {
+    if (s.speakers !== undefined) {
+      assert(Array.isArray(s.speakers) && s.speakers.length > 0, `${label}.sets[${si}].speakers: must be a non-empty array`, errors);
+    }
     assert(Array.isArray(s.segments) && s.segments.length > 0, `${label}.sets[${si}]: segments required`, errors);
     assert(Array.isArray(s.questions) && s.questions.length > 0, `${label}.sets[${si}]: questions required`, errors);
     const setText = (s.segments || []).map(seg => seg?.text || '').join(' ');
+    allSegmentsTextParts.push(setText);
     const normSetText = normTextLoose(setText);
     (s.segments || []).forEach(seg => { totalWords += countWords(seg?.text || ''); });
     (s.questions || []).forEach((q, qi) => {
@@ -910,7 +1015,38 @@ function validateLongListening(ll, idx, errors, warnings = [], activeSeed = null
       validateStrategyQuestionMeta(q, ql, normSetText, errors, warnings, false);
     });
   });
+  const normAllSegments = normTextLoose(allSegmentsTextParts.join(' '));
+  (ll.xray_highlights || []).forEach((xh, xi) => {
+    assert(typeof xh?.exact_quote === 'string' && xh.exact_quote.trim().length > 0, `${label}.xray_highlights[${xi}]: exact_quote required`, errors);
+    if (xh?.exact_quote) {
+      assert(normAllSegments.includes(normTextLoose(xh.exact_quote)), `${label}.xray_highlights[${xi}]: exact_quote "${xh.exact_quote}" not found in transcript`, errors);
+    }
+    const hasNote = typeof xh?.note_zh === 'string' && xh.note_zh.trim().length > 0;
+    const hasLegacyTip = typeof xh?.tip_zh === 'string' && xh.tip_zh.trim().length > 0;
+    if (!hasNote) {
+      if (legacyPack && hasLegacyTip) {
+        warnings.push(`⚠️ ${label}.xray_highlights[${xi}]: legacy tip_zh accepted; prefer note_zh in new packs`);
+      } else {
+        const hint = hasLegacyTip ? ' (found tip_zh — use note_zh!)' : '';
+        errors.push(`${label}.xray_highlights[${xi}]: note_zh required${hint}`);
+      }
+    }
+  });
+  (ll.connected_speech || []).forEach((cs, ci) => {
+    assert(typeof cs?.phrase === 'string' && cs.phrase.trim().length > 0, `${label}.connected_speech[${ci}]: phrase required`, errors);
+    assert(typeof cs?.tip_zh === 'string' && cs.tip_zh.trim().length > 0, `${label}.connected_speech[${ci}]: tip_zh required`, errors);
+  });
+  (ll.keySentences || []).forEach((ks, ki) => {
+    if (ks?.sentence) {
+      assert(normAllSegments.includes(normTextLoose(ks.sentence)), `${label}.keySentences[${ki}]: sentence not found verbatim in transcript`, errors);
+    }
+  });
   assert(totalWords >= 330 && totalWords <= 650, `${label}: W5 total word count ${totalWords} must be in [330, 650]`, errors);
+  if (ll.examType === 'ielts_monologue' && (totalWords < 450 || totalWords > 600)) {
+    warnings.push(`⚠️ ${label}: ielts_monologue 字數建議為 450–600 詞（目前 ${totalWords} 詞）`);
+  } else if (ll.examType === 'ielts_long' && (totalWords < 400 || totalWords > 600)) {
+    warnings.push(`⚠️ ${label}: ielts_long 字數建議為 400–600 詞（目前 ${totalWords} 詞）`);
+  }
 }
 
 function resolveDailyPackSlot(dateStr, overwrite = false) {
@@ -934,6 +1070,30 @@ function resolveDailyPackSlot(dateStr, overwrite = false) {
   return { seq, packFile: `${dateStr}-${ts}.json`, packId: `pack_${dateStr}_${ts}`, idSuffix: `_${ts}` };
 }
 
+function checkWordDedupShrinkage(rawWords, existingNormKeys, errors, warnings, opts = {}) {
+  const { legacyPack = false } = opts;
+  const seen = new Set(Array.from(existingNormKeys || []).map(normalizeKey).filter(Boolean));
+  const dropped = [];
+  let survived = 0;
+  (rawWords || []).forEach(w => {
+    const nk = normalizeKey(w?.normKey || w?.word || '');
+    if (!nk) return;
+    if (seen.has(nk)) {
+      dropped.push(w?.word || nk);
+      return;
+    }
+    seen.add(nk);
+    survived++;
+  });
+  if (dropped.length > 0 && survived < 8) {
+    warnings.push(`⚠️ 單字去重縮水警告：原始 ${rawWords.length} 字剔除歷史重複詞（${dropped.join(', ')}）後僅剩 ${survived} 字（建議補滿 10–15 字）`);
+  }
+  if (!legacyPack && (rawWords || []).length > 0 && survived < 5) {
+    errors.push(`Words: after cooling_ledger dedup only ${survived} unique new words remain (dropped duplicates: ${dropped.join(', ')}); replace duplicates so at least 8 unique words remain`);
+  }
+  return { survived, dropped };
+}
+
 function main() {
   const args = process.argv.slice(2);
   const inIdx = args.indexOf('--input');
@@ -951,14 +1111,23 @@ function main() {
   const dateStr = (dateIdx !== -1 && args[dateIdx + 1]) ? args[dateIdx + 1] : new Date().toISOString().slice(0, 10);
   const errors = [];
   const warnings = [];
+  const valOpts = { legacyPack };
 
   if (isWeekend || (Array.isArray(raw.longReadings) || Array.isArray(raw.longListenings))) {
     const longReadings = Array.isArray(raw.longReadings) ? raw.longReadings : [];
     const longListenings = Array.isArray(raw.longListenings) ? raw.longListenings : [];
     assert(longReadings.length >= 1 || longListenings.length >= 1, 'At least 1 longReading or longListening required for weekend pack', errors);
     const wkSeed = readSeedSafe();
+    const wkOpeners = loadRecentOpeners(dateStr, 5);
     longReadings.forEach((lr, i) => validateLongReading(lr, i, errors, warnings, wkSeed));
-    longListenings.forEach((ll, i) => validateLongListening(ll, i, errors, warnings, wkSeed));
+    longListenings.forEach((ll, i) => {
+      validateLongListening(ll, i, errors, warnings, wkSeed, valOpts);
+      if (ll.examType !== 'ielts_monologue') {
+        (ll.sets || []).forEach((st, si) => {
+          checkDialogueOpeners(`LongListening[${i}].sets[${si}]`, st.segments || [], s => s.text, (s, sgi) => s.seg_id || `s${sgi + 1}`, errors, warnings, skipOpenerCheck, wkOpeners);
+        });
+      }
+    });
     checkEstMinutesWarn([...longReadings, ...longListenings], true, warnings);
     if (wkSeed?.mode === 'weekend' && Array.isArray(wkSeed.weekReviewWords) && wkSeed.weekReviewWords.length >= 3) {
       const wkText = [
@@ -1083,7 +1252,6 @@ function main() {
   assert(rawWords.length >= 1, 'At least 1 word required', errors);
 
   const recentOpeners = loadRecentOpeners(dateStr, 5);
-  const valOpts = { legacyPack };
   const activeSeed = readSeedSafe();
   readings.forEach((r, i) => {
     validateReading(r, i, errors, warnings, valOpts);
@@ -1099,13 +1267,20 @@ function main() {
   }
   checkEstMinutesWarn([...readings, ...listenings, ...dramas], false, warnings);
   listenings.forEach((l, i) => {
-    validateListening(l, i, errors, warnings);
+    validateListening(l, i, errors, warnings, valOpts);
     checkDialogueOpeners(`Listening[${i}]`, l.segments, s => s.text, (s, si) => s.seg_id || `s${si + 1}`, errors, warnings, skipOpenerCheck, recentOpeners);
   });
   dramas.forEach((d, i) => {
-    validateDrama(d, i, errors, warnings);
+    validateDrama(d, i, errors, warnings, valOpts);
     checkDialogueOpeners(`Drama[${i}]`, d.dialogue, t => t.en, (t, ti) => `turn ${t.turn || ti + 1}`, errors, warnings, skipOpenerCheck, recentOpeners);
   });
+
+  const ledger = fs.existsSync(LEDGER_PATH)
+    ? readJson(LEDGER_PATH)
+    : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
+
+  const existingKeys = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
+  checkWordDedupShrinkage(rawWords, existingKeys, errors, warnings, valOpts);
 
   if (warnings.length) {
     console.warn('\n' + warnings.join('\n') + '\n');
@@ -1116,15 +1291,9 @@ function main() {
     process.exit(2);
   }
 
-  const ledger = fs.existsSync(LEDGER_PATH)
-    ? readJson(LEDGER_PATH)
-    : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
-
   if (!fs.existsSync(PACKS_DIR)) fs.mkdirSync(PACKS_DIR, { recursive: true });
   const slot = resolveDailyPackSlot(dateStr, overwrite);
   const ymd = dateStr.replace(/-/g, '');
-
-  const existingKeys = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
   const cleanWords = [];
   rawWords.forEach((w, idx) => {
     const nk = normalizeKey(w.normKey || w.word || '');
@@ -1305,6 +1474,8 @@ export {
   validateRecallDrills,
   validateGrammarDrills,
   validateReviewHitsAndErrors,
+  r4ContentOverlapRatio,
+  checkWordDedupShrinkage,
   hasInflectedPhrase,
   checkEstMinutesWarn,
   validateListening,

@@ -666,7 +666,6 @@ window.DTCore = (() => {
       state.todaySpokenCount = 0;
     }
     state.todaySpokenCount += count;
-    item.updatedAt = Date.now();
     touchStreakToday();
     saveState();
     renderGlobalMetrics();
@@ -676,7 +675,6 @@ window.DTCore = (() => {
     if (!wpm || wpm < 30 || wpm > 700) return;
     state.wpmHistory.push(Math.round(wpm));
     if (state.wpmHistory.length > 30) state.wpmHistory = state.wpmHistory.slice(-30);
-    item.updatedAt = Date.now();
     touchStreakToday();
     saveState();
     renderGlobalMetrics();
@@ -978,37 +976,45 @@ window.DTCore = (() => {
   const COACH_MIN_SYSTEM_PROMPT = `Follow these 3 non-negotiable baseline rules:
 1. NATURAL TAIWANESE MANDARIN: All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin; strictly avoid stiff translationese.
 2. STRICT ACCENT & LEXICAL ISOLATION: Match vocabulary, idioms, and spelling consistently to each speaker's assigned region.
-3. CONCISE UI LENGTH CAP: Keep every single-line note or explanation crisp and under 40 Traditional Chinese characters.`;
+3. DUAL-LAYER TUTOR DEPTH: Keep compact UI badges/tags under 35 Traditional Chinese chars, while giving 1v1 diagnostic fixes 60–110 chars explaining WHY (Chinglish trap -> native boundary -> natural fix).`;
 
-  const COACH_FEEDBACK_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 4 non-negotiable rules in ALL learner feedback, drills, and short explanations:
-1. ANTI-LITERAL THINKING (防直譯思考):
-   - Before writing teaching notes or grading learner output, silently anticipate stiff literal translations from Chinese ("Chinglish").
-   - Highlight authentic native idioms/collocations AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
-2. DUAL-TRACK DEEP EXPLANATION (雙軌深度解析結構):
-   - Never give thin literal translations or rigid exam-only notes. Always pair (a) colloquial/regional/register nuance with (b) practical reusable sentence patterns/extensions.
+  const COACH_FEEDBACK_SYSTEM_PROMPT = `You are an elite 1-on-1 bilingual English tutor for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 5 non-negotiable rules in ALL learner feedback, drills, and explanations:
+1. ANTI-LITERAL THINKING (防中式直譯診斷):
+   - Explicitly diagnose the Taiwanese Mandarin L1 habit ("Chinglish") behind the learner's phrasing before giving the fix.
+   - Contrast authentic native idioms/collocations with plain everyday equivalents so learners grasp register boundaries.
+2. DUAL-TRACK DEEP EXPLANATION (雙軌深度解析):
+   - Never give hollow praise ("寫得很好", "建議加強詞彙多樣性") or thin literal translations. Always pair (a) register/tone boundary with (b) reusable sentence patterns.
 3. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
-   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese.
-4. CONCISE UI LENGTH CAP (字數上限防呆):
-   - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.`;
+   - All Traditional Chinese explanations MUST sound like a sharp, warm Taiwanese 1v1 tutor; strictly avoid stiff translationese.
+4. DUAL-LAYER UI & TUTOR DEPTH (雙層字數規範):
+   - Compact UI badges, acting cues, or memory slogans: keep crisp (<= 35 Traditional Chinese chars).
+   - 1v1 diagnostic feedback & teaching notes (why_zh, fix_zh, anti_literal_tip_zh, why_used_zh, note_zh): write 60–120 Traditional Chinese chars covering ① 中式直譯痛點 -> ② 母語者語氣／使用邊界 -> ③ 道地替換說法.
+5. FEW-SHOT QUALITY BAR:
+   - ❌ Textbook/Generic: "despite 是介係詞後面要加名詞，不能接子句，建議多注意詞性變化。"
+   - ✅ 1v1 Tutor: "台灣人看到『雖然』常把 despite 當 although 直接接完整句子（✗ Despite it rained）。記住 despite 骨子裡是介係詞，後面只能塞名詞或 V-ing（✓ Despite the heavy rain）；真要接子句請換回 although。"`;
 
-  const GLOBAL_COACH_SYSTEM_PROMPT = `You are an elite bilingual English coach for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 7 non-negotiable rules in ALL content generation and learner feedback:
+  const GLOBAL_COACH_SYSTEM_PROMPT = `You are an elite 1-on-1 bilingual English tutor & content architect for Taiwanese learners (adapting strictly to the caller-specified CEFR level from A2+ to C1). Follow these 8 non-negotiable rules in ALL content generation and learner feedback:
 1. TOP-LEVEL REGISTER & TONE (頂層語境定調):
-   - Every generated dialogue, article, or practice pack MUST include a concise top-level register & tone positioning matching its setting and speaker relationship so learners immediately calibrate word choice.
+   - Every generated dialogue, article, or practice pack MUST include a concise top-level register & tone positioning (<= 35 chars) matching its setting and speaker relationship so learners immediately calibrate word choice.
    - Show this positioning once at the top under the main title; NEVER repeat it inside individual turn/segment cards.
-2. ANTI-LITERAL THINKING (防直譯思考):
-   - Before writing teaching notes or grading learner output, silently anticipate stiff literal translations from Chinese ("Chinglish") that a Taiwanese learner would produce first.
-   - Highlight authentic native idioms/collocations AND always contrast them with a plain/everyday/textbook equivalent so learners understand register levels.
+2. ANTI-LITERAL THINKING (防直譯痛點拆解):
+   - Before writing teaching notes or grading learner output, anticipate stiff literal translations from Chinese ("Chinglish") that a Taiwanese learner would produce first.
+   - Highlight authentic native idioms/collocations AND always contrast them with a plain/everyday equivalent so learners understand register levels.
 3. DUAL-TRACK DEEP EXPLANATION (雙軌深度解析結構):
    - Never give thin literal translations or rigid exam-only notes. Always pair (a) colloquial/regional/register nuance with (b) practical reusable sentence patterns/extensions.
 4. NATURAL TAIWANESE MANDARIN (自然台灣口語中譯):
-   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin. Strictly avoid stiff translationese.
+   - All Traditional Chinese translations and explanations MUST sound like natural everyday Taiwanese spoken Mandarin (e.g., never translate "mate" as 「夥伴」).
 5. STRICT ACCENT & LEXICAL ISOLATION (地區用字隔離):
    - Differentiate speakers' regions via authentic local vocabulary, idioms, and spelling—do NOT restrict casual contractions by region, and use contractions naturally without overusing them. Never mix region-specific slang from one variety into another speaker's lines.
-6. CONCISE UI LENGTH CAP (字數上限防呆):
-   - Keep every single-line explanation, nuance note, acting cue, or diagnostic feedback crisp and under 40 Traditional Chinese characters so Dark Mode UI cards stay clean and scannable.
+6. DUAL-LAYER UI & TUTOR DEPTH (雙層字數規範，取代舊 40 字一刀切):
+   - Tier A Compact Badges/Cues (register_tone, acting_cue_zh, reason_badge, tone_tag, mnemonic_zh): keep crisp and scannable (<= 35 Traditional Chinese chars).
+   - Tier B 1v1 Tutor Insights (why_used_zh, anti_literal_tip_zh, l2_anti_literal_hint, note_zh, why_zh, fix_zh): give **60–120 Traditional Chinese chars** delivering ① 中式直譯痛點 -> ② 母語者語氣／搭配邊界 -> ③ 自然替換說法.
 7. CONVERSATIONAL REALISM & ADULT VOICE (真實語流與大人感):
    - Avoid robotic symmetry or textbook Q&A; let each turn advance the exchange directly (action, concrete detail, follow-up question, or trade-off). Allow natural brief reactions, self-corrections, or unspoken subtext, without overusing the same discourse-marker opener across turns (at most 1 per dialogue if natural).
-   - Keep situations grounded in realistic adult life (time pressure, small trade-offs, concrete details like prices or times), supporting both light friction and neutral everyday info exchanges without preachy endings.`;
+   - Keep situations grounded in realistic adult life (time pressure, small trade-offs, concrete details like prices or times), supporting both light friction and neutral everyday info exchanges without preachy endings.
+8. 1v1 TUTOR FEW-SHOT CONTRAST:
+   - ❌ Textbook/AI Cliché: "run it by 是很道地的商務片語，意思是跟某人確認，比 confirm 更自然。"
+   - ✅ 1v1 Tutor Insight: "台灣職場常直譯 Let me confirm this with my manager，聽起來像在審問主管；母語者說 run this by Sarah 畫面是『拿過去讓她掃一眼點個頭』，既尊重主管決定權又保有專業輕鬆感。"`;
 
   function buildCoachSystemInstruction(extra = '', coachProfile = 'full') {
     const base = coachProfile === 'min'
@@ -1300,6 +1306,8 @@ window.DTCore = (() => {
     });
   }
 
+  const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
   function addGrammarVaultItem(raw) {
     if (!raw || typeof raw !== 'object') return { added: false };
     const list = getGrammarVault();
@@ -1317,7 +1325,7 @@ window.DTCore = (() => {
     }
     const today = getTodayStr();
     const rawNodeId = String(raw.grammar_node_id || raw.grammarNodeId || '').trim().toUpperCase();
-    const validNodeId = /^G(0[1-9]|1[0-9]|2[0-4])$/.test(rawNodeId) ? rawNodeId : '';
+    const validNodeId = isValidGrammarId(rawNodeId) ? rawNodeId : '';
     const item = {
       id: 'gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       tag: inferGrammarVaultTag(raw.tag || raw.grammar_tag, `${raw.formula || ''} ${raw.original_sentence || ''}`),
@@ -1535,6 +1543,9 @@ window.DTCore = (() => {
 
     const runRequest = async (targetModel, withSearch, reqTimeoutMs, customPrompt = promptText, plainTextMode = false) => {
       const generationConfig = (withSearch || plainTextMode) ? {} : { responseMimeType: 'application/json' };
+      if (typeof opts.temperature === 'number' && Number.isFinite(opts.temperature)) {
+        generationConfig.temperature = opts.temperature;
+      }
       if (plainTextMode) {
         generationConfig.maxOutputTokens = 1200;
       } else if (typeof opts.maxOutputTokens === 'number' && opts.maxOutputTokens > 0) {
@@ -2440,8 +2451,15 @@ window.DTCore = (() => {
     const dramas = (s.recentHistory?.drama || []).filter(r => inWeek(r.savedAt));
     const longCount = readings.filter(r => r._examLong).length + listenings.filter(r => r._examLong).length;
     const newWords = (s.words || []).filter(w => inWeek(w.addedDate)).length;
-    const wpmList = (s.wpmHistory || []).filter(x => inWeek(x.date) && x.wpm > 0);
-    const avgWpm = wpmList.length ? Math.round(wpmList.reduce((a, b) => a + b.wpm, 0) / wpmList.length) : null;
+    const rawWpm = (s.wpmHistory || [])
+      .map(x => {
+        if (typeof x === 'number' && Number.isFinite(x) && x > 0) return x;
+        if (x && typeof x === 'object' && (!x.date || inWeek(x.date)) && Number(x.wpm) > 0) return Number(x.wpm);
+        return 0;
+      })
+      .filter(v => v > 0);
+    const wpmSample = rawWpm.slice(-10);
+    const avgWpm = wpmSample.length ? Math.round(wpmSample.reduce((a, b) => a + b, 0) / wpmSample.length) : null;
     const wk = getWeekendState();
     const focusMins = wk.completedMinutes || (wk.startedAt ? Math.max(1, Math.round((Date.now() - wk.startedAt) / 60000)) : null);
     return {
@@ -3032,6 +3050,47 @@ window.DTCore = (() => {
     return out;
   }
 
+  const LEGACY_TAG_TO_NODE_ID = {
+    '#詞性與語態': 'G04',
+    '#時態與假設': 'G03',
+    '#假設與虛擬': 'G19',
+    '#連接詞與子句': 'G05',
+    '#關係子句與修飾': 'G06',
+    '#轉折與對比': 'G12',
+    '#分詞構句': 'G18',
+    '#分詞與精簡句': 'G18',
+    '#名詞化與抽象主詞': 'G21',
+    '#倒裝與強調': 'G22',
+    '#主詞動詞一致': 'G10',
+    '#介係詞搭配': 'M03',
+    '#Chinglish矯正': 'G01'
+  };
+
+  function resolveGrammarIdFromTagOrText(tagOrId, sampleText = '') {
+    const raw = String(tagOrId || '').trim();
+    const up = raw.toUpperCase();
+    if (isValidGrammarId(up)) return up;
+    const embedded = up.match(/\b(G(?:0[1-9]|1[0-9]|2[0-7])|M0[1-3])\b/);
+    if (embedded && isValidGrammarId(embedded[1])) return embedded[1];
+    const combined = `${raw} ${sampleText}`.toLowerCase();
+    if (/\b(despite|in spite of|although|even though|because of)\b|介係詞 vs/.test(combined)) return 'G11';
+    if (/\b(while|whereas)\b|讓步|對比/.test(combined)) return 'G12';
+    if (/\b(not only|seldom|rarely|hardly|never|under no circumstances)\b|倒裝/.test(combined)) return 'G22';
+    if (/\b(would have|could have|should have|had known|if .* had)\b|非真實假設/.test(combined)) return 'G19';
+    if (/冠詞|可數|不可數|\b(informations|advices|equipments|furnitures)\b/.test(combined)) return 'M01';
+    if (/代名詞|\b(those of|that of)\b/.test(combined)) return 'M02';
+    if (/介係詞|contribute to|look forward to|\b(discuss about|marry with|face with)\b/.test(combined)) return 'M03';
+    if (/分詞構句|\bwith\b.*附帶/.test(combined)) return 'G18';
+    if (/使役|分詞形容詞|\b(bored|boring|tired|tiring|exposed|exposing)\b/.test(combined)) return 'G15';
+    if (/被動/.test(combined)) return 'G04';
+    if (/主詞動詞一致|單複數/.test(combined)) return 'G10';
+    if (LEGACY_TAG_TO_NODE_ID[raw]) return LEGACY_TAG_TO_NODE_ID[raw];
+    for (const [k, v] of Object.entries(LEGACY_TAG_TO_NODE_ID)) {
+      if (raw.includes(k.slice(1))) return v;
+    }
+    return null;
+  }
+
   function getGrammarMapState() {
     try {
       const raw = localStorage.getItem(GRAMMAR_MAP_STATE_KEY);
@@ -3294,7 +3353,7 @@ window.DTCore = (() => {
 
       seenKeys.add(nk);
       const nodeIdRaw = String(raw.grammar_node_id || '').trim().toUpperCase();
-      const nodeId = /^G(0[1-9]|1[0-9]|2[0-4])$/.test(nodeIdRaw) ? nodeIdRaw : '';
+      const nodeId = isValidGrammarId(nodeIdRaw) ? nodeIdRaw : '';
       const nodeSt = nodeId ? (mapState[nodeId] || { status: 'unseen', blindspot: false }) : null;
 
       let priority = 2;
@@ -3898,7 +3957,11 @@ window.DTCore = (() => {
     if (!input || !String(input.wrong_en || '').trim()) return null;
     const log = getErrorLog();
     const today = getTodayStr();
-    const nk = normalizeKey(input.normKey || `${input.grammar_id || 'GEN'} ${input.wrong_en}`);
+    const rawGid = String(input.grammar_id || input.grammar_tag || '').trim();
+    const resolvedGid = rawGid
+      ? (isValidGrammarId(rawGid.toUpperCase()) ? rawGid.toUpperCase() : resolveGrammarIdFromTagOrText(rawGid, input.wrong_en || ''))
+      : resolveGrammarIdFromTagOrText('', input.wrong_en || '');
+    const nk = normalizeKey(input.normKey || `${resolvedGid || 'GEN'} ${input.wrong_en}`);
     let existing = log.entries.find(e => (input.e_id && e.e_id === input.e_id) || e.normKey === nk);
     if (existing) {
       existing.miss_count = Number(existing.miss_count || 0) + 1;
@@ -3907,14 +3970,14 @@ window.DTCore = (() => {
       existing.status = 'active';
       existing.recheck_after = null;
       if (input.correct_en) existing.correct_en = String(input.correct_en).trim();
-      if (input.grammar_id) existing.grammar_id = String(input.grammar_id).trim();
+      if (resolvedGid) existing.grammar_id = resolvedGid;
       saveErrorLog(log);
       return existing;
     }
     const entry = {
       e_id: input.e_id || `E-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       kind: ['grammar', 'word', 'collocation', 'strategy'].includes(input.kind) ? input.kind : 'grammar',
-      grammar_id: String(input.grammar_id || '').trim() || null,
+      grammar_id: resolvedGid || null,
       trap_type: input.trap_type ? String(input.trap_type).trim() : null,
       q_type: input.q_type ? String(input.q_type).trim() : null,
       normKey: nk,
@@ -5333,6 +5396,7 @@ window.DTCore = (() => {
     isValidGrammarId,
     getGrammarNode,
     normalizeGrammarIds,
+    resolveGrammarIdFromTagOrText,
     getGrammarMapState,
     getGrammarNodeState,
     markGrammarNodeConcept,

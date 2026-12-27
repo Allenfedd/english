@@ -182,10 +182,19 @@ HARD RULES:
     const range = Array.isArray(feedback.overall_band_range) && feedback.overall_band_range.length >= 2
       ? [Number(feedback.overall_band_range[0]), Number(feedback.overall_band_range[1])]
       : [rounded, rounded];
-    const mid = (range[0] + range[1]) / 2;
+    let lo = Math.min(range[0], range[1]);
+    let hi = Math.max(range[0], range[1]);
+    const mid = (lo + hi) / 2;
     if (!Number.isFinite(mid) || Math.abs(mid - rounded) > 0.5) {
       feedback.overall_band_range = [Math.max(1, rounded - 0.5), Math.min(9, rounded)];
+      return;
     }
+    if (hi - lo > 0.5) {
+      const snapMid = Math.round(mid * 2) / 2;
+      lo = Math.max(1, snapMid - 0.5);
+      hi = Math.min(9, snapMid);
+    }
+    feedback.overall_band_range = [lo, hi];
   }
 
   function verifyAntiHallucination(essayText, feedback) {
@@ -200,6 +209,21 @@ HARD RULES:
         b._grounded = m.grounded;
         if (!m.grounded) ungroundedCount++;
       }
+    }
+
+    if (Array.isArray(copy.paragraph_notes)) {
+      copy.paragraph_notes = copy.paragraph_notes
+        .filter(pn => pn && typeof pn === 'object')
+        .map((pn, idx) => ({
+          p_idx: Number.isInteger(Number(pn.p_idx)) ? Number(pn.p_idx) : idx,
+          notes_zh: (Array.isArray(pn.notes_zh) ? pn.notes_zh : (typeof pn.note_zh === 'string' ? [pn.note_zh] : []))
+            .map(s => String(s || '').trim())
+            .filter(Boolean)
+            .slice(0, 2)
+        }))
+        .filter(pn => pn.notes_zh.length > 0);
+    } else {
+      copy.paragraph_notes = [];
     }
 
     if (Array.isArray(copy.top_fixes)) {
@@ -303,9 +327,20 @@ HARD RULES:
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   }
 
-  async function gradeEssayWithAI(promptEn, essayText, extraDirective = '', taskType = '40m_essay') {
+  async function gradeEssayWithAI(promptEn, essayText, extraDirective = '', taskType = '40m_essay', targetBoundGid = '') {
     const taskSpec = TASK_DIM_SPECS[taskType] || TASK_DIM_SPECS['40m_essay'];
+    const boundSchemaLine = targetBoundGid
+      ? `\n  "bound_grammar_check": { "node_id": "${targetBoundGid}", "applied": true, "comment_zh": "60-100字檢核：指出學習者哪一句成功（或誤用／漏用）該指定文法節點並給出精準示範" },`
+      : '';
     const prompt = `${RUBRIC_CORE}
+
+1v1 TUTOR FEEDBACK RULES (MANDATORY — ZERO GENERIC PRAISE/FILLER):
+- NEVER write hollow comments like "建議增加詞彙多樣性", "注意文法準確度", or "論點可以更深入".
+- In "bands.*.fix_zh" and "top_fixes[].why_zh" (60–120 Traditional Chinese chars each), diagnose:
+  ① 台灣學習者中式直譯／母語干擾根因 -> ② 官方評分扣分點或語域邊界 -> ③ 具體替換動作.
+  - ❌ Hollow: "despite 後面不能接子句，文法有誤，建議改用 although。"
+  - ✅ 1v1 Tutor: "受中文『雖然…』影響把 despite 當連接詞直上子句（GRA 6.0 高頻硬傷）；despite 是介係詞只能接名詞片語（如 despite the zero-fare policy），保留完整子句則須換成 although。"
+- In "upgraded_paragraph.diff_summary_zh" (60–120 chars), name the exact 2–3 lexical/syntactic upgrades made (e.g. nominalization, concession clause, specific collocation) rather than vague praise.
 
 ${taskSpec}
 
@@ -324,23 +359,23 @@ Output STRICT JSON matching this schema:
 {
   "overall_band_range": [6.0, 6.5],
   "bands": {
-    "tr_ta": { "band": 6.5, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" },
-    "cc":    { "band": 6.0, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" },
-    "lr":    { "band": 6.5, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" },
-    "gra":   { "band": 6.0, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "40字內建議" }
-  },
-  "paragraph_notes": [{ "p_idx": 0, "notes_zh": ["簡評1"] }],
+    "tr_ta": { "band": 6.5, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "60-120字1v1家教診斷與具體升級法" },
+    "cc":    { "band": 6.0, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "60-120字1v1家教診斷與具體升級法" },
+    "lr":    { "band": 6.5, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "60-120字1v1家教診斷與具體升級法" },
+    "gra":   { "band": 6.0, "evidence": "4-15 verbatim raw words from essay", "fix_zh": "60-120字1v1家教診斷與具體升級法" }
+  },${boundSchemaLine}
+  "paragraph_notes": [{ "p_idx": 0, "notes_zh": ["針對該段論點／銜接／中式用詞的具體眉批"] }],
   "top_fixes": [
-    { "grammar_id": "G11", "kind": "grammar", "wrong_en": "4-15 verbatim raw words preserving typos", "correct_en": "minimal fix", "why_zh": "40字內原因" }
+    { "grammar_id": "G11", "kind": "grammar", "wrong_en": "4-15 verbatim raw words preserving typos", "correct_en": "minimal fix", "why_zh": "60-120字：中式盲點根因＋語法邊界＋修正原理" }
   ],
   "upgraded_paragraph": {
     "p_idx": 0,
     "target_band_note": "升級 +1 band 示範（保留原論點）",
     "upgraded_en": "...",
-    "diff_summary_zh": "..."
+    "diff_summary_zh": "60-120字具體點出升級了哪2-3個句構與搭配詞"
   },
   "upgraded_chunks": [
-    { "chunk": "collocation or pattern", "zh": "自然繁中", "example_en": "..." }
+    { "chunk": "collocation or pattern", "zh": "自然繁中", "example_en": "Complete natural sentence containing the exact chunk" }
   ]
 }`;
 
@@ -374,10 +409,15 @@ Output STRICT JSON matching this schema:
     try {
       const { tier, prompt } = getSelectedTierAndPrompt();
       const taskType = resolveTaskType(tier.id, prompt.id);
-      const extra = boundGrammarId ? `Check whether the learner accurately applied grammar node ${boundGrammarId}.` : '';
-      const verified = await gradeEssayWithAI(prompt.prompt_en, text, extra, taskType);
+      const activeBound = tier.id === '10m_peel' && boundGrammarId ? boundGrammarId : '';
+      const extra = activeBound ? `Check whether the learner accurately applied grammar node ${activeBound}, and report in "bound_grammar_check".` : '';
+      const verified = await gradeEssayWithAI(prompt.prompt_en, text, extra, taskType, activeBound);
       C().recordAiCall?.('writing');
       lastFeedback = verified;
+
+      if (activeBound && verified?.bound_grammar_check?.applied === true) {
+        C().recordGrammarNodeOutput?.(activeBound, 1);
+      }
 
       // Save to dt_output_log
       C().addOutputLogEntry?.({
@@ -388,6 +428,8 @@ Output STRICT JSON matching this schema:
         essay: text,
         overall_band_range: verified.overall_band_range || null,
         bands: verified.bands || null,
+        bound_grammar_check: verified.bound_grammar_check || null,
+        paragraph_notes: verified.paragraph_notes || [],
         top_fixes: verified.top_fixes || [],
         upgraded_paragraph: verified.upgraded_paragraph || null
       });
@@ -419,13 +461,16 @@ Output STRICT JSON matching this schema:
   function addUpgradedChunkToSRS(idx) {
     const ch = lastFeedback?.upgraded_chunks?.[idx];
     if (!ch || !window.DTChunkSRS) return;
+    const exEn = String(ch.example_en || '').trim();
+    const chunkText = String(ch.chunk || '').trim();
+    const clozeEn = exEn && chunkText && exEn.toLowerCase().includes(chunkText.toLowerCase())
+      ? exEn.replace(new RegExp(C().escapeRegex(chunkText), 'i'), '___')
+      : (exEn ? `${exEn} (Target chunk: ___)` : `Use "${ch.zh || 'this upgraded phrase'}" in a formal sentence: ___`);
     const res = window.DTChunkSRS.addCard({
       type: 'chunk_cloze',
       front_zh: ch.zh || '寫作升級語塊',
-      cloze_en: ch.example_en && ch.example_en.toLowerCase().includes(ch.chunk.toLowerCase())
-        ? ch.example_en.replace(new RegExp(C().escapeRegex(ch.chunk), 'i'), '___')
-        : `Writing upgrade: ___`,
-      answer_en: ch.chunk,
+      cloze_en: clozeEn,
+      answer_en: chunkText,
       source: 'writing_upgrade'
     });
     C().showToast?.(res.added ? `已加入間隔複習：${ch.chunk}` : '此語塊已在間隔複習庫中');
@@ -445,7 +490,8 @@ Output STRICT JSON matching this schema:
       const maxDev = Number(data.maxAllowedDeviation || 0.5);
       const rows = [];
       for (const item of (data.essays || [])) {
-        const fb = await gradeEssayWithAI(item.prompt, item.essay);
+        const calTaskType = resolveTaskType(item.tier || item.taskType || '40m_essay', item.prompt_id || item.id);
+        const fb = await gradeEssayWithAI(item.prompt, item.essay, '', calTaskType);
         const range = Array.isArray(fb.overall_band_range) ? fb.overall_band_range : [0, 0];
         const mid = (Number(range[0]) + Number(range[1])) / 2;
         const dev = Math.abs(mid - Number(item.expected_band));
@@ -555,7 +601,7 @@ Output STRICT JSON matching this schema:
               </button>
             </div>
           </div>
-          ${currentTierId === '40m_essay' ? `
+          ${selectedTierId === '40m_essay' ? `
             <details class="rounded-xl p-3 text-xs border" style="background:var(--elevated);border-color:rgba(129,140,248,0.35);">
               <summary class="cursor-pointer font-bold flex items-center justify-between select-none" style="color:var(--accent-hover);">
                 <span>🧭 I-W-01 考前 5 分鐘規劃清單（先寫骨架再動筆）</span>
@@ -589,6 +635,17 @@ Output STRICT JSON matching this schema:
               </div>
             ` : `<div class="p-2.5 rounded-xl text-[11px]" style="background:var(--elevated);color:var(--muted);">🙈 已開啟隱藏預估分數模式，專注看下方最該改的修正點。</div>`}
 
+            ${lastFeedback.bound_grammar_check?.node_id ? `
+              <div class="p-3 rounded-xl space-y-1 border" style="background:var(--elevated);border-color:${lastFeedback.bound_grammar_check.applied ? 'rgba(52,211,153,0.35)' : 'rgba(251,191,36,0.35)'};">
+                <div class="flex items-center justify-between gap-2">
+                  <strong style="color:${lastFeedback.bound_grammar_check.applied ? 'var(--ok)' : 'var(--warning)'};">
+                    ${lastFeedback.bound_grammar_check.applied ? '🎯 指定文法節點已成功輸出內化' : '⚠️ 指定文法節點尚未精準到位'} · [${C().escapeHtml(lastFeedback.bound_grammar_check.node_id)}]
+                  </strong>
+                </div>
+                ${lastFeedback.bound_grammar_check.comment_zh ? `<div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(lastFeedback.bound_grammar_check.comment_zh)}</div>` : ''}
+              </div>
+            ` : ''}
+
             ${lastFeedback.bands ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${[['tr_ta', 'TR/TA 任務回應'], ['cc', 'CC 連貫銜接'], ['lr', 'LR 詞彙資源'], ['gra', 'GRA 文法多樣準確']].map(([k, lbl]) => {
@@ -603,10 +660,24 @@ Output STRICT JSON matching this schema:
                       </div>
                       <div class="font-en text-[11px] italic" style="color:var(--muted);">"${C().escapeHtml(b.evidence || '')}"</div>
                       ${b._grounded === false ? `<div class="text-[10.5px]" style="color:var(--warning);">⚠️ 未對應原文逐字片段，不列入計分參考</div>` : ''}
-                      <div class="font-zh" style="color:var(--fg-soft);">${C().escapeHtml(b.fix_zh || '')}</div>
+                      <div class="font-zh leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(b.fix_zh || '')}</div>
                     </div>
                   `;
                 }).join('')}
+              </div>
+            ` : ''}
+
+            ${Array.isArray(lastFeedback.paragraph_notes) && lastFeedback.paragraph_notes.length ? `
+              <div class="p-3.5 rounded-xl space-y-2" style="background:var(--elevated);">
+                <div class="font-bold" style="color:var(--accent-hover);">📝 1v1 家教逐段眉批（Paragraph Notes）</div>
+                <div class="space-y-1.5">
+                  ${lastFeedback.paragraph_notes.map(pn => `
+                    <div class="p-2.5 rounded-lg space-y-1" style="background:var(--card);">
+                      <div class="text-[11px] font-semibold" style="color:var(--accent);">第 ${(Number(pn.p_idx) || 0) + 1} 段</div>
+                      ${(pn.notes_zh || []).map(nt => `<div class="font-zh leading-relaxed" style="color:var(--fg-soft);">• ${C().escapeHtml(nt)}</div>`).join('')}
+                    </div>
+                  `).join('')}
+                </div>
               </div>
             ` : ''}
 
@@ -617,7 +688,7 @@ Output STRICT JSON matching this schema:
                   <div class="p-2.5 rounded-lg space-y-0.5" style="background:var(--card);${fx._grounded === false ? 'opacity:0.55;' : ''}">
                     <div class="font-en" style="color:var(--danger);">✗ ${C().escapeHtml(fx.wrong_en)}</div>
                     <div class="font-en" style="color:var(--ok);">✓ ${C().escapeHtml(fx.correct_en)}</div>
-                    <div class="font-zh text-[11px]" style="color:var(--muted);">${fx.grammar_id ? `[${C().escapeHtml(fx.grammar_id)}] ` : ''}${C().escapeHtml(fx.why_zh || '')}</div>
+                    <div class="font-zh text-[11px] leading-relaxed" style="color:var(--muted);">${fx.grammar_id ? `[${C().escapeHtml(fx.grammar_id)}] ` : ''}${C().escapeHtml(fx.why_zh || '')}</div>
                     ${fx._grounded === false ? `<div class="text-[10.5px]" style="color:var(--warning);">⚠️ 未對應原文逐字片段，不列入計分參考</div>` : ''}
                   </div>
                 `).join('')}
@@ -626,9 +697,12 @@ Output STRICT JSON matching this schema:
 
             ${lastFeedback.upgraded_paragraph?.upgraded_en ? `
               <div class="p-3.5 rounded-xl space-y-1.5 border border-purple-400/25" style="background:var(--elevated);">
-                <div class="font-bold" style="color:var(--accent-hover);">✨ 單段 +1 Band 升級示範（保留原論點）</div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold" style="color:var(--accent-hover);">✨ 第 ${(Number(lastFeedback.upgraded_paragraph.p_idx) || 0) + 1} 段 · +1 Band 升級示範</div>
+                  ${lastFeedback.upgraded_paragraph.target_band_note ? `<span class="text-[10.5px] px-2 py-0.5 rounded-full" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(lastFeedback.upgraded_paragraph.target_band_note)}</span>` : ''}
+                </div>
                 <div class="font-en leading-relaxed" style="color:var(--fg);">${C().escapeHtml(lastFeedback.upgraded_paragraph.upgraded_en)}</div>
-                ${lastFeedback.upgraded_paragraph.diff_summary_zh ? `<div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(lastFeedback.upgraded_paragraph.diff_summary_zh)}</div>` : ''}
+                ${lastFeedback.upgraded_paragraph.diff_summary_zh ? `<div class="font-zh text-[11px] leading-relaxed" style="color:var(--muted);">${C().escapeHtml(lastFeedback.upgraded_paragraph.diff_summary_zh)}</div>` : ''}
               </div>
             ` : ''}
 
