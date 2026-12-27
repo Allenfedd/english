@@ -392,6 +392,8 @@ function main() {
   const difficultyTier = (tierIdx !== -1 && [1, 2, 3].includes(Number(args[tierIdx + 1])))
     ? Number(args[tierIdx + 1])
     : ([1, 2, 3].includes(Number(ledger.difficultyTier)) ? Number(ledger.difficultyTier) : 1);
+  const topicIdx = args.indexOf('--topic');
+  const customTopic = (topicIdx !== -1 && args[topicIdx + 1]) ? String(args[topicIdx + 1]).trim() : '';
   const today = new Date().toISOString().slice(0, 10);
 
   const buildReviewWords = (pool, dueChunks, count = 7) => {
@@ -547,6 +549,7 @@ function main() {
       mode: 'weekend',
       date: today,
       difficultyTier,
+      ...(customTopic ? { customTopic } : {}),
       weekReviewWords,
       targetErrors: (ledger.targetErrors || []).slice(0, 4),
       strategyWeek: ledger.strategyWeek || {
@@ -559,9 +562,10 @@ function main() {
         examType: readType,
         level: wkLevels.reading,
         time_limit_min: 20,
-        useNews: weekendNews,
-        topicAngle: pickFreshTopic([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace]),
-        narrativeConflict: pickNarrativeConflict('reading'),
+        useNews: customTopic ? false : weekendNews,
+        ...(customTopic ? { customTopic } : {}),
+        topicAngle: customTopic || pickFreshTopic([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace]),
+        narrativeConflict: customTopic ? '' : pickNarrativeConflict('reading'),
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 6)
       },
@@ -570,14 +574,15 @@ function main() {
         examType: listenType,
         level: wkLevels.listening,
         accentPair: l1Resolved.accentPair,
-        settingCity: l1Resolved.settingCity,
+        settingCity: customTopic ? '' : l1Resolved.settingCity,
         speakers: listenType === 'ielts_monologue' ? [names[0]] : [names[0], names[1], names[2]],
-        persona: personas[0].persona,
-        cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
-        vibe: pickVibeLabel(),
-        positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
-        topicAngle: pickFreshTopic([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture]),
-        narrativeConflict: pickNarrativeConflict('listening'),
+        persona: customTopic ? '' : personas[0].persona,
+        cultureCues: customTopic ? [] : [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
+        vibe: customTopic ? '' : pickVibeLabel(),
+        positiveIdiomCandidates: customTopic ? [] : getIdiomsForLocales(l1Resolved.accentPair.locales),
+        ...(customTopic ? { customTopic } : {}),
+        topicAngle: customTopic || pickFreshTopic([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture]),
+        narrativeConflict: customTopic ? '' : pickNarrativeConflict('listening'),
         targetGrammar: pickedGrammar[1],
         avoidTitles: recentTitles.listening.slice(0, 6)
       }
@@ -592,11 +597,11 @@ function main() {
 
   // Random news lottery: ~30% chance one reading slot uses recent 7-14 day real-world news
   const newsRoll = Math.random();
-  const r1UseNews = newsRoll < 0.15;
+  const r1UseNews = customTopic ? false : newsRoll < 0.15;
   const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
 
   const domainZh = { workplace: '職場', slang: '日常', culture: '文化' };
-  const r1Topic = pickFreshTopic(TOPIC_DOMAINS.culture);
+  const r1Topic = customTopic || pickFreshTopic(TOPIC_DOMAINS.culture);
   const r2Topic = pickFreshTopic(TOPIC_DOMAINS.workplace);
   const l1Topic = pickFreshTopic(TOPIC_DOMAINS.workplace);
   const l2Topic = pickFreshTopic(TOPIC_DOMAINS.slang);
@@ -616,6 +621,7 @@ function main() {
     mode: 'daily',
     date: today,
     difficultyTier,
+    ...(customTopic ? { customTopic } : {}),
     reviewWords,
     wordRegisters: reviewWords.reduce((acc, w) => {
       const k = normalizeKey(w);
@@ -632,12 +638,13 @@ function main() {
         level: waveLvl.r1,
         domain: 'culture',
         useNews: r1UseNews,
+        ...(customTopic ? { customTopic } : {}),
         newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
         topicAngle: r1Topic,
-        narrativeConflict: pickNarrativeConflict('reading'),
+        narrativeConflict: customTopic ? '' : pickNarrativeConflict('reading'),
         targetGrammar: pickedGrammar[0],
         avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[文化] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id} · ${waveLvl.r1}）`
+        brief: `[${customTopic ? '自訂' : '文化'}] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id} · ${waveLvl.r1}）`
       },
       {
         slot: 'R2',
@@ -758,6 +765,7 @@ function buildPromptMarkdown(seed) {
   };
 
   const resolveConflictLine = (item, kind, idx = 0) => {
+    if (item?.customTopic) return '';
     const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
     const cf = item?.narrativeConflict || (pool.length ? pool[idx % pool.length] : '');
     return cf ? `\n- Narrative Tension / Conflict Frame: ${cf}` : '';
@@ -770,6 +778,9 @@ function buildPromptMarkdown(seed) {
     const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
     const conflictLine = resolveConflictLine(r, 'reading', idx);
     const profileLine = `\n- CEFR Profile (from config.js): avg sentence length ~${sentRange} words · register \`${lSpec.register || 'editorial_workplace'}\` · max phrasal verbs ${lSpec.maxHighValuePhrasalVerbs ?? 4}`;
+    const focusBlock = r.customTopic
+      ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${r.customTopic}". Do NOT invent unrelated cities or café dramas.`
+      : '';
     const newsBlock = r.useNews
       ? `\n- **NEWS MODE: ON** (Search recent real-world English news from the last 7-14 days; prefer ${r.newsOutletPref}; ground the passage in 5-7 verified facts with date, outlet, and concrete numbers—never invent dates/events).`
       : '';
@@ -778,7 +789,7 @@ function buildPromptMarkdown(seed) {
       ? `\n- **Required Spiral Review Words (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
       : '';
     return `### ${r.slot} (${r.track} · ${r.level} · **${wordRange} words**)
-- Topic / Angle: ${r.topicAngle}${conflictLine}${profileLine}
+- Topic / Angle: ${r.topicAngle}${conflictLine}${focusBlock}${profileLine}
 - Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}${rwLine}
 - Instruction:
@@ -1012,8 +1023,14 @@ export function buildWeekendPromptMarkdown(seed) {
    - Weave the underlying grammatical structures of these recent learner errors naturally into \`keySentences\` (in a **100% NEW topic and vocabulary context**—never copy \`wrong_en\`) and explain the L1 pitfall inside \`keySentences[].tip\`:
 ${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en}" -> "${e.correct_en}"`).join('\n')}`
     : '';
-  const lrConflictLine = lr.narrativeConflict ? `\n- Narrative Tension / Conflict Frame: ${lr.narrativeConflict}` : '';
-  const llConflictLine = ll.narrativeConflict ? `\n- Narrative Tension / Conflict Frame: ${ll.narrativeConflict}` : '';
+  const lrConflictLine = (!lr.customTopic && lr.narrativeConflict) ? `\n- Narrative Tension / Conflict Frame: ${lr.narrativeConflict}` : '';
+  const llConflictLine = (!ll.customTopic && ll.narrativeConflict) ? `\n- Narrative Tension / Conflict Frame: ${ll.narrativeConflict}` : '';
+  const lrFocusLine = lr.customTopic
+    ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${lr.customTopic}". Do NOT invent unrelated cities or café dramas.`
+    : '';
+  const llFocusLine = ll.customTopic
+    ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${ll.customTopic}". Do NOT invent unrelated cities or café dramas.`
+    : '';
 
   return `# Weekend Deep Pack Generation Prompts (${seed.date} · Tier ${seed.difficultyTier || 1})
 
@@ -1036,7 +1053,7 @@ ${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en
 ---
 
 ## 1. Weekend Long Reading (\`${lr.slot}\` · ${lr.examType} · ${lr.level})
-- Topic / Angle: ${lr.topicAngle}${lrConflictLine}
+- Topic / Angle: ${lr.topicAngle}${lrConflictLine}${lrFocusLine}
 - Target Grammar Node: ${lr.targetGrammar.id} (${lr.targetGrammar.title})
 - Time Limit: ${lr.time_limit_min || 20} minutes
 - Avoid Overlapping Recent Titles: ${lr.avoidTitles.length ? lr.avoidTitles.join(' | ') : '(none)'}${lr.useNews ? '\n- **NEWS MODE: ON** (Ground in verified recent news facts from the last 7-14 days via web search).' : ''}
@@ -1051,12 +1068,8 @@ ${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en
 ---
 
 ## 2. Weekend Long Listening (\`${ll.slot}\` · ${ll.examType} · ${ll.level})
-- Speakers & Accents: ${ll.speakers.join(', ')} (Accents: ${ll.accentPair.locales.join(', ')})
-- Setting / City: ${ll.settingCity}
-- Persona Dynamic: ${ll.persona}
-- Vibe: ${ll.vibe || 'Balanced analytical'}
-- Topic / Angle: ${ll.topicAngle}${llConflictLine}
-- Positive Regional Idiom Candidates: ${ll.positiveIdiomCandidates.join(' | ')}
+- Speakers & Accents: ${ll.speakers.join(', ')} (Accents: ${ll.accentPair.locales.join(', ')})${ll.settingCity ? `\n- Setting / City: ${ll.settingCity}` : ''}${ll.persona ? `\n- Persona Dynamic: ${ll.persona}` : ''}${ll.vibe ? `\n- Vibe: ${ll.vibe}` : ''}
+- Topic / Angle: ${ll.topicAngle}${llConflictLine}${llFocusLine}${ll.positiveIdiomCandidates?.length ? `\n- Positive Regional Idiom Candidates: ${ll.positiveIdiomCandidates.join(' | ')}` : ''}
 - Target Grammar Node: ${ll.targetGrammar.id} (${ll.targetGrammar.title})
 - Avoid Overlapping Recent Titles: ${ll.avoidTitles.length ? ll.avoidTitles.join(' | ') : '(none)'}
 - Prompt Instruction:

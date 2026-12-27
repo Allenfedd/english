@@ -514,13 +514,14 @@ ${div.promptBlock}
 CRITICAL RULES:
 1. ANGLE CARD FIRST: Fill "_angle_card" FIRST, then write "sentences" following that tension and tone—avoid generic magazine-style uplifting clichés.
 2. "sentences" MUST cover every sentence of the passage in order. Keep punctuation attached to the END of each chunk (never at the start) so chunks.join(" ") reconstructs the exact English sentence cleanly. Mark ONLY the core S+V chunk(s) in "core_idx" — NEVER mark every chunk in a sentence (for a 2-chunk sentence, mark [0] or [1], NOT [0, 1]).
-3. "lit_zh" must align "/" count with "chunks". If "nat_zh" is virtually identical to "lit_zh", set "nat_zh": null to save tokens.
+3. "lit_zh" must align "/" count with "chunks". ALWAYS provide a natural, fluent Taiwanese Mandarin "nat_zh" (do NOT set null if English word order sounds awkward when translated literally).
 4. Valid grammar node IDs for "g" and "grammar_ids" (USE ONLY THESE EXACT IDs, do NOT invent IDs): ${grammarNodesRef}
 5. In "highlights", output ${isA2Plus ? '3-4' : '5-8'} high-value expressions (excluding A1 function words), tagging each with "roles" from ["blocker", "glossary", "collocation", "curated"] (${isA2Plus ? '1-2 "blocker" and 2 "curated"' : '2-3 "blocker" for pre-reading, and 3-5 "curated"'} with "casual_alt", "reason_badge", "why_used_zh"). Include "lemma" when inflected.
 6. For "questions", output "answerIndex" (0-based integer into "options"), "evidence_sentence_idx" (0-based index into "sentences"), and verbatim "evidence_quote".
 7. Generate ${isA2Plus ? '1-2 simple, practical' : '2-3 high-value'} items in "xray_sentences" referencing 0-based "sentence_idx" of "sentences". In "sentence_evolution", "mid_version" MUST be a structural/clause upgrade from "basic_version" (NEVER a mere synonym swap) and differ from both "basic_version" and the original sentence, with 2 "upgrade_steps_zh".
 8. In "recall_drills", output ${isA2Plus ? '2' : '3'} active recall drills: "prompt_zh" is natural Taiwanese Mandarin (NO "/" slashes), "answer_en" equals sentences[sentence_idx].chunks.join(" "), "key_chunks" has 2-4 multi-word phrases from "answer_en", and "scaffold_en" blanks ONLY those key_chunks with "___" for Q1${isA2Plus ? '' : ' & Q2'} and sets null on the last item.
 9. In "read_to_speak_starter", use [中文槽] placeholders ONLY (NEVER "..."). In "read_to_speak_models", provide BOTH "casual" (2 short spoken sentences <=14 words each) and "exam" (2-3 structured sentences, 28-50 words total, weaving every phrase listed in "used_collocations"). Do NOT output "paragraphs" or "meta_tags". Escape any double quotes inside text values as \\" (or use single quotes).
+10. REALISM RULE: Unless the topic itself is a dialogue, write as a real editorial/practical column—NO invented café chats with random character names, NO forced "economists call this..." lectures, and NO cliché heartwarming endings ("puts the phone down", "smiles/sighs").
 Return ONLY pure JSON:
 {
   "_angle_card": {
@@ -538,7 +539,7 @@ Return ONLY pure JSON:
       "chunks": ["<sense chunk 1>", "<sense chunk 2>", "<sense chunk 3 with ending punctuation.>"],
       "core_idx": [0],
       "lit_zh": "<chunk 1 literal zh> / <chunk 2 literal zh> / <chunk 3 literal zh>",
-      "nat_zh": "<natural Taiwanese Mandarin translation, or null if identical to lit_zh>",
+      "nat_zh": "<natural, fluent Taiwanese Mandarin translation>",
       "g": ["<valid_node_id>"]
     }
   ],
@@ -1839,17 +1840,28 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             return spanHtml + sep;
           }).join('')
         : `<span>${tokenizeInteractive(chunks.join(' '), chunks.join(' '))}</span>`;
-      const zhDisplay = isAligned ? s.lit_zh : getSafeSentenceZh(s);
+      const natZhText = getSafeSentenceZh(s);
+      const showLitMode = shownNatZhIdx.has(sIdx) && isAligned && s.lit_zh;
+      const zhDisplay = showLitMode ? s.lit_zh : natZhText;
       const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
       return `
         <div class="space-y-1.5 pb-3 border-b border-white/[0.05] last:border-0 last:pb-0">
           <p class="font-reading text-[17.5px] md:text-[18.5px] leading-[1.78]" style="color:var(--fg-soft);">${enHtml}</p>
           ${zhDisplay ? `
-            <div onclick="DTReading.peekSentenceZh(${sIdx})"
-              class="font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all rounded px-1.5 py-0.5"
-              style="color:var(--muted);opacity:0.78;${isBlurred ? 'filter:blur(5px);' : ''}"
-              title="${isBlurred ? '點擊暫時偷看中文' : ''}">
-              ${C().escapeHtml(zhDisplay)}
+            <div class="flex items-start justify-between gap-2">
+              <div onclick="DTReading.peekSentenceZh(${sIdx})"
+                class="flex-1 min-w-0 font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all rounded px-1.5 py-0.5"
+                style="color:var(--muted);opacity:0.85;${isBlurred ? 'filter:blur(5px);' : ''}"
+                title="${isBlurred ? '點擊暫時偷看中文' : ''}">
+                ${C().escapeHtml(zhDisplay)}
+              </div>
+              ${isAligned && s.lit_zh ? `
+                <button type="button" onclick="DTReading.toggleNatZh(${sIdx})"
+                  class="btn-press shrink-0 px-2 py-0.5 rounded-md text-[10.5px] font-medium"
+                  style="background:${showLitMode ? 'var(--accent-soft)' : 'rgba(255,255,255,0.06)'};color:${showLitMode ? 'var(--accent-hover)' : 'var(--muted)'};">
+                  ${showLitMode ? '回自然中譯' : '逐塊直譯'}
+                </button>
+              ` : ''}
             </div>
           ` : ''}
         </div>
@@ -2376,11 +2388,12 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
         .sort((a, b) => (C().getGrammarNodeState?.(b)?.blindspot ? 1 : 0) - (C().getGrammarNodeState?.(a)?.blindspot ? 1 : 0))
         .slice(0, 2);
       const isSpeakingNow = ttsReaderActive && ttsReaderIdx === sIdx;
-      const isNatShown = shownNatZhIdx.has(sIdx);
       const isBlurred = stage1ZhBlurred && !peekedSentenceIdx.has(sIdx);
 
-      const zhDisplay3 = isAligned3 ? s.lit_zh : getSafeSentenceZh(s);
-      const showNatBtn3 = isAligned3 && s.nat_zh;
+      const natZhText3 = getSafeSentenceZh(s);
+      const showLitMode3 = shownNatZhIdx.has(sIdx) && isAligned3 && s.lit_zh;
+      const zhDisplay3 = showLitMode3 ? s.lit_zh : natZhText3;
+      const showLitBtn3 = isAligned3 && s.lit_zh;
 
       return `
         <div id="rd-sent-${sIdx}" class="space-y-1.5 pb-3.5 border-b border-white/[0.06] last:border-0 last:pb-0 rounded-xl transition-colors ${isSpeakingNow ? 'p-2.5 ring-1 ring-violet-400/50 bg-violet-500/10' : ''}">
@@ -2389,22 +2402,17 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
             <div class="flex items-start justify-between gap-2">
               <div onclick="DTReading.peekSentenceZh(${sIdx})"
                 class="flex-1 min-w-0 font-zh text-[12.5px] leading-relaxed cursor-pointer select-none transition-all"
-                style="color:var(--muted);opacity:0.75;${isBlurred ? 'filter:blur(5px);' : ''}">
+                style="color:var(--muted);opacity:0.85;${isBlurred ? 'filter:blur(5px);' : ''}">
                 ${C().escapeHtml(zhDisplay3)}
               </div>
-              ${showNatBtn3 ? `
+              ${showLitBtn3 ? `
                 <button type="button" onclick="DTReading.toggleNatZh(${sIdx})"
                   class="btn-press shrink-0 px-2 py-0.5 rounded-md text-[10.5px] font-medium"
-                  style="background:${isNatShown ? 'var(--accent-soft)' : 'rgba(255,255,255,0.06)'};color:${isNatShown ? 'var(--accent-hover)' : 'var(--muted)'};">
-                  ${isNatShown ? '收起順譯' : '順口中文'}
+                  style="background:${showLitMode3 ? 'var(--accent-soft)' : 'rgba(255,255,255,0.06)'};color:${showLitMode3 ? 'var(--accent-hover)' : 'var(--muted)'};">
+                  ${showLitMode3 ? '回自然中譯' : '逐塊直譯'}
                 </button>
               ` : ''}
             </div>
-            ${showNatBtn3 && isNatShown ? `
-              <div class="font-zh text-[12.5px] leading-relaxed pl-2.5 border-l-2" style="border-color:var(--accent);color:var(--fg-soft);">
-                ${C().escapeHtml(s.nat_zh)}
-              </div>
-            ` : ''}
           ` : ''}
           ${(visibleGlosses.length || gNodes.length) ? `
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">

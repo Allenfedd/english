@@ -431,14 +431,16 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
       : '';
     const flipMeta = (extSignalOrOpts && typeof extSignalOrOpts === 'object') ? extSignalOrOpts.flipFromMeta : null;
     const pickedSceneObj = SCENE_TAGS.find(t => t.id === selectedScene);
+    const customDramaTopic = String(C().getDiversityOptions?.('drama')?.customTopic || '').trim();
     const div = C().buildDiversityDirective
       ? C().buildDiversityDirective('drama', {
           isSitcom: dramaMode === 'sitcom',
           level: selectedLevel,
+          customTopic: customDramaTopic,
           suppressRegionalSlang: selectedLevel === 'A2+',
           examSafeOnly: selectedLevel === 'A2+' || selectedLevel === 'B1',
           flipFromMeta: flipMeta || null,
-          domainHint: pickedSceneObj?.domain || ''
+          domainHint: customDramaTopic ? '' : (pickedSceneObj?.domain || '')
         })
       : { promptBlock: '', pickedSeed: { locales: ['en-US', 'en-GB'] } };
 
@@ -499,7 +501,7 @@ Return strict JSON ONLY matching this exact schema:
       "speaker": "A",
       "emotion_zh": "2-6字情緒動作提示",
       "acting_cue_zh": "具體表演、語速與重音提示（Role B 必填）",
-      "l2_anti_literal_hint": "語感加分詞與防直譯骨架提示（Role B 必填）",
+      "l2_anti_literal_hint": "<60-100 Traditional Chinese chars: 台灣人常見直譯錯法 -> 母語者骨架與語氣差異（Role B 必填）>",
       "en": "Natural English line",
       "zh": "自然台灣口語繁中翻譯"
     }
@@ -520,7 +522,7 @@ Return strict JSON ONLY matching this exact schema:
       "tag": "optional vault tag",
       "grammar_node_id": "<valid_node_id> (required when target_vault is grammar)",
       "example_en": "exact sentence or natural example",
-      "why_used_zh": "40字內語氣/用法說明",
+      "why_used_zh": "60-120字 1v1 家教語氣／搭配邊界／防直譯說明",
       "is_regional_slang": false,
       "region_badge": "optional flag + region"
     }
@@ -1475,8 +1477,8 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
     const s = C().getState();
     const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
     const previewTargets = pickTargetWords(selectedLevel);
-    const spkA = episode?.speakers?.A || { name: 'Alex', accent_label: '🇺🇸 美國' };
-    const spkB = episode?.speakers?.B || { name: 'Maya', accent_label: '🇬🇧 英國' };
+    const spkA = episode?.speakers?.A || { name: 'Role A', accent_label: '🇺🇸 美國' };
+    const spkB = episode?.speakers?.B || { name: 'Role B', accent_label: '🇬🇧 英國' };
     const nextEpNum = (s.sitcomHistory?.length || 0) + 1;
     const recentList = C().getRecentHistory('drama');
     const sitcomRecent = recentList.filter(r => r.data && r.data.mode === 'sitcom');

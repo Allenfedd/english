@@ -2573,7 +2573,7 @@ window.DTCore = (() => {
 
     const lines = [
       topicAngle,
-      'ANTI-CLICHÉ & REALISM RULE: Include concrete details, realistic numbers/names, or a genuine dilemma/viewpoint tension. Avoid generic textbook summaries like "in conclusion, balance is important".'
+      'ANTI-CLICHÉ & REALISM RULE: Include concrete details, realistic numbers, places, or verifiable details, or a genuine dilemma/viewpoint tension. Avoid generic textbook summaries like "in conclusion, balance is important".'
     ];
     if (recentTitles.length) {
       lines.push(`DO NOT repeat or overlap with these recently practiced titles: ${recentTitles.map(t => `"${t}"`).join(', ')}.`);
@@ -3734,12 +3734,16 @@ window.DTCore = (() => {
     const mood = options.softMood || getDiversityOptions(mod).mood || 'random';
     const domainHint = options.domainHint || (mood === 'random' ? '' : mood);
     const customTopic = String(options.customTopic ?? getDiversityOptions(mod).customTopic ?? '').trim();
+    const isFocusedRealTopic = Boolean(customTopic || options.useNews) && !flip;
 
     let personaSeed = '';
     let resolvedDomain = domainHint || 'slang';
     let pickedFrame = null;
     let pickedRoleA = '';
-    if (flip && flip.persona_dynamic) {
+    if (isFocusedRealTopic) {
+      personaSeed = '';
+      resolvedDomain = domainHint || (mod === 'reading' ? 'culture' : 'slang');
+    } else if (flip && flip.persona_dynamic) {
       personaSeed = `FLIPPED PERSONA DYNAMIC: Reverse the roles/stances from "${flip.persona_dynamic}" so Speaker B now holds the opposite side of the situation!`;
     } else {
       const frames = DIVERSITY_MATRIX.SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
@@ -3862,6 +3866,41 @@ window.DTCore = (() => {
     const rhythmPlan = (mod === 'listening' || mod === 'drama' || mod === 'speaking')
       ? pickRandom(DIVERSITY_MATRIX.TURN_RHYTHM_BLUEPRINTS || [], 1)[0]
       : null;
+
+    if (isFocusedRealTopic) {
+      const focusedTopicLine = options.useNews
+        ? (customTopic
+          ? `Search recent real-world news (last 7-14 days) about "${customTopic}" and ground the content strictly in verified facts.`
+          : `Search recent real-world international news (last 7-14 days) and ground the content strictly in verified facts.`)
+        : `STRICT TOPIC FOCUS: Ground the content directly in real-world facts, logic, and practical trade-offs of "${customTopic}". Do NOT invent unrelated cities, fictional café dialogues, random character dramas, or forced behavioral-economics moralizing.`;
+      const focusedBlock = [
+        `[FOCUSED REAL-WORLD MODE — RANDOM DIVERSITY DISABLED]`,
+        focusedTopicLine,
+        accentHintsLine,
+        targetConstraintLine ? `- ${targetConstraintLine}` : '',
+        avoidLines.length ? `- Avoid repeating: ${avoidLines.join(' ; ')}` : ''
+      ].filter(Boolean).join('\n');
+
+      return {
+        promptBlock: focusedBlock,
+        pickedSeed: {
+          domain: resolvedDomain,
+          briefZh: customTopic ? `[自訂] ${customTopic}` : `[真實新聞] 依搜尋事實生成`,
+          rhythmPlan: null,
+          settingCity: '',
+          speakerRoleA: '',
+          accentPair: pickedAccent,
+          locales: effectiveLocales,
+          persona: '',
+          cultureCues: [],
+          names: [],
+          topic: customTopic || 'recent news',
+          conflict: '',
+          vibe: '',
+          regionalCandidates: []
+        }
+      };
+    }
 
     const promptBlock = [
       `[MULTI-CULTURAL DIVERSITY SEED]`,

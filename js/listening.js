@@ -529,6 +529,8 @@ window.DTListening = (() => {
           ? '5-6 engaging podcast segments (~60-75 words each, ~2 min total) with 5 dictation blanks'
           : '4 natural podcast/cafe segments (~45-55 words each, ~60s total) with 4 dictation blanks';
 
+      const useNews = topicPref === 'news';
+      const effTopic = String(customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '').trim();
       const isA2Plus = examLevel === 'A2+';
       const formatRule = isA2Plus
         ? 'Format: A2+ warm-up clear dialogue (exactly 3 short segments, ~25-35 words each). Keep sentences short and clear with NO obscure slang, but still sound like real adults (allow brief hesitations or gentle self-corrections, not robotic Q&A). Use a single standard accent (en-US or en-GB) for both speakers. Output 2 clear, intuitive multiple-choice questions inside "toeic_questions" (2 items, 4 options each, 0-based "answerIndex") testing direct comprehension without tricky paraphrase traps, and set "ielts_notes" to {"topic_heading":"","bullets":[]}.'
@@ -536,16 +538,15 @@ window.DTListening = (() => {
           ? 'Format: TOEIC Part 3 dialogue (3-4 segments, ~55-75 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).'
           : examTrack === 'IELTS'
             ? 'Format: IELTS Section 3 academic discussion (4-5 segments, ~65-85 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).'
-            : `Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions and phrasal verbs appropriate to each speaker's assigned accent and register (never mix region-specific slang across accents). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
+            : `Format: Authentic native speaker ${effTopic || useNews ? 'real-world conversation or podcast strictly fitting the topic (do NOT force a cafe setting)' : 'Casual Podcast / Daily Cafe Chat'} (${casualSpec}). ANTI-TEXTBOOK IRON RULE: 100% real spoken English with natural contractions and phrasal verbs appropriate to each speaker's assigned accent and register (never mix region-specific slang across accents). Match the register (casual, workplace-neutral, or formal) naturally to the topic and the speakers' relationship. Convey naturalness through word choice, pacing, and direct reactions to each other—do not pad lines with repetitive filler openers. ZERO textbook phrases like Furthermore/Moreover/How are you? I'm fine. Put the key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, and put linking/idiom/nuance tips in xray_highlights (use type "trap" for linking reductions, "signpost" for spoken transitions, "paraphrase" for native idioms).`);
 
-      const useNews = topicPref === 'news';
-      const personalBlock = C().buildPersonalizationBlock('listening', topicPref, customKeyword, useNews);
+      const personalBlock = C().buildPersonalizationBlock('listening', topicPref, effTopic, useNews);
 
       const div = C().buildDiversityDirective
         ? C().buildDiversityDirective('listening', {
             useNews,
             level: examLevel,
-            customTopic: customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '',
+            customTopic: effTopic,
             suppressRegionalSlang: examLevel === 'A2+',
             examSafeOnly: examTrack === 'TOEIC' || examTrack === 'IELTS' || examLevel === 'A2+' || examLevel === 'B1',
             domainHint: examTrack === 'TOEIC' ? 'workplace' : (examTrack === 'IELTS' ? 'culture' : '')
@@ -585,13 +586,13 @@ Return ONLY pure JSON:
       "text":"",
       "zh":"<natural everyday Taiwanese Mandarin translation>",
       "cloze_words":["<exact 1-3 word phrase>", "<exact 1-3 word phrase>"],
-      "pronunciation_breakdown":"🎧 <under 40 Traditional Chinese chars>",
+      "pronunciation_breakdown":"🎧 <60-110 Traditional Chinese chars covering linking/reduction + speaker accent>",
       "portable_pattern":{
         "grammar_tag":"#句型標籤",
         "grammar_node_id":"<valid_node_id>",
         "formula":"<core spoken skeleton formula>",
-        "why_used_zh":"<under 40 Traditional Chinese chars>",
-        "anti_literal_tip_zh":"<under 40 Traditional Chinese chars>",
+        "why_used_zh":"<60-120 Traditional Chinese chars: Chinglish trap -> native boundary -> alternative>",
+        "anti_literal_tip_zh":"<60-120 Traditional Chinese chars: Chinglish vs native phrasing>",
         "portable_examples":[
           {"scene":"職場","en":"<reusable workplace example>","zh":"<natural Traditional Chinese>"},
           {"scene":"日常","en":"<reusable everyday example>","zh":"<natural Traditional Chinese>"}
@@ -615,7 +616,7 @@ Return ONLY pure JSON:
       "casual_alt": "<everyday casual alternative>",
       "reason_badge": "✨ 替換平庸詞|🔗 黃金搭配詞|💬 母語口頭禪|📐 句型升級公式",
       "grammar_node_id": "<valid_node_id>",
-      "why_used_zh": "<under 40 Traditional Chinese chars>",
+      "why_used_zh": "<60-120 Traditional Chinese chars: Chinglish trap -> native boundary -> alternative>",
       "roles": ["glossary", "curated"]
     }
   ],
@@ -638,7 +639,7 @@ Return ONLY pure JSON:
   "turning_points": [{"signal":"<turning signal>","explanation_zh":"<Traditional Chinese explanation>"}]
 }
 Note: "real_life_uses" MUST contain 2-3 high-utility expressions from the dialogue with a 2-line everyday mini-dialogue showing how a native speaker actually replies with it.`;
-      const customListenTopic = String(customKeyword || C().getDiversityOptions?.('listening')?.customTopic || '').trim();
+      const customListenTopic = effTopic;
       let listenSearchPrompt = '';
       if (useNews) {
         const recent7 = (C().getRecentHistory ? C().getRecentHistory('listening') : []).slice(0, 7).map(x => x.title).filter(Boolean);
