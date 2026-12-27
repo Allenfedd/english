@@ -789,18 +789,46 @@ window.DTSpeaking = (() => {
 
           <aside class="space-y-3 lg:col-span-4">
             <div class="v5-card p-4 space-y-2.5">
-              <div class="text-xs font-bold" style="color:var(--accent-hover);">🎯 今日目標語塊</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${(m.chunks || []).map(ch => `
-                  <button type="button" onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(ch)}', 0.94)"
-                    class="btn-press px-2.5 py-1 rounded-xl text-xs font-en font-semibold inline-flex items-center gap-1"
-                    style="background:var(--elevated);color:var(--fg);border:1px solid var(--border);">
-                    <span>${C().escapeHtml(ch)}</span>
-                    <span class="opacity-65">${C().icon('volume', 'w-3 h-3')}</span>
-                  </button>
-                `).join('')}
-              </div>
-              <p class="text-[11px] leading-relaxed" style="color:var(--muted);">點擊任意語塊可聽發音，第 3 關盡量用出 1–2 個。</p>
+              ${m._splitChunks && (m.chunks || []).length >= 4 ? `
+                <div class="text-xs font-bold" style="color:var(--accent-hover);">🎯 主攻語塊（3 個 · 我方武器）</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(m.chunks || []).slice(0, 3).map(ch => `
+                    <button type="button" onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(ch)}', 0.94)"
+                      class="btn-press px-2.5 py-1 rounded-xl text-xs font-en font-semibold inline-flex items-center gap-1"
+                      style="background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(167,139,250,0.4);">
+                      <span>${C().escapeHtml(ch)}</span>
+                      <span class="opacity-70">${C().icon('volume', 'w-3 h-3')}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="pt-1 space-y-1.5 border-t border-white/[0.06]">
+                  <div class="text-[11px] font-semibold" style="color:var(--muted);">🎧 加分語塊（對方背景／選用接球）</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${(m.chunks || []).slice(3).map(ch => `
+                      <button type="button" onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(ch)}', 0.94)"
+                        class="btn-press px-2.5 py-1 rounded-xl text-[11px] font-en inline-flex items-center gap-1"
+                        style="background:var(--elevated);color:var(--muted);border:1px dashed var(--border-strong);">
+                        <span>${C().escapeHtml(ch)}</span>
+                        <span class="opacity-60">${C().icon('volume', 'w-3 h-3')}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+                <p class="text-[11px] leading-relaxed" style="color:var(--muted);">第 3 關優先用出主攻語塊（T1 1 個、T2 2 個）；加分語塊通常會由對方先講到，有餘裕再順口接球即可。</p>
+              ` : `
+                <div class="text-xs font-bold" style="color:var(--accent-hover);">🎯 今日目標語塊</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(m.chunks || []).map(ch => `
+                    <button type="button" onclick="DTSpeaking.speakStage3Line('${C().escapeAttr(ch)}', 0.94)"
+                      class="btn-press px-2.5 py-1 rounded-xl text-xs font-en font-semibold inline-flex items-center gap-1"
+                      style="background:var(--elevated);color:var(--fg);border:1px solid var(--border);">
+                      <span>${C().escapeHtml(ch)}</span>
+                      <span class="opacity-65">${C().icon('volume', 'w-3 h-3')}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] leading-relaxed" style="color:var(--muted);">點擊任意語塊可聽發音，第 3 關盡量用出 1–2 個。</p>
+              `}
             </div>
 
             <div class="v5-card p-4 space-y-2">
@@ -1150,14 +1178,45 @@ window.DTSpeaking = (() => {
             今天你已經開口說了 <strong class="tabular-nums" style="color: var(--fg);">${spokenToday}</strong> 句${fixCount > 0 ? `，其中 <strong class="tabular-nums" style="color: var(--fg);">${fixCount}</strong> 句修正後更自然了` : '，節奏很穩'}。
           </p>
         </div>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          ${data.hitChunks.map(h => `
-            <span class="px-2.5 py-1 rounded-lg font-en font-medium border"
-              style="${h.hit ? 'background:var(--chunk-soft);border-color:transparent;color:var(--chunk-fg);' : 'background:transparent;border-color:var(--border-strong);color:var(--muted);'}">
-              ${h.hit ? '✓' : '○'} ${C().escapeHtml(h.chunk)}
-            </span>
-          `).join('')}
-        </div>
+        ${data.splitChunks && data.hitChunks.length >= 4 ? (() => {
+          const core = data.hitChunks.slice(0, 3);
+          const bonus = data.hitChunks.slice(3);
+          const coreHits = core.filter(x => x.hit).length;
+          const bonusHits = bonus.filter(x => x.hit).length;
+          return `
+            <div class="space-y-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold" style="color:var(--accent-hover);">主攻 ${coreHits}/${core.length}</span>
+                ${bonusHits > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold" style="background:var(--success-bg);color:var(--success);">+${bonusHits} 加分 ✨</span>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${core.map(h => `
+                  <span class="px-2.5 py-1 rounded-lg font-en font-medium border"
+                    style="${h.hit ? 'background:var(--chunk-soft);border-color:transparent;color:var(--chunk-fg);' : 'background:transparent;border-color:var(--border-strong);color:var(--muted);'}">
+                    ${h.hit ? '✓' : '○'} ${C().escapeHtml(h.chunk)}
+                  </span>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${bonus.map(h => `
+                  <span class="px-2 py-0.5 rounded-lg font-en text-[11px] border border-dashed"
+                    style="${h.hit ? 'background:var(--success-bg);border-color:var(--success);color:var(--success);' : 'background:transparent;border-color:var(--border);color:var(--muted);'}">
+                    ${h.hit ? '★' : '·'} ${C().escapeHtml(h.chunk)} <span class="opacity-70">加分</span>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        })() : `
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            ${data.hitChunks.map(h => `
+              <span class="px-2.5 py-1 rounded-lg font-en font-medium border"
+                style="${h.hit ? 'background:var(--chunk-soft);border-color:transparent;color:var(--chunk-fg);' : 'background:transparent;border-color:var(--border-strong);color:var(--muted);'}">
+                ${h.hit ? '✓' : '○'} ${C().escapeHtml(h.chunk)}
+              </span>
+            `).join('')}
+          </div>
+        `}
 
         <!-- Pre-checked Fixes to Save into SRS -->
         <div class="space-y-2 pt-1">
@@ -1663,14 +1722,56 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
   function restartStage3() { resetStage3(); render(); }
 
   /* ---- Custom Scenario Generator Modal ---- */
-  function openCustomModal() {
+  let customPrefill = null;
+
+  function _renderCustomPrefillInfo() {
+    const infoEl = document.getElementById('custom-scenario-prefill-info');
+    if (!infoEl) return;
+    if (!customPrefill || (!customPrefill.brief && !(customPrefill.chunks || []).length)) {
+      infoEl.classList.add('hidden');
+      infoEl.innerHTML = '';
+      return;
+    }
+    const core = (customPrefill.chunks || []).slice(0, 3);
+    const bonus = (customPrefill.chunks || []).slice(3, 5);
+    infoEl.classList.remove('hidden');
+    infoEl.innerHTML = `
+      <div class="font-semibold" style="color:var(--accent-hover);">📖 已從《${C().escapeHtml(customPrefill.sourceTitle || '閱讀文章')}》帶入情境（可再補充你的底線條件）</div>
+      ${core.length ? `<div>🎯 主攻 (3)：<span class="font-en">${C().escapeHtml(core.join(' · '))}</span></div>` : ''}
+      ${bonus.length ? `<div style="color:var(--muted);">🎧 加分 (2)：<span class="font-en">${C().escapeHtml(bonus.join(' · '))}</span></div>` : ''}
+    `;
+  }
+
+  function openCustomModal(prefill = null) {
+    customPrefill = (prefill && typeof prefill === 'object') ? {
+      topic: String(prefill.topic || '').trim(),
+      level: String(prefill.level || '').trim(),
+      brief: String(prefill.brief || '').trim(),
+      sourceTitle: String(prefill.sourceTitle || prefill.topic || '').trim(),
+      chunks: Array.isArray(prefill.chunks) ? prefill.chunks.map(x => String(x || '').trim()).filter(Boolean).slice(0, 5) : []
+    } : null;
+
     const lvlEl = document.getElementById('custom-scenario-level');
     if (lvlEl) {
-      lvlEl.value = 'A2+';
+      const targetLvl = customPrefill?.level || 'A2+';
+      lvlEl.value = ['A2+', 'B1', 'B2', 'C1'].includes(targetLvl) ? targetLvl : 'B2';
     }
+    const inp = document.getElementById('custom-scenario-input');
+    if (inp && customPrefill) {
+      inp.value = customPrefill.brief || customPrefill.topic || '';
+    }
+    _renderCustomPrefillInfo();
     document.getElementById('modal-custom-scenario').classList.remove('hidden');
   }
+
+  function openCustomFromReading(payload) {
+    if (window.DTApp?.go) window.DTApp.go('speaking');
+    setTimeout(() => openCustomModal(payload), 60);
+  }
+
   function fillCustomPreset(txt) {
+    customPrefill = null;
+    _renderCustomPrefillInfo();
     const inp = document.getElementById('custom-scenario-input');
     if (inp) inp.value = txt;
   }
@@ -1716,10 +1817,23 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
             examSafeOnly: level === 'A2+' || level === 'B1'
           })
         : { promptBlock: '', pickedSeed: {} };
+      const prefillChunks = Array.isArray(customPrefill?.chunks) ? customPrefill.chunks.filter(Boolean).slice(0, 5) : [];
+      const coreChunks = prefillChunks.slice(0, 3);
+      const bonusChunks = prefillChunks.slice(3, 5);
+      const hasSplit = prefillChunks.length >= 4;
+      const prefillBlock = customPrefill ? `
+REAL-WORLD CONSTRAINTS (MUST FOLLOW):
+- Source reading: "${customPrefill.sourceTitle || topic}"
+- User scenario & bottom-line constraints: "${topic}"
+${coreChunks.length ? `- CORE 3 CHUNKS (learner's main weapons — put them FIRST as chunks[0..2]; distribute so Turn 1 uses ~1 and Turn 2 uses ~2 in ideas1/ideas2 & s2): ${coreChunks.join(', ')}` : ''}
+${bonusChunks.length ? `- BONUS 2 CHUNKS (context / echo — put them LAST as chunks[3..4]; weave them naturally into the AI speaker's turn1Ai/turn2AiFallback or s1 so the learner hears them first without overload): ${bonusChunks.join(', ')}` : ''}
+Keep "chunks" as a flat 5-string array: [core1, core2, core3, bonus1, bonus2].` : '';
+
       const prompt = `Create a 3-stage English speaking quest for topic: "${topic}", CEFR level: ${level}.
 ${C().getAccentPromptInstruction()}
 ${personalizationBlock}
 ${div.promptBlock}
+${prefillBlock}
 Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words). Match the register naturally to the topic and speakers—allow brief reactions while avoiding repetitive filler openers.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "s1", "s2", and "s3" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the starting tone—keep everyday/workplace pacing natural without over-dramatizing.
 Return ONLY pure JSON:
@@ -1768,6 +1882,11 @@ Return ONLY pure JSON:
       if (mission && div.pickedSeed?.speakerRoleA) {
         mission._speakerRole = div.pickedSeed.speakerRoleA;
       }
+      if (mission && customPrefill) {
+        if (hasSplit) mission._splitChunks = true;
+        if (customPrefill.sourceTitle) mission.sourceTitle = customPrefill.sourceTitle;
+        mission.brief = topic;
+      }
     } catch (e) {
       if (!(e?.aborted || customAbortCtrl?.signal?.aborted)) {
         genErr = e;
@@ -1804,6 +1923,8 @@ Return ONLY pure JSON:
     activeQuestOpen = true;
     currentStage = 1;
     if (btn) { btn.disabled = false; btn.textContent = '生成專屬三關劇本'; }
+    customPrefill = null;
+    _renderCustomPrefillInfo();
     document.getElementById('modal-custom-scenario').classList.add('hidden');
     render();
     C().showToast(`已載入專屬情境：「${mission.title}」`);

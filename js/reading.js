@@ -2725,6 +2725,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               return linked
                 ? `<button onclick="DTReading.sendCollocationsToDrama()" class="btn-press w-full py-3 rounded-2xl text-xs font-semibold" style="background: var(--success-bg); color: var(--success);">🎬 已生成延伸微短劇 · 開啟演戲</button>`
                 : `<button onclick="DTReading.sendCollocationsToDrama()" ${_collsToDramaBusy ? 'disabled' : ''} class="btn-press w-full py-3 rounded-2xl text-xs font-semibold disabled:opacity-50" style="background: var(--elevated); color: var(--accent-hover); border: 1px solid var(--border);">${_collsToDramaBusy ? '🎬 延伸微短劇生成中...' : '🎬 下一步：用本篇搭配詞生成微短劇'}</button>`;
+              return `<div class="space-y-2">${btn}<button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press w-full py-2.5 rounded-2xl text-xs font-semibold" style="background: var(--accent-soft); color: var(--accent-hover); border: 1px solid rgba(167,139,250,0.35);">🗣️ 轉成口說實戰（帶入背景與 3+2 語塊）</button></div>`;
             })() : ''}
             <button onclick="DTReading.backToLanding()" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold"
               style="background: var(--accent); color: var(--accent-fg);">← 完成精讀・返回生成新文章</button>
@@ -3867,6 +3868,56 @@ Return pure JSON ONLY:
     }
   }
 
+  function sendToSpeakingMission() {
+    if (!article) return;
+    if (!window.DTSpeaking?.openCustomFromReading) {
+      C().showToast?.('口說模組尚未載入，請稍後再試');
+      return;
+    }
+    const title = String(article.title || '').trim();
+    const level = String(article.level || (article._examLong ? 'B2' : 'B1')).trim();
+    let brief = '';
+    const picked = [];
+    const pushUnique = (raw) => {
+      const s = String(raw || '').trim();
+      if (!s || s.length < 3 || s.length > 48) return;
+      const norm = s.toLowerCase();
+      if (!picked.some(x => x.toLowerCase() === norm)) picked.push(s);
+    };
+
+    if (article._examLong) {
+      const gists = Array.isArray(article.paragraphGistsZh) ? article.paragraphGistsZh.filter(Boolean) : [];
+      brief = gists.slice(0, 2).join(' ') || title;
+      (article.questions || []).forEach(q => {
+        if (q?.paraphrase_pair?.option_phrase) pushUnique(q.paraphrase_pair.option_phrase);
+        if (q?.paraphrase_pair?.text_quote) pushUnique(q.paraphrase_pair.text_quote);
+      });
+      (article.keySentences || []).forEach(ks => {
+        if (ks?.grammar && picked.length < 5) {
+          const shortMatch = String(ks.sentence || '').match(/\b[a-z]+(?:\s+[a-z]+){1,3}\b/i);
+          if (shortMatch) pushUnique(shortMatch[0]);
+        }
+      });
+    } else {
+      const parts = [article.summary_zh, article._angle_card?.tension].filter(Boolean);
+      brief = parts.join(' ').trim() || title;
+      const hls = Array.isArray(article.highlights) ? article.highlights : [];
+      hls.filter(h => Array.isArray(h?.roles) && (h.roles.includes('collocation') || h.roles.includes('curated')))
+        .forEach(h => pushUnique(h.collocation || h.expr || h.lemma));
+      if (picked.length < 5) {
+        hls.forEach(h => pushUnique(h.expr || h.lemma));
+      }
+    }
+
+    window.DTSpeaking.openCustomFromReading({
+      topic: title,
+      sourceTitle: title,
+      level,
+      brief: brief.slice(0, 260),
+      chunks: picked.slice(0, 5)
+    });
+  }
+
   function clearGrammarMission() {
     C().clearActiveGrammarMission?.();
     render();
@@ -4009,6 +4060,7 @@ Return pure JSON ONLY:
     saveImitationToSRS,
     saveAllCollocationsToSRS,
     sendCollocationsToDrama,
+    sendToSpeakingMission,
     lookupWord,
     enhanceLookupWithAI,
     addLookupUnified,

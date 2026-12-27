@@ -17,9 +17,9 @@
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 2150 | 111.8 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/listening.js` | 3383 | 167.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
-| `js/reading.js` | 4061 | 214.5 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
+| `js/reading.js` | 4113 | 216.8 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
-| `js/speaking.js` | 2180 | 109.7 KB | 口說模組（自由對練、customMission、語音輸入整合） |
+| `js/speaking.js` | 2301 | 116.9 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
 | `js/vocab.js` | 1809 | 93.7 KB | 單字庫與複習 UI（state.words、詞彙統計） |
 | `js/voice.js` | 2095 | 85.7 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
@@ -30,7 +30,7 @@
 | `scripts/generator_lottery.mjs` | 1091 | 64.3 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1498 | 69.1 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
-| `tools/handout_v2/SKILL.md` | 517 | 42.4 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
+| `tools/handout_v2/SKILL.md` | 518 | 43.0 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
 
@@ -119,13 +119,13 @@
 | `js/reading.js:L1034` | `callGeminiJSON` | `explainExamLongSentence (L992)` | thinking:low, profile:min, maxTok:2048 |
 | `js/reading.js:L1484` | `callGeminiJSON` | `processCustomArticle (L1404)` | thinking:low, maxTok:wcEst |
 | `js/reading.js:L1778` | `callGeminiJSON` | `toggleStage1Zh (L1768)` | thinking:low, timeout:35000 |
-| `js/reading.js:L2950` | `callGeminiJSON` | `submitR2S (L2932)` | default |
-| `js/reading.js:L3175` | `callGeminiJSON` | `enhanceLookupWithAI (L3165)` | maxTok:320 |
-| `js/reading.js:L3352` | `callGeminiJSON` | `submitXrayImitation (L3322)` | thinking:low, profile:feedback |
-| `js/reading.js:L3786` | `callGeminiJSON` | `submitMicroWrite (L3759)` | thinking:low, profile:feedback |
-| `js/speaking.js:L1418` | `callGeminiJSON` | `requestStarterChunks (L1411)` | thinking:low, profile:feedback |
-| `js/speaking.js:L1493` | `callGeminiJSON` | `sendStage3 (L1460)` | thinking:low, profile:feedback |
-| `js/speaking.js:L1763` | `callGeminiJSON` | `generateCustomScenario (L1689)` | thinking:medium, maxTok:12288 |
+| `js/reading.js:L2951` | `callGeminiJSON` | `submitR2S (L2933)` | default |
+| `js/reading.js:L3176` | `callGeminiJSON` | `enhanceLookupWithAI (L3166)` | maxTok:320 |
+| `js/reading.js:L3353` | `callGeminiJSON` | `submitXrayImitation (L3323)` | thinking:low, profile:feedback |
+| `js/reading.js:L3787` | `callGeminiJSON` | `submitMicroWrite (L3760)` | thinking:low, profile:feedback |
+| `js/speaking.js:L1477` | `callGeminiJSON` | `requestStarterChunks (L1470)` | thinking:low, profile:feedback |
+| `js/speaking.js:L1552` | `callGeminiJSON` | `sendStage3 (L1519)` | thinking:low, profile:feedback |
+| `js/speaking.js:L1877` | `callGeminiJSON` | `generateCustomScenario (L1790)` | thinking:medium, maxTok:12288 |
 | `js/vocab.js:L438` | `callGeminiJSON` | `restockFromGemini (L384)` | thinking:low, profile:feedback, maxTok:8192 |
 | `js/writing_coach.js:L382` | `callGeminiJSON` | `gradeEssayWithAI (L330)` | profile:feedback, maxTok:4096 |
 
