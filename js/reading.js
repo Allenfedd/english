@@ -2725,8 +2725,8 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               return linked
                 ? `<button onclick="DTReading.sendCollocationsToDrama()" class="btn-press w-full py-3 rounded-2xl text-xs font-semibold" style="background: var(--success-bg); color: var(--success);">🎬 已生成延伸微短劇 · 開啟演戲</button>`
                 : `<button onclick="DTReading.sendCollocationsToDrama()" ${_collsToDramaBusy ? 'disabled' : ''} class="btn-press w-full py-3 rounded-2xl text-xs font-semibold disabled:opacity-50" style="background: var(--elevated); color: var(--accent-hover); border: 1px solid var(--border);">${_collsToDramaBusy ? '🎬 延伸微短劇生成中...' : '🎬 下一步：用本篇搭配詞生成微短劇'}</button>`;
-              return `<div class="space-y-2">${btn}<button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press w-full py-2.5 rounded-2xl text-xs font-semibold" style="background: var(--accent-soft); color: var(--accent-hover); border: 1px solid rgba(167,139,250,0.35);">🗣️ 轉成口說實戰（帶入背景與 3+2 語塊）</button></div>`;
             })() : ''}
+            <button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press w-full py-2.5 rounded-2xl text-xs font-semibold" style="background: var(--accent-soft); color: var(--accent-hover); border: 1px solid rgba(167,139,250,0.35);">🗣️ 轉成口說實戰（帶入背景與 3+2 語塊）</button>
             <button onclick="DTReading.backToLanding()" class="btn-press w-full py-3.5 rounded-2xl text-sm font-semibold"
               style="background: var(--accent); color: var(--accent-fg);">← 完成精讀・返回生成新文章</button>
           </div>
@@ -3848,7 +3848,11 @@ Return pure JSON ONLY:
     };
 
     if (article._examLong) {
-      const gists = Array.isArray(article.paragraphGistsZh) ? article.paragraphGistsZh.filter(Boolean) : [];
+      const topGists = Array.isArray(article.paragraphGistsZh) ? article.paragraphGistsZh.filter(Boolean) : [];
+      const innerGists = !topGists.length && Array.isArray(article.passages)
+        ? article.passages.flatMap(p => Array.isArray(p?.paragraphGistsZh) ? p.paragraphGistsZh.filter(Boolean) : [])
+        : [];
+      const gists = topGists.length ? topGists : innerGists;
       brief = gists.join(' ') || title;
       (article.questions || []).forEach(q => {
         const op = String(q?.paraphrase_pair?.option_phrase || '').trim();
@@ -3907,6 +3911,7 @@ Return pure JSON ONLY:
     try {
       await window.DTDrama.generateFromExternal({
         targetWords: colls,
+        level: payload.level,
         customTopic: payload.title,
         brief: payload.brief,
         sourceLabel: `精讀搭配詞 · ${payload.title || '閱讀特訓'}`

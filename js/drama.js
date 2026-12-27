@@ -401,17 +401,21 @@ window.DTDrama = (() => {
     render();
 
     const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
-    const extWords = externalConfig?.targetWords?.length ? externalConfig.targetWords : null;
-    const extGrammar = externalConfig?.targetGrammar ? externalConfig.targetGrammar : '';
+    const isExtSingle = dramaMode !== 'sitcom' && Boolean(externalConfig);
+    const extWords = isExtSingle && externalConfig?.targetWords?.length ? externalConfig.targetWords : null;
+    const extGrammar = isExtSingle && externalConfig?.targetGrammar ? externalConfig.targetGrammar : '';
+    const hasExtContext = isExtSingle && Boolean(externalConfig?.customTopic || externalConfig?.brief);
     const targets = extWords
       ? extWords.map(w => ({ word: w, zhDef: '' }))
-      : pickTargetWords(selectedLevel);
-    const dueIdioms = (!extWords && !extGrammar && C().pickDueIdiomItems) ? C().pickDueIdiomItems(2) : [];
+      : (hasExtContext ? [] : pickTargetWords(selectedLevel));
+    const dueIdioms = (!extWords && !extGrammar && !hasExtContext && C().pickDueIdiomItems) ? C().pickDueIdiomItems(2) : [];
     const targetIdiomsRaw = dueIdioms.map(x => x.word);
     const targetIdiomsList = dueIdioms.map(x => `${x.word} (${x.zh_def || ''})`).join(', ');
     const targetList = targets.length
       ? targets.map(w => w.zhDef ? `${w.word} (${w.zhDef})` : w.word).join(', ')
-      : '(No fixed target vocabulary; focus on the required grammar structure below)';
+      : (hasExtContext
+          ? '(No preset list; choose 3 natural practical B1–B2 phrases that fit the REAL-WORLD SCENARIO BRIEF below)'
+          : '(No fixed target vocabulary; focus on the required grammar structure below)');
     const targetRaw = targets.map(w => w.word);
     const s = C().getState();
     const epNum = (s.sitcomHistory?.length || 0) + 1;
@@ -435,8 +439,8 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
       : '';
     const flipMeta = (extSignalOrOpts && typeof extSignalOrOpts === 'object') ? extSignalOrOpts.flipFromMeta : null;
     const pickedSceneObj = SCENE_TAGS.find(t => t.id === selectedScene);
-    const customDramaTopic = String(externalConfig?.customTopic || C().getDiversityOptions?.('drama')?.customTopic || '').trim();
-    const externalBrief = String(externalConfig?.brief || '').trim();
+    const customDramaTopic = String((isExtSingle ? externalConfig?.customTopic : '') || C().getDiversityOptions?.('drama')?.customTopic || '').trim();
+    const externalBrief = isExtSingle ? String(externalConfig?.brief || '').trim() : '';
     const externalBriefBlock = externalBrief
       ? `\nREAL-WORLD SCENARIO BRIEF (MUST FOLLOW): "${externalBrief}". Ground the 6-turn dialogue directly in this real situation and its constraints rather than inventing an unrelated café or random office chat.`
       : '';

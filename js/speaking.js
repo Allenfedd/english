@@ -1539,8 +1539,12 @@ window.DTSpeaking = (() => {
     let resp = null;
     if (C().getApiKey()) {
       try {
-        const sysPrompt = `You are ${m.speaker?.name || 'your conversation partner'} (${m.speaker?.accent_label || 'US'}), a ${m._speakerRole || 'natural everyday'} native English speaker in a 2-turn spoken roleplay (${JSON.stringify(m.s3.title)}).
-Target chunks: ${(m.chunks || []).join(', ')}.
+        const chunkLine = (m._splitChunks && (m.chunks || []).length >= 4)
+          ? `Core learner chunks (encourage naturally, don't force all): ${(m.chunks || []).slice(0, 3).join(', ')}. Bonus background chunks (you may weave these naturally into your reply as listening input): ${(m.chunks || []).slice(3).join(', ')}.`
+          : `Target chunks: ${(m.chunks || []).join(', ')}.`;
+        const briefLine = m.brief ? `\nScenario context: ${String(m.brief).slice(0, 320)}` : '';
+        const sysPrompt = `You are ${m.speaker?.name || 'your conversation partner'} (${m.speaker?.accent_label || 'US'}), a ${m._speakerRole || 'natural everyday'} native English speaker in a 2-turn spoken roleplay (${JSON.stringify(m.s3.title)}).${briefLine}
+${chunkLine}
 Rules:
 1. Never use textbook English (no "Furthermore", "Moreover", "How are you? I'm fine"). Respond directly to the learner's point—jump straight into a concrete reaction, follow-up question, subject, or action using natural contractions & phrasal verbs, rather than leaning on stock discourse-marker fillers to open "reply".
 2. STT INPUT TOLERANCE: The user's lines may come from speech-to-text (STT). Ignore missing punctuation or capitalization unless it changes meaning.
@@ -1723,6 +1727,7 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
 
   /* ---- Custom Scenario Generator Modal ---- */
   let customPrefill = null;
+  let lastPrefilledByReading = false;
 
   function _renderCustomPrefillInfo() {
     const infoEl = document.getElementById('custom-scenario-prefill-info');
@@ -1757,8 +1762,14 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
       lvlEl.value = ['A2+', 'B1', 'B2', 'C1'].includes(targetLvl) ? targetLvl : 'B2';
     }
     const inp = document.getElementById('custom-scenario-input');
-    if (inp && customPrefill) {
-      inp.value = customPrefill.brief || customPrefill.topic || '';
+    if (inp) {
+      if (customPrefill) {
+        inp.value = customPrefill.brief || customPrefill.topic || '';
+        lastPrefilledByReading = true;
+      } else if (lastPrefilledByReading) {
+        inp.value = '';
+        lastPrefilledByReading = false;
+      }
     }
     _renderCustomPrefillInfo();
     document.getElementById('modal-custom-scenario').classList.remove('hidden');
