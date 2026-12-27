@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T03:23:53.161Z",
+  "lastUpdated": "2026-12-27T07:38:30.169Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -121,10 +121,46 @@
     "payroll",
     "bail out",
     "itinerary",
-    "refundable"
+    "refundable",
+    "linger",
+    "stall",
+    "savor",
+    "hesitant",
+    "skepticism",
+    "vulnerable",
+    "comprehensive",
+    "triage",
+    "revamp",
+    "bargain",
+    "surcharge",
+    "itemized"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "topic_angle": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大",
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G08"
+        ]
+      },
+      {
+        "topic": "Cheaper Models, Cautious Firms: The Paradox Behind Slow AI Adoption",
+        "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G01"
+        ]
+      },
+      {
+        "topic": "Slow Aisles, Full Baskets: The Quiet Trade-Off of Weekend Markets and Local Libraries",
+        "topic_angle": "在地週末農夫市集與社區圖書館的慢步調觀察",
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G27"
+        ]
+      },
       {
         "topic": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
         "topic_angle": "跨時區遠端會議的時間喬不攏",
@@ -260,27 +296,69 @@
         "grammar_ids": [
           "G17"
         ]
-      },
-      {
-        "topic": "Why Day-One Access and Shared Lunches Shape New-Hire Success",
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G17"
-        ]
-      },
-      {
-        "topic": "The Nine-Dollar Trap: How Cheap Subscriptions Quietly Drain Your Wallet",
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G12"
-        ]
-      },
-      {
-        "topic": "Annual Performance Review: Scope Expansion & Compensation",
-        "savedAt": "2026-12-20"
       }
     ],
     "listening": [
+      {
+        "topic": "Winter Gridlock in Japan: Aviation Recovery and Hub Transfers After 200+ Snow Cancellations",
+        "topic_angle": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大",
+        "accent_pair": "us_ca",
+        "setting_city": "",
+        "persona_dynamic": "",
+        "vibe": "",
+        "characters": [
+          "Finn"
+        ],
+        "regional_idioms": [],
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G22"
+        ]
+      },
+      {
+        "topic": "Aisle Five Triage in Brisbane: Dinner Deals Before the Counter Closes",
+        "topic_angle": "週末一起逛超市比價、討論今晚要煮什麼的日常閒聊",
+        "accent_pair": "au_ca",
+        "setting_city": "Brisbane",
+        "persona_dynamic": "外送／快遞員（22–45歲）（比較容易緊張） vs. 愛逛公園／早泳會的退休長輩（65–74歲）（愛開玩笑吐槽）",
+        "vibe": "英式冷幽默 (Dry Humor)",
+        "characters": [
+          "Chloe",
+          "Julian"
+        ],
+        "regional_idioms": [
+          "grab a bite (en-CA)",
+          "hang tight (en-CA)",
+          "sounds solid (en-CA)",
+          "line up (en-CA)"
+        ],
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G18"
+        ]
+      },
+      {
+        "topic": "Last-Minute Pivot in Portland: Triage Before Tomorrow's Deck",
+        "topic_angle": "跨部門簡報前一天突然改方向的分工協調",
+        "accent_pair": "us_gb",
+        "setting_city": "Portland",
+        "persona_dynamic": "資深業務總監（45歲左右）（愛開玩笑吐槽） vs. 資深設計師（32–40歲）（比較容易緊張）",
+        "vibe": "突發緊急 (Urgent Triage)",
+        "characters": [
+          "Sora",
+          "Connor"
+        ],
+        "regional_idioms": [
+          "call it a day (en-US)",
+          "touch base (en-US)",
+          "on the same page (en-US)",
+          "sorted (en-GB)"
+        ],
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G22"
+        ]
+      },
       {
         "topic": "From Messy Tabs to Clear Handoffs: Rethinking Team Note-Taking in Bristol",
         "topic_angle": "同事之間互相分享好用的筆記流程與工作小技巧",
@@ -653,35 +731,31 @@
         "grammar_ids": [
           "G23"
         ]
-      },
-      {
-        "topic": "Unspoken Rules of the Morning Yoga Class in London",
-        "savedAt": "2026-12-20",
-        "characters": [
-          "Gemma",
-          "Ruby"
-        ],
-        "grammar_ids": [
-          "G04"
-        ]
-      },
-      {
-        "topic": "Extra Dashboard Requests on a Fixed Boston Contract",
-        "savedAt": "2026-12-20",
-        "characters": [
-          "Nadia",
-          "Finn"
-        ],
-        "grammar_ids": [
-          "G18"
-        ]
-      },
-      {
-        "topic": "Client Scope Creep vs. Fixed Budget Pushback",
-        "savedAt": "2026-12-20"
       }
     ],
     "drama": [
+      {
+        "topic": "The December Power Bill: Space Heaters and Split Surcharges in Mumbai",
+        "topic_angle": "合租公寓的暖氣與水電分攤摩擦",
+        "accent_pair": "in_gb",
+        "setting_city": "Mumbai",
+        "persona_dynamic": "美髮設計師（26–38歲）（務實冷靜） vs. 愛逛公園／早泳會的退休長輩（65–74歲）（熱心積極）",
+        "vibe": "英式冷幽默 (Dry Humor)",
+        "characters": [
+          "Lachlan",
+          "Toby"
+        ],
+        "regional_idioms": [
+          "take a call (en-IN)",
+          "on priority (en-IN)",
+          "have a word (en-GB)",
+          "line up (en-IN)"
+        ],
+        "savedAt": "2026-12-27",
+        "grammar_ids": [
+          "G27"
+        ]
+      },
       {
         "topic": "Fifty Minutes to the Ferry: Salvaging Saturday in Auckland",
         "topic_angle": "臨時被放鴿子後的週末備案",
@@ -884,8 +958,203 @@
   },
   "grammarMapState": {},
   "grammarStats": {},
-  "plannedQueue": [],
+  "plannedQueue": [
+    {
+      "unitId": "u_20261227_2",
+      "unitIdx": 1,
+      "r1Level": "B1",
+      "r2Level": "B2",
+      "l1Level": "B1",
+      "l2Level": "B2",
+      "d1Level": "B2",
+      "grammarIds": [
+        "G07",
+        "G01",
+        "G20",
+        "G19"
+      ],
+      "dramaDomain": "culture",
+      "l1AccentId": "us_ca",
+      "l2AccentId": "gb_au",
+      "dramaAccentId": "za_au",
+      "recycleWords": [
+        "unwritten",
+        "overlook",
+        "busker",
+        "hollow out",
+        "burnout",
+        "outage",
+        "understatement"
+      ]
+    },
+    {
+      "unitId": "u_20261227_3",
+      "unitIdx": 2,
+      "r1Level": "B1",
+      "r2Level": "B2+",
+      "l1Level": "B1",
+      "l2Level": "B2",
+      "d1Level": "B1",
+      "grammarIds": [
+        "G10",
+        "G02",
+        "G20",
+        "G26"
+      ],
+      "dramaDomain": "workplace",
+      "l1AccentId": "au_ca",
+      "l2AccentId": "za_au",
+      "dramaAccentId": "us_gb",
+      "recycleWords": [
+        "momentum",
+        "haggle",
+        "algorithm",
+        "friction",
+        "agile",
+        "credentials",
+        "appraisal"
+      ]
+    },
+    {
+      "unitId": "u_20261227_4",
+      "unitIdx": 3,
+      "r1Level": "B2",
+      "r2Level": "B2",
+      "l1Level": "B1",
+      "l2Level": "B2",
+      "d1Level": "B2",
+      "grammarIds": [
+        "G19",
+        "G11",
+        "G21",
+        "G23"
+      ],
+      "dramaDomain": "slang",
+      "l1AccentId": "gb_us",
+      "l2AccentId": "nz_au",
+      "dramaAccentId": "gb_au",
+      "recycleWords": [
+        "leverage",
+        "erode",
+        "permission",
+        "hassle",
+        "fleeting",
+        "concede",
+        "reschedule"
+      ]
+    }
+  ],
   "strategyFlashLog": [
     "2026-12-26"
-  ]
+  ],
+  "wordRegisters": {
+    "overlook": "口語",
+    "recurring": "口語",
+    "hassle": "口語",
+    "appendix": "正式",
+    "ritual": "口語",
+    "boundary": "口語",
+    "awkward": "口語",
+    "handy": "口語",
+    "logistics": "正式",
+    "erode": "正式",
+    "intentional": "正式",
+    "untangle": "正式",
+    "spontaneous": "口語",
+    "reschedule": "口語",
+    "reliable": "口語",
+    "harmless": "口語",
+    "blunt": "口語",
+    "delegate": "正式",
+    "priority": "口語",
+    "unspoken": "口語",
+    "provision": "正式",
+    "disengage": "正式",
+    "momentum": "正式",
+    "mitigate": "正式",
+    "standoff": "口語",
+    "punctual": "正式",
+    "friction": "正式",
+    "lag behind": "口語",
+    "credentials": "正式",
+    "downtime": "正式",
+    "settle in": "口語",
+    "racket": "口語",
+    "diplomatic": "正式",
+    "compromise": "口語",
+    "straightforward": "口語",
+    "concede": "正式",
+    "busker": "口語",
+    "spare change": "口語",
+    "scramble": "口語",
+    "leverage": "正式",
+    "benchmark": "正式",
+    "uncompensated": "正式",
+    "vendor": "正式",
+    "handover": "正式",
+    "deliverable": "正式",
+    "ballpark": "口語",
+    "glitch": "口語",
+    "reconcile": "正式",
+    "turnover": "正式",
+    "occupy": "正式",
+    "socket": "口語",
+    "pivot": "口語",
+    "projector": "口語",
+    "hesitate": "口語",
+    "receipt": "口語",
+    "etiquette": "正式",
+    "renegotiate": "正式",
+    "courtesy": "正式",
+    "align": "口語",
+    "unwritten": "正式",
+    "unhurried": "口語",
+    "browse": "口語",
+    "radiator": "口語",
+    "thermostat": "口語",
+    "split the bill": "口語",
+    "template": "正式",
+    "summarize": "正式",
+    "searchable": "口語",
+    "slot": "口語",
+    "time zone": "口語",
+    "congested": "正式",
+    "levy": "正式",
+    "commuter": "通用",
+    "timetable": "通用",
+    "fare": "通用",
+    "amend": "正式",
+    "flaw": "通用",
+    "haggle": "口語",
+    "appraisal": "正式",
+    "workload": "通用",
+    "scope creep": "通用",
+    "concession": "正式",
+    "transparent": "正式",
+    "stipulate": "正式",
+    "fatigue": "通用",
+    "algorithm": "通用",
+    "fragment": "正式",
+    "scroll": "口語",
+    "onboarding": "通用",
+    "permission": "通用",
+    "sidelines": "通用",
+    "outage": "通用",
+    "patch": "口語",
+    "shortcut": "口語",
+    "acknowledge": "正式",
+    "understatement": "正式",
+    "preset": "通用",
+    "fleeting": "正式",
+    "displace": "正式",
+    "agile": "通用",
+    "cohort": "正式",
+    "hollow out": "通用",
+    "push back": "口語",
+    "cutoff": "通用",
+    "payroll": "通用",
+    "bail out": "口語",
+    "itinerary": "通用",
+    "refundable": "通用"
+  }
 }

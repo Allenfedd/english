@@ -1,0 +1,625 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_wk_20261227_1",
+        "savedAt": "2026-12-27",
+        "title": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "_examLong": true,
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_wk_20261227_1"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_wk_20261227_1",
+        "savedAt": "2026-12-27",
+        "title": "Winter Gridlock in Japan: Aviation Recovery and Hub Transfers After 200+ Snow Cancellations",
+        "_examLong": true,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "Winter Gridlock in Japan: Aviation Recovery and Hub Transfers After 200+ Snow Cancellations",
+          "examType": "ielts_monologue",
+          "level": "B2",
+          "est_minutes": 20,
+          "weekReviewWords": [
+            "workload",
+            "turnover",
+            "shortcut"
+          ],
+          "sets": [
+            {
+              "setIndex": 1,
+              "contextLabel": "IELTS Section 4 Briefing — Aviation Operations Analysis of Japan's December 2026 Blizzard",
+              "speakers": [
+                {
+                  "name": "Finn",
+                  "role": "Aviation Operations Analyst",
+                  "accent": "en-CA"
+                }
+              ],
+              "segments": [
+                {
+                  "seg_id": "s1",
+                  "speaker": "Finn",
+                  "text": "Good morning, everyone. Today we're examining a textbook case of winter aviation stress: the severe snowstorm that swept across Japan on Saturday, December 26, 2026. Driven by a sharp cold front and the Japan Sea Polar Air Mass Convergence Zone, the storm forced Japan Airlines to cancel 109 domestic flights and All Nippon Airways to scrap another 95. By eight o'clock that evening, 204 flights had been wiped off the board, disrupting year-end travel for roughly 24,000 passengers.",
+                  "zh": "各位早安。今天我們來拆解一個冬季航空壓力的經典案例：2026 年 12 月 26 日週六橫掃日本的強烈暴雪。受到強冷鋒與日本海寒帶氣團輻合帶影響，日航被迫取消 109 個國內線航班，全日空也取消 95 班。截至當晚八點，共有 204 個航班從班表消失，打亂了約 24,000 名年底旅客的行程。"
+                },
+                {
+                  "seg_id": "s2",
+                  "speaker": "Finn",
+                  "text": "What made this disruption especially tricky was how rapidly snow accumulated across multiple regions at once. In western Japan, the town of Daisen in Tottori Prefecture recorded 40 centimeters in just six hours and 77 centimeters over twenty-four hours—the highest total nationwide. Meanwhile, Takano in Hiroshima logged 56 centimeters, and Taiki in Hokkaido saw 52. When snow falls that fast, runway clearing becomes a nonstop race against time.",
+                  "zh": "這波衝擊之所以特別棘手，在於多個地區同時出現短時強降雪。日本西部的鳥取縣大山町短短六小時就降下 40 公分大雪，24 小時累積達 77 公分，創下全國最高紀錄；廣島高野測得 56 公分，北海道大樹町也有 52 公分。當積雪累積得這麼快，跑道除雪簡直成了停不下來的時間賽跑。"
+                },
+                {
+                  "seg_id": "s3",
+                  "speaker": "Finn",
+                  "text": "The sharpest bottleneck emerged at Sapporo's New Chitose Airport, where air and rail networks collided. Heavy snow forced Hokkaido's rail operator to cancel 488 trains, including 102 Rapid Airport services linking the terminal to downtown Sapporo, while airport shuttle buses halted completely. Not only did grounded aircraft pack the tarmac, but stranded passengers also filled the arrival halls. To prevent dangerous congestion, airport officials paused incoming flights for about four hours.",
+                  "zh": "最嚴重的瓶頸出現在札幌新千歲機場，航空與鐵路網在這裡雙雙卡死。大雪迫使北海道鐵路停駛 488 班列車，包含 102 班往返札幌市區的快速 Airport 列車，機場巴士也全面停駛。停飛的班機不只塞滿停機坪，滯留旅客更擠爆入境大廳。為避免危險的人潮壅塞，機場當局一度暫停接納抵達航班約四小時。"
+                },
+                {
+                  "seg_id": "s4",
+                  "speaker": "Finn",
+                  "text": "From a scheduling standpoint, timing could hardly have been worse. Late December is Japan's peak homecoming and holiday window, when load factors already hover above ninety percent. Rarely do airlines face a storm of this scale with so few spare seats left across the network. Every canceled Hokkaido flight triggers a domino effect at Tokyo Haneda and Osaka, where connecting travelers miss international departures and crews hit their legal duty limits.",
+                  "zh": "從班表調度的角度來看，時間點幾乎不能再糟了。十二月底是日本返鄉與旅遊最高峰，各航線載客率原本就超過九成。航空公司很少在全網剩餘空位如此稀少的情況下，碰上這種規模的暴雪。每一班取消的北海道航班都會在東京羽田與大阪引發骨牌效應，讓轉機旅客趕不上國際線，機組員也逼近法定工時上限。"
+                },
+                {
+                  "seg_id": "s5",
+                  "speaker": "Finn",
+                  "text": "Inside operations centers, dispatchers face an intense workload balancing safety against recovery speed. Never before have regional hubs relied so heavily on real-time coordination between airlines and ground transit. If a carrier pushes too many flights into an airport whose trains are down, terminal bottlenecks worsen immediately. There is simply no operational shortcut when both runways and rail tracks require continuous clearing.",
+                  "zh": "在營運控制中心裡，調度員承受極大工作量，必須在飛安與恢復速度之間取得平衡。區域樞紐機場從未像現在這樣高度依賴航空與地面交通的即時協作。如果航空公司在聯外鐵路停擺時硬把大批航班放進機場，航廈瓶頸會立刻惡化。當跑道與鐵軌都需要不間斷除雪時，營運上根本沒有捷徑可走。"
+                },
+                {
+                  "seg_id": "s6",
+                  "speaker": "Finn",
+                  "text": "So how do carriers limit the fallout? First, both JAL and ANA issue preemptive cancellations the night before, allowing passengers to shift bookings online before heading to the terminal. Second, they waive rebooking fees and publish live status alerts to ease pressure on airport desks, where high shift turnover during holiday surges can slow manual ticketing. Even so, clearing a 24,000-passenger backlog typically takes forty-eight to seventy-two hours.",
+                  "zh": "那麼航空公司如何降低衝擊？首先，日航與全日空都在前一晚提前宣布預先取消，讓旅客出門前往機場前就能線上改票。其次，他們免除改簽手續費並發布即時狀態推播，減輕機場櫃檯壓力——畢竟假期高峰期人員輪班頻繁，人工開票速度容易變慢。即便如此，要消化兩萬四千名旅客的積壓人潮，通常仍需 48 到 72 小時。"
+                },
+                {
+                  "seg_id": "s7",
+                  "speaker": "Finn",
+                  "text": "Looking ahead to Sunday, December 27, forecasters warn of up to 80 centimeters of additional snow in Hokuriku and lingering disruptions on Haneda, Tottori, and Hokkaido routes. The bigger lesson for aviation planners is clear: winter resilience isn't just about better snowplows on the runway—it depends on synchronizing flights, trains, and passenger communication across the entire journey.",
+                  "zh": "展望 12 月 27 日週日，氣象單位預警北陸地區可能再降下高達 80 公分的新雪，羽田、鳥取與北海道航線仍會有餘波延誤。這給航空規劃者的核心啟示很明確：冬季營運韌性不只是跑道上的除雪車夠不夠力，更取決於整趟旅程中航班、鐵路與旅客資訊的同步協作。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "Q1",
+                  "type": "blank",
+                  "prompt": "By 8:00 p.m. on December 26, JAL and ANA had canceled a combined total of ___ domestic flights.",
+                  "answerText": "204",
+                  "acceptedVariants": [
+                    "204 flights",
+                    "two hundred and four",
+                    "two hundred four"
+                  ],
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "partial_match",
+                  "time_budget_sec": 120,
+                  "explanationZh": "s1 先分別唸出 JAL 109 班與 ANA 95 班，接著明確總結合計 204 個航班取消；切勿只填單一航空公司的數字。"
+                },
+                {
+                  "id": "Q2",
+                  "type": "blank",
+                  "prompt": "The town of Daisen in Tottori Prefecture recorded Japan's highest 24-hour snowfall at ___ centimeters.",
+                  "answerText": "77",
+                  "acceptedVariants": [
+                    "77 cm",
+                    "seventy-seven"
+                  ],
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "wrong_time",
+                  "time_budget_sec": 120,
+                  "explanationZh": "s2 同時提到大山町 6 小時降雪 40 公分與 24 小時累積 77 公分，題幹問的是 24-hour snowfall，故填 77，避開 40 的時間區間陷阱。"
+                },
+                {
+                  "id": "Q3",
+                  "type": "blank",
+                  "prompt": "New Chitose Airport paused incoming flights for roughly ___ hours to prevent dangerous terminal congestion.",
+                  "answerText": "four",
+                  "acceptedVariants": [
+                    "4"
+                  ],
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "word_limit",
+                  "time_budget_sec": 120,
+                  "explanationZh": "s3 尾句明確指出為防止航廈危險壅塞，機場當局暫停接納抵達航班約 four hours（4 小時）。"
+                },
+                {
+                  "id": "Q4",
+                  "type": "blank",
+                  "prompt": "Clearing a 24,000-passenger backlog during the holiday peak typically takes 48 to ___ hours.",
+                  "answerText": "72",
+                  "acceptedVariants": [
+                    "seventy-two"
+                  ],
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "similar_sound",
+                  "time_budget_sec": 120,
+                  "explanationZh": "s6 結尾指出消化 24,000 名旅客的積壓疏運通常需要 48 到 72 小時（forty-eight to seventy-two hours）。"
+                },
+                {
+                  "id": "Q5",
+                  "type": "mcq",
+                  "prompt": "According to the speaker, why was late December an especially difficult time for this storm to hit?",
+                  "options": [
+                    "Most domestic runways in Japan are closed for annual maintenance.",
+                    "Flights are already over 90 percent full, leaving very few spare seats for rebooking.",
+                    "Airlines reduce their cabin crew staffing by half during the final week of the year."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "I-L-02",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 150,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "音檔提到除雪作業，但並未說跑道在年底進行年度封閉維修。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "s4 提到機組員逼近法定工時上限，而非公司主動砍半人力。"
+                    }
+                  ],
+                  "explanationZh": "s4 說明十二月底是返鄉與旅遊尖峰，載客率（load factors）原本就超過 90%，幾乎沒有剩餘空位可讓受影響旅客改簽。"
+                },
+                {
+                  "id": "Q6",
+                  "type": "mcq",
+                  "prompt": "Why do JAL and ANA announce preemptive cancellations the night before?",
+                  "options": [
+                    "To avoid paying overtime wages to snowplow operators",
+                    "So travelers can rebook online before arriving at crowded terminals",
+                    "Because Japanese aviation law bans daytime cancellations during winter"
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "I-L-02",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 150,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "音檔提到除雪車，但未討論除雪人員加班費。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "音檔提到的法定限制是機組員執勤時數，不是禁止日間取消航班。"
+                    }
+                  ],
+                  "explanationZh": "s6 說明提前於前一晚宣布取消（preemptive cancellations），是為了讓旅客在出門前就能線上改票，避免大批人潮湧入機場櫃檯。"
+                },
+                {
+                  "id": "Q7",
+                  "type": "mcq",
+                  "prompt": "What is the speaker's main conclusion about winter aviation resilience?",
+                  "options": [
+                    "Airports should focus solely on purchasing faster runway snowplows.",
+                    "True resilience requires coordinating flights, ground rail, and passenger updates together.",
+                    "Domestic airlines should cancel all Hokkaido flights whenever snow exceeds 30 centimeters."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "I-L-02",
+                  "trap_type": "extreme_word",
+                  "time_budget_sec": 150,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "s7 明確說 isn't just about better snowplows，選項 A 的 solely 屬於極端詞反轉陷阱。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "音檔並未主張超過 30 公分就全面停飛北海道。"
+                    }
+                  ],
+                  "explanationZh": "s7 總結冬季韌性不只靠更好的跑道除雪車，而是仰賴航班、鐵路與旅客資訊的跨運具同步協作（synchronizing flights, trains, and passenger communication）。"
+                }
+              ]
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "204 flights had been wiped off the board",
+              "note_zh": "wipe off the board 原指從航班看板上整排抹掉，是航空新聞形容『大量航班遭取消』的超生動說法，聽力題裡常改寫成 canceled a combined total of 204 flights。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "Not only did grounded aircraft pack the tarmac",
+              "note_zh": "標準 G22 否定副詞倒裝（Not only + did + 主詞 + 原形動詞）！這句同時帶出『停機坪塞滿飛機』與『航廈塞滿滯留旅客』兩層危機，是聽懂機場為何停收降落的關鍵訊號。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "Rarely do airlines face a storm of this scale",
+              "note_zh": "G22 否定頻率副詞 Rarely 放句首引發倒裝（do airlines face），用來強調『年底九成載客率又遇上暴雪』的極端罕見與調度困境，緊接著就會出現考點原因。"
+            },
+            {
+              "seg_id": "s6",
+              "type": "trap",
+              "exact_quote": "forty-eight to seventy-two hours",
+              "note_zh": "雅思 Section 4 填空常考數字區間！講者快速唸出 forty-eight to seventy-two 時，務必核對題幹已經印出 48 to ___，只要填 72 即可，別把兩個數字都寫進去超字數。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "wiped off the board",
+              "sound_hint": "/waɪpt ɔːf ðə bɔːrd/",
+              "tip_zh": "加式 en-CA 的 Finn 唸 wiped off 時，尾音 /t/ 直接連到 off 的母音，聽起來像 wipe-toff，沒抓到連音容易漏聽動詞過去式。"
+            },
+            {
+              "phrase": "Not only did grounded",
+              "sound_hint": "/nɑːɾ ˈoʊnli dɪd ˈɡraʊndɪd/",
+              "tip_zh": "北美口音把 Not only 的 t 閃音化為 /ɾ/ 連進 only（nah-dohn-lee），後面助動詞 did 唸得極輕快，練習時要靠語調抓出倒裝句開頭。"
+            },
+            {
+              "phrase": "forty-eight to seventy-two",
+              "sound_hint": "/ˈfɔːrɾi eɪt tə ˈsevənti tuː/",
+              "tip_zh": "連接詞 to 在快速簡報中弱化成極短的 /tə/，黏在 eight 與 seventy 中間，聽力考場上別把它誤聽成數字 two。"
+            }
+          ],
+          "keySentences": [
+            {
+              "sentence": "Not only did grounded aircraft pack the tarmac, but stranded passengers also filled the arrival halls.",
+              "zh": "停飛的班機不只塞滿了停機坪，滯留的旅客也擠爆了入境大廳。",
+              "grammar": "G22 否定副詞倒裝（Not only + did + S + V, but ... also ...）",
+              "tip": "台灣人寫 Not only 常忘記把助動詞 did 移到主詞 grounded aircraft 前面！這句用倒裝把『空中與地面同時卡死』的雙重壓力一次打出來，新聞播報極常使用。"
+            },
+            {
+              "sentence": "Rarely do airlines face a storm of this scale with so few spare seats left across the network.",
+              "zh": "航空公司很少在全網剩餘空位如此稀少的情況下，面臨這種規模的暴風雪。",
+              "grammar": "G22 否定倒裝（Rarely do S + V）＋ G18 with 附帶狀況",
+              "tip": "結合 G22 倒裝與 with + 名詞 + 過去分詞（spare seats left），一句話就交代完『罕見程度』與『無位可改的窘境』，雅思口說與寫作分析極端事件時超加分。"
+            },
+            {
+              "sentence": "Never before have regional hubs relied so heavily on real-time coordination between airlines and ground transit.",
+              "zh": "區域樞紐機場從未像現在這樣高度依賴航空公司與地面交通之間的即時協作。",
+              "grammar": "G22 否定倒裝（Never before + have + S + V-ed）",
+              "tip": "把 Never before 拉到句首並把助動詞 have 提前，比普通的 Regional hubs have never relied... 更有簡報結論的份量感，非常適合用在演講或報告的收斂段落。"
+            }
+          ],
+          "_examLong": true,
+          "track": "長篇精聽",
+          "_sentenceNotes": {}
+        }
+      }
+    ],
+    "drama": [],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_wk_20261227_1": {
+      "title": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+      "examType": "toeic_multi",
+      "level": "B2",
+      "time_limit_min": 20,
+      "est_minutes": 24,
+      "weekReviewWords": [
+        "workload",
+        "ballpark",
+        "shortcut",
+        "turnover"
+      ],
+      "passages": [
+        {
+          "label": "Document 1 — Joint Winter Operations Advisory (December 26, 2026)",
+          "paragraphs": [
+            "Severe winter weather driven by the Japan Sea Polar Air Mass Convergence Zone forced major domestic flight cancellations across Japan on Saturday, December 26. As of 8:00 p.m. local time, Japan Airlines (JAL) had scrapped 109 domestic flights affecting 9,352 travelers, while All Nippon Airways (ANA) had canceled 95 services impacting roughly 14,700 passengers. Together, the 204 canceled flights disrupted year-end travel plans for approximately 24,000 people, with routes linking Tokyo Haneda, Hokkaido, and Tottori Prefecture bearing the heaviest impact. Meteorological officials in western Japan also issued a short-term heavy snowfall alert after Daisen in Tottori recorded 40 centimeters within six hours and 77 centimeters over twenty-four hours.",
+            "Both carriers warn that additional delays and cancellations may persist through Sunday, December 27, as forecasters expect up to 80 centimeters of fresh snow in the Hokuriku region and 30 centimeters in Hokkaido. Passengers holding tickets for affected routes should rebook or request fee-free refunds directly through each airline's mobile app rather than queuing at airport counters. Travelers with onward international connections must allow extra transfer buffers, since rebooked domestic seats remain tightly limited during the holiday peak. Airlines have also advised passengers not to travel to regional airports until their revised departure times are confirmed online."
+          ]
+        },
+        {
+          "label": "Document 2 — New Chitose Airport & JR Hokkaido Ground Bulletin (December 26, 2026, 16:30 JST)",
+          "paragraphs": [
+            "Heavy snowdrifts across southern Hokkaido have severely curtailed ground access between Sapporo and New Chitose Airport. By 4:00 p.m., JR Hokkaido had canceled 488 train services across the island, including 102 Rapid Airport departures and 54 limited express trains serving Asahikawa, Hakodate, and Kushiro. Several long-distance services still operating experienced delays exceeding six hours as crews cleared snow-packed switches and frozen tracks. Airport shuttle buses were also suspended until road-clearing crews could restore safe visibility along expressway ramps.",
+            "Because thousands of arriving passengers could not leave the terminal, airport authorities temporarily halted incoming flights for roughly four hours to prevent dangerous overcrowding. Gate staff reported long queues outside the underground rail escalators and rebooking desks, while emergency blankets and drinking water were staged near domestic boarding lounges. Travelers heading to New Chitose on Sunday should verify rail resumption notices before departing their hotels; otherwise, they might find themselves stranded inside the concourse overnight."
+          ]
+        },
+        {
+          "label": "Document 3 — Internal Email: Year-End Corporate Transfer Dispatch",
+          "paragraphs": [
+            "Subject: Rebooking Triage for Hokkaido & Tottori Clients (Dec 26–27)\nFrom: Kenji Sato, Travel Operations Lead <k.sato@pacificbridge-travel.jp>\nTo: Tokyo Dispatch Desk <dispatch@pacificbridge-travel.jp>\n\nTeam, our desk's workload has tripled since noon, so we need a clean division of duties before the night shift takes over. We currently have 38 corporate travelers stranded between Sapporo and Yonago, including two executive groups scheduled to fly onward to Singapore and London tomorrow afternoon. A ballpark estimate suggests that at least 14 of them will miss their Sunday afternoon Haneda connections unless we secure morning seats tonight.",
+            "First, please resist taking any shortcut with manual fare waivers—every reissued itinerary must carry the airline's official weather waiver code, or our clients could face duplicate billing later. Second, because rapid crew turnover at regional airports is slowing down airline partner hotlines, prioritize rebooking through the corporate portal for ANA and JAL tickets. For clients already in western Honshu who cannot fly out of Tottori, check Shinkansen availability via Okayama as a backup. Finally, log every confirmed hotel extension in our shared tracker so finance can reconcile emergency lodging expenses on Monday morning. Let's review the updated manifest at 9:30 p.m. sharp."
+          ]
+        }
+      ],
+      "paragraphGistsZh": [
+        "【文件一｜航空營運公告】12 月 26 日暴雪迫使日航取消 109 班、全日空取消 95 班，合計 204 個國內線航班停飛、波及約 24,000 人；呼籲旅客改用 App 免費改簽並預留轉機緩衝。",
+        "【文件二｜新千歲機場與鐵路通告】北海道大雪導致 JR 北海道停駛 488 班列車（含 102 班快速 Airport）與機場巴士停開，新千歲機場為防滯留一度暫停接納抵達航班約四小時。",
+        "【文件三｜差旅調度內部信】東京調度組工作量暴增三倍，目前有 38 名商務客滯留；要求同仁務必加上天候豁免碼、改用企業入口網站優先改簽，並以岡山轉乘新幹線作為鳥取區備案。"
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "type": "mcq",
+          "prompt": "According to Document 1, how are passengers on affected routes advised to adjust their bookings?",
+          "options": [
+            "By waiting in line at the Tokyo Haneda ticketing counter",
+            "By using the airlines' official mobile applications to change or refund tickets",
+            "By purchasing a separate international ticket before canceling the domestic leg",
+            "By calling the Hokkaido meteorological office for weather confirmation"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 150,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "原文有提到 airport counters 與 Haneda，但明確說 rather than queuing at airport counters，屬反向誘答。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文只說轉國際線要預留緩衝時間，未建議重買一張國際線機票。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "原文提到氣象預報降雪量，但改票窗口是航空公司 App，不是氣象廳。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "rebook or request fee-free refunds directly through each airline's mobile app",
+            "option_phrase": "using the airlines' official mobile applications to change or refund tickets"
+          },
+          "evidenceQuote": "Passengers holding tickets for affected routes should rebook or request fee-free refunds directly through each airline's mobile app rather than queuing at airport counters.",
+          "explanationZh": "文件一明確建議受影響旅客直接透過航空公司手機 App 辦理改簽或免手續費退票，不要在機場櫃檯排隊；選項 B 將 rebook 精準改寫為 change。",
+          "evidenceBreakdown": "定位 Document 1 第二段，抓關鍵字 rather than queuing 即可排除選項 A，鎖定 mobile app。"
+        },
+        {
+          "id": "Q2",
+          "type": "mcq",
+          "prompt": "Why did New Chitose Airport temporarily stop accepting arriving flights?",
+          "options": [
+            "Its main runways were permanently closed for structural repairs.",
+            "Airlines ran out of de-icing fluid across northern Hokkaido.",
+            "Disrupted rail and bus links left arriving travelers unable to exit the terminal.",
+            "Airport staff went on strike over holiday shift schedules."
+          ],
+          "answerIndex": 2,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 160,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "暴雪常聯想到跑道關閉，但文件二並未提到跑道結構維修或永久關閉。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "除冰液不足是常見航空常識干擾項，但原文完全沒提及。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "原文有提到 gate staff 與 queues，但與罷工無關。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "Because thousands of arriving passengers could not leave the terminal, airport authorities temporarily halted incoming flights for roughly four hours",
+            "option_phrase": "Disrupted rail and bus links left arriving travelers unable to exit the terminal."
+          },
+          "evidenceQuote": "Because thousands of arriving passengers could not leave the terminal, airport authorities temporarily halted incoming flights for roughly four hours to prevent dangerous overcrowding.",
+          "explanationZh": "文件二指出 JR 列車與機場巴士停駛導致數千名抵達旅客無法離開航廈，機場為避免過度壅塞才暫停接納抵達航班約四小時。",
+          "evidenceBreakdown": "因果關鍵字 Because... could not leave the terminal 對應選項 C 的 unable to exit the terminal。"
+        },
+        {
+          "id": "Q3",
+          "type": "mcq",
+          "prompt": "In Document 2, how many Rapid Airport train departures had been canceled by 4:00 p.m.?",
+          "options": [
+            "54",
+            "95",
+            "102",
+            "488"
+          ],
+          "answerIndex": 2,
+          "strategy_card_id": "T-P7-02",
+          "trap_type": "partial_match",
+          "time_budget_sec": 140,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "54 是被取消的特急列車（limited express trains）班次，而非快速 Airport 列車。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "95 是文件一中全日空取消的航班數，屬於跨段落數字混淆。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "488 是 JR 北海道全島停駛的總班次數，範圍大於題幹所問。"
+            }
+          ],
+          "evidenceQuote": "By 4:00 p.m., JR Hokkaido had canceled 488 train services across the island, including 102 Rapid Airport departures and 54 limited express trains",
+          "explanationZh": "文件二列出三組鐵路數字：全島總停駛 488 班、快速 Airport 列車 102 班、特急列車 54 班，題幹精準問 Rapid Airport，故選 102。",
+          "evidenceBreakdown": "多益高頻『同句多數字』陷阱，答題時要對齊數字後面的名詞 Rapid Airport departures。"
+        },
+        {
+          "id": "Q4",
+          "type": "mcq",
+          "prompt": "What risk does Kenji Sato warn his team about in Document 3 if they skip entering the weather waiver code?",
+          "options": [
+            "Airlines will automatically cancel the travelers' return hotel bookings.",
+            "Clients might end up being charged twice for their reissued tickets.",
+            "The corporate portal will lock out the Tokyo dispatch desk for 24 hours.",
+            "Travelers will not be allowed to board the Shinkansen at Okayama."
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 170,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "飯店出現在文件二，文件三並未提到飯店訂房被自動取消。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文提到 corporate portal 是推薦的改簽管道，未提帳號鎖定。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "岡山新幹線是鳥取旅客的備案交通，與航空天候豁免碼無關。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "our clients could face duplicate billing later",
+            "option_phrase": "Clients might end up being charged twice for their reissued tickets."
+          },
+          "evidenceQuote": "every reissued itinerary must carry the airline's official weather waiver code, or our clients could face duplicate billing later.",
+          "explanationZh": "文件三提醒同仁不可圖方便跳過天候豁免碼，否則客戶後續可能面臨重複扣款（duplicate billing），選項 B 改寫成 charged twice。",
+          "evidenceBreakdown": "抓條件警告結構 must carry..., or our clients could face duplicate billing，並辨識 duplicate billing = charged twice。"
+        },
+        {
+          "id": "Q5",
+          "type": "mcq",
+          "prompt": "Why does Kenji Sato instruct his team to use the corporate portal instead of airline partner hotlines?",
+          "options": [
+            "Partner hotlines do not process JAL domestic tickets on weekends.",
+            "Rapid crew turnover at regional airports is delaying phone support.",
+            "The corporate portal offers a 20 percent holiday discount on new fares.",
+            "All telephone lines in Tokyo were knocked out by heavy snow."
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 170,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "原文只說專線變慢，並未說週末不處理日航國內線機票。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文只提免手續費改簽（fee-free），完全沒提到兩折折扣。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "原文沒有說東京電話線中斷，這屬於過度腦補。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "rapid crew turnover at regional airports is slowing down airline partner hotlines",
+            "option_phrase": "Rapid crew turnover at regional airports is delaying phone support."
+          },
+          "evidenceQuote": "because rapid crew turnover at regional airports is slowing down airline partner hotlines, prioritize rebooking through the corporate portal for ANA and JAL tickets.",
+          "explanationZh": "文件三說明因地方機場人員快速輪替，導致航空公司合作專線處理速度變慢，因此要求優先走企業入口網站改簽。",
+          "evidenceBreakdown": "slowing down airline partner hotlines 在選項中精準改寫為 delaying phone support。"
+        },
+        {
+          "id": "Q6",
+          "type": "multi_passage",
+          "prompt": "Based on Documents 1 and 3, why is Kenji Sato's team under particular pressure to rebook at least 14 stranded travelers tonight?",
+          "options": [
+            "Because ANA and JAL will permanently suspend all Hokkaido flights on Sunday morning.",
+            "Because remaining domestic seats are scarce during the holiday peak and those clients risk missing Sunday afternoon Haneda connections.",
+            "Because Shinkansen trains through Okayama are completely sold out until January.",
+            "Because New Chitose Airport requires all rebooked passengers to check in before 9:30 p.m."
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-03",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 220,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "文件一只說週日『可能持續有部分延誤與取消』，並非永久停飛所有北海道航班（extreme_word 陷阱）。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "文件三反而是建議去查岡山新幹線當備案，並未說全數售罄。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "9:30 p.m. 是東京調度團隊內部檢視名單的時間，不是機場報到期限。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "rebooked domestic seats remain tightly limited during the holiday peak",
+            "option_phrase": "remaining domestic seats are scarce during the holiday peak"
+          },
+          "evidenceQuote": "A ballpark estimate suggests that at least 14 of them will miss their Sunday afternoon Haneda connections unless we secure morning seats tonight.",
+          "evidenceRefs": [
+            {
+              "passageIndex": 0,
+              "quote": "rebooked domestic seats remain tightly limited during the holiday peak."
+            },
+            {
+              "passageIndex": 2,
+              "quote": "at least 14 of them will miss their Sunday afternoon Haneda connections unless we secure morning seats tonight."
+            }
+          ],
+          "explanationZh": "跨文件整合題：文件一指出年底尖峰可改簽的國內線機位極為有限，文件三則指出若今晚不搶下早班機位，至少 14 名商務客將趕不上週日下午羽田轉機。",
+          "evidenceBreakdown": "需同時串聯 Document 1 的 seats remain tightly limited 與 Document 3 的 miss their Sunday afternoon Haneda connections。"
+        },
+        {
+          "id": "Q7",
+          "type": "mcq",
+          "prompt": "What backup option is suggested for stranded corporate clients in western Honshu?",
+          "options": [
+            "Taking an airport shuttle bus directly to Sapporo",
+            "Switching to high-speed rail service connecting through Okayama",
+            "Waiting overnight inside the New Chitose concourse",
+            "Flying to Kushiro on a limited express charter"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "verbatim_lure",
+          "time_budget_sec": 190,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "機場巴士與札幌位在北海道，且文件二提到巴士已暫停行駛。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "新千歲機場位在北海道，且原文是提醒避免在航廈過夜，並非備案。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "Kushiro 與 limited express 是文件二的北海道鐵路細節，拼湊成假選項。"
+            }
+          ],
+          "evidenceQuote": "For clients already in western Honshu who cannot fly out of Tottori, check Shinkansen availability via Okayama as a backup.",
+          "explanationZh": "文件三結尾明確指示：已在西本州且無法從鳥取起飛的客戶，請查詢經由岡山轉乘新幹線的空位作為備案。",
+          "evidenceBreakdown": "對準地點 western Honshu / Tottori 即可避開所有北海道相關的干擾選項。"
+        }
+      ],
+      "keySentences": [
+        {
+          "sentence": "Travelers with onward international connections must allow extra transfer buffers, since rebooked domestic seats remain tightly limited during the holiday peak.",
+          "zh": "後續要轉搭國際線的旅客務必預留額外轉機緩衝時間，因為年底尖峰期間可供改簽的國內線機位極為有限。",
+          "grammar": "G08 情態助動詞 must + 原因子句 since",
+          "tip": "台灣人講『預留緩衝時間』常硬翻成 leave more buffer time；英文在航空與商務公告中固定用 allow extra transfer buffers，搭配 must 展現必要提醒語氣。"
+        },
+        {
+          "sentence": "Travelers heading to New Chitose on Sunday should verify rail resumption notices before departing their hotels; otherwise, they might find themselves stranded inside the concourse overnight.",
+          "zh": "週日準備前往新千歲機場的旅客，離開飯店前應先確認鐵路復駛公告，否則可能發現自己被迫滯留航廈過夜。",
+          "grammar": "G08 建議與推測語氣（should ...; otherwise, ... might）",
+          "tip": "用 should 表務實建議、分號接 otherwise + might 表『不然可能會面臨的風險』，這組語氣梯度在商業信件與多益公告裡極度高頻，比一味用 will 更有專業分寸。"
+        },
+        {
+          "sentence": "First, please resist taking any shortcut with manual fare waivers—every reissued itinerary must carry the airline's official weather waiver code, or our clients could face duplicate billing later.",
+          "zh": "第一，手動辦理票價豁免時切勿圖方便走捷徑——每張重開的行程都必須附上航空公司的官方天候豁免碼，否則客戶日後可能面臨重複扣款。",
+          "grammar": "G08 強制要求與風險警示（must ..., or ... could）",
+          "tip": "resist + V-ing（克制不要做某事）比 don't do 更具職場禮貌但堅定的管理語氣，搭配 must ... or ... could 清楚點出違規的財務後果。"
+        }
+      ],
+      "_examLong": true,
+      "track": "長篇精讀",
+      "word_count": 552,
+      "_sentenceNotes": {}
+    }
+  }
+}
