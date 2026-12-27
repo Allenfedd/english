@@ -951,6 +951,9 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     if (!ks) return;
     if (typeof ks.passageIndex === 'number') {
       examLongPassageIdx = ks.passageIndex;
+    } else if (ks.sentence && Array.isArray(article?.passages)) {
+      const hit = article.passages.findIndex(p => (p.paragraphs || []).some(para => String(para || '').includes(ks.sentence)));
+      if (hit >= 0) examLongPassageIdx = hit;
     }
     examLongHighlightQuote = String(ks.sentence || '').trim();
     examLongSentenceNote = {
@@ -1060,7 +1063,17 @@ Return ONLY pure JSON:
     const correctCount = qs.filter(q => userAnswers[q.id] === q.answerIndex).length;
 
     const keySents = Array.isArray(article.keySentences) ? article.keySentences : [];
-    const curKeySents = keySents.map((ks, idx) => ({ ...ks, _idx: idx })).filter(ks => (Number(ks.passageIndex) || 0) === curIdx);
+    const resolveKsPassageIdx = (ks) => {
+      if (typeof ks?.passageIndex === 'number' && !Number.isNaN(ks.passageIndex)) return ks.passageIndex;
+      const target = String(ks?.sentence || '').trim();
+      if (target) {
+        const hit = passages.findIndex(p => (p.paragraphs || []).some(para => String(para || '').includes(target)));
+        if (hit >= 0) return hit;
+      }
+      return 0;
+    };
+    const keySentsWithIdx = keySents.map((ks, idx) => ({ ...ks, _idx: idx, _pIdx: resolveKsPassageIdx(ks) }));
+    const curKeySents = keySentsWithIdx.filter(ks => ks._pIdx === curIdx);
 
     const decorateParagraph = (text) => {
       const raw = String(text || '');
@@ -1291,8 +1304,17 @@ Return ONLY pure JSON:
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="${examLongMobileTab === 'passage' ? 'block' : 'hidden'} lg:block lg:col-span-7 lg:sticky lg:top-4 space-y-4">
-            ${(examLongShowAllPassages ? passages.map((p, idx) => ({ p, idx })) : [{ p: curP, idx: curIdx }]).map(({ p: itemP, idx: itemIdx }) => {
-              const itemKeySents = keySents.map((ks, idx) => ({ ...ks, _idx: idx })).filter(ks => (Number(ks.passageIndex) || 0) === itemIdx);
+            ${(() => {
+              const topGists = Array.isArray(article.paragraphGistsZh) ? article.paragraphGistsZh : [];
+              const totalParas = passages.reduce((sum, p) => sum + ((p.paragraphs || []).length), 0);
+              const useGlobalParaGist = topGists.length > 0 && topGists.length === totalParas;
+              const useDocGist = topGists.length > 0 && !useGlobalParaGist && topGists.length === passages.length;
+              const paraOffsets = [];
+              let runOff = 0;
+              passages.forEach(p => { paraOffsets.push(runOff); runOff += (p.paragraphs || []).length; });
+              return (examLongShowAllPassages ? passages.map((p, idx) => ({ p, idx })) : [{ p: curP, idx: curIdx }]).map(({ p: itemP, idx: itemIdx }) => {
+              const itemKeySents = keySentsWithIdx.filter(ks => ks._pIdx === itemIdx);
+              const itemParas = itemP.paragraphs || [];
               return `
                 <div class="v5-card p-5 sm:p-6 space-y-4">
                   <div class="space-y-1">
@@ -1303,8 +1325,11 @@ Return ONLY pure JSON:
                     ${itemIdx === 0 || !examLongShowAllPassages ? `<h2 class="font-reading text-xl font-bold leading-snug" style="color:var(--fg);">${C().escapeHtml(article.title)}</h2>` : ''}
                   </div>
                   <div class="space-y-4">
-                    ${(itemP.paragraphs || []).map((para, pIdx) => {
-                      const gist = Array.isArray(itemP.paragraphGistsZh) ? itemP.paragraphGistsZh[pIdx] : '';
+                    ${itemParas.map((para, pIdx) => {
+                      const gist = (Array.isArray(itemP.paragraphGistsZh) && itemP.paragraphGistsZh[pIdx])
+                        || (useGlobalParaGist ? topGists[paraOffsets[itemIdx] + pIdx] : '')
+                        || (useDocGist && pIdx === itemParas.length - 1 ? topGists[itemIdx] : '')
+                        || '';
                       const gistKey = `${itemIdx}_${pIdx}`;
                       const gistOpen = examLongOpenGists.has(gistKey);
                       return `
@@ -1345,7 +1370,8 @@ Return ONLY pure JSON:
                   ` : ''}
                 </div>
               `;
-            }).join('')}
+            }).join('');
+            })()}
           </div>
 
           <div class="${examLongMobileTab === 'questions' ? 'block' : 'hidden'} lg:block lg:col-span-5 space-y-3">

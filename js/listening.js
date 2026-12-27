@@ -1068,25 +1068,6 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     render();
   }
 
-  function showExamLongBreakdown(sIdx, qIdx) {
-    const set = (pack?.sets || [])[sIdx];
-    const q = (set?.questions || [])[qIdx];
-    if (!q) return;
-    const segIdx = Number(q.evidenceSegmentIndex) || 0;
-    const segText = set?.segments?.[segIdx]?.text || q.prompt || '';
-    const bd = formatBreakdownToNote(q.evidenceBreakdown, q.explanationZh || '');
-    if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
-      examLongSentenceNote = { key: `s${sIdx}_q${qIdx}`, sentence: segText, loading: false, data: bd };
-      render();
-      scrollToExamLongNote();
-      return;
-    }
-    if (segText) {
-      explainExamLongSentence(segText, sIdx, segIdx);
-      scrollToExamLongNote();
-    }
-  }
-
   function toggleExamLongTranscript() {
     examLongTranscriptOpen = !examLongTranscriptOpen;
     render();
@@ -1125,9 +1106,8 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     const segId = segObj?.seg_id || null;
     const segZh = String(segObj?.zh || '').trim();
     if (sIdx !== null && gIdx !== null) {
-      const matchedQ = (pack.sets?.[sIdx]?.questions || []).find(q => Number(q.evidenceSegmentIndex) === Number(gIdx) && q.evidenceBreakdown);
       const matchedKs = (pack.sets?.[sIdx]?.keySentences || []).find(ks => Number(ks.segIndex) === Number(gIdx));
-      const bd = formatBreakdownToNote(matchedQ?.evidenceBreakdown || matchedKs, matchedQ?.explanationZh || segZh);
+      const bd = formatBreakdownToNote(matchedKs, segZh);
       if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
         examLongSentenceNote = { key, sentence: sent, loading: false, fromCache: true, data: bd };
         render();
@@ -1404,16 +1384,6 @@ Return ONLY pure JSON:
                       </div>
                     </div>
                   ` : ''}
-                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    <button type="button" onclick="DTListening.playExamLongSegment(${tSetIdx}, ${Number(q.evidenceSegmentIndex) || 0})"
-                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                      🔊 重聽出題那一句
-                    </button>
-                    <button type="button" onclick="DTListening.showExamLongBreakdown(${tSetIdx}, ${qIdx})"
-                      class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--card);color:var(--fg-soft);border:1px solid var(--border);">
-                      💡 深度拆解這句
-                    </button>
-                  </div>
                 </div>
               ` : ''}
             </div>
@@ -3398,7 +3368,6 @@ Return ONLY pure JSON:
     submitExamLongQuiz,
     playExamLongSegment,
     toggleExamLongGist,
-    showExamLongBreakdown,
     setExamLongMobileTab,
     setExamLongTranscriptSet,
     scrollToExamLongNote,
