@@ -1008,6 +1008,17 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
         });
         return;
       }
+      if (hitBlk?.segments?.length && V().playCachedSegment) {
+        const localTurnIdx = gIdx - hitBlk.segStartIdx;
+        const combinedText = hitBlk.segments.map(s => s.text).join(' ');
+        const monoOpts = getExamLongSpeakOpts(set, hitBlk.segments[0], baseRate, true);
+        V().playCachedSegment(combinedText, hitBlk.segments, localTurnIdx, {
+          ...monoOpts,
+          playbackRate: baseRate,
+          onFallback: () => V().speak(seg.text, getExamLongSpeakOpts(set, seg, baseRate, true))
+        });
+        return;
+      }
       V().speak(seg.text, getExamLongSpeakOpts(set, seg, baseRate, true));
       return;
     }
@@ -1109,21 +1120,78 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     const sentNorm = norm(sent);
     const key = sentNorm.slice(0, 80);
 
-    // 1. Check pre-generated questions[].evidenceBreakdown and sets[].keySentences first (0 API!)
+    // 1. Check pre-generated set-level and top-level notes first (0 API!)
+    const segObj = (sIdx !== null && gIdx !== null) ? pack.sets?.[sIdx]?.segments?.[gIdx] : null;
+    const segId = segObj?.seg_id || null;
+    const segZh = String(segObj?.zh || '').trim();
     if (sIdx !== null && gIdx !== null) {
       const matchedQ = (pack.sets?.[sIdx]?.questions || []).find(q => Number(q.evidenceSegmentIndex) === Number(gIdx) && q.evidenceBreakdown);
       const matchedKs = (pack.sets?.[sIdx]?.keySentences || []).find(ks => Number(ks.segIndex) === Number(gIdx));
-      const bd = formatBreakdownToNote(matchedQ?.evidenceBreakdown || matchedKs, matchedQ?.explanationZh || '');
+      const bd = formatBreakdownToNote(matchedQ?.evidenceBreakdown || matchedKs, matchedQ?.explanationZh || segZh);
       if (bd && (bd.zh || bd.key_vocab || bd.grammar_tip)) {
-        examLongSentenceNote = { key, sentence: sent, loading: false, data: bd };
+        examLongSentenceNote = { key, sentence: sent, loading: false, fromCache: true, data: bd };
         render();
         return;
       }
     }
 
+    // 1b. Check top-level weekend pack.keySentences, xray_highlights & connected_speech (0 API!)
+    const topKeySentences = Array.isArray(pack.keySentences) ? pack.keySentences : [];
+    const matchedTopKs = topKeySentences.filter(ks => {
+      const ksNorm = norm(ks?.sentence || '');
+      return ksNorm && (ksNorm === sentNorm || sentNorm.includes(ksNorm) || ksNorm.includes(sentNorm));
+    });
+    const topXrays = Array.isArray(pack.xray_highlights) ? pack.xray_highlights : [];
+    const matchedXrays = topXrays.filter(xh => {
+      if (segId && xh?.seg_id && String(xh.seg_id) === String(segId)) return true;
+      const qNorm = norm(xh?.exact_quote || '');
+      return qNorm && sentNorm.includes(qNorm);
+    });
+    const topSpeech = Array.isArray(pack.connected_speech) ? pack.connected_speech : [];
+    const matchedSpeech = topSpeech.filter(cs => {
+      const pNorm = norm(cs?.phrase || '');
+      return pNorm && sentNorm.includes(pNorm);
+    });
+    if (matchedTopKs.length || matchedXrays.length || matchedSpeech.length) {
+      const vocabParts = [];
+      matchedXrays.forEach(xh => {
+        if (xh.exact_quote) vocabParts.push(xh.exact_quote);
+      });
+      matchedSpeech.forEach(cs => {
+        const hint = cs.sound_hint ? ` ${cs.sound_hint}` : '';
+        if (cs.phrase) vocabParts.push(`連音 ${cs.phrase}${hint}`);
+      });
+      const tipParts = [];
+      matchedTopKs.forEach(ks => {
+        const line = [ks.grammar, ks.tip].filter(Boolean).join(' — ');
+        if (line) tipParts.push(line);
+      });
+      matchedXrays.forEach(xh => {
+        const note = String(xh.note_zh || xh.tip_zh || '').trim();
+        if (note) tipParts.push(note);
+      });
+      matchedSpeech.forEach(cs => {
+        const note = String(cs.tip_zh || '').trim();
+        if (note) tipParts.push(note);
+      });
+      examLongSentenceNote = {
+        key,
+        sentence: sent,
+        loading: false,
+        fromCache: true,
+        data: {
+          zh: segZh || String(matchedTopKs[0]?.zh || '').trim(),
+          key_vocab: vocabParts.join('；'),
+          grammar_tip: tipParts.join(' / ')
+        }
+      };
+      render();
+      return;
+    }
+
     // 2. Check IndexedDB cached _sentenceNotes (0 API!)
     if (pack._sentenceNotes[key]) {
-      examLongSentenceNote = { key, sentence: sent, loading: false, data: pack._sentenceNotes[key] };
+      examLongSentenceNote = { key, sentence: sent, loading: false, fromCache: true, data: pack._sentenceNotes[key] };
       render();
       return;
     }
@@ -1421,7 +1489,10 @@ Return ONLY pure JSON:
         ${examLongSentenceNote ? `
           <div id="exam-long-note-box" class="p-3.5 rounded-2xl space-y-1.5 border text-xs fade-in" style="background:var(--elevated);border-color:rgba(167,139,250,0.45);box-shadow:0 4px 16px rgba(0,0,0,0.22);">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold" style="color:var(--accent-hover);">💡 單句深度拆解</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold" style="color:var(--accent-hover);">💡 單句深度拆解</span>
+                ${examLongSentenceNote.fromCache ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium" style="background:rgba(52,211,153,0.16);color:#6ee7b7;">已快取 · 0 額度</span>` : ''}
+              </div>
               <button type="button" onclick="DTListening.clearExamLongNote()" class="btn-press px-2 py-0.5 rounded-lg text-[11px]" style="background:var(--card);color:var(--muted);">✕ 關閉</button>
             </div>
             <div class="font-en italic" style="color:var(--fg);">"${C().escapeHtml(examLongSentenceNote.sentence)}"</div>

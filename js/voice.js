@@ -1995,6 +1995,65 @@ window.DTVoice = (() => {
     }
   }
 
+  async function playCachedSegment(fullText, segments, segIdx, opts = {}) {
+    unlockIOSAudio();
+    stopAll();
+    queueCancelled = false;
+    const cleanFull = String(fullText || '').trim();
+    const segs = Array.isArray(segments) ? segments : [];
+    if (!cleanFull || segIdx < 0 || segIdx >= segs.length) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+    const key = buildGeminiTTSCacheKey(cleanFull, opts);
+    let entry = geminiAudioCache.get(key);
+    if (!entry) {
+      const idbHit = await idbGetAudio(key);
+      if (idbHit && idbHit.wavBuf) {
+        entry = { wavBuf: idbHit.wavBuf, audioBuf: null, model: (idbHit.model || 'cached') + ' (快取)' };
+        geminiAudioCache.set(key, entry);
+      }
+    }
+    if (queueCancelled) return false;
+    if (!entry || !entry.wavBuf || entry.wavBuf.byteLength <= 44) {
+      if (opts.onFallback) opts.onFallback();
+      return false;
+    }
+
+    const weights = segs.map(s => Math.max(8, String(s?.text || s || '').length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const bounds = weights.map(w => {
+      const st = acc / totalWeight;
+      acc += w;
+      return { start: st, end: acc / totalWeight };
+    });
+    const b = bounds[segIdx];
+
+    try {
+      const view = new DataView(entry.wavBuf);
+      const byteRate = view.getUint32(28, true) || (24000 * 2);
+      const dur = (entry.wavBuf.byteLength - 44) / byteRate;
+      const rawStart = segIdx === 0 ? 0 : findNearestSilenceWavSec(entry.wavBuf, b.start * dur, 1.2);
+      const startSec = Math.max(0, Math.min(Math.max(0, dur - 0.5), rawStart));
+      const endSec = segIdx === segs.length - 1 ? dur : findNearestSilenceWavSec(entry.wavBuf, b.end * dur, 1.2);
+      const segWav = sliceWavBuffer(entry.wavBuf, startSec, Math.max(startSec + 0.5, endSec));
+      if (segWav) {
+        updateVoiceDiagUI(`${entry.model} · 片段 ${segIdx + 1}/${segs.length}`);
+        await playWavEntry({ wavBuf: segWav, model: entry.model }, {
+          playbackRate: opts.playbackRate || 1.0,
+          onEnd: () => { if (!queueCancelled && opts.onEnd) opts.onEnd(); },
+          onBlocked: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); },
+          onError: () => { if (!queueCancelled && opts.onFallback) opts.onFallback(); }
+        });
+        return true;
+      }
+    } catch (e) {}
+
+    if (opts.onFallback) opts.onFallback();
+    return false;
+  }
+
   return {
     TTS_MODELS,
     GEMINI_VOICES,
@@ -2023,6 +2082,7 @@ window.DTVoice = (() => {
     playQueue,
     playMultiSpeakerDialogue,
     playMultiSpeakerSegment,
+    playCachedSegment,
     stopAll,
     startMic,
     stopMic,

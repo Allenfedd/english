@@ -16,13 +16,13 @@
 | `js/drama.js` | 2132 | 99.8 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 2150 | 111.8 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
-| `js/listening.js` | 3343 | 165.9 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
+| `js/listening.js` | 3414 | 169.1 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
 | `js/reading.js` | 4035 | 213.0 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
 | `js/speaking.js` | 2180 | 109.7 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
 | `js/vocab.js` | 1809 | 93.7 KB | 單字庫與複習 UI（state.words、詞彙統計） |
-| `js/voice.js` | 2035 | 83.3 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
+| `js/voice.js` | 2095 | 85.7 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
 | `js/weekend.js` | 321 | 17.8 KB | 週末深讀/長篇精聽入口與狀態整合 |
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
 | `scripts/gen_codemap.mjs` | 112 | 3.8 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
@@ -114,7 +114,7 @@
 | `js/grammar.js:L1216` | `callGeminiJSON` | `submitSurgery (L1185)` | thinking:low, profile:feedback |
 | `js/grammar.js:L1335` | `callGeminiJSON` | `generateAISurgery (L1313)` | thinking:low, profile:feedback |
 | `js/listening.js:L653` | `callGeminiJSON` | `generateExamListening (L489)` | thinking:medium, maxTok:examTrack |
-| `js/listening.js:L1143` | `callGeminiJSON` | `explainExamLongSentence (L1104)` | thinking:low, profile:min, maxTok:2048 |
+| `js/listening.js:L1211` | `callGeminiJSON` | `explainExamLongSentence (L1115)` | thinking:low, profile:min, maxTok:2048 |
 | `js/reading.js:L638` | `callGeminiJSON` | `—` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
 | `js/reading.js:L1031` | `callGeminiJSON` | `explainExamLongSentence (L989)` | thinking:low, profile:min, maxTok:2048 |
 | `js/reading.js:L1458` | `callGeminiJSON` | `processCustomArticle (L1378)` | thinking:low, maxTok:wcEst |
@@ -133,11 +133,11 @@
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Consumer (UI) | 備註 |
 |---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ L954 | ✓ L551 | ✓ L1985 | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ L954 | ✓ L559 | ✓ L1990 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ L952 | ✓ L1432 | ✓ L1508 | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ L954 | ✓ L551 | ✓ L2056 | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ L954 | ✓ L559 | ✓ L2061 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ L952 | ✓ L1432 | ✓ L1579 | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ L901 | ✓ L536 | ✓ L367 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ L906 | ✓ L571 | ✓ L2673 | 連音提示（搭配 sound_hint） |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ L906 | ✓ L571 | ✓ L2744 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ L804 | ✓ L214 | ✓ L318 | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ L1063 | ✓ L1116 | ✓ L192 | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ L878 | ✓ L377 | ✓ L522 | 主動回想練習（3 題/篇） |
