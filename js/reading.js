@@ -3849,16 +3849,12 @@ Return pure JSON ONLY:
 
     if (article._examLong) {
       const gists = Array.isArray(article.paragraphGistsZh) ? article.paragraphGistsZh.filter(Boolean) : [];
-      brief = gists.slice(0, 2).join(' ') || title;
+      brief = gists.join(' ') || title;
       (article.questions || []).forEach(q => {
-        if (q?.paraphrase_pair?.option_phrase) pushUnique(q.paraphrase_pair.option_phrase);
-        if (q?.paraphrase_pair?.text_quote) pushUnique(q.paraphrase_pair.text_quote);
-      });
-      (article.keySentences || []).forEach(ks => {
-        if (ks?.grammar && picked.length < 5) {
-          const shortMatch = String(ks.sentence || '').match(/\b[a-z]+(?:\s+[a-z]+){1,3}\b/i);
-          if (shortMatch) pushUnique(shortMatch[0]);
-        }
+        const op = String(q?.paraphrase_pair?.option_phrase || '').trim();
+        const tq = String(q?.paraphrase_pair?.text_quote || '').trim();
+        if (op && op.length <= 36) pushUnique(op);
+        if (tq && tq.length <= 36) pushUnique(tq);
       });
     } else {
       const parts = [article.summary_zh, article._angle_card?.tension].filter(Boolean);
@@ -3875,7 +3871,7 @@ Return pure JSON ONLY:
     return {
       title,
       level,
-      brief: brief.slice(0, 260),
+      brief: brief.slice(0, 480),
       chunks: picked.slice(0, 5)
     };
   }
