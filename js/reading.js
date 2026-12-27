@@ -3834,46 +3834,8 @@ Return pure JSON ONLY:
     return list.find(rec => rec?.data?._sourceLabel === targetLabel) || null;
   }
 
-  async function sendCollocationsToDrama() {
-    if (_collsToDramaBusy) return;
-    const existing = findLinkedDramaRecord();
-    if (existing && window.DTDrama?.loadRecent && window.DTDrama?.openModal) {
-      window.DTDrama.openModal();
-      window.DTDrama.loadRecent(existing.id);
-      C().showToast('🎬 已開啟這篇生成過的微短劇（0 額度）');
-      return;
-    }
-    const colls = (article?.collocations || []).slice(0, 4);
-    if (!colls.length) {
-      C().showToast('本篇暫無可連動的搭配詞');
-      return;
-    }
-    if (!window.DTDrama?.generateFromExternal) {
-      C().showToast('微短劇模組尚未就緒');
-      return;
-    }
-    if (!confirm(`將使用本篇 ${colls.length} 個搭配詞呼叫 1 次 Gemini 生成微短劇：\n「${colls.join('、')}」\n\n確定要生成嗎？`)) {
-      return;
-    }
-    _collsToDramaBusy = true;
-    render();
-    try {
-      await window.DTDrama.generateFromExternal({
-        targetWords: colls,
-        sourceLabel: `精讀搭配詞 · ${article?.title || '閱讀特訓'}`
-      });
-    } finally {
-      _collsToDramaBusy = false;
-      render();
-    }
-  }
-
-  function sendToSpeakingMission() {
-    if (!article) return;
-    if (!window.DTSpeaking?.openCustomFromReading) {
-      C().showToast?.('口說模組尚未載入，請稍後再試');
-      return;
-    }
+  function buildReadingExtensionPayload() {
+    if (!article) return null;
     const title = String(article.title || '').trim();
     const level = String(article.level || (article._examLong ? 'B2' : 'B1')).trim();
     let brief = '';
@@ -3901,6 +3863,7 @@ Return pure JSON ONLY:
     } else {
       const parts = [article.summary_zh, article._angle_card?.tension].filter(Boolean);
       brief = parts.join(' ').trim() || title;
+      (article.collocations || []).forEach(c => pushUnique(c));
       const hls = Array.isArray(article.highlights) ? article.highlights : [];
       hls.filter(h => Array.isArray(h?.roles) && (h.roles.includes('collocation') || h.roles.includes('curated')))
         .forEach(h => pushUnique(h.collocation || h.expr || h.lemma));
@@ -3909,12 +3872,68 @@ Return pure JSON ONLY:
       }
     }
 
-    window.DTSpeaking.openCustomFromReading({
-      topic: title,
-      sourceTitle: title,
+    return {
+      title,
       level,
       brief: brief.slice(0, 260),
       chunks: picked.slice(0, 5)
+    };
+  }
+
+  async function sendCollocationsToDrama() {
+    if (_collsToDramaBusy) return;
+    const existing = findLinkedDramaRecord();
+    if (existing && window.DTDrama?.loadRecent && window.DTDrama?.openModal) {
+      window.DTDrama.openModal();
+      window.DTDrama.loadRecent(existing.id);
+      C().showToast('🎬 已開啟這篇生成過的微短劇（0 額度）');
+      return;
+    }
+    const payload = buildReadingExtensionPayload();
+    if (!payload) return;
+    const colls = (article?.collocations || []).length
+      ? (article.collocations || []).slice(0, 4)
+      : payload.chunks.slice(0, 4);
+    if (!colls.length && !payload.title) {
+      C().showToast('本篇暫無可連動的搭配詞或情境');
+      return;
+    }
+    if (!window.DTDrama?.generateFromExternal) {
+      C().showToast('微短劇模組尚未就緒');
+      return;
+    }
+    const wordPreview = colls.length ? `\n語塊：「${colls.join('、')}」` : '';
+    if (!confirm(`將依本篇情境呼叫 1 次 Gemini 生成 6 輪微短劇：\n《${payload.title || '閱讀特訓'}》${wordPreview}\n\n確定要生成嗎？`)) {
+      return;
+    }
+    _collsToDramaBusy = true;
+    render();
+    try {
+      await window.DTDrama.generateFromExternal({
+        targetWords: colls,
+        customTopic: payload.title,
+        brief: payload.brief,
+        sourceLabel: `精讀搭配詞 · ${payload.title || '閱讀特訓'}`
+      });
+    } finally {
+      _collsToDramaBusy = false;
+      render();
+    }
+  }
+
+  function sendToSpeakingMission() {
+    const payload = buildReadingExtensionPayload();
+    if (!payload) return;
+    if (!window.DTSpeaking?.openCustomFromReading) {
+      C().showToast?.('口說模組尚未載入，請稍後再試');
+      return;
+    }
+    window.DTSpeaking.openCustomFromReading({
+      topic: payload.title,
+      sourceTitle: payload.title,
+      level: payload.level,
+      brief: payload.brief,
+      chunks: payload.chunks
     });
   }
 

@@ -241,8 +241,10 @@ window.DTDrama = (() => {
       : [];
     const targetGrammar = String(opts.targetGrammar || '').trim();
     const sourceLabel = String(opts.sourceLabel || '跨模組連動').trim();
-    if (!targetWords.length && !targetGrammar) {
-      C().showToast('缺少目標詞彙或文法參數');
+    const customTopic = String(opts.customTopic || '').trim();
+    const brief = String(opts.brief || '').trim();
+    if (!targetWords.length && !targetGrammar && !customTopic && !brief) {
+      C().showToast('缺少目標詞彙或情境參數');
       return { ok: false };
     }
     externalConfig = {
@@ -250,7 +252,9 @@ window.DTDrama = (() => {
       targetGrammar,
       targetGrammarNodeId: opts.targetGrammarNodeId || '',
       sourceLabel,
-      sceneHint: opts.sceneHint || ''
+      sceneHint: opts.sceneHint || '',
+      customTopic,
+      brief
     };
     dramaMode = 'single';
     if (opts.sceneHint && SCENE_TAGS.some(t => t.id === opts.sceneHint)) {
@@ -431,7 +435,11 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
       : '';
     const flipMeta = (extSignalOrOpts && typeof extSignalOrOpts === 'object') ? extSignalOrOpts.flipFromMeta : null;
     const pickedSceneObj = SCENE_TAGS.find(t => t.id === selectedScene);
-    const customDramaTopic = String(C().getDiversityOptions?.('drama')?.customTopic || '').trim();
+    const customDramaTopic = String(externalConfig?.customTopic || C().getDiversityOptions?.('drama')?.customTopic || '').trim();
+    const externalBrief = String(externalConfig?.brief || '').trim();
+    const externalBriefBlock = externalBrief
+      ? `\nREAL-WORLD SCENARIO BRIEF (MUST FOLLOW): "${externalBrief}". Ground the 6-turn dialogue directly in this real situation and its constraints rather than inventing an unrelated café or random office chat.`
+      : '';
     const div = C().buildDiversityDirective
       ? C().buildDiversityDirective('drama', {
           isSitcom: dramaMode === 'sitcom',
@@ -446,7 +454,7 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
 
     const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
 ${modeBlock}
-${div.promptBlock}
+${div.promptBlock}${externalBriefBlock}
 Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 

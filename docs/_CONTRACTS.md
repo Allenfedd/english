@@ -13,11 +13,11 @@
 | `js/config.js` | 179 | 5.5 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
 | `js/core.js` | 5564 | 254.3 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
-| `js/drama.js` | 2132 | 99.8 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
+| `js/drama.js` | 2140 | 100.3 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 2150 | 111.8 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/listening.js` | 3383 | 167.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
-| `js/reading.js` | 4113 | 216.8 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
+| `js/reading.js` | 4132 | 217.5 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
 | `js/speaking.js` | 2301 | 116.9 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
@@ -105,8 +105,8 @@
 | 位置 | API | 所屬函式 | 參數設定 |
 |---|---|---|---|
 | `js/chunk_srs.js:L444` | `callGeminiJSON` | `checkPatternWithAI (L434)` | profile:min, maxTok:512 |
-| `js/drama.js:L533` | `callGeminiJSON` | `generateEpisode (L361)` | thinking:medium, maxTok:12288 |
-| `js/drama.js:L1217` | `callGeminiJSON` | `evaluateL3Improv (L1196)` | thinking:low, profile:feedback |
+| `js/drama.js:L541` | `callGeminiJSON` | `generateEpisode (L365)` | thinking:medium, maxTok:12288 |
+| `js/drama.js:L1225` | `callGeminiJSON` | `evaluateL3Improv (L1204)` | thinking:low, profile:feedback |
 | `js/extensive_input.js:L132` | `callGeminiJSON` | `checkSummaryWithAI (L116)` | profile:min, maxTok:512 |
 | `js/grammar.js:L751` | `callGeminiJSON` | `generateAINodeRefresh (L722)` | thinking:low, profile:min |
 | `js/grammar.js:L822` | `callGeminiJSON` | `generateAILessonRefresh (L772)` | thinking:low |
@@ -142,7 +142,7 @@
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ L1063 | ✓ L1116 | ✓ L192 | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ L878 | ✓ L377 | ✓ L522 | 主動回想練習（3 題/篇） |
 | Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ L929 | ✓ L272 | ✓ L523 | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L865 | ✓ L612 | ✓ L460 | Role B 必填情緒提示與反直譯提示 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L865 | ✓ L612 | ✓ L468 | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ L878 | ✓ L428 | ✓ L427 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
