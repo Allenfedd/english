@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-27T07:38:30.169Z",
+  "lastUpdated": "2026-12-28T05:16:54.992Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -133,10 +133,38 @@
     "revamp",
     "bargain",
     "surcharge",
-    "itemized"
+    "itemized",
+    "unwind",
+    "drift",
+    "anchor",
+    "tweak",
+    "buffer",
+    "bundle",
+    "perk",
+    "clutter",
+    "tactful",
+    "waive",
+    "embark",
+    "entice"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "The Psychology of One Small Tweak: Why Clients Expect Extras Without Expanding the Budget",
+        "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G01"
+        ]
+      },
+      {
+        "topic": "Between Stations and Piers: The Quiet Habits That Shape a Morning Ride",
+        "topic_angle": "不同城市通勤族在電車或渡輪上的日常小習慣",
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G07"
+        ]
+      },
       {
         "topic": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
         "topic_angle": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大",
@@ -280,25 +308,53 @@
         "grammar_ids": [
           "G16"
         ]
-      },
-      {
-        "topic": "Before the Meeting Starts: Why Travel Rosters and AV Checks Save Hours",
-        "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G03"
-        ]
-      },
-      {
-        "topic": "Coffee Cups and Deck Chairs: Small Rituals of Tram and Ferry Commuters",
-        "topic_angle": "不同城市通勤族在電車或渡輪上的日常小習慣",
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G17"
-        ]
       }
     ],
     "listening": [
+      {
+        "topic": "Mat Space and Five-Minute Chats: Unwritten Rules at the Manchester Yoga Hall",
+        "topic_angle": "健身房或社區瑜伽課的微妙社交規則",
+        "accent_pair": "gb_au",
+        "setting_city": "Manchester",
+        "persona_dynamic": "高中社團學長姐（17–18歲）（講求效率與時間） vs. 國高中生（15–18歲）（重視儀式感與步調）",
+        "vibe": "快節奏鬥嘴 (Witty Banter)",
+        "characters": [
+          "Gemma",
+          "Phoebe"
+        ],
+        "regional_idioms": [
+          "bit of a faff (en-GB)",
+          "ring a bell (en-GB)",
+          "take it on board (en-GB)",
+          "have a word (en-GB)"
+        ],
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G19"
+        ]
+      },
+      {
+        "topic": "Ten Minutes Before the Stand-Up: Rail Schedules and Missing Adapters in Seattle",
+        "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
+        "accent_pair": "us_ca",
+        "setting_city": "Seattle",
+        "persona_dynamic": "數據分析師（27–35歲）（實事求是直說） vs. 甲方窗口（30–45歲）（傾向緩和氣氛）",
+        "vibe": "英式冷幽默 (Dry Humor)",
+        "characters": [
+          "Gideon",
+          "Nolan"
+        ],
+        "regional_idioms": [
+          "call it a day (en-US)",
+          "grab a bite (en-CA)",
+          "low-key (en-US)",
+          "cut corners (en-US)"
+        ],
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G20"
+        ]
+      },
       {
         "topic": "Winter Gridlock in Japan: Aviation Recovery and Hub Transfers After 200+ Snow Cancellations",
         "topic_angle": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大",
@@ -687,53 +743,31 @@
         "grammar_ids": [
           "G01"
         ]
-      },
-      {
-        "topic": "Aisle Four Price Checks and Tonight's Stew in Dublin",
-        "topic_angle": "週末一起逛超市比價、討論今晚要煮什麼的日常閒聊",
-        "accent_pair": "ie_gb",
-        "setting_city": "Dublin",
-        "persona_dynamic": "美髮設計師（26–38歲）（偏注重細節） vs. 愛逛公園／早泳會的退休長輩（65–74歲）（隨性樂觀）",
-        "vibe": "犀利剖析 (Investigative)",
-        "characters": [
-          "Theo",
-          "Alistair"
-        ],
-        "regional_idioms": [
-          "give us a shout (en-IE)",
-          "bit of a faff (en-GB)",
-          "sort it out (en-IE)",
-          "ring a bell (en-GB)"
-        ],
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G10"
-        ]
-      },
-      {
-        "topic": "Rebuilding Half the Deck the Night Before in Manchester",
-        "topic_angle": "跨部門簡報前一天突然改方向的分工協調",
-        "accent_pair": "gb_us",
-        "setting_city": "Manchester",
-        "persona_dynamic": "新創 PM（28–34歲）（務實冷靜） vs. 自由接案者（26–38歲）（熱心積極）",
-        "vibe": "英式冷幽默 (Dry Humor)",
-        "characters": [
-          "Sam",
-          "Caleb"
-        ],
-        "regional_idioms": [
-          "play it by ear (en-US)",
-          "have a word (en-GB)",
-          "heads up (en-US)",
-          "on the same page (en-US)"
-        ],
-        "savedAt": "2026-12-20",
-        "grammar_ids": [
-          "G23"
-        ]
       }
     ],
     "drama": [
+      {
+        "topic": "The Bundle Trap: Unpacking Community Subscriptions in Johannesburg",
+        "topic_angle": "看似省錢的訂閱制與隱形成本悖論",
+        "accent_pair": "za_au",
+        "setting_city": "Johannesburg",
+        "persona_dynamic": "社區銀髮志工（65–72歲）（比較容易緊張） vs. 社區活動年輕企劃（24–32歲）（愛開玩笑吐槽）",
+        "vibe": "犀利剖析 (Investigative)",
+        "characters": [
+          "Hugo",
+          "Alistair"
+        ],
+        "regional_idioms": [
+          "just now (en-ZA)",
+          "keen as (en-AU)",
+          "braai (en-ZA)",
+          "is it (en-ZA)"
+        ],
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G07"
+        ]
+      },
       {
         "topic": "The December Power Bill: Space Heaters and Split Surcharges in Mumbai",
         "topic_angle": "合租公寓的暖氣與水電分攤摩擦",
@@ -960,34 +994,6 @@
   "grammarStats": {},
   "plannedQueue": [
     {
-      "unitId": "u_20261227_2",
-      "unitIdx": 1,
-      "r1Level": "B1",
-      "r2Level": "B2",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B2",
-      "grammarIds": [
-        "G07",
-        "G01",
-        "G20",
-        "G19"
-      ],
-      "dramaDomain": "culture",
-      "l1AccentId": "us_ca",
-      "l2AccentId": "gb_au",
-      "dramaAccentId": "za_au",
-      "recycleWords": [
-        "unwritten",
-        "overlook",
-        "busker",
-        "hollow out",
-        "burnout",
-        "outage",
-        "understatement"
-      ]
-    },
-    {
       "unitId": "u_20261227_3",
       "unitIdx": 2,
       "r1Level": "B1",
@@ -1045,7 +1051,8 @@
     }
   ],
   "strategyFlashLog": [
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-28"
   ],
   "wordRegisters": {
     "overlook": "口語",
@@ -1155,6 +1162,18 @@
     "payroll": "通用",
     "bail out": "口語",
     "itinerary": "通用",
-    "refundable": "通用"
+    "refundable": "通用",
+    "linger": "通用",
+    "stall": "通用",
+    "savor": "通用",
+    "hesitant": "通用",
+    "skepticism": "正式",
+    "vulnerable": "正式",
+    "comprehensive": "正式",
+    "triage": "正式",
+    "revamp": "口語",
+    "bargain": "通用",
+    "surcharge": "正式",
+    "itemized": "通用"
   }
 }

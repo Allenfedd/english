@@ -1,0 +1,2754 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_0_unwind",
+      "word": "unwind",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "To relax and let go of tension after a busy or stressful period.",
+      "zhDef": "放鬆、鬆口氣（把緊繃發條鬆開）",
+      "collocation": "truly unwind after work",
+      "synonyms": "relax, decompress",
+      "exampleEn": "Putting my phone away on the ferry helps my brain unwind after a long day.",
+      "exampleZh": "在渡輪上把手機收起來，能幫大腦在忙碌一天後真正放鬆。",
+      "upgrade_from": "rest / relax",
+      "confusables": [
+        {
+          "word": "rest",
+          "diff_zh": "rest 偏身體躺下歇息或補眠；unwind 專指「從緊繃情緒與腦力疲勞中慢慢鬆開」，下班喝杯茶、放空最常用 unwind。",
+          "wrong_en": "I listen to jazz to rest my stress after work.",
+          "right_en": "I listen to jazz to unwind after work."
+        }
+      ],
+      "normKey": "unwind",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_1_drift",
+      "word": "drift",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "To move slowly and smoothly without strong effort or fixed direction.",
+      "zhDef": "緩緩飄過、順勢移動",
+      "collocation": "watch the skyline drift past",
+      "synonyms": "glide, float",
+      "exampleEn": "She sat by the tram window and watched the winter lights drift past.",
+      "exampleZh": "她坐在電車窗邊，看著冬夜燈火緩緩掠過。",
+      "normKey": "drift",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_anchor",
+      "word": "anchor",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "A steady habit, person, or point that keeps you calm and grounded.",
+      "zhDef": "讓人定下心的錨點、穩定重心",
+      "collocation": "a quiet daily anchor",
+      "synonyms": "",
+      "exampleEn": "That fifteen-minute morning walk became a quiet anchor during exam season.",
+      "exampleZh": "那十五分鐘的晨間散步成了考季裡讓我定下心的小重心。",
+      "normKey": "anchor",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_3_tweak",
+      "word": "tweak",
+      "pos": "n./v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "口語",
+      "enDef": "A small, quick adjustment made to improve or slightly alter something.",
+      "zhDef": "小微調、略微修改",
+      "collocation": "make one small tweak",
+      "synonyms": "adjustment",
+      "exampleEn": "The client asked for one small tweak to the layout ten minutes before launch.",
+      "exampleZh": "客戶在上線前十分鐘要求對版面做一個小微調。",
+      "upgrade_from": "small change",
+      "confusables": [
+        {
+          "word": "overhaul",
+          "diff_zh": "tweak 是不動骨架的小幅微調（改字距、調配色）；overhaul 則是大翻修砍掉重練，兩者工時差十倍，職場報價千萬別混用。",
+          "wrong_en": "Rebuilding the entire checkout flow is just a quick tweak.",
+          "right_en": "Rebuilding the entire checkout flow is a major overhaul, not a quick tweak."
+        }
+      ],
+      "normKey": "tweak",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_4_buffer",
+      "word": "buffer",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "Extra time, money, or space kept in reserve to absorb unexpected problems.",
+      "zhDef": "緩衝空間（時間／預算預留量）",
+      "collocation": "schedule buffer",
+      "synonyms": "cushion, margin",
+      "exampleEn": "Always leave a two-day buffer in the timeline for final testing.",
+      "exampleZh": "排程裡一定要留兩天緩衝給最後測試。",
+      "normKey": "buffer",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_5_bundle",
+      "word": "bundle",
+      "pos": "n./v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "Several products or services packaged and sold together for one price.",
+      "zhDef": "綁定套餐、組合方案",
+      "collocation": "sell a discount bundle",
+      "synonyms": "package",
+      "exampleEn": "The gym bundle looked cheaper until we realized we never used the pool.",
+      "exampleZh": "健身房綁定套餐看起來很便宜，直到我們發現根本沒用過泳池。",
+      "normKey": "bundle",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_6_perk",
+      "word": "perk",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "An extra benefit or small bonus that comes with a job or membership.",
+      "zhDef": "附加福利、小甜頭",
+      "collocation": "a free delivery perk",
+      "synonyms": "benefit, bonus",
+      "exampleEn": "Free coffee in the lobby is a nice perk, though it won't fix a high monthly fee.",
+      "exampleZh": "大廳免費咖啡是不錯的小福利，但救不了偏高的月費。",
+      "normKey": "perk",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_7_clutter",
+      "word": "clutter",
+      "pos": "n./v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "Untidy or unnecessary items, messages, or details that crowd a space.",
+      "zhDef": "雜物、多餘干擾資訊",
+      "collocation": "clear digital clutter",
+      "synonyms": "mess",
+      "exampleEn": "Turning off morning push alerts cut out most of the mental clutter on my commute.",
+      "exampleZh": "關掉早上的推播通知，幫我清掉了通勤時大半的腦內雜訊。",
+      "normKey": "clutter",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_8_tactful",
+      "word": "tactful",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "Showing skill and sensitivity in dealing with difficult people or delicate issues.",
+      "zhDef": "委婉有分寸的、懂讀空氣的",
+      "collocation": "set a tactful boundary",
+      "synonyms": "considerate",
+      "exampleEn": "Her tactful reply protected the deadline without upsetting the client.",
+      "exampleZh": "她有分寸的回覆既守住了死線，也沒惹毛客戶。",
+      "upgrade_from": "polite",
+      "confusables": [
+        {
+          "word": "polite",
+          "diff_zh": "polite 是一般日常禮貌；tactful 專指尷尬或衝突時拿捏分寸、拒絕又不傷和氣。",
+          "wrong_en": "He gave a polite excuse to avoid hurting anyone in the sensitive negotiation.",
+          "right_en": "He gave a tactful response to keep the sensitive negotiation calm."
+        }
+      ],
+      "normKey": "tactful",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_9_waive",
+      "word": "waive",
+      "pos": "v.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "To officially decide not to charge a fee or enforce a rule in a particular case.",
+      "zhDef": "免除（費用）、豁免（規定）",
+      "collocation": "waive the early exit fee",
+      "synonyms": "",
+      "exampleEn": "After a quick call, the provider agreed to waive the cancellation fee.",
+      "exampleZh": "打了一通簡短電話後，業者同意免除違約金。",
+      "upgrade_from": "cancel the fee",
+      "confusables": [
+        {
+          "word": "cancel",
+          "diff_zh": "cancel 是取消整個訂單或訂閱；waive 專指免收某筆費用或豁免門檻（免運／免違約金）。",
+          "wrong_en": "Could the bank cancel the late fee this time?",
+          "right_en": "Could the bank waive the late fee this time?"
+        }
+      ],
+      "normKey": "waive",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_10_embark",
+      "word": "embark",
+      "pos": "v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "To board a ship or start a significant new project or journey.",
+      "zhDef": "登船、著手展開（新計畫）",
+      "collocation": "embark on a new phase",
+      "synonyms": "",
+      "exampleEn": "Before you embark on a six-month contract, double-check the renewal terms.",
+      "exampleZh": "在簽下六個月合約前，務必再三確認續約條款。",
+      "normKey": "embark",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_11_entice",
+      "word": "entice",
+      "pos": "v.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "To attract or persuade someone to do something by offering an appealing reward.",
+      "zhDef": "吸引誘使、以甜頭招攬",
+      "collocation": "entice subscribers with a discount",
+      "synonyms": "tempt, lure",
+      "exampleEn": "Subscription platforms often entice new members with steep first-month discounts.",
+      "exampleZh": "訂閱平台常用首月超低折扣吸引新會員上鉤。",
+      "normKey": "entice",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-28",
+      "date": "2026-12-28",
+      "idbKey": "hist_grammar_drills_pack_2026-12-28",
+      "grammarIds": [
+        "G07",
+        "G01",
+        "G20",
+        "G19"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261228_1",
+        "savedAt": "2026-12-28",
+        "title": "Between Stations and Piers: The Quiet Habits That Shape a Morning Ride",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261228_1"
+      },
+      {
+        "id": "reading_20261228_2",
+        "savedAt": "2026-12-28",
+        "title": "The Psychology of One Small Tweak: Why Clients Expect Extras Without Expanding the Budget",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261228_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261228_1",
+        "savedAt": "2026-12-28",
+        "title": "Ten Minutes Before the Stand-Up: Rail Schedules and Missing Adapters in Seattle",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "西雅圖市中心共享辦公室外廊，團隊週例會開始前十分鐘，兩人拿著平板核對下週出差班表與投影轉接清單",
+            "relationship": "Gideon（29歲美國籍數據分析師，實事求是直奔重點）與 Nolan（38歲加拿大籍甲方窗口，擅長緩和氣氛並微帶冷幽默）",
+            "conflict": "週二早班火車臨時改點，外加簡報室的舊型投影機少了轉接頭，兩人必須在開會前十分鐘排好補救優先序"
+          },
+          "title": "Ten Minutes Before the Stand-Up: Rail Schedules and Missing Adapters in Seattle",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 8,
+          "grammar_ids": [
+            "G20"
+          ],
+          "review_hits": [
+            "busker"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Gideon",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Nolan",
+              "accent": "en-CA",
+              "accent_label": "🇨🇦 加拿大"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Nolan, quick heads-up before the nine-thirty meeting. The Tuesday morning train from Seattle to Tacoma just shifted back forty minutes, which could push our site walkthrough past eleven. Also, our ops checklist still lists the older ceiling unit in Room 4B, and it seems we are short one HDMI adapter for the quarterly slides.",
+              "zh": "Nolan，九點半開會前先跟你同步一下。週二早上從西雅圖開往塔科馬的火車剛延後四十分鐘，可能會把我們現場場勘往後推過十一點。另外，營運清單上 4B 會議室列的還是舊款吊掛投影機，我們似乎還少一條簡報用的 HDMI 轉接線。",
+              "cloze_words": [
+                "quick heads-up",
+                "shifted back",
+                "short one"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Forty minutes? That would explain why the commuter alerts have been buzzing all morning. Look, we don't need to panic yet. If the train doesn't get us in until ten-forty, we could possibly move the client briefing to eleven-fifteen instead of squeezing it before lunch. What about the adapter—didn't Maya pack two spare ones yesterday?",
+              "zh": "延後四十分鐘？難怪早上的通勤通知一直震動。別慌，我們還沒到火燒眉毛的地步。如果火車十點四十才到，我們也許可以把客戶簡報挪到十一點十五，總比硬塞在午飯前好。那轉接線呢——Maya 昨天不是打包了兩條備用的嗎？",
+              "cloze_words": [
+                "commuter alerts",
+                "move the client briefing",
+                "two spare ones"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "She packed two USB-C cables, not HDMI adapters. I double-checked the travel pouch ten minutes ago right by the Pike Place entrance while a street busker was tuning a violin next to me. We might want to avoid cutting corners on the hardware, because Room 4B has no wireless casting and the finance directors tend to arrive early.",
+              "zh": "她收的是兩條 USB-C 線，不是 HDMI 轉接頭。十分鐘前我才在派克市場入口旁再三檢查過出差收納袋，當時旁邊還有個街頭藝人在調小提琴。硬體這塊我們最好別省事偷工，因為 4B 室沒有無線投影，而且財務主管們通常都會提早到。",
+              "cloze_words": [
+                "double-checked",
+                "cutting corners",
+                "wireless casting"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Fair point—nobody wants to mime a revenue chart in front of finance. Tell you what: I'll grab an adapter from the electronics shop across Third Avenue right after we grab a bite at noon, and I'll send the eleven-fifteen schedule update to the Tacoma office now. You handle the backup slides on a flash drive, and we're set.",
+              "zh": "有道理——沒人想在財務主管面前用比的演營收圖表。這樣吧：我中午吃個便飯後直接去第三大道對面的電器行買一條轉接頭，現在先發十一點十五的改期通知給塔科馬辦公室。你把備份簡報存進隨身碟，這樣就穩了。",
+              "cloze_words": [
+                "Fair point",
+                "grab a bite",
+                "flash drive"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why does Gideon warn Nolan about the Tuesday morning train?",
+              "options": [
+                "The train service to Tacoma has been canceled completely",
+                "A forty-minute delay could postpone their site walkthrough",
+                "Ticket prices for the nine-thirty train increased overnight",
+                "Nolan accidentally booked seats for the wrong station"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What did Maya actually pack in the travel pouch?",
+              "options": [
+                "Two HDMI adapters for Room 4B",
+                "A wireless casting dongle",
+                "Two USB-C cables",
+                "A backup flash drive with quarterly slides"
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Nolan agree to do right after lunch?",
+              "options": [
+                "Test the older ceiling unit in Room 4B",
+                "Call Maya to bring a spare pouch",
+                "Buy an HDMI adapter across Third Avenue",
+                "Copy the quarterly slides onto a flash drive"
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "part5_quiz": [
+            {
+              "q_id": "P1",
+              "stem": "Given the train delay, we ___ want to shift the client briefing to eleven-fifteen.",
+              "options": [
+                "might",
+                "must to",
+                "could possibly to",
+                "should be"
+              ],
+              "answerIndex": 0,
+              "grammar_id": "G20",
+              "explain_zh": "職場委婉建議用 might want to + 原形動詞，語氣專業不強硬；must / could 後不可直接接 to。"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "signpost",
+              "exact_quote": "which could push our site walkthrough past eleven",
+              "note_zh": "Gideon 用 could（而非肯定句 will）做職場委婉推估（Hedging），既點出火車延誤的連鎖風險，又不把話說死，這是多益 Part 3 最常見的語氣留白。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "trap",
+              "exact_quote": "didn't Maya pack two spare ones yesterday?",
+              "note_zh": "典型多益反轉誘答！Nolan 以為 Maya 收了兩條備用轉接頭，但下一段 Gideon 立刻糾正其實是 USB-C 線，聽題時千萬別聽到 two spare ones 就急著選。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "We might want to avoid cutting corners on the hardware",
+              "note_zh": "we might want to + V 是美加職場超實用的委婉提醒（直譯我們也許想，其實意思就是「我們最好別偷工減料」），比 You must not 圓滑許多。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "I'll grab an adapter from the electronics shop across Third Avenue",
+              "note_zh": "收尾直接分工拍板！注意這裡的分工反轉：買轉接頭＋發改期通知是 Nolan 做，存隨身碟備份是 Gideon 做，多益最後一題最愛考「誰做哪件事」。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "kind of / short one",
+              "sound_hint": "/ʃɔːrt wʌn/ → /ʃɔːrʔ wʌn/",
+              "tip_zh": "美式 en-US 在 short one 裡常把 t 弱化成喉塞音 /ʔ/，聽起來短促黏在 one 前面；若專心等清脆的 /t/ 尾音很容易聽成 sure one。"
+            },
+            {
+              "phrase": "grab a bite",
+              "sound_hint": "/ɡræb ə baɪt/ → /ɡræbə baɪt/",
+              "tip_zh": "加拿大 en-CA 與美式口語都把 grab 的 /b/ 直接連到弱讀母音 /ə/，念成 /ɡræbə/，尾音 bite 的 t 常不送氣，整組聽起來非常輕快。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "quick heads-up",
+              "meaning_zh": "先快速提醒一聲",
+              "tone_tag": "職場預警開場萬用詞",
+              "plain_alt": "quick reminder before we start",
+              "prompt_en": "Hey, quick heads-up—the client moved our call up by fifteen minutes.",
+              "prompt_zh": "嘿，先跟你說一聲——客戶把會議提早了十五分鐘。",
+              "reply_en": "Good catch, I'll wrap up this deck right now.",
+              "reply_zh": "好險有說，我馬上把這份簡報收尾。"
+            },
+            {
+              "phrase": "cut corners",
+              "meaning_zh": "偷工減料、圖方便省步驟",
+              "tone_tag": "職場提醒守品質必備",
+              "plain_alt": "skip important steps to save time",
+              "prompt_en": "Should we skip the final audio check to save ten minutes?",
+              "prompt_zh": "我們要不要跳過最後的音訊測試省個十分鐘？",
+              "reply_en": "Better not cut corners—if the mic dies on stage, we're stuck.",
+              "reply_zh": "還是別省這步——等一下上台麥克風掛掉就糗了。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "She packed two USB-C cables, not HDMI adapters.",
+              "explanation_zh": "推翻上一輪 Nolan 對備用線材的假設，確立必須去買新轉接頭的關鍵轉折。"
+            },
+            {
+              "signal": "Tell you what:",
+              "explanation_zh": "美加口語「這樣吧」的經典拍板訊號，後面緊接最終分工與行動方案。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261228_2",
+        "savedAt": "2026-12-28",
+        "title": "Mat Space and Five-Minute Chats: Unwritten Rules at the Manchester Yoga Hall",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "曼徹斯特北區社區中心走廊，剛下完傍晚六點的社區瑜伽課，兩人邊收瑜伽墊邊走去搭公車",
+            "relationship": "Gemma（18歲高中社團學姐，講求效率、說話委婉留餘地）與 Phoebe（16歲學妹，重視上課儀式感與步調，語氣活潑愛鬥嘴）",
+            "conflict": "學姐想快點搶前排位子、下課立刻閃人趕複習，學妹覺得上社區瑜伽本來就該提早十分鐘鋪墊子跟大家寒暄，兩人禮貌各持己見"
+          },
+          "title": "Mat Space and Five-Minute Chats: Unwritten Rules at the Manchester Yoga Hall",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 9,
+          "grammar_ids": [
+            "G19"
+          ],
+          "review_hits": [
+            "haggle"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Gemma",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Phoebe",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Did you see that bloke in the front row rolling his mat out across two whole spots? Honestly, if I'd known the hall was this packed on Mondays, I wouldn't have bothered rushing over straight after sixth-form revision. Getting a decent corner here is a bit of a faff.",
+              "zh": "妳剛有看到前排那個男的把瑜伽墊橫跨兩個位子鋪嗎？老實說，早知道週一禮堂擠成這樣，我剛考前複習完就不會這麼趕著衝過來了。在這裡搶個像樣的角落還真有點折騰。",
+              "cloze_words": [
+                "front row",
+                "wouldn't have bothered",
+                "bit of a faff"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Come on, Gemma, we were five minutes late—you can't really haggle over floor space once the instructor starts the breathing warm-up. I wish you'd stop treating community yoga like a sprint. Part of the charm is arriving ten minutes early, grabbing a herbal tea, and actually settling in.",
+              "zh": "拜託喔 Gemma，我們自己晚了五分鐘欸——老師一開始帶呼吸暖身，妳總不能還跟人討價還價搶地板吧。真希望妳別再把社區瑜伽當百米衝刺。這堂課的樂趣本來就是提早十分鐘到、倒杯花草茶慢慢靜下心來啊。",
+              "cloze_words": [
+                "haggle over",
+                "I wish you'd",
+                "settling in"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "I'll take that on board, though I'm not sure ten minutes of small talk about Manchester rain counts as mindfulness. If we had a proper booking grid on the floor, nobody would have to hover awkwardly near the doorway waiting for someone to shuffle sideways.",
+              "zh": "好啦，這點我聽進去，不過聊十分鐘曼徹斯特下不下雨算不算正念我就不好說了。如果地板上有畫好預約格線，大家就不用尷尬地卡在門口等別人往旁邊挪位子了。",
+              "cloze_words": [
+                "take that on board",
+                "booking grid",
+                "shuffle sideways"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "If they painted boxes on the hall floor, it'd feel more like a car park than a stretch class! Tell you what—I'll arrive early next week and save you a corner near the radiator, and you just promise not to bolt out the door before the final bell.",
+              "zh": "如果在禮堂地板畫滿格子，感覺會比較像停車場而不是伸展課吧！這樣好了——下週我提早到，幫妳留一個靠暖氣機的角落，妳就答應我別在最後一聲鈴響前就衝出門。",
+              "cloze_words": [
+                "car park",
+                "save you a corner",
+                "bolt out"
+              ]
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Manchester Community Yoga Etiquette & Space",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Gemma says finding a decent corner on packed Mondays is a ",
+                "blank_answer": "bit of a faff",
+                "accepted_variants": [
+                  "faff"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Phoebe points out you cannot ",
+                "blank_answer": "haggle over",
+                "accepted_variants": [
+                  "haggle"
+                ],
+                "suffix": " floor space after the warm-up starts.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Gemma agrees to ",
+                "blank_answer": "take that on board",
+                "accepted_variants": [
+                  "take it on board"
+                ],
+                "suffix": " even though she dislikes small talk.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Phoebe jokes painted floor boxes would look like a ",
+                "blank_answer": "car park",
+                "accepted_variants": [
+                  "parking lot"
+                ],
+                "suffix": " instead of a stretch class.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why does Gemma regret rushing to the Monday yoga class?",
+              "options": [
+                "The instructor canceled the breathing warm-up",
+                "The hall was overcrowded and hard to find space in",
+                "She forgot to bring her own yoga mat from school",
+                "The herbal tea counter had already closed"
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What compromise does Phoebe suggest for next week?",
+              "options": [
+                "Asking the hall manager to paint a booking grid",
+                "Switching to a quieter Wednesday morning session",
+                "Arriving early to hold a spot if Gemma stays until the end",
+                "Skipping the herbal tea chat so they can leave faster"
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "if I'd known the hall was this packed on Mondays, I wouldn't have bothered",
+              "note_zh": "標準第三條件句（If + had V-en, would have V-en）表達對剛發生事情的懊惱：「早知道這麼擠，我就懶得趕來了」，英式口語 wouldn't have bothered 超道地。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "I wish you'd stop treating community yoga like a sprint.",
+              "note_zh": "I wish you'd (you would) + 原形動詞專門用來委婉抱怨對方「一直改不掉的習慣」，比直接罵 Don't rush 更有朋友間吐槽的語感。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "trap",
+              "exact_quote": "If we had a proper booking grid on the floor, nobody would have to hover awkwardly",
+              "note_zh": "第二條件句（If + 過去式, would + 原形）談與現在事實相反的假設；聽力題常把假設句包裝成「場館已經畫了格線」當誘答，要認出 had + would 是純假設。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "bit of a faff",
+              "sound_hint": "/bɪt əv ə fæf/ → /bɪʔəvə fæf/",
+              "tip_zh": "英式 en-GB（尤其曼徹斯特等北英口音）常把 bit 尾音的 t 變成喉塞音 /ʔ/，of 弱讀成 /əv/ 與 a 黏在一起，整串念起來像四拍輕快連音。"
+            },
+            {
+              "phrase": "wouldn't have bothered",
+              "sound_hint": "/ˈwʊdənt əv ˈbɒðəd/",
+              "tip_zh": "英式口語裡 wouldn't have 的 have 幾乎只剩弱母音 /əv/，bothered 尾音 r 不捲舌（非捲舌音 /ˈbɒðəd/），不熟悉的話很容易聽漏假設語氣的完成式結構。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "a bit of a faff",
+              "meaning_zh": "有點麻煩、挺折騰人的",
+              "tone_tag": "英式口語日常吐槽神詞",
+              "plain_alt": "a bit of a hassle",
+              "prompt_en": "Are you bringing your bike on the train this weekend?",
+              "prompt_zh": "你這週末要扛腳踏車上火車嗎？",
+              "reply_en": "Probably not—booking a bike slot is a bit of a faff.",
+              "reply_zh": "大概不會吧——預約腳踏車車位還滿折騰的。"
+            },
+            {
+              "phrase": "take that on board",
+              "meaning_zh": "把建議聽進去、納入考量",
+              "tone_tag": "禮貌接招不尷尬",
+              "plain_alt": "keep your feedback in mind",
+              "prompt_en": "Maybe send the slides a bit earlier next time?",
+              "prompt_zh": "下次簡報要不要稍微提早一點寄？",
+              "reply_en": "Fair enough, I'll definitely take that on board.",
+              "reply_zh": "有道理，我下次一定記在心上。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "I'll take that on board, though",
+              "explanation_zh": "Gemma 先退一步接納學妹的吐槽，緊接著用 though 轉回自己對動線與格線的務實建議。"
+            },
+            {
+              "signal": "Tell you what—I'll arrive early next week",
+              "explanation_zh": "Phoebe 丟出雙贏折衷方案：提早幫佔位換學姐不早退，自然收尾。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261228_1",
+        "savedAt": "2026-12-28",
+        "title": "The Bundle Trap: Unpacking Community Subscriptions in Johannesburg",
+        "_examLong": false,
+        "track": "職場／生活微短劇",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "約翰尼斯堡社區中心咖啡桌旁，兩人正對著平板上的社區月費帳單核對各項「省錢訂閱方案」",
+            "roles": "Hugo（68歲南非籍社區銀髮志工，做事謹慎容易緊張）vs. Alistair（27歲澳洲籍社區活動企劃，語氣犀利愛開玩笑吐槽）",
+            "hook": "Hugo 得意簽了一個號稱省四成的咖啡加列印月費方案，卻被 Alistair 一眼抓出沒用完的額度與隱藏加價"
+          },
+          "title": "The Bundle Trap: Unpacking Community Subscriptions in Johannesburg",
+          "track": "職場／生活微短劇",
+          "level": "B2",
+          "est_minutes": 7,
+          "grammar_ids": [
+            "G07"
+          ],
+          "review_hits": [
+            "compromise"
+          ],
+          "target_words": [
+            "bundle",
+            "perk",
+            "waive"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Hugo",
+              "accent": "en-ZA",
+              "accent_label": "🇿🇦 南非"
+            },
+            "B": {
+              "name": "Alistair",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Alistair, I signed us up for that discount coffee-and-printing plan just now—forty percent off sounds brilliant, is it?",
+              "zh": "Alistair，我剛才把我們簽進那個咖啡加列印優惠方案了——打六折聽起來超划算，對吧？",
+              "emotion_zh": "有點得意又帶點忐忑求認可",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Hang on, Hugo—did you actually check the fine print? Companies love selling a shiny bundle so you stop noticing what you never use.",
+              "zh": "等等喔 Hugo——你真的有看小字條款嗎？廠商最愛推亮晶晶的綁定套餐，好讓你忘記自己根本沒用到的項目。",
+              "emotion_zh": "半開玩笑、眼神犀利吐嘈",
+              "acting_cue_zh": "語速明快，重音放在 fine print 與 shiny bundle，帶輕鬆吐槽感。",
+              "l2_anti_literal_hint": "別直譯成 stop to notice（那會變成「停下來去注意」，意思全反）！stop + V-ing（stop noticing）才是「不再去注意」，後面配 shiny bundle 吐槽打包方案超傳神。"
+            },
+            {
+              "speaker": "A",
+              "en": "Oh dear, don't tell me I've blown the volunteer budget before Saturday's community braai!",
+              "zh": "哎呀，別跟我說週六社區烤肉前我就把志工預算燒光了！",
+              "emotion_zh": "瞬間緊張、語氣微抖",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "No worries yet, mate—we just need to avoid paying for three hundred colour flyers when we only print sixty.",
+              "zh": "先別緊張啦老兄——我們只要避免明明只印六十張，卻傻傻付了三百張彩色傳單的錢就好。",
+              "emotion_zh": "安撫又帶點精明算帳感",
+              "acting_cue_zh": "No worries yet 放軟安撫，three hundred 與 sixty 拉出反差重音。",
+              "l2_anti_literal_hint": "別把「避免付錢」寫成 avoid to pay！記住 avoid 後面永遠接動名詞 V-ing（avoid paying），配澳式口頭禪 No worries yet 安撫緊張的長輩超自然。"
+            },
+            {
+              "speaker": "A",
+              "en": "The sales rep promised a free delivery perk if we kept the tier for six months.",
+              "zh": "業務明明說只要我們續這個方案六個月，就送免費外送福利啊。",
+              "emotion_zh": "急著替自己辯護",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Classic trap—they dangle one tiny perk to keep you locked in. I'm keen as to call them and ask them to waive the early exit fee.",
+              "zh": "經典陷阱——他們丟一個小甜頭把你綁死。我超樂意打去請他們免掉提前解約費。",
+              "emotion_zh": "躍躍欲試、胸有成竹",
+              "acting_cue_zh": "Classic trap 俐落斷句，keen as 語調上揚，waive 吐字清楚。",
+              "l2_anti_literal_hint": "台灣人常說 cancel the fee，但在合約或銀行場景「免除某項費用」道地動詞是 waive the fee；澳式口語 keen as（超樂意）後接不定詞 to call 俐落又在地。"
+            },
+            {
+              "speaker": "A",
+              "en": "If they refuse, should we compromise and downgrade to the basic coffee pass instead?",
+              "zh": "如果他們不肯，我們要不要退一步折衷，改降成基本咖啡卡就好？",
+              "emotion_zh": "冷靜下來提出備案",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Let's remember to cancel the print add-on tonight before the billing cycle resets tomorrow—spot on plan.",
+              "zh": "我們記得今晚就先把列印加購退掉，趁明天帳單週期重算前處理好——這計畫正中紅心。",
+              "emotion_zh": "乾脆拍板、收尾俐落",
+              "acting_cue_zh": "語氣乾脆肯定，remember to cancel 清楚重讀表提醒。",
+              "l2_anti_literal_hint": "這裡用 remember to cancel（記得去做還沒做的事），千萬別跟 remember canceling（記得曾經做過）搞混！搭配 billing cycle resets 道地演繹退訂死線。"
+            }
+          ],
+          "episode_summary": "Hugo 剛簽下看似省四成的咖啡加列印月費套餐，Alistair 拆穿隱藏浪費後決定先爭取免除解約費，並約好今晚帳單重算前退掉多餘加購。",
+          "core_idiom": {
+            "phrase": "keen as",
+            "meaning_zh": "超有興趣、非常樂意（澳式口語）",
+            "example_en": "I'm keen as to call them and ask them to waive the early exit fee.",
+            "example_zh": "我超樂意打去請他們免掉提前解約費。"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "fine print",
+              "meaning_zh": "合約裡藏陷阱的小字條款"
+            },
+            {
+              "phrase": "spot on",
+              "meaning_zh": "完全正確、正中紅心"
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Deal—and next time I'll let you read the fine print before I touch any \"forty percent off\" button!",
+            "zh": "一言為定——下次我按任何「打六折」按鈕前一定先給你過目小字條款！"
+          }
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261228_1": {
+      "_angle_card": {
+        "tension": "通勤族在電車與渡輪上既想抓緊零碎時間滑手機補進度，又渴望留一段不看螢幕的空白緩衝，兩種習慣在有限車程裡天天拉鋸。",
+        "tone": "觀察細膩、帶點都會生活況味的專欄散文"
+      },
+      "title": "Between Stations and Piers: The Quiet Habits That Shape a Morning Ride",
+      "track": "DAILY",
+      "level": "B1",
+      "est_minutes": 11,
+      "register_tone": "都會生活專欄（自然平實）",
+      "grammar_ids": [
+        "G07"
+      ],
+      "review_hits": [
+        "pivotal",
+        "radiator"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Step onto",
+            "a winter tram in Zurich",
+            "or a harbor ferry in Sydney,",
+            "and you will notice",
+            "a silent routine."
+          ],
+          "core_idx": [
+            3
+          ],
+          "lit_zh": "踏上 / 蘇黎世的冬日電車 / 或雪梨的港灣渡輪 / 你就會注意到 / 一個無聲的日常習慣",
+          "nat_zh": "只要踏上蘇黎世的冬日電車或雪梨的港灣渡輪，你就會發現一種無聲的默契。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Regular riders",
+            "rarely chat with strangers,",
+            "yet they follow",
+            "surprisingly consistent habits",
+            "to guard their energy."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "常客們 / 很少跟陌生人聊天 / 但他們遵守 / 驚人一致的習慣 / 來保護自己的精力",
+          "nat_zh": "常搭車的人很少跟陌生人攀談，卻都有一套驚人一致的小習慣來留住體力。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "In cold cities,",
+            "passengers tend to claim",
+            "the seat right above",
+            "the floor radiator",
+            "before opening a single app."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在寒冷的城市 / 乘客往往會搶佔 / 正上方的座位 / 地板暖氣片 / 在打開任何一個 App 之前",
+          "nat_zh": "在天冷的城市裡，乘客在滑手機前，往往會先搶下地板暖氣片正上方的座位。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "On coastal ferries,",
+            "others prefer standing",
+            "on the breezy upper deck",
+            "to clear their heads",
+            "before the workday starts."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在沿海渡輪上 / 其他人偏好站著 / 在有微風的上層甲板 / 來讓頭腦清醒 / 在工作日開始前",
+          "nat_zh": "而在海港渡輪上，另一些人則喜歡站在吹風的上層甲板，上班前先讓腦袋醒一醒。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Still,",
+            "almost every rider faces",
+            "the same quiet dilemma",
+            "once the doors close."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "不過 / 幾乎每位乘客都面臨 / 同一個安靜的兩難 / 一旦車門關上",
+          "nat_zh": "不過，車門一關上，幾乎每個通勤族都會面對同一個安靜的拉鋸。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Checking messages early",
+            "helps people avoid",
+            "feeling overwhelmed",
+            "when they reach their desks."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "提早檢查訊息 / 幫助人們避免 / 感到喘不過氣 / 當他們抵達辦公桌時",
+          "nat_zh": "提早看訊息確實能讓人一到座位不至於被待辦事項淹沒。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Many office workers",
+            "even enjoy clearing",
+            "short emails on the train",
+            "because it creates",
+            "a quick sense of control."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "許多上班族 / 甚至喜歡清掉 / 電車上的簡短郵件 / 因為這帶來 / 一種快速的掌控感",
+          "nat_zh": "很多上班族甚至滿享受在車上先清幾封短訊，因為那會帶來一種立刻掌握節奏的感覺。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "On the other hand,",
+            "staring at a bright screen",
+            "for forty minutes",
+            "stops the brain from",
+            "truly unwinding."
+          ],
+          "core_idx": [
+            1,
+            3
+          ],
+          "lit_zh": "另一方面 / 盯著發亮的螢幕 / 長達四十分鐘 / 阻止大腦 / 真正放鬆下來",
+          "nat_zh": "但反過來看，盯著發亮的螢幕整整四十分鐘，反而讓大腦完全沒辦法真正放鬆。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "That small choice",
+            "plays a pivotal role",
+            "in how the rest of the day",
+            "actually feels."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "那個小選擇 / 扮演關鍵角色 / 在這一天剩下的時間 / 實際上感覺如何",
+          "nat_zh": "這個看似微小的選擇，其實大大左右了你一整天的狀態。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Some commuters",
+            "decide to split the ride",
+            "into two clear halves."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "部分通勤族 / 決定把車程切分 / 成兩個清楚的半段",
+          "nat_zh": "有些通勤族乾脆把這段車程切成上下半場。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "They spend",
+            "the first fifteen minutes",
+            "reviewing notes or podcasts,",
+            "and then put their phones away",
+            "to watch the skyline drift past."
+          ],
+          "core_idx": [
+            0,
+            3
+          ],
+          "lit_zh": "他們花 / 前十五分鐘 / 看筆記或聽播客 / 然後把手機收起來 / 看看天際線飄過",
+          "nat_zh": "前十五分鐘先看筆記或聽 Podcast，接著把手機收起來，純粹看著窗外風景掠過。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Others remember",
+            "bringing a paper paperback",
+            "so they can resist",
+            "endless morning headlines."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "其他人記得 / 帶一本紙本平裝書 / 好讓他們能抵抗 / 沒完沒了的早間新聞標題",
+          "nat_zh": "另一些人則習慣隨手塞一本紙本書，好讓自己躲開滑不完的早報推播。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Neither habit",
+            "is completely right or wrong,",
+            "since every rider",
+            "carries a different workload."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "兩種習慣都不 / 完全對或錯 / 因為每位乘客 / 背負不同的工作量",
+          "nat_zh": "這兩種習慣沒有誰對誰錯，畢竟每個人手上的工作壓力不同。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "What matters",
+            "is noticing whether",
+            "your daily ride",
+            "leaves you drained",
+            "or gives you a quiet anchor."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "重要的是 / 察覺是否 / 你的日常車程 / 讓你精疲力竭 / 或給你一個安靜的錨點",
+          "nat_zh": "重點在於你有沒有察覺，這段車程究竟是把你榨乾，還是成了每天安靜的緩衝點。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "In Tokyo or Taipei,",
+            "many riders choose",
+            "to stand near the doors",
+            "so they can avoid",
+            "feeling boxed in during rush hour."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在東京或台北 / 許多乘客選擇 / 站在車門附近 / 好讓他們能避免 / 尖峰時段感到被困住",
+          "nat_zh": "在東京或台北，不少乘客會選擇靠門站，免得尖峰時段整個人被卡在車廂裡喘不過氣。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Meanwhile,",
+            "ferry regulars in Vancouver",
+            "often enjoy watching",
+            "the morning mist clear",
+            "while sipping a thermos of black coffee."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "同時 / 溫哥華的渡輪常客 / 常喜歡看著 / 晨霧散開 / 一邊啜飲保溫瓶裡的黑咖啡",
+          "nat_zh": "同時，溫哥華的渡輪常客常愛捧著保溫瓶喝黑咖啡，順便看著晨霧慢慢散開。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Trying both approaches",
+            "for a single week",
+            "quickly reveals",
+            "which routine actually protects",
+            "your mood before nine o'clock."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "嘗試兩種做法 / 持續短短一週 / 很快就會顯露 / 哪種日常習慣真正保護 / 你九點前的心情",
+          "nat_zh": "只要把兩種做法各試一週，你很快就會知道哪一套習慣才真的護得住九點前的心情。",
+          "g": [
+            "G07"
+          ]
+        }
+      ],
+      "summary_zh": "電車與渡輪上的通勤族每天都在「先清訊息求安心」與「收起手機留空白」之間拉鋸，真正影響狀態的是有沒有把這段車程變成自己的緩衝。",
+      "highlights": [
+        {
+          "expr": "guard their energy",
+          "lemma": "guard",
+          "pos": "v. phr.",
+          "zh": "守住自己的精力",
+          "collocation": "guard one's energy",
+          "casual_alt": "save their energy",
+          "reason_badge": "職場精力管理高頻搭配",
+          "grammar_node_id": "G07",
+          "why_used_zh": "台灣人常直譯成 protect their power，但英文講保留心神不會用 power；guard one's energy 帶有主動設界線、不讓雜事耗光的畫面，比 save energy 更有意識感。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "tend to claim",
+          "lemma": "tend to",
+          "pos": "v. phr.",
+          "zh": "往往會先佔下",
+          "collocation": "tend to + V",
+          "casual_alt": "usually grab",
+          "reason_badge": "G07 必接 to V 句型",
+          "grammar_node_id": "G07",
+          "why_used_zh": "中文說「傾向佔位子」容易漏掉 to 或誤接 V-ing；tend 後面固定接不定詞 to V，搭配 claim a seat 表示理所當然先佔位，語氣比 take a seat 更生動。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "avoid feeling overwhelmed",
+          "lemma": "avoid",
+          "pos": "v. phr.",
+          "zh": "避免感到喘不過氣",
+          "collocation": "avoid + V-ing",
+          "casual_alt": "not get stressed out",
+          "reason_badge": "G07 avoid 必接 V-ing",
+          "grammar_node_id": "G07",
+          "why_used_zh": "台灣學習者最常把 avoid 寫成 avoid to feel，這在英文裡完全不成立；avoid 後面一律接動名詞 V-ing，搭配 overwhelmed 精準描繪被代辦事項淹沒的壓力。",
+          "roles": [
+            "blocker",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "truly unwinding",
+          "lemma": "unwind",
+          "pos": "v.",
+          "zh": "真正放鬆鬆懈下來",
+          "collocation": "stop the brain from unwinding",
+          "casual_alt": "really relaxing",
+          "reason_badge": "下班放空道地動詞",
+          "grammar_node_id": "G07",
+          "why_used_zh": "中文講放鬆幾乎都只用 relax，但 unwind 原意是把上緊的發條鬆開，拿來形容通勤或下班後把緊繃的神經放掉非常道地，介係詞 from 後固定接 V-ing。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "pivotal role",
+          "lemma": "pivotal",
+          "pos": "adj.",
+          "zh": "關鍵性的角色",
+          "collocation": "play a pivotal role in",
+          "casual_alt": "big part",
+          "reason_badge": "雅思高頻核心搭配",
+          "grammar_node_id": "G01",
+          "why_used_zh": "取代萬年不變的 very important role；play a pivotal role in + V-ing/名詞在新聞與雅思寫作極常見，語氣自然又不浮誇，口語也能用 play a huge part 替代。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "drift past",
+          "lemma": "drift",
+          "pos": "v. phr.",
+          "zh": "緩緩掠過、飄過",
+          "collocation": "watch the skyline drift past",
+          "casual_alt": "go by slowly",
+          "reason_badge": "畫面感極強的動詞短語",
+          "grammar_node_id": "G01",
+          "why_used_zh": "若直譯成 see the buildings pass by 會略顯呆板；drift past 帶出電車滑行、思緒放空的輕盈節奏，且感官動詞 watch 後直接接原形動詞 drift 構成受詞補語。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "quiet anchor",
+          "lemma": "anchor",
+          "pos": "n.",
+          "zh": "讓人定下心的錨點",
+          "collocation": "give someone a quiet anchor",
+          "casual_alt": "calm routine",
+          "reason_badge": "心理穩定感隱喻",
+          "grammar_node_id": "G01",
+          "why_used_zh": "英文常用 anchor 形容忙碌生活中把人穩住的固定小儀式，比直譯成 a calm point 自然許多，搭配 leaves you drained 形成鮮明的對比收尾。",
+          "roles": [
+            "glossary"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你通勤時會先滑手機清訊息，還是刻意收起手機放空？為什麼？",
+      "read_to_speak_starter": "On my commute, I usually avoid [你不想做的事] and prefer [你偏好的習慣] because [實際原因].",
+      "read_to_speak_anti_literal_zh": "別直譯成 I avoid to check phone because it makes my brain tired；直接套 avoid + V-ing 與 stop my brain from unwinding，語感立刻變母語者。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I usually split the ride in half. I clear urgent chats first, then put my phone away to unwind.",
+          "moves": [
+            "直覺立場",
+            "生活做法"
+          ]
+        },
+        "exam": {
+          "en": "While clearing short emails on the train helps commuters avoid feeling overwhelmed at work, staring at a screen all morning stops the brain from truly unwinding. Splitting the ride therefore plays a pivotal role in keeping daily energy steady.",
+          "used_collocations": [
+            "avoid feeling overwhelmed",
+            "plays a pivotal role"
+          ],
+          "moves": [
+            "讓步對比",
+            "機制分析",
+            "結論收束"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why do some commuters split their morning ride into two halves?",
+          "options": [
+            "To balance catching up on tasks with giving their minds a break",
+            "Because mobile reception drops halfway across the harbor",
+            "To finish reading an entire paperback before work",
+            "Because seats near the floor radiator are only free for fifteen minutes"
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 10,
+          "evidence_quote": "They spend the first fifteen minutes reviewing notes or podcasts, and then put their phones away to watch the skyline drift past.",
+          "logic_explanation_zh": "第三段指出前 15 分鐘看筆記或聽播客，後半段收起手機看風景，就是在效率與放空之間抓平衡。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What downside of checking screens during a forty-minute ride does the author mention?",
+          "options": [
+            "It makes commuters miss their stop more often",
+            "It prevents the brain from genuinely relaxing",
+            "It annoys nearby passengers on quiet trams",
+            "It wastes phone battery before the workday begins"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "On the other hand, staring at a bright screen for forty minutes stops the brain from truly unwinding.",
+          "logic_explanation_zh": "第二段末句明確提到盯著亮螢幕四十分鐘會阻礙大腦真正放鬆（stops the brain from truly unwinding）。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What is the author's overall stance on commuting habits?",
+          "options": [
+            "Phone use should be banned on morning ferries and trams",
+            "Reading paperbacks is always superior to listening to podcasts",
+            "No single habit fits everyone; awareness of its effect matters most",
+            "Checking work emails before arriving is essential for control"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 12,
+          "evidence_quote": "Neither habit is completely right or wrong, since every rider carries a different workload.",
+          "logic_explanation_zh": "末段強調兩種習慣無絕對對錯，重點是察覺它讓你精疲力竭還是成為安靜的緩衝點。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "#G07不定詞與動名詞",
+          "formula": "V-ing (主詞) + helps sb avoid + V-ing",
+          "core_trunk_en": "Checking messages early helps people avoid feeling overwhelmed.",
+          "core_trunk_zh": "提早看訊息幫助人們避免感到喘不過氣。",
+          "sentence_evolution": {
+            "basic_version": "People check messages early, and they do not feel stressed at work.",
+            "mid_version": "Checking messages early helps people stay calm when they arrive at their desks.",
+            "upgrade_steps_zh": [
+              "把兩句並列改成動名詞 Checking 當主詞，再用 when 子句收斂時間點",
+              "換成 avoid + V-ing（avoid feeling overwhelmed），精準點出防禦壓力的因果感"
+            ],
+            "word_order_restore_zh": "中文常說「如果提早看訊息就不會壓力大」，英文直接把動作變動名詞當主詞更俐落。"
+          },
+          "chunks": [
+            {
+              "en": "Checking messages early",
+              "zh": "提早看訊息（動名詞主詞）",
+              "role": "core"
+            },
+            {
+              "en": "helps people avoid",
+              "zh": "幫助人們避免",
+              "role": "core"
+            },
+            {
+              "en": "feeling overwhelmed",
+              "zh": "感到喘不過氣（avoid 後接 V-ing）",
+              "role": "modifier"
+            },
+            {
+              "en": "when they reach their desks.",
+              "zh": "在抵達座位時",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "用動名詞開頭把「一件事」直接當主詞，省去冗長的 If people check...，後面再接 avoid + V-ing 是多益與雅思最常考的動詞搭配組合。",
+          "anti_literal_tip_zh": "台灣人寫「避免覺得壓力大」十次有八次寫成 avoid to feel stressed！記住 avoid 後面只吃 V-ing，且 overwhelmed 比 stressed 更能演出待辦事項排山倒海的畫面。",
+          "grammar_tip_zh": "avoid / enjoy / finish / mind 等動詞後方一律接 V-ing，不可接 to V。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "Preparing an agenda early helps the team avoid wasting ten minutes at the start.",
+              "zh": "提早準備議程能幫團隊避免開頭白白浪費十分鐘。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 7,
+          "grammar_tag": "#G07不定詞與動名詞",
+          "formula": "V-ing (主詞) + stops + O + from + V-ing",
+          "core_trunk_en": "Staring at a bright screen stops the brain from truly unwinding.",
+          "core_trunk_zh": "盯著亮螢幕阻止大腦真正放鬆。",
+          "sentence_evolution": {
+            "basic_version": "People stare at a screen for forty minutes, so their brains cannot relax.",
+            "mid_version": "Staring at a bright screen for forty minutes makes it hard for the brain to relax.",
+            "upgrade_steps_zh": [
+              "用動名詞片語 Staring at... 取代完整主詞子句，讓因果更緊湊",
+              "升級為 stops the brain from truly unwinding，用介係詞 from + V-ing 強化阻斷感"
+            ],
+            "word_order_restore_zh": "中文習慣先講「人盯著螢幕」，英文直接把「盯螢幕這件事」當主詞去「阻止大腦」。"
+          },
+          "chunks": [
+            {
+              "en": "On the other hand,",
+              "zh": "另一方面（轉折）",
+              "role": "connector"
+            },
+            {
+              "en": "staring at a bright screen for forty minutes",
+              "zh": "盯著亮螢幕四十分鐘",
+              "role": "core"
+            },
+            {
+              "en": "stops the brain from",
+              "zh": "阻止大腦去…",
+              "role": "core"
+            },
+            {
+              "en": "truly unwinding.",
+              "zh": "真正放鬆下來",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "stop / prevent / keep + 受詞 + from + V-ing 是評論正反面時最俐落的句型，搭配 On the other hand 直接把雙面拉鋸的張力拉滿。",
+          "anti_literal_tip_zh": "別直譯成 makes the brain cannot relax（連用兩個動詞直接犯錯）！只要想表達「讓某人／某物沒辦法做某事」，套 stop + O + from + V-ing 零失誤。",
+          "grammar_tip_zh": "介係詞 from 後面一定要接名詞或動名詞（unwinding），副詞 truly 放在 V-ing 前修飾。",
+          "portable_examples": [
+            {
+              "scene": "生活",
+              "en": "Checking work chats after dinner stops me from truly unwinding.",
+              "zh": "晚飯後還在看工作訊息會讓我根本沒辦法好好放鬆。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 10,
+          "grammar_tag": "#G07不定詞與動名詞",
+          "formula": "spend + 時間 + V-ing, and then + V + to V (目的)",
+          "core_trunk_en": "They spend the first fifteen minutes reviewing notes, and then put their phones away to watch the skyline.",
+          "core_trunk_zh": "他們花前十五分鐘看筆記，接著收起手機看窗外風景。",
+          "sentence_evolution": {
+            "basic_version": "They review notes for fifteen minutes, and after that they put away their phones and look outside.",
+            "mid_version": "They spend fifteen minutes reviewing notes before putting their phones away to look outside.",
+            "upgrade_steps_zh": [
+              "改用 spend + 時間 + V-ing 整合時間與動作，擺脫流水帳感",
+              "結尾換成 to watch the skyline drift past，用不定詞表目的並補上畫面感"
+            ],
+            "word_order_restore_zh": "同一句內同時對照了 spend + V-ing（正在做的事）與 to watch（收起手機的目的）。"
+          },
+          "chunks": [
+            {
+              "en": "They spend the first fifteen minutes",
+              "zh": "他們花前十五分鐘",
+              "role": "core"
+            },
+            {
+              "en": "reviewing notes or podcasts,",
+              "zh": "看筆記或聽播客",
+              "role": "modifier"
+            },
+            {
+              "en": "and then put their phones away",
+              "zh": "接著把手機收起來",
+              "role": "core"
+            },
+            {
+              "en": "to watch the skyline drift past.",
+              "zh": "好看天際線緩緩掠過",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "同一句示範兩種非限定動詞分工：spend 後接 V-ing（reviewing）表花時間做的事，to watch 則表「收手機的目的」，節奏乾淨俐落。",
+          "anti_literal_tip_zh": "台灣人常把 spend time 寫成 spend fifteen minutes to review，這是高頻錯題！記住「花時間做某事」一律是 spend + 時間 + V-ing，不要加 to。",
+          "grammar_tip_zh": "watch + O + 原形動詞（drift）表看見整個過程，這裡不加 to。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "I spend twenty minutes stretching, and then sit by the window to drink my coffee.",
+              "zh": "我會先花二十分鐘伸展，然後坐到窗邊喝咖啡。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 5,
+          "prompt_zh": "提早看訊息確實能讓人一到座位不至於被待辦事項淹沒。",
+          "scaffold_en": "___ helps people ___ when they reach their desks.",
+          "answer_en": "Checking messages early helps people avoid feeling overwhelmed when they reach their desks.",
+          "key_chunks": [
+            "Checking messages early",
+            "avoid feeling overwhelmed"
+          ],
+          "grammar_id": "G07",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 7,
+          "prompt_zh": "但反過來看，盯著發亮的螢幕整整四十分鐘，反而讓大腦完全沒辦法真正放鬆。",
+          "scaffold_en": "On the other hand, ___ for forty minutes ___.",
+          "answer_en": "On the other hand, staring at a bright screen for forty minutes stops the brain from truly unwinding.",
+          "key_chunks": [
+            "staring at a bright screen",
+            "stops the brain from truly unwinding"
+          ],
+          "grammar_id": "G07",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 2,
+          "prompt_zh": "在天冷的城市裡，乘客在滑手機前，往往會先搶下地板暖氣片正上方的座位。",
+          "scaffold_en": null,
+          "answer_en": "In cold cities, passengers tend to claim the seat right above the floor radiator before opening a single app.",
+          "key_chunks": [
+            "tend to claim",
+            "the floor radiator",
+            "before opening a single app"
+          ],
+          "grammar_id": "G07",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "strategy_flash": {
+        "strategy_card_id": "I-R-01",
+        "items": [
+          {
+            "q_id": "F1",
+            "stem": "According to the passage, passengers in cold cities always check their apps before choosing a seat.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 1,
+            "trap_type": "opposite",
+            "explain_zh": "原文第一段寫的是 before opening a single app（開 App 之前先搶暖氣座），題幹把順序反過來寫成先開 App 再選位，屬於明確矛盾，選 FALSE。"
+          },
+          {
+            "q_id": "F2",
+            "stem": "The author believes commuters who read paperbacks are more productive at work than podcast listeners.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 2,
+            "trap_type": "not_given_overreach",
+            "explain_zh": "文章有提到有人聽播客、有人帶紙本書躲新聞推播，但完全沒比較哪一種人的「工作效率」更高，這屬於腦補比較，務必選 NOT GIVEN。"
+          },
+          {
+            "q_id": "F3",
+            "stem": "Dealing with brief emails during the train ride can give workers an immediate feeling of being in charge.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 0,
+            "trap_type": "paraphrase",
+            "explain_zh": "原文 clearing short emails 與 a quick sense of control 對應題幹 brief emails 與 being in charge，屬同義改寫，選 TRUE。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Step onto a winter tram in Zurich or a harbor ferry in Sydney, and you will notice a silent routine. Regular riders rarely chat with strangers, yet they follow surprisingly consistent habits to guard their energy. In cold cities, passengers tend to claim the seat right above the floor radiator before opening a single app. On coastal ferries, others prefer standing on the breezy upper deck to clear their heads before the workday starts.",
+          "zh": "只要踏上蘇黎世的冬日電車或雪梨的港灣渡輪，你就會發現一種無聲的默契。常搭車的人很少跟陌生人攀談，卻都有一套驚人一致的小習慣來留住體力。在天冷的城市裡，乘客在滑手機前，往往會先搶下地板暖氣片正上方的座位。而在海港渡輪上，另一些人則喜歡站在吹風的上層甲板，上班前先讓腦袋醒一醒。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Still, almost every rider faces the same quiet dilemma once the doors close. Checking messages early helps people avoid feeling overwhelmed when they reach their desks. Many office workers even enjoy clearing short emails on the train because it creates a quick sense of control. On the other hand, staring at a bright screen for forty minutes stops the brain from truly unwinding.",
+          "zh": "不過，車門一關上，幾乎每個通勤族都會面對同一個安靜的拉鋸。提早看訊息確實能讓人一到座位不至於被待辦事項淹沒。很多上班族甚至滿享受在車上先清幾封短訊，因為那會帶來一種立刻掌握節奏的感覺。但反過來看，盯著發亮的螢幕整整四十分鐘，反而讓大腦完全沒辦法真正放鬆。"
+        },
+        {
+          "p_id": "p3",
+          "text": "That small choice plays a pivotal role in how the rest of the day actually feels. Some commuters decide to split the ride into two clear halves. They spend the first fifteen minutes reviewing notes or podcasts, and then put their phones away to watch the skyline drift past. Others remember bringing a paper paperback so they can resist endless morning headlines.",
+          "zh": "這個看似微小的選擇，其實大大左右了你一整天的狀態。有些通勤族乾脆把這段車程切成上下半場。前十五分鐘先看筆記或聽 Podcast，接著把手機收起來，純粹看著窗外風景掠過。另一些人則習慣隨手塞一本紙本書，好讓自己躲開滑不完的早報推播。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Neither habit is completely right or wrong, since every rider carries a different workload. What matters is noticing whether your daily ride leaves you drained or gives you a quiet anchor. In Tokyo or Taipei, many riders choose to stand near the doors so they can avoid feeling boxed in during rush hour. Meanwhile, ferry regulars in Vancouver often enjoy watching the morning mist clear while sipping a thermos of black coffee. Trying both approaches for a single week quickly reveals which routine actually protects your mood before nine o'clock.",
+          "zh": "這兩種習慣沒有誰對誰錯，畢竟每個人手上的工作壓力不同。重點在於你有沒有察覺，這段車程究竟是把你榨乾，還是成了每天安靜的緩衝點。在東京或台北，不少乘客會選擇靠門站，免得尖峰時段整個人被卡在車廂裡喘不過氣。同時，溫哥華的渡輪常客常愛捧著保溫瓶喝黑咖啡，順便看著晨霧慢慢散開。只要把兩種做法各試一週，你很快就會知道哪一套習慣才真的護得住九點前的心情。"
+        }
+      ],
+      "word_count": 289,
+      "vocab_glossary": [
+        {
+          "t": "guard their energy",
+          "l": "guard",
+          "pos": "v. phr.",
+          "zh": "守住自己的精力",
+          "hl": 1
+        },
+        {
+          "t": "tend to claim",
+          "l": "tend to",
+          "pos": "v. phr.",
+          "zh": "往往會先佔下",
+          "hl": 1
+        },
+        {
+          "t": "avoid feeling overwhelmed",
+          "l": "avoid",
+          "pos": "v. phr.",
+          "zh": "避免感到喘不過氣",
+          "hl": 1
+        },
+        {
+          "t": "truly unwinding",
+          "l": "unwind",
+          "pos": "v.",
+          "zh": "真正放鬆鬆懈下來",
+          "hl": 1
+        },
+        {
+          "t": "drift past",
+          "l": "drift",
+          "pos": "v. phr.",
+          "zh": "緩緩掠過、飄過",
+          "hl": 1
+        },
+        {
+          "t": "quiet anchor",
+          "l": "anchor",
+          "pos": "n.",
+          "zh": "讓人定下心的錨點",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261228_2": {
+      "_angle_card": {
+        "tension": "客戶總在專案中段輕描淡寫地加一項「小調整」卻不提加價，背後其實是行為經濟學的免費心理與沉沒成本效應在作祟；專案團隊得在不撕破臉的前提下把範圍邊界立回來。",
+        "tone": "冷靜分析、具雅思學術評論感與職場實戰洞察"
+      },
+      "title": "The Psychology of One Small Tweak: Why Clients Expect Extras Without Expanding the Budget",
+      "track": "IELTS",
+      "level": "B2",
+      "est_minutes": 14,
+      "register_tone": "雅思職場行為經濟學評論",
+      "grammar_ids": [
+        "G01"
+      ],
+      "review_hits": [
+        "occupy",
+        "punctual"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Halfway through a project,",
+            "a polite email often arrives",
+            "asking for \"just one small tweak\"",
+            "while leaving the original fee",
+            "completely untouched."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在專案進行到一半時 / 一封禮貌的郵件常會寄來 / 要求「只是一個小微調」 / 同時讓原本的費用 / 完全不動",
+          "nat_zh": "專案跑到一半，信箱常會跳出一封客氣的信，說只是「順便微調一下」，但原本報價卻隻字不提。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "To outside observers,",
+            "such requests look like",
+            "calculated attempts",
+            "to squeeze free labor",
+            "from a contractor."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "對局外人來說 / 這類要求看起來像 / 精心算計的企圖 / 想榨取免費勞力 / 從承包商身上",
+          "nat_zh": "旁人看來，這類要求很像甲方刻意想從外包團隊身上多拗免費工時。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Behavioral economists,",
+            "however,",
+            "find this pattern",
+            "far less cynical",
+            "than it first appears."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "行為經濟學家 / 然而 / 發現這個模式 / 遠比看起來沒那麼算計 / 比它起初呈現的樣子",
+          "nat_zh": "不過行為經濟學家卻認為，這種現象背後的動機其實沒表面上那麼工於心計。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "One explanation",
+            "lies in mental accounting,",
+            "a bias that makes buyers",
+            "treat an agreed contract",
+            "as a closed financial container."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "一個解釋 / 在於心理帳戶 / 這種偏誤讓買家 / 把談好的合約視為 / 一個封閉的財務容器",
+          "nat_zh": "其中一個原因叫做心理帳戶——這種偏誤會讓客戶把簽好的合約當成一個已經封口的預算盒子。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Once a client approves",
+            "the initial quote,",
+            "any fresh request",
+            "feels psychologically separate",
+            "from actual production hours."
+          ],
+          "core_idx": [
+            2,
+            3
+          ],
+          "lit_zh": "一旦客戶核准 / 最初的報價 / 任何新要求 / 在心理上感覺獨立 / 與實際製作工時脫鉤",
+          "nat_zh": "只要最初報價一簽下去，之後冒出來的新想法在客戶腦中就會跟實際工時脫鉤。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Because digital edits",
+            "occupy no physical shelf space,",
+            "decision-makers easily assume",
+            "they cost almost nothing",
+            "to assemble."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "因為數位修改 / 不佔據任何實體架上空間 / 決策者很容易假設 / 它們幾乎零成本 / 就能組裝完成",
+          "nat_zh": "加上數位檔案的修改不像實體貨物那樣佔空間，決策者更容易直覺以為改一下根本沒成本。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At the same time,",
+            "many consultants stay silent",
+            "because they fear",
+            "a blunt refusal will leave",
+            "the relationship tense."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "同時 / 許多顧問保持沉默 / 因為他們擔心 / 直白拒絕會讓 / 雙方關係陷入緊繃",
+          "nat_zh": "與此同時，許多顧問選擇吞下去，只因為怕一口回絕會把合作氣氛弄僵。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Yet saying yes to every favor",
+            "rarely keeps a project",
+            "punctual or profitable."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "然而對每個順手幫忙都說好 / 很少能讓專案保持 / 準時或有利潤",
+          "nat_zh": "但對每個「順便幫忙」都點頭，幾乎不可能讓專案既準時交件又保住利潤。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Small additions",
+            "quietly consume",
+            "the schedule buffer",
+            "meant for testing",
+            "and quality checks."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "小小的追加 / 悄悄消耗掉 / 時程緩衝 / 原本留給測試 / 與品質檢查的",
+          "nat_zh": "零星追加的需求會默默吃掉原本留給測試與品管的緩衝時間。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Experienced account leads",
+            "therefore avoid flat \"no\" replies",
+            "and instead make",
+            "the trade-off visible",
+            "in plain terms."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "有經驗的專案窗口 / 因此避免生硬的「不」字回覆 / 而是讓 / 其中的取捨變得可見 / 用淺白的話說清楚",
+          "nat_zh": "因此老練的窗口不會硬邦邦說「不行」，而是把背後的取捨直接攤在檯面上。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "They might offer",
+            "to swap an existing feature",
+            "out of the current phase",
+            "or price the extra task",
+            "as a separate add-on."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "他們可能會提議 / 替換掉一項既有功能 / 移出目前階段 / 或為額外任務報價 / 當作獨立加購項",
+          "nat_zh": "他們會提議把現階段另一項功能先往後移，或是把新需求單獨列成加購項目報價。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Framing the reply",
+            "as a choice rather than a wall",
+            "keeps clients feeling respected",
+            "while protecting",
+            "the team's core capacity."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "把回覆包裝成 / 一個選擇題而非一堵牆 / 讓客戶持續感到受尊重 / 同時保護 / 團隊的核心產能",
+          "nat_zh": "把推託轉化成選擇題而不是一堵死牆，既顧住客戶面子，也守住團隊的核心產能。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "In practice,",
+            "most reasonable clients",
+            "find clear options",
+            "far more trustworthy",
+            "than vague promises that later slip."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在實務上 / 多數講理的客戶 / 覺得清楚的選項 / 遠比值得信賴 / 事後會跳票的含糊承諾",
+          "nat_zh": "實務上，多數講理的客戶其實覺得把選項攤開來談，遠比先含糊答應再跳票更值得信任。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "A tactful boundary,",
+            "set early and calmly,",
+            "turns awkward pushback",
+            "into routine project hygiene."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "一條有分寸的界線 / 提早且冷靜地立下 / 把尷尬的推託 / 轉化成例行的專案管理常態",
+          "nat_zh": "一條提早且平靜立好的分寸界線，能把原本尷尬的拒絕變成再正常不過的專案常態。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Behavioral research also shows",
+            "that naming a hidden cost early",
+            "makes people evaluate",
+            "each extra request",
+            "far more realistically."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "行為研究也顯示 / 提早說出隱藏成本 / 會讓人們評估 / 每一項額外要求 / 遠更務實得多",
+          "nat_zh": "行為研究也發現，只要提早把隱藏成本點出來，對方評估每項額外需求時就會務實得多。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "When a team lists",
+            "the exact engineering hours",
+            "required for a new dashboard filter,",
+            "clients immediately see",
+            "the request as real labor."
+          ],
+          "core_idx": [
+            3
+          ],
+          "lit_zh": "當團隊列出 / 確切的工程工時 / 新增儀表板篩選器所需的 / 客戶立刻看出 / 這個要求是真實勞力",
+          "nat_zh": "當團隊把新增一個報表篩選器所需的確切工時列出來，客戶立刻會意識到那是實打實的人力。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p5",
+          "chunks": [
+            "Another practical safeguard",
+            "is building a formal change log",
+            "into the kick-off document",
+            "before any design work begins."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "另一個實務防線 / 是建立正式的變更紀錄表 / 放進啟動文件裡 / 在任何設計工作開始之前",
+          "nat_zh": "另一個實務防線，是在設計還沒開工前就把正式的變更紀錄表寫進啟動文件裡。",
+          "g": [
+            "G07"
+          ]
+        },
+        {
+          "p": "p5",
+          "chunks": [
+            "That simple step",
+            "keeps small revisions visible",
+            "across the entire quarter",
+            "rather than buried",
+            "inside scattered chat threads."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "那個簡單步驟 / 讓微小修改保持可見 / 橫跨整個季度 / 而不是被埋沒 / 在零散的聊天串裡",
+          "nat_zh": "這個簡單的步驟能讓整季的零星修改攤在陽光下，不會被埋在零散的聊天紀錄裡。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p5",
+          "chunks": [
+            "Over time,",
+            "clients who experience",
+            "predictable billing rules",
+            "often find the partnership",
+            "much easier to renew."
+          ],
+          "core_idx": [
+            1,
+            3
+          ],
+          "lit_zh": "久而久之 / 經歷過 / 可預測計費規則的客戶 / 常覺得這段合作關係 / 更容易續約",
+          "nat_zh": "久而久之，習慣了透明計費規則的客戶，反而會覺得這段合作關係更讓人放心續約。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p5",
+          "chunks": [
+            "After all,",
+            "clear rules do not make",
+            "a working relationship cold;",
+            "they keep both sides",
+            "focused on the outcomes that matter."
+          ],
+          "core_idx": [
+            1,
+            3
+          ],
+          "lit_zh": "畢竟 / 清楚的規則不會讓 / 工作關係變得冰冷 / 它們讓雙方保持 / 專注在真正重要的成果上",
+          "nat_zh": "畢竟，把規則講清楚並不會讓合作變冷漠，反而能讓雙方都專心把真正重要的成果做好。",
+          "g": [
+            "G01"
+          ]
+        }
+      ],
+      "summary_zh": "客戶愛在專案中段免費加需求多半源自心理帳戶與數位無形偏誤；老練團隊不硬碰硬，而是用「置換功能或單獨加購」的選擇題優雅守住預算與交期。",
+      "highlights": [
+        {
+          "expr": "leaving the original fee completely untouched",
+          "lemma": "leave",
+          "pos": "v. phr.",
+          "zh": "讓原本報價完全不動",
+          "collocation": "leave + O + untouched",
+          "casual_alt": "not changing the price at all",
+          "reason_badge": "G01 受詞補語高分句",
+          "grammar_node_id": "G01",
+          "why_used_zh": "台灣人常直譯成 making the fee not change，既冗長又生硬；用 leave + 受詞 + 過去分詞 untouched，一個補語就把「隻字未改、原封不動」的無奈精準立起來。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "mental accounting",
+          "lemma": "mental accounting",
+          "pos": "n. phr.",
+          "zh": "心理帳戶（行為經濟學）",
+          "collocation": "lies in mental accounting",
+          "casual_alt": "how people separate money in their heads",
+          "reason_badge": "雅思社科高頻概念",
+          "grammar_node_id": "G01",
+          "why_used_zh": "行為經濟學經典術語，指人會把錢分裝在腦中不同盒子裡看待；在雅思閱讀與寫作討論消費或專案預算心理時直接引用，專業度立刻跳一階。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "leave the relationship tense",
+          "lemma": "leave",
+          "pos": "v. phr.",
+          "zh": "讓雙方關係陷入緊繃",
+          "collocation": "leave + O + adj.",
+          "casual_alt": "make things awkward between them",
+          "reason_badge": "G01 leave+受詞+形容詞",
+          "grammar_node_id": "G01",
+          "why_used_zh": "中文說「讓關係變尷尬」常只會用 make it bad；用 leave + 關係 + tense（形容詞補語），精準描繪拒絕之後殘留下來的緊繃餘波，職場書信極實用。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "schedule buffer",
+          "lemma": "buffer",
+          "pos": "n. phr.",
+          "zh": "時程緩衝空間",
+          "collocation": "consume the schedule buffer",
+          "casual_alt": "extra time",
+          "reason_badge": "專案管理必備詞彙",
+          "grammar_node_id": "G01",
+          "why_used_zh": "比直譯成 extra spare time 專業許多；專案排程預留來防突發狀況的空間英文固定叫 buffer，搭配 consume 就能畫面化呈現緩衝被悄悄吃光的過程。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "make the trade-off visible",
+          "lemma": "trade-off",
+          "pos": "v. phr.",
+          "zh": "把背後的取捨攤在檯面上",
+          "collocation": "make + O + visible",
+          "casual_alt": "show what has to give",
+          "reason_badge": "G01 談判必殺句型",
+          "grammar_node_id": "G01",
+          "why_used_zh": "別直譯成 let clients see the exchange；make the trade-off visible 用「S + make + O + 形容詞補語」俐落表達把成本與時程的交換條件說清楚，談判超好用。",
+          "roles": [
+            "blocker",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "keeps clients feeling respected",
+          "lemma": "keep",
+          "pos": "v. phr.",
+          "zh": "讓客戶持續感到受尊重",
+          "collocation": "keep + O + V-ing",
+          "casual_alt": "helps clients feel heard",
+          "reason_badge": "G01 keep+受詞+分詞補語",
+          "grammar_node_id": "G01",
+          "why_used_zh": "台灣人容易寫成 keep clients feel respected（忘記加 -ing 或連用原形動詞）；keep 後面要表達某人持續處於某種感受，必須用現在分詞 feeling 當補語。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "tactful boundary",
+          "lemma": "tactful",
+          "pos": "n. phr.",
+          "zh": "有分寸的委婉界線",
+          "collocation": "set a tactful boundary",
+          "casual_alt": "polite limit",
+          "reason_badge": "高情商職場形容詞",
+          "grammar_node_id": "G01",
+          "why_used_zh": "polite 只代表客氣，tactful 則是「懂讀空氣、不傷和氣又能把話講清楚」的高情商委婉；在描述對客戶說不或給負面回饋時最貼切。",
+          "roles": [
+            "glossary"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果客戶在專案中途臨時加需求又不願加預算，你會怎麼委婉把界線立好？",
+      "read_to_speak_starter": "Instead of saying a flat no, I would make [取捨條件] visible and offer [兩種具體選項] so we keep [專案目標].",
+      "read_to_speak_anti_literal_zh": "別直譯成 I tell the client we cannot do it for free because no time；改用 make the trade-off visible 與 keep the project punctual，一秒聽起來像資深 PM。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I never just say no. I lay out two clear choices so the client picks what matters most.",
+          "moves": [
+            "直接做法",
+            "背後邏輯"
+          ]
+        },
+        "exam": {
+          "en": "Although refusing extra requests bluntly can leave the relationship tense, experienced leads make the trade-off visible by offering a feature swap or a paid add-on. This tactful boundary keeps clients feeling respected while keeping the project punctual.",
+          "used_collocations": [
+            "leave the relationship tense",
+            "make the trade-off visible"
+          ],
+          "moves": [
+            "讓步前提",
+            "核心策略",
+            "雙贏結果"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Behavioral economists argue that clients who request free extras are usually acting out of deliberate dishonesty.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "Behavioral economists, however, find this pattern far less cynical than it first appears.",
+          "logic_explanation_zh": "第一段末句明說行為經濟學家認為這種模式遠沒表面上那麼算計（far less cynical），與題幹「蓄意不誠實」直接相反，選 FALSE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "Why do decision-makers often underestimate the cost of digital revisions?",
+          "options": [
+            "Software tools automatically complete most edits in seconds",
+            "Digital changes take up no physical space, making the effort feel invisible",
+            "Consultants usually advertise unlimited free revisions in their contracts",
+            "Testing and quality checks are handled by a separate budget"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "Because digital edits occupy no physical shelf space, decision-makers easily assume they cost almost nothing to assemble.",
+          "logic_explanation_zh": "第二段指出數位修改不佔實體架上空間（occupy no physical shelf space），讓決策者誤以為幾乎零成本。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "TFNG",
+          "question": "Offering a paid add-on generates higher long-term revenue than swapping out an existing feature.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 10,
+          "evidence_quote": "They might offer to swap an existing feature out of the current phase or price the extra task as a separate add-on.",
+          "logic_explanation_zh": "文章將「置換既有功能」與「單獨列為加購項」並列為兩種選項，完全沒有比較哪一種帶來的長期營收更高，選 NOT GIVEN。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 0,
+          "grammar_tag": "#G01受詞補語",
+          "formula": "while leaving + O + OC (p.p.)",
+          "core_trunk_en": "A polite email often arrives while leaving the original fee untouched.",
+          "core_trunk_zh": "一封客氣的信常會寄來，同時讓原本報價原封不動。",
+          "sentence_evolution": {
+            "basic_version": "A polite email arrives halfway through a project, and the client does not change the original fee.",
+            "mid_version": "Halfway through a project, a polite email asks for one small tweak, yet the original fee stays untouched.",
+            "upgrade_steps_zh": [
+              "把時間背景提前到句首，並用分詞 asking for 收斂信件內容",
+              "把並列句升級為 while leaving + O + untouched（受詞補語），強化「一邊加需求、一邊不加價」的反差"
+            ],
+            "word_order_restore_zh": "中文會分兩句講「要求微調，但費用沒改」，英文用 while leaving + O + p.p. 一口氣收完。"
+          },
+          "chunks": [
+            {
+              "en": "Halfway through a project,",
+              "zh": "在專案進行到一半時",
+              "role": "modifier"
+            },
+            {
+              "en": "a polite email often arrives",
+              "zh": "一封禮貌的郵件常會寄來",
+              "role": "core"
+            },
+            {
+              "en": "asking for \"just one small tweak\"",
+              "zh": "要求「只是一個小微調」",
+              "role": "modifier"
+            },
+            {
+              "en": "while leaving the original fee completely untouched.",
+              "zh": "同時讓原本報價完全不動",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "一個句子同時示範現在分詞（asking）與 leave + 受詞 + 過去分詞補語（untouched），讀起來節奏俐落且帶有微妙反諷。",
+          "anti_literal_tip_zh": "台灣人寫「不改變原價」常寫成 and not change the fee（缺助動詞或語氣平淡）；改用 while leaving the original fee completely untouched，立刻有《經濟學人》評論味。",
+          "grammar_tip_zh": "leave + O + p.p. 表示「使受詞處於被…的狀態」，untouched 表「未被動過的」。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "The revised plan added two deadlines while leaving the staffing budget completely untouched.",
+              "zh": "新版計畫多加了兩個死線，但人力預算卻完全沒動。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 7,
+          "grammar_tag": "#G01受詞補語",
+          "formula": "V-ing (主詞) + keeps + O + adj. (OC)",
+          "core_trunk_en": "Saying yes rarely keeps a project punctual or profitable.",
+          "core_trunk_zh": "逢求必應很少能讓專案保持準時或有利潤。",
+          "sentence_evolution": {
+            "basic_version": "If you say yes to every favor, the project is rarely on time and rarely makes money.",
+            "mid_version": "Saying yes to every favor makes it difficult for a project to stay on time or profitable.",
+            "upgrade_steps_zh": [
+              "用動名詞 Saying yes 當主詞取代冗長的 If 條件句",
+              "精簡成 keeps a project punctual or profitable，以兩個並列形容詞當受詞補語"
+            ],
+            "word_order_restore_zh": "英文用 keep + O + 形容詞 直接把「維持某狀態」壓進一個核心動詞裡。"
+          },
+          "chunks": [
+            {
+              "en": "Yet saying yes to every favor",
+              "zh": "然而對每個順手幫忙都說好",
+              "role": "core"
+            },
+            {
+              "en": "rarely keeps a project",
+              "zh": "很少能讓一個專案保持",
+              "role": "core"
+            },
+            {
+              "en": "punctual or profitable.",
+              "zh": "準時或有利潤（受詞補語）",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "不到十個字就把商業邏輯講透，punctual 與 profitable 頭韻對仗（alliteration），在簡報或寫作收斂論點時特別有力。",
+          "anti_literal_tip_zh": "別直譯成 lets a project can be on time（let 後面不能接 can）！想表達「讓專案維持準時又賺錢」，直接用 keeps a project punctual or profitable。",
+          "grammar_tip_zh": "keep + O + adj. 是最經典的第五句型（S + V + O + OC），形容詞直接說明受詞狀態。",
+          "portable_examples": [
+            {
+              "scene": "管理",
+              "en": "Weekly check-ins keep the launch punctual and transparent.",
+              "zh": "每週例行對齊能讓上線進度既準時又透明。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 12,
+          "grammar_tag": "#G01受詞補語",
+          "formula": "S + find + O + OC (adj.) + than ...",
+          "core_trunk_en": "Most reasonable clients find clear options far more trustworthy.",
+          "core_trunk_zh": "多數講理的客戶覺得清楚的選項遠更值得信賴。",
+          "sentence_evolution": {
+            "basic_version": "Most reasonable clients think clear options are better than vague promises that slip later.",
+            "mid_version": "In practice, most reasonable clients consider clear options more reliable than vague promises that slip.",
+            "upgrade_steps_zh": [
+              "把 think + that 子句壓縮成 S + V + O + OC 骨架，省去多餘的 that 與 are",
+              "換成 find ... far more trustworthy，語氣自然具說服力，並以 that later slip 收尾點出痛點"
+            ],
+            "word_order_restore_zh": "中文的「覺得某事很值得信賴」，英文不必用 think it is...，直接用 find + O + adj. 更道地。"
+          },
+          "chunks": [
+            {
+              "en": "In practice,",
+              "zh": "在實務上",
+              "role": "connector"
+            },
+            {
+              "en": "most reasonable clients find",
+              "zh": "多數講理的客戶覺得",
+              "role": "core"
+            },
+            {
+              "en": "clear options",
+              "zh": "清楚的選項（受詞）",
+              "role": "core"
+            },
+            {
+              "en": "far more trustworthy",
+              "zh": "遠更值得信賴（受詞補語）",
+              "role": "modifier"
+            },
+            {
+              "en": "than vague promises that later slip.",
+              "zh": "比事後跳票的含糊承諾",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "find + O + adj. 是雅思與商務英文取代 I think ... is ... 的首選升級句型，搭配 far more 強化比較級程度。",
+          "anti_literal_tip_zh": "別在比較級前面加 very（very more trustworthy 是錯的）！修飾比較級要用 far / much / even，且 find 後面直接接形容詞補語，不需要再補 to be。",
+          "grammar_tip_zh": "find + O + (far more) adj. 中，trustworthy 是受詞 options 的補語。",
+          "portable_examples": [
+            {
+              "scene": "客戶溝通",
+              "en": "Clients usually find an honest timeline far more reassuring than an optimistic guess.",
+              "zh": "客戶通常覺得誠實的時程表比過度樂觀的猜測讓人安心多了。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 7,
+          "prompt_zh": "但對每個「順便幫忙」都點頭，幾乎不可能讓專案既準時交件又保住利潤。",
+          "scaffold_en": "Yet ___ rarely ___.",
+          "answer_en": "Yet saying yes to every favor rarely keeps a project punctual or profitable.",
+          "key_chunks": [
+            "saying yes to every favor",
+            "keeps a project punctual or profitable"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 12,
+          "prompt_zh": "實務上，多數講理的客戶其實覺得把選項攤開來談，遠比先含糊答應再跳票更值得信任。",
+          "scaffold_en": "In practice, most reasonable clients ___ than ___.",
+          "answer_en": "In practice, most reasonable clients find clear options far more trustworthy than vague promises that later slip.",
+          "key_chunks": [
+            "find clear options far more trustworthy",
+            "vague promises that later slip"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 9,
+          "prompt_zh": "因此老練的窗口不會硬邦邦說「不行」，而是把背後的取捨直接攤在檯面上。",
+          "scaffold_en": null,
+          "answer_en": "Experienced account leads therefore avoid flat \"no\" replies and instead make the trade-off visible in plain terms.",
+          "key_chunks": [
+            "avoid flat \"no\" replies",
+            "make the trade-off visible",
+            "in plain terms"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Halfway through a project, a polite email often arrives asking for \"just one small tweak\" while leaving the original fee completely untouched. To outside observers, such requests look like calculated attempts to squeeze free labor from a contractor. Behavioral economists, however, find this pattern far less cynical than it first appears.",
+          "zh": "專案跑到一半，信箱常會跳出一封客氣的信，說只是「順便微調一下」，但原本報價卻隻字不提。旁人看來，這類要求很像甲方刻意想從外包團隊身上多拗免費工時。不過行為經濟學家卻認為，這種現象背後的動機其實沒表面上那麼工於心計。"
+        },
+        {
+          "p_id": "p2",
+          "text": "One explanation lies in mental accounting, a bias that makes buyers treat an agreed contract as a closed financial container. Once a client approves the initial quote, any fresh request feels psychologically separate from actual production hours. Because digital edits occupy no physical shelf space, decision-makers easily assume they cost almost nothing to assemble. At the same time, many consultants stay silent because they fear a blunt refusal will leave the relationship tense.",
+          "zh": "其中一個原因叫做心理帳戶——這種偏誤會讓客戶把簽好的合約當成一個已經封口的預算盒子。只要最初報價一簽下去，之後冒出來的新想法在客戶腦中就會跟實際工時脫鉤。加上數位檔案的修改不像實體貨物那樣佔空間，決策者更容易直覺以為改一下根本沒成本。與此同時，許多顧問選擇吞下去，只因為怕一口回絕會把合作氣氛弄僵。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Yet saying yes to every favor rarely keeps a project punctual or profitable. Small additions quietly consume the schedule buffer meant for testing and quality checks. Experienced account leads therefore avoid flat \"no\" replies and instead make the trade-off visible in plain terms. They might offer to swap an existing feature out of the current phase or price the extra task as a separate add-on.",
+          "zh": "但對每個「順便幫忙」都點頭，幾乎不可能讓專案既準時交件又保住利潤。零星追加的需求會默默吃掉原本留給測試與品管的緩衝時間。因此老練的窗口不會硬邦邦說「不行」，而是把背後的取捨直接攤在檯面上。他們會提議把現階段另一項功能先往後移，或是把新需求單獨列成加購項目報價。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Framing the reply as a choice rather than a wall keeps clients feeling respected while protecting the team's core capacity. In practice, most reasonable clients find clear options far more trustworthy than vague promises that later slip. A tactful boundary, set early and calmly, turns awkward pushback into routine project hygiene. Behavioral research also shows that naming a hidden cost early makes people evaluate each extra request far more realistically. When a team lists the exact engineering hours required for a new dashboard filter, clients immediately see the request as real labor.",
+          "zh": "把推託轉化成選擇題而不是一堵死牆，既顧住客戶面子，也守住團隊的核心產能。實務上，多數講理的客戶其實覺得把選項攤開來談，遠比先含糊答應再跳票更值得信任。一條提早且平靜立好的分寸界線，能把原本尷尬的拒絕變成再正常不過的專案常態。行為研究也發現，只要提早把隱藏成本點出來，對方評估每項額外需求時就會務實得多。當團隊把新增一個報表篩選器所需的確切工時列出來，客戶立刻會意識到那是實打實的人力。"
+        },
+        {
+          "p_id": "p5",
+          "text": "Another practical safeguard is building a formal change log into the kick-off document before any design work begins. That simple step keeps small revisions visible across the entire quarter rather than buried inside scattered chat threads. Over time, clients who experience predictable billing rules often find the partnership much easier to renew. After all, clear rules do not make a working relationship cold; they keep both sides focused on the outcomes that matter.",
+          "zh": "另一個實務防線，是在設計還沒開工前就把正式的變更紀錄表寫進啟動文件裡。這個簡單的步驟能讓整季的零星修改攤在陽光下，不會被埋在零散的聊天紀錄裡。久而久之，習慣了透明計費規則的客戶，反而會覺得這段合作關係更讓人放心續約。畢竟，把規則講清楚並不會讓合作變冷漠，反而能讓雙方都專心把真正重要的成果做好。"
+        }
+      ],
+      "word_count": 354,
+      "vocab_glossary": [
+        {
+          "t": "leaving the original fee completely untouched",
+          "l": "leave",
+          "pos": "v. phr.",
+          "zh": "讓原本報價完全不動",
+          "hl": 1
+        },
+        {
+          "t": "mental accounting",
+          "l": "mental accounting",
+          "pos": "n. phr.",
+          "zh": "心理帳戶（行為經濟學）",
+          "hl": 1
+        },
+        {
+          "t": "schedule buffer",
+          "l": "buffer",
+          "pos": "n. phr.",
+          "zh": "時程緩衝空間",
+          "hl": 1
+        },
+        {
+          "t": "make the trade-off visible",
+          "l": "trade-off",
+          "pos": "v. phr.",
+          "zh": "把背後的取捨攤在檯面上",
+          "hl": 1
+        },
+        {
+          "t": "tactful boundary",
+          "l": "tactful",
+          "pos": "n. phr.",
+          "zh": "有分寸的委婉界線",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-28": [
+      {
+        "grammar_id": "G07",
+        "logic_zh": "英文裡兩個動詞不能直接肩並肩，第二個動詞要看前一個動詞的習慣決定變 to V（傾向、打算、記得去做）或 V-ing（避免、享受、花時間、停止正在做的事）。",
+        "mnemonic_zh": "目標未做 to V，當下避享 V-ing",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 5
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 3
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Checking messages early helps commuters avoid to feel overwhelmed at their desks.",
+            "error_span": "avoid to feel",
+            "correct_en": "Checking messages early helps commuters avoid feeling overwhelmed at their desks.",
+            "why_zh": "台灣人受中文「避免去感覺」影響常寫 avoid to V，但 avoid 屬於後面一律接動名詞 V-ing 的動詞，改為 avoid feeling 才正確。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Let's remember ___ the print add-on tonight before the billing cycle resets.",
+            "options": [
+              "to cancel",
+              "canceling",
+              "cancel",
+              "canceled"
+            ],
+            "answerIndex": 0,
+            "why_zh": "remember to V 表示「記得去做還沒做的事」，remember V-ing 則是「記得曾經做過」；退訂是今晚待辦動作，故選 to cancel。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "They review notes for fifteen minutes and then put their phones away.",
+            "target_pattern": "spend + 時間 + V-ing",
+            "answer_en": "They spend fifteen minutes reviewing notes and then put their phones away.",
+            "why_zh": "表達「花時間做某事」用 spend + 時間 + V-ing 最精簡道地，切記不可寫成 spend fifteen minutes to review。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G01",
+        "logic_zh": "英文一句只留一個核心動詞；想表達「讓／覺得／使某事物維持某狀態」，直接用 leave / keep / make / find + 受詞 + 形容詞或分詞當受詞補語，不必另開冗長子句。",
+        "mnemonic_zh": "留保使覺＋受詞＋補語收尾",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 7
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 12
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "A blunt refusal often leaves the client relationship feels tense.",
+            "error_span": "feels tense",
+            "correct_en": "A blunt refusal often leaves the client relationship tense.",
+            "why_zh": "受中文「讓關係覺得緊繃」干擾而多塞一個動詞 feels；在第五句型 leave + O + OC 裡直接放形容詞 tense 當補語即可。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Framing the reply as a choice keeps clients ___ respected while protecting capacity.",
+            "options": [
+              "feel",
+              "feeling",
+              "to feel",
+              "felt"
+            ],
+            "answerIndex": 1,
+            "why_zh": "keep + 受詞 + V-ing 表示「讓某人持續處於某種狀態」，不可接原形 feel 或不定詞 to feel，故選 feeling。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "Most reasonable clients think clear options are far more trustworthy.",
+            "target_pattern": "find + O + adj. (受詞補語)",
+            "answer_en": "Most reasonable clients find clear options far more trustworthy.",
+            "why_zh": "把 think ... are ... 壓縮為 find + O + 形容詞補語，句子立刻緊湊升級，是雅思與職場寫作高分骨架。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G20",
+        "logic_zh": "職場與學術溝通少用絕對斷言（must / will definitely），善用 might want to、could possibly、it seems、tend to 等委婉語氣（Hedging），既守住立場又留給對方台階。",
+        "mnemonic_zh": "推估留白不說死，情態委婉最有底",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 0
+          },
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "We might want avoid cutting corners on the projector adapter before the briefing.",
+            "error_span": "want avoid",
+            "correct_en": "We might want to avoid cutting corners on the projector adapter before the briefing.",
+            "why_zh": "委婉提醒句型固定是 might want to + 原形動詞，漏掉 to 會造成動詞碰撞；後方的 avoid 則接動名詞 cutting。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "The forty-minute train delay ___ push our Tacoma site walkthrough past eleven.",
+            "options": [
+              "could",
+              "is must",
+              "tends",
+              "possible"
+            ],
+            "answerIndex": 0,
+            "why_zh": "could + 原形動詞 push 表示「有可能導致…」，用來預警風險既專業又不武斷；其餘選項皆有詞性或結構錯誤。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G19",
+        "logic_zh": "與事實相反的假設要靠「動詞往過去退一格」拉出距離：假設現在用 If + 過去式 / would V；懊惱過去已發生的事則用 If + had V-en / would have V-en。",
+        "mnemonic_zh": "反事實退一格，悔過去用完成式",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 0
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "If I knew the yoga hall was this packed yesterday, I wouldn't have rushed over.",
+            "error_span": "If I knew",
+            "correct_en": "If I'd known the yoga hall was this packed yesterday, I wouldn't have rushed over.",
+            "why_zh": "語境是「昨天早知道就不會趕來了」（與過去事實相反），if 子句必須退格成過去完成式 had known（縮寫 I'd known），不能只用過去式 knew。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "I wish you ___ treating community yoga like a hundred-meter sprint.",
+            "options": [
+              "would stop",
+              "will stop",
+              "stop",
+              "have stopped"
+            ],
+            "answerIndex": 0,
+            "why_zh": "I wish + sb + would + 原形動詞專門用來委婉抱怨對方改不掉的習慣，不可用 will 或現在式。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      }
+    ]
+  }
+}
