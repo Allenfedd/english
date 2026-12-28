@@ -19,10 +19,14 @@
 | `js/core_vaults_logs.js` | 709 | 25.8 KB | — |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
 | `js/drama.js` | 2339 | 112.3 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
+| `js/exam_long_shared.js` | 39 | 1.2 KB | — |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 2150 | 111.8 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/listening.js` | 3383 | 167.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
-| `js/reading.js` | 4190 | 221.2 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
+| `js/reading.js` | 1784 | 78.0 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
+| `js/reading_exam_long.js` | 775 | 39.8 KB | — |
+| `js/reading_lookup.js` | 457 | 17.9 KB | — |
+| `js/reading_render.js` | 1360 | 98.5 KB | — |
 | `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
 | `js/speaking.js` | 2325 | 118.5 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
@@ -120,14 +124,14 @@
 | `js/grammar.js:L1335` | `callGeminiJSON` | `generateAISurgery (L1313)` | thinking:low, profile:feedback |
 | `js/listening.js:L653` | `callGeminiJSON` | `generateExamListening (L489)` | thinking:medium, maxTok:examTrack |
 | `js/listening.js:L1191` | `callGeminiJSON` | `explainExamLongSentence (L1096)` | thinking:low, profile:min, maxTok:2048 |
-| `js/reading.js:L638` | `callGeminiJSON` | `generateAIArticle (L440)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
-| `js/reading.js:L1034` | `callGeminiJSON` | `explainExamLongSentence (L992)` | thinking:low, profile:min, maxTok:2048 |
-| `js/reading.js:L1498` | `callGeminiJSON` | `processCustomArticle (L1418)` | thinking:low, maxTok:wcEst |
-| `js/reading.js:L1797` | `callGeminiJSON` | `toggleStage1Zh (L1787)` | thinking:low, timeout:35000 |
-| `js/reading.js:L2971` | `callGeminiJSON` | `submitR2S (L2953)` | default |
-| `js/reading.js:L3196` | `callGeminiJSON` | `enhanceLookupWithAI (L3186)` | maxTok:320 |
-| `js/reading.js:L3373` | `callGeminiJSON` | `submitXrayImitation (L3343)` | thinking:low, profile:feedback |
-| `js/reading.js:L3807` | `callGeminiJSON` | `submitMicroWrite (L3780)` | thinking:low, profile:feedback |
+| `js/reading.js:L589` | `callGeminiJSON` | `generateAIArticle (L391)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
+| `js/reading.js:L751` | `callGeminiJSON` | `processCustomArticle (L671)` | thinking:low, maxTok:wcEst |
+| `js/reading.js:L832` | `callGeminiJSON` | `toggleStage1Zh (L822)` | thinking:low, timeout:35000 |
+| `js/reading.js:L895` | `callGeminiJSON` | `submitR2S (L877)` | default |
+| `js/reading.js:L1008` | `callGeminiJSON` | `submitXrayImitation (L978)` | thinking:low, profile:feedback |
+| `js/reading.js:L1330` | `callGeminiJSON` | `submitMicroWrite (L1303)` | thinking:low, profile:feedback |
+| `js/reading_exam_long.js:L376` | `callGeminiJSON` | `explainExamLongSentence (L334)` | thinking:low, profile:min, maxTok:2048 |
+| `js/reading_lookup.js:L208` | `callGeminiJSON` | `enhanceLookupWithAI (L198)` | maxTok:320 |
 | `js/speaking.js:L1481` | `callGeminiJSON` | `requestStarterChunks (L1474)` | thinking:low, profile:feedback |
 | `js/speaking.js:L1560` | `callGeminiJSON` | `sendStage3 (L1523)` | thinking:low, profile:feedback |
 | `js/speaking.js:L1896` | `callGeminiJSON` | `generateCustomScenario (L1809)` | thinking:medium, maxTok:12288 |
@@ -145,8 +149,8 @@
 | Listening（平日） | `connected_speech[].tip_zh` | ✓ generator_lottery.mjs:L906 | ✓ validate_and_pack.mjs:L571 | ✓ listening.js:L2714 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ generator_lottery.mjs:L804 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L318 | — | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ generator_lottery.mjs:L1063 | ✓ validate_and_pack.mjs:L1116 | ✓ listening.js:L192 | — | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ generator_lottery.mjs:L878 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L522 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ generator_lottery.mjs:L929 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L523 | — | 讀後轉說鷹架與雙軌範文 |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ generator_lottery.mjs:L878 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ generator_lottery.mjs:L929 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
 | Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ generator_lottery.mjs:L865 | ✓ validate_and_pack.mjs:L612 | ✓ drama.js:L532 | ✓ SKILL.md:L150 | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ generator_lottery.mjs:L878 | ✓ validate_and_pack.mjs:L428 | ✓ grammar.js:L427 | ✓ SKILL.md:L70 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
 | Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L1087 | ✓ SKILL.md:L160 | ✓ SKILL.md:L160 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
