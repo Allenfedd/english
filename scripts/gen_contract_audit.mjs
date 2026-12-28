@@ -32,83 +32,88 @@ const FILE_ROLES = {
   'tools/handout_v2/SKILL.md': '英文講義 v2 家教生成技能與防幻覺規範'
 };
 
+const LISTENING_FILES = ['js/listening.js', 'js/listening_render.js', 'js/listening_exam_long.js'];
+const READING_FILES = ['js/reading.js', 'js/reading_render.js', 'js/reading_exam_long.js', 'js/reading_lookup.js'];
+const DAILY_PROMPT_FILES = ['scripts/prompts/daily_pack.md', 'scripts/generator_lottery.mjs'];
+const WEEKEND_PROMPT_FILES = ['scripts/prompts/weekend_pack.md', 'scripts/generator_lottery.mjs'];
+
 const CONTRACT_CHECKS = [
   {
     module: 'Listening（平日 CASUAL/IELTS）',
     field: 'ielts_notes.topic_heading',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'topic_heading' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'topic_heading' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'notes.topic_heading' },
-    consumer: { file: 'js/listening.js', pattern: 'notes.topic_heading' },
+    consumer: { file: LISTENING_FILES, pattern: 'notes.topic_heading' },
     note: '非 TOEIC 軌標題'
   },
   {
     module: 'Listening（平日 CASUAL/IELTS）',
     field: 'ielts_notes.bullets[].prefix / suffix / blank_answer',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'blank_answer' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'blank_answer' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'b.blank_answer' },
-    consumer: { file: 'js/listening.js', pattern: 'b.prefix' },
+    consumer: { file: LISTENING_FILES, pattern: 'b.prefix' },
     note: '填空題物件陣列（禁用純字串）'
   },
   {
     module: 'Listening（平日）',
     field: 'speakers.{A,B}',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'OBJECT keyed by' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'OBJECT keyed by' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'listenings[i].speakers' },
-    consumer: { file: 'js/listening.js', pattern: 'pack.speakers' },
+    consumer: { file: LISTENING_FILES, pattern: 'pack.speakers' },
     note: '物件鍵 A/B（週末才是陣列）'
   },
   {
     module: 'Listening（平日）',
     field: 'xray_highlights[].note_zh',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'note_zh' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'note_zh' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'xray_highlights' },
-    consumer: { file: 'js/listening.js', pattern: 'h.note_zh' },
+    consumer: { file: LISTENING_FILES, pattern: 'h.note_zh' },
     note: '平日讀 note_zh；週末 Prompt 寫 tip_zh'
   },
   {
     module: 'Listening（平日）',
     field: 'connected_speech[].tip_zh',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'connected_speech' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'connected_speech' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'cs.tip_zh' },
-    consumer: { file: 'js/listening.js', pattern: 'c.tip_zh' },
+    consumer: { file: LISTENING_FILES, pattern: 'c.tip_zh' },
     note: '連音提示（搭配 sound_hint）'
   },
   {
     module: 'Listening（平日 TOEIC）',
     field: 'toeic_questions[].answerIndex',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'answerIndex' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'answerIndex' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'q.answerIndex' },
-    consumer: { file: 'js/listening.js', pattern: 'toeic_questions' },
+    consumer: { file: LISTENING_FILES, pattern: 'toeic_questions' },
     note: '0-based 選擇題索引'
   },
   {
     module: 'Listening（週末）',
     field: 'sets[].speakers[] / questions[]',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'EXACT FIELD NAMES' },
+    producer: { file: WEEKEND_PROMPT_FILES, pattern: 'EXACT FIELD NAMES' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'longListenings' },
-    consumer: { file: 'js/listening.js', pattern: 'set.speakers' },
+    consumer: { file: LISTENING_FILES, pattern: 'set.speakers' },
     note: '長篇精聽獨立 schema（陣列型 speakers）'
   },
   {
     module: 'Reading（平日）',
     field: 'recall_drills[] (R2)',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'recall_drills' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'recall_drills' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'recall_drills' },
-    consumer: { file: 'js/reading.js', pattern: 'recall_drills' },
+    consumer: { file: READING_FILES, pattern: 'recall_drills' },
     note: '主動回想練習（3 題/篇）'
   },
   {
     module: 'Reading（平日）',
     field: 'read_to_speak_starter / models (R5)',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'read_to_speak_starter' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'read_to_speak_starter' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'read_to_speak_starter' },
-    consumer: { file: 'js/reading.js', pattern: 'read_to_speak' },
+    consumer: { file: READING_FILES, pattern: 'read_to_speak' },
     note: '讀後轉說鷹架與雙軌範文'
   },
   {
     module: 'Drama（平日）',
     field: 'dialogue[].acting_cue_zh / l2_anti_literal_hint',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'acting_cue_zh' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'acting_cue_zh' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'l2_anti_literal_hint' },
     consumer: { file: 'js/drama.js', pattern: 'acting_cue_zh' },
     note: 'Role B 必填情緒提示與反直譯提示'
@@ -116,7 +121,7 @@ const CONTRACT_CHECKS = [
   {
     module: 'Grammar（跨模組）',
     field: 'grammar_drills[] (R3)',
-    producer: { file: 'scripts/generator_lottery.mjs', pattern: 'grammar_drills' },
+    producer: { file: DAILY_PROMPT_FILES, pattern: 'grammar_drills' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'validateGrammarDrills' },
     consumer: { file: 'js/grammar.js', pattern: 'grammarDrillsIndex' },
     note: '打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集'
@@ -125,7 +130,7 @@ const CONTRACT_CHECKS = [
     module: 'Drama（延伸）',
     field: 'dialogue[].beat_zh',
     producer: { file: 'js/drama.js', pattern: 'EXTENSION 5-BEAT' },
-    validator: { file: 'scripts/generator_lottery.mjs', pattern: 'beat_zh' },
+    validator: { file: DAILY_PROMPT_FILES, pattern: 'beat_zh' },
     consumer: { file: 'tools/handout_v2/SKILL.md', pattern: 'beat_zh' },
     note: '10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost'
   },

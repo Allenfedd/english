@@ -22,7 +22,9 @@
 | `js/exam_long_shared.js` | 39 | 1.2 KB | — |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 2150 | 111.8 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
-| `js/listening.js` | 3383 | 167.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
+| `js/listening.js` | 1420 | 54.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
+| `js/listening_exam_long.js` | 1011 | 46.7 KB | — |
+| `js/listening_render.js` | 1077 | 77.0 KB | — |
 | `js/reading.js` | 1784 | 78.0 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/reading_exam_long.js` | 775 | 39.8 KB | — |
 | `js/reading_lookup.js` | 457 | 17.9 KB | — |
@@ -35,7 +37,7 @@
 | `js/weekend.js` | 321 | 17.8 KB | 週末深讀/長篇精聽入口與狀態整合 |
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
 | `scripts/gen_codemap.mjs` | 542 | 15.0 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
-| `scripts/gen_contract_audit.mjs` | 509 | 22.0 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
+| `scripts/gen_contract_audit.mjs` | 514 | 22.3 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
 | `scripts/generator_lottery.mjs` | 1098 | 65.3 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1565 | 72.2 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
@@ -122,8 +124,8 @@
 | `js/grammar.js:L996` | `callGeminiJSON` | `generateAIDrill (L962)` | thinking:low, profile:feedback |
 | `js/grammar.js:L1216` | `callGeminiJSON` | `submitSurgery (L1185)` | thinking:low, profile:feedback |
 | `js/grammar.js:L1335` | `callGeminiJSON` | `generateAISurgery (L1313)` | thinking:low, profile:feedback |
-| `js/listening.js:L653` | `callGeminiJSON` | `generateExamListening (L489)` | thinking:medium, maxTok:examTrack |
-| `js/listening.js:L1191` | `callGeminiJSON` | `explainExamLongSentence (L1096)` | thinking:low, profile:min, maxTok:2048 |
+| `js/listening.js:L493` | `callGeminiJSON` | `generateExamListening (L329)` | thinking:medium, maxTok:examTrack |
+| `js/listening_exam_long.js:L645` | `callGeminiJSON` | `explainExamLongSentence (L550)` | thinking:low, profile:min, maxTok:2048 |
 | `js/reading.js:L589` | `callGeminiJSON` | `generateAIArticle (L391)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
 | `js/reading.js:L751` | `callGeminiJSON` | `processCustomArticle (L671)` | thinking:low, maxTok:wcEst |
 | `js/reading.js:L832` | `callGeminiJSON` | `toggleStage1Zh (L822)` | thinking:low, timeout:35000 |
@@ -142,13 +144,13 @@
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |
 |---|---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ generator_lottery.mjs:L954 | ✓ validate_and_pack.mjs:L551 | ✓ listening.js:L2026 | — | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ generator_lottery.mjs:L954 | ✓ validate_and_pack.mjs:L559 | ✓ listening.js:L2031 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ generator_lottery.mjs:L952 | ✓ validate_and_pack.mjs:L1499 | ✓ listening.js:L1549 | — | 物件鍵 A/B（週末才是陣列） |
-| Listening（平日） | `xray_highlights[].note_zh` | ✓ generator_lottery.mjs:L901 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L367 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ generator_lottery.mjs:L906 | ✓ validate_and_pack.mjs:L571 | ✓ listening.js:L2714 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
-| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ generator_lottery.mjs:L804 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L318 | — | 0-based 選擇題索引 |
-| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ generator_lottery.mjs:L1063 | ✓ validate_and_pack.mjs:L1116 | ✓ listening.js:L192 | — | 長篇精聽獨立 schema（陣列型 speakers） |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ generator_lottery.mjs:L954 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L286 | — | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ generator_lottery.mjs:L954 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L291 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ generator_lottery.mjs:L952 | ✓ validate_and_pack.mjs:L1499 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `xray_highlights[].note_zh` | ✓ generator_lottery.mjs:L901 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L220 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ generator_lottery.mjs:L906 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L967 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
+| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ generator_lottery.mjs:L804 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
+| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ generator_lottery.mjs:L1063 | ✓ validate_and_pack.mjs:L1116 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ generator_lottery.mjs:L878 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
 | Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ generator_lottery.mjs:L929 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
 | Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ generator_lottery.mjs:L865 | ✓ validate_and_pack.mjs:L612 | ✓ drama.js:L532 | ✓ SKILL.md:L150 | Role B 必填情緒提示與反直譯提示 |
