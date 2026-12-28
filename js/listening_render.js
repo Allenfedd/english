@@ -17,7 +17,8 @@ window.__DTListeningModules.render = (ctx) => {
     }
 
     if (!pack || stage === 0) {
-      if (!setupMode) setupMode = C().getApiKey() ? 'ai' : 'quick';
+      const effectiveSetupMode = setupMode || (C().getApiKey() ? 'ai' : 'quick');
+      if (!setupMode) ctx.setSetupMode(effectiveSetupMode);
       const curPace = C().getState().listeningPace || 'normal';
       const geminiTtsOn = V().isGeminiTTSEnabled();
       const paceRowHtml = `

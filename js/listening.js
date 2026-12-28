@@ -1302,6 +1302,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     setUseGeminiAudio: (v) => { useGeminiAudio = Boolean(v); },
     getIsGeminiCached: () => isGeminiCached,
     setStage: (v) => { stage = v; },
+    setSetupMode: (v) => { setupMode = v; },
     clearAllTimers,
     getPaceSpec,
     gradeLongBlankAnswer,

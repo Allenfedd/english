@@ -1672,7 +1672,7 @@ Return pure JSON ONLY:
   _lookup = _RM.lookup(_ctx);
   _renderMod = _RM.render(_ctx);
 
-  const stopSystemReader = () => _lookup._lookup.stopSystemReader();
+  const stopSystemReader = () => _lookup.stopSystemReader();
   const render = () => _renderMod.render();
   const {
     lookupWord, enhanceLookupWithAI, addLookupUnified, addLookupToVocab,

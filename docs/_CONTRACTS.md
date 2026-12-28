@@ -23,9 +23,9 @@
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 1858 | 92.6 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/grammar_lessons_data.js` | 297 | 19.5 KB | — |
-| `js/listening.js` | 1420 | 54.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
+| `js/listening.js` | 1421 | 54.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
 | `js/listening_exam_long.js` | 1011 | 46.7 KB | — |
-| `js/listening_render.js` | 1077 | 77.0 KB | — |
+| `js/listening_render.js` | 1078 | 77.0 KB | — |
 | `js/reading.js` | 1784 | 78.0 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/reading_exam_long.js` | 775 | 39.8 KB | — |
 | `js/reading_lookup.js` | 457 | 17.9 KB | — |
@@ -145,11 +145,11 @@
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |
 |---|---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L286 | — | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L291 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
 | Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L66 | ✓ validate_and_pack.mjs:L1499 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L220 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L20 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L967 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L20 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L968 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L34 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L29 | ✓ validate_and_pack.mjs:L1116 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L41 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
@@ -206,23 +206,24 @@
 - Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L403)
 - Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L544)
 
-### `tests/refactor_export_guard.test.mjs` (124 lines)
+### `tests/refactor_export_guard.test.mjs` (148 lines)
 - Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L12)
 - Topology guard: sub-modules in index.html load strictly before their host facade (L29)
 - Architecture guard: core.js has zero duplicate export keys and no large HTML templates (L54)
 - Size budget guard: refactored host modules remain within line ceilings (L79)
 - Prompt template guard: daily & weekend prompts render with zero unresolved placeholders (L93)
+- Boot smoke guard: index.html inline script initializes DTApp cleanly without errors (L125)
 
 ## 7. 模組與測試反查索引（Source → Tests）
 
 | 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
 |---|---|---:|
-| `js/core.js` | `refactor_export_guard.test.mjs` | 5 |
+| `js/core.js` | `refactor_export_guard.test.mjs` | 6 |
 | `js/drama.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
-| `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 5 |
-| `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 5 |
-| `js/grammar.js` | `refactor_export_guard.test.mjs` | 5 |
-| `js/listening.js` | `refactor_export_guard.test.mjs` | 5 |
-| `js/reading.js` | `refactor_export_guard.test.mjs` | 5 |
-| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 24 |
+| `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 6 |
+| `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 6 |
+| `js/grammar.js` | `refactor_export_guard.test.mjs` | 6 |
+| `js/listening.js` | `refactor_export_guard.test.mjs` | 6 |
+| `js/reading.js` | `refactor_export_guard.test.mjs` | 6 |
+| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 25 |
 | `scripts/validate_and_pack.mjs` | `phase1_validator.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 26 |

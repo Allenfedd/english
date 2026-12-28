@@ -121,3 +121,27 @@ test('Prompt template guard: daily & weekend prompts render with zero unresolved
   assert.equal(/\{\{[A-Z0-9_]+\}\}/.test(dailyOut), false, 'daily prompt contains unresolved {{...}}');
   assert.equal(/\{\{[A-Z0-9_]+\}\}/.test(wkOut), false, 'weekend prompt contains unresolved {{...}}');
 });
+
+test('Boot smoke guard: index.html inline script initializes DTApp cleanly without errors', async () => {
+  const vm = await import('node:vm');
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const inlineMatch = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/i);
+  assert.ok(inlineMatch, 'index.html inline script block should exist');
+  const { ctx } = loadAllModules();
+  const noopEl = () => ({
+    innerHTML: '', textContent: '', value: '', style: {}, dataset: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+    setAttribute() {}, getAttribute: () => null, addEventListener() {}, removeEventListener() {},
+    appendChild() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [],
+    focus() {}, scrollIntoView() {}
+  });
+  ctx.document.getElementById = () => noopEl();
+  ctx.document.querySelector = () => noopEl();
+  ctx.document.readyState = 'complete';
+  ctx.scrollTo = () => {};
+  vm.runInContext(inlineMatch[1], ctx, { filename: 'index.html:inline' });
+  assert.equal(typeof ctx.DTApp?.switchTab, 'function', 'DTApp.switchTab must be initialized');
+  assert.doesNotThrow(() => ctx.DTApp.switchTab('reading'), 'switchTab(reading) should not throw');
+  assert.doesNotThrow(() => ctx.DTApp.switchTab('listening'), 'switchTab(listening) should not throw');
+  assert.doesNotThrow(() => ctx.DTApp.switchTab('today'), 'switchTab(today) should not throw');
+});
