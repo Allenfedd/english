@@ -29,7 +29,10 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
     recordAiCall,
     scrubCoachPicksInBackground,
     renderGlobalMetrics,
-    getRecentHistory
+    getRecentHistory,
+    getApiKey,
+    pickFamiliarGrammarItem,
+    pickFamiliarIdiomItem
   } = deps;
 
   /* ============================================================================
@@ -1332,6 +1335,8 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
     renderDiversityControls,
     buildDiversityDirective,
     getHomeDiversityPreview,
-    swapHomeDiversityPreview
+    swapHomeDiversityPreview,
+    _coachPicksRegistry,
+    _buildCoachPicksInnerHtml
   };
 };

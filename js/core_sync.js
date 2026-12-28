@@ -54,6 +54,7 @@ window.__DTCoreModules.sync = (deps) => {
     mergeChunkSrsData,
     mergeByIdLog,
     getGenHistory,
+    recordGenHistory,
     getWordCacheItem,
     getLoadedPackIdsLocal,
     safeStorageGet,
@@ -63,6 +64,13 @@ window.__DTCoreModules.sync = (deps) => {
     saveIdbHistoryPatch,
     offloadHeavyHistoryToIDB,
     openDataDB,
+    storageAdapter,
+    getIsSyncingGist,
+    setIsSyncingGist,
+    getIsRestoringFromSync,
+    setIsRestoringFromSync,
+    isGistAutoSyncDue,
+    stampChangedWordStatuses,
     getWeekendState,
     renderGlobalMetrics,
     showToast
@@ -132,8 +140,8 @@ window.__DTCoreModules.sync = (deps) => {
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.words)) {
       throw new Error('備份檔格式不正確');
     }
-    const prevRestore = _isRestoringFromSync;
-    _isRestoringFromSync = true;
+    const prevRestore = getIsRestoringFromSync();
+    setIsRestoringFromSync(true);
     try {
       const clone = JSON.parse(JSON.stringify(parsed));
       const vaults = clone._vaults && typeof clone._vaults === 'object' ? clone._vaults : null;
@@ -184,7 +192,7 @@ window.__DTCoreModules.sync = (deps) => {
         if (opts.awaitBlobs) await Promise.all(tasks);
       }
     } finally {
-      _isRestoringFromSync = prevRestore;
+      setIsRestoringFromSync(prevRestore);
     }
   }
 
@@ -790,10 +798,10 @@ window.__DTCoreModules.sync = (deps) => {
     const force = Boolean(opts.force);
     const { gistId, token } = getGistConfig();
     if (!gistId || !token) return { skipped: true };
-    if (_isSyncingGist) return { skipped: true };
+    if (getIsSyncingGist()) return { skipped: true };
     if (!force && !isGistAutoSyncDue()) return { skipped: true, reason: 'cooldown' };
 
-    _isSyncingGist = true;
+    setIsSyncingGist(true);
     try {
       const headers = {
         'Authorization': `Bearer ${token}`,
@@ -856,7 +864,7 @@ window.__DTCoreModules.sync = (deps) => {
       }
       return { ok: false, error: e?.message || 'Gist 同步失敗' };
     } finally {
-      _isSyncingGist = false;
+      setIsSyncingGist(false);
     }
   }
 

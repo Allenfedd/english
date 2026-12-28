@@ -207,13 +207,14 @@ window.__DTReadingModules.examLong = (ctx) => {
     ctx.stopReadTimer();
     const wc = ctx.getArticle()?.word_count || 300;
     const mins = Math.max(0.4, (ctx.getElapsedSec() || 60) / 60);
-    lastWPM = Math.round(wc / mins);
+    const computedWpm = Math.round(wc / mins);
+    ctx.setLastWPM(computedWpm);
     ctx.setQuizSubmitted(true);
     examLongDrawerOpen = true;
     const qs = ctx.getArticle()?.questions || [];
     const correct = qs.filter(q => ctx.getUserAnswers()[q.id] === q.answerIndex).length;
     const accPct = qs.length ? Math.round((correct / qs.length) * 100) : 100;
-    if (lastWPM > 0) C().recordEffectiveWpm?.(lastWPM, accPct);
+    if (computedWpm > 0) C().recordEffectiveWpm?.(computedWpm, accPct);
     if (autoTimeout) C().showToast?.('⏱ 時間到，系統已自動交卷！');
     // W3: write wrong answers with grammar_id into grammarStats and dt_error_log
     qs.forEach(q => {
@@ -567,9 +568,9 @@ Return ONLY pure JSON:
     return `
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <button onclick="DTReading.ctx.backToLanding()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
+          <button onclick="DTReading.backToLanding()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
           <div class="flex items-center gap-2 text-xs">
-            ${canExtendArticle() ? `<span class="px-2 py-1 rounded-full font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 自訂主題</span>` : ''}
+            ${ctx.canExtendArticle() ? `<span class="px-2 py-1 rounded-full font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 自訂主題</span>` : ''}
             <span class="px-2.5 py-1 rounded-full font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">📖 長篇閱讀 · ${C().escapeHtml(ctx.getArticle().level || 'B2')}</span>
             <span id="read-timer-clock" class="font-mono tabular-nums px-2 py-1 rounded-lg bg-white/[0.05]" style="color:${!ctx.getQuizSubmitted() && remainSec <= 60 ? '#fb7185' : 'var(--fg-soft)'};">${!ctx.getQuizSubmitted() ? `⏳ ${ctx.formatSec(remainSec)}` : ctx.formatSec(ctx.getElapsedSec())}</span>
           </div>
@@ -591,16 +592,16 @@ Return ONLY pure JSON:
           <div class="p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2.5" style="background:var(--success-bg);border:1px solid rgba(52,211,153,0.35);">
             <div class="space-y-0.5">
               <div class="text-sm font-bold" style="color:var(--success);">得分 ${correctCount} / ${qs.length} 題</div>
-              ${lastWPM ? `<div class="text-[11px]" style="color:var(--fg-soft);">參考閱讀速度：${lastWPM} WPM</div>` : ''}
+              ${ctx.getLastWPM() ? `<div class="text-[11px]" style="color:var(--fg-soft);">參考閱讀速度：${ctx.getLastWPM()} WPM</div>` : ''}
               ${examLongRuleSummary ? `<div class="text-[11.5px] font-zh font-medium" style="color:var(--fg);">🧭 ${C().escapeHtml(examLongRuleSummary)}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              ${canExtendArticle() ? (() => {
-                const linkedD = findLinkedDramaRecord();
-                const linkedS = findLinkedSpeakingRecord();
+              ${ctx.canExtendArticle() ? (() => {
+                const linkedD = ctx.findLinkedDramaRecord();
+                const linkedS = ctx.findLinkedSpeakingRecord();
                 const dramaBtn = linkedD
                   ? `<button type="button" onclick="DTReading.sendCollocationsToDrama()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--elevated);color:var(--success);border:1px solid rgba(52,211,153,0.4);">🎬 開啟延伸微短劇</button>`
-                  : `<button type="button" onclick="DTReading.sendCollocationsToDrama()" ${_collsToDramaBusy ? 'disabled' : ''} class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap disabled:opacity-50" style="background:var(--elevated);color:var(--accent-hover);border:1px solid var(--border);">${_collsToDramaBusy ? '🎬 生成中...' : '🎬 延伸微短劇'}</button>`;
+                  : `<button type="button" onclick="DTReading.sendCollocationsToDrama()" ${ctx.getCollsToDramaBusy() ? 'disabled' : ''} class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap disabled:opacity-50" style="background:var(--elevated);color:var(--accent-hover);border:1px solid var(--border);">${ctx.getCollsToDramaBusy() ? '🎬 生成中...' : '🎬 延伸微短劇'}</button>`;
                 const spkBtn = linkedS
                   ? `<button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--elevated);color:var(--success);border:1px solid rgba(52,211,153,0.4);">🗣️ 開啟延伸口說</button>`
                   : `<button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(167,139,250,0.4);">🗣️ 延伸口說</button>`;

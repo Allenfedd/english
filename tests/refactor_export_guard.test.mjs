@@ -145,3 +145,59 @@ test('Boot smoke guard: index.html inline script initializes DTApp cleanly witho
   assert.doesNotThrow(() => ctx.DTApp.switchTab('listening'), 'switchTab(listening) should not throw');
   assert.doesNotThrow(() => ctx.DTApp.switchTab('today'), 'switchTab(today) should not throw');
 });
+
+test('Runtime facade guard: syncWithGist & ExamLong reading/listening render without ReferenceError', async () => {
+  const { ctx } = loadAllModules();
+  ctx.DTCore.loadState();
+  // Verify syncWithGist skips cleanly without ReferenceError when no token is set
+  const syncRes = await ctx.DTCore.syncWithGist({ force: true });
+  assert.equal(syncRes?.skipped, true);
+
+  // Verify reading ExamLong renders cleanly (including canExtendArticle & timer helpers)
+  const fakeEl = {
+    innerHTML: '', textContent: '', style: {}, dataset: {},
+    classList: { contains: () => false, add() {}, remove() {}, toggle() {} },
+    querySelector: () => null, querySelectorAll: () => [],
+    setAttribute() {}, getAttribute: () => null
+  };
+  ctx.document.getElementById = (id) => (id === 'view-reading' || id === 'view-listening') ? fakeEl : null;
+  ctx.scrollTo = () => {};
+
+  const lrData = {
+    _examLong: true,
+    _isCustom: true,
+    title: 'Smoke Long Reading',
+    level: 'B2',
+    examType: 'ielts_long',
+    time_limit_min: 20,
+    passages: [{ label: 'Passage 1', paragraphs: ['First paragraph text here.'] }],
+    questions: [{ id: 'Q1', type: 'mcq', prompt: 'Q?', options: ['A', 'B', 'C'], answerIndex: 0 }]
+  };
+  ctx.DTCore.pushRecentHistory('reading', lrData);
+  const rdId = ctx.DTCore.getRecentHistory('reading')[0].id;
+  await ctx.DTReading.loadRecent(rdId);
+  assert.ok(fakeEl.innerHTML.includes('Smoke Long Reading'), 'reading ExamLong should render');
+  assert.ok(!fakeEl.innerHTML.includes('DTReading.ctx.'), 'reading ExamLong onclick must not use .ctx.');
+  ctx.DTReading.backToLanding();
+
+  // Verify listening ExamLong renders cleanly (including getRemainingTtsCount)
+  const llData = {
+    _examLong: true,
+    title: 'Smoke Long Listening',
+    level: 'B2',
+    examType: 'ielts_long',
+    sets: [{
+      setIndex: 1,
+      contextLabel: 'Set 1',
+      speakers: [{ name: 'Alex', role: 'Host', accent: 'en-US' }],
+      segments: [{ seg_id: 's1', speaker: 'Alex', text: 'Hello world.', zh: '哈囉' }],
+      questions: [{ id: 'Q1', type: 'mcq', prompt: 'Q?', options: ['A', 'B', 'C'], answerIndex: 0 }]
+    }]
+  };
+  ctx.DTCore.pushRecentHistory('listening', llData);
+  const lsId = ctx.DTCore.getRecentHistory('listening')[0].id;
+  await ctx.DTListening.loadRecent(lsId);
+  assert.ok(fakeEl.innerHTML.includes('Smoke Long Listening'), 'listening ExamLong should render');
+  assert.ok(!fakeEl.innerHTML.includes('DTListening.ctx.'), 'listening ExamLong onclick must not use .ctx.');
+  ctx.DTListening.backToSetup();
+});

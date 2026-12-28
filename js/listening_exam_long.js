@@ -866,7 +866,7 @@ Return ONLY pure JSON:
     return `
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <button onclick="DTListening.ctx.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
+          <button onclick="DTListening.backToSetup()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
           <span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
             🎧 長篇聽力 · ${C().escapeHtml(ctx.getPack().level || 'B2')} · 第 ${Math.min(examLongSetIdx + 1, sets.length)} / ${sets.length} 組
           </span>
@@ -887,7 +887,7 @@ Return ONLY pure JSON:
                   style="color:var(--fg);">▶ 系統語音開始（0 額度）</button>
                 ${V().isGeminiTTSEnabled?.('listening') ? `
                   <button type="button" onclick="DTListening.startExamLongPlay(0, 0, true)" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-                    style="background:var(--accent);color:var(--accent-fg);">✨ 真人多口音開始（每組 1 次 · 剩 ${getRemainingTtsCount()}）</button>
+                    style="background:var(--accent);color:var(--accent-fg);">✨ 真人多口音開始（每組 1 次 · 剩 ${ctx.getRemainingTtsCount()}）</button>
                 ` : ''}
               ` : `
                 <button type="button" onclick="DTListening.togglePauseExamLong()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"

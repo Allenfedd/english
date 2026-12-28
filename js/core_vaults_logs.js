@@ -21,7 +21,10 @@ window.__DTCoreModules.vaultsLogs = (deps) => {
     incrementSpoken,
     getGrammarNodeById,
     isValidGrammarId,
-    resolveGrammarIdFromTagOrText
+    resolveGrammarIdFromTagOrText,
+    calcKeywordOverlap,
+    setGrammarNodeBlindspot,
+    storageAdapter
   } = deps;
 
   const getActiveV = () => window.DTVoice;

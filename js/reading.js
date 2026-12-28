@@ -126,7 +126,7 @@ window.DTReading = (() => {
       data.sentences = data.sentences.map(s => {
         const chunks = Array.isArray(s.chunks) && s.chunks.length
           ? s.chunks
-          : splitIntoSenseChunks(s.en || '');
+          : _renderMod.splitIntoSenseChunks(s.en || '');
         const rawLit = String(s.lit_zh || '').replace(/／/g, '/');
         const litParts = rawLit
           ? rawLit.split('/').map(p => p.trim()).filter(Boolean)
@@ -335,7 +335,7 @@ window.DTReading = (() => {
       elapsedSec = Math.floor((Date.now() - readStartTs) / 1000);
       const el = document.getElementById('read-timer-clock');
       if (article?._examLong && !quizSubmitted) {
-        const limitSec = getExamLongLimitSec();
+        const limitSec = _examLong.getExamLongLimitSec();
         const rem = Math.max(0, limitSec - elapsedSec);
         if (el) {
           el.textContent = `⏳ ${formatSec(rem)}`;
@@ -343,7 +343,7 @@ window.DTReading = (() => {
         }
         const qsLen = Math.max(1, (article.questions || []).length);
         const avgBudget = Math.max(1, Math.round(limitSec / qsLen));
-        const ratio = Math.max(0, elapsedSec - examLongLastAnsSec) / avgBudget;
+        const ratio = Math.max(0, elapsedSec - _examLong.getExamLongState().examLongLastAnsSec) / avgBudget;
         const bar = document.getElementById('exam-long-pacing-bar');
         const hint = document.getElementById('exam-long-pace-hint');
         const col = ratio > 1 ? '#f43f5e' : (ratio >= 0.75 ? '#f59e0b' : '#10b981');
@@ -1257,7 +1257,7 @@ Return ONLY pure JSON:
       render();
       return;
     }
-    const totalChunks = (article?.paragraphs || []).reduce((acc, p) => acc + splitIntoSenseChunks(p.text).length, 0);
+    const totalChunks = (article?.paragraphs || []).reduce((acc, p) => acc + _renderMod.splitIntoSenseChunks(p.text).length, 0);
     if (!totalChunks) return;
     pacerRunning = true;
     const msPerChunk = Math.max(450, Math.round((5 / (pacerWpm / 60)) * 1000));
@@ -1632,6 +1632,9 @@ Return pure JSON ONLY:
     getQuizSubmitted: () => quizSubmitted,
     setQuizSubmitted: (v) => { quizSubmitted = Boolean(v); },
     getElapsedSec: () => elapsedSec,
+    getLastWPM: () => lastWPM,
+    setLastWPM: (v) => { lastWPM = v; },
+    getCollsToDramaBusy: () => _collsToDramaBusy,
     setStageVal: (v) => { stage = v; },
     stopReadTimer,
     backToLanding: (...a) => backToLanding(...a),
@@ -1648,6 +1651,7 @@ Return pure JSON ONLY:
     openSentenceGloss: (...a) => openSentenceGloss(...a),
     getRenderState: () => {
       const rs = _lookup ? _lookup.getReaderState() : { ttsReaderActive: false, ttsReaderPaused: false, ttsReaderIdx: -1, ttsReaderRate: 1.0 };
+      const els = _examLong ? _examLong.getExamLongState() : { strategyFlashAnswers: {}, strategyFlashSubmitted: false };
       return {
         entryMode, aiTrack, aiLevel, topicPref, customKeyword, customSimplify,
         article, isDailyCustom, scaffoldMode, stage1ZhBlurred, peekedSentenceIdx,
@@ -1656,6 +1660,8 @@ Return pure JSON ONLY:
         ttsReaderPaused: rs.ttsReaderPaused,
         ttsReaderIdx: rs.ttsReaderIdx,
         ttsReaderRate: rs.ttsReaderRate,
+        strategyFlashAnswers: els.strategyFlashAnswers,
+        strategyFlashSubmitted: els.strategyFlashSubmitted,
         stage, elapsedSec, lastWPM, userAnswers, quizSubmitted, activeEvidence,
         r2sFeedback, r2sModelsUnlocked, r2sChecklist, recallInputs, recallResults,
         showStage1Zh, stage1ZhLoading, pureReadingMode, highlightCollocations,

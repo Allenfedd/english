@@ -1310,6 +1310,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     backToSetup: (...a) => backToSetup(...a),
     render: (...a) => _renderMod.render(...a),
     renderExamLong: (...a) => _examLong.renderExamLong(...a),
+    getRemainingTtsCount: () => _renderMod.getRemainingTtsCount(),
     helpers: {
       isNoteAnswerCorrect,
       isMcQuestionPack,

@@ -18,7 +18,10 @@ window.__DTCoreModules.ai = (deps) => {
     getGrammarNodeById,
     isValidGrammarId,
     normalizeGrammarIds,
-    getActiveGrammarMission
+    getActiveGrammarMission,
+    getGrammarMasterNodes,
+    getCoachPicksRegistry,
+    _buildCoachPicksInnerHtml
   } = deps;
 
   /* ---- Gemini API Engine (Default: gemini-4-hydrogen, Dynamic thinkingLevel, NO auto-downgrade) ---- */
@@ -766,7 +769,7 @@ window.__DTCoreModules.ai = (deps) => {
   }
 
   async function scrubCoachPicksInBackground(boxId) {
-    const entry = _coachPicksRegistry[boxId];
+    const entry = getCoachPicksRegistry()[boxId];
     if (!entry || entry.scrubbed || entry.doneSummary || !entry.items?.length) return;
     entry.scrubbed = true;
     const dropThreshold = window.DTConfig?.get('API_TUNING.decision2DropThreshold', 0.45) ?? 0.45;
@@ -856,7 +859,7 @@ window.__DTCoreModules.ai = (deps) => {
   async function classifyGrammarNodesWithDecision2(articleText) {
     const text = String(articleText || '').trim().slice(0, 2400);
     if (!text || !getApiKey()) return [];
-    const questions = GRAMMAR_MASTER_NODES.map(n => ({
+    const questions = getGrammarMasterNodes().map(n => ({
       type: 'binary',
       text: `Does the passage clearly demonstrate [${n.id}] ${n.title} (${n.formula})?`
     }));
