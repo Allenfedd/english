@@ -1485,11 +1485,23 @@ function main() {
   const lSeeds = (seedData?.mode === 'daily' && Array.isArray(seedData.listening)) ? seedData.listening : [];
   const dSeed = (seedData?.mode === 'daily' && seedData.drama) ? seedData.drama : {};
   ledger.lastUpdated = new Date().toISOString();
+  const cleanHook = (raw) => String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  const warnMissingMeta = (label, card, seedObj) => {
+    if (!card?.topic_hook && !seedObj?.customTopic) console.warn(`[warn] ${label}: missing topic_hook (falling back to title)`);
+    if (!card?.tension_engine && seedObj?.tensionEngine) console.warn(`[warn] ${label}: missing tension_engine`);
+    if (!card?.resolution_type && seedObj?.endingVariant) console.warn(`[warn] ${label}: missing resolution_type`);
+  };
   readingHistory.forEach((rh, i) => {
     const rs = rSeeds[i] || {};
+    const card = readings[i]?._angle_card;
+    warnMissingMeta(`Reading[${i}]._angle_card`, card, rs);
     ledger.recentHistory.reading.unshift({
       topic: rh.title,
       topic_angle: rs.topicAngle || '',
+      topic_category: rs.topicCategory || '',
+      ending_variant: rs.endingVariant || '',
+      tension_engine: rs.tensionEngine || card?.tension_engine || '',
+      topic_hook: cleanHook(card?.topic_hook || readings[i]?.title || rh.title || rs.topicAngle || ''),
       savedAt: dateStr,
       grammar_ids: readings[i].grammar_ids || (rs.targetGrammar?.id ? [rs.targetGrammar.id] : [])
     });
@@ -1497,13 +1509,19 @@ function main() {
   listeningHistory.forEach((lh, i) => {
     const ls = lSeeds[i] || {};
     const sp = listenings[i].speakers || {};
+    const card = listenings[i]?._scene_card;
+    warnMissingMeta(`Listening[${i}]._scene_card`, card, ls);
     ledger.recentHistory.listening.unshift({
       topic: lh.title,
       topic_angle: ls.topicAngle || '',
+      topic_category: ls.topicCategory || '',
+      ending_variant: ls.endingVariant || '',
+      tension_engine: ls.tensionEngine || card?.tension_engine || '',
+      topic_hook: cleanHook(card?.topic_hook || listenings[i]?.title || lh.title || ls.topicAngle || ''),
       accent_pair: ls.accentPair?.id || '',
       setting_city: ls.settingCity || '',
       persona_dynamic: ls.persona || '',
-      vibe: ls.vibe || listenings[i]._scene_card?.vibe || '',
+      vibe: ls.vibe || card?.vibe || '',
       characters: Object.values(sp).map(x => x?.name).filter(Boolean),
       regional_idioms: Array.isArray(ls.positiveIdiomCandidates) ? ls.positiveIdiomCandidates : [],
       savedAt: dateStr,
@@ -1512,13 +1530,19 @@ function main() {
   });
   dramaHistory.forEach((dh, i) => {
     const sp = dramas[i].speakers || {};
+    const card = dramas[i]?._scene_card;
+    warnMissingMeta(`Drama[${i}]._scene_card`, card, dSeed);
     ledger.recentHistory.drama.unshift({
       topic: dh.title,
       topic_angle: dSeed.topicAngle || '',
+      topic_category: dSeed.topicCategory || '',
+      ending_variant: dSeed.endingVariant || '',
+      tension_engine: dSeed.tensionEngine || card?.tension_engine || '',
+      topic_hook: cleanHook(card?.topic_hook || dramas[i]?.title || dh.title || dSeed.topicAngle || ''),
       accent_pair: dSeed.accentPair?.id || '',
       setting_city: dSeed.settingCity || '',
       persona_dynamic: dSeed.persona || '',
-      vibe: dSeed.vibe || dramas[i]._scene_card?.vibe || '',
+      vibe: dSeed.vibe || card?.vibe || '',
       characters: Object.values(sp).map(x => x?.name).filter(Boolean),
       regional_idioms: Array.isArray(dSeed.positiveIdiomCandidates) ? dSeed.positiveIdiomCandidates : [],
       savedAt: dateStr,

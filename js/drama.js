@@ -632,7 +632,7 @@ Return strict JSON ONLY matching this exact schema:
       }
       data._scene_brief = div.pickedSeed?.briefZh || '';
       data.meta_tags = {
-        accent_pair: div.pickedSeed?.accentPair?.id || 'us_gb',
+        accent_pair: div.pickedSeed?.accentPair?.id || 'gb_us',
         voice_locales: [data.speakers?.A?.accent || 'en-US', data.speakers?.B?.accent || 'en-GB'],
         persona_dynamic: div.pickedSeed?.persona || '',
         topic: data.episode_title || '',

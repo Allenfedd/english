@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 33 檔、32,730 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 33 檔、33,273 行）
 
 ## 檔案總覽
 
@@ -28,7 +28,7 @@
 | `js/reading_exam_long.js` | 776 | 可整檔讀 | `__DTReadingModules` | 24 |
 | `js/reading_lookup.js` | 457 | 可整檔讀 | `__DTReadingModules` | 14 |
 | `js/reading_render.js` | 1360 | 建議分段讀 | `__DTReadingModules` | 9 |
-| `js/shared_matrix.js` | 246 | 可整檔讀 | — | 0 |
+| `js/shared_matrix.js` | 771 | 可整檔讀 | — | 10 |
 | `js/speaking.js` | 2325 | 禁整檔讀（先 rg/查區間） | `DTSpeaking` | 56 |
 | `js/strategy.js` | 988 | 建議分段讀 | — | 2 |
 | `js/vocab.js` | 1809 | 禁整檔讀（先 rg/查區間） | `DTVocab` | 54 |
@@ -37,9 +37,9 @@
 | `js/writing_coach.js` | 754 | 可整檔讀 | `DTWriting` | 19 |
 | `scripts/gen_codemap.mjs` | 542 | 可整檔讀 | — | 7 |
 | `scripts/gen_contract_audit.mjs` | 526 | 可整檔讀 | — | 4 |
-| `scripts/generator_lottery.mjs` | 1016 | 建議分段讀 | — | 1 |
+| `scripts/generator_lottery.mjs` | 1010 | 建議分段讀 | — | 1 |
 | `scripts/pack.mjs` | 110 | 可整檔讀 | — | 0 |
-| `scripts/validate_and_pack.mjs` | 1565 | 禁整檔讀（先 rg/查區間） | — | 20 |
+| `scripts/validate_and_pack.mjs` | 1589 | 禁整檔讀（先 rg/查區間） | — | 20 |
 
 ## 工廠模組與依賴契約（自動掃描）
 
@@ -141,7 +141,9 @@
 - **Exports**: `render`, `renderLanding`, `splitIntoSenseChunks`, `renderPreReadMapCard`, `renderStage1`, `renderParagraphWithEvidence`, `renderStage2`, `renderStage3`, `renderXrayDissectionCard`
 - **Functions**: render:L9-L63(55L) · renderLanding:L65-L228(164L)[LARGE] · splitIntoSenseChunks:L230-L246(17L) · renderPreReadMapCard:L248-L277(30L) · renderStage1:L279-L427(149L) · renderParagraphWithEvidence:L429-L457(29L) · renderStage2:L459-L716(258L)[LARGE] · renderStage3:L718-L1180(463L)[LARGE] · renderXrayDissectionCard:L1182-L1346(165L)[LARGE]
 
-### `js/shared_matrix.js` (246 lines)
+### `js/shared_matrix.js` (771 lines)
+- **Exports**: `topicCategory`, `categoryLabelZh`, `hookDirectionZh`, `bannedClichesZh`, `tensionEngine`, `tensionLabelZh`, `tensionRuleZh`, `endingVariant`, `endingLabelZh`, `endingRuleZh`
+- **Functions**: parseUtcDateMs:L552-L561(10L) · escapeRe:L563-L565(3L) · matchKeyword:L567-L575(9L) · inferTopicCategory:L577-L594(18L) · getAllowedEndingsForConflict:L596-L605(10L) · buildCooledCategories:L607-L607(1L) · buildRecentTabooHooks:L641-L641(1L) · pickWeighted:L675-L685(11L) · pickDailyTopicSlot:L687-L698(12L)
 
 ### `js/speaking.js` (2325 lines)
 - **Exports**: `render`, `previewChunk`, `previewFocusWord`, `revealFocusWord`, `resetS1Pass`, `micStage2OralFirst`, `openDrill`, `closeDrill`, `micRapidAnswer`, `nextRapidQuestion`, `toggleFluencyTimer`, `nextFluencyRound`, `swapHomeDiversity`, `toggleHomeQuiz`, `pickHomeNodeQuiz`, `pickHomeGrammarCheck`, `closeChunkPreview`, `saveTeacherPick`, `loadRecent`, `togglePinRecent`, `deleteRecent`, `openQuest`, `closeQuest`, `goStage`, `speakStage3Line`, `micShadowStage1`, `completeStage1`, `s2Add`, `s2Remove`, `s2Clear`, `s2ToggleAnswer`, `s2HintNext`, `s2ApplyAnswer`, `completeStage2`, `toggleMsgZh`, `requestStarterChunks`, `insertStarter`, `micStage3Input`, `sendStage3`, `savePendingFixToSRS`, `runRespeakMic`, `checkRespeakTyped`, `overrideRespeak`, `skipRespeak`, `saveSelectedSettlementFixes`, `restartStage3`, `playStage3FullReplay`, `openCustomModal`, `fillCustomPreset`, `generateCustomScenario`, `cancelCustomScenario`, `clearCustomMission`, `switchDayMode`, `prepareAllToday`, `cancelPrepareAllToday`, `finishTodayAndAdvance`
@@ -175,13 +177,13 @@
 - **Exports**: `rel`, `lines`, `kb`, `raw`
 - **Functions**: readLines:L167-L171(5L) · fileStats:L173-L180(8L) · findFirstLine:L182-L191(10L) · findEnclosingFunction:L193-L200(8L) · extractConfigSummary:L202-L208(7L) · scanStorageKeys:L210-L227(18L) · scanRuntimeAiCalls:L229-L256(28L) · scanGeneratorPromptSections:L258-L282(25L) · scanPackDrifts:L284-L320(37L) · scanTests:L322-L345(24L) · inferHandoutPattern:L353-L358(6L) · main:L360-L523(164L)[LARGE]
 
-### `scripts/generator_lottery.mjs` (1016 lines)
+### `scripts/generator_lottery.mjs` (1010 lines)
 - **Exports**: `buildPromptMarkdown`
-- **Functions**: SHARED_MATRIX:L14-L19(6L) · LEVEL_PROFILES:L21-L30(10L) · normalizeKey:L32-L37(6L) · getCultureCue:L89-L93(5L) · resolveAccentAndCity:L95-L108(14L) · pickCombinatorialPersona:L110-L135(26L) · pickRhythmPlan:L137-L139(3L) · pickRandom:L141-L148(8L) · readJsonSafe:L150-L157(8L) · getWaveLevelsForUnit:L180-L184(5L) · getWeekendLevelsForTier:L186-L191(6L) · getAudioDramaLevelsForUnit:L193-L199(7L) · assignReviewWordsByRegister:L201-L201(1L) · ingestStatePayloadIntoLedger:L243-L291(49L) · decideStrategyFlashDay:L293-L310(18L) · ingestBackupIntoLedger:L312-L328(17L) · main:L330-L741(412L)[LARGE] · renderTemplate:L744-L755(12L) · buildPromptMarkdown:L757-L930(174L)[LARGE] · buildWeekendPromptMarkdown:L932-L1008(77L)
+- **Functions**: SHARED_MATRIX:L14-L19(6L) · LEVEL_PROFILES:L21-L30(10L) · normalizeKey:L32-L37(6L) · getCultureCue:L96-L100(5L) · resolveAccentAndCity:L102-L118(17L) · pickCombinatorialPersona:L120-L145(26L) · pickRhythmPlan:L147-L149(3L) · pickRandom:L151-L158(8L) · readJsonSafe:L160-L167(8L) · getWaveLevelsForUnit:L190-L194(5L) · getWeekendLevelsForTier:L196-L201(6L) · getAudioDramaLevelsForUnit:L203-L209(7L) · assignReviewWordsByRegister:L211-L211(1L) · ingestStatePayloadIntoLedger:L253-L301(49L) · decideStrategyFlashDay:L303-L320(18L) · ingestBackupIntoLedger:L322-L338(17L) · main:L340-L724(385L)[LARGE] · renderTemplate:L727-L738(12L) · buildPromptMarkdown:L740-L924(185L)[LARGE] · buildWeekendPromptMarkdown:L926-L1002(77L)
 
 ### `scripts/pack.mjs` (110 lines)
 - **Functions**: cleanTempFiles:L44-L50(7L)
 
-### `scripts/validate_and_pack.mjs` (1565 lines)
+### `scripts/validate_and_pack.mjs` (1589 lines)
 - **Exports**: `deriveReadingBlob`, `validateReading`, `validateWords`, `validateRecallDrills`, `validateGrammarDrills`, `validateReviewHitsAndErrors`, `r4ContentOverlapRatio`, `checkWordDedupShrinkage`, `hasInflectedPhrase`, `checkEstMinutesWarn`, `validateListening`, `validateDrama`, `validateLongReading`, `validateLongListening`, `validateStrategyFlash`, `VALID_TRAP_TYPES`, `LEVEL_WORD_RANGES`, `VALID_REGISTERS`, `normTextLoose`, `countWords`
-- **Functions**: readJson:L18-L20(3L) · readSeedSafe:L22-L28(7L) · assert:L30-L32(3L) · normalizeOpener:L36-L38(3L) · loadRecentOpeners:L40-L72(33L) · checkDialogueOpeners:L74-L99(26L) · escapeRegExp:L101-L103(3L) · hasWholePhrase:L105-L110(6L) · checkUiLengthWarn:L112-L117(6L) · normTextLoose:L130-L132(3L) · countWords:L134-L136(3L) · deriveReadingBlob:L138-L181(44L) · validateReading:L183-L183(1L) · validateWords:L334-L334(1L) · validateRecallDrills:L376-L426(51L) · validateGrammarDrills:L428-L495(68L) · validateListening:L497-L497(1L) · validateDrama:L597-L597(1L) · expandWordInflections:L684-L696(13L) · hasInflectedPhrase:L698-L719(22L) · validateReviewHitsAndErrors:L721-L784(64L) · r4ContentOverlapRatio:L786-L799(14L) · checkEstMinutesWarn:L801-L810(10L) · getValidStrategyCardIds:L820-L829(10L) · tokenOverlapRatio:L831-L838(8L) · validateStrategyQuestionMeta:L840-L880(41L) · validateStrategyFlash:L882-L905(24L) · validateLongReading:L907-L983(77L) · validateLongListening:L985-L985(1L) · resolveDailyPackSlot:L1052-L1071(20L) · checkWordDedupShrinkage:L1073-L1073(1L) · main:L1097-L1535(439L)[LARGE]
+- **Functions**: readJson:L18-L20(3L) · readSeedSafe:L22-L28(7L) · assert:L30-L32(3L) · normalizeOpener:L36-L38(3L) · loadRecentOpeners:L40-L72(33L) · checkDialogueOpeners:L74-L99(26L) · escapeRegExp:L101-L103(3L) · hasWholePhrase:L105-L110(6L) · checkUiLengthWarn:L112-L117(6L) · normTextLoose:L130-L132(3L) · countWords:L134-L136(3L) · deriveReadingBlob:L138-L181(44L) · validateReading:L183-L183(1L) · validateWords:L334-L334(1L) · validateRecallDrills:L376-L426(51L) · validateGrammarDrills:L428-L495(68L) · validateListening:L497-L497(1L) · validateDrama:L597-L597(1L) · expandWordInflections:L684-L696(13L) · hasInflectedPhrase:L698-L719(22L) · validateReviewHitsAndErrors:L721-L784(64L) · r4ContentOverlapRatio:L786-L799(14L) · checkEstMinutesWarn:L801-L810(10L) · getValidStrategyCardIds:L820-L829(10L) · tokenOverlapRatio:L831-L838(8L) · validateStrategyQuestionMeta:L840-L880(41L) · validateStrategyFlash:L882-L905(24L) · validateLongReading:L907-L983(77L) · validateLongListening:L985-L985(1L) · resolveDailyPackSlot:L1052-L1071(20L) · checkWordDedupShrinkage:L1073-L1073(1L) · main:L1097-L1559(463L)[LARGE]

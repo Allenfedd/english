@@ -30,7 +30,7 @@
 | `js/reading_exam_long.js` | 776 | 39.9 KB | DTReading 子模組：週末長篇閱讀（倒數、多篇/match_heading/TFNG 與詳解 UI） |
 | `js/reading_lookup.js` | 457 | 17.9 KB | DTReading 子模組：4 層點字查詞、AI 補全與 0-Token 系統朗讀器 |
 | `js/reading_render.js` | 1360 | 98.9 KB | DTReading 子模組：Landing、Pre-Read、Stage 1–3 與 X-Ray HTML 樣板 |
-| `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
+| `js/shared_matrix.js` | 771 | 51.0 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
 | `js/speaking.js` | 2325 | 118.5 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
 | `js/vocab.js` | 1809 | 93.7 KB | 單字庫與複習 UI（state.words、詞彙統計） |
@@ -39,9 +39,9 @@
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
 | `scripts/gen_codemap.mjs` | 542 | 15.0 KB | 自動產生 docs/_CODEMAP.md 函式起訖行號與工廠依賴表 |
 | `scripts/gen_contract_audit.mjs` | 526 | 23.8 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
-| `scripts/generator_lottery.mjs` | 1016 | 51.7 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
+| `scripts/generator_lottery.mjs` | 1010 | 54.8 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
-| `scripts/validate_and_pack.mjs` | 1565 | 72.2 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `scripts/validate_and_pack.mjs` | 1589 | 73.7 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
 | `tools/handout_v2/SKILL.md` | 520 | 43.4 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
@@ -105,10 +105,10 @@
 
 | 區塊 | 位置 |
 |---|---|
-| Reading 規格 / R2 / R5 | `scripts/prompts/daily_pack.md:L29` |
-| Listening 共用規則與 EXACT FIELD NAMES | `scripts/prompts/daily_pack.md:L56` |
-| Micro-Drama 規格 | `scripts/prompts/daily_pack.md:L79` |
-| Grammar Drills 規格 (R3) | `scripts/prompts/daily_pack.md:L84` |
+| Reading 規格 / R2 / R5 | `scripts/prompts/daily_pack.md:L58` |
+| Listening 共用規則與 EXACT FIELD NAMES | `scripts/prompts/daily_pack.md:L85` |
+| Micro-Drama 規格 | `scripts/prompts/daily_pack.md:L108` |
+| Grammar Drills 規格 (R3) | `scripts/prompts/daily_pack.md:L113` |
 | 週末產包 Prompt (W2/W5) | `scripts/prompts/weekend_pack.md:L1` |
 | 英文講義 v2（RW / Speaking 雙模板） | `tools/handout_v2/SKILL.md:L1` |
 
@@ -145,18 +145,18 @@
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |
 |---|---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L66 | ✓ validate_and_pack.mjs:L1499 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L97 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L97 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L95 | ✓ validate_and_pack.mjs:L1511 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L220 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L20 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L969 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
-| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L34 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L49 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L969 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
+| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L63 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L29 | ✓ validate_and_pack.mjs:L1116 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L41 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L43 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L70 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L72 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
 | Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L612 | ✓ drama.js:L532 | ✓ SKILL.md:L150 | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L5 | ✓ validate_and_pack.mjs:L428 | ✓ grammar.js:L135 | ✓ SKILL.md:L70 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
-| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L966 | ✓ SKILL.md:L160 | ✓ SKILL.md:L160 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
+| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L960 | ✓ SKILL.md:L160 | ✓ SKILL.md:L160 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
 | Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✓ validate_and_pack.mjs:L1213 | ✓ drama.js:L2191 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
 | Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L796 | ✓ validate_and_pack.mjs:L1235 | ✓ SKILL.md:L161 | ✓ SKILL.md:L160 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
 
@@ -215,6 +215,20 @@
 - Boot smoke guard: index.html inline script initializes DTApp cleanly without errors (L125)
 - Runtime facade guard: syncWithGist & ExamLong reading/listening render without ReferenceError (L149)
 
+### `tests/topic_dehomogenization.test.mjs` (296 lines)
+- 1. SSOT integrity: 17 categories, 5 pools, 10 tensions, 7 endings, 4 anchors, legacy TOPIC_DOMAINS (L38)
+- 2. Comfort zone cooldown & weight ceilings (L53)
+- 3. Legacy ledger keyword inference, short-word boundary & plural fee handling (L64)
+- 4. Cross-day UTC cooldown boundaries & future date isolation (L95)
+- 5. 10-day sequential simulation enforces 3-axis same-day mutex & cooldown (L114)
+- 6. Conflict-ending tier compatibility & empty-conflict safeguard (L156)
+- 7. Manual --topic / customTopic bypasses cooldown & still yields tension/ending (L165)
+- 8. buildRecentTabooHooks filters >21d, deduplicates, sorts newest-first, caps 35 & 80 chars (L177)
+- 9. Prompt output & daily_pack.md contain all required sections (L194)
+- 10. Line ceiling guard: scripts/generator_lottery.mjs < 1100 lines (L218)
+- 11. LRU weighting favors unseen/stale categories over freshly unlocked ones (L223)
+- 12. Precision polish: word boundaries, tie-break, date validation, accent dedup, metadata & manualTopic mutex (L246)
+
 ## 7. 模組與測試反查索引（Source → Tests）
 
 | 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
@@ -226,5 +240,5 @@
 | `js/grammar.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/listening.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/reading.js` | `refactor_export_guard.test.mjs` | 7 |
-| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 26 |
+| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs`, `topic_dehomogenization.test.mjs` | 38 |
 | `scripts/validate_and_pack.mjs` | `phase1_validator.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 26 |

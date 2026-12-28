@@ -83,8 +83,15 @@ const PERSONA_ARCHETYPES = SHARED_MATRIX.PERSONA_ARCHETYPES || {};
 const SCENARIO_FRAMES = SHARED_MATRIX.SCENARIO_FRAMES || [];
 const TURN_RHYTHM_BLUEPRINTS = SHARED_MATRIX.TURN_RHYTHM_BLUEPRINTS || [];
 const TOPIC_DOMAINS = SHARED_MATRIX.TOPIC_DOMAINS || {};
+const TOPIC_CATEGORIES = SHARED_MATRIX.TOPIC_CATEGORIES || {};
+const MODULE_CATEGORY_POOLS = SHARED_MATRIX.MODULE_CATEGORY_POOLS || {};
 const NARRATIVE_CONFLICTS = SHARED_MATRIX.NARRATIVE_CONFLICTS || {};
+const SHARPNESS_ANCHORS = SHARED_MATRIX.SHARPNESS_ANCHORS || [];
 const VIBE_FILTERS = SHARED_MATRIX.VIBE_FILTERS || [];
+export const {
+  parseUtcDateMs, inferTopicCategory, getAllowedEndingsForConflict,
+  buildCooledCategories, buildRecentTabooHooks, pickWeighted, pickDailyTopicSlot
+} = SHARED_MATRIX;
 
 function getCultureCue(locale) {
   if (Math.random() > 0.35) return ''; // ~35% subtle cue, ~65% let persona lead naturally
@@ -94,11 +101,14 @@ function getCultureCue(locale) {
 
 function resolveAccentAndCity(baseAccent, sameRegion = false, recentCities = new Set()) {
   const primaryLoc = baseAccent?.locales?.[0] || 'en-US';
-  const effectiveLocales = sameRegion ? [primaryLoc, primaryLoc] : (baseAccent?.locales || ['en-US', 'en-GB']);
-  const primaryFlag = String(baseAccent?.label || '').split(' × ')[0] || primaryLoc;
+  const flip = !sameRegion && Math.random() < 0.5;
+  const rawLocs = baseAccent?.locales || ['en-US', 'en-GB'];
+  const effectiveLocales = sameRegion ? [primaryLoc, primaryLoc] : (flip ? [rawLocs[1], rawLocs[0]] : rawLocs);
+  const labelParts = String(baseAccent?.label || '').split(' × ');
+  const primaryFlag = labelParts[0] || primaryLoc;
   const accentPair = sameRegion
     ? { ...baseAccent, locales: effectiveLocales, label: `${primaryFlag}（同區雙人）` }
-    : baseAccent;
+    : (flip && labelParts.length === 2 ? { ...baseAccent, locales: effectiveLocales, label: `${labelParts[1]} × ${labelParts[0]}` } : baseAccent);
   const cityPool = SETTING_CITIES[effectiveLocales[0]] || ['Seattle', 'London'];
   const freshCities = cityPool.filter(c => !recentCities.has(c));
   const poolToPick = freshCities.length ? freshCities : cityPool;
@@ -530,6 +540,11 @@ function main() {
   };
 
   const usedConflicts = new Set();
+  const usedCategoriesToday = new Set();
+  const usedEndingsToday = new Set();
+  const usedTensionsToday = new Set();
+  const ledgerState = buildCooledCategories(ledger, today);
+  const recentTabooHooks = buildRecentTabooHooks(ledger, today);
   const pickNarrativeConflict = (kind) => {
     const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
     if (!pool.length) return '';
@@ -538,6 +553,11 @@ function main() {
     if (chosen) usedConflicts.add(chosen);
     return chosen;
   };
+  const drawSlot = (mode, poolKey, conflictObj, extra = {}) => pickDailyTopicSlot({
+    mode, pool: MODULE_CATEGORY_POOLS[poolKey] || [], conflictObj, ledgerState,
+    usedCategoriesToday, usedEndingsToday, usedTensionsToday, ...extra
+  });
+  const toAngle = (sl, manual) => manual || `${sl.categoryLabelZh}（由 AI 動態生成具體鉤子）`;
 
   if (isWeekend) {
     const wkLevels = getWeekendLevelsForTier(difficultyTier);
@@ -546,6 +566,10 @@ function main() {
     const listenType = listenRoll < 0.34 ? 'ielts_monologue' : (listenRoll < 0.67 ? 'ielts_long' : 'toeic_sets');
     const weekendNews = Math.random() < 0.35;
     const weekReviewWords = buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
+    const wrCf = customTopic ? '' : pickNarrativeConflict('reading');
+    const wlCf = customTopic ? '' : pickNarrativeConflict('listening');
+    const wrSlot = drawSlot('reading', 'R2_IELTS', wrCf, { manualTopic: customTopic });
+    const wlSlot = drawSlot('listening', 'L1_TOEIC', wlCf, { manualTopic: customTopic });
     const weekendSeed = {
       mode: 'weekend',
       date: today,
@@ -559,33 +583,24 @@ function main() {
         weak_traps: []
       },
       longReading: {
-        slot: 'W_READ',
-        examType: readType,
-        level: wkLevels.reading,
-        time_limit_min: 20,
-        useNews: customTopic ? false : weekendNews,
-        ...(customTopic ? { customTopic } : {}),
-        topicAngle: customTopic || pickFreshTopic([...TOPIC_DOMAINS.culture, ...TOPIC_DOMAINS.workplace]),
-        narrativeConflict: customTopic ? '' : pickNarrativeConflict('reading'),
-        targetGrammar: pickedGrammar[0],
-        avoidTitles: recentTitles.reading.slice(0, 6)
+        slot: 'W_READ', examType: readType, level: wkLevels.reading, time_limit_min: 20,
+        useNews: customTopic ? false : weekendNews, ...(customTopic ? { customTopic } : {}),
+        topicAngle: toAngle(wrSlot, customTopic), topicCategory: wrSlot.topicCategory,
+        tensionEngine: wrSlot.tensionEngine, endingVariant: wrSlot.endingVariant,
+        narrativeConflict: wrCf, targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.reading.slice(0, 6)
       },
       longListening: {
-        slot: 'W_LISTEN',
-        examType: listenType,
-        level: wkLevels.listening,
-        accentPair: l1Resolved.accentPair,
-        settingCity: customTopic ? '' : l1Resolved.settingCity,
+        slot: 'W_LISTEN', examType: listenType, level: wkLevels.listening,
+        accentPair: l1Resolved.accentPair, settingCity: customTopic ? '' : l1Resolved.settingCity,
         speakers: listenType === 'ielts_monologue' ? [names[0]] : [names[0], names[1], names[2]],
         persona: customTopic ? '' : personas[0].persona,
         cultureCues: customTopic ? [] : [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
         vibe: customTopic ? '' : pickVibeLabel(),
         positiveIdiomCandidates: customTopic ? [] : getIdiomsForLocales(l1Resolved.accentPair.locales),
         ...(customTopic ? { customTopic } : {}),
-        topicAngle: customTopic || pickFreshTopic([...TOPIC_DOMAINS.workplace, ...TOPIC_DOMAINS.culture]),
-        narrativeConflict: customTopic ? '' : pickNarrativeConflict('listening'),
-        targetGrammar: pickedGrammar[1],
-        avoidTitles: recentTitles.listening.slice(0, 6)
+        topicAngle: toAngle(wlSlot, customTopic), topicCategory: wlSlot.topicCategory,
+        tensionEngine: wlSlot.tensionEngine, endingVariant: wlSlot.endingVariant,
+        narrativeConflict: wlCf, targetGrammar: pickedGrammar[1], avoidTitles: recentTitles.listening.slice(0, 6)
       }
     };
     fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(weekendSeed, null, 2));
@@ -601,12 +616,23 @@ function main() {
   const r1UseNews = customTopic ? false : newsRoll < 0.15;
   const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
 
-  const domainZh = { workplace: '職場', slang: '日常', culture: '文化' };
-  const r1Topic = customTopic || pickFreshTopic(TOPIC_DOMAINS.culture);
-  const r2Topic = pickFreshTopic(TOPIC_DOMAINS.workplace);
-  const l1Topic = pickFreshTopic(TOPIC_DOMAINS.workplace);
-  const l2Topic = pickFreshTopic(TOPIC_DOMAINS.slang);
-  const d1Topic = pickFreshTopic(TOPIC_DOMAINS[dramaDomain] || TOPIC_DOMAINS.slang);
+  const r1Cf = customTopic ? '' : pickNarrativeConflict('reading');
+  const r2Cf = pickNarrativeConflict('reading');
+  const l1Cf = pickNarrativeConflict('listening');
+  const l2Cf = pickNarrativeConflict('listening');
+  const d1Cf = pickNarrativeConflict('drama');
+  const r1S = drawSlot('reading', 'R1_DAILY', r1Cf, { manualTopic: customTopic });
+  const r2S = drawSlot('reading', 'R2_IELTS', r2Cf);
+  const l1S = drawSlot('listening', 'L1_TOEIC', l1Cf);
+  const l2S = drawSlot('listening', 'L2_CASUAL', l2Cf);
+  const d1S = drawSlot('drama', 'D1_DRAMA', d1Cf, { domainAffinityHint: dramaDomain });
+  const slotFields = (s, cf, manual) => ({
+    topicCategory: s.topicCategory, categoryLabelZh: s.categoryLabelZh,
+    hookDirectionZh: s.hookDirectionZh, bannedClichesZh: s.bannedClichesZh,
+    tensionEngine: s.tensionEngine, tensionLabelZh: s.tensionLabelZh, tensionRuleZh: s.tensionRuleZh,
+    endingVariant: s.endingVariant, endingLabelZh: s.endingLabelZh, endingRuleZh: s.endingRuleZh,
+    topicAngle: toAngle(s, manual), narrativeConflict: cf
+  });
 
   const waveLvl = activeUnit?.r1Level && activeUnit?.r2Level
     ? { r1: activeUnit.r1Level, r2: activeUnit.r2Level }
@@ -619,106 +645,63 @@ function main() {
     : buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
 
   const seed = {
-    mode: 'daily',
-    date: today,
-    difficultyTier,
+    mode: 'daily', date: today, difficultyTier,
     ...(customTopic ? { customTopic } : {}),
     reviewWords,
-    wordRegisters: reviewWords.reduce((acc, w) => {
-      const k = normalizeKey(w);
-      if (k && wordRegisterMap[k]) acc[k] = wordRegisterMap[k];
-      return acc;
-    }, {}),
+    wordRegisters: reviewWords.reduce((acc, w) => { const k = normalizeKey(w); if (k && wordRegisterMap[k]) acc[k] = wordRegisterMap[k]; return acc; }, {}),
     targetErrors: (ledger.targetErrors || []).slice(0, 4),
     inputThemes: (ledger.inputThemes || []).slice(0, 3),
+    recentTabooHooks,
     plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length, recycleWords: reviewWords } : null,
     reading: [
       {
-        slot: 'R1',
-        track: 'DAILY',
-        level: waveLvl.r1,
-        domain: 'culture',
-        useNews: r1UseNews,
-        ...(customTopic ? { customTopic } : {}),
+        slot: 'R1', track: 'DAILY', level: waveLvl.r1, domain: 'culture',
+        useNews: r1UseNews, ...(customTopic ? { customTopic } : {}),
         newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
-        topicAngle: r1Topic,
-        narrativeConflict: customTopic ? '' : pickNarrativeConflict('reading'),
-        targetGrammar: pickedGrammar[0],
-        avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[${customTopic ? '自訂' : '文化'}] ${r1UseNews ? '近 7–14 天國際新聞' : r1Topic}（${pickedGrammar[0].id} · ${waveLvl.r1}）`
+        ...slotFields(r1S, r1Cf, customTopic),
+        targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.reading.slice(0, 5),
+        brief: `[${customTopic ? '自訂' : r1S.categoryLabelZh}] ${r1UseNews ? '近 7–14 天國際新聞' : r1S.categoryLabelZh}（${r1S.tensionLabelZh} · ${r1S.endingLabelZh} · ${pickedGrammar[0].id} · ${waveLvl.r1}）`
       },
       {
-        slot: 'R2',
-        track: 'IELTS',
-        level: waveLvl.r2,
-        domain: 'workplace',
+        slot: 'R2', track: 'IELTS', level: waveLvl.r2, domain: 'culture',
         useNews: r2UseNews,
         newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
-        topicAngle: r2Topic,
-        narrativeConflict: pickNarrativeConflict('reading'),
-        targetGrammar: pickedGrammar[1],
-        avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[職場] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2Topic}（${pickedGrammar[1].id} · ${waveLvl.r2}）`
+        ...slotFields(r2S, r2Cf),
+        targetGrammar: pickedGrammar[1], avoidTitles: recentTitles.reading.slice(0, 5),
+        brief: `[${r2S.categoryLabelZh}] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2S.categoryLabelZh}（${r2S.tensionLabelZh} · ${r2S.endingLabelZh} · ${pickedGrammar[1].id} · ${waveLvl.r2}）`
       }
     ],
     listening: [
       {
-        slot: 'L1',
-        track: 'TOEIC',
-        level: adLvl.l1,
-        domain: 'workplace',
-        topicAngle: l1Topic,
-        narrativeConflict: pickNarrativeConflict('listening'),
-        accentPair: l1Resolved.accentPair,
-        settingCity: l1Resolved.settingCity,
-        speakers: [names[0], names[1]],
-        persona: personas[0].persona,
+        slot: 'L1', track: 'TOEIC', level: adLvl.l1, domain: 'workplace',
+        ...slotFields(l1S, l1Cf),
+        accentPair: l1Resolved.accentPair, settingCity: l1Resolved.settingCity,
+        speakers: [names[0], names[1]], persona: personas[0].persona,
         cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
-        vibe: pickVibeLabel(),
-        positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
-        targetGrammar: pickedGrammar[2],
-        avoidTitles: recentTitles.listening.slice(0, 5),
-        rhythmPlan: pickRhythmPlan(),
-        brief: `[職場] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona} ｜ 主題：${l1Topic}（${adLvl.l1}）`
+        vibe: pickVibeLabel(), positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
+        targetGrammar: pickedGrammar[2], avoidTitles: recentTitles.listening.slice(0, 5), rhythmPlan: pickRhythmPlan(),
+        brief: `[${l1S.categoryLabelZh}] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona} ｜ ${l1S.tensionLabelZh} → ${l1S.endingLabelZh}（${adLvl.l1}）`
       },
       {
-        slot: 'L2',
-        track: 'CASUAL',
-        level: adLvl.l2,
-        domain: 'slang',
-        topicAngle: l2Topic,
-        narrativeConflict: pickNarrativeConflict('listening'),
-        accentPair: l2Resolved.accentPair,
-        settingCity: l2Resolved.settingCity,
-        speakers: [names[2], names[3]],
-        persona: personas[1].persona,
+        slot: 'L2', track: 'CASUAL', level: adLvl.l2, domain: 'slang',
+        ...slotFields(l2S, l2Cf),
+        accentPair: l2Resolved.accentPair, settingCity: l2Resolved.settingCity,
+        speakers: [names[2], names[3]], persona: personas[1].persona,
         cultureCues: [getCultureCue(l2Resolved.accentPair.locales[0]), getCultureCue(l2Resolved.accentPair.locales[1])],
-        vibe: pickVibeLabel(),
-        positiveIdiomCandidates: getIdiomsForLocales(l2Resolved.accentPair.locales),
-        targetGrammar: pickedGrammar[3],
-        avoidTitles: recentTitles.listening.slice(0, 5),
-        rhythmPlan: pickRhythmPlan(),
-        brief: `[日常] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona} ｜ 主題：${l2Topic}（${adLvl.l2}）`
+        vibe: pickVibeLabel(), positiveIdiomCandidates: getIdiomsForLocales(l2Resolved.accentPair.locales),
+        targetGrammar: pickedGrammar[3], avoidTitles: recentTitles.listening.slice(0, 5), rhythmPlan: pickRhythmPlan(),
+        brief: `[${l2S.categoryLabelZh}] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona} ｜ ${l2S.tensionLabelZh} → ${l2S.endingLabelZh}（${adLvl.l2}）`
       }
     ],
     drama: {
-      slot: 'D1',
-      track: '職場／生活微短劇',
-      level: adLvl.d1,
-      domain: dramaDomain,
-      topicAngle: d1Topic,
-      narrativeConflict: pickNarrativeConflict('drama'),
-      accentPair: d1Resolved.accentPair,
-      settingCity: d1Resolved.settingCity,
-      speakers: [names[4], names[5]],
-      persona: personas[2].persona,
+      slot: 'D1', track: '實境／高張力微短劇', level: adLvl.d1, domain: dramaDomain,
+      ...slotFields(d1S, d1Cf),
+      accentPair: d1Resolved.accentPair, settingCity: d1Resolved.settingCity,
+      speakers: [names[4], names[5]], persona: personas[2].persona,
       cultureCues: [getCultureCue(d1Resolved.accentPair.locales[0]), getCultureCue(d1Resolved.accentPair.locales[1])],
-      vibe: pickVibeLabel(),
-      positiveIdiomCandidates: getIdiomsForLocales(d1Resolved.accentPair.locales),
-      targetGrammar: pickedGrammar[0],
-      avoidTitles: recentTitles.drama.slice(0, 5),
-      rhythmPlan: pickRhythmPlan(),
-      brief: `[${domainZh[dramaDomain] || '綜合'}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ 主題：${d1Topic}（${adLvl.d1}）`
+      vibe: pickVibeLabel(), positiveIdiomCandidates: getIdiomsForLocales(d1Resolved.accentPair.locales),
+      targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.drama.slice(0, 5), rhythmPlan: pickRhythmPlan(),
+      brief: `[${d1S.categoryLabelZh}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ ${d1S.tensionLabelZh} → ${d1S.endingLabelZh}（${adLvl.d1}）`
     },
     strategyWeek: ledger.strategyWeek || { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
     strategyFlashDay: decideStrategyFlashDay(ledger, today),
@@ -774,16 +757,21 @@ function buildPromptMarkdown(seed) {
   const slotRw = assignReviewWordsByRegister(rw, seed.wordRegisters || {});
 
   const readingStyleMap = {
-    DAILY: 'Style: engaging modern lifestyle/tech/culture newsletter essay written like The Atlantic, The Economist, or a witty Substack column (natural phrasing, vivid idioms, zero textbook stiffness). Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.',
+    DAILY: 'Style: crisp magazine-style feature essay spanning science, history, ecology, urban design, physiology, or cultural paradoxes. Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.',
     IELTS: 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.',
     TOEIC: 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
   };
 
   const resolveConflictLine = (item, kind, idx = 0) => {
     if (item?.customTopic) return '';
+    const cm = item?.topicCategory ? TOPIC_CATEGORIES[item.topicCategory] : null;
+    const cat = item?.topicCategory ? `\n- Category: [${item.topicCategory}] ${item.categoryLabelZh || cm?.labelZh || item.topicCategory}` : '';
+    const hDir = (item?.hookDirectionZh || cm?.hookDirectionZh) ? `\n- Hook Direction: ${item.hookDirectionZh || cm.hookDirectionZh}${(item?.bannedClichesZh || cm?.bannedClichesZh || []).length ? ` (Avoid clichés: ${(item.bannedClichesZh || cm.bannedClichesZh).join('、')})` : ''}` : '';
+    const tEng = item?.tensionEngine ? `\n- Tension Engine: [${item.tensionEngine}] ${item.tensionLabelZh || ''} — ${item.tensionRuleZh || ''}` : '';
     const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
     const cf = item?.narrativeConflict || (pool.length ? pool[idx % pool.length] : '');
-    return cf ? `\n- Narrative Tension / Conflict Frame: ${cf}` : '';
+    const ev = item?.endingVariant ? `\n- Ending / Resolution Variant: [${item.endingVariant}] ${item.endingLabelZh || ''} — ${item.endingRuleZh || ''}` : '';
+    return `${cat}${hDir}${tEng}${cf ? `\n- Narrative Tension / Conflict Frame: ${cf}` : ''}${ev}`;
   };
 
   const readingPrompts = seed.reading.map((r, idx) => {
@@ -881,10 +869,16 @@ function buildPromptMarkdown(seed) {
   5. Include "bonus_improv_line" spoken by Speaker A at the end.
   6. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
 
+  const tabooLines = (Array.isArray(seed.recentTabooHooks) && seed.recentTabooHooks.length)
+    ? seed.recentTabooHooks.map(t => `- ${t.date} | ${t.mod} | ${t.category} | ${t.label}`).join('\n')
+    : '- (none yet)';
+  const anchorLines = SHARPNESS_ANCHORS.map(a => `- **${a.mode}**: ${a.text}`).join('\n');
   const briefSummaryLines = [
     ...seed.reading.map(r => `- **${r.slot} (${r.track})**：${r.brief}`),
     ...seed.listening.map(l => `- **${l.slot} (${l.track})**：${l.brief}`),
-    `- **${d.slot} (微短劇)**：${d.brief}`
+    `- **${d.slot} (微短劇)**：${d.brief}`,
+    `\n### DO NOT REUSE (Last 21 Days Taboo List)\n${tabooLines}`,
+    `\n### SHARPNESS_ANCHORS (CALIBRATION ONLY — DO NOT COPY OR REWRITE)\n${anchorLines}`
   ].join('\n');
 
   const targetErrs = Array.isArray(seed.targetErrors) ? seed.targetErrors : [];

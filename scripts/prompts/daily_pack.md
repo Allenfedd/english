@@ -13,6 +13,35 @@
 3. **STRICT ACCENT & LEXICAL ISOLATION**: Differentiate speakers' regions via authentic vocabulary, idioms, and spelling—do NOT restrict casual contractions by region.
 4. **CONVERSATIONAL REALISM**: Avoid robotic Q&A symmetry, discourse-marker repetition, or uplifting moral endings; include concrete details (times, prices, tools).
 5. **DUAL-LAYER TUTOR DEPTH**: Keep compact UI badges/cues (`acting_cue_zh`, `reason_badge`, `tone_tag`, `mnemonic_zh`) crisp (`<= 35` Traditional Chinese chars), while giving 1v1 tutor diagnostic fields (`why_used_zh`, `anti_literal_tip_zh`, `l2_anti_literal_hint`, `xray_highlights[].note_zh`, `grammar_drills.items[].why_zh`) **60–120 Traditional Chinese chars** covering: ① Chinglish trap -> ② native register/boundary -> ③ natural alternative. Optional `est_minutes` per module (weekday total target 35–55 min).
+
+### TOPIC DEHOMOGENIZATION RULES (MANDATORY)
+
+1. **TOPIC–VOCAB / GRAMMAR DECOUPLING（詞彙與文法嚴禁反向綁架題材）**
+   - 即使當日抽到商務／消費／職場字彙（例如 `tweak`, `buffer`, `waive`, `bundle`, `tactful`, `deadline`）或委婉語氣文法（例如 `G20` Hedging），也**必須自然嵌入該模組指派的 `Category` 場景中**。
+   - 正確示範：在「考古修復 / 博物館深夜佈展」中使用 `tweak`（微調溫濕度閥門）與 `buffer`（濕度緩衝時間）；在「租車刮痕 / 廉航登機口」中使用 `waive`（爭取免收罰款）與 `G20`（委婉但堅定提出異議）；在「航太單位換算失誤 / 生態保育」中使用 `buffer`（安全餘裕）與 `tweak`（小幅改動參數）。
+   - **嚴禁**因為抽到這些單字或文法，就把非職場題材硬拉回「辦公室開會、專案簡報、客戶微調、訂閱月費、通勤火車延誤或社區禮儀」。
+
+2. **DYNAMIC HOOK PROTOCOL（三要素強制具體化＋守住 `keys[0]` 順序）**
+   - 維持 `_angle_card`（Reading）與 `_scene_card`（Listening / Drama）為該物件的**第一個頂層鍵（`keys[0]`）**。
+   - 在 `_angle_card` / `_scene_card` 的既有欄位**之後**附加以下 3 個選填欄位（**一律附加在原有欄位之後，不可排到首位**）：
+     - **`topic_hook`**（單句，繁中 30–65 字）
+     - **`tension_engine`**（填入指派的 id）
+     - **`resolution_type`**（填入指派的 `endingVariant` id）
+   - 每個 `topic_hook` 必須同時具備三要素：① **具體物件或數字**（卡住一公分的輪子、800 歐元索賠、1.25 億美元探測器、百年借展手稿）、② **當下卡死的利益衝突或反直覺現象**、③ **無法靠客套化解的阻力**。
+   - Bad Hook（嚴禁）：`兩位旅客禮貌討論搭機禮儀並達成共識。`
+   - Good Hook（標準）：`長途航班放倒椅背的權利大戰：前座堅持合法權益、後座筆電差點被壓裂，空服員夾在中間兩邊都安撫不了。`
+
+3. **ENDING DIVERSITY & ANTI-COZY-RESOLUTION（禁止預設溫和雙贏）**
+   - 每一篇必須**嚴格服從** seed 指派的 `Ending / Resolution Variant`。
+   - 除非明確抽中 `pragmatic_compromise`，否則**嚴禁**滑回「高情商溝通 → 各自退一步 → 圓滿和解／學到寶貴一課」的安全模板。
+   - 若指派為 `botched_lesson` / `unresolved_dilemma` / `absurd_twist` / `firm_boundary`，結尾就必須老實停在損失、僵局、荒謬反轉或硬界線，禁止補一段說教總結強行升華。
+
+4. **DO NOT REUSE — 禁忌清單與換皮禁令**
+   - 閱讀 `today_prompt.md` 中的 `DO NOT REUSE (Last 21 Days Taboo List)`。除了不得重複同一主題，也**禁止「換皮重寫」**：只要核心物件、衝突機制或場景屬於同一變體即屬違規（例如有「長途航班放倒椅背」，不得寫「高鐵後座踢椅背」；有「咖啡加列印綁定套餐」，不得寫「串流加健身綁定方案」）。
+
+5. **SHARPNESS ANCHORS (CALIBRATION ONLY — DO NOT COPY)**
+   - `SHARPNESS_ANCHORS` **僅供校準細節密度與張力銳利度**，嚴禁直接照抄、改寫或沿用其中的飛機椅背、廉航鐵框、火星探測器或倫敦假建築作為當天題材。
+
 6. **1v1 TUTOR FEW-SHOT QUALITY BAR (Apply across Reading / Listening / Drama)**:
    - **Reading `anti_literal_tip_zh`**:
      - ❌ Textbook: `"leave 後面受詞補語要用過去分詞 exposed 表被動。"`
