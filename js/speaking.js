@@ -1780,7 +1780,7 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
   }
 
   function openCustomFromReading(payload) {
-    if (window.DTApp?.go) window.DTApp.go('speaking');
+    if (window.DTApp?.switchTab) window.DTApp.switchTab('today');
     if (payload?.existingRecId) {
       setTimeout(() => loadRecent(payload.existingRecId), 60);
       return;
