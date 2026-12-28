@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { resolveScriptsForModules } from './helpers/load_modules.mjs';
 import {
   validateRecallDrills,
   validateGrammarDrills,
@@ -64,18 +65,10 @@ function createFullBrowserEnv() {
     clearInterval
   });
 
-  const scripts = [
-    'js/data.js',
-    'js/config.js',
-    'js/shared_matrix.js',
-    'js/core.js',
-    'js/chunk_srs.js',
-    'js/voice.js',
-    'js/reading.js',
-    'js/listening.js',
-    'js/extensive_input.js',
-    'js/writing_coach.js'
-  ];
+  const scripts = resolveScriptsForModules([
+    'data', 'config', 'shared_matrix', 'core', 'chunk_srs',
+    'voice', 'reading', 'listening', 'extensive_input', 'writing_coach'
+  ]);
   for (const rel of scripts) {
     const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });

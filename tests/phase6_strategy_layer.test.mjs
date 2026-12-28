@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { resolveScriptsForModules } from './helpers/load_modules.mjs';
 
 import {
   VALID_TRAP_TYPES,
@@ -65,7 +66,7 @@ function loadBrowserEnv() {
   windowObj.window = windowObj;
 
   // Load core.js + strategy.js
-  for (const rel of ['js/data.js', 'js/core.js', 'js/strategy.js']) {
+  for (const rel of resolveScriptsForModules(['data', 'core', 'strategy'])) {
     const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });
   }

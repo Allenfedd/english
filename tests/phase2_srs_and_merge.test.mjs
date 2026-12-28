@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { resolveScriptsForModules } from './helpers/load_modules.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -49,7 +50,7 @@ function createBrowserEnv() {
     clearTimeout
   });
 
-  for (const rel of ['js/data.js', 'js/config.js', 'js/shared_matrix.js', 'js/core.js', 'js/chunk_srs.js']) {
+  for (const rel of resolveScriptsForModules(['data', 'config', 'shared_matrix', 'core', 'chunk_srs'])) {
     const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });
   }
