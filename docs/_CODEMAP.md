@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式行號，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、31,380 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、31,404 行）
 
 ## 檔案總覽
 
@@ -24,7 +24,7 @@
 | `js/weekend.js` | 321 | `DTWeekend` | 12 |
 | `js/writing_coach.js` | 754 | `DTWriting` | 19 |
 | `scripts/gen_codemap.mjs` | 112 | — | 5 |
-| `scripts/gen_contract_audit.mjs` | 433 | — | 4 |
+| `scripts/gen_contract_audit.mjs` | 457 | — | 4 |
 | `scripts/generator_lottery.mjs` | 1098 | — | 1 |
 | `scripts/pack.mjs` | 110 | — | 0 |
 | `scripts/validate_and_pack.mjs` | 1565 | — | 20 |
@@ -96,9 +96,9 @@
 - **Exports**: `rel`, `lineCount`, `moduleGlobal`, `funcs`, `exportsList`
 - **Functions**: collectFiles:L12 · scanFile:L26 · main:L74
 
-### `scripts/gen_contract_audit.mjs` (433 lines)
+### `scripts/gen_contract_audit.mjs` (457 lines)
 - **Exports**: `rel`, `lines`, `kb`, `raw`
-- **Functions**: readLines:L126 · fileStats:L132 · findFirstLine:L141 · findEnclosingFunction:L149 · extractConfigSummary:L158 · scanStorageKeys:L166 · scanRuntimeAiCalls:L185 · scanGeneratorPromptSections:L214 · scanPackDrifts:L234 · scanTests:L272 · main:L290
+- **Functions**: readLines:L150 · fileStats:L156 · findFirstLine:L165 · findEnclosingFunction:L173 · extractConfigSummary:L182 · scanStorageKeys:L190 · scanRuntimeAiCalls:L209 · scanGeneratorPromptSections:L238 · scanPackDrifts:L258 · scanTests:L296 · main:L314
 
 ### `scripts/generator_lottery.mjs` (1098 lines)
 - **Exports**: `buildPromptMarkdown`

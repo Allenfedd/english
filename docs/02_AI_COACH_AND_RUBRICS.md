@@ -82,9 +82,32 @@
 
 ## 4. 各模組互動 AI JSON 契約索引
 
-* **精讀 (`js/reading.js`)**：`submitR2S`（讀後口說批改）、`submitXrayImitation`（長難句仿寫）、`submitMicroWrite`（微寫作）、`enhanceLookupWithAI`（第 4 層點字補全）、`processCustomArticle`（自訂貼上文章）。
-* **微短劇 (`js/drama.js`)**：`evaluateL3Improv`（即興演戲批改）、`generateFromExternal`（跨模組 6 輪連動，支援選填 `customTopic`＋`brief`＋`level`＋`isExtension`＋`sourceTitle`；自定義來源閱讀生成後標記 `_isExtension: true` 與 `_sourceTitle`）。
+* **精讀 (`js/reading.js`)**：`submitR2S`（讀後口說批改）、`submitXrayImitation`（長難句仿寫）、`submitMicroWrite`（微寫作）、`enhanceLookupWithAI`（第 4 層點字補全）、`processCustomArticle`（自訂貼上文章，自動標記 `_isCustom: true`）。
+* **微短劇 (`js/drama.js`)**：`evaluateL3Improv`（即興演戲批改）、`generateFromExternal`（跨模組連動，支援 `customTopic`＋`brief`＋`level`＋`isExtension`＋`sourceTitle`＋`continueFrom`；延伸模式使用 **`EXT_TURN_SPECS` 10 輪 5-Beat 拉鋸（B1: 8 / A2+: 6）** 並輸出 `beat_zh`、`_extEp`、`_extHistory`、`_extBrief`；重整後從歷史載入 EP 1 亦可直接續拍 EP 2）。
 * **口說 (`js/speaking.js`)**：`sendStage3`（角色扮演）、`generateCustomScenario`（`customMission`：`s1` 拆解跟讀、`s2` 語塊重組、`s3` 雙輪角色扮演＋`fallbackSpoken`/`fallbackFormal`，支援閱讀預填 `brief`、`3 主攻 / 2 加分` 語塊分層 `_splitChunks` 與 `_isExtension`／`_sourceTitle`；離線週末包預產置於 `recentHistory.speaking[]` 避免覆蓋進行中任務）。
 * **文法 (`js/grammar.js`)**：`generateAIDrill`、`submitSurgery`、`generateAISurgery`。
 * **泛聽泛讀 (`js/extensive_input.js`)**：選用 1 句摘要輕量回饋（≤ 40 字，存入 `summary_feedback`）。
 * **間隔複習 (`js/chunk_srs.js`)**：`pattern_make` 造句選用輕量回饋（≤ 40 字）。
+
+### 4.1 關鍵欄位流向與講義 v2 映射（跨模組速查）
+
+```mermaid
+flowchart LR
+  R["自定義閱讀 / 週末 --topic<br/>(_isCustom, _customTopic)"] --> D["延伸微短劇 EP 1<br/>(10 輪 5-Beat, beat_zh, _extEp: 1)"]
+  R --> S["延伸口說 3 關<br/>(_splitChunks: 3 主攻 + 2 加分)"]
+  D -->|"App 內續拍"| D2["EP 2 → EP 3<br/>(_extHistory 近 3 集, _extBrief)"]
+  D --> H["講義 v2 (speaking)<br/>beat_zh → signpost"]
+  D2 --> H
+  S --> H
+```
+
+| 欄位 | 誰產生 | 誰消費（UI／跨模組／講義 v2） | 使用者體感與邊界 |
+| :--- | :--- | :--- | :--- |
+| `_isCustom` / `_customTopic` | `reading.js`（自訂／貼上文章）、`generator_lottery.mjs`（`--topic`） | 閱讀列表與內文徽章、`canExtendArticle()` | 僅自定義文章才開放「延伸微短劇／口說」按鈕 |
+| `_isExtension` / `_sourceTitle` | `drama.js`、`speaking.js`、`validate_and_pack.mjs` | 列表與內文徽章、閱讀頁反查連結 | 清楚區隔「延伸實戰」與日常隨機題；同標題反查指向最新一集 |
+| `beat_zh` | 延伸微短劇 Prompt / 週末包 | 播放膠囊標籤、演戲 `🎯 本句目標`、講義 `signpost` | ≤ 6 字繁中談判路標；不送進 TTS 語音合成 |
+| `_extEp` / `_extHistory` / `_extBrief` | `drama.js` 首集與續拍、`validate_and_pack.mjs` | 列表與橫幅 `EP N`、續拍前情記憶、`flipPerspectiveReplay()` | 獨立於 `state.sitcomHistory`，匯出 JSON 自帶近 3 集故事線 |
+| `acting_cue_zh` / `l2_anti_literal_hint` | 微短劇 Prompt / 離線包 | 演戲 L1 情緒提示、L2 防直譯提示；講義 `toneNote` / `avoid` | Role B 必填，讓演戲與講義都有 1v1 家教拆解 |
+| `_splitChunks` | `speaking.js`、`validate_and_pack.mjs` | 延伸口說 UI 與講義 `topWeapons` | `chunks[0..2]` 標為 `★主攻`、`chunks[3..4]` 標為 `☆加分`，降低認知負荷 |
+
+> Prompt 精確行號與全部 24 處前端 AI 呼叫清單，請直接查自動產生的 [docs/\_CONTRACTS.md](./_CONTRACTS.md)。

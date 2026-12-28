@@ -120,6 +120,30 @@ const CONTRACT_CHECKS = [
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: 'validateGrammarDrills' },
     consumer: { file: 'js/grammar.js', pattern: 'grammarDrillsIndex' },
     note: '打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集'
+  },
+  {
+    module: 'Drama（延伸）',
+    field: 'dialogue[].beat_zh',
+    producer: { file: 'js/drama.js', pattern: 'EXTENSION 5-BEAT' },
+    validator: { file: 'scripts/generator_lottery.mjs', pattern: 'beat_zh' },
+    consumer: { file: 'tools/handout_v2/SKILL.md', pattern: 'beat_zh' },
+    note: '10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost'
+  },
+  {
+    module: 'Drama（延伸續拍）',
+    field: '_extEp / _extHistory / _extBrief',
+    producer: { file: 'js/drama.js', pattern: '_extHistory' },
+    validator: { file: 'scripts/validate_and_pack.mjs', pattern: '_extEp' },
+    consumer: { file: 'js/drama.js', pattern: 'continueExtensionEpisode' },
+    note: '獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡'
+  },
+  {
+    module: 'Speaking（延伸）',
+    field: '_isExtension / _splitChunks',
+    producer: { file: 'js/speaking.js', pattern: '_splitChunks' },
+    validator: { file: 'scripts/validate_and_pack.mjs', pattern: '_splitChunks' },
+    consumer: { file: 'tools/handout_v2/SKILL.md', pattern: '_splitChunks' },
+    note: 'chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離'
   }
 ];
 
