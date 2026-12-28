@@ -268,6 +268,12 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
 
   assert(Array.isArray(r.highlights) && r.highlights.length > 0, `${label}: highlights must be non-empty array`, errors);
   (r.highlights || []).forEach((h, hi) => checkUiLengthWarn(`${label}.highlights[${hi}].why_used_zh`, h.why_used_zh, warnings, 140));
+  if (Array.isArray(r.highlights) && r.highlights.length >= 4) {
+    const gIds = r.highlights.map(h => h?.grammar_node_id || null);
+    if (gIds[0] && gIds.every(g => g === gIds[0])) {
+      warnings.push(`⚠️ ${label}.highlights: 全部 ${gIds.length} 個重點片語都標記同一個 grammar_node_id (${gIds[0]})，請確認是否整批誤貼（無關詞彙應填 null）`);
+    }
+  }
 
   // R5: read_to_speak_starter & read_to_speak_models
   if (typeof r.read_to_speak_starter === 'string' && r.read_to_speak_starter.trim()) {
@@ -353,12 +359,20 @@ function validateWords(rawWords, errors, warnings, opts = {}) {
       } else {
         let validGroup = w.confusables.length > 0;
         w.confusables.forEach((c, ci) => {
-          ['word', 'diff_zh', 'wrong_en', 'right_en'].forEach(field => {
+          ['word', 'diff_zh'].forEach(field => {
             if (typeof c?.[field] !== 'string' || !c[field].trim()) {
+              if (field === 'diff_zh') warnings.push(`⚠️ ${label}.confusables[${ci}]: 缺少 diff_zh 辨析說明`);
               strictList.push(`${label}.confusables[${ci}]: R7 missing ${field}`);
               validGroup = false;
             }
           });
+          const hasWrong = typeof c?.wrong_en === 'string' && c.wrong_en.trim().length > 0;
+          const hasRight = typeof c?.right_en === 'string' && c.right_en.trim().length > 0;
+          if (hasWrong !== hasRight) {
+            warnings.push(`⚠️ ${label}.confusables[${ci}]: wrong_en 與 right_en 應同時填寫（硬錯誤）或同時留空（語感微差）`);
+          } else if (hasWrong && hasRight && c.wrong_en.trim().toLowerCase() === c.right_en.trim().toLowerCase()) {
+            warnings.push(`⚠️ ${label}.confusables[${ci}]: wrong_en 與 right_en 完全相同，請修正或留空`);
+          }
           if (c?.diff_zh) {
             checkUiLengthWarn(`${label}.confusables[${ci}].diff_zh`, c.diff_zh, warnings, 65);
           }
@@ -370,6 +384,26 @@ function validateWords(rawWords, errors, warnings, opts = {}) {
 
   if (!legacyPack && (rawWords || []).length >= 6 && confusableWordCount < 4) {
     warnings.push(`⚠️ R7 全包附有 confusables 的單字數為 ${confusableWordCount} 個（建議至少 4 個）`);
+  }
+  if (!legacyPack && (rawWords || []).length >= 8) {
+    const counts = { B1: 0, B2: 0, C1: 0, other: 0 };
+    rawWords.forEach(w => {
+      const lv = String(w?.level || '').toUpperCase().replace('+', '');
+      if (lv === 'B1') counts.B1++;
+      else if (lv === 'B2') counts.B2++;
+      else if (lv === 'C1') counts.C1++;
+      else counts.other++;
+    });
+    const total = rawWords.length;
+    const b1Pct = (counts.B1 / total) * 100;
+    const b2Pct = (counts.B2 / total) * 100;
+    const c1Pct = (counts.C1 / total) * 100;
+    const ratioLabel = `B1=${b1Pct.toFixed(1)}% (${counts.B1}), B2=${b2Pct.toFixed(1)}% (${counts.B2}), C1=${c1Pct.toFixed(1)}% (${counts.C1})`;
+    if (b1Pct < 50 || b2Pct > 35) {
+      errors.push(`Words CEFR distribution severely skewed (target ~70/20/10; hard bounds B1>=50%, B2<=35%): ${ratioLabel}`);
+    } else if (b1Pct < 60 || b1Pct > 80 || b2Pct < 10 || b2Pct > 30 || c1Pct > 20) {
+      warnings.push(`⚠️ Words CEFR 比例略偏離 70/20/10 目標：${ratioLabel}`);
+    }
   }
 }
 
@@ -1338,6 +1372,52 @@ function main() {
 
   const existingKeys = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
   checkWordDedupShrinkage(rawWords, existingKeys, errors, warnings, valOpts);
+
+  // Recursive answerIndex bounds check (Error) + module distribution skew warning (Warn)
+  const scanAnswerBounds = (node, p) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => scanAnswerBounds(item, `${p}[${i}]`));
+      return;
+    }
+    if (Array.isArray(node.options) && 'answerIndex' in node) {
+      if (!Number.isInteger(node.answerIndex) || node.answerIndex < 0 || node.answerIndex >= node.options.length) {
+        errors.push(`${p}: invalid answerIndex ${node.answerIndex} for ${node.options.length} options`);
+      }
+    }
+    for (const [k, v] of Object.entries(node)) {
+      if (v && typeof v === 'object') scanAnswerBounds(v, `${p}.${k}`);
+    }
+  };
+  scanAnswerBounds(raw, 'pack');
+
+  const checkDist = (label, idxs, isFourChoiceOnly = false) => {
+    if (!Array.isArray(idxs) || idxs.length < 4) return;
+    if (idxs.every(x => x === idxs[0])) {
+      warnings.push(`⚠️ ${label}: 全部 ${idxs.length} 題答案都落在 index ${idxs[0]}（請洗牌選項順序）`);
+      return;
+    }
+    if (isFourChoiceOnly && idxs.length >= 8) {
+      const c0 = idxs.filter(x => x === 0).length;
+      const c3 = idxs.filter(x => x === 3).length;
+      if (c0 === 0 || c3 === 0) {
+        warnings.push(`⚠️ ${label}: ${idxs.length} 題四選一出現極端偏移（A=${c0}, D=${c3}），建議洗牌選項`);
+      }
+    }
+  };
+  const gdIdxs = [];
+  (raw.grammar_drills || []).forEach(g => (g.items || []).forEach(it => {
+    if (it?.type === 'choose' && Number.isInteger(it.answerIndex)) gdIdxs.push(it.answerIndex);
+  }));
+  checkDist('grammar_drills.choose', gdIdxs);
+  const mc4Idxs = [];
+  readings.forEach(r => (r.questions || []).forEach(q => {
+    if (Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answerIndex)) mc4Idxs.push(q.answerIndex);
+  }));
+  listenings.forEach(l => (l.toeic_questions || []).forEach(q => {
+    if (Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answerIndex)) mc4Idxs.push(q.answerIndex);
+  }));
+  checkDist('readings+listenings 4-choice MCQs', mc4Idxs, true);
 
   if (warnings.length) {
     console.warn('\n' + warnings.join('\n') + '\n');

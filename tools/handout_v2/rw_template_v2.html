@@ -551,7 +551,7 @@ const vocabHtml = map(D.vocab, t => {
     <div class="vcolloc">${w.colloc ? `<b>搭配</b>：<span lang="en">${w.colloc}</span>` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：<span lang="en">${w.syn}</span>` : ''}</div>
     ${upFrom ? `<div class="vupgrade"><b>升級替換</b>：<span lang="en">${upFrom}</span> <span class="sym-hide">→</span> <span lang="en">${w.word || ''}</span></div>` : ''}
     ${w.family ? `<div class="vfamily"><b>詞性家族</b>：<span lang="en">${w.family}</span></div>` : ''}
-    ${confList.length ? map(confList, c => `<div class="vconf"><b>易混辨析 <span lang="en">${c.word || ''}</span>：</b>${c.diff_zh || ''}<br><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${c.wrong_en || ''}</span></span><br><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${c.right_en || ''}</span></span></div>`) : ''}
+    ${confList.length ? map(confList, c => `<div class="vconf"><b>易混辨析 <span lang="en">${c.word || ''}</span>：</b>${c.diff_zh || ''}${c.wrong_en ? `<br><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${c.wrong_en}</span></span>` : ''}${c.right_en ? `<br><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${c.right_en}</span></span>` : ''}</div>`) : ''}
     ${w.ex ? `<div class="vex"><span class="vex-en" lang="en">${w.ex}</span>${w.exZh ? `<span class="vzh-ex maskable">${w.exZh}</span>` : ''}</div>` : ''}
   </div>`;
   });

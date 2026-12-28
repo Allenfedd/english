@@ -118,6 +118,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `vocabCloze`: **8–12 題單字克漏字填空**（若當日總字數少於 8 則等於總字數），每項含 `sentence`（以 `_____` 挖空）、`answer`、`hint`
   - `reading`: **分篇巢狀陣列**（務必符合模板結構，勿扁平化）：每篇為 `{ "title": "篇名", "items": [ { "q", "options", "answer", "evidence", "evidenceRefs"（週末跨篇選填）, "explain" }, ... ] }`，完整保留每篇精讀全部閱讀理解題（含 MC、TFNG、MATCH_HEADING 與跨篇題）
 
+> **TEACHING-SENTENCE SAFETY（講義二次生成必守）**：講義內的 `formula`、`examSample` 與 `grammar` 題庫僅使用標準無爭議句型與通用結構（留意時間片語×時態相配）；口語／地區用法須註明標記；禁止使用「考試最愛考／高分必備／出現頻率最高／必考」等無法查證的說法，改用「常見考點」「易混淆陷阱」。
+
 -----
 
 # 第二回合規格：口說講義 `speaking_data`（注入 `speaking_template_v2.html`）

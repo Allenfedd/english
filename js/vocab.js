@@ -1106,8 +1106,8 @@ Return strict JSON ONLY:
                 ${item.confusables.map(cf => `
                   <div class="p-2 rounded-lg space-y-0.5" style="background:var(--card);">
                     <div><strong class="font-en" style="color:var(--fg);">${C().escapeHtml(cf.word)}</strong> — <span class="font-zh">${C().escapeHtml(cf.diff_zh)}</span></div>
-                    <div class="font-en text-[11px]" style="color:var(--danger);">✗ ${C().escapeHtml(cf.wrong_en)}</div>
-                    <div class="font-en text-[11px]" style="color:var(--ok);">✓ ${C().escapeHtml(cf.right_en)}</div>
+                    ${cf.wrong_en ? `<div class="font-en text-[11px]" style="color:var(--danger);">✗ ${C().escapeHtml(cf.wrong_en)}</div>` : ''}
+                    ${cf.right_en ? `<div class="font-en text-[11px]" style="color:var(--ok);">✓ ${C().escapeHtml(cf.right_en)}</div>` : ''}
                   </div>
                 `).join('')}
               </div>

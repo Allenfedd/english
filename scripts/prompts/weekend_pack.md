@@ -15,6 +15,7 @@
    - Every question MUST include: `strategy_card_id`, `trap_type`, `time_budget_sec` (sum ≈ `time_limit_min * 60`), and for MCQ/TFNG include `distractor_rationale: [{ "option_idx": 0, "why_tempting_zh": "..." }]` (exact count = `options.length - 1`, one per wrong option).
    - If the correct answer uses synonym paraphrase, include `paraphrase_pair: { "text_quote": "<verbatim from passage>", "option_phrase": "<from correct option>" }`.
    - For TFNG where answer is `NOT GIVEN`, `ng_reason_zh` is REQUIRED (and `evidenceQuote` may be empty); for all non-NG reading answers, `evidenceQuote` (or `evidenceRefs`) is REQUIRED.{{WK_ERR_BLOCK}}
+5. **TEACHING-SENTENCE SAFETY**: `keySentences` (`grammar`/`tip`), `explanationZh`, and exam formulas must use standard, undisputed syntax (match time adverbials with tense, e.g. `By + past time` pairs with past perfect or state, not a sudden event; use `In / One [time]` for background+event). Label slang/regional expressions explicitly as colloquial/regional. NEVER use unverifiable hype claims like 「考試最愛考」「高分必備」「出現頻率最高」「必考」; use 「常見考點」「易混淆陷阱」 instead.
 
 ---
 

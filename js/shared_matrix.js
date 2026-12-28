@@ -328,7 +328,7 @@
     MODULE_CATEGORY_POOLS: {
       R1_DAILY: ['science_curiosity', 'history_story', 'nature_ecology', 'architecture_urban', 'body_fitness', 'digital_media', 'culture_shock'],
       R2_IELTS: ['money_psychology', 'real_blunder', 'social_dilemma', 'nature_ecology', 'architecture_urban', 'science_curiosity', 'history_story', 'office_project'],
-      L1_TOEIC: ['travel_crisis', 'backstage_craft', 'real_blunder', 'architecture_urban', 'money_psychology', 'billing_subscription', 'commute_transit', 'office_project'],
+      L1_TOEIC: ['office_project', 'billing_subscription', 'travel_crisis', 'backstage_craft', 'real_blunder', 'commute_transit'],
       L2_CASUAL: ['everyday_social', 'body_fitness', 'travel_crisis', 'culture_shock', 'social_dilemma', 'history_story', 'science_curiosity', 'community_etiquette'],
       D1_DRAMA: ['travel_crisis', 'backstage_craft', 'money_psychology', 'social_dilemma', 'culture_shock', 'real_blunder', 'everyday_social', 'body_fitness', 'billing_subscription', 'office_project']
     },

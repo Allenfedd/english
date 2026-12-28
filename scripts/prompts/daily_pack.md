@@ -64,6 +64,14 @@
    - 聽力填空題（`ielts_notes.bullets`）的整句敘述（`prefix + blank_answer + suffix`）必須忠實符合原文主詞與歸屬關係，不可張冠李戴。
    - 文法 `fix` 題的 `wrong_en` 必須是**確定不合文法或語意錯誤**的句子（不可拿本身合文法的句子硬判成錯）。
 
+9. **TEACHING-SENTENCE SAFETY（僅限教學句與考試版範例）**
+   - `xray_sentences`（含 `sentence_evolution`、`portable_examples`）、`recall_drills`、`grammar_drills` 的示範句與正解，以及 `read_to_speak_models.exam`，只用標準、無爭議、可直接用於多益或雅思的句型；時間片語須與時態相配（例如 `By + 過去時間點` 多配過去完成式或狀態描述，背景進行＋突發事件改用 `In / One [時間]`）。有疑慮時**優先改選別句**；若改寫原句，須同步更新 `paragraphs`、`sentences`、`recall_drills` 與 `grammar_tip_zh`。
+   - `formula` 只寫可安全套用的通用結構，不包含該句特有或有爭議的用法。
+   - 俚語、地區用法與修辭性寫法可出現在聽力與短劇，但須在解析欄位（如 `xray_highlights[].note_zh`、`bonus_idioms[].zh`、`l2_anti_literal_hint`）註明是口語或地區用法。
+   - 搭配詞不確定是否常見時，改用較常見的說法。
+   - 不使用「考試最愛考」「高分必備」「出現頻率最高」「必考」這類無法查證的說法；改用「常見考點」「易混淆陷阱」或具體說明該結構的功能。
+   - 以上限制不影響題材、情節與對話語氣，不要因此寫得保守平淡。
+
 ---
 
 ## 1. Readings (`readings[]` × 2)
@@ -71,7 +79,7 @@
 ### Shared Reading Rules (Apply to BOTH R1 & R2)
 1. **ANGLE CARD FIRST**: Fill `_angle_card` first, then write `sentences`, and place `summary_zh` AFTER `sentences`. Do NOT output `paragraphs` or `meta_tags`.
 2. **CHUNKS & ALIGNMENT**: Attach punctuation to the END of each chunk so `chunks.join(" ")` reconstructs the exact sentence. Mark ONLY core S+V chunk(s) in `core_idx` (never all chunks). `lit_zh` must have exactly `chunks.length - 1` slashes (`/`). Set `nat_zh: null` if virtually identical to `lit_zh`.
-3. **HIGHLIGHTS & QUESTIONS**: Output 6–10 high-value `highlights` (no A1 function words) with `roles` from `["blocker", "glossary", "collocation", "curated"]` (2–3 `blocker`, 4–6 `curated` with `casual_alt`, `reason_badge`, `why_used_zh`; include `lemma` if inflected). For `questions`, output 0-based `answerIndex`, `evidence_sentence_idx`, and verbatim `evidence_quote`.
+3. **HIGHLIGHTS & QUESTIONS**: Output 6–10 high-value `highlights` (no A1 function words) with `roles` from `["blocker", "glossary", "collocation", "curated"]` (2–3 `blocker`, 4–6 `curated` with `casual_alt`, `reason_badge`, `why_used_zh`; include `lemma` if inflected). Set `grammar_node_id: null` unless the phrase itself directly demonstrates the target grammar structure (do NOT copy-paste `grammar_ids[0]` onto unrelated vocabulary). For `B1` readings, keep C1/rare collocations to **<= 2** per passage with context clues. For `questions`, output 0-based `answerIndex` (balanced across A/B/C/D), `evidence_sentence_idx`, and verbatim `evidence_quote`.
 4. **R1 X-RAY 3-STEP EVOLUTION (Anti-Laziness)**: Output 3–4 `xray_sentences` (0-based `sentence_idx`). `sentence_evolution.mid_version` MUST be a **structural/clause upgrade** from `basic_version` (e.g. combining clauses, adding participial/relative/concessive structure—NEVER just swapping synonyms while keeping the same syntax) AND must differ from both `basic_version` and the original sentence. Provide exactly 2 `upgrade_steps_zh` and optional `word_order_restore_zh`.
 5. **R2 RECALL DRILLS (MANDATORY, 3 items per reading)**:
    - `prompt_zh`: Natural Taiwanese Mandarin full sentence (taken from `nat_zh`, **STRICTLY NO `/` slashes**).
@@ -100,7 +108,7 @@
 2. Open straight into concrete action/detail, escalate via the Tension Engine, and close strictly per the Ending / Resolution Variant; avoid repeating the same discourse-marker opener across turns (max 1 turn).
 3. Each segment includes `zh` (everyday Taiwanese Mandarin) and `cloze_words` (2–3 exact 1-to-3-word verbatim substrings from `text`). Do NOT output `cloze_template` or `meta_tags`.
 4. Every `exact_quote` in `xray_highlights` MUST appear VERBATIM inside its `seg_id` text.
-5. Output 0-based `answerIndex` on `toeic_questions` and `part5_quiz`.
+5. Output 0-based `answerIndex` on `toeic_questions` and `part5_quiz` (balanced across options). **TOEIC track (`L1`) MUST include at least 1 `part5_quiz` item inside `segments[]`**.
 6. Include `real_life_uses` (2–3 high-utility expressions with 2-line mini-dialogue), `connected_speech` (bind specific linking/assimilation/weak-form phenomenon to speaker's accent), and `turning_points`.
 7. **EXACT DAILY LISTENING FIELD NAMES (DO NOT mix with Weekend `sets[]` schema!)**:
    - `speakers`: OBJECT keyed by `A`/`B` (NOT an array!): `{ "A": { "name": "...", "accent": "en-US", "accent_label": "🇺🇸 美國" }, "B": { "name": "...", "accent": "en-GB", "accent_label": "🇬🇧 英國" } }` (and `segments[].speaker` uses `"A"` or `"B"` or matches speaker key).
@@ -127,7 +135,7 @@
   - `logic_zh` (`60–110` chars): Core grammatical mechanism explaining WHY native speakers structure it this way vs. Taiwanese L1 habits.
   - `mnemonic_zh`: Punchy **8–16 char** memory slogan (hard cap `<= 25` chars; avoid bland prose).
   - `linked_refs` (`>= 1`): Point to today's actual sentence/segment (`{ "module": "reading|listening|drama", "index": 0, "sentence_idx": 0 }`).
-  - `items` (2–3 items mixing `fix`, `choose`, `rewrite`): Give each `why_zh` **50–100 chars** diagnosing the L1 blindspot and the grammar boundary. For `fix`, `error_span` MUST be a verbatim substring of `wrong_en`. For `choose`, `stem_en` MUST contain `___`.
+  - `items` (2–3 items mixing `fix`, `choose`, `rewrite`): Give each `why_zh` **50–100 chars** diagnosing the L1 blindspot and the grammar boundary. For `fix`, `error_span` MUST be a verbatim substring of `wrong_en`. For `choose`, `stem_en` MUST contain `___`, and **vary `answerIndex` across A/B/C/D** (never put all answers in index 0).
 {{TARGET_ERRORS_BLOCK}}
 
 ---
@@ -136,7 +144,7 @@
 - Curate **10–15** practical high-value words (~70% B1, ~20% B2, ~10% C1; NEVER A1–A2; omit `srsBox`/`nextReviewDate`/`modeLevel`).
 - `register` MUST be one of `"口語" | "通用" | "正式"`.
 - `synonyms`: **0–2** words strictly syntactically substitutable into `exampleEn` without breaking grammar or nuance; leave `""` if no true drop-in synonym exists (never force a rough match).
-- `confusables`: Provide on **at least 4 words** in the pack (`word`, `diff_zh` `50–100` chars contrasting collocation/register boundary, `wrong_en`, `right_en`), plus optional `upgrade_from`.
+- `confusables`: Provide on **at least 4 words** in the pack (`word`, `diff_zh` `50–100` chars contrasting collocation/register boundary, `wrong_en`, `right_en`), plus optional `upgrade_from`. Only fill `wrong_en` / `right_en` when `wrong_en` is genuinely incorrect (collocation/grammar error); for nuance-only pairs where both sentences are valid, leave `wrong_en: ""` and `right_en: ""` and explain the nuance solely in `diff_zh`.
 - **R6 Spiral Review Exclusion**: NEVER place any of today's `reviewWords` ({{REVIEW_WORDS}}) into `words[]`.
 - **STRICT DEDUP — Do NOT include any of these existing normKeys**:
   {{AVOID_WORDS}}

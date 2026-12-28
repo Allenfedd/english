@@ -28,6 +28,8 @@
     - `words[].register` 僅允許 `"口語" | "通用" | "正式"`；`synonyms` 為 0–2 個且須能**語法無縫替換進 `exampleEn`**（無真正可替換者留空 `""`）；全包至少 4 個單字附 `confusables`（`diff_zh <= 60`）與選填 `upgrade_from`。
     - `read_to_speak_models.exam.en` 須為 2–3 句（28–50 字）結構化高分示範，且 `used_collocations[]` 每項都必須實際出現在 `models.exam.en` 內。
     - 選填 `est_minutes`：平日總計建議 35–55 分鐘（週末上限 60 分鐘），超出僅發 WARN。
+12. **教學句安全契約（`TEACHING-SENTENCE SAFETY`）**：
+    - 教學示範句（`xray_sentences`、`recall_drills`、`grammar_drills`、`read_to_speak_models.exam`）與 `formula` 須使用標準無爭議句型且時間片語與時態相配（如 `By + 過去時間點` 多配過去完成式或狀態）；口語／地區用法須於解析註明；禁用「考試最愛考／高分必備／出現頻率最高／必考」等無法查證話術（詳見 `scripts/prompts/daily_pack.md`）。
 
 ---
 
