@@ -194,19 +194,26 @@
 - Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L412)
 - Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L553)
 
+### `tests/refactor_export_guard.test.mjs` (56 lines)
+- Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L11)
+- Topology guard: sub-modules in index.html load strictly before their host facade (L25)
+- No duplicate keys in js/core.js? (enforced strictly once PR B1 completes) (L50)
+
 ## 7. 模組與測試反查索引（Source → Tests）
 
 | 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
 |---|---|---:|
 | `js/chunk_srs.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
 | `js/config.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
-| `js/core.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 23 |
+| `js/core.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 26 |
 | `js/data.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 23 |
 | `js/drama.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
+| `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 3 |
 | `js/extensive_input.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
-| `js/grammar.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
-| `js/listening.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
-| `js/reading.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 3 |
+| `js/grammar.js` | `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 8 |
+| `js/listening.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 16 |
+| `js/reading.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 16 |
 | `js/shared_matrix.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
 | `js/speaking.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
 | `js/strategy.js` | `phase6_strategy_layer.test.mjs` | 6 |
