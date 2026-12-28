@@ -11,7 +11,12 @@
 |---|---:|---:|---|
 | `js/chunk_srs.js` | 628 | 26.7 KB | 語塊 SRS 間隔重複引擎（SM-2、Leech 暫停、每日配額） |
 | `js/config.js` | 179 | 5.5 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
-| `js/core.js` | 5574 | 254.9 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
+| `js/core.js` | 2002 | 74.4 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
+| `js/core_ai.js` | 926 | 43.3 KB | — |
+| `js/core_grammar_diversity.js` | 1338 | 78.6 KB | — |
+| `js/core_sync.js` | 881 | 34.3 KB | — |
+| `js/core_ui.js` | 225 | 13.2 KB | — |
+| `js/core_vaults_logs.js` | 709 | 25.8 KB | — |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
 | `js/drama.js` | 2339 | 112.3 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
@@ -79,11 +84,11 @@
 | `INPUT_LOG_KEY` | `dt_input_log` | `js/core.js:L15` |
 | `OUTPUT_LOG_KEY` | `dt_output_log` | `js/core.js:L16` |
 | `DATA_LS_FALLBACK_PREFIX` | `dt_blob_fb_` | `js/core.js:L340` |
-| `WORD_CACHE_KEY` | `dt_word_cache` | `js/core.js:L1027` |
-| `GRAMMAR_VAULT_KEY` | `dt_grammar_vault` | `js/core.js:L1232` |
-| `IDIOM_VAULT_KEY` | `dt_idiom_vault` | `js/core.js:L1233` |
-| `GRAMMAR_MAP_STATE_KEY` | `dt_grammar_map_state` | `js/core.js:L2706` |
-| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core.js:L3566` |
+| `WORD_CACHE_KEY` | `dt_word_cache` | `js/core_ai.js:L95` |
+| `GRAMMAR_MAP_STATE_KEY` | `dt_grammar_map_state` | `js/core_grammar_diversity.js:L38` |
+| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core_grammar_diversity.js:L898` |
+| `GRAMMAR_VAULT_KEY` | `dt_grammar_vault` | `js/core_vaults_logs.js:L30` |
+| `IDIOM_VAULT_KEY` | `dt_idiom_vault` | `js/core_vaults_logs.js:L31` |
 | `SCAFFOLD_PREF_KEY` | `dt_reading_scaffold_mode_v1` | `js/reading.js:L14` |
 | `STORE_KEY` | `dt_exam_strategy_v1` | `js/strategy.js:L7` |
 
@@ -163,36 +168,36 @@
 - handout_v2 Python gates (common, rw, multi-script speaking, Edge scan_en) and template injection pass (L145)
 - 6. handout_v2 template scripts pass syntax check and highlightBlockers preserves HTML tags (L330)
 
-### `tests/phase2_srs_and_merge.test.mjs` (189 lines)
-- DTChunkSRS: CK-<slug> dedup and Levenshtein auto-grading (L59)
-- DTChunkSRS: SM-2 Ease-Hell protection, leech auto-suspend & dt_error_log write (L79)
-- DTChunkSRS: daily quota (8 new / 30 review) and >100 backlog pauses new cards (L120)
-- DTCore: mergeBackupPayload idempotency + Bug 1 grammarStats Gist sync fix (L153)
+### `tests/phase2_srs_and_merge.test.mjs` (190 lines)
+- DTChunkSRS: CK-<slug> dedup and Levenshtein auto-grading (L60)
+- DTChunkSRS: SM-2 Ease-Hell protection, leech auto-suspend & dt_error_log write (L80)
+- DTChunkSRS: daily quota (8 new / 30 review) and >100 backlog pauses new cards (L121)
+- DTCore: mergeBackupPayload idempotency + Bug 1 grammarStats Gist sync fix (L154)
 
-### `tests/phase3_4_5_full_loop.test.mjs` (379 lines)
-- R2: active recall loose contraction matching & recall_drills validator (L86)
-- R3: grammar_drills 100% union coverage and item validation (L121)
-- A2/A3: DTWriting tier rubrics, upgraded anti-hallucination (ellipsis, typo-snap, short-word block) & calibrated essays (L159)
-- D3: buildCompactGeneratorState active-beats-mastered weight, max-1 mastered cap, & < 2.8 KB budget (L217)
-- DTChunkSRS: real daily quota cap across sessions & clean overrideLastGrade rollback (L249)
-- Wave CEFR + Bug 2 fix (reviewWords/B2+/C1 ranges) + irregular/phrasal inflection + R4 distinct e_ref (L275)
-- Weekend W5 validators (match_heading, multi_passage, ielts_monologue) & blank grading bug fix (L321)
-- Dual-track grammar: G01-G27 + M01-M03 unified lookup, dynamic validation & summary denominator (L358)
+### `tests/phase3_4_5_full_loop.test.mjs` (372 lines)
+- R2: active recall loose contraction matching & recall_drills validator (L79)
+- R3: grammar_drills 100% union coverage and item validation (L114)
+- A2/A3: DTWriting tier rubrics, upgraded anti-hallucination (ellipsis, typo-snap, short-word block) & calibrated essays (L152)
+- D3: buildCompactGeneratorState active-beats-mastered weight, max-1 mastered cap, & < 2.8 KB budget (L210)
+- DTChunkSRS: real daily quota cap across sessions & clean overrideLastGrade rollback (L242)
+- Wave CEFR + Bug 2 fix (reviewWords/B2+/C1 ranges) + irregular/phrasal inflection + R4 distinct e_ref (L268)
+- Weekend W5 validators (match_heading, multi_passage, ielts_monologue) & blank grading bug fix (L314)
+- Dual-track grammar: G01-G27 + M01-M03 unified lookup, dynamic validation & summary denominator (L351)
 
-### `tests/phase6_strategy_layer.test.mjs` (292 lines)
-- 1. data/exam_specs.json and data/strategy_cards.json (20 original cards) meet all structural rules (L78)
-- 2. DTStrategy rotation (both alternating, weakness ranking, 60-day mastery, merge idempotency) (L108)
-- 3. DTCore buildCompactGeneratorState includes strategyWeek and stays < 2800 bytes (L180)
-- 4. generator_lottery ingestStatePayloadIntoLedger, decideStrategyFlashDay, and prompts (L188)
-- 5. validate_and_pack.mjs validates trap_type, distractor_rationale, paraphrase_pair, NG reason, and strategy_flash (L237)
-- 6. tools/handout_v2 templates preserve __JSON_DATA__ placeholder and support v6.2 strategy fields (L281)
+### `tests/phase6_strategy_layer.test.mjs` (293 lines)
+- 1. data/exam_specs.json and data/strategy_cards.json (20 original cards) meet all structural rules (L79)
+- 2. DTStrategy rotation (both alternating, weakness ranking, 60-day mastery, merge idempotency) (L109)
+- 3. DTCore buildCompactGeneratorState includes strategyWeek and stays < 2800 bytes (L181)
+- 4. generator_lottery ingestStatePayloadIntoLedger, decideStrategyFlashDay, and prompts (L189)
+- 5. validate_and_pack.mjs validates trap_type, distractor_rationale, paraphrase_pair, NG reason, and strategy_flash (L238)
+- 6. tools/handout_v2 templates preserve __JSON_DATA__ placeholder and support v6.2 strategy fields (L282)
 
-### `tests/phase7_code_review_wave1_3.test.mjs` (627 lines)
-- Wave 1 (core.js): incrementSpoken/recordWPM/avgWpm, SRS_INTERVALS vault review, G25-G27/M01-M03, callGeminiJSON temperature (L144)
-- Wave 1 & 3 (writing_coach.js): 40m_essay render fix, paragraph_notes, boundGrammar check, band clamp, calibration taskType (L205)
-- Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normalization, Stage 3 shadowCheckSentence(this), drama fixes, X-Ray imitation UI (L328)
-- Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L412)
-- Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L553)
+### `tests/phase7_code_review_wave1_3.test.mjs` (618 lines)
+- Wave 1 (core.js): incrementSpoken/recordWPM/avgWpm, SRS_INTERVALS vault review, G25-G27/M01-M03, callGeminiJSON temperature (L135)
+- Wave 1 & 3 (writing_coach.js): 40m_essay render fix, paragraph_notes, boundGrammar check, band clamp, calibration taskType (L196)
+- Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normalization, Stage 3 shadowCheckSentence(this), drama fixes, X-Ray imitation UI (L319)
+- Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L403)
+- Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L544)
 
 ### `tests/refactor_export_guard.test.mjs` (56 lines)
 - Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L11)
@@ -203,21 +208,12 @@
 
 | 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
 |---|---|---:|
-| `js/chunk_srs.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
-| `js/config.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
-| `js/core.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 26 |
-| `js/data.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 23 |
+| `js/core.js` | `refactor_export_guard.test.mjs` | 3 |
 | `js/drama.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
 | `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 3 |
-| `js/extensive_input.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
 | `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 3 |
-| `js/grammar.js` | `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 8 |
-| `js/listening.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 16 |
-| `js/reading.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 16 |
-| `js/shared_matrix.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
-| `js/speaking.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
-| `js/strategy.js` | `phase6_strategy_layer.test.mjs` | 6 |
-| `js/voice.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
-| `js/writing_coach.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `js/grammar.js` | `refactor_export_guard.test.mjs` | 3 |
+| `js/listening.js` | `refactor_export_guard.test.mjs` | 3 |
+| `js/reading.js` | `refactor_export_guard.test.mjs` | 3 |
 | `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 19 |
 | `scripts/validate_and_pack.mjs` | `phase1_validator.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 26 |
