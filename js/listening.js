@@ -1303,6 +1303,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     getIsGeminiCached: () => isGeminiCached,
     setStage: (v) => { stage = v; },
     setSetupMode: (v) => { setupMode = v; },
+    setStage3SubTab: (v) => { stage3SubTab = v; },
     clearAllTimers,
     getPaceSpec,
     gradeLongBlankAnswer,

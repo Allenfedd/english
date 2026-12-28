@@ -836,12 +836,13 @@ window.__DTListeningModules.render = (ctx) => {
                   { id: 'dictation', lbl: '關鍵連音填空' },
                   { id: 'reallife', lbl: `實戰接話${usesCount ? ` (${usesCount})` : ''}` }
                 ];
-            if (isPackA2Plus && stage3SubTab === 'dictation') stage3SubTab = 'segments';
+            const activeStage3SubTab = (isPackA2Plus && stage3SubTab === 'dictation') ? 'segments' : stage3SubTab;
+            if (activeStage3SubTab !== stage3SubTab) ctx.setStage3SubTab(activeStage3SubTab);
             return `
               <div class="grid ${isPackA2Plus ? 'grid-cols-2' : 'grid-cols-3'} gap-1 p-1 rounded-2xl" style="background:var(--elevated);">
                 ${s3Tabs.map(tb => `
                   <button onclick="DTListening.setStage3SubTab('${tb.id}')" class="btn-press py-2 px-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap"
-                    style="${stage3SubTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
+                    style="${activeStage3SubTab === tb.id ? 'background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,0.25);' : 'color:var(--muted);'}">
                     ${tb.lbl}
                   </button>
                 `).join('')}
@@ -849,7 +850,7 @@ window.__DTListeningModules.render = (ctx) => {
             `;
           })()}
 
-          ${stage3SubTab === 'segments' ? `
+          ${((pack?.level === 'A2+' && stage3SubTab === 'dictation') ? 'segments' : stage3SubTab) === 'segments' ? `
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">

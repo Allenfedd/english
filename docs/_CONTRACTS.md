@@ -23,9 +23,9 @@
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 1858 | 92.6 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/grammar_lessons_data.js` | 297 | 19.5 KB | — |
-| `js/listening.js` | 1421 | 54.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
+| `js/listening.js` | 1422 | 54.5 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
 | `js/listening_exam_long.js` | 1011 | 46.7 KB | — |
-| `js/listening_render.js` | 1078 | 77.0 KB | — |
+| `js/listening_render.js` | 1079 | 77.2 KB | — |
 | `js/reading.js` | 1784 | 78.0 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
 | `js/reading_exam_long.js` | 775 | 39.8 KB | — |
 | `js/reading_lookup.js` | 457 | 17.9 KB | — |
@@ -149,7 +149,7 @@
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
 | Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L66 | ✓ validate_and_pack.mjs:L1499 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L220 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L20 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L968 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L20 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L969 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L34 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L29 | ✓ validate_and_pack.mjs:L1116 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L41 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
