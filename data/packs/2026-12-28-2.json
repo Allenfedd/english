@@ -1,0 +1,2449 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_0_ordinance",
+      "word": "ordinance",
+      "pos": "n.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "an official rule or law made by a city or local authority",
+      "zhDef": "市規、地方法令",
+      "collocation": "local noise ordinance",
+      "synonyms": "bylaw",
+      "exampleEn": "Under the coastal town's lighting ordinance, beachfront houses must shield outdoor bulbs during turtle nesting season.",
+      "exampleZh": "根據海濱小鎮的照明市規，海龜產卵季期間，海景住宅必須替戶外燈泡加裝遮光罩。",
+      "normKey": "ordinance",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_1_enforce",
+      "word": "enforce",
+      "pos": "v.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "to make sure people obey a particular law or rule",
+      "zhDef": "嚴格執行、實施（法規）",
+      "collocation": "strictly enforce a ban",
+      "synonyms": "",
+      "exampleEn": "Park rangers strictly enforce the campfire ban whenever dry autumn winds sweep across the valley.",
+      "exampleZh": "每當乾燥秋風掃過山谷，國家公園巡護員就會嚴格執行營火禁令。",
+      "confusables": [
+        {
+          "word": "reinforce",
+          "diff_zh": "enforce 接法令規章表『執法』；reinforce 表『加固結構或強化觀念』，受詞搭配完全不同。",
+          "wrong_en": "The coastal guard reinforced the fishing ban during winter.",
+          "right_en": "The coastal guard enforced the fishing ban during winter."
+        }
+      ],
+      "upgrade_from": "make people follow",
+      "normKey": "enforce",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_2_backfire",
+      "word": "backfire",
+      "pos": "v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to produce an unwanted result opposite to what was intended",
+      "zhDef": "適得其反、弄巧成拙",
+      "collocation": "backfire spectacularly",
+      "synonyms": "",
+      "exampleEn": "Introducing cane toads to eat sugarcane beetles backfired when the toads multiplied and poisoned native lizards instead.",
+      "exampleZh": "當初引進蔗蟾想吃甘蔗甲蟲卻徹底適得其反，牠們大量繁殖反倒毒害了本土蜥蜴。",
+      "upgrade_from": "have the opposite bad result",
+      "normKey": "backfire",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_3_retrofit",
+      "word": "retrofit",
+      "pos": "v.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "to add new parts or equipment to a building or machine after it was built",
+      "zhDef": "事後加裝改造",
+      "collocation": "retrofit an older structure",
+      "synonyms": "",
+      "exampleEn": "Engineers retrofitted the century-old brick library with steel earthquake braces without altering its carved wooden ceiling.",
+      "exampleZh": "工程師替這座百年紅磚圖書館事後加裝了鋼骨防震支撐，同時沒動到原本的雕花木天花板。",
+      "normKey": "retrofit",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_4_seep",
+      "word": "seep",
+      "pos": "v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to flow or pass slowly through small openings or porous material",
+      "zhDef": "緩慢滲入、滲出",
+      "collocation": "seep through cracks",
+      "synonyms": "ooze",
+      "exampleEn": "After three days of steady drizzle, cold groundwater began to seep through the mortar joints in the stone cellar.",
+      "exampleZh": "連下三天細雨後，冰冷的地下水開始從石造地窖的水泥縫裡慢慢滲進來。",
+      "confusables": [
+        {
+          "word": "leak",
+          "diff_zh": "leak 指管線破洞『漏水／洩漏』；seep 專指水氣透過細微孔隙『緩慢滲穿』，常配 through。",
+          "wrong_en": "Rainwater was leaking slowly through the solid clay wall.",
+          "right_en": "Rainwater was seeping slowly through the solid clay wall."
+        }
+      ],
+      "normKey": "seep",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_5_latch",
+      "word": "latch",
+      "pos": "n.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "通用",
+      "enDef": "a metal bar or catch used to keep a gate, lid, or door closed",
+      "zhDef": "門閂、卡榫、扣鎖",
+      "collocation": "release the safety latch",
+      "synonyms": "catch",
+      "exampleEn": "Check that the brass latch on the greenhouse door clicks shut, or the night gusts will blow the glass panel open.",
+      "exampleZh": "確認溫室門上的黃銅卡榫有扣緊喀一聲，不然半夜陣風會把玻璃門吹開。",
+      "normKey": "latch",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_6_corrode",
+      "word": "corrode",
+      "pos": "v.",
+      "level": "B2",
+      "track": "CASUAL",
+      "register": "通用",
+      "enDef": "to gradually destroy metal or stone through chemical reaction or salt air",
+      "zhDef": "腐蝕、鏽蝕",
+      "collocation": "corrode under salt air",
+      "synonyms": "",
+      "exampleEn": "Salty ocean mist can corrode exposed bicycle chains within a single winter if riders forget to wipe them dry.",
+      "exampleZh": "如果騎士忘了把車擦乾，帶鹽分的海霧一個冬天就能把裸露的單車鏈條整個腐蝕掉。",
+      "normKey": "corrode",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_7_inscribe",
+      "word": "inscribe",
+      "pos": "v.",
+      "level": "B2",
+      "track": "CASUAL",
+      "register": "正式",
+      "enDef": "to carve, engrave, or mark words or numbers onto a hard surface",
+      "zhDef": "銘刻、刻寫",
+      "collocation": "inscribe a date on brass",
+      "synonyms": "engrave",
+      "exampleEn": "Watchmakers used to inscribe tiny repair dates inside pocket-watch lids so future craftsmen could trace each overhaul.",
+      "exampleZh": "以前鐘錶師會在懷錶蓋內側刻上細小的維修日期，方便後來的師傅追蹤每一次大修紀錄。",
+      "normKey": "inscribe",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_8_authentic",
+      "word": "authentic",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "CASUAL",
+      "register": "通用",
+      "enDef": "known to be real or original rather than a copy or imitation",
+      "zhDef": "真品的、貨真價實的",
+      "collocation": "verify an authentic artifact",
+      "synonyms": "genuine",
+      "exampleEn": "Even seasoned antique dealers sometimes struggle to tell an authentic Victorian compass from a clever 1970s replica.",
+      "exampleZh": "就算是經驗老道的古董商，有時也很難分辨維多利亞真品羅盤跟 1970 年代的高明仿製品。",
+      "confusables": [
+        {
+          "word": "realistic",
+          "diff_zh": "authentic 指『真品、非仿冒』；realistic 指『逼真、務實』，講古董真偽必用 authentic。",
+          "wrong_en": "The museum proved the bronze coin was realistic.",
+          "right_en": "The museum proved the bronze coin was authentic."
+        }
+      ],
+      "normKey": "authentic",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_9_upfront",
+      "word": "upfront",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DRAMA",
+      "register": "口語",
+      "enDef": "honest and direct about facts or costs right from the start",
+      "zhDef": "事前直白的、預先講明的",
+      "collocation": "be upfront about extra costs",
+      "synonyms": "candid",
+      "exampleEn": "A good mechanic is always upfront about whether an old engine is worth repairing before ordering spare parts.",
+      "exampleZh": "好技師在叫零件之前，一定會先直白講明這顆老引擎到底值不值得修。",
+      "normKey": "upfront",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_10_markup",
+      "word": "markup",
+      "pos": "n.",
+      "level": "B2",
+      "track": "DRAMA",
+      "register": "通用",
+      "enDef": "the amount added to the cost price of goods or services to cover profit",
+      "zhDef": "加價幅度、溢價",
+      "collocation": "charge a steep markup",
+      "synonyms": "",
+      "exampleEn": "Airport bookstores often add a forty-percent markup on basic paperback novels because stranded travellers have few alternatives.",
+      "exampleZh": "機場書店常在普通平裝小說上加價四成，因為滯留旅客根本沒別的選擇。",
+      "normKey": "markup",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261228_2_11_hasty",
+      "word": "hasty",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DRAMA",
+      "register": "通用",
+      "enDef": "done or decided too quickly without enough careful thought",
+      "zhDef": "草率的、倉促的",
+      "collocation": "make a hasty decision",
+      "synonyms": "rash",
+      "exampleEn": "Buying hiking boots in a hasty ten-minute stop before a mountain trip almost guarantees blisters by the second kilometre.",
+      "exampleZh": "爬山前匆匆停十分鐘草率買登山鞋，走到第二公里幾乎保證起水泡。",
+      "confusables": [
+        {
+          "word": "hurried",
+          "diff_zh": "hurried 偏中性指『趕時間』；hasty 帶貶義指『沒想清楚就草率決定』，自責衝動時用 hasty。",
+          "wrong_en": "Don't make a hurried judgement before checking the lab results.",
+          "right_en": "Don't make a hasty judgement before checking the lab results."
+        }
+      ],
+      "upgrade_from": "too quick and careless",
+      "normKey": "hasty",
+      "addedDate": "2026-12-28",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-28_2",
+      "date": "2026-12-28",
+      "idbKey": "hist_grammar_drills_pack_2026-12-28_2",
+      "grammarIds": [
+        "G10",
+        "G02",
+        "G20",
+        "G26"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261228_2_1",
+        "savedAt": "2026-12-28",
+        "title": "Three Glass Bottles at Four O'Clock: Learning Where Munich Draws Its Sunday Line",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261228_2_1"
+      },
+      {
+        "id": "reading_20261228_2_2",
+        "savedAt": "2026-12-28",
+        "title": "Eight Million Euros and a Backwards Valve: How a Harbour Cold Store Cooked Its Own Catch",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2+",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261228_2_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261228_2_1",
+        "savedAt": "2026-12-28",
+        "title": "Fifteen Minutes to the Downpour: The Jammed Storm Pit in Melbourne",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "墨爾本內城區聯排老屋後巷，大雨警報倒數十五分鐘登陸，兩人蹲在剛重鋪的透水磚與地下雨水滯洪箱鐵蓋旁",
+            "relationship": "Declan（67歲澳洲籍退休水電老鄰居，講話直來直往）與 Caleb（31歲澳洲籍上班族鄰居，客氣委婉、捨不得剛驗收的新磚）",
+            "conflict": "新鋪的透水磚卡住了地下排洪箱的鐵蓋，Declan 催促馬上鬆開卡榫硬撬，Caleb 為了保住磚面一再委婉拖延，結果暴雨倒灌進儲藏室",
+            "topic_hook": "墨爾本暴雨警報剩十五分鐘，後巷共用滯洪箱鐵蓋被新鋪透水磚卡死，老鄰居催促硬撬卡榫，屋主卻顧忌新磚面一再拖延，最後地下室直接倒灌淹水。",
+            "tension_engine": "countdown_pressure",
+            "resolution_type": "botched_lesson"
+          },
+          "title": "Fifteen Minutes to the Downpour: The Jammed Storm Pit in Melbourne",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 8,
+          "grammar_ids": [
+            "G20"
+          ],
+          "review_hits": [
+            "disengage"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Declan",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            },
+            "B": {
+              "name": "Caleb",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Caleb, the radar says this Melbourne storm cell hits Fitzroy in fifteen minutes, and your new permeable pavers are wedging the shared stormwater grate shut. If we don't lift this lid and clear the silt basket right now, the whole back lane drains straight down your cellar steps. Hand me the crowbar and we'll wrap up in two minutes.",
+              "zh": "凱勒，雷達顯示這波墨爾本暴雨十五分鐘後就會掃進菲茨羅伊，你剛鋪的透水磚把共用雨水格柵卡死了。我們現在不把鐵蓋掀開清掉泥沙濾籃，整條後巷的水會直接灌進你地下室樓梯。把鐵撬遞給我，兩分鐘就能搞定。",
+              "cloze_words": [
+                "wedging",
+                "stormwater grate",
+                "wrap up"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "I appreciate you jumping in, Declan, though I wonder if we might avoid prying along that edge. The landscaper only signed off on the mortar yesterday, and it could arguably crack two corner bricks if we force it. Could we perhaps flush the grate from above with the garden hose first and see if the silt clears on its own?",
+              "zh": "迪克蘭，很感謝你來幫忙，不過我在想我們能不能先別硬撬那個邊角？景觀師傅昨天才剛驗收完水泥縫，硬撬的話大概會把兩塊轉角磚撬裂。我們是不是可以先用水管從上面沖沖看，看泥沙會不會自己沖掉？",
+              "cloze_words": [
+                "wonder if",
+                "signed off",
+                "on its own"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "A garden hose won't shift packed gum leaves, mate, and we're flat out of time. Look under the rim—you have to disengage the brass safety latch before the grate swings open anyway. Every minute we stand here debating mortar lines is another bucket of water heading for your fuse box. Either we chip one brick now or you lose the whole basement.",
+              "zh": "水管根本沖不動結塊的尤加利樹葉啦，而且我們快沒時間了。你看蓋緣底下——本來就得先鬆開黃銅安全卡榫，鐵蓋才掀得開。我們站在這裡討論水泥縫多花一分鐘，等一下就多一桶水衝向你的配電箱。不是現在撬崩一塊磚，就是整間地下室報銷。",
+              "cloze_words": [
+                "flat out",
+                "disengage",
+                "brass safety latch"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "I suppose that might be the safer call, let me grab a rag so the steel doesn't scratch—oh, there goes the first sheet of rain. The lane is already pooling over the grate and I can't even see the latch now. That's ten centimetres of brown water pouring under my cellar door, and the tiles are still pristine for all the good they're doing.",
+              "zh": "我想這樣或許比較保險，我去拿塊抹布墊著免得鐵撬刮花——糟了，第一波大雨直接砸下來了。後巷已經淹過格柵，我現在連卡榫都看不到。十公分深的泥水正從我地下室門縫灌進去，那些新磚倒是完好無缺，真是一點屁用都沒有。",
+              "cloze_words": [
+                "might be",
+                "pooling over",
+                "for all the good"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "What is preventing the stormwater grate from opening easily?",
+              "options": [
+                "A rusted padlock left by the city council.",
+                "Newly laid pavers wedging against the edge of the lid.",
+                "A broken garden hose stuck inside the drain.",
+                "Tree roots growing through the cellar door."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "Why does Caleb hesitate to use the crowbar at first?",
+              "options": [
+                "He thinks Declan's crowbar is too short for the grate.",
+                "He does not want to damage bricks whose mortar was just approved.",
+                "He believes the rain will miss Fitzroy completely.",
+                "He already hired the landscaper to come back in ten minutes."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What happens by the end of the conversation?",
+              "options": [
+                "They disengage the latch in time and keep the cellar dry.",
+                "The garden hose clears the gum leaves without lifting the lid.",
+                "Heavy rain floods the grate and water pours into Caleb's cellar.",
+                "Declan chips two bricks and successfully drains the back lane."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "I wonder if we might avoid prying along that edge",
+              "note_zh": "標準 G20 委婉緩衝句型！Caleb 明明想直接拒絕硬撬，卻用 I wonder if we might... 層層包裝，聽力常考說話者真正想反對的動作，別被禮貌語氣騙過去。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "trap",
+              "exact_quote": "flush the grate from above with the garden hose",
+              "note_zh": "典型多益干擾項陷阱！s2 提出用水管沖洗，但 s3 立刻被 Declan 否決說沖不動結塊樹葉，選項若寫他們用水管清通就是標準誘答。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "paraphrase",
+              "exact_quote": "for all the good they're doing",
+              "note_zh": "道地反諷慣用語，意思就是『根本一點用都沒有』！台灣人常直譯成 completely useless，母語者用 for all the good + S + be doing 帶出濃濃苦笑感。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "wrap up",
+              "meaning_zh": "收尾、迅速搞定",
+              "tone_tag": "口語俐落收工",
+              "plain_alt": "finish quickly",
+              "prompt_en": "Are we going to make it before the rain starts?",
+              "prompt_zh": "下雨前我們來得及收完嗎？",
+              "reply_en": "Hand me that tarp and we'll wrap up in two minutes.",
+              "reply_zh": "把帆布遞給我，兩分鐘內就能收尾搞定。"
+            },
+            {
+              "phrase": "flat out of time",
+              "meaning_zh": "徹底沒時間了",
+              "tone_tag": "澳式緊急催促",
+              "plain_alt": "completely out of time",
+              "prompt_en": "Can we double-check the drain sketch first?",
+              "prompt_zh": "我們可以先再對一下排水圖嗎？",
+              "reply_en": "No chance—we're flat out of time before the storm hits.",
+              "reply_zh": "沒辦法啦，暴風雨馬上到了，我們徹底沒時間了。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "flat out of time",
+              "sound_hint": "/flæt ˈaʊɾə taɪm/ (en-AU)",
+              "tip_zh": "澳式 en-AU 會把 out 的尾音 t 閃音化成輕 d，並把 of 弱讀成 /ə/ 緊黏在一起，聽起來像 flæt-ow-da time，若在等清晰的 of 極易漏聽。"
+            },
+            {
+              "phrase": "might avoid",
+              "sound_hint": "/maɪɾ‿əˈvɔɪd/ (en-AU)",
+              "tip_zh": "might 尾音 t 夾在兩個母音間被柔化成閃音 /ɾ/ 直接連進 avoid，快語速下整組聽起來像一個字，是 G20 委婉句常見聽力盲區。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "oh, there goes the first sheet of rain",
+              "explanation_zh": "倒數計時徹底歸零的轉折訊號！Caleb 還在猶豫拿抹布時暴雨直接傾盆而下，宣告這場搶救徹底失敗。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261228_2_2",
+        "savedAt": "2026-12-28",
+        "title": "The 1920s Brass Gauge with Metric Threads: A Storage-Room Reversal in Sydney",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "雪梨一間海事博物館的地下文物整理室，工作燈下擺著一台準備上特展的黃銅測深儀",
+            "relationship": "Sienna（40歲澳洲籍博物館策展人，習慣緩和氣氛、對展品很有信心）與 Clara（36歲南非籍硬體品管工程師，實事求是直說、應邀來幫忙看金屬鏽蝕）",
+            "conflict": "Sienna 把這台號稱 1920 年代的黃銅測深儀排進特展第一優先，結果 Clara 檢查背面螺紋與鋼印後，當場拆穿它是 1968 年後改裝的報廢測潮計",
+            "topic_hook": "雪梨策展人把一台號稱 1920 年代的黃銅測深儀排成特展頭牌，請南非籍品管工程師幫忙看防鏽，卻被對方一眼抓出 1968 年後才有的公制螺紋。",
+            "tension_engine": "status_reversal",
+            "resolution_type": "dry_humor_open"
+          },
+          "title": "The 1920s Brass Gauge with Metric Threads: A Storage-Room Reversal in Sydney",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 9,
+          "grammar_ids": [
+            "G26"
+          ],
+          "review_hits": [
+            "priority"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Sienna",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            },
+            "B": {
+              "name": "Clara",
+              "accent": "en-ZA",
+              "accent_label": "🇿🇦 南非"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Thanks for swinging by, Clara. This brass sounding gauge, our top priority for Friday's harbour exhibition, supposedly came off a 1924 Sydney steam ferry. I just need you to suss out whether the green patches near the dial will corrode further under display lights.",
+              "zh": "謝啦克拉拉，特地下來一趟。這台黃銅測深儀是我們週五海港特展的第一優先，據說是從 1924 年雪梨蒸汽渡輪拆下來的。我只需要你幫忙看一下刻度盤旁那些綠斑在展燈下會不會繼續腐蝕。",
+              "cloze_words": [
+                "swinging by",
+                "priority",
+                "suss out"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Is it? Let me flip the casing over first—ja, that patina looks lekker under the lamp, sure. Wait a second, though. These hex bolts along the backplate, standard ISO metric threads adopted after 1968, have never seen the 1920s in their lives.",
+              "zh": "真的假的？我先把外殼翻過來看——對啦，這層銅鏽在燈下看起來確實蠻有味道的。等一下喔，背板旁邊這些六角螺栓，是 1968 年之後才推行的標準 ISO 公制螺紋，它們這輩子根本沒見過 1920 年代。",
+              "cloze_words": [
+                "Is it",
+                "flip the casing",
+                "ISO metric threads"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Hold on, could a dockyard mechanic have swapped the screws during a routine repair? The donor's grandfather wrote a whole card claiming the ferry captain handed him this exact instrument, a family heirloom kept in a cedar box for decades.",
+              "zh": "等等，會不會是船廠技師做例行維修時換過螺絲？捐贈者的阿公還寫了整張卡片，說渡輪船長親手把這台儀器交給他，當成傳家寶收在雪松木盒裡好幾十年耶。",
+              "cloze_words": [
+                "Hold on",
+                "swapped the screws",
+                "family heirloom"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Not with a serial number laser-etched beside a 1974 port-authority stamp on the inside flange. The fact that the donor believed the story doesn't turn a retired tide recorder into a twenties relic. Still, good on you for printing the wall plaques in pencil first—wait, you did print them in pencil, right?",
+              "zh": "裡面法蘭盤旁邊還雷射刻著序號跟 1974 年港務局鋼印，這可不是換螺絲能解釋的。捐贈者自己深信這個故事，也不會讓一台報廢的測潮計變成 1920 年代古董。不過好險你展牆說明牌是先用鉛筆寫的——等等，你應該還沒拿去印正式牌子吧？",
+              "cloze_words": [
+                "laser-etched",
+                "The fact that",
+                "wall plaques"
+              ]
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Sydney Museum Brass Instrument Inspection",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Sienna wanted Clara to ",
+                "blank_answer": "suss out",
+                "accepted_variants": [
+                  "suss out",
+                  "check"
+                ],
+                "suffix": " whether the green patches would keep corroding.",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Clara spotted standard ISO ",
+                "blank_answer": "metric",
+                "accepted_variants": [
+                  "metric",
+                  "metric threads"
+                ],
+                "suffix": " threads that only appeared after 1968.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "The donor's card described the gauge as a family ",
+                "blank_answer": "heirloom",
+                "accepted_variants": [
+                  "heirloom"
+                ],
+                "suffix": " kept in a cedar box.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Inside the flange was a 1974 stamp from a retired ",
+                "blank_answer": "tide",
+                "accepted_variants": [
+                  "tide",
+                  "tide recorder"
+                ],
+                "suffix": " recorder.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Sienna originally invite Clara to the storage room?",
+              "options": [
+                "To verify whether the donor's grandfather was a real ferry captain.",
+                "To check whether corrosion near the dial would worsen under display lights.",
+                "To replace missing metric bolts on the backplate.",
+                "To engrave a new serial number onto the brass flange."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What finally disproves Sienna's suggestion that the bolts were merely replaced during a repair?",
+              "options": [
+                "The cedar box had a 1968 receipt glued inside.",
+                "The brass patina wiped right off under the lamp.",
+                "A laser-etched serial number and a 1974 port-authority stamp sat on the inside flange.",
+                "The ferry line stopped operating in 1920."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "This brass sounding gauge, our top priority for Friday's harbour exhibition",
+              "note_zh": "標準 G26 同位語！用兩個逗號把 our top priority... 夾在名詞後面補充身分，完全不用寫囉嗦的 which is，是新聞與策展簡報超省字的壓縮技巧。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "Is it?",
+              "note_zh": "南非英語 en-ZA 招牌口語反問（讀作 /ˈɪz ɪt/），意思就是台灣人講的『真的假的？』，不管前面動詞是不是 be 動詞都能丟，聽到別以為對方在問文法題。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "The fact that the donor believed the story",
+              "note_zh": "G26 同位語子句經典用法！that 後面接完整句子解釋 fact 的內容，不可省略 that 也不可換成 which，且整組當單數主詞配 doesn't。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "suss out",
+              "meaning_zh": "摸清楚、查出端倪",
+              "tone_tag": "澳英口語實用動詞",
+              "plain_alt": "figure out / inspect",
+              "prompt_en": "Did you find out why the antique clock stopped?",
+              "prompt_zh": "你有查出那座古董鐘為什麼停了嗎？",
+              "reply_en": "Give me five minutes to suss out the spring inside.",
+              "reply_zh": "給我五分鐘，我來摸清楚裡面的發條。"
+            },
+            {
+              "phrase": "swing by",
+              "meaning_zh": "順道過來一趟",
+              "tone_tag": "自然道謝開場",
+              "plain_alt": "drop by / visit briefly",
+              "prompt_en": "Need another pair of eyes on those blueprints?",
+              "prompt_zh": "需要多個人幫你看那些藍圖嗎？",
+              "reply_en": "Thanks for swinging by—take a look at this corner joint.",
+              "reply_zh": "謝啦特地過來一趟，幫我看一下這個轉角接頭。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "suss out whether",
+              "sound_hint": "/ˌsʌs‿ˈaʊt ˈweðə/ (en-AU)",
+              "tip_zh": "澳式 en-AU 的 suss 尾音 s 緊黏進 out，而 whether 尾音 r 不捲舌弱化成 /ə/，連讀起來像 suh-sout weh-thuh，不熟澳式口音很容易把 suss out 聽成一個陌生單字。"
+            },
+            {
+              "phrase": "Is it?",
+              "sound_hint": "/ˈɪz‿ɪt/ → /ˈɪzɪt/ (en-ZA)",
+              "tip_zh": "南非英語 en-ZA 常把 Is it 壓縮成一拍快問 /ˈɪzɪt/，母音 /ɪ/ 偏中央短促，語尾微揚表驚訝或半信半疑，是辨識南非腔的關鍵耳標。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Wait a second, though.",
+              "explanation_zh": "身分與權威大反轉的起點！Clara 先稱讚銅鏽好看，隨即用 Wait a second, though 切入 1968 公制螺紋，把策展人的信心一秒打翻。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261228_2_1",
+        "savedAt": "2026-12-28",
+        "title": "Two Balances at the Counter: The Prepaid Haircut Card in Wellington",
+        "_examLong": false,
+        "track": "職場茶水間",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "威靈頓海濱巷弄的獨立美髮廳結帳櫃檯旁，牆上貼著手寫價目表，Theo 剛游完早泳順路剪完頭髮準備刷預付卡結帳",
+            "roles": "Rowan（32歲紐西蘭籍美髮設計師，重視洗護儀式感與步調）vs. Theo（68歲澳洲籍早泳會退休長輩，講求效率、講話直爽不客套）",
+            "hook": "Theo 拿出去年買的十次剪髮儲值卡結帳，卻被告知系統跨年故障加上條款不含剛才順手做的溫熱頭皮洗護，最後只能扣點再自付差額止血。",
+            "topic_hook": "威靈頓理髮廳結帳時，退休長輩拿去年預付的十次剪髮卡折抵，才被告知系統故障且附加頭皮洗護另算四成加價，只能先扣一次再補現金止血。",
+            "tension_engine": "info_asymmetry",
+            "resolution_type": "partial_damage_control"
+          },
+          "episode_title": "Two Balances at the Counter: The Prepaid Haircut Card in Wellington",
+          "level": "B1",
+          "est_minutes": 7,
+          "grammar_ids": [
+            "G10"
+          ],
+          "review_hits": [
+            "glitch"
+          ],
+          "target_words": [
+            "upfront",
+            "markup",
+            "hasty"
+          ],
+          "core_idiom": "give it a crack",
+          "bonus_idioms": [
+            {
+              "phrase": "Sweet as",
+              "zh": "沒問題／搞定了（紐澳道地口語）"
+            },
+            {
+              "phrase": "No drama",
+              "zh": "沒事／別在意（澳式道地口語）"
+            }
+          ],
+          "speakers": {
+            "A": {
+              "name": "Rowan",
+              "accent": "en-NZ",
+              "accent_label": "🇳🇿 紐西蘭"
+            },
+            "B": {
+              "name": "Theo",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Sweet as, Theo—all brushed off. Just a quick heads-up before you tap your prepaid card: our booking app hit a glitch, and the rosemary scalp rinse isn't covered.",
+              "zh": "搞定啦席歐，碎髮都清乾淨了。在你逼儲值卡前先提醒一下：我們預約系統出了點小故障，而且剛才那個迷迭香頭皮溫洗不包含在卡裡面。",
+              "emotion_zh": "語氣溫和但試探性地遞出壞消息",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Hang on—the list of rules printed on my card says nothing about an extra markup. You should've been upfront before pouring oil on my head.",
+              "zh": "等等——我卡上印的規則清單根本沒寫要多收加價費。你在我頭上倒精油之前就該先講清楚吧。",
+              "emotion_zh": "直率不滿、立刻點出資訊落差",
+              "acting_cue_zh": "語速偏快，重音落在 list、markup 與 upfront",
+              "l2_anti_literal_hint": "別把「事先講清楚」直譯成 tell me in advance clearly！母語者責怪對方沒先交代收費一律用 be upfront，短而有力又超道地。"
+            },
+            {
+              "speaker": "A",
+              "en": "Fair point, I thought you knew we split the wash off last month. It's twenty-five dollars on top of the trim.",
+              "zh": "說得也是，我以為你知道我們上個月把洗髮拆開計費了。剪髮之外要再加收二十五紐幣。",
+              "emotion_zh": "微顯尷尬、報出金額",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Twenty-five bucks for warm water? Buying ten prepaid cuts in one hasty go was clearly my own mistake, mate.",
+              "zh": "溫水沖個頭要二十五塊？當初一時衝動一次買十張預付剪髮券，顯然是我自己太草率了，老兄。",
+              "emotion_zh": "自嘲懊惱、語帶澳式吐槽",
+              "acting_cue_zh": "微帶自嘲苦笑，重音咬在 hasty 與 my own mistake",
+              "l2_anti_literal_hint": "別把「一時衝動草率決定」直譯成 careless quick decision！英文用 in one hasty go 既有『一次砸下去』又有『太倉促沒看細則』的雙重畫面感。"
+            },
+            {
+              "speaker": "A",
+              "en": "I can knock ten dollars off the rinse today while I log your card balance manually, if that helps.",
+              "zh": "如果這樣有幫助的話，今天洗護我先幫你折十塊，順便手動幫你登記卡裡剩下的次數。",
+              "emotion_zh": "提出有限度的止血折讓",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "No drama—clip one cut off the card and take fifteen in cash. The number of credits left on this strip still keeps me coming back, though next time I'll give it a crack with plain scissors only.",
+              "zh": "算了沒事——卡上扣一次剪髮，這十五塊現金給你。這張條碼上剩下的點數還是逼得我得再回來，不過下次我就只剪純的試試看就好。",
+              "emotion_zh": "無奈止血、語氣乾脆收尾",
+              "acting_cue_zh": "語氣轉平靜，重音咬在 keeps 與 plain scissors",
+              "l2_anti_literal_hint": "別把「下次只剪純的試試看」直譯成 try only cutting hair！澳式口語常用 give it a crack 表『試試看』，前面 The number of credits... keeps 更是 G10 單數主詞神示範。"
+            }
+          ],
+          "episode_summary": "威靈頓理髮廳結帳時，早泳退休長輩席歐才得知預付卡遇系統故障且不含剛才的迷迭香洗護。他點出店家沒事先講明加價，最後各自止血：扣一次剪髮、補十五元現金，決定下次只剪純的。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Deal—plain trim only next month, and I'll print the updated balance on your receipt right now. Want me to text you the new price list too?",
+            "zh": "成交——下個月只剪純的，我現在就把更新後的餘額印在收據上。要我順便把新價目表傳簡訊給你嗎？"
+          }
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261228_2_1": {
+      "_angle_card": {
+        "tension": "德國週日安靜日市規對玻璃回收落桶聲的嚴格界線",
+        "tone": "冷靜觀察、帶文化反差與俐落止步",
+        "topic_hook": "慕尼黑週日下午四點，新搬來的住戶抱著三個空橄欖油瓶到街角回收桶，才發現市規把玻璃落桶聲列為違規噪音，鄰居直接報出條文編號勸退。",
+        "tension_engine": "rule_loophole",
+        "resolution_type": "firm_boundary"
+      },
+      "title": "Three Glass Bottles at Four O'Clock: Learning Where Munich Draws Its Sunday Line",
+      "track": "DAILY",
+      "level": "B1",
+      "est_minutes": 11,
+      "register_tone": "文化觀察專欄（一般自然語氣）",
+      "grammar_ids": [
+        "G10"
+      ],
+      "review_hits": [
+        "stall",
+        "buffer"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "On his second Sunday in Munich,",
+            "Marcus carried three empty olive-oil bottles",
+            "down to the corner recycling bank."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在他在慕尼黑的第二個週日 / 馬庫斯抱著三個空的橄欖油瓶 / 走到街角的回收站。",
+          "nat_zh": "搬到慕尼黑的第二個週日，馬庫斯抱著三個空橄欖油瓶走到街角回收桶。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "The list of allowed drop-off hours",
+            "printed along the steel lid",
+            "was shorter than he expected."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "允許投遞時段的清單 / 印在鋼製蓋子邊緣的 / 比他預期的還要短。",
+          "nat_zh": "印在鐵蓋邊緣的開放投遞時段，比他原本想的還要嚴格。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "No glass could enter the chute",
+            "between eight in the evening",
+            "and seven the next morning, or anywhere on Sunday."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "任何玻璃都不能投入滑槽 / 在晚上八點之間 / 到隔天早上七點，或週日全天。",
+          "nat_zh": "晚上八點到隔天早上七點，以及整個週日，一律禁止丟玻璃瓶。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Marcus had already rinsed each bottle,",
+            "peeled off the paper labels,",
+            "and sorted clear glass from green before leaving his flat."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "馬庫斯已經沖洗好每個瓶子 / 撕掉紙標籤 / 並在出門前把透明玻璃和綠色玻璃分好類。",
+          "nat_zh": "馬庫斯出門前早就把每個瓶子洗乾淨、撕掉標籤，連透明和綠色玻璃都分好了。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Before his hand even reached the green slot,",
+            "an older woman on a second-floor balcony",
+            "tapped her wristwatch and shook her head."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在他的手甚至還沒碰到綠色投口前 / 二樓陽台的一位年長女士 / 敲了敲手錶並搖頭。",
+          "nat_zh": "他的手都還沒伸到綠色投口，二樓陽台的一位阿姨就敲了敲手錶對他搖頭。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Under the local noise ordinance,",
+            "the sharp clatter of bottles hitting iron",
+            "counts as an enforceable disturbance."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "根據當地的噪音市規 / 瓶子撞擊鐵桶的刺耳聲響 / 算是一種可開罰的干擾。",
+          "nat_zh": "照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可執法的違規噪音。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Newcomers from louder cities",
+            "often assume that one quick errand",
+            "carries a polite social buffer."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "來自較吵鬧城市的新住民 / 常以為一趟很快的雜事 / 會有禮貌的社交緩衝空間。",
+          "nat_zh": "從熱鬧城市搬來的新手，總以為順手丟一下應該會有一點通融空間。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "In Bavaria, however,",
+            "the rule leaves zero room for casual exceptions,",
+            "even when the street stands completely empty."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而在巴伐利亞 / 這項規定不留任何隨性例外的空間 / 即使整條街完全空無一人。",
+          "nat_zh": "但在巴伐利亞，就算整條街半個人影都沒有，規定一樣沒有通融餘地。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "To long-term residents,",
+            "Sunday afternoon quiet is not a quaint preference",
+            "but an enforceable contract that protects dense apartment blocks from constant clatter."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "對老住戶來說 / 週日下午的安靜不是古怪偏好 / 而是一份保護密集公寓免受持續噪音的強制契約。",
+          "nat_zh": "對在地住戶來說，週日下午的寧靜不是小題大作，而是保護密集公寓不被噪音打擾的硬性契約。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "For a moment, Marcus felt his weekend chores stall",
+            "over a detail",
+            "that sounded absurdly literal."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "有那麼一瞬間，馬庫斯覺得自己的週末家務卡住 / 為了這個細節 / 聽起來荒謬地照字面執行。",
+          "nat_zh": "那一刻馬庫斯只覺得週末打掃居然被一條照字面硬摳的規定整個卡死。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "The fines listed on the municipal notice board",
+            "were steep enough",
+            "to turn stubbornness into an expensive habit."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "列在市政公告欄上的罰款 / 高到足以 / 把固執變成一種昂貴的習慣。",
+          "nat_zh": "市政公告欄上寫的罰金高得嚇人，硬拗下去只會讓自己白花冤枉錢。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "He did not argue with the neighbour",
+            "or try to muffle the bottles",
+            "inside a wool scarf."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "他沒有跟鄰居爭辯 / 或試圖把瓶子悶住消音 / 包進一條羊毛圍巾裡。",
+          "nat_zh": "他沒有跟鄰居吵，也沒有想說拿圍巾包著瓶子偷丟消音。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "A few minutes earlier,",
+            "he had almost convinced himself",
+            "that three small bottles could hardly wake anyone behind double-glazed windows."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "幾分鐘前 / 他幾乎說服了自己 / 三個小瓶子根本吵不醒雙層隔音窗後面的任何人。",
+          "nat_zh": "幾分鐘前他還差點說服自己，三個小瓶子隔著雙層氣密窗根本吵不到誰。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Seeing the printed bylaw number beside the slot, however,",
+            "stripped away every excuse",
+            "he had rehearsed on the stairs."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "然而看到投口旁印著的條文編號 / 徹底剝掉了所有藉口 / 他在樓梯間排練好的。",
+          "nat_zh": "不過看到投口旁白紙黑字的條文編號，他在樓梯間想好的理由瞬間全部失效。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Instead, he nodded once,",
+            "carried the canvas bag back up four flights of stairs,",
+            "and left the bottles beside his hallway boots until Monday morning."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "相反地，他點了一下頭 / 提著帆布袋走回四層樓梯 / 並把瓶子留在玄關靴子旁直到週一早上。",
+          "nat_zh": "他只是點個頭，提著帆布袋爬回四樓，把瓶子乖乖放回玄關靴子旁等到週一早上。",
+          "g": []
+        }
+      ],
+      "summary_zh": "搬到慕尼黑的馬庫斯在週日下午想順手丟三個空油瓶，卻撞上德國「安靜日」市規對玻璃落桶聲的零容忍條文。他沒硬拗也沒有偷渡，乾脆把瓶子提回四樓等到週一，直接認清這套不留灰色地帶的社區界線。",
+      "highlights": [
+        {
+          "expr": "noise ordinance",
+          "lemma": "ordinance",
+          "pos": "n.",
+          "zh": "噪音市規／地方法令",
+          "collocation": "under the local noise ordinance",
+          "casual_alt": "local noise rule",
+          "reason_badge": "精準指市級法令",
+          "grammar_node_id": "G10",
+          "why_used_zh": "台灣人常把地方法令通通翻成 city law，太籠統；英文講社區噪音或垃圾回收規定都用 ordinance，專指市政府頒布、可實際開罰的條例，新聞與租屋合約極常見。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "enforceable disturbance",
+          "lemma": "enforce",
+          "pos": "adj. + n.",
+          "zh": "可執法開罰的干擾行為",
+          "collocation": "count as an enforceable disturbance",
+          "casual_alt": "something you can get fined for",
+          "reason_badge": "點出有罰則約束力",
+          "grammar_node_id": "G10",
+          "why_used_zh": "別直譯成 illegal noise！英文用 enforceable disturbance 精準區分『只是有點吵』跟『警察或市府真的能開單』的差別，法律與社區公告語感一次到位。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "social buffer",
+          "lemma": "buffer",
+          "pos": "n.",
+          "zh": "人情緩衝空間",
+          "collocation": "carry a polite social buffer",
+          "casual_alt": "wiggle room",
+          "reason_badge": "引申義超道地",
+          "grammar_node_id": "G10",
+          "why_used_zh": "buffer 不只用在軟體或專案時程！放到文化衝突裡講 social buffer，就能精準表達台灣人說的『留點人情通融空間』，比直譯 space for politeness 自然太多。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "leaves zero room for",
+          "lemma": "leave room for",
+          "pos": "phr.",
+          "zh": "完全不留……餘地",
+          "collocation": "leave zero room for exceptions",
+          "casual_alt": "never allows",
+          "reason_badge": "比 never allows 更有力",
+          "grammar_node_id": "G10",
+          "why_used_zh": "台灣學習者習慣說 doesn't have space for，容易顯得直譯；母語者表達規定毫無彈性一律用 leave zero room for，搭配 exceptions 或 doubt 都極順手。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "absurdly literal",
+          "lemma": "literal",
+          "pos": "adv. + adj.",
+          "zh": "荒謬地照字面硬摳",
+          "collocation": "sound absurdly literal",
+          "casual_alt": "way too strict",
+          "reason_badge": "精準抓出死板感",
+          "grammar_node_id": "G10",
+          "why_used_zh": "想吐槽規則太死板，別只會用 too strict；用 absurdly literal 直接點出『完全照條文字面硬執行、不看現場狀況』的無奈語氣，評論寫作超好用。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "stall",
+          "lemma": "stall",
+          "pos": "v.",
+          "zh": "卡住、停滯不前",
+          "collocation": "feel one's chores stall",
+          "casual_alt": "get stuck",
+          "reason_badge": "日常引申動詞",
+          "grammar_node_id": "G10",
+          "why_used_zh": "stall 原指引擎熄火，延伸到生活節奏被小事卡住非常傳神，比一直重複 stop 或 get stuck 更能表現『原本順順進行卻突然卡死』的畫面感。",
+          "roles": [
+            "glossary"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果你搬去一個週日連丟玻璃瓶都禁止的城市，你會乖乖配合還是覺得太誇張？",
+      "read_to_speak_starter": "At first, I would find [覺得誇張的規定] pretty rigid, because [平常習慣的做法]. Still, once I see [當地的罰則或共識], I'd rather [你的實際做法].",
+      "read_to_speak_anti_literal_zh": "別把「照規矩來比較省事」直譯成 follow the rules is more convenient！母語者會直接說 it's easier to play by the local rules 省去麻煩。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I'd be stunned at first, honestly. Holding three bottles till Monday beats paying a hefty fine.",
+          "moves": [
+            "直覺反應",
+            "務實取捨"
+          ]
+        },
+        "exam": {
+          "en": "While a Sunday glass ban may initially seem overly rigid to newcomers, strict enforcement creates predictable quiet across dense neighbourhoods. Consequently, respecting the local noise ordinance leaves zero room for neighbourly resentment and avoids costly penalties.",
+          "used_collocations": [
+            "noise ordinance",
+            "leaves zero room for"
+          ],
+          "moves": [
+            "讓步",
+            "核心機制",
+            "後果評估"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why did the woman on the balcony shake her head at Marcus?",
+          "options": [
+            "He was putting olive-oil bottles into the wrong colour bin.",
+            "Dropping glass into the bin on Sunday broke the local noise rule.",
+            "The recycling bank was already overflowing with bottles.",
+            "She wanted him to wash the labels off before recycling."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as an enforceable disturbance.",
+          "logic_explanation_zh": "第二段明確指出週日丟玻璃的撞擊聲違反當地噪音市規，並非分類錯誤或桶滿。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "How did Marcus respond after noticing the neighbour's warning?",
+          "options": [
+            "He wrapped the bottles in a scarf to drop them quietly.",
+            "He argued that the street was empty so nobody would mind.",
+            "He accepted the boundary and carried the bottles back home.",
+            "He left the canvas bag next to the recycling bank until Monday."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 14,
+          "evidence_quote": "Instead, he nodded once, carried the canvas bag back up four flights of stairs, and left the bottles beside his hallway boots until Monday morning.",
+          "logic_explanation_zh": "第三段最後一句點明他直接提回四樓玄關放到週一，沒有偷包圍巾消音也沒爭辯。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G10長修飾主詞動詞一致",
+          "formula": "The list [of + 複數名詞] [p.p. 分詞片語] + 單數動詞 was",
+          "core_trunk_en": "The list was shorter.",
+          "core_trunk_zh": "這張清單比較短。",
+          "sentence_evolution": {
+            "basic_version": "The drop-off hours were on the steel lid, and the list was short.",
+            "mid_version": "The list of allowed drop-off hours on the lid was shorter than he thought.",
+            "upgrade_steps_zh": [
+              "① 把兩句合併，用 of allowed drop-off hours 壓縮成單一主詞名詞片語",
+              "② 補上過去分詞 printed along the steel lid 修飾，主詞核心仍是單數 list 故配 was"
+            ],
+            "word_order_restore_zh": "中文把『印在鐵蓋邊緣的開放時段』全放前面；英文先丟主詞 The list，再把修飾一路往後掛。"
+          },
+          "chunks": [
+            {
+              "en": "The list of allowed drop-off hours",
+              "zh": "開放投遞時段的清單",
+              "role": "core"
+            },
+            {
+              "en": "printed along the steel lid",
+              "zh": "印在鐵蓋邊緣的",
+              "role": "modifier"
+            },
+            {
+              "en": "was shorter than he expected.",
+              "zh": "比他預期的短。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "台灣人看到 hours 離動詞最近就下意識寫 were；英文主詞動詞一致只認核心名詞 list，看穿長修飾語就能在多益與雅思寫作少掉一大半低級扣分。",
+          "anti_literal_tip_zh": "別直譯成 The allowed drop-off hours list which printed on the lid！主動印刷改成過去分詞 printed 放名詞後面，乾淨俐落又完全符合母語結構。",
+          "grammar_tip_zh": "找主詞核心時先把介係詞片語 (of...) 與分詞片語 (printed...) 括起來，動詞只對齊前面的 list。",
+          "portable_examples": [
+            {
+              "scene": "旅行",
+              "en": "The map of hiking trails posted near the trailhead was faded.",
+              "zh": "貼在登山口附近的步道地圖已經褪色了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "#G10單數抽象主詞配counts",
+          "formula": "Under + 法規, the sharp clatter [of + 複數名詞 + V-ing] + 單數動詞 counts as",
+          "core_trunk_en": "The sharp clatter counts as a disturbance.",
+          "core_trunk_zh": "這陣刺耳聲響算違規干擾。",
+          "sentence_evolution": {
+            "basic_version": "Bottles hit iron and make noise, and the rule says it is a disturbance.",
+            "mid_version": "Under the noise ordinance, the clatter of bottles counts as a disturbance.",
+            "upgrade_steps_zh": [
+              "① 用抽象名詞 the clatter 取代整個事件子句，把焦點鎖定在『聲響』本身",
+              "② 加上 hitting iron 畫面細節與 enforceable 精準法律定性，動詞對齊單數 clatter 用 counts"
+            ],
+            "word_order_restore_zh": "先丟法規背景 Under...，再立核心主詞 the sharp clatter，避免被複數 bottles 帶偏動詞。"
+          },
+          "chunks": [
+            {
+              "en": "Under the local noise ordinance,",
+              "zh": "根據當地噪音市規，",
+              "role": "modifier"
+            },
+            {
+              "en": "the sharp clatter of bottles hitting iron",
+              "zh": "瓶子撞上鐵桶的刺耳聲響",
+              "role": "core"
+            },
+            {
+              "en": "counts as an enforceable disturbance.",
+              "zh": "算可執法開罰的干擾。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "用 count as 把『被條文認定為……』講得像母語評論家一樣俐落，比 is considered to be 短一半，且主詞核心 clatter 配單數 counts 精準演練 G10。",
+          "anti_literal_tip_zh": "台灣人常把『算是一種違規』直譯成 is counted a violation；英文表達『算作、視為』直接用主動的 count as，不用硬改成被動語態。",
+          "grammar_tip_zh": "主詞核心是單數不可數概念 clatter，不是後面的 bottles，所以動詞必須加 s 寫 counts。",
+          "portable_examples": [
+            {
+              "scene": "生活",
+              "en": "The steady hum of generators running overnight counts as a code violation.",
+              "zh": "發電機整晚運轉的低鳴聲也算違規。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 10,
+          "grammar_tag": "#G10複數主詞加分詞修飾",
+          "formula": "The fines [listed on...] + 複數動詞 were steep enough to + V",
+          "core_trunk_en": "The fines were steep enough.",
+          "core_trunk_zh": "罰金相當高。",
+          "sentence_evolution": {
+            "basic_version": "The fines were high, so being stubborn would cost a lot of money.",
+            "mid_version": "The fines on the notice board were steep enough to make stubbornness expensive.",
+            "upgrade_steps_zh": [
+              "① 用 enough to 把因果兩句收攏成單句，並用 steep 取代平庸的 high",
+              "② 補上 listed on the municipal notice board，再用 turn A into B 強化畫面感"
+            ],
+            "word_order_restore_zh": "核心主詞是複數 The fines，中間穿插的單數 notice board 不影響動詞，所以仍用複數 were。"
+          },
+          "chunks": [
+            {
+              "en": "The fines listed on the municipal notice board",
+              "zh": "市政公告欄上列的罰金",
+              "role": "core"
+            },
+            {
+              "en": "were steep enough",
+              "zh": "高到足以",
+              "role": "core"
+            },
+            {
+              "en": "to turn stubbornness into an expensive habit.",
+              "zh": "把固執變成燒錢的習慣。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "這裡故意把單數 notice board 夾在複數 fines 與動詞之間，是考試最愛挖的主詞動詞一致陷阱；同時 steep fines 是母語者講『高額罰款』的標準搭配。",
+          "anti_literal_tip_zh": "形容罰款或價格很貴，別一直用 very expensive fine！母語者最常搭配 steep fine 或 hefty fine，讀起來立刻有外媒專欄的道地質感。",
+          "grammar_tip_zh": "主詞是複數 fines，後面的 municipal notice board 只是介係詞 on 的受詞，動詞必須用 were。",
+          "portable_examples": [
+            {
+              "scene": "旅遊",
+              "en": "The fees printed at the bottom of the rental sheet were steep enough to make us pause.",
+              "zh": "印在租車單底部的費用高到讓我們當場卻步。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 1,
+          "prompt_zh": "印在鐵蓋邊緣的開放投遞時段，比他原本想的還要嚴格。",
+          "scaffold_en": "The list of ___ ___ along the steel lid was shorter than he expected.",
+          "answer_en": "The list of allowed drop-off hours printed along the steel lid was shorter than he expected.",
+          "key_chunks": [
+            "allowed drop-off hours",
+            "printed along the steel lid"
+          ],
+          "grammar_id": "G10",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 5,
+          "prompt_zh": "照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可執法的違規噪音。",
+          "scaffold_en": "Under the ___, the sharp clatter of bottles hitting iron ___ an enforceable disturbance.",
+          "answer_en": "Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as an enforceable disturbance.",
+          "key_chunks": [
+            "local noise ordinance",
+            "counts as"
+          ],
+          "grammar_id": "G10",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 10,
+          "prompt_zh": "市政公告欄上寫的罰金高得嚇人，硬拗下去只會讓自己白花冤枉錢。",
+          "scaffold_en": null,
+          "answer_en": "The fines listed on the municipal notice board were steep enough to turn stubbornness into an expensive habit.",
+          "key_chunks": [
+            "listed on the municipal notice board",
+            "were steep enough",
+            "turn stubbornness into"
+          ],
+          "grammar_id": "G10",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "strategy_flash": {
+        "strategy_card_id": "I-R-01",
+        "items": [
+          {
+            "q_id": "F1",
+            "stem": "Marcus was allowed to drop glass bottles on Sunday afternoon if the street was completely empty.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 1,
+            "trap_type": "opposite",
+            "explain_zh": "第二段明講就算整條街空無一人，週日規定依然零例外，與題幹說法直接相反，選 FALSE。"
+          },
+          {
+            "q_id": "F2",
+            "stem": "The older woman on the balcony had lived in the neighbourhood for more than twenty years.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 2,
+            "trap_type": "not_given_overreach",
+            "explain_zh": "文章只提她是二樓陽台的年長女士，完全沒寫她住了幾年，別自行腦補，選 NOT GIVEN。"
+          },
+          {
+            "q_id": "F3",
+            "stem": "High financial penalties discouraged Marcus from ignoring the Sunday restriction.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 0,
+            "trap_type": "paraphrase",
+            "explain_zh": "第三段把 high financial penalties 改寫成 steep fines，點出罰金讓他不願硬拗，選 TRUE。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "On his second Sunday in Munich, Marcus carried three empty olive-oil bottles down to the corner recycling bank. The list of allowed drop-off hours printed along the steel lid was shorter than he expected. No glass could enter the chute between eight in the evening and seven the next morning, or anywhere on Sunday. Marcus had already rinsed each bottle, peeled off the paper labels, and sorted clear glass from green before leaving his flat.",
+          "zh": "搬到慕尼黑的第二個週日，馬庫斯抱著三個空橄欖油瓶走到街角回收桶。印在鐵蓋邊緣的開放投遞時段，比他原本想的還要嚴格。晚上八點到隔天早上七點，以及整個週日，一律禁止丟玻璃瓶。馬庫斯出門前早就把每個瓶子洗乾淨、撕掉標籤，連透明和綠色玻璃都分好了。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Before his hand even reached the green slot, an older woman on a second-floor balcony tapped her wristwatch and shook her head. Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as an enforceable disturbance. Newcomers from louder cities often assume that one quick errand carries a polite social buffer. In Bavaria, however, the rule leaves zero room for casual exceptions, even when the street stands completely empty. To long-term residents, Sunday afternoon quiet is not a quaint preference but an enforceable contract that protects dense apartment blocks from constant clatter.",
+          "zh": "他的手都還沒伸到綠色投口，二樓陽台的一位阿姨就敲了敲手錶對他搖頭。照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可執法的違規噪音。從熱鬧城市搬來的新手，總以為順手丟一下應該會有一點通融空間。但在巴伐利亞，就算整條街半個人影都沒有，規定一樣沒有通融餘地。對在地住戶來說，週日下午的寧靜不是小題大作，而是保護密集公寓不被噪音打擾的硬性契約。"
+        },
+        {
+          "p_id": "p3",
+          "text": "For a moment, Marcus felt his weekend chores stall over a detail that sounded absurdly literal. The fines listed on the municipal notice board were steep enough to turn stubbornness into an expensive habit. He did not argue with the neighbour or try to muffle the bottles inside a wool scarf. A few minutes earlier, he had almost convinced himself that three small bottles could hardly wake anyone behind double-glazed windows. Seeing the printed bylaw number beside the slot, however, stripped away every excuse he had rehearsed on the stairs. Instead, he nodded once, carried the canvas bag back up four flights of stairs, and left the bottles beside his hallway boots until Monday morning.",
+          "zh": "那一刻馬庫斯只覺得週末打掃居然被一條照字面硬摳的規定整個卡死。市政公告欄上寫的罰金高得嚇人，硬拗下去只會讓自己白花冤枉錢。他沒有跟鄰居吵，也沒有想說拿圍巾包著瓶子偷丟消音。幾分鐘前他還差點說服自己，三個小瓶子隔著雙層氣密窗根本吵不到誰。不過看到投口旁白紙黑字的條文編號，他在樓梯間想好的理由瞬間全部失效。他只是點個頭，提著帆布袋爬回四樓，把瓶子乖乖放回玄關靴子旁等到週一早上。"
+        }
+      ],
+      "word_count": 285,
+      "vocab_glossary": [
+        {
+          "t": "noise ordinance",
+          "l": "ordinance",
+          "pos": "n.",
+          "zh": "噪音市規／地方法令",
+          "hl": 1
+        },
+        {
+          "t": "enforceable disturbance",
+          "l": "enforce",
+          "pos": "adj. + n.",
+          "zh": "可執法開罰的干擾行為",
+          "hl": 1
+        },
+        {
+          "t": "absurdly literal",
+          "l": "literal",
+          "pos": "adv. + adj.",
+          "zh": "荒謬地照字面硬摳",
+          "hl": 1
+        },
+        {
+          "t": "stall",
+          "l": "stall",
+          "pos": "v.",
+          "zh": "卡住、停滯不前",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261228_2_2": {
+      "_angle_card": {
+        "tension": "漁港自動氨氣冷庫結霜故障後，團隊因沉沒成本連番加碼改造反成溫室，真兇竟是裝反的三歐元止回閥",
+        "tone": "冷峻調查報導、結尾荒謬反轉",
+        "topic_hook": "北歐漁港砸八百萬歐元建自動氨氣冷庫卻連月結霜，工程團隊怕承認失算連改三輪加熱閥把冷庫烤成溫室，最後發現真兇竟是一枚裝反的三歐元止回閥。",
+        "tension_engine": "sunk_cost_escalation",
+        "resolution_type": "absurd_twist"
+      },
+      "title": "Eight Million Euros and a Backwards Valve: How a Harbour Cold Store Cooked Its Own Catch",
+      "track": "IELTS",
+      "level": "B2+",
+      "est_minutes": 15,
+      "register_tone": "IELTS 深度紀實評論",
+      "grammar_ids": [
+        "G02"
+      ],
+      "review_hits": [
+        "credentials",
+        "unwritten"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "When a northern European fishing port",
+            "commissioned an automated ammonia cold store",
+            "for eight million euros,"
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "當一座北歐漁港 / 委託建造一座自動化氨氣冷庫 / 耗資八百萬歐元時，",
+          "nat_zh": "某座北歐漁港斥資八百萬歐元打造全自動氨氣冷庫時，",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "port directors boasted",
+            "that crushed ice and manual night shifts",
+            "were already becoming relics of the past."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "港務主管誇口 / 碎冰與人工夜班 / 已經正在變成過去的遺跡。",
+          "nat_zh": "港務高層曾自信宣稱，靠碎冰和人工守夜的時代早就過去了。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Yet within three weeks of opening,",
+            "thick frost was creeping across the intake pipes",
+            "while the main storage chamber hovered six degrees above target."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而啟用不到三週 / 厚霜正沿著進氣管蔓延 / 同時主儲藏室溫度徘徊在目標上方六度。",
+          "nat_zh": "不料啟用才三週，進氣管就一路結滿厚霜，主冷庫溫度卻比標準高出六度。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Early shift logs already showed",
+            "pressure alarms blinking twice every night,",
+            "yet supervisors dismissed the alerts as calibration noise from a brand-new plant."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "早期值班日誌早就顯示 / 壓力警報每晚閃爍兩次 / 然而主管把警報當成新廠校準雜訊而揮手帶過。",
+          "nat_zh": "早期的交班紀錄早就顯示壓力警報每晚跳兩次，主管卻只當成新廠磨合期的校準雜訊直接略過。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At that stage,",
+            "shutting down the facility for a bare-metal strip-down",
+            "would have embarrassed contractors who prized their engineering credentials."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在那個階段 / 關閉設施進行徹底拆機檢查 / 會讓珍視工程履歷的承包商顏面盡失。",
+          "nat_zh": "當時要是停機徹底拆開重查，只會讓愛惜專業招牌的承包商下不了台。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "An unwritten rule quickly took hold",
+            "among the project committee:",
+            "nobody questioned the core architecture once public funds were pouring into the concrete slab."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "一條不成文的規矩很快站穩腳跟 / 在專案委員會裡：/ 一旦公帑正不斷灌進水泥地基，就沒人質疑核心架構。",
+          "nat_zh": "委員會裡很快形成一條潛規則：公帑都已經砸進水泥地基了，誰都不准質疑原本的設計。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Instead of pausing,",
+            "engineers retrofitted three successive rings of electric defrost coils",
+            "around the frozen manifolds."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "工程師沒有停機 / 反而接連加裝了三圈電熱除霜線圈 / 繞在結冰的歧管周圍。",
+          "nat_zh": "工程師非但沒停手，反而在結冰管線外頭接連加裝了三圈電熱除霜線圈。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Each modification carried another invoice,",
+            "and each invoice made walking away",
+            "feel politically impossible."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "每次改裝都帶來另一張帳單 / 而每張帳單都讓抽身離開 / 在政治上顯得不可能。",
+          "nat_zh": "每一次改裝都多出一筆追加帳單，而帳單越疊越高，高層就越不可能認賠收手。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Board minutes later revealed that two junior operators",
+            "had flagged an odd suction drop near the compressor bay,",
+            "only to be told that warranty rules forbade opening sealed pipework."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "董事會紀錄後來揭露兩名資淺操作員 / 曾通報壓縮機區旁出現異常吸力下降 / 卻只被告知保固條款禁止拆開封存管路。",
+          "nat_zh": "事後曝光的會議紀錄顯示，兩名基層操作員早通報過壓縮機旁吸力異常，卻被以保固條款不得拆封管路打回票。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Rather than risk a six-week closure during spring auctions,",
+            "managers approved a third round of external wiring",
+            "and billed it as routine climate adaptation."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "與其冒著春季拍賣期間停工六週的風險 / 經理層核准了第三輪外部配線 / 並將其列帳為例行氣候調適工程。",
+          "nat_zh": "管理層不願冒著春季漁獲拍賣停機六週的風險，竟又核准第三輪外部加熱配線，還把帳目報成例行氣候調適。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "By July, when herring trawlers were unloading",
+            "forty tonnes of fresh catch before dawn,",
+            "the stacked heaters backfired spectacularly."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "到了七月，當鯡魚拖網船正在卸下 / 黎明前四十噸新鮮漁獲時 / 層層疊加的加熱器徹底適得其反。",
+          "nat_zh": "到了七月漁汛，拖網船天還沒亮就卸下四十噸鮮魚，結果那三圈加熱器徹底弄巧成拙。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Warm vapour was seeping past the insulation seals",
+            "faster than the compressors could pull heat out,",
+            "turning the flagship vault into a humid greenhouse."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "暖濕蒸氣正不斷滲過隔熱封條 / 比壓縮機抽熱的速度還快 / 把旗艦冷庫變成一座潮濕溫室。",
+          "nat_zh": "暖濕氣不斷滲穿隔熱封條，壓縮機根本來不及抽熱，整座旗艦冷庫直接變成潮濕溫室。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Skippers dumped spoiled crates onto the quay",
+            "while council auditors finally ordered",
+            "a full mechanical teardown."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "船長們把發臭的魚箱倒在碼頭上 / 同時市議會稽核人員終於下令 / 全面機械拆解。",
+          "nat_zh": "船長氣得把腐壞的魚貨直接倒在碼頭上，市議會稽核員這才下令全面拆機。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Insurance assessors estimated that a single spoiled weekend",
+            "wiped out nearly four hundred thousand euros in wholesale mackerel and herring",
+            "before buyers switched ports."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "保險估價師估計單單一個報廢的週末 / 就蒸發了近四十萬歐元的批發鯖魚與鯡魚 / 在買家轉往其他港口之前。",
+          "nat_zh": "保險公證行估算，光是一個報廢的週末就讓將近四十萬歐元的鯖魚與鯡魚全數泡湯，買家隨即轉單別港。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "It took an independent refrigeration technician",
+            "less than twenty minutes",
+            "to locate the original fault."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "這只花了一位獨立冷凍技師 / 不到二十分鐘 / 就找到最初的故障點。",
+          "nat_zh": "結果請來的獨立冷凍技師，只花不到二十分鐘就抓出了真正的病根。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Deep inside the return line,",
+            "a three-euro brass check valve",
+            "had been bolted in backwards on day one, starving the evaporator of coolant."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在回流管線深處 / 一枚三歐元的黃銅止回閥 / 從第一天起就被裝反鎖死，讓蒸發器缺冷媒。",
+          "nat_zh": "原來在回流管深處，一枚才三歐元的黃銅止回閥打從第一天就裝反了，害冷媒根本進不去。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Every external heater bolted onto the pipes",
+            "had simply fought the symptom",
+            "while pumping extra warmth into a chamber that was never receiving proper refrigerant."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "每一具鎖在管線上的外部加熱器 / 都只是在跟表象對抗 / 同時把額外熱氣打進一座始終沒有正常冷媒的庫房。",
+          "nat_zh": "所有鎖在管外的加熱器不過是頭痛醫頭，還不斷把多餘熱氣灌進一座根本沒冷媒可降溫的庫房。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "The three electric heater rings,",
+            "which cost half a million euros to install,",
+            "are still sitting beside the pier as an unintended monument to pride."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "那三圈電熱線圈 / 花了五十萬歐元安裝的 / 至今仍靜靜躺在碼頭旁，像一座意外的傲慢紀念碑。",
+          "nat_zh": "那三圈花了五十萬歐元裝上去的電熱線圈，至今還堆在碼頭邊，成了最諷刺的傲慢紀念碑。",
+          "g": [
+            "G02"
+          ]
+        }
+      ],
+      "summary_zh": "一座北歐漁港砸八百萬歐元建全自動氨氣冷庫，啟用三週就異常結霜。委員會因面子與沉沒成本拒絕拆機，反而接連加裝三圈要價五十萬歐元的電熱線圈，結果在夏季漁汛把冷庫烤成溫室；最後獨立技師只花二十分鐘就查出，罪魁禍首竟是第一天裝反的一枚三歐元止回閥。",
+      "highlights": [
+        {
+          "expr": "relics of the past",
+          "lemma": "relic",
+          "pos": "n. phr.",
+          "zh": "過去的陳舊遺跡",
+          "collocation": "become relics of the past",
+          "casual_alt": "old-fashioned things",
+          "reason_badge": "雅思高分修辭",
+          "grammar_node_id": "G02",
+          "why_used_zh": "寫科技取代舊做法時，台灣人常寫 become old things；用 relics of the past 瞬間拉出『被時代淘汰的老古董』畫面，是經濟學人與雅思閱讀極愛考的比喻。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "retrofitted",
+          "lemma": "retrofit",
+          "pos": "v.",
+          "zh": "事後加裝改造",
+          "collocation": "retrofit electric coils around pipes",
+          "casual_alt": "add on later",
+          "reason_badge": "工程與建築精準動詞",
+          "grammar_node_id": "G02",
+          "why_used_zh": "別把『完工後硬補裝設備』翻成 install again！retrofit 專指系統蓋好之後再硬加新零件改造，在老屋翻修、綠能轉型與工程事故文章裡出現率極高。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "backfired spectacularly",
+          "lemma": "backfire",
+          "pos": "v. + adv.",
+          "zh": "徹底適得其反、慘烈翻車",
+          "collocation": "backfire spectacularly",
+          "casual_alt": "go terribly wrong",
+          "reason_badge": "外媒翻車案招牌搭配",
+          "grammar_node_id": "G02",
+          "why_used_zh": "中文講『弄巧成拙』，直譯成 had the opposite effect 顯得平淡；母語者必用 backfire，配上 spectacularly 更把『原本想補救卻釀成大災難』的諷刺感拉滿。",
+          "roles": [
+            "blocker",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "seeping past",
+          "lemma": "seep",
+          "pos": "v.",
+          "zh": "緩慢滲穿、滲漏",
+          "collocation": "seep past insulation seals",
+          "casual_alt": "slowly leak through",
+          "reason_badge": "比 leak 更有慢滲畫面",
+          "grammar_node_id": "G02",
+          "why_used_zh": "leak 偏指破洞大漏，seep 則精準描寫水氣或液體從細微縫隙慢慢滲進來的狀態；加上進行式 was seeping 就能把冷庫慢慢失溫的危機演活。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "credentials",
+          "lemma": "credential",
+          "pos": "n. (pl.)",
+          "zh": "專業資歷與名聲",
+          "collocation": "prize one's engineering credentials",
+          "casual_alt": "professional reputation",
+          "reason_badge": "螺旋舊字精準活用",
+          "grammar_node_id": "G02",
+          "why_used_zh": "credentials 不只指帳號密碼！在商業與工程語境常指專業團隊引以為傲的資歷與口碑，用在此處剛好點出承包商死要面子不肯拆機的心理。",
+          "roles": [
+            "glossary"
+          ]
+        },
+        {
+          "expr": "unwritten rule",
+          "lemma": "unwritten",
+          "pos": "adj. + n.",
+          "zh": "不成文的潛規則",
+          "collocation": "an unwritten rule takes hold",
+          "casual_alt": "silent agreement",
+          "reason_badge": "高頻寫作語塊",
+          "grammar_node_id": "G02",
+          "why_used_zh": "台灣人講『潛規則』常卡住或直譯成 hidden rule；母語者最自然的就是 unwritten rule，搭配 take hold（站穩腳跟／成形）立刻有深度評論的力道。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你覺得為什麼大專案一旦出包，決策者常常寧願繼續砸錢補救，也不敢直接喊停？",
+      "read_to_speak_starter": "Once a team puts [龐大投入] into a plan, admitting a flaw feels like [心理代價]. So they keep [硬撐的做法] instead of [止損動作].",
+      "read_to_speak_anti_literal_zh": "別把「認賠停損」直譯成 admit lose and stop！母語者最常用 cut their losses 或 pull the plug，簡短又有氣勢。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "Nobody wants to look foolish after spending millions. So they keep patching mistakes until the whole thing blows up.",
+          "moves": [
+            "直覺歸因",
+            "後果總結"
+          ]
+        },
+        "exam": {
+          "en": "Although halting a costly project triggers immediate embarrassment, an unwritten rule against questioning core designs often proves far more destructive. When decision-makers retrofit expensive patches to protect their reputations, minor faults can backfire spectacularly and multiply the ultimate financial damage.",
+          "used_collocations": [
+            "unwritten rule",
+            "backfire spectacularly"
+          ],
+          "moves": [
+            "讓步",
+            "制度盲點",
+            "連鎖代價"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "The project committee initially refused to shut down the cold store because the independent technician advised against it.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 4,
+          "evidence_quote": "At that stage, shutting down the facility for a bare-metal strip-down would have embarrassed contractors who prized their engineering credentials.",
+          "logic_explanation_zh": "第二段指出拒絕停機是因為怕承包商丟臉與公帑壓力；獨立技師是直到最後才請來的，與題幹矛盾，選 FALSE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What caused the cold store to fail during the July herring peak?",
+          "options": [
+            "A sudden power cut across the northern port.",
+            "The added electric defrost rings overwhelmed the compressors with warm vapour.",
+            "Skippers loaded twice the legal weight of fish into the chamber.",
+            "The ammonia tanks rusted through after three weeks."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 11,
+          "evidence_quote": "Warm vapour was seeping past the insulation seals faster than the compressors could pull heat out, turning the flagship vault into a humid greenhouse.",
+          "logic_explanation_zh": "第三段明寫三圈電熱線圈弄巧成拙，暖濕氣滲入速度超過壓縮機抽熱能力。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What is ironic about the final diagnosis in paragraph 4?",
+          "options": [
+            "The technician charged more than the original contractors.",
+            "The half-million-euro retrofit was prompted by a three-euro valve installed backwards.",
+            "The port eventually went back to hiring night-shift ice workers.",
+            "The check valve was never supposed to be inside the return line."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 15,
+          "evidence_quote": "Deep inside the return line, a three-euro brass check valve had been bolted in backwards on day one, starving the evaporator of coolant.",
+          "logic_explanation_zh": "第四段揭露砸五十萬歐元改裝卻原來只是一枚裝反的三歐元止回閥，形成強烈諷刺反差。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "grammar_tag": "#G02過去進行式背景畫面",
+          "formula": "Within + 時間, S1 + was V-ing + while + S2 + V-ed",
+          "core_trunk_en": "Thick frost was creeping while the chamber hovered high.",
+          "core_trunk_zh": "厚霜正在蔓延，冷庫溫度卻偏高。",
+          "sentence_evolution": {
+            "basic_version": "Three weeks later, frost appeared on the pipes and the room was too warm.",
+            "mid_version": "Within three weeks, frost was forming on the pipes while the main chamber stayed six degrees too warm.",
+            "upgrade_steps_zh": [
+              "① 用過去進行式 was creeping 取代靜態 appeared，演活寒霜慢慢爬滿管線的動態畫面",
+              "② 用 while 對比兩邊同時發生的異常，再以 hovered six degrees above target 精準量化失控程度"
+            ],
+            "word_order_restore_zh": "while 同時表現時間重疊與反差：外管一直結霜、庫內溫度卻一直掉不下來。"
+          },
+          "chunks": [
+            {
+              "en": "Yet within three weeks of opening,",
+              "zh": "然而啟用不到三週，",
+              "role": "modifier"
+            },
+            {
+              "en": "thick frost was creeping across the intake pipes",
+              "zh": "厚霜正沿著進氣管蔓延",
+              "role": "core"
+            },
+            {
+              "en": "while the main storage chamber hovered six degrees above target.",
+              "zh": "同時主冷庫溫度徘徊在標準上方六度。",
+              "role": "connector"
+            }
+          ],
+          "why_used_zh": "G02 過去進行式最核心的價值不是背公式，而是像攝影機一樣拍出『某段時間正在持續惡化』的現場畫面；creeping 比 appeared 更有威脅感。",
+          "anti_literal_tip_zh": "台灣人寫過去事件常從頭到尾只用過去簡單式（appeared / stayed）；遇到『正在蔓延、慢慢惡化』的過程，換成過去進行式 was creeping 畫面瞬間立體。",
+          "grammar_tip_zh": "was creeping 描繪進行中的異常趨勢，搭配 hovered 呈現主冷庫卡在高溫下不來的對照。",
+          "portable_examples": [
+            {
+              "scene": "生活",
+              "en": "Water was creeping under the kitchen door while the landlord insisted the pipe looked fine.",
+              "zh": "水都已經慢慢滲過廚房門縫，房東還堅持管線看起來沒事。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 10,
+          "grammar_tag": "#G02進行背景撞上突發事件",
+          "formula": "By + 時間, when + 過去進行式 (背景忙碌), 主句過去簡單式 (突發翻車)",
+          "core_trunk_en": "The stacked heaters backfired spectacularly.",
+          "core_trunk_zh": "疊加的加熱器徹底弄巧成拙。",
+          "sentence_evolution": {
+            "basic_version": "In July, boats unloaded fish and the heaters caused a big problem.",
+            "mid_version": "By July, when trawlers were unloading fresh catch, the heaters failed badly.",
+            "upgrade_steps_zh": [
+              "① 用 when + 過去進行式 were unloading 鋪陳漁汛最忙的高壓背景",
+              "② 主句用過去簡單式 backfired spectacularly 瞬間引爆翻車節點"
+            ],
+            "word_order_restore_zh": "長動作背景用進行式（正忙著卸魚），突發翻車點用過去簡單式（加熱器當場翻車），節奏感最俐落。"
+          },
+          "chunks": [
+            {
+              "en": "By July, when herring trawlers were unloading",
+              "zh": "到了七月，當鯡魚拖網船正在卸下",
+              "role": "modifier"
+            },
+            {
+              "en": "forty tonnes of fresh catch before dawn,",
+              "zh": "黎明前四十噸新鮮漁獲時，",
+              "role": "modifier"
+            },
+            {
+              "en": "the stacked heaters backfired spectacularly.",
+              "zh": "層層疊加的加熱器徹底適得其反。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "這是英文敘事最經典的 G02 時態切換：用過去進行式把讀者拉進清晨卸魚的忙碌瞬間，再用過去簡單式狠狠敲下翻車的一擊。",
+          "anti_literal_tip_zh": "寫『正當大家忙著……的時候，突然出事』，別兩個動詞都用過去簡單式；把背景動作改成 were unloading，故事張力直接翻倍。",
+          "grammar_tip_zh": "By July 設時間錨點，were unloading 是背景進行動作，backfired 是關鍵瞬間事件。",
+          "portable_examples": [
+            {
+              "scene": "活動",
+              "en": "By noon, when volunteers were handing out lunch boxes, the generator died completely.",
+              "zh": "到了中午志工正忙著發便當時，發電機整個掛掉。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 17,
+          "grammar_tag": "#G02現在進行式延續至今畫面",
+          "formula": "S [which 非限定子句] + are still sitting... as + 諷刺比喻",
+          "core_trunk_en": "The three electric heater rings are still sitting beside the pier.",
+          "core_trunk_zh": "那三圈電熱線圈至今仍躺在碼頭旁。",
+          "sentence_evolution": {
+            "basic_version": "The three heater rings cost half a million euros and still sit near the pier.",
+            "mid_version": "The three heater rings, which cost half a million euros, are still sitting beside the pier.",
+            "upgrade_steps_zh": [
+              "① 用非限定關係子句 which cost... 插入驚人造價，製造閱讀停頓感",
+              "② 用現在進行式 are still sitting 把過去翻車案拉回『此時此刻還擺在那裡』的諷刺餘韻"
+            ],
+            "word_order_restore_zh": "英文結尾常從過去式突然切回現在進行式 are still sitting，讓過去的荒謬教訓在眼前定格。"
+          },
+          "chunks": [
+            {
+              "en": "The three electric heater rings,",
+              "zh": "那三圈電熱線圈，",
+              "role": "core"
+            },
+            {
+              "en": "which cost half a million euros to install,",
+              "zh": "花了五十萬歐元安裝的，",
+              "role": "modifier"
+            },
+            {
+              "en": "are still sitting beside the pier as an unintended monument to pride.",
+              "zh": "至今仍靜靜躺在碼頭旁，像一座意外的傲慢紀念碑。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "全文用過去式交代事故，最後一句切換成 are still sitting，用 G02 時態轉換把『至今沒收掉的爛攤子』定格在讀者眼前，結尾餘韻極強。",
+          "anti_literal_tip_zh": "中文說『至今還擺在那裡』容易漏掉進行式畫面感；英文用 are still sitting 形容物品被丟在原地不動，帶點無奈與反諷口吻，比 still exist 自然許多。",
+          "grammar_tip_zh": "still + 現在進行式（are sitting）用來強調某個荒謬狀態從過去一路延續到現在還沒變。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "The two exercise bikes, which cost a fortune online, are still sitting in the hallway as coat racks.",
+              "zh": "那兩台網購花大錢買的飛輪車，至今還擺在走廊當衣架。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 2,
+          "prompt_zh": "不料啟用才三週，進氣管就一路結滿厚霜，主冷庫溫度卻比標準高出六度。",
+          "scaffold_en": "Yet within three weeks of opening, thick frost ___ the intake pipes while the main storage chamber ___ above target.",
+          "answer_en": "Yet within three weeks of opening, thick frost was creeping across the intake pipes while the main storage chamber hovered six degrees above target.",
+          "key_chunks": [
+            "was creeping across",
+            "hovered six degrees"
+          ],
+          "grammar_id": "G02",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 10,
+          "prompt_zh": "到了七月漁汛，拖網船天還沒亮就卸下四十噸鮮魚，結果那三圈加熱器徹底弄巧成拙。",
+          "scaffold_en": "By July, when herring trawlers ___ forty tonnes of fresh catch before dawn, the stacked heaters ___.",
+          "answer_en": "By July, when herring trawlers were unloading forty tonnes of fresh catch before dawn, the stacked heaters backfired spectacularly.",
+          "key_chunks": [
+            "were unloading",
+            "backfired spectacularly"
+          ],
+          "grammar_id": "G02",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 17,
+          "prompt_zh": "那三圈花了五十萬歐元裝上去的電熱線圈，至今還堆在碼頭邊，成了最諷刺的傲慢紀念碑。",
+          "scaffold_en": null,
+          "answer_en": "The three electric heater rings, which cost half a million euros to install, are still sitting beside the pier as an unintended monument to pride.",
+          "key_chunks": [
+            "which cost half a million euros",
+            "are still sitting",
+            "unintended monument to pride"
+          ],
+          "grammar_id": "G02",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "When a northern European fishing port commissioned an automated ammonia cold store for eight million euros, port directors boasted that crushed ice and manual night shifts were already becoming relics of the past. Yet within three weeks of opening, thick frost was creeping across the intake pipes while the main storage chamber hovered six degrees above target. Early shift logs already showed pressure alarms blinking twice every night, yet supervisors dismissed the alerts as calibration noise from a brand-new plant.",
+          "zh": "某座北歐漁港斥資八百萬歐元打造全自動氨氣冷庫時，港務高層曾自信宣稱，靠碎冰和人工守夜的時代早就過去了。不料啟用才三週，進氣管就一路結滿厚霜，主冷庫溫度卻比標準高出六度。早期的交班紀錄早就顯示壓力警報每晚跳兩次，主管卻只當成新廠磨合期的校準雜訊直接略過。"
+        },
+        {
+          "p_id": "p2",
+          "text": "At that stage, shutting down the facility for a bare-metal strip-down would have embarrassed contractors who prized their engineering credentials. An unwritten rule quickly took hold among the project committee: nobody questioned the core architecture once public funds were pouring into the concrete slab. Instead of pausing, engineers retrofitted three successive rings of electric defrost coils around the frozen manifolds. Each modification carried another invoice, and each invoice made walking away feel politically impossible. Board minutes later revealed that two junior operators had flagged an odd suction drop near the compressor bay, only to be told that warranty rules forbade opening sealed pipework. Rather than risk a six-week closure during spring auctions, managers approved a third round of external wiring and billed it as routine climate adaptation.",
+          "zh": "當時要是停機徹底拆開重查，只會讓愛惜專業招牌的承包商下不了台。委員會裡很快形成一條潛規則：公帑都已經砸進水泥地基了，誰都不准質疑原本的設計。工程師非但沒停手，反而在結冰管線外頭接連加裝了三圈電熱除霜線圈。每一次改裝都多出一筆追加帳單，而帳單越疊越高，高層就越不可能認賠收手。事後曝光的會議紀錄顯示，兩名基層操作員早通報過壓縮機旁吸力異常，卻被以保固條款不得拆封管路打回票。管理層不願冒著春季漁獲拍賣停機六週的風險，竟又核准第三輪外部加熱配線，還把帳目報成例行氣候調適。"
+        },
+        {
+          "p_id": "p3",
+          "text": "By July, when herring trawlers were unloading forty tonnes of fresh catch before dawn, the stacked heaters backfired spectacularly. Warm vapour was seeping past the insulation seals faster than the compressors could pull heat out, turning the flagship vault into a humid greenhouse. Skippers dumped spoiled crates onto the quay while council auditors finally ordered a full mechanical teardown. Insurance assessors estimated that a single spoiled weekend wiped out nearly four hundred thousand euros in wholesale mackerel and herring before buyers switched ports.",
+          "zh": "到了七月漁汛，拖網船天還沒亮就卸下四十噸鮮魚，結果那三圈加熱器徹底弄巧成拙。暖濕氣不斷滲穿隔熱封條，壓縮機根本來不及抽熱，整座旗艦冷庫直接變成潮濕溫室。船長氣得把腐壞的魚貨直接倒在碼頭上，市議會稽核員這才下令全面拆機。保險公證行估算，光是一個報廢的週末就讓將近四十萬歐元的鯖魚與鯡魚全數泡湯，買家隨即轉單別港。"
+        },
+        {
+          "p_id": "p4",
+          "text": "It took an independent refrigeration technician less than twenty minutes to locate the original fault. Deep inside the return line, a three-euro brass check valve had been bolted in backwards on day one, starving the evaporator of coolant. Every external heater bolted onto the pipes had simply fought the symptom while pumping extra warmth into a chamber that was never receiving proper refrigerant. The three electric heater rings, which cost half a million euros to install, are still sitting beside the pier as an unintended monument to pride.",
+          "zh": "結果請來的獨立冷凍技師，只花不到二十分鐘就抓出了真正的病根。原來在回流管深處，一枚才三歐元的黃銅止回閥打從第一天就裝反了，害冷媒根本進不去。所有鎖在管外的加熱器不過是頭痛醫頭，還不斷把多餘熱氣灌進一座根本沒冷媒可降溫的庫房。那三圈花了五十萬歐元裝上去的電熱線圈，至今還堆在碼頭邊，成了最諷刺的傲慢紀念碑。"
+        }
+      ],
+      "word_count": 378,
+      "vocab_glossary": [
+        {
+          "t": "retrofitted",
+          "l": "retrofit",
+          "pos": "v.",
+          "zh": "事後加裝改造",
+          "hl": 1
+        },
+        {
+          "t": "backfired spectacularly",
+          "l": "backfire",
+          "pos": "v. + adv.",
+          "zh": "徹底適得其反、慘烈翻車",
+          "hl": 1
+        },
+        {
+          "t": "seeping past",
+          "l": "seep",
+          "pos": "v.",
+          "zh": "緩慢滲穿、滲漏",
+          "hl": 1
+        },
+        {
+          "t": "credentials",
+          "l": "credential",
+          "pos": "n. (pl.)",
+          "zh": "專業資歷與名聲",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-28_2": [
+      {
+        "grammar_id": "G10",
+        "logic_zh": "英文主詞動詞一致只認『核心名詞』，不論後面掛了多長的介係詞片語或分詞修飾；台灣學習者常受最靠近動詞的複數名詞干擾而誤改動詞單複數。",
+        "mnemonic_zh": "括掉長修飾，動詞認頭不認尾",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 1
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 5
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The stack of old harbour maps stored inside the wooden chest were damaged by damp air.",
+            "error_span": "were",
+            "correct_en": "The stack of old harbour maps stored inside the wooden chest was damaged by damp air.",
+            "why_zh": "台灣人看到 maps 就在動詞寫 were，但真正的核心主詞是單數 stack（一疊），後面的 of maps 與 stored... 都是修飾語，動詞必須配單數 was。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "The number of migratory birds crossing the glass corridor ___ dropped sharply since last autumn.",
+            "options": [
+              "has",
+              "have",
+              "are",
+              "were"
+            ],
+            "answerIndex": 0,
+            "why_zh": "the number of + 複數名詞強調『這個數字本身』，核心主詞為單數 number，故配單數助動詞 has；別與表『許多』配複數動詞的 a number of 搞混。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "The fines are listed on the park gate. They are steep enough to stop littering.",
+            "target_pattern": "The fines [listed on...] + 複數動詞 were/are steep enough to...",
+            "answer_en": "The fines listed on the park gate are steep enough to stop littering.",
+            "why_zh": "把兩句壓縮成單句並以過去分詞 listed on... 後位修飾複數主詞 fines，動詞對齊核心 fines 用 are，不受單數 park gate 干擾。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G02",
+        "logic_zh": "英文敘事善用『過去進行式』鋪陳正在演變的背景畫面，再以『過去簡單式』敲下突發轉折點；中文缺乏動詞詞形變化，常導致全篇平鋪直敘缺乏現場張力。",
+        "mnemonic_zh": "背景進行鋪畫面，突發簡單敲轉折",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 2
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 10
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "When the divers inspected the hull at dawn, thick oil seeped steadily from the cracked seam.",
+            "error_span": "seeped steadily",
+            "correct_en": "When the divers inspected the hull at dawn, thick oil was seeping steadily from the cracked seam.",
+            "why_zh": "潛水員檢查當下，漏油屬於『持續進行中的現場狀態』；中文沒時態標記容易全寫過去簡單式，改用 was seeping 才能立出油污正不斷滲出的畫面感。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Those three rusting tractors ___ beside the orchard fence as a reminder of a hasty purchase.",
+            "options": [
+              "are still sitting",
+              "were still sat",
+              "still sitting",
+              "have still sat on"
+            ],
+            "answerIndex": 0,
+            "why_zh": "表物品至今仍原封不動擺在原地，母語者慣用主動的現在進行式 are still sitting；中文『被放著』常害學習者誤寫成錯誤的被動 were still sat。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "The bakers packed loaves for the morning market. Suddenly the brick oven lost heat.",
+            "target_pattern": "While/When + 過去進行式, 主句過去簡單式",
+            "answer_en": "While the bakers were packing loaves for the morning market, the brick oven suddenly lost heat.",
+            "why_zh": "把持續動作 pack 改成過去進行式 were packing 當背景，搭配突發事件 lost heat，讓兩個動作的時間層次與戲劇節奏一清二楚。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G20",
+        "logic_zh": "英文委婉語氣（Hedging）透過情態助動詞（might / could）與間接問句（I wonder if...）降低命令感與衝突，但台灣學習者常因直譯而顯得過度強硬，或在聽力裡漏判對方真正的反對立場。",
+        "mnemonic_zh": "情態加緩衝，委婉反對聽得出",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 1
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "I wonder if could we avoid drilling into the heritage brick wall before the inspector arrives.",
+            "error_span": "could we",
+            "correct_en": "I wonder if we could avoid drilling into the heritage brick wall before the inspector arrives.",
+            "why_zh": "台灣人講 I wonder if... 常不自覺把後面當問句倒裝成 could we；其實 if 引導名詞子句必須維持直述語序 we could，語氣禮貌又符合文法。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "Moving the beehive closer to the patio ___ arguably increase the chance of stings in summer.",
+            "options": [
+              "could",
+              "must have",
+              "is",
+              "did"
+            ],
+            "answerIndex": 0,
+            "why_zh": "搭配緩衝副詞 arguably 時，母語者習慣用情態助動詞 could / might 留餘地，避免把推測講死；用 is 或 must have 都會破壞委婉推論的分寸。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G26",
+        "logic_zh": "同位語（逗號夾註）與同位語子句（the fact that + 完整句）用來精準補充名詞身分或具體內容；台灣學習者常誤把同位語子句的 that 換成 which，或漏掉完整子句主詞。",
+        "mnemonic_zh": "逗號夾身分，fact 後面接 that 完整句",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 0
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 3
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The fact which the antique compass carried a 1974 stamp ruined the exhibition label.",
+            "error_span": "which",
+            "correct_en": "The fact that the antique compass carried a 1974 stamp ruined the exhibition label.",
+            "why_zh": "後面 the antique compass carried a 1974 stamp 是結構完整的句子，用來說明 fact 的具體內容，屬同位語子句，連接詞只能用 that，絕對不能換成 which。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "The lighthouse lens, ___ built in 1892, still rotates on a bath of liquid mercury.",
+            "options": [
+              "a glass prism",
+              "which glass prism",
+              "that a glass prism",
+              "it is a glass prism"
+            ],
+            "answerIndex": 0,
+            "why_zh": "兩個逗號之間直接放名詞片語 a glass prism 當同位語補充說明 lens 的材質，不需多加 which 或 it is；選 D 會造成雙主詞逗號拼接錯誤。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      }
+    ]
+  }
+}

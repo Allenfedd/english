@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-28T05:16:54.992Z",
+  "lastUpdated": "2026-12-28T07:20:56.781Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -145,10 +145,46 @@
     "tactful",
     "waive",
     "embark",
-    "entice"
+    "entice",
+    "ordinance",
+    "enforce",
+    "backfire",
+    "retrofit",
+    "seep",
+    "latch",
+    "corrode",
+    "inscribe",
+    "authentic",
+    "upfront",
+    "markup",
+    "hasty"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Eight Million Euros and a Backwards Valve: How a Harbour Cold Store Cooked Its Own Catch",
+        "topic_angle": "真實商業、工程或營運翻車案例（由 AI 動態生成具體鉤子）",
+        "topic_category": "real_blunder",
+        "ending_variant": "absurd_twist",
+        "tension_engine": "sunk_cost_escalation",
+        "topic_hook": "北歐漁港砸八百萬歐元建自動氨氣冷庫卻連月結霜，工程團隊怕承認失算連改三輪加熱閥把冷庫烤成溫室，最後發現真兇竟是一枚裝反的三歐元止回閥。",
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G02"
+        ]
+      },
+      {
+        "topic": "Three Glass Bottles at Four O'Clock: Learning Where Munich Draws Its Sunday Line",
+        "topic_angle": "跨文化衝擊與地方潛規則（由 AI 動態生成具體鉤子）",
+        "topic_category": "culture_shock",
+        "ending_variant": "firm_boundary",
+        "tension_engine": "rule_loophole",
+        "topic_hook": "慕尼黑週日下午四點，新搬來的住戶抱著三個空橄欖油瓶到街角回收桶，才發現市規把玻璃落桶聲列為違規噪音，鄰居直接報出條文編號勸退。",
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G10"
+        ]
+      },
       {
         "topic": "The Psychology of One Small Tweak: Why Clients Expect Extras Without Expanding the Budget",
         "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
@@ -311,6 +347,58 @@
       }
     ],
     "listening": [
+      {
+        "topic": "The 1920s Brass Gauge with Metric Threads: A Storage-Room Reversal in Sydney",
+        "topic_angle": "冷門歷史事件、誤判與時代趣聞（由 AI 動態生成具體鉤子）",
+        "topic_category": "history_story",
+        "ending_variant": "dry_humor_open",
+        "tension_engine": "status_reversal",
+        "topic_hook": "雪梨策展人把一台號稱 1920 年代的黃銅測深儀排成特展頭牌，請南非籍品管工程師幫忙看防鏽，卻被對方一眼抓出 1968 年後才有的公制螺紋。",
+        "accent_pair": "za_au",
+        "setting_city": "Sydney",
+        "persona_dynamic": "博物館策展人（36–48歲）（傾向緩和氣氛） vs. 硬體品管工程師（31–44歲）（實事求是直說）",
+        "vibe": "",
+        "characters": [
+          "Sienna",
+          "Clara"
+        ],
+        "regional_idioms": [
+          "lekker (en-ZA)",
+          "is it (en-ZA)",
+          "suss out (en-AU)",
+          "good on you (en-AU)"
+        ],
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
+      {
+        "topic": "Fifteen Minutes to the Downpour: The Jammed Storm Pit in Melbourne",
+        "topic_angle": "城市建築、基礎設施與隱藏空間設計（由 AI 動態生成具體鉤子）",
+        "topic_category": "architecture_urban",
+        "ending_variant": "botched_lesson",
+        "tension_engine": "countdown_pressure",
+        "topic_hook": "墨爾本暴雨警報剩十五分鐘，後巷共用滯洪箱鐵蓋被新鋪透水磚卡死，老鄰居催促硬撬卡榫，屋主卻顧忌新磚面一再拖延，最後地下室直接倒灌淹水。",
+        "accent_pair": "au_ca",
+        "setting_city": "Melbourne",
+        "persona_dynamic": "退休鄰居（62–72歲）（講話直接不繞彎） vs. 上班族鄰居（27–35歲）（比較禮貌委婉）",
+        "vibe": "",
+        "characters": [
+          "Declan",
+          "Caleb"
+        ],
+        "regional_idioms": [
+          "no drama (en-AU)",
+          "good on you (en-AU)",
+          "flat out (en-AU)",
+          "wrap up (en-AU)"
+        ],
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G20"
+        ]
+      },
       {
         "topic": "Mat Space and Five-Minute Chats: Unwritten Rules at the Manchester Yoga Hall",
         "topic_angle": "健身房或社區瑜伽課的微妙社交規則",
@@ -747,6 +835,32 @@
     ],
     "drama": [
       {
+        "topic": "Two Balances at the Counter: The Prepaid Haircut Card in Wellington",
+        "topic_angle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
+        "topic_category": "money_psychology",
+        "ending_variant": "partial_damage_control",
+        "tension_engine": "info_asymmetry",
+        "topic_hook": "威靈頓理髮廳結帳時，退休長輩拿去年預付的十次剪髮卡折抵，才被告知系統故障且附加頭皮洗護另算四成加價，只能先扣一次再補現金止血。",
+        "accent_pair": "nz_au",
+        "setting_city": "Wellington",
+        "persona_dynamic": "美髮設計師（26–38歲）（重視儀式感與步調） vs. 愛逛公園／早泳會的退休長輩（65–74歲）（講求效率與時間）",
+        "vibe": "",
+        "characters": [
+          "Rowan",
+          "Theo"
+        ],
+        "regional_idioms": [
+          "good on you (en-AU)",
+          "sweet as (en-NZ)",
+          "give it a crack (en-AU)",
+          "no drama (en-AU)"
+        ],
+        "savedAt": "2026-12-28",
+        "grammar_ids": [
+          "G10"
+        ]
+      },
+      {
         "topic": "The Bundle Trap: Unpacking Community Subscriptions in Johannesburg",
         "topic_angle": "看似省錢的訂閱制與隱形成本悖論",
         "accent_pair": "za_au",
@@ -994,34 +1108,6 @@
   "grammarStats": {},
   "plannedQueue": [
     {
-      "unitId": "u_20261227_3",
-      "unitIdx": 2,
-      "r1Level": "B1",
-      "r2Level": "B2+",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B1",
-      "grammarIds": [
-        "G10",
-        "G02",
-        "G20",
-        "G26"
-      ],
-      "dramaDomain": "workplace",
-      "l1AccentId": "au_ca",
-      "l2AccentId": "za_au",
-      "dramaAccentId": "us_gb",
-      "recycleWords": [
-        "momentum",
-        "haggle",
-        "algorithm",
-        "friction",
-        "agile",
-        "credentials",
-        "appraisal"
-      ]
-    },
-    {
       "unitId": "u_20261227_4",
       "unitIdx": 3,
       "r1Level": "B2",
@@ -1174,6 +1260,18 @@
     "revamp": "口語",
     "bargain": "通用",
     "surcharge": "正式",
-    "itemized": "通用"
+    "itemized": "通用",
+    "unwind": "口語",
+    "drift": "通用",
+    "anchor": "通用",
+    "tweak": "口語",
+    "buffer": "通用",
+    "bundle": "通用",
+    "perk": "口語",
+    "clutter": "通用",
+    "tactful": "正式",
+    "waive": "正式",
+    "embark": "正式",
+    "entice": "正式"
   }
 }
