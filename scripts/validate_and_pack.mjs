@@ -1410,12 +1410,17 @@ function main() {
     data: l
   }));
 
+  const dSeedForTrack = (dailySeed?.mode === 'daily' && dailySeed.drama) ? dailySeed.drama : {};
+  const dramaFallbackTrack = String(dSeedForTrack.categoryLabelZh || '')
+    .split(/[、，/]/)[0]
+    .trim() || '情境微短劇';
+
   const dramaHistory = dramas.map((d, i) => ({
     id: `drama_${ymd}${slot.idSuffix}_${i + 1}`,
     savedAt: dateStr,
     title: d.episode_title || d.title || `Micro-Drama ${dateStr}`,
     _examLong: false,
-    track: d.track || '職場茶水間',
+    track: d.track || dramaFallbackTrack,
     level: d.level || 'B1',
     pinned: false,
     hasAudio: false,

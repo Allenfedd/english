@@ -264,6 +264,10 @@ test('10. Prompt output, CASUAL setting freedom, daily_pack.md & line ceiling (<
   }
   assert.equal(md.includes('Daily Cafe Chat'), false, 'CASUAL format must not lock setting to cafe');
   assert.equal(md.includes('editorial_workplace'), false, 'Reading profile should neutralize workplace register');
+  const dailyPromptMd = fs.readFileSync(path.join(ROOT, 'scripts', 'prompts', 'daily_pack.md'), 'utf8');
+  assert.ok(dailyPromptMd.includes('QUALITY CHECK BEFORE OUTPUT'), 'daily_pack.md must include Rule 8 QUALITY CHECK BEFORE OUTPUT');
+  const validatorSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'validate_and_pack.mjs'), 'utf8');
+  assert.equal(validatorSrc.includes('職場茶水間'), false, 'validate_and_pack.mjs must not hardcode 職場茶水間 as drama fallback track');
   const lines = fs.readFileSync(path.join(ROOT, 'scripts', 'generator_lottery.mjs'), 'utf8').split('\n').length;
   assert.ok(lines < 1100, `generator_lottery.mjs has ${lines} lines (>= 1100)`);
 });

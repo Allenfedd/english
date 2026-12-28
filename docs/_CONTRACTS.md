@@ -41,7 +41,7 @@
 | `scripts/gen_contract_audit.mjs` | 526 | 23.8 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
 | `scripts/generator_lottery.mjs` | 994 | 54.8 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 113 | 4.5 KB | 打包輔助入口 |
-| `scripts/validate_and_pack.mjs` | 1595 | 74.1 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `scripts/validate_and_pack.mjs` | 1600 | 74.3 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
 | `tools/handout_v2/SKILL.md` | 520 | 43.4 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
@@ -105,10 +105,10 @@
 
 | 區塊 | 位置 |
 |---|---|
-| Reading 規格 / R2 / R5 | `scripts/prompts/daily_pack.md:L60` |
-| Listening 共用規則與 EXACT FIELD NAMES | `scripts/prompts/daily_pack.md:L87` |
-| Micro-Drama 規格 | `scripts/prompts/daily_pack.md:L110` |
-| Grammar Drills 規格 (R3) | `scripts/prompts/daily_pack.md:L115` |
+| Reading 規格 / R2 / R5 | `scripts/prompts/daily_pack.md:L69` |
+| Listening 共用規則與 EXACT FIELD NAMES | `scripts/prompts/daily_pack.md:L96` |
+| Micro-Drama 規格 | `scripts/prompts/daily_pack.md:L119` |
+| Grammar Drills 規格 (R3) | `scripts/prompts/daily_pack.md:L124` |
 | 週末產包 Prompt (W2/W5) | `scripts/prompts/weekend_pack.md:L1` |
 | 英文講義 v2（RW / Speaking 雙模板） | `tools/handout_v2/SKILL.md:L1` |
 
@@ -145,15 +145,15 @@
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |
 |---|---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L99 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L99 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L97 | ✓ validate_and_pack.mjs:L1511 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L108 | ✓ validate_and_pack.mjs:L551 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L64 | ✓ validate_and_pack.mjs:L559 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L106 | ✓ validate_and_pack.mjs:L1516 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L220 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
 | Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L47 | ✓ validate_and_pack.mjs:L571 | ✓ listening_render.js:L969 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
-| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L65 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
+| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L74 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L29 | ✓ validate_and_pack.mjs:L1116 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L72 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L74 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L81 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L83 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
 | Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L612 | ✓ drama.js:L532 | ✓ SKILL.md:L150 | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L5 | ✓ validate_and_pack.mjs:L428 | ✓ grammar.js:L135 | ✓ SKILL.md:L70 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
 | Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L944 | ✓ SKILL.md:L160 | ✓ SKILL.md:L160 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
@@ -215,7 +215,7 @@
 - Boot smoke guard: index.html inline script initializes DTApp cleanly without errors (L125)
 - Runtime facade guard: syncWithGist & ExamLong reading/listening render without ReferenceError (L149)
 
-### `tests/topic_dehomogenization.test.mjs` (296 lines)
+### `tests/topic_dehomogenization.test.mjs` (300 lines)
 - 1. SSOT integrity: 17 categories, 5 pools, 11 tensions (incl. no_tension), 7 endings, 4 anchors, legacy TOPIC_DOMAINS (L41)
 - 2. Comfort zone cooldownDays (5/5/4/4) & weight ceilings (L57)
 - 3. Legacy ledger keyword inference, word boundaries, Chinese longest-match & neutral tie-break (L68)
@@ -226,7 +226,7 @@
 - 8. 21-day retention (105 hooks, <=55 chars) & ingestBackupIntoLedger merges without wiping metadata (L200)
 - 9. Category-aligned personas: all 17 categories have >=1 frame & pickCombinatorialPersona matches category (L236)
 - 10. Prompt output, CASUAL setting freedom, daily_pack.md & line ceiling (<1100) (L247)
-- 11. LRU weighting, recentTensions avoidance, date validation & metadata checks (L271)
+- 11. LRU weighting, recentTensions avoidance, date validation & metadata checks (L275)
 
 ## 7. 模組與測試反查索引（Source → Tests）
 

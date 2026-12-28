@@ -618,10 +618,10 @@
             {
               "seg_id": "s4",
               "speaker": "B",
-              "text": "Not with a serial number laser-etched beside a 1974 port-authority stamp on the inside flange. The fact that the donor believed the story doesn't turn a retired tide recorder into a twenties relic. Still, good on you for printing the wall plaques in pencil first—wait, you did print them in pencil, right?",
-              "zh": "裡面法蘭盤旁邊還雷射刻著序號跟 1974 年港務局鋼印，這可不是換螺絲能解釋的。捐贈者自己深信這個故事，也不會讓一台報廢的測潮計變成 1920 年代古董。不過好險你展牆說明牌是先用鉛筆寫的——等等，你應該還沒拿去印正式牌子吧？",
+              "text": "Not with a serial number stamped beside a 1974 port-authority stamp on the inside flange. The fact that the donor believed the story doesn't turn a retired tide recorder into a twenties relic. Still, good on you for drafting the wall plaques in pencil first—wait, you did draft them in pencil, right?",
+              "zh": "裡面法蘭盤旁邊還壓印著序號跟 1974 年港務局鋼印，這可不是換螺絲能解釋的。捐贈者自己深信這個故事，也不會讓一台報廢的測潮計變成 1920 年代古董。不過好險你展牆說明牌是先用鉛筆打草稿的——等等，你應該還沒拿去印正式牌子吧？",
               "cloze_words": [
-                "laser-etched",
+                "stamped",
                 "The fact that",
                 "wall plaques"
               ]
@@ -664,13 +664,13 @@
               },
               {
                 "b_id": "B4",
-                "prefix": "Inside the flange was a 1974 stamp from a retired ",
-                "blank_answer": "tide",
+                "prefix": "Inside the flange was a 1974 ",
+                "blank_answer": "port-authority",
                 "accepted_variants": [
-                  "tide",
-                  "tide recorder"
+                  "port-authority",
+                  "port authority"
                 ],
-                "suffix": " recorder.",
+                "suffix": " stamp beside a stamped serial number.",
                 "answer_seg_id": "s4"
               }
             ]
@@ -694,7 +694,7 @@
               "options": [
                 "The cedar box had a 1968 receipt glued inside.",
                 "The brass patina wiped right off under the lamp.",
-                "A laser-etched serial number and a 1974 port-authority stamp sat on the inside flange.",
+                "A stamped serial number and a 1974 port-authority stamp sat on the inside flange.",
                 "The ferry line stopped operating in 1920."
               ],
               "answerIndex": 2,
@@ -770,7 +770,7 @@
         "savedAt": "2026-12-28",
         "title": "Two Balances at the Counter: The Prepaid Haircut Card in Wellington",
         "_examLong": false,
-        "track": "職場茶水間",
+        "track": "金錢心理",
         "level": "B1",
         "pinned": false,
         "hasAudio": false,
@@ -779,7 +779,7 @@
             "setting": "威靈頓海濱巷弄的獨立美髮廳結帳櫃檯旁，牆上貼著手寫價目表，Theo 剛游完早泳順路剪完頭髮準備刷預付卡結帳",
             "roles": "Rowan（32歲紐西蘭籍美髮設計師，重視洗護儀式感與步調）vs. Theo（68歲澳洲籍早泳會退休長輩，講求效率、講話直爽不客套）",
             "hook": "Theo 拿出去年買的十次剪髮儲值卡結帳，卻被告知系統跨年故障加上條款不含剛才順手做的溫熱頭皮洗護，最後只能扣點再自付差額止血。",
-            "topic_hook": "威靈頓理髮廳結帳時，退休長輩拿去年預付的十次剪髮卡折抵，才被告知系統故障且附加頭皮洗護另算四成加價，只能先扣一次再補現金止血。",
+            "topic_hook": "威靈頓理髮廳結帳時，退休長輩拿去年預付的十次剪髮卡折抵，才被告知系統故障且附加頭皮洗護另收二十五紐幣加價，只能先扣一次再補現金止血。",
             "tension_engine": "info_asymmetry",
             "resolution_type": "partial_damage_control"
           },
@@ -824,7 +824,7 @@
             {
               "speaker": "A",
               "en": "Sweet as, Theo—all brushed off. Just a quick heads-up before you tap your prepaid card: our booking app hit a glitch, and the rosemary scalp rinse isn't covered.",
-              "zh": "搞定啦席歐，碎髮都清乾淨了。在你逼儲值卡前先提醒一下：我們預約系統出了點小故障，而且剛才那個迷迭香頭皮溫洗不包含在卡裡面。",
+              "zh": "搞定啦席歐，碎髮都清乾淨了。在你嗶儲值卡前先提醒一下：我們預約系統出了點小故障，而且剛才那個迷迭香頭皮溫洗不包含在卡裡面。",
               "emotion_zh": "語氣溫和但試探性地遞出壞消息",
               "acting_cue_zh": "",
               "l2_anti_literal_hint": ""
@@ -863,11 +863,11 @@
             },
             {
               "speaker": "B",
-              "en": "No drama—clip one cut off the card and take fifteen in cash. The number of credits left on this strip still keeps me coming back, though next time I'll give it a crack with plain scissors only.",
+              "en": "No drama—clip one cut off the card and take fifteen in cash. The balance of cuts left on this card keeps me coming back, though next time I'll give it a crack with plain scissors only.",
               "zh": "算了沒事——卡上扣一次剪髮，這十五塊現金給你。這張條碼上剩下的點數還是逼得我得再回來，不過下次我就只剪純的試試看就好。",
               "emotion_zh": "無奈止血、語氣乾脆收尾",
               "acting_cue_zh": "語氣轉平靜，重音咬在 keeps 與 plain scissors",
-              "l2_anti_literal_hint": "別把「下次只剪純的試試看」直譯成 try only cutting hair！澳式口語常用 give it a crack 表『試試看』，前面 The number of credits... keeps 更是 G10 單數主詞神示範。"
+              "l2_anti_literal_hint": "別把「下次只剪純的試試看」直譯成 try only cutting hair！澳式口語常用 give it a crack 表『試試看』，前面 The balance of cuts... keeps 更是 G10 單數主詞神示範。"
             }
           ],
           "episode_summary": "威靈頓理髮廳結帳時，早泳退休長輩席歐才得知預付卡遇系統故障且不含剛才的迷迭香洗護。他點出店家沒事先講明加價，最後各自止血：扣一次剪髮、補十五元現金，決定下次只剪純的。",
@@ -983,14 +983,14 @@
           "chunks": [
             "Under the local noise ordinance,",
             "the sharp clatter of bottles hitting iron",
-            "counts as an enforceable disturbance."
+            "counts as a fineable noise violation."
           ],
           "core_idx": [
             1,
             2
           ],
-          "lit_zh": "根據當地的噪音市規 / 瓶子撞擊鐵桶的刺耳聲響 / 算是一種可開罰的干擾。",
-          "nat_zh": "照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可執法的違規噪音。",
+          "lit_zh": "根據當地的噪音市規 / 瓶子撞擊鐵桶的刺耳聲響 / 算是一種可開罰的噪音違規。",
+          "nat_zh": "照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可開罰的噪音違規。",
           "g": [
             "G10"
           ]
@@ -1151,15 +1151,15 @@
           ]
         },
         {
-          "expr": "enforceable disturbance",
+          "expr": "fineable noise violation",
           "lemma": "enforce",
           "pos": "adj. + n.",
-          "zh": "可執法開罰的干擾行為",
-          "collocation": "count as an enforceable disturbance",
+          "zh": "可開罰的噪音違規",
+          "collocation": "count as a fineable noise violation",
           "casual_alt": "something you can get fined for",
           "reason_badge": "點出有罰則約束力",
           "grammar_node_id": "G10",
-          "why_used_zh": "別直譯成 illegal noise！英文用 enforceable disturbance 精準區分『只是有點吵』跟『警察或市府真的能開單』的差別，法律與社區公告語感一次到位。",
+          "why_used_zh": "別直譯成 illegal noise！英文用 fineable noise violation 精準區分『只是有點吵』跟『警察或市府真的能開單』的差別，法律與社區公告語感一次到位。",
           "roles": [
             "blocker",
             "curated"
@@ -1264,7 +1264,7 @@
           "answerIndex": 1,
           "evidence_p_id": "p2",
           "evidence_sentence_idx": 5,
-          "evidence_quote": "Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as an enforceable disturbance.",
+          "evidence_quote": "Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as a fineable noise violation.",
           "logic_explanation_zh": "第二段明確指出週日丟玻璃的撞擊聲違反當地噪音市規，並非分類錯誤或桶滿。"
         },
         {
@@ -1357,8 +1357,8 @@
               "role": "core"
             },
             {
-              "en": "counts as an enforceable disturbance.",
-              "zh": "算可執法開罰的干擾。",
+              "en": "counts as a fineable noise violation.",
+              "zh": "算可開罰的噪音違規。",
               "role": "core"
             }
           ],
@@ -1436,9 +1436,9 @@
         {
           "r_id": "R2",
           "sentence_idx": 5,
-          "prompt_zh": "照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可執法的違規噪音。",
-          "scaffold_en": "Under the ___, the sharp clatter of bottles hitting iron ___ an enforceable disturbance.",
-          "answer_en": "Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as an enforceable disturbance.",
+          "prompt_zh": "照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可開罰的噪音違規。",
+          "scaffold_en": "Under the ___, the sharp clatter of bottles hitting iron ___ a fineable noise violation.",
+          "answer_en": "Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as a fineable noise violation.",
           "key_chunks": [
             "local noise ordinance",
             "counts as"
@@ -1512,8 +1512,8 @@
         },
         {
           "p_id": "p2",
-          "text": "Before his hand even reached the green slot, an older woman on a second-floor balcony tapped her wristwatch and shook her head. Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as an enforceable disturbance. Newcomers from louder cities often assume that one quick errand carries a polite social buffer. In Bavaria, however, the rule leaves zero room for casual exceptions, even when the street stands completely empty. To long-term residents, Sunday afternoon quiet is not a quaint preference but an enforceable contract that protects dense apartment blocks from constant clatter.",
-          "zh": "他的手都還沒伸到綠色投口，二樓陽台的一位阿姨就敲了敲手錶對他搖頭。照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可執法的違規噪音。從熱鬧城市搬來的新手，總以為順手丟一下應該會有一點通融空間。但在巴伐利亞，就算整條街半個人影都沒有，規定一樣沒有通融餘地。對在地住戶來說，週日下午的寧靜不是小題大作，而是保護密集公寓不被噪音打擾的硬性契約。"
+          "text": "Before his hand even reached the green slot, an older woman on a second-floor balcony tapped her wristwatch and shook her head. Under the local noise ordinance, the sharp clatter of bottles hitting iron counts as a fineable noise violation. Newcomers from louder cities often assume that one quick errand carries a polite social buffer. In Bavaria, however, the rule leaves zero room for casual exceptions, even when the street stands completely empty. To long-term residents, Sunday afternoon quiet is not a quaint preference but an enforceable contract that protects dense apartment blocks from constant clatter.",
+          "zh": "他的手都還沒伸到綠色投口，二樓陽台的一位阿姨就敲了敲手錶對他搖頭。照當地噪音條文，玻璃瓶撞上鐵桶的脆響就算可開罰的噪音違規。從熱鬧城市搬來的新手，總以為順手丟一下應該會有一點通融空間。但在巴伐利亞，就算整條街半個人影都沒有，規定一樣沒有通融餘地。對在地住戶來說，週日下午的寧靜不是小題大作，而是保護密集公寓不被噪音打擾的硬性契約。"
         },
         {
           "p_id": "p3",
@@ -1531,10 +1531,10 @@
           "hl": 1
         },
         {
-          "t": "enforceable disturbance",
+          "t": "fineable noise violation",
           "l": "enforce",
           "pos": "adj. + n.",
-          "zh": "可執法開罰的干擾行為",
+          "zh": "可開罰的噪音違規",
           "hl": 1
         },
         {
@@ -1704,7 +1704,7 @@
         {
           "p": "p2",
           "chunks": [
-            "Board minutes later revealed that two junior operators",
+            "In this illustrative scenario, two junior operators",
             "had flagged an odd suction drop near the compressor bay,",
             "only to be told that warranty rules forbade opening sealed pipework."
           ],
@@ -1712,8 +1712,8 @@
             0,
             1
           ],
-          "lit_zh": "董事會紀錄後來揭露兩名資淺操作員 / 曾通報壓縮機區旁出現異常吸力下降 / 卻只被告知保固條款禁止拆開封存管路。",
-          "nat_zh": "事後曝光的會議紀錄顯示，兩名基層操作員早通報過壓縮機旁吸力異常，卻被以保固條款不得拆封管路打回票。",
+          "lit_zh": "在這個代表性模擬案例中，兩名資淺操作員 / 曾通報壓縮機區旁出現異常吸力下降 / 卻只被告知保固條款禁止拆開封存管路。",
+          "nat_zh": "在這個代表性案例裡，兩名基層操作員早通報過壓縮機旁吸力異常，卻被以保固條款不得拆封管路打回票。",
           "g": []
         },
         {
@@ -1783,16 +1783,16 @@
         {
           "p": "p3",
           "chunks": [
-            "Insurance assessors estimated that a single spoiled weekend",
-            "wiped out nearly four hundred thousand euros in wholesale mackerel and herring",
+            "Rough harbour estimates suggested a single spoiled weekend",
+            "could wipe out substantial wholesale catch value",
             "before buyers switched ports."
           ],
           "core_idx": [
             0,
             1
           ],
-          "lit_zh": "保險估價師估計單單一個報廢的週末 / 就蒸發了近四十萬歐元的批發鯖魚與鯡魚 / 在買家轉往其他港口之前。",
-          "nat_zh": "保險公證行估算，光是一個報廢的週末就讓將近四十萬歐元的鯖魚與鯡魚全數泡湯，買家隨即轉單別港。",
+          "lit_zh": "港區粗估單單一個報廢的週末 / 就可能蒸發可觀的批發漁獲價值 / 在買家轉往其他港口之前。",
+          "nat_zh": "港區粗估，光是一個報廢的週末就可能損失可觀的批發漁獲價值，買家隨即轉單別港。",
           "g": []
         },
         {
@@ -1815,14 +1815,14 @@
           "chunks": [
             "Deep inside the return line,",
             "a three-euro brass check valve",
-            "had been bolted in backwards on day one, starving the evaporator of coolant."
+            "had been bolted in backwards on the defrost bypass, letting warm gas slip back into the chamber."
           ],
           "core_idx": [
             1,
             2
           ],
-          "lit_zh": "在回流管線深處 / 一枚三歐元的黃銅止回閥 / 從第一天起就被裝反鎖死，讓蒸發器缺冷媒。",
-          "nat_zh": "原來在回流管深處，一枚才三歐元的黃銅止回閥打從第一天就裝反了，害冷媒根本進不去。",
+          "lit_zh": "在回流管線深處 / 一枚三歐元的黃銅止回閥 / 從第一天起就裝反在除霜旁通管上，讓熱氣倒流回冷庫。",
+          "nat_zh": "原來在旁通回流管深處，一枚才三歐元的黃銅止回閥打從第一天就裝反，讓除霜熱氣持續倒流回庫內。",
           "g": []
         },
         {
@@ -1830,14 +1830,14 @@
           "chunks": [
             "Every external heater bolted onto the pipes",
             "had simply fought the symptom",
-            "while pumping extra warmth into a chamber that was never receiving proper refrigerant."
+            "while pumping extra warmth into a chamber already fighting warm defrost gas leaking backwards."
           ],
           "core_idx": [
             0,
             1
           ],
-          "lit_zh": "每一具鎖在管線上的外部加熱器 / 都只是在跟表象對抗 / 同時把額外熱氣打進一座始終沒有正常冷媒的庫房。",
-          "nat_zh": "所有鎖在管外的加熱器不過是頭痛醫頭，還不斷把多餘熱氣灌進一座根本沒冷媒可降溫的庫房。",
+          "lit_zh": "每一具鎖在管線上的外部加熱器 / 都只是在跟表象對抗 / 同時把額外熱氣打進一座本來就在抵抗熱氣倒流的庫房。",
+          "nat_zh": "所有鎖在管外的加熱器不過是頭痛醫頭，還不斷把多餘熱氣灌進一座本來就在抵抗熱氣倒流的庫房。",
           "g": [
             "G02"
           ]
@@ -2024,7 +2024,7 @@
           "answerIndex": 1,
           "evidence_p_id": "p4",
           "evidence_sentence_idx": 15,
-          "evidence_quote": "Deep inside the return line, a three-euro brass check valve had been bolted in backwards on day one, starving the evaporator of coolant.",
+          "evidence_quote": "Deep inside the return line, a three-euro brass check valve had been bolted in backwards on the defrost bypass, letting warm gas slip back into the chamber.",
           "logic_explanation_zh": "第四段揭露砸五十萬歐元改裝卻原來只是一枚裝反的三歐元止回閥，形成強烈諷刺反差。"
         }
       ],
@@ -2215,18 +2215,18 @@
         },
         {
           "p_id": "p2",
-          "text": "At that stage, shutting down the facility for a bare-metal strip-down would have embarrassed contractors who prized their engineering credentials. An unwritten rule quickly took hold among the project committee: nobody questioned the core architecture once public funds were pouring into the concrete slab. Instead of pausing, engineers retrofitted three successive rings of electric defrost coils around the frozen manifolds. Each modification carried another invoice, and each invoice made walking away feel politically impossible. Board minutes later revealed that two junior operators had flagged an odd suction drop near the compressor bay, only to be told that warranty rules forbade opening sealed pipework. Rather than risk a six-week closure during spring auctions, managers approved a third round of external wiring and billed it as routine climate adaptation.",
-          "zh": "當時要是停機徹底拆開重查，只會讓愛惜專業招牌的承包商下不了台。委員會裡很快形成一條潛規則：公帑都已經砸進水泥地基了，誰都不准質疑原本的設計。工程師非但沒停手，反而在結冰管線外頭接連加裝了三圈電熱除霜線圈。每一次改裝都多出一筆追加帳單，而帳單越疊越高，高層就越不可能認賠收手。事後曝光的會議紀錄顯示，兩名基層操作員早通報過壓縮機旁吸力異常，卻被以保固條款不得拆封管路打回票。管理層不願冒著春季漁獲拍賣停機六週的風險，竟又核准第三輪外部加熱配線，還把帳目報成例行氣候調適。"
+          "text": "At that stage, shutting down the facility for a bare-metal strip-down would have embarrassed contractors who prized their engineering credentials. An unwritten rule quickly took hold among the project committee: nobody questioned the core architecture once public funds were pouring into the concrete slab. Instead of pausing, engineers retrofitted three successive rings of electric defrost coils around the frozen manifolds. Each modification carried another invoice, and each invoice made walking away feel politically impossible. In this illustrative scenario, two junior operators had flagged an odd suction drop near the compressor bay, only to be told that warranty rules forbade opening sealed pipework. Rather than risk a six-week closure during spring auctions, managers approved a third round of external wiring and billed it as routine climate adaptation.",
+          "zh": "當時要是停機徹底拆開重查，只會讓愛惜專業招牌的承包商下不了台。委員會裡很快形成一條潛規則：公帑都已經砸進水泥地基了，誰都不准質疑原本的設計。工程師非但沒停手，反而在結冰管線外頭接連加裝了三圈電熱除霜線圈。每一次改裝都多出一筆追加帳單，而帳單越疊越高，高層就越不可能認賠收手。在這個代表性案例裡，兩名基層操作員早通報過壓縮機旁吸力異常，卻被以保固條款不得拆封管路打回票。管理層不願冒著春季漁獲拍賣停機六週的風險，竟又核准第三輪外部加熱配線，還把帳目報成例行氣候調適。"
         },
         {
           "p_id": "p3",
-          "text": "By July, when herring trawlers were unloading forty tonnes of fresh catch before dawn, the stacked heaters backfired spectacularly. Warm vapour was seeping past the insulation seals faster than the compressors could pull heat out, turning the flagship vault into a humid greenhouse. Skippers dumped spoiled crates onto the quay while council auditors finally ordered a full mechanical teardown. Insurance assessors estimated that a single spoiled weekend wiped out nearly four hundred thousand euros in wholesale mackerel and herring before buyers switched ports.",
-          "zh": "到了七月漁汛，拖網船天還沒亮就卸下四十噸鮮魚，結果那三圈加熱器徹底弄巧成拙。暖濕氣不斷滲穿隔熱封條，壓縮機根本來不及抽熱，整座旗艦冷庫直接變成潮濕溫室。船長氣得把腐壞的魚貨直接倒在碼頭上，市議會稽核員這才下令全面拆機。保險公證行估算，光是一個報廢的週末就讓將近四十萬歐元的鯖魚與鯡魚全數泡湯，買家隨即轉單別港。"
+          "text": "By July, when herring trawlers were unloading forty tonnes of fresh catch before dawn, the stacked heaters backfired spectacularly. Warm vapour was seeping past the insulation seals faster than the compressors could pull heat out, turning the flagship vault into a humid greenhouse. Skippers dumped spoiled crates onto the quay while council auditors finally ordered a full mechanical teardown. Rough harbour estimates suggested a single spoiled weekend could wipe out substantial wholesale catch value before buyers switched ports.",
+          "zh": "到了七月漁汛，拖網船天還沒亮就卸下四十噸鮮魚，結果那三圈加熱器徹底弄巧成拙。暖濕氣不斷滲穿隔熱封條，壓縮機根本來不及抽熱，整座旗艦冷庫直接變成潮濕溫室。船長氣得把腐壞的魚貨直接倒在碼頭上，市議會稽核員這才下令全面拆機。港區粗估，光是一個報廢的週末就可能損失可觀的批發漁獲價值，買家隨即轉單別港。"
         },
         {
           "p_id": "p4",
-          "text": "It took an independent refrigeration technician less than twenty minutes to locate the original fault. Deep inside the return line, a three-euro brass check valve had been bolted in backwards on day one, starving the evaporator of coolant. Every external heater bolted onto the pipes had simply fought the symptom while pumping extra warmth into a chamber that was never receiving proper refrigerant. The three electric heater rings, which cost half a million euros to install, are still sitting beside the pier as an unintended monument to pride.",
-          "zh": "結果請來的獨立冷凍技師，只花不到二十分鐘就抓出了真正的病根。原來在回流管深處，一枚才三歐元的黃銅止回閥打從第一天就裝反了，害冷媒根本進不去。所有鎖在管外的加熱器不過是頭痛醫頭，還不斷把多餘熱氣灌進一座根本沒冷媒可降溫的庫房。那三圈花了五十萬歐元裝上去的電熱線圈，至今還堆在碼頭邊，成了最諷刺的傲慢紀念碑。"
+          "text": "It took an independent refrigeration technician less than twenty minutes to locate the original fault. Deep inside the return line, a three-euro brass check valve had been bolted in backwards on the defrost bypass, letting warm gas slip back into the chamber. Every external heater bolted onto the pipes had simply fought the symptom while pumping extra warmth into a chamber already fighting warm defrost gas leaking backwards. The three electric heater rings, which cost half a million euros to install, are still sitting beside the pier as an unintended monument to pride.",
+          "zh": "結果請來的獨立冷凍技師，只花不到二十分鐘就抓出了真正的病根。原來在旁通回流管深處，一枚才三歐元的黃銅止回閥打從第一天就裝反，讓除霜熱氣持續倒流回庫內。所有鎖在管外的加熱器不過是頭痛醫頭，還不斷把多餘熱氣灌進一座本來就在抵抗熱氣倒流的庫房。那三圈花了五十萬歐元裝上去的電熱線圈，至今還堆在碼頭邊，成了最諷刺的傲慢紀念碑。"
         }
       ],
       "word_count": 378,
@@ -2333,10 +2333,10 @@
         "items": [
           {
             "type": "fix",
-            "wrong_en": "When the divers inspected the hull at dawn, thick oil seeped steadily from the cracked seam.",
-            "error_span": "seeped steadily",
+            "wrong_en": "When the divers inspected the hull at dawn, thick oil was seep steadily from the cracked seam.",
+            "error_span": "was seep",
             "correct_en": "When the divers inspected the hull at dawn, thick oil was seeping steadily from the cracked seam.",
-            "why_zh": "潛水員檢查當下，漏油屬於『持續進行中的現場狀態』；中文沒時態標記容易全寫過去簡單式，改用 was seeping 才能立出油污正不斷滲出的畫面感。",
+            "why_zh": "過去進行式的結構是『was/were + V-ing』；此句把助動詞 was 直接接原形動詞 seep，屬明確的動詞形態錯誤，應改為 was seeping 才能表達油污正持續滲出的狀態。",
             "source": "bank",
             "e_ref": null
           },
