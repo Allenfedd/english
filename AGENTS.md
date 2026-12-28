@@ -20,7 +20,7 @@
 5. **先跑局部測試再跑全量**：改完先依 `_CONTRACTS.md` 反查表跑對應單一測試檔，最後收口才跑一次 `node --test tests/*.test.mjs`。
 
 ## 2. 專案核心品質入口（單一事實來源）
-- **每日／週末產包 Prompt**：`scripts/generator_lottery.mjs`
+- **每日／週末產包 Prompt**：`scripts/prompts/daily_pack.md`、`scripts/prompts/weekend_pack.md`（抽籤與組裝：`scripts/generator_lottery.mjs`）
 - **產包校驗器（R1–R10 / W5）**：`scripts/validate_and_pack.mjs`
 - **寫作批改 Rubric 與防幻覺**：`js/writing_coach.js`
 - **英文講義 v2（1v1 家教規則與雙模板）**：`tools/handout_v2/SKILL.md`、`rw_template_v2.html`、`speaking_template_v2.html`

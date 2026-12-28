@@ -11,25 +11,25 @@
 |---|---:|---:|---|
 | `js/chunk_srs.js` | 628 | 26.7 KB | 語塊 SRS 間隔重複引擎（SM-2、Leech 暫停、每日配額） |
 | `js/config.js` | 179 | 5.5 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
-| `js/core.js` | 2002 | 74.4 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
-| `js/core_ai.js` | 926 | 43.3 KB | — |
-| `js/core_grammar_diversity.js` | 1338 | 78.6 KB | — |
-| `js/core_sync.js` | 881 | 34.3 KB | — |
-| `js/core_ui.js` | 225 | 13.2 KB | — |
-| `js/core_vaults_logs.js` | 709 | 25.8 KB | — |
+| `js/core.js` | 2002 | 74.4 KB | 核心門面（狀態 CRUD、IDB offload、歷史/週末/指標、工廠組裝與 206 匯出鍵） |
+| `js/core_ai.js` | 926 | 43.3 KB | DTCore 子模組：Gemini API、word cache、錯誤橫幅、ActiveGen 與 Decision2 |
+| `js/core_grammar_diversity.js` | 1338 | 78.6 KB | DTCore 子模組：G01–G27/M01–M03 文法地圖、Coach Picks 與多樣性控制 |
+| `js/core_sync.js` | 881 | 34.3 KB | DTCore 子模組：備份/還原/合併、靜態教材同步、Gist 同步與 compact state |
+| `js/core_ui.js` | 225 | 13.2 KB | DTCore 子模組：圖示、字體縮放、Toast、單字/句型卡與頂部指標渲染 |
+| `js/core_vaults_logs.js` | 709 | 25.8 KB | DTCore 子模組：雙 Vault、零成本跟讀、error/input/output log 與 AI 配額 |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
 | `js/drama.js` | 2339 | 112.3 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
-| `js/exam_long_shared.js` | 39 | 1.2 KB | — |
+| `js/exam_long_shared.js` | 39 | 1.2 KB | 週末長篇共用輔助（reading/listening 共用 breakdown 與捲動定位） |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 1858 | 92.6 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
-| `js/grammar_lessons_data.js` | 297 | 19.5 KB | — |
-| `js/listening.js` | 1422 | 54.5 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
-| `js/listening_exam_long.js` | 1011 | 46.7 KB | — |
-| `js/listening_render.js` | 1079 | 77.2 KB | — |
-| `js/reading.js` | 1784 | 78.0 KB | 精讀模組（3 階段、Recall Drills、Read-to-Speak、長篇分流） |
-| `js/reading_exam_long.js` | 775 | 39.8 KB | — |
-| `js/reading_lookup.js` | 457 | 17.9 KB | — |
-| `js/reading_render.js` | 1360 | 98.5 KB | — |
+| `js/grammar_lessons_data.js` | 297 | 19.5 KB | DTGrammar 靜態教案資料（LESSONS 規則、TOEIC/IELTS 升級範例） |
+| `js/listening.js` | 1422 | 54.5 KB | 精聽門面（狀態機、正規化、AI 產文、判分 isNoteAnswerCorrect 與 72 匯出鍵） |
+| `js/listening_exam_long.js` | 1011 | 46.7 KB | DTListening 子模組：週末長篇精聽（多段播放、ielts_monologue 與詳解 UI） |
+| `js/listening_render.js` | 1079 | 77.2 KB | DTListening 子模組：Stage 1–3、題組、TTS 橫幅與重播按鈕 HTML 樣板 |
+| `js/reading.js` | 1784 | 78.0 KB | 精讀門面（狀態機、正規化、AI 產文、R2S/Recall/X-Ray 互動與 90 匯出鍵） |
+| `js/reading_exam_long.js` | 775 | 39.8 KB | DTReading 子模組：週末長篇閱讀（倒數、多篇/match_heading/TFNG 與詳解 UI） |
+| `js/reading_lookup.js` | 457 | 17.9 KB | DTReading 子模組：4 層點字查詞、AI 補全與 0-Token 系統朗讀器 |
+| `js/reading_render.js` | 1360 | 98.5 KB | DTReading 子模組：Landing、Pre-Read、Stage 1–3 與 X-Ray HTML 樣板 |
 | `js/shared_matrix.js` | 246 | 16.5 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
 | `js/speaking.js` | 2325 | 118.5 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 988 | 41.6 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
@@ -37,9 +37,9 @@
 | `js/voice.js` | 2095 | 85.7 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
 | `js/weekend.js` | 321 | 17.8 KB | 週末深讀/長篇精聽入口與狀態整合 |
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
-| `scripts/gen_codemap.mjs` | 542 | 15.0 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
-| `scripts/gen_contract_audit.mjs` | 514 | 22.3 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
-| `scripts/generator_lottery.mjs` | 1016 | 51.7 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
+| `scripts/gen_codemap.mjs` | 542 | 15.0 KB | 自動產生 docs/_CODEMAP.md 函式起訖行號與工廠依賴表 |
+| `scripts/gen_contract_audit.mjs` | 526 | 23.8 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
+| `scripts/generator_lottery.mjs` | 1016 | 51.7 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1565 | 72.2 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
 | `tools/handout_v2/SKILL.md` | 520 | 43.4 KB | 英文講義 v2 家教生成技能與防幻覺規範 |

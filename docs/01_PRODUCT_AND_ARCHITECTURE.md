@@ -93,8 +93,8 @@
 ## 4. 系統架構與檔案地圖
 
 * **Runtime**：Zero-build 純前端 HTML5 + Tailwind CSS（CDN）+ Vanilla JS（IIFE 掛載於 `window.*`），部署於 GitHub Pages，支援 iOS Safari PWA。
-* **腳本載入順序（`index.html`，順序不可錯亂）**：
-  `js/data.js` → `js/config.js` → `js/shared_matrix.js` → `js/core.js` → `js/chunk_srs.js` → `js/voice.js` → `js/speaking.js` → `js/reading.js` → `js/listening.js` → `js/drama.js` → `js/vocab.js` → `js/grammar.js` → `js/extensive_input.js` → `js/writing_coach.js` → `js/weekend.js` → `index.html` 內嵌 `window.DTApp`。
+* **腳本載入順序（`index.html`，順序不可錯亂；詳細函式區間與工廠依賴表見 `docs/_CODEMAP.md`）**：
+  `js/data.js` → `js/config.js` → `js/shared_matrix.js` → `js/core_{ui,ai,vaults_logs,grammar_diversity,sync}.js` → `js/core.js` → `js/strategy.js` → `js/chunk_srs.js` → `js/voice.js` → `js/speaking.js` → `js/exam_long_shared.js` → `js/reading_{exam_long,lookup,render}.js` → `js/reading.js` → `js/listening_{exam_long,render}.js` → `js/listening.js` → `js/drama.js` → `js/vocab.js` → `js/grammar_lessons_data.js` → `js/grammar.js` → `js/extensive_input.js` → `js/writing_coach.js` → `js/weekend.js` → `index.html` 內嵌 `window.DTApp`。
 
 | 檔案 | 全域物件 | 核心職責 |
 | :--- | :--- | :--- |
@@ -102,15 +102,16 @@
 | `js/data.js` | `DTData` | 靜態種子資料（`INITIAL_TODAY_WORDS`、`RESERVE_POOL`、`A1_A2_BLOCKLIST`、`SPEAKING_MISSIONS`、`TOEIC_PART5_BANK`）。 |
 | `js/config.js` | `DTConfig` | `LEVEL_PROFILES`（統一字數：`B1 [260,350]`、`B2 [350,480]`、`C1 [450,600]`）、`SCAFFOLD_PROFILES`、`MODULE_REGISTRY`、`API_TUNING`。 |
 | `js/shared_matrix.js` | `DT_SHARED_MATRIX` | 瀏覽器與 Node.js 共用之單一多樣性矩陣（口音配對、`SETTING_CITIES`、51 職人設、23 情境框架、地區慣用語庫、節奏藍圖）。 |
-| `js/core.js` | `DTCore` | 狀態持久化、IndexedDB offload、4 新鍵（`dt_error_log`/`dt_chunk_srs`/`dt_input_log`/`dt_output_log`）安全讀寫、備份/合併/Gist 同步、產包狀態碼 `dt_gen_state_v1`、AI 額度統計與 `callGeminiJSON()`、共用 UI 元件。 |
+| `js/core.js` + `js/core_{ui,ai,vaults_logs,grammar_diversity,sync}.js` | `DTCore`（206 唯一鍵） | 狀態持久化、IndexedDB offload、4 新鍵（`dt_error_log`/`dt_chunk_srs`/`dt_input_log`/`dt_output_log`）安全讀寫、備份/合併/Gist 同步、產包狀態碼 `dt_gen_state_v1`、AI 額度與 `callGeminiJSON()`、G01–G27/M01–M03 文法地圖與共用 UI 元件。 |
 | `js/chunk_srs.js` | `DTChunkSRS` | 語塊／句型間隔複習引擎（3 題型、改良版 SM-2 + Ease-Hell 保護、Levenshtein 自動判分、每日 8/30 上限、常忘卡自動暫停寫入錯誤日誌）。 |
 | `js/voice.js` | `DTVoice` | Gemini Native TTS（4 模型備援 + 多角色合成）、IndexedDB 音訊快取、Web Speech API fallback、`transcribeWithGemini`。 |
 | `js/speaking.js` | `DTSpeaking` | 首頁今日任務儀表（含近 7 天四股均衡診斷條與常忘卡快捷）、3 關口說任務、自訂情境生成。 |
-| `js/reading.js` | `DTReading` | 3 階段精讀（3 步長難句拆解＋語序還原、3 題主動回想、防劇透讀後口說雙層示範＋4 項自檢）、週末長篇閱讀（20 分鐘倒數、`match_heading`、跨文件雙證據同步高亮）。 |
-| `js/listening.js` | `DTListening` | 多國口音精聽（Stage 3 附 `🎙️ 跟讀`）、週末長篇聽力（含 `ielts_monologue` 單人長獨白與精準 `blank` 判分）。 |
+| `js/exam_long_shared.js` | `DTExamLongShared` | 週末長篇閱讀／聽力共用輔助（`formatBreakdownToNote`、`scrollToNoteElement`）。 |
+| `js/reading.js` + `js/reading_{exam_long,lookup,render}.js` | `DTReading`（90 鍵） | 3 階段精讀（3 步長難句拆解＋語序還原、3 題主動回想、防劇透讀後口說雙層示範＋4 項自檢）、4 層點字查詞與 0-Token 朗讀器、週末長篇閱讀。 |
+| `js/listening.js` + `js/listening_{exam_long,render}.js` | `DTListening`（72 鍵） | 多國口音精聽（Stage 3 附 `🎙️ 跟讀`）、週末長篇聽力（含 `ielts_monologue` 單人長獨白與精準 `blank` 判分）。 |
 | `js/drama.js` | `DTDrama` | 微短劇廣播模式與 L1/L2/L3 演戲模式。 |
 | `js/vocab.js` | `DTVocab` | 詞庫中心（第一子分頁整合 `間隔複習`、單字卡支援 `confusables` 與 `upgrade_from`、5 題快測、慣用語庫與文法庫）。 |
-| `js/grammar.js` | `DTGrammar` | 24 節點文法總地圖、8 大微講義、今日教材連動改錯實戰（`grammar_drills`）、專項刷題、改錯手術台、雷達圖。 |
+| `js/grammar.js` + `js/grammar_lessons_data.js` | `DTGrammar`（40 鍵） / `DTGrammarLessons` | 27 節點文法總地圖、外置靜態微講義（`LESSONS`）、今日教材連動改錯實戰（`grammar_drills`）、專項刷題、改錯手術台、雷達圖。 |
 | `js/extensive_input.js` | `DTInput` | 泛聽泛讀中心（`data/input_sources.json` 分級來源、30 秒快登、選用輕量摘要檢查、近 10 筆難度自動導航、週/季 25h 儀表板）。 |
 | `js/writing_coach.js` | `DTWriting` | 寫作批改中心（10m PEEL / 20m T1 & Email / 40m T2 三階階梯、`spellcheck="false"`、固定官方 Rubric、前端防幻覺標灰、單段 +1 band 升級、3 篇範文校準）。 |
 | `js/weekend.js` | `DTWeekend` | 週末深讀 5 步深度閉環（清倉間隔複習與錯題 → 長篇聽力 → 長篇閱讀 → 每週限時寫作 → 本週週報與備份）。 |
