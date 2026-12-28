@@ -1549,8 +1549,14 @@ function main() {
       grammar_ids: dramas[i].grammar_ids || (dSeed.targetGrammar?.id ? [dSeed.targetGrammar.id] : [])
     });
   });
+  const refMs = Date.parse(`${dateStr}T00:00:00Z`);
   ['reading', 'listening', 'drama'].forEach(m => {
-    ledger.recentHistory[m] = (ledger.recentHistory[m] || []).slice(0, 20);
+    const arr = Array.isArray(ledger.recentHistory[m]) ? ledger.recentHistory[m] : [];
+    ledger.recentHistory[m] = arr.filter((it, idx) => {
+      if (idx < 42) return true;
+      const ms = it?.savedAt ? Date.parse(`${it.savedAt}T00:00:00Z`) : NaN;
+      return Number.isFinite(refMs) && Number.isFinite(ms) && ((refMs - ms) / 86400000) <= 21;
+    }).slice(0, 120);
   });
   fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
 

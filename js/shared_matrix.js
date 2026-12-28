@@ -35,17 +35,17 @@
       [
         '開場動作：直切具體事件、時間點或手邊動作',
         '中段接話：抓對方關鍵細節反問確認、或指出盲點與矛盾',
-        '收尾動作：依本篇指定的 Ending Variant 收束（可留白、劃界線或停在代價上），不硬塞大道理'
+        '收尾動作：一律依本篇指派的 Ending / Resolution Variant 自然收束'
       ],
       [
         '開場動作：直接丟出問題、現況落差或突發狀況',
         '中段接話：先攤開限制條件或誤判來源，再切出拉鋸／反轉',
-        '收尾動作：停在具體結果、未決懸念或各自立場，不強求雙贏折衷'
+        '收尾動作：一律依本篇指派的 Ending / Resolution Variant 自然收束'
       ],
       [
         '開場動作：簡短帶出剛發生的插曲、異常徵兆或順口一問',
         '中段接話：順著對方立場製造反差、揭開隱情或追問關鍵代價',
-        '收尾動作：自然停在有畫面的冷幽默、荒謬餘韻或真實教訓'
+        '收尾動作：一律依本篇指派的 Ending / Resolution Variant 自然收束'
       ]
     ],
     PERSONA_ARCHETYPES: {
@@ -116,34 +116,34 @@
       antique_appraiser: '古董拍賣鑑定師（44–62歲）'
     },
     SCENARIO_FRAMES: [
-      { domain: 'workplace', roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
-      { domain: 'workplace', roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
-      { domain: 'workplace', roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
-      { domain: 'workplace', roleA: ['museum_curator'], roleB: ['conservator_lab', 'qc_engineer', 'event_planner'] },
-      { domain: 'workplace', roleA: ['head_chef'], roleB: ['supplier_rep', 'delivery_driver'] },
-      { domain: 'workplace', roleA: ['lighting_tech'], roleB: ['stage_manager', 'event_planner'] },
-      { domain: 'workplace', roleA: ['warehouse_lead'], roleB: ['qc_engineer', 'delivery_driver', 'supplier_rep'] },
-      { domain: 'workplace', roleA: ['physio_therapist', 'vet_doctor'], roleB: ['stubborn_client', 'pet_owner'] },
-      { domain: 'slang', sameRegion: true, roleA: ['parent_mid'], roleB: ['hs_student'] },
-      { domain: 'slang', sameRegion: true, roleA: ['club_senior'], roleB: ['hs_student'] },
-      { domain: 'slang', roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
-      { domain: 'slang', sameRegion: true, roleA: ['partner_a'], roleB: ['partner_b'] },
-      { domain: 'slang', sameRegion: true, roleA: ['parent_senior'], roleB: ['adult_child'] },
-      { domain: 'slang', roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
-      { domain: 'slang', roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
-      { domain: 'slang', sameRegion: true, roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
-      { domain: 'slang', roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
-      { domain: 'slang', roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
-      { domain: 'slang', roleA: ['gym_trainer', 'physio_therapist'], roleB: ['nomad_remote', 'retiree_active', 'grad_student', 'stubborn_client'] },
-      { domain: 'slang', roleA: ['vet_doctor'], roleB: ['pet_owner'] },
-      { domain: 'slang', roleA: ['bank_teller'], roleB: ['neighbor_young', 'retiree_active', 'freelancer', 'undergrad'] },
-      { domain: 'slang', roleA: ['clinic_nurse'], roleB: ['patient_busy', 'neighbor_retiree', 'grad_student'] },
-      { domain: 'slang', roleA: ['delivery_driver'], roleB: ['tenant_young', 'retiree_active', 'neighbor_young'] },
-      { domain: 'slang', roleA: ['airport_staff', 'station_staff', 'rental_agent', 'hotel_mgr', 'customs_officer'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend', 'senior_traveler'] },
-      { domain: 'culture', roleA: ['old_shop_owner', 'antique_appraiser'], roleB: ['neighbor_young', 'tenant_young', 'stubborn_client'] },
-      { domain: 'culture', roleA: ['senior_volunteer'], roleB: ['event_planner'] },
-      { domain: 'culture', roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor', 'museum_curator'], roleB: ['undergrad', 'grad_student', 'nomad_remote', 'retiree_active'] },
-      { domain: 'culture', roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler', 'senior_traveler'] }
+      { domain: 'workplace', categories: ['office_project', 'real_blunder', 'digital_media', 'billing_subscription'], roleA: ['pm_startup', 'client_rep', 'sales_dir'], roleB: ['eng_senior', 'designer_sr', 'freelancer', 'analyst_data'] },
+      { domain: 'workplace', categories: ['office_project', 'real_blunder', 'money_psychology', 'social_dilemma'], roleA: ['hr_lead', 'sales_dir', 'eng_senior'], roleB: ['intern_new', 'pm_startup', 'freelancer'] },
+      { domain: 'workplace', categories: ['office_project', 'billing_subscription', 'money_psychology', 'real_blunder', 'digital_media'], roleA: ['consultant_fly', 'analyst_data'], roleB: ['client_rep', 'pm_startup', 'sales_dir'] },
+      { domain: 'workplace', categories: ['backstage_craft', 'history_story', 'architecture_urban', 'social_dilemma'], roleA: ['museum_curator'], roleB: ['conservator_lab', 'qc_engineer', 'event_planner'] },
+      { domain: 'workplace', categories: ['backstage_craft', 'real_blunder', 'billing_subscription'], roleA: ['head_chef'], roleB: ['supplier_rep', 'delivery_driver'] },
+      { domain: 'workplace', categories: ['backstage_craft', 'real_blunder', 'architecture_urban'], roleA: ['lighting_tech'], roleB: ['stage_manager', 'event_planner'] },
+      { domain: 'workplace', categories: ['backstage_craft', 'real_blunder', 'commute_transit'], roleA: ['warehouse_lead'], roleB: ['qc_engineer', 'delivery_driver', 'supplier_rep'] },
+      { domain: 'workplace', categories: ['backstage_craft', 'body_fitness', 'nature_ecology'], roleA: ['physio_therapist', 'vet_doctor'], roleB: ['stubborn_client', 'pet_owner'] },
+      { domain: 'slang', sameRegion: true, categories: ['everyday_social', 'digital_media', 'social_dilemma'], roleA: ['parent_mid'], roleB: ['hs_student'] },
+      { domain: 'slang', sameRegion: true, categories: ['everyday_social', 'community_etiquette', 'body_fitness'], roleA: ['club_senior'], roleB: ['hs_student'] },
+      { domain: 'slang', categories: ['everyday_social', 'culture_shock', 'money_psychology'], roleA: ['teen_parttimer'], roleB: ['undergrad', 'neighbor_young', 'retiree_active'] },
+      { domain: 'slang', sameRegion: true, categories: ['everyday_social', 'money_psychology', 'culture_shock', 'digital_media', 'body_fitness'], roleA: ['partner_a'], roleB: ['partner_b'] },
+      { domain: 'slang', sameRegion: true, categories: ['everyday_social', 'digital_media', 'money_psychology', 'social_dilemma'], roleA: ['parent_senior'], roleB: ['adult_child'] },
+      { domain: 'slang', categories: ['billing_subscription', 'community_etiquette', 'architecture_urban', 'backstage_craft'], roleA: ['landlord_sr', 'plumber_vet'], roleB: ['tenant_young', 'roommate_min', 'grad_student'] },
+      { domain: 'slang', categories: ['everyday_social', 'money_psychology', 'culture_shock', 'community_etiquette'], roleA: ['roommate_min', 'foodie_local'], roleB: ['roommate_shop', 'tourist_friend', 'undergrad'] },
+      { domain: 'slang', sameRegion: true, categories: ['community_etiquette', 'architecture_urban', 'social_dilemma', 'nature_ecology'], roleA: ['neighbor_retiree'], roleB: ['neighbor_young', 'tenant_young'] },
+      { domain: 'slang', categories: ['culture_shock', 'community_etiquette', 'digital_media', 'money_psychology'], roleA: ['barista'], roleB: ['nomad_remote', 'undergrad', 'tourist_friend', 'neighbor_young', 'retiree_active'] },
+      { domain: 'slang', categories: ['everyday_social', 'culture_shock', 'money_psychology'], roleA: ['hairstylist'], roleB: ['neighbor_young', 'undergrad', 'retiree_active', 'partner_a'] },
+      { domain: 'slang', categories: ['body_fitness', 'community_etiquette', 'science_curiosity'], roleA: ['gym_trainer', 'physio_therapist'], roleB: ['nomad_remote', 'retiree_active', 'grad_student', 'stubborn_client'] },
+      { domain: 'slang', categories: ['backstage_craft', 'nature_ecology', 'money_psychology'], roleA: ['vet_doctor'], roleB: ['pet_owner'] },
+      { domain: 'slang', categories: ['billing_subscription', 'money_psychology', 'digital_media'], roleA: ['bank_teller'], roleB: ['neighbor_young', 'retiree_active', 'freelancer', 'undergrad'] },
+      { domain: 'slang', categories: ['body_fitness', 'science_curiosity', 'social_dilemma'], roleA: ['clinic_nurse'], roleB: ['patient_busy', 'neighbor_retiree', 'grad_student'] },
+      { domain: 'slang', categories: ['commute_transit', 'digital_media', 'backstage_craft'], roleA: ['delivery_driver'], roleB: ['tenant_young', 'retiree_active', 'neighbor_young'] },
+      { domain: 'slang', categories: ['travel_crisis', 'commute_transit', 'culture_shock', 'billing_subscription'], roleA: ['airport_staff', 'station_staff', 'rental_agent', 'hotel_mgr', 'customs_officer'], roleB: ['first_traveler', 'consultant_fly', 'tourist_friend', 'senior_traveler'] },
+      { domain: 'culture', categories: ['backstage_craft', 'money_psychology', 'history_story', 'culture_shock'], roleA: ['old_shop_owner', 'antique_appraiser'], roleB: ['neighbor_young', 'tenant_young', 'stubborn_client'] },
+      { domain: 'culture', categories: ['community_etiquette', 'social_dilemma', 'architecture_urban'], roleA: ['senior_volunteer'], roleB: ['event_planner'] },
+      { domain: 'culture', categories: ['science_curiosity', 'history_story', 'nature_ecology', 'architecture_urban', 'social_dilemma'], roleA: ['bookstore_owner', 'librarian_vet', 'prof_advisor', 'museum_curator'], roleB: ['undergrad', 'grad_student', 'nomad_remote', 'retiree_active'] },
+      { domain: 'culture', categories: ['travel_crisis', 'commute_transit', 'culture_shock', 'architecture_urban', 'history_story'], roleA: ['taxi_driver', 'foodie_local'], roleB: ['consultant_fly', 'tourist_friend', 'first_traveler', 'senior_traveler'] }
     ],
     CULTURE_HABITS: {
       'en-US': ['溝通偏好：直奔重點、習慣先講結論再補細節', '溝通偏好：重視時間點與分工明確，語氣務實直接'],
@@ -168,11 +168,11 @@
       'Julian', 'Elena', 'Nolan', 'Phoebe', 'Finn', 'Iris', 'Sam', 'Maya'
     ],
     TOPIC_CATEGORIES: {
-      // === A. 高頻舒適圈（強制長冷卻，低抽取權重） ===
+      // === A. 高頻舒適圈（語意：diffDays < cooldownDays，例如 5 代表隔 4 天不能再抽、第 5 天解鎖） ===
       commute_transit: {
         labelZh: '通勤交通與行程延誤',
         domainAffinity: ['culture', 'workplace', 'slang'],
-        cooldownDays: 4,
+        cooldownDays: 5,
         weight: 0.4,
         preferredModes: ['listening', 'drama'],
         hookDirectionZh: '避免單純的上班搭車放空或火車晚點；若抽到此類，須聚焦具體路線失誤、轉乘規則漏洞、尖峰硬體故障或票務爭議。',
@@ -181,7 +181,7 @@
       billing_subscription: {
         labelZh: '訂閱帳單與費用談判',
         domainAffinity: ['culture', 'workplace'],
-        cooldownDays: 4,
+        cooldownDays: 5,
         weight: 0.4,
         preferredModes: ['listening', 'drama'],
         hookDirectionZh: '避免寫「忘記取消試用」或「咖啡加列印綁定套餐」；若抽到此類，聚焦商業合約條款盲區、自動續約舉證爭議或計費單位陷阱。',
@@ -190,7 +190,7 @@
       office_project: {
         labelZh: '辦公室專案、簡報與跨部門協作',
         domainAffinity: ['workplace'],
-        cooldownDays: 3,
+        cooldownDays: 4,
         weight: 0.45,
         preferredModes: ['reading', 'listening', 'drama'],
         hookDirectionZh: '嚴禁寫成溫和的「開會前確認清單」或「委婉拒絕客戶加需求」；須拉高利害關係（例如系統切換事故、交接遺漏、報價責任歸屬死局）。',
@@ -199,7 +199,7 @@
       community_etiquette: {
         labelZh: '社區、健身房與共享空間禮儀',
         domainAffinity: ['slang'],
-        cooldownDays: 3,
+        cooldownDays: 4,
         weight: 0.45,
         preferredModes: ['listening', 'drama'],
         hookDirectionZh: '避免寫成「瑜伽課早到搶位鬥嘴後和解」；須聚焦明確的共享規則衝突、佔用資源的僵局或現場難以開口的尷尬對峙。',
@@ -333,16 +333,17 @@
       D1_DRAMA: ['travel_crisis', 'backstage_craft', 'money_psychology', 'social_dilemma', 'culture_shock', 'real_blunder', 'everyday_social', 'body_fitness', 'billing_subscription', 'office_project']
     },
     TENSION_ENGINES: [
-      { id: 'info_asymmetry', labelZh: '資訊不對稱', compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '關鍵事實只有一方知道（或直到後段才揭露），導致前期雙方基於不同前提做判斷或誤判彼此動機。', incompatibleCategories: [] },
-      { id: 'countdown_pressure', labelZh: '倒數壓力', compatibleModes: ['listening', 'drama'], promptRuleZh: '必須設定明確且逼近的時間死線（例如關櫃前 10 分鐘、開幕前夜、出餐前 90 分鐘），逼出高壓取捨與不耐煩感。', incompatibleCategories: ['history_story'] },
-      { id: 'third_party_squeeze', labelZh: '第三人夾心餅乾', compatibleModes: ['listening', 'drama', 'reading'], promptRuleZh: '核心角色（如店員、空服員、工程師、策展人）夾在兩個互相衝突的規定／角色之間，安撫一邊就會得罪另一邊。', incompatibleCategories: ['science_curiosity', 'nature_ecology'] },
-      { id: 'counterintuitive_mechanism', labelZh: '反直覺機制', compatibleModes: ['reading', 'listening'], promptRuleZh: '常識推測的結果與實際發生的結果正好相反；必須說清楚底層運作原理為何打破直覺。', incompatibleCategories: [] },
-      { id: 'rule_loophole', labelZh: '規則漏洞／文字遊戲', compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '衝突圍繞一條字面寫得很清楚、實際執行卻荒謬或卡死的條款／定義（保固除外條款、尺寸標準、退換資格、合約附註）。', incompatibleCategories: ['nature_ecology'] },
-      { id: 'sunk_cost_escalation', labelZh: '沉沒成本越陷越深', compatibleModes: ['reading', 'drama', 'listening'], promptRuleZh: '主角或團隊因為已經投入太多時間、金錢或面子，明知繼續撐下去會更慘，卻仍難以立刻停損。', incompatibleCategories: ['science_curiosity'] },
-      { id: 'unintended_backfire', labelZh: '好心／優化反而搞砸', compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '原本為了省錢、提高效率、保護某物或討好用戶的善意設計，卻觸發意料之外的負面連鎖效應。', incompatibleCategories: [] },
-      { id: 'status_reversal', labelZh: '權力／身分／預期反轉', compatibleModes: ['listening', 'drama', 'reading'], promptRuleZh: '開場佔盡優勢或看似理直氣壯的一方，在中後段因一個具體證據或內行細節被逆轉，局勢翻盤。', incompatibleCategories: [] },
-      { id: 'invisible_cost', labelZh: '看不見的隱藏代價', compatibleModes: ['reading', 'listening'], promptRuleZh: '表面免費、省事或划算的選項，實際把成本轉嫁到時間、健康、他人勞動、環境或未來維護費上。', incompatibleCategories: [] },
-      { id: 'forced_choice', labelZh: '非此即彼的零和選擇', compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '明確封死「兩全其美」的逃生口——選 A 就確定失去 B，必須承受實際代價。', incompatibleCategories: [] }
+      { id: 'info_asymmetry', labelZh: '資訊不對稱', tier: 'mid', weight: 1.0, compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '關鍵事實只有一方知道（或直到後段才揭露），導致前期雙方基於不同前提做判斷或誤判彼此動機。', incompatibleCategories: [] },
+      { id: 'countdown_pressure', labelZh: '倒數壓力', tier: 'high', weight: 1.0, compatibleModes: ['listening', 'drama'], promptRuleZh: '必須設定明確且逼近的時間死線（例如關櫃前 10 分鐘、開幕前夜、出餐前 90 分鐘），逼出高壓取捨與不耐煩感。', incompatibleCategories: ['history_story'] },
+      { id: 'third_party_squeeze', labelZh: '第三人夾心餅乾', tier: 'high', weight: 1.0, compatibleModes: ['listening', 'drama', 'reading'], promptRuleZh: '核心角色（如店員、空服員、工程師、策展人）夾在兩個互相衝突的規定／角色之間，安撫一邊就會得罪另一邊。', incompatibleCategories: ['science_curiosity', 'nature_ecology'] },
+      { id: 'counterintuitive_mechanism', labelZh: '反直覺機制', tier: 'mid', weight: 1.0, compatibleModes: ['reading', 'listening'], promptRuleZh: '常識推測的結果與實際發生的結果正好相反；必須說清楚底層運作原理為何打破直覺。', incompatibleCategories: [] },
+      { id: 'rule_loophole', labelZh: '規則漏洞／文字遊戲', tier: 'high', weight: 1.0, compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '衝突圍繞一條字面寫得很清楚、實際執行卻荒謬或卡死的條款／定義（保固除外條款、尺寸標準、退換資格、合約附註）。', incompatibleCategories: ['nature_ecology'] },
+      { id: 'sunk_cost_escalation', labelZh: '沉沒成本越陷越深', tier: 'high', weight: 1.0, compatibleModes: ['reading', 'drama', 'listening'], promptRuleZh: '主角或團隊因為已經投入太多時間、金錢或面子，明知繼續撐下去會更慘，卻仍難以立刻停損。', incompatibleCategories: ['science_curiosity'] },
+      { id: 'unintended_backfire', labelZh: '好心／優化反而搞砸', tier: 'mid', weight: 1.0, compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '原本為了省錢、提高效率、保護某物或討好用戶的善意設計，卻觸發意料之外的負面連鎖效應。', incompatibleCategories: [] },
+      { id: 'status_reversal', labelZh: '權力／身分／預期反轉', tier: 'high', weight: 1.0, compatibleModes: ['listening', 'drama', 'reading'], promptRuleZh: '開場佔盡優勢或看似理直氣壯的一方，在中後段因一個具體證據或內行細節被逆轉，局勢翻盤。', incompatibleCategories: [] },
+      { id: 'invisible_cost', labelZh: '看不見的隱藏代價', tier: 'mid', weight: 1.0, compatibleModes: ['reading', 'listening'], promptRuleZh: '表面免費、省事或划算的選項，實際把成本轉嫁到時間、健康、他人勞動、環境或未來維護費上。', incompatibleCategories: [] },
+      { id: 'forced_choice', labelZh: '非此即彼的零和選擇', tier: 'high', weight: 1.0, compatibleModes: ['reading', 'listening', 'drama'], incompatibleEndings: ['pragmatic_compromise'], promptRuleZh: '明確封死「兩全其美」的逃生口——選 A 就確定失去 B，必須承受實際代價。', incompatibleCategories: [] },
+      { id: 'no_tension', labelZh: '中性日常／無刻意衝突', tier: 'low', weight: 0.35, compatibleModes: ['reading', 'listening', 'drama'], promptRuleZh: '不硬造狗血衝突；聚焦自然的生活觀察、細節交換或輕鬆互動，保留真實日常呼吸感。', incompatibleCategories: ['travel_crisis', 'real_blunder', 'social_dilemma'] }
     ],
     ENDING_VARIANTS: [
       {
@@ -370,8 +371,9 @@
         }
       },
       {
-        id: 'firm_boundary', labelZh: '明確劃清界線／各自退場', weight: 1.0, allowedTiers: ['high', 'mid'], compatibleModes: ['listening', 'drama'],
+        id: 'firm_boundary', labelZh: '明確劃清界線／各自退場', weight: 1.0, allowedTiers: ['high', 'mid'], compatibleModes: ['reading', 'listening', 'drama'],
         promptRuleZh: {
+          reading: '紀錄一方在評估代價後果斷止損或拒絕妥協，即使關係因此降溫也維持原則。',
           listening: '禮貌但毫無讓步——一方明確拒絕不合理條件或放棄這次合作，沒有假裝和氣圓場。',
           drama: '主角終於停止配合，用冷靜俐落的語氣劃下硬底線並各自走開，不強行塞入溫情和解。'
         }
@@ -406,13 +408,13 @@
       billing_subscription: ['訂閱', '綁定', '套餐', '月費', '帳單', '續約', '違約金', '退訂', 'subscription', 'bundle', 'billing', 'renewal', 'waive', 'fee', 'discount'],
       office_project: ['專案', '客戶', '需求', '預算', '例會', '簡報', '投影', '轉接', '績效', '外包', '新人', 'client', 'project', 'budget', 'stand-up', 'meeting', 'briefing', 'adapter', 'deadline', 'scope'],
       community_etiquette: ['瑜伽', '健身房', '合租', '室友', '鄰居', '二手市集', '圖書館', '社區', 'yoga', 'gym', 'roommate', 'neighbor', 'community', 'etiquette'],
-      travel_crisis: ['租車', '刮痕', '超賣', '海關', '退稅', '行李', '登機', 'rental car', 'overbook', 'customs', 'luggage'],
+      travel_crisis: ['租車', '刮痕', '超賣', '海關', '退稅', '行李', '登機', 'rental car', 'overbook', 'overbooked', 'customs', 'luggage'],
       backstage_craft: ['策展', '博物館', '後廚', '主廚', '冷凍庫', '劇院', '維修', '倉儲', 'curator', 'museum', 'kitchen', 'backstage', 'warehouse'],
       money_psychology: ['心理帳戶', '沉沒成本', '錨點', '保固', '免運', '理賠', '交易', 'mental accounting', 'sunk cost', 'anchoring', 'warranty'],
       digital_media: ['短影音', '演算法', '已讀不回', '幽靈廚房', 'ai', 'algorithm', 'push alert', 'ghost kitchen'],
       architecture_urban: ['建築', '通風井', '立面', '長椅', '排水', 'facade', 'architecture', 'urban'],
-      science_curiosity: ['氣壓', '味覺', '睡眠', '生理', '物理', '靜電', 'sensory', 'physiology'],
-      body_fitness: ['拉筋', '重訓', '半馬', '時差', '午睡', 'stretch', 'marathon', 'jet lag'],
+      science_curiosity: ['氣壓', '味覺', '睡眠', '生理', '物理', '壓電', '靜電', 'sensory', 'physiology'],
+      body_fitness: ['物理治療', '拉筋', '重訓', '半馬', '時差', '午睡', 'stretch', 'marathon', 'jet lag'],
       real_blunder: ['翻車', '換算失誤', '失控', '當機', 'blunder', 'outage', 'unit error'],
       history_story: ['歷史', '地圖', '假街道', 'history', 'trap street', 'cartography'],
       nature_ecology: ['生態', '物種', '棲地', '食物鏈', 'ecology', 'species', 'habitat'],
@@ -424,7 +426,7 @@
       { mode: 'drama / listening (social_dilemma + third_party_squeeze)', text: '長途航班放倒椅背的權利大戰：前座堅持這是買票的合法權益、後座打開的筆電螢幕差點被壓裂，空服員夾在中間講哪邊都安撫不了。' },
       { mode: 'listening (travel_crisis + countdown_pressure)', text: '廉航登機口的尺寸鐵框修羅場：登機箱輪子卡住多出一公分面臨現場八十歐元罰款，登機門只剩十二分鐘關閉，旅客當場把三件大衣往身上套。' },
       { mode: 'reading (real_blunder + counterintuitive_mechanism)', text: '1999 年火星氣象軌道器因合作團隊沒對齊公制與英制單位而在大氣層燒毀，一點二五億美元蒸發在一個沒有任何複查機制攔住的數字上。' },
-      { mode: 'reading (architecture_urban + invisible_cost)', text: '倫敦與巴黎豪宅街區裡幾棟門窗齊全、門鈴編號卻停在空白的「假建築」：推開大門後根本沒人住，裡面藏的是維多利亞時代留下的地鐵通風井與變電站。' }
+      { mode: 'reading (architecture_urban + invisible_cost)', text: '倫敦 Leinster Gardens 與巴黎 145 Rue La Fayette 等門窗齊全、門鈴卻是空白的「假建築」立面：裡面根本沒人住，實際用途是為地鐵與鐵路隱藏通風井。' }
     ],
     TOPIC_DOMAINS: {
       slang: [
@@ -577,25 +579,56 @@
   function inferTopicCategory(text = '', fallbackCategory = '') {
     const hay = String(text || '').toLowerCase();
     if (!hay) return fallbackCategory;
-    let bestCat = '';
-    let bestScore = 0;
-    let bestCd = Infinity;
-    for (const [cat, keywords] of Object.entries(SHARED_MATRIX.LEGACY_CATEGORY_KEYWORDS || {})) {
-      let score = 0;
+    const kwMap = SHARED_MATRIX.LEGACY_CATEGORY_KEYWORDS || {};
+    const matchedZh = [];
+    for (const keywords of Object.values(kwMap)) {
       for (const kw of keywords) {
-        if (matchKeyword(hay, kw)) score += 1;
-      }
-      const cd = SHARED_MATRIX.TOPIC_CATEGORIES?.[cat]?.cooldownDays ?? 2;
-      if (score > bestScore || (score === bestScore && score > 0 && cd < bestCd)) {
-        bestScore = score; bestCat = cat; bestCd = cd;
+        if (!/^[a-z0-9][a-z0-9\s-]*$/i.test(kw) && hay.includes(kw.toLowerCase())) {
+          matchedZh.push(kw.toLowerCase());
+        }
       }
     }
+    const isSuppressedZh = (kw) => {
+      const k = kw.toLowerCase();
+      return matchedZh.some(other => other.length > k.length && other.includes(k));
+    };
+    let bestCat = '';
+    let bestScore = 0;
+    let tied = false;
+    for (const [cat, keywords] of Object.entries(kwMap)) {
+      let score = 0;
+      for (const kw of keywords) {
+        if (!/^[a-z0-9][a-z0-9\s-]*$/i.test(kw) && isSuppressedZh(kw)) continue;
+        if (matchKeyword(hay, kw)) score += 1;
+      }
+      if (score > bestScore) { bestScore = score; bestCat = cat; tied = false; }
+      else if (score === bestScore && score > 0) { tied = true; }
+    }
+    if (tied) return fallbackCategory;
     return bestCat || fallbackCategory;
   }
 
-  function getAllowedEndingsForConflict(conflictObj, mode) {
+  function getAllowedEndingsForTension(tensionObj, mode) {
     const allEndings = (SHARED_MATRIX.ENDING_VARIANTS || []).filter(e => (e.compatibleModes || []).includes(mode));
-    if (!conflictObj) return allEndings;
+    if (!tensionObj) return allEndings;
+    const tObj = typeof tensionObj === 'string'
+      ? (SHARED_MATRIX.TENSION_ENGINES || []).find(t => t.id === tensionObj)
+      : tensionObj;
+    if (!tObj) return allEndings;
+    const banned = new Set(tObj.incompatibleEndings || []);
+    const tier = tObj.tier || '';
+    const filtered = allEndings.filter(e => (!tier || (e.allowedTiers || []).includes(tier)) && !banned.has(e.id));
+    return filtered.length ? filtered : allEndings.filter(e => !banned.has(e.id));
+  }
+
+  function getAllowedEndingsForConflict(conflictObj, mode) {
+    if (!conflictObj) return (SHARED_MATRIX.ENDING_VARIANTS || []).filter(e => (e.compatibleModes || []).includes(mode));
+    if (typeof conflictObj === 'object' && (conflictObj.incompatibleEndings || (SHARED_MATRIX.TENSION_ENGINES || []).some(t => t.id === conflictObj.id))) {
+      return getAllowedEndingsForTension(conflictObj, mode);
+    }
+    const byTensionId = typeof conflictObj === 'string' && (SHARED_MATRIX.TENSION_ENGINES || []).find(t => t.id === conflictObj);
+    if (byTensionId) return getAllowedEndingsForTension(byTensionId, mode);
+    const allEndings = (SHARED_MATRIX.ENDING_VARIANTS || []).filter(e => (e.compatibleModes || []).includes(mode));
     const tier = typeof conflictObj === 'string'
       ? (SHARED_MATRIX.CONFLICT_TIERS?.[conflictObj] || '')
       : (conflictObj.tier || SHARED_MATRIX.CONFLICT_TIERS?.[conflictObj.text] || '');
@@ -608,9 +641,13 @@
     const refMs = parseUtcDateMs(seedDateStr);
     const ignoreDate = opts?.ignoreDate || '';
     const cooledCategories = new Set();
-    const recentModuleEndings = new Map([['reading', []], ['listening', []], ['drama', []]]);
+    const recentModuleEndings = new Map([['reading', new Map()], ['listening', new Map()], ['drama', new Map()]]);
+    const recentTensions = new Map();
     const categoryLastSeen = new Map();
-    if (refMs === null) return { cooledCategories, recentModuleEndings, categoryLastSeen };
+    if (refMs === null) {
+      if (seedDateStr) console.warn(`[warn] buildCooledCategories: invalid seedDate "${seedDateStr}", cooldown skipped`);
+      return { cooledCategories, recentModuleEndings, recentTensions, categoryLastSeen };
+    }
     const rh = ledger?.recentHistory || {};
     for (const mod of ['reading', 'listening', 'drama']) {
       for (const item of (rh[mod] || [])) {
@@ -619,6 +656,7 @@
         if (itemMs === null) continue;
         const diffDays = Math.floor((refMs - itemMs) / 86400000);
         if (diffDays < 0) continue; // Ignore future entries
+        if (item.topic_category === 'custom') continue; // Manual topics never cool any category/ending/tension
         const cat = (item.topic_category && SHARED_MATRIX.TOPIC_CATEGORIES[item.topic_category])
           ? item.topic_category
           : inferTopicCategory(`${item.topic_hook || ''} ${item.title || ''} ${item.topic || ''} ${item.topic_angle || ''}`);
@@ -628,34 +666,43 @@
           const cd = SHARED_MATRIX.TOPIC_CATEGORIES[cat]?.cooldownDays ?? 2;
           if (diffDays < cd) cooledCategories.add(cat);
         }
-        if (item.ending_variant && diffDays <= 1) {
-          const list = recentModuleEndings.get(mod) || [];
-          if (!list.includes(item.ending_variant)) list.push(item.ending_variant);
-          recentModuleEndings.set(mod, list);
+        if (item.ending_variant) {
+          const modMap = recentModuleEndings.get(mod);
+          const prevE = modMap.get(item.ending_variant);
+          if (prevE === undefined || diffDays < prevE) modMap.set(item.ending_variant, diffDays);
+        }
+        if (item.tension_engine) {
+          const prevT = recentTensions.get(item.tension_engine);
+          if (prevT === undefined || diffDays < prevT) recentTensions.set(item.tension_engine, diffDays);
         }
       }
     }
-    return { cooledCategories, recentModuleEndings, categoryLastSeen };
+    return { cooledCategories, recentModuleEndings, recentTensions, categoryLastSeen };
   }
 
-  function buildRecentTabooHooks(ledger = {}, seedDateStr = '', { lookbackDays = 21, maxItems = 35 } = {}) {
+  function buildRecentTabooHooks(ledger = {}, seedDateStr = '', { lookbackDays = 21, maxItems = 105, ignoreDate = '' } = {}) {
     const refMs = parseUtcDateMs(seedDateStr);
-    if (refMs === null) return [];
+    if (refMs === null) {
+      if (seedDateStr) console.warn(`[warn] buildRecentTabooHooks: invalid seedDate "${seedDateStr}", taboo hooks skipped`);
+      return [];
+    }
     const rh = ledger?.recentHistory || {};
     const collected = [];
     for (const mod of ['reading', 'listening', 'drama']) {
       for (const item of (rh[mod] || [])) {
-        if (!item?.savedAt) continue;
+        if (!item?.savedAt || (ignoreDate && item.savedAt === ignoreDate)) continue;
         const itemMs = parseUtcDateMs(item.savedAt);
         if (itemMs === null) continue;
         const diffDays = Math.floor((refMs - itemMs) / 86400000);
         if (diffDays < 0 || diffDays > lookbackDays) continue;
         const rawLabel = item.topic_hook || item.title || item.topic || item.topic_angle || '';
-        const label = String(rawLabel).replace(/\s+/g, ' ').trim().slice(0, 80);
+        const label = String(rawLabel).replace(/\s+/g, ' ').trim().slice(0, 55);
         if (!label) continue;
-        const category = (item.topic_category && SHARED_MATRIX.TOPIC_CATEGORIES[item.topic_category])
-          ? item.topic_category
-          : inferTopicCategory(`${item.topic_hook || ''} ${item.title || ''} ${item.topic || ''} ${item.topic_angle || ''}`);
+        const category = item.topic_category === 'custom'
+          ? 'custom'
+          : ((item.topic_category && SHARED_MATRIX.TOPIC_CATEGORIES[item.topic_category])
+            ? item.topic_category
+            : inferTopicCategory(`${item.topic_hook || ''} ${item.title || ''} ${item.topic || ''} ${item.topic_angle || ''}`));
         collected.push({ date: item.savedAt, mod, category: category || 'general', label });
       }
     }
@@ -688,7 +735,6 @@
     mode = 'reading',
     pool = [],
     domainAffinityHint = '',
-    conflictObj = null,
     ledgerState = {},
     usedCategoriesToday = new Set(),
     usedEndingsToday = new Set(),
@@ -696,47 +742,81 @@
     rng = Math.random,
     manualTopic = ''
   } = {}) {
+    if (manualTopic) {
+      return {
+        topicCategory: 'custom',
+        categoryLabelZh: '自訂主題',
+        hookDirectionZh: '',
+        bannedClichesZh: [],
+        tensionEngine: '',
+        tensionLabelZh: '',
+        tensionRuleZh: '',
+        endingVariant: '',
+        endingLabelZh: '',
+        endingRuleZh: ''
+      };
+    }
+
     const cats = SHARED_MATRIX.TOPIC_CATEGORIES || {};
     const allCatIds = Object.keys(cats);
     const cooled = ledgerState.cooledCategories || new Set();
     const lastSeen = ledgerState.categoryLastSeen || new Map();
-    const recentEndings = (ledgerState.recentModuleEndings?.get?.(mode)) || [];
+    const recentEndingsMap = ledgerState.recentModuleEndings?.get?.(mode);
+    const recentTensions = ledgerState.recentTensions || new Map();
+
+    const tier1 = pool.filter(c => cats[c] && !usedCategoriesToday.has(c) && !cooled.has(c));
+    const tier2 = allCatIds.filter(c => (cats[c].preferredModes || []).includes(mode) && !usedCategoriesToday.has(c) && !cooled.has(c));
+    const tier3 = pool.filter(c => cats[c] && !usedCategoriesToday.has(c));
+    const fallbackPool = allCatIds.filter(c => !usedCategoriesToday.has(c));
 
     let topicCategory = '';
-    if (manualTopic) {
-      topicCategory = inferTopicCategory(manualTopic, 'everyday_social');
-      if (topicCategory) usedCategoriesToday.add(topicCategory);
+    if (tier1.length || tier2.length) {
+      const chosenPool = tier1.length ? tier1 : tier2;
+      topicCategory = pickWeighted(chosenPool, c => {
+        const base = cats[c]?.weight ?? 1.0;
+        const daysAgo = lastSeen.get(c);
+        const lruMult = daysAgo === undefined ? 1.8 : Math.min(1.8, 0.7 + daysAgo * 0.15);
+        const affinityMult = (domainAffinityHint && (cats[c]?.domainAffinity || []).includes(domainAffinityHint)) ? 1.3 : 1.0;
+        return base * lruMult * affinityMult;
+      }, rng);
     } else {
-      const tier1 = pool.filter(c => cats[c] && !usedCategoriesToday.has(c) && !cooled.has(c));
-      const tier2 = allCatIds.filter(c => (cats[c].preferredModes || []).includes(mode) && !usedCategoriesToday.has(c) && !cooled.has(c));
-      const tier3 = pool.filter(c => cats[c] && !usedCategoriesToday.has(c));
-      const tier4 = allCatIds.filter(c => !usedCategoriesToday.has(c));
-      const chosenPool = tier1.length ? tier1 : (tier2.length ? tier2 : (tier3.length ? tier3 : (tier4.length ? tier4 : allCatIds)));
-      if (tier1.length === 0 && tier2.length === 0 && tier3.length) {
-        const sorted = [...tier3].sort((a, b) => (lastSeen.get(b) ?? 999) - (lastSeen.get(a) ?? 999));
-        topicCategory = sorted[0];
-      } else {
-        topicCategory = pickWeighted(chosenPool, c => {
-          const base = cats[c]?.weight ?? 1.0;
-          const daysAgo = lastSeen.get(c);
-          const lruMult = daysAgo === undefined ? 1.8 : Math.min(1.8, 0.7 + daysAgo * 0.15);
-          const affinityMult = (domainAffinityHint && (cats[c]?.domainAffinity || []).includes(domainAffinityHint)) ? 1.3 : 1.0;
-          return base * lruMult * affinityMult;
-        }, rng);
-      }
-      if (topicCategory) usedCategoriesToday.add(topicCategory);
+      const degPool = tier3.length ? tier3 : (fallbackPool.length ? fallbackPool : allCatIds);
+      const ratioOf = (c) => {
+        const daysAgo = lastSeen.get(c);
+        const cd = cats[c]?.cooldownDays ?? 2;
+        return daysAgo === undefined ? 999 : (daysAgo / cd);
+      };
+      const maxRatio = Math.max(...degPool.map(ratioOf));
+      const best = degPool.filter(c => Math.abs(ratioOf(c) - maxRatio) < 1e-6);
+      topicCategory = best[Math.floor(rng() * best.length)] || degPool[0];
     }
+    if (topicCategory) usedCategoriesToday.add(topicCategory);
 
     const catMeta = cats[topicCategory] || { labelZh: topicCategory, hookDirectionZh: '', bannedClichesZh: [] };
     const tAll = (SHARED_MATRIX.TENSION_ENGINES || []).filter(t => (t.compatibleModes || []).includes(mode) && !(t.incompatibleCategories || []).includes(topicCategory));
-    const tFresh = tAll.filter(t => !usedTensionsToday.has(t.id));
-    const tension = pickWeighted(tFresh.length ? tFresh : (tAll.length ? tAll : SHARED_MATRIX.TENSION_ENGINES), () => 1, rng);
+    const tNotToday = tAll.filter(t => !usedTensionsToday.has(t.id));
+    const tNotYesterday = tNotToday.filter(t => {
+      const d = recentTensions.get(t.id);
+      return d === undefined || d >= 2;
+    });
+    const tPool = tNotYesterday.length ? tNotYesterday : (tNotToday.length ? tNotToday : (tAll.length ? tAll : SHARED_MATRIX.TENSION_ENGINES));
+    const tension = pickWeighted(tPool, t => {
+      const base = t.weight ?? 1.0;
+      const d = recentTensions.get(t.id);
+      const lru = d === undefined ? 1.5 : Math.min(1.5, 0.4 + d * 0.25);
+      return base * lru;
+    }, rng);
     if (tension) usedTensionsToday.add(tension.id);
 
-    const eAllowed = getAllowedEndingsForConflict(conflictObj, mode);
-    const eTier1 = eAllowed.filter(e => !usedEndingsToday.has(e.id) && !recentEndings.includes(e.id));
-    const eTier2 = eAllowed.filter(e => !usedEndingsToday.has(e.id));
-    const ending = pickWeighted(eTier1.length ? eTier1 : (eTier2.length ? eTier2 : eAllowed), e => e.weight ?? 1, rng);
+    const eAllowed = getAllowedEndingsForTension(tension, mode);
+    const eNotToday = eAllowed.filter(e => !usedEndingsToday.has(e.id));
+    const ePool = eNotToday.length ? eNotToday : eAllowed;
+    const ending = pickWeighted(ePool, e => {
+      const base = e.weight ?? 1.0;
+      const d = recentEndingsMap instanceof Map ? recentEndingsMap.get(e.id) : undefined;
+      const lru = d === undefined ? 1.8 : (d <= 1 ? 0.35 : Math.min(1.8, 0.7 + d * 0.2));
+      return base * lru;
+    }, rng);
     if (ending) usedEndingsToday.add(ending.id);
 
     return {
@@ -756,6 +836,7 @@
   Object.assign(SHARED_MATRIX, {
     parseUtcDateMs,
     inferTopicCategory,
+    getAllowedEndingsForTension,
     getAllowedEndingsForConflict,
     buildCooledCategories,
     buildRecentTabooHooks,

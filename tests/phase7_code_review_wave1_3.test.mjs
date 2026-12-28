@@ -588,16 +588,17 @@ test('Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, d
     dueChunks: ['draw the line at'],
     targetErrors: [{ e_id: 'E-1', grammar_id: 'G19', kind: 'grammar', wrong_en: 'If we had more staff now, we finished on time.', correct_en: 'If we had more staff now, we would finish on time.' }],
     reading: [
-      { slot: 'R1', track: 'DAILY', level: 'B2', topicAngle: 'Scope creep', narrativeConflict: 'Speed vs quality', brief: 'R1 brief', avoidTitles: [], targetGrammar: { id: 'G10', title: '主詞動詞一致' } },
-      { slot: 'R2', track: 'IELTS', level: 'C1', topicAngle: 'Remote tax rules', narrativeConflict: 'Local vs global tax base', brief: 'R2 brief', avoidTitles: [], targetGrammar: { id: 'G21', title: '名詞化與資訊壓縮' } }
+      { slot: 'R1', track: 'DAILY', level: 'B2', topicAngle: 'Scope creep', tensionEngine: 'forced_choice', tensionLabelZh: '非此即彼的零和選擇', tensionRuleZh: 'Speed vs quality', brief: 'R1 brief', avoidTitles: [], targetGrammar: { id: 'G10', title: '主詞動詞一致' } },
+      { slot: 'R2', track: 'IELTS', level: 'C1', topicAngle: 'Remote tax rules', brief: 'R2 brief', avoidTitles: [], targetGrammar: { id: 'G21', title: '名詞化與資訊壓縮' } }
     ],
     listening: [
-      { slot: 'L1', track: 'TOEIC', level: 'B2', topicAngle: 'Late delivery penalty', narrativeConflict: 'Waiving fee vs keeping vendor', brief: 'L1 brief', vibe: 'Crisp negotiation', accentPair: { label: 'US + GB', locales: ['en-US', 'en-GB'] }, speakers: ['Evan', 'Priya'], settingCity: 'London', persona: 'Buyer + Vendor', positiveIdiomCandidates: ['meet halfway'], rhythmPlan: ['open', 'push'], avoidTitles: [], targetGrammar: { id: 'G10', title: '主詞動詞一致' } },
-      { slot: 'L2', track: 'CASUAL', level: 'B2+', topicAngle: 'Cutting feature scope', narrativeConflict: 'Launch date vs polish', brief: 'L2 brief', vibe: 'Candid sprint chat', accentPair: { label: 'AU + US', locales: ['en-AU', 'en-US'] }, speakers: ['Liam', 'Zoe'], settingCity: 'Sydney', persona: 'PM + Tech Lead', positiveIdiomCandidates: ['push back on'], rhythmPlan: ['open', 'pivot'], avoidTitles: [], targetGrammar: { id: 'G18', title: '分詞構句與精簡子句' } }
+      { slot: 'L1', track: 'TOEIC', level: 'B2', topicAngle: 'Late delivery penalty', brief: 'L1 brief', vibe: 'Crisp negotiation', accentPair: { label: 'US + GB', locales: ['en-US', 'en-GB'] }, speakers: ['Evan', 'Priya'], settingCity: 'London', persona: 'Buyer + Vendor', positiveIdiomCandidates: ['meet halfway'], rhythmPlan: ['open', 'push'], avoidTitles: [], targetGrammar: { id: 'G10', title: '主詞動詞一致' } },
+      { slot: 'L2', track: 'CASUAL', level: 'B2+', topicAngle: 'Cutting feature scope', brief: 'L2 brief', vibe: 'Candid sprint chat', accentPair: { label: 'AU + US', locales: ['en-AU', 'en-US'] }, speakers: ['Liam', 'Zoe'], settingCity: 'Sydney', persona: 'PM + Tech Lead', positiveIdiomCandidates: ['push back on'], rhythmPlan: ['open', 'pivot'], avoidTitles: [], targetGrammar: { id: 'G18', title: '分詞構句與精簡子句' } }
     ],
-    drama: { slot: 'D1', track: 'DRAMA', level: 'B2', topicAngle: 'Pitch deck rewrite at midnight', narrativeConflict: 'Perfectionism vs sleep', brief: 'D1 brief', vibe: 'Late-night banter', settingCity: 'Toronto', accentPair: { label: 'CA + US', locales: ['en-US', 'en-US'] }, speakers: ['Noah', 'Maya'], persona: 'Startup cofounders', positiveIdiomCandidates: ['call it a night'], rhythmPlan: ['hook', 'snap'], avoidTitles: [], targetGrammar: { id: 'G10', title: '主詞動詞一致' } }
+    drama: { slot: 'D1', track: 'DRAMA', level: 'B2', topicAngle: 'Pitch deck rewrite at midnight', brief: 'D1 brief', vibe: 'Late-night banter', settingCity: 'Toronto', accentPair: { label: 'CA + US', locales: ['en-US', 'en-US'] }, speakers: ['Noah', 'Maya'], persona: 'Startup cofounders', positiveIdiomCandidates: ['call it a night'], rhythmPlan: ['hook', 'snap'], avoidTitles: [], targetGrammar: { id: 'G10', title: '主詞動詞一致' } }
   });
-  assert.ok(dailyMd.includes('Narrative Tension / Conflict Frame: Speed vs quality'));
+  assert.ok(dailyMd.includes('Tension Engine: [forced_choice] 非此即彼的零和選擇 — Speed vs quality'));
+  assert.equal(dailyMd.includes('Narrative Tension / Conflict Frame'), false);
   assert.ok(dailyMd.includes('1v1 TUTOR FEW-SHOT'));
   assert.ok(dailyMd.includes('real_life_uses'));
   assert.ok(dailyMd.includes('8 dialogue turns'));

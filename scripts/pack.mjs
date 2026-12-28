@@ -94,6 +94,9 @@ if (stateArg) {
 if (tierArg) {
   lotteryArgs.push('--tier', tierArg);
 }
+if (args.includes('--overwrite')) {
+  lotteryArgs.push('--overwrite');
+}
 
 execFileSync(process.execPath, lotteryArgs, { cwd: ROOT, stdio: 'inherit' });
 

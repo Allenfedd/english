@@ -81,15 +81,11 @@ const NAME_POOL = SHARED_MATRIX.NAME_POOL || [];
 const TEMPERAMENT_PAIRS = SHARED_MATRIX.TEMPERAMENT_PAIRS || [];
 const PERSONA_ARCHETYPES = SHARED_MATRIX.PERSONA_ARCHETYPES || {};
 const SCENARIO_FRAMES = SHARED_MATRIX.SCENARIO_FRAMES || [];
-const TURN_RHYTHM_BLUEPRINTS = SHARED_MATRIX.TURN_RHYTHM_BLUEPRINTS || [];
-const TOPIC_DOMAINS = SHARED_MATRIX.TOPIC_DOMAINS || {};
 const TOPIC_CATEGORIES = SHARED_MATRIX.TOPIC_CATEGORIES || {};
 const MODULE_CATEGORY_POOLS = SHARED_MATRIX.MODULE_CATEGORY_POOLS || {};
-const NARRATIVE_CONFLICTS = SHARED_MATRIX.NARRATIVE_CONFLICTS || {};
 const SHARPNESS_ANCHORS = SHARED_MATRIX.SHARPNESS_ANCHORS || [];
-const VIBE_FILTERS = SHARED_MATRIX.VIBE_FILTERS || [];
 export const {
-  parseUtcDateMs, inferTopicCategory, getAllowedEndingsForConflict,
+  parseUtcDateMs, inferTopicCategory, getAllowedEndingsForTension, getAllowedEndingsForConflict,
   buildCooledCategories, buildRecentTabooHooks, pickWeighted, pickDailyTopicSlot
 } = SHARED_MATRIX;
 
@@ -117,16 +113,22 @@ function resolveAccentAndCity(baseAccent, sameRegion = false, recentCities = new
   return { accentPair, settingCity };
 }
 
-function pickCombinatorialPersona(domainHint, usedSet) {
-  const matchingFrames = SCENARIO_FRAMES.filter(f => !domainHint || f.domain === domainHint);
-  const framePool = matchingFrames.length ? matchingFrames : SCENARIO_FRAMES;
+export function pickCombinatorialPersona(domainHint, usedSet = new Set(), categoryHint = '', rng = Math.random) {
+  const catFrames = (categoryHint && categoryHint !== 'custom')
+    ? SCENARIO_FRAMES.filter(f => Array.isArray(f.categories) && f.categories.includes(categoryHint))
+    : [];
+  const domFrames = domainHint ? SCENARIO_FRAMES.filter(f => f.domain === domainHint) : [];
+  const catDomFrames = domainHint ? catFrames.filter(f => f.domain === domainHint) : [];
+  const framePool = catFrames.length
+    ? (catDomFrames.length && rng() < 0.6 ? catDomFrames : catFrames)
+    : (domFrames.length ? domFrames : SCENARIO_FRAMES);
   for (let attempt = 0; attempt < 25; attempt++) {
-    const frame = framePool[Math.floor(Math.random() * framePool.length)];
-    const rAKey = frame.roleA[Math.floor(Math.random() * frame.roleA.length)];
-    const rBKey = frame.roleB[Math.floor(Math.random() * frame.roleB.length)];
+    const frame = framePool[Math.floor(rng() * framePool.length)];
+    const rAKey = frame.roleA[Math.floor(rng() * frame.roleA.length)];
+    const rBKey = frame.roleB[Math.floor(rng() * frame.roleB.length)];
     if (rAKey === rBKey) continue;
-    const tPair = TEMPERAMENT_PAIRS[Math.floor(Math.random() * TEMPERAMENT_PAIRS.length)];
-    const flipTemp = Math.random() < 0.5;
+    const tPair = TEMPERAMENT_PAIRS[Math.floor(rng() * TEMPERAMENT_PAIRS.length)];
+    const flipTemp = rng() < 0.5;
     const tA = flipTemp ? tPair[0] : tPair[1];
     const tB = flipTemp ? tPair[1] : tPair[0];
     const roleA = PERSONA_ARCHETYPES[rAKey] || rAKey;
@@ -134,18 +136,15 @@ function pickCombinatorialPersona(domainHint, usedSet) {
     const candidate = `${roleA}（${tA}） vs. ${roleB}（${tB}）`;
     if (!usedSet.has(candidate)) {
       usedSet.add(candidate);
-      return { persona: candidate, sameRegion: !!frame.sameRegion, domain: frame.domain || domainHint || 'slang' };
+      return { persona: candidate, sameRegion: !!frame.sameRegion, domain: frame.domain || domainHint || 'slang', frameCategories: frame.categories || [] };
     }
   }
   return {
     persona: '資深工程師（35–42歲｜講話直接不繞彎） vs. 新創 PM（28–34歲｜比較禮貌委婉）',
     sameRegion: false,
-    domain: domainHint || 'workplace'
+    domain: domainHint || 'workplace',
+    frameCategories: []
   };
-}
-
-function pickRhythmPlan() {
-  return TURN_RHYTHM_BLUEPRINTS[Math.floor(Math.random() * TURN_RHYTHM_BLUEPRINTS.length)];
 }
 
 function pickRandom(arr, count = 1) {
@@ -319,8 +318,8 @@ export function decideStrategyFlashDay(ledger, todayStr) {
   return !tooClose;
 }
 
-function ingestBackupIntoLedger(ledger, backupPath) {
-  const backup = readJsonSafe(backupPath, null);
+export function ingestBackupIntoLedger(ledger, backupPath) {
+  const backup = typeof backupPath === 'string' ? readJsonSafe(backupPath, null) : backupPath;
   if (!backup) return;
   ingestStatePayloadIntoLedger(ledger, {
     words: backup.words,
@@ -329,10 +328,22 @@ function ingestBackupIntoLedger(ledger, backupPath) {
   });
   const gh = backup._vaults?.dt_gen_history || backup.genHistory;
   if (gh && typeof gh === 'object') {
+    if (!ledger.recentHistory || typeof ledger.recentHistory !== 'object') {
+      ledger.recentHistory = { reading: [], listening: [], drama: [] };
+    }
     ['reading', 'listening', 'drama'].forEach(mod => {
-      if (Array.isArray(gh[mod]) && gh[mod].length) {
-        ledger.recentHistory[mod] = gh[mod].slice(0, 20);
+      if (!Array.isArray(gh[mod]) || !gh[mod].length) return;
+      const existing = Array.isArray(ledger.recentHistory[mod]) ? ledger.recentHistory[mod] : [];
+      const keyOf = (x) => `${x?.savedAt || ''}|${String(x?.topic || x?.title || x?.topic_hook || x?.topic_angle || '').toLowerCase().trim()}`;
+      const seen = new Set(existing.map(keyOf));
+      const merged = [...existing];
+      for (const item of gh[mod]) {
+        const k = keyOf(item);
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        merged.push(item);
       }
+      ledger.recentHistory[mod] = merged.slice(0, 60);
     });
   }
 }
@@ -473,21 +484,19 @@ function main() {
     ? activeUnit.grammarIds.slice(0, 4).map((id, i) => resolveGrammarById(id, grammarPool[i % grammarPool.length]))
     : pickRandom(grammarPool, 4);
 
+  const isOverwrite = args.includes('--overwrite');
+  const ignoreDate = isOverwrite ? today : '';
   const recentAllChars = new Set();
   const recentPersonas = new Set();
   const recentCities = new Set();
-  const recentVibes = new Set();
-  const recentAngles = new Set();
   const recentIdioms = new Set();
   const recentTitles = { reading: [], listening: [], drama: [] };
   ['reading', 'listening', 'drama'].forEach(mod => {
     const list = (ledger.recentHistory?.[mod] || []).slice(0, 8);
     list.forEach(item => {
       if (item?.topic) recentTitles[mod].push(item.topic);
-      if (item?.topic_angle) recentAngles.add(item.topic_angle);
       if (item?.persona_dynamic) recentPersonas.add(item.persona_dynamic);
       if (item?.setting_city) recentCities.add(item.setting_city);
-      if (item?.vibe) recentVibes.add(item.vibe);
       (item?.characters || []).forEach(c => recentAllChars.add(c));
       (item?.regional_idioms || []).forEach(idExpr => recentIdioms.add(String(idExpr).replace(/\s*\([^)]*\)\s*$/, '').trim()));
     });
@@ -499,35 +508,11 @@ function main() {
 
   const dramaDomain = (activeUnit && activeUnit.dramaDomain) || pickRandom(['slang', 'workplace', 'culture'], 1)[0];
   const usedPersonas = new Set(recentPersonas);
-  const personas = [
-    pickCombinatorialPersona('workplace', usedPersonas),
-    pickCombinatorialPersona('slang', usedPersonas),
-    pickCombinatorialPersona(dramaDomain, usedPersonas)
-  ];
 
   const listen1BaseAccent = (activeUnit && examAccents.find(a => a.id === activeUnit.l1AccentId)) || pickRandom(examAccents, 1)[0];
   const listen2BaseAccent = (activeUnit && casualAccents.find(a => a.id === activeUnit.l2AccentId && a.id !== listen1BaseAccent.id))
     || pickRandom(casualAccents.filter(a => a.id !== listen1BaseAccent.id), 1)[0];
   const dramaBaseAccent = (activeUnit && casualAccents.find(a => a.id === activeUnit.dramaAccentId)) || pickRandom(casualAccents, 1)[0];
-
-  const l1Resolved = resolveAccentAndCity(listen1BaseAccent, personas[0].sameRegion, recentCities);
-  const l2Resolved = resolveAccentAndCity(listen2BaseAccent, personas[1].sameRegion, recentCities);
-  const d1Resolved = resolveAccentAndCity(dramaBaseAccent, personas[2].sameRegion, recentCities);
-
-  const pickFreshTopic = (domainPool) => {
-    const fresh = domainPool.filter(t => !recentAngles.has(t));
-    const chosen = pickRandom(fresh.length ? fresh : domainPool, 1)[0];
-    recentAngles.add(chosen);
-    return chosen;
-  };
-
-  const pickVibeLabel = () => {
-    const fresh = VIBE_FILTERS.filter(v => !recentVibes.has(v.label) && !recentVibes.has(v.id));
-    const v = pickRandom(fresh.length ? fresh : VIBE_FILTERS, 1)[0];
-    const lbl = v?.label || String(v || '');
-    recentVibes.add(lbl);
-    return lbl;
-  };
 
   const getIdiomsForLocales = (locales) => {
     const pool = Array.from(new Set(locales)).flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => ({ raw: expr, label: `${expr} (${loc})` })));
@@ -539,25 +524,17 @@ function main() {
     });
   };
 
-  const usedConflicts = new Set();
   const usedCategoriesToday = new Set();
   const usedEndingsToday = new Set();
   const usedTensionsToday = new Set();
-  const ledgerState = buildCooledCategories(ledger, today);
-  const recentTabooHooks = buildRecentTabooHooks(ledger, today);
-  const pickNarrativeConflict = (kind) => {
-    const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
-    if (!pool.length) return '';
-    const fresh = pool.filter(c => !usedConflicts.has(c));
-    const chosen = pickRandom(fresh.length ? fresh : pool, 1)[0] || '';
-    if (chosen) usedConflicts.add(chosen);
-    return chosen;
-  };
-  const drawSlot = (mode, poolKey, conflictObj, extra = {}) => pickDailyTopicSlot({
-    mode, pool: MODULE_CATEGORY_POOLS[poolKey] || [], conflictObj, ledgerState,
+  const ledgerState = buildCooledCategories(ledger, today, { ignoreDate });
+  const recentTabooHooks = buildRecentTabooHooks(ledger, today, { ignoreDate });
+  const drawSlot = (mode, poolKey, extra = {}) => pickDailyTopicSlot({
+    mode, pool: MODULE_CATEGORY_POOLS[poolKey] || [], ledgerState,
     usedCategoriesToday, usedEndingsToday, usedTensionsToday, ...extra
   });
   const toAngle = (sl, manual) => manual || `${sl.categoryLabelZh}（由 AI 動態生成具體鉤子）`;
+  const joinMeta = (...parts) => parts.filter(Boolean).join(' · ');
 
   if (isWeekend) {
     const wkLevels = getWeekendLevelsForTier(difficultyTier);
@@ -566,10 +543,10 @@ function main() {
     const listenType = listenRoll < 0.34 ? 'ielts_monologue' : (listenRoll < 0.67 ? 'ielts_long' : 'toeic_sets');
     const weekendNews = Math.random() < 0.35;
     const weekReviewWords = buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
-    const wrCf = customTopic ? '' : pickNarrativeConflict('reading');
-    const wlCf = customTopic ? '' : pickNarrativeConflict('listening');
-    const wrSlot = drawSlot('reading', 'R2_IELTS', wrCf, { manualTopic: customTopic });
-    const wlSlot = drawSlot('listening', 'L1_TOEIC', wlCf, { manualTopic: customTopic });
+    const wrSlot = drawSlot('reading', 'R2_IELTS', { manualTopic: customTopic });
+    const wlSlot = drawSlot('listening', 'L1_TOEIC', { manualTopic: customTopic });
+    const wlPersona = pickCombinatorialPersona('workplace', usedPersonas, customTopic ? '' : wlSlot.topicCategory);
+    const wlResolved = resolveAccentAndCity(listen1BaseAccent, wlPersona.sameRegion, recentCities);
     const weekendSeed = {
       mode: 'weekend',
       date: today,
@@ -587,20 +564,19 @@ function main() {
         useNews: customTopic ? false : weekendNews, ...(customTopic ? { customTopic } : {}),
         topicAngle: toAngle(wrSlot, customTopic), topicCategory: wrSlot.topicCategory,
         tensionEngine: wrSlot.tensionEngine, endingVariant: wrSlot.endingVariant,
-        narrativeConflict: wrCf, targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.reading.slice(0, 6)
+        targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.reading.slice(0, 6)
       },
       longListening: {
         slot: 'W_LISTEN', examType: listenType, level: wkLevels.listening,
-        accentPair: l1Resolved.accentPair, settingCity: customTopic ? '' : l1Resolved.settingCity,
+        accentPair: wlResolved.accentPair, settingCity: customTopic ? '' : wlResolved.settingCity,
         speakers: listenType === 'ielts_monologue' ? [names[0]] : [names[0], names[1], names[2]],
-        persona: customTopic ? '' : personas[0].persona,
-        cultureCues: customTopic ? [] : [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
-        vibe: customTopic ? '' : pickVibeLabel(),
-        positiveIdiomCandidates: customTopic ? [] : getIdiomsForLocales(l1Resolved.accentPair.locales),
+        persona: customTopic ? '' : wlPersona.persona,
+        cultureCues: customTopic ? [] : [getCultureCue(wlResolved.accentPair.locales[0]), getCultureCue(wlResolved.accentPair.locales[1])],
+        positiveIdiomCandidates: customTopic ? [] : getIdiomsForLocales(wlResolved.accentPair.locales),
         ...(customTopic ? { customTopic } : {}),
         topicAngle: toAngle(wlSlot, customTopic), topicCategory: wlSlot.topicCategory,
         tensionEngine: wlSlot.tensionEngine, endingVariant: wlSlot.endingVariant,
-        narrativeConflict: wlCf, targetGrammar: pickedGrammar[1], avoidTitles: recentTitles.listening.slice(0, 6)
+        targetGrammar: pickedGrammar[1], avoidTitles: recentTitles.listening.slice(0, 6)
       }
     };
     fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(weekendSeed, null, 2));
@@ -616,22 +592,26 @@ function main() {
   const r1UseNews = customTopic ? false : newsRoll < 0.15;
   const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
 
-  const r1Cf = customTopic ? '' : pickNarrativeConflict('reading');
-  const r2Cf = pickNarrativeConflict('reading');
-  const l1Cf = pickNarrativeConflict('listening');
-  const l2Cf = pickNarrativeConflict('listening');
-  const d1Cf = pickNarrativeConflict('drama');
-  const r1S = drawSlot('reading', 'R1_DAILY', r1Cf, { manualTopic: customTopic });
-  const r2S = drawSlot('reading', 'R2_IELTS', r2Cf);
-  const l1S = drawSlot('listening', 'L1_TOEIC', l1Cf);
-  const l2S = drawSlot('listening', 'L2_CASUAL', l2Cf);
-  const d1S = drawSlot('drama', 'D1_DRAMA', d1Cf, { domainAffinityHint: dramaDomain });
-  const slotFields = (s, cf, manual) => ({
+  // Draw categories FIRST, then match category-compatible personas and accents
+  const r1S = drawSlot('reading', 'R1_DAILY', { manualTopic: customTopic });
+  const r2S = drawSlot('reading', 'R2_IELTS');
+  const l1S = drawSlot('listening', 'L1_TOEIC');
+  const l2S = drawSlot('listening', 'L2_CASUAL');
+  const d1S = drawSlot('drama', 'D1_DRAMA', { domainAffinityHint: dramaDomain });
+  const personas = [
+    pickCombinatorialPersona('workplace', usedPersonas, l1S.topicCategory),
+    pickCombinatorialPersona('slang', usedPersonas, l2S.topicCategory),
+    pickCombinatorialPersona(dramaDomain, usedPersonas, d1S.topicCategory)
+  ];
+  const l1Resolved = resolveAccentAndCity(listen1BaseAccent, personas[0].sameRegion, recentCities);
+  const l2Resolved = resolveAccentAndCity(listen2BaseAccent, personas[1].sameRegion, recentCities);
+  const d1Resolved = resolveAccentAndCity(dramaBaseAccent, personas[2].sameRegion, recentCities);
+  const slotFields = (s, manual) => ({
     topicCategory: s.topicCategory, categoryLabelZh: s.categoryLabelZh,
     hookDirectionZh: s.hookDirectionZh, bannedClichesZh: s.bannedClichesZh,
     tensionEngine: s.tensionEngine, tensionLabelZh: s.tensionLabelZh, tensionRuleZh: s.tensionRuleZh,
     endingVariant: s.endingVariant, endingLabelZh: s.endingLabelZh, endingRuleZh: s.endingRuleZh,
-    topicAngle: toAngle(s, manual), narrativeConflict: cf
+    topicAngle: toAngle(s, manual)
   });
 
   const waveLvl = activeUnit?.r1Level && activeUnit?.r2Level
@@ -658,50 +638,50 @@ function main() {
         slot: 'R1', track: 'DAILY', level: waveLvl.r1, domain: 'culture',
         useNews: r1UseNews, ...(customTopic ? { customTopic } : {}),
         newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
-        ...slotFields(r1S, r1Cf, customTopic),
+        ...slotFields(r1S, customTopic),
         targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[${customTopic ? '自訂' : r1S.categoryLabelZh}] ${r1UseNews ? '近 7–14 天國際新聞' : r1S.categoryLabelZh}（${r1S.tensionLabelZh} · ${r1S.endingLabelZh} · ${pickedGrammar[0].id} · ${waveLvl.r1}）`
+        brief: `[${customTopic ? '自訂' : r1S.categoryLabelZh}] ${r1UseNews ? '近 7–14 天國際新聞' : (customTopic || r1S.categoryLabelZh)}（${joinMeta(r1S.tensionLabelZh, r1S.endingLabelZh, pickedGrammar[0].id, waveLvl.r1)}）`
       },
       {
         slot: 'R2', track: 'IELTS', level: waveLvl.r2, domain: 'culture',
         useNews: r2UseNews,
         newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
-        ...slotFields(r2S, r2Cf),
+        ...slotFields(r2S),
         targetGrammar: pickedGrammar[1], avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[${r2S.categoryLabelZh}] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2S.categoryLabelZh}（${r2S.tensionLabelZh} · ${r2S.endingLabelZh} · ${pickedGrammar[1].id} · ${waveLvl.r2}）`
+        brief: `[${r2S.categoryLabelZh}] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2S.categoryLabelZh}（${joinMeta(r2S.tensionLabelZh, r2S.endingLabelZh, pickedGrammar[1].id, waveLvl.r2)}）`
       }
     ],
     listening: [
       {
-        slot: 'L1', track: 'TOEIC', level: adLvl.l1, domain: 'workplace',
-        ...slotFields(l1S, l1Cf),
+        slot: 'L1', track: 'TOEIC', level: adLvl.l1, domain: personas[0].domain,
+        ...slotFields(l1S),
         accentPair: l1Resolved.accentPair, settingCity: l1Resolved.settingCity,
         speakers: [names[0], names[1]], persona: personas[0].persona,
         cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
-        vibe: pickVibeLabel(), positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
-        targetGrammar: pickedGrammar[2], avoidTitles: recentTitles.listening.slice(0, 5), rhythmPlan: pickRhythmPlan(),
-        brief: `[${l1S.categoryLabelZh}] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona} ｜ ${l1S.tensionLabelZh} → ${l1S.endingLabelZh}（${adLvl.l1}）`
+        positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
+        targetGrammar: pickedGrammar[2], avoidTitles: recentTitles.listening.slice(0, 5),
+        brief: `[${l1S.categoryLabelZh}] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona}${l1S.tensionLabelZh || l1S.endingLabelZh ? ` ｜ ${[l1S.tensionLabelZh, l1S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.l1}）`
       },
       {
-        slot: 'L2', track: 'CASUAL', level: adLvl.l2, domain: 'slang',
-        ...slotFields(l2S, l2Cf),
+        slot: 'L2', track: 'CASUAL', level: adLvl.l2, domain: personas[1].domain,
+        ...slotFields(l2S),
         accentPair: l2Resolved.accentPair, settingCity: l2Resolved.settingCity,
         speakers: [names[2], names[3]], persona: personas[1].persona,
         cultureCues: [getCultureCue(l2Resolved.accentPair.locales[0]), getCultureCue(l2Resolved.accentPair.locales[1])],
-        vibe: pickVibeLabel(), positiveIdiomCandidates: getIdiomsForLocales(l2Resolved.accentPair.locales),
-        targetGrammar: pickedGrammar[3], avoidTitles: recentTitles.listening.slice(0, 5), rhythmPlan: pickRhythmPlan(),
-        brief: `[${l2S.categoryLabelZh}] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona} ｜ ${l2S.tensionLabelZh} → ${l2S.endingLabelZh}（${adLvl.l2}）`
+        positiveIdiomCandidates: getIdiomsForLocales(l2Resolved.accentPair.locales),
+        targetGrammar: pickedGrammar[3], avoidTitles: recentTitles.listening.slice(0, 5),
+        brief: `[${l2S.categoryLabelZh}] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona}${l2S.tensionLabelZh || l2S.endingLabelZh ? ` ｜ ${[l2S.tensionLabelZh, l2S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.l2}）`
       }
     ],
     drama: {
-      slot: 'D1', track: '實境／高張力微短劇', level: adLvl.d1, domain: dramaDomain,
-      ...slotFields(d1S, d1Cf),
+      slot: 'D1', track: '實境／高張力微短劇', level: adLvl.d1, domain: personas[2].domain,
+      ...slotFields(d1S),
       accentPair: d1Resolved.accentPair, settingCity: d1Resolved.settingCity,
       speakers: [names[4], names[5]], persona: personas[2].persona,
       cultureCues: [getCultureCue(d1Resolved.accentPair.locales[0]), getCultureCue(d1Resolved.accentPair.locales[1])],
-      vibe: pickVibeLabel(), positiveIdiomCandidates: getIdiomsForLocales(d1Resolved.accentPair.locales),
-      targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.drama.slice(0, 5), rhythmPlan: pickRhythmPlan(),
-      brief: `[${d1S.categoryLabelZh}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona} ｜ ${d1S.tensionLabelZh} → ${d1S.endingLabelZh}（${adLvl.d1}）`
+      positiveIdiomCandidates: getIdiomsForLocales(d1Resolved.accentPair.locales),
+      targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.drama.slice(0, 5),
+      brief: `[${d1S.categoryLabelZh}] ${d1Resolved.accentPair.label}（${d1Resolved.settingCity}） ｜ ${personas[2].persona}${d1S.tensionLabelZh || d1S.endingLabelZh ? ` ｜ ${[d1S.tensionLabelZh, d1S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.d1}）`
     },
     strategyWeek: ledger.strategyWeek || { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
     strategyFlashDay: decideStrategyFlashDay(ledger, today),
@@ -762,16 +742,20 @@ function buildPromptMarkdown(seed) {
     TOEIC: 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
   };
 
-  const resolveConflictLine = (item, kind, idx = 0) => {
-    if (item?.customTopic) return '';
-    const cm = item?.topicCategory ? TOPIC_CATEGORIES[item.topicCategory] : null;
+  const resolveConflictLine = (item) => {
+    if (item?.customTopic || item?.topicCategory === 'custom') return '';
+    const cm = (item?.topicCategory && TOPIC_CATEGORIES[item.topicCategory]) ? TOPIC_CATEGORIES[item.topicCategory] : null;
     const cat = item?.topicCategory ? `\n- Category: [${item.topicCategory}] ${item.categoryLabelZh || cm?.labelZh || item.topicCategory}` : '';
-    const hDir = (item?.hookDirectionZh || cm?.hookDirectionZh) ? `\n- Hook Direction: ${item.hookDirectionZh || cm.hookDirectionZh}${(item?.bannedClichesZh || cm?.bannedClichesZh || []).length ? ` (Avoid clichés: ${(item.bannedClichesZh || cm.bannedClichesZh).join('、')})` : ''}` : '';
+    const hDir = (item?.hookDirectionZh || cm?.hookDirectionZh) ? `\n- Hook Direction (括號內例子均視為已用過，僅校準具體度，嚴禁模仿或換皮): ${item.hookDirectionZh || cm.hookDirectionZh}${(item?.bannedClichesZh || cm?.bannedClichesZh || []).length ? ` (Avoid clichés: ${(item.bannedClichesZh || cm.bannedClichesZh).join('、')})` : ''}` : '';
     const tEng = item?.tensionEngine ? `\n- Tension Engine: [${item.tensionEngine}] ${item.tensionLabelZh || ''} — ${item.tensionRuleZh || ''}` : '';
-    const pool = Array.isArray(NARRATIVE_CONFLICTS[kind]) ? NARRATIVE_CONFLICTS[kind] : [];
-    const cf = item?.narrativeConflict || (pool.length ? pool[idx % pool.length] : '');
     const ev = item?.endingVariant ? `\n- Ending / Resolution Variant: [${item.endingVariant}] ${item.endingLabelZh || ''} — ${item.endingRuleZh || ''}` : '';
-    return `${cat}${hDir}${tEng}${cf ? `\n- Narrative Tension / Conflict Frame: ${cf}` : ''}${ev}`;
+    return `${cat}${hDir}${tEng}${ev}`;
+  };
+
+  const neutralizeRegister = (reg) => {
+    if (reg === 'general_workplace') return 'general_natural';
+    if (reg === 'editorial_workplace') return 'editorial_nonfiction';
+    return reg || 'editorial_nonfiction';
   };
 
   const readingPrompts = seed.reading.map((r, idx) => {
@@ -779,8 +763,8 @@ function buildPromptMarkdown(seed) {
     const wordRange = Array.isArray(lSpec.wordRange) ? `${lSpec.wordRange[0]}-${lSpec.wordRange[1]}` : '350-480';
     const sentRange = Array.isArray(lSpec.sentenceWordsTarget) ? `${lSpec.sentenceWordsTarget[0]}-${lSpec.sentenceWordsTarget[1]}` : '15-24';
     const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
-    const conflictLine = resolveConflictLine(r, 'reading', idx);
-    const profileLine = `\n- CEFR Profile (from config.js): avg sentence length ~${sentRange} words · register \`${lSpec.register || 'editorial_workplace'}\` · max phrasal verbs ${lSpec.maxHighValuePhrasalVerbs ?? 4}`;
+    const conflictLine = resolveConflictLine(r);
+    const profileLine = `\n- CEFR Profile (from config.js): avg sentence length ~${sentRange} words · register \`${neutralizeRegister(lSpec.register)}\` · max phrasal verbs ${lSpec.maxHighValuePhrasalVerbs ?? 4}`;
     const focusBlock = r.customTopic
       ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${r.customTopic}". Do NOT invent unrelated cities or café dramas.`
       : '';
@@ -804,17 +788,19 @@ function buildPromptMarkdown(seed) {
   const listeningFormatMap = {
     TOEIC: 'Format: TOEIC Part 3 dialogue (4 segments, ~60-80 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).',
     IELTS: 'Format: IELTS Section 3 academic discussion (5 segments, ~65-90 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
-    CASUAL: 'Format: Authentic native speaker Casual Podcast / Daily Cafe Chat (4 natural podcast/cafe segments, ~45-55 words each, with 4-5 dictation blanks). Put key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, linking/idiom/nuance tips in xray_highlights ("trap" for reductions, "signpost" for transitions, "paraphrase" for idioms), and 2-3 MC questions in "toeic_questions" (0-based "answerIndex").'
+    CASUAL: 'Format: Authentic native speaker spoken dialogue (4 natural segments, ~45-55 words each, with 4-5 dictation blanks; let topic_hook, city, and personas decide the physical setting). Put key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, linking/idiom/nuance tips in xray_highlights ("trap" for reductions, "signpost" for transitions, "paraphrase" for idioms), and 2-3 MC questions in "toeic_questions" (0-based "answerIndex").'
   };
 
   const listeningPrompts = seed.listening.map((l, idx) => {
     const formatRule = listeningFormatMap[l.track] || listeningFormatMap.CASUAL;
-    const conflictLine = resolveConflictLine(l, 'listening', idx);
+    const conflictLine = resolveConflictLine(l);
     const cueParts = [
       l.cultureCues?.[0] ? `${l.speakers[0]} (${l.cultureCues[0]})` : '',
       l.cultureCues?.[1] ? `${l.speakers[1]} (${l.cultureCues[1]})` : ''
     ].filter(Boolean);
     const cueLine = cueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${cueParts.join(' | ')}` : '';
+    const vibeLine = l.vibe ? `\n- Vibe: ${l.vibe}` : '';
+    const rhythmLine = (Array.isArray(l.rhythmPlan) && l.rhythmPlan.length) ? `\n- Conversational Move Blueprint: ${l.rhythmPlan.join(' | ')}` : '';
     const assignedRw = slotRw[idx === 0 ? 'L1' : 'L2'] || [];
     const rwLine = assignedRw.length
       ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
@@ -822,48 +808,46 @@ function buildPromptMarkdown(seed) {
     return `### ${l.slot} (${l.track} · ${l.level})
 - Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
 - Setting / City: ${l.settingCity} (ground everyday details in this city naturally)
-- Persona Dynamic: ${l.persona}${cueLine}
-- Vibe: ${l.vibe}
+- Persona Dynamic: ${l.persona}${cueLine}${vibeLine}
 - Topic / Angle: ${l.topicAngle}${conflictLine}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
-- Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})
-- Conversational Move Blueprint: ${(l.rhythmPlan || []).join(' | ')}
+- Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})${rhythmLine}
 - Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}${rwLine}
 - Instruction:
   Generate a realistic ${l.track} listening dialogue (${l.level} level) between ${l.speakers[0]} and ${l.speakers[1]}.
   ${formatRule}
-  Ground in "${l.topicAngle}" (${l.persona}, ${l.vibe}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.`;
+  Ground in "${l.topicAngle}" (${l.persona}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.`;
   }).join('\n\n');
 
   const d = seed.drama;
   const dramaSpec = (d.level === 'B2' || d.level === 'B2+' || d.level === 'C1')
     ? { turns: '8', wordsRange: '130-170' }
     : { turns: '6', wordsRange: '80-110' };
-  const dramaConflictLine = resolveConflictLine(d, 'drama', 0);
+  const dramaConflictLine = resolveConflictLine(d);
   const dramaCueParts = [
     d.cultureCues?.[0] ? `${d.speakers[0]} (${d.cultureCues[0]})` : '',
     d.cultureCues?.[1] ? `${d.speakers[1]} (${d.cultureCues[1]})` : ''
   ].filter(Boolean);
   const dramaCueLine = dramaCueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${dramaCueParts.join(' | ')}` : '';
+  const dramaVibeLine = d.vibe ? `\n- Vibe: ${d.vibe}` : '';
+  const dramaRhythmLine = (Array.isArray(d.rhythmPlan) && d.rhythmPlan.length) ? `\n- Conversational Move Blueprint: ${d.rhythmPlan.join(' | ')}` : '';
   const dramaRwLine = slotRw.D1.length
     ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${slotRw.D1.join(', ')}`
     : '';
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
 - Setting / City: ${d.settingCity} (ground everyday details in this city naturally)
-- Persona Dynamic: ${d.persona}${dramaCueLine}
-- Vibe: ${d.vibe}
+- Persona Dynamic: ${d.persona}${dramaCueLine}${dramaVibeLine}
 - Topic / Angle: ${d.topicAngle}${dramaConflictLine}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
-- Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})
-- Conversational Move Blueprint: ${(d.rhythmPlan || []).join(' | ')}
+- Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})${dramaRhythmLine}
 - Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}${dramaRwLine}
 - Instruction:
   Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
-  Ground the scene in "${d.topicAngle}" (${d.persona}, ${d.vibe}). Pick 3 practical B1–B2 target_words (outside the excluded normKeys below) and concentrate them in Speaker B (${d.speakers[1]}), who MUST also naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice.
+  Ground the scene in "${d.topicAngle}" (${d.persona}). Pick 3 practical B1–B2 target_words (outside the excluded normKeys below) and concentrate them in Speaker B (${d.speakers[1]}), who MUST also naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice.
   DRAMA RULES:
   1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
-  2. Follow the Conversational Move Blueprint; avoid repeating the same discourse-marker opener across turns (max 1 turn).
+  2. Open straight into concrete action/detail, escalate via the Tension Engine, and close strictly per the Ending / Resolution Variant; avoid repeating the same discourse-marker opener across turns (max 1 turn).
   3. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
   4. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
   5. Include "bonus_improv_line" spoken by Speaker A at the end.
@@ -878,7 +862,7 @@ function buildPromptMarkdown(seed) {
     ...seed.listening.map(l => `- **${l.slot} (${l.track})**：${l.brief}`),
     `- **${d.slot} (微短劇)**：${d.brief}`,
     `\n### DO NOT REUSE (Last 21 Days Taboo List)\n${tabooLines}`,
-    `\n### SHARPNESS_ANCHORS (CALIBRATION ONLY — DO NOT COPY OR REWRITE)\n${anchorLines}`
+    `\n### SHARPNESS_ANCHORS (ALL EXAMPLES & HOOK PARENTHETICALS ARE TREATED AS ALREADY USED — CALIBRATION ONLY, DO NOT COPY OR RESKIN)\n${anchorLines}`
   ].join('\n');
 
   const targetErrs = Array.isArray(seed.targetErrors) ? seed.targetErrors : [];
@@ -943,8 +927,8 @@ export function buildWeekendPromptMarkdown(seed) {
    - Weave the underlying grammatical structures of these recent learner errors naturally into \`keySentences\` (in a **100% NEW topic and vocabulary context**—never copy \`wrong_en\`) and explain the L1 pitfall inside \`keySentences[].tip\`:
 ${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en}" -> "${e.correct_en}"`).join('\n')}`
     : '';
-  const lrConflictLine = (!lr.customTopic && lr.narrativeConflict) ? `\n- Narrative Tension / Conflict Frame: ${lr.narrativeConflict}` : '';
-  const llConflictLine = (!ll.customTopic && ll.narrativeConflict) ? `\n- Narrative Tension / Conflict Frame: ${ll.narrativeConflict}` : '';
+  const lrConflictLine = '';
+  const llConflictLine = '';
   const lrFocusLine = lr.customTopic
     ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${lr.customTopic}". Do NOT invent unrelated cities or café dramas.`
     : '';
