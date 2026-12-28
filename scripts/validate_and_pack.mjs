@@ -1173,6 +1173,22 @@ function main() {
         warnings.push(`⚠️ W2 週末螺旋舊字僅在文章／聽力中出現 ${hitCount}/${wkSeed.weekReviewWords.length} 個（建議至少 3 個）`);
       }
     }
+    const wkMc4Idxs = [];
+    longReadings.forEach(lr => (lr.questions || []).forEach(q => {
+      if (Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answerIndex)) wkMc4Idxs.push(q.answerIndex);
+    }));
+    longListenings.forEach(ll => (ll.sets || []).forEach(st => (st.questions || []).forEach(q => {
+      if (Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answerIndex)) wkMc4Idxs.push(q.answerIndex);
+    })));
+    if (wkMc4Idxs.length >= 4 && wkMc4Idxs.every(x => x === wkMc4Idxs[0])) {
+      warnings.push(`⚠️ 週末 4 選 1 選擇題: 全部 ${wkMc4Idxs.length} 題答案都落在 index ${wkMc4Idxs[0]}（請洗牌選項順序）`);
+    } else if (wkMc4Idxs.length >= 8) {
+      const c0 = wkMc4Idxs.filter(x => x === 0).length;
+      const c3 = wkMc4Idxs.filter(x => x === 3).length;
+      if (c0 === 0 || c3 === 0) {
+        warnings.push(`⚠️ 週末 4 選 1 選擇題: ${wkMc4Idxs.length} 題出現極端偏移（A=${c0}, D=${c3}），建議洗牌選項`);
+      }
+    }
     if (warnings.length) {
       console.warn('\n' + warnings.join('\n') + '\n');
     }

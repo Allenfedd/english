@@ -41,7 +41,7 @@
 | `scripts/gen_contract_audit.mjs` | 526 | 23.8 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
 | `scripts/generator_lottery.mjs` | 994 | 54.8 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 113 | 4.5 KB | 打包輔助入口 |
-| `scripts/validate_and_pack.mjs` | 1680 | 78.5 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `scripts/validate_and_pack.mjs` | 1696 | 79.5 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
 | `tools/handout_v2/SKILL.md` | 522 | 43.8 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
@@ -147,18 +147,18 @@
 |---|---|---|---|---|---|---|
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L116 | ✓ validate_and_pack.mjs:L585 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L64 | ✓ validate_and_pack.mjs:L593 | ✓ listening_render.js:L292 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L114 | ✓ validate_and_pack.mjs:L1596 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L114 | ✓ validate_and_pack.mjs:L1612 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L570 | ✓ listening.js:L220 | ✓ SKILL.md:L152 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
 | Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L47 | ✓ validate_and_pack.mjs:L605 | ✓ listening_render.js:L969 | ✓ SKILL.md:L152 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L82 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
-| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L30 | ✓ validate_and_pack.mjs:L1150 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
+| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L34 | ✓ validate_and_pack.mjs:L1150 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L68 | ✓ validate_and_pack.mjs:L411 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
 | Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L91 | ✓ validate_and_pack.mjs:L278 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
 | Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L646 | ✓ drama.js:L532 | ✓ SKILL.md:L152 | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L5 | ✓ validate_and_pack.mjs:L462 | ✓ grammar.js:L135 | ✓ SKILL.md:L70 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
 | Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L944 | ✓ SKILL.md:L162 | ✓ SKILL.md:L162 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
-| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✓ validate_and_pack.mjs:L1247 | ✓ drama.js:L2191 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
-| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L796 | ✓ validate_and_pack.mjs:L1269 | ✓ SKILL.md:L163 | ✓ SKILL.md:L162 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
+| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✓ validate_and_pack.mjs:L1263 | ✓ drama.js:L2191 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
+| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L796 | ✓ validate_and_pack.mjs:L1285 | ✓ SKILL.md:L163 | ✓ SKILL.md:L162 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
 
