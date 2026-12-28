@@ -1147,17 +1147,31 @@ function main() {
       process.exit(2);
     }
 
+    const seedData = readSeedSafe();
+    const wkCustomTopic = (seedData?.mode === 'weekend' && seedData?.customTopic) ? String(seedData.customTopic).trim() : '';
+    const primaryReadTitle = String(longReadings[0]?.title || wkCustomTopic || '週末長閱讀').trim();
+
     const idbBlobs = {};
     const readingHistory = longReadings.map((lr, i) => {
       const id = `reading_wk_${dateStr.replace(/-/g, '')}_${i + 1}`;
       const idbKey = `hist_reading_${id}`;
       const wc = lr.word_count || (lr.passages || []).reduce((sum, p) => sum + (p.paragraphs || []).join(' ').split(/\s+/).filter(Boolean).length, 0);
-      idbBlobs[idbKey] = { ...lr, _examLong: true, track: lr.track || '長篇精讀', word_count: wc, _sentenceNotes: lr._sentenceNotes || {} };
+      const isCustom = Boolean(lr._isCustom || wkCustomTopic);
+      const customTopicVal = String(lr._customTopic || wkCustomTopic || '').trim();
+      idbBlobs[idbKey] = {
+        ...lr,
+        _examLong: true,
+        ...(isCustom ? { _isCustom: true, _customTopic: customTopicVal } : {}),
+        track: lr.track || '長篇精讀',
+        word_count: wc,
+        _sentenceNotes: lr._sentenceNotes || {}
+      };
       return {
         id,
         savedAt: dateStr,
         title: lr.title,
         _examLong: true,
+        ...(isCustom ? { _isCustom: true, _customTopic: customTopicVal } : {}),
         track: lr.examType === 'toeic_multi' ? 'TOEIC' : 'IELTS',
         level: lr.level || 'B2',
         pinned: false,
@@ -1178,13 +1192,57 @@ function main() {
       data: { ...ll, _examLong: true, track: ll.track || '長篇精聽', _sentenceNotes: ll._sentenceNotes || {} }
     }));
 
+    const extDramas = Array.isArray(raw.dramas) ? raw.dramas : [];
+    const dramaHistory = extDramas.map((d, i) => {
+      const id = `drama_wk_${dateStr.replace(/-/g, '')}_${i + 1}`;
+      const srcTitle = String(d._sourceTitle || primaryReadTitle).trim();
+      const srcLabel = String(d._sourceLabel || `延伸微短劇 · ${srcTitle}`).trim();
+      const title = d.episode_title || d.title || '延伸微短劇';
+      return {
+        id,
+        savedAt: dateStr,
+        title,
+        _examLong: false,
+        _isExtension: true,
+        _sourceTitle: srcTitle,
+        _sourceLabel: srcLabel,
+        track: '延伸微短劇',
+        level: d.level || d._level || 'B2',
+        pinned: false,
+        hasAudio: false,
+        data: { ...d, _isExtension: true, _sourceTitle: srcTitle, _sourceLabel: srcLabel, _externalSource: srcLabel, _level: d.level || d._level || 'B2' }
+      };
+    });
+
+    const extSpeakings = Array.isArray(raw.speakingExtensions) ? raw.speakingExtensions : [];
+    const speakingHistory = extSpeakings.map((sp, i) => {
+      const id = `speaking_wk_${dateStr.replace(/-/g, '')}_${i + 1}`;
+      const srcTitle = String(sp._sourceTitle || sp.sourceTitle || primaryReadTitle).trim();
+      const srcLabel = String(sp._sourceLabel || `延伸口說 · ${srcTitle}`).trim();
+      const title = sp.title || '延伸口說';
+      return {
+        id,
+        savedAt: dateStr,
+        title,
+        _examLong: false,
+        _isExtension: true,
+        _sourceTitle: srcTitle,
+        _sourceLabel: srcLabel,
+        track: '延伸口說',
+        level: sp.level || 'B2',
+        pinned: false,
+        hasAudio: false,
+        data: { ...sp, _isExtension: true, _splitChunks: sp._splitChunks !== false, sourceTitle: srcTitle, _sourceTitle: srcTitle, _sourceLabel: srcLabel }
+      };
+    });
+
     const packPayload = {
       _backupFormat: 'dt_english_os_v6',
       mode: 'merge',
       hasAudio: false,
       customMission: null,
       words: [],
-      recentHistory: { reading: readingHistory, listening: listeningHistory, drama: [], speaking: [] },
+      recentHistory: { reading: readingHistory, listening: listeningHistory, drama: dramaHistory, speaking: speakingHistory },
       _idbBlobs: idbBlobs
     };
 
@@ -1203,7 +1261,7 @@ function main() {
       date: dateStr,
       type: 'weekend',
       file: packFile,
-      counts: { words: 0, reading: readingHistory.length, listening: listeningHistory.length, drama: 0 }
+      counts: { words: 0, reading: readingHistory.length, listening: listeningHistory.length, drama: dramaHistory.length, ...(speakingHistory.length ? { speaking: speakingHistory.length } : {}) }
     });
     manifest.updatedAt = new Date().toISOString();
     fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
@@ -1211,7 +1269,6 @@ function main() {
     const ledger = fs.existsSync(LEDGER_PATH)
       ? readJson(LEDGER_PATH)
       : { version: 1, lastUpdated: null, normKeys: [], recentHistory: { reading: [], listening: [], drama: [] }, grammarMapState: {}, grammarStats: {} };
-    const seedData = readSeedSafe();
     const wkReadSeed = seedData?.mode === 'weekend' ? (seedData.longReading || {}) : {};
     const wkListenSeed = seedData?.mode === 'weekend' ? (seedData.longListening || {}) : {};
     ledger.lastUpdated = new Date().toISOString();
@@ -1313,16 +1370,26 @@ function main() {
     });
   });
 
+  const dailySeed = readSeedSafe();
+  const dailyCustomTopic = (dailySeed?.mode === 'daily' && dailySeed?.customTopic) ? String(dailySeed.customTopic).trim() : '';
   const idbBlobs = {};
   const readingHistory = readings.map((r, i) => {
     const id = `reading_${ymd}${slot.idSuffix}_${i + 1}`;
     const idbKey = `hist_reading_${id}`;
-    idbBlobs[idbKey] = deriveReadingBlob(r);
+    const isCustom = Boolean(r._isCustom || (i === 0 && dailyCustomTopic));
+    const customTopicVal = String(r._customTopic || (i === 0 ? dailyCustomTopic : '') || '').trim();
+    const blob = deriveReadingBlob(r);
+    if (isCustom) {
+      blob._isCustom = true;
+      blob._customTopic = customTopicVal;
+    }
+    idbBlobs[idbKey] = blob;
     return {
       id,
       savedAt: dateStr,
       title: r.title,
       _examLong: false,
+      ...(isCustom ? { _isCustom: true, _customTopic: customTopicVal } : {}),
       track: r.track || 'DAILY',
       level: r.level || 'B1',
       pinned: false,

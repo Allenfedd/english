@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T07:38:30.169Z",
+  "updatedAt": "2026-12-28T01:28:44.185Z",
   "packs": [
     {
       "id": "pack_2026-12-20_weekend",
@@ -154,7 +154,8 @@
         "words": 0,
         "reading": 1,
         "listening": 1,
-        "drama": 0
+        "drama": 1,
+        "speaking": 1
       }
     }
   ]

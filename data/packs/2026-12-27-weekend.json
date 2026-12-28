@@ -15,7 +15,9 @@
         "level": "B2",
         "pinned": false,
         "hasAudio": false,
-        "idbKey": "hist_reading_reading_wk_20261227_1"
+        "idbKey": "hist_reading_reading_wk_20261227_1",
+        "_isCustom": true,
+        "_customTopic": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大"
       }
     ],
     "listening": [
@@ -296,8 +298,262 @@
         }
       }
     ],
-    "drama": [],
-    "speaking": []
+    "drama": [
+      {
+        "id": "drama_wk_20261227_1",
+        "savedAt": "2026-12-27",
+        "title": "Standby at New Chitose: Fighting for the Morning Haneda Slot",
+        "_examLong": false,
+        "_isExtension": true,
+        "_sourceTitle": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "_sourceLabel": "延伸微短劇 · Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "track": "延伸微短劇",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "新千歲機場英籍客服主管 Claire 與急著趕羽田國際線轉機的商務旅客",
+            "friction_or_goal": "暴雪導致 204 航班取消、JR 停駛，旅客要爭取明早候補改簽並確認天候豁免碼避免重複扣款",
+            "vibe": "冷靜高壓、講求效率的實戰交涉"
+          },
+          "episode_title": "Standby at New Chitose: Fighting for the Morning Haneda Slot",
+          "mode": "single",
+          "register_tone": "職場差旅禮貌但堅定的交涉口語",
+          "_level": "B2",
+          "_scene": "延伸微短劇",
+          "_isExtension": true,
+          "_sourceTitle": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+          "_sourceLabel": "延伸微短劇 · Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+          "_externalSource": "延伸微短劇 · Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+          "target_words": [
+            "onward international connection",
+            "weather waiver code",
+            "duplicate billing"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Claire",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Ken",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            }
+          },
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "en": "Right, I can see your flight was caught in today's preemptive cancellation. With load factors past ninety percent, the earliest confirmed seat to Haneda is Sunday evening.",
+              "zh": "好的，我看到您的班機碰上今天的預先取消。這週載客率超過九成，目前飛羽田最早能確認的座位是週日晚上。",
+              "emotion_zh": "公事公辦、語氣平穩但選項有限",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "en": "Sunday evening won't work for me, I'm afraid—I have an onward international connection out of Haneda tomorrow afternoon. Could we check any morning standby slots?",
+              "zh": "恐怕週日晚上來不及——我明天下午在羽田有後續國際轉機航班。能幫我查一下明早有沒有候補位嗎？",
+              "emotion_zh": "焦急但保持禮貌、直接亮出轉機底線",
+              "acting_cue_zh": "開頭簡短直接，重音放 onward international connection，尾音略上揚展現禮貌施壓。",
+              "l2_anti_literal_hint": "別把「我來不及」直譯成 I have no time！母語者委婉拒絕方案時用 won't work for me, I'm afraid，聽起來既堅定又有分寸。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "en": "Let me have a quick look. One 8:15 a.m. standby just opened up, and we'll waive the rebooking fee because of the snow alert.",
+              "zh": "我快速查一下。早上 8:15 剛釋出一個候補位，因為暴雪警報，我們會幫您免除改簽手續費。",
+              "emotion_zh": "找到解方、節奏俐落",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "en": "Please lock that in. Before we reissue it, could you make sure the weather waiver code is attached so my corporate card doesn't get hit with duplicate billing?",
+              "zh": "請幫我鎖定那個位置。重開機票前，能不能幫我確認有附上天候豁免碼，免得我的公司卡被重複扣款？",
+              "emotion_zh": "務實謹慎、確認財務細節",
+              "acting_cue_zh": "lock that in 俐落，重音放 weather waiver code 與 duplicate billing，語速放慢確認。",
+              "l2_anti_literal_hint": "別直譯成 avoid paying two times！商務差旅講重複扣款一律用 get hit with duplicate billing 或 double-charged。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "en": "Sorted—the waiver code is on your itinerary. Just keep an eye on the JR Rapid Airport updates before leaving your hotel in the morning.",
+              "zh": "處理好了——豁免碼已經掛在您的行程上。明早出發離開飯店前，記得留意 JR 快速 Airport 列車的復駛公告。",
+              "emotion_zh": "收尾專業、貼心提醒地面交通",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "en": "Will do, appreciate the help. If the morning train is still down, I'll ask the desk for an extra buffer plan.",
+              "zh": "沒問題，謝謝妳的幫忙。如果明早火車還沒通，我再跟櫃檯討論額外的緩衝備案。",
+              "emotion_zh": "鬆口氣、乾脆道謝收尾",
+              "acting_cue_zh": "Will do 輕快收尾，appreciate the help 誠懇不拖戲。",
+              "l2_anti_literal_hint": "講「我會注意」別只會回 I will know / I will remember，道地簡短回應直接說 Will do。"
+            }
+          ],
+          "episode_summary": "新千歲機場因暴雪停飛，Ken 為趕羽田國際轉機，禮貌拒絕週日晚班並成功爭取 8:15 候補，最後確認加上天候豁免碼避免重複扣款。",
+          "core_idiom": {
+            "phrase": "lock that in",
+            "meaning_zh": "先幫我訂下來、鎖定這個方案",
+            "usage_note_zh": "機位、報價或開會時段確認的超高頻口語，比 please confirm it 更有畫面感。"
+          },
+          "bonus_idioms": [
+            {
+              "phrase": "won't work for me",
+              "meaning_zh": "這個時間／方案我不行",
+              "usage_note_zh": "禮貌拒絕不合適安排的自然講法。"
+            },
+            {
+              "phrase": "Sorted",
+              "meaning_zh": "（英式）搞定了、處理妥當",
+              "usage_note_zh": "英國客服或同事確認辦妥時最常講的一個字。"
+            }
+          ],
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Oh, one last thing—if the 8:15 clears, would you like a window or aisle seat held for your transfer?",
+            "zh": "對了，最後一件事——如果 8:15 候補上了，轉機這段您想先幫您留靠窗還是走道？"
+          }
+        }
+      }
+    ],
+    "speaking": [
+      {
+        "id": "speaking_wk_20261227_1",
+        "savedAt": "2026-12-27",
+        "title": "新千歲暴雪停飛・改簽與羽田轉機交涉",
+        "_examLong": false,
+        "_isExtension": true,
+        "_sourceTitle": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "_sourceLabel": "延伸口說 · Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "track": "延伸口說",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "relationship": "新千歲機場英籍客服主管 Claire 與急著趕羽田國際線轉機的商務旅客",
+            "friction_or_goal": "爭取早班改簽或候補、確認天候豁免碼並避免重複扣款",
+            "vibe": "冷靜務實、2 回合高壓談判"
+          },
+          "id": "speaking_wk_20261227_1",
+          "title": "新千歲暴雪停飛・改簽與羽田轉機交涉",
+          "track": "TOEIC",
+          "level": "B2",
+          "_isExtension": true,
+          "_splitChunks": true,
+          "sourceTitle": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+          "_sourceTitle": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+          "_sourceLabel": "延伸口說 · Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+          "brief": "12/27 暴雪影響日航與全日空取消 204 班，JR 北海道停駛 488 班；地勤建議改搭週日晚班，但你明天下午必須趕上羽田國際線轉機，需爭取早班候補並確認加上天候豁免碼避免重複扣款。",
+          "chunks": [
+            "onward international connection",
+            "weather waiver code",
+            "duplicate billing",
+            "preemptive cancellation",
+            "waive the rebooking fee"
+          ],
+          "speaker": {
+            "name": "Claire",
+            "accent": "en-GB",
+            "accent_label": "🇬🇧 英國"
+          },
+          "s1": {
+            "title": "情境 A · 亮出轉機底線與免手續費",
+            "parts": [
+              {
+                "type": "plain",
+                "text": "I received a "
+              },
+              {
+                "type": "chunk",
+                "text": "preemptive cancellation"
+              },
+              {
+                "type": "plain",
+                "text": " notice, and since I have an "
+              },
+              {
+                "type": "chunk",
+                "text": "onward international connection"
+              },
+              {
+                "type": "plain",
+                "text": " at Haneda, could you "
+              },
+              {
+                "type": "chunk",
+                "text": "waive the rebooking fee"
+              },
+              {
+                "type": "plain",
+                "text": " and move me earlier?"
+              }
+            ],
+            "fullEn": "I received a preemptive cancellation notice, and since I have an onward international connection at Haneda, could you waive the rebooking fee and move me earlier?",
+            "zh": "我收到預先取消通知；因為我後面還要從羽田轉國際線，能不能免除改簽費並幫我挪到更早的班次？"
+          },
+          "s2": {
+            "title": "全新情境 B · 確認豁免碼避免重複扣款",
+            "zhPrompt": "地勤已經幫你改好明早候補，但你擔心沒套用天候豁免碼會被重複扣款，請禮貌地請她再確認一次。",
+            "answer": [
+              "Could you double-check",
+              "that the weather waiver code",
+              "is attached to the ticket",
+              "so I don't run into",
+              "duplicate billing later?"
+            ],
+            "chips": [
+              "is attached to the ticket",
+              "pay twice money",
+              "Could you double-check",
+              "duplicate billing later?",
+              "because of snow problem",
+              "so I don't run into",
+              "that the weather waiver code"
+            ]
+          },
+          "s3": {
+            "title": "真實應用 C · 櫃檯 2 回合改簽交涉",
+            "roleDesc": "你是急著趕週日下午羽田國際轉機的商務旅客，Claire 是謹慎的英籍客服主管。",
+            "turn1Ai": "Right, I see your booking was hit by today's preemptive cancellation. With load factors over ninety percent this week, the next confirmed seat to Haneda is Sunday evening—would that work for you?",
+            "turn1Zh": "好的，我看到您的訂位受今天預先取消影響。這週載客率超過九成，目前飛羽田最早能確認的座位是週日晚上，這樣可以嗎？",
+            "turn2AiFallback": "I've just spotted one standby slot at 8:15 a.m., and we'll waive the rebooking fee. Shall I reissue it now and leave the adjustment open?",
+            "turn2ZhFallback": "我剛看到早上 8:15 有一個候補位，我們會免除改簽費。要我現在幫您重開、差額先留待結算嗎？",
+            "ideas1": [
+              {
+                "zh": "拒絕＋亮出轉機底線",
+                "en": "I'm afraid Sunday evening won't work—I'd miss my onward international connection."
+              },
+              {
+                "zh": "詢問早班候補與鐵路備案",
+                "en": "Could you check if there's any morning standby seat before we leave it until evening?"
+              }
+            ],
+            "ideas2": [
+              {
+                "zh": "鎖定候補＋確認豁免碼",
+                "en": "Yes, please lock that in—just make sure the weather waiver code is applied to avoid duplicate billing."
+              },
+              {
+                "zh": "禮貌要求書面確認",
+                "en": "That early slot works great. Could you confirm the weather waiver code is on the receipt so I don't face duplicate billing?"
+              }
+            ],
+            "fallbackSpoken": "Yes, please grab that slot—just make sure the weather waiver code is on it so I don't get hit with duplicate billing.",
+            "fallbackFormal": "That early standby option would be ideal. Before finalizing it, could you confirm that the official weather waiver code has been applied to prevent any duplicate billing on my corporate card?"
+          }
+        }
+      }
+    ]
   },
   "_idbBlobs": {
     "hist_reading_reading_wk_20261227_1": {
@@ -619,7 +875,9 @@
       "_examLong": true,
       "track": "長篇精讀",
       "word_count": 552,
-      "_sentenceNotes": {}
+      "_sentenceNotes": {},
+      "_isCustom": true,
+      "_customTopic": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大"
     }
   }
 }

@@ -731,9 +731,10 @@ window.DTSpeaking = (() => {
                   ${recentSpk.map(rec => `
                     <div class="v5-elevated p-3 flex items-center justify-between gap-1.5" style="${rec.pinned ? 'box-shadow: inset 0 0 0 1px var(--warning);' : ''}">
                       <button onclick="DTSpeaking.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-1 hover:opacity-95 py-1">
-                        <div class="flex items-center gap-1.5 text-xs" style="color:var(--muted);">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs" style="color:var(--muted);">
                           <span>${C().escapeHtml(rec.track)} · ${C().escapeHtml(rec.level)}</span>
                           <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
+                          ${(rec._isExtension || rec.data?._isExtension || String(rec._sourceLabel || rec.data?._sourceLabel || '').startsWith('延伸口說')) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:rgba(167,139,250,0.2);color:var(--accent-hover);">🔗 延伸口說</span>` : ''}
                         </div>
                         <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
                       </button>
@@ -764,10 +765,13 @@ window.DTSpeaking = (() => {
     const nextStageNum = currentStage < 3 ? currentStage + 1 : null;
     root.innerHTML = `
       <div class="space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <button onclick="DTSpeaking.closeQuest()" class="btn-press text-xs font-medium flex items-center gap-1" style="color: var(--muted);">
-            ← 返回今日任務
-          </button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="DTSpeaking.closeQuest()" class="btn-press text-xs font-medium flex items-center gap-1" style="color: var(--muted);">
+              ← 返回今日任務
+            </button>
+            ${(m._isExtension || String(m._sourceLabel || '').startsWith('延伸口說')) ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold whitespace-nowrap" style="background:rgba(167,139,250,0.2);color:var(--accent-hover);">🔗 延伸口說</span>` : ''}
+          </div>
           <span class="text-xs" style="color: var(--muted);">
             ${C().escapeHtml(m.speaker?.accent_label || '')} ${C().escapeHtml(m.speaker?.name || 'Alex')}
           </span>
@@ -1777,6 +1781,10 @@ Return ONLY pure JSON matching this schema: {"reply":"string","reply_zh":"string
 
   function openCustomFromReading(payload) {
     if (window.DTApp?.go) window.DTApp.go('speaking');
+    if (payload?.existingRecId) {
+      setTimeout(() => loadRecent(payload.existingRecId), 60);
+      return;
+    }
     setTimeout(() => openCustomModal(payload), 60);
   }
 
@@ -1895,7 +1903,12 @@ Return ONLY pure JSON:
       }
       if (mission && customPrefill) {
         if (hasSplit) mission._splitChunks = true;
-        if (customPrefill.sourceTitle) mission.sourceTitle = customPrefill.sourceTitle;
+        mission._isExtension = true;
+        if (customPrefill.sourceTitle) {
+          mission.sourceTitle = customPrefill.sourceTitle;
+          mission._sourceTitle = customPrefill.sourceTitle;
+          mission._sourceLabel = `延伸口說 · ${customPrefill.sourceTitle}`;
+        }
         mission.brief = topic;
       }
     } catch (e) {

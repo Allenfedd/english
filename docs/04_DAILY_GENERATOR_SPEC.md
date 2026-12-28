@@ -207,6 +207,10 @@
   }
   ```
 
+- **自訂主題延伸（v6.2+）**：
+  - 平日 R1 或週末 `longReadings[]` 使用 `--topic`（或前端填入自訂主題／貼上外媒文章）時，自動標記 `_isCustom: true` 與 `_customTopic`。
+  - 週末 `--topic` 可選填一併輸出 `dramas[]`（6 輪延伸微短劇 → 寫入 `recentHistory.drama[]`）與 `speakingExtensions[]`（3 關延伸口說、`3 主攻 + 2 加分` → 寫入 `recentHistory.speaking[]`，不覆蓋頂層 `customMission`），兩者皆以 `_isExtension: true` 與 `_sourceTitle` 連結來源文章。
+
 ---
 
 ## 5. 一鍵操作指令（`scripts/pack.mjs`）

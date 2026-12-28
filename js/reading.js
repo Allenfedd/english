@@ -1227,6 +1227,7 @@ Return ONLY pure JSON:
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button onclick="DTReading.backToLanding()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold bg-white/[0.06]" style="color:var(--fg);">← 返回選單</button>
           <div class="flex items-center gap-2 text-xs">
+            ${canExtendArticle() ? `<span class="px-2 py-1 rounded-full font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 自訂主題</span>` : ''}
             <span class="px-2.5 py-1 rounded-full font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">📖 長篇閱讀 · ${C().escapeHtml(article.level || 'B2')}</span>
             <span id="read-timer-clock" class="font-mono tabular-nums px-2 py-1 rounded-lg bg-white/[0.05]" style="color:${!quizSubmitted && remainSec <= 60 ? '#fb7185' : 'var(--fg-soft)'};">${!quizSubmitted ? `⏳ ${formatSec(remainSec)}` : formatSec(elapsedSec)}</span>
           </div>
@@ -1251,8 +1252,21 @@ Return ONLY pure JSON:
               ${lastWPM ? `<div class="text-[11px]" style="color:var(--fg-soft);">參考閱讀速度：${lastWPM} WPM</div>` : ''}
               ${examLongRuleSummary ? `<div class="text-[11.5px] font-zh font-medium" style="color:var(--fg);">🧭 ${C().escapeHtml(examLongRuleSummary)}</div>` : ''}
             </div>
-            <button type="button" onclick="DTReading.finishExamLongReading()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
-              style="background:var(--success);color:#fff;">完成本次長篇閱讀 ✓</button>
+            <div class="flex flex-wrap items-center gap-2">
+              ${canExtendArticle() ? (() => {
+                const linkedD = findLinkedDramaRecord();
+                const linkedS = findLinkedSpeakingRecord();
+                const dramaBtn = linkedD
+                  ? `<button type="button" onclick="DTReading.sendCollocationsToDrama()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--elevated);color:var(--success);border:1px solid rgba(52,211,153,0.4);">🎬 開啟延伸微短劇</button>`
+                  : `<button type="button" onclick="DTReading.sendCollocationsToDrama()" ${_collsToDramaBusy ? 'disabled' : ''} class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap disabled:opacity-50" style="background:var(--elevated);color:var(--accent-hover);border:1px solid var(--border);">${_collsToDramaBusy ? '🎬 生成中...' : '🎬 延伸微短劇'}</button>`;
+                const spkBtn = linkedS
+                  ? `<button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--elevated);color:var(--success);border:1px solid rgba(52,211,153,0.4);">🗣️ 開啟延伸口說</button>`
+                  : `<button type="button" onclick="DTReading.sendToSpeakingMission()" class="btn-press h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap" style="background:var(--accent-soft);color:var(--accent-hover);border:1px solid rgba(167,139,250,0.4);">🗣️ 延伸口說</button>`;
+                return dramaBtn + spkBtn;
+              })() : ''}
+              <button type="button" onclick="DTReading.finishExamLongReading()" class="btn-press h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+                style="background:var(--success);color:#fff;">完成本次長篇閱讀 ✓</button>
+            </div>
           </div>
         ` : ''}
 
@@ -1485,6 +1499,8 @@ ${raw}
         if (res && Array.isArray(res.paragraphs) && res.paragraphs.length) {
           res.word_count = res.paragraphs.map(p => p.text).join(' ').split(/\s+/).length;
           res.schemaVersion = 2;
+          res._isCustom = true;
+          res._customTopic = String(res.title || '貼上外媒文章').trim();
           if ((!Array.isArray(res.grammar_ids) || !res.grammar_ids.length) && C().classifyGrammarNodesWithDecision2) {
             const d2Ids = await C().classifyGrammarNodesWithDecision2(raw);
             if (d2Ids.length) res.grammar_ids = d2Ids;
@@ -1504,6 +1520,8 @@ ${raw}
     const wc = paras.map(p => p.text).join(' ').split(/\s+/).length;
     loadArticle({
       title: '自訂外媒精讀練習',
+      _isCustom: true,
+      _customTopic: '自訂外媒精讀練習',
       track: 'DAILY',
       level: customSimplify ? 'B2' : 'ORIG',
       word_count: wc,
@@ -1621,6 +1639,7 @@ ${raw}
                   <span>${C().escapeHtml(rec.track === 'DAILY' ? '專欄' : rec.track)} · ${C().escapeHtml(rec.level)}</span>
                   <span class="tabular-nums">${C().escapeHtml(rec.savedAt)}</span>
                   ${rec._examLong ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">📖 長篇閱讀</span>` : ''}
+                  ${rec._isCustom ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--warning-bg);color:var(--warning);">✨ 自訂主題</span>` : ''}
                 </div>
                 <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
               </button>
@@ -2130,6 +2149,7 @@ Paragraphs: ${JSON.stringify(article.paragraphs.map(p => ({ p_id: p.p_id, text: 
               <span class="px-2 py-0.5 rounded-md border whitespace-nowrap shrink-0" style="border-color:var(--border-strong);color:var(--muted);">${C().escapeHtml(article.track)} · ${C().escapeHtml(article.level)}</span>
               <span class="tabular-nums whitespace-nowrap shrink-0" style="color:var(--muted);">${article.word_count || (article.paragraphs || []).map(p => p.text || '').join(' ').trim().split(/\s+/).filter(Boolean).length || 0} 字</span>
               ${lastWPM ? `<span class="tabular-nums px-2 py-0.5 rounded-md font-semibold whitespace-nowrap shrink-0" style="background:var(--accent-soft);color:var(--accent);">${lastWPM} WPM</span>` : ''}
+              ${canExtendArticle() ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold whitespace-nowrap shrink-0" style="background:var(--warning-bg);color:var(--warning);">✨ 自訂主題</span>` : ''}
               ${C().renderFallbackBadge?.(article) || ''}
             </div>
           </div>
@@ -3829,9 +3849,30 @@ Return pure JSON ONLY:
 
   function findLinkedDramaRecord() {
     if (!article?.title) return null;
-    const targetLabel = `精讀搭配詞 · ${article.title}`;
+    const t = String(article.title).trim();
     const list = C().getRecentHistory ? C().getRecentHistory('drama') : [];
-    return list.find(rec => rec?.data?._sourceLabel === targetLabel) || null;
+    return list.find(rec =>
+      rec?._sourceTitle === t ||
+      rec?.data?._sourceTitle === t ||
+      rec?.data?._sourceLabel === `延伸微短劇 · ${t}` ||
+      rec?.data?._sourceLabel === `精讀搭配詞 · ${t}`
+    ) || null;
+  }
+
+  function findLinkedSpeakingRecord() {
+    if (!article?.title) return null;
+    const t = String(article.title).trim();
+    const list = C().getRecentHistory ? C().getRecentHistory('speaking') : [];
+    return list.find(rec =>
+      rec?._sourceTitle === t ||
+      rec?.data?._sourceTitle === t ||
+      rec?.data?._sourceLabel === `延伸口說 · ${t}`
+    ) || null;
+  }
+
+  function canExtendArticle() {
+    if (!article) return false;
+    return Boolean(article._isCustom || article._customTopic || findLinkedDramaRecord() || findLinkedSpeakingRecord());
   }
 
   function buildReadingExtensionPayload() {
@@ -3886,7 +3927,11 @@ Return pure JSON ONLY:
     if (existing && window.DTDrama?.loadRecent && window.DTDrama?.openModal) {
       window.DTDrama.openModal();
       window.DTDrama.loadRecent(existing.id);
-      C().showToast('🎬 已開啟這篇生成過的微短劇（0 額度）');
+      C().showToast('🎬 已開啟這篇的延伸微短劇（0 額度）');
+      return;
+    }
+    if (!canExtendArticle()) {
+      C().showToast('僅自定義主題或貼上文章開放延伸微短劇');
       return;
     }
     const payload = buildReadingExtensionPayload();
@@ -3903,7 +3948,7 @@ Return pure JSON ONLY:
       return;
     }
     const wordPreview = colls.length ? `\n語塊：「${colls.join('、')}」` : '';
-    if (!confirm(`將依本篇情境呼叫 1 次 Gemini 生成 6 輪微短劇：\n《${payload.title || '閱讀特訓'}》${wordPreview}\n\n確定要生成嗎？`)) {
+    if (!confirm(`將依本篇情境呼叫 1 次 Gemini 生成 6 輪延伸微短劇：\n《${payload.title || '閱讀特訓'}》${wordPreview}\n\n確定要生成嗎？`)) {
       return;
     }
     _collsToDramaBusy = true;
@@ -3914,7 +3959,9 @@ Return pure JSON ONLY:
         level: payload.level,
         customTopic: payload.title,
         brief: payload.brief,
-        sourceLabel: `精讀搭配詞 · ${payload.title || '閱讀特訓'}`
+        isExtension: true,
+        sourceTitle: payload.title,
+        sourceLabel: `延伸微短劇 · ${payload.title || '閱讀特訓'}`
       });
     } finally {
       _collsToDramaBusy = false;
@@ -3923,6 +3970,16 @@ Return pure JSON ONLY:
   }
 
   function sendToSpeakingMission() {
+    const existing = findLinkedSpeakingRecord();
+    if (existing && window.DTSpeaking?.openCustomFromReading) {
+      window.DTSpeaking.openCustomFromReading({ existingRecId: existing.id });
+      C().showToast('🗣️ 已開啟這篇的延伸口說（0 額度）');
+      return;
+    }
+    if (!canExtendArticle()) {
+      C().showToast('僅自定義主題或貼上文章開放延伸口說');
+      return;
+    }
     const payload = buildReadingExtensionPayload();
     if (!payload) return;
     if (!window.DTSpeaking?.openCustomFromReading) {

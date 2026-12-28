@@ -243,15 +243,23 @@ window.DTDrama = (() => {
     const sourceLabel = String(opts.sourceLabel || '跨模組連動').trim();
     const customTopic = String(opts.customTopic || '').trim();
     const brief = String(opts.brief || '').trim();
+    const extLevel = String(opts.level || '').trim();
+    const isExtension = Boolean(opts.isExtension);
+    const sourceTitle = String(opts.sourceTitle || customTopic || '').trim();
     if (!targetWords.length && !targetGrammar && !customTopic && !brief) {
       C().showToast('缺少目標詞彙或情境參數');
       return { ok: false };
+    }
+    if (extLevel && LEVEL_SPECS[extLevel]) {
+      selectedLevel = extLevel;
     }
     externalConfig = {
       targetWords,
       targetGrammar,
       targetGrammarNodeId: opts.targetGrammarNodeId || '',
       sourceLabel,
+      sourceTitle,
+      isExtension,
       sceneHint: opts.sceneHint || '',
       customTopic,
       brief
@@ -602,6 +610,8 @@ Return strict JSON ONLY matching this exact schema:
       data._level = selectedLevel;
       if (externalConfig) {
         data._externalSource = externalConfig.sourceLabel;
+        if (externalConfig.isExtension) data._isExtension = true;
+        if (externalConfig.sourceTitle) data._sourceTitle = externalConfig.sourceTitle;
         if (externalConfig.targetGrammar) data._targetGrammar = externalConfig.targetGrammar;
       }
       if (dramaMode === 'sitcom') data._epNum = epNum;
@@ -1514,9 +1524,10 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
           ${recentList.map(rec => `
             <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] transition px-3 py-2 flex items-center justify-between gap-2 ${rec.pinned ? 'ring-1 ring-amber-400/35' : ''}">
               <button onclick="DTDrama.loadRecent('${C().escapeAttr(rec.id)}')" class="flex-1 min-w-0 text-left space-y-0.5 py-0.5 hover:opacity-95">
-                <div class="flex items-center gap-1.5 text-[11px]" style="color:var(--muted);">
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]" style="color:var(--muted);">
                   <span>${C().escapeHtml(rec.track || '單集')} · ${C().escapeHtml(rec.level || 'B2')}</span>
                   <span class="tabular-nums">${C().escapeHtml(rec.savedAt || '')}</span>
+                  ${(rec._isExtension || rec.data?._isExtension || String(rec._sourceLabel || rec.data?._sourceLabel || '').startsWith('延伸微短劇')) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:rgba(167,139,250,0.2);color:var(--accent-hover);">🔗 延伸微短劇</span>` : ''}
                   ${rec.hasAudio ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--success-bg);color:var(--success);">真人音質</span>` : ''}
                 </div>
                 <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
@@ -1700,10 +1711,10 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
                   ${episode.register_tone ? `<span class="text-[11px] font-medium" style="color:var(--muted);">${C().escapeHtml(episode.register_tone)}</span>` : ''}
                   ${C().renderFallbackBadge?.(episode) || ''}
                 </div>
-                ${(externalConfig || episode._externalSource) ? `
+                ${(externalConfig || episode._externalSource || episode._isExtension) ? `
                   <div class="mt-1.5 px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px]"
                     style="background:var(--accent-soft);border:1px solid rgba(167,139,250,0.3);">
-                    <span style="color:var(--accent-hover);">🎯 特訓模式（來源：${C().escapeHtml(externalConfig?.sourceLabel || episode._externalSource)}）</span>
+                    <span style="color:var(--accent-hover);">${(episode._isExtension || externalConfig?.isExtension || String(episode._sourceLabel || '').startsWith('延伸微短劇')) ? `🔗 延伸微短劇（來源：《${C().escapeHtml(episode._sourceTitle || externalConfig?.sourceTitle || episode._externalSource || '')}》）` : `🎯 特訓模式（來源：${C().escapeHtml(externalConfig?.sourceLabel || episode._externalSource)}）`}</span>
                     <button onclick="DTDrama.clearExternalConfig()" class="px-2 py-0.5 rounded-lg font-semibold hover:opacity-90"
                       style="background:var(--card);color:var(--fg);">切回日常隨機詞庫</button>
                   </div>

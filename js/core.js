@@ -4447,13 +4447,23 @@ window.DTCore = (() => {
         const incoming = parsed.recentHistory[mod];
         if (!Array.isArray(incoming) || !incoming.length) continue;
         if (!Array.isArray(s.recentHistory[mod])) s.recentHistory[mod] = [];
-        const existingIds = new Set(s.recentHistory[mod].map(it => it?.id).filter(Boolean));
+        const existingById = new Map(s.recentHistory[mod].filter(it => it?.id).map(it => [it.id, it]));
         const toPrepend = [];
         for (const item of incoming) {
           if (!item || typeof item !== 'object' || !item.id) continue;
-          if (existingIds.has(item.id)) continue;
+          const prev = existingById.get(item.id);
+          if (prev) {
+            if (item._isCustom && !prev._isCustom) {
+              prev._isCustom = true;
+              if (item._customTopic && !prev._customTopic) prev._customTopic = String(item._customTopic).trim();
+            }
+            if (item._isExtension && !prev._isExtension) prev._isExtension = true;
+            if (item._sourceTitle && !prev._sourceTitle) prev._sourceTitle = String(item._sourceTitle).trim();
+            if (item._sourceLabel && !prev._sourceLabel) prev._sourceLabel = String(item._sourceLabel).trim();
+            continue;
+          }
           toPrepend.push(JSON.parse(JSON.stringify(item)));
-          existingIds.add(item.id);
+          existingById.set(item.id, item);
           added[mod]++;
         }
         if (toPrepend.length) {

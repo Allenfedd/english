@@ -1079,6 +1079,13 @@ ${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en
   - Top-level item: \`title\`, \`examType\`, \`level\`, \`est_minutes\`, \`weekReviewWords\`, \`sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [{ "name": "...", "role": "...", "accent": "en-US|en-GB|en-AU" }], "segments": [{ "seg_id": "s1", "speaker": "...", "text": "...", "zh": "..." }], "questions": [...] }]\`, \`xray_highlights: [{ "seg_id": "s1", "type": "signpost|trap|paraphrase", "exact_quote": "...", "note_zh": "..." }]\` (**use \`note_zh\`, NOT \`tip_zh\`!**), \`connected_speech: [{ "phrase": "...", "sound_hint": "/.../", "tip_zh": "..." }]\`, \`keySentences: [{ "sentence": "...", "zh": "...", "grammar": "...", "tip": "..." }]\`.
   - Every \`type: "blank"\` question: \`id\`, \`type: "blank"\`, \`prompt\` (containing \`___\`), \`answerText\` (primary answer), \`acceptedVariants\` (array of acceptable string variants), \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\`, \`explanationZh\`.
   - Every \`type: "mcq"\` question: \`id\`, \`type: "mcq"\`, \`prompt\`, \`options\` (>= 3 strings), \`answerIndex\` (0-based integer), \`strategy_card_id\`, \`trap_type\`, \`time_budget_sec\`, \`distractor_rationale\`, \`explanationZh\`.
+${seed.customTopic ? `
+---
+
+## 3. Custom-Topic Extensions (OPTIONAL · Recommended for \`--topic\` packs)
+Because this weekend pack uses a custom real-world topic ("${seed.customTopic}"), you may ALSO include:
+- \`dramas: [D_ext]\` — 1 grounded **6-turn A/B extension micro-drama** linked to \`longReadings[0].title\` (\`_isExtension: true\`, \`_sourceTitle\`, \`_sourceLabel: "延伸微短劇 · <readingTitle>"\`, with \`_scene_card\`, \`dialogue\`, \`episode_summary\`, \`core_idiom\`, \`bonus_idioms\`, \`bonus_improv_line\`).
+- \`speakingExtensions: [S_ext]\` — 1 grounded **3-stage extension speaking mission** (\`_isExtension: true\`, \`_splitChunks: true\`, \`_sourceTitle\`, \`_sourceLabel: "延伸口說 · <readingTitle>"\`, \`brief\`, \`chunks\` ordered as **3 core + 2 bonus**, \`speaker\`, \`s1\`, \`s2\`, \`s3\`).` : ''}
 `;
 }
 

@@ -83,8 +83,8 @@
 ## 4. 各模組互動 AI JSON 契約索引
 
 * **精讀 (`js/reading.js`)**：`submitR2S`（讀後口說批改）、`submitXrayImitation`（長難句仿寫）、`submitMicroWrite`（微寫作）、`enhanceLookupWithAI`（第 4 層點字補全）、`processCustomArticle`（自訂貼上文章）。
-* **微短劇 (`js/drama.js`)**：`evaluateL3Improv`（即興演戲批改）、`generateFromExternal`（跨模組 6 輪連動，支援選填 `customTopic`＋`brief` 延續閱讀真實事件）。
-* **口說 (`js/speaking.js`)**：`sendStage3`（角色扮演）、`generateCustomScenario`（`customMission`：`s1` 拆解跟讀、`s2` 語塊重組、`s3` 雙輪角色扮演＋`fallbackSpoken`/`fallbackFormal`，支援閱讀預填 `brief` 與 `3 主攻 / 2 加分` 語塊分層 `_splitChunks`）。
+* **微短劇 (`js/drama.js`)**：`evaluateL3Improv`（即興演戲批改）、`generateFromExternal`（跨模組 6 輪連動，支援選填 `customTopic`＋`brief`＋`level`＋`isExtension`＋`sourceTitle`；自定義來源閱讀生成後標記 `_isExtension: true` 與 `_sourceTitle`）。
+* **口說 (`js/speaking.js`)**：`sendStage3`（角色扮演）、`generateCustomScenario`（`customMission`：`s1` 拆解跟讀、`s2` 語塊重組、`s3` 雙輪角色扮演＋`fallbackSpoken`/`fallbackFormal`，支援閱讀預填 `brief`、`3 主攻 / 2 加分` 語塊分層 `_splitChunks` 與 `_isExtension`／`_sourceTitle`；離線週末包預產置於 `recentHistory.speaking[]` 避免覆蓋進行中任務）。
 * **文法 (`js/grammar.js`)**：`generateAIDrill`、`submitSurgery`、`generateAISurgery`。
 * **泛聽泛讀 (`js/extensive_input.js`)**：選用 1 句摘要輕量回饋（≤ 40 字，存入 `summary_feedback`）。
 * **間隔複習 (`js/chunk_srs.js`)**：`pattern_make` 造句選用輕量回饋（≤ 40 字）。
