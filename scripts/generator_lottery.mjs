@@ -1084,7 +1084,7 @@ ${seed.customTopic ? `
 
 ## 3. Custom-Topic Extensions (OPTIONAL · Recommended for \`--topic\` packs)
 Because this weekend pack uses a custom real-world topic ("${seed.customTopic}"), you may ALSO include:
-- \`dramas: [D_ext]\` — 1 grounded **6-turn A/B extension micro-drama** linked to \`longReadings[0].title\` (\`_isExtension: true\`, \`_sourceTitle\`, \`_sourceLabel: "延伸微短劇 · <readingTitle>"\`, with \`_scene_card\`, \`dialogue\`, \`episode_summary\`, \`core_idiom\`, \`bonus_idioms\`, \`bonus_improv_line\`).
+- \`dramas: [D_ext]\` — 1 grounded **10-turn 5-beat A/B extension micro-drama (B1: 8 turns, A2+: 6 turns)** linked to \`longReadings[0].title\` (\`_isExtension: true\`, \`_extEp: 1\`, \`_sourceTitle\`, \`_sourceLabel: "延伸微短劇 · <readingTitle>"\`, with \`_scene_card\`, \`dialogue\` featuring \`beat_zh\` ≤ 6 chars following 亮出底線 → 條件拉鋸 → 條款確認 → 鎖定條件 → 務實收尾, \`episode_summary\`, \`core_idiom\`, \`bonus_idioms\`, \`bonus_improv_line\`). Max 1 core negotiation phrase per Role B turn.
 - \`speakingExtensions: [S_ext]\` — 1 grounded **3-stage extension speaking mission** (\`_isExtension: true\`, \`_splitChunks: true\`, \`_sourceTitle\`, \`_sourceLabel: "延伸口說 · <readingTitle>"\`, \`brief\`, \`chunks\` ordered as **3 core + 2 bonus**, \`speaker\`, \`s1\`, \`s2\`, \`s3\`).` : ''}
 `;
 }

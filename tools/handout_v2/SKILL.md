@@ -157,7 +157,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `lines`: 逐句陣列，每句必填 `role`（`"A"` / `"B"`；`isMonologue: true` 可省略）、`speaker`、`signpost`（長獨白選填）、`en`（亮點加 `<mark>...</mark>`）、`phonetic`（`isMonologue: true` **無須寫滿整段音標**，只需挑 1–2 處最容易聽糊的連音、弱讀或特定口音特徵）、`trapAlert`（週末長獨白直接展開的陷阱與修正標註：優先吸收 `xray_highlights` 與干擾選項，涵蓋 ⚠️ 聽力陷阱、🚨 自我修正陷阱、🎯 同義替換定位、📌 填空／詞義定位）、`zh`、`tutorPoint`（家教拆解）、`avoid`（避開直譯）、`toneNote`（語氣與重音）
   - `bonusLine`（選填，若微短劇含 `bonus_improv_line` 則必保留）: `{ "speaker", "en", "phonetic", "zh", "tutorPoint" }`
   - **延伸微短劇／延伸口說選填收錄（v6.2+）**：
-    - 若上傳 JSON 的 `recentHistory.drama[]` 含 `_isExtension === true`（或 `_sourceLabel` 以 `"延伸微短劇"` 開頭），額外收錄 1 篇 `scripts[]`（`kind: "延伸微短劇"`，`setting` 帶入 `_sourceTitle`／`_scene_card`）。
+    - 若上傳 JSON 的 `recentHistory.drama[]` 含 `_isExtension === true`（或 `_sourceLabel` 以 `"延伸微短劇"` 開頭），額外收錄 1 篇 `scripts[]`（`kind: "延伸微短劇"`，`setting` 帶入 `_sourceTitle`／`_scene_card`；若每輪含 `dialogue[].beat_zh`，直接映射為該句的 `signpost` 談判階段路標，如 `亮出底線`／`條件拉鋸`／`條款確認`／`鎖定條件`／`務實收尾`）。
     - 若上傳 JSON 的 `recentHistory.speaking[]` 含 `_isExtension === true`，或頂層 `customMission` 非空，額外收錄 1 篇 `scripts[]`（`kind: "延伸口說"`，`setting` 帶入 `brief`／`_sourceTitle`），保留 `s3` 對戲開場與高分示範（`fallbackSpoken` / `fallbackFormal` 融入 `tutorPoint` 或 `speakingUpgrades`）；若 `_splitChunks === true`，於 `tutorPoint` 或 `topWeapons` 明確標示 `chunks[0..2]` 為 **`★必學／主攻`**、`chunks[3..4]` 為 **`☆加分`**（不需更動 HTML 模板）。
   - **明確排除**：單人長獨白**不要**硬套 A/B 角色遮罩、**不要**加入獨立文法課、**不要**硬寫整段密集音標、**不要**加入「段落與數據路標卡」。
 

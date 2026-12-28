@@ -335,71 +335,119 @@
             "A": {
               "name": "Claire",
               "accent": "en-GB",
-              "accent_label": "🇬🇧 英國"
+              "accent_label": "🇬🇧 英國",
+              "gender": "F"
             },
             "B": {
               "name": "Ken",
               "accent": "en-US",
-              "accent_label": "🇺🇸 美國"
+              "accent_label": "🇺🇸 美國",
+              "gender": "M"
             }
           },
           "dialogue": [
             {
               "turn": 1,
               "speaker": "A",
-              "en": "Right, I can see your flight was caught in today's preemptive cancellation. With load factors past ninety percent, the earliest confirmed seat to Haneda is Sunday evening.",
+              "beat_zh": "亮出底線",
+              "en": "Right, I see your flight was caught in today's preemptive cancellation. With load factors past ninety percent, the earliest confirmed seat to Haneda is Sunday evening.",
               "zh": "好的，我看到您的班機碰上今天的預先取消。這週載客率超過九成，目前飛羽田最早能確認的座位是週日晚上。",
-              "emotion_zh": "公事公辦、語氣平穩但選項有限",
+              "emotion_zh": "公事公辦、選項有限",
               "acting_cue_zh": "",
               "l2_anti_literal_hint": ""
             },
             {
               "turn": 2,
               "speaker": "B",
-              "en": "Sunday evening won't work for me, I'm afraid—I have an onward international connection out of Haneda tomorrow afternoon. Could we check any morning standby slots?",
-              "zh": "恐怕週日晚上來不及——我明天下午在羽田有後續國際轉機航班。能幫我查一下明早有沒有候補位嗎？",
-              "emotion_zh": "焦急但保持禮貌、直接亮出轉機底線",
+              "beat_zh": "亮出底線",
+              "en": "Sunday evening won't work for me, I'm afraid—I have an onward international connection out of Haneda tomorrow afternoon. Is there any morning standby I can grab?",
+              "zh": "恐怕週日晚上來不及——我明天下午在羽田有後續國際轉機航班。請問明早有任何候補位可以卡位嗎？",
+              "emotion_zh": "冷靜堅定、亮出轉機底線",
               "acting_cue_zh": "開頭簡短直接，重音放 onward international connection，尾音略上揚展現禮貌施壓。",
-              "l2_anti_literal_hint": "別把「我來不及」直譯成 I have no time！母語者委婉拒絕方案時用 won't work for me, I'm afraid，聽起來既堅定又有分寸。"
+              "l2_anti_literal_hint": "別把「我來不及」直譯成 I have no time！母語者委婉拒絕方案時用 won't work for me, I'm afraid，堅定又有分寸。"
             },
             {
               "turn": 3,
               "speaker": "A",
-              "en": "Let me have a quick look. One 8:15 a.m. standby just opened up, and we'll waive the rebooking fee because of the snow alert.",
-              "zh": "我快速查一下。早上 8:15 剛釋出一個候補位，因為暴雪警報，我們會幫您免除改簽手續費。",
-              "emotion_zh": "找到解方、節奏俐落",
+              "beat_zh": "條件拉鋸",
+              "en": "One 8:15 a.m. standby slot just opened up, though it's not confirmed. Also, with JR Rapid Airport halted, how are you planning to reach the terminal on time?",
+              "zh": "早上 8:15 剛釋出一個候補名額，但還不算確認位。另外，JR 快速列車停駛了，您打算怎麼準時趕回航廈？",
+              "emotion_zh": "提醒風險、反問交通備案",
               "acting_cue_zh": "",
               "l2_anti_literal_hint": ""
             },
             {
               "turn": 4,
               "speaker": "B",
-              "en": "Please lock that in. Before we reissue it, could you make sure the weather waiver code is attached so my corporate card doesn't get hit with duplicate billing?",
-              "zh": "請幫我鎖定那個位置。重開機票前，能不能幫我確認有附上天候豁免碼，免得我的公司卡被重複扣款？",
-              "emotion_zh": "務實謹慎、確認財務細節",
-              "acting_cue_zh": "lock that in 俐落，重音放 weather waiver code 與 duplicate billing，語速放慢確認。",
-              "l2_anti_literal_hint": "別直譯成 avoid paying two times！商務差旅講重複扣款一律用 get hit with duplicate billing 或 double-charged。"
+              "beat_zh": "條件拉鋸",
+              "en": "I'm staying at an airport hotel with a direct shuttle. If the shuttle stalls in the snow, I'll split a cab early rather than gamble on the trains.",
+              "zh": "我住的機場飯店有直達接駁車。如果接駁車卡在雪裡，我就早點跟人共乘計程車，不會冒險等火車。",
+              "emotion_zh": "早有準備、回應俐落",
+              "acting_cue_zh": "direct shuttle 語氣篤定，gamble on the trains 帶點務實無奈感。",
+              "l2_anti_literal_hint": "「賭一把、冒險等火車」別直譯成 risk to wait train，道地口語用 gamble on the trains 超級傳神。"
             },
             {
               "turn": 5,
               "speaker": "A",
-              "en": "Sorted—the waiver code is on your itinerary. Just keep an eye on the JR Rapid Airport updates before leaving your hotel in the morning.",
-              "zh": "處理好了——豁免碼已經掛在您的行程上。明早出發離開飯店前，記得留意 JR 快速 Airport 列車的復駛公告。",
-              "emotion_zh": "收尾專業、貼心提醒地面交通",
+              "beat_zh": "條款確認",
+              "en": "Fair enough. We'll waive the rebooking fee under the storm alert, though since your ticket was issued through a corporate agency, I need to check if I can touch the fare directly.",
+              "zh": "那還行。暴雪警報下我們可以免除改簽手續費，不過您的機票是透過企業旅行社開的，我得先確認能不能直接動票價。",
+              "emotion_zh": "查核系統、點出開票限制",
               "acting_cue_zh": "",
               "l2_anti_literal_hint": ""
             },
             {
               "turn": 6,
               "speaker": "B",
-              "en": "Will do, appreciate the help. If the morning train is still down, I'll ask the desk for an extra buffer plan.",
-              "zh": "沒問題，謝謝妳的幫忙。如果明早火車還沒通，我再跟櫃檯討論額外的緩衝備案。",
-              "emotion_zh": "鬆口氣、乾脆道謝收尾",
-              "acting_cue_zh": "Will do 輕快收尾，appreciate the help 誠懇不拖戲。",
-              "l2_anti_literal_hint": "講「我會注意」別只會回 I will know / I will remember，道地簡短回應直接說 Will do。"
+              "beat_zh": "條款確認",
+              "en": "Good catch. Could you make sure the weather waiver code is attached first? I really can't risk getting hit with a manual reissue delay at the agency.",
+              "zh": "提醒得好。能不能先幫我附上天候豁免碼？我真的不想冒險被旅行社人工重開票卡住。",
+              "emotion_zh": "務實謹慎、緊盯豁免條件",
+              "acting_cue_zh": "Good catch 順口自然，重音放 weather waiver code，語速放慢確認。",
+              "l2_anti_literal_hint": "接住對方提醒的好心時，別只回 Thank you for telling me；道地說法用 Good catch 既自然又拉近距離。"
+            },
+            {
+              "turn": 7,
+              "speaker": "A",
+              "beat_zh": "鎖定條件",
+              "en": "Done—I've linked the waiver code directly to your booking reference. Please confirm standby check-in on the app by 6:30 a.m., or the system drops the slot automatically.",
+              "zh": "搞定了——我把豁免碼直接綁在您的訂位代號上了。明早 6:30 前記得在 App 確認候補報到，否則系統會自動釋出名額。",
+              "emotion_zh": "俐落說明截止時間",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 8,
+              "speaker": "B",
+              "beat_zh": "鎖定條件",
+              "en": "I'll set an alarm for six. One more thing—could you flag my profile so I don't get hit with duplicate billing if my agency also tries to hold a backup ticket?",
+              "zh": "我會設六點的鬧鐘。再確認一件事——能不能幫我在系統註記一下，避免我旅行社同時卡備案票時造成重複扣款？",
+              "emotion_zh": "補齊最後風險防線",
+              "acting_cue_zh": "One more thing 輕鬆切入，重音放 duplicate billing，咬字清晰。",
+              "l2_anti_literal_hint": "「重複扣款」別直譯成 pay two times！商務差旅一律用 get hit with duplicate billing 或 double-charged。"
+            },
+            {
+              "turn": 9,
+              "speaker": "A",
+              "beat_zh": "務實收尾",
+              "en": "Sorted—I've added a priority-transfer note and a no-duplicate-charge warning to your record. Here's your updated receipt; keep it handy for expense claims.",
+              "zh": "處理好了——我已在紀錄加上優先轉機註記與防重複扣款提醒。這是更新後的收據，留好方便報帳。",
+              "emotion_zh": "專業收尾、遞出收據",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 10,
+              "speaker": "B",
+              "beat_zh": "務實收尾",
+              "en": "Appreciate you walking me through all that. I'll lock that in on the app tonight and keep my fingers crossed for the morning clearance.",
+              "zh": "謝謝妳一步步幫我處理好。我今晚就在 App 把這筆鎖定確認，祈禱明早順利補上位置。",
+              "emotion_zh": "鬆口氣、誠懇道謝",
+              "acting_cue_zh": "Appreciate you 語氣溫暖，lock that in 俐落，收尾乾淨不拖戲。",
+              "l2_anti_literal_hint": "「謝謝你一步步幫我弄好」用 appreciate you walking me through all that，比 thank you for helping me explain 更道地。"
             }
           ],
-          "episode_summary": "新千歲機場因暴雪停飛，Ken 為趕羽田國際轉機，禮貌拒絕週日晚班並成功爭取 8:15 候補，最後確認加上天候豁免碼避免重複扣款。",
+          "episode_summary": "新千歲機場暴雪停飛，Ken 拒絕週日晚班並提出飯店接駁備案，爭取到 8:15 候補、掛上天候豁免碼、設好 6:30 App 提醒與防重複扣款註記。",
           "core_idiom": {
             "phrase": "lock that in",
             "meaning_zh": "先幫我訂下來、鎖定這個方案",
@@ -421,7 +469,9 @@
             "speaker": "A",
             "en": "Oh, one last thing—if the 8:15 clears, would you like a window or aisle seat held for your transfer?",
             "zh": "對了，最後一件事——如果 8:15 候補上了，轉機這段您想先幫您留靠窗還是走道？"
-          }
+          },
+          "_extEp": 1,
+          "_extBrief": "暴雪導致新千歲逾 200 個航班取消、JR 快速列車停駛；旅客急著趕明天下午羽田國際轉機，需拒絕週日晚班、爭取明早 8:15 候補、確認地面交通備案、掛上天候豁免碼防重複扣款，並鎖定 6:30 App 確認與優先轉機註記。"
         }
       }
     ],

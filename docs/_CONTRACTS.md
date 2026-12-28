@@ -13,7 +13,7 @@
 | `js/config.js` | 179 | 5.5 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
 | `js/core.js` | 5574 | 254.9 KB | 核心狀態、localStorage/IDB、Gist 同步、callGeminiJSON 封裝、備份合併 |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
-| `js/drama.js` | 2155 | 101.8 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
+| `js/drama.js` | 2339 | 112.3 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 2150 | 111.8 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/listening.js` | 3383 | 167.4 KB | 精聽模組（3 階段、TOEIC/IELTS/CASUAL、X-Ray、TTS 播放） |
@@ -27,10 +27,10 @@
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
 | `scripts/gen_codemap.mjs` | 112 | 3.8 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
 | `scripts/gen_contract_audit.mjs` | 433 | 18.6 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
-| `scripts/generator_lottery.mjs` | 1098 | 65.1 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
+| `scripts/generator_lottery.mjs` | 1098 | 65.3 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
-| `scripts/validate_and_pack.mjs` | 1565 | 72.1 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
-| `tools/handout_v2/SKILL.md` | 520 | 43.2 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
+| `scripts/validate_and_pack.mjs` | 1565 | 72.2 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `tools/handout_v2/SKILL.md` | 520 | 43.4 KB | 英文講義 v2 家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
 
@@ -105,8 +105,8 @@
 | 位置 | API | 所屬函式 | 參數設定 |
 |---|---|---|---|
 | `js/chunk_srs.js:L444` | `callGeminiJSON` | `checkPatternWithAI (L434)` | profile:min, maxTok:512 |
-| `js/drama.js:L553` | `callGeminiJSON` | `generateEpisode (L373)` | thinking:medium, maxTok:12288 |
-| `js/drama.js:L1239` | `callGeminiJSON` | `evaluateL3Improv (L1218)` | thinking:low, profile:feedback |
+| `js/drama.js:L605` | `callGeminiJSON` | `—` | thinking:medium, maxTok:12288 |
+| `js/drama.js:L1306` | `callGeminiJSON` | `evaluateL3Improv (L1285)` | thinking:low, profile:feedback |
 | `js/extensive_input.js:L132` | `callGeminiJSON` | `checkSummaryWithAI (L116)` | profile:min, maxTok:512 |
 | `js/grammar.js:L751` | `callGeminiJSON` | `generateAINodeRefresh (L722)` | thinking:low, profile:min |
 | `js/grammar.js:L822` | `callGeminiJSON` | `generateAILessonRefresh (L772)` | thinking:low |
@@ -142,7 +142,7 @@
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ L1063 | ✓ L1116 | ✓ L192 | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ L878 | ✓ L377 | ✓ L522 | 主動回想練習（3 題/篇） |
 | Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ L929 | ✓ L272 | ✓ L523 | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L865 | ✓ L612 | ✓ L480 | Role B 必填情緒提示與反直譯提示 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L865 | ✓ L612 | ✓ L532 | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ L878 | ✓ L428 | ✓ L427 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）

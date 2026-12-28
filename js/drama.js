@@ -21,6 +21,14 @@ window.DTDrama = (() => {
     C1: { wordCount: 5, turns: '8-10', wordsRange: '180-250', durationLabel: '75–100 秒' }
   };
 
+  // Extension micro-drama (real-world negotiation 5-beat arc) specs
+  const EXT_TURN_SPECS = {
+    'A2+': { turns: '6', wordsRange: '80-110' },
+    B1: { turns: '8', wordsRange: '130-160' },
+    B2: { turns: '10', wordsRange: '160-220' },
+    C1: { turns: '10', wordsRange: '200-250' }
+  };
+
   let dramaMode = 'sitcom'; // 'sitcom' (default) | 'single'
   let selectedScene = SCENE_TAGS[0].id;
   let selectedLevel = 'A2+';
@@ -68,6 +76,8 @@ window.DTDrama = (() => {
   let isMicActive = false;
   let spaceHoldActive = false;
   let l3Feedback = null; // { loading, target_word_check, register_check, native_rewrite, userText } | null
+  let showSequelComposer = false;
+  let sequelTwistInput = '';
 
   function getVocabPool() {
     const s = C().getState();
@@ -246,7 +256,8 @@ window.DTDrama = (() => {
     const extLevel = String(opts.level || '').trim();
     const isExtension = Boolean(opts.isExtension);
     const sourceTitle = String(opts.sourceTitle || customTopic || '').trim();
-    if (!targetWords.length && !targetGrammar && !customTopic && !brief) {
+    const continueFrom = (opts.continueFrom && typeof opts.continueFrom === 'object') ? opts.continueFrom : null;
+    if (!targetWords.length && !targetGrammar && !customTopic && !brief && !continueFrom) {
       C().showToast('缺少目標詞彙或情境參數');
       return { ok: false };
     }
@@ -260,10 +271,13 @@ window.DTDrama = (() => {
       sourceLabel,
       sourceTitle,
       isExtension,
+      continueFrom,
       sceneHint: opts.sceneHint || '',
       customTopic,
       brief
     };
+    showSequelComposer = false;
+    sequelTwistInput = '';
     dramaMode = 'single';
     if (opts.sceneHint && SCENE_TAGS.some(t => t.id === opts.sceneHint)) {
       selectedScene = opts.sceneHint;
@@ -334,6 +348,8 @@ window.DTDrama = (() => {
     dramaMode = episode.mode === 'sitcom' ? 'sitcom' : 'single';
     episodeByMode[dramaMode] = episode;
     condExpanded[dramaMode] = false;
+    showSequelComposer = false;
+    sequelTwistInput = '';
     genError = null;
     resetActingState();
     checkDramaAudioCache();
@@ -410,9 +426,14 @@ window.DTDrama = (() => {
 
     const spec = LEVEL_SPECS[selectedLevel] || LEVEL_SPECS.B2;
     const isExtSingle = dramaMode !== 'sitcom' && Boolean(externalConfig);
+    const isExtDrama = isExtSingle && Boolean(externalConfig?.isExtension);
+    const continueFrom = isExtDrama && externalConfig?.continueFrom && typeof externalConfig.continueFrom === 'object'
+      ? externalConfig.continueFrom
+      : null;
+    const activeSpec = isExtDrama ? (EXT_TURN_SPECS[selectedLevel] || EXT_TURN_SPECS.B2) : spec;
     const extWords = isExtSingle && externalConfig?.targetWords?.length ? externalConfig.targetWords : null;
     const extGrammar = isExtSingle && externalConfig?.targetGrammar ? externalConfig.targetGrammar : '';
-    const hasExtContext = isExtSingle && Boolean(externalConfig?.customTopic || externalConfig?.brief);
+    const hasExtContext = isExtSingle && Boolean(externalConfig?.customTopic || externalConfig?.brief || continueFrom);
     const targets = extWords
       ? extWords.map(w => ({ word: w, zhDef: '' }))
       : (hasExtContext ? [] : pickTargetWords(selectedLevel));
@@ -431,11 +452,18 @@ window.DTDrama = (() => {
     const sitcomNames = Array.isArray(s.sitcomCast) && s.sitcomCast.length >= 2
       ? s.sitcomCast
       : (s.sitcomCast = (C().DIVERSITY_MATRIX?.NAME_POOL ? C().DIVERSITY_MATRIX.NAME_POOL.slice(0, 2) : ['Liam', 'Chloe']));
+    const lockedSpkA = continueFrom?.speakers?.A;
+    const lockedSpkB = continueFrom?.speakers?.B;
     const modeBlock = dramaMode === 'sitcom'
       ? `Mode: "sitcom" (Vocab Sitcom Episode ${epNum}). Fixed recurring characters: Speaker A = "${sitcomNames[0]}", Speaker B = "${sitcomNames[1]}".
 Previous episodes summary (continue naturally from this continuity, or start fresh if empty):
 ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP ${i + 1}: ${h}`).join('\n') : 'None yet — this is Season Premiere Episode 1!'}`
-      : `Mode: "single" (Standalone Short Episode). Scene vibe: ${externalConfig?.sceneHint || selectedScene}. Pick two natural first names for Speaker A and Speaker B.`;
+      : (continueFrom && lockedSpkA?.name && lockedSpkB?.name
+          ? `Mode: "single" (Extension Episode ${continueFrom.epNum || 2} — direct sequel!).
+KEEP THE EXACT SAME CAST AND ACCENTS (do NOT invent new names or swap accents):
+- Speaker A: "${lockedSpkA.name}" (${lockedSpkA.gender || 'F'}, accent "${lockedSpkA.accent || 'en-US'}", label "${lockedSpkA.accent_label || '🇺🇸 美國'}")
+- Speaker B: "${lockedSpkB.name}" (${lockedSpkB.gender || 'M'}, accent "${lockedSpkB.accent || 'en-GB'}", label "${lockedSpkB.accent_label || '🇬🇧 英國'}")`
+          : `Mode: "single" (Standalone Short Episode). Scene vibe: ${externalConfig?.sceneHint || selectedScene}. Pick two natural first names for Speaker A and Speaker B.`);
 
     const activeMission = C().getActiveGrammarMission ? C().getActiveGrammarMission() : null;
     const effectiveGrammar = extGrammar || (activeMission ? `[${activeMission.nodeId}] ${activeMission.title} (${activeMission.formula})` : '');
@@ -450,29 +478,53 @@ ${s.sitcomHistory && s.sitcomHistory.length ? s.sitcomHistory.map((h, i) => `EP 
     const customDramaTopic = String((isExtSingle ? externalConfig?.customTopic : '') || C().getDiversityOptions?.('drama')?.customTopic || '').trim();
     const externalBrief = isExtSingle ? String(externalConfig?.brief || '').trim() : '';
     const externalBriefBlock = externalBrief
-      ? `\nREAL-WORLD SCENARIO BRIEF (MUST FOLLOW): "${externalBrief}". Ground the 6-turn dialogue directly in this real situation and its constraints rather than inventing an unrelated café or random office chat.`
+      ? `\nREAL-WORLD SCENARIO BRIEF (MUST FOLLOW): "${externalBrief}". Ground the ${activeSpec.turns}-turn dialogue directly in this real situation and its constraints rather than inventing an unrelated café or random office chat.`
       : '';
-    const div = C().buildDiversityDirective
-      ? C().buildDiversityDirective('drama', {
-          isSitcom: dramaMode === 'sitcom',
-          level: selectedLevel,
-          customTopic: customDramaTopic,
-          suppressRegionalSlang: selectedLevel === 'A2+',
-          examSafeOnly: selectedLevel === 'A2+' || selectedLevel === 'B1',
-          flipFromMeta: flipMeta || null,
-          domainHint: customDramaTopic ? '' : (pickedSceneObj?.domain || '')
-        })
-      : { promptBlock: '', pickedSeed: { locales: ['en-US', 'en-GB'] } };
+    const continuityBlock = continueFrom
+      ? `\nPREVIOUS EPISODE CONTINUITY (EP ${continueFrom.epNum || 2}):
+${(Array.isArray(continueFrom.history) && continueFrom.history.length ? continueFrom.history : [continueFrom.prevSummary]).filter(Boolean).map((h, i) => `- EP ${i + 1}: ${h}`).join('\n')}
+- Previous title (DO NOT reuse this exact title; make a fresh title for EP ${continueFrom.epNum || 2}): "${continueFrom.prevTitle || ''}"
+${continueFrom.twist ? `- NEXT-EPISODE TWIST (MUST HAPPEN): "${continueFrom.twist}"` : '- Advance naturally to the next realistic conflict or follow-up stage of this situation.'}`
+      : '';
+    const negotiationArcBlock = isExtDrama
+      ? `\nEXTENSION 5-BEAT NEGOTIATION ARC (MANDATORY):
+Structure all ${activeSpec.turns} turns as a realistic back-and-forth negotiation (NEVER let Speaker A immediately agree on turn 1 or 2!):
+1. 亮出底線 (State bottom line & push back on the default option)
+2. 條件拉鋸 (Counter-offer, ask follow-up constraint, or weigh trade-offs)
+3. 條款確認 (Verify fees, waiver rules, deadlines, or policy limits)
+4. 鎖定條件 (Pin down exact confirmation details / backup conditions)
+5. 務實收尾 (Confirm receipt/next step calmly — leave room for bonus_improv_line)
+- Include at most 1 core negotiation phrase per Role B turn so speech stays natural, NOT stuffed.
+- On EVERY turn in "dialogue", fill "beat_zh" with a concise Traditional Chinese stage tag (≤ 6 chars, e.g. "亮出底線", "條件拉鋸", "條款確認", "鎖定條件", "務實收尾").`
+      : '';
+    const div = continueFrom
+      ? {
+          promptBlock: `Keep vocabulary strictly appropriate for CEFR ${selectedLevel}${(selectedLevel === 'A2+' || selectedLevel === 'B1') ? ' (exam-safe practical wording, no obscure regional slang)' : ''}.`,
+          pickedSeed: {
+            locales: [lockedSpkA?.accent || 'en-US', lockedSpkB?.accent || 'en-GB']
+          }
+        }
+      : (C().buildDiversityDirective
+          ? C().buildDiversityDirective('drama', {
+              isSitcom: dramaMode === 'sitcom',
+              level: selectedLevel,
+              customTopic: customDramaTopic,
+              suppressRegionalSlang: selectedLevel === 'A2+',
+              examSafeOnly: selectedLevel === 'A2+' || selectedLevel === 'B1',
+              flipFromMeta: flipMeta || null,
+              domainHint: customDramaTopic ? '' : (pickedSceneObj?.domain || '')
+            })
+          : { promptBlock: '', pickedSeed: { locales: ['en-US', 'en-GB'] } });
 
     const prompt = `Write a lively, ultra-natural English micro-drama dialogue for a Taiwanese learner at CEFR ${selectedLevel}.
 ${modeBlock}
-${div.promptBlock}${externalBriefBlock}
+${div.promptBlock}${externalBriefBlock}${continuityBlock}${negotiationArcBlock}
 Target vocabulary words to weave in naturally: ${targetList}
 Target word exact strings: ${JSON.stringify(targetRaw)}${idiomBlock}${grammarBlock}
 
 ${selectedLevel === 'A2+' ? 'A2+ WARM-UP SPEC: Use exactly 2 high-frequency practical target words/chunks, short natural sentences, ZERO obscure slang, and keep "bonus_idioms" to at most 1 item.\n' : ''}CRITICAL REQUIREMENTS:
 1. ANTI-TEXTBOOK RULE: 100% authentic native spoken English—use natural contractions and phrasal verbs appropriate to each speaker's assigned accent, relationship, and register (never mix region-specific slang across accents). Match the register naturally to the topic and speakers' relationship; allow brief reactions (e.g. "Got it.", "Deal.") while keeping discourse-marker openers to at most 1 turn. NEVER use "Furthermore", "Moreover", "In conclusion", "How are you? I'm fine."
-2. LENGTH: Exactly ${spec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${spec.wordsRange} English words.
+2. LENGTH: Exactly ${activeSpec.turns} dialogue turns total (alternating A, B, A, B...), total length around ${activeSpec.wordsRange} English words.
 3. ROLE B PRIORITY: Place ALL (or almost all) of the target vocabulary words and target spoken idioms inside Speaker B's lines, because the learner will play Role B in Acting Mode!
 4. REGISTER & TONE: Provide a concise top-level "register_tone" string (e.g. "同事間隨性非正式口語" or "朋友聚餐輕鬆口語").
 5. CORE IDIOM & BONUS IDIOMS: Pick 1 core spoken reaction/idiom from Role B as "core_idiom" (for saving into the user's Idiom Vault), AND 1-2 additional high-value colloquialisms in "bonus_idioms". Each "bonus_idioms[].phrase" MUST match "dialogue[].en" verbatim (including exact casing) and MUST NOT overlap with "target_words" or "target_idioms".
@@ -518,7 +570,7 @@ Return strict JSON ONLY matching this exact schema:
   "dialogue": [
     {
       "turn": 1,
-      "speaker": "A",
+      "speaker": "A",${isExtDrama ? '\n      "beat_zh": "≤6字談判階段標籤（如 亮出底線 / 條件拉鋸 / 條款確認 / 鎖定條件 / 務實收尾）",' : ''}
       "emotion_zh": "2-6字情緒動作提示",
       "acting_cue_zh": "具體表演、語速與重音提示（Role B 必填）",
       "l2_anti_literal_hint": "<60-100 Traditional Chinese chars: 台灣人常見直譯錯法 -> 母語者骨架與語氣差異（Role B 必填）>",
@@ -570,8 +622,14 @@ Return strict JSON ONLY matching this exact schema:
         throw new Error('劇本格式異常，請再試一次');
       }
       const normLoc = (l) => (V().normalizeLocale ? V().normalizeLocale(l) : (l || 'en-US'));
-      if (data.speakers?.A) data.speakers.A.accent = normLoc(data.speakers.A.accent || div.pickedSeed?.locales?.[0]);
-      if (data.speakers?.B) data.speakers.B.accent = normLoc(data.speakers.B.accent || div.pickedSeed?.locales?.[1]);
+      if (data.speakers?.A) data.speakers.A.accent = normLoc(continueFrom?.speakers?.A?.accent || data.speakers.A.accent || div.pickedSeed?.locales?.[0]);
+      if (data.speakers?.B) data.speakers.B.accent = normLoc(continueFrom?.speakers?.B?.accent || data.speakers.B.accent || div.pickedSeed?.locales?.[1]);
+      if (continueFrom?.speakers?.A?.name && data.speakers?.A) data.speakers.A.name = continueFrom.speakers.A.name;
+      if (continueFrom?.speakers?.B?.name && data.speakers?.B) data.speakers.B.name = continueFrom.speakers.B.name;
+      if (continueFrom && data.episode_title && continueFrom.prevTitle &&
+          String(data.episode_title).trim().toLowerCase() === String(continueFrom.prevTitle).trim().toLowerCase()) {
+        data.episode_title = `${String(data.episode_title).trim()} · EP ${continueFrom.epNum || 2}`;
+      }
       data._scene_brief = div.pickedSeed?.briefZh || '';
       data.meta_tags = {
         accent_pair: div.pickedSeed?.accentPair?.id || 'us_gb',
@@ -610,7 +668,14 @@ Return strict JSON ONLY matching this exact schema:
       data._level = selectedLevel;
       if (externalConfig) {
         data._externalSource = externalConfig.sourceLabel;
-        if (externalConfig.isExtension) data._isExtension = true;
+        if (externalConfig.isExtension) {
+          data._isExtension = true;
+          data._extEp = continueFrom?.epNum || 1;
+          if (Array.isArray(continueFrom?.history) && continueFrom.history.length) {
+            data._extHistory = continueFrom.history.slice(-3);
+          }
+          if (externalConfig.brief) data._extBrief = externalConfig.brief;
+        }
         if (externalConfig.sourceTitle) data._sourceTitle = externalConfig.sourceTitle;
         if (externalConfig.targetGrammar) data._targetGrammar = externalConfig.targetGrammar;
       }
@@ -628,6 +693,8 @@ Return strict JSON ONLY matching this exact schema:
         })));
       }
       condExpanded[dramaMode] = false;
+      showSequelComposer = false;
+      sequelTwistInput = '';
       genError = null;
       if (dramaMode === 'sitcom' && data.episode_summary) {
         s.sitcomHistory = [...(s.sitcomHistory || []), String(data.episode_summary).slice(0, 100)].slice(-3);
@@ -1527,7 +1594,7 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px]" style="color:var(--muted);">
                   <span>${C().escapeHtml(rec.track || '單集')} · ${C().escapeHtml(rec.level || 'B2')}</span>
                   <span class="tabular-nums">${C().escapeHtml(rec.savedAt || '')}</span>
-                  ${(rec._isExtension || rec.data?._isExtension || String(rec._sourceLabel || rec.data?._sourceLabel || '').startsWith('延伸微短劇')) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:rgba(167,139,250,0.2);color:var(--accent-hover);">🔗 延伸微短劇</span>` : ''}
+                  ${(rec._isExtension || rec.data?._isExtension || String(rec._sourceLabel || rec.data?._sourceLabel || '').startsWith('延伸微短劇')) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:rgba(167,139,250,0.2);color:var(--accent-hover);">🔗 延伸微短劇${rec.data?._extEp ? ` · EP ${rec.data._extEp}` : ''}</span>` : ''}
                   ${rec.hasAudio ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:var(--success-bg);color:var(--success);">真人音質</span>` : ''}
                 </div>
                 <div class="font-semibold truncate" style="color:var(--fg);">${C().escapeHtml(rec.title)}</div>
@@ -1714,7 +1781,7 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
                 ${(externalConfig || episode._externalSource || episode._isExtension) ? `
                   <div class="mt-1.5 px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px]"
                     style="background:var(--accent-soft);border:1px solid rgba(167,139,250,0.3);">
-                    <span style="color:var(--accent-hover);">${(episode._isExtension || externalConfig?.isExtension || String(episode._sourceLabel || '').startsWith('延伸微短劇')) ? `🔗 延伸微短劇（來源：《${C().escapeHtml(episode._sourceTitle || externalConfig?.sourceTitle || episode._externalSource || '')}》）` : `🎯 特訓模式（來源：${C().escapeHtml(externalConfig?.sourceLabel || episode._externalSource)}）`}</span>
+                    <span style="color:var(--accent-hover);">${(episode._isExtension || externalConfig?.isExtension || String(episode._sourceLabel || '').startsWith('延伸微短劇')) ? `🔗 延伸微短劇${episode._extEp ? ` · EP ${episode._extEp}` : ''}（來源：《${C().escapeHtml(episode._sourceTitle || externalConfig?.sourceTitle || episode._externalSource || '')}》）` : `🎯 特訓模式（來源：${C().escapeHtml(externalConfig?.sourceLabel || episode._externalSource)}）`}</span>
                     <button onclick="DTDrama.clearExternalConfig()" class="px-2 py-0.5 rounded-lg font-semibold hover:opacity-90"
                       style="background:var(--card);color:var(--fg);">切回日常隨機詞庫</button>
                   </div>
@@ -1916,8 +1983,9 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
               <div data-idx="${idx}" class="drama-line-card p-3 rounded-2xl transition-all"
                 style="background:${active ? 'var(--accent-soft)' : 'var(--elevated)'};outline:${active ? '1.5px solid var(--accent)' : 'none'};">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <div class="flex items-center gap-2 text-[11px]">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span class="font-semibold" style="color:${isB ? 'var(--accent)' : 'var(--sage)'};">${C().escapeHtml(spkName)} ${isB ? '(Role B)' : ''}</span>
+                    ${line.beat_zh ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold" style="background:rgba(167,139,250,0.16);color:var(--accent-hover);">${C().escapeHtml(line.beat_zh)}</span>` : ''}
                   </div>
                   <button onclick="DTDrama.speakLine(${idx})" class="px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--muted);" aria-label="播放此句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                 </div>
@@ -1932,6 +2000,15 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
           style="background:var(--accent);color:var(--accent-fg);">
           <span>🎭 進入演戲（輪流接 Role B 台詞）</span>
         </button>
+        ${episode._isExtension ? `
+          <div class="space-y-2">
+            <button onclick="DTDrama.openSequelComposer()" class="btn-press w-full py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 border border-white/10"
+              style="background:var(--elevated);color:var(--accent-hover);">
+              <span>🎬 續拍下一集（EP ${(episode._extEp || 1) + 1}）</span>
+            </button>
+            ${showSequelComposer ? renderSequelComposerCard() : ''}
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -2005,9 +2082,14 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
                 style="background:var(--accent);color:var(--accent-fg);">升級 L2 再演一次</button>
               <button onclick="DTDrama.flipPerspectiveReplay()" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold"
                 style="background:var(--accent-soft);color:var(--accent-hover);">🔄 同主題換立場再練一次</button>
+              ${episode._isExtension ? `
+                <button onclick="DTDrama.openSequelComposer()" class="btn-press px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/10"
+                  style="background:var(--elevated);color:var(--accent-hover);">🎬 續拍下一集</button>
+              ` : ''}
               <button onclick="DTDrama.startActing()" class="btn-press px-3.5 py-2 rounded-xl text-xs"
                 style="background:var(--elevated);color:var(--fg);">重頭開演</button>
             </div>
+            ${episode._isExtension && showSequelComposer ? renderSequelComposerCard() : ''}
             ${C().renderCoachPicksBox ? C().renderCoachPicksBox(episode.curated_picks, { boxId: 'drama_' + (episode.id || 'cur'), sourceLabel: '微短劇' }) : ''}
           </div>
         ` : `
@@ -2047,8 +2129,9 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
             <!-- Role B Prompt & Auto-Handover -->
             ${waitingForUser ? `
               <div class="p-4 rounded-2xl space-y-3" style="background:var(--accent-soft);outline:1.5px solid var(--accent);">
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold inline-flex items-center gap-1.5" style="color:var(--accent);">${C().icon('mic', 'w-3.5 h-3.5')}<span>輪到你接演 ${C().escapeHtml(spkB.name)}（Role B）</span></span>
+                  ${!isBonus && curLine?.beat_zh ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background:var(--card);color:var(--accent-hover);">🎯 本句目標：${C().escapeHtml(curLine.beat_zh)}</span>` : ''}
                 </div>
 
                 ${isBonus ? `
@@ -2094,6 +2177,84 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
     `;
   }
 
+  function renderSequelComposerCard() {
+    if (!episode) return '';
+    const nextEp = (episode._extEp || 1) + 1;
+    const summaryText = episode.episode_summary || '（將直接沿用本集角色與背景繼續推進）';
+    return `
+      <div class="p-3.5 rounded-2xl text-left space-y-2.5 border" style="background:var(--card);border-color:rgba(167,139,250,0.35);">
+        <div class="text-[11px] leading-relaxed" style="color:var(--muted);">
+          <span class="font-semibold" style="color:var(--accent-hover);">前情提要：</span>${C().escapeHtml(summaryText)}
+        </div>
+        <input id="drama-sequel-twist" type="text" value="${C().escapeAttr(sequelTwistInput)}"
+          oninput="DTDrama.updateSequelTwist(this.value)"
+          onkeydown="if(event.key==='Enter') DTDrama.continueExtensionEpisode()"
+          placeholder="選填下一集新轉折（留空則由 AI 自然推進下一幕衝突）"
+          class="w-full rounded-xl px-3 py-2 text-xs outline-none border border-white/10"
+          style="background:var(--elevated);color:var(--fg);" />
+        <div class="flex items-center justify-end gap-2">
+          <button onclick="DTDrama.closeSequelComposer()" class="btn-press px-3 py-1.5 rounded-xl text-xs"
+            style="background:var(--elevated);color:var(--muted);">取消</button>
+          <button onclick="DTDrama.continueExtensionEpisode()" class="btn-press px-3.5 py-1.5 rounded-xl text-xs font-semibold"
+            style="background:var(--accent);color:var(--accent-fg);">生成 EP ${nextEp}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function openSequelComposer() {
+    if (!episode || !episode._isExtension) return;
+    showSequelComposer = !showSequelComposer;
+    if (showSequelComposer) {
+      render();
+      setTimeout(() => document.getElementById('drama-sequel-twist')?.focus(), 30);
+    } else {
+      render();
+    }
+  }
+
+  function closeSequelComposer() {
+    showSequelComposer = false;
+    sequelTwistInput = '';
+    render();
+  }
+
+  function updateSequelTwist(val) {
+    sequelTwistInput = String(val || '');
+  }
+
+  function continueExtensionEpisode() {
+    if (!episode || !episode._isExtension) return;
+    stopPlayback();
+    const srcTitle = String(episode._sourceTitle || episode._externalSource || episode.episode_title || '').trim();
+    const srcLabel = String(episode._sourceLabel || (srcTitle ? `延伸微短劇 · ${srcTitle}` : '延伸微短劇')).trim();
+    const history = [
+      ...(Array.isArray(episode._extHistory) ? episode._extHistory : []),
+      episode.episode_summary || ''
+    ].map(x => String(x || '').trim()).filter(Boolean).slice(-3);
+    const nextEp = (episode._extEp || 1) + 1;
+    const twist = String(document.getElementById('drama-sequel-twist')?.value ?? sequelTwistInput ?? '').trim();
+    const brief = String(episode._extBrief || episode.episode_summary || '').trim();
+    showSequelComposer = false;
+    sequelTwistInput = '';
+    return generateFromExternal({
+      customTopic: srcTitle,
+      brief,
+      level: episode._level || selectedLevel,
+      isExtension: true,
+      sourceTitle: srcTitle,
+      sourceLabel: srcLabel,
+      continueFrom: {
+        prevTitle: episode.episode_title || '',
+        prevSummary: episode.episode_summary || '',
+        history,
+        epNum: nextEp,
+        speakers: episode.speakers ? JSON.parse(JSON.stringify(episode.speakers)) : null,
+        twist
+      }
+    });
+  }
+
   function flipPerspectiveReplay() {
     if (!episode) return;
     stopPlayback();
@@ -2103,12 +2264,35 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
       regional_idioms: (episode.bonus_idioms || []).map(b => b.phrase).filter(Boolean)
     };
     const meta = (episode.meta_tags && episode.meta_tags.topic) ? episode.meta_tags : fallbackMeta;
+    if (episode._isExtension) {
+      const srcTitle = String(episode._sourceTitle || episode._externalSource || episode.episode_title || '').trim();
+      const srcLabel = String(episode._sourceLabel || (srcTitle ? `延伸微短劇 · ${srcTitle}` : '延伸微短劇')).trim();
+      const brief = String(episode._extBrief || episode.episode_summary || '').trim();
+      if (episode._level && LEVEL_SPECS[episode._level]) selectedLevel = episode._level;
+      externalConfig = {
+        targetWords: [],
+        targetGrammar: episode._targetGrammar || '',
+        targetGrammarNodeId: '',
+        sourceLabel: srcLabel,
+        sourceTitle: srcTitle,
+        isExtension: true,
+        continueFrom: null,
+        sceneHint: '',
+        customTopic: srcTitle,
+        brief
+      };
+      dramaMode = 'single';
+    }
     generateEpisode({ flipFromMeta: meta });
   }
 
   return {
     clearGrammarMission: () => { C().clearActiveGrammarMission?.(); render(); },
     flipPerspectiveReplay,
+    openSequelComposer,
+    closeSequelComposer,
+    updateSequelTwist,
+    continueExtensionEpisode,
     openModal,
     closeModal,
     stopPlayback,

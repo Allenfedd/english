@@ -1210,7 +1210,7 @@ function main() {
         level: d.level || d._level || 'B2',
         pinned: false,
         hasAudio: false,
-        data: { ...d, _isExtension: true, _sourceTitle: srcTitle, _sourceLabel: srcLabel, _externalSource: srcLabel, _level: d.level || d._level || 'B2' }
+        data: { ...d, _isExtension: true, _extEp: d._extEp || 1, _sourceTitle: srcTitle, _sourceLabel: srcLabel, _externalSource: srcLabel, _level: d.level || d._level || 'B2' }
       };
     });
 

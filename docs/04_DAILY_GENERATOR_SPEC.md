@@ -209,7 +209,8 @@
 
 - **自訂主題延伸（v6.2+）**：
   - 平日 R1 或週末 `longReadings[]` 使用 `--topic`（或前端填入自訂主題／貼上外媒文章）時，自動標記 `_isCustom: true` 與 `_customTopic`。
-  - 週末 `--topic` 可選填一併輸出 `dramas[]`（6 輪延伸微短劇 → 寫入 `recentHistory.drama[]`）與 `speakingExtensions[]`（3 關延伸口說、`3 主攻 + 2 加分` → 寫入 `recentHistory.speaking[]`，不覆蓋頂層 `customMission`），兩者皆以 `_isExtension: true` 與 `_sourceTitle` 連結來源文章。
+  - 週末 `--topic` 可選填一併輸出 `dramas[]`（**10 輪 5-Beat 延伸微短劇**，B1 為 8 輪 / A2+ 為 6 輪，含 `beat_zh`、`_extEp`、`_extHistory`、`_extBrief` → 寫入 `recentHistory.drama[]`）與 `speakingExtensions[]`（3 關延伸口說、`3 主攻 + 2 加分` → 寫入 `recentHistory.speaking[]`，不覆蓋頂層 `customMission`），兩者皆以 `_isExtension: true` 與 `_sourceTitle` 連結來源文章。
+  - 延伸微短劇支援「分集續拍（EP 1 → EP 2 → EP 3）」：每集自帶 `_extEp` 與 `_extHistory`（近 3 集摘要），不污染 `state.sitcomHistory`；前端續拍時會鎖定原角色與口音、跳過隨機多樣性指令並防範同標題覆蓋。
 
 ---
 

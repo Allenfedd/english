@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式行號，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、31,196 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、31,380 行）
 
 ## 檔案總覽
 
@@ -11,7 +11,7 @@
 | `js/config.js` | 179 | `DTConfig` | 4 |
 | `js/core.js` | 5574 | `DTCore` | 209 |
 | `js/data.js` | 647 | `DTData` | 6 |
-| `js/drama.js` | 2155 | `DTDrama` | 43 |
+| `js/drama.js` | 2339 | `DTDrama` | 47 |
 | `js/extensive_input.js` | 434 | `DTInput` | 9 |
 | `js/grammar.js` | 2150 | `DTGrammar` | 40 |
 | `js/listening.js` | 3383 | `DTListening` | 72 |
@@ -46,9 +46,9 @@
 ### `js/data.js` (647 lines)
 - **Exports**: `A1_A2_BLOCKLIST`, `INITIAL_TODAY_WORDS`, `RESERVE_POOL`, `SPEAKING_MISSIONS`, `GRAMMAR_TAGS`, `TOEIC_PART5_BANK`
 
-### `js/drama.js` (2155 lines)
-- **Exports**: `clearGrammarMission`, `flipPerspectiveReplay`, `openModal`, `closeModal`, `stopPlayback`, `setDramaMode`, `toggleCondExpanded`, `setScene`, `setLevel`, `setPracticeMode`, `toggleZh`, `resetSeason`, `scrollToHistory`, `rerollTargetWords`, `swapTargetWord`, `loadRecent`, `togglePinRecent`, `deleteRecent`, `generateEpisode`, `hasPreparedToday`, `prepareForToday`, `cancelGeneration`, `playSinglePass`, `playCommute3Rounds`, `togglePausePlayback`, `resetPlayback`, `upgradeToGeminiAudio`, `cancelTtsUpgrade`, `speakLine`, `setActingTier`, `startActing`, `replayLastRoleA`, `toggleActingPeek`, `micRoleB`, `submitRoleBInput`, `skipBonusImprov`, `generateFromExternal`, `clearExternalConfig`, `toggleBonusPopover`, `closeBonusPopover`, `speakText`, `saveCoreIdiomToVault`, `render`
-- **Functions**: getVocabPool:L72 · pickTargetWords:L89 · rerollTargetWords:L121 · swapTargetWord:L134 · stopPlayback:L155 · togglePausePlayback:L167 · resetPlayback:L179 · checkDramaAudioCache:L184 · openModal:L202 · closeModal:L214 · clearExternalConfig:L229 · generateFromExternal:L238 · setDramaMode:L275 · toggleCondExpanded:L288 · setScene:L293 · setLevel:L298 · setPracticeMode:L303 · toggleZh:L310 · resetSeason:L315 · scrollToHistory:L323 · loadRecent:L328 · togglePinRecent:L344 · deleteRecent:L350 · cancelGeneration:L356 · generateEpisode:L373 · hasPreparedToday:L667 · prepareForToday:L671 · speakerIndexOf:L687 · accentOf:L691 · highlightBroadcastLine:L695 · dramaVoiceOpts:L721 · buildDramaMultiSpec:L754 · cancelTtsUpgrade:L779 · upgradeToGeminiAudio:L793 · playSinglePass:L852 · playCommute3Rounds:L926 · speakLine:L1070 · resetActingState:L1084 · setActingTier:L1100 · startActing:L1117 · playCurrentRoleATurn:L1128 · replayLastRoleA:L1178 · toggleActingPeek:L1192 · recordHitWords:L1197 · evaluateL3Improv:L1218 · handleRoleBSubmission:L1271 · startRoleBMic:L1322 · stopRoleBMic:L1359 · micRoleB:L1368 · isEditableFocused:L1376 · onDramaKeyDown:L1383 · onDramaKeyUp:L1394 · bindDramaSpaceKey:L1401 · unbindDramaSpaceKey:L1406 · toggleBonusPopover:L1411 · closeBonusPopover:L1422 · speakText:L1427 · saveCoreIdiomToVault:L1432 · submitRoleBInput:L1455 · skipBonusImprov:L1461 · highlightWordsInText:L1469 · render:L1495 · renderDramaUpgradeBtn:L1812 · renderBroadcastView:L1839 · renderActingView:L1939 · flipPerspectiveReplay:L2097
+### `js/drama.js` (2339 lines)
+- **Exports**: `clearGrammarMission`, `flipPerspectiveReplay`, `openSequelComposer`, `closeSequelComposer`, `updateSequelTwist`, `continueExtensionEpisode`, `openModal`, `closeModal`, `stopPlayback`, `setDramaMode`, `toggleCondExpanded`, `setScene`, `setLevel`, `setPracticeMode`, `toggleZh`, `resetSeason`, `scrollToHistory`, `rerollTargetWords`, `swapTargetWord`, `loadRecent`, `togglePinRecent`, `deleteRecent`, `generateEpisode`, `hasPreparedToday`, `prepareForToday`, `cancelGeneration`, `playSinglePass`, `playCommute3Rounds`, `togglePausePlayback`, `resetPlayback`, `upgradeToGeminiAudio`, `cancelTtsUpgrade`, `speakLine`, `setActingTier`, `startActing`, `replayLastRoleA`, `toggleActingPeek`, `micRoleB`, `submitRoleBInput`, `skipBonusImprov`, `generateFromExternal`, `clearExternalConfig`, `toggleBonusPopover`, `closeBonusPopover`, `speakText`, `saveCoreIdiomToVault`, `render`
+- **Functions**: getVocabPool:L82 · pickTargetWords:L99 · rerollTargetWords:L131 · swapTargetWord:L144 · stopPlayback:L165 · togglePausePlayback:L177 · resetPlayback:L189 · checkDramaAudioCache:L194 · openModal:L212 · closeModal:L224 · clearExternalConfig:L239 · generateFromExternal:L248 · setDramaMode:L289 · toggleCondExpanded:L302 · setScene:L307 · setLevel:L312 · setPracticeMode:L317 · toggleZh:L324 · resetSeason:L329 · scrollToHistory:L337 · loadRecent:L342 · togglePinRecent:L360 · deleteRecent:L366 · cancelGeneration:L372 · generateEpisode:L389 · hasPreparedToday:L734 · prepareForToday:L738 · speakerIndexOf:L754 · accentOf:L758 · highlightBroadcastLine:L762 · dramaVoiceOpts:L788 · buildDramaMultiSpec:L821 · cancelTtsUpgrade:L846 · upgradeToGeminiAudio:L860 · playSinglePass:L919 · playCommute3Rounds:L993 · speakLine:L1137 · resetActingState:L1151 · setActingTier:L1167 · startActing:L1184 · playCurrentRoleATurn:L1195 · replayLastRoleA:L1245 · toggleActingPeek:L1259 · recordHitWords:L1264 · evaluateL3Improv:L1285 · handleRoleBSubmission:L1338 · startRoleBMic:L1389 · stopRoleBMic:L1426 · micRoleB:L1435 · isEditableFocused:L1443 · onDramaKeyDown:L1450 · onDramaKeyUp:L1461 · bindDramaSpaceKey:L1468 · unbindDramaSpaceKey:L1473 · toggleBonusPopover:L1478 · closeBonusPopover:L1489 · speakText:L1494 · saveCoreIdiomToVault:L1499 · submitRoleBInput:L1522 · skipBonusImprov:L1528 · highlightWordsInText:L1536 · render:L1562 · renderDramaUpgradeBtn:L1879 · renderBroadcastView:L1906 · renderActingView:L2016 · renderSequelComposerCard:L2180 · openSequelComposer:L2205 · closeSequelComposer:L2216 · updateSequelTwist:L2222 · continueExtensionEpisode:L2226 · flipPerspectiveReplay:L2258
 
 ### `js/extensive_input.js` (434 lines)
 - **Exports**: `loadSources`, `getDifficultyAdvice`, `getStats`, `submitQuickLog`, `setSubTab`, `setFilters`, `open`, `close`, `render`
