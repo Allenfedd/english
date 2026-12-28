@@ -20,6 +20,11 @@
    - **Cross-passage consistency**: `title`, `paragraphGistsZh`, and body details (dates, amounts, conditions, timeline) MUST agree across all `passages[]` (especially Doc 1 vs Doc 2).
    - **Track boundaries**: Keep `TOEIC` long reading/listening in workplace & service operations (ops, procurement, logistics, complaints, contracts); keep `IELTS` passages and Section 4 monologues in academic, public-policy, or science topics.
    - **Honest level & distractors**: Match `level` (`B2`/`B2+`/`C1`) to actual vocabulary density. Wrong MCQ options MUST test real comprehension/pragmatics (hedging, paraphrase, TFNG boundary, self-correction)—never trivially eliminable by basic grammar. Vary `answerIndex` evenly across options.
+7. **TOPIC–VOCAB DECOUPLING & QUALITY CHECK BEFORE OUTPUT**:
+   - **Decoupling**: Do NOT pull non-workplace `IELTS`/science/history topics back into office clichés just because of `weekReviewWords` or target grammar.
+   - **Naturalness first**: Never write awkward sentences just to force in `weekReviewWords` or grammar targets.
+   - **Logic & fact split**: Keep technical mechanisms, eras, and tool uses plausible. Default to fiction (no creative limit, internal logic only); for real history/science/architecture, verify or omit uncertain details and never mix two cities/eras in one claim.
+   - **Attribution & title variety**: Verify subject/fact attribution across `title`, questions, blanks, and explanations matches the passage/transcript verbatim. Vary title phrasing across items (do NOT start all titles with numbers or years).
 
 ---
 
