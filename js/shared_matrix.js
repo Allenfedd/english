@@ -426,7 +426,7 @@
       { mode: 'drama / listening (social_dilemma + third_party_squeeze)', text: '長途航班放倒椅背的權利大戰：前座堅持這是買票的合法權益、後座打開的筆電螢幕差點被壓裂，空服員夾在中間講哪邊都安撫不了。' },
       { mode: 'listening (travel_crisis + countdown_pressure)', text: '廉航登機口的尺寸鐵框修羅場：登機箱輪子卡住多出一公分面臨現場八十歐元罰款，登機門只剩十二分鐘關閉，旅客當場把三件大衣往身上套。' },
       { mode: 'reading (real_blunder + counterintuitive_mechanism)', text: '1999 年火星氣象軌道器因合作團隊沒對齊公制與英制單位而在大氣層燒毀，一點二五億美元蒸發在一個沒有任何複查機制攔住的數字上。' },
-      { mode: 'reading (architecture_urban + invisible_cost)', text: '倫敦 Leinster Gardens 與巴黎 145 Rue La Fayette 等門窗齊全、門鈴卻是空白的「假建築」立面：裡面根本沒人住，實際用途是為地鐵與鐵路隱藏通風井。' }
+      { mode: 'reading (architecture_urban + invisible_cost)', text: '倫敦 Leinster Gardens 的 23、24 號看起來和左右鄰居一樣，其實只是一面假立面：後面沒有房子，是當年蒸汽地鐵留下的通風缺口。' }
     ],
     TOPIC_DOMAINS: {
       slang: [
