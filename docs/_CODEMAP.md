@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 32 檔、32,743 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 33 檔、32,671 行）
 
 ## 檔案總覽
 
@@ -19,7 +19,8 @@
 | `js/drama.js` | 2339 | 禁整檔讀（先 rg/查區間） | `DTDrama` | 47 |
 | `js/exam_long_shared.js` | 39 | 可整檔讀 | `DTExamLongShared` | 2 |
 | `js/extensive_input.js` | 434 | 可整檔讀 | `DTInput` | 9 |
-| `js/grammar.js` | 2150 | 禁整檔讀（先 rg/查區間） | `DTGrammar` | 40 |
+| `js/grammar.js` | 1858 | 禁整檔讀（先 rg/查區間） | `DTGrammar` | 40 |
+| `js/grammar_lessons_data.js` | 297 | 可整檔讀 | `DTGrammarLessons` | 0 |
 | `js/listening.js` | 1420 | 建議分段讀 | `DTListening` | 72 |
 | `js/listening_exam_long.js` | 1011 | 建議分段讀 | `__DTListeningModules` | 26 |
 | `js/listening_render.js` | 1077 | 建議分段讀 | `__DTListeningModules` | 10 |
@@ -35,8 +36,8 @@
 | `js/weekend.js` | 321 | 可整檔讀 | `DTWeekend` | 12 |
 | `js/writing_coach.js` | 754 | 可整檔讀 | `DTWriting` | 19 |
 | `scripts/gen_codemap.mjs` | 542 | 可整檔讀 | — | 7 |
-| `scripts/gen_contract_audit.mjs` | 509 | 可整檔讀 | — | 4 |
-| `scripts/generator_lottery.mjs` | 1098 | 建議分段讀 | — | 1 |
+| `scripts/gen_contract_audit.mjs` | 514 | 可整檔讀 | — | 4 |
+| `scripts/generator_lottery.mjs` | 1016 | 建議分段讀 | — | 1 |
 | `scripts/pack.mjs` | 110 | 可整檔讀 | — | 0 |
 | `scripts/validate_and_pack.mjs` | 1565 | 禁整檔讀（先 rg/查區間） | — | 20 |
 
@@ -106,9 +107,11 @@
 - **Exports**: `loadSources`, `getDifficultyAdvice`, `getStats`, `submitQuickLog`, `setSubTab`, `setFilters`, `open`, `close`, `render`
 - **Functions**: loadSources:L13-L25(13L) · getDifficultyAdvice:L27-L47(21L) · getStats:L49-L114(66L) · checkSummaryWithAI:L116-L141(26L) · submitQuickLog:L143-L211(69L) · setSubTab:L213-L216(4L) · setFilters:L218-L222(5L) · open:L224-L230(7L) · close:L232-L235(4L) · render:L237-L420(184L)[LARGE]
 
-### `js/grammar.js` (2150 lines)
+### `js/grammar.js` (1858 lines)
 - **Exports**: `LESSONS`, `open`, `close`, `setMapFilter`, `selectMapNode`, `answerMapNodeQuiz`, `launchMissionToModule`, `getHomePreview`, `cancelAI`, `retryLastAI`, `setTab`, `selectTag`, `practiceFixInSurgery`, `drillFromRealFix`, `micSurgeryInput`, `generateAINodeRefresh`, `generateAILessonRefresh`, `resetLessonToDefault`, `answerLessonCheck`, `saveLessonCheckToSRS`, `speakExample`, `toggleDrillHint`, `toggleSurgeryHint`, `startDrill`, `generateAIDrill`, `toggleDrillTimed`, `pickDrillAnswer`, `nextDrill`, `saveDrillToSRS`, `setSurgeryMode`, `setSurgeryInput`, `nextSurgery`, `submitSurgery`, `saveSurgeryToSRS`, `generateAISurgery`, `sendWeaknessToDrama`, `submitDailyDrillChoose`, `submitDailyDrillText`, `jumpToLinkedRef`, `render`
-- **Functions**: loadDailyPackDrills:L425-L433(9L) · renderDailyPackDrillsSection:L435-L500(66L) · recordDailyDrillOutcome:L502-L525(24L) · submitDailyDrillChoose:L527-L535(9L) · submitDailyDrillText:L537-L551(15L) · jumpToLinkedRef:L553-L557(5L) · open:L559-L586(28L) · close:L588-L602(15L) · cancelAI:L604-L611(8L) · retryLastAI:L613-L617(5L) · getTodayFocusWordsHint:L619-L635(17L) · getRealFixesForTag:L637-L642(6L) · setTab:L644-L650(7L) · selectTag:L652-L657(6L) · getActiveLesson:L659-L670(12L) · getNodeEnrichment:L672-L704(33L) · getHomePreview:L706-L720(15L) · generateAINodeRefresh:L722-L764(43L) · speakExample:L766-L770(5L) · generateAILessonRefresh:L772-L853(82L) · resetLessonToDefault:L855-L865(11L) · answerLessonCheck:L867-L878(12L) · saveLessonCheckToSRS:L880-L903(24L) · toggleDrillHint:L905-L905(1L) · toggleSurgeryHint:L906-L906(1L) · clearDrillTimer:L908-L910(3L) · buildOfflineDrillPool:L912-L932(21L) · startDrill:L934-L960(27L) · generateAIDrill:L962-L1023(62L) · startQuestionTimer:L1027-L1041(15L) · toggleDrillTimed:L1043-L1048(6L) · pickDrillAnswer:L1050-L1067(18L) · nextDrill:L1069-L1076(8L) · saveDrillToSRS:L1078-L1100(23L) · setSurgeryMode:L1102-L1109(8L) · nextSurgery:L1111-L1118(8L) · drillFromRealFix:L1120-L1125(6L) · getSurgeryList:L1127-L1146(20L) · practiceFixInSurgery:L1148-L1158(11L) · micSurgeryInput:L1160-L1183(24L) · submitSurgery:L1185-L1285(101L) · saveSurgeryToSRS:L1287-L1311(25L) · generateAISurgery:L1313-L1361(49L) · render:L1363-L2040(678L)[LARGE] · setMapFilter:L2042-L2045(4L) · selectMapNode:L2047-L2051(5L) · answerMapNodeQuiz:L2053-L2060(8L) · launchMissionToModule:L2062-L2090(29L) · setSurgeryInput:L2092-L2092(1L) · sendWeaknessToDrama:L2094-L2105(12L)
+- **Functions**: loadDailyPackDrills:L133-L141(9L) · renderDailyPackDrillsSection:L143-L208(66L) · recordDailyDrillOutcome:L210-L233(24L) · submitDailyDrillChoose:L235-L243(9L) · submitDailyDrillText:L245-L259(15L) · jumpToLinkedRef:L261-L265(5L) · open:L267-L294(28L) · close:L296-L310(15L) · cancelAI:L312-L319(8L) · retryLastAI:L321-L325(5L) · getTodayFocusWordsHint:L327-L343(17L) · getRealFixesForTag:L345-L350(6L) · setTab:L352-L358(7L) · selectTag:L360-L365(6L) · getActiveLesson:L367-L378(12L) · getNodeEnrichment:L380-L412(33L) · getHomePreview:L414-L428(15L) · generateAINodeRefresh:L430-L472(43L) · speakExample:L474-L478(5L) · generateAILessonRefresh:L480-L561(82L) · resetLessonToDefault:L563-L573(11L) · answerLessonCheck:L575-L586(12L) · saveLessonCheckToSRS:L588-L611(24L) · toggleDrillHint:L613-L613(1L) · toggleSurgeryHint:L614-L614(1L) · clearDrillTimer:L616-L618(3L) · buildOfflineDrillPool:L620-L640(21L) · startDrill:L642-L668(27L) · generateAIDrill:L670-L731(62L) · startQuestionTimer:L735-L749(15L) · toggleDrillTimed:L751-L756(6L) · pickDrillAnswer:L758-L775(18L) · nextDrill:L777-L784(8L) · saveDrillToSRS:L786-L808(23L) · setSurgeryMode:L810-L817(8L) · nextSurgery:L819-L826(8L) · drillFromRealFix:L828-L833(6L) · getSurgeryList:L835-L854(20L) · practiceFixInSurgery:L856-L866(11L) · micSurgeryInput:L868-L891(24L) · submitSurgery:L893-L993(101L) · saveSurgeryToSRS:L995-L1019(25L) · generateAISurgery:L1021-L1069(49L) · render:L1071-L1748(678L)[LARGE] · setMapFilter:L1750-L1753(4L) · selectMapNode:L1755-L1759(5L) · answerMapNodeQuiz:L1761-L1768(8L) · launchMissionToModule:L1770-L1798(29L) · setSurgeryInput:L1800-L1800(1L) · sendWeaknessToDrama:L1802-L1813(12L)
+
+### `js/grammar_lessons_data.js` (297 lines)
 
 ### `js/listening.js` (1420 lines)
 - **Exports**: `gradeLongBlankAnswer`, `clearGrammarMission`, `answerPart5MicroQuiz`, `render`, `clearAllTimers`, `setSetupMode`, `setTrack`, `setLevel`, `setCasualLength`, `setTopicPref`, `setCustomKeyword`, `setPace`, `togglePracticeMode`, `togglePauseStage2`, `generateExamListening`, `hasPreparedToday`, `prepareForToday`, `cancelGeneration`, `scrollToHistory`, `loadRecent`, `togglePinRecent`, `deleteRecent`, `saveSegmentToSRS`, `speakRealLifePair`, `saveRealLifeToSRS`, `saveAllTeacherPicks`, `rerollCasting`, `restartPack`, `upgradeToGeminiAudio`, `cancelTtsUpgrade`, `startStage2Playback`, `submitStage2`, `backToSetup`, `toggleStemWord`, `setAns`, `toggleHl`, `togglePrediction`, `playSegRate`, `cycleSegRate`, `toggleSegMenu`, `markSegUnderstood`, `revealSegment`, `toggleSegZh`, `toggleAllSegs`, `revealRealLife`, `setDictationSeg`, `setDictationInput`, `setStage3SubTab`, `toggleSegInsight`, `selectSegVocab`, `saveSegVocabToIdiomVault`, `savePatternToGrammarVault`, `setClozeInput`, `checkSmartCloze`, `checkDictation`, `replaySegment`, `startExamLongPlay`, `togglePauseExamLong`, `setExamLongAns`, `submitExamLongQuiz`, `playExamLongSegment`, `toggleExamLongGist`, `setExamLongMobileTab`, `setExamLongTranscriptSet`, `scrollToExamLongNote`, `toggleExamLongTranscript`, `saveExamLongLineToVocab`, `explainExamLongSentence`, `clearExamLongNote`, `finishExamLongListening`, `toggleExamLongFlag`, `setExamLongAttribution`
@@ -168,13 +171,13 @@
 - **Exports**: `rel`, `lineCount`, `moduleGlobal`, `funcs`, `exportsList`, `factoryRegs`, `factoryCalls`
 - **Functions**: collectFiles:L12-L24(13L) · findClosingBraceLine:L31-L130(100L) · skipQuoted:L132-L143(12L) · skipTemplate:L145-L222(78L) · isLikelyRegexStart:L229-L233(5L) · skipRegex:L235-L263(29L) · buildLineStarts:L265-L271(7L) · offsetToLine:L273-L282(10L) · readStrategy:L284-L288(5L) · extractReturnKeys:L290-L328(39L) · parseTopLevelObjectKeys:L330-L374(45L) · scanFactoryRegistrations:L376-L387(12L) · scanFactoryCalls:L389-L400(12L) · scanFile:L402-L457(56L) · main:L459-L539(81L)
 
-### `scripts/gen_contract_audit.mjs` (509 lines)
+### `scripts/gen_contract_audit.mjs` (514 lines)
 - **Exports**: `rel`, `lines`, `kb`, `raw`
-- **Functions**: readLines:L150-L154(5L) · fileStats:L156-L163(8L) · findFirstLine:L165-L174(10L) · findEnclosingFunction:L176-L183(8L) · extractConfigSummary:L185-L191(7L) · scanStorageKeys:L193-L210(18L) · scanRuntimeAiCalls:L212-L239(28L) · scanGeneratorPromptSections:L241-L265(25L) · scanPackDrifts:L267-L303(37L) · scanTests:L305-L328(24L) · inferHandoutPattern:L336-L341(6L) · main:L343-L506(164L)[LARGE]
+- **Functions**: readLines:L155-L159(5L) · fileStats:L161-L168(8L) · findFirstLine:L170-L179(10L) · findEnclosingFunction:L181-L188(8L) · extractConfigSummary:L190-L196(7L) · scanStorageKeys:L198-L215(18L) · scanRuntimeAiCalls:L217-L244(28L) · scanGeneratorPromptSections:L246-L270(25L) · scanPackDrifts:L272-L308(37L) · scanTests:L310-L333(24L) · inferHandoutPattern:L341-L346(6L) · main:L348-L511(164L)[LARGE]
 
-### `scripts/generator_lottery.mjs` (1098 lines)
+### `scripts/generator_lottery.mjs` (1016 lines)
 - **Exports**: `buildPromptMarkdown`
-- **Functions**: SHARED_MATRIX:L13-L18(6L) · LEVEL_PROFILES:L20-L29(10L) · normalizeKey:L31-L36(6L) · getCultureCue:L88-L92(5L) · resolveAccentAndCity:L94-L107(14L) · pickCombinatorialPersona:L109-L134(26L) · pickRhythmPlan:L136-L138(3L) · pickRandom:L140-L147(8L) · readJsonSafe:L149-L156(8L) · getWaveLevelsForUnit:L179-L183(5L) · getWeekendLevelsForTier:L185-L190(6L) · getAudioDramaLevelsForUnit:L192-L198(7L) · assignReviewWordsByRegister:L200-L200(1L) · ingestStatePayloadIntoLedger:L242-L290(49L) · decideStrategyFlashDay:L292-L309(18L) · ingestBackupIntoLedger:L311-L327(17L) · main:L329-L740(412L)[LARGE] · buildPromptMarkdown:L742-L1004(263L)[LARGE] · buildWeekendPromptMarkdown:L1006-L1090(85L)
+- **Functions**: SHARED_MATRIX:L14-L19(6L) · LEVEL_PROFILES:L21-L30(10L) · normalizeKey:L32-L37(6L) · getCultureCue:L89-L93(5L) · resolveAccentAndCity:L95-L108(14L) · pickCombinatorialPersona:L110-L135(26L) · pickRhythmPlan:L137-L139(3L) · pickRandom:L141-L148(8L) · readJsonSafe:L150-L157(8L) · getWaveLevelsForUnit:L180-L184(5L) · getWeekendLevelsForTier:L186-L191(6L) · getAudioDramaLevelsForUnit:L193-L199(7L) · assignReviewWordsByRegister:L201-L201(1L) · ingestStatePayloadIntoLedger:L243-L291(49L) · decideStrategyFlashDay:L293-L310(18L) · ingestBackupIntoLedger:L312-L328(17L) · main:L330-L741(412L)[LARGE] · renderTemplate:L744-L755(12L) · buildPromptMarkdown:L757-L930(174L)[LARGE] · buildWeekendPromptMarkdown:L932-L1008(77L)
 
 ### `scripts/pack.mjs` (110 lines)
 - **Functions**: cleanTempFiles:L44-L50(7L)
