@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, getIndexScriptOrder, loadAllModules } from './helpers/load_modules.mjs';
+import { buildPromptMarkdown, buildWeekendPromptMarkdown } from '../scripts/generator_lottery.mjs';
 
 const SNAPSHOT = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'export_snapshot.json'), 'utf8')
@@ -20,6 +21,9 @@ test('Export guard: DTCore / DTReading / DTListening / DTGrammar match locked sn
       `${globalName} export keys drifted! Expected ${expectedKeys.length}, got ${actualKeys.length}`
     );
   }
+  assert.ok(ctx.DTExamLongShared, 'window.DTExamLongShared should be defined');
+  assert.equal(typeof ctx.DTExamLongShared.formatBreakdownToNote, 'function');
+  assert.equal(typeof ctx.DTExamLongShared.scrollToNoteElement, 'function');
 });
 
 test('Topology guard: sub-modules in index.html load strictly before their host facade', () => {
@@ -28,7 +32,7 @@ test('Topology guard: sub-modules in index.html load strictly before their host 
   const assertBefore = (sub, host) => {
     const sIdx = idxOf(sub);
     const hIdx = idxOf(host);
-    if (sIdx === -1) return; // Not yet extracted
+    assert.ok(sIdx !== -1, `Expected sub-module ${sub} in index.html`);
     assert.ok(hIdx !== -1, `Host ${host} missing from index.html`);
     assert.ok(sIdx < hIdx, `${sub} (idx ${sIdx}) must load before ${host} (idx ${hIdx})`);
   };
@@ -47,9 +51,73 @@ test('Topology guard: sub-modules in index.html load strictly before their host 
   }
 });
 
-test('No duplicate keys in js/core.js? (enforced strictly once PR B1 completes)', () => {
-  // Verify core.js compiles cleanly and exposes all 206 unique keys right now;
-  // Phase C will tighten this to assert zero duplicates + size budgets.
+test('Architecture guard: core.js has zero duplicate export keys and no large HTML templates', () => {
   const src = fs.readFileSync(path.join(ROOT, 'js/core.js'), 'utf8');
-  assert.ok(src.includes('window.DTCore'), 'js/core.js must assign window.DTCore');
+  const retIdx = src.lastIndexOf('  return {');
+  assert.ok(retIdx !== -1, 'core.js return block not found');
+  const tail = src.slice(retIdx);
+  const body = tail.slice('  return {'.length, tail.indexOf('};'));
+  const keys = body
+    .split(',')
+    .map(p => p.replace(/\/\/.*$/gm, '').trim().split(':')[0].trim())
+    .filter(k => /^[A-Za-z_$][\w$]*$/.test(k));
+  const seen = new Set();
+  const dups = [];
+  for (const k of keys) {
+    if (seen.has(k)) dups.push(k);
+    seen.add(k);
+  }
+  assert.deepEqual(dups, [], `Duplicate export keys in js/core.js: ${dups.join(', ')}`);
+
+  const divMatches = src.match(/<div class="/g) || [];
+  assert.ok(
+    divMatches.length <= 3,
+    `js/core.js should stay UI-free (found ${divMatches.length} "<div class=" occurrences)`
+  );
+});
+
+test('Size budget guard: refactored host modules remain within line ceilings', () => {
+  const budgets = {
+    'js/core.js': 2050,
+    'js/reading.js': 1850,
+    'js/listening.js': 1500,
+    'js/grammar.js': 1900,
+    'scripts/generator_lottery.mjs': 1100
+  };
+  for (const [rel, maxLines] of Object.entries(budgets)) {
+    const count = fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).length;
+    assert.ok(count <= maxLines, `${rel} exceeded size budget: ${count} > ${maxLines} lines`);
+  }
+});
+
+test('Prompt template guard: daily & weekend prompts render with zero unresolved placeholders', () => {
+  const dailyOut = buildPromptMarkdown({
+    date: '2026-12-27',
+    blockedNormKeysSample: ['budget'],
+    reviewWords: ['pragmatic'],
+    wordRegisters: { pragmatic: '正式' },
+    targetErrors: [],
+    strategyFlashDay: true,
+    strategyWeek: { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
+    reading: [
+      { slot: 'R1', track: 'IELTS', level: 'B1', topicAngle: 'test', persona: 'p', vibe: 'v', accentPair: { locales: ['en-US', 'en-GB'] }, targetGrammar: { id: 'G01', title: 'T' }, avoidTitles: [], cultureCues: [], positiveIdiomCandidates: [] },
+      { slot: 'R2', track: 'TOEIC', level: 'B1', topicAngle: 'test', persona: 'p', vibe: 'v', accentPair: { locales: ['en-US', 'en-AU'] }, targetGrammar: { id: 'G02', title: 'T' }, avoidTitles: [], cultureCues: [], positiveIdiomCandidates: [] }
+    ],
+    listening: [
+      { slot: 'L1', track: 'TOEIC', level: 'B1', speakers: ['A', 'B'], accentPair: { locales: ['en-US', 'en-GB'] }, settingCity: 'Toronto', persona: 'p', vibe: 'v', topicAngle: 'test', targetGrammar: { id: 'G03', title: 'T' }, avoidTitles: [], cultureCues: [], positiveIdiomCandidates: [], blueprints: ['b'] },
+      { slot: 'L2', track: 'CASUAL', level: 'B1', speakers: ['A', 'B'], accentPair: { locales: ['en-GB', 'en-AU'] }, settingCity: 'London', persona: 'p', vibe: 'v', topicAngle: 'test', targetGrammar: { id: 'G04', title: 'T' }, avoidTitles: [], cultureCues: [], positiveIdiomCandidates: [], blueprints: ['b'] }
+    ],
+    drama: { slot: 'D1', track: 'CASUAL', level: 'B1', speakers: ['M', 'L'], accentPair: { locales: ['en-US', 'en-GB'] }, settingCity: 'Seattle', persona: 'p', vibe: 'v', topicAngle: 'test', targetGrammar: { id: 'G05', title: 'T' }, avoidTitles: [], positiveIdiomCandidates: ['x'], cultureCues: [] }
+  });
+  const wkOut = buildWeekendPromptMarkdown({
+    date: '2026-12-27',
+    difficultyTier: 1,
+    weekReviewWords: ['pragmatic'],
+    targetErrors: [],
+    strategyWeek: { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
+    longReading: { slot: 'LR1', examType: 'ielts_long', level: 'B2', topicAngle: 'test', targetGrammar: { id: 'G01', title: 'T' }, avoidTitles: [] },
+    longListening: { slot: 'LL1', examType: 'ielts_long', level: 'B2', speakers: ['A', 'B'], accentPair: { locales: ['en-US', 'en-GB'] }, topicAngle: 'test', targetGrammar: { id: 'G02', title: 'T' }, avoidTitles: [] }
+  });
+  assert.equal(/\{\{[A-Z0-9_]+\}\}/.test(dailyOut), false, 'daily prompt contains unresolved {{...}}');
+  assert.equal(/\{\{[A-Z0-9_]+\}\}/.test(wkOut), false, 'weekend prompt contains unresolved {{...}}');
 });

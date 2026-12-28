@@ -206,21 +206,23 @@
 - Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L403)
 - Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L544)
 
-### `tests/refactor_export_guard.test.mjs` (56 lines)
-- Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L11)
-- Topology guard: sub-modules in index.html load strictly before their host facade (L25)
-- No duplicate keys in js/core.js? (enforced strictly once PR B1 completes) (L50)
+### `tests/refactor_export_guard.test.mjs` (124 lines)
+- Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L12)
+- Topology guard: sub-modules in index.html load strictly before their host facade (L29)
+- Architecture guard: core.js has zero duplicate export keys and no large HTML templates (L54)
+- Size budget guard: refactored host modules remain within line ceilings (L79)
+- Prompt template guard: daily & weekend prompts render with zero unresolved placeholders (L93)
 
 ## 7. 模組與測試反查索引（Source → Tests）
 
 | 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
 |---|---|---:|
-| `js/core.js` | `refactor_export_guard.test.mjs` | 3 |
+| `js/core.js` | `refactor_export_guard.test.mjs` | 5 |
 | `js/drama.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
-| `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 3 |
-| `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 3 |
-| `js/grammar.js` | `refactor_export_guard.test.mjs` | 3 |
-| `js/listening.js` | `refactor_export_guard.test.mjs` | 3 |
-| `js/reading.js` | `refactor_export_guard.test.mjs` | 3 |
-| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 19 |
+| `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 5 |
+| `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 5 |
+| `js/grammar.js` | `refactor_export_guard.test.mjs` | 5 |
+| `js/listening.js` | `refactor_export_guard.test.mjs` | 5 |
+| `js/reading.js` | `refactor_export_guard.test.mjs` | 5 |
+| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 24 |
 | `scripts/validate_and_pack.mjs` | `phase1_validator.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 26 |

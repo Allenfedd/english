@@ -12,6 +12,13 @@
   ```
   更新最新索引與系統契約活規格（純本機腳本、0 AI 額度）。
 
+### 五條省額度讀檔規約（Phase C2）
+1. **先查表再讀檔**：第一步只讀 `docs/_CODEMAP.md`（含函式 `Lstart-Lend` 與工廠表）及 `docs/_CONTRACTS.md` 第 7 節（模組→測試反查表），禁止盲開多個原始檔。
+2. **UI 與邏輯嚴格分流**：改版面／文案／按鈕樣式只開 `*_render.js` 或 `core_ui.js`；改狀態／AI 參數／計分邏輯禁止打開 `*_render.js`。
+3. **精準區間讀取**：對標記 `[LARGE]` 或超過 800 行的檔案，一律依 `_CODEMAP.md` 的 `Lstart-Lend` 切片讀取，嚴禁整檔讀入。
+4. **改 Prompt 不讀演算法**：微調每日／週末產包規則只讀 `scripts/prompts/*.md` 與 `scripts/validate_and_pack.mjs` 對應驗證函式，不必讀 `generator_lottery.mjs` 抽籤邏輯。
+5. **先跑局部測試再跑全量**：改完先依 `_CONTRACTS.md` 反查表跑對應單一測試檔，最後收口才跑一次 `node --test tests/*.test.mjs`。
+
 ## 2. 專案核心品質入口（單一事實來源）
 - **每日／週末產包 Prompt**：`scripts/generator_lottery.mjs`
 - **產包校驗器（R1–R10 / W5）**：`scripts/validate_and_pack.mjs`
