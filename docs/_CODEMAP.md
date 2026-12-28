@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、31,834 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 21 檔、31,886 行）
 
 ## 檔案總覽
 
@@ -24,7 +24,7 @@
 | `js/weekend.js` | 321 | 可整檔讀 | `DTWeekend` | 12 |
 | `js/writing_coach.js` | 754 | 可整檔讀 | `DTWriting` | 19 |
 | `scripts/gen_codemap.mjs` | 542 | 可整檔讀 | — | 7 |
-| `scripts/gen_contract_audit.mjs` | 457 | 可整檔讀 | — | 4 |
+| `scripts/gen_contract_audit.mjs` | 509 | 可整檔讀 | — | 4 |
 | `scripts/generator_lottery.mjs` | 1098 | 建議分段讀 | — | 1 |
 | `scripts/pack.mjs` | 110 | 可整檔讀 | — | 0 |
 | `scripts/validate_and_pack.mjs` | 1565 | 禁整檔讀（先 rg/查區間） | — | 20 |
@@ -102,9 +102,9 @@
 - **Exports**: `rel`, `lineCount`, `moduleGlobal`, `funcs`, `exportsList`, `factoryRegs`, `factoryCalls`
 - **Functions**: collectFiles:L12-L24(13L) · findClosingBraceLine:L31-L130(100L) · skipQuoted:L132-L143(12L) · skipTemplate:L145-L222(78L) · isLikelyRegexStart:L229-L233(5L) · skipRegex:L235-L263(29L) · buildLineStarts:L265-L271(7L) · offsetToLine:L273-L282(10L) · readStrategy:L284-L288(5L) · extractReturnKeys:L290-L328(39L) · parseTopLevelObjectKeys:L330-L374(45L) · scanFactoryRegistrations:L376-L387(12L) · scanFactoryCalls:L389-L400(12L) · scanFile:L402-L457(56L) · main:L459-L539(81L)
 
-### `scripts/gen_contract_audit.mjs` (457 lines)
+### `scripts/gen_contract_audit.mjs` (509 lines)
 - **Exports**: `rel`, `lines`, `kb`, `raw`
-- **Functions**: readLines:L150-L154(5L) · fileStats:L156-L163(8L) · findFirstLine:L165-L171(7L) · findEnclosingFunction:L173-L180(8L) · extractConfigSummary:L182-L188(7L) · scanStorageKeys:L190-L207(18L) · scanRuntimeAiCalls:L209-L236(28L) · scanGeneratorPromptSections:L238-L256(19L) · scanPackDrifts:L258-L294(37L) · scanTests:L296-L312(17L) · main:L314-L454(141L)
+- **Functions**: readLines:L150-L154(5L) · fileStats:L156-L163(8L) · findFirstLine:L165-L174(10L) · findEnclosingFunction:L176-L183(8L) · extractConfigSummary:L185-L191(7L) · scanStorageKeys:L193-L210(18L) · scanRuntimeAiCalls:L212-L239(28L) · scanGeneratorPromptSections:L241-L265(25L) · scanPackDrifts:L267-L303(37L) · scanTests:L305-L328(24L) · inferHandoutPattern:L336-L341(6L) · main:L343-L506(164L)[LARGE]
 
 ### `scripts/generator_lottery.mjs` (1098 lines)
 - **Exports**: `buildPromptMarkdown`

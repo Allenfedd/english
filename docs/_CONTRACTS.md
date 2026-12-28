@@ -25,8 +25,8 @@
 | `js/voice.js` | 2095 | 85.7 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
 | `js/weekend.js` | 321 | 17.8 KB | 週末深讀/長篇精聽入口與狀態整合 |
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
-| `scripts/gen_codemap.mjs` | 112 | 3.8 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
-| `scripts/gen_contract_audit.mjs` | 457 | 19.8 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
+| `scripts/gen_codemap.mjs` | 542 | 15.0 KB | 自動產生 docs/_CODEMAP.md 函式行號索引 |
+| `scripts/gen_contract_audit.mjs` | 509 | 22.0 KB | 自動產生 docs/_CONTRACTS.md 活規格與契約偏移報告 |
 | `scripts/generator_lottery.mjs` | 1098 | 65.3 KB | 每日／週末產包 Prompt 生成與冷卻抽籤引擎 |
 | `scripts/pack.mjs` | 110 | 4.5 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1565 | 72.2 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
@@ -105,7 +105,7 @@
 | 位置 | API | 所屬函式 | 參數設定 |
 |---|---|---|---|
 | `js/chunk_srs.js:L444` | `callGeminiJSON` | `checkPatternWithAI (L434)` | profile:min, maxTok:512 |
-| `js/drama.js:L605` | `callGeminiJSON` | `—` | thinking:medium, maxTok:12288 |
+| `js/drama.js:L605` | `callGeminiJSON` | `generateEpisode (L389)` | thinking:medium, maxTok:12288 |
 | `js/drama.js:L1306` | `callGeminiJSON` | `evaluateL3Improv (L1285)` | thinking:low, profile:feedback |
 | `js/extensive_input.js:L132` | `callGeminiJSON` | `checkSummaryWithAI (L116)` | profile:min, maxTok:512 |
 | `js/grammar.js:L751` | `callGeminiJSON` | `generateAINodeRefresh (L722)` | thinking:low, profile:min |
@@ -115,7 +115,7 @@
 | `js/grammar.js:L1335` | `callGeminiJSON` | `generateAISurgery (L1313)` | thinking:low, profile:feedback |
 | `js/listening.js:L653` | `callGeminiJSON` | `generateExamListening (L489)` | thinking:medium, maxTok:examTrack |
 | `js/listening.js:L1191` | `callGeminiJSON` | `explainExamLongSentence (L1096)` | thinking:low, profile:min, maxTok:2048 |
-| `js/reading.js:L638` | `callGeminiJSON` | `—` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
+| `js/reading.js:L638` | `callGeminiJSON` | `generateAIArticle (L440)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
 | `js/reading.js:L1034` | `callGeminiJSON` | `explainExamLongSentence (L992)` | thinking:low, profile:min, maxTok:2048 |
 | `js/reading.js:L1498` | `callGeminiJSON` | `processCustomArticle (L1418)` | thinking:low, maxTok:wcEst |
 | `js/reading.js:L1797` | `callGeminiJSON` | `toggleStage1Zh (L1787)` | thinking:low, timeout:35000 |
@@ -129,24 +129,24 @@
 | `js/vocab.js:L438` | `callGeminiJSON` | `restockFromGemini (L384)` | thinking:low, profile:feedback, maxTok:8192 |
 | `js/writing_coach.js:L382` | `callGeminiJSON` | `gradeEssayWithAI (L330)` | profile:feedback, maxTok:4096 |
 
-## 4. 三方欄位契約矩陣（Producer ⇄ Validator ⇄ Consumer）
+## 4. 四方欄位契約矩陣（Producer ⇄ Validator ⇄ Web UI ⇄ Handout v2）
 
-| 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Consumer (UI) | 備註 |
-|---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ L954 | ✓ L551 | ✓ L2026 | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ L954 | ✓ L559 | ✓ L2031 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ L952 | ✓ L1499 | ✓ L1549 | 物件鍵 A/B（週末才是陣列） |
-| Listening（平日） | `xray_highlights[].note_zh` | ✓ L901 | ✓ L536 | ✓ L367 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ L906 | ✓ L571 | ✓ L2714 | 連音提示（搭配 sound_hint） |
-| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ L804 | ✓ L214 | ✓ L318 | 0-based 選擇題索引 |
-| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ L1063 | ✓ L1116 | ✓ L192 | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ L878 | ✓ L377 | ✓ L522 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ L929 | ✓ L272 | ✓ L523 | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ L865 | ✓ L612 | ✓ L532 | Role B 必填情緒提示與反直譯提示 |
-| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ L878 | ✓ L428 | ✓ L427 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
-| Drama（延伸） | `dialogue[].beat_zh` | ✓ L490 | ✓ L1087 | ✓ L160 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
-| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ L675 | ✓ L1213 | ✓ L2191 | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
-| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ L796 | ✓ L1235 | ✓ L161 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
+| 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |
+|---|---|---|---|---|---|---|
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ generator_lottery.mjs:L954 | ✓ validate_and_pack.mjs:L551 | ✓ listening.js:L2026 | — | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ generator_lottery.mjs:L954 | ✓ validate_and_pack.mjs:L559 | ✓ listening.js:L2031 | ✓ rw_template_v2.html:L350 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ generator_lottery.mjs:L952 | ✓ validate_and_pack.mjs:L1499 | ✓ listening.js:L1549 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `xray_highlights[].note_zh` | ✓ generator_lottery.mjs:L901 | ✓ validate_and_pack.mjs:L536 | ✓ listening.js:L367 | ✓ SKILL.md:L150 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ generator_lottery.mjs:L906 | ✓ validate_and_pack.mjs:L571 | ✓ listening.js:L2714 | ✓ SKILL.md:L150 | 連音提示（搭配 sound_hint） |
+| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ generator_lottery.mjs:L804 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L318 | — | 0-based 選擇題索引 |
+| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ generator_lottery.mjs:L1063 | ✓ validate_and_pack.mjs:L1116 | ✓ listening.js:L192 | — | 長篇精聽獨立 schema（陣列型 speakers） |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ generator_lottery.mjs:L878 | ✓ validate_and_pack.mjs:L377 | ✓ reading.js:L522 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ generator_lottery.mjs:L929 | ✓ validate_and_pack.mjs:L272 | ✓ reading.js:L523 | — | 讀後轉說鷹架與雙軌範文 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ generator_lottery.mjs:L865 | ✓ validate_and_pack.mjs:L612 | ✓ drama.js:L532 | ✓ SKILL.md:L150 | Role B 必填情緒提示與反直譯提示 |
+| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ generator_lottery.mjs:L878 | ✓ validate_and_pack.mjs:L428 | ✓ grammar.js:L427 | ✓ SKILL.md:L70 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
+| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L1087 | ✓ SKILL.md:L160 | ✓ SKILL.md:L160 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
+| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✓ validate_and_pack.mjs:L1213 | ✓ drama.js:L2191 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
+| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L796 | ✓ validate_and_pack.mjs:L1235 | ✓ SKILL.md:L161 | ✓ SKILL.md:L160 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
 
@@ -193,3 +193,24 @@
 - Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normalization, Stage 3 shadowCheckSentence(this), drama fixes, X-Ray imitation UI (L328)
 - Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L412)
 - Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L553)
+
+## 7. 模組與測試反查索引（Source → Tests）
+
+| 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
+|---|---|---:|
+| `js/chunk_srs.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
+| `js/config.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
+| `js/core.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 23 |
+| `js/data.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 23 |
+| `js/drama.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
+| `js/extensive_input.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `js/grammar.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
+| `js/listening.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `js/reading.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `js/shared_matrix.js` | `phase2_srs_and_merge.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 17 |
+| `js/speaking.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
+| `js/strategy.js` | `phase6_strategy_layer.test.mjs` | 6 |
+| `js/voice.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `js/writing_coach.js` | `phase3_4_5_full_loop.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 13 |
+| `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 19 |
+| `scripts/validate_and_pack.mjs` | `phase1_validator.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 26 |

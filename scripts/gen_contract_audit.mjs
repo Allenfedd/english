@@ -162,17 +162,20 @@ function fileStats(rel) {
   return { rel, lines, kb: (stat.size / 1024).toFixed(1), raw };
 }
 
-function findFirstLine(rel, needle) {
-  const lines = readLines(rel);
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].includes(needle)) return i + 1;
+function findFirstLine(relOrList, needle) {
+  const list = Array.isArray(relOrList) ? relOrList : [relOrList];
+  for (const rel of list) {
+    const lines = readLines(rel);
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].includes(needle)) return { file: rel, line: i + 1 };
+    }
   }
   return null;
 }
 
 function findEnclosingFunction(lines, lineIdx) {
   const fnRe = /(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/;
-  for (let i = lineIdx; i >= Math.max(0, lineIdx - 180); i--) {
+  for (let i = lineIdx; i >= Math.max(0, lineIdx - 400); i--) {
     const m = lines[i].match(fnRe);
     if (m) return `${m[1]} (L${i + 1})`;
   }
@@ -236,21 +239,27 @@ function scanRuntimeAiCalls() {
 }
 
 function scanGeneratorPromptSections() {
-  const rel = 'scripts/generator_lottery.mjs';
-  const lines = readLines(rel);
   const sections = [];
+  const dailyFiles = ['scripts/prompts/daily_pack.md', 'scripts/generator_lottery.mjs'];
+  const weekendFiles = ['scripts/prompts/weekend_pack.md', 'scripts/generator_lottery.mjs'];
   const patterns = [
-    { label: 'Reading 規格 / R2 / R5', re: /^##\s+1\.\s+Readings/ },
-    { label: 'Listening 共用規則與 EXACT FIELD NAMES', re: /^##\s+2\.\s+Listenings/ },
-    { label: 'Micro-Drama 規格', re: /^##\s+3\.\s+Micro-Drama/ },
-    { label: 'Grammar Drills 規格 (R3)', re: /^##\s+4\.\s+Grammar Drills/ },
-    { label: '週末產包 Prompt (W2/W5)', re: /function buildWeekendPrompt/ }
+    { label: 'Reading 規格 / R2 / R5', files: dailyFiles, re: /^##\s+1\.\s+Readings/ },
+    { label: 'Listening 共用規則與 EXACT FIELD NAMES', files: dailyFiles, re: /^##\s+2\.\s+Listenings/ },
+    { label: 'Micro-Drama 規格', files: dailyFiles, re: /^##\s+3\.\s+Micro-Drama/ },
+    { label: 'Grammar Drills 規格 (R3)', files: dailyFiles, re: /^##\s+4\.\s+Grammar Drills/ },
+    { label: '週末產包 Prompt (W2/W5)', files: weekendFiles, re: /(?:function buildWeekendPrompt|^#\s+.*Weekend)/i }
   ];
   for (const p of patterns) {
-    const idx = lines.findIndex(l => p.re.test(l));
-    if (idx !== -1) {
-      sections.push({ label: p.label, line: idx + 1 });
+    let found = null;
+    for (const rel of p.files) {
+      const lines = readLines(rel);
+      const idx = lines.findIndex(l => p.re.test(l));
+      if (idx !== -1) {
+        found = { label: p.label, file: rel, line: idx + 1 };
+        break;
+      }
     }
+    if (found) sections.push(found);
   }
   return sections;
 }
@@ -297,18 +306,38 @@ function scanTests() {
   const testDir = path.join(ROOT, 'tests');
   if (!fs.existsSync(testDir)) return [];
   const results = [];
+  const modRefRe = /['"](?:\.\/|\.\.\/)?((?:js|scripts)\/[A-Za-z0-9_.-]+\.(?:js|mjs))['"]/g;
   for (const f of fs.readdirSync(testDir).sort()) {
     if (!f.endsWith('.test.mjs')) continue;
     const rel = `tests/${f}`;
-    const lines = readLines(rel);
+    const raw = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const lines = raw.split(/\r?\n/);
     const cases = [];
+    const mods = new Set();
     lines.forEach((line, idx) => {
       const m = line.match(/^test\(['"]([^'"]+)['"]/);
       if (m) cases.push(`${m[1]} (L${idx + 1})`);
     });
-    results.push({ rel, lines: lines.length, cases });
+    let mm;
+    while ((mm = modRefRe.exec(raw)) !== null) {
+      mods.add(mm[1]);
+    }
+    results.push({ rel, lines: lines.length, cases, modules: [...mods].sort() });
   }
   return results;
+}
+
+const HANDOUT_FILES = [
+  'tools/handout_v2/rw_template_v2.html',
+  'tools/handout_v2/speaking_template_v2.html',
+  'tools/handout_v2/SKILL.md'
+];
+
+function inferHandoutPattern(field) {
+  const key = field.split(/\s|\(/)[0].split('.').pop().replace(/\[\]/g, '').replace(/\{.*\}/g, '').trim();
+  if (!key || key === '/') return null;
+  if (key.includes('/')) return key.split('/')[0].trim();
+  return key;
 }
 
 function main() {
@@ -389,7 +418,7 @@ function main() {
   out.push('| 區塊 | 位置 |');
   out.push('|---|---|');
   for (const g of genSections) {
-    out.push(`| ${g.label} | \`scripts/generator_lottery.mjs:L${g.line}\` |`);
+    out.push(`| ${g.label} | \`${g.file}:L${g.line}\` |`);
   }
   out.push(`| 英文講義 v2（RW / Speaking 雙模板） | \`tools/handout_v2/SKILL.md:L1\` |`);
   out.push('');
@@ -402,23 +431,27 @@ function main() {
   }
   out.push('');
 
-  // Section 4: 3-way Contract Matrix
-  out.push('## 4. 三方欄位契約矩陣（Producer ⇄ Validator ⇄ Consumer）');
+  // Section 4: 4-way Contract Matrix
+  out.push('## 4. 四方欄位契約矩陣（Producer ⇄ Validator ⇄ Web UI ⇄ Handout v2）');
   out.push('');
-  out.push('| 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Consumer (UI) | 備註 |');
-  out.push('|---|---|---|---|---|---|');
+  out.push('| 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |');
+  out.push('|---|---|---|---|---|---|---|');
   const matrixWarnings = [];
   for (const c of CONTRACT_CHECKS) {
-    const pLine = findFirstLine(c.producer.file, c.producer.pattern);
-    const vLine = findFirstLine(c.validator.file, c.validator.pattern);
-    const uLine = findFirstLine(c.consumer.file, c.consumer.pattern);
-    const pStr = pLine ? `✓ L${pLine}` : '✗ 未找到';
-    const vStr = vLine ? `✓ L${vLine}` : '✗ 未驗證';
-    const uStr = uLine ? `✓ L${uLine}` : '✗ 未找到';
-    if (!pLine || !vLine || !uLine) {
-      matrixWarnings.push(`[Contract Gap] ${c.module} \`${c.field}\`: Producer=${pStr}, Validator=${vStr}, Consumer=${uStr}`);
+    const pHit = findFirstLine(c.producer.file, c.producer.pattern);
+    const vHit = findFirstLine(c.validator.file, c.validator.pattern);
+    const uHit = findFirstLine(c.consumer.file, c.consumer.pattern);
+    const hPat = c.handoutPattern || inferHandoutPattern(c.field);
+    const hHit = hPat ? findFirstLine(c.handoutFiles || HANDOUT_FILES, hPat) : null;
+    const fmt = (hit, miss) => hit ? `✓ ${path.basename(hit.file)}:L${hit.line}` : miss;
+    const pStr = fmt(pHit, '✗ 未找到');
+    const vStr = fmt(vHit, '✗ 未驗證');
+    const uStr = fmt(uHit, '✗ 未找到');
+    const hStr = hHit ? `✓ ${path.basename(hHit.file)}:L${hHit.line}` : '—';
+    if (!pHit || !vHit || !uHit) {
+      matrixWarnings.push(`[Contract Gap] ${c.module} \`${c.field}\`: Producer=${pStr}, Validator=${vStr}, WebUI=${uStr}`);
     }
-    out.push(`| ${c.module} | \`${c.field}\` | ${pStr} | ${vStr} | ${uStr} | ${c.note} |`);
+    out.push(`| ${c.module} | \`${c.field}\` | ${pStr} | ${vStr} | ${uStr} | ${hStr} | ${c.note} |`);
   }
   out.push('');
 
@@ -447,6 +480,25 @@ function main() {
     }
     out.push('');
   }
+
+  // Section 7: Reverse Index (Source Module -> Tests)
+  out.push('## 7. 模組與測試反查索引（Source → Tests）');
+  out.push('');
+  const modToTests = new Map();
+  for (const t of testSuites) {
+    for (const m of t.modules) {
+      if (!modToTests.has(m)) modToTests.set(m, []);
+      modToTests.get(m).push({ file: t.rel, cases: t.cases });
+    }
+  }
+  out.push('| 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |');
+  out.push('|---|---|---:|');
+  for (const [mod, suites] of [...modToTests.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const suiteList = suites.map(s => `\`${path.basename(s.file)}\``).join(', ');
+    const caseCount = suites.reduce((acc, s) => acc + s.cases.length, 0);
+    out.push(`| \`${mod}\` | ${suiteList} | ${caseCount} |`);
+  }
+  out.push('');
 
   fs.writeFileSync(OUT_PATH, out.join('\n'), 'utf8');
   const kb = (Buffer.byteLength(out.join('\n'), 'utf8') / 1024).toFixed(1);
