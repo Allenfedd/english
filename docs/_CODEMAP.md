@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 33 檔、33,464 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 33 檔、33,495 行）
 
 ## 檔案總覽
 
@@ -39,7 +39,7 @@
 | `scripts/gen_contract_audit.mjs` | 526 | 可整檔讀 | — | 4 |
 | `scripts/generator_lottery.mjs` | 1010 | 建議分段讀 | — | 1 |
 | `scripts/pack.mjs` | 113 | 可整檔讀 | — | 0 |
-| `scripts/validate_and_pack.mjs` | 1696 | 禁整檔讀（先 rg/查區間） | — | 20 |
+| `scripts/validate_and_pack.mjs` | 1727 | 禁整檔讀（先 rg/查區間） | — | 20 |
 
 ## 工廠模組與依賴契約（自動掃描）
 
@@ -184,6 +184,6 @@
 ### `scripts/pack.mjs` (113 lines)
 - **Functions**: cleanTempFiles:L44-L50(7L)
 
-### `scripts/validate_and_pack.mjs` (1696 lines)
+### `scripts/validate_and_pack.mjs` (1727 lines)
 - **Exports**: `deriveReadingBlob`, `validateReading`, `validateWords`, `validateRecallDrills`, `validateGrammarDrills`, `validateReviewHitsAndErrors`, `r4ContentOverlapRatio`, `checkWordDedupShrinkage`, `hasInflectedPhrase`, `checkEstMinutesWarn`, `validateListening`, `validateDrama`, `validateLongReading`, `validateLongListening`, `validateStrategyFlash`, `VALID_TRAP_TYPES`, `LEVEL_WORD_RANGES`, `VALID_REGISTERS`, `normTextLoose`, `countWords`
-- **Functions**: readJson:L18-L20(3L) · readSeedSafe:L22-L28(7L) · assert:L30-L32(3L) · normalizeOpener:L36-L38(3L) · loadRecentOpeners:L40-L72(33L) · checkDialogueOpeners:L74-L99(26L) · escapeRegExp:L101-L103(3L) · hasWholePhrase:L105-L110(6L) · checkUiLengthWarn:L112-L117(6L) · normTextLoose:L130-L132(3L) · countWords:L134-L136(3L) · deriveReadingBlob:L138-L181(44L) · validateReading:L183-L183(1L) · validateWords:L340-L340(1L) · validateRecallDrills:L410-L460(51L) · validateGrammarDrills:L462-L529(68L) · validateListening:L531-L531(1L) · validateDrama:L631-L631(1L) · expandWordInflections:L718-L730(13L) · hasInflectedPhrase:L732-L753(22L) · validateReviewHitsAndErrors:L755-L818(64L) · r4ContentOverlapRatio:L820-L833(14L) · checkEstMinutesWarn:L835-L844(10L) · getValidStrategyCardIds:L854-L863(10L) · tokenOverlapRatio:L865-L872(8L) · validateStrategyQuestionMeta:L874-L914(41L) · validateStrategyFlash:L916-L939(24L) · validateLongReading:L941-L1017(77L) · validateLongListening:L1019-L1019(1L) · resolveDailyPackSlot:L1086-L1105(20L) · checkWordDedupShrinkage:L1107-L1107(1L) · main:L1131-L1666(536L)[LARGE]
+- **Functions**: readJson:L18-L20(3L) · readSeedSafe:L22-L28(7L) · assert:L30-L32(3L) · normalizeOpener:L36-L38(3L) · loadRecentOpeners:L40-L72(33L) · checkDialogueOpeners:L74-L99(26L) · escapeRegExp:L101-L103(3L) · hasWholePhrase:L105-L110(6L) · checkUiLengthWarn:L112-L117(6L) · normTextLoose:L130-L132(3L) · countWords:L134-L136(3L) · deriveReadingBlob:L138-L181(44L) · validateReading:L183-L183(1L) · validateWords:L340-L340(1L) · validateRecallDrills:L410-L460(51L) · validateGrammarDrills:L462-L529(68L) · validateListening:L531-L531(1L) · validateDrama:L631-L631(1L) · expandWordInflections:L718-L730(13L) · hasInflectedPhrase:L732-L753(22L) · validateReviewHitsAndErrors:L755-L818(64L) · r4ContentOverlapRatio:L820-L833(14L) · checkEstMinutesWarn:L835-L844(10L) · getValidStrategyCardIds:L854-L863(10L) · tokenOverlapRatio:L865-L872(8L) · validateStrategyQuestionMeta:L874-L914(41L) · validateStrategyFlash:L916-L939(24L) · validateLongReading:L941-L1017(77L) · validateLongListening:L1019-L1019(1L) · resolveDailyPackSlot:L1086-L1105(20L) · checkWordDedupShrinkage:L1107-L1107(1L) · main:L1131-L1697(567L)[LARGE]

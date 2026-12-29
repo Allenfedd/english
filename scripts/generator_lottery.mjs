@@ -848,7 +848,7 @@ function buildPromptMarkdown(seed) {
     ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${slotRw.D1.join(', ')}`
     : '';
   const dramaFocusBlock = d.customTopic
-    ? `\n- **STRICT TOPIC FOCUS (主線口說延伸)**: Stage a practical real-life / travel conversation directly inspired by "${d.customTopic}" so the learner can speak about or handle it aloud. Keep the assigned speakers, accents, tension engine, and ending variant.`
+    ? `\n- **STRICT TOPIC FOCUS (主線口說延伸)**: Stage a practical real-life / travel conversation directly inspired by "${d.customTopic}" so the learner can speak about or handle it aloud. Keep the assigned speakers, accents, tension engine, and ending variant. Set \`"_isExtension": true\`, \`"_extEp": 1\`, \`"_sourceTitle": "<R1.title>"\` (auto-attached by validator if omitted), and optionally include top-level \`speakingExtensions: [S_ext]\` (3-stage speaking mission linked to R1).`
     : '';
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})

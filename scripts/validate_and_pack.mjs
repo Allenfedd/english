@@ -1511,17 +1511,48 @@ function main() {
     .split(/[、，/]/)[0]
     .trim() || '情境微短劇';
 
-  const dramaHistory = dramas.map((d, i) => ({
-    id: `drama_${ymd}${slot.idSuffix}_${i + 1}`,
-    savedAt: dateStr,
-    title: d.episode_title || d.title || `Micro-Drama ${dateStr}`,
-    _examLong: false,
-    track: d.track || dramaFallbackTrack,
-    level: d.level || 'B1',
-    pinned: false,
-    hasAudio: false,
-    data: d
-  }));
+  const primaryDailyReadTitle = String(readings[0]?.title || '').trim();
+  const isDailyDramaPaired = Boolean(seed?.pairSlot && seed?.customTopic);
+
+  const dramaHistory = dramas.map((d, i) => {
+    const isExt = Boolean(d._isExtension || (i === 0 && isDailyDramaPaired));
+    const srcTitle = String(d._sourceTitle || primaryDailyReadTitle).trim();
+    const srcLabel = String(d._sourceLabel || `延伸微短劇 · ${srcTitle}`).trim();
+    return {
+      id: `drama_${ymd}${slot.idSuffix}_${i + 1}`,
+      savedAt: dateStr,
+      title: d.episode_title || d.title || `Micro-Drama ${dateStr}`,
+      _examLong: false,
+      ...(isExt ? { _isExtension: true, _sourceTitle: srcTitle, _sourceLabel: srcLabel } : {}),
+      track: d.track || (isExt ? '延伸微短劇' : dramaFallbackTrack),
+      level: d.level || 'B1',
+      pinned: false,
+      hasAudio: false,
+      data: isExt
+        ? { ...d, _isExtension: true, _extEp: d._extEp || 1, _sourceTitle: srcTitle, _sourceLabel: srcLabel, _externalSource: srcLabel }
+        : d
+    };
+  });
+
+  const extSpeakings = Array.isArray(raw.speakingExtensions) ? raw.speakingExtensions : [];
+  const speakingHistory = extSpeakings.map((sp, i) => {
+    const srcTitle = String(sp._sourceTitle || sp.sourceTitle || primaryDailyReadTitle).trim();
+    const srcLabel = String(sp._sourceLabel || `延伸口說 · ${srcTitle}`).trim();
+    return {
+      id: `speaking_${ymd}${slot.idSuffix}_${i + 1}`,
+      savedAt: dateStr,
+      title: sp.title || '延伸口說',
+      _examLong: false,
+      _isExtension: true,
+      _sourceTitle: srcTitle,
+      _sourceLabel: srcLabel,
+      track: '延伸口說',
+      level: sp.level || 'B2',
+      pinned: false,
+      hasAudio: false,
+      data: { ...sp, _isExtension: true, _splitChunks: sp._splitChunks !== false, sourceTitle: srcTitle, _sourceTitle: srcTitle, _sourceLabel: srcLabel }
+    };
+  });
 
   const grammarDrillsIndex = [];
   if (Array.isArray(raw.grammar_drills) && raw.grammar_drills.length) {
@@ -1546,7 +1577,7 @@ function main() {
       reading: readingHistory,
       listening: listeningHistory,
       drama: dramaHistory,
-      speaking: []
+      speaking: speakingHistory
     },
     _idbBlobs: idbBlobs
   };

@@ -39,9 +39,9 @@
 | `js/writing_coach.js` | 754 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
 | `scripts/gen_codemap.mjs` | 542 | 15.0 KB | 自動產生 docs/_CODEMAP.md 函式起訖行號與工廠依賴表 |
 | `scripts/gen_contract_audit.mjs` | 526 | 23.7 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
-| `scripts/generator_lottery.mjs` | 1010 | 56.6 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
+| `scripts/generator_lottery.mjs` | 1010 | 56.8 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 113 | 4.5 KB | 打包輔助入口 |
-| `scripts/validate_and_pack.mjs` | 1696 | 79.5 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `scripts/validate_and_pack.mjs` | 1727 | 81.0 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
 | `tools/handout/SKILL.md` | 615 | 51.0 KB | 英文講義家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
@@ -147,7 +147,7 @@
 |---|---|---|---|---|---|---|
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L119 | ✓ validate_and_pack.mjs:L585 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L64 | ✓ validate_and_pack.mjs:L593 | ✓ listening_render.js:L292 | ✓ rw_template.html:L350 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L117 | ✓ validate_and_pack.mjs:L1612 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L117 | ✓ validate_and_pack.mjs:L1643 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
 | Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L570 | ✓ listening.js:L220 | ✓ SKILL.md:L152 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
 | Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L47 | ✓ validate_and_pack.mjs:L605 | ✓ listening_render.js:L969 | ✓ SKILL.md:L152 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L85 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
