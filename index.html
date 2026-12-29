@@ -316,11 +316,11 @@
           <button id="dnav-vocab" onclick="DTApp.switchTab('vocab')" class="px-3.5 h-9 rounded-xl text-[13px] font-semibold transition-colors">詞庫</button>
         </nav>
 
-        <a href="data/handout/index.html" class="btn-press h-11 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 bg-white/[0.05] hover:bg-white/[0.09] text-[13px] font-semibold"
+        <button onclick="DTApp.openHandouts()" class="btn-press h-11 px-3 rounded-xl flex items-center justify-center gap-1.5 shrink-0 bg-white/[0.05] hover:bg-white/[0.09] text-[13px] font-semibold"
           style="color:var(--fg);" aria-label="開啟講義目錄" title="開啟講義目錄">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span class="hidden sm:inline">講義</span>
-        </a>
+        </button>
 
         <button onclick="DTApp.openDrawer()" class="btn-press size-11 rounded-xl flex items-center justify-center shrink-0 bg-white/[0.05] hover:bg-white/[0.09]"
           style="color:var(--fg);" aria-label="開啟設定選單">
@@ -622,6 +622,37 @@
         <button onclick="DTVocab.closeQuizModal()" class="w-8 h-8 rounded-xl text-sm" style="background:var(--elevated);color:var(--muted);">✕</button>
       </div>
       <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Handout Center (#modal-handout)
+       ====================================================================== -->
+  <div id="modal-handout" class="hidden fixed inset-0 z-50 flex flex-col" style="background:rgba(10,10,16,0.96);">
+    <div class="shrink-0 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3 border-b border-white/[0.08]"
+      style="background:rgba(20,20,29,0.96); padding-top: max(10px, env(safe-area-inset-top));">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="handout-back-btn" onclick="DTApp.showHandoutList()" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold shrink-0"
+          style="background:var(--elevated);color:var(--fg);">← 清單</button>
+        <div class="min-w-0">
+          <h3 id="handout-modal-title" class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">英文講義目錄</h3>
+          <p id="handout-modal-sub" class="text-[11px] truncate" style="color:var(--muted);">純 JSON 動態渲染 · 留在本頁不跳網址</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a id="handout-open-tab" href="#" target="_blank" rel="noopener" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold inline-flex items-center"
+          style="background:var(--elevated);color:var(--muted);">新分頁</a>
+        <button onclick="DTApp.closeHandouts()" aria-label="關閉講義目錄" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0"
+          style="background:var(--elevated);color:var(--muted);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="handout-list-view" class="flex-1 min-h-0 overflow-y-auto px-4 py-4 sm:px-6">
+      <div id="handout-list-body" class="max-w-3xl mx-auto space-y-5"></div>
+    </div>
+    <div id="handout-frame-view" class="hidden flex-1 min-h-0">
+      <iframe id="handout-iframe" class="w-full h-full border-0" title="英文講義內容"></iframe>
     </div>
   </div>
 
@@ -1159,10 +1190,121 @@
         init();
       }
 
+      let __handoutCache = null;
+
+      function escapeHandoutText(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      async function openHandouts() {
+        const modal = document.getElementById('modal-handout');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        showHandoutList();
+        const body = document.getElementById('handout-list-body');
+        if (!body) return;
+        if (!__handoutCache) {
+          body.innerHTML = '<div class="text-sm py-8 text-center" style="color:var(--muted);">載入講義清單中…</div>';
+        }
+        try {
+          const res = await fetch('data/handout/manifest.json', { cache: 'no-cache' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const manifest = await res.json();
+          __handoutCache = Array.isArray(manifest.items) ? manifest.items : [];
+          renderHandoutList(__handoutCache);
+        } catch (err) {
+          body.innerHTML = `<div class="v5-card p-5 text-sm" style="color:var(--coral);">無法載入講義清單（${escapeHandoutText(err?.message || err)}）。請透過 HTTPS 或本地伺服器開啟。</div>`;
+        }
+      }
+
+      function renderHandoutList(items) {
+        const body = document.getElementById('handout-list-body');
+        const sub = document.getElementById('handout-modal-sub');
+        if (!body) return;
+        if (sub) sub.textContent = `共 ${items.length} 份講義 · 純 JSON 動態渲染`;
+        if (!items.length) {
+          body.innerHTML = '<div class="v5-card p-5 text-sm" style="color:var(--muted);">目前尚未收錄任何講義。</div>';
+          return;
+        }
+        const groups = {};
+        items.forEach(it => {
+          const d = it.date || '未分類';
+          if (!groups[d]) groups[d] = [];
+          groups[d].push(it);
+        });
+        const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+        body.innerHTML = dates.map(date => {
+          const cards = groups[date].map(it => {
+            const accent = it.kind === 'rw' ? '#38bdf8' : '#34d399';
+            const wk = it.isWeekend ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(251,191,36,0.16);color:#fbbf24;">週末</span>' : '';
+            const safeId = escapeHandoutText(it.id);
+            return `<button onclick="DTApp.openHandoutItem('${safeId}')" class="btn-press w-full flex items-center gap-2.5 px-4 py-3.5 rounded-xl text-left border border-white/[0.06]" style="background:var(--card);border-left:3.5px solid ${accent};color:var(--fg);">
+              <span class="flex-1 text-sm font-semibold truncate">${escapeHandoutText(it.label)}</span>
+              ${wk}
+              <span class="text-xs" style="color:var(--muted);">→</span>
+            </button>`;
+          }).join('');
+          return `<section class="space-y-2.5">
+            <h4 class="text-xs font-bold tracking-wider px-1" style="color:var(--muted);">${escapeHandoutText(date)}</h4>
+            <div class="grid gap-2.5 sm:grid-cols-2">${cards}</div>
+          </section>`;
+        }).join('');
+      }
+
+      function openHandoutItem(id) {
+        const it = (__handoutCache || []).find(x => x.id === id);
+        if (!it) return;
+        const tpl = it.kind === 'rw' ? 'tools/handout/rw_template.html' : 'tools/handout/speaking_template.html';
+        const embedUrl = `${tpl}?id=${encodeURIComponent(it.id)}&embed=1`;
+        const tabUrl = `${tpl}?id=${encodeURIComponent(it.id)}`;
+        const iframe = document.getElementById('handout-iframe');
+        const listView = document.getElementById('handout-list-view');
+        const frameView = document.getElementById('handout-frame-view');
+        const backBtn = document.getElementById('handout-back-btn');
+        const openTab = document.getElementById('handout-open-tab');
+        const title = document.getElementById('handout-modal-title');
+        const sub = document.getElementById('handout-modal-sub');
+        if (iframe) iframe.src = embedUrl;
+        if (listView) listView.classList.add('hidden');
+        if (frameView) frameView.classList.remove('hidden');
+        if (backBtn) backBtn.classList.remove('hidden');
+        if (openTab) { openTab.href = tabUrl; openTab.classList.remove('hidden'); }
+        if (title) title.textContent = `${it.date} · ${it.label}`;
+        if (sub) sub.textContent = it.title || '';
+      }
+
+      function showHandoutList() {
+        const listView = document.getElementById('handout-list-view');
+        const frameView = document.getElementById('handout-frame-view');
+        const backBtn = document.getElementById('handout-back-btn');
+        const openTab = document.getElementById('handout-open-tab');
+        const title = document.getElementById('handout-modal-title');
+        const sub = document.getElementById('handout-modal-sub');
+        if (listView) listView.classList.remove('hidden');
+        if (frameView) frameView.classList.add('hidden');
+        if (backBtn) backBtn.classList.add('hidden');
+        if (openTab) openTab.classList.add('hidden');
+        if (title) title.textContent = '英文講義目錄';
+        if (sub && __handoutCache) sub.textContent = `共 ${__handoutCache.length} 份講義 · 純 JSON 動態渲染`;
+      }
+
+      function closeHandouts() {
+        const modal = document.getElementById('modal-handout');
+        const iframe = document.getElementById('handout-iframe');
+        if (modal) modal.classList.add('hidden');
+        if (iframe) iframe.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+
       return {
         switchTab,
         openDrawer,
         closeDrawer,
+        openHandouts,
+        openHandoutItem,
+        showHandoutList,
+        closeHandouts,
         saveApiKeyFromDrawer,
         testGeminiConnection,
         testTranscribe1,

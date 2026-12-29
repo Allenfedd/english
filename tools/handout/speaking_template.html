@@ -1960,9 +1960,13 @@ __JSON_DATA__
     });
 
     (async function __bootSpeaking() {
-      const __src = new URLSearchParams(location.search).get("src");
+      const __qs = new URLSearchParams(location.search);
+      const __id = __qs.get("id");
+      const __embed = __qs.get("embed") === "1";
+      const __src = __id ? `../../data/handout/${__id}.json` : __qs.get("src");
       if (__src) {
-        if (!/^(?:\.\.\/){0,2}data\/handout\/[a-zA-Z0-9._-]+\.json$/.test(__src)) {
+        const __validId = __id ? /^[a-zA-Z0-9._-]+$/.test(__id) : /^(?:\.\.\/){0,2}data\/handout\/[a-zA-Z0-9._-]+\.json$/.test(__src);
+        if (!__validId) {
           document.getElementById("app").innerHTML = "<main style='padding:32px;font-family:sans-serif'>無效的講義路徑</main>";
           return;
         }
@@ -1978,7 +1982,7 @@ __JSON_DATA__
         DATA = JSON.parse(document.getElementById("data").textContent);
       }
       render();
-      if (__src && !document.getElementById("back-to-handouts")) {
+      if (__src && !__embed && !document.getElementById("back-to-handouts")) {
         const __back = document.createElement("a");
         __back.id = "back-to-handouts";
         __back.href = "../../data/handout/index.html";
