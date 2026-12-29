@@ -13,6 +13,6 @@
    - 每日標準包（R1–R10、生成規則 7–11、交錯波浪難度）與 **週末深讀實戰包（W2/W5 完整 Schema）** 的唯一生成與校驗規格。
 
 ## 工具與自動化測試
-- **`tools/handout_v2/`**：對齊 v6.1+ 欄位與 MS Edge 導讀模式的講義 v2 技能檔（`SKILL.md`、`rw_template_v2.html`、`speaking_template_v2.html`），可直接同步回 Gemini 技能。
+- **`tools/handout/`**：對齊 v6.1+ 欄位與 MS Edge 導讀模式的講義技能檔（`SKILL.md`、`rw_template.html`、`speaking_template.html`），可直接同步回 Gemini 技能。
 - **`tests/`**：Node 22 `node:test` 自動化測試套件（`phase1_validator.test.mjs`、`phase2_srs_and_merge.test.mjs`、`phase3_4_5_full_loop.test.mjs`）。
 - **`archive/legacy_tutor/`**：已封存之舊家教 v1 Prompt 與產包腳本。

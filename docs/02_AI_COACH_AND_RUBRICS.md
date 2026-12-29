@@ -89,19 +89,19 @@
 * **泛聽泛讀 (`js/extensive_input.js`)**：選用 1 句摘要輕量回饋（≤ 40 字，存入 `summary_feedback`）。
 * **間隔複習 (`js/chunk_srs.js`)**：`pattern_make` 造句選用輕量回饋（≤ 40 字）。
 
-### 4.1 關鍵欄位流向與講義 v2 映射（跨模組速查）
+### 4.1 關鍵欄位流向與講義 映射（跨模組速查）
 
 ```mermaid
 flowchart LR
   R["自定義閱讀 / 週末 --topic<br/>(_isCustom, _customTopic)"] --> D["延伸微短劇 EP 1<br/>(10 輪 5-Beat, beat_zh, _extEp: 1)"]
   R --> S["延伸口說 3 關<br/>(_splitChunks: 3 主攻 + 2 加分)"]
   D -->|"App 內續拍"| D2["EP 2 → EP 3<br/>(_extHistory 近 3 集, _extBrief)"]
-  D --> H["講義 v2 (speaking)<br/>beat_zh → signpost"]
+  D --> H["講義 (speaking)<br/>beat_zh → signpost"]
   D2 --> H
   S --> H
 ```
 
-| 欄位 | 誰產生 | 誰消費（UI／跨模組／講義 v2） | 使用者體感與邊界 |
+| 欄位 | 誰產生 | 誰消費（UI／跨模組／講義） | 使用者體感與邊界 |
 | :--- | :--- | :--- | :--- |
 | `_isCustom` / `_customTopic` | `reading.js`（自訂／貼上文章）、`generator_lottery.mjs`（`--topic`） | 閱讀列表與內文徽章、`canExtendArticle()` | 僅自定義文章才開放「延伸微短劇／口說」按鈕 |
 | `_isExtension` / `_sourceTitle` | `drama.js`、`speaking.js`、`validate_and_pack.mjs` | 列表與內文徽章、閱讀頁反查連結 | 清楚區隔「延伸實戰」與日常隨機題；同標題反查指向最新一集 |

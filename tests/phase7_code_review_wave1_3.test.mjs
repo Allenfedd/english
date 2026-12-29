@@ -510,7 +510,7 @@ test('Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 con
   assert.equal(shrinkErrs.length, 1);
 
   // 5. SKILL.md Python gate catches Chinese inside `trunk` and validates multi-line monologue signpost >= 2 & shadowingChecklist >= 4
-  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout_v2', 'SKILL.md'), 'utf8');
+  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout', 'SKILL.md'), 'utf8');
   const pyMatch = skillMd.match(/```\s*python\n([\s\S]*?)```/);
   assert.ok(pyMatch, 'Python gate code block not found in SKILL.md');
   const pyCheck = `

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>英文口說教練講義 v2（家教精講版）</title>
+  <title>英文口說教練講義（家教精講版）</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    /* ===== 深炭黑編輯部色票（與讀寫講義 v2 統一，預設 Dark，可切換 Light） ===== */
+    /* ===== 深炭黑編輯部色票（與讀寫講義統一，預設 Dark，可切換 Light） ===== */
     :root {
       --bg: #13161b;
       --surface: #1a1e25;
@@ -533,6 +533,86 @@
       color: var(--text);
     }
     .route-card b { color: var(--gold); }
+    .survival-line {
+      margin: 6px 0 8px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border-left: 3px solid var(--emerald);
+      background: var(--emerald-soft, rgba(16, 185, 129, 0.1));
+      font-size: 13px;
+      color: var(--text);
+    }
+    .survival-line b { color: var(--emerald); margin-right: 4px; }
+    .pause-mark-box {
+      display: none;
+      margin: 4px 0 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px dashed var(--cyan);
+      background: var(--surface-2);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    body.show-pause .pause-mark-box { display: block; }
+    body.edge-mode .pause-mark-box,
+    body.edge-mode .pause-sep { display: none !important; }
+    .pause-sep { color: var(--gold); font-weight: 700; margin: 0 4px; }
+    .stress { color: var(--cyan); font-weight: 700; }
+    .pre-listen-box {
+      margin: 8px 0 10px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+    .pre-listen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pre-listen-q { margin: 4px 0; }
+    .pre-listen-q details { display: inline-block; margin-left: 6px; }
+    .pre-listen-q summary { cursor: pointer; font-size: 12px; color: var(--cyan); }
+    .script-block.hide-transcript .dialogue-list { display: none; }
+    .self-check-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .self-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .self-check-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .self-check-field textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 9px;
+      font-size: 13px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .sc-status { font-size: 12px; color: var(--emerald); margin-left: 6px; }
     .peek-hint {
       display: none;
       font-size: 11px;
@@ -1016,15 +1096,16 @@
 
     @media print {
       @page { size: A4; margin: 11mm 11mm 13mm; }
-      .toolbar, .quick-nav, .peek-hint, .btn, .ladder-reveal-btn, .script-tabs, .spk-blocker-bar { display: none !important; }
+      .toolbar, .quick-nav, .peek-hint, .btn, .ladder-reveal-btn, .script-tabs, .spk-blocker-bar, .sc-actions { display: none !important; }
       .script-block.is-hidden { display: block !important; }
+      .script-block.hide-transcript .dialogue-list { display: block !important; }
       .ladder-box.practice-mode .ladder-step.is-hidden { display: block !important; }
       .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
       .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
       body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
       body[data-mask] .line-card .tutor-notes { display: flex !important; }
       html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip { break-inside: avoid; }
+      .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip, .self-check-card { break-inside: avoid; }
     }
   </style>
 </head>
@@ -1051,6 +1132,13 @@ __JSON_DATA__
 
     function allowMark(str) {
       return esc(str).replace(/&lt;mark&gt;(.*?)&lt;\/mark&gt;/g, "<mark>$1</mark>");
+    }
+
+    function allowPauseMark(str) {
+      return esc(str)
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="stress">$1</strong>')
+        .replace(/&lt;(?:b|strong)&gt;(.*?)&lt;\/(?:b|strong)&gt;/g, '<strong class="stress">$1</strong>')
+        .replace(/(\s)\/(\s)/g, '$1<span class="pause-sep">/</span>$2');
     }
 
     function highlightBlockers(htmlStr, list) {
@@ -1105,7 +1193,7 @@ __JSON_DATA__
 
     function render() {
       const app = document.getElementById("app");
-      document.title = `${DATA.title || "英文口說教練講義 v2"}${DATA.date ? "｜" + DATA.date : ""}`;
+      document.title = `${DATA.title || "英文口說教練講義"}${DATA.date ? "｜" + DATA.date : ""}`;
 
       // ===== 刊頭：今日 3 大必帶走口說武器 ＋ 本回重現複習語塊 =====
       const weaponsArr = Array.isArray(DATA.topWeapons) ? DATA.topWeapons : [];
@@ -1141,6 +1229,7 @@ __JSON_DATA__
             ${p.whenToUse ? `<span class="badge gold">${esc(p.whenToUse)}</span>` : ""}
           </div>
           ${p.formula ? `<div class="formula-bar" lang="en">${esc(p.formula)}</div>` : ""}
+          ${p.survival ? `<div class="survival-line"><b><span class="emoji-hide">🛟 </span>保底短句：</b><span lang="en">${esc(p.survival)}</span></div>` : ""}
           ${p.logic ? `<div class="detail-box info"><b class="lbl">家教拆解</b>${esc(p.logic)}</div>` : ""}
           ${p.avoid ? `<div class="detail-box warn"><b class="lbl">避開直譯</b>${esc(p.avoid)}</div>` : ""}
           ${p.soundTip ? `<div class="phonetic-box phonetic-only">🗣️ 順口唸法：${esc(p.soundTip)}</div>` : ""}
@@ -1199,6 +1288,7 @@ __JSON_DATA__
                 <span class="peek-hint" onclick="togglePeek(this)">點擊偷看／隱藏</span>
               </div>
               <div class="line-en mask-target" lang="en" onclick="togglePeekFromText(this)">${lineEnHtml}</div>
+              ${line.pauseMark ? `<div class="pause-mark-box mask-target" lang="en" onclick="togglePeekFromText(this)">${allowPauseMark(line.pauseMark)}</div>` : ""}
               ${line.phonetic ? `<div class="phonetic-box phonetic-line mask-target" onclick="togglePeekFromText(this)"><span class="emoji-hide">🔊 </span>${esc(line.phonetic)}</div>` : ""}
               ${line.trapAlert ? `<div class="trap-alert-box">${esc(line.trapAlert)}</div>` : ""}
               <div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(line.zh)}</div>
@@ -1252,6 +1342,21 @@ __JSON_DATA__
           </div>
         ` : "";
 
+        const preQs = Array.isArray(sc.preListenQs) ? sc.preListenQs : [];
+        const preListenHtml = preQs.length ? `
+          <div class="pre-listen-box">
+            <div class="pre-listen-head">
+              <b><span class="emoji-hide">🎧 </span>聽前三題（先想大意，再看逐字稿）</b>
+              <button class="btn" type="button" onclick="toggleTranscript(this)">收合逐字稿</button>
+            </div>
+            ${preQs.map((item, qi) => {
+              const qTxt = typeof item === "string" ? item : (item?.q || "");
+              const aTxt = typeof item === "string" ? "" : (item?.a || "");
+              return `<div class="pre-listen-q">${qi + 1}. ${esc(qTxt)}${aTxt ? `<details><summary>看參考答案</summary><span>${esc(aTxt)}</span></details>` : ""}</div>`;
+            }).join("")}
+          </div>
+        ` : "";
+
         const badgeCls = isMono ? "emerald" : (/微短劇|短劇/.test(sc.kind || "") ? "accent" : "cyan");
         return `
           <div class="script-block" data-sc-idx="${si}">
@@ -1271,6 +1376,7 @@ __JSON_DATA__
               </div>
               <span class="badge gold">遮罩模式下點擊台詞可單句偷看</span>
             </div>
+            ${preListenHtml}
             ${blockerBarHtml}
             <div class="dialogue-list">${linesHtml}${bonusHtml}</div>
           </div>
@@ -1423,8 +1529,24 @@ __JSON_DATA__
           </div>
           ${qdArr.map((q, i) => `
             <div class="qd-row">
-              <div class="qd-zh">${i + 1}. ${esc(q.zh)}</div>
+              <div class="qd-zh">${i + 1}. ${q.tag ? `<span class="badge emerald" style="margin-right:4px;">${esc(q.tag)}</span>` : ""}${esc(q.zh)}</div>
               <div class="qd-en" onclick="this.classList.toggle('revealed')"><span lang="en">${allowMark(q.en)}</span>${q.hint ? `<span class="qd-hint">（${esc(q.hint)}）</span>` : ""}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const rrArr = Array.isArray(DATA.appendix?.rapidReplies) ? DATA.appendix.rapidReplies : [];
+      const rapidRepliesHtml = rrArr.length ? `
+        <div class="quick-drill-card masked" id="rr-box" style="margin-top:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;"><span class="emoji-hide">💬 </span>3 秒接話練習（看到對方那句直接回，點右側揭曉）</h3>
+            <button class="btn" type="button" onclick="toggleAllRapidReplies(this)">顯示全部接話</button>
+          </div>
+          ${rrArr.map((r, i) => `
+            <div class="qd-row">
+              <div class="qd-zh">${i + 1}. <span lang="en">${esc(r.prompt_en)}</span>${r.prompt_zh ? `<div class="muted" style="font-size:12px;">${esc(r.prompt_zh)}</div>` : ""}</div>
+              <div class="qd-en" onclick="this.classList.toggle('revealed')"><span lang="en">${allowMark(r.reply_en)}</span>${r.reply_zh ? `<span class="qd-hint">（${esc(r.reply_zh)}）</span>` : ""}${r.hint ? `<span class="qd-hint"> · ${esc(r.hint)}</span>` : ""}</div>
             </div>
           `).join("")}
         </div>
@@ -1453,7 +1575,7 @@ __JSON_DATA__
       app.innerHTML = `
         <header class="hero">
           <div class="hero-badges">
-            <span class="badge gold"><span class="emoji-hide">🎙️ </span>SPEAKING STUDIO · V2 家教精講版</span>
+            <span class="badge gold"><span class="emoji-hide">🎙️ </span>SPEAKING STUDIO · 家教精講版</span>
             <span class="badge cyan"><span class="emoji-hide">📅 </span>${esc(DATA.date)}</span>
             <span class="badge emerald"><span class="emoji-hide">🎯 </span>${esc(DATA.target || "TOEIC 900+ / IELTS 8.0")}</span>
           </div>
@@ -1477,6 +1599,7 @@ __JSON_DATA__
           </div>
           <div class="toolbar-group">
             <button class="btn" id="btn-edge" onclick="toggleEdgeMode()">🎧 Edge 導讀：關</button>
+            <button class="btn" id="btn-pause" onclick="togglePauseMarks()">✂️ 斷句：關</button>
             <button class="btn cyan-active" id="btn-phonetics" onclick="togglePhonetics()">🔊 拆音：開</button>
             <button class="btn cyan-active" id="btn-zh" onclick="toggleZh()">🇹🇼 中譯：開</button>
             <button class="btn" id="btn-theme" onclick="toggleTheme()">切換淺色</button>
@@ -1552,15 +1675,40 @@ __JSON_DATA__
             <span class="section-sub">供自我快測與週末 NotebookLM 週考</span>
           </div>
           ${quickDrillsHtml}
-          <div class="card" style="margin-bottom:14px;">
+          ${rapidRepliesHtml}
+          <div class="card" style="margin:14px 0;">
             <h3 style="margin-bottom:10px;"><span class="emoji-hide">🎧 </span>跟讀（Shadowing）三輪檢核清單</h3>
             <ul class="checklist-ul">${checklistHtml}</ul>
           </div>
           ${qaHtml}
+          <div class="self-check-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:15px;"><span class="emoji-hide">📝 </span>今日 3 格自評紀錄（自動存於本機，列印可手寫）<span class="sc-status" id="sc-status"></span></h3>
+              <div class="sc-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" type="button" onclick="copySelfCheck()">📋 複製自評紀錄</button>
+                <button class="btn" type="button" onclick="clearSelfCheck()">清空</button>
+              </div>
+            </div>
+            <div class="self-check-grid">
+              <div class="self-check-field">
+                <label for="sc-stuck">1. 哪句卡住</label>
+                <textarea id="sc-stuck" placeholder="記下卡詞或說不順的句子…"></textarea>
+              </div>
+              <div class="self-check-field">
+                <label for="sc-missed">2. 哪個音沒聽出來</label>
+                <textarea id="sc-missed" placeholder="記下連音、弱讀或口音盲點…"></textarea>
+              </div>
+              <div class="self-check-field">
+                <label for="sc-retry">3. 明天重練哪一句</label>
+                <textarea id="sc-retry" placeholder="選 1 句明天開場先唸 3 遍…"></textarea>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <div class="footer-note">英語實戰｜口說教練講義 v2${DATA.date ? " ｜ " + esc(DATA.date) : ""} · 1-on-1 Tutor &amp; IELTS 8.0 Studio Edition</div>
+        <div class="footer-note">英語實戰｜口說教練講義${DATA.date ? " ｜ " + esc(DATA.date) : ""} · 1-on-1 Tutor &amp; IELTS 8.0 Studio Edition</div>
       `;
+      initSelfCheck();
     }
 
     function toggleEdgeMode() {
@@ -1696,6 +1844,92 @@ __JSON_DATA__
       btn.textContent = on ? "🟣 防卡詞彙：開" : "🟣 防卡詞彙：關";
       const anyOn = document.querySelectorAll(".script-block.show-blockers").length > 0;
       document.body.classList.toggle("show-inline-bg", anyOn);
+    }
+
+    function togglePauseMarks() {
+      const on = document.body.classList.toggle("show-pause");
+      const btn = document.getElementById("btn-pause");
+      if (btn) {
+        btn.textContent = on ? "✂️ 斷句：開" : "✂️ 斷句：關";
+        btn.classList.toggle("cyan-active", on);
+      }
+    }
+
+    function toggleTranscript(btn) {
+      const blk = btn.closest(".script-block");
+      if (!blk) return;
+      const hidden = blk.classList.toggle("hide-transcript");
+      btn.textContent = hidden ? "展開逐字稿" : "收合逐字稿";
+      btn.classList.toggle("active", hidden);
+    }
+
+    function toggleAllRapidReplies(btn) {
+      const box = document.getElementById("rr-box");
+      if (!box) return;
+      const isMasked = box.classList.toggle("masked");
+      box.querySelectorAll(".qd-en.revealed").forEach(el => el.classList.remove("revealed"));
+      btn.textContent = isMasked ? "顯示全部接話" : "全部遮罩自測";
+      btn.classList.toggle("active", !isMasked);
+    }
+
+    function getSelfCheckKey() {
+      return `dt_spk_selfcheck_${DATA.date || "default"}`;
+    }
+
+    function setScStatus(msg) {
+      const el = document.getElementById("sc-status");
+      if (!el) return;
+      el.textContent = msg;
+      if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2200);
+    }
+
+    function initSelfCheck() {
+      const ids = ["sc-stuck", "sc-missed", "sc-retry"];
+      const key = getSelfCheckKey();
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+      } catch (e) {
+        saved = {};
+      }
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (saved[id]) el.value = saved[id];
+        el.addEventListener("input", () => {
+          const payload = {};
+          ids.forEach(k => {
+            const node = document.getElementById(k);
+            payload[k] = node ? node.value : "";
+          });
+          try {
+            localStorage.setItem(key, JSON.stringify(payload));
+          } catch (e) {}
+        });
+      });
+    }
+
+    function copySelfCheck() {
+      const stuck = (document.getElementById("sc-stuck")?.value || "").trim() || "（無）";
+      const missed = (document.getElementById("sc-missed")?.value || "").trim() || "（無）";
+      const retry = (document.getElementById("sc-retry")?.value || "").trim() || "（無）";
+      const text = `【口說自評 ${DATA.date || ""}】\n1. 哪句卡住：${stuck}\n2. 哪個音沒聽出來：${missed}\n3. 明天重練哪一句：${retry}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => setScStatus("已複製到剪貼簿")).catch(() => setScStatus("複製失敗，請手動選取"));
+      } else {
+        setScStatus("請手動複製內容");
+      }
+    }
+
+    function clearSelfCheck() {
+      ["sc-stuck", "sc-missed", "sc-retry"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      try {
+        localStorage.removeItem(getSelfCheckKey());
+      } catch (e) {}
+      setScStatus("已清空");
     }
 
     // 列印／存 PDF 前自動展開所有 <details>（如延伸快問快答示範）

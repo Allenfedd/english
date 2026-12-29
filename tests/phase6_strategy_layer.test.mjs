@@ -279,10 +279,10 @@ test('5. validate_and_pack.mjs validates trap_type, distractor_rationale, paraph
   assert.equal(sfGoodErrs.length, 0, `Valid strategy_flash should pass: ${sfGoodErrs.join('; ')}`);
 });
 
-test('6. tools/handout_v2 templates preserve __JSON_DATA__ placeholder and support v6.2 strategy fields', () => {
-  const rw = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/rw_template_v2.html'), 'utf8');
-  const sp = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/speaking_template_v2.html'), 'utf8');
-  const sk = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/SKILL.md'), 'utf8');
+test('6. tools/handout templates preserve __JSON_DATA__ placeholder and support v6.2 strategy fields', () => {
+  const rw = fs.readFileSync(path.join(ROOT, 'tools/handout/rw_template.html'), 'utf8');
+  const sp = fs.readFileSync(path.join(ROOT, 'tools/handout/speaking_template.html'), 'utf8');
+  const sk = fs.readFileSync(path.join(ROOT, 'tools/handout/SKILL.md'), 'utf8');
 
   assert.equal((rw.match(/__JSON_DATA__/g) || []).length, 1);
   assert.equal((sp.match(/__JSON_DATA__/g) || []).length, 1);

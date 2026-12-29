@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英文讀寫教練講義 v2</title>
+<title>英文讀寫教練講義</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== 深炭黑編輯部色票（預設 Dark，可一鍵切換 Light） ===== */
@@ -357,17 +357,58 @@ body.edge-mode .xray-reveal-btn{display:none!important}
 body.edge-mode .sr-prefix{display:inline!important}
 body.edge-mode .zh-fold{display:block!important}
 
+body.edge-mode .gcard.drill-quiz .g-ex-en,
+body.edge-mode .gcard.drill-quiz .xo-row .good{filter:none!important;opacity:1!important}
+body.edge-mode .reading-tabs,
+body.edge-mode .g-quiz-btn{display:none!important}
+body.edge-mode .reading-block.is-hidden{display:block!important}
+
+/* ===== 教練開場・互動升級樣式 ===== */
+.weapons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 6px}
+.weapon-card{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2)}
+.weapon-card.w-1{border-top:3px solid var(--blue)}
+.weapon-card.w-2{border-top:3px solid var(--accent)}
+.weapon-card.w-3{border-top:3px solid var(--gold,#d97706)}
+.weapon-label{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:4px}
+.weapon-main{font-size:.86rem;font-weight:600;line-height:1.45}
+.weapon-tip{font-size:.76rem;color:var(--muted);margin-top:4px;line-height:1.45}
+.route-card{margin:10px 0;padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-size:.82rem;line-height:1.55}
+.route-card b{color:var(--gold,#d97706)}
+.gcard-head{justify-content:space-between}
+.gcard-head-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g-quiz-btn{font-size:.74rem;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;font-weight:600}
+.g-quiz-btn.on{border-color:var(--blue);color:var(--blue);background:var(--surface-3)}
+.gcard.drill-quiz .g-ex-en:not(.peeked),
+.gcard.drill-quiz .xo-row .good:not(.peeked){filter:blur(5px);opacity:.38;cursor:pointer;user-select:none}
+.reading-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.reading-tab-btn{font-size:.78rem;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;font-weight:600}
+.reading-tab-btn.active{border-color:var(--blue);background:var(--blue);color:#fff}
+.reading-block.is-hidden{display:none}
+.upgrade-reg{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:.68rem;font-weight:700;background:var(--surface-3);color:var(--muted);border:1px solid var(--line);vertical-align:middle}
+.upgrade-pitfall{margin-top:4px;font-size:.76rem;color:var(--accent)}
+.writing-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.writing-chip{font-size:.76rem;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface-3);font-weight:600}
+.quiz-ans-details{margin-top:6px}
+.quiz-ans-details summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--blue);display:inline-block;padding:2px 0}
+.quiz-ans-details[open] summary{margin-bottom:4px;color:var(--muted)}
+.rw-checklist-card{margin-top:16px;padding:12px 15px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2)}
+.rw-checklist-ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.83rem}
+.rw-checklist-ul li{display:flex;align-items:flex-start;gap:8px}
+.rw-checklist-ul input{margin-top:3px;accent-color:var(--blue)}
+
 /* ===== 列印保護 ===== */
 @media print{
   @page{size:A4;margin:11mm 11mm 13mm}
-  nav.toolbar,.tool-actions,.passage-controls,.xray-practice-btn,.xray-reveal-btn{display:none!important}
+  nav.toolbar,.tool-actions,.passage-controls,.xray-practice-btn,.xray-reveal-btn,.reading-tabs,.g-quiz-btn{display:none!important}
   body.recall-mode .maskable{filter:none!important;opacity:1!important}
+  .gcard.drill-quiz .g-ex-en,.gcard.drill-quiz .xo-row .good{filter:none!important;opacity:1!important}
+  .reading-block.is-hidden{display:block!important}
   .xray-steps.practice-mode .xray-step.is-hidden{display:block!important}
   .zh-fold{display:block!important}
   html,body{font-size:9.2pt;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .top-accent{height:2px}
   main{max-width:none;padding:0 2px 6px}
-  .gcard,.vcard,.xray-card,.quiz-item,.passage-wrap,.writing-box,.recall-box,.micro-xray-item,.mx-layer,.blocker-card,table.clean-table tr,.callout,.xo-bar,.cloze-row,.xray-step{break-inside:avoid}
+  .gcard,.vcard,.xray-card,.quiz-item,.passage-wrap,.writing-box,.recall-box,.micro-xray-item,.mx-layer,.blocker-card,table.clean-table tr,.callout,.xo-bar,.cloze-row,.xray-step,.weapon-card,.rw-checklist-card{break-inside:avoid}
   .sec-head,.track-head,.reading-title,.sub-head{break-after:avoid}
   .appendix-sec{break-before:page}
 }
@@ -395,7 +436,7 @@ const tierBadge = tier => {
 };
 
 const dateStr = D.date || '';
-if (dateStr) document.title = `${D.title || '英文讀寫教練講義 v2'}｜${dateStr}`;
+if (dateStr) document.title = `${D.title || '英文讀寫教練講義'}｜${dateStr}`;
 const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
 const totalXrays = (D.reading || []).reduce((n, r) => n + ((r.xray || []).length), 0);
 const A = D.appendix || {};
@@ -474,16 +515,25 @@ const reviewBannerHtml = Array.isArray(D.reviewWordsBanner) && D.reviewWordsBann
   ? `<div class="review-banner"><b>🔁 今日螺旋複習舊字：</b>${map(D.reviewWordsBanner, rw => `<span class="review-chip" lang="en">${esc(rw)}</span>`)}</div>`
   : '';
 
+const rwWeaponsArr = Array.isArray(D.topWeapons) ? D.topWeapons : [];
+const rwWeaponsHtml = rwWeaponsArr.length
+  ? `<div class="weapons-grid">${map(rwWeaponsArr, (w, idx) => `<div class="weapon-card w-${(idx % 3) + 1}"><div class="weapon-label">${esc(w.label || `今日武器 #${idx + 1}`)}</div><div class="weapon-main">${w.content || ''}</div>${w.tip ? `<div class="weapon-tip">${esc(w.tip)}</div>` : ''}</div>`)}</div>`
+  : '';
+
+const rwRouteHtml = `<div class="route-card"><b>⏱️ 今日 30 分鐘路線：</b>${esc(D.dailyRoute || '文法挑 1 節點（6 分）→ 精讀 1 篇（先盲讀抓主旨、再開視讀斷句掃長句，16 分）→ 寫作微輸出寫 Step 1（8 分）；其餘文章與附錄當選讀／週末週考。')}</div>`;
+
 const masthead = `<header class="masthead">
   <div class="eyebrow-row">
-    <span>ENGLISH READING &amp; WRITING STUDIO · V2</span>
+    <span>ENGLISH READING &amp; WRITING STUDIO</span>
     <span class="meta-right">${dateStr ? `${dateStr} ｜ ` : ''}${D.target || 'TOEIC 900+ / IELTS 8.0'}</span>
   </div>
-  <h1>${esc(D.title || '英文讀寫教練講義（v2 高階精編版）')}</h1>
+  <h1>${esc(D.title || '英文讀寫教練講義（高階精編版）')}</h1>
   <p class="subtitle">Grammar Lab · Core Vocabulary (+Word Family) · Sight-Reading &amp; X-Ray · Writing Micro-Task</p>
   <div class="intro-box">${D.intro || ''}</div>
   ${D.strategyFocus && D.strategyFocus.title ? `<div class="strategy-banner" style="margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:.86rem;"><b>🎯 本週考場策略焦點（${D.strategyFocus.cardId || ''}）：</b>${D.strategyFocus.title}${D.strategyFocus.coreRule ? `<div style="margin-top:4px;color:var(--muted);">核心口訣：${D.strategyFocus.coreRule}</div>` : ''}</div>` : ''}
   ${reviewBannerHtml}
+  ${rwWeaponsHtml}
+  ${rwRouteHtml}
   <table class="dash-table">
     <thead><tr><th>文法實驗室</th><th>核心單字庫</th><th>精讀與寫作</th><th>附錄題庫</th></tr></thead>
     <tbody><tr>
@@ -496,23 +546,28 @@ const masthead = `<header class="masthead">
 </header>`;
 
 // ===== PART 01：文法實驗室 =====
-const grammarHtml = map(D.grammar, g => {
+const grammarHtml = map(D.grammar, (g, gi) => {
   const shortLv = String(g.level || '').replace(/·\s*/g, '').replace(/🎯|🏆/g, '').trim();
   const hasPairs = Array.isArray(g.wrongRightPairs) && g.wrongRightPairs.length;
+  const hasExtras = Array.isArray(g.extraExamples) && g.extraExamples.length;
+  const hasQuiz = Boolean(hasPairs || hasExtras);
   const xoRows = hasPairs
     ? map(g.wrongRightPairs, p => `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${p.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${p.right || ''}</span></span>${p.blindspot ? `<span class="blind-note">中文腦盲點：${p.blindspot}</span>` : ''}</div>`)
     : ((g.wrong || g.right) ? `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${g.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${g.right || ''}</span></span></div>` : '');
-  return `<article class="gcard">
+  return `<article class="gcard" id="gc-${gi}">
     <div class="gcard-head">
-      ${tierBadge(g.tier)}
-      <span class="lv-pill ${lvCls(g.level || '')}">${shortLv || '核心'}</span>
-      <span class="gcard-title"><span class="gcode">${g.code || ''}</span>｜${g.name || ''}</span>
+      <div class="gcard-head-left">
+        ${tierBadge(g.tier)}
+        <span class="lv-pill ${lvCls(g.level || '')}">${shortLv || '核心'}</span>
+        <span class="gcard-title"><span class="gcode">${g.code || ''}</span>｜${g.name || ''}</span>
+      </div>
+      ${hasQuiz ? `<button class="g-quiz-btn" type="button" data-target="gc-${gi}">遮英文練改寫：關</button>` : ''}
     </div>
     ${g.formula ? `<div class="formula-bar" lang="en">${g.formula}</div>` : ''}
-    ${g.logic ? `<p class="g-block"><strong class="lbl">核心邏輯：</strong>${g.logic}</p>` : ''}
-    ${g.whyNeed ? `<p class="g-block"><strong class="lbl">為什麼需要這文法：</strong>${g.whyNeed}</p>` : ''}
-    ${g.whyImportant ? `<p class="g-block"><strong class="lbl">考點與誤用代價：</strong>${g.whyImportant}</p>` : ''}
-    ${Array.isArray(g.extraExamples) && g.extraExamples.length ? `<ul class="g-examples">${map(g.extraExamples, e => {
+    ${g.logic ? `<p class="g-block"><strong class="lbl">家教白話拆解：</strong>${g.logic}</p>` : ''}
+    ${g.whyNeed ? `<p class="g-block"><strong class="lbl">什麼時候用得上：</strong>${g.whyNeed}</p>` : ''}
+    ${g.whyImportant ? `<p class="g-block"><strong class="lbl">寫錯會扣在哪：</strong>${g.whyImportant}</p>` : ''}
+    ${hasExtras ? `<ul class="g-examples">${map(g.extraExamples, e => {
       if (e && typeof e === 'object') {
         return `<li>${e.scene ? `<span class="g-ex-tag">${e.scene}</span>` : ''}<span class="g-ex-en" lang="en">${e.en || ''}</span>${e.zh ? `<span class="g-ex-zh maskable">${e.zh}</span>` : ''}</li>`;
       }
@@ -522,8 +577,8 @@ const grammarHtml = map(D.grammar, g => {
       return `<li><span class="g-ex-en" lang="en">${raw}</span></li>`;
     })}</ul>` : ''}
     ${xoRows ? `<div class="xo-bar">${xoRows}</div>` : ''}
-    ${g.blind ? `<div class="callout warn"><b class="lbl">考點盲點：</b>${g.blind}</div>` : ''}
-    ${g.mnemonic ? `<div class="callout"><b class="lbl">考點口訣：</b>${g.mnemonic}</div>` : ''}
+    ${g.blind ? `<div class="callout warn"><b class="lbl">中文腦常踩的坑：</b>${g.blind}</div>` : ''}
+    ${g.mnemonic ? `<div class="callout"><b class="lbl">秒記口訣：</b>${g.mnemonic}</div>` : ''}
     ${g.compareWith ? `<div class="callout"><b class="lbl">易混對比：</b>${g.compareWith}</div>` : ''}
   </article>`;
 });
@@ -566,7 +621,11 @@ const vocabHtml = map(D.vocab, t => {
 });
 
 // ===== PART 03：精讀文章（方案 A 視讀斷句開關 ＋ 高階補充 ＋ 週末多文件） =====
-const readingHtml = map(D.reading, (r, ri) => {
+const readingArr = Array.isArray(D.reading) ? D.reading : [];
+const readingTabsHtml = readingArr.length > 1
+  ? `<div class="reading-tabs" id="reading-tabs"><button class="reading-tab-btn active" type="button" data-ri="ALL">全部展開（${readingArr.length} 篇）</button>${map(readingArr, (r, ri) => `<button class="reading-tab-btn" type="button" data-ri="${ri}">篇 ${ri + 1}：${esc((r.title || '').slice(0, 18))}${(r.title || '').length > 18 ? '…' : ''}</button>`)}</div>`
+  : '';
+const readingHtml = readingTabsHtml + map(readingArr, (r, ri) => {
   const metaHtml = `<div class="r-meta-bar">
     ${map(r.meta, m => `<div>${m}</div>`)}
     ${r.structureFormula ? `<div><b>篇章結構</b>：${r.structureFormula}</div>` : ''}
@@ -741,24 +800,47 @@ const readingHtml = map(D.reading, (r, ri) => {
   const upgradesHtml = Array.isArray(r.upgrades) && r.upgrades.length
     ? `<div class="sub-head">語塊升級表 <span>（平庸說法 → 高分替換）</span></div>
        <table class="clean-table">
-         <thead><tr><th style="width:26%">平庸說法</th><th style="width:30%">高分替換</th><th>選詞理由與搭配</th></tr></thead>
+         <thead><tr><th style="width:24%">平庸說法</th><th style="width:32%">高分替換</th><th>選詞理由、搭配 &amp; 避雷</th></tr></thead>
          <tbody>${map(r.upgrades, u => `<tr>
            <td lang="en">${u.plain || ''}</td>
-           <td class="better"><span lang="en">${u.better || ''}</span>${u.note ? `<br><span style="color:var(--subtle);font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>
-           <td>${u.why || ''}${u.colloc ? `<br><code lang="en">${u.colloc}</code>` : ''}</td>
+           <td class="better"><span lang="en">${u.better || ''}</span>${u.register ? `<span class="upgrade-reg">${esc(u.register)}</span>` : ''}${u.note ? `<br><span style="color:var(--subtle);font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>
+           <td>${u.why || ''}${u.colloc ? `<br><code lang="en">${u.colloc}</code>` : ''}${u.pitfall ? `<div class="upgrade-pitfall">⚠️ ${u.pitfall}</div>` : ''}</td>
          </tr>`)}</tbody>
        </table>`
     : '';
 
-  const writingHtml = r.writingTask
+  const wt = r.writingTask;
+  const wtSteps = wt && Array.isArray(wt.steps) ? wt.steps : [];
+  const wtNotes = wt && Array.isArray(wt.stepNotes) ? wt.stepNotes : [];
+  const wtUp = wt && Array.isArray(wt.upgradeSteps) ? wt.upgradeSteps : [];
+  const wtChips = wt && Array.isArray(wt.mustUse) && wt.mustUse.length
+    ? `<div class="writing-chips">${map(wt.mustUse, c => `<span class="writing-chip" lang="en">${esc(c)}</span>`)}</div>`
+    : '';
+  const wtBodyHtml = wtSteps.length
+    ? `<div class="xray-steps" id="ws-${ri}" data-total="${wtSteps.length}">
+         <div class="xray-steps-head">
+           <span class="xray-steps-title">3 步展開寫作階梯（黃底標記＝該步新增重點）</span>
+           ${wtSteps.length > 1 ? `<button class="xray-practice-btn" type="button" data-target="ws-${ri}">逐步練習：關</button>` : ''}
+         </div>
+         <div class="xray-step-list">${map(wtSteps, (s, si) => {
+           const parts = parseStepParts(s, si, wtSteps.length);
+           const note = wtNotes[si] || '';
+           return `<div class="xray-step${si === wtSteps.length - 1 ? ' is-final' : ''}" data-step-idx="${si}"><div class="xray-step-en"><span class="xray-step-tag">${esc(parts.tag)}</span><span lang="en">${parts.text}</span></div>${note ? `<div class="xray-step-note">${note}</div>` : ''}</div>`;
+         })}</div>
+         ${wtSteps.length > 1 ? `<button class="xray-reveal-btn" type="button" data-target="ws-${ri}">顯示 Step 2 提示</button>` : ''}
+         ${wtUp.length ? `<div class="xray-upgrade-sum"><b>升級思路：</b>${wtUp.join(' ｜ ')}</div>` : ''}
+       </div>`
+    : `<div class="w-compare">
+         <div class="w-b1"><b>基礎自然版：</b><span lang="en">${wt?.b1 || ''}</span></div>
+         <div class="w-c1 maskable"><b>C1 範句（IELTS 8.0）：</b><span lang="en">${wt?.c1 || ''}</span></div>
+         ${wt?.upgradeTip ? `<div class="w-tip"><b>升級關鍵：</b>${wt.upgradeTip}</div>` : ''}
+       </div>`;
+  const writingHtml = wt
     ? `<div class="writing-box">
          <div class="w-head">✍️ 1-Minute Writing Micro-Task（寫作微輸出）</div>
-         <div>${r.writingTask.mission || ''}</div>
-         <div class="w-compare">
-           <div class="w-b1"><b>基礎自然版：</b><span lang="en">${r.writingTask.b1 || ''}</span></div>
-           <div class="w-c1 maskable"><b>C1 範句（IELTS 8.0）：</b><span lang="en">${r.writingTask.c1 || ''}</span></div>
-           ${r.writingTask.upgradeTip ? `<div class="w-tip"><b>升級關鍵：</b>${r.writingTask.upgradeTip}</div>` : ''}
-         </div>
+         <div>${wt.mission || ''}</div>
+         ${wtChips}
+         ${wtBodyHtml}
        </div>`
     : '';
 
@@ -795,20 +877,43 @@ const readingHtml = map(D.reading, (r, ri) => {
        </div>`
     : '';
 
-  return `<div class="reading-title">${r.title || ''}</div>${metaHtml}${passageWrap}${xrayHtml}${microXrayHtml}${recallHtml}${paraphraseHtml}${upgradesHtml}${writingHtml}${promptHtml}${furtherInputHtml}`;
+  return `<div class="reading-block" data-ri="${ri}"><div class="reading-title">${r.title || ''}</div>${metaHtml}${passageWrap}${xrayHtml}${microXrayHtml}${recallHtml}${paraphraseHtml}${upgradesHtml}${writingHtml}${promptHtml}${furtherInputHtml}</div>`;
 });
 
 // ===== APPENDIX：附錄題庫 =====
+const TRAP_TYPE_ZH = {
+  paraphrase: '同義替換',
+  verbatim_lure: '原字誘答',
+  similar_sound: '近似音陷阱',
+  self_correction: '自我修正',
+  not_given_overreach: '過度推論',
+  extreme_word: '極端用詞',
+  partial_match: '部分符合',
+  wrong_speaker: '說話者錯位',
+  wrong_time: '時間錯位',
+  opposite: '語意相反',
+  word_limit: '字數限制',
+  grammar_fit: '文法搭配',
+  time_pressure: '時間壓力',
+  distractor_proposal: '干擾提案',
+  turning_point: '關鍵轉折',
+  status_reversal: '立場反轉',
+  refuted_hypothesis: '遭推翻假設',
+};
+
 const quizCard = (q, idx) => `<div class="quiz-item">
-  <div class="quiz-q" lang="en">${idx + 1}. ${q.q || ''}${q.trapType ? ` <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(225,29,72,.12);color:var(--accent);">${q.trapType}</span>` : ''}</div>
+  <div class="quiz-q" lang="en">${idx + 1}. ${q.q || ''}${q.trapType ? ` <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(225,29,72,.12);color:var(--accent);">${esc(TRAP_TYPE_ZH[q.trapType] || q.trapType)}</span>` : ''}</div>
   ${Array.isArray(q.options) && q.options.length ? `<div class="quiz-opts" lang="en">${q.options.join(' ｜ ')}</div>` : ''}
-  <div class="quiz-ans maskable">正解：<span lang="en">${q.answer || ''}</span></div>
-  ${q.evidence ? `<div class="quiz-ev maskable">原文證據：「<span lang="en">${q.evidence}</span>」</div>` : ''}
-  ${Array.isArray(q.evidenceRefs) && q.evidenceRefs.length ? `<div class="quiz-ev maskable">${map(q.evidenceRefs, (ref, rfi) => `跨篇證據 ${rfi + 1}（Doc ${(Number(ref.passageIndex) || 0) + 1}）：「<span lang="en">${ref.quote || ''}</span>」<br>`)}</div>` : ''}
-  ${q.ngReason ? `<div class="quiz-meta maskable">NG 判定理由：${q.ngReason}</div>` : ''}
-  ${q.paraphrasePair && q.paraphrasePair.text_quote ? `<div class="quiz-ev maskable">同義替換：「<span lang="en">${q.paraphrasePair.text_quote}</span>」→「<span lang="en">${q.paraphrasePair.option_phrase || ''}</span>」</div>` : ''}
-  ${Array.isArray(q.distractorRationale) && q.distractorRationale.length ? `<div class="quiz-meta maskable">誘答拆解：${map(q.distractorRationale, dr => `選項 ${(Number(dr.option_idx) || 0) + 1}（${dr.why_tempting_zh || ''}）`)}</div>` : ''}
-  ${q.explain ? `<div class="quiz-meta maskable">解析：${q.explain}</div>` : ''}
+  <details class="quiz-ans-details">
+    <summary>看正解與解析</summary>
+    <div class="quiz-ans maskable">正解：<span lang="en">${q.answer || ''}</span></div>
+    ${q.evidence ? `<div class="quiz-ev maskable">原文證據：「<span lang="en">${q.evidence}</span>」</div>` : ''}
+    ${Array.isArray(q.evidenceRefs) && q.evidenceRefs.length ? `<div class="quiz-ev maskable">${map(q.evidenceRefs, (ref, rfi) => `跨篇證據 ${rfi + 1}（Doc ${(Number(ref.passageIndex) || 0) + 1}）：「<span lang="en">${ref.quote || ''}</span>」<br>`)}</div>` : ''}
+    ${q.ngReason ? `<div class="quiz-meta maskable">NG 判定理由：${q.ngReason}</div>` : ''}
+    ${q.paraphrasePair && q.paraphrasePair.text_quote ? `<div class="quiz-ev maskable">同義替換：「<span lang="en">${q.paraphrasePair.text_quote}</span>」→「<span lang="en">${q.paraphrasePair.option_phrase || ''}</span>」</div>` : ''}
+    ${Array.isArray(q.distractorRationale) && q.distractorRationale.length ? `<div class="quiz-meta maskable">誘答拆解：${map(q.distractorRationale, dr => `選項 ${(Number(dr.option_idx) || 0) + 1}（${dr.why_tempting_zh || ''}）`)}</div>` : ''}
+    ${q.explain ? `<div class="quiz-meta maskable">解析：${q.explain}</div>` : ''}
+  </details>
 </div>`;
 
 const vocabQuickTable = `<table class="clean-table">
@@ -824,13 +929,22 @@ const vocabQuickTable = `<table class="clean-table">
 const clozeHtml = Array.isArray(A.vocabCloze) && A.vocabCloze.length
   ? `<div class="cloze-list">${map(A.vocabCloze, (c, i) => `<div class="cloze-row">
       <div lang="en"><b>${i + 1}.</b> ${c.sentence || ''}</div>
-      <div class="cloze-ans-line maskable">正解：<b lang="en">${c.answer || ''}</b><span class="hint">（${c.hint || ''}）</span></div>
+      <details class="quiz-ans-details"><summary>看答案</summary><div class="cloze-ans-line maskable">正解：<b lang="en">${c.answer || ''}</b><span class="hint">（${c.hint || ''}）</span></div></details>
     </div>`)}</div>`
   : '';
 
 const strategyFlashHtml = A.strategyFlash && Array.isArray(A.strategyFlash.items) && A.strategyFlash.items.length
   ? `<div class="sub-head">D. 週間策略快練 <span>（${A.strategyFlash.cardId || ''} · 3 題題型快測）</span></div>${map(A.strategyFlash.items, quizCard)}`
   : '';
+
+const rwChecklistHtml = `<div class="rw-checklist-card">
+  <div style="font-size:.86rem;font-weight:700;">✅ 今日精讀三輪檢核</div>
+  <ul class="rw-checklist-ul">
+    <li><input type="checkbox" /> <span>第 1 輪：不開中譯與斷句，盲讀抓主旨與轉折。</span></li>
+    <li><input type="checkbox" /> <span>第 2 輪：開啟「視讀斷句」與「防卡詞彙」，掃過 X-Ray 長難句。</span></li>
+    <li><input type="checkbox" /> <span>第 3 輪：蓋住英文做一次文法改寫或寫作微輸出 Step 1。</span></li>
+  </ul>
+</div>`;
 
 const appendixHtml = `
   <div class="sub-head">A. 今日文法題 <span>（共 ${totalGrammarQuiz} 題｜含精聽 Part 5 與改錯實戰擴充）</span></div>
@@ -840,7 +954,8 @@ const appendixHtml = `
   ${vocabQuickTable}
   <div class="sub-head">C. 今日閱讀理解題 <span>（含 A–D 選項、正解、原文證據與邏輯解析）</span></div>
   ${map(A.reading, s => `<div style="font-size:.86rem;font-weight:700;color:var(--blue);margin:10px 0 6px">${s.title || ''}</div>${map(s.items, quizCard)}`)}
-  ${strategyFlashHtml}`;
+  ${strategyFlashHtml}
+  ${rwChecklistHtml}`;
 
 const sections = [
   ['PART 01', 'M1 文法實驗室（核心邏輯 × 改錯實戰）', '文法', grammarHtml, ''],
@@ -861,7 +976,7 @@ document.getElementById('app').innerHTML =
     </div>
   </nav>` +
   map(sections, (s, i) => `<section class="${s[4]}"><div class="sec-head" id="s${i}"><span class="part-no">${s[0]}</span><h2>${s[1]}</h2></div>${s[3]}</section>`) +
-  `<div class="footer-note">英語實戰｜讀寫教練講義 v2${dateStr ? ` ｜ ${dateStr}` : ''} · Sight-Reading &amp; IELTS 8.0 Editorial Edition</div>`;
+  `<div class="footer-note">英語實戰｜讀寫教練講義${dateStr ? ` ｜ ${dateStr}` : ''} · Sight-Reading &amp; IELTS 8.0 Editorial Edition</div>`;
 
 document.getElementById('edgeBtn').addEventListener('click', e => {
   const on = document.body.classList.toggle('edge-mode');
@@ -960,6 +1075,36 @@ document.querySelectorAll('.xray-reveal-btn').forEach(btn => {
         btn.classList.remove('show');
       }
     }
+  });
+});
+
+// 文法單卡：遮英文練改寫開關與單句偷看
+document.querySelectorAll('.g-quiz-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = document.getElementById(btn.dataset.target);
+    if (!card) return;
+    const on = card.classList.toggle('drill-quiz');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '遮英文練改寫：開' : '遮英文練改寫：關';
+    if (!on) card.querySelectorAll('.peeked').forEach(el => el.classList.remove('peeked'));
+  });
+});
+
+document.addEventListener('click', e => {
+  const target = e.target.closest('.gcard.drill-quiz .g-ex-en, .gcard.drill-quiz .xo-row .good');
+  if (target) target.classList.toggle('peeked');
+});
+
+// 精讀分篇 Tab 切換
+document.querySelectorAll('.reading-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.reading-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.ri;
+    document.querySelectorAll('.reading-block').forEach(blk => {
+      const show = target === 'ALL' || blk.dataset.ri === String(target);
+      blk.classList.toggle('is-hidden', !show);
+    });
   });
 });
 

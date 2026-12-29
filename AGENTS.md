@@ -23,7 +23,7 @@
 - **每日／週末產包 Prompt**：`scripts/prompts/daily_pack.md`、`scripts/prompts/weekend_pack.md`（抽籤與組裝：`scripts/generator_lottery.mjs`）
 - **產包校驗器（R1–R10 / W5）**：`scripts/validate_and_pack.mjs`
 - **寫作批改 Rubric 與防幻覺**：`js/writing_coach.js`
-- **英文講義 v2（1v1 家教規則與雙模板）**：`tools/handout_v2/SKILL.md`、`rw_template_v2.html`、`speaking_template_v2.html`
+- **英文講義（1v1 家教規則與雙模板）**：`tools/handout/SKILL.md`、`rw_template.html`、`speaking_template.html`
 - **規格文件**：`docs/01_PRODUCT_AND_ARCHITECTURE.md` ～ `docs/04_DAILY_GENERATOR_SPEC.md`
 - **迭代歷史**：以 `git log --oneline -n 15` 為準，不另維護手寫 `CHANGELOG.md`。
 

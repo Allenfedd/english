@@ -142,16 +142,16 @@ test('Legacy packs in data/packs/ remain valid JSON and 2026-12-24 has patched 6
   assert.ok(Array.isArray(byKey.get('fare')?.confusables) && byKey.get('fare').confusables.length >= 1);
 });
 
-test('handout_v2 Python gates (common, rw, multi-script speaking, Edge scan_en) and template injection pass', () => {
-  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout_v2', 'SKILL.md'), 'utf8');
+test('handout Python gates (common, rw, multi-script speaking, Edge scan_en) and template injection pass', () => {
+  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout', 'SKILL.md'), 'utf8');
   const pyMatch = skillMd.match(/```\s*python\n([\s\S]*?)```/);
   assert.ok(pyMatch, 'Python gate code block not found in SKILL.md');
 
   const script = `
 ${pyMatch[1]}
 
-rw_tpl = open("${path.join(ROOT, 'tools', 'handout_v2', 'rw_template_v2.html')}", encoding="utf-8").read()
-spk_tpl = open("${path.join(ROOT, 'tools', 'handout_v2', 'speaking_template_v2.html')}", encoding="utf-8").read()
+rw_tpl = open("${path.join(ROOT, 'tools', 'handout', 'rw_template.html')}", encoding="utf-8").read()
+spk_tpl = open("${path.join(ROOT, 'tools', 'handout', 'speaking_template.html')}", encoding="utf-8").read()
 
 rw_payload = {
   "title": "英語實戰｜讀寫教練講義",
@@ -327,7 +327,7 @@ print("PYTHON_GATE_OK")
   assert.match(out, /PYTHON_GATE_OK/);
 });
 
-test('6. handout_v2 template scripts pass syntax check and highlightBlockers preserves HTML tags', () => {
+test('6. handout template scripts pass syntax check and highlightBlockers preserves HTML tags', () => {
   const extractJs = html => {
     const blocks = [];
     const re = /<script(?![^>]*type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi;
@@ -335,8 +335,8 @@ test('6. handout_v2 template scripts pass syntax check and highlightBlockers pre
     while ((m = re.exec(html)) !== null) blocks.push(m[1]);
     return blocks;
   };
-  const rwHtml = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/rw_template_v2.html'), 'utf8');
-  const spHtml = fs.readFileSync(path.join(ROOT, 'tools/handout_v2/speaking_template_v2.html'), 'utf8');
+  const rwHtml = fs.readFileSync(path.join(ROOT, 'tools/handout/rw_template.html'), 'utf8');
+  const spHtml = fs.readFileSync(path.join(ROOT, 'tools/handout/speaking_template.html'), 'utf8');
   for (const [name, html] of [['rw', rwHtml], ['sp', spHtml]]) {
     const blocks = extractJs(html);
     assert.ok(blocks.length >= 1, `${name} template should contain executable script`);
@@ -348,7 +348,7 @@ test('6. handout_v2 template scripts pass syntax check and highlightBlockers pre
   // Unit-check highlightBlockers does not corrupt <mark> tag or attributes
   const escFn = str => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fnMatch = spHtml.match(/function highlightBlockers\([\s\S]*?\n    \}/);
-  assert.ok(fnMatch, 'highlightBlockers function not found in speaking_template_v2.html');
+  assert.ok(fnMatch, 'highlightBlockers function not found in speaking_template.html');
   const highlightBlockers = new Function('esc', `return (${fnMatch[0]});`)(escFn);
   const input = 'The <mark data-word="derailed">plan</mark> was derailed by a blunt note.';
   const output = highlightBlockers(input, [

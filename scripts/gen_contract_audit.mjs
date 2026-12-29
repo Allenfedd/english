@@ -41,7 +41,7 @@ const FILE_ROLES = {
   'scripts/pack.mjs': '打包輔助入口',
   'scripts/gen_codemap.mjs': '自動產生 docs/_CODEMAP.md 函式起訖行號與工廠依賴表',
   'scripts/gen_contract_audit.mjs': '自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表',
-  'tools/handout_v2/SKILL.md': '英文講義 v2 家教生成技能與防幻覺規範'
+  'tools/handout/SKILL.md': '英文講義家教生成技能與防幻覺規範'
 };
 
 const LISTENING_FILES = ['js/listening.js', 'js/listening_render.js', 'js/listening_exam_long.js'];
@@ -143,7 +143,7 @@ const CONTRACT_CHECKS = [
     field: 'dialogue[].beat_zh',
     producer: { file: 'js/drama.js', pattern: 'EXTENSION 5-BEAT' },
     validator: { file: DAILY_PROMPT_FILES, pattern: 'beat_zh' },
-    consumer: { file: 'tools/handout_v2/SKILL.md', pattern: 'beat_zh' },
+    consumer: { file: 'tools/handout/SKILL.md', pattern: 'beat_zh' },
     note: '10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost'
   },
   {
@@ -159,7 +159,7 @@ const CONTRACT_CHECKS = [
     field: '_isExtension / _splitChunks',
     producer: { file: 'js/speaking.js', pattern: '_splitChunks' },
     validator: { file: 'scripts/validate_and_pack.mjs', pattern: '_splitChunks' },
-    consumer: { file: 'tools/handout_v2/SKILL.md', pattern: '_splitChunks' },
+    consumer: { file: 'tools/handout/SKILL.md', pattern: '_splitChunks' },
     note: 'chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離'
   }
 ];
@@ -345,9 +345,9 @@ function scanTests() {
 }
 
 const HANDOUT_FILES = [
-  'tools/handout_v2/rw_template_v2.html',
-  'tools/handout_v2/speaking_template_v2.html',
-  'tools/handout_v2/SKILL.md'
+  'tools/handout/rw_template.html',
+  'tools/handout/speaking_template.html',
+  'tools/handout/SKILL.md'
 ];
 
 function inferHandoutPattern(field) {
@@ -361,7 +361,7 @@ function main() {
   const targetFiles = [
     ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).sort().map(f => `js/${f}`),
     ...fs.readdirSync(path.join(ROOT, 'scripts')).filter(f => f.endsWith('.mjs')).sort().map(f => `scripts/${f}`),
-    'tools/handout_v2/SKILL.md'
+    'tools/handout/SKILL.md'
   ];
   const stats = targetFiles.map(fileStats).filter(Boolean);
   const cfg = extractConfigSummary();
@@ -437,7 +437,7 @@ function main() {
   for (const g of genSections) {
     out.push(`| ${g.label} | \`${g.file}:L${g.line}\` |`);
   }
-  out.push(`| 英文講義 v2（RW / Speaking 雙模板） | \`tools/handout_v2/SKILL.md:L1\` |`);
+  out.push(`| 英文講義（RW / Speaking 雙模板） | \`tools/handout/SKILL.md:L1\` |`);
   out.push('');
   out.push(`### 3.2 前端即時 AI 呼叫（共 ${aiCalls.length} 處）`);
   out.push('');
