@@ -424,7 +424,33 @@ __JSON_DATA__
 </script>
 
 <script>
-const D = JSON.parse(document.getElementById('data').textContent);
+(async function __bootRw() {
+  const __src = new URLSearchParams(location.search).get('src');
+  let D = null;
+  if (__src) {
+    if (!/^(?:\.\.\/){0,2}data\/handout\/[a-zA-Z0-9._-]+\.json$/.test(__src)) {
+      document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif">無效的講義路徑</main>';
+      return;
+    }
+    try {
+      const __resp = await fetch(__src, { cache: 'no-cache' });
+      if (!__resp.ok) throw new Error('HTTP ' + __resp.status);
+      D = await __resp.json();
+    } catch (err) {
+      document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif">無法載入講義資料：' + String(err && err.message || err) + '</main>';
+      return;
+    }
+  } else {
+    D = JSON.parse(document.getElementById('data').textContent);
+  }
+  if (__src && !document.getElementById('back-to-handouts')) {
+    const __back = document.createElement('a');
+    __back.id = 'back-to-handouts';
+    __back.href = '../../data/handout/index.html';
+    __back.textContent = '← 講義目錄';
+    __back.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:999;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#f1f5f9;border:1px solid rgba(148,163,184,.35);text-decoration:none;font-size:12.5px;font-weight:700;backdrop-filter:blur(8px);';
+    document.body.appendChild(__back);
+  }
 const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
 const esc = s => String(s ?? '');
 const lvCls = lv => /Lv\.?3|雅思/i.test(lv) ? 'lv-3' : (/Lv\.?2|多益必考|多益專攻/i.test(lv) ? 'lv-2' : 'lv-1');
@@ -1112,6 +1138,7 @@ document.querySelectorAll('.reading-tab-btn').forEach(btn => {
 window.addEventListener('beforeprint', () => {
   document.querySelectorAll('details').forEach(d => { d.open = true; });
 });
+})();
 </script>
 </body>
 </html>

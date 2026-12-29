@@ -1,0 +1,531 @@
+{
+  "title": "英文口說教練講義（v2 週末長獨白精講版）",
+  "date": "2026-12-27",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本週末口說與長聽力精講聚焦 <b>IELTS Section 4 單人長獨白</b>（2026 年 12 月日本暴雪航空營運分析，🇨🇦 加拿大分析師 Finn）。完整收錄 7 段演講精講、段落轉折訊號詞、高階防卡詞彙與聽力陷阱警示，並提煉 3 組簡報級萬用口說骨架與 2 張 3 步展開任務卡。",
+  "strategyFocus": {
+    "cardId": "I-L-01",
+    "title": "雅思 Section 4 單人長獨白：數字區間與轉折訊號定位",
+    "coreRule": "抓準句首倒裝與轉折訊號詞（What made... / From a... / So how do...），填空務必核對時間區間與題幹已印字詞。",
+    "timeBudgetSec": 120
+  },
+  "reviewHits": [
+    "workload",
+    "turnover",
+    "shortcut"
+  ],
+  "topWeapons": [
+    {
+      "label": "簡報破題倒裝",
+      "content": "<mark>Not only did grounded aircraft pack</mark> the tarmac, but <mark>stranded passengers also filled</mark> the arrival halls.",
+      "tip": "在報告或雅思口說中一次點出雙重危機時，用 Not only 倒裝立刻拉滿新聞播報的專業份量。"
+    },
+    {
+      "label": "結論昇華骨架",
+      "content": "Winter resilience <mark>isn't just about</mark> better snowplows—<mark>it depends on synchronizing</mark> flights and trains.",
+      "tip": "IELTS Part 3 與簡報結尾神級對比句：先否定單一表層解方，再帶出系統性核心關鍵。"
+    },
+    {
+      "label": "北美連音與弱讀",
+      "content": "<mark>wiped off</mark> (/waɪpt‿ɔːf/) · forty-eight <mark>to</mark> seventy-two (/tə/)",
+      "tip": "加式與美式英語快速唸出數字區間時，連接詞 to 會極度弱化成 /tə/，千萬別誤聽成數字 two。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "雙重危機強調",
+      "name": "Not only did + S + V, but S + also + V",
+      "whenToUse": "簡報分析系統性危機、或雅思口說需要強調『雙重衝擊同時爆發』時",
+      "formula": "Not only did [主詞 1] [原形動詞], but [主詞 2] also [過去式動詞].",
+      "logic": "這組 G22 倒裝在 IELTS Section 4 與商業簡報中極高頻，它能把原本平鋪直敘的兩件事綁成『雪上加霜』的緊迫畫面，聽眾一聽到 Not only did 就會立刻集中注意力。",
+      "avoid": "✗ Not only grounded aircraft packed the tarmac, stranded passengers filled the hall. → ✓ Not only did grounded aircraft pack the tarmac, but stranded passengers also filled the arrival halls.",
+      "soundTip": "Not only 的 t 閃音化連進 only（nah-dohn-lee），後面助動詞 did 唸得輕快，重音放在 grounded 與 pack。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "<mark>Not only did the blizzard halt</mark> domestic flights, <mark>but it also shut down</mark> airport rail links.",
+          "zh": "暴風雪不只讓國內線停飛，也切斷了機場聯外鐵路。"
+        },
+        {
+          "scene": "日常",
+          "en": "<mark>Not only did our morning train run</mark> an hour late, <mark>but shuttle buses also stopped</mark> operating.",
+          "zh": "我們早上的火車不只誤點一小時，接駁巴士也停駛了。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Not only did preemptive alerts ease</mark> counter congestion, <mark>but they also gave</mark> travelers time to rebook online.",
+          "zh": "預先通知不只減輕了櫃檯壅塞，也給了旅客線上改票的時間。"
+        }
+      ]
+    },
+    {
+      "tag": "罕見困境與條件限制",
+      "name": "Rarely do + S + V + with so few / so little ...",
+      "whenToUse": "分析極端事件或解釋為什麼某個時間點特別難處理時",
+      "formula": "Rarely do [複數主詞] [原形動詞] + with so few [複數名詞] left / available.",
+      "logic": "把 Rarely 提到句首倒裝，再銜接 G18 的 with + 名詞 + left，一句話就能同時交代『多罕見』與『資源多吃緊』，是雅思 8.0 分析類回答的王牌骨架。",
+      "avoid": "✗ Rarely airlines face a storm when there are few seats. → ✓ Rarely do airlines face a storm of this scale with so few spare seats left.",
+      "soundTip": "Rarely do 唸快時 do 弱化成 /du/ 或 /də/，重音牢牢咬在 Rarely、scale 與 few spare seats。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "<mark>Rarely do dispatch teams handle</mark> a surge of this size <mark>with so few backup slots left</mark>.",
+          "zh": "調度團隊很少在備用時段如此稀少的情況下，處理這種規模的突發量。"
+        },
+        {
+          "scene": "日常",
+          "en": "<mark>Rarely do holiday travelers find</mark> affordable hotels <mark>with so few rooms available</mark> last minute.",
+          "zh": "假期旅客很少在最後一刻空房如此稀少的情況下，找到平價飯店。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Rarely do regional hubs recover</mark> overnight <mark>with so little spare capacity left</mark> across the network.",
+          "zh": "區域樞紐很少在全網剩餘運能如此有限的情況下，一夜之間就恢復正常。"
+        }
+      ]
+    },
+    {
+      "tag": "結論昇華對比",
+      "name": "X isn't just about [表層做法]—it depends on [系統核心]",
+      "whenToUse": "演講收尾、面試總結或雅思 Part 3 提出高層次觀點時",
+      "formula": "[核心議題] isn't just about [單一硬體或表層解方]—it depends on [V-ing 系統協作].",
+      "logic": "想在口說結尾讓人眼睛一亮，最有效的方法就是『破除單一迷思 → 拉高到系統層次』。破折號前先停頓半拍，再把重音放到 depends on 後面的關鍵動作上。",
+      "avoid": "✗ Winter safety is not only good snowplows, it also needs flights and trains together. → ✓ Winter resilience isn't just about better snowplows—it depends on synchronizing flights and trains.",
+      "soundTip": "isn't just about 連讀時 just 的 t 常省略，聽起來像 i-zn juh-sta-bout，破折號處刻意停頓製造結論氣勢。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "Crisis management <mark>isn't just about</mark> faster emails—<mark>it depends on synchronizing</mark> operations and customer alerts.",
+          "zh": "危機管理不只是把信寄得更快，而是取決於營運端與客戶通知的同步協作。"
+        },
+        {
+          "scene": "日常",
+          "en": "Smooth winter travel <mark>isn't just about</mark> packing warm coats—<mark>it depends on building</mark> extra transfer buffers.",
+          "zh": "順利的冬季旅行不只是帶夠保暖外套，更取決於預留額外的轉機緩衝時間。"
+        },
+        {
+          "scene": "考試",
+          "en": "Urban resilience <mark>isn't just about</mark> building bigger roads—<mark>it depends on coordinating</mark> public rail and digital updates.",
+          "zh": "城市韌性不只是蓋更寬的馬路，更取決於大眾鐵路與數位即時資訊的協調。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "週末長獨白",
+      "shortTitle": "日本暴雪航空營運分析",
+      "isMonologue": true,
+      "title": "Winter Gridlock in Japan: Aviation Recovery and Hub Transfers After 200+ Snow Cancellations",
+      "setting": "IELTS Section 4 航空營運簡報：分析 2026 年 12 月 26 日日本暴雪導致逾 200 班停飛後的疏運與跨運具協作（🇨🇦 加拿大分析師 Finn）",
+      "roleA": "Finn（🇨🇦 加拿大｜航空營運分析師）",
+      "roleB": "單人長獨白模式",
+      "blockerGloss": [
+        {
+          "seg": "s1",
+          "word": "convergence",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "輻合、氣流匯聚",
+          "why": "氣象專詞：點出造成強降雪的冷氣團匯聚帶"
+        },
+        {
+          "seg": "s3",
+          "word": "bottleneck",
+          "pos": "n.",
+          "cefr": "B2",
+          "zh": "瓶頸、壅塞死結",
+          "why": "卡句：貫穿 s3 與 s5 的核心營運痛點詞"
+        },
+        {
+          "seg": "s3",
+          "word": "tarmac",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "停機坪、柏油跑道",
+          "why": "航空專詞：配合 grounded aircraft 描繪機場塞爆畫面"
+        },
+        {
+          "seg": "s4",
+          "word": "load factors",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "載客率",
+          "why": "卡句：Q5 關鍵詞，說明年底班機九成滿導致無位可改"
+        },
+        {
+          "seg": "s4",
+          "word": "domino effect",
+          "pos": "n.",
+          "cefr": "B2",
+          "zh": "骨牌效應、連鎖反應",
+          "why": "卡句：解釋北海道停飛為何波及東京羽田與大阪"
+        },
+        {
+          "seg": "s6",
+          "word": "fallout",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "連鎖衝擊、後續惡果",
+          "why": "新聞高頻詞：指暴雪停飛後引發的混亂與後續代價"
+        },
+        {
+          "seg": "s6",
+          "word": "preemptive",
+          "pos": "adj.",
+          "cefr": "C1",
+          "zh": "預先採取的",
+          "why": "卡句：Q6 核心定位詞，指前一晚就先宣布停飛止損"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "Today we're examining...",
+          "en": "Good morning, everyone. Today we're examining a textbook case of winter aviation stress: the severe snowstorm that swept across Japan on Saturday, December 26, 2026. Driven by a sharp cold front and the Japan Sea Polar Air Mass Convergence Zone, the storm forced Japan Airlines to cancel 109 domestic flights and All Nippon Airways to scrap another 95. By eight o'clock that evening, 204 flights had been <mark>wiped off the board</mark>, disrupting year-end travel for roughly 24,000 passengers.",
+          "phonetic": "wiped‿off the BOARD (/waɪpt ɔːf/) · two HUN-dred‿and FOUR",
+          "trapAlert": "📌 數字加總定位（Q1）：先分別唸出 JAL 109 與 ANA 95，最後才總結合計 204 班，切勿只寫單一航空公司數字。",
+          "zh": "各位早安。今天我們來拆解一個冬季航空壓力的經典案例：2026 年 12 月 26 日週六橫掃日本的強烈暴雪。受到強冷鋒與日本海寒帶氣團輻合帶影響，日航被迫取消 109 個國內線航班，全日空也取消 95 班。截至當晚八點，共有 204 個航班從班表消失，打亂了約 24,000 名年底旅客的行程。",
+          "tutorPoint": "wiped off the board 原指從機場航班看板上整排抹掉，是航空新聞形容『大量航班取消』的超生動慣用語，考題常同義替換為 canceled a combined total of。",
+          "avoid": "✗ 204 flights were erased from the table. → ✓ 204 flights had been wiped off the board.",
+          "toneNote": "開場語速平穩清晰，重音落在 109、95 與最終總數 204 上。"
+        },
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "What made this disruption especially tricky...",
+          "en": "What made this disruption especially tricky was how rapidly snow accumulated across multiple regions at once. In western Japan, the town of Daisen in Tottori Prefecture recorded 40 centimeters in just six hours and 77 centimeters over twenty-four hours—the highest total nationwide. Meanwhile, Takano in Hiroshima logged 56 centimeters, and Taiki in Hokkaido saw 52. When snow falls that fast, runway clearing becomes a <mark>nonstop race against time</mark>.",
+          "phonetic": "FOR-ty CEN-ti-me-ters in six‿HOURS · SE-ven-ty-SE-ven",
+          "trapAlert": "⚠️ 時間區間陷阱（Q2）：同句出現 6 小時 40 公分與 24 小時 77 公分，題幹問 24-hour snowfall，務必鎖定 77 避開 40。",
+          "zh": "這波衝擊之所以特別棘手，在於多個地區同時出現短時強降雪。日本西部的鳥取縣大山町短短六小時就降下 40 公分大雪，24 小時累積達 77 公分，創下全國最高紀錄；廣島高野測得 56 公分，北海道大樹町也有 52 公分。當積雪累積得這麼快，跑道除雪簡直成了停不下來的時間賽跑。",
+          "tutorPoint": "用名詞子句 What made this disruption especially tricky was... 破題，比直接說 This was tricky because... 更有學術簡報的聚焦感。",
+          "avoid": "✗ Snow clearing became a fight with time. → ✓ Runway clearing becomes a nonstop race against time.",
+          "toneNote": "列舉三處降雪量時節奏加快，最後一句 race against time 放慢加重。"
+        },
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "The sharpest bottleneck emerged at...",
+          "en": "The sharpest bottleneck emerged at Sapporo's New Chitose Airport, where air and rail networks collided. Heavy snow forced Hokkaido's rail operator to cancel 488 trains, including 102 Rapid Airport services linking the terminal to downtown Sapporo, while airport shuttle buses halted completely. <mark>Not only did grounded aircraft pack the tarmac</mark>, but stranded passengers also filled the arrival halls. To prevent dangerous congestion, airport officials paused incoming flights for about four hours.",
+          "phonetic": "nah-dohn-lee (/nɑːɾ ˈoʊnli/) did GROUN-ded AIR-craft · FOUR HOURS",
+          "trapAlert": "🎯 倒裝訊號 ＋ 填空定位（Q3）：聽到 Not only did... 立刻抓雙重壅塞原因，句尾 paused incoming flights for about four hours 即為 Q3 正解。",
+          "zh": "最嚴重的瓶頸出現在札幌新千歲機場，航空與鐵路網在這裡雙雙卡死。大雪迫使北海道鐵路停駛 488 班列車，包含 102 班往返札幌市區的快速 Airport 列車，機場巴士也全面停駛。停飛的班機不只塞滿停機坪，滯留旅客更擠爆入境大廳。為避免危險的人潮壅塞，機場當局一度暫停接納抵達航班約四小時。",
+          "tutorPoint": "這段完美示範『航空與鐵路網撞在一起卡死（air and rail networks collided）』的畫面感，並用 G22 倒裝句一口氣點出停機坪與入境大廳同時爆滿。",
+          "avoid": "✗ Not only grounded aircraft packed the tarmac... → ✓ Not only did grounded aircraft pack the tarmac...",
+          "toneNote": "Not only 咬重音拉高語調，最後 paused incoming flights 語氣果斷。"
+        },
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "From a scheduling standpoint...",
+          "en": "From a scheduling standpoint, timing could hardly have been worse. Late December is Japan's peak homecoming and holiday window, when load factors already hover above ninety percent. <mark>Rarely do airlines face a storm of this scale</mark> with so few spare seats left across the network. Every canceled Hokkaido flight triggers a domino effect at Tokyo Haneda and Osaka, where connecting travelers miss international departures and crews hit their legal duty limits.",
+          "phonetic": "LOAD FAC-tors HO-ver‿a-bove NINE-ty per-CENT · RARE-ly do AIR-lines",
+          "trapAlert": "🎯 同義替換定位（Q5）：原文 load factors hover above ninety percent 與 few spare seats left，在選項中改寫為 over 90 percent full, leaving very few spare seats。",
+          "zh": "從班表調度的角度來看，時間點幾乎不能再糟了。十二月底是日本返鄉與旅遊最高峰，各航線載客率原本就超過九成。航空公司很少在全網剩餘空位如此稀少的情況下，碰上這種規模的暴雪。每一班取消的北海道航班都會在東京羽田與大阪引發骨牌效應，讓轉機旅客趕不上國際線，機組員也逼近法定工時上限。",
+          "tutorPoint": "From a scheduling standpoint 是雅思口說與商業簡報極好用的視角切換詞；hover above ninety percent（盤旋在九成以上）比 are over 90% 更有數據新聞質感。",
+          "avoid": "✗ Rarely airlines face a storm with few seats. → ✓ Rarely do airlines face a storm of this scale with so few spare seats left.",
+          "toneNote": "hardly have been worse 帶出無奈感，Rarely 放慢強調極端罕見。"
+        },
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "Inside operations centers...",
+          "en": "Inside operations centers, dispatchers face an intense workload balancing safety against recovery speed. <mark>Never before have regional hubs relied so heavily</mark> on real-time coordination between airlines and ground transit. If a carrier pushes too many flights into an airport whose trains are down, terminal bottlenecks worsen immediately. There is simply no operational shortcut when both runways and rail tracks require continuous clearing.",
+          "phonetic": "NE-ver be-FORE have RE-gio-nal HUBS · no SHORT-cut",
+          "zh": "在營運控制中心裡，調度員承受極大工作量，必須在飛安與恢復速度之間取得平衡。區域樞紐機場從未像現在這樣高度依賴航空與地面交通的即時協作。如果航空公司在聯外鐵路停擺時硬把大批航班放進機場，航廈瓶頸會立刻惡化。當跑道與鐵軌都需要不間斷除雪時，營運上根本沒有捷徑可走。",
+          "tutorPoint": "這段同時回收本週複習舊字 workload 與 shortcut，並用第三個 G22 倒裝（Never before have...）強調跨運具即時協作的必要性。",
+          "avoid": "✗ Never before regional hubs have relied so heavily... → ✓ Never before have regional hubs relied so heavily...",
+          "toneNote": "Never before 語調沉穩有力，no operational shortcut 句尾收得乾脆。"
+        },
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "So how do carriers limit the fallout?",
+          "en": "So how do carriers limit the fallout? First, both JAL and ANA issue <mark>preemptive cancellations</mark> the night before, allowing passengers to shift bookings online before heading to the terminal. Second, they waive rebooking fees and publish live status alerts to ease pressure on airport desks, where high shift turnover during holiday surges can slow manual ticketing. Even so, clearing a 24,000-passenger backlog typically takes <mark>forty-eight to seventy-two hours</mark>.",
+          "phonetic": "for-ty-EIGHT tə (/tə/) se-ven-ty-TWO HOURS · SHIFT TURN-o-ver",
+          "trapAlert": "🚨 數字區間防超字陷阱（Q4）＋ Q6 定位：題幹已印出 48 to ___，聽到 forty-eight to seventy-two 時只需填 72，勿把 to 誤聽成 2。",
+          "zh": "那麼航空公司如何降低衝擊？首先，日航與全日空都在前一晚提前宣布預先取消，讓旅客出門前往機場前就能線上改票。其次，他們免除改簽手續費並發布即時狀態推播，減輕機場櫃檯壓力——畢竟假期高峰期人員輪班頻繁，人工開票速度容易變慢。即便如此，要消化兩萬四千名旅客的積壓人潮，通常仍需 48 到 72 小時。",
+          "tutorPoint": "演講中自問自答（So how do carriers limit the fallout? First... Second...）是最高效的聽眾引導技巧，讓複雜的危機處理步驟一聽就懂。",
+          "avoid": "✗ Cancel flights early to reduce bad results. → ✓ Issue preemptive cancellations to limit the fallout.",
+          "toneNote": "問句尾音上揚喚醒聽眾，First 與 Second 節奏分明。"
+        },
+        {
+          "speaker": "Finn (🇨🇦)",
+          "signpost": "Looking ahead to Sunday...",
+          "en": "Looking ahead to Sunday, December 27, forecasters warn of up to 80 centimeters of additional snow in Hokuriku and lingering disruptions on Haneda, Tottori, and Hokkaido routes. The bigger lesson for aviation planners is clear: winter resilience <mark>isn't just about better snowplows</mark> on the runway—it depends on <mark>synchronizing flights, trains, and passenger communication</mark> across the entire journey.",
+          "phonetic": "IS-n't juh-sta-BOUT · SYN-chro-ni-zing FLIGHTS, TRAINS",
+          "trapAlert": "⚠️ 極端詞陷阱（Q7）：原文明確說 isn't just about better snowplows，直接戳破選項 A 中 focus solely on faster snowplows 的極端詞誘答。",
+          "zh": "展望 12 月 27 日週日，氣象單位預警北陸地區可能再降下高達 80 公分的新雪，羽田、鳥取與北海道航線仍會有餘波延誤。這給航空規劃者的核心啟示很明確：冬季營運韌性不只是跑道上的除雪車夠不夠力，更取決於整趟旅程中航班、鐵路與旅客資訊的同步協作。",
+          "tutorPoint": "Looking ahead to... 是新聞與商業簡報標準展望轉折；結尾用 isn't just about X—it depends on Y 漂亮收束全篇核心論點。",
+          "avoid": "✗ Resilience is not only snowplows, it needs flights and trains. → ✓ Winter resilience isn't just about better snowplows—it depends on synchronizing flights, trains, and passenger communication.",
+          "toneNote": "破折號前刻意停頓半拍，synchronizing 咬字飽滿展現結論權威感。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "204 flights were canceled by 8 p.m.",
+      "better": "204 flights had been <mark>wiped off the board</mark> by eight.",
+      "phonetic": "wiped‿off (/waɪpt ɔːf/) the BOARD",
+      "register": "外媒新聞高頻",
+      "note": "形容大量航班從機場看板整排消失，畫面感遠勝單純的 were canceled。",
+      "pitfall": "✗ wiped out the board → ✓ wiped off the board（從看板上抹掉用 off）"
+    },
+    {
+      "plain": "Airlines cancel flights early to reduce problems.",
+      "better": "Carriers issue <mark>preemptive cancellations</mark> to <mark>limit the fallout</mark>.",
+      "phonetic": "pre-EMP-tive can-cel-LA-tions / LI-mit the FALL-out",
+      "register": "高階商務簡報",
+      "note": "preemptive 與 limit the fallout 是危機管理報告的黃金搭配，展現主動止損思維。",
+      "pitfall": "✗ limit the bad fallout（fallout 本身已帶負面後果，不需多加 bad） → ✓ limit the fallout"
+    },
+    {
+      "plain": "Flights are usually more than 90 percent full.",
+      "better": "<mark>Load factors</mark> already <mark>hover above ninety percent</mark>.",
+      "phonetic": "LOAD FAC-tors HO-ver‿a-bove NINE-ty per-CENT",
+      "register": "航空與財經數據",
+      "note": "hover above（盤旋在某高檔水位之上）是雅思圖表與商業簡報超加分動詞。",
+      "pitfall": "✗ hover on ninety percent → ✓ hover above / around ninety percent"
+    },
+    {
+      "plain": "One canceled flight causes problems at other airports.",
+      "better": "Every canceled flight <mark>triggers a domino effect</mark> at major hubs.",
+      "phonetic": "TRI-ggers‿a DO-mi-no‿ef-FECT",
+      "register": "雅思 8.0 論述",
+      "note": "trigger a domino effect 生動精準表達『連鎖骨牌效應』，適用於交通、經濟與供應鏈議題。",
+      "pitfall": "✗ makes a domino effect → ✓ triggers / creates a domino effect"
+    },
+    {
+      "plain": "There is no easy way to fix this quickly.",
+      "better": "There is simply <mark>no operational shortcut</mark> when both runways and rail tracks need clearing.",
+      "phonetic": "no‿o-pe-RA-tio-nal SHORT-cut",
+      "register": "專業管理口語",
+      "note": "回收本週複習字 shortcut，加上 operational 立刻升級成高階主管的務實語氣。",
+      "pitfall": "✗ There is no shortcut way. → ✓ There is no operational shortcut.（shortcut 本身就是捷徑，不加 way）"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "危機營運簡報：向管理層回報暴雪連鎖衝擊與止損方案",
+      "context": "商務簡報 / TOEIC 口說",
+      "timeLimit": "60–90 秒",
+      "scenario": "你是差旅與航空營運分析師，必須在 60 秒內向高層說明為何這波年底暴雪特別難處理，以及團隊採取的兩項止損對策。",
+      "mustUse": [
+        "Not only did...",
+        "Rarely do...",
+        "preemptive cancellations",
+        "no operational shortcut"
+      ],
+      "steps": [
+        "Step 1｜核心立場：This snowstorm hit during our busiest holiday week, so we had to cancel flights early and ask travelers to rebook online.",
+        "Step 2｜加上理由與細節：<mark>Not only did heavy snow halt</mark> over 200 flights, <mark>but it also shut down</mark> airport rail links. <mark>Rarely do airlines face</mark> a storm like this with flights already ninety percent full.",
+        "Step 3｜考試高分完整版：<mark>Not only did grounded aircraft pack the tarmac</mark>, <mark>but disrupted rail links also left</mark> arriving travelers stranded. <mark>Rarely do carriers face</mark> a blizzard of this scale with so few spare seats left. Because there is <mark>no operational shortcut</mark>, issuing <mark>preemptive cancellations</mark> and waiving rebooking fees online is the only way to limit the fallout."
+      ],
+      "stepNotes": [
+        "先用一句白話點出時間點與兩項應變措施，建立開口流暢度。",
+        "套入兩組 G22 倒裝句（Not only did... / Rarely do...），把簡報氣場立刻拉高。",
+        "完整融入 grounded aircraft、no operational shortcut 與 preemptive cancellations，達到外商分析師水準。"
+      ],
+      "upgradeSteps": [
+        "① 用『雙重衝擊（Not only did...）→ 罕見限制（Rarely do...）→ 止損解方（preemptive cancellations）』三拍收束。",
+        "② 善用 limit the fallout 與 no operational shortcut 展現管理層最看重的冷靜務實感。"
+      ]
+    },
+    {
+      "title": "極端氣候與公共運輸韌性（IELTS Speaking Part 2 / 3）",
+      "context": "IELTS Speaking Part 2 / 3",
+      "timeLimit": "60–90 秒",
+      "scenario": "考官問你：當極端天氣打亂大眾運輸時，你認為政府與交通業者應該把預算花在買更好的除雪／防災設備，還是改善跨運具協調與旅客通知？",
+      "mustUse": [
+        "isn't just about",
+        "depends on synchronizing",
+        "domino effect",
+        "resilience"
+      ],
+      "prepKeywords": [
+        "extreme weather",
+        "domino effect",
+        "real-time alerts",
+        "cross-network sync"
+      ],
+      "steps": [
+        "Step 1｜核心立場：I think better equipment is helpful, but coordinating flights, trains, and passenger updates is even more important.",
+        "Step 2｜加上理由與細節：When snow hits a major airport, it <mark>triggers a domino effect</mark> across the whole transport network. Good <mark>resilience</mark> needs airlines and rail operators to share live updates.",
+        "Step 3｜考試高分完整版：To be fair, faster snowplows definitely help clear runways, yet true winter <mark>resilience isn't just about</mark> hardware—<mark>it depends on synchronizing</mark> flights, ground rail, and passenger communication. Otherwise, a single hub bottleneck quickly <mark>triggers a domino effect</mark>, leaving thousands stranded inside terminals."
+      ],
+      "stepNotes": [
+        "先清楚表態『硬體重要，但跨運具協調更關鍵』，不模稜兩可。",
+        "加入 domino effect 與 resilience 兩個高分名詞，解釋為何單靠硬體不夠。",
+        "套用 isn't just about X—it depends on Y 昇華結論，並用 Otherwise 補上反面後果，輕鬆拿下 IELTS 8.0。"
+      ],
+      "upgradeSteps": [
+        "① 面對『A 還是 B』的雅思 Part 3 政策題，先讓步肯定 A（To be fair...），再用 isn't just about A—it depends on B 拉高維度。",
+        "② 結尾補一句 Otherwise... 具體描繪沒協作的慘況，論證立刻完整。"
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "過去式子音連讀（-ed + 母音連音）",
+        "type": "連音 ‿ · 過去式",
+        "explanation": "無聲子音 p 結尾的動詞加 -ed 發 /t/ 音，後面緊接母音開頭的介系詞（如 off）時，/t/ 會直接滑進下一個字變成起音。",
+        "pattern": "wiped + off → /waɪpt‿ɔːf/（聽起來像 wipe-toff）",
+        "example": "By eight o'clock that evening, 204 flights had been <mark>wiped off the board</mark>.",
+        "phonetic": "wipe-TOFF (/waɪpt ɔːf/) the BOARD",
+        "tip": "聽力抓不到過去式動詞時，往往是因為 /t/ 黏到後面的 off 或 out 上了。"
+      },
+      {
+        "name": "北美閃音 T 連讀與輕讀助動詞（Flap T & Weak Aux）",
+        "type": "連音 ‿ · 弱讀",
+        "explanation": "北美英語（en-CA / en-US）唸 Not only 時，t 夾在母音間閃音化為 /ɾ/ 並連進 only；緊跟在後的倒裝助動詞 did 則輕快帶過。",
+        "pattern": "Not + only + did → /nɑːɾ ˈoʊnli dɪd/（nah-dohn-lee did）",
+        "example": "<mark>Not only did grounded</mark> aircraft pack the tarmac, but stranded passengers filled the halls.",
+        "phonetic": "/nɑːɾ ˈoʊnli dɪd ˈɡraʊndɪd/",
+        "tip": "練習時把重音放在 only 與 grounded，助動詞 did 不要刻意重唸，語流會自然許多。"
+      },
+      {
+        "name": "數字區間的弱讀 to（Schwa Reduction）",
+        "type": "弱讀 · 數字陷阱",
+        "explanation": "在快速簡報唸出數字範圍（如 48 to 72）時，介系詞 to 不會發長音 /tuː/，而是極度弱化成短促的中央母音 /tə/。",
+        "pattern": "forty-eight to seventy-two → /ˈfɔːrɾi eɪt tə ˈsevənti tuː/",
+        "example": "Clearing a 24,000-passenger backlog typically takes <mark>forty-eight to seventy-two hours</mark>.",
+        "phonetic": "for-ty-EIGHT tə (/tə/) se-ven-ty-TWO",
+        "tip": "雅思 Section 4 填空聽到八跟七十二中間夾一個極短的 /tə/，那就是區間連接詞 to，別誤寫成數字 2。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "forty-eight / schedule",
+      "focus": "加美 vs. 英澳子音差異",
+      "accents": [
+        {
+          "code": "CA",
+          "label": "🇨🇦 CA",
+          "note": "forty 採閃音 /ˈfɔːrɾi/，schedule 多唸美式 /ˈskedʒuːl/，out/about 雙母音起點偏高。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "forty 不捲舌且 t 清晰 /ˈfɔːti/，schedule 傳統唸 /ˈʃedjuːl/。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "forty 不捲舌 /ˈfɔːti/，schedule 常見 /ˈʃedjuːl/ 與 /ˈskedʒuːl/ 混用。"
+        }
+      ],
+      "trap": "在 IELTS Section 4 聽到英澳講者唸 /ˈʃedjuːl/（sh 開頭）時，要能一秒反應就是 schedule（班表／時程）。"
+    },
+    {
+      "expression": "four hours / tarmac",
+      "focus": "捲舌音（Rhotic vs. Non-rhotic）",
+      "accents": [
+        {
+          "code": "CA",
+          "label": "🇨🇦 CA",
+          "note": "完整捲舌，four hours 連讀帶明顯 /r/，tarmac 發 /ˈtɑːrmæk/。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "母音後不捲舌，tarmac 發 /ˈtɑːmæk/，但 four hours 會出現連音 /r/（Linking R）。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "與加式同樣完整捲舌，hour 常壓縮成單音節 /aʊr/。"
+        }
+      ],
+      "trap": "英式不捲舌唸 tarmac (/ˈtɑːmæk/) 時，習慣美式捲舌耳的考生容易漏聽 r 而誤以為是生字。"
+    },
+    {
+      "expression": "centimeters / route",
+      "focus": "重音位置與母音讀法",
+      "accents": [
+        {
+          "code": "CA",
+          "label": "🇨🇦 CA",
+          "note": "route 普遍唸 /ruːt/（同 root），centimeters 帶閃音 /ˈsentɪmiːɾərz/。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "route 常唸 /raʊt/ 或 /ruːt/ 兩者皆通用。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "route 固定唸 /ruːt/，centimetres 尾音不捲舌 /ˈsentɪmiːtəz/。"
+        }
+      ],
+      "trap": "聽力出現美式 /raʊt/（聽起來像 out 加 r）時，別誤聽成 rout 或 round，指的就是航線／路線 route。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "停飛的班機不只塞滿了停機坪，滯留旅客也擠爆了入境大廳。",
+        "en": "<mark>Not only did grounded aircraft pack</mark> the tarmac, but <mark>stranded passengers also filled</mark> the arrival halls.",
+        "hint": "G22 Not only 倒裝 + tarmac"
+      },
+      {
+        "zh": "航空公司很少在剩餘空位如此稀少的情況下，面臨這種規模的暴雪。",
+        "en": "<mark>Rarely do airlines face</mark> a storm of this scale <mark>with so few spare seats left</mark>.",
+        "hint": "G22 Rarely 倒裝 + G18 with + O + left"
+      },
+      {
+        "zh": "當跑道與鐵軌都需要不間斷除雪時，營運上根本沒有捷徑可走。",
+        "en": "There is simply <mark>no operational shortcut</mark> when both runways and rail tracks require continuous clearing.",
+        "hint": "回收本週舊字 shortcut"
+      },
+      {
+        "zh": "日航與全日空都在前一晚提前宣布預先取消，以降低後續衝擊。",
+        "en": "Both JAL and ANA issue <mark>preemptive cancellations</mark> the night before to <mark>limit the fallout</mark>.",
+        "hint": "preemptive cancellations + limit the fallout"
+      },
+      {
+        "zh": "冬季營運韌性不只是更好的除雪車，更取決於航班與鐵路的同步協作。",
+        "en": "Winter resilience <mark>isn't just about</mark> better snowplows—<mark>it depends on synchronizing</mark> flights and trains.",
+        "hint": "結論昇華對比骨架"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（裸聽抓轉折）：先關閉「防卡詞彙」與中譯，專注聽 Finn 每段開頭的轉折訊號詞（Today we're examining / What made... / So how do...）。",
+      "第二輪（開防卡與拆音）：點開紫色防卡詞彙與拆音列，重點跟讀 wiped off (/waɪpt ɔːf/)、Not only did (/nɑːɾ ˈoʊnli dɪd/) 與 48 to 72 (/tə/)。",
+      "第三輪（倒裝句重音演練）：反覆大聲朗讀 s3、s4、s5 三句 G22 倒裝句，練出簡報分析師的語調起伏與停頓感。",
+      "第四輪（3 秒暖身驗收）：遮罩附錄 5 句中翻英，要求每句 3 秒內流暢脫口而出。"
+    ],
+    "qaBank": [
+      {
+        "question": "Why can severe winter weather at a single regional airport disrupt flights across an entire country?",
+        "angle": "載客率九成滿（無空位）→ 骨牌效應（domino effect）→ 機組員法定工時上限",
+        "starter": "When a major storm hits during peak holiday travel, it quickly triggers...",
+        "dailySample": "Because planes and crews fly back and forth all day, one closed airport delays flights everywhere else. During holidays, flights are almost full, so it's really hard to rebook people.",
+        "examSample": "During peak travel windows, <mark>load factors hover above ninety percent</mark>, leaving almost no spare seats. As a result, grounding flights at one regional hub quickly <mark>triggers a domino effect</mark> nationwide, causing missed international connections and pushing flight crews to their legal duty limits.",
+        "avoid": "避免把『骨牌效應』直譯成 make a domino result；道地說 trigger a domino effect。"
+      },
+      {
+        "question": "Do you think airlines should cancel flights the night before a major storm, even if the weather might improve?",
+        "angle": "肯定預先取消（preemptive cancellations）能避免航廈癱瘓與櫃檯爆量",
+        "starter": "To be fair, canceling early can be frustrating, yet in severe blizzards...",
+        "dailySample": "Yes, I think it's much better to know the night before. That way you can stay at your hotel and change your ticket on your phone instead of waiting in a huge line at the airport.",
+        "examSample": "<mark>To be fair</mark>, early cancellations can feel disruptive, yet issuing <mark>preemptive cancellations</mark> is far safer than letting thousands of travelers pack a terminal. Allowing passengers to rebook online before leaving their hotels helps <mark>limit the fallout</mark> and prevents dangerous concourse overcrowding.",
+        "avoid": "別把『預先取消』直譯成 before-hand cancel；道地說 preemptive cancellations。"
+      },
+      {
+        "question": "What is the most important factor in making a city's transport system resilient to extreme weather?",
+        "angle": "破除單一硬體迷思 → 強調跨運具同步協作（synchronizing）與即時資訊",
+        "starter": "True transport resilience isn't just about buying better equipment—it depends on...",
+        "dailySample": "Good snowplows are useful, of course, but clear communication matters more. If trains stop running to the airport, airlines and passengers need to know right away.",
+        "examSample": "True winter <mark>resilience isn't just about</mark> faster snowplows on the runway—<mark>it depends on synchronizing</mark> flights, ground rail, and live passenger updates across the entire journey. Without cross-network coordination, there is simply <mark>no operational shortcut</mark> to clearing a massive backlog.",
+        "avoid": "別誤用形容詞 resilient 當主詞；名詞『韌性』是 resilience。"
+      },
+      {
+        "question": "How can companies better support business travelers who get stranded during holiday storms?",
+        "angle": "企業入口網站優先改簽 → 確保天候豁免碼防重複扣款 → 備案交通與緊急住宿核銷",
+        "starter": "When corporate travelers get stranded, travel desks should prioritize...",
+        "dailySample": "Companies should rebook tickets quickly through their own booking system instead of waiting on phone lines, and make sure employees don't get charged twice for new tickets.",
+        "examSample": "When regional phone hotlines slow down due to high <mark>shift turnover</mark>, dispatch teams should prioritize corporate booking portals and <mark>resist taking any shortcut</mark> with official <mark>weather waiver codes</mark> so clients never face duplicate billing. Offering rail backups and clear hotel reconciliation keeps stress low.",
+        "avoid": "別把『重複扣款』直譯成 pay double money；道地商務用語是 duplicate billing。"
+      }
+    ]
+  }
+}

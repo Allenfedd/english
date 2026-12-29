@@ -1,0 +1,1254 @@
+{
+  "title": "英文讀寫教練講義（v2 高階精編版）",
+  "date": "2026-12-26",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "<strong>週末深讀包｜IELTS B2 長篇精讀 × 螺旋複習：</strong>本回聚焦混合辦公與跨時區協作，一次打通 <strong>TFNG（False vs. Not Given）</strong>、段落標題配對與 <strong>G08 / G18</strong> 核心文法。建議先關掉整段中譯讀完文章，再展開 3 步長難句拆解與遮罩複習，最後用附錄題庫做計時演練或餵給 NotebookLM 週考。",
+  "strategyFocus": {
+    "cardId": "I-R-01",
+    "title": "TFNG：False 和 Not Given 怎麼分",
+    "coreRule": "圈出數量詞與絕對詞；原文能直接反駁選 False，原文沒交代或無法推論才選 Not Given。",
+    "timeBudgetSec": 120
+  },
+  "reviewWordsBanner": [
+    "cutoff",
+    "diplomatic",
+    "overlook",
+    "displace",
+    "harmless"
+  ],
+  "grammar": [
+    {
+      "code": "G08",
+      "name": "情態動詞 should 表規範建議與協作分寸",
+      "tier": "★必學",
+      "level": "Lv.2 多益必考",
+      "formula": "Subject + should + V (base form)  [比 must 更有專業協作彈性，表規範／預期做法]",
+      "logic": "在英文商務與制度規範中，must 語氣強硬像命令，而 should 除了「應該」以外，最常用來表達「政策建議、最佳實務（best practice）與專業期待」。即使後面搭配 strict 24-hour cutoff 等嚴格字眼，用 should 依然能保留團隊協作的尊重感。",
+      "whyNeed": "台灣學習者寫規範或給同事建議時常只會用 must 或 have to，容易讓外籍同事覺得語氣太衝、像在發號施令。",
+      "whyImportant": "多益 Part 5/6 經常考情態動詞後接原形動詞（不加 to、不加 -s/-ed），雅思寫作 Task 2 則常用 should 提出溫和而有說服力的政策建議。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "You <mark>should</mark> double-check the departure gate before leaving the lounge.",
+          "zh": "離開貴賓室前，你應該再確認一次登機門。"
+        },
+        {
+          "scene": "職場",
+          "en": "Project leads <mark>should</mark> share a concise pre-read brief at least one day ahead of any cross-time-zone call.",
+          "zh": "專案負責人應在任何跨時區會議至少一天前，先分享簡短的會前資料。"
+        },
+        {
+          "scene": "學術",
+          "en": "Employers <mark>should</mark> establish clear quiet hours to prevent remote staff from experiencing burnout.",
+          "zh": "雇主應建立明確的靜音時段，以防止遠端員工出現職業倦怠。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Hosts should to publish the summary within 24 hours.",
+          "right": "Hosts should publish the summary within 24 hours.",
+          "blindspot": "受中文「應該要」影響誤加 to；情態動詞後必須直接接原形動詞。"
+        },
+        {
+          "wrong": "Every manager shoulds respect local dinner hours.",
+          "right": "Every manager should respect local dinner hours.",
+          "blindspot": "情態動詞沒有第三人稱單數變化，無論主詞單複數一律用 should。"
+        }
+      ],
+      "blind": "看到規範語境就 reflexively 寫 must，忽略了職場文件與雅思議論題更偏愛用 should / ought to / be expected to 維持客觀分寸。",
+      "mnemonic": "「情態後面直接走原形，不加 to、不加 s、語氣軟一半。」",
+      "compareWith": "本回精聽 S5 實例：Under our revised guideline, hosts should publish the three-block note within a strict twenty-four-hour cutoff."
+    },
+    {
+      "code": "G18",
+      "name": "分詞構句與關係子句簡化（資訊壓縮引擎）",
+      "tier": "★必學",
+      "level": "Lv.3 雅思高分",
+      "formula": "V-ing ..., S + V  (主動分詞構句)  ｜  N + V-ing / V-ed  (關係子句簡化)",
+      "logic": "學術研究與商務報告為了避免重複主詞和冗長的 which/that，常把「副詞子句」壓縮成句首的 V-ing 分詞構句（如 Surveying 405 workers, researchers tested...），並把「主動關係子句」簡化成名詞後的 V-ing（如 firms scrapping remote work = firms that scrapped remote work）。",
+      "whyNeed": "看懂分詞構句才能一眼抓住長難句真正的主詞與動詞，不會被句首長串修飾語拖垮閱讀速度。",
+      "whyImportant": "雅思閱讀與寫作高分（7.5+）非常看重句型多樣性；正確使用分詞簡化能讓段落節奏緊湊、邏輯關係一目了然。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>Leaving the office at six</mark>, I finally had enough time to cook dinner calmly.",
+          "zh": "六點離開辦公室後，我終於有足夠時間從容做晚餐。"
+        },
+        {
+          "scene": "職場",
+          "en": "Teams <mark>adopting asynchronous updates</mark> spend far fewer hours in routine status calls.",
+          "zh": "採用非同步更新的團隊，在例行進度會議上花費的時間少得多。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>Surveying more than 400 participants</mark>, the authors found a strong link between late pings and fatigue.",
+          "zh": "調查超過 400 位參與者後，作者群發現深夜通知與疲勞之間存在強烈關聯。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Surveying 405 workers, the burnout rate rose sharply.",
+          "right": "Surveying 405 workers, the researchers found that the burnout rate rose sharply.",
+          "blindspot": "懸垂分詞錯誤！執行 surveying 動作的是 researchers，不是 burnout rate；前後邏輯主詞必須一致。"
+        },
+        {
+          "wrong": "Firms scrapped remote work reported negative productivity effects.",
+          "right": "Firms scrapping remote work reported negative productivity effects.",
+          "blindspot": "主動簡化必須用 V-ing（scrapping），若寫 scrapped 會變成兩個過去式動詞撞車，句子結構直接崩壞。"
+        }
+      ],
+      "blind": "一看到句首 V-ing 就當成動名詞主詞，結果找錯整句動詞；請先找逗號後面的「主詞＋動詞」。",
+      "mnemonic": "「主動 V-ing、被動 V-ed；句首分詞看逗號，主詞必須同一人。」",
+      "compareWith": "本回精讀 P2 與 P3 實例：Surveying 405 full-time hybrid workers, Eoin Whelan... tested... ／ firms scrapping remote work reported..."
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常口語高頻",
+      "words": [
+        {
+          "word": "harmless",
+          "tier": "↻複習",
+          "meta": "adj · B1 · 通用",
+          "sourceTag": "📖 精讀 P1 / 🎧 精聽 S1",
+          "zh": "無害的；看似無傷大雅的",
+          "def": "not able or likely to cause damage or injury",
+          "colloc": "look completely harmless / harmless habit / harmless joke",
+          "syn": "benign, safe, innocuous",
+          "family": "harm (n./v. 傷害) · harmful (adj. 有害的) · harmfully (adv. 有害地)",
+          "ex": "A thirty-minute call at eight in the evening looks <mark>harmless</mark> on paper, yet it quietly erodes rest.",
+          "exZh": "晚上八點開三十分鐘的會紙面上看起來無害，卻悄悄侵蝕休息時間。"
+        },
+        {
+          "word": "overlook",
+          "tier": "↻複習",
+          "meta": "v · B2 · 通用",
+          "sourceTag": "📖 精讀 P5 / 🎧 精聽 S2",
+          "zh": "忽略；沒注意到（亦可指俯瞰）",
+          "def": "to fail to notice or consider something important",
+          "colloc": "overlook a key decision / overlook structural guardrails / easily overlooked",
+          "syn": "miss, neglect, disregard",
+          "family": "overlooked (adj. 被忽視的) · look over (phr. v. 檢查／瀏覽)",
+          "ex": "Verbatim transcripts make it easy for colleagues to <mark>overlook</mark> the one decision that actually matters.",
+          "exZh": "逐字稿容易讓同事忽略唯一真正重要的那項決議。"
+        },
+        {
+          "word": "cutoff",
+          "tier": "↻複習",
+          "meta": "n · B2 · 通用",
+          "sourceTag": "📖 精讀 P5 / 🎧 精聽 S5",
+          "zh": "截止時間；停發點；門檻上限",
+          "def": "the point or time at which something stops or is no longer allowed",
+          "colloc": "strict cutoff / local cutoff / twenty-four-hour cutoff",
+          "syn": "deadline, limit, threshold",
+          "family": "cut off (phr. v. 中斷／切斷) · cutoff point (n. 臨界點／截止點)",
+          "ex": "Several engineering teams now enforce a strict local <mark>cutoff</mark> for non-urgent notifications.",
+          "exZh": "數個工程團隊如今對非緊急通知實施嚴格的在地截止時間。"
+        }
+      ],
+      "pitfalls": [
+        "✗ overlook at the problem → ✓ overlook the problem（overlook 是及物動詞，後面直接接受詞，不加 at。）",
+        "✗ cut off time is 5 pm (寫作名詞時拆開) → ✓ The cutoff time is 5 p.m.（名詞／複合修飾語常連寫為 cutoff 或 cut-off。）"
+      ],
+      "nuances": [
+        "overlook vs. ignore：overlook 是「無意間漏看、沒注意到」；ignore 是「明明看到卻刻意無視」。",
+        "cutoff vs. deadline：deadline 強調任務必須完成的最後期限；cutoff 除了截止時間，也強調「超過此點就停止受理／停止發通知」。"
+      ]
+    },
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "diplomatic",
+          "tier": "↻複習",
+          "meta": "adj · B2 · 正式",
+          "sourceTag": "📖 精讀 P4 / 🎧 精聽 S6",
+          "zh": "圓融的；得體的；外交的",
+          "def": "able to deal with people in a sensitive and effective way without causing offence",
+          "colloc": "diplomatic phrasing / diplomatic summary / diplomatic handoff note",
+          "syn": "tactful, considerate, polite",
+          "family": "diplomacy (n. 外交／圓融手腕) · diplomatically (adv. 圓融地) · diplomat (n. 外交官)",
+          "ex": "A <mark>diplomatic</mark> summary states the technical constraint clearly without triggering defensive emails.",
+          "exZh": "圓融的摘要會清楚寫出技術限制，而不會引爆防禦性回信。"
+        },
+        {
+          "word": "asynchronous",
+          "tier": "★必學",
+          "meta": "adj · C1 · 正式",
+          "sourceTag": "📖 精讀 P4",
+          "zh": "非同步的（不需同時在線）",
+          "def": "not occurring or existing at the same time",
+          "colloc": "asynchronous work / asynchronous updates / asynchronous communication",
+          "syn": "non-simultaneous, staggered",
+          "family": "asynchronously (adv. 非同步地) · synchronous (adj. 同步的) · sync (v./n. 同步)",
+          "ex": "Teams trained to work <mark>asynchronously</mark> replace live status rounds with written briefs.",
+          "exZh": "受過非同步協作訓練的團隊，會用書面簡報取代現場進度輪流報告。"
+        },
+        {
+          "word": "cohesion",
+          "tier": "★必學",
+          "meta": "n · C1 · 正式",
+          "sourceTag": "📖 精讀 P3",
+          "zh": "凝聚力；團結性",
+          "def": "the act or state of sticking together and working well as a united whole",
+          "colloc": "team cohesion / social cohesion / strengthen cohesion",
+          "syn": "unity, solidarity, togetherness",
+          "family": "cohesive (adj. 有凝聚力的) · cohere (v. 連貫／結合)",
+          "ex": "Notably, 57 percent of firms identified team <mark>cohesion</mark> as their foremost management hurdle.",
+          "exZh": "值得注意的是，57% 的企業將團隊凝聚力列為首要管理難題。"
+        },
+        {
+          "word": "handoff",
+          "tier": "★必學",
+          "meta": "n · B2 · 通用",
+          "sourceTag": "📖 精讀 P4 / 🎧 精聽 S1",
+          "zh": "工作交接；任務轉移",
+          "def": "the act of passing responsibility for a task or project from one person or team to another",
+          "colloc": "sprint handoff / clear handoff / handoff note",
+          "syn": "handover, transition, transfer",
+          "family": "hand off (phr. v. 交接) · handover (n. 英式常用「移交」)",
+          "ex": "Transparent <mark>handoff</mark> documents turn geographic distance into a sustainable competitive advantage.",
+          "exZh": "透明的交接文件能把地理距離轉化為可持續的競爭優勢。"
+        }
+      ],
+      "pitfalls": [
+        "✗ He spoke very diplomatic. → ✓ He spoke very diplomatically.（修飾動詞 spoke 必須用副詞 diplomatically。）",
+        "✗ build team cohesive → ✓ build team cohesion（team 後面應接名詞 cohesion，不可誤用形容詞 cohesive。）"
+      ],
+      "nuances": [
+        "diplomatic vs. polite：polite 是一般禮貌；diplomatic 更進一步，指在衝突或敏感議題中「既講實話又不傷感情」的圓融手腕。",
+        "handoff vs. handover：美式科技與產品團隊偏好 handoff；英式與傳統行政較常用 handover，兩者在交接情境幾乎可互換。"
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "displace",
+          "tier": "↻複習",
+          "meta": "v · C1 · 正式",
+          "sourceTag": "📖 精讀 P5",
+          "zh": "取代；排擠；使流離失所",
+          "def": "to take the place of someone or something, or force them out of their usual position",
+          "colloc": "displace spontaneous collaboration / displace traditional jobs / be displaced by",
+          "syn": "replace, supersede, supplant",
+          "family": "displacement (n. 取代／流離失所) · displaced (adj. 流離失所的)",
+          "ex": "Establishing firm communication norms does not <mark>displace</mark> spontaneous collaboration.",
+          "exZh": "建立明確的溝通規範，並不會取代自發性的協作。"
+        },
+        {
+          "word": "detachment",
+          "tier": "★必學",
+          "meta": "n · C1 · 正式",
+          "sourceTag": "📖 精讀 P2",
+          "zh": "心理抽離；超然客觀",
+          "def": "the state of being mentally separated from work, emotions, or a situation",
+          "colloc": "psychological detachment / emotional detachment / sense of detachment",
+          "syn": "disconnection, disengagement, objectivity",
+          "family": "detach (v. 分離／抽離) · detached (adj. 抽離的／超然的)",
+          "ex": "Impaired psychological <mark>detachment</mark> strongly mediated the link between technostress and burnout.",
+          "exZh": "受損的心理抽離能力，強烈中介了科技壓力與職業倦怠之間的關聯。"
+        },
+        {
+          "word": "asymmetry",
+          "tier": "☆加分",
+          "meta": "n · C1 · 正式",
+          "sourceTag": "📖 精讀 P2",
+          "zh": "不對稱；失衡現象",
+          "def": "a lack of equality or equivalence between two parts or aspects of something",
+          "colloc": "striking asymmetry / information asymmetry / power asymmetry",
+          "syn": "imbalance, disparity, unevenness",
+          "family": "asymmetric / asymmetrical (adj. 不對稱的) · symmetry (n. 對稱)",
+          "ex": "Their analysis revealed a striking <mark>asymmetry</mark> between remote workdays and in-office days.",
+          "exZh": "他們的分析揭示了遠端工作日與進辦公室工作日之間驚人的不對稱現象。"
+        }
+      ],
+      "pitfalls": [
+        "✗ new rules will displace to old habits → ✓ new rules will displace old habits（displace 是及物動詞，直接接受詞，不加 to。）",
+        "✗ psychological detach → ✓ psychological detachment（形容詞 psychological 後面必須接名詞 detachment。）"
+      ],
+      "nuances": [
+        "displace vs. replace：replace 是中性「換掉」；displace 帶有「原本的位置被新事物擠掉、排擠出去」的動態張力。",
+        "detachment vs. isolation：isolation 指客觀上孤立、與世隔絕（多偏負面）；psychological detachment 是心理學正向恢復概念，指下班後成功讓大腦「關機抽離工作」。"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "reading_wk_20261226_1",
+      "title": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
+      "meta": [
+        "<b>體裁與難度</b>：IELTS B2 長篇職場研究報導（約 704 字，建議閱讀時間 15 分鐘）",
+        "<b>核心論點</b>：跨時區與深夜訊息侵蝕下班後的心理抽離感；解方不是取消遠端，而是建立非同步交接與管理訓練。",
+        "<b>關鍵數據</b>：405 位受訪者（高威大學，2026-12-14）｜88% 英國企業採混合辦公｜65% 取消遠端者生產力受損（vs. 28%）｜42% vs. 20% 訓練效益。",
+        "<b>本回考點</b>：TFNG 判斷（False vs. Not Given）、段落主旨配對、對比句型與分詞構句（G18）。"
+      ],
+      "structureFormula": "現象痛點（P1 跨時區第二班） → 實證機制（P2 心理抽離失衡） → 宏觀數據反駁誤解（P3 取消遠端反而更差） → 管理解方（P4 非同步訓練） → 制度結論（P5 守住下班邊界）",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "跨時區團隊為了遷就多地工時常把視訊會議排在清晨或深夜，表面省了通勤卻悄悄侵蝕下班後的心理界線。",
+          "sentences": [
+            {
+              "chunks": [
+                "Across Europe and North America,",
+                "distributed teams now treat shared calendar grids",
+                "as an everyday puzzle."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Spanning London, New York, and Singapore,",
+                "a single product launch can easily require engineers, designers, and regional managers",
+                "to coordinate across fourteen hours of daylight."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Trying to find one overlap slot that offends nobody,",
+                "project leads frequently default to early-morning check-ins for Asia",
+                "or late-evening video calls for Europe."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "On paper,",
+                "a thirty-minute sync at eight in the evening looks harmless enough,",
+                "especially when employees have already skipped a tiring commute."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Yet organisational researchers warn",
+                "that these stretched digital schedules quietly erode the mental boundary",
+                "between working hours and personal recovery."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "When a designer in Taipei logs back on at nine at night",
+                "to clarify a minor slide edit,",
+                "the workday stretches into an invisible second shift",
+                "that never appears on any official timesheet."
+              ],
+              "core_idx": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "愛爾蘭高威大學 2026 年 12 月 14 日針對 405 位混合辦公者的研究發現，科技壓力透過「無法心理抽離」導致倦怠，但此路徑只出現在遠端工作日，且同事人情支持無法抵銷。",
+          "sentences": [
+            {
+              "chunks": [
+                "Fresh empirical evidence",
+                "published on December 14, 2026 by researchers at the University of Galway",
+                "sheds clearer light on why late-day digital demands take such a heavy toll."
+              ],
+              "core_idx": [
+                0,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Surveying 405 full-time hybrid workers,",
+                "Eoin Whelan, Ann O'Brien, and Alma McCarthy tested",
+                "how constant messaging alerts and cross-time-zone pings translate into exhaustion."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Their analysis revealed a striking asymmetry:",
+                "impaired psychological detachment—being unable to switch off mentally after logging out—strongly mediated the link between technostress and burnout,",
+                "but this pathway appeared only during remote workdays rather than in-office days."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Equally surprising,",
+                "while greater autonomy over work location cushioned employees against that detachment loss,",
+                "informal social support from colleagues did not significantly reduce it."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "In practical terms,",
+                "employees working from home face fewer physical cues—",
+                "such as locking an office door or boarding a commuter train—",
+                "that tell the brain the workday has genuinely ended,",
+                "allowing a single late notification to linger in memory for hours."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "伯明罕大學與 LSE 的 2026 英國企業研究顯示，88% 企業已採混合／遠端辦公，問題根源在管理協作而非遠端本身；貿然取消遠端的企業有 65% 回報生產力下降。",
+          "sentences": [
+            {
+              "chunks": [
+                "Managers attempting to fix meeting overload often blame remote work itself,",
+                "yet broader national data points to coordination habits rather than geography."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "A 2026 study conducted by the University of Birmingham and the London School of Economics found",
+                "that 88 percent of surveyed UK businesses had adopted remote or hybrid arrangements,",
+                "with only 13 percent expecting a full return to five-day office attendance."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Notably,",
+                "57 percent of firms identified team cohesion and cross-team coordination",
+                "as their foremost management hurdle."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Companies that abruptly discontinued flexible schedules rarely solved the problem:",
+                "65 percent of firms scrapping remote work reported negative productivity effects,",
+                "compared with just 28 percent among employers that maintained it."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Researchers led by Dr Davide Rigo emphasised",
+                "that flexible working is no longer a temporary emergency measure;",
+                "half of UK firms offering remote schedules now operate a one-to-two-day policy,",
+                "while one in four allow three to four days away from headquarters."
+              ],
+              "core_idx": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "有系統投資遠端管理訓練的企業，回報生產力提升的比例超過未訓練者的兩倍（42% vs 20%），關鍵在於改用非同步書面交接，把同步重疊時段留給複雜決策。",
+          "sentences": [
+            {
+              "chunks": [
+                "Why, then,",
+                "do some distributed companies thrive",
+                "while others drown in calendar friction?"
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "According to the Birmingham and LSE findings,",
+                "structured management training makes a decisive difference:",
+                "organisations investing in systematic remote-management training were more than twice as likely to record productivity gains—42 percent versus 20 percent."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Teams trained to work asynchronously replace live status rounds",
+                "with written briefs, clear decision deadlines, and diplomatic handoff notes."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Rather than forcing colleagues in Dublin or Taipei to join a live call simply to hear updates they could read in three minutes,",
+                "disciplined leaders reserve synchronous overlap exclusively",
+                "for complex trade-offs and live problem-solving."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Rather than treating every minor question as an urgent interruption,",
+                "these organisations write concise pre-read briefs, record five-minute screen walkthroughs for overseas teammates,",
+                "and set predictable response windows that respect local dinner hours and family commitments."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p5",
+          "zh": "設定在地通知截止時間與輪流承擔冷門時段不會取代真實協作，反而能守住深度工作與下班抽離感；把線上可見度當成產出只會反噬績效。",
+          "sentences": [
+            {
+              "chunks": [
+                "Establishing firm communication norms does not displace spontaneous collaboration;",
+                "it protects the focus required for deep work."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Several global engineering groups now enforce a strict local cutoff for non-urgent notifications,",
+                "pairing written decision logs with rotating meeting hours",
+                "so no single region absorbs every inconvenient slot."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Managers who overlook these structural guardrails",
+                "risk mistaking constant online visibility for genuine output."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "As hybrid schedules settle into a permanent feature of modern employment,",
+                "the companies outperforming their peers will not be those demanding the longest hours on camera,",
+                "but those designing calendars that let employees genuinely switch off."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Clear rules around quiet hours, realistic itinerary planning for quarterly off-sites, and transparent handoff documents",
+                "turn geographic distance from a daily source of friction",
+                "into a sustainable competitive advantage."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Surveying 405 full-time hybrid workers, Eoin Whelan, Ann O'Brien, and Alma McCarthy tested how constant messaging alerts and cross-time-zone pings translate into exhaustion.",
+          "formula": "V-ing phrase (分詞構句交代方法), S + V (tested) + how-clause (研究問題)",
+          "trunk": "The researchers tested how constant alerts and pings translate into exhaustion.",
+          "blocks": [
+            "方法背景：Surveying 405 full-time hybrid workers",
+            "主幹：Eoin Whelan, Ann O'Brien, and Alma McCarthy tested",
+            "研究焦點：how constant messaging alerts and cross-time-zone pings translate into exhaustion"
+          ],
+          "steps": [
+            "Step 1｜基礎句：The researchers surveyed 405 workers and tested why late messages make people tired.",
+            "Step 2｜進階句：After surveying 405 full-time hybrid workers, the researchers tested <mark>how constant messaging alerts lead to burnout</mark>.",
+            "Step 3｜高階完整版：<mark>Surveying 405 full-time hybrid workers</mark>, Eoin Whelan, Ann O'Brien, and Alma McCarthy tested <mark>how constant messaging alerts and cross-time-zone pings translate into exhaustion</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用兩個對等動詞 surveyed ... and tested ... 平鋪直敘。",
+            "改用 After surveying 引導時間背景，並把 why ... make people tired 升級為 how ... lead to burnout。",
+            "省略 After 壓縮成乾淨的句首分詞構句 Surveying...，並以動詞片語 translate into（轉化為）精準描繪因果累積感。"
+          ],
+          "upgradeSteps": [
+            "① 研究報導常用句首 V-ing（Surveying / Analyzing / Tracking）快速交代樣本，讓主句直接進核心動詞",
+            "② 把口語 make people tired 換成 translate into exhaustion，學術感立刻拉高一個檔次"
+          ],
+          "wordOrderRestore": "中文習慣先講「他們調查了 405 人，並測試……」，英文則把調查動作壓成句首分詞 Surveying...，把重心留給逗號後的 tested。",
+          "logic": "原本要寫兩個子句並重複主詞 researchers，換成分詞構句後一口氣就交代完樣本規模與研究方法。這樣開頭節奏緊湊，讀者眼睛立刻會鎖定 tested 後面的真正問題。",
+          "avoid": "✗ Surveyed 405 workers, the researchers tested... → ✓ Surveying 405 workers, the researchers tested...（研究團隊是主動「去調查」的人，不是被調查對象，必須用 V-ing。）",
+          "blind": "看到長長的人名與職稱容易在主詞處失焦，一秒驗證法：先把逗號前的分詞遮起來，確認後面是否完整有 S + V。✗ Surveying 405 workers, exhaustion rose. vs. ✓ Surveying 405 workers, the team tested how exhaustion rose.",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Interviewing thirty regional managers</mark>, the consultancy examined how flexible schedules <mark>translate into</mark> higher retention.",
+              "zh": "訪談三十位區域經理後，顧問公司檢視了彈性工時如何轉化為更高的留任率。",
+              "tip": "保留「V-ing 樣本 + 機構主詞 + examined how A translate into B」的完整研究報導骨架。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>Reviewing twelve sprint handoffs</mark>, our lead discovered how missing notes <mark>translate into</mark> hours of rework.",
+              "zh": "檢視十二場衝刺交接後，我們的主管發現缺漏的筆記如何轉化為數小時的重工。",
+              "tip": "直接把相同骨架搬進季度檢討簡報，取代囉唆的 We reviewed ... and we found ..."
+            }
+          ]
+        },
+        {
+          "sentence": "Companies that abruptly discontinued flexible schedules rarely solved the problem: 65 percent of firms scrapping remote work reported negative productivity effects, compared with just 28 percent among employers that maintained it.",
+          "formula": "S + V : [A% of N + V-ing] + V (reported) + O, compared with [B% among N + that-clause]",
+          "trunk": "Companies rarely solved the problem: 65 percent of firms reported negative effects, compared with 28 percent.",
+          "blocks": [
+            "論點：Companies that abruptly discontinued flexible schedules rarely solved the problem",
+            "冒號展開數據：65 percent of firms scrapping remote work reported negative productivity effects",
+            "對比錨點：compared with just 28 percent among employers that maintained it"
+          ],
+          "steps": [
+            "Step 1｜基礎句：Companies that stopped remote work did not fix the problem. 65% had lower productivity, but only 28% of other companies did.",
+            "Step 2｜進階句：Companies that <mark>abruptly discontinued flexible schedules</mark> rarely solved the problem: 65% of them reported negative effects, <mark>compared with 28%</mark> among firms keeping them.",
+            "Step 3｜高階完整版：Companies that abruptly discontinued flexible schedules rarely solved the problem: 65 percent of firms <mark>scrapping remote work</mark> reported negative productivity effects, <mark>compared with just 28 percent among employers that maintained it</mark>."
+          ],
+          "stepNotes": [
+            "基礎句拆成兩句，動詞 stopped / had / did 偏口語且對比力道弱。",
+            "用冒號直接把數據掛在論點後面，並導入 compared with 形成清晰比較軸。",
+            "以 scrapping remote work 簡化關係子句（= that scrapped remote work），並加上 just 強化 65% vs. 28% 的懸殊反差。"
+          ],
+          "upgradeSteps": [
+            "① 論點句後直接接冒號＋數據，是經濟學人與雅思 Task 1/2 最愛的「論證緊密結構」",
+            "② 用 compared with just X percent 收尾，免去另開一句 While / However 的重複感"
+          ],
+          "wordOrderRestore": "中文會說「跟維持遠端的公司只有 28% 相比，取消遠端的公司有 65%……」；英文把關鍵反差數字 65% 先拋出，再用 compared with just 28% 墊後收斂。",
+          "logic": "這句把「判斷」和「鐵證」用冒號綁在一起，讀者不用跨句找數字。後半段再用 firms scrapping ...（V-ing 簡化）對照 employers that maintained it（that 子句），節奏有變化又不單調。",
+          "avoid": "✗ 65 percent of firms scrapped remote work reported... → ✓ 65 percent of firms scrapping remote work reported...（主動修飾名詞不可誤寫成過去式動詞，否則會變成雙動詞撞車。）",
+          "blind": "TFNG 題最常把 65% 與 28% 的主詞對調！一秒驗證法：抓動詞 scrapping（取消）對應 65%，maintained（維持）對應 28%。✗ 28% of firms scrapping remote work... vs. ✓ 65% of firms scrapping remote work...",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Teams <mark>skipping pre-read briefs</mark> rarely finished on time: 70 percent missed their cutoff, <mark>compared with just 22 percent</mark> among groups that shared notes early.",
+              "zh": "跳過會前簡報的團隊很少準時收工：70% 錯過截止點，相較之下提前分享筆記的組別僅 22%。",
+              "tip": "套用「主詞+V-ing+論點 : 數據 A, compared with just 數據 B」的滿分論證框架。"
+            },
+            {
+              "tag": "補充｜學術",
+              "en": "Cities <mark>expanding dedicated bike lanes</mark> recorded sharper drops in congestion: 48 percent saw faster commutes, <mark>compared with just 15 percent</mark> among cities that left roads unchanged.",
+              "zh": "擴建專用單車道的城市記錄到更明顯的壅塞下降：48% 通勤變快，而未調整道路的城市僅 15%。",
+              "tip": "雅思 Task 2 舉證數據或研究結果時，用冒號加 compared with just 就能寫出極強的說服力。"
+            }
+          ]
+        },
+        {
+          "sentence": "Their analysis revealed a striking asymmetry: impaired psychological detachment—being unable to switch off mentally after logging out—strongly mediated the link between technostress and burnout, but this pathway appeared only during remote workdays rather than in-office days.",
+          "formula": "S + V : [N — appositive definition —] + V (mediated) + O, but [contrast clause]",
+          "trunk": "Their analysis revealed an asymmetry: impaired detachment mediated the link, but this pathway appeared only during remote workdays.",
+          "blocks": [
+            "主旨引入：Their analysis revealed a striking asymmetry",
+            "專有名詞與破折號解釋：impaired psychological detachment — being unable to switch off mentally after logging out —",
+            "統計發現與限制條件：strongly mediated the link between technostress and burnout, but this pathway appeared only during remote workdays rather than in-office days"
+          ],
+          "steps": [
+            "Step 1｜基礎句：Their study showed a difference. People could not stop thinking about work at home, and that caused burnout on remote days only.",
+            "Step 2｜進階句：Their analysis revealed a <mark>striking asymmetry</mark>: impaired psychological detachment <mark>mediated the link</mark> between stress and burnout, <mark>only on remote workdays</mark>.",
+            "Step 3｜高階完整版：Their analysis revealed a striking asymmetry: impaired psychological detachment—<mark>being unable to switch off mentally after logging out</mark>—strongly mediated the link between technostress and burnout, but this pathway appeared <mark>only during remote workdays rather than in-office days</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用三組短子句交代現象，缺乏學術名詞與因果精度。",
+            "導入 asymmetry 與 mediated the link，直接建立社會科學研究語感。",
+            "在專有名詞後插入雙破折號（em dash）即時給出白話定義，讓一般讀者也能一秒懂什麼是 psychological detachment。"
+          ],
+          "upgradeSteps": [
+            "① 遇到抽象學術名詞時，立刻用「— 白話定義 —」補充，既專業又不晦澀",
+            "② 用 only A rather than B 精準畫出適用邊界（雅思閱讀 TFNG 最愛考這裡）"
+          ],
+          "wordOrderRestore": "閱讀時先跳過破折號裡的解釋，直接念 impaired psychological detachment strongly mediated the link，抓住主幹再回頭看定義。",
+          "logic": "這句是典型「先給懸念（striking asymmetry）→ 破折號即時翻譯術語 → but 轉折點出限定條件」。破折號像內建小字典，能幫讀者在長句中喘口氣而不中斷主句結構。",
+          "avoid": "✗ unable to switch off... mediated the link → ✓ being unable to switch off... mediated the link（放在名詞解釋位置時，需要動名詞 being 才能跟前面名詞詞組平行。）",
+          "blind": "雅思閱讀看到 only ... rather than ... 一定要拿筆圈起來！如果題目說 both remote and in-office days 就會直接變成 False。✗ appeared during both remote and office days vs. ✓ appeared only during remote workdays rather than in-office days.",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "The survey revealed a <mark>striking asymmetry</mark>: late-night connectivity—<mark>replying to chats long after dinner</mark>—strongly predicted fatigue, appearing <mark>only among remote staff rather than</mark> on-site colleagues.",
+              "zh": "調查揭示了一項驚人的不對稱：深夜連線——晚餐過後很久仍在回訊——強烈預測了疲勞感，但只出現在遠端員工而非現場同事身上。",
+              "tip": "遇到抽象概念時，照抄「名詞—V-ing白話解釋—＋動詞＋only A rather than B」結構。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "Our quarterly audit uncovered a clear gap: unclear ownership—<mark>assigning tasks to a group instead of one person</mark>—delayed delivery, happening <mark>only in cross-team projects rather than</mark> single-department sprints.",
+              "zh": "季度稽核發現明顯落差：責任歸屬不清——把任務掛給整個組而非單一負責人——拖慢了交付，且只發生在跨部門專案而非單一部門衝刺。",
+              "tip": "在工作報告中使用雙破折號解釋問題根因，主管一眼就能看懂重點。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "prompt_zh": "建立明確的溝通規範並不會取代自發性的協作；它保護了深度工作所需的專注力。",
+          "scaffold_en": "Establishing firm communication norms does not _____ spontaneous collaboration; it protects _____.",
+          "answer_en": "Establishing firm communication norms does not displace spontaneous collaboration; it protects the focus required for deep work.",
+          "key_chunks": [
+            "firm communication norms",
+            "displace spontaneous collaboration",
+            "deep work"
+          ]
+        },
+        {
+          "prompt_zh": "把線上可見度誤認為真正產出的主管，會忽略這些結構性的防護措施。",
+          "scaffold_en": "Managers who overlook these _____ risk mistaking constant online visibility for _____.",
+          "answer_en": "Managers who overlook these structural guardrails risk mistaking constant online visibility for genuine output.",
+          "key_chunks": [
+            "structural guardrails",
+            "mistake A for B",
+            "genuine output"
+          ]
+        },
+        {
+          "prompt_zh": "受過非同步協作訓練的團隊，會用書面簡報與圓融的交接筆記取代現場進度會議。",
+          "scaffold_en": "Teams trained to work _____ replace live status rounds with written briefs and _____.",
+          "answer_en": "Teams trained to work asynchronously replace live status rounds with written briefs, clear decision deadlines, and diplomatic handoff notes.",
+          "key_chunks": [
+            "work asynchronously",
+            "live status rounds",
+            "diplomatic handoff notes"
+          ]
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "being unable to switch off mentally after logging out",
+          "target": "undermines evening recovery at home",
+          "note": "Q1 主旨題核心換字： switch off mentally → evening recovery。"
+        },
+        {
+          "source": "firms scrapping remote work reported negative productivity effects",
+          "target": "businesses that abandoned remote working were more likely to report productivity declines",
+          "note": "Q4 TFNG 換字：scrapping → abandoned；negative effects → declines。"
+        },
+        {
+          "source": "reserve synchronous overlap exclusively for complex trade-offs and live problem-solving",
+          "target": "resolve difficult compromises and joint troubleshooting in real time",
+          "note": "Q6 MCQ 換字：trade-offs → difficult compromises；live problem-solving → joint troubleshooting。"
+        },
+        {
+          "source": "designing calendars that let employees genuinely switch off",
+          "target": "design schedules that protect employees' ability to switch off",
+          "note": "Q7 結論題換字：calendars → schedules；let employees → protect employees' ability。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "stop thinking about work",
+          "better": "psychological detachment / switch off mentally",
+          "note": "IELTS 高分心理狀態詞",
+          "colloc": "impaired psychological detachment",
+          "why": "比直譯 stop thinking 更精準道地，適用於職場與健康議題。"
+        },
+        {
+          "plain": "polite email notes",
+          "better": "diplomatic handoff notes",
+          "note": "職場跨部門高階用詞",
+          "colloc": "send a diplomatic summary",
+          "why": "點出「顧及雙方立場、避免衝突」的專業分寸。"
+        },
+        {
+          "plain": "cancel remote work",
+          "better": "discontinue / scrap flexible schedules",
+          "note": "新聞與商業報導動詞",
+          "colloc": "abruptly discontinue a policy",
+          "why": "scrap 帶果斷廢除感，discontinue 則更正式客觀。"
+        },
+        {
+          "plain": "forget to check important details",
+          "better": "overlook structural guardrails",
+          "note": "管理學與評論常用搭配",
+          "colloc": "overlook a key constraint",
+          "why": "把視角從個人粗心拉升到制度面盲點。"
+        }
+      ],
+      "writingTask": {
+        "mission": "請用 1–2 句提出一個讓跨時區遠端團隊避免職業倦怠的具體制度建議（運用 G08 should 或分詞構句 G18）。",
+        "b1": "Companies should stop sending late messages at night. This helps remote workers rest well after work.",
+        "c1": "Organisations should enforce a strict local cutoff for non-urgent notifications, pairing clear written decision logs with rotating meeting hours so no single region absorbs every inconvenient slot.",
+        "upgradeTip": "把 stop sending late messages 升級為 enforce a strict local cutoff，再接上分詞 pairing ... with ... 補充雙管齊下的配套機制。"
+      },
+      "prompt": {
+        "question": "In your experience, do late-evening messages or early-morning meetings affect your rest more? How would you set a healthy boundary with your team?",
+        "starter": "For me, late-evening pings are far more disruptive because...",
+        "dailySample": "Late-evening messages definitely bother me more because even if it takes one minute to reply, my brain stays in work mode for hours. I'd tell my team politely that I mute notifications after dinner and check everything first thing the next morning.",
+        "examSample": "In my view, late-evening pings are far more disruptive than early calls because they erode <mark>psychological detachment</mark>. Setting a <mark>strict local cutoff</mark> paired with <mark>diplomatic handoff notes</mark> allows colleagues across time zones to stay aligned without forcing anyone into an invisible second shift.",
+        "avoid": "避免直譯 It breaks my rest 或 my mind cannot close；請改用 erode my recovery 與 cannot switch off mentally。"
+      },
+      "furtherInput": {
+        "source_id": "ielts_workplace_feature",
+        "search_keywords": "University of Galway technostress psychological detachment hybrid work 2026",
+        "why_zh": "可搜尋高威大學與 LSE 的混合辦公報告，練習快速掃讀數據段落與對比句型（compared with / rather than）。"
+      },
+      "blockerGloss": [
+        {
+          "word": "empirical",
+          "p": "p2",
+          "pos": "adj.",
+          "cefr": "C1",
+          "zh": "實證的；以觀察或數據為依據的",
+          "why": "雅思研究類閱讀高頻搭配 empirical evidence"
+        },
+        {
+          "word": "mediated",
+          "p": "p2",
+          "pos": "v.",
+          "cefr": "C1",
+          "zh": "中介；促成（統計路徑上的橋樑）",
+          "why": "學術論文常用來表達 A 透過 B 影響 C"
+        },
+        {
+          "word": "autonomy",
+          "p": "p2",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "自主權；自我決定空間",
+          "why": "理解句意關鍵：有地點自主權才能緩衝抽離感流失"
+        },
+        {
+          "word": "cushioned",
+          "p": "p2",
+          "pos": "v.",
+          "cefr": "B2",
+          "zh": "緩衝；減輕衝擊",
+          "why": "比喻詞，字面是墊軟墊，引申為降低負面影響"
+        },
+        {
+          "word": "linger",
+          "p": "p2",
+          "pos": "v.",
+          "cefr": "B2",
+          "zh": "揮之不去；持續停留",
+          "why": "描繪深夜通知在腦海裡散不掉的畫面感"
+        },
+        {
+          "word": "abruptly",
+          "p": "p3",
+          "pos": "adv.",
+          "cefr": "B2",
+          "zh": "突然地；貿然地",
+          "why": "帶有「沒做好過渡就急踩煞車」的負面語氣"
+        },
+        {
+          "word": "hurdle",
+          "p": "p3",
+          "pos": "n.",
+          "cefr": "B2",
+          "zh": "難題；障礙；門檻",
+          "why": "商務新聞常用 management hurdle 指管理卡點"
+        },
+        {
+          "word": "walkthroughs",
+          "p": "p4",
+          "pos": "n.",
+          "cefr": "B2",
+          "zh": "操作導覽；逐步講解",
+          "why": "遠端團隊常用 screen walkthroughs 取代同步簡報"
+        }
+      ],
+      "microXray": [
+        {
+          "p_id": "p2",
+          "tag": "讓步子句對比",
+          "sentence": "Equally surprising, while greater autonomy over work location cushioned employees against that detachment loss, informal social support from colleagues did not significantly reduce it.",
+          "trunk": "informal social support did not significantly reduce it.",
+          "layers": [
+            {
+              "step": "第 1 層｜先抓主幹（真正結論）",
+              "en": "<span class='dim'>Equally surprising, while ...,</span> <strong>informal social support from colleagues did not significantly reduce it.</strong>",
+              "note": "TFNG 第 Q2 題就藏在這個主句裡：同事支持並未顯著降低負面效應。"
+            },
+            {
+              "step": "第 2 層｜再看 while 對比半句",
+              "en": "while greater autonomy over work location <strong>cushioned employees against that detachment loss</strong>, <span class='dim'>...</span>",
+              "note": "while 這裡翻作「雖然／儘管」，先拋出「有用」的那一邊，製造反差。"
+            }
+          ],
+          "tutorNote": "讀這種長句最怕把兩個對象混在一起：<b>autonomy（有用）</b> vs. <b>social support（沒顯著效果）</b>。看到 <code>while</code> 先記兩邊結果相反，解題速度會快一倍。",
+          "zh": "同樣令人驚訝的是，雖然對工作地點有更大的自主權能幫員工緩衝那種心理抽離感的流失，但來自同事的非正式人情支持卻並沒有顯著降低它。"
+        },
+        {
+          "p_id": "p2",
+          "tag": "破折號舉例＋後位修飾＋分詞收尾",
+          "sentence": "In practical terms, employees working from home face fewer physical cues—such as locking an office door or boarding a commuter train—that tell the brain the workday has genuinely ended, allowing a single late notification to linger in memory for hours.",
+          "trunk": "employees face fewer physical cues that tell the brain the workday has ended.",
+          "layers": [
+            {
+              "step": "第 1 層｜跨過破折號接住 that",
+              "en": "employees <span class='dim'>working from home</span> face fewer physical cues <span class='dim'>—such as ...—</span> <strong>that tell the brain the workday has genuinely ended</strong>",
+              "note": "that 子句真正修飾的是破折號前面的 physical cues，不是 commuter train。"
+            },
+            {
+              "step": "第 2 層｜句尾 , allowing 結果分詞",
+              "en": "<span class='dim'>...,</span> <strong>allowing a single late notification to linger in memory for hours.</strong>",
+              "note": "逗號後的 V-ing 表示「前面這件事所造成的結果」，順著讀過去就好。"
+            }
+          ],
+          "tutorNote": "這句看似很長，其實結構非常規則：<b>主幹 → 破折號舉例 → that 說明 cues 的功能 → , allowing 交代後果</b>。閱讀時只要把雙破折號當括號跳過，整句主脈立刻浮出來。",
+          "zh": "實際上，在家工作的員工少了許多實體暗示（例如鎖上辦公室門或搭上通勤列車）來告訴大腦一天的工作真的結束了，這讓一則深夜通知就能在腦海中盤旋數小時。"
+        },
+        {
+          "p_id": "p4",
+          "tag": "Rather than 並列對比",
+          "sentence": "Rather than forcing colleagues in Dublin or Taipei to join a live call simply to hear updates they could read in three minutes, disciplined leaders reserve synchronous overlap exclusively for complex trade-offs and live problem-solving.",
+          "trunk": "disciplined leaders reserve synchronous overlap exclusively for complex trade-offs and live problem-solving.",
+          "layers": [
+            {
+              "step": "第 1 層｜先砍掉句首負面做法",
+              "en": "<span class='dim'>Rather than forcing colleagues ... they could read in three minutes,</span> <strong>disciplined leaders reserve synchronous overlap exclusively for complex trade-offs and live problem-solving.</strong>",
+              "note": "Rather than 後面放的是「不該做的事」，真正的答案永遠在逗號後的主句。"
+            },
+            {
+              "step": "第 2 層｜確認關鍵動詞搭配",
+              "en": "<strong>reserve</strong> synchronous overlap <strong>exclusively for</strong> complex trade-offs and live problem-solving",
+              "note": "reserve A for B（把 A 專門留給 B），加上 exclusively 強化「絕不浪費」。"
+            }
+          ],
+          "tutorNote": "IELTS Q6 選擇題直接從這句改寫：<code>complex trade-offs</code> → <code>difficult compromises</code>，<code>live problem-solving</code> → <code>joint troubleshooting in real time</code>。",
+          "zh": "自律的主管不會強迫都柏林或台北的同事上線開會、只為了聽他們花三分鐘就能看完的進度更新，而是把同步重疊時間專門留給複雜的權衡取捨與即時解題。"
+        },
+        {
+          "p_id": "p5",
+          "tag": "not A, but B 壓軸對比",
+          "sentence": "As hybrid schedules settle into a permanent feature of modern employment, the companies outperforming their peers will not be those demanding the longest hours on camera, but those designing calendars that let employees genuinely switch off.",
+          "trunk": "the companies will not be those ..., but those ...",
+          "layers": [
+            {
+              "step": "第 1 層｜抓出時間背景與主詞",
+              "en": "<span class='dim'>As hybrid schedules settle into a permanent feature of modern employment,</span> <strong>the companies outperforming their peers</strong>",
+              "note": "outperforming their peers 是簡化關係子句，說明「是哪一類公司」。"
+            },
+            {
+              "step": "第 2 層｜鎖定 not ... but ... 結論軸",
+              "en": "will <strong>not be those</strong> demanding the longest hours on camera, <strong>but those</strong> designing calendars that let employees genuinely switch off.",
+              "note": "作者真正的立場永遠在 but those 後面，前面只是拿來當靶子打的錯誤觀念。"
+            }
+          ],
+          "tutorNote": "Q7 結論題常誘答選 camera-on policies，就是因為故意照抄這句的 <code>on camera</code>，卻刻意漏掉前面的 <code>not be</code>。",
+          "zh": "隨著混合辦公日程成為現代職場的常態，表現超越同業的公司不會是那些要求員工開最久視訊鏡頭的企業，而是那些能設計出讓員工真正關機休息之日程的企業。"
+        }
+      ]
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "[G08 · 核心選擇] Under our revised policy, every meeting host _____ publish the three-block summary within 24 hours.",
+        "options": [
+          "A. should",
+          "B. shoulds",
+          "C. should to",
+          "D. shoulding"
+        ],
+        "answer": "A. should",
+        "explain": "情態動詞 should 後必須直接接原形動詞 publish，且無第三人稱單數變化。"
+      },
+      {
+        "q": "[G18 · 核心選擇] _____ 405 full-time hybrid workers, the research team uncovered a sharp contrast between remote and office days.",
+        "options": [
+          "A. Surveyed",
+          "B. Surveying",
+          "C. To surveying",
+          "D. Survey"
+        ],
+        "answer": "B. Surveying",
+        "explain": "主詞 the research team 是主動執行調查的對象，應使用現在分詞 Surveying 形成分詞構句。"
+      },
+      {
+        "q": "[G18 · 改錯實戰] Firms scrapped remote work were more likely to report productivity declines.",
+        "options": [
+          "A. Firms scrapping remote work were more likely to report productivity declines.",
+          "B. Firms to scrap remote work were more likely to report productivity declines.",
+          "C. Firms were scrapped remote work more likely to report productivity declines.",
+          "D. 原句正確無誤"
+        ],
+        "answer": "A. Firms scrapping remote work were more likely to report productivity declines.",
+        "explain": "主動關係子句 that scrapped remote work 簡化後應改為現在分詞 scrapping，避免與主句動詞 were 衝突。"
+      },
+      {
+        "q": "[G08 · 改錯實戰] Project leads should to send a short pre-read brief before asking overseas teammates to join a live call.",
+        "options": [
+          "A. Project leads should sending a short pre-read brief...",
+          "B. Project leads should send a short pre-read brief...",
+          "C. Project leads should sent a short pre-read brief...",
+          "D. 原句正確無誤"
+        ],
+        "answer": "B. Project leads should send a short pre-read brief...",
+        "explain": "情態動詞 should 後面不加 to，直接接原形動詞 send。"
+      }
+    ],
+    "vocabCloze": [
+      {
+        "sentence": "On paper, a quick thirty-minute call at 8 p.m. looks _____, yet it slowly drains your evening energy.",
+        "answer": "harmless",
+        "hint": "adj. 無害的"
+      },
+      {
+        "sentence": "Verbatim transcripts make it easy for busy colleagues to _____ the single decision that actually matters.",
+        "answer": "overlook",
+        "hint": "v. 忽略、漏看"
+      },
+      {
+        "sentence": "Under the new guideline, meeting hosts must post notes within a strict twenty-four-hour _____.",
+        "answer": "cutoff",
+        "hint": "n. 截止時間"
+      },
+      {
+        "sentence": "Using _____ phrasing lets absent stakeholders understand the delay without sparking defensive emails.",
+        "answer": "diplomatic",
+        "hint": "adj. 圓融的、得體的"
+      },
+      {
+        "sentence": "Firm quiet-hour rules do not _____ spontaneous collaboration; they simply protect deep focus.",
+        "answer": "displace",
+        "hint": "v. 取代、排擠"
+      },
+      {
+        "sentence": "Teams trained to work _____ replace routine status calls with concise written updates.",
+        "answer": "asynchronously",
+        "hint": "adv. 非同步地"
+      },
+      {
+        "sentence": "More than half of surveyed UK businesses named team _____ as their biggest management hurdle.",
+        "answer": "cohesion",
+        "hint": "n. 凝聚力"
+      },
+      {
+        "sentence": "Impaired psychological _____ explains why late alerts keep lingering in memory after logging off.",
+        "answer": "detachment",
+        "hint": "n. 心理抽離"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
+        "items": [
+          {
+            "q": "[Q1 · MATCH_HEADING] Choose the most suitable heading for Paragraph 2.",
+            "options": [
+              "A. How digital overload undermines evening recovery at home",
+              "B. How UK firms reversed hybrid schedules after 2025",
+              "C. Why office commuting reduces evening fatigue",
+              "D. The financial cost of international travel"
+            ],
+            "answer": "A. How digital overload undermines evening recovery at home",
+            "evidence": "impaired psychological detachment—being unable to switch off mentally after logging out—strongly mediated the link between technostress and burnout, but this pathway appeared only during remote workdays rather than in-office days.",
+            "explain": "第 2 段核心在高威大學研究指出遠端工作日的科技壓力如何阻礙心理抽離並引發倦怠。｜拆題：抓段落中段核心發現句，避開跨段干擾選項。",
+            "trapType": "partial_match",
+            "paraphrasePair": {
+              "text_quote": "being unable to switch off mentally after logging out",
+              "option_phrase": "undermines evening recovery at home"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "第 3 段才談英國企業取消遠端，容易跨段混選。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "第 1 段提過通勤，但第 2 段重心在遠端科技壓力。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "全文未討論跨國差旅費用，屬於無中生有選項。"
+              }
+            ]
+          },
+          {
+            "q": "[Q2 · TFNG] In the University of Galway study, workplace social support significantly reduced the negative impact of technostress on psychological detachment.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "B. FALSE",
+            "evidence": "informal social support from colleagues did not significantly reduce it.",
+            "explain": "原文明確寫出同事的社會支持並未顯著降低該負面效應，與題幹相反，判 False。｜拆題：對比 did not significantly reduce 與題幹 significantly reduced，直接矛盾。",
+            "trapType": "opposite",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "直覺常以為同事支持一定有幫助，沒看清 did not 否定詞。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文已明確交代實驗結果為沒有顯著效果，不是未提及。"
+              }
+            ]
+          },
+          {
+            "q": "[Q3 · TFNG] The 405 hybrid workers surveyed by the University of Galway were employed exclusively in the software engineering sector.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "C. NOT GIVEN",
+            "evidence": "",
+            "explain": "原文只交代 405 full-time hybrid workers，未說明產業分布，屬 Not Given。｜拆題：限定詞 exclusively 在原文無任何佐證或反證，直接判 NG。",
+            "trapType": "not_given_overreach",
+            "ngReason": "原文只說受訪者是 405 位全職混合辦公者，完全未提及其所屬產業別。",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "第 1 段舉過工程師例子，容易腦補受訪者全是軟體工程師。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "原文沒說他們來自其他產業，無法證明「非純軟體業」，不能判 False。"
+              }
+            ]
+          },
+          {
+            "q": "[Q4 · TFNG] Businesses that abandoned remote working were more likely to report productivity declines than those that kept flexible policies.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "A. TRUE",
+            "evidence": "65 percent of firms scrapping remote work reported negative productivity effects, compared with just 28 percent among employers that maintained it.",
+            "explain": "取消遠端的企業有 65% 回報負面生產力影響，遠高於維持遠端的 28%，判 True。｜拆題：abandoned 對應 scrapping，productivity declines 對應 negative productivity effects。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "firms scrapping remote work reported negative productivity effects",
+              "option_phrase": "Businesses that abandoned remote working were more likely to report productivity declines"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "若把 65% 與 28% 對象看反會誤判為 False。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文數據對比明確，並非沒有提及。"
+              }
+            ]
+          },
+          {
+            "q": "[Q5 · TFNG] Most UK companies surveyed by Birmingham and the LSE expect to mandate five days a week in the office soon.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "B. FALSE",
+            "evidence": "with only 13 percent expecting a full return to five-day office attendance.",
+            "explain": "原文僅 13% 企業預期全面回辦公室五天，與題幹 Most 明確矛盾，判 False。｜拆題：圈出數量限定詞 Most vs. 原文 only 13 percent。",
+            "trapType": "extreme_word",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "看到 five-day office attendance 照抄字眼就誤選 True。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文給出明確數字 13%，足以否定 Most，不是沒提到。"
+              }
+            ]
+          },
+          {
+            "q": "[Q6 · MCQ] According to Paragraph 4, how do well-trained distributed teams use their overlapping live hours?",
+            "options": [
+              "A. To read routine weekly status updates aloud",
+              "B. To resolve difficult compromises and joint troubleshooting in real time",
+              "C. To monitor whether remote staff are sitting at their desks",
+              "D. To replace all written project briefs"
+            ],
+            "answer": "B. To resolve difficult compromises and joint troubleshooting in real time",
+            "evidence": "disciplined leaders reserve synchronous overlap exclusively for complex trade-offs and live problem-solving.",
+            "explain": "第 4 段明言自律的主管會把同步重疊時間專門留給複雜權衡與即時解題。｜拆題：鎖定 reserve synchronous overlap exclusively for 後的受詞。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "reserve synchronous overlap exclusively for complex trade-offs and live problem-solving",
+              "option_phrase": "resolve difficult compromises and joint troubleshooting in real time"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "原文說應以書面簡報取代例行進度報告，選項 A 剛好相反。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "第 5 段批評把線上可見度當產出，並非受訓團隊的做法。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "受訓團隊反而是增加書面簡報，不是取代它。"
+              }
+            ]
+          },
+          {
+            "q": "[Q7 · MCQ] What is the author's main conclusion in the final paragraph?",
+            "options": [
+              "A. Global engineering teams should avoid hiring across different continents.",
+              "B. Setting local notification cutoffs eliminates the need for teamwork.",
+              "C. Winning hybrid organisations design schedules that protect employees' ability to switch off.",
+              "D. Camera-on policies are the most reliable measure of genuine output."
+            ],
+            "answer": "C. Winning hybrid organisations design schedules that protect employees' ability to switch off.",
+            "evidence": "the companies outperforming their peers will not be those demanding the longest hours on camera, but those designing calendars that let employees genuinely switch off.",
+            "explain": "末句以 not A, but B 對比指出，勝出的企業會設計能讓員工真正關機休息的日程。｜拆題：注意 not be those... but those... 轉折句，別被照抄字眼的 D 騙走。",
+            "trapType": "verbatim_lure",
+            "paraphrasePair": {
+              "text_quote": "designing calendars that let employees genuinely switch off",
+              "option_phrase": "design schedules that protect employees' ability to switch off"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "原文支持輪班開會與制度規範，並未反對跨洲招聘。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "原文首句明言規範不會取代協作，選項 B 語意相反。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "照抄 camera 與 genuine output 關鍵字，實為原文否定的反面論點。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

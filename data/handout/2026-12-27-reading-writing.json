@@ -1,0 +1,1640 @@
+{
+  "title": "英文讀寫教練講義（v2 高階精編版）",
+  "date": "2026-12-27",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日讀寫聚焦 <b>4 個核心文法節點（G01 / G18 / G22 / G27）</b>、<b>12 個三軌精選單字</b>與 <b>2 篇精讀視讀拆解</b>（週末慢活專欄 × AI 採用率經濟悖論）。支援 <b>視讀斷句</b>、<b>遮罩主動回想</b> 與 <b>MS Edge 導讀</b>，文末附錄完整收錄 16 題文法題與 6 題閱讀理解題供週考複習。",
+  "reviewWordsBanner": [
+    "backlog",
+    "flaw",
+    "leverage",
+    "unwritten",
+    "logistics",
+    "slot",
+    "receipt"
+  ],
+  "grammar": [
+    {
+      "code": "G01",
+      "name": "第五大句型 S + V + O + OC（受詞補語壓縮法）",
+      "tier": "★必學",
+      "level": "Lv.2 多益必考 · 雅思高分",
+      "formula": "S + make / leave / find / keep + O + Adj / V-ing / V-ed",
+      "logic": "中文習慣把『讓某人感到猶豫』拆成兩個動詞，英文第五大句型（S + V + O + OC）則直接用 make / leave / find / keep 搭配形容詞補語，把結果狀態一次壓縮到位，讀起來俐落又有新聞社論感。",
+      "whyNeed": "寫商業報告或雅思寫作時，一直重複 make people feel... 或 think that something is... 會顯得句子鬆散又像國中英文；換成受詞補語能讓主幹資訊密度瞬間拉高。",
+      "whyImportant": "多益 Part 5 極愛在受詞後挖空考『形容詞 vs. 副詞 vs. 原形動詞』；雅思閱讀也常用 leave + O + vulnerable to... 或 make + O + universal 來表達政策衝擊。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "Turning off phone notifications <mark>kept my Saturday morning quiet</mark> and surprisingly productive.",
+          "zh": "關掉手機通知讓我的週六早上保持清靜，而且出奇地有效率。"
+        },
+        {
+          "scene": "職場",
+          "en": "The revised billing policy <mark>left several regional managers hesitant</mark> to approve vendor quotes.",
+          "zh": "修訂後的帳務政策讓好幾位區域主管在核准供應商報價時顯得猶豫。"
+        },
+        {
+          "scene": "學術",
+          "en": "Researchers <mark>found automated outputs too inconsistent</mark> to deploy without human oversight.",
+          "zh": "研究人員發現自動化產出太不穩定，沒有人工監督難以直接部署。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "The sudden policy shift left regional managers feel hesitant.",
+          "right": "The sudden policy shift left regional managers hesitant.",
+          "blindspot": "中文直譯『讓主管覺得猶豫』容易多塞一個 feel！leave + 受詞 後直接接形容詞 hesitant 當補語即可。"
+        },
+        {
+          "wrong": "Most commuters found the revised bus schedule is too dim to read.",
+          "right": "Most commuters found the revised bus schedule too dim to read.",
+          "blindspot": "find + 受詞 + 形容詞補語不需補 be 動詞或 that，切勿混成受詞子句。"
+        }
+      ],
+      "blind": "受詞與補語之間常誤加多餘的 to be 或 feel，或把補語誤寫成副詞（如 found the schedule dimly）。",
+      "mnemonic": "動受補一氣呵成，少寫多餘 be",
+      "compareWith": "對照今日精讀 2：`Public skepticism further leaves senior leaders hesitant` 與 `Many managers find automated outputs too inconsistent to trust`。"
+    },
+    {
+      "code": "G18",
+      "name": "分詞構句與 With 附帶狀況（現場背景壓縮）",
+      "tier": "★必學",
+      "level": "Lv.2 多益必考 · 雅思高分",
+      "formula": "With + O + V-ing / V-ed , S + V  ｜  V-ing / V-ed ..., S + V",
+      "logic": "英文善用分詞構句與「with + 名詞 + 分詞」來交代時間背景或附帶條件，把次要原因收進片語裡，讓主句動作更集中、更有現場倒數或畫面感。",
+      "whyNeed": "一直用 Because... 和 When... 開頭會讓文章節奏平淡；把背景收進 With + O + V-ing 結構，句子立刻像外媒特稿一樣有畫面張力。",
+      "whyImportant": "多益閱讀與雅思寫作常考分詞的『主動 V-ing vs. 被動 V-ed』邏輯主詞對齊；聽力中聽到 With + O + V-ing 則要立刻抓時間緊迫或背景條件。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>With the bakery stall closing in ten minutes</mark>, we grabbed the last sourdough loaf first.",
+          "zh": "眼看麵包攤再十分鐘就要收了，我們先搶下最後一條酸種麵包。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Checking the itemized invoice carefully</mark>, accounting spotted a duplicate peak surcharge.",
+          "zh": "仔細核對明細帳單後，會計部門發現了一筆重複計算的尖峰附加費。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>Measured purely in minutes</mark>, digital delivery outperforms traditional neighborhood errands.",
+          "zh": "若純粹以分鐘數衡量，數位外送的表現勝過傳統社區跑腿採買。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "With the bakery closes in ten minutes, we should pick bread first.",
+          "right": "With the bakery closing in ten minutes, we should pick bread first.",
+          "blindspot": "with 是介系詞不是連接詞，後面不能接有限動詞 closes，主動進行須改用現在分詞 closing。"
+        },
+        {
+          "wrong": "Checked the unit price carefully, Julian realized the prawns were expensive.",
+          "right": "Checking the unit price carefully, Julian realized the prawns were expensive.",
+          "blindspot": "主句主詞 Julian 是主動檢查價格的人，因此分詞構句須用 Checking 而非被動 Checked。"
+        }
+      ],
+      "blind": "看到 with 後面常反射接完整子句（有限動詞），或忘記檢查句首分詞與主句主詞之間的主被動關係。",
+      "mnemonic": "with 帶背景，主詞動靜要對齊",
+      "compareWith": "對照今日精聽 L2：`With the butcher counter closing in twelve minutes` 與 `Checking the unit price on that sticker`。"
+    },
+    {
+      "code": "G22",
+      "name": "否定副詞句首倒裝（戲劇化強調）",
+      "tier": "☆加分",
+      "level": "Lv.3 雅思加分 · 多益進階",
+      "formula": "Not only / Rarely / Never before + 助動詞 + S + V",
+      "logic": "英文把否定副詞（Not only / Rarely / Never before）拉到句首強調時，必須像問句一樣把助動詞移到主詞前面（部分倒裝），用來營造戲劇化的反差或緊急感。",
+      "whyNeed": "職場突發狀況或雅思論說文需要強調『不僅如此，而且…』或『前所未見』時，用倒裝句能立刻抓住讀者與考官的注意力。",
+      "whyImportant": "多益聽力聽到 `Not only did she...` 就要立刻抓後面的加碼要求；寫作忘記倒裝（如 `Never before I have...`）則是極明顯的文法扣分點。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>Rarely do I linger</mark> by market stalls when heavy rain starts hitting the tents.",
+          "zh": "大雨開始打在帳篷上時，我很少會在市集攤位前流連。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Not only did the board move</mark> our launch forward, but they also requested live mockups.",
+          "zh": "董事會不僅把我們的上線日期提前，還要求現場看互動原型。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>Never before have policymakers faced</mark> such a steep drop in automated task costs.",
+          "zh": "政策制定者前所未見地正面臨自動化任務成本如此陡峭的下跌。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Rarely we have rebuilt a client proposal in less than one day.",
+          "right": "Rarely have we rebuilt a client proposal in less than one day.",
+          "blindspot": "否定副詞放句首時必須啟動部分倒裝，將助動詞 have 提到主詞 we 之前。"
+        },
+        {
+          "wrong": "Not only the board moved the launch date forward, they added two markets.",
+          "right": "Not only did the board move the launch date forward, but they also added two markets.",
+          "blindspot": "一般過去式動詞 moved 倒裝時必須借用助動詞 did 提前，且本動詞恢復原形 move。"
+        }
+      ],
+      "blind": "只記得把否定詞放句首，卻忘了倒裝助動詞，或借用 did 後忘記把後面的動詞改回原形。",
+      "mnemonic": "否定擺句首，助動詞先走",
+      "compareWith": "對照今日精聽 L1：`Not only did she move our slot up to nine sharp` 與 `Rarely have we had to revamp an entire deck`。"
+    },
+    {
+      "code": "G27",
+      "name": "句首與句中插入語（Parentheticals 語氣限定）",
+      "tier": "★必學",
+      "level": "Lv.2 通用高頻 · 雅思加分",
+      "formula": "To be fair / Oddly enough / Strictly speaking / If anything , S + V",
+      "logic": "中文習慣把『說句公道話、老實說』寫成完整子句，英文則偏好在句首或句中嵌入短小的插入語（parentheticals），用逗號隔開，既能精準限定語氣，又不破壞主句骨架。",
+      "whyNeed": "寫作與評論若缺少語氣緩衝詞，觀點容易顯得武斷；加上 To be fair 或 Strictly speaking 能展現客觀、成熟的論述層次。",
+      "whyImportant": "雅思寫作 Task 2 與口說 Part 3 極看重態度限定（hedging）；使用插入語能避免把話說死，同時提升句子節奏感。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>Oddly enough</mark>, the smaller branch library often feels warmer than a trendy cafe.",
+          "zh": "說來也怪，這間較小的社區圖書館分館反而常比時髦咖啡廳更溫暖。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Strictly speaking</mark>, the peak surcharge only applies when usage crosses the threshold.",
+          "zh": "嚴格來說，尖峰附加費只有在使用量超過門檻時才會加收。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>If anything</mark>, rising skepticism forces technology firms to clarify their data policies.",
+          "zh": "真要說起來，日益升高的疑慮反而迫使科技公司把資料政策說明清楚。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Strictly speaking that we need three weeks to approve the vendor.",
+          "right": "Strictly speaking, we need three weeks to approve the vendor.",
+          "blindspot": "台灣人常把插入語當成主要子句而多加 that！它只是語氣副詞片語，後面用逗號直接接主句即可。"
+        },
+        {
+          "wrong": "Because oddly, the smaller branch has a much better cookbook selection.",
+          "right": "Oddly enough, the smaller branch has a much better cookbook selection.",
+          "blindspot": "表達『說來也怪』固定用慣用插入語 Oddly enough，不能硬拼連接詞 because。"
+        }
+      ],
+      "blind": "容易在插入語後方誤加 that，或把插入語寫成冗長的 It is fair to say that... 拖慢閱讀節奏。",
+      "mnemonic": "逗號夾插入語，定調不卡主句",
+      "compareWith": "對照今日精讀 1：`To be fair, that unhurried rhythm is exactly why...` 與短劇：`Point taken. Strictly speaking, the peak surcharge is on me.`"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常口語高頻",
+      "words": [
+        {
+          "word": "linger",
+          "tier": "★必學",
+          "meta": "v. · B1 · 通用",
+          "sourceTag": "📖 精讀 1",
+          "zh": "逗留、流連（捨不得走）",
+          "def": "To stay in a place longer than necessary because you enjoy it or are reluctant to leave.",
+          "colloc": "linger by a market stall",
+          "syn": "hang around / tarry",
+          "upgradeFrom": "stay longer",
+          "family": "lingering (adj. 久久不散的) · lingeringly (adv. 依依不捨地)",
+          "confusables": [
+            {
+              "word": "delay",
+              "diff_zh": "linger 強調『自願放慢腳步或氣氛久久不散』；delay 則是『被外力或計畫拖延』，帶負面耽誤感，兩者不可互換。",
+              "wrong_en": "Heavy rain lingered our flight by two hours.",
+              "right_en": "Heavy rain delayed our flight by two hours."
+            }
+          ],
+          "ex": "Shoppers <mark>linger</mark> by the fruit stalls on Saturday mornings to chat with the growers.",
+          "exZh": "週六早上顧客常在水果攤前流連，順便跟果農聊兩句。"
+        },
+        {
+          "word": "stall",
+          "tier": "★必學",
+          "meta": "n. · B1 · 通用",
+          "sourceTag": "📖 精讀 1",
+          "zh": "（市集、夜市的）攤位",
+          "def": "A small table or open-fronted structure used for selling goods in a market.",
+          "colloc": "farmers' market stall",
+          "syn": "stand",
+          "family": "stallholder (n. 攤販主) · stall (v. 卡住、拖延)",
+          "ex": "The bakery <mark>stall</mark> near the park entrance usually sells out of sourdough by nine.",
+          "exZh": "公園入口旁的麵包攤通常九點前就會把酸種麵包賣光。"
+        },
+        {
+          "word": "savor",
+          "tier": "☆加分",
+          "meta": "v. · B2 · 通用",
+          "sourceTag": "📖 精讀 1",
+          "zh": "細細品味、好好享受",
+          "def": "To enjoy food, a moment, or an experience slowly so you appreciate it fully.",
+          "colloc": "savor a quiet hour",
+          "syn": "relish",
+          "upgradeFrom": "enjoy slowly",
+          "family": "savory (adj. 鹹香的、可口的) · savorless (adj. 淡而無味的)",
+          "ex": "Leaving her phone in her bag helped her <mark>savor</mark> a quiet hour at the branch library.",
+          "exZh": "把手機收進包包裡，讓她在社區圖書館好好享受了一小時的清靜。"
+        },
+        {
+          "word": "bargain",
+          "tier": "★必學",
+          "meta": "n. · B1 · 通用",
+          "sourceTag": "🎧 精聽 L2",
+          "zh": "便宜貨、超值好康",
+          "def": "Something bought or offered for sale at a much lower price than usual.",
+          "colloc": "a massive bargain",
+          "syn": "steal",
+          "family": "bargain (v. 議價、討價還價) · bargaining power (n. 議價能力)",
+          "ex": "At five dollars for a full bag of fresh greens, those market bundles are a real <mark>bargain</mark>.",
+          "exZh": "整袋新鮮蔬菜只要五塊錢，市集這批組合包真的超划算。"
+        }
+      ],
+      "pitfalls": [
+        "✗ Heavy rain lingered our flight. → ✓ Heavy rain delayed our flight.（外力耽誤用 delay，linger 是自願逗留）",
+        "✗ Let's go to the fruit store in the night market. → ✓ Let's go to the fruit stall in the night market.（市集攤位用 stall）"
+      ],
+      "nuances": [
+        "stall（市集、夜市木造攤位）vs. booth（室內展覽會場、售票亭的隔間攤位）。",
+        "savor（放慢細品美食或安靜片刻，帶欣賞感）vs. enjoy（泛指喜歡、享受，層次較平淡）。"
+      ]
+    },
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "triage",
+          "tier": "☆加分",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "🎧 精聽 L1",
+          "zh": "優先級分類處理、緊急分流",
+          "def": "The process of quickly sorting urgent tasks or problems by priority when time is tight.",
+          "colloc": "do quick triage",
+          "syn": "prioritization",
+          "upgradeFrom": "sort urgent tasks",
+          "family": "triage (v. 依輕重緩急分流) · triage process (n. 分流流程)",
+          "ex": "With only four hours left before the demo, the team did quick <mark>triage</mark> on the slide deck.",
+          "exZh": "距離展示只剩四小時，團隊立刻對簡報內容進行緊急分流排序。"
+        },
+        {
+          "word": "revamp",
+          "tier": "★必學",
+          "meta": "v. · B2 · 口語",
+          "sourceTag": "🎧 精聽 L1",
+          "zh": "翻新、大幅改版",
+          "def": "To reorganize or redesign something substantially so it works or looks much better.",
+          "colloc": "revamp an entire deck",
+          "syn": "overhaul",
+          "upgradeFrom": "change completely",
+          "family": "revamp (n. 大改版、翻新工程) · revamped (adj. 經翻新的)",
+          "ex": "We had to <mark>revamp</mark> the presentation overnight after leadership shifted the target market.",
+          "exZh": "高層更改目標市場後，我們只好連夜把整份簡報大幅改版。"
+        },
+        {
+          "word": "surcharge",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "🎭 短劇",
+          "zh": "附加費、額外加收費用",
+          "def": "An additional charge or fee added on top of the standard price of a service.",
+          "colloc": "peak surcharge",
+          "syn": "extra fee",
+          "family": "surcharge (v. 加收附加費) · fuel surcharge (n. 燃油附加費)",
+          "confusables": [
+            {
+              "word": "fine",
+              "diff_zh": "surcharge 是因尖峰、燃油或額外服務而加收的『附加費』；fine 則是違規被開罰的『罰款』，帳單爭議時別混用。",
+              "wrong_en": "The airline charged a fuel fine on holiday tickets.",
+              "right_en": "The airline charged a fuel surcharge on holiday tickets."
+            }
+          ],
+          "ex": "The utility company added a peak <mark>surcharge</mark> after our winter usage crossed the threshold.",
+          "exZh": "我們冬季用電量超過門檻後，電力公司加收了一筆尖峰附加費。"
+        },
+        {
+          "word": "itemized",
+          "tier": "★必學",
+          "meta": "adj. · B1 · 通用",
+          "sourceTag": "🎭 短劇",
+          "zh": "逐項列明的、附明細的",
+          "def": "Listed individually with each separate charge or entry shown clearly.",
+          "colloc": "itemized bill",
+          "syn": "detailed",
+          "family": "itemize (v. 逐項列明) · itemization (n. 明細條列化)",
+          "ex": "Please ask the hotel front desk for an <mark>itemized</mark> bill so accounting can approve the claim.",
+          "exZh": "請向飯店櫃檯索取明細帳單，會計那邊才能核准報帳。"
+        }
+      ],
+      "pitfalls": [
+        "✗ The airline charged a fuel fine. → ✓ The airline charged a fuel surcharge.（額外服務加收用 surcharge，違規罰款才用 fine）",
+        "✗ Give me a list bill for accounting. → ✓ Give me an itemized bill for accounting.（逐項列出費用的明細帳單用 itemized）"
+      ],
+      "nuances": [
+        "triage（原為醫療檢傷分類，職場指時間緊迫時『先救最急的任務』）vs. schedule（一般按時間表排程）。",
+        "revamp（翻新改版，讓外觀或結構更好用）vs. replace（整組丟掉換全新的）。"
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "hesitant",
+          "tier": "★必學",
+          "meta": "adj. · B1 · 通用",
+          "sourceTag": "📖 精讀 2",
+          "zh": "猶豫的、舉棋不定的",
+          "def": "Slow to act or speak because you feel uncertain or worried about the result.",
+          "colloc": "remain hesitant to adopt",
+          "syn": "reluctant",
+          "upgradeFrom": "not sure",
+          "family": "hesitate (v. 猶豫) · hesitation (n. 猶豫、遲疑)",
+          "confusables": [
+            {
+              "word": "hesitate",
+              "diff_zh": "hesitant 是形容詞，配 be / feel / leave + O；hesitate 是動詞直接接 to V，切勿混用詞性。",
+              "wrong_en": "Executives feel hesitate to expand too quickly.",
+              "right_en": "Executives feel hesitant to expand too quickly."
+            }
+          ],
+          "ex": "Many mid-sized firms remain <mark>hesitant</mark> to automate customer support without human checks.",
+          "exZh": "許多中型企業在缺乏人工覆核的情況下，對自動化客服依然抱持猶豫。"
+        },
+        {
+          "word": "skepticism",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 精讀 2",
+          "zh": "懷疑態度、保留質疑",
+          "def": "An attitude of doubting whether a claim, plan, or technology is truly reliable.",
+          "colloc": "public skepticism",
+          "syn": "doubt",
+          "family": "skeptical (adj. 抱持懷疑的) · skeptic (n. 懷疑論者)",
+          "ex": "Growing public <mark>skepticism</mark> has forced tech firms to explain how user data is handled.",
+          "exZh": "日益升高的公眾疑慮，迫使科技公司說明使用者資料如何被處理。"
+        },
+        {
+          "word": "vulnerable",
+          "tier": "★必學",
+          "meta": "adj. · B2 · 正式",
+          "sourceTag": "📖 精讀 2",
+          "zh": "脆弱的、易受衝擊的",
+          "def": "Exposed to the possibility of being harmed, damaged, or negatively affected.",
+          "colloc": "vulnerable to a shortfall",
+          "syn": "exposed",
+          "upgradeFrom": "easy to be hurt",
+          "family": "vulnerability (n. 脆弱性、漏洞) · vulnerably (adv. 脆弱地)",
+          "confusables": [
+            {
+              "word": "fragile",
+              "diff_zh": "fragile 指玻璃等物理易碎；vulnerable 指缺乏防護而易受風險衝擊，固定搭配介系詞 to。",
+              "wrong_en": "The budget is fragile to sudden energy price spikes.",
+              "right_en": "The budget is vulnerable to sudden energy price spikes."
+            }
+          ],
+          "ex": "Dependence on overseas platforms can leave local budgets <mark>vulnerable</mark> to tax losses.",
+          "exZh": "過度依賴海外平台可能讓地方財政暴露在稅收流失的風險下。"
+        },
+        {
+          "word": "comprehensive",
+          "tier": "★必學",
+          "meta": "adj. · B2 · 正式",
+          "sourceTag": "📖 精讀 2",
+          "zh": "全面的、詳盡周全的",
+          "def": "Including all or nearly all elements, departments, or details of a subject.",
+          "colloc": "comprehensive rollout",
+          "syn": "thorough",
+          "family": "comprehensively (adv. 全面地) · comprehensiveness (n. 全面性)",
+          "confusables": [
+            {
+              "word": "comprehensible",
+              "diff_zh": "comprehensive 是『全面周詳的』，comprehensible 才是『容易理解的』，雅思閱讀常考這組易混字。",
+              "wrong_en": "The manual was not comprehensive enough for beginners to understand.",
+              "right_en": "The manual was not comprehensible enough for beginners to understand."
+            }
+          ],
+          "ex": "Only a small fraction of surveyed companies have completed a <mark>comprehensive</mark> workflow upgrade.",
+          "exZh": "受訪企業中，只有極少數完成了全面的工作流程升級。"
+        }
+      ],
+      "pitfalls": [
+        "✗ Executives feel hesitate to expand. → ✓ Executives feel hesitant to expand.（feel 後須接形容詞 hesitant）",
+        "✗ The budget is fragile to energy price spikes. → ✓ The budget is vulnerable to energy price spikes.（財務暴露於風險用 vulnerable to）"
+      ],
+      "nuances": [
+        "comprehensive（涵蓋所有關鍵細節的『全面周詳』）vs. comprehensible（容易讀懂的『易理解』）。",
+        "skepticism（因缺乏證據或信任而保持保留質疑）vs. cynicism（認為別人背後都在算計的憤世嫉俗）。"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "reading_20261227_1",
+      "title": "Slow Aisles, Full Baskets: The Quiet Trade-Off of Weekend Markets and Local Libraries",
+      "meta": [
+        "<b>文體與語域</b>：日常文化專欄（自然親切、帶點觀察幽默）",
+        "<b>難度與字數</b>：CEFR B1 · 約 280 字 · 建議精讀 11 分鐘",
+        "<b>核心文法節點</b>：G27（句首與句中插入語限定語氣）",
+        "<b>螺旋複習舊字</b>：backlog · flaw"
+      ],
+      "structureFormula": "日常場景描寫（市集／圖書館慢節奏） → 坦承不便缺點（排隊與等待） → 插入語讓步轉折（承認效率勝出） → 結尾價值翻轉（人情味贏過演算法）",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "週六早晨的社區農夫市集，步調慢得幾乎像在跟日常唱反調。大家不再十秒刷完條碼就走，而是在木頭攤位前多聊兩句，問問這批水蜜桃怎麼撐過前幾天的豪雨。說句公道話，正是這種不趕時間的節奏，才讓大家甘願提著帆布袋走二十分鐘過來。攤販隨手遞上溫熱的蘋果片、聊兩句家常食譜，孩子則在櫃檯邊慢慢數著零錢。",
+          "sentences": [
+            {
+              "chunks": [
+                "On Saturday mornings,",
+                "the neighborhood farmers' market",
+                "moves at a pace",
+                "that feels almost rebellious."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Instead of scanning barcodes",
+                "in ten seconds,",
+                "shoppers linger by each wooden stall",
+                "to ask how the peaches survived the rain."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "To be fair,",
+                "that unhurried rhythm",
+                "is exactly why many people",
+                "walk twenty minutes with canvas bags."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Vendors hand out",
+                "warm apple slices",
+                "and trade quick recipes",
+                "while children count out coins on the counter."
+              ],
+              "core_idx": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "隔兩條街的社區圖書館分館，也讓人暫時從平日的螢幕裡抽身。人們不再滑著永遠清不完的未讀分頁，而是翻起紙本雜誌，好好享受一個安靜的鐘頭。說來也妙，這個沒播背景音樂、椅子還有點舊的地方，反而比時髦咖啡廳更有人情味。這裡沒有人會暗示你得再加點一杯拿鐵，才能繼續坐著那張木頭長桌。",
+          "sentences": [
+            {
+              "chunks": [
+                "Two blocks away,",
+                "the branch library",
+                "offers a similar pause",
+                "from weekday screens."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Rather than scrolling through",
+                "an endless backlog of unread tabs,",
+                "visitors flip through paper magazines",
+                "and actually savor a quiet hour."
+              ],
+              "core_idx": [
+                2,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "Oddly enough,",
+                "a place with no background music",
+                "and slightly worn chairs",
+                "often feels warmer than a trendy cafe."
+              ],
+              "core_idx": [
+                1,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "Nobody asks you",
+                "to order another latte",
+                "just to keep a wooden table",
+                "for the afternoon."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "不過，一旦週末雜事堆起來，這種慢步調的明顯缺點就浮現了。在市集裡，最搶手的麵包九點前就賣光，唯一一台刷卡機還常把整條隊伍卡住。至於圖書館，嚴格來說，光是要借一本熱門新書就可能得排上六個星期。碰上大雨打在帆布帳篷上，或是預約書架空空如也時，連鐵粉都會默默懷念一鍵下單的方便。",
+          "sentences": [
+            {
+              "chunks": [
+                "Still,",
+                "this slow routine",
+                "has an obvious flaw",
+                "once real errands pile up."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "At the market,",
+                "the best bread sells out by nine,",
+                "and the single card reader",
+                "frequently stalls the whole line."
+              ],
+              "core_idx": [
+                1,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "At the library,",
+                "strictly speaking,",
+                "you can wait six weeks",
+                "just to borrow a popular novel."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "When rain hits the tents",
+                "or the hold shelf sits empty,",
+                "even loyal supporters",
+                "quietly miss one-click convenience."
+              ],
+              "core_idx": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "無可否認，如果只拿分鐘數來比，網購外送跟即時電子書絕對場場完勝。但真要說起來，正是這些小小的不便，讓我們願意跟鄰居搭話，也學會接受人生不是什麼都能隨點即到。對多數常客來說，拿半小時的效率去換一個比較從容的週末，依然很划算。畢竟，演算法能三十分鐘把番茄送到門口，卻記不得哪位麵包師會固定替你留一條脆皮麵包。",
+          "sentences": [
+            {
+              "chunks": [
+                "Admittedly,",
+                "online delivery and instant e-books",
+                "win every race",
+                "measured purely in minutes."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Yet if anything,",
+                "the small inconveniences",
+                "force us to talk to neighbors",
+                "and accept that not everything arrives on demand."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "For most regulars,",
+                "trading half an hour of efficiency",
+                "for a calmer weekend",
+                "remains a deal worth taking."
+              ],
+              "core_idx": [
+                1,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "After all,",
+                "an algorithm can ship tomatoes in thirty minutes,",
+                "but it cannot remember",
+                "which baker saves the crusty loaf for you."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "To be fair, that unhurried rhythm is exactly why many people walk twenty minutes with canvas bags.",
+          "formula": "To be fair, [主詞] + is exactly why + [結果子句]",
+          "trunk": "That unhurried rhythm is why many people walk twenty minutes.",
+          "blocks": [
+            "To be fair,",
+            "that unhurried rhythm",
+            "is exactly why many people",
+            "walk twenty minutes with canvas bags."
+          ],
+          "steps": [
+            "Step 1｜基礎句：The market is slow, so many people walk twenty minutes with bags.",
+            "Step 2｜進階句：That unhurried rhythm <mark>is the reason why</mark> many people walk twenty minutes with canvas bags.",
+            "Step 3｜高階完整版：<mark>To be fair,</mark> that unhurried rhythm <mark>is exactly why</mark> many people walk twenty minutes with canvas bags."
+          ],
+          "stepNotes": [
+            "原句先用基礎並列句交代因果，語氣較平。",
+            "把 so 因果句升級為名詞主詞＋the reason why 子句，焦點鎖定在『不急不徐的節奏』。",
+            "句首加上 G27 插入語 To be fair 並以 exactly 強化，讀起來立刻像真人專欄評論。"
+          ],
+          "upgradeSteps": [
+            "① 把並列的 so 因果句升級成名詞主詞＋why 關係子句，焦點立刻鎖定在「慢節奏」。",
+            "② 句首加上插入語 To be fair 並用 exactly 強化語氣，讀起來像真人專欄評論。"
+          ],
+          "wordOrderRestore": "英文把語氣限定 To be fair 放最前面定調，再接主詞與 is exactly why 引導結果。",
+          "logic": "原本把『市場很慢，所以大家走二十分鐘』並列平鋪，換成『To be fair + 名詞主詞 + is exactly why』後，先幫慢步調平反再直接收束因果，語氣自然十倍。",
+          "avoid": "✗ Honestly speaking, the slow speed makes people want to walk... → ✓ To be fair, that unhurried rhythm is exactly why people walk...（避免冗長生硬的中式起手式）",
+          "blind": "最容易把 To be fair 後面誤接 that；一秒驗證法是把插入語遮起來，剩下的主句必須獨立完整。✗ To be fair that people like it. vs. ✓ To be fair, people like it.",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>To be fair, the short commute is exactly why</mark> I kept renewing this apartment lease.",
+              "zh": "說句公道話，通勤短正是我一直續租這間公寓的原因。",
+              "tip": "套用 To be fair + 核心優點名詞 + is exactly why，輕鬆回應別人的質疑。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>To be fair, clear documentation is exactly why</mark> new hires onboard twice as fast here.",
+              "zh": "平心而論，文件寫得清楚正是新人這裡上手快兩倍的原因。",
+              "tip": "把個人生活觀察換成團隊優勢，立刻變成高分商業評論。"
+            }
+          ]
+        },
+        {
+          "sentence": "Oddly enough, a place with no background music and slightly worn chairs often feels warmer than a trendy cafe.",
+          "formula": "Oddly enough, [長主詞] + often feels + [比較級] + than ...",
+          "trunk": "A place often feels warmer than a trendy cafe.",
+          "blocks": [
+            "Oddly enough,",
+            "a place with no background music",
+            "and slightly worn chairs",
+            "often feels warmer than a trendy cafe."
+          ],
+          "steps": [
+            "Step 1｜基礎句：It is strange that the quiet library feels warmer than a trendy cafe.",
+            "Step 2｜進階句：A place <mark>without background music and with worn chairs</mark> often feels warmer than a trendy cafe.",
+            "Step 3｜高階完整版：<mark>Oddly enough,</mark> a place <mark>with no background music and slightly worn chairs</mark> often feels warmer than a trendy cafe."
+          ],
+          "stepNotes": [
+            "基礎句用 It is strange that... 起手，主詞拉得太遠且畫面模糊。",
+            "拿掉累贅的 It is strange that，把具體視覺細節收進 with 介系詞片語修飾主詞 a place。",
+            "句首補上 Oddly enough 插入語，用兩個字精準點出『反直覺卻很溫馨』的對比感。"
+          ],
+          "upgradeSteps": [
+            "① 拿掉累贅的 It is strange that，把具體細節收進 with 介系詞片語修飾主詞 a place。",
+            "② 句首補上 Oddly enough 插入語，用兩個字就精準點出『反直覺卻很溫馨』的語氣。"
+          ],
+          "wordOrderRestore": "中文習慣先講條件『沒有音樂又椅子舊的地方』，英文把核心名詞 a place 放前，with 片語往後掛。",
+          "logic": "用 Oddly enough 破題製造『設備明明比較舊，體感卻更溫暖』的小驚喜，這是英文專欄最愛用的反差節奏。",
+          "avoid": "✗ Surprisingly, a place that has no music... → ✓ Oddly enough, a place with no background music...（用介系詞片語取代重複的關係子句）",
+          "blind": "長主詞中間出現複數名詞 chairs 時，最容易誤配複數動詞 feel；一秒驗證法是把 with 片語遮掉，主詞是單數 a place。✗ A place with worn chairs feel warm. vs. ✓ A place with worn chairs feels warm.",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Oddly enough, working from a quiet train often feels</mark> calmer than sitting in an open office.",
+              "zh": "說來也怪，在安靜的火車上工作反而常比坐在開放式辦公室更平靜。",
+              "tip": "句首放 Oddly enough，後面放反直覺但真實的體感對比。"
+            },
+            {
+              "tag": "補充｜學術",
+              "en": "<mark>Oddly enough, a brief paper notebook with no alerts</mark> often keeps students more focused than a tablet.",
+              "zh": "說來奇妙，沒有通知提醒的簡單紙本筆記本，常比平板更能讓學生保持專注。",
+              "tip": "用 with no + 干擾名詞 直接創造畫面與論據。"
+            }
+          ]
+        },
+        {
+          "sentence": "Yet if anything, the small inconveniences force us to talk to neighbors and accept that not everything arrives on demand.",
+          "formula": "Yet if anything, [主詞] + force us to V + and accept that ...",
+          "trunk": "The small inconveniences force us to talk to neighbors.",
+          "blocks": [
+            "Yet if anything,",
+            "the small inconveniences",
+            "force us to talk to neighbors",
+            "and accept that not everything arrives on demand."
+          ],
+          "steps": [
+            "Step 1｜基礎句：However, the small problems make us talk to neighbors and wait patiently.",
+            "Step 2｜進階句：Yet these small <mark>inconveniences force us to talk to neighbors</mark> and accept that things take time.",
+            "Step 3｜高階完整版：<mark>Yet if anything,</mark> the small inconveniences force us to talk to neighbors <mark>and accept that not everything arrives on demand</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用 problems 與 make us，抽象層次與張力都偏平淡。",
+            "換成精準名詞 inconveniences 與動詞 force us to，強化『不得不互動』的真實感。",
+            "句首加上 Yet if anything（真要說起來反而…），句尾用 on demand 呼應數位外送時代。"
+          ],
+          "upgradeSteps": [
+            "① 用抽象名詞 inconveniences 取代 problems，並搭配 force us to + accept that 子句拉高層次。",
+            "② 句首加上 Yet if anything（真要說起來反而…），溫柔翻轉前一句對網購速度的肯定。"
+          ],
+          "wordOrderRestore": "Yet if anything 先做語氣轉折，主詞『不便』主動迫使人去互動，最後用 that 子句接出體悟。",
+          "logic": "if anything 是極道地的讓步轉折插入語，用來表達『不但不算壞事，真要說起來反而還帶來好處』，語氣比 on the contrary 輕巧自然。",
+          "avoid": "✗ On the contrary, the small problems make us talk... → ✓ Yet if anything, the small inconveniences force us to talk...（日常觀點微調用 if anything）",
+          "blind": "force + O + to V1 and V2 共享前面的 to，因此第二個動詞 accept 用原形即可；常有人誤寫成 accepting。✗ force us to talk and accepting... vs. ✓ force us to talk and accept...",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>If anything, the tighter deadline forced us to cut</mark> unnecessary slides and sharpen our pitch.",
+              "zh": "真要說起來，較緊的期限反而迫使我們刪掉多餘的簡報頁，讓提案更精準。",
+              "tip": "遇到負面限制條件時，用 If anything 翻轉成意想不到的好處。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>Yet if anything, taking notes by hand</mark> forces executives to listen more closely during client calls.",
+              "zh": "但真要說起來，手寫筆記反而迫使主管在客戶通話時聽得更仔細。",
+              "tip": "搭配動名詞當主詞與 force + O + to V，論述既俐落又有畫面。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 2,
+          "prompt_zh": "說句公道話，正是這種不趕時間的節奏，才讓大家甘願提著帆布袋走二十分鐘過來。",
+          "scaffold_en": "___, that unhurried rhythm ___ many people walk twenty minutes with canvas bags.",
+          "answer_en": "To be fair, that unhurried rhythm is exactly why many people walk twenty minutes with canvas bags.",
+          "key_chunks": [
+            "To be fair",
+            "is exactly why"
+          ],
+          "grammar_id": "G27",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 6,
+          "prompt_zh": "說來也妙，這個沒播背景音樂、椅子還有點舊的地方，反而比時髦咖啡廳更有人情味。",
+          "scaffold_en": "___, a place ___ and slightly worn chairs ___ than a trendy cafe.",
+          "answer_en": "Oddly enough, a place with no background music and slightly worn chairs often feels warmer than a trendy cafe.",
+          "key_chunks": [
+            "Oddly enough",
+            "with no background music",
+            "often feels warmer"
+          ],
+          "grammar_id": "G27",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 13,
+          "prompt_zh": "但真要說起來，正是這些小小的不便，讓我們願意跟鄰居搭話，也學會接受人生不是什麼都能隨點即到。",
+          "scaffold_en": null,
+          "answer_en": "Yet if anything, the small inconveniences force us to talk to neighbors and accept that not everything arrives on demand.",
+          "key_chunks": [
+            "Yet if anything",
+            "force us to talk",
+            "arrives on demand"
+          ],
+          "grammar_id": "G27",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "moves at a pace that feels almost rebellious",
+          "target": "operates on a deliberately unhurried rhythm",
+          "note": "形容刻意放慢節奏，寫作中用來對比現代都市快步調。"
+        },
+        {
+          "source": "an endless backlog of unread tabs",
+          "target": "an overwhelming pile-up of digital distractions",
+          "note": "將瀏覽器分頁轉化為抽象的『數位干擾堆積』，適合雅思寫作。"
+        },
+        {
+          "source": "remains a deal worth taking",
+          "target": "proves to be a worthwhile trade-off",
+          "note": "表達『這項取捨相當划算』，比 good idea 專業得多。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "stay longer",
+          "better": "linger by each wooden stall",
+          "note": "畫面動詞升級",
+          "colloc": "linger by a market stall",
+          "why": "linger 自帶『意猶未盡、放慢腳步捨不得走』的溫度。"
+        },
+        {
+          "plain": "enjoy slowly",
+          "better": "savor a quiet hour",
+          "note": "質感動詞升級",
+          "colloc": "savor a quiet hour",
+          "why": "savor 原指細嚼美食，延伸指慢慢體會一段安靜時光。"
+        },
+        {
+          "plain": "whenever you want it",
+          "better": "arrive on demand",
+          "note": "數位生活高頻",
+          "colloc": "delivery on demand",
+          "why": "簡潔精準表達外送或串流『隨點即到』的現代感。"
+        }
+      ],
+      "writingTask": {
+        "mission": "請寫 1–2 句，對比「實體社區空間（市集／圖書館）」與「一鍵數位便利」的取捨，並套用至少一個 G27 插入語。",
+        "b1": "Online delivery is much faster, but I still like going to the farmers' market on weekends because it feels relaxing.",
+        "c1": "<mark>Admittedly</mark>, instant delivery wins on sheer speed, yet <mark>if anything</mark>, lingering at a weekend market helps me <mark>savor a slower pace</mark> that no app can replicate.",
+        "upgradeTip": "將 but 拆成 Admittedly（承認效率）與 if anything（價值翻轉）兩個插入語，並換上 linger 與 savor 強化散文質感。"
+      },
+      "prompt": {
+        "question": "你週末比較喜歡去步調慢的市集／圖書館，還是直接網購跟看電子書省時間？為什麼？",
+        "starter": "To be fair, I usually prefer [your choice] because [reason], even though [minor downside].",
+        "dailySample": "Honestly, I love wandering around a weekend market with a coffee. It takes longer, sure, but I actually talk to real people.",
+        "examSample": "Admittedly, online delivery wins on sheer convenience when my weekday schedule is packed. However, making time to <mark>linger</mark> at a local market or <mark>savor a quiet hour</mark> in a library helps me reset mentally, which makes that small trade-off well worth taking.",
+        "avoid": "別把「雖然比較花時間但很值得」直譯成 although it spends more time, it is very worth；道地講法直接說 even though it takes longer, it's totally worth it，主詞用 it 就不會掉進台式文法陷阱。"
+      }
+    },
+    {
+      "id": "reading_20261227_2",
+      "title": "Cheaper Models, Cautious Firms: The Paradox Behind Slow AI Adoption",
+      "meta": [
+        "<b>文體與語域</b>：經濟與科技政策評論（客觀、數據導向、結構嚴謹）",
+        "<b>難度與字數</b>：CEFR B2 · 約 384 字 · 建議精讀 14 分鐘",
+        "<b>核心文法節點</b>：G01（S + V + O + OC 受詞補語壓縮法）",
+        "<b>螺旋複習舊字</b>：leverage · unwritten"
+      ],
+      "structureFormula": "數據反差破題（AI 成本暴跌五倍） → 企業現實冷卻（僅 4% 全面導入） → 信任與文化差異（美歐憂慮 vs. 日本期待） → 財政風險收尾（英國稅基缺口警告）",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "光看帳面數字，人工智慧的成本優勢對精打細算的高階主管來說簡直無法抗拒。根據《衛報》引述經合組織 2026 年 12 月的報告，過去十八個月內，依品質調整後的單次 AI 任務成本已經腰斬過半。如今要達到 2025 年初頂尖模型的水準，費用只剩當時的五分之一，但價格大跌卻沒有讓企業全面買單。從美國封閉實驗室到中國開源模型，激烈競爭讓企業訂閱費每季都在往下掉。",
+          "sentences": [
+            {
+              "chunks": [
+                "On paper,",
+                "the economics of artificial intelligence",
+                "look irresistible",
+                "to cost-conscious executives."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "According to a December 2026 report",
+                "by the OECD cited in The Guardian,",
+                "the quality-adjusted cost per AI task",
+                "has dropped by more than half over the past eighteen months."
+              ],
+              "core_idx": [
+                2,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "Matching the performance",
+                "of the top model from early 2025",
+                "now costs a fifth of what it once did,",
+                "yet falling prices have not made corporate adoption universal."
+              ],
+              "core_idx": [
+                0,
+                2,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "From closed American labs",
+                "to open-source Chinese models,",
+                "rapid competition keeps subscription fees sliding downward",
+                "every quarter."
+              ],
+              "core_idx": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "美國人口普查的近期數據讓現實顯得相當冷靜：目前只有不到四分之一的企業有使用 AI，僅比五月的兩成左右微幅增加。即便在已經導入這類工具的企業中，也有 37% 只是淺嘗即止，真正跨部門全面整合的只佔 4%。許多主管發現，自動化產出如果不經過昂貴的人工覆核根本不夠穩定，這反而悄悄吃掉了原本號稱能省下的成本。逐份檢查草稿裡的細微錯誤，反而讓資深員工變成全職校對，根本沒空去做更有價值的策略規劃。實務上，只要把員工再培訓、資安防護跟流程重整算進去，軟體授權費往往只是最小的一筆帳。",
+          "sentences": [
+            {
+              "chunks": [
+                "Recent US Census surveys",
+                "keep the reality starkly modest:",
+                "slightly under a quarter of firms currently use AI,",
+                "up only marginally from roughly 20 percent in May."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Even among firms that leverage these tools,",
+                "37 percent deploy them minimally,",
+                "while just 4 percent integrate them",
+                "in a comprehensive way across business functions."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Many managers find automated outputs",
+                "too inconsistent to trust",
+                "without expensive human review,",
+                "which quietly erases the promised savings."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Checking every draft for subtle errors",
+                "turns senior staff into full-time editors",
+                "rather than freeing them",
+                "for higher-value strategy work."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "In practice,",
+                "the software license is rarely the largest bill",
+                "once retraining, data security,",
+                "and workflow redesign are counted."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "大眾的疑慮更讓企業高層裹足不前，不敢貿然在面向客戶的環節全面上線。在美國，有高達六成受訪者對 AI 抱持擔憂，遠高於經合組織平均的四成，也明顯高於日本的 32%。員工同樣憂心，職場上關於績效的潛規則改得太快，公司正式的培訓預算根本跟不上。相較之下，有 68% 的日本受訪者對 AI 抱持期待，凸顯社會信任度如何深刻左右職場實驗的腳步。",
+          "sentences": [
+            {
+              "chunks": [
+                "Public skepticism",
+                "further leaves senior leaders hesitant",
+                "to rush customer-facing rollouts."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "In the United States,",
+                "60 percent of respondents report being mostly concerned about AI,",
+                "compared with an OECD average of 40 percent",
+                "and just 32 percent in Japan."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Workers also worry that",
+                "unwritten rules about performance",
+                "are shifting faster",
+                "than formal training budgets."
+              ],
+              "core_idx": [
+                0,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Meanwhile,",
+                "68 percent of Japanese respondents express excitement about AI,",
+                "highlighting how deeply cultural trust",
+                "shapes the pace of workplace experimentation."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "這個悖論不只停留在個別公司的帳本上，更一路延燒到國家的稅收體系。《衛報》在 2026 年 12 月 22 日報導的一份英國研究警告，快速自動化可能在 2036 年前讓英國公共財政面臨高達 1,100 億英鎊的缺口風險。如果利潤全被海外軟體商賺走、國內薪資稅基卻不斷萎縮，這些看似便宜的演算法，對整個社會付出的代價恐怕遠高於標價。為了補上這個財政缺口，研究人員甚至提出對 AI 模型採購課徵「算力代幣稅」，讓政府有財源支應轉職培訓與社福支出。在企業與決策者還沒解開這些隱性營運與財政成本之前，光靠算力降價並不足以讓 AI 全面落地變得輕鬆。",
+          "sentences": [
+            {
+              "chunks": [
+                "The paradox extends",
+                "beyond individual balance sheets",
+                "to national tax systems."
+              ],
+              "core_idx": [
+                0,
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "A UK impact study reported by The Guardian",
+                "on 22 December 2026 warned that",
+                "rapid automation could leave Britain's public finances",
+                "vulnerable to a £110 billion shortfall by 2036."
+              ],
+              "core_idx": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "If foreign software vendors capture the profits",
+                "while domestic payroll taxes shrink,",
+                "cheaper algorithms may prove",
+                "far more expensive for society than their sticker price suggests."
+              ],
+              "core_idx": [
+                2,
+                3
+              ]
+            },
+            {
+              "chunks": [
+                "To close that gap,",
+                "researchers have even floated a token tax",
+                "on spending for AI models",
+                "so governments can fund retraining and welfare support."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Until firms and policymakers",
+                "solve these hidden operational and fiscal costs,",
+                "falling compute prices alone",
+                "will not make widespread AI adoption effortless."
+              ],
+              "core_idx": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Matching the performance of the top model from early 2025 now costs a fifth of what it once did, yet falling prices have not made corporate adoption universal.",
+          "formula": "yet [主詞] + have not made + [受詞] + [形容詞補語]",
+          "trunk": "Falling prices have not made corporate adoption universal.",
+          "blocks": [
+            "Matching the performance",
+            "of the top model from early 2025",
+            "now costs a fifth of what it once did,",
+            "yet falling prices have not made corporate adoption universal."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Prices went down, so AI is cheaper, but not every company uses it yet.",
+            "Step 2｜進階句：Although matching top 2025 performance <mark>now costs much less</mark>, falling prices have not convinced all companies to adopt AI.",
+            "Step 3｜高階完整版：Matching the performance of the top model from early 2025 now <mark>costs a fifth of what it once did</mark>, yet falling prices <mark>have not made corporate adoption universal</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用三段短句硬接，缺少數據感與商業精煉度。",
+            "先用動名詞主詞 Matching... 帶出讓步對比，焦點集中於成本優勢。",
+            "補上精確比例 a fifth of what it once did，後半段改用 S+V+O+OC（made corporate adoption universal）。"
+          ],
+          "upgradeSteps": [
+            "① 先把兩句流水帳收斂成動名詞主詞與讓步對比，讓『成本降為五分之一』成為具體論據。",
+            "② 後半段改用 S+V+O+OC（made corporate adoption universal），省去多餘動詞更有新聞感。"
+          ],
+          "wordOrderRestore": "英文直接把『讓企業採用普及』壓縮成 made + 名詞 + 形容詞補語，不必寫成 made companies use it everywhere。",
+          "logic": "用 make + O + universal 收尾，把整段『成本大降但普及率低』的悖論壓縮在八個字裡，乾淨有力。",
+          "avoid": "✗ have not made companies universally adopt AI → ✓ have not made corporate adoption universal（把受詞名詞化，直接掛形容詞補語）",
+          "blind": "make + O + OC 必須用形容詞 universal 而非副詞 universally；一秒驗證法是把句子還原成『Corporate adoption is universal』。✗ made adoption universally. vs. ✓ made adoption universal.",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Faster laptops <mark>have not made remote meetings any shorter</mark> across regional teams.",
+              "zh": "更快的筆電並沒有讓各區域團隊的遠端會議變短。",
+              "tip": "套用主詞 + have not made + 名詞 + 形容詞，俐落點出『工具升級但結果未變』。"
+            },
+            {
+              "tag": "補充｜學術",
+              "en": "Lower tuition fees alone <mark>have not made higher education accessible</mark> to rural communities.",
+              "zh": "光靠降低學費並不足以讓偏鄉社區都能順利取得高等教育。",
+              "tip": "雅思寫作 Task 2 表達政策成效有限時的王牌句型。"
+            }
+          ]
+        },
+        {
+          "sentence": "Many managers find automated outputs too inconsistent to trust without expensive human review, which quietly erases the promised savings.",
+          "formula": "[主詞] + find + [受詞] + [too Adj to V]",
+          "trunk": "Many managers find automated outputs too inconsistent to trust.",
+          "blocks": [
+            "Many managers find automated outputs",
+            "too inconsistent to trust",
+            "without expensive human review,",
+            "which quietly erases the promised savings."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Many managers think AI results are unstable, so they cannot trust them.",
+            "Step 2｜進階句：Many managers realize that automated outputs are <mark>too inconsistent to trust</mark> without human review.",
+            "Step 3｜高階完整版：Many managers <mark>find automated outputs too inconsistent to trust</mark> without expensive human review, <mark>which quietly erases the promised savings</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用 think... so they cannot... 拆分，句子顯得鬆散。",
+            "用 too inconsistent to trust 取代 so they cannot，將因果收進不定詞結構。",
+            "將 realize that 壓縮為 find + O + OC 骨架，並用 which 子句補上財務後果。"
+          ],
+          "upgradeSteps": [
+            "① 用 too inconsistent to trust 取代 so they cannot，先把因果收進不定詞結構。",
+            "② 把 realize that 改寫為 find + O + OC 骨架，並用 which 子句補上財務後果。"
+          ],
+          "wordOrderRestore": "中文會說『主管覺得產出不穩、不敢信』，英文用 find + 受詞 + 形容詞補語一次串完，省去 that 子句。",
+          "logic": "find + O + Adj 是雅思寫作與閱讀表達『主觀評估』的神級骨架，比一味重複 think that... 精煉許多。",
+          "avoid": "✗ find that automated outputs are very inconsistent → ✓ find automated outputs too inconsistent to trust（省去多餘的 that 與 be 動詞）",
+          "blind": "too ... to ... 本身已含否定『太…而無法…』，後面絕不可再加 not；✗ too inconsistent to not trust vs. ✓ too inconsistent to trust。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "New hires often <mark>find the reimbursement policy too vague to follow</mark> without asking accounting.",
+              "zh": "新人常覺得報帳規定太模糊，不問會計根本很難照著做。",
+              "tip": "套用 find + 制度名詞 + too Adj to V，精準寫出職場痛點。"
+            },
+            {
+              "tag": "補充｜日常",
+              "en": "Many weekend shoppers <mark>find crowded supermarket queues too slow to wait in</mark> during peak hours.",
+              "zh": "許多週末採買族覺得尖峰時段超市排隊人龍太慢，根本等不下去。",
+              "tip": "介系詞 in 不可漏掉（wait in a queue）。"
+            }
+          ]
+        },
+        {
+          "sentence": "A UK impact study reported by The Guardian on 22 December 2026 warned that rapid automation could leave Britain's public finances vulnerable to a £110 billion shortfall by 2036.",
+          "formula": "[主詞] + could leave + [受詞] + [vulnerable to + 名詞]",
+          "trunk": "Rapid automation could leave Britain's public finances vulnerable.",
+          "blocks": [
+            "A UK impact study reported by The Guardian",
+            "on 22 December 2026 warned that",
+            "rapid automation could leave Britain's public finances",
+            "vulnerable to a £110 billion shortfall by 2036."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Fast automation could hurt Britain's public money and cause a big loss by 2036.",
+            "Step 2｜進階句：A UK study warned that rapid automation could expose Britain's <mark>public finances to a £110 billion shortfall</mark> by 2036.",
+            "Step 3｜高階完整版：A UK impact study <mark>reported by The Guardian</mark> on 22 December 2026 warned that rapid automation <mark>could leave Britain's public finances vulnerable to</mark> a £110 billion shortfall by 2036."
+          ],
+          "stepNotes": [
+            "基礎句用 hurt public money 與 big loss，缺乏財經分析的精準度。",
+            "換上財經核心詞 public finances 與 shortfall，讓數據衝擊更明確。",
+            "補上過去分詞來源 reported by The Guardian，並以 leave + O + vulnerable to 強化風險狀態。"
+          ],
+          "upgradeSteps": [
+            "① 換上精準財經詞彙 public finances 與 shortfall，並用過去分詞 reported by The Guardian 交代來源。",
+            "② 動詞改用 leave + O + vulnerable to，精準傳達衝擊過後留下的脆弱處境。"
+          ],
+          "wordOrderRestore": "leave 在這裡不是『離開』，而是『使受詞處於某種狀態』，後面直接接形容詞 vulnerable。",
+          "logic": "新聞報導分析政策衝擊時，最愛拿 leave + 受詞 + 形容詞補語 描寫『某事件把某群體或財政留在風險裡』。",
+          "avoid": "✗ let public finances become very weak → ✓ leave public finances vulnerable to a shortfall（精簡又有外媒社論的權威感）",
+          "blind": "vulnerable 固定搭配介系詞 to（非 for 或 with），且 leave + O + Adj 不可多加 to be。✗ leave finances fragile for losses vs. ✓ leave finances vulnerable to losses。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Relying on a single supplier <mark>could leave the factory vulnerable to</mark> sudden delays.",
+              "zh": "只靠單一供應商，可能讓工廠面臨突發延誤的風險。",
+              "tip": "商業風險評估報告必備的 leave + O + vulnerable to + 風險名詞。"
+            },
+            {
+              "tag": "補充｜學術",
+              "en": "Over-reliance on short-term tourism <mark>may leave coastal towns vulnerable to</mark> seasonal downturns.",
+              "zh": "過度依賴短期觀光可能讓沿海小鎮暴露於季節性景氣下滑的風險。",
+              "tip": "適合雅思經濟與環境類議題寫作。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 2,
+          "prompt_zh": "如今要達到 2025 年初頂尖模型的水準，費用只剩當時的五分之一，但價格大跌卻沒有讓企業全面買單。",
+          "scaffold_en": "Matching the performance of the top model from early 2025 now ___ what it once did, yet falling prices ___ universal.",
+          "answer_en": "Matching the performance of the top model from early 2025 now costs a fifth of what it once did, yet falling prices have not made corporate adoption universal.",
+          "key_chunks": [
+            "costs a fifth of",
+            "have not made corporate adoption"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 6,
+          "prompt_zh": "許多主管發現，自動化產出如果不經過昂貴的人工覆核根本不夠穩定，這反而悄悄吃掉了原本號稱能省下的成本。",
+          "scaffold_en": "Many managers ___ automated outputs ___ without expensive human review, which ___.",
+          "answer_en": "Many managers find automated outputs too inconsistent to trust without expensive human review, which quietly erases the promised savings.",
+          "key_chunks": [
+            "find automated outputs",
+            "too inconsistent to trust",
+            "quietly erases the promised savings"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 9,
+          "prompt_zh": "大眾的疑慮更讓企業高層裹足不前，不敢貿然在面向客戶的環節全面上線。",
+          "scaffold_en": null,
+          "answer_en": "Public skepticism further leaves senior leaders hesitant to rush customer-facing rollouts.",
+          "key_chunks": [
+            "Public skepticism",
+            "leaves senior leaders hesitant",
+            "customer-facing rollouts"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "has dropped by more than half",
+          "target": "has fallen by over 50 percent",
+          "note": "雅思閱讀 TFNG 常見比例同義替換。"
+        },
+        {
+          "source": "erases the promised savings",
+          "target": "offsets the expected cost reductions",
+          "note": "商管報告中表達『抵銷預期省下的成本』。"
+        },
+        {
+          "source": "public finances vulnerable to a £110 billion shortfall",
+          "target": "national budgets exposed to a massive fiscal gap",
+          "note": "財經新聞常用 shortfall 替換 gap 或 deficit。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "very attractive",
+          "better": "look irresistible to executives",
+          "note": "精準形容詞",
+          "colloc": "look irresistible on paper",
+          "why": "形容帳面誘因大到幾乎沒理由拒絕，張力比 attractive 強。"
+        },
+        {
+          "plain": "easy to be hurt",
+          "better": "vulnerable to a shortfall",
+          "note": "受詞補語核心",
+          "colloc": "leave finances vulnerable to",
+          "why": "政策分析標配詞，精準傳達缺乏防護而暴露風險。"
+        },
+        {
+          "plain": "people's doubt",
+          "better": "public skepticism",
+          "note": "學術名詞升級",
+          "colloc": "growing public skepticism",
+          "why": "特指缺乏信任而保持保留質疑的態度，常見於科技評論。"
+        }
+      ],
+      "writingTask": {
+        "mission": "請寫 1–2 句，說明為何企業即使面對 AI 軟體降價，仍對全面導入抱持謹慎，並套用一個 G01 受詞補語結構。",
+        "b1": "AI software is getting cheaper, but many bosses are still not sure about using it everywhere because they need people to check the results.",
+        "c1": "While falling subscription fees make AI <mark>look irresistible on paper</mark>, inconsistent outputs still <mark>leave senior leaders hesitant</mark> to commit to a <mark>comprehensive rollout</mark>.",
+        "upgradeTip": "用 look irresistible 與 leave senior leaders hesitant 取代 getting cheaper 與 are not sure，句子立刻從口語躍升為雅思 8.0 社論風格。"
+      },
+      "prompt": {
+        "question": "很多 AI 工具越來越便宜，你覺得公司應該立刻全面導入，還是先小範圍試用就好？",
+        "starter": "Even though AI tools look cheaper now, I think companies should [strategy] because [hidden cost or risk].",
+        "dailySample": "I'd definitely start small instead of forcing everyone to switch overnight. Cheap tools still waste hours if you have to double-check everything.",
+        "examSample": "While falling subscription costs make automation <mark>look irresistible</mark> on paper, rushing a full rollout often <mark>leaves teams vulnerable</mark> to quality errors. Starting with targeted pilots allows firms to verify real gains before committing to comprehensive changes.",
+        "avoid": "別把「讓公司省錢」翻成 let the company save money 後又接冗長子句；試著用 keep costs low 或 leave teams vulnerable to errors 這類 S+V+O+OC 骨架，講出來立刻更有專業感。"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "Many managers found the automated drafts too inconsistent _____ without careful human review.",
+        "options": [
+          "A. trust",
+          "B. trusting",
+          "C. to trust",
+          "D. trusted"
+        ],
+        "answer": "C. to trust",
+        "explain": "G01 搭配 too + Adj + to V 結構，表示『太不一致而難以信任』。"
+      },
+      {
+        "q": "_____ the unit price carefully on the shelf tag, Julian realized the prawns were actually twice as expensive.",
+        "options": [
+          "A. Check",
+          "B. Checking",
+          "C. Checked",
+          "D. To checking"
+        ],
+        "answer": "B. Checking",
+        "explain": "G18 分詞構句：主句主詞 Julian 是主動檢查價格的人，須用現在分詞 Checking。"
+      },
+      {
+        "q": "Rarely _____ our team had to revamp an entire client presentation in less than eighteen hours.",
+        "options": [
+          "A. we have",
+          "B. have we",
+          "C. do we",
+          "D. we did"
+        ],
+        "answer": "B. have we",
+        "explain": "G22 否定副詞句首倒裝：Rarely 提前時，助動詞 have 必須移至主詞 we 之前。"
+      },
+      {
+        "q": "_____, taking half an hour to linger at a local market can make the whole weekend feel calmer.",
+        "options": [
+          "A. To be fair",
+          "B. To be fair that",
+          "C. Because fair",
+          "D. Fairly speaking that"
+        ],
+        "answer": "A. To be fair",
+        "explain": "G27 句首插入語：用逗號與主句隔開，不可多加 that 或 because。"
+      },
+      {
+        "q": "[G27 改錯實戰] 請修正句中錯誤：Strictly speaking that we need three weeks to approve the vendor.",
+        "options": [],
+        "answer": "Strictly speaking, we need three weeks to approve the vendor.",
+        "explain": "台灣人常把插入語當成主要子句而多加 that！Strictly speaking 只是語氣限定副詞片語，後面直接加逗號接完整主句，絕不能加 that。"
+      },
+      {
+        "q": "[G27 選擇] ___, the smaller branch has a much better selection of cookbooks than the main library.",
+        "options": [
+          "A. Oddly enough",
+          "B. Oddly that",
+          "C. Because oddly",
+          "D. To odd"
+        ],
+        "answer": "A. Oddly enough",
+        "explain": "句首需要獨立的語氣副詞片語表達『說來也怪』，Oddly enough 是固定慣用插入語，其餘選項皆混入了多餘連接詞或錯誤詞性。"
+      },
+      {
+        "q": "[G27 句型改寫] (Use a G27 sentence-initial parenthetical (To be fair, ...)) It is fair to say that the overnight train saves us a hotel bill.",
+        "options": [],
+        "answer": "To be fair, the overnight train saves us a hotel bill.",
+        "explain": "拿掉冗長的虛主詞 It is fair to say that，改用句首插入語 To be fair, 直接帶出主句，語氣更像母語者日常評論。"
+      },
+      {
+        "q": "[G01 改錯實戰] 請修正句中錯誤：The sudden policy shift left regional managers feel hesitant.",
+        "options": [],
+        "answer": "The sudden policy shift left regional managers hesitant.",
+        "explain": "中文直譯『讓主管覺得猶豫』容易多塞一個 feel！leave + 受詞 後面直接接形容詞 hesitant 當受詞補語即可，多加原形動詞 feel 反而文法錯誤。"
+      },
+      {
+        "q": "[G01 選擇] Most commuters found the revised bus schedule ___ to read at night.",
+        "options": [
+          "A. too dim",
+          "B. is too dim",
+          "C. that too dim",
+          "D. dimly"
+        ],
+        "answer": "A. too dim",
+        "explain": "find + 受詞 + 形容詞補語（S+V+O+OC）不需補 be 動詞或 that，也不能誤用副詞 dimly，因此選形容詞片語 too dim。"
+      },
+      {
+        "q": "[G01 句型改寫] (Use S + make + O + Adj (universal)) Lower fees have not made every small clinic adopt digital records.",
+        "options": [],
+        "answer": "Lower fees have not made digital records universal among small clinics.",
+        "explain": "把動詞動作轉為名詞受詞 digital records，再以形容詞補語 universal 收尾，符合財經與雅思高分句的精煉骨架。"
+      },
+      {
+        "q": "[G22 改錯實戰] 請修正句中錯誤：Rarely we have rebuilt a client proposal in less than one day.",
+        "options": [],
+        "answer": "Rarely have we rebuilt a client proposal in less than one day.",
+        "explain": "否定頻率副詞 Rarely 移至句首強調時，必須啟動部分倒裝，將助動詞 have 提到主詞 we 之前，這是台灣學習者最常漏掉的寫作與聽力考點。"
+      },
+      {
+        "q": "[G22 選擇] Not only ___ the launch date forward, but they also added two regional markets.",
+        "options": [
+          "A. did the board move",
+          "B. the board moved",
+          "C. moved the board",
+          "D. has the board move"
+        ],
+        "answer": "A. did the board move",
+        "explain": "句首 Not only 觸發倒裝，且一般過去式動詞 move 必須借用助動詞 did 置於主詞 the board 之前，本動詞恢復原形 move。"
+      },
+      {
+        "q": "[G22 句型改寫] (Start with Never before + inversion) I have never before seen our design team finish three screens so quickly.",
+        "options": [],
+        "answer": "Never before have I seen our design team finish three screens so quickly.",
+        "explain": "把 Never before 提到句首並將助動詞 have 提前到主詞 I 之前，立刻強化『前所未見』的驚嘆語氣。"
+      },
+      {
+        "q": "[G18 改錯實戰] 請修正句中錯誤：With the bakery closes in ten minutes, we should pick bread first.",
+        "options": [],
+        "answer": "With the bakery closing in ten minutes, we should pick bread first.",
+        "explain": "with 是介系詞不是連接詞，後面不能接有限動詞 closes！表『即將打烊』的主動進行背景時，必須改用現在分詞 closing。"
+      },
+      {
+        "q": "[G18 選擇] ___ the unit price carefully, Julian realized the prawns were actually twice as expensive.",
+        "options": [
+          "A. Checking",
+          "B. Checked",
+          "C. Check",
+          "D. To checking"
+        ],
+        "answer": "A. Checking",
+        "explain": "主句主詞 Julian 是『主動』檢查單價的人，因此句首分詞構句須用現在分詞 Checking；若用過去分詞 Checked 會變成被動語意。"
+      },
+      {
+        "q": "[G18 句型改寫] (Use 'With + O + V-ing' structure) Because the deli queue is already wrapping around the aisle, we should cook pasta instead.",
+        "options": [],
+        "answer": "With the deli queue already wrapping around the aisle, we should cook pasta instead.",
+        "explain": "用 With + 名詞 + V-ing 取代 Because 子句，能更生動地呈現『眼看排隊人龍已經繞過走道』的現場畫面。"
+      }
+    ],
+    "vocabCloze": [
+      {
+        "sentence": "Shoppers often _____ by the fruit stalls on Saturday mornings to chat with growers.",
+        "answer": "linger",
+        "hint": "v. 流連、逗留"
+      },
+      {
+        "sentence": "The bakery _____ near the park entrance usually sells out of sourdough by nine.",
+        "answer": "stall",
+        "hint": "n. 市集攤位"
+      },
+      {
+        "sentence": "Leaving her phone in her bag helped her _____ a quiet hour at the branch library.",
+        "answer": "savor",
+        "hint": "v. 細細品味"
+      },
+      {
+        "sentence": "At five dollars for a full bag of fresh greens, those bundles are a real _____.",
+        "answer": "bargain",
+        "hint": "n. 便宜貨、划算"
+      },
+      {
+        "sentence": "With only four hours left before the demo, the team did quick _____ on the slide deck.",
+        "answer": "triage",
+        "hint": "n. 緊急分流排序"
+      },
+      {
+        "sentence": "We had to _____ the entire presentation overnight after leadership changed direction.",
+        "answer": "revamp",
+        "hint": "v. 大幅改版、翻新"
+      },
+      {
+        "sentence": "The utility company added a peak _____ after our winter power usage rose sharply.",
+        "answer": "surcharge",
+        "hint": "n. 附加費"
+      },
+      {
+        "sentence": "Please request an _____ bill at the front desk so accounting can approve the claim.",
+        "answer": "itemized",
+        "hint": "adj. 逐項列明的"
+      },
+      {
+        "sentence": "Growing public _____ has forced tech firms to explain how user data is handled.",
+        "answer": "skepticism",
+        "hint": "n. 懷疑態度"
+      },
+      {
+        "sentence": "Relying on one overseas supplier can leave local budgets _____ to sudden shortfalls.",
+        "answer": "vulnerable",
+        "hint": "adj. 易受衝擊的"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Slow Aisles, Full Baskets: The Quiet Trade-Off of Weekend Markets and Local Libraries",
+        "items": [
+          {
+            "q": "Why does the writer mention the farmers' market's single card reader in paragraph 3?",
+            "options": [
+              "A. To show that vendors refuse to accept digital payments",
+              "B. To illustrate a practical downside of the slow weekend routine",
+              "C. To argue that shoppers should arrive after nine o'clock",
+              "D. To criticize local markets for charging higher prices"
+            ],
+            "answer": "B. To illustrate a practical downside of the slow weekend routine",
+            "evidence": "the single card reader frequently stalls the whole line.",
+            "explain": "第三段先點出慢步調的缺點（obvious flaw），接著舉麵包早賣完與唯一刷卡機拖慢隊伍為例，說明實際的不便之處。"
+          },
+          {
+            "q": "What contrast does the writer draw in paragraph 2?",
+            "options": [
+              "A. Libraries have better coffee than trendy neighborhood cafes.",
+              "B. Reading paper magazines feels calmer than managing endless browser tabs.",
+              "C. Library chairs are newer and more comfortable than cafe seating.",
+              "D. Weekend visitors borrow more novels than weekday commuters."
+            ],
+            "answer": "B. Reading paper magazines feels calmer than managing endless browser tabs.",
+            "evidence": "Rather than scrolling through an endless backlog of unread tabs, visitors flip through paper magazines and actually savor a quiet hour.",
+            "explain": "第二段對比滑不完的未讀網頁分頁與翻閱紙本雜誌的安靜時光，凸顯圖書館帶來的喘息感。"
+          },
+          {
+            "q": "What is the writer's overall attitude toward weekend markets and local libraries?",
+            "options": [
+              "A. They are outdated habits that waste valuable weekend hours.",
+              "B. They are always faster and cheaper than online alternatives.",
+              "C. Their minor inconveniences are a worthwhile price for a calmer weekend.",
+              "D. They should adopt instant delivery systems to keep regulars happy."
+            ],
+            "answer": "C. Their minor inconveniences are a worthwhile price for a calmer weekend.",
+            "evidence": "For most regulars, trading half an hour of efficiency for a calmer weekend remains a deal worth taking.",
+            "explain": "結尾承認網購與電子書在速度上完勝，但認為拿半小時效率換更平靜的週末依然值得。"
+          }
+        ]
+      },
+      {
+        "title": "Cheaper Models, Cautious Firms: The Paradox Behind Slow AI Adoption",
+        "items": [
+          {
+            "q": "More than half of the US firms currently using AI have integrated it across all major business functions.",
+            "options": [
+              "A. TRUE",
+              "B. FALSE",
+              "C. NOT GIVEN"
+            ],
+            "answer": "B. FALSE",
+            "evidence": "37 percent deploy them minimally, while just 4 percent integrate them in a comprehensive way across business functions.",
+            "explain": "原文指出已導入 AI 的企業中只有 4% 跨部門全面整合，37% 僅極度有限使用，與題幹『超過一半』直接矛盾，故為 FALSE。"
+          },
+          {
+            "q": "According to paragraph 2, why do cheaper AI models fail to guarantee lower operating costs?",
+            "options": [
+              "A. Software vendors regularly double their fees after six months.",
+              "B. Unreliable automated outputs still require costly human checking.",
+              "C. Most managers prefer Japanese models over American ones.",
+              "D. Employees refuse to attend formal training workshops."
+            ],
+            "answer": "B. Unreliable automated outputs still require costly human checking.",
+            "evidence": "Many managers find automated outputs too inconsistent to trust without expensive human review, which quietly erases the promised savings.",
+            "explain": "第二段說明因自動化產出不穩定，仍需昂貴的人工覆核，反而吃掉原本宣稱省下的成本。"
+          },
+          {
+            "q": "What fiscal concern is highlighted in the final paragraph?",
+            "options": [
+              "A. Governments are spending too much money subsidizing local startups.",
+              "B. Public budgets could lose tax revenue if profits move abroad while wage taxes fall.",
+              "C. Sticker prices for consumer electronics are rising faster than inflation.",
+              "D. Britain plans to ban foreign software vendors by 2036."
+            ],
+            "answer": "B. Public budgets could lose tax revenue if profits move abroad while wage taxes fall.",
+            "evidence": "If foreign software vendors capture the profits while domestic payroll taxes shrink, cheaper algorithms may prove far more expensive for society than their sticker price suggests.",
+            "explain": "末段指出若利潤流向海外軟體商、國內薪資稅基萎縮，英國公共財政在 2036 年前可能面臨 1100 億英鎊缺口。"
+          }
+        ]
+      }
+    ]
+  }
+}

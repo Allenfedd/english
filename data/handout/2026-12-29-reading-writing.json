@@ -1,0 +1,1728 @@
+{
+  "title": "英文讀寫教練講義（高階精編版）",
+  "date": "2026-12-29",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "今日為平日 4+1 雙時事讀寫精編：主線聚焦美國 AI 晶片出口管制背後的供應鏈隱藏代價，副線探討旅遊寫作從「推銷秘境」轉向「勸世護生態」的兩難與止血。支援視讀斷句、遮罩複習、MS Edge 英文導讀與 NotebookLM 週考。",
+  "reviewWordsBanner": [
+    "pivotal",
+    "compensate for",
+    "comprehensive",
+    "mitigate",
+    "dilute",
+    "unhurried",
+    "straightforward"
+  ],
+  "dailyRoute": "PART 01 掃過 G26／G01 公式 → PART 03 挑 1 篇開視讀斷句＋跟讀 2 句 X-Ray → 文末寫作微輸出寫 2 句；附錄留到週末總複習。",
+  "topWeapons": [
+    {
+      "label": "同位語壓縮",
+      "content": "top-tier processors, <mark>a pivotal resource that powers</mark> cloud labs",
+      "tip": "想補背景又不想拖著 which are 時，逗號後直接貼名詞片語最俐落。"
+    },
+    {
+      "label": "雙難收束句",
+      "content": "<mark>choosing between A and B remains an unresolved trade-off</mark>",
+      "tip": "遇到兩全難題不喊口號，這句直接當評論與雅思結尾。"
+    },
+    {
+      "label": "止血動詞",
+      "content": "helps <mark>mitigate the worst spikes</mark> rather than eliminate them",
+      "tip": "問題無法 100% 根治時，用 mitigate 比 solve 更誠實精準。"
+    }
+  ],
+  "grammar": [
+    {
+      "code": "G01",
+      "name": "五大基本骨架與受詞補語",
+      "tier": "★必學",
+      "level": "B1–B2",
+      "formula": "S + make/let/have + O + V（原形）｜S + teach/tell + 人 + that 子句",
+      "logic": "五大句型裡最容易踩雷的是 S+V+O+OC（使役或雙賓）：make/let/have 加受詞後接原形動詞，不加 to；連綴動詞 look/seem 後面接形容詞補語，不接副詞。 判斷關鍵在於問自己：受詞後面是在「補述動作」還是「補述狀態」，就能一秒避開多加 to 或誤用副詞。",
+      "whyNeed": "寫作與閱讀常卡在「讓某人做某事」「讓某物看起來如何」的句子骨架，搞錯補語詞性會讓整個句子瞬間露餡。",
+      "whyImportant": "屬於多益 Part 5 語法判斷與雅思 Task 2 論說句型的常見基礎考點，同時也是讀懂新聞評論長句的底層座標。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "Good lighting <mark>made the tiny flat look bright</mark> right away.",
+          "zh": "好採光讓那間小套房立刻看起來明亮許多。"
+        },
+        {
+          "scene": "職場",
+          "en": "The manager <mark>had the team revise</mark> the shipping memo before noon.",
+          "zh": "主管請團隊在中午前把出貨備忘錄改好。"
+        },
+        {
+          "scene": "學術",
+          "en": "Long-term data <mark>teaches policymakers that prevention costs</mark> less than repair.",
+          "zh": "長期數據讓政策制定者明白，預防成本遠低於事後補救。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Glossy magazines made the quiet bay to look empty on weekends.",
+          "right": "Glossy magazines made the quiet bay look empty on weekends.",
+          "blindspot": "主動語態的使役動詞 make + 受詞後固定接原形動詞，不可多加 to（被動語態 be made to V 才需要還原 to）。"
+        },
+        {
+          "wrong": "Clear signs teach visitors about that the trail closes at dusk.",
+          "right": "Clear signs teach visitors that the trail closes at dusk.",
+          "blindspot": "teach 後面先接人再直接接 that 名詞子句當直接受詞，中間不要多塞 about 或 to。"
+        }
+      ],
+      "blind": "最容易把「看起來如何」寫成副詞（look effortlessly）；記住 look / seem / remain 都是連綴動詞，後面一律接形容詞。",
+      "mnemonic": "使役不加 to，連綴後接形容詞",
+      "compareWith": "📖 精讀 2 首句：Glossy travel magazines made every remote bay look effortless and empty."
+    },
+    {
+      "code": "G03",
+      "name": "完成式時間軸 (have/had + p.p.)",
+      "tier": "★必學",
+      "level": "B1–B2",
+      "formula": "By the time + S + V-ed, S + had already + p.p.",
+      "logic": "完成式用來拉開兩件事的先後順序：站在過去某時間點回頭看「更早就完成的事」，要用過去完成式 had + p.p.，不能把兩個動作全擠在一般過去式。 中文靠「早就、已經」這幾個字區分先後，英文卻強制靠動詞時態變化把兩條時間線拉開。",
+      "whyNeed": "只要句中有「打開系統時發現早已取消」「匯款前已被標記」這類回溯情境，不用 had + p.p. 就會讓聽者誤會順序。",
+      "whyImportant": "在商業書信回溯事件與多益聽力／文法題中都是高頻陷阱，一眼看出誰先發生就能直接鎖定正解。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "When we reached the bakery, the last loaf <mark>had already sold out</mark>.",
+          "zh": "我們抵達麵包店時，最後一條麵包早就賣完了。"
+        },
+        {
+          "scene": "職場",
+          "en": "By the time the client called back, our team <mark>had flagged the delay</mark>.",
+          "zh": "客戶回電時，我們團隊早已經標記好延遲狀況了。"
+        },
+        {
+          "scene": "學術",
+          "en": "Before the policy took effect, researchers <mark>had warned</mark> of rising supply costs.",
+          "zh": "政策生效之前，研究人員早就針對供應成本上升發出警告。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "By the time Sam wired the funds, the vendor has flagged the order.",
+          "right": "By the time Sam wired the money, the distributor had already flagged the order.",
+          "blindspot": "基準點 wired 是過去式，比過去更早的動作必須用過去完成式 had + p.p.，不可用現在完成式 has。"
+        },
+        {
+          "wrong": "When I opened the email, they already cancel our Tuesday delivery.",
+          "right": "When I opened the portal, the vendor had already cancelled our Tuesday delivery.",
+          "blindspot": "不只漏掉 had，還漏掉過去分詞變化，容易讓整句時間軸直接塌陷。"
+        }
+      ],
+      "blind": "看見 already 或 just 就反射用現在完成式，忽略了後面有沒有過去時間基準點（如 By the time + V-ed）。",
+      "mnemonic": "過去的過去，一律 had + p.p.",
+      "compareWith": "🎧 精聽 L1 s3：our distributor had already flagged the shipment before Sam even sent his bank transfer."
+    },
+    {
+      "code": "G24",
+      "name": "口語自然省略與話語標記",
+      "tier": "☆加分",
+      "level": "B2",
+      "formula": "(Do you) Fancy + V-ing? ｜ (It) Works smoothly for everyone.",
+      "logic": "母語者在輕鬆對話裡會自然省掉句首明顯的主詞或助動詞（如 Do you、It），把節奏壓短；但這只限口語聊天，正式寫作與雅思論文仍須補回完整主詞。 懂得「何時可以省、何時必須補齊」，才能既聽懂母語者連珠炮的聊天節奏，又不在正式寫作裡扣分。",
+      "whyNeed": "聽力測驗或真實對話常突然聽到 Fancy splitting...? 或 Sounds good!，抓不準省略的主詞與助動詞容易當場漏拍。",
+      "whyImportant": "區分口語與正式語域是邁向高階寫作與自然口說的分水嶺，避免把聊天短句直接搬進報告或合約。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>Fancy grabbing</mark> a quick bowl of ramen after the film?",
+          "zh": "看完電影要不要順便去吃碗拉麵？"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Sounds like a plan</mark>—I will circulate the draft before five.",
+          "zh": "聽起來不錯——我五點前把草稿寄給大家。"
+        },
+        {
+          "scene": "學術",
+          "en": "In formal reports, write: <mark>It works effectively</mark> for small rural clinics.",
+          "zh": "正式報告中須補回主詞：它對偏鄉小型診所運作得很有效。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Fancy to grab a coffee before our train?",
+          "right": "Fancy grabbing a quick coffee before we head down to the platform?",
+          "blindspot": "英式口語省略 Do you 的 Fancy 後面固定接動名詞 V-ing，不可套用 Want to V 的習慣。"
+        },
+        {
+          "wrong": "Works smoothly for everyone, as stated in this formal contract memo.",
+          "right": "It works smoothly for everyone, so let's keep it in our formal contract memo.",
+          "blindspot": "省掉主詞 It 只適合輕鬆口語，放進正式商業備忘錄或學術寫作會被判為不完整句。"
+        }
+      ],
+      "blind": "把英式口語的 Fancy 誤當形容詞「花俏的」；在句首直接接 V-ing 時，意思等同 Do you want to...（要不要……）。",
+      "mnemonic": "聊天可省頭，正式寫作要補齊",
+      "compareWith": "🎧 精聽 L2 s1：Fancy splitting a croissant before our train?"
+    },
+    {
+      "code": "G26",
+      "name": "同位語與同位語子句",
+      "tier": "★必學",
+      "level": "B2–C1",
+      "formula": "N, a + adj. + N｜the fact that + S + V（完整子句）",
+      "logic": "英文寫作不愛一直開新句子解釋名詞，而是用逗號加同位語名詞片語，直接幫前詞補貼標籤；若要打包「整件事」當主詞或受詞，就用 the fact that + 完整子句當外殼。 同位語讓句子密度高卻不臃腫，特別適合在新聞摘要、專題評論與雅思寫作中補充關鍵背景。",
+      "whyNeed": "寫作若每補充一個資訊就開新句（It is a...），整段會顯得碎片化又重複；學會壓縮同位語能立刻拉高流暢度。",
+      "whyImportant": "在今日精讀 1 與微短劇 D1 皆為主攻結構，也是閱讀長難句時辨識「誰是主幹、誰是貼標籤補充」的核心利器。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "We booked an overnight ferry, <mark>a slower option</mark> that saved a hotel bill.",
+          "zh": "我們訂了過夜渡輪，這個較慢的選擇省了一晚住宿費。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>The fact that budgets froze twice</mark> left designers waiting for approval.",
+          "zh": "預算凍結了兩次這件事，讓設計師只能乾等核准。"
+        },
+        {
+          "scene": "學術",
+          "en": "Lawmakers reviewed <mark>the claim that stricter caps</mark> would slow clean-energy research.",
+          "zh": "議員審查了「更嚴格上限會拖慢綠能研究」這項說法。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "The new bill targets top processors, it is a pivotal resource for labs.",
+          "right": "The new bill targets top processors, a pivotal resource for cloud labs.",
+          "blindspot": "逗號不能黏接兩個完整子句（comma splice）；拿掉 it is，直接用名詞片語當同位語即可。"
+        },
+        {
+          "wrong": "Rules keep shifting leaves engineers planning in the dark.",
+          "right": "The fact that rules keep shifting leaves engineers planning in the dark.",
+          "blindspot": "中文可直接把整句話拿去當主詞，英文必須套上 the fact that 這個名詞外殼才合法。"
+        }
+      ],
+      "blind": "常把 the fact that 誤換成 the fact which；記得同位語子句後面已是完整句子，that 只負責連接，不能換成 which。",
+      "mnemonic": "名詞後貼標籤，整句打包加 fact that",
+      "compareWith": "📖 精讀 1 第三段：the fact that rules keep shifting leaves engineers planning in the dark."
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常口語高頻",
+      "words": [
+        {
+          "word": "restrict",
+          "tier": "★必學",
+          "meta": "v. · B1 · 通用",
+          "sourceTag": "📖 精讀 1",
+          "zh": "限制、約束",
+          "def": "透過規定或條件縮小範圍、限制數量或資格（不是完全禁止）。",
+          "colloc": "restrict access / exports",
+          "syn": "limit / curb",
+          "family": [
+            "restriction (n.) 限制規定",
+            "restrict access to 限制進入／使用"
+          ],
+          "ex": "The city plans to <mark>restrict</mark> overnight parking near the harbour.",
+          "exZh": "市府計畫限制港邊的過夜停車。",
+          "upgradeFrom": "stop a little",
+          "confusables": [
+            {
+              "word": "ban",
+              "diff_zh": "restrict 是設條件或限量，還有空間；ban 是全面禁止。只是提高門檻而非禁絕時，用 restrict 才精準。",
+              "wrong_en": "The bill bans exports for companies without special licences.",
+              "right_en": "The bill restricts exports to companies with special licences."
+            }
+          ]
+        },
+        {
+          "word": "caution",
+          "tier": "★必學",
+          "meta": "n. · B1 · 通用",
+          "sourceTag": "📖 精讀 2",
+          "zh": "謹慎、小心",
+          "def": "在有風險或不確定情況下保持謹慎，常用於官方提醒或編輯建議。",
+          "colloc": "exercise caution / advise caution",
+          "syn": "care / prudence",
+          "family": [
+            "cautious (adj.) 謹慎小心的",
+            "advise / exercise caution 建議／保持謹慎"
+          ],
+          "ex": "Rangers urged hikers to exercise <mark>caution</mark> along the icy ridge.",
+          "exZh": "巡山員呼籲登山客沿著結冰山脊行走時務必小心。"
+        },
+        {
+          "word": "premium",
+          "tier": "★必學",
+          "meta": "n. · B1 · 通用",
+          "sourceTag": "🎭 短劇 D1",
+          "zh": "溢價、額外加價",
+          "def": "比平常市價多付的「溢價／額外加價」，常見於限量、稀有或搶手商品。",
+          "colloc": "pay a premium for",
+          "syn": "extra charge / surcharge（視語境）",
+          "family": [
+            "at a premium 稀缺而昂貴",
+            "pay a premium for 為……多付溢價"
+          ],
+          "ex": "Collectors will pay a <mark>premium</mark> for sealed boxes from the first run.",
+          "exZh": "收藏家願意替首批未拆封的盒子付出一筆溢價。"
+        },
+        {
+          "word": "workaround",
+          "tier": "★必學",
+          "meta": "n. · B1 · 口語",
+          "sourceTag": "🎧 口語延伸",
+          "zh": "權宜解、變通方法",
+          "def": "系統或流程暫時卡住時，用來先頂著用的「權宜解／變通方法」。",
+          "colloc": "find a workaround",
+          "syn": "temporary fix / stopgap",
+          "family": [
+            "find a workaround 找到變通方法",
+            "quick workaround 臨時救急方案"
+          ],
+          "ex": "When the card reader froze, staff used a quick QR <mark>workaround</mark>.",
+          "exZh": "刷卡機當機時，店員先用 QR 碼當作權宜變通方案。",
+          "upgradeFrom": "temporary trick"
+        }
+      ],
+      "pitfalls": [
+        {
+          "wrong": "The bill bans exports for firms without licences.",
+          "right": "The bill restricts exports to firms with special licences.",
+          "tip": "只是加設許可門檻而非全面禁止時，用 restrict 才精準，ban 語氣太硬。"
+        },
+        {
+          "wrong": "Let me find a small cheat to bypass the frozen reader.",
+          "right": "Let me find a quick workaround while the reader is down.",
+          "tip": "cheat 帶有作弊負面感；職場或日常講合法的臨時變通解法一律用 workaround。"
+        }
+      ],
+      "nuances": [
+        {
+          "pair": "restrict vs. ban",
+          "diff": "restrict＝設限、限量、縮小資格（還有空間）；ban＝一刀切全面禁止。"
+        },
+        {
+          "pair": "premium vs. fine",
+          "diff": "premium＝為稀有／方便／高品質多付的溢價；fine＝違規被罰的罰款。"
+        }
+      ]
+    },
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "supply chain",
+          "tier": "★必學",
+          "meta": "n. · B1 · 正式",
+          "sourceTag": "📖 精讀 1",
+          "zh": "供應鏈",
+          "def": "從原料、零組件、組裝到配送給終端客戶的完整跨國分工網絡。",
+          "colloc": "global supply chain",
+          "syn": "logistics network（概念較近但範疇較窄）",
+          "family": [
+            "global supply chain 全球供應鏈",
+            "supply chain disruption 供應鏈中斷"
+          ],
+          "ex": "A single factory fire disrupted the global <mark>supply chain</mark> for months.",
+          "exZh": "一場工廠火災就讓全球供應鏈混亂了好幾個月。"
+        },
+        {
+          "word": "bottleneck",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "📖 精讀 1",
+          "zh": "瓶頸、流程卡關點",
+          "def": "流程中像瓶口一樣變窄、導致整體速度拖慢的「卡關點」。",
+          "colloc": "create a bottleneck",
+          "syn": "choke point / hold-up",
+          "family": [
+            "create a bottleneck 造成瓶頸",
+            "ease the bottleneck 緩解卡關"
+          ],
+          "ex": "Manual customs checks created a stubborn <mark>bottleneck</mark> at the port.",
+          "exZh": "人工海關查驗在港口造成了一個難以排除的卡關點。",
+          "upgradeFrom": "big slow problem",
+          "confusables": [
+            {
+              "word": "gridlock",
+              "diff_zh": "bottleneck 指流程某窄口卡住變慢；gridlock 是徹底動彈不得的僵局（常用在交通或政治）。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "enforcement",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 精讀 1",
+          "zh": "執法、法規落實",
+          "def": "把法規、條款或制度真正落實查核的力道，決定規則有沒有效力。",
+          "colloc": "strict enforcement",
+          "syn": "implementation / policing（依正式程度區分）",
+          "family": [
+            "enforce (v.) 執行、強制落實",
+            "strict enforcement 嚴格執法／把關"
+          ],
+          "ex": "New rules mean little without steady <mark>enforcement</mark> on the ground.",
+          "exZh": "如果第一線沒有穩定落實，新規則幾乎沒有意義。"
+        },
+        {
+          "word": "appraise",
+          "tier": "★必學",
+          "meta": "v. · B2 · 正式",
+          "sourceTag": "🎭 短劇 D1",
+          "zh": "鑑定、正式評估價值",
+          "def": "由專業人士或鑑定師正式評估資產、古董、設備或績效的實際價值。",
+          "colloc": "appraise the value of",
+          "syn": "evaluate / assess",
+          "family": [
+            "appraisal (n.) 鑑定、年度績效考核",
+            "appraise the value of 評估……價值"
+          ],
+          "ex": "We hired an independent specialist to <mark>appraise</mark> the family watch.",
+          "exZh": "我們請了一位獨立專家來鑑定那支家傳手錶。",
+          "confusables": [
+            {
+              "word": "estimate",
+              "diff_zh": "estimate 是粗估數字（時間、費用）；appraise 是專業鑑定價值或品質，語氣更正式。",
+              "wrong_en": "Can you appraise how many minutes the bus will take?",
+              "right_en": "Can you estimate how many minutes the bus will take?"
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        {
+          "wrong": "We need to talk about the global supply line.",
+          "right": "We need to address risks in the global supply chain.",
+          "tip": "談電子與製造業分工固定用 supply chain；supply line 多指軍用補給線或實體管線。"
+        },
+        {
+          "wrong": "Can you appraise how many minutes the bus will take?",
+          "right": "Can you estimate how many minutes the bus will take?",
+          "tip": "粗估時間或車資用 estimate；正式請內行判斷價值才用 appraise。"
+        }
+      ],
+      "nuances": [
+        {
+          "pair": "bottleneck vs. gridlock",
+          "diff": "bottleneck＝某一個環節變窄卡住、整體變慢；gridlock＝徹底停擺、動彈不得。"
+        },
+        {
+          "pair": "appraise vs. estimate",
+          "diff": "appraise＝專業鑑定價值或表現（較正式）；estimate＝日常推算時間、數量或費用。"
+        }
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "overtourism",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "📖 精讀 2",
+          "zh": "過度旅遊",
+          "def": "遊客量超過當地基礎建設、居民生活與生態承載極限的失控觀光現象。",
+          "colloc": "tackle overtourism",
+          "syn": "excessive tourism",
+          "family": [
+            "tackle overtourism 處理過度旅遊",
+            "signs of overtourism 過度旅遊警訊"
+          ],
+          "ex": "Island councils are debating tourist caps to slow down <mark>overtourism</mark>.",
+          "exZh": "海島議會正在討論旅客人數上限，以減緩過度旅遊。",
+          "confusables": [
+            {
+              "word": "mass tourism",
+              "diff_zh": "mass tourism 中性描述大眾觀光；overtourism 帶負面語氣，指人潮超出當地負荷。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "ecosystem",
+          "tier": "★必學",
+          "meta": "n. · B1 · 通用",
+          "sourceTag": "📖 精讀 2",
+          "zh": "生態系",
+          "def": "特定區域內所有生物與環境彼此依賴、交互作用的整體運作系統。",
+          "colloc": "fragile ecosystem",
+          "syn": "ecological network",
+          "family": [
+            "fragile ecosystem 脆弱生態系",
+            "startup ecosystem 新創生態圈（引申）"
+          ],
+          "ex": "Warm sea water puts the entire reef <mark>ecosystem</mark> under stress.",
+          "exZh": "海水升溫讓整片珊瑚礁生態系承受壓力。",
+          "confusables": [
+            {
+              "word": "habitat",
+              "diff_zh": "habitat 專指「某一種動植物居住的自然棲地」；ecosystem 範圍較大，指生物與周遭環境彼此互動運作的整體系統。",
+              "wrong_en": "Polar bears lost their icy ecosystem last summer.",
+              "right_en": "Polar bears lost their icy habitat last summer."
+            }
+          ]
+        },
+        {
+          "word": "stewardship",
+          "tier": "☆加分",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "📖 精讀 2",
+          "zh": "守護、負責任的照護與管理",
+          "def": "帶著長期責任感，像管家般妥善照護並傳承自然環境或公共資源。",
+          "colloc": "environmental stewardship",
+          "syn": "responsible care / guardianship",
+          "family": [
+            "environmental stewardship 環境守護",
+            "steward (n.) 管理員、守護者"
+          ],
+          "ex": "Local volunteers treat trail repairs as a form of environmental <mark>stewardship</mark>.",
+          "exZh": "當地志工把修護步道視為一種環境守護責任。",
+          "upgradeFrom": "taking care of"
+        },
+        {
+          "word": "provenance",
+          "tier": "☆加分",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "🎭 短劇 D1",
+          "zh": "來源證明、出處紀錄",
+          "def": "藝術品、古董或高價設備從製造到轉手的完整來源與真偽紀錄。",
+          "colloc": "documented provenance",
+          "syn": "origin / documented history",
+          "family": [
+            "documented provenance 有文件佐證的出處",
+            "verify provenance 核對來源紀錄"
+          ],
+          "ex": "Buyers rarely bid high on antiques without documented <mark>provenance</mark>.",
+          "exZh": "沒有完整出處證明的古董，買家很少願意出高價。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "wrong": "Polar bears lost their icy ecosystem last summer.",
+          "right": "Polar bears lost their icy habitat last summer.",
+          "tip": "指某一種動物居住的特定棲息環境時，用 habitat 比 ecosystem 更貼切。"
+        },
+        {
+          "wrong": "Too much tourism hype hurts local living very badly.",
+          "right": "Unchecked overtourism puts heavy strain on local residents.",
+          "tip": "雅思寫作直接用 overtourism + put strain on，一句就能取代鬆散的口語敘述。"
+        }
+      ],
+      "nuances": [
+        {
+          "pair": "overtourism vs. mass tourism",
+          "diff": "mass tourism＝中性指大眾觀光產業；overtourism＝明確批評人潮已超出承載負荷。"
+        },
+        {
+          "pair": "stewardship vs. protection",
+          "diff": "protection＝保護免受傷害；stewardship＝更強調長期的管理、責任與永續傳承。"
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Tighter Rules on AI Chips: The Hidden Bill Behind Export Controls",
+      "meta": [
+        "軌跡：DAILY（科技財經雜誌風格）",
+        "等級：B1（約 300 字）｜目標文法：G26 同位語與同位語子句",
+        "張力引擎：看不見的隱藏代價（invisible_cost）",
+        "結尾定位：無標準答案的兩難（unresolved_dilemma）"
+      ],
+      "structureFormula": "法案放行生效 → 國安理由 vs. 供應鏈卡關 → 降階晶片短期止痛卻規劃摸黑 → 安全與創新無解兩難",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "十二月下旬，美國國會通過了一項更嚴格的法案，進一步限制高階 AI 晶片出口。總統川普表示，他不會親筆簽署，但會放行讓這項法案自動生效。新規鎖定的是最頂級的處理器，也就是撐起現代雲端實驗室與機器人產業的關鍵資源。這項法案不僅管到大型資料中心用的晶片，也涵蓋負責在矽晶圓上蝕刻微小電路的精密設備。",
+          "sentences": [
+            {
+              "chunks": [
+                "Late this December,",
+                "US lawmakers passed a stricter bill",
+                "to restrict exports of advanced AI chips."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "President Donald Trump said",
+                "he would let the measure become law",
+                "without his signature."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "The new rule targets top-tier processors,",
+                "a pivotal resource",
+                "that powers modern cloud labs and robotics."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "The bill covers chips built for large data centers",
+                "as well as precision tools",
+                "that etch tiny circuits onto silicon wafers."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "支持者認為，嚴格執行出口管制能拖慢競爭對手的軍事系統發展，並守住國家安全。但這項法案也替全球供應鏈帶來一筆看不見的代價，大型晶片廠與設備製造商都得面對突然凍結的訂單，以及接連不斷的法務審查。就連歐洲的一些小型大學也反映，等著拿獲准進口的伺服器，已經出現越來越嚴重的卡關。歐亞兩地的供應商現在得先多花好幾週查驗最終用戶紀錄，才敢把貨箱送上飛機。",
+          "sentences": [
+            {
+              "chunks": [
+                "Supporters argue",
+                "that tight enforcement slows down rival military systems",
+                "and protects national security."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Yet the bill carries an invisible cost",
+                "across the global supply chain,"
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "as major chipmakers and tool builders",
+                "face sudden order freezes and fresh legal reviews."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Even small universities in Europe",
+                "report a growing bottleneck",
+                "when they wait for approved servers."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Suppliers in Europe and Asia",
+                "now spend extra weeks checking end-user records",
+                "before loading a single crate onto a plane."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "為了彌補少掉的海外營收，有些硬體廠乾脆替受限市場重新設計規格降階的晶片。這招短期內勉強有用，但「規則一直變」這件事，卻讓工程團隊像摸黑做規劃一樣無所適從。每多一道合規審查，原本幾天就能跑完的專案，動不動就被拖慢好幾週。現金水位較低的新創感受更痛，因為等貨期間閒著的工程師，每個月照樣得發薪水。甚至有創辦人乾脆把測試搬到海外租用的雲端叢集去跑，只求專案不要延誤。",
+          "sentences": [
+            {
+              "chunks": [
+                "To compensate for lost overseas sales,",
+                "some hardware firms try",
+                "to redesign weaker chips for restricted markets."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "That strategy works for a short time,",
+                "the fact that rules keep shifting",
+                "leaves engineers planning in the dark."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Every extra compliance check adds weeks",
+                "to projects that used to move in days."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Startups with small cash reserves feel that delay harder",
+                "because idle engineers still need paychecks every month."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Some founders have even shifted test runs",
+                "to rented cloud clusters abroad",
+                "just to stay on schedule."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "說到底，這場爭論並沒有誰能輕鬆全贏。築高門檻或許能換到當下的安全感，但放寬取得才能加快研究腳步、壓低硬體成本。對夾在中間的企業而言，要在「安全控管」與「開放創新」之間取捨，始終是一道無解的兩難。在監管機構敲定清楚且長久的標準之前，硬體團隊只能繼續在安全顧慮與落後代價之間硬撐平衡。",
+          "sentences": [
+            {
+              "chunks": [
+                "In the end, the debate leaves leaders",
+                "with no easy win."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Stronger barriers may buy safety today,",
+                "while wider access speeds up research",
+                "and lowers hardware bills."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "For companies caught in the middle,",
+                "choosing between security and open progress",
+                "remains an unresolved trade-off."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Until regulators agree on clear, lasting standards,",
+                "hardware teams will keep balancing safety warnings",
+                "against the cost of moving too slowly."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "The new rule targets top-tier processors, a pivotal resource that powers modern cloud labs and robotics.",
+          "formula": "S + V + O, a + adj. + N + that-clause",
+          "trunk": "The new rule targets top-tier processors.",
+          "blocks": [
+            "The new rule targets top-tier processors,",
+            "a pivotal resource",
+            "that powers modern cloud labs and robotics."
+          ],
+          "steps": [
+            "Step 1｜基礎句：The new rule targets top processors. These processors help modern cloud labs run.",
+            "Step 2｜進階句：The new rule targets top processors, <mark>which are a key resource</mark> for modern cloud labs.",
+            "Step 3｜高階完整版：The new rule targets top-tier processors, <mark>a pivotal resource that powers</mark> modern cloud labs and robotics."
+          ],
+          "stepNotes": [
+            "兩句拆散講，processors 重複出現兩次，節奏偏碎。",
+            "用 which 非限定關代合併句子，減少重複並建立主從關係。",
+            "再省掉 which are 壓成同位語名詞片語，動詞 upgraded 成 powers，畫面感更強。"
+          ],
+          "upgradeSteps": [
+            "① 把兩句拆散的短句合併成 which 非限定關代，減少重複字",
+            "② 省掉 which are 直接壓成同位語名詞片語，再用 that 帶出功能畫面"
+          ],
+          "wordOrderRestore": "中文會先說「這項撐起雲端實驗室的關鍵資源」，英文則先講完「頂級處理器」，再於逗號後補貼標籤。",
+          "logic": "原本把「目標是頂級處理器」與「它是關鍵資源」分兩句講；換成逗號＋同位語名詞片語後，直接像貼標籤一樣附掛在後面。這樣讀起來資訊緊湊、不用一直重複主詞，新聞評論感立刻出來。",
+          "avoid": "✗ The rule targets top processors, it is a pivotal resource → ✓ The rule targets top processors, a pivotal resource（逗號黏接兩完整句是大忌，拿掉 it is 才道地）",
+          "blind": "最容易看錯的地方是把逗號後面的名詞片語誤當新主詞；一秒驗證法：試著遮住逗號後那段，主幹仍完整通順就是同位語（✗ , it is a resource vs. ✓ , a resource）。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "The city chose a coastal tram, <mark>a quiet option that links</mark> both harbours.",
+              "zh": "市府選了海岸輕軌，這項安靜的選擇串起了兩座港口。",
+              "tip": "先講主幹名詞，逗號後用 a + 形容詞 + 名詞 + that 補貼功能標籤。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "We kept the manual checklist, <mark>a low-cost safeguard that prevents</mark> billing mistakes.",
+              "zh": "我們保留了手動檢查表，這個低成本防線能避免帳單出錯。",
+              "tip": "寫提案說明工具價值時，套用這組同位語最俐落。"
+            }
+          ]
+        },
+        {
+          "sentence": "That strategy works for a short time, the fact that rules keep shifting leaves engineers planning in the dark.",
+          "formula": "the fact that + S + V + leave + O + V-ing",
+          "trunk": "The fact leaves engineers planning in the dark.",
+          "blocks": [
+            "That strategy works for a short time,",
+            "the fact that rules keep shifting",
+            "leaves engineers planning in the dark."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Rules keep changing. So engineers must plan without clear information.",
+            "Step 2｜進階句：<mark>Because rules keep changing,</mark> engineers have to plan without clear information.",
+            "Step 3｜高階完整版：That strategy works for a short time, <mark>the fact that rules keep shifting leaves engineers planning in the dark.</mark>"
+          ],
+          "stepNotes": [
+            "兩句獨立短句，只有簡單轉折詞 So，語氣平鋪直敘。",
+            "用 Because 子句把因果鎖緊，但仍是一般說明口吻。",
+            "改用 the fact that 當主詞外殼，接 leaves + 人 + V-ing 與慣用語 in the dark，焦慮與無奈感立刻立體。"
+          ],
+          "upgradeSteps": [
+            "① 先用 Because 把兩句接出因果關係，建立邏輯主軸",
+            "② 再把整件事打包成 the fact that... 當主詞，搭 leaves + 受詞 + V-ing 增加張力"
+          ],
+          "wordOrderRestore": "中文把「規則一直變這件事」直接放主詞；英文在中間多塞一個 the fact that 當外殼，文法才能合法。",
+          "logic": "原本是單純的「因為 A 所以 B」；換成 the fact that + 子句當主詞後，整個變動本身變成施壓的角色，再配 leaves + 人 + V-ing。這讓句子不只交代原因，更生動傳達「被迫卡住、邊猜邊走」的評論視角。",
+          "avoid": "✗ Rules keep shifting leaves engineers blind → ✓ The fact that rules keep shifting leaves engineers planning in the dark（別漏掉名詞外殼 the fact that）",
+          "blind": "容易誤以為 leaves 在這裡是「離開」；一秒驗證法：只要看到 leaves + 人 + 形容詞／V-ing，一律翻成「讓某人處於……狀態」（✗ leaves him stay vs. ✓ leaves him waiting）。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>The fact that trains stop early leaves</mark> night workers scrambling for cabs.",
+              "zh": "末班車很早停駛這件事，讓大夜班人員得趕著搶計程車。",
+              "tip": "遇到無奈的制度問題，直接套用 The fact that + 問題 + leaves + 受害者 + V-ing。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>The fact that budgets froze twice leaves</mark> designers waiting for approval.",
+              "zh": "預算凍結兩次這件事，讓設計師只能乾等核准。",
+              "tip": "用在進度回報或說明延誤原因時既客觀又有力。"
+            }
+          ]
+        },
+        {
+          "sentence": "For companies caught in the middle, choosing between security and open progress remains an unresolved trade-off.",
+          "formula": "For + N, V-ing between A and B remains + N",
+          "trunk": "Choosing remains an unresolved trade-off.",
+          "blocks": [
+            "For companies caught in the middle,",
+            "choosing between security and open progress",
+            "remains an unresolved trade-off."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Companies are in the middle. They must choose between security and progress. It is hard.",
+            "Step 2｜進階句：<mark>For companies in the middle, it is hard to choose</mark> between security and open progress.",
+            "Step 3｜高階完整版：For companies caught in the middle, <mark>choosing between security and open progress remains an unresolved trade-off.</mark>"
+          ],
+          "stepNotes": [
+            "切成三句超短句，結尾只用 It is hard，顯得過於平淡。",
+            "用 For + 對象與虛主詞 It is hard to 收攏，句子變整齊了。",
+            "把 V-ing 片語拉回主詞位置，並用 remains an unresolved trade-off 精準點出兩難。"
+          ],
+          "upgradeSteps": [
+            "① 先把地點與對象收進 For companies in the middle 介系詞片語",
+            "② 再把 Choosing... 拉到主詞位置，並用 remains an unresolved trade-off 取代平淡的 is hard"
+          ],
+          "wordOrderRestore": "與中文「對夾在中間的公司來說，選 A 還是選 B 仍是無解難題」的語序幾乎一致，直接套用很順手。",
+          "logic": "原本重複使用簡單的 be 動詞收尾；換成動名詞片語當主詞搭配 remains an unresolved trade-off，就能不靠情緒字眼、冷靜俐落地總結兩個價值的拉扯。這在社論與雅思結尾格外耐看。",
+          "avoid": "✗ Choosing between A and B are still hard → ✓ Choosing between A and B remains an unresolved trade-off（動名詞片語當主詞視為單數，動詞要配單數 remains）",
+          "blind": "看到 security and open progress 兩個名詞就誤配複數動詞 are；一秒驗證法：真正的主詞是開頭的單數動作 choosing（✗ choosing ... are vs. ✓ choosing ... remains）。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "For renters in dense cities, <mark>choosing between quiet streets and quick transit remains a trade-off</mark>.",
+              "zh": "對大城市的租屋族來說，要安靜街道還是快速通勤仍是種權衡。",
+              "tip": "討論兩全難題時，用 For + 族群, choosing between A and B remains a trade-off。"
+            },
+            {
+              "tag": "補充｜學術",
+              "en": "For island towns, <mark>choosing between tourism cash and reef health remains an unresolved trade-off</mark>.",
+              "zh": "對海島小鎮而言，要在觀光收入與珊瑚礁健康間取捨仍無定解。",
+              "tip": "放進雅思結論段，能展現不武斷的成熟分析立場。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 2,
+          "prompt_zh": "新規鎖定的是最頂級的處理器，也就是撐起現代雲端實驗室與機器人產業的關鍵資源。",
+          "scaffold_en": "The new rule targets ___, ___ that powers modern cloud labs and robotics.",
+          "answer_en": "The new rule targets top-tier processors, a pivotal resource that powers modern cloud labs and robotics.",
+          "key_chunks": [
+            "top-tier processors",
+            "a pivotal resource"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 10,
+          "prompt_zh": "這招短期內勉強有用，但「規則一直變」這件事，卻讓工程團隊像摸黑做規劃一樣無所適從。",
+          "scaffold_en": "That strategy works for a short time, ___ leaves engineers ___.",
+          "answer_en": "That strategy works for a short time, the fact that rules keep shifting leaves engineers planning in the dark.",
+          "key_chunks": [
+            "the fact that rules keep shifting",
+            "planning in the dark"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 16,
+          "prompt_zh": "對夾在中間的企業而言，要在「安全控管」與「開放創新」之間取捨，始終是一道無解的兩難。",
+          "scaffold_en": null,
+          "answer_en": "For companies caught in the middle, choosing between security and open progress remains an unresolved trade-off.",
+          "key_chunks": [
+            "caught in the middle",
+            "an unresolved trade-off"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "become law without his signature",
+          "target": "take effect automatically",
+          "note": "川普不簽署但放行讓法案自動生效，閱讀題常考此同義替換。"
+        },
+        {
+          "source": "rules keep shifting",
+          "target": "uncertain long-term regulation",
+          "note": "規則一直變造成規劃困難，對應 Q2 正解概念。"
+        },
+        {
+          "source": "unresolved trade-off",
+          "target": "cannot easily maximize both at once",
+          "note": "結尾刻意保留兩難，沒有單一完美答案。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "limit what gets sold abroad",
+          "better": "<mark>restrict exports</mark> of advanced AI chips",
+          "note": "政策收緊固定搭配",
+          "colloc": "restrict exports",
+          "why": "比口語繞圈更精準有力。",
+          "register": "正式評論",
+          "pitfall": "✗ control export things → ✓ restrict exports"
+        },
+        {
+          "plain": "a slow jam in the system",
+          "better": "a <mark>growing bottleneck</mark>",
+          "note": "生動比喻流程卡關",
+          "colloc": "growing bottleneck",
+          "why": "一秒立起「前面寬、這段塞死」畫面。",
+          "register": "通用商務",
+          "pitfall": "✗ a big stuck problem → ✓ a growing bottleneck"
+        },
+        {
+          "plain": "plan without clear updates",
+          "better": "<mark>planning in the dark</mark>",
+          "note": "資訊不足的焦慮感",
+          "colloc": "plan in the dark",
+          "why": "新聞評論高頻慣用語。",
+          "register": "自然書面",
+          "pitfall": "✗ plan in darkness → ✓ plan in the dark"
+        }
+      ],
+      "writingTask": {
+        "mission": "請用 1–2 句評論「政府收緊高階科技出口管制，對研發團隊帶來什麼好處與隱藏代價」。",
+        "b1": "New chip rules may keep a country safer, but they also make small labs wait longer for equipment and spend more money.",
+        "c1": "While stricter export controls may bolster short-term security, <mark>they impose an invisible cost across the global supply chain</mark>, leaving smaller laboratories caught in a <mark>growing bottleneck</mark> with no easy trade-off.",
+        "upgradeTip": "把平淡的 keep safer / wait longer 換成 While 讓步句＋ impose an invisible cost ＋ leaving ... caught in a growing bottleneck，層次立刻跳升。"
+      },
+      "prompt": {
+        "question": "你覺得政府用更嚴格的出口管制守住高階 AI 晶片安全，對企業與研究界來說利大於弊，還是代價太高？",
+        "starter": "I can see why lawmakers tightened those rules, though for smaller firms it creates a serious delay because...",
+        "dailySample": "Tighter rules might keep tech safer. Still, labs end up waiting way too long for chips.",
+        "examSample": "Although stricter export controls may reduce immediate security risks, they impose a serious cost across the <mark>global supply chain</mark>. When compliance checks create a <mark>growing bottleneck</mark>, smaller labs struggle to keep pace, leaving leaders with an awkward trade-off between caution and open progress.",
+        "avoid": "別把「進退兩難」直譯成 go forward hard and back hard，改用 caught in the middle 或 an awkward trade-off。"
+      },
+      "furtherInput": {
+        "source_id": "bbc_news",
+        "search_keywords": "US AI chip export controls semiconductor supply chain",
+        "why_zh": "可順手對照 BBC 或 Reuters 最新報導，看看美中半導體管制對歐洲與亞洲設備商的實際衝擊。"
+      }
+    },
+    {
+      "id": "r2",
+      "title": "From Postcard Hype to Caution: Why Travel Writers Are Turning Protective",
+      "meta": [
+        "軌跡：IELTS（評論型非文學散文）",
+        "等級：B2（約 400 字）｜目標文法：G01 五大基本骨架與受詞補語",
+        "張力引擎：第三人夾心餅乾（third_party_squeeze）",
+        "結尾定位：止血而非雙贏（partial_damage_control）"
+      ],
+      "structureFormula": "雜誌造夢轉向警示 → 觀光局 vs. 生態居民夾擊 → 審核清單／刪座標／延後發稿 → 務實止血勝過爆量點擊",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "幾十年來，光鮮亮麗的旅遊雜誌總把每個偏遠海灣拍得清幽又唾手可得。讀者存下最上相的座標、搶好優惠機票，最後把脆弱的海岸線當成免費遊樂園。不過最近，一股安靜卻明顯的轉向，正在改寫各大旅遊編輯部的寫作語氣。如今許多編輯不再一味鼓吹大家衝一波，反而開始登出關於過度旅遊的直白警告。過去鋪天蓋地的十大必去清單，如今常被直白的評論取代，直接追問脆弱小鎮到底適不適合在旺季開放。",
+          "sentences": [
+            {
+              "chunks": [
+                "For decades, glossy travel magazines made",
+                "every remote bay look effortless and empty."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Readers saved the prettiest coordinates,",
+                "booked discount flights,",
+                "and treated fragile shorelines like open theme parks."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Recently, however, a quieter shift",
+                "has reshaped the tone of major travel desks."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Instead of cheering visitors onward,",
+                "many editors now publish sharp warnings about overtourism."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "In place of endless top-ten lists,",
+                "readers now encounter frank essays",
+                "asking whether a fragile town should even be visited in peak summer."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "這種選題轉向，卻讓不少資深記者卡在尷尬的夾心餅乾位置。一邊是地方觀光局，他們仍希望贊助正向亮眼的專題，讓當地咖啡館與渡輪生意滿檔。另一邊則是生態學家與忍無可忍的居民，拜託記者別再把安靜的秘境放進爆紅清單。只要把一條海岸步道捧得太紅，週末瞬間湧入的車潮就可能毀掉當初吸引讀者的那片生態系。廣告商擔心保守的標題會拉低訂房點擊，地方議會卻抱怨塞爆的巷道早就傷到沙丘與飲用水源。夾在這兩股對立要求中間，旅遊編輯部怎麼寫都很難討好任何一邊。",
+          "sentences": [
+            {
+              "chunks": [
+                "This editorial turn puts veteran journalists",
+                "in an awkward squeeze."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "On one side, regional tourism boards",
+                "still pay for upbeat features",
+                "that keep local cafés and ferries full."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "On the other side, biologists and frustrated residents",
+                "beg reporters to keep quiet spots off viral lists."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Praise a coastal trail too loudly,",
+                "and a sudden wave of weekend cars",
+                "can erode the very ecosystem that drew readers."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Advertisers worry that cautious headlines will trim booking clicks,",
+                "while local councils complain that overcrowded lanes",
+                "already damage dunes and drinking water."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Caught between those opposing demands,",
+                "a single travel desk rarely wins praise from either camp."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "為了頂住這股壓力，有些媒體編輯部現在在點名小鎮之前，會先跑過一份完整的審核清單。記者必須確認當地的供水、垃圾處理與季節性步道，到底撐不撐得住額外湧入的人潮。一旦發現承載力吃緊，作者乾脆拿掉精準 GPS 定位，並特別提醒築巢季與乾旱期的風險。也有些編輯部會把誠實的人潮提醒配上離峰鐵道路線，把消費分散到沒那麼飽和的小地方。還有幾家雜誌乾脆等地方慶典結束才發稿，免得突然湧入的人潮把安靜傳統塞成大型車陣。編輯坦言這些調整會犧牲一點短期流量，但他們認為讀者反而更信任願意講真話、點出承載限制的媒體。",
+          "sentences": [
+            {
+              "chunks": [
+                "To handle that pressure,",
+                "several newsrooms now run a comprehensive checklist",
+                "before naming small towns."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Reporters verify whether water networks,",
+                "waste bins, and seasonal trails",
+                "can absorb extra foot traffic."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "When capacity looks tight,",
+                "writers drop exact GPS pins",
+                "and advise caution around nesting seasons or drought."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Other desks pair honest crowd notes",
+                "with off-peak rail routes",
+                "to steer spending away from saturated landmarks."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Several magazines also delay coverage",
+                "until after a local festival ends,",
+                "preventing a sudden rush from turning a quiet tradition into a traffic jam."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Editors admit these tweaks cost short-term web traffic,",
+                "yet they argue readers increasingly trust outlets",
+                "that speak plainly about real limits."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "沒有人天真到以為光靠編輯把關就能徹底解決大眾旅遊。不過，務實的報導至少能緩和最失控的人潮尖峰，也讓讀者明白，安靜的守護比一張搶眼打卡照更重要。當作者刻意讓脆弱山谷沒那麼好找，媒體寧願先少賺一點今日點擊，也要替明天留住還值得造訪的風景。這種克制或許永遠滿足不了只想衝高點閱的贊助商，卻已是這顆擁擠星球上，紙上報導最務實的止血做法。",
+          "sentences": [
+            {
+              "chunks": [
+                "Nobody pretends that editorial caution alone",
+                "will fully solve mass tourism."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Still, realistic reporting helps mitigate the worst spikes",
+                "and teaches readers that quiet stewardship matters",
+                "more than a lucky snapshot."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "When a writer keeps a fragile valley slightly harder to find,",
+                "the industry accepts smaller clicks today",
+                "so tomorrow still has somewhere worth visiting."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "That restraint may never satisfy sponsors chasing record views,",
+                "yet it remains the most workable form of damage control",
+                "available on the page for a crowded planet."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "For decades, glossy travel magazines made every remote bay look effortless and empty.",
+          "formula": "S + make + O + look + adj.",
+          "trunk": "Glossy travel magazines made every remote bay look effortless and empty.",
+          "blocks": [
+            "For decades, glossy travel magazines made",
+            "every remote bay look effortless and empty."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Travel magazines showed remote bays. They looked easy and empty in the photos.",
+            "Step 2｜進階句：Travel magazines showed remote bays <mark>that looked easy and empty</mark>.",
+            "Step 3｜高階完整版：For decades, glossy travel magazines <mark>made every remote bay look effortless and empty.</mark>"
+          ],
+          "stepNotes": [
+            "兩句拆開寫，缺少媒體「營造錯覺」的立場感。",
+            "用關代合併，句子連貫了，但 showed 仍偏中性。",
+            "改用使役動詞 made + O + look + adj.，直接點破是雜誌把現場拍得太輕鬆美妙。"
+          ],
+          "upgradeSteps": [
+            "① 先把兩句合併成關代修飾，免得主詞重複",
+            "② 再壓縮成使役動詞 made + O + look + adj.，直接點出「雜誌刻意營造的視覺錯覺」"
+          ],
+          "wordOrderRestore": "與中文「雜誌讓海灣看起來空無一人」語序完全一致，記得 look 前絕不加 to。",
+          "logic": "原本只是中性陳述「雜誌展示海灣」；換成 made + 受詞 + look + 形容詞後，立刻帶出「那是精心包裝的畫面、不一定反映真實現場」的微批評角度。閱讀評論文章時抓到 made look 就能判斷作者態度。",
+          "avoid": "✗ Magazines made the bay to look effortlessly → ✓ Magazines made the bay look effortless（make 後原形動詞不加 to，look 後接形容詞不接副詞）",
+          "blind": "容易在主動使役句多加一個 to 或把補語寫成副詞；一秒驗證法：問自己「主動 make 不加 to，look 當連綴接形容詞」（✗ made it to look well vs. ✓ made it look effortless）。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Soft filters <mark>made the crowded café look calm and empty</mark>.",
+              "zh": "柔和濾鏡讓這間擠滿人的咖啡廳看起來平靜又空曠。",
+              "tip": "批評社群照片與現實落差時，套用 X made Y look + 形容詞。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "Her crisp deck <mark>made a messy merger look completely manageable</mark>.",
+              "zh": "她俐落的簡報讓一場混亂的併購案看起來完全可控。",
+              "tip": "稱讚別人表達力強，也能用這組正面使役骨架。"
+            }
+          ]
+        },
+        {
+          "sentence": "Praise a coastal trail too loudly, and a sudden wave of weekend cars can erode the very ecosystem that drew readers.",
+          "formula": "Imperative (V + O), and S + can + V + the very N that...",
+          "trunk": "A sudden wave of weekend cars can erode the very ecosystem.",
+          "blocks": [
+            "Praise a coastal trail too loudly,",
+            "and a sudden wave of weekend cars",
+            "can erode the very ecosystem that drew readers."
+          ],
+          "steps": [
+            "Step 1｜基礎句：If you praise a trail too loudly, cars will come on weekends. They will hurt the ecosystem.",
+            "Step 2｜進階句：<mark>If you praise a coastal trail too loudly,</mark> weekend cars can hurt the ecosystem that readers love.",
+            "Step 3｜高階完整版：<mark>Praise a coastal trail too loudly, and</mark> a sudden wave of weekend cars can erode <mark>the very ecosystem that drew readers.</mark>"
+          ],
+          "stepNotes": [
+            "基本條件與結果分兩句，警示力道比較分散。",
+            "併成 If 條件句，邏輯清楚但語氣仍偏教科書。",
+            "省略 If 改祈使句＋and，再用 the very ecosystem 製造「毀掉當初吸引你的東西」的諷刺反差。"
+          ],
+          "upgradeSteps": [
+            "① 把兩句併成 If 條件句，並用關代點出受影響的對象",
+            "② 把 If you 省略成命令句＋and 提昇雜誌節奏，再用 the very ecosystem 強化諷刺對比"
+          ],
+          "wordOrderRestore": "the very + 名詞在這裡不是「非常」，而是「正是當初的那個……」，專門拿來製造反諷。",
+          "logic": "原本是慢條斯理的 If you... 說明；換成「原形動詞開頭＋, and...」後，閱讀節奏一下子緊湊起來，像專家當面點醒你後果。配上 the very + 名詞更能精準刻劃「自己把好東西毀掉」的雙刃劍。",
+          "avoid": "✗ Praise a trail too loudly, you will hurt it → ✓ Praise a trail too loudly, and cars can erode the very ecosystem（少了 and 會變成錯誤的逗號黏連）",
+          "blind": "看到 the very ecosystem 常誤讀成「很生態系」；一秒驗證法：只要 very 緊接在 the 後面修飾名詞，翻譯成「恰恰是那一個」（✗ very the ecosystem vs. ✓ the very ecosystem）。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Share a quiet beach too loudly, and</mark> tourists will erase <mark>the very calm that drew them</mark>.",
+              "zh": "把安靜海灘分享得太高調，觀光客反而會抹掉當初吸引他們的那份寧靜。",
+              "tip": "談過度曝光的反效果時，祈使句＋and 配 the very N 格外犀利。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>Add too many pop-ups, and</mark> you frustrate <mark>the very buyers you tried to keep</mark>.",
+              "zh": "加太多彈出視窗，反而會惹毛你當初想留住的買家。",
+              "tip": "檢討產品體驗或行銷副作用時可直接套用。"
+            }
+          ]
+        },
+        {
+          "sentence": "Still, realistic reporting helps mitigate the worst spikes and teaches readers that quiet stewardship matters more than a lucky snapshot.",
+          "formula": "S + mitigate + O and teach + 人 + that-clause",
+          "trunk": "Realistic reporting helps mitigate the worst spikes and teaches readers a lesson.",
+          "blocks": [
+            "Still, realistic reporting helps mitigate the worst spikes",
+            "and teaches readers that quiet stewardship matters",
+            "more than a lucky snapshot."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Good reporting reduces big crowds. It also tells readers that protecting nature is important.",
+            "Step 2｜進階句：Realistic reporting <mark>helps reduce the worst crowds and teaches readers that</mark> stewardship matters.",
+            "Step 3｜高階完整版：Still, realistic reporting <mark>helps mitigate the worst spikes and teaches readers that quiet stewardship matters more than a lucky snapshot.</mark>"
+          ],
+          "stepNotes": [
+            "兩句獨立，reduce 與 important 都屬於偏基本的一般用字。",
+            "用 and 並聯兩個動詞，並引入 that 子句收緊句構。",
+            "把 reduce 升級為精準的 mitigate、把重要感改寫成 X matters more than Y，價值排序更俐落。"
+          ],
+          "upgradeSteps": [
+            "① 用 and 並聯兩個動詞 helps... and teaches... 讓句子更緊湊",
+            "② 把 reduce 升級為精準的 mitigate、把 protecting nature 換成 quiet stewardship，拉高比較層次"
+          ],
+          "wordOrderRestore": "teach + 人 + that 句子是 G01 雙賓結構（S+V+IO+DO）的經典變化，直接受詞變成整個子句。",
+          "logic": "原本只平淡說「保護自然很重要」；換成 mitigate 搭配 matters more than a lucky snapshot 後，一方面誠實承認只能「緩和尖峰」而非完全根治，另一方面用具體畫面（一張搶眼快照）做出鮮明的價值對比。",
+          "avoid": "✗ It teaches readers about that stewardship matters → ✓ It teaches readers that quiet stewardship matters（teach 後直接接人＋that 子句，別多塞 about）",
+          "blind": "常誤以為 matters 是名詞「事情」而覺得句子少動詞；一秒驗證法：前面已有單數名詞主詞 stewardship，這裡的 matters 是不及物動詞「要緊、重要」（✗ stewardship is matter vs. ✓ stewardship matters）。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Honest labels <mark>help prevent returns and teach shoppers that durability matters more than flash</mark>.",
+              "zh": "誠實的標示能降低退貨，也讓消費者明白耐用比浮誇更重要。",
+              "tip": "用 help V1 and teach 人 that X matters more than Y 一氣呵成做出價值結論。"
+            },
+            {
+              "tag": "補充｜教育",
+              "en": "Clear feedback <mark>helps cut repeat errors and teaches learners that steady habits matter more than cramming</mark>.",
+              "zh": "清楚的回饋能減少重複犯錯，也讓學習者明白穩定習慣比臨時抱佛腳更重要。",
+              "tip": "套用在教育或習慣養成題型非常加分。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 0,
+          "prompt_zh": "幾十年來，光鮮亮麗的旅遊雜誌總把每個偏遠海灣拍得清幽又唾手可得。",
+          "scaffold_en": "For decades, ___ made every remote bay ___.",
+          "answer_en": "For decades, glossy travel magazines made every remote bay look effortless and empty.",
+          "key_chunks": [
+            "glossy travel magazines",
+            "look effortless and empty"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "只要把一條海岸步道捧得太紅，週末瞬間湧入的車潮就可能毀掉當初吸引讀者的那片生態系。",
+          "scaffold_en": "Praise a coastal trail too loudly, and ___ can erode ___.",
+          "answer_en": "Praise a coastal trail too loudly, and a sudden wave of weekend cars can erode the very ecosystem that drew readers.",
+          "key_chunks": [
+            "a sudden wave of weekend cars",
+            "the very ecosystem that drew readers"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 18,
+          "prompt_zh": "不過，務實的報導至少能緩和最失控的人潮尖峰，也讓讀者明白，安靜的守護比一張搶眼打卡照更重要。",
+          "scaffold_en": null,
+          "answer_en": "Still, realistic reporting helps mitigate the worst spikes and teaches readers that quiet stewardship matters more than a lucky snapshot.",
+          "key_chunks": [
+            "mitigate the worst spikes",
+            "quiet stewardship matters"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "still pay for upbeat features",
+          "target": "continue funding positive coverage",
+          "note": "對應 Q1 TFNG 的關鍵反向證據（題幹說已停止資助，故為 FALSE）。"
+        },
+        {
+          "source": "drop exact GPS pins",
+          "target": "omit exact coordinates",
+          "note": "隱藏精準定位，對應 Q2 正解選項。"
+        },
+        {
+          "source": "accepts smaller clicks today",
+          "target": "forgoes short-term traffic",
+          "note": "全文未提及讀者是否認為這樣會提高渡輪利潤，故 Q3 為 NOT GIVEN。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "stuck between two sides",
+          "better": "in an <mark>awkward squeeze</mark>",
+          "note": "夾心餅乾的擠壓畫面",
+          "colloc": "awkward squeeze",
+          "why": "比 difficult situation 更有空間張力。",
+          "register": "評論散文",
+          "pitfall": "✗ stuck like a sandwich → ✓ in an awkward squeeze"
+        },
+        {
+          "plain": "tell people to be careful",
+          "better": "<mark>advise caution</mark> around nesting seasons",
+          "note": "克制不說教的提醒語",
+          "colloc": "advise caution",
+          "why": "比命令口氣更像專業媒體。",
+          "register": "正式新聞",
+          "pitfall": "✗ suggest careful → ✓ advise caution"
+        },
+        {
+          "plain": "soften the biggest crowds",
+          "better": "<mark>mitigate the worst spikes</mark>",
+          "note": "雅思止血型解決動詞",
+          "colloc": "mitigate spikes",
+          "why": "不誇大成完全根治問題。",
+          "register": "學術正式",
+          "pitfall": "✗ solve the worst spikes → ✓ mitigate the worst spikes"
+        }
+      ],
+      "writingTask": {
+        "mission": "請用 1–2 句說明「旅遊媒體該不該故意隱藏脆弱秘境的精準定位」，並提出一個務實折衷。",
+        "b1": "Travel writers do not need to hide every nice place, but removing exact map links can protect busy spots during summer.",
+        "c1": "While omitting exact GPS pins will never eliminate mass tourism entirely, <mark>it helps mitigate the worst spikes</mark> and teaches readers that <mark>quiet stewardship matters more than a lucky snapshot</mark>.",
+        "upgradeTip": "用 While 承認侷限，再接 mitigate（止血）與 X matters more than Y（價值排序），語氣克制又有說服力。"
+      },
+      "prompt": {
+        "question": "你覺得旅遊部落客與媒體應不應該故意隱藏「真正冷門的秘境定位」，還是應該把資訊透明公開給所有人？",
+        "starter": "I get why people want open travel tips, yet leaving exact pins out can protect fragile spots when...",
+        "dailySample": "I love finding new spots online. Still, hiding exact pins keeps quiet trails from getting ruined.",
+        "examSample": "Although readers expect open access to travel tips, publishing exact coordinates often harms fragile habitats. Leaving sensitive pins out of viral lists cannot eliminate mass tourism completely, yet it helps <mark>mitigate sudden spikes</mark> and encourages a deeper <mark>sense of stewardship</mark> among visitors.",
+        "avoid": "別把「不要把地點講光」直譯成 don't tell all the place，改用 leave exact pins out 或 keep fragile spots off viral lists。"
+      },
+      "furtherInput": {
+        "source_id": "the_guardian",
+        "search_keywords": "travel writing overtourism sustainability fragile ecosystems",
+        "why_zh": "可延伸閱讀 Guardian Travel 近期的年終反思，觀察母語專欄作家如何談論「少推一點、提醒多一點」。"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "The new regulation targets top-tier chips, _____ a pivotal resource for modern cloud laboratories.",
+        "options": [
+          "it is",
+          "which are",
+          "they form",
+          "that is"
+        ],
+        "answer": "which are",
+        "explain": "此題考 G26 同位語／非限定修飾概念。逗號後不可放獨立子句（排除 it is / they form），非限定也不可用 that，若無純名詞片語選項則選 which are。"
+      },
+      {
+        "q": "Glossy travel campaigns made the fragile valley _____ empty and easy to reach.",
+        "options": [
+          "to look",
+          "looking",
+          "look",
+          "looks"
+        ],
+        "answer": "look",
+        "explain": "G01 主動使役動詞 make + 受詞後固定接原形動詞，不可加 to 或 V-ing。"
+      },
+      {
+        "q": "By the time the client confirmed the transfer, our warehouse _____ already held the shipment.",
+        "options": [
+          "has",
+          "had",
+          "was",
+          "will"
+        ],
+        "answer": "had",
+        "explain": "G03：By the time + 過去簡單式（confirmed）表過去基準點，更早發生的動作用過去完成式 had + p.p.。"
+      },
+      {
+        "q": "Which sentence is appropriate for a formal contract memo?",
+        "options": [
+          "Works smoothly for everyone, so let's keep it.",
+          "Fancy reviewing this clause before lunch?",
+          "It works smoothly for everyone, so we will retain the clause.",
+          "Looks fine to me, no worries."
+        ],
+        "answer": "It works smoothly for everyone, so we will retain the clause.",
+        "explain": "G24：口語自然省略只適用於日常聊天，正式合約備忘錄必須補齊完整主詞與正式動詞。"
+      },
+      {
+        "q": "[精聽 L1 Part 5] By the time Sam wired the funds, the distributor _____ the chip order for review.",
+        "options": [
+          "flags",
+          "flagged",
+          "had flagged",
+          "will flag"
+        ],
+        "answer": "had flagged",
+        "explain": "By the time + 過去簡單式（wired）表「在過去某時間點之前就已經完成」，主句要配過去完成式 had + p.p.，因此選 had flagged。"
+      },
+      {
+        "q": "[G26 改錯] 請找出並修正錯誤：The new bill targets top processors, it is a pivotal resource for cloud labs.",
+        "options": [
+          "The new bill targets top processors, a pivotal resource for cloud labs.",
+          "The new bill targets top processors, it is a pivotal resource for cloud labs."
+        ],
+        "answer": "The new bill targets top processors, a pivotal resource for cloud labs.",
+        "explain": "錯誤片段：it is a pivotal resource → 這是典型的逗號黏連錯句（comma splice）：英文不能只用逗號接兩個完整子句。把 it is 拿掉，只留名詞片語 a pivotal resource 當同位語，句構才合法又俐落。"
+      },
+      {
+        "q": "[G26 選擇] ___ the shipping rules changed overnight left smaller labs planning in the dark.",
+        "options": [
+          "Which",
+          "The fact that",
+          "Because of",
+          "What"
+        ],
+        "answer": "The fact that",
+        "explain": "動詞 left 前面需要整個名詞概念當主詞，且後接完整子句，只有同位語連接結構 The fact that 能合法把整件事包成主詞，不會造成句子結構斷裂。"
+      },
+      {
+        "q": "[G26 改寫] We booked a slow ferry. It was a cheaper option than flying.（目標句型：S + V + O, a + adj. + N (同位語壓縮)）",
+        "options": [
+          "We booked a slow ferry, a cheaper option than flying."
+        ],
+        "answer": "We booked a slow ferry, a cheaper option than flying.",
+        "explain": "把第二句的 It was 直接省去，將 a cheaper option than flying 貼在 ferry 後面用逗號隔開，就能自然做出道地評論句的壓縮節奏。"
+      },
+      {
+        "q": "[G01 改錯] 請找出並修正錯誤：Glossy magazines made the quiet bay to look empty on weekends.",
+        "options": [
+          "Glossy magazines made the quiet bay look empty on weekends.",
+          "Glossy magazines made the quiet bay to look empty on weekends."
+        ],
+        "answer": "Glossy magazines made the quiet bay look empty on weekends.",
+        "explain": "錯誤片段：to look → 主動語態的使役動詞 make + 受詞 + 補語時，補語固定用原形動詞，絕對不能多加 to。只有在被動語態 be made to V 時才會把 to 還原出來。"
+      },
+      {
+        "q": "[G01 選擇] Clear labelling helps prevent returns and teaches buyers ___ durability matters most.",
+        "options": [
+          "for",
+          "to",
+          "that",
+          "about"
+        ],
+        "answer": "that",
+        "explain": "teach 後面先接間接受詞（人），再直接用 that 引導名詞子句當直接受詞，中間不可亂插 about 或 to，這是 G01 雙賓句型的標準骨架。"
+      },
+      {
+        "q": "[G03 選擇] By the time Sam wired the money, the distributor ___ already flagged the chip order.",
+        "options": [
+          "has",
+          "was",
+          "will",
+          "had"
+        ],
+        "answer": "had",
+        "explain": "By the time + 過去簡單式（wired）建立了一個過去基準點，在它之前已經發生的動作必須用過去完成式 had + p.p.，不能誤用現在完成式 has。"
+      },
+      {
+        "q": "[G03 改錯] 請找出並修正錯誤：When I opened the portal, the vendor already cancelled our Tuesday delivery.",
+        "options": [
+          "When I opened the portal, the vendor had already cancelled our Tuesday delivery.",
+          "When I opened the portal, the vendor already cancelled our Tuesday delivery."
+        ],
+        "answer": "When I opened the portal, the vendor had already cancelled our Tuesday delivery.",
+        "explain": "錯誤片段：already cancelled → 打開系統時「廠商早已取消」是發生在 opened 之前的過去動作，加上 had already cancelled 才能讓先後因果一秒清楚。"
+      },
+      {
+        "q": "[G24 選擇] ___ grabbing a quick coffee before we head down to the platform?",
+        "options": [
+          "Fancy",
+          "Want",
+          "Would",
+          "Like"
+        ],
+        "answer": "Fancy",
+        "explain": "只有 Fancy 後面接動名詞 grabbing 才合文法（Want / Would like 皆須接 to V），這是英式口語省略 Do you 的高頻邀約句型。"
+      },
+      {
+        "q": "[G24 改錯] 請找出並修正錯誤：Works smoothly for everyone, so let's keep it in our formal contract memo.",
+        "options": [
+          "It works smoothly for everyone, so let's keep it in our formal contract memo.",
+          "Works smoothly for everyone, so let's keep it in our formal contract memo."
+        ],
+        "answer": "It works smoothly for everyone, so let's keep it in our formal contract memo.",
+        "explain": "錯誤片段：Works smoothly → Works smoothly 雖然在朋友閒聊時很自然，但題目明確要求放進正式合約備忘錄（formal contract memo），就必須把主詞 It 補回來，維持專業語域。"
+      }
+    ],
+    "vocabCloze": [
+      {
+        "sentence": "Lawmakers voted to _____ exports of top-tier AI processors.",
+        "answer": "restrict",
+        "hint": "v. 限制（非全面禁止）"
+      },
+      {
+        "sentence": "Order freezes quickly ripple across the global _____.",
+        "answer": "supply chain",
+        "hint": "n. 供應鏈（兩字）"
+      },
+      {
+        "sentence": "Slow customs checks created a growing _____ for European labs.",
+        "answer": "bottleneck",
+        "hint": "n. 流程卡關點／瓶頸"
+      },
+      {
+        "sentence": "Strict rules mean little without steady _____ on the ground.",
+        "answer": "enforcement",
+        "hint": "n. 執法／落實"
+      },
+      {
+        "sentence": "Island councils debate visitor caps to tackle _____.",
+        "answer": "overtourism",
+        "hint": "n. 過度旅遊"
+      },
+      {
+        "sentence": "Weekend car crowds can erode a fragile coastal _____.",
+        "answer": "ecosystem",
+        "hint": "n. 生態系"
+      },
+      {
+        "sentence": "Quiet _____ matters more than chasing a viral snapshot.",
+        "answer": "stewardship",
+        "hint": "n. 環境守護與責任感"
+      },
+      {
+        "sentence": "Editors now advise _____ during nesting seasons and drought.",
+        "answer": "caution",
+        "hint": "n. 謹慎／小心"
+      },
+      {
+        "sentence": "We hired a specialist to _____ the two legacy server boards.",
+        "answer": "appraise",
+        "hint": "v. 正式鑑定價值"
+      },
+      {
+        "sentence": "Without documented _____, buyers rarely bid above the reserve price.",
+        "answer": "provenance",
+        "hint": "n. 來源證明／出處紀錄"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Tighter Rules on AI Chips: The Hidden Bill Behind Export Controls",
+        "items": [
+          {
+            "q": "According to the passage, what happened to the new US chip export bill in late December?",
+            "options": [
+              "The president rejected it and asked lawmakers to rewrite it.",
+              "It was scheduled to take effect without the president's signature.",
+              "It cancelled all chip orders from European universities immediately.",
+              "It lowered hardware prices for cloud laboratories."
+            ],
+            "answer": "It was scheduled to take effect without the president's signature.",
+            "evidence": "he would let the measure become law without his signature.",
+            "explain": "第一段明確寫到川普表示不會簽署，但會讓法案自動成為法律（become law without his signature），對應選項 B。A 說拒絕重寫是錯的，C 把「等待核准造成瓶頸」誇大成全面取消訂單。"
+          },
+          {
+            "q": "Why does redesigning weaker chips offer only temporary relief for hardware firms?",
+            "options": [
+              "Because engineers refuse to work on older processors.",
+              "Because cloud labs no longer need any processors at all.",
+              "Because shifting rules make long-term planning uncertain.",
+              "Because overseas customers only buy European equipment."
+            ],
+            "answer": "Because shifting rules make long-term planning uncertain.",
+            "evidence": "the fact that rules keep shifting leaves engineers planning in the dark.",
+            "explain": "第三段指出降階晶片只能短期救急，真正卡死團隊的是法規一直變（rules keep shifting），讓工程師像摸黑規劃一樣無所適從，因此答案是 C。"
+          },
+          {
+            "q": "What is the author's overall view at the end of the article?",
+            "options": [
+              "Governments should remove every export check by next year.",
+              "Only military agencies will survive the coming chip shortage.",
+              "Redesigning chips has completely solved the supply chain problem.",
+              "Security rules and open research cannot easily both be maximized at once."
+            ],
+            "answer": "Security rules and open research cannot easily both be maximized at once.",
+            "evidence": "choosing between security and open progress remains an unresolved trade-off.",
+            "explain": "結尾刻意保留「無解的兩難」，說明加強管制與加速開放研究很難同時兼得（unresolved trade-off），對應選項 A。"
+          }
+        ]
+      },
+      {
+        "title": "From Postcard Hype to Caution: Why Travel Writers Are Turning Protective",
+        "items": [
+          {
+            "q": "Regional tourism boards have largely stopped funding positive travel features.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": "FALSE",
+            "evidence": "regional tourism boards still pay for upbeat features that keep local cafés and ferries full.",
+            "explain": "第二段明確寫出地方觀光局「依然在付錢贊助正面專題」（still pay for upbeat features），與題幹說「大部分已停止資助」正好相反，所以選 FALSE。"
+          },
+          {
+            "q": "What do some newsrooms do before featuring small towns with limited capacity?",
+            "options": [
+              "They ask biologists to charge entry fees to every reader.",
+              "They run a detailed check and may omit exact GPS coordinates.",
+              "They replace every travel story with restaurant reviews.",
+              "They stop reporting on trains during off-peak seasons."
+            ],
+            "answer": "They run a detailed check and may omit exact GPS coordinates.",
+            "evidence": "writers drop exact GPS pins and advise caution around nesting seasons or drought.",
+            "explain": "第三段提到編輯部會先跑審核清單，若承載力吃緊就會移除精準 GPS 定位（drop exact GPS pins）並提醒築巢季與乾旱風險，完全對應選項 B。"
+          },
+          {
+            "q": "Most readers agree that clicking fewer travel articles improves local ferry profits.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": "NOT GIVEN",
+            "evidence": "the industry accepts smaller clicks today so tomorrow still has somewhere worth visiting.",
+            "explain": "全文只提到「產業接受今日較少的點擊」來換取明天的永續景觀，完全沒有提到「多數讀者是否同意這會提升渡輪利潤」，屬於 NOT GIVEN。"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -613,3 +613,5 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
 2.  回報時提供下載連結，並以精簡條列呈現**驗收摘要**：
       - **Turn 1（讀寫）**：文法節點數、單字總數、精讀篇數（含 X-Ray 句數）、附錄總題數，並提示可回覆「繼續口說講義」啟動 Turn 2。
       - **Turn 2（口說）**：口說骨架組數、短劇台詞句數、口語升級組數、3 步任務卡數、音變與口音組數、附錄暖身與快問快答題數。
+3.  **APP 動態渲染模式（純 JSON ＋ 單一渲染器）**：
+      - 兩支模板已支援 `?src=../../data/handout/<檔名>.json` 動態載入；新增或更新講義後，執行 `node scripts/extract_handout_json.mjs` 可抽出純 `.json` 並自動重建 `data/handout/manifest.json`（供 [index.html](../../data/handout/index.html) 與主 APP「講義」按鈕讀取）。

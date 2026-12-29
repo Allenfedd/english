@@ -1,0 +1,1274 @@
+{
+  "title": "英文讀寫教練講義（v2 週末長篇精編版）",
+  "date": "2026-12-27",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "isWeekend": true,
+  "intro": "本週末深讀包以 <b>2026 年 12 月日本年底暴雪危機</b> 為主題，整合 <b>TOEIC Part 7 三篇多文件長閱讀（552 字）</b> 與 <b>3 個核心文法節點（G08 / G18 / G22）</b>。內建 <b>視讀斷句</b>、<b>隨文防卡詞彙（預設關閉）</b>、<b>輕量純拆骨</b> 與 <b>跨文件雙證據題解析</b>，全面強化長篇閱讀續航力。",
+  "strategyFocus": {
+    "cardId": "T-P7-03",
+    "title": "多益 Part 7 跨文件整合與同義替換定位",
+    "coreRule": "先鎖定題幹專有名詞與時間點，跨篇串聯兩處線索，避開同句多數字與極端詞誘答。",
+    "timeBudgetSec": 180
+  },
+  "reviewWordsBanner": [
+    "workload",
+    "ballpark",
+    "shortcut",
+    "turnover"
+  ],
+  "grammar": [
+    {
+      "code": "G08",
+      "name": "情態助動詞語氣梯度與風險警告（must / should / might / could）",
+      "tier": "★必學",
+      "level": "Lv.2 多益必考 · 商務公告核心",
+      "formula": "S + must / should + V ; otherwise, S + might / could + V  ｜  S + must + V, or S + could + V",
+      "logic": "中文講規定或警告常一律用『一定要、不然就會』，英文在航空公告與職場信件中則精準區分語氣梯度：用 must 表強制要求、should 表務實建議，再用 otherwise + might 或 or + could 客觀點出潛在風險，既專業又不顯得過度武斷。",
+      "whyNeed": "寫商業信件、客服公告或雅思 Task 2 政策建議時，濫用 will 會顯得把話說死；善用 should / might / could 梯度能讓論述更有分寸與說服力。",
+      "whyImportant": "多益 Part 7 公告與內部信極常考『強制規定（must）』vs.『建議做法（should）』vs.『潛在後果（otherwise / or + could）』，讀懂語氣梯度就能避開極端詞誘答。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "Commuters <mark>should check live rail alerts</mark> before leaving home; <mark>otherwise, they might get stranded</mark> at the station.",
+          "zh": "通勤族出門前應先查看即時鐵路推播，否則可能會滯留在車站。"
+        },
+        {
+          "scene": "職場",
+          "en": "Every reissued ticket <mark>must include the weather waiver code</mark>, <mark>or clients could face</mark> duplicate billing.",
+          "zh": "每張重開的機票都必須附上天候豁免碼，否則客戶可能會面臨重複扣款。"
+        },
+        {
+          "scene": "學術",
+          "en": "Regional airports <mark>must synchronize rail and flight schedules</mark>, <mark>or severe storms could trigger</mark> terminal gridlock.",
+          "zh": "區域機場必須同步鐵路與航班時刻，否則強烈暴雪可能引發航廈癱瘓。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Travelers must to allow extra transfer buffers during the holiday peak.",
+          "right": "Travelers must allow extra transfer buffers during the holiday peak.",
+          "blindspot": "情態助動詞 must / should / could 後面直接接原形動詞，不可多加 to。"
+        },
+        {
+          "wrong": "Passengers should verify notices, otherwise they will definitely stranded overnight.",
+          "right": "Passengers should verify notices; otherwise, they might find themselves stranded overnight.",
+          "blindspot": "otherwise 連接兩個完整子句時前面要用分號或句點，且 stranded 是形容詞／過去分詞，缺少動詞會造成文法錯誤。"
+        }
+      ],
+      "blind": "常在 must 後誤加 to，或用逗號直接硬接 otherwise 造成 run-on sentence，且忽略 might / could 表達客觀風險的保留語氣。",
+      "mnemonic": "必做 must 建議 should，後果風險用 might / could",
+      "compareWith": "對照本篇週末長閱讀 Document 1–3：`must allow extra transfer buffers`、`should verify...; otherwise, they might...`、`must carry..., or our clients could...`。"
+    },
+    {
+      "code": "G18",
+      "name": "分詞修飾與 With 附帶狀況（長句壓縮核心）",
+      "tier": "★必學",
+      "level": "Lv.2 多益必考 · 雅思高分",
+      "formula": "with + O + V-ing / V-ed  ｜  N + V-ing / V-ed（後位修飾）",
+      "logic": "長篇新聞與商業公告為了在單句塞入大量背景與受影響對象，極頻繁使用『with + 名詞 + 分詞』補充附帶狀況，或直接在名詞後面掛 V-ing / V-ed 省去冗長的 which is / who are。",
+      "whyNeed": "閱讀 500 字以上長文時，若沒認出名詞後面的 V-ing / V-ed 只是後位修飾，會把分詞誤當成整句的主要動詞，導致整段讀卡住。",
+      "whyImportant": "多益 Part 7 與雅思長閱讀中，超過一半的 30 字長難句都包含分詞後位修飾（如 routes linking..., travelers heading..., seats left...），認出它就能一秒抓出核心主幹。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "Snowstorm alerts disrupted weekend plans, <mark>with mountain routes bearing</mark> the heaviest impact.",
+          "zh": "暴雪警報打亂了週末計畫，其中山區路線承受最沉重的衝擊。"
+        },
+        {
+          "scene": "職場",
+          "en": "We currently have 38 corporate travelers <mark>stranded between Sapporo and Yonago</mark>.",
+          "zh": "我們目前有 38 名商務旅客滯留在札幌與米子之間。"
+        },
+        {
+          "scene": "學術",
+          "en": "Rarely do airlines face a blizzard of this scale <mark>with so few spare seats left</mark> across the network.",
+          "zh": "航空公司很少在全網剩餘空位如此稀少的情況下，面臨這種規模的暴雪。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "With routes linked Haneda and Hokkaido bore the heaviest impact.",
+          "right": "With routes linking Haneda and Hokkaido bearing the heaviest impact, delays spread nationwide.",
+          "blindspot": "with 是介系詞，後面不能接有限動詞 bore，必須用分詞 bearing 表主動承受衝擊。"
+        },
+        {
+          "wrong": "Passengers held tickets for affected routes should rebook online.",
+          "right": "Passengers holding tickets for affected routes should rebook online.",
+          "blindspot": "主動『持有車票的旅客』須用現在分詞 holding 當後位修飾，過去分詞 held 會變成被動語意。"
+        }
+      ],
+      "blind": "看到名詞後面的過去分詞（如 stranded / scheduled / canceled）容易誤以為是主要動詞過去式，其實只要往後掃就能找到真正的動詞。",
+      "mnemonic": "名詞後分詞先跳過，找到真動詞再回頭",
+      "compareWith": "對照本篇長閱讀 Document 1：`with routes linking Tokyo Haneda, Hokkaido, and Tottori Prefecture bearing the heaviest impact` 與長聽力：`with so few spare seats left`。"
+    },
+    {
+      "code": "G22",
+      "name": "否定副詞句首倒裝（新聞與簡報強調）",
+      "tier": "☆加分",
+      "level": "Lv.3 雅思高分 · 多益進階",
+      "formula": "Not only / Rarely / Never before + 助動詞 + S + V",
+      "logic": "在正式分析報告與雅思 Section 4 演講中，講者常把否定副詞（Not only / Rarely / Never before）提到句首並把助動詞移到主詞前面，用來強調雙重危機或罕見現象。",
+      "whyNeed": "寫作與口說報告若全篇都用一般直述句，重點容易平掉；在關鍵轉折或結論段放入一句否定倒裝，立刻拉出高階語體的份量感。",
+      "whyImportant": "本週長聽力連續出現三處 G22 倒裝（Not only did... / Rarely do... / Never before have...），考場聽到倒裝句首就是強烈訊號：後面緊接著就是考題核心原因！",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>Rarely do commuters experience</mark> rail delays exceeding six hours on express lines.",
+          "zh": "通勤族很少在特急路線上碰上超過六小時的鐵路延誤。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Not only did grounded aircraft pack</mark> the tarmac, but stranded passengers also filled the halls.",
+          "zh": "停飛的班機不只塞滿了停機坪，滯留旅客也擠爆了入境大廳。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>Never before have regional hubs relied</mark> so heavily on real-time rail and flight coordination.",
+          "zh": "區域樞紐機場從未像現在這樣高度依賴即時的鐵路與航班協作。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Not only grounded aircraft packed the tarmac, stranded passengers filled the hall.",
+          "right": "Not only did grounded aircraft pack the tarmac, but stranded passengers also filled the arrival halls.",
+          "blindspot": "句首 Not only 觸發倒裝，一般過去式動詞 packed 必須借用助動詞 did 提前，本動詞恢復原形 pack。"
+        },
+        {
+          "wrong": "Never before regional hubs have relied so heavily on ground transit.",
+          "right": "Never before have regional hubs relied so heavily on ground transit.",
+          "blindspot": "完成式倒裝時，必須把助動詞 have 移到主詞 regional hubs 之前。"
+        }
+      ],
+      "blind": "把否定詞放句首卻忘記倒裝，或借用 did 之後忘記把後面的本動詞還原成原形。",
+      "mnemonic": "否定擺句首，助動詞先走",
+      "compareWith": "對照本週長聽力 s3–s5：`Not only did grounded aircraft pack the tarmac`、`Rarely do airlines face...`、`Never before have regional hubs relied...`。"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "waiver",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 Doc 3",
+          "zh": "豁免權、免責／免手續費條款",
+          "def": "An official agreement or code allowing someone to skip a usual fee, rule, or requirement.",
+          "colloc": "weather waiver code",
+          "syn": "exemption",
+          "upgradeFrom": "free rule",
+          "family": "waive (v. 免除、放棄) · fee waiver (n. 費用減免)",
+          "confusables": [
+            {
+              "word": "waver",
+              "diff_zh": "waiver 是名詞『豁免條款／減免』；waver（少了 i）是動詞『動搖、猶豫不決』，拼字只差一個字母。",
+              "wrong_en": "Please attach the official weather waver code to the ticket.",
+              "right_en": "Please attach the official weather waiver code to the ticket."
+            }
+          ],
+          "ex": "Every reissued itinerary must carry the airline's official weather <mark>waiver</mark> code.",
+          "exZh": "每張重開的行程都必須附上航空公司的官方天候豁免碼。"
+        },
+        {
+          "word": "reconcile",
+          "tier": "★必學",
+          "meta": "v. · C1 · 正式",
+          "sourceTag": "📖 Doc 3",
+          "zh": "對帳、核對帳目；協調分歧",
+          "def": "To check two financial records or accounts against each other to make sure the amounts match.",
+          "colloc": "reconcile emergency lodging expenses",
+          "syn": "balance / verify",
+          "upgradeFrom": "check bills",
+          "family": "reconciliation (n. 對帳、和解) · irreconcilable (adj. 無法調和的)",
+          "ex": "Log every confirmed hotel extension so finance can <mark>reconcile</mark> emergency lodging expenses on Monday.",
+          "exZh": "請把每筆確認延住的飯店紀錄填進追蹤表，讓財務週一早上能核對緊急住宿費。"
+        },
+        {
+          "word": "manifest",
+          "tier": "☆加分",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "📖 Doc 3",
+          "zh": "旅客名單、貨運艙單",
+          "def": "An official list of passengers or cargo traveling on a flight, ship, or corporate dispatch.",
+          "colloc": "updated manifest",
+          "syn": "passenger list / roster",
+          "family": "manifest (v. 顯現、表明) · manifestation (n. 具體表現)",
+          "ex": "Let's review the updated <mark>manifest</mark> at 9:30 p.m. sharp before the night shift takes over.",
+          "exZh": "我們晚上九點半準時檢視更新後的旅客名單，再交接給大夜班。"
+        },
+        {
+          "word": "resumption",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 Doc 2",
+          "zh": "恢復運作、重新開始",
+          "def": "The act of starting an activity or transport service again after a pause or halt.",
+          "colloc": "rail resumption notices",
+          "syn": "restart / renewal",
+          "upgradeFrom": "start again",
+          "family": "resume (v. 恢復、繼續) · resumed (adj. 恢復的)",
+          "ex": "Travelers heading to New Chitose should verify rail <mark>resumption</mark> notices before departing their hotels.",
+          "exZh": "準備前往新千歲機場的旅客，離開飯店前應先確認鐵路復駛公告。"
+        }
+      ],
+      "pitfalls": [
+        "✗ Please enter the weather waver code. → ✓ Please enter the weather waiver code.（豁免碼是 waiver，不是動搖 waver）",
+        "✗ Finance will check and match all hotel costs. → ✓ Finance will reconcile emergency lodging expenses.（專業財會對帳用 reconcile）"
+      ],
+      "nuances": [
+        "waiver（免除原本應付的費用或規定，如 fee waiver）vs. refund（已付款後的退費）。",
+        "manifest（航空／海運或差旅調度的正式旅客或貨運清單）vs. agenda（會議議程表）。"
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "curtail",
+          "tier": "★必學",
+          "meta": "v. · C1 · 正式",
+          "sourceTag": "📖 Doc 2",
+          "zh": "大幅縮減、限制、切斷",
+          "def": "To reduce or limit something, especially services, spending, or access.",
+          "colloc": "severely curtail ground access",
+          "syn": "restrict / scale back",
+          "upgradeFrom": "cut down",
+          "family": "curtailment (n. 縮減、限制)",
+          "ex": "Heavy snowdrifts across southern Hokkaido have severely <mark>curtailed</mark> ground access to the airport.",
+          "exZh": "北海道南部的厚重積雪大幅限縮了前往機場的地面聯外交通。"
+        },
+        {
+          "word": "preemptive",
+          "tier": "☆加分",
+          "meta": "adj. · C1 · 正式",
+          "sourceTag": "🎧 長聽力 s6",
+          "zh": "預先採取的、先發制人的",
+          "def": "Taken in advance to prevent a worse problem or disruption from occurring later.",
+          "colloc": "preemptive cancellations",
+          "syn": "proactive / preventive",
+          "upgradeFrom": "early",
+          "family": "preempt (v. 預先阻止、搶先) · preemptively (adv. 預先地)",
+          "ex": "Both JAL and ANA issue <mark>preemptive</mark> cancellations the night before so passengers can rebook online.",
+          "exZh": "日航與全日空都在前一晚發布預先取消通知，讓旅客能先在線上改票。"
+        },
+        {
+          "word": "synchronize",
+          "tier": "★必學",
+          "meta": "v. · B2 · 正式",
+          "sourceTag": "🎧 長聽力 s7",
+          "zh": "使同步、協調一致",
+          "def": "To make two or more systems, schedules, or teams operate together at the exact same pace.",
+          "colloc": "synchronize flights and rail",
+          "syn": "coordinate / align",
+          "upgradeFrom": "match together",
+          "family": "synchronization (n. 同步協作) · synchronized (adj. 同步的)",
+          "ex": "Winter resilience depends on <mark>synchronizing</mark> flights, trains, and passenger communication across the journey.",
+          "exZh": "冬季營運韌性取決於整趟旅程中航班、鐵路與旅客資訊的同步協作。"
+        },
+        {
+          "word": "resilience",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "🎧 長聽力 s7",
+          "zh": "韌性、迅速復原的能力",
+          "def": "The capacity of a system, network, or organization to recover quickly from severe shocks.",
+          "colloc": "winter aviation resilience",
+          "syn": "adaptability / robustness",
+          "upgradeFrom": "strong recovery",
+          "family": "resilient (adj. 有韌性的) · resiliently (adv. 有韌性地)",
+          "ex": "The bigger lesson for aviation planners is that winter <mark>resilience</mark> requires cross-network coordination.",
+          "exZh": "給航空規劃者的更大啟示在於，冬季營運韌性仰賴跨交通網的協作。"
+        }
+      ],
+      "pitfalls": [
+        "✗ Heavy snow curtailed down the train service. → ✓ Heavy snow severely curtailed train service.（curtail 本身就有縮減之意，不加 down）",
+        "✗ Airports need strong resilient during storms. → ✓ Airports need strong resilience during storms.（名詞用 resilience，形容詞才用 resilient）"
+      ],
+      "nuances": [
+        "curtail（因外力或預算被迫縮減、限縮規模）vs. suspend（暫時全面喊停，之後可能恢復）。",
+        "preemptive（在危機爆發前先一步採取止損動作）vs. reactive（等問題爆發後才被動補救）。"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "reading_wk_20261227_1",
+      "title": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+      "_examLong": true,
+      "meta": [
+        "<b>文體與題型</b>：TOEIC Part 7 三篇跨文件整合（航空營運公告 × 機場鐵路通告 × 差旅調度內部信）",
+        "<b>難度與字數</b>：CEFR B2 · 約 552 字 · 限時 20 分鐘",
+        "<b>核心文法節點</b>：G08（情態助動詞語氣梯度）· G18（分詞修飾與 With 附帶狀況）",
+        "<b>本週螺旋複習舊字</b>：workload · ballpark · shortcut · turnover"
+      ],
+      "structureFormula": "Doc 1 航空停飛總覽（204 班／App 改簽） → Doc 2 地面鐵路卡死（JR 停駛 488 班／停收抵達 4 小時） → Doc 3 企業調度危機處理（豁免碼防重複扣款／岡山新幹線備案）",
+      "documents": [
+        {
+          "label": "Joint Winter Operations Advisory (December 26, 2026)",
+          "paragraphs": [
+            {
+              "p_id": "p1",
+              "zh": "受日本海寒帶氣團輻合帶引發的強烈冬季天候影響，日本 12 月 26 日週六被迫出現大規模國內線停飛。截至當地晚間八點，日本航空（JAL）已取消 109 班國內線，影響 9,352 名旅客；全日空（ANA）也取消 95 班，波及約 14,700 名乘客。兩家合計 204 個停飛航班打亂了約 24,000 人的年底行程，其中往返東京羽田、北海道與鳥取縣的航線受創最重。在鳥取縣大山町六小時內降雪 40 公分、24 小時累積達 77 公分後，西日本氣象單位也發布了短時強降雪警報。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Severe winter weather",
+                    "driven by the Japan Sea Polar Air Mass Convergence Zone",
+                    "forced major domestic flight cancellations",
+                    "across Japan on Saturday, December 26."
+                  ],
+                  "core_idx": [
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "As of 8:00 p.m. local time,",
+                    "Japan Airlines (JAL) had scrapped 109 domestic flights",
+                    "affecting 9,352 travelers,",
+                    "while All Nippon Airways (ANA) had canceled 95 services",
+                    "impacting roughly 14,700 passengers."
+                  ],
+                  "core_idx": [
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Together, the 204 canceled flights",
+                    "disrupted year-end travel plans for approximately 24,000 people,",
+                    "with routes linking Tokyo Haneda, Hokkaido, and Tottori Prefecture",
+                    "bearing the heaviest impact."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Meteorological officials in western Japan",
+                    "also issued a short-term heavy snowfall alert",
+                    "after Daisen in Tottori recorded 40 centimeters within six hours",
+                    "and 77 centimeters over twenty-four hours."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p2",
+              "zh": "兩家航空公司皆警告，由於氣象預報顯示北陸地區可能再降下高達 80 公分新雪、北海道也可能再添 30 公分，額外延誤與停飛恐將持續至 12 月 27 日週日。持有受影響航線機票的旅客應直接透過各家航空官方手機 App 辦理改簽或申請免手續費退票，切勿在機場櫃檯排隊苦等。後續須轉搭國際線的旅客務必預留額外轉機緩衝時間，因為年底尖峰期間可供改簽的國內線機位極為有限。航空公司也呼籲旅客，在線上確認更新後的起飛時間之前，請勿貿然前往地方機場。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Both carriers warn",
+                    "that additional delays and cancellations may persist through Sunday, December 27,",
+                    "as forecasters expect up to 80 centimeters of fresh snow in the Hokuriku region",
+                    "and 30 centimeters in Hokkaido."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Passengers holding tickets for affected routes",
+                    "should rebook or request fee-free refunds",
+                    "directly through each airline's mobile app",
+                    "rather than queuing at airport counters."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Travelers with onward international connections",
+                    "must allow extra transfer buffers,",
+                    "since rebooked domestic seats remain tightly limited",
+                    "during the holiday peak."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Airlines have also advised passengers",
+                    "not to travel to regional airports",
+                    "until their revised departure times",
+                    "are confirmed online."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "New Chitose Airport & JR Hokkaido Ground Bulletin (December 26, 2026, 16:30 JST)",
+          "paragraphs": [
+            {
+              "p_id": "p1",
+              "zh": "北海道南部厚重的風吹積雪，大幅限縮了札幌市區與新千歲機場之間的地面聯外交通。截至下午四點，JR 北海道全島已取消 488 班列車，其中包括 102 班快速 Airport 列車，以及往返旭川、函館與釧路的 54 班特急列車。少數仍在行駛的長途列車因工作人員忙著清理積雪轉轍器與結凍鐵軌，延誤時間皆超過六小時。機場接駁巴士也同步暫停營運，直到除雪團隊恢復高速公路匝道的安全能見度為止。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Heavy snowdrifts across southern Hokkaido",
+                    "have severely curtailed ground access",
+                    "between Sapporo and New Chitose Airport."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "By 4:00 p.m.,",
+                    "JR Hokkaido had canceled 488 train services across the island,",
+                    "including 102 Rapid Airport departures",
+                    "and 54 limited express trains serving Asahikawa, Hakodate, and Kushiro."
+                  ],
+                  "core_idx": [
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Several long-distance services still operating",
+                    "experienced delays exceeding six hours",
+                    "as crews cleared snow-packed switches and frozen tracks."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Airport shuttle buses were also suspended",
+                    "until road-clearing crews could restore safe visibility",
+                    "along expressway ramps."
+                  ],
+                  "core_idx": [
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p2",
+              "zh": "由於數千名抵達旅客無法離開航廈，機場當局為避免危險的過度壅塞，一度暫停接納抵達航班約四小時。登機門工作人員回報，通往地下鐵路站的電扶梯與改簽櫃檯外排起長長人龍，航廈也在國內線候機室旁備妥急救毛毯與飲用水。週日準備前往新千歲機場的旅客，離開飯店前應先確認鐵路復駛公告，否則可能發現自己被迫滯留航廈大廳過夜。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Because thousands of arriving passengers could not leave the terminal,",
+                    "airport authorities temporarily halted incoming flights",
+                    "for roughly four hours",
+                    "to prevent dangerous overcrowding."
+                  ],
+                  "core_idx": [
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Gate staff reported long queues",
+                    "outside the underground rail escalators and rebooking desks,",
+                    "while emergency blankets and drinking water were staged",
+                    "near domestic boarding lounges."
+                  ],
+                  "core_idx": [
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Travelers heading to New Chitose on Sunday",
+                    "should verify rail resumption notices",
+                    "before departing their hotels;",
+                    "otherwise, they might find themselves stranded inside the concourse overnight."
+                  ],
+                  "core_idx": [
+                    0,
+                    1,
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Internal Email: Year-End Corporate Transfer Dispatch",
+          "paragraphs": [
+            {
+              "p_id": "p1",
+              "zh": "主旨：北海道與鳥取客戶改簽緊急分流（12/26–27）｜寄件者：差旅營運主管 佐藤健司（Kenji Sato）｜收件者：東京調度組。各位，自中午以來我們調度台的工作量已經暴增三倍，因此在大夜班接手前，我們必須先做好明確分工。目前共有 38 名商務旅客滯留在札幌與米子之間，包含兩組預計明天下午轉機飛往新加坡與倫敦的高階主管團。粗估至少會有 14 人趕不上週日下午的羽田轉機，除非我們今晚就能先搶下明早的機位。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Subject: Rebooking Triage for Hokkaido & Tottori Clients (Dec 26–27) —",
+                    "From: Kenji Sato, Travel Operations Lead —",
+                    "To: Tokyo Dispatch Desk."
+                  ],
+                  "core_idx": [
+                    0
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Team, our desk's workload has tripled since noon,",
+                    "so we need a clean division of duties",
+                    "before the night shift takes over."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "We currently have 38 corporate travelers",
+                    "stranded between Sapporo and Yonago,",
+                    "including two executive groups",
+                    "scheduled to fly onward to Singapore and London tomorrow afternoon."
+                  ],
+                  "core_idx": [
+                    0
+                  ]
+                },
+                {
+                  "chunks": [
+                    "A ballpark estimate suggests",
+                    "that at least 14 of them will miss their Sunday afternoon Haneda connections",
+                    "unless we secure morning seats tonight."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p2",
+              "zh": "第一，手動辦理票價豁免時切勿圖方便走捷徑——每張重開的行程都必須附上航空公司的官方天候豁免碼，否則客戶日後可能面臨重複扣款。第二，由於地方機場人員快速輪替導致航空公司合作專線處理變慢，請優先透過企業入口網站為全日空與日航機票辦理改簽。對於已在西本州且無法從鳥取起飛的客戶，請查詢經由岡山轉乘新幹線的空位作為備案。最後，請將每筆確認延住的飯店紀錄登入共享追蹤表，好讓財務週一早上能核對緊急住宿費。我們晚上九點半準時檢視更新後的名單。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "First, please resist taking any shortcut with manual fare waivers—",
+                    "every reissued itinerary must carry the airline's official weather waiver code,",
+                    "or our clients could face duplicate billing later."
+                  ],
+                  "core_idx": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Second, because rapid crew turnover at regional airports",
+                    "is slowing down airline partner hotlines,",
+                    "prioritize rebooking through the corporate portal",
+                    "for ANA and JAL tickets."
+                  ],
+                  "core_idx": [
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "For clients already in western Honshu",
+                    "who cannot fly out of Tottori,",
+                    "check Shinkansen availability via Okayama",
+                    "as a backup."
+                  ],
+                  "core_idx": [
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Finally, log every confirmed hotel extension in our shared tracker",
+                    "so finance can reconcile emergency lodging expenses on Monday morning.",
+                    "Let's review the updated manifest at 9:30 p.m. sharp."
+                  ],
+                  "core_idx": [
+                    0,
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "blockerGloss": [
+        {
+          "p": "Doc 1 p1",
+          "word": "scrapped",
+          "pos": "v.",
+          "cefr": "B2",
+          "zh": "取消、撤銷",
+          "why": "卡句：新聞高頻替換詞，等同 canceled，決定首段日航停飛數據"
+        },
+        {
+          "p": "Doc 1 p2",
+          "word": "persist",
+          "pos": "v.",
+          "cefr": "B2",
+          "zh": "持續存在、居高不下",
+          "why": "卡句：提示週日暴雪與航班延誤不會立刻結束"
+        },
+        {
+          "p": "Doc 1 p2",
+          "word": "onward",
+          "pos": "adj.",
+          "cefr": "B2",
+          "zh": "後續的、下一段的",
+          "why": "卡句：航空轉機專詞，指國內線後銜接的國際航段"
+        },
+        {
+          "p": "Doc 2 p1",
+          "word": "snowdrifts",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "風吹堆成的厚雪堆",
+          "why": "卡句：點出北海道地面聯外交通受阻的直接物理原因"
+        },
+        {
+          "p": "Doc 2 p2",
+          "word": "stranded",
+          "pos": "adj.",
+          "cefr": "B2",
+          "zh": "滯留受困的",
+          "why": "卡句：貫穿 Doc 2 與 Doc 3 的核心情境詞"
+        },
+        {
+          "p": "Doc 2 p2",
+          "word": "concourse",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "航廈大廳、中央穿堂",
+          "why": "卡句：指旅客若沒查復駛公告可能被迫過夜的機場空間"
+        },
+        {
+          "p": "Doc 3 p2",
+          "word": "reissued",
+          "pos": "adj.",
+          "cefr": "B2",
+          "zh": "重新開立的（機票）",
+          "why": "卡句：Q4 證據句樞紐詞，指改簽後的新開立行程"
+        },
+        {
+          "p": "Doc 3 p2",
+          "word": "duplicate",
+          "pos": "adj.",
+          "cefr": "B2",
+          "zh": "重複的、雙重的",
+          "why": "卡句：Q4 同義替換關鍵，直接對應選項中的 charged twice"
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Travelers with onward international connections must allow extra transfer buffers, since rebooked domestic seats remain tightly limited during the holiday peak.",
+          "formula": "[主詞 + 介系詞修飾] + must allow + [受詞], since [原因子句]",
+          "trunk": "Travelers must allow extra transfer buffers.",
+          "blocks": [
+            "Travelers with onward international connections",
+            "must allow extra transfer buffers,",
+            "since rebooked domestic seats remain tightly limited",
+            "during the holiday peak."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Travelers who have international flights later need more transfer time because domestic seats are few.",
+            "Step 2｜進階句：Travelers <mark>with onward international connections</mark> must leave extra transfer time, since <mark>domestic seats are limited</mark> during the holidays.",
+            "Step 3｜高階完整版：Travelers with onward international connections <mark>must allow extra transfer buffers</mark>, since <mark>rebooked domestic seats remain tightly limited</mark> during the holiday peak."
+          ],
+          "stepNotes": [
+            "基礎句用 who have... 與 are few，句型偏長且專業度不足。",
+            "用 with onward international connections 壓縮關係子句，焦點立刻集中。",
+            "換上航空公告精準搭配 allow extra transfer buffers 與 remain tightly limited。"
+          ],
+          "upgradeSteps": [
+            "① 用 with + 名詞片語壓縮關係子句，主詞更緊湊。",
+            "② 動詞改用 allow extra transfer buffers 與 remain tightly limited，瞬間變成道地航空營運公告。"
+          ],
+          "wordOrderRestore": "英文先鎖定對象（Travelers with onward...）與必要動作（must allow...），再用 since 補上機位吃緊的原因。",
+          "logic": "原本把轉機條件寫成冗長關係子句，改用介系詞片語＋must allow 後，公告指令一目了然，語氣堅定卻不生硬。",
+          "avoid": "✗ Travelers must leave more buffer time. → ✓ Travelers must allow extra transfer buffers.（『預留緩衝時間』在商務英文固定搭配動詞 allow）",
+          "blind": "since 在此表『因為』（等同 because）而非『自從』，前面不需配完成式；且 remain 當連綴動詞後直接接形容詞 limited。✗ remain tightly limit vs. ✓ remain tightly limited。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Commuters with regional rail transfers <mark>must allow extra travel buffers</mark>, since winter schedules <mark>remain tightly restricted</mark>.",
+              "zh": "需要轉乘區域鐵路的通勤族務必預留額外交通緩衝，因為冬季班表仍受到嚴格限制。",
+              "tip": "套用 must allow extra ... buffers + since ... remain tightly ...，商務提醒超專業。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "Project teams handling overseas vendors <mark>must allow extra review buffers</mark>, since customs clearance <mark>remains unpredictable</mark> in December.",
+              "zh": "對接海外供應商的專案團隊必須預留額外審核緩衝，因為十二月的清關時間仍難以預測。",
+              "tip": "把航空場景換成供應鏈專案管理，直接升級成高階商業書信。"
+            }
+          ]
+        },
+        {
+          "sentence": "Travelers heading to New Chitose on Sunday should verify rail resumption notices before departing their hotels; otherwise, they might find themselves stranded inside the concourse overnight.",
+          "formula": "[主詞 + V-ing 修飾] + should V ; otherwise, S + might find themselves + V-ed",
+          "trunk": "Travelers should verify rail resumption notices; otherwise, they might find themselves stranded.",
+          "blocks": [
+            "Travelers heading to New Chitose on Sunday",
+            "should verify rail resumption notices",
+            "before departing their hotels;",
+            "otherwise, they might find themselves stranded inside the concourse overnight."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Travelers going to New Chitose on Sunday should check train news before leaving hotels, or they may stay at the airport overnight.",
+            "Step 2｜進階句：Travelers <mark>heading to New Chitose on Sunday</mark> should <mark>verify rail resumption notices</mark> before departing their hotels; otherwise, they might be stuck overnight.",
+            "Step 3｜高階完整版：Travelers heading to New Chitose on Sunday should verify rail resumption notices before departing their hotels; <mark>otherwise, they might find themselves stranded inside the concourse overnight</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用 check train news 與 stay overnight，畫面感與警告張力偏弱。",
+            "換上專業詞彙 heading to、verify rail resumption notices，並用分號接 otherwise。",
+            "結尾升級為 find themselves stranded（不知不覺陷入滯留處境），戲劇張力與道地度拉滿。"
+          ],
+          "upgradeSteps": [
+            "① 用 should ...; otherwise, ... might 建立專業的『建議＋潛在風險』語氣梯度。",
+            "② 用 find oneself + 形容詞／過去分詞（find themselves stranded）生動描繪陷入被動困境。"
+          ],
+          "wordOrderRestore": "前半句用現在分詞 heading to... 鎖定週日旅客並給出建議，分號後用 otherwise 翻轉出沒照做的滯留後果。",
+          "logic": "這句用 should 配 might 取代生硬的 must 配 will，既展現營運方的善意提醒，又用 find themselves stranded 讓旅客立刻想像過夜的慘況。",
+          "avoid": "✗ otherwise, they might be stranding in the airport. → ✓ otherwise, they might find themselves stranded inside the concourse.（『受困滯留』是被動狀態，必須用過去分詞 stranded）",
+          "blind": "otherwise 是連接副詞不是對等連接詞，前面必須用分號（;）或句點，不能只放逗號！✗ leave early, otherwise you might miss it. vs. ✓ leave early; otherwise, you might miss it.",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Guests heading to mountain resorts <mark>should verify road clearance notices</mark>; <mark>otherwise, they might find themselves stranded</mark> along the highway.",
+              "zh": "準備前往山區渡假村的旅客應先確認道路除雪公告，否則可能會受困在公路沿線。",
+              "tip": "套用 should verify...; otherwise, ... might find themselves stranded，精準表達出遊風險。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "Departments migrating legacy data <mark>should verify backup logs first</mark>; <mark>otherwise, they might find themselves locked out</mark> of client accounts.",
+              "zh": "進行舊系統資料轉移的部門應先核對備份紀錄，否則可能會發現自己被鎖在客戶帳號之外。",
+              "tip": "find themselves + 過去分詞（locked out / caught off guard）在商業風險警示極好用。"
+            }
+          ]
+        },
+        {
+          "sentence": "First, please resist taking any shortcut with manual fare waivers—every reissued itinerary must carry the airline's official weather waiver code, or our clients could face duplicate billing later.",
+          "formula": "resist + V-ing — [強制要求 must V], or [潛在後果 could V]",
+          "trunk": "Please resist taking any shortcut—every itinerary must carry the code, or clients could face duplicate billing.",
+          "blocks": [
+            "First, please resist taking any shortcut with manual fare waivers—",
+            "every reissued itinerary must carry the airline's official weather waiver code,",
+            "or our clients could face duplicate billing later."
+          ],
+          "steps": [
+            "Step 1｜基礎句：First, do not take shortcuts with fare waivers. Every new ticket must have the weather code, or clients may pay twice.",
+            "Step 2｜進階句：First, please <mark>resist taking any shortcut</mark> with manual fare waivers—every <mark>reissued itinerary must carry</mark> the official weather waiver code, or clients may be charged twice.",
+            "Step 3｜高階完整版：First, please resist taking any shortcut with manual fare waivers—every reissued itinerary must carry the airline's official weather waiver code, <mark>or our clients could face duplicate billing later</mark>."
+          ],
+          "stepNotes": [
+            "基礎句用祈使句 do not take shortcuts，在主管對團隊的信件中語氣略顯生硬。",
+            "改用 please resist taking any shortcut 既展現管理禮貌又堅定，破折號直接展開具體規範。",
+            "後半段換上商務財會詞彙 duplicate billing，並以 or + could 精準警告後續財務風險。"
+          ],
+          "upgradeSteps": [
+            "① 用 resist + V-ing 取代生硬的 don't，提升職場主管溝通的專業分寸。",
+            "② 用破折號連接規範與後果（must carry..., or ... could face duplicate billing），邏輯一氣呵成。"
+          ],
+          "wordOrderRestore": "破折號前先制止走捷徑的誘惑，破折號後直接給出不可妥協的作業底線與違規後果。",
+          "logic": "主管在工作量暴增三倍的高壓情境下，用 resist taking any shortcut 點破人性想省事的盲點，再把重複扣款的責任講白，是極高水準的職場危機管理信。",
+          "avoid": "✗ Please resist to take any shortcut. → ✓ Please resist taking any shortcut.（resist 後面固定接動名詞 V-ing，絕不可接 to V）",
+          "blind": "resist 後面接 V-ing 是多益文法必考陷阱；且 or 在『祈使句／must 子句 + , or + 子句』中意為『否則』而非『或者』。✗ resist to skip the code vs. ✓ resist skipping the code。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Please <mark>resist taking any shortcut</mark> with expense approvals—every claim <mark>must attach an itemized receipt, or accounting could reject</mark> the payout.",
+              "zh": "審核報帳時請切勿走捷徑——每筆申請都必須附上明細收據，否則會計部門可能會駁回撥款。",
+              "tip": "套用 resist taking any shortcut + must ..., or ... could ...，職場 SOP 提醒零失誤。"
+            },
+            {
+              "tag": "補充｜學術",
+              "en": "Policy analysts <mark>must resist oversimplifying</mark> survey data—every report <mark>must disclose regional margins, or readers could draw</mark> flawed conclusions.",
+              "zh": "政策分析師必須避免過度簡化調查數據——每份報告都須揭露區域誤差範圍，否則讀者可能得出錯誤結論。",
+              "tip": "把職場指令轉換為學術寫作，展現嚴謹的邏輯推演。"
+            }
+          ]
+        }
+      ],
+      "microXray": [
+        {
+          "p_id": "Doc 1 p1",
+          "tag": "with 附帶狀況 ＋ 分詞後位修飾",
+          "sentence": "Together, the 204 canceled flights disrupted year-end travel plans for approximately 24,000 people, with routes linking Tokyo Haneda, Hokkaido, and Tottori Prefecture bearing the heaviest impact.",
+          "trunk": "<b>The 204 canceled flights disrupted year-end travel plans for 24,000 people.</b>",
+          "layers": [
+            {
+              "step": "Step 1｜先抓前半句主幹",
+              "en": "The 204 canceled flights disrupted year-end travel plans for approximately 24,000 people.",
+              "note": "先穩住核心事件：204 個停飛航班打亂了約兩萬四千人的年底行程。"
+            },
+            {
+              "step": "Step 2｜再讀 with 帶出的重災區",
+              "en": "<span class='dim'>with</span> <b>routes</b> [linking Tokyo Haneda, Hokkaido, and Tottori Prefecture] <b>bearing the heaviest impact</b>.",
+              "note": "先跳過中括號裡的 linking... 地名清單，直接把 routes 連到 bearing the heaviest impact（承受最重衝擊）。"
+            }
+          ],
+          "tutorNote": "💡 家教帶讀心法：這句一口氣疊了兩層 V-ing（linking 與 bearing），眼睛掃讀時只要先把中間三個地名打包成修飾 routes 的盒子，就能立刻看懂『這些航線承受最重衝擊』（同 G18 分詞結構）。",
+          "zh": "總計 204 個停飛航班打亂了約 24,000 人的年底行程，其中往返東京羽田、北海道與鳥取縣的航線受創最重。"
+        },
+        {
+          "p_id": "Doc 2 p1",
+          "tag": "同句多數字 ＋ Q3 證據句",
+          "sentence": "By 4:00 p.m., JR Hokkaido had canceled 488 train services across the island, including 102 Rapid Airport departures and 54 limited express trains serving Asahikawa, Hakodate, and Kushiro.",
+          "trunk": "<b>JR Hokkaido had canceled 488 train services across the island.</b>",
+          "layers": [
+            {
+              "step": "Step 1｜鎖定總數與時間點",
+              "en": "By 4:00 p.m., JR Hokkaido had canceled <b>488 train services</b> across the island.",
+              "note": "先記住大盤數字 488 是全島總停駛班次，避免答題時跟細項混淆。"
+            },
+            {
+              "step": "Step 2｜拆解 including 後的兩組細項",
+              "en": "<span class='dim'>including</span> <b>102 Rapid Airport departures</b> <span class='dim'>and</span> <b>54 limited express trains</b> [serving Asahikawa, Hakodate, and Kushiro].",
+              "note": "快速切分 102（快速 Airport）與 54（特急列車），最後的 serving... 只是補充特急列車服務的三座城市。"
+            }
+          ],
+          "tutorNote": "💡 家教帶讀心法：多益 Part 7 最愛在 including 後塞進兩三個同性質數字考細節定位（Q3 就在這裡）；掃讀時拿筆在心裡劃出『總數 488 → 102 快速 → 54 特急』三層結構就不會選錯。",
+          "zh": "截至下午四點，JR 北海道全島已取消 488 班列車，包含 102 班快速 Airport 列車以及往返旭川、函館與釧路的 54 班特急列車。"
+        },
+        {
+          "p_id": "Doc 3 p1",
+          "tag": "雙重過去分詞修飾 ＋ 緊急名單範圍",
+          "sentence": "We currently have 38 corporate travelers stranded between Sapporo and Yonago, including two executive groups scheduled to fly onward to Singapore and London tomorrow afternoon.",
+          "trunk": "<b>We currently have 38 corporate travelers stranded between Sapporo and Yonago.</b>",
+          "layers": [
+            {
+              "step": "Step 1｜抓出受困總人數",
+              "en": "We currently have <b>38 corporate travelers</b> [stranded between Sapporo and Yonago].",
+              "note": "stranded 不是主要動詞，而是修飾 38 名商務旅客的過去分詞（受困滯留的）。"
+            },
+            {
+              "step": "Step 2｜聚焦最緊急的高階主管團",
+              "en": "<span class='dim'>including</span> <b>two executive groups</b> [scheduled to fly onward to Singapore and London tomorrow afternoon].",
+              "note": "scheduled to... 同樣是過去分詞片語，說明這兩團明天下午就要轉飛新加坡與倫敦，鋪陳下句急需搶早班機的壓力。"
+            }
+          ],
+          "tutorNote": "💡 家教帶讀心法：名詞後面直接出現 stranded 與 scheduled 時，別誤判成句子有三個動詞！把它們當成貼在名詞後面的狀態標籤，一眼就能抓出這句是在交代『誰最急著轉機』。",
+          "zh": "我們目前有 38 名商務旅客滯留在札幌與米子之間，其中包括兩組預計明天下午轉機飛往新加坡與倫敦的高階主管團。"
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "rebook or request fee-free refunds directly through each airline's mobile app",
+          "target": "using the airlines' official mobile applications to change or refund tickets",
+          "note": "Q1 正解同義替換：rebook → change tickets。"
+        },
+        {
+          "source": "our clients could face duplicate billing later",
+          "target": "Clients might end up being charged twice for their reissued tickets",
+          "note": "Q4 正解同義替換：duplicate billing → be charged twice。"
+        },
+        {
+          "source": "rebooked domestic seats remain tightly limited during the holiday peak",
+          "target": "remaining domestic seats are scarce during the holiday peak",
+          "note": "Q6 跨文件整合關鍵：tightly limited → scarce。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "leave more buffer time",
+          "better": "allow extra transfer buffers",
+          "note": "航空商務精準搭配",
+          "colloc": "allow extra transfer buffers",
+          "why": "表達預留轉機或專案緩衝時間時，用 allow 取代 leave 更符合母語商務語感。"
+        },
+        {
+          "plain": "do not take shortcuts",
+          "better": "resist taking any shortcut",
+          "note": "高階管理語氣",
+          "colloc": "resist taking any shortcut with",
+          "why": "主管提醒團隊別圖方便省步驟時，用 resist + V-ing 堅定又有禮貌。"
+        },
+        {
+          "plain": "cut down ground access",
+          "better": "severely curtail ground access",
+          "note": "外媒新聞動詞",
+          "colloc": "curtail ground access",
+          "why": "curtail 精準表達因外力衝擊導致服務或通行被迫大幅縮減。"
+        }
+      ],
+      "writingTask": {
+        "mission": "請寫 1–2 句給出差團隊的暴雪應變提醒，提醒同仁確認交通復駛並附上天候豁免碼，套用 G08 語氣梯度。",
+        "b1": "Staff going to Hokkaido should check train news before leaving hotels, and every new ticket must have the weather code so clients do not pay twice.",
+        "c1": "Travelers heading to Hokkaido <mark>should verify rail resumption notices</mark> before departing; <mark>otherwise, they might find themselves stranded</mark> overnight. Additionally, every reissued itinerary <mark>must carry the official weather waiver code</mark>, or clients <mark>could face duplicate billing</mark>.",
+        "upgradeTip": "用 should ...; otherwise, ... might 與 must ..., or ... could 拉出『建議 vs. 強制』兩層語氣梯度，並換上 verify rail resumption notices 與 duplicate billing。"
+      },
+      "prompt": {
+        "question": "如果你年底出國遇到暴雪導致航班與鐵路同時停擺，你會優先怎麼處理改簽與替代交通？",
+        "starter": "Whenever severe weather disrupts both flights and rail links, my first priority is to...",
+        "dailySample": "I'd definitely skip the long airport counter line and rebook right on the airline app first. If domestic flights are full, I'd look for a train backup and book a nearby hotel before rooms sell out.",
+        "examSample": "Whenever severe weather <mark>curtails ground access</mark> and triggers mass cancellations, I avoid queuing at crowded desks and use the airline app to secure a <mark>fee-free rebooking</mark> immediately. <mark>To be fair</mark>, allowing extra transfer buffers and checking rail <mark>resumption notices</mark> early is the best way to avoid getting stranded overnight.",
+        "avoid": "別把『預留緩衝時間』直譯成 leave more buffer time，也別把『滯留機場』寫成 stranding at the airport（被動狀態要用 stranded）。"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "Travelers with onward international connections must _____ extra transfer buffers during the holiday peak.",
+        "options": [
+          "A. allow",
+          "B. to allow",
+          "C. allowing",
+          "D. allowed"
+        ],
+        "answer": "A. allow",
+        "explain": "G08 情態助動詞 must 後面須接原形動詞 allow，且 allow extra transfer buffers 為航空公告固定搭配。"
+      },
+      {
+        "q": "Please resist _____ any shortcut with manual fare waivers, or clients could face duplicate billing later.",
+        "options": [
+          "A. take",
+          "B. to take",
+          "C. taking",
+          "D. taken"
+        ],
+        "answer": "C. taking",
+        "explain": "動詞 resist 後面固定接動名詞 V-ing（resist taking any shortcut）。"
+      },
+      {
+        "q": "With routes linking Tokyo Haneda and Hokkaido _____ the heaviest impact, airlines issued early alerts.",
+        "options": [
+          "A. bore",
+          "B. bearing",
+          "C. borne",
+          "D. to bear"
+        ],
+        "answer": "B. bearing",
+        "explain": "G18 with + O + V-ing 附帶狀況：routes 主動承受最大衝擊，須用現在分詞 bearing。"
+      },
+      {
+        "q": "Not only _____ grounded aircraft pack the tarmac, but stranded passengers also filled the arrival halls.",
+        "options": [
+          "A. did",
+          "B. were",
+          "C. had",
+          "D. do"
+        ],
+        "answer": "A. did",
+        "explain": "G22 否定副詞句首倒裝：後句動詞為過去式 filled，且前句本動詞為原形 pack，須借用過去式助動詞 did。"
+      },
+      {
+        "q": "Rarely _____ airlines face a snowstorm of this scale with so few spare seats left across the network.",
+        "options": [
+          "A. does",
+          "B. do",
+          "C. are",
+          "D. have"
+        ],
+        "answer": "B. do",
+        "explain": "G22 否定頻率副詞倒裝：主詞 airlines 為複數，搭配一般原形動詞 face，助動詞選 do。"
+      },
+      {
+        "q": "Travelers heading to New Chitose should verify rail notices before departing; _____, they might be stranded overnight.",
+        "options": [
+          "A. therefore",
+          "B. otherwise",
+          "C. however",
+          "D. moreover"
+        ],
+        "answer": "B. otherwise",
+        "explain": "G08 建議與風險銜接：分號後表『否則（若未確認）』的後果，選 otherwise。"
+      }
+    ],
+    "vocabCloze": [
+      {
+        "sentence": "Every reissued itinerary must carry the airline's official weather _____ code.",
+        "answer": "waiver",
+        "hint": "n. 豁免條款、免手續費碼"
+      },
+      {
+        "sentence": "Log every confirmed hotel extension so finance can _____ emergency lodging expenses.",
+        "answer": "reconcile",
+        "hint": "v. 對帳、核對帳目"
+      },
+      {
+        "sentence": "Let's review the updated passenger _____ at 9:30 p.m. sharp before shift handover.",
+        "answer": "manifest",
+        "hint": "n. 旅客名單、艙單"
+      },
+      {
+        "sentence": "Travelers should verify rail _____ notices before leaving their hotels on Sunday.",
+        "answer": "resumption",
+        "hint": "n. 恢復運作、復駛"
+      },
+      {
+        "sentence": "Heavy snowdrifts across southern Hokkaido have severely _____ ground access to the airport.",
+        "answer": "curtailed",
+        "hint": "v. 大幅縮減、限縮"
+      },
+      {
+        "sentence": "Both JAL and ANA issue _____ cancellations the night before to ease counter congestion.",
+        "answer": "preemptive",
+        "hint": "adj. 預先採取的"
+      },
+      {
+        "sentence": "Winter hubs must _____ flights, trains, and passenger alerts across the entire journey.",
+        "answer": "synchronize",
+        "hint": "v. 使同步、協調一致"
+      },
+      {
+        "sentence": "True winter aviation _____ requires more than just faster snowplows on the runway.",
+        "answer": "resilience",
+        "hint": "n. 韌性、迅速復原力"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
+        "items": [
+          {
+            "q": "According to Document 1, how are passengers on affected routes advised to adjust their bookings?",
+            "options": [
+              "A. By waiting in line at the Tokyo Haneda ticketing counter",
+              "B. By using the airlines' official mobile applications to change or refund tickets",
+              "C. By purchasing a separate international ticket before canceling the domestic leg",
+              "D. By calling the Hokkaido meteorological office for weather confirmation"
+            ],
+            "answer": "B. By using the airlines' official mobile applications to change or refund tickets",
+            "evidence": "Passengers holding tickets for affected routes should rebook or request fee-free refunds directly through each airline's mobile app rather than queuing at airport counters.",
+            "explain": "文件一明確建議受影響旅客直接透過航空公司手機 App 辦理改簽或免手續費退票，不要在機場櫃檯排隊；選項 B 將 rebook 精準改寫為 change。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "rebook or request fee-free refunds directly through each airline's mobile app",
+              "option_phrase": "using the airlines' official mobile applications to change or refund tickets"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "原文有提到 airport counters 與 Haneda，但明確說 rather than queuing at airport counters，屬反向誘答。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文只說轉國際線要預留緩衝時間，未建議重買一張國際線機票。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "原文提到氣象預報降雪量，但改票窗口是航空公司 App，不是氣象廳。"
+              }
+            ]
+          },
+          {
+            "q": "Why did New Chitose Airport temporarily stop accepting arriving flights?",
+            "options": [
+              "A. Its main runways were permanently closed for structural repairs.",
+              "B. Airlines ran out of de-icing fluid across northern Hokkaido.",
+              "C. Disrupted rail and bus links left arriving travelers unable to exit the terminal.",
+              "D. Airport staff went on strike over holiday shift schedules."
+            ],
+            "answer": "C. Disrupted rail and bus links left arriving travelers unable to exit the terminal.",
+            "evidence": "Because thousands of arriving passengers could not leave the terminal, airport authorities temporarily halted incoming flights for roughly four hours to prevent dangerous overcrowding.",
+            "explain": "文件二指出 JR 列車與機場巴士停駛導致數千名抵達旅客無法離開航廈，機場為避免過度壅塞才暫停接納抵達航班約四小時。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "Because thousands of arriving passengers could not leave the terminal, airport authorities temporarily halted incoming flights for roughly four hours",
+              "option_phrase": "Disrupted rail and bus links left arriving travelers unable to exit the terminal."
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "暴雪常聯想到跑道關閉，但文件二並未提到跑道結構維修或永久關閉。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "除冰液不足是常見航空常識干擾項，但原文完全沒提及。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "原文有提到 gate staff 與 queues，但與罷工無關。"
+              }
+            ]
+          },
+          {
+            "q": "In Document 2, how many Rapid Airport train departures had been canceled by 4:00 p.m.?",
+            "options": [
+              "A. 54",
+              "B. 95",
+              "C. 102",
+              "D. 488"
+            ],
+            "answer": "C. 102",
+            "evidence": "By 4:00 p.m., JR Hokkaido had canceled 488 train services across the island, including 102 Rapid Airport departures and 54 limited express trains",
+            "explain": "文件二列出三組鐵路數字：全島總停駛 488 班、快速 Airport 列車 102 班、特急列車 54 班，題幹精準問 Rapid Airport，故選 102。",
+            "trapType": "partial_match",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "54 是被取消的特急列車（limited express trains）班次，而非快速 Airport 列車。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "95 是文件一中全日空取消的航班數，屬於跨段落數字混淆。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "488 是 JR 北海道全島停駛的總班次數，範圍大於題幹所問。"
+              }
+            ]
+          },
+          {
+            "q": "What risk does Kenji Sato warn his team about in Document 3 if they skip entering the weather waiver code?",
+            "options": [
+              "A. Airlines will automatically cancel the travelers' return hotel bookings.",
+              "B. Clients might end up being charged twice for their reissued tickets.",
+              "C. The corporate portal will lock out the Tokyo dispatch desk for 24 hours.",
+              "D. Travelers will not be allowed to board the Shinkansen at Okayama."
+            ],
+            "answer": "B. Clients might end up being charged twice for their reissued tickets.",
+            "evidence": "every reissued itinerary must carry the airline's official weather waiver code, or our clients could face duplicate billing later.",
+            "explain": "文件三提醒同仁不可圖方便跳過天候豁免碼，否則客戶後續可能面臨重複扣款（duplicate billing），選項 B 改寫成 charged twice。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "our clients could face duplicate billing later",
+              "option_phrase": "Clients might end up being charged twice for their reissued tickets."
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "飯店出現在文件二，文件三並未提到飯店訂房被自動取消。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文提到 corporate portal 是推薦的改簽管道，未提帳號鎖定。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "岡山新幹線是鳥取旅客的備案交通，與航空天候豁免碼無關。"
+              }
+            ]
+          },
+          {
+            "q": "Why does Kenji Sato instruct his team to use the corporate portal instead of airline partner hotlines?",
+            "options": [
+              "A. Partner hotlines do not process JAL domestic tickets on weekends.",
+              "B. Rapid crew turnover at regional airports is delaying phone support.",
+              "C. The corporate portal offers a 20 percent holiday discount on new fares.",
+              "D. All telephone lines in Tokyo were knocked out by heavy snow."
+            ],
+            "answer": "B. Rapid crew turnover at regional airports is delaying phone support.",
+            "evidence": "because rapid crew turnover at regional airports is slowing down airline partner hotlines, prioritize rebooking through the corporate portal for ANA and JAL tickets.",
+            "explain": "文件三說明因地方機場人員快速輪替，導致航空公司合作專線處理速度變慢，因此要求優先走企業入口網站改簽。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "rapid crew turnover at regional airports is slowing down airline partner hotlines",
+              "option_phrase": "Rapid crew turnover at regional airports is delaying phone support."
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "原文只說專線變慢，並未說週末不處理日航國內線機票。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文只提免手續費改簽（fee-free），完全沒提到兩折折扣。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "原文沒有說東京電話線中斷，這屬於過度腦補。"
+              }
+            ]
+          },
+          {
+            "q": "Based on Documents 1 and 3, why is Kenji Sato's team under particular pressure to rebook at least 14 stranded travelers tonight?",
+            "options": [
+              "A. Because ANA and JAL will permanently suspend all Hokkaido flights on Sunday morning.",
+              "B. Because remaining domestic seats are scarce during the holiday peak and those clients risk missing Sunday afternoon Haneda connections.",
+              "C. Because Shinkansen trains through Okayama are completely sold out until January.",
+              "D. Because New Chitose Airport requires all rebooked passengers to check in before 9:30 p.m."
+            ],
+            "answer": "B. Because remaining domestic seats are scarce during the holiday peak and those clients risk missing Sunday afternoon Haneda connections.",
+            "evidence": "A ballpark estimate suggests that at least 14 of them will miss their Sunday afternoon Haneda connections unless we secure morning seats tonight.",
+            "explain": "跨文件整合題：文件一指出年底尖峰可改簽的國內線機位極為有限，文件三則指出若今晚不搶下早班機位，至少 14 名商務客將趕不上週日下午羽田轉機。",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "rebooked domestic seats remain tightly limited during the holiday peak",
+              "option_phrase": "remaining domestic seats are scarce during the holiday peak"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "文件一只說週日『可能持續有部分延誤與取消』，並非永久停飛所有北海道航班（extreme_word 陷阱）。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "文件三反而是建議去查岡山新幹線當備案，並未說全數售罄。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "9:30 p.m. 是東京調度團隊內部檢視名單的時間，不是機場報到期限。"
+              }
+            ],
+            "evidenceRefs": [
+              {
+                "passageIndex": 0,
+                "quote": "rebooked domestic seats remain tightly limited during the holiday peak."
+              },
+              {
+                "passageIndex": 2,
+                "quote": "at least 14 of them will miss their Sunday afternoon Haneda connections unless we secure morning seats tonight."
+              }
+            ]
+          },
+          {
+            "q": "What backup option is suggested for stranded corporate clients in western Honshu?",
+            "options": [
+              "A. Taking an airport shuttle bus directly to Sapporo",
+              "B. Switching to high-speed rail service connecting through Okayama",
+              "C. Waiting overnight inside the New Chitose concourse",
+              "D. Flying to Kushiro on a limited express charter"
+            ],
+            "answer": "B. Switching to high-speed rail service connecting through Okayama",
+            "evidence": "For clients already in western Honshu who cannot fly out of Tottori, check Shinkansen availability via Okayama as a backup.",
+            "explain": "文件三結尾明確指示：已在西本州且無法從鳥取起飛的客戶，請查詢經由岡山轉乘新幹線的空位作為備案。",
+            "trapType": "verbatim_lure",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "機場巴士與札幌位在北海道，且文件二提到巴士已暫停行駛。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "新千歲機場位在北海道，且原文是提醒避免在航廈過夜，並非備案。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "Kushiro 與 limited express 是文件二的北海道鐵路細節，拼湊成假選項。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

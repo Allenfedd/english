@@ -8,9 +8,12 @@
     :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --txt:#f1f5f9; --muted:#94a3b8; --rw:#38bdf8; --sp:#34d399; --wk:#fbbf24; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
-    main { max-width:760px; margin:0 auto; padding:28px 16px 48px; }
-    h1 { margin:0 0 6px; font-size:22px; }
-    .sub { margin:0 0 24px; color:var(--muted); font-size:13.5px; }
+    main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .back { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:10px; background:var(--card); border:1px solid var(--line); color:var(--txt); text-decoration:none; font-size:13px; font-weight:600; }
+    .back:hover { border-color:#64748b; }
+    h1 { margin:0 0 4px; font-size:22px; }
+    .sub { margin:0 0 22px; color:var(--muted); font-size:13.5px; }
     .day { margin-bottom:22px; }
     .day h2 { margin:0 0 10px; font-size:14px; color:var(--muted); letter-spacing:.04em; font-weight:700; }
     .grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
@@ -21,13 +24,55 @@
     .name { flex:1; font-size:15px; }
     .tag.wk { font-size:11px; padding:2px 7px; border-radius:999px; background:rgba(251,191,36,.15); color:var(--wk); border:1px solid rgba(251,191,36,.35); }
     .arrow { color:var(--muted); font-size:15px; }
+    .empty { padding:20px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:14px; }
   </style>
 </head>
 <body>
   <main>
+    <div class="topbar">
+      <a class="back" href="../../index.html">← 返回 APP</a>
+    </div>
     <h1>英文講義目錄</h1>
-    <p class="sub">共 14 份單檔互動講義（支援 HTTPS 多裝置閱讀與導讀）</p>
-    <section class="day"><h2>2026-12-29</h2><div class="grid"><a class="item rw" href="2026-12-29-reading-writing.html"><span class="name">讀寫講義</span><span class="arrow">→</span></a><a class="item sp" href="2026-12-29-speaking.html"><span class="name">口說講義</span><span class="arrow">→</span></a></div></section><section class="day"><h2>2026-12-28</h2><div class="grid"><a class="item rw" href="2026-12-28-2-reading-writing.html"><span class="name">讀寫講義（第 2 包）</span><span class="arrow">→</span></a><a class="item rw" href="2026-12-28-reading-writing.html"><span class="name">讀寫講義</span><span class="arrow">→</span></a><a class="item sp" href="2026-12-28-2-speaking-1.html"><span class="name">口說講義（第 2 包） #1</span><span class="arrow">→</span></a><a class="item sp" href="2026-12-28-speaking.html"><span class="name">口說講義</span><span class="arrow">→</span></a></div></section><section class="day"><h2>2026-12-27</h2><div class="grid"><a class="item rw" href="2026-12-27-reading-writing.html"><span class="name">讀寫講義</span><span class="arrow">→</span></a><a class="item rw" href="2026-12-27-weekend-reading-writing.html"><span class="name">週末讀寫講義</span><span class="tag wk">週末</span><span class="arrow">→</span></a><a class="item sp" href="2026-12-27-speaking.html"><span class="name">口說講義</span><span class="arrow">→</span></a><a class="item sp" href="2026-12-27-weekend-speaking.html"><span class="name">週末口說講義</span><span class="tag wk">週末</span><span class="arrow">→</span></a></div></section><section class="day"><h2>2026-12-26</h2><div class="grid"><a class="item rw" href="2026-12-26-reading-writing-weekend.html"><span class="name">週末讀寫講義</span><span class="tag wk">週末</span><span class="arrow">→</span></a><a class="item rw" href="2026-12-26-reading-writing.html"><span class="name">讀寫講義</span><span class="arrow">→</span></a></div></section><section class="day"><h2>2026-12-25</h2><div class="grid"><a class="item rw" href="2026-12-25-reading-writing.html"><span class="name">讀寫講義</span><span class="arrow">→</span></a><a class="item sp" href="2026-12-25-speaking.html"><span class="name">口說講義</span><span class="arrow">→</span></a></div></section>
+    <p class="sub" id="subtitle">載入講義清單中…</p>
+    <div id="list"></div>
   </main>
+  <script>
+    (async function () {
+      const sub = document.getElementById('subtitle');
+      const list = document.getElementById('list');
+      const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      try {
+        const res = await fetch('manifest.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const manifest = await res.json();
+        const items = Array.isArray(manifest.items) ? manifest.items : [];
+        sub.textContent = `共 ${items.length} 份講義（純 JSON ＋ 單一渲染器，模板更新後所有舊講義同步升級）`;
+        if (!items.length) {
+          list.innerHTML = '<div class="empty">目前尚未收錄任何講義。</div>';
+          return;
+        }
+        const groups = {};
+        items.forEach(it => {
+          const d = it.date || '未分類';
+          if (!groups[d]) groups[d] = [];
+          groups[d].push(it);
+        });
+        const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+        list.innerHTML = dates.map(date => {
+          const cards = groups[date].map(it => {
+            const tpl = it.kind === 'rw' ? '../../tools/handout/rw_template.html' : '../../tools/handout/speaking_template.html';
+            const cls = it.kind === 'rw' ? 'rw' : 'sp';
+            const href = `${tpl}?src=../../data/handout/${encodeURIComponent(it.file)}`;
+            const badge = it.isWeekend ? '<span class="tag wk">週末</span>' : '';
+            return `<a class="item ${cls}" href="${href}"><span class="name">${esc(it.label)}</span>${badge}<span class="arrow">→</span></a>`;
+          }).join('');
+          return `<section class="day"><h2>${esc(date)}</h2><div class="grid">${cards}</div></section>`;
+        }).join('');
+      } catch (err) {
+        sub.textContent = '無法載入 manifest.json（請透過 HTTPS / 本地伺服器開啟）';
+        list.innerHTML = `<div class="empty">錯誤訊息：${esc(err && err.message || err)}</div>`;
+      }
+    })();
+  </script>
 </body>
 </html>

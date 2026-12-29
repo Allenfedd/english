@@ -1,0 +1,632 @@
+{
+  "title": "英文口說教練講義（v2 家教精講版）",
+  "date": "2026-12-25",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本回合以 1 對 1 家教實戰課節奏，帶你打通今日三大情境：<strong>都柏林裁縫店已讀不回交鋒（🇮🇪 愛爾蘭 × 🇬🇧 英國）</strong>、<strong>芝加哥帳務系統切換救火（🇺🇸 美國 × 🇬🇧 英國）</strong>與<strong>奧克蘭巷弄烘焙咖啡館指路鬥嘴（🇳🇿 紐西蘭）</strong>。涵蓋 4 組萬用口說骨架、14 句全收錄三層精講＋1 彩蛋句、3 步展開防句點任務卡，以及多國口音辨音雷達。",
+  "reviewHits": [
+    "handy",
+    "diplomatic",
+    "settle in"
+  ],
+  "topWeapons": [
+    {
+      "label": "萬用骨架｜否定倒裝強調",
+      "content": "<mark>Not once did I mean to</mark> leave you hanging.",
+      "tip": "解釋誤會或反駁指控時，把 Not once / Seldom 放句首倒裝，冷靜又有立場。"
+    },
+    {
+      "label": "避坑替換｜職場進度回報",
+      "content": "send a brief <mark>heads-up</mark> ／ <mark>keep you posted</mark>",
+      "tip": "別直譯 give a warning 或 report anytime；這兩組是外商最自然的降溫與回報語塊。"
+    },
+    {
+      "label": "手感連音｜多國口語節奏",
+      "content": "<mark>grab‿your</mark> laptop ／ <mark>keep‿you</mark> posted ／ <mark>Sweet‿as</mark>",
+      "tip": "掌握 your 弱讀 /jər/ 與 keep you 連音，同時聽懂紐西蘭 Sweet as 與愛爾蘭 It's grand。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "冷靜澄清・否定倒裝",
+      "name": "Not once / Seldom 句首倒裝強調（G22 口語版）",
+      "whenToUse": "被誤會、需要溫和卻堅定澄清自己立場或習慣時",
+      "formula": "Not once / Seldom + do/does/did + S + V (原形) ...",
+      "logic": "平常說 I never meant to... 很容易被當成制式道歉；把 Not once 或 Seldom 搬到句首並借出助動詞 did/do 倒裝，就像在對話裡輕輕敲一下桌子，讓對方立刻聽出你的認真與條理。",
+      "avoid": "✗ Not once I meant to ignore you → ✓ Not once did I mean to leave you hanging（否定副詞放句首必借 did，原動詞 meant 要還原成原形 mean）。",
+      "soundTip": "重音落在 NOT ONCE 與動詞 MEAN，中間的 did I 輕快連成 /dɪdaɪ/，不要每個字死硬斷開。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Not once did I mean to</mark> leave you hanging at the station.",
+          "zh": "我一次也沒打算把你晾在車站乾等。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Seldom do I reply</mark> to client emails in a rush without checking the figures first.",
+          "zh": "我很少沒先核對數字就倉促回覆客戶信件。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Not once have I regretted</mark> setting strict boundaries on late-night scrolling.",
+          "zh": "我從來沒有後悔過替深夜滑手機設下嚴格界線。"
+        }
+      ]
+    },
+    {
+      "tag": "精準對比・先抑後揚",
+      "name": "While / Whereas 兩端對照與破例（G12 口語版）",
+      "whenToUse": "比較兩家店、兩種方案，或先講平常原則再破例時",
+      "formula": "Whereas + A 事實, B 事實 ｜ While I normally + V, I'll + 破例動作",
+      "logic": "口說最怕只會用 but 到底。用 Whereas 把兩邊條件並排對比，聽起來條理分明；用 While 放句首帶出「雖然外觀不起眼／雖然我平常不這樣」，再轉折出亮點，語氣自然又有幽默感。",
+      "avoid": "✗ While the shop looks tiny, but its coffee is great → ✓ While the shop looks tiny, its coffee is great（用了 While 絕對不可再加 but）。",
+      "soundTip": "Whereas 重音在第二音節 /weərˈæz/；說 While I normally 時，While 與 I 滑順連成 /waɪlaɪ/。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>While I normally</mark> skip dessert on weekdays, I'll make an exception for fresh brioche.",
+          "zh": "雖然我平日通常不吃甜點，但剛出爐的布里歐我可以破例。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Whereas</mark> the legacy tool takes an hour to sync, the new dashboard updates in seconds.",
+          "zh": "舊系統需要一小時同步，相對地新後台幾秒鐘就更新完畢。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>While</mark> a welcome handbook is useful, day-one tool access shapes a newcomer's confidence far more.",
+          "zh": "雖然迎新手冊很有用，但第一天的工具權限對新人信心的影響大得多。"
+        }
+      ]
+    },
+    {
+      "tag": "職場救火・狀態精準回報",
+      "name": "動詞＋副詞 ／ 副詞＋形容詞精準回報（G09 口語版）",
+      "whenToUse": "向主管或客戶回報系統異常、確認資料完好與預估修復時間時",
+      "formula": "S + failed to + V + adv. (cleanly) ｜ S + remain/are + adv. (completely) + adj. (intact)",
+      "logic": "危機處理時，用精準的副詞（cleanly / completely / accurately）修飾動詞或形容詞，能一秒傳遞「我有掌握細節、不是憑感覺亂猜」的專業可信度。",
+      "avoid": "✗ The file failed to sync clean, but data is complete intact → ✓ The file failed to sync cleanly, but the data is completely intact（修飾動詞 sync 與形容詞 intact 都必須用副詞）。",
+      "soundTip": "intact 重音在第二音節 /ɪnˈtækt/；completely intact 中間的 y 順勢滑入 i，唸起來一氣呵成。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "The overnight export <mark>failed to sync cleanly</mark>, so we are patching the mapping rule now.",
+          "zh": "昨晚的匯出檔沒有順利同步，所以我們現在正在修補對應規則。"
+        },
+        {
+          "scene": "職場",
+          "en": "Fortunately, all archived client records <mark>remain completely intact</mark>.",
+          "zh": "幸好所有封存的客戶紀錄都依然完好無缺。"
+        },
+        {
+          "scene": "日常",
+          "en": "The balcony door <mark>never closes cleanly</mark> after a heavy typhoon.",
+          "zh": "每次大颱風過後，陽台拉門就關不太順。"
+        }
+      ]
+    },
+    {
+      "tag": "商務降溫・主動收尾",
+      "name": "發預告＋隨時回報（Heads-up & Keep You Posted）",
+      "whenToUse": "事情臨時有變動，需要安撫對方並承諾後續更新時",
+      "formula": "send a brief heads-up ｜ keep you posted + the moment + S + V",
+      "logic": "外商職場最忌諱「出事悶著不講」。先主動說 send a brief heads-up（先提個醒），結尾補上 I'll keep you posted the moment...（一有動靜馬上回報），立刻把緊張氣氛轉化成專業掌控感。",
+      "avoid": "✗ I will report to you anytime when it is ready → ✓ I'll keep you posted the moment the numbers turn green（the moment 直接當連接詞，比 when 更俐落有畫面）。",
+      "soundTip": "keep you 連讀成 /kiːpju/，重音落在 POST-ed；the moment 後面接子句語氣要輕快肯定。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "Let's <mark>send a brief heads-up</mark> to the distributor before the ten o'clock call.",
+          "zh": "我們十點通話前先發個簡短預告給經銷商吧。"
+        },
+        {
+          "scene": "職場",
+          "en": "I'll <mark>keep you posted the moment</mark> engineering confirms the patch.",
+          "zh": "工程部一確認修補完成，我馬上跟妳回報。"
+        },
+        {
+          "scene": "日常",
+          "en": "Thanks for the <mark>quick heads-up</mark> about the road closure—I'll take the shortcut instead.",
+          "zh": "謝啦先提醒我封路，那我改走捷徑。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "都柏林已讀不回交鋒",
+      "title": "Blue Ticks at Ten Past Nine: Read Receipts and Closing Time in Dublin",
+      "setting": "晚上九點十分的都柏林老派裁縫店門口。經營三十年的老闆 Sam 正準備拉鐵門趕公車，樓上租客 Elena 晚了十分鐘才下來取修改大衣，兩人針對「八點半已讀不回」與「準時禮貌」展開世代交鋒。",
+      "roleA": "Sam（🇮🇪 愛爾蘭｜68 歲老派裁縫師，趕時間但克制有禮）",
+      "roleB": "Elena（🇬🇧 英國｜27 歲樓上租客，冷靜條理、溫和反擊）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Sam",
+          "en": "Ten past nine, Elena—I saw those <mark>two blue ticks</mark> at eight-thirty, so I figured you'd be down <mark>on the dot</mark>. My bus leaves Grafton Street in twelve minutes.",
+          "phonetic": "TEN past NINE, E-LE-na — I saw those two BLUE TICKS at eight-THIR-ty, so I FIG-ured‿you'd be down on the DOT. My BUS leaves GRAF-ton Street in twelve MIN-utes.",
+          "zh": "Elena，九點十分了——我八點半就看到那兩個已讀藍勾勾，還以為妳會準點下樓。我的公車十二分鐘後從 Grafton 街發車。",
+          "tutorPoint": "two blue ticks 是 WhatsApp 的「已讀藍勾勾」；on the dot 強調「一分不差準點」，比 on time 更有老派講究感；I figured 是口語超高頻的「我心想、我以為」。",
+          "avoid": "「準點到」別只會說 on time，講 on the dot（如 nine o'clock on the dot）馬上多出老派母語味。",
+          "toneNote": "趕時間但克制禮貌：開頭 Ten past nine 微微停頓點出時間，on the dot 語氣加重，最後一句帶點催促感。"
+        },
+        {
+          "role": "B",
+          "speaker": "Elena",
+          "en": "I'm sorry to <mark>hold you up</mark>, Sam. <mark>Not once did I mean to</mark> <mark>leave you hanging</mark>, and I <mark>assure</mark> you I checked your coat ticket before stepping out.",
+          "phonetic": "I'm SOR-ry to hold‿you UP, Sam. NOT ONCE did‿I MEAN to leave‿you HANG-ing, and‿I a-SSURE you I checked your COAT tick-et before step-ping OUT.",
+          "zh": "Sam，不好意思耽誤你時間。我一次也沒打算放你鴿子，我保證我出門前還特地核對了大衣領取單。",
+          "tutorPoint": "hold you up（耽誤你時間）與 leave you hanging（放你乾等、吊你胃口）是黃金口語組合；中段用 G22 否定倒裝 Not once did I mean to 誠懇又堅定地澄清動機。",
+          "avoid": "Not once 置句首必倒裝 did I，別漏掉助動詞！也別把「放人乾等」直譯成 let you wait dryly。",
+          "toneNote": "語速沉穩不慌張，重音放在 Not once 與 assure，表現出有禮但絕不自亂陣腳的冷靜感。"
+        },
+        {
+          "role": "A",
+          "speaker": "Sam",
+          "en": "<mark>Fair enough</mark>, but why read a text at eight-thirty and send nothing back? <mark>In my book</mark>, a two-word reply is <mark>handy</mark> when someone's locking up.",
+          "phonetic": "FAIR e-NOUGH, but why READ a text at eight-THIR-ty and send NOTH-ing back? In MY BOOK, a two-word re-PLY is HAN-dy when some-one's lock-ing UP.",
+          "zh": "好吧，那為什麼八點半看了訊息卻什麼都沒回？照我的規矩，別人準備打烊時回個兩字訊息很管用啊。",
+          "tutorPoint": "Fair enough 是英愛超常用的「好吧、這點我接受」；In my book 等於「照我的標準／規矩」；順手複習舊字 handy（順手管用的）與 lock up（打烊鎖門）。",
+          "avoid": "「照我的標準」別直譯成 according to my rule，用 In my book 才像真人聊天。",
+          "toneNote": "老派疑惑反問：Fair enough 語氣先放軟，接著 why read... 尾音微揚，帶著長輩式的納悶。"
+        },
+        {
+          "role": "B",
+          "speaker": "Elena",
+          "en": "<mark>Seldom do I reply in a rush</mark> because half-written texts cause more confusion. To me, arriving with the exact cash is more <mark>considerate</mark> than tapping a quick thumb just to <mark>acknowledge</mark> a message.",
+          "phonetic": "SEL-dom do‿I re-PLY in‿a RUSH because half-writ-ten TEXTS cause more con-FU-sion. To ME, ar-RIV-ing with the ex-ACT CASH is more con-SID-er-ate than tap-ping a quick THUMB just to ac-KNOWL-edge a mes-sage.",
+          "zh": "我很少在趕路時倉促回訊息，因為打一半的字更容易搞混。對我來說，備好剛好現金到場，比隨手按個讚表示已讀更有誠意。",
+          "tutorPoint": "句首再用一次 G22 倒裝 Seldom do I reply in a rush 展現個人原則；tapping a quick thumb（隨手按個讚）畫面感十足，acknowledge a message 精準對應「回覆確認收到」。",
+          "avoid": "「體貼」用 considerate，別跟 considerable（相當大的）搞混；「確認收到訊息」用 acknowledge，別用 admit。",
+          "toneNote": "語氣溫和帶笑意，重音放 Seldom、exact cash 與 acknowledge，條理分明又不傷和氣。"
+        },
+        {
+          "role": "A",
+          "speaker": "Sam",
+          "en": "Look at you with exact change, alright—<mark>it's grand</mark>, let's <mark>sort it out</mark> quick. Next time you're running ten minutes late, just <mark>give us a shout</mark>, yeah?",
+          "phonetic": "Look‿at YOU with ex-act CHANGE, al-RIGHT — it's GRAND, let's sort‿it OUT quick. Next time you're run-ning ten min-utes LATE, just give‿us a SHOUT, yeah?",
+          "zh": "哎唷，還真的備好剛好的零錢——好啦沒事，我們趕快結一結。下次要是會晚十分鐘，還是跟我們說一聲，好嗎？",
+          "tutorPoint": "滿滿愛爾蘭靈魂的三連擊：it's grand（沒事、挺好的）、sort it out（趕快把事處理結清）、give us a shout（跟我們說一聲，愛爾蘭口語常用 us 代指 me）。",
+          "avoid": "聽到愛爾蘭人說 It's grand 別以為他在誇「很宏偉」，這就是「沒關係、OK」；give us a shout 也不是要你大叫，而是「打聲招呼通知一下」。",
+          "toneNote": "被說服帶點無奈笑：Look at you 帶長輩疼惜語氣，結尾的 yeah? 輕輕上揚求和解。"
+        },
+        {
+          "role": "B",
+          "speaker": "Elena",
+          "en": "<mark>Deal</mark>—thirty-five euro right here, and next time I'll text an exact arrival time before I even lock my door.",
+          "phonetic": "DEAL — thir-ty-five EU-ro right HERE, and NEXT time I'll text an ex-act ar-RI-val time before I E-ven lock my DOOR.",
+          "zh": "成交——三十五歐元剛剛好，下次我還沒鎖門前就先傳準確到達時間給你。",
+          "tutorPoint": "用單字 Deal 俐落拍板，再補上具體承諾（before I even lock my door），是職場與生活化解摩擦的教科書式收尾。",
+          "avoid": "「一言為定、就這麼說定」直接說 Deal，別冗長翻譯成 It is decided like this。",
+          "toneNote": "乾脆收尾，Deal 唸得清脆響亮，語尾微微上揚顯得友善不敷衍。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Sam（彩蛋加碼）",
+        "en": "<mark>Mind the hem</mark> in this Dublin drizzle—and thanks for the exact coins!",
+        "phonetic": "MIND the HEM in this DUB-lin DRIZ-zle — and THANKS for the ex-act COINS!",
+        "zh": "都柏林毛毛雨小心別弄濕大衣下擺——也謝啦，零錢剛剛好！",
+        "tutorPoint": "英愛日常超愛用 Mind + 名詞表示「小心留意……」（如 Mind the gap / Mind the hem），drizzle 指細細的毛毛雨，溫馨收尾。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "芝加哥帳務系統救火",
+      "title": "Cutover Crisis on Wacker Drive: Patching the Billing Migration in Chicago",
+      "setting": "芝加哥辦公室早上八點多。午夜帳務系統切換剛導致三個中西部帳戶出包，直來直往的資深業務總監 Pippa 與剛報到、擅長委婉降溫的英國實習生 Clara 在十點客戶會議前緊急核對原因並補救。",
+      "roleA": "Pippa（🇺🇸 美國｜45 歲芝加哥業務總監，明快直球）",
+      "roleB": "Clara（🇬🇧 英國｜22 歲實習生，冷靜精準帶英式冷幽默）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Pippa",
+          "en": "Clara, <mark>grab your laptop</mark>—the midnight cutover to our new billing platform just triggered a <mark>partial outage</mark> across three Midwest accounts. Our Chicago distributor called at eight-fifteen asking why their December invoice shows zero dollars. IT promised a smooth switch, yet the legacy export clearly <mark>failed to sync cleanly</mark>. <mark>Give me a quick read</mark> on what you're seeing on the staging dashboard.",
+          "phonetic": "CLA-ra, grab‿your LAP-top — the MID-night CUT-o-ver to our new BIL-ling plat-form just trig-gered a par-tial OUT-age a-cross three Mid-west ac-COUNTS. ... failed to SYNC CLEAN-ly. Give‿me a QUICK READ on what‿you're SEE-ing on the STA-ging DASH-board.",
+          "zh": "Clara，快拿筆電——午夜切換到新帳務系統剛造成三個中西部帳戶局部中斷。我們芝加哥的經銷商八點十五分就打來問，為什麼十二月帳單顯示零元。IT 明明保證無縫切換，結果舊系統匯出明顯沒同步好。快跟我講一下你在測試後台看到什麼。",
+          "tutorPoint": "cutover 是 IT 專案「新舊系統切換」專用語；partial outage（局部當機）、failed to sync cleanly（G09 動詞＋副詞）與 Give me a quick read（快速講一下你的判斷）全都是外商救火超高頻語塊。",
+          "avoid": "「沒順利同步」別說 sync clean，副詞 cleanly 才合文法；「快跟我講重點」用 Give me a quick read 比 Tell me quickly 專業多了。",
+          "toneNote": "美式明快直球：grab your 連讀快節奏，outage 重音牢牢壓在第一音節 OUT-age，語氣緊湊但不失控。"
+        },
+        {
+          "role": "B",
+          "speaker": "Clara",
+          "en": "Right, I wouldn't call it a total disaster, though it's certainly <mark>keeping our morning lively</mark>. The tax column shifted one cell to the left during the overnight upload, so the system read every subtotal as blank. Fortunately, the raw order totals are still <mark>completely intact</mark> in the archive. If we <mark>patch</mark> that single mapping rule, the figures should <mark>recalculate accurately</mark> within ten minutes.",
+          "phonetic": "RIGHT, I would-n't CALL it a to-tal di-SAS-ter, though it's CER-tain-ly keep-ing our morn-ing LIVE-ly. ... are still com-PLETE-ly in-TACT in the AR-chive. If we PATCH that sin-gle map-ping rule, the fig-ures should re-cal-cu-late AC-cu-rate-ly with-in ten MIN-utes.",
+          "zh": "好，我倒不會說這是全面災難，雖然確實讓我們今早夠熱鬧的。昨晚匯入時稅額那一欄往左移了一格，系統就把所有小計都讀成空白。幸好原始訂單金額在封存檔裡完全沒壞。只要修補那條對應規則，數字應該十分鐘內就能準確重算。",
+          "tutorPoint": "經典英式冷幽默 understatement：把系統當機輕描淡寫說成 keeping our morning lively！轉折訊號 Fortunately 帶出好消息：資料 completely intact（G09 副詞＋形容詞），只要十分鐘 patch 就能 accurately 重算。",
+          "avoid": "「完好無缺」用 completely intact，別誤寫 complete intact；「準確重算」用 recalculate accurately，別用 accurate。",
+          "toneNote": "英式冷靜降溫：wouldn't call 弱讀 t，intact 重音在第二音節 in-TACT，語速平穩形成與 Pippa 的反差喜感。"
+        },
+        {
+          "role": "A",
+          "speaker": "Pippa",
+          "en": "<mark>Good catch</mark>—that saves us from pulling the whole migration back. I was about to push our ten o'clock client briefing to Thursday, but if a ten-minute patch really fixes the alignment, I'd rather keep the slot and <mark>send a brief heads-up</mark> instead. Let's <mark>circle back</mark> with Devon in engineering first so he confirms the fix before we touch the live invoices.",
+          "phonetic": "GOOD CATCH — that saves us from pul-ling the whole mi-GRA-tion back. I was a-BOUT‿to push our ten o'CLOCK cli-ent BRIEF-ing to THURS-day, ... send a brief HEADS-UP in-STEAD. Let's CIR-cle BACK with DE-von in en-gi-NEER-ing first...",
+          "zh": "抓得好——這省得我們把整個系統搬遷撤回。我本來差點把十點的客戶簡報改到週四，但如果十分鐘修補真的能對齊欄位，我寧可照原訂時段開，先發個簡短預告就好。我們先跟工程部的 Devon 確認一下，等他點頭我們再動正式帳單。",
+          "tutorPoint": "多益聽力經典反轉陷阱：I was about to push... to Thursday, but...（原本想改週四，但決定維持原時段）！同時收錄三大美式職場神語塊：Good catch、send a brief heads-up、circle back with。",
+          "avoid": "「先提醒一下」職場常用 send a heads-up，比 give a warning 親切多了（warning 聽起來像要開警告單）。",
+          "toneNote": "鬆一口氣轉為果斷決策：Good catch 乾脆有力，about to 連讀成 /əˈbaʊtə/，circle back 唸得俐落。"
+        },
+        {
+          "role": "B",
+          "speaker": "Clara",
+          "en": "I've already pinged Devon, and he's running the test batch right now. Meanwhile, I drafted a <mark>diplomatic</mark> two-line note for the Chicago distributor so they know a corrected PDF is on the way without sounding alarmed. Grab a coffee downstairs if you like, and I'll <mark>keep you posted</mark> <mark>the moment</mark> the numbers turn green.",
+          "phonetic": "I've al-read-y PINGED DE-von, and he's run-ning the TEST BATCH right NOW. MEAN-while, I DRAF-ted a dip-lo-MAT-ic two-line NOTE... on‿the WAY with-out sound-ing a-LARMED. ... and I'll KEEP‿you POST-ed the MO-ment the num-bers turn GREEN.",
+          "zh": "我已經敲 Devon 了，他正在跑測試批次。同時我也幫芝加哥經銷商草擬了一封措辭委婉的兩行短訊，讓他們知道修正版 PDF 馬上寄出，又不會顯得太慌張。妳想的話先去樓下買杯咖啡，數字一轉綠燈我馬上跟妳回報。",
+          "tutorPoint": "ping someone（線上私訊敲某人）是現代遠距職場必備動詞；復習舊字 diplomatic（措辭委婉的）；the moment 當連接詞等於 as soon as，搭配 turn green（系統恢復綠燈）超有畫面。",
+          "avoid": "「隨時回報進度」直接說 keep you posted，不用中式直譯 report to you anytime。",
+          "toneNote": "從容貼心收尾：on the way 連音流暢，keep you 連讀成 /kiːpju/，最後一句帶著讓人安心的微笑語氣。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "奧克蘭咖啡館捷徑鬥嘴",
+      "title": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New Roastery in Auckland",
+      "setting": "奧克蘭 Ponsonby 社區早晨門口。隨性樂觀的退休鄰居 Rowan 遇到剛搬來、凡事講求精準的新租客 Iris，兩人從社區新開烘焙咖啡館的捷徑與營業時間聊到輕鬆打賭。",
+      "roleA": "Rowan（🇳🇿 紐西蘭｜67 歲退休鄰居，隨性熱情道地紐西蘭口語）",
+      "roleB": "Iris（🇳🇿 紐西蘭｜28 歲新搬來租客，注重細節帶點機智吐槽）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Rowan",
+          "en": "Morning, Iris—<mark>heading out with a</mark> keep-cup already? If you're hunting for decent espresso while you <mark>settle in</mark>, skip the main strip on Ponsonby Road. That new roastery behind the bowling club does a flat white that's <mark>heaps good</mark>, and it's barely six minutes away if you <mark>cut through</mark> the reserve.",
+          "phonetic": "MOR-ning, I-ris — head-ing OUT with‿a KEEP-cup al-READ-y? ... while‿you set-tle IN, skip the main STRIP on PON-son-by Road. ... that's HEAPS GOOD, and it's BARE-ly six min-utes a-WAY if‿you cut‿THROUGH the re-SERVE.",
+          "zh": "早啊 Iris，這麼早就拿著環保杯出門啦？要是妳剛搬來想找杯像樣的義式咖啡，別去 Ponsonby 大街了。保齡球俱樂部後面那間新開的烘焙咖啡館，小白咖啡超好喝，而且穿過公園綠地走捷徑，六分鐘就到了。",
+          "tutorPoint": "原汁原味紐西蘭生活字庫：keep-cup（環保隨行杯）、heaps good（超級讚）、cut through the reserve（抄捷徑穿過社區公園綠地），同時複習舊片語 settle in（安頓融入）。",
+          "avoid": "「穿過公園抄捷徑」用 cut through the reserve 最道地，別直譯 walk pass the park。",
+          "toneNote": "親切熱絡的鄰居招呼：heading out with a 輕快連讀成 /wɪðə/，heaps good 的母音帶著紐西蘭偏緊的爽朗味。"
+        },
+        {
+          "role": "B",
+          "speaker": "Iris",
+          "en": "Six minutes by your relaxed walking pace, Rowan, or six minutes uphill in actual rain? I checked their map pin last night—<mark>whereas</mark> the big chain opens at six-thirty, this roastery apparently shuts its espresso machine at <mark>two-thirty sharp</mark>. Do they at least stay open on Sundays?",
+          "phonetic": "SIX min-utes by your re-LAXED walk-ing pace, RO-wan, or six min-utes UP-hill in AC-tual rain? ... where-AS the big CHAIN o-pens at six-THIR-ty, this ROAS-ter-y a-PPAR-ent-ly shuts its es-PRES-so ma-chine at two-THIR-ty SHARP.",
+          "zh": "Rowan，那是你散步悠閒腳程的六分鐘，還是真的下雨爬坡的六分鐘啊？我昨晚查過他們地圖標記了——連鎖大店六點半就開，這間烘焙館卻好像兩點半準時關咖啡機。他們週日至少有開吧？",
+          "tutorPoint": "用 G12 對比連接詞 whereas 精準對照連鎖大店與巷弄小店的營業時間；two-thirty sharp 表示「兩點半準時（一分不差）」，對比出 Iris 查資料的細心。",
+          "avoid": "「準時兩點半」用 two-thirty sharp，別中式直譯成 two-thirty on time。",
+          "toneNote": "帶著笑意吐槽：relaxed 與 uphill 刻意加重形成對比，whereas 重音穩穩放在第二音節。"
+        },
+        {
+          "role": "A",
+          "speaker": "Rowan",
+          "en": "<mark>Sweet as</mark>—they're open Sundays from seven-thirty till three, and the <mark>shortcut</mark> stays completely flat past the tennis courts. <mark>While</mark> the tiny window looks unassuming from the alley, they roast their own beans right out back. <mark>I'm keen to</mark> grab a cinnamon brioche before the nine o'clock rush clears the tray.",
+          "phonetic": "SWEET‿as — they're o-pen SUN-days from sev-en-THIR-ty till THREE, and the SHORT-cut stays com-PLETE-ly FLAT past the TEN-nis courts. WHILE the ti-ny win-dow looks un-a-SSUM-ing from the AL-ley... I'm KEEN to grab a cin-na-mon bri-OCHE...",
+          "zh": "沒問題啦——他們週日七點半開到三點，而且經過網球場那條捷徑全程都是平路。雖然從巷子看那扇小窗戶很不起眼，他們可是直接在後面自己烘豆的。我超想趁九點尖峰把盤子掃空前，先去搶一顆肉桂布里歐。",
+          "tutorPoint": "Sweet as 是紐西蘭最經典口語「沒問題、讚啦」；用 G12 的 While 讓步句先承認外表低調（unassuming），再拋出自家烘豆亮點；I'm keen to 則是英紐澳超高頻「我很想……」。",
+          "avoid": "紐澳說「我很想去／很想吃」用 I'm keen to...，比 I really want to... 道地自然得多。",
+          "toneNote": "自信安利語氣：Sweet as 連成 /swiːt‿æz/，out back 弱讀 t，提到 cinnamon brioche 時語調興奮上揚。"
+        },
+        {
+          "role": "B",
+          "speaker": "Iris",
+          "en": "Flat path and fresh brioche? <mark>Now you're speaking my language</mark>. <mark>While I normally</mark> refuse to trust a neighbor's time estimate without checking the bus app, I'll <mark>take the gamble</mark> today. Let's walk over together—and if it actually takes twelve minutes, the first flat white's <mark>on you</mark>.",
+          "phonetic": "FLAT path and fresh bri-OCHE? Now you're SPEAK-ing my LAN-guage. WHILE‿I NOR-mal-ly re-FUSE to trust a neigh-bor's time ES-ti-mate... I'll take the GAM-ble to-DAY. ... the first flat WHITE's on YOU.",
+          "zh": "平路加新鮮布里歐？這才像話嘛。雖然我平常沒查公車 App 絕不輕信鄰居估的時間，但今天我就賭一把。我們一起走過去吧——要是真的走了十二分鐘，第一杯小白咖啡你請客喔。",
+          "tutorPoint": "轉折瞬間被收買！Now you're speaking my language（說到我心坎裡了）、take the gamble（賭一把試試看）、on you（你請客）三組日常黃金反應語塊一次到位。",
+          "avoid": "「你請客」直接說 it's on you，千萬別中式直譯成 you invite me（invite 只表邀請，不含付錢請客）。",
+          "toneNote": "從懷疑瞬間轉為開心鬥嘴：speaking my language 語速輕快，結尾重音穩穩落在 YOU 上帶出打賭玩笑味。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "Tell me briefly what you think about the dashboard.",
+      "better": "<mark>Give me a quick read</mark> on what you're seeing on the dashboard.",
+      "phonetic": "give‿me a QUICK READ",
+      "register": "美式職場",
+      "note": "開會或救火時請同事快速同步現況與判斷，俐落又有主管氣場。",
+      "pitfall": "✗ Give me a fast look → ✓ Give me a quick read（要對方給初步判斷固定說 quick read）。"
+    },
+    {
+      "plain": "Thanks for noticing that mistake before the meeting.",
+      "better": "<mark>Good catch</mark>! That saves us from a huge mess.",
+      "phonetic": "GOOD CATCH",
+      "register": "職場萬用",
+      "note": "同事幫忙抓出簡報錯字、帳單漏洞或排程衝突時，最自然加分的即時肯定。",
+      "pitfall": "✗ Good grab / Good take → ✓ Good catch（借用棒球接殺好球的意象，固定用 catch）。"
+    },
+    {
+      "plain": "We should warn the client in advance about the delay.",
+      "better": "Let's <mark>send a brief heads-up</mark> to the client before ten.",
+      "phonetic": "send a brief HEADS-UP",
+      "register": "商務降溫",
+      "note": "提前溫和預告變動，語氣專業友善，不會讓客戶覺得像收到緊急警報。",
+      "pitfall": "✗ send a short warning → ✓ send a brief heads-up（warning 語氣太重，像在發警告函）。"
+    },
+    {
+      "plain": "I will let you know right away when it finishes.",
+      "better": "I'll <mark>keep you posted</mark> <mark>the moment</mark> the numbers turn green.",
+      "phonetic": "KEEP‿you POST-ed the MO-ment",
+      "register": "英美通用",
+      "note": "職場回報進度必備收尾句，搭配 the moment 取代 when，畫面感與承諾感倍增。",
+      "pitfall": "✗ I will report to you anytime → ✓ I'll keep you posted（report 偏下對上制式報告）。"
+    },
+    {
+      "plain": "I didn't mean to ignore you and make you wait.",
+      "better": "<mark>Not once did I mean to</mark> <mark>leave you hanging</mark>.",
+      "phonetic": "NOT ONCE did‿I mean to leave‿you HANG-ing",
+      "register": "自然口語",
+      "note": "形容已讀不回或讓對方乾等時，leave someone hanging 比 ignore 更有畫面且不生硬。",
+      "pitfall": "✗ let you hang there → ✓ leave you hanging（動詞固定用 leave，後面加 hanging）。"
+    },
+    {
+      "plain": "That sounds great, and I really want to try that café.",
+      "better": "<mark>Now you're speaking my language</mark>—<mark>I'm keen to</mark> try that place.",
+      "phonetic": "SPEAK-ing my LAN-guage / I'm KEEN to",
+      "register": "英紐澳日常",
+      "note": "聽到對方拋出超對胃口的提案時，這組回應瞬間拉近距離、展現幽默感。",
+      "pitfall": "✗ You are saying my words → ✓ Now you're speaking my language（固定成語，別逐字改動）。"
+    },
+    {
+      "plain": "If it takes longer than you said, you pay for my coffee.",
+      "better": "If it actually takes twelve minutes, the first flat white's <mark>on you</mark>.",
+      "phonetic": "flat WHITE's on YOU",
+      "register": "輕鬆鬥嘴",
+      "note": "朋友或同事間開玩笑打賭「誰請客」，用 It's on me / It's on you 最道地。",
+      "pitfall": "✗ you invite me coffee → ✓ the coffee is on you（invite 只是邀請，不代表你買單）。"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場突發狀況回報與降溫（芝加哥帳務救火改編）",
+      "context": "職場實戰・主管同步",
+      "timeLimit": "60 秒",
+      "scenario": "早上九點半，你發現下午要交給重要客戶的季度報表因為匯入欄位跑位，總金額顯示異常。你在走廊遇到主管，必須在 60 秒內說明原因、確認原始資料安全、提出十分鐘修補方案，並主動建議先發簡短預告給客戶。",
+      "mustUse": [
+        "failed to sync cleanly",
+        "completely intact",
+        "send a brief heads-up",
+        "keep you posted"
+      ],
+      "steps": [
+        "Step 1｜核心立場：We have a quick issue with the quarterly report because the overnight export did not load properly, so the totals look wrong right now.",
+        "Step 2｜加上理由與細節：The overnight export <mark>failed to sync cleanly</mark> because one column shifted left, <mark>though</mark> the raw figures are still <mark>completely intact</mark>. Engineering needs ten minutes to <mark>patch</mark> it, so I'd rather keep our afternoon slot and <mark>send a brief heads-up</mark>.",
+        "Step 3｜考試高分完整版：Give me two seconds for a quick update—the overnight export <mark>failed to sync cleanly</mark> after a tax column shifted left, <mark>yet</mark> fortunately all raw order totals remain <mark>completely intact</mark> in the archive. <mark>While</mark> I was about to push the client briefing back, a ten-minute <mark>patch</mark> will restore full alignment, so I've drafted a diplomatic note to <mark>send a brief heads-up</mark> and I'll <mark>keep you posted the moment</mark> the numbers turn green."
+      ],
+      "stepNotes": [
+        "先用 1 句清楚定錨「出了什麼事」，不慌不亂、不講廢話。",
+        "補上「出錯原因＋好消息保底（completely intact）＋解法建議（heads-up）」，主管立刻放心。",
+        "套用 While 轉折與 the moment 承諾收尾，把救火回報升級成外商高階經理等級。"
+      ],
+      "upgradeSteps": [
+        "① 狀況定錨（一句說清問題）",
+        "② 安全底線（先報 raw data 完好穩住軍心）",
+        "③ 行動方案＋回報承諾（heads-up + keep you posted）"
+      ]
+    },
+    {
+      "title": "已讀不回與現代訊息禮儀（IELTS Speaking Part 3 延伸）",
+      "context": "IELTS / TOEIC 口說延伸",
+      "timeLimit": "60–90 秒",
+      "scenario": "考官問你：In the age of instant messaging, do you think people should reply to messages immediately after reading them? Why or why not?（在即時通訊時代，你認為人們已讀訊息後應該立刻回覆嗎？為什麼？）",
+      "mustUse": [
+        "Not once / Seldom 倒裝",
+        "acknowledge a message",
+        "in a rush",
+        "While / Whereas 對比"
+      ],
+      "steps": [
+        "Step 1｜核心立場：I don't think people always need to reply right away, because rushing an answer can easily create misunderstandings.",
+        "Step 2｜加上理由與細節：<mark>Seldom do I reply in a rush</mark> when a message needs real thought, because half-written texts cause more confusion. <mark>Whereas</mark> a quick reply helps <mark>acknowledge a message</mark> in urgent situations, casual chats should allow people some breathing room.",
+        "Step 3｜考試高分完整版：To be fair, it depends heavily on context. <mark>Whereas</mark> sending a brief two-word reply is genuinely <mark>handy</mark> to <mark>acknowledge a message</mark> when someone is waiting on you, <mark>seldom do I reply in a rush</mark> to complex requests because half-written texts often trigger unnecessary confusion. <mark>Not only does</mark> constant instant replying <mark>fragment our attention</mark>, <mark>but it also</mark> blurs the line between being considerate and being constantly on call."
+      ],
+      "stepNotes": [
+        "直接給明確立場（不需要永遠秒回），避免一開始就繞圈子。",
+        "用 Seldom 倒裝講個人習慣，再用 Whereas 切分「緊急狀況 vs. 日常閒聊」，邏輯立刻立體。",
+        "結尾巧妙嫁接今日讀寫文章的 Not only 倒裝與 fragment our attention，展現 IELTS 8.0 的跨主題整合力。"
+      ],
+      "upgradeSteps": [
+        "① 視情境切分（Whereas 緊急 vs. 日常）",
+        "② 個人實例支撐（Seldom do I reply in a rush）",
+        "③ 拉高層次收尾（連結專注力碎片化與真正體貼的差異）"
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "子音＋y 順勢連讀（Linking with /j/）",
+        "type": "連音＋弱讀",
+        "explanation": "當動詞結尾子音碰到 you 或 your 時，母語者會把兩字無縫黏在一起，且 your 常弱讀成 /jər/，避免唸成一字一頓的機器音。",
+        "pattern": "grab + your → /ɡræb‿jər/ ｜ keep + you → /kiːp‿ju/",
+        "example": "<mark>Grab your</mark> laptop, and I'll <mark>keep you</mark> posted.",
+        "phonetic": "GRAB‿jər LAP-top, and‿I'll KEEP‿ju POST-ed",
+        "tip": "唸 grab your 時嘴唇收完 /b/ 直接滑出輕輕的 /jər/，重音留在 laptop 與 posted 上。"
+      },
+      {
+        "name": "功能詞弱讀串連（Function Word Reduction）",
+        "type": "弱讀串連",
+        "explanation": "像 with a、in a、about to 這類高頻功能詞組合，在自然語速下母音會弱化成輕短的 /ə/，讓真正重要的實詞跳出來。",
+        "pattern": "with + a → /wɪðə/ ｜ about + to → /əˈbaʊtə/ ｜ in + a → /ɪnə/",
+        "example": "Heading out <mark>with a</mark> keep-cup? I was <mark>about to</mark> leave <mark>in a</mark> rush.",
+        "phonetic": "HEAD-ing out wɪðə KEEP-cup? I was ə-BAUT-ə LEAVE ɪnə RUSH.",
+        "tip": "把 with a 當成一個雙音節輕音小字「wɪ-ðə」帶過，句子節奏立刻像母語者。"
+      },
+      {
+        "name": "字尾 /t/ 吞音與無聲化（Unreleased /t/）",
+        "type": "省音／吞音",
+        "explanation": "當否定縮寫 wouldn't 或副詞 out 後面緊接子音開頭的字（如 call / back）時，/t/ 舌尖抵住上齒齦停頓即可，不需刻意爆破吐氣。",
+        "pattern": "wouldn't + call → /ˈwʊd(ə)n(t) kɔːl/ ｜ out + back → /aʊ(t) bæk/",
+        "example": "I <mark>wouldn't call</mark> it a disaster—they roast beans right <mark>out back</mark>.",
+        "phonetic": "I WUD-ən‿CALL it a di-SAS-ter — right AU(t)‿BACK",
+        "tip": "如果刻意把 wouldn't 的 t 吐氣唸出來，會讓句流卡住；做個極短停頓直接接 call 就超順。"
+      },
+      {
+        "name": "職場雙音節重音陷阱（Stress Placement）",
+        "type": "重音定位",
+        "explanation": "多益與雅思聽力常考名詞與形容詞的重音落點：outage 重音在第一音節，而 intact 與 whereas 重音都在第二音節，重音錯了母語者容易一秒聽不懂。",
+        "pattern": "OUT-age (/ˈaʊtɪdʒ/) ｜ in-TACT (/ɪnˈtækt/) ｜ where-AS (/weərˈæz/)",
+        "example": "Despite the partial <mark>outage</mark>, the archive remained <mark>intact</mark>, <mark>whereas</mark> the display broke.",
+        "phonetic": "par-tial OUT-age / re-mained in-TACT / where-AS the dis-PLAY broke",
+        "tip": "唸 in-TACT 時把第二音節拉高音量並咬清 /kt/，跟前面 completely 連起來極具專業感。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "It's grand / give us a shout",
+      "focus": "🇮🇪 愛爾蘭專屬口語與代詞",
+      "accents": [
+        {
+          "code": "IE",
+          "label": "🇮🇪 IE",
+          "note": "grand＝沒事／OK；常用 us 指單數「我」（give us a shout＝跟我說一聲），r 音捲舌清晰。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "較常說 It's fine / No worries 與 give me a shout；字尾 r 通常不捲舌。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "多說 It's all good 與 let me know / hit me up，較少用 grand 表沒事。"
+        }
+      ],
+      "trap": "聽愛爾蘭口音（如今日短劇 Sam）說 It's grand 別翻成「很宏偉」，說 give us a shout 也別以為他在指一整群人！"
+    },
+    {
+      "expression": "heaps good / Sweet as / reserve",
+      "focus": "🇳🇿 紐西蘭元音偏移與在地詞",
+      "accents": [
+        {
+          "code": "NZ",
+          "label": "🇳🇿 NZ",
+          "note": "短音 i（如 six / pin）常偏向央元音 /ə/（聽起來像 sux / pun）；愛用 heaps 當「非常」、Sweet as 當「沒問題」、reserve 指社區公園綠地。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "也常聽見 heaps 與 reserve，但短音 i 偏向拉高近 /iː/，與紐西蘭的央化發音正好相反。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "對應說法為 really good / sounds great / park，短音 i 發音清晰標準。"
+        }
+      ],
+      "trap": "多益與雅思聽力遇到紐西蘭講者（如今日精聽 L2 Rowan & Iris）唸 six minutes 或 check-in 時，別因母音偏央而聽成別的字！"
+    },
+    {
+      "expression": "partial outage / archive / schedule",
+      "focus": "🇺🇸 美式 vs. 🇬🇧 英式捲舌與子音差異",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "partial / archive 的 r 捲舌明顯；outage 的 t 常閃音化近輕快 /d/；schedule 唸 /ˈskedʒuːl/。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "字中 r 不捲舌（archive 唸 /ˈɑːkaɪv/），t 音清脆不閃音；schedule 常見 /ˈʃedjuːl/。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "非捲舌特徵近英式，但母音開口較寬，outage 節奏偏連貫。"
+        }
+      ],
+      "trap": "像今日精聽 L1 美式主管 Pippa 搭英式實習生 Clara 的跨口音對話，正是多益 Part 3 最愛考的雙口音混搭！"
+    },
+    {
+      "expression": "two-thirty sharp / flat white",
+      "focus": "數字時間連讀與母音長短",
+      "accents": [
+        {
+          "code": "NZ",
+          "label": "🇳🇿 NZ",
+          "note": "thirty 的 r 不捲舌且母音偏前圓唇；flat 的 /æ/ 偏高近 /e/，聽起來略像 flet white。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "thirty 與 sharp 皆不捲舌，t 音清晰俐落。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "thirty 的 r 捲舌且第二個 t 閃音化（/ˈθɜːrdi/），sharp 捲舌清楚。"
+        }
+      ],
+      "trap": "聽紐澳口音說 flat white 或 ten minutes 時，注意 /æ/ 偏高與 /e/ 偏高的連鎖母音位移，結合上下文（咖啡、路線）就能一秒鎖定。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "我一次也沒打算已讀不回放你乾等。",
+        "en": "<mark>Not once did I mean to</mark> <mark>leave you hanging</mark>.",
+        "hint": "G22 否定倒裝＋leave someone hanging"
+      },
+      {
+        "zh": "昨晚舊系統的匯出檔明顯沒有順利同步。",
+        "en": "The legacy export clearly <mark>failed to sync cleanly</mark>.",
+        "hint": "G09 動詞＋副詞 cleanly"
+      },
+      {
+        "zh": "幸好所有封存的原始訂單金額都還完好無缺。",
+        "en": "Fortunately, the raw order totals are still <mark>completely intact</mark> in the archive.",
+        "hint": "G09 副詞 completely＋形容詞 intact"
+      },
+      {
+        "zh": "抓得好！我們十點前先發個簡短預告給客戶吧。",
+        "en": "<mark>Good catch</mark>! Let's <mark>send a brief heads-up</mark> to the client before ten.",
+        "hint": "職場肯定＋提前預告語塊"
+      },
+      {
+        "zh": "數字一轉綠燈，我馬上跟妳回報進度。",
+        "en": "I'll <mark>keep you posted</mark> <mark>the moment</mark> the numbers turn green.",
+        "hint": "keep someone posted＋the moment"
+      },
+      {
+        "zh": "雖然我平常沒查公車 App 絕不輕信鄰居估的時間，但今天我就賭一把。",
+        "en": "<mark>While I normally</mark> refuse to trust a neighbor's time estimate without checking the bus app, I'll <mark>take the gamble</mark> today.",
+        "hint": "G12 While 讓步破例＋take the gamble"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽抓重音）：先關閉拆音與中譯，聽出 Sam 的愛爾蘭語調、Clara 的英式冷幽默與 Rowan 的紐西蘭語速，標記每句最響的兩個重音字。",
+      "第二輪（開拆音跟讀）：開啟拆音列，重點練熟 grab‿your、keep‿you、with‿a 與 wouldn't call 的連音與吞音，確保唸起來不卡舌頭。",
+      "第三輪（單角色遮罩對戲）：切換工具列「扮演 B」，用冷靜條理語氣演出 Elena（短劇）與 Clara（精聽 1），強迫大腦在 2 秒內吐出 Not once / Seldom 倒裝與 completely intact。",
+      "第四輪（3 步任務計時輸出）：開啟 PART 04 的「逐步練習」，看情境卡計時 60 秒說完三步展開，確認至少自然塞進 3 個必用語塊。",
+      "第五輪（睡前 3 秒快測）：遮住 APPENDIX 的 6 題中翻英暖身，每題限時 3 秒直接開口唸出英文，卡住的句子隔天早上再刷一次。"
+    ],
+    "qaBank": [
+      {
+        "question": "When someone reads your message and doesn't reply right away, does it bother you?",
+        "angle": "切分情境（緊急待辦 vs. 日常閒聊）→ 說明為什麼不急著催 → 補上自己偏好的訊息禮儀。",
+        "starter": "Honestly, it depends on whether someone is waiting on me—whereas...",
+        "dailySample": "Honestly, it doesn't bother me for casual texts. If we're meeting soon, though, a quick two-word reply is really handy.",
+        "examSample": "Honestly, it depends entirely on urgency. <mark>Whereas</mark> a brief reply is genuinely <mark>handy</mark> to <mark>acknowledge a message</mark> when someone is locking up or waiting at a venue, <mark>seldom do I reply in a rush</mark> to non-urgent texts because half-written messages often create unnecessary confusion.",
+        "avoid": "別直譯成 It makes me angry when they see and don't back；改用 leave someone hanging 或 acknowledge a message 更道地。"
+      },
+      {
+        "question": "How do you stay calm when a technical problem happens right before an important meeting?",
+        "angle": "第一步確認影響範圍與資料安全 → 第二步跟相關窗口對齊修復時間 → 第三步發簡短預告穩住對方。",
+        "starter": "First, I try to get a quick read on the root cause before jumping to conclusions...",
+        "dailySample": "First, I check if the original files are still safe. If we can fix it fast, I just send a short message to give everyone a heads-up.",
+        "examSample": "First, I focus on getting <mark>a quick read</mark> on whether the core data remains <mark>completely intact</mark>. <mark>Should</mark> a ten-minute <mark>patch</mark> resolve the issue, I'd rather keep the original slot, <mark>send a brief heads-up</mark> to the client, and <mark>keep everyone posted the moment</mark> the system stabilizes.",
+        "avoid": "別說 give a warning to the client；商務預告一律用 send a brief heads-up 或 draft a diplomatic note。"
+      },
+      {
+        "question": "Do you prefer discovering local neighborhood shops through maps or through recommendations from neighbors?",
+        "angle": "先肯定地圖查營業時間的精準度 → 用 While 轉折帶出鄰居口耳相傳的巷弄隱藏亮點 → 舉生活小例子。",
+        "starter": "While I normally double-check opening hours on a map app, local tips often beat online ratings...",
+        "dailySample": "I usually check the map first so I don't show up after closing time. Still, neighbors always know the best hidden spots and shortcuts.",
+        "examSample": "<mark>While I normally</mark> verify opening hours online so I don't arrive after closing time, a trusted neighbor's recommendation often uncovers unassuming local gems. <mark>Whereas</mark> map apps highlight crowded main-road chains, locals know which side-street roastery is worth <mark>taking the gamble</mark> on—and which flat <mark>shortcut</mark> gets you there in six minutes.",
+        "avoid": "別把「走捷徑」說成 walk a fast road；直接用 take a shortcut 或 cut through the park。"
+      },
+      {
+        "question": "What makes a new employee feel genuinely welcome during their first week at a company?",
+        "angle": "雙軌並進：硬體工具權限到位（馬上能貢獻）＋ 軟性人際連結（輕鬆團隊午餐打破隔閡）。",
+        "starter": "For me, effective onboarding comes down to two things: ready tool access and genuine human connection...",
+        "dailySample": "Having working logins on day one saves so much awkward waiting. On top of that, grabbing a casual lunch with the team makes asking small questions way easier.",
+        "examSample": "Effective <mark>onboarding</mark> relies on both technical readiness and social warmth. <mark>Should</mark> a company delay basic <mark>software permissions</mark>, newcomers inevitably spend their first days watching <mark>from the sidelines</mark>. Conversely, pairing ready accounts with an informal team lunch helps new hires <mark>settle in</mark> quickly and build a <mark>durable foundation</mark> for collaboration.",
+        "avoid": "「沒權限只能乾等」別說 sit and see others work；套用今日精讀語塊 watch from the sidelines 瞬間加分。"
+      }
+    ]
+  }
+}

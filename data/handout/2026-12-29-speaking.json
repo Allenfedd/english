@@ -1,0 +1,730 @@
+{
+  "title": "英文口說教練講義（家教精講版）",
+  "date": "2026-12-29",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "以 1 對 1 家教實戰課節奏，完整收錄今日布魯克林微短劇、愛丁堡晶片風波（TOEIC）與布里斯托咖啡館潛規則（CASUAL）三篇對戲，搭配 3 大萬用骨架、3 步展開防句點與連音／口音校音。",
+  "reviewHits": [
+    "straightforward",
+    "dilute",
+    "unhurried"
+  ],
+  "dailyRoute": "PART 01 挑骨架 1 組 → PART 02 只練布魯克林微短劇 1 篇（開角色遮罩）→ PART 04 只做 Step 1 錄音 60 秒；其餘升級表、口音雷達與快問快答當選讀。",
+  "topWeapons": [
+    {
+      "label": "萬用骨架",
+      "content": "<mark>The fact that</mark> I lost the receipt weakens my case.",
+      "tip": "想把「整件失誤／變化」打包成主詞直接講重點時套用。"
+    },
+    {
+      "label": "避坑替換",
+      "content": "✗ hold this chance for later → ✓ <mark>take a rain check on</mark> that offer",
+      "tip": "想把提案或估價先暫緩、以後再談時，這句輕鬆又不傷和氣。"
+    },
+    {
+      "label": "手感連音",
+      "content": "put that order <mark>on hold</mark>（/ˈɔːdər ɒn ˈhəʊld/）",
+      "tip": "英式 r 遇上母音會自然連過去，聽力跟讀記得把 order on 黏成一拍。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "理性認錯與點題",
+      "name": "打包事件當主詞",
+      "whenToUse": "要坦白某個客觀事實造成的影響，語氣冷靜不推託時。",
+      "formula": "The fact that + S + V + weakens / slows / leaves + O",
+      "logic": "中文直接把整句話放主詞；英文套上 The fact that 當名詞外殼，就能一秒聽起來條理分明又專業。",
+      "avoid": "✗ I lost the receipt weakens my proof → ✓ The fact that I lost the receipt weakens my provenance.",
+      "soundTip": "fact that 連讀時 /t/ 輕微吞音，重音放在後面的核心動詞（如 lost / weakens）。",
+      "survival": "Losing that receipt makes it harder to sell.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>The fact that trains stop early</mark> makes night shifts stressful.",
+          "zh": "末班車很早停駛這件事，讓大夜班變得很令人緊張。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>The fact that rules keep shifting</mark> slows down every shipment.",
+          "zh": "規則不斷變動這件事，讓每一批出貨都變慢了。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>The fact that costs keep rising</mark> leaves small labs waiting.",
+          "zh": "成本不斷攀升這件事，讓小型實驗室只能繼續等待。"
+        }
+      ]
+    },
+    {
+      "tag": "務實暫緩提案",
+      "name": "優雅踩煞車先保留",
+      "whenToUse": "對方開價或約定太趕，你想先保留、改天條件齊備再敲定時。",
+      "formula": "I will take a rain check on + 名詞／提案",
+      "logic": "源自美國棒球賽因雨延賽給的補票券，語氣友善又明確，讓對方知道「不是硬拒絕，是先暫緩」。",
+      "avoid": "✗ Next time we talk again about the price → ✓ I will take a rain check on that higher estimate.",
+      "soundTip": "take a 弱讀連成 /teɪkə/，重音穩穩落在 rain check。",
+      "survival": "Let's pause that higher price for now.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "Thanks for asking, though I will <mark>take a rain check on</mark> dinner tonight.",
+          "zh": "謝謝你約我，不過今晚吃飯我先欠著改天吧。"
+        },
+        {
+          "scene": "職場",
+          "en": "Let's <mark>take a rain check on</mark> the rush order until we verify stock.",
+          "zh": "急單的部分先暫緩，等我們確認完庫存再說。"
+        },
+        {
+          "scene": "生活",
+          "en": "We will <mark>take a rain check on</mark> that trail while the ground is muddy.",
+          "zh": "地面還很泥濘，那條步道我們先留著下次再走。"
+        }
+      ]
+    },
+    {
+      "tag": "自然劃清界線",
+      "name": "不傷感情的停損聲明",
+      "whenToUse": "拒絕朋友或同事不合規矩的「順手幫忙」請求時。",
+      "formula": "We cannot risk + A + just to + B, so let's keep + X + strictly for + Y",
+      "logic": "先講清楚風險代價（不能拿執照賭），再給明確界線（帳號只給正式訂單），客氣但完全沒有灰色地帶。",
+      "avoid": "✗ I cannot help you because it is dangerous → ✓ We cannot risk your licence just to save him a week of forms.",
+      "soundTip": "just to 連讀會弱化成 /dʒʌstə/，後面 save him 的 h 也會輕輕滑掉。",
+      "survival": "We can't risk it, so let's keep this separate.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "We <mark>cannot risk</mark> losing our deposit, so <mark>let's keep</mark> the flat quiet.",
+          "zh": "我們不能冒押金被扣的風險，所以家裡還是保持安靜吧。"
+        },
+        {
+          "scene": "職場",
+          "en": "I <mark>cannot risk</mark> delaying the launch <mark>just to</mark> tweak one colour.",
+          "zh": "我不能只為了微調一個顏色，就冒延誤上線的風險。"
+        },
+        {
+          "scene": "考試",
+          "en": "Cities <mark>cannot risk</mark> wrecking fragile bays <mark>just to</mark> chase short clicks.",
+          "zh": "城市不能只為了衝短期流量，就冒著毀掉脆弱海灣的風險。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "Brooklyn 舊卡估價",
+      "title": "Export Hype in Brooklyn: Appraising Two Legacy Server Boards",
+      "setting": "布魯克林一間老派硬體與古董拍賣估價室，桌面擺著兩張貼著「絕版高階伺服器卡」標籤的舊晶片板與估價單。",
+      "roleA": "Connor（en-US｜冷靜鑑定師）",
+      "roleB": "Owen（en-GB｜趕時間客戶）",
+      "preListenQs": [
+        {
+          "q": "Owen 為什麼覺得這兩張舊伺服器板今天能賣高價？",
+          "a": "因為美國剛通過更嚴格的 AI 晶片出口管制法案，他預期舊貨會出現溢價。"
+        },
+        {
+          "q": "Connor 指出最大的問題是什麼？",
+          "a": "序號貼紙褪色又缺乏原始發票，無法證明來源（provenance）。"
+        },
+        {
+          "q": "兩人最後達成什麼務實折衷？",
+          "a": "先設較保守的底價，等 Owen 今晚翻出舊廠商確認信再聯繫重估。"
+        }
+      ],
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Connor",
+          "en": "Let me take a slow look under the lamp first. These server boards are clean, but the serial stickers are partly faded.",
+          "phonetic": "ˈlɛt mi ˈteɪk ə ˈsloʊ ˈlʊk | ˈʌndər ðə ˈlæmp ˈfɜːrst",
+          "zh": "我先在燈下慢慢看一下。這兩張伺服器板蠻乾淨的，不過序號貼紙有點褪色了。",
+          "tutorPoint": "Connor 用 take a slow look 先把節奏放慢，不讓趕時間的客戶帶風向；這是鑑定、談判時很好用的專業開場。",
+          "avoid": "✗ Look slowly first → ✓ Let me take a slow look first.（口語動作片語更自然）",
+          "toneNote": "沉穩務實、照步驟檢查，語調平穩清楚。",
+          "pauseMark": "Let me take a slow look under the lamp first. These server boards are clean, / but the serial stickers are partly faded."
+        },
+        {
+          "role": "B",
+          "speaker": "Owen",
+          "en": "I have ten minutes before my train, so could you appraise them quickly? The export bill, a huge shock to buyers, should <mark>push a serious premium</mark> on older stock today.",
+          "phonetic": "aɪ hæv ˈtɛn ˈmɪnɪts | əˈpreɪz ðəm ˈkwɪkli | ˈsɪriəs ˈpriːmiəm",
+          "zh": "我搭車前只有十分鐘，可以快點估價嗎？這項出口法案對買家衝擊很大，今天舊貨應該能拉出一波不錯的溢價吧。",
+          "tutorPoint": "Owen 善用 G26 同位語（a huge shock to buyers）把出口法案背景一口氣塞進句子，並用 push a premium 自然表達「拉出溢價」。",
+          "avoid": "別把「賣出溢價／加價空間」直譯成 sell higher price！英文講稀有或受管制貨物的額外價差固定用 push a premium 或 command a premium，超道地。",
+          "toneNote": "語速稍快但不急躁，重音放在 appraise 和 premium。",
+          "pauseMark": "I have ten minutes before my train, / so could you appraise them quickly? The export bill, / a huge shock to buyers, / should push a serious premium on older stock today."
+        },
+        {
+          "role": "A",
+          "speaker": "Connor",
+          "en": "News headlines create buzz, not guaranteed bids. Without clear invoices, that kind of markup is <mark>a steep ask</mark> at a Brooklyn auction.",
+          "phonetic": "ˈnuz ˈhɛdlaɪnz kriˈeɪt ˈbʌz | ə ˈstiːp ˈæsk | ˈbrʊklɪn ˈɔːkʃən",
+          "zh": "新聞標題會炒起話題，但不保證有人出價。沒有清楚的發票紀錄，要在布魯克林的拍賣會喊這種價，門檻有點太硬了。",
+          "tutorPoint": "Connor 直接戳破新聞話題不等於買家出價；a steep ask 比說 too expensive 更俐落且不傷和氣。",
+          "avoid": "✗ Look slowly first → ✓ Let me take a slow look first.（口語動作片語更自然）",
+          "toneNote": "不疾不徐踩煞車、務實直接，語調平穩清楚。",
+          "pauseMark": "News headlines create buzz, / not guaranteed bids. Without clear invoices, / that kind of markup is a steep ask at a Brooklyn auction."
+        },
+        {
+          "role": "B",
+          "speaker": "Owen",
+          "en": "Fair point, <mark>the fact that I lost the original receipt</mark> definitely weakens my provenance. Still, I paid a fair bit for both pieces before the news broke.",
+          "phonetic": "ˈfɛər ˈpɔɪnt | ðə ˈfækt ðæt aɪ ˈlɒst | ˈwiːkənz maɪ ˈprɒvənəns",
+          "zh": "有道理，我弄丟原始收據這件事確實削弱了來源證明的可信度。不過新聞出來前，我買這兩張也花了不少錢呢。",
+          "tutorPoint": "Owen 用 the fact that I lost... 把弄丟收據整件事打包成主詞，承認瑕疵但語氣依然理性不卑不亢。",
+          "avoid": "這裡 Owen 用了「the fact that I lost...」同位語子句當主詞，千萬別漏掉 fact 或 that，這是把整件失誤打包成論點的經典用法。",
+          "toneNote": "在 provenance 稍微放慢加重，語氣轉為務實承認。",
+          "pauseMark": "Fair point, / the fact that I lost the original receipt definitely weakens my provenance. Still, / I paid a fair bit for both pieces before the news broke."
+        },
+        {
+          "role": "A",
+          "speaker": "Connor",
+          "en": "Tell you what: let's keep the reserve price straightforward for now, and <mark>touch base</mark> once you dig up the email confirmation from your old vendor.",
+          "phonetic": "ˈtɛl ju ˈwɒt | ˈstreɪtˌfɔːrwərd | ˈtʌtʃ ˈbeɪs",
+          "zh": "這樣吧，我們先把底價訂得直白務實一點，等你翻出舊廠商寄的確認信，我們再聯繫調整。",
+          "tutorPoint": "美式職場高頻組合：Tell you what 開場拋出折衷方案，再用 touch base 約好拿到證據後回頭對進度。",
+          "avoid": "✗ Look slowly first → ✓ Let me take a slow look first.（口語動作片語更自然）",
+          "toneNote": "務實給台階、明確分工，語調平穩清楚。",
+          "pauseMark": "Tell you what: let's keep the reserve price straightforward for now, / and touch base once you dig up the email confirmation from your old vendor."
+        },
+        {
+          "role": "B",
+          "speaker": "Owen",
+          "en": "Deal. I will <mark>take a rain check on</mark> that higher estimate and email you tonight.",
+          "phonetic": "ˈdiːl | ˈteɪk ə ˈreɪn ˈtʃɛk | ˈiːmeɪl ju təˈnaɪt",
+          "zh": "成交。那個更高的估價我就先欠著，今晚翻到信再寄給你。",
+          "tutorPoint": "Deal 乾脆收尾，再接 take a rain check on... 表示「這件事先暫緩、以後有條件再談」，輕鬆又不失體面。",
+          "avoid": "別把「下次再說／先暫緩保留」直譯成 next time we talk again！母語者談改天再敲定或保留某個提案，超愛用 take a rain check on...",
+          "toneNote": "Deal 乾脆收短，rain check 語氣輕鬆帶過。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Connor",
+        "en": "Sounds good—just make sure the sender address shows up clearly in the PDF.",
+        "phonetic": "ˈsaʊndz ˈɡʊd | ˈsɛndər əˈdrɛs | ˌpiː diː ˈɛf",
+        "zh": "沒問題——記得確定寄件人信箱在 PDF 裡看清楚就好。",
+        "tutorPoint": "收尾順手補一個具體檢查條件（寄件人信箱要清楚），既專業又避免隔天來回補件。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "Edinburgh 晶片卡關",
+      "title": "Export Hold in Edinburgh: Drawing the Line on a Mate's Chip Order",
+      "setting": "愛丁堡兩人住處餐桌，晚上剛吃完飯，兩人正核對明天公司要回覆的 AI 伺服器採購信與朋友託買的設備清單。",
+      "roleA": "Priya（en-GB｜委婉謹慎）",
+      "roleB": "Liam（en-GB｜愛開玩笑吐槽）",
+      "preListenQs": [
+        {
+          "q": "Priya 收到的供應商來信帶來什麼壞消息？",
+          "a": "幫朋友 Sam 代訂的兩張 AI 晶片訂單被暫停（on hold）。"
+        },
+        {
+          "q": "什麼證據讓 Liam 態度大翻轉？",
+          "a": "發票日期顯示經銷商早在 Sam 匯款前就已經標記這批貨。"
+        },
+        {
+          "q": "他們最後決定怎麼處理？",
+          "a": "叫 Sam 自己送出口申請，以後公司帳號只用來跑正式工作訂單。"
+        }
+      ],
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Priya",
+          "en": "I have just opened the supplier email from Amsterdam, and <mark>it is not ideal</mark>. Our mate Sam asked us to route two advanced AI chips through my firm account, remember? The distributor has <mark>put that order on hold</mark> because the new US export bill tightened compliance checks this week.",
+          "phonetic": "ˈpʊt ðæt ˈɔːdər ɒn ˈhəʊld | kəmˈplaɪəns ˈtʃɛks",
+          "zh": "我剛打開阿姆斯特丹供應商寄來的信，狀況不太妙。還記得我們朋友山姆拜託我們走我公司帳號幫他訂兩張高階 AI 晶片嗎？經銷商已經把那筆單暫停了，因為這週美國新的出口管制法案把合規審查收得更緊。",
+          "tutorPoint": "英式委婉語 it is not ideal 其實是在預告「出大事了」；搭配 put that order on hold，是供應鏈與採購溝通超實用組合。",
+          "avoid": "✗ It is a little not good → ✓ It is not ideal.（英式委婉警示更真實）",
+          "toneNote": "擔心但克制，把 not ideal 和 on hold 放慢加重。",
+          "trapTag": "英式委婉警示",
+          "trapNote": "聽到英式口語 not ideal 別以為只是小問題，其實後面緊接著壞消息「訂單被卡住了」。",
+          "pauseMark": "I have just opened the supplier email from Amsterdam, / and it is not ideal. / Our mate Sam asked us to route two advanced AI chips through my firm account, / remember? / The distributor has put that order on hold because the new US export bill tightened compliance checks this week."
+        },
+        {
+          "role": "B",
+          "speaker": "Liam",
+          "en": "You always <mark>brace for the worst</mark> before checking the fine print. Surely two small cards for a university lab will not trigger a massive standoff with customs? We have ordered spare monitors through that vendor three times this year, and every box landed on Leith Walk <mark>without a scratch</mark>.",
+          "phonetic": "ˈbreɪs fə ðə ˈwɜːst | ˈfaɪn ˈprɪnt | wɪˈðaʊt ə ˈskrætʃ",
+          "zh": "你每次連細則都還沒看完就先想到最糟。兩張給大學實驗室用的小卡片，哪可能真的跟海關鬧成大僵局？我們今年透過那家廠商訂過三次備用螢幕，每一箱都平平安安送到利斯街了啊。",
+          "tutorPoint": "brace for the worst 是「先做好最壞打算」，without a scratch 是「毫髮無傷、平安送達」，一聽就知道 Liam 一開始過度樂觀。",
+          "avoid": "✗ Don't think too bad before reading → ✓ You always brace for the worst before checking the fine print.",
+          "toneNote": "輕鬆調侃、半開玩笑，尾音在 massive standoff 微微上揚。",
+          "trapTag": "過度樂觀干擾",
+          "trapNote": "Liam 拿先前訂螢幕沒事來類比，這是典型的干擾細節——螢幕不含受管制晶片。",
+          "pauseMark": "You always brace for the worst before checking the fine print. / Surely two small cards for a university lab will not trigger a massive standoff with customs? / We have ordered spare monitors through that vendor three times this year, / and every box landed on Leith Walk without a scratch."
+        },
+        {
+          "role": "A",
+          "speaker": "Priya",
+          "en": "Monitors do not carry restricted processors, Liam. Look at the invoice date: our distributor <mark>had already flagged</mark> the shipment before Sam even sent his bank transfer. If I try to <mark>dilute the paperwork</mark> by listing them as standard graphics parts, my team could lose its import licence.",
+          "phonetic": "hæd ɔːlˈrɛdi ˈflæɡd | daɪˈluːt ðə ˈpeɪpəwɜːk | ˈɪmpɔːt ˈlaɪsəns",
+          "zh": "螢幕又沒有受管制的處理器，利亞姆。你看發票日期，經銷商早在山姆匯款之前就先把這批貨標記起來了。如果我為了蒙混過關，故意把文件寫成普通顯示卡去沖淡敏感字眼，我們團隊連進口執照都可能被吊銷。",
+          "tutorPoint": "G03 過去完成式 had already flagged 把時間線直接拉開：經銷商標記貨品發生在山姆匯款之前，一舉戳破對方幻想。",
+          "avoid": "✗ If I try to make the papers look lighter → ✓ If I try to dilute the paperwork.",
+          "toneNote": "語氣轉為嚴肅堅定，重音落在 had already flagged 與 import licence。",
+          "trapTag": "時間軸反轉",
+          "trapNote": "注意發票日期與 had already flagged 的過去完成式，證明貨品早在匯款前就被標記。",
+          "pauseMark": "Monitors do not carry restricted processors, / Liam. / Look at the invoice date: our distributor had already flagged the shipment before Sam even sent his bank transfer. / If I try to dilute the paperwork by listing them as standard graphics parts, / my team could lose its import licence."
+        },
+        {
+          "role": "B",
+          "speaker": "Liam",
+          "en": "Alright, <mark>fair play</mark>, I missed that line completely. Have you emailed Sam back yet, or should I give him a call tonight? We cannot risk your licence just to save him a week of forms. Tell him to submit the export request himself, and we will <mark>keep our account strictly for work orders</mark> from now on.",
+          "phonetic": "ˈfɛə ˈpleɪ | ˈmɪst ðæt ˈlaɪn | ˈstrɪktli fə ˈwɜːk ˈɔːdəz",
+          "zh": "好啦，我承認，那一行我真的漏看了。你已經回信給山姆了嗎，還是今晚我打給他？我們不能只為了幫他省一週填表時間，就拿你的執照去賭。叫他自己去送出口申請，從今以後我們的帳號只拿來跑公司的正式訂單。",
+          "tutorPoint": "fair play 是英式口語「好啦算你對／我服了」；結尾明確劃清界線 keep our account strictly for work orders，委婉但毫不退讓。",
+          "avoid": "✗ Okay you win, I didn't see it → ✓ Alright, fair play, I missed that line completely.",
+          "toneNote": "瞬間軟化認錯，接著語氣轉回務實果斷劃清界線。",
+          "trapTag": "明確劃清界線",
+          "trapNote": "對話在這裡翻盤收斂：不再替朋友扛風險，帳號只用於正式工作訂單。",
+          "pauseMark": "Alright, / fair play, / I missed that line completely. / Have you emailed Sam back yet, / or should I give him a call tonight? / We cannot risk your licence just to save him a week of forms. / Tell him to submit the export request himself, / and we will keep our account strictly for work orders from now on."
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "Bristol 咖啡館規矩",
+      "title": "Five-Pound Minimums in Bristol: The Unspoken Queue Rule",
+      "setting": "布里斯托一間老派社區咖啡館的結帳櫃檯，週六早上趕時間的 Sora 想順手拿個可頌就走，Maya 卻提醒她店裡的隱藏規矩。",
+      "roleA": "Sora（en-GB｜趕時間但禮貌）",
+      "roleB": "Maya（en-GB｜不疾不徐）",
+      "preListenQs": [
+        {
+          "q": "這間咖啡館有哪兩條讓人意外的店規？",
+          "a": "刷卡低消五英鎊，而且點餐結帳前不能先佔位子。"
+        },
+        {
+          "q": "店家為什麼反過來規定「先結帳才能坐」？",
+          "a": "避免客人空佔桌子猶豫半小時不點餐，下雨時更能加快翻桌。"
+        }
+      ],
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Sora",
+          "en": "<mark>Fancy splitting</mark> a croissant before our train? I already waved at the corner table, thought I would grab a quick black coffee and tap my card. Quick in and out, <mark>ten minutes tops</mark>—Wait, why is the card reader covered with that little wooden sign?",
+          "phonetic": "ˈfænsi ˈsplɪtɪŋ | ˌtɛn ˈmɪnɪts ˈtɒps | ˈkɑːd ˈriːdə",
+          "zh": "搭車前要不要分一個可頌？我已經先跟角落那桌揮手佔位了，想說快速拿杯黑咖啡嗶一下卡就走。快進快出，頂多十分鐘——等等，刷卡機上怎麼蓋著那塊小木牌？",
+          "tutorPoint": "Fancy splitting...? 是英式超道地 G24 省略句（省了 Do you），ten minutes tops 表示「頂多十分鐘」。",
+          "avoid": "✗ Do you want to eat half croissant? → ✓ Fancy splitting a croissant?",
+          "toneNote": "趕時間但保持輕鬆禮貌，Wait 後面語氣瞬間錯愕。",
+          "trapTag": "口語省略邀約",
+          "trapNote": "聽到 Fancy + V-ing 別當成「花俏」，它等於英式口語的「要不要……」。",
+          "pauseMark": "Fancy splitting a croissant before our train? / I already waved at the corner table, / thought I would grab a quick black coffee and tap my card. / Quick in and out, / ten minutes tops—Wait, / why is the card reader covered with that little wooden sign?"
+        },
+        {
+          "role": "B",
+          "speaker": "Maya",
+          "en": "Read the tiny print, love. Five-pound minimum on card, and they do not let you hold a table before ordering either. Funny how the cafés that look the most <mark>unhurried</mark> always hide the strictest little house rules behind the biscuit jar.",
+          "phonetic": "ˈfaɪv paʊnd ˈmɪnɪməm | ʌnˈhʌrɪd | ˈbɪskɪt ˈdʒɑː",
+          "zh": "看那行小字啦，親愛的。刷卡低消五鎊，而且點餐前也不能先佔位喔。真好笑，越是看起來一派悠閒的咖啡館，餅乾罐後面藏的店規就越嚴格。",
+          "tutorPoint": "Maya 用帶點冷幽默的口吻點破反直覺現象：越看起來悠閒（unhurried）的老咖啡館，規矩藏得越細。",
+          "avoid": "✗ Read the small words, friend. → ✓ Read the tiny print, love.（英式親暱稱呼，限伴侶或熟人）",
+          "toneNote": "不疾不徐、帶一點低調自嘲與吐槽笑意。",
+          "trapTag": "地方潛規則",
+          "trapNote": "刷卡機上的木牌揭曉兩條隱藏規則：刷卡低消五鎊＋點餐前不准先佔位。",
+          "pauseMark": "Read the tiny print, / love. / Five-pound minimum on card, / and they do not let you hold a table before ordering either. / Funny how the cafés that look the most unhurried always hide the strictest little house rules behind the biscuit jar."
+        },
+        {
+          "role": "A",
+          "speaker": "Sora",
+          "en": "Wouldn't letting people claim tables first make the queue move faster? Back home you drop your scarf on a chair, then grab coffee at the counter. <mark>Works smoothly for everyone</mark>, no confusion.",
+          "phonetic": "ˈkleɪm ˈteɪbəlz | ˈdrɒp jə ˈskɑːf | ˈwɜːks ˈsmuːðli",
+          "zh": "等一下，讓人先佔位子，隊伍不是應該動得比較快嗎？在我們老家都是先把圍巾放椅上，再去櫃檯拿咖啡。大家都很順啊，一點都不會亂。",
+          "tutorPoint": "Works smoothly for everyone 自然省略了句首主詞 It，這是母語者對話的真實呼吸感。",
+          "avoid": "✗ Put your scarf to take the seat. → ✓ Drop your scarf on a chair to hold a table.",
+          "toneNote": "誠懇困惑、稍微加快，表達跨文化規矩反差。",
+          "trapTag": "省略主詞",
+          "trapNote": "Works smoothly 前面省掉 It，聽力時靠上下文接住即可，不必誤以為漏聽名詞。",
+          "pauseMark": "Wouldn't letting people claim tables first make the queue move faster? / Back home you drop your scarf on a chair, / then grab coffee at the counter. / Works smoothly for everyone, / no confusion."
+        },
+        {
+          "role": "B",
+          "speaker": "Maya",
+          "en": "Sounds logical until five tables hold seats for thirty minutes while debating soup. They flip it here so only paid trays get chairs—actually saves turnover when it pours outside. Right then, add a second pastry to <mark>hit five quid</mark>, or brace for cold toast on the platform?",
+          "phonetic": "ˈpeɪd ˈtreɪz | ˈhɪt ˈfaɪv ˈkwɪd | ˈkəʊld ˈtəʊst",
+          "zh": "聽起來很合理，直到五桌人佔著位子猶豫三十分鐘到底要不要點湯。這裡反過來做，只有已經結帳拿托盤的人才有位子——外面下雨時反而更省翻桌時間。好了，那要多加一個甜點湊五鎊，還是準備去月台啃冷吐司？",
+          "tutorPoint": "quid 是英式口語的「英鎊」（不可加 s），hit five quid 就是「湊到五鎊低消」；結尾丟出二選一冷幽默自然切斷。",
+          "avoid": "✗ Pay more to arrive five pounds. → ✓ Add a second pastry to hit five quid.",
+          "toneNote": "冷靜揭曉底層邏輯，最後一句輕巧丟出冷幽默。",
+          "trapTag": "英鎊俚語與反轉",
+          "trapNote": "注意 quid 就是 pound；店規真正的原因不是刁難，而是避免人坐在那裡猶豫半小時不點餐。",
+          "pauseMark": "Sounds logical until five tables hold seats for thirty minutes while debating soup. / They flip it here so only paid trays get chairs—actually saves turnover when it pours outside. / Right then, / add a second pastry to hit five quid, / or brace for cold toast on the platform?"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "expect the worst",
+      "better": "<mark>brace for the worst</mark>",
+      "phonetic": "/ˈbreɪs fə ðə ˈwɜːst/",
+      "register": "自然口語",
+      "note": "帶著「先深吸口氣撐住衝擊」的畫面感。",
+      "pitfall": "✗ prepare the worst → ✓ brace for the worst"
+    },
+    {
+      "plain": "pause that order",
+      "better": "<mark>put that order on hold</mark>",
+      "phonetic": "/ˈpʊt ðæt ˈɔːdər ɒn ˈhəʊld/",
+      "register": "職場商務",
+      "note": "供應鏈、客服與專案管理常用標準片語。",
+      "pitfall": "✗ stop that order in pause → ✓ put that order on hold"
+    },
+    {
+      "plain": "ten minutes at most",
+      "better": "<mark>ten minutes tops</mark>",
+      "phonetic": "/ˌten ˈmɪnɪts ˈtɒps/",
+      "register": "自然口語",
+      "note": "壓縮俐落，掛保證不會拖太久時超好用。",
+      "pitfall": "✗ ten minutes top → ✓ ten minutes tops（記得加 s）"
+    },
+    {
+      "plain": "reach five pounds",
+      "better": "<mark>hit five quid</mark>",
+      "phonetic": "/ˈhɪt ˈfaɪv ˈkwɪd/",
+      "register": "英式日常",
+      "note": "英式消費湊低消必聽俚語，quid 單複數同形。",
+      "pitfall": "✗ five quids → ✓ five quid"
+    },
+    {
+      "plain": "too expensive",
+      "better": "<mark>a steep ask</mark>",
+      "phonetic": "/ə ˈstiːp ˈæsk/",
+      "register": "談判委婉",
+      "note": "批評對方開價或要求偏硬，但保留對話空間。",
+      "pitfall": "✗ a high ask → ✓ a steep ask"
+    },
+    {
+      "plain": "check in later",
+      "better": "<mark>touch base</mark> once you find it",
+      "phonetic": "/ˈtʌtʃ ˈbeɪs/",
+      "register": "美式職場",
+      "note": "短暫聯繫確認進度，輕鬆專業。",
+      "pitfall": "✗ touch the base → ✓ touch base"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場改編｜委婉拒絕朋友「順手代訂」",
+      "context": "朋友拜託你用公司帳號代購受管制零件，省一週審核。",
+      "timeLimit": "60 秒",
+      "scenario": "請禮貌說清楚風險，並給出不傷感情的替代做法。",
+      "prepKeywords": [
+        "order on hold",
+        "import licence",
+        "risk",
+        "work orders"
+      ],
+      "mustUse": [
+        "put that order on hold",
+        "cannot risk",
+        "strictly for work orders"
+      ],
+      "steps": [
+        "Step 1｜核心立場：I can't put your chips on my work account.",
+        "Step 2｜加上理由與細節：The vendor already <mark>put that order on hold</mark> for extra checks, and I <mark>cannot risk</mark> losing my team's licence just to save a few days.",
+        "Step 3｜考試高分完整版：Although I would love to help you avoid extra paperwork, the distributor has already <mark>put that order on hold</mark> under stricter rules. Because we <mark>cannot risk</mark> endangering our import licence, it makes more sense to keep my account <mark>strictly for work orders</mark> while you file the request directly."
+      ],
+      "stepNotes": [
+        "10 字以內先穩穩亮出立場，不給模糊期待。",
+        "接上供應商卡單事實與團隊執照風險，說明不是不幫忙。",
+        "用 Although 讓步開場，收束在明確且雙贏的邊界。"
+      ],
+      "upgradeSteps": [
+        "① 先講結論不繞圈",
+        "② 丟出客觀規則風險替自己擋子彈",
+        "③ 結尾給對方可行下一步"
+      ],
+      "examples": [
+        {
+          "tag": "借公司停車證",
+          "en": "Sorry, I <mark>cannot risk</mark> lending my work pass—I can book a visitor spot instead.",
+          "zh": "抱歉，我不能冒險借出公司停車證，改幫你登記訪客車位吧。"
+        },
+        {
+          "tag": "借企業帳號",
+          "en": "We keep that login <mark>strictly for work orders</mark>, though I can check public prices.",
+          "zh": "那個帳號嚴格只給公司採購用，不過我可以幫你查一般市價。"
+        },
+        {
+          "tag": "幫忙代簽核",
+          "en": "Sorry, I <mark>cannot risk</mark> signing off on that, so let's ask finance directly.",
+          "zh": "抱歉，這筆我沒辦法冒險代簽，我們直接問財務比較妥當。"
+        }
+      ]
+    },
+    {
+      "title": "雅思延伸｜旅遊媒體該不該隱藏秘境定位？",
+      "context": "IELTS Speaking Part 2 / 3 社會與環境議題",
+      "timeLimit": "60 秒",
+      "scenario": "談論你認為寫作者該公開所有景點，還是適度保留敏感座標。",
+      "prepKeywords": [
+        "overtourism",
+        "exact pins",
+        "mitigate",
+        "stewardship"
+      ],
+      "mustUse": [
+        "fragile ecosystem",
+        "mitigate the worst spikes",
+        "trade-off"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Writers should hide exact maps for quiet nature spots.",
+        "Step 2｜加上理由與細節：Posting viral pins can quickly harm a <mark>fragile ecosystem</mark>, so holding back exact coordinates helps <mark>mitigate the worst spikes</mark> in weekend crowds.",
+        "Step 3｜考試高分完整版：While readers naturally prefer open travel advice, promoting tiny bays online often triggers sudden overtourism. Omitting exact pins isn't a perfect fix, yet it's a realistic <mark>trade-off</mark> that helps <mark>mitigate the worst spikes</mark> and encourages stronger <mark>stewardship</mark> of each <mark>fragile ecosystem</mark>."
+      ],
+      "stepNotes": [
+        "一句直白立場，考官一秒聽懂方向。",
+        "補入因果鏈（爆紅定位 → 傷害生態 → 隱藏座標止血）。",
+        "維持口語短句節奏，用 While 讓步＋stewardship 漂亮收尾。"
+      ],
+      "upgradeSteps": [
+        "① 立場 → 讓步承認反方合理",
+        "② 用 mitigate 講務實止血而非誇大解決",
+        "③ 結尾扣回 stewardship 長期責任"
+      ],
+      "examples": [
+        {
+          "tag": "巷弄小咖啡館",
+          "en": "Skipping the <mark>exact pins</mark> is a fair <mark>trade-off</mark> to keep tiny cafés quiet.",
+          "zh": "不放精準座標是個合理的取捨，至少小咖啡館還留得住安靜。"
+        },
+        {
+          "tag": "景點每日限流",
+          "en": "Ticket caps may frustrate tourists, yet they help <mark>mitigate the worst spikes</mark> in peak summer.",
+          "zh": "門票上限可能會掃旅客興，但至少能緩和暑假旺季最失控的人潮尖峰。"
+        },
+        {
+          "tag": "離峰分流",
+          "en": "Pushing off-peak routes won't stop <mark>overtourism</mark>, though it eases pressure on each <mark>fragile ecosystem</mark>.",
+          "zh": "改推離峰路線無法根治過度旅遊，但至少能減輕脆弱生態系的壓力。"
+        }
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "Linking R 連結音",
+        "type": "連音",
+        "explanation": "英式 en-GB 平常把字尾 r 吃掉，但下一個字是母音開頭時，r 會立刻跳出來把兩個字黏成一拍。",
+        "pattern": "order + on → order‿on",
+        "example": "They <mark>put that order on hold</mark> this morning.",
+        "phonetic": "/ˈɔːdər ɒn ˈhəʊld/",
+        "tip": "聽英音覺得兩個字突然黏在一起時，多半就是連結 r 在作怪。"
+      },
+      {
+        "name": "Elision 尾音省併",
+        "type": "省音",
+        "explanation": "字尾 /t/ 或 /d/ 遇上下一個子音（尤其是 /ð/ 或 /t/）時會弱化停頓，幾乎聽不到爆破。",
+        "pattern": "missed + that → miss(t)‿that",
+        "example": "Sorry, I <mark>missed that line</mark> completely.",
+        "phonetic": "/ˈmɪst ðæt ˈlaɪn/",
+        "tip": "別硬把過去式 -ed 唸得超響，靠上下文時態與前字節奏判斷即可。"
+      },
+      {
+        "name": "Reduction 弱讀滑音",
+        "type": "弱讀",
+        "explanation": "功能詞（to, for, a, the）在快速對話裡會縮小成短促的 /ə/，讓真正關鍵的實詞跳出來。",
+        "pattern": "just to → /dʒʌstə/",
+        "example": "We can't risk it <mark>just to</mark> save a week.",
+        "phonetic": "/ˈdʒʌstə ˈseɪv ə ˈwiːk/",
+        "tip": "唸長句覺得舌頭打結，通常是每個小字都唸太用力了，勇敢把功能詞唸小聲！"
+      },
+      {
+        "name": "Cluster 爆破黏合",
+        "type": "連音",
+        "explanation": "字尾 /ts/ 緊接字首 /t/ 時，兩顆齒齦音會合併成一次停頓再衝出氣音。",
+        "pattern": "minutes + tops → minute(s)‿tops",
+        "example": "Quick coffee, <mark>ten minutes tops</mark>.",
+        "phonetic": "/ˌten ˈmɪnɪts ˈtɒps/",
+        "tip": "抓最後的 /tɒps/ 節奏，整句就會像母語者一樣俐落。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "Five pounds / Five quid",
+      "focus": "貨幣口語與母音長短",
+      "trap": "不熟 quid 容易把英鎊口語誤聽成 quick。",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "不說 quid，常講 five bucks（美元口語）。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "日常高頻 five quid（不可加 s），母音短促。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "與美式接近，日常多說 five bucks。"
+        }
+      ]
+    },
+    {
+      "expression": "It is not ideal",
+      "focus": "語氣強度與委婉度",
+      "trap": "字面聽起來很輕，實際在英國職場代表「事情不太妙」。",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "常講得更直接，如 We have a problem with the order。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "典型 understatement，越輕描淡寫問題可能越大。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "也愛用委婉語，常見說法是 Not great, mate。"
+        }
+      ]
+    },
+    {
+      "expression": "Take a rain check / Touch base",
+      "focus": "跨區高頻慣用語辨識",
+      "trap": "直譯成字面「雨天支票／碰壘包」會完全抓錯重點。",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "日常與職場超高頻，代表先暫緩／聯繫確認進度。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "聽得懂但較少自己說，英國人更常說 catch up 或 pencil it in。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "混用美英說法，職場也常用 touch base。"
+        }
+      ]
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "這筆訂單已經因為新的合規檢查被暫停了。",
+        "en": "This order has been <mark>put on hold</mark> for new compliance checks.",
+        "hint": "用 put on hold"
+      },
+      {
+        "zh": "先別做最壞打算啦，可能只是通知放假而已。",
+        "en": "Don't <mark>brace for the worst</mark> yet—it might just be holiday dates.",
+        "hint": "用 brace for..."
+      },
+      {
+        "zh": "我就寄一個包裹而已，頂多十分鐘。",
+        "en": "I've just got one parcel—<mark>ten minutes tops</mark>.",
+        "hint": "用 tops 收尾"
+      },
+      {
+        "zh": "我弄丟收據這件事確實削弱了來源證明。",
+        "en": "<mark>The fact that I lost</mark> the receipt weakens my provenance.",
+        "hint": "用 G26 同位語子句當主詞"
+      },
+      {
+        "zh": "那個更高的估價我先欠著，今晚確認完再說。",
+        "en": "I'll <mark>take a rain check on</mark> that higher estimate and email you tonight.",
+        "hint": "用 rain check"
+      },
+      {
+        "zh": "（🔁 舊字回收）我們把價格訂得直白務實一點，免得僵持不下。",
+        "en": "Let's keep the price <mark>straightforward</mark> to avoid a standoff.",
+        "hint": "舊字 straightforward"
+      },
+      {
+        "zh": "（🔁 舊字回收）這間看起來超悠閒的小店，規矩藏得意外嚴格。",
+        "en": "This <mark>unhurried</mark> little café hides surprisingly strict rules.",
+        "hint": "舊字 unhurried"
+      },
+      {
+        "zh": "（🔁 舊字回收）我不能故意把文件寫淡來混過審查。",
+        "en": "I can't intentionally <mark>dilute</mark> the paperwork to slip past review.",
+        "hint": "舊字 dilute"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪盲聽：先看 preListenQs 導聽問題，只抓「誰、卡住什麼、最後決定」。",
+      "第二輪開斷句跟讀：遇到超過 20 字長句開 ✂️ 斷句，抓 2–3 個重音詞不搶拍。",
+      "第三輪注意連結 r 與弱讀：把 order on hold、just to、missed that 唸順成一整拍。",
+      "第四輪關遮罩扮演 Role B：用自己的語氣練一次認錯、拒絕與冷幽默收尾。"
+    ],
+    "rapidReplies": [
+      {
+        "prompt_en": "HR just sent a meeting invite for 5 p.m.",
+        "prompt_zh": "人資剛寄了一個下午五點的會議邀請。",
+        "reply_en": "Don't brace for the worst yet—it might just be holiday dates.",
+        "reply_zh": "先別做最壞打算啦，可能只是通知放假日期而已。",
+        "hint": "brace for the worst（做好最壞打算）"
+      },
+      {
+        "prompt_en": "Did the vendor ship the monitors today?",
+        "prompt_zh": "廠商今天把螢幕寄出了嗎？",
+        "reply_en": "No, they had to put that order on hold pending approval.",
+        "reply_zh": "還沒，他們說要等核准，先把那筆單暫停了。",
+        "hint": "put that order on hold（先暫停該筆訂單）"
+      },
+      {
+        "prompt_en": "How long will you be at the post office?",
+        "prompt_zh": "你去郵局大概要多久？",
+        "reply_en": "I've just got one parcel to drop off—ten minutes tops.",
+        "reply_zh": "我就寄一個包裹而已，頂多十分鐘。",
+        "hint": "ten minutes tops（頂多十分鐘）"
+      },
+      {
+        "prompt_en": "Is my coffee enough to pay by card?",
+        "prompt_zh": "我這杯咖啡夠刷卡低消嗎？",
+        "reply_en": "Grab a flapjack and you'll hit five quid easily.",
+        "reply_zh": "順便拿塊燕麥糕，就輕鬆湊到五鎊了。",
+        "hint": "hit five quid（湊到五英鎊）"
+      }
+    ],
+    "qaBank": [
+      {
+        "question": "If a close friend asked to use your company account to buy restricted equipment, how would you respond?",
+        "angle": "先肯定友誼 → 講清合規風險 → 提出替代做法",
+        "starter": "I'd love to help, though my team can't risk...",
+        "dailySample": "I'd be honest and say no right away. It's not worth risking my job just to save a week.",
+        "examSample": "While I always try to help friends in a pinch, I would politely decline to route restricted hardware through a company account. Doing so could <mark>put our import licence at risk</mark>, so the fairest option is to explain the rules clearly and offer to review his own application instead.",
+        "avoid": "別講太兇硬頂回去，也別含糊答應再偷偷改文件。"
+      },
+      {
+        "question": "What unwritten rule in a café or restaurant once caught you off guard while travelling?",
+        "angle": "具體動作 → 反直覺規則 → 後來理解背後的邏輯",
+        "starter": "Once I walked straight to a table, and then the staff told me...",
+        "dailySample": "In some UK cafés you can't sit down before paying. It surprised me at first, though it keeps tables moving.",
+        "examSample": "I was once surprised by a small café in Bristol that forbade holding seats before paying at the counter. Although it felt strict at first, the system actually <mark>prevents long bottlenecks</mark> during rainy mornings and ensures paying guests always find a chair.",
+        "avoid": "別只說 culture is very different，一定要給一個具體畫面（座位、排隊、低消）。"
+      },
+      {
+        "question": "Do you think news headlines always push up prices for rare or older tech items?",
+        "angle": "區分短期熱度 vs. 真正成交條件（來源證明）",
+        "starter": "Headlines definitely create buzz, though serious buyers still look for...",
+        "dailySample": "They raise curiosity for a few days. Still, without receipts, most people won't pay extra.",
+        "examSample": "Media coverage can certainly spark temporary demand, yet it rarely guarantees a <mark>lasting price premium</mark>. Experienced buyers look closely at <mark>documented provenance</mark> before bidding high, which keeps speculation from completely taking over the market.",
+        "avoid": "別把「炒作話題」說成 fire the topic，改用 create buzz 或 spark temporary demand。"
+      },
+      {
+        "question": "Should travel guides warn readers about crowds even if it means getting fewer clicks?",
+        "angle": "短期點擊 vs. 長期風景與讀者信任",
+        "starter": "Losing clicks hurts in the short run, yet honest warnings...",
+        "dailySample": "Yes, I prefer honest guides. I'd rather visit a quiet town next year than ruin it today.",
+        "examSample": "Although cautious headlines may reduce short-term clicks, transparent reporting builds far stronger trust with readers. Over time, highlighting carrying limits helps <mark>mitigate sudden overtourism</mark> and ensures fragile places remain worth visiting for years to come.",
+        "avoid": "別用空泛環保口號收尾，扣回「讀者信任」與「實際承載限制」。"
+      }
+    ]
+  }
+}

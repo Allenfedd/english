@@ -1,0 +1,611 @@
+{
+  "title": "英文口說教練講義（v2 家教精講版）",
+  "date": "2026-12-28",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本回鎖定「收費爭議止血 × 暴雨搶救委婉拖延 × 博物館文物打臉」三場紐澳南非實戰對話，以 1 對 1 家教節奏帶練 3 組萬用口說骨架、14 句逐句三層精講、3 步防句點展開任務與澳／紐／南非口音辨音雷達。",
+  "strategyFocus": {
+    "cardId": "I-L-01",
+    "title": "聽力干擾提案與立場反轉",
+    "coreRule": "先說的方案或稱讚常是鋪陳，盯緊 though / wait a second / won't 等轉折詞，後面才是真正結果。",
+    "timeBudgetSec": 40
+  },
+  "dailyRoute": "PART 01 挑骨架 1 組（8 分）→ PART 02 只練微短劇 1 篇並開角色遮罩（12 分）→ PART 04 只做 Step 1 錄音 60 秒（10 分）；其餘升級表、口音雷達與快問快答當選讀。",
+  "reviewHits": [
+    "glitch",
+    "disengage",
+    "priority"
+  ],
+  "topWeapons": [
+    {
+      "label": "武器 1｜萬用委婉拒絕骨架",
+      "content": "<mark>I wonder if we might</mark> avoid prying along that edge.",
+      "tip": "想反對同事或長輩的硬派做法時，用 I wonder if we might... 緩衝命令感，語氣禮貌但立場清楚。"
+    },
+    {
+      "label": "武器 2｜避坑直球替換",
+      "content": "You should've <mark>been upfront</mark> before pouring oil on my head.",
+      "tip": "責怪廠商或店家沒事先講明收費，別直譯 tell me in advance clearly，用 be upfront 短而有力。"
+    },
+    {
+      "label": "武器 3｜澳式快語速連音",
+      "content": "We're <mark>flat out of time</mark>. (/flæt ˈaʊɾə taɪm/)",
+      "tip": "澳式口語把 out 的 t 閃音化成輕 d、of 弱讀成 /ə/，整串滑在一起聽起來像 flæt-ow-da time。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "委婉反對與提議",
+      "name": "I wonder if we might + V（委婉緩衝句型）",
+      "whenToUse": "當你想阻止對方太衝動的做法，但又不想把氣氛弄僵時反射使用。",
+      "formula": "I appreciate you + V-ing, though I wonder if we might + V (替代方案).",
+      "logic": "母語者在職場或鄰里溝通中，直接說 Don't do that 容易引發防衛；先用 I appreciate... 肯定對方好意，再用 I wonder if we might... 把反對包裝成共同商量，既保住面子又守住底線。注意這是陳述句，句尾用句點不用問號。",
+      "avoid": "✗ I wonder if could we avoid doing that?（誤用問句倒裝且誤打問號） → ✓ I wonder if we might avoid doing that.（維持直述語序 we might + 句點）",
+      "soundTip": "might avoid 連讀時，might 尾音 t 夾在母音間閃音化成輕 d，聽起來像 my-da-void。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "I appreciate you jumping in, though <mark>I wonder if we might</mark> test the backup server before pushing the update.",
+          "zh": "很感謝你立刻接手，不過我在想我們能不能在推更新前先測一下備援主機。"
+        },
+        {
+          "scene": "日常",
+          "en": "Thanks for offering to help move the sofa, though <mark>I wonder if we might</mark> remove the cushions first.",
+          "zh": "謝謝你幫忙搬沙發，不過我在想我們是不是先把坐墊拿下來比較好搬。"
+        },
+        {
+          "scene": "考試",
+          "en": "While stricter fines can deter littering, <mark>I wonder if we might</mark> achieve better results by adding more public bins.",
+          "zh": "雖然加重罰款能嚇阻亂丟垃圾，但我在想多設公共垃圾桶或許能達到更好的效果。"
+        }
+      ]
+    },
+    {
+      "tag": "事前直白講明",
+      "name": "be upfront about + N / whether...（收費與規則底線）",
+      "whenToUse": "談報價、合約、追加費用或誠實交代風險時使用，立刻展現專業透明度。",
+      "formula": "S + should have been / need to be upfront about + N (extra costs / the delay).",
+      "logic": "台灣學習者常把「事先講清楚」直譯成 tell me in advance clearly，聽起來像機器翻譯；母語者用 upfront 一個形容詞就同時包辦『事前』與『坦白不藏私』兩層意思，客訴或商業談判超常用。",
+      "avoid": "✗ You should tell me clearly in advance about the surcharge.（冗長直譯） → ✓ You should've been upfront about the surcharge.（俐落道地）",
+      "soundTip": "should've been 弱讀成 /ˈʃʊdəv bɪn/，重音直接往前砸在 UP-front 上。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "The salon should have <mark>been upfront about</mark> the extra wash fee before starting the treatment.",
+          "zh": "這間髮廊在開始護髮之前，就應該先把額外洗髮費講清楚。"
+        },
+        {
+          "scene": "職場",
+          "en": "Clients respect contractors who <mark>are upfront about</mark> potential supply delays right from day one.",
+          "zh": "客戶最尊重從第一天就把潛在供貨延誤直白講明的承包商。"
+        },
+        {
+          "scene": "考試",
+          "en": "Companies that <mark>are upfront about</mark> how they use customer data tend to earn stronger long-term loyalty.",
+          "zh": "對客戶資料用途事前公開透明的企業，往往能贏得更穩固的長期忠誠度。"
+        }
+      ]
+    },
+    {
+      "tag": "破除迷思反駁",
+      "name": "The fact that + 完整句 + doesn't turn A into B（同位語強反駁）",
+      "whenToUse": "當對方拿『大家都這樣說』或『我一直這樣以為』當理由，你要冷靜戳破邏輯盲點時。",
+      "formula": "The fact that + [完整子句] + doesn't mean / doesn't turn A into B.",
+      "logic": "用 The fact that... 先把對方的論點框成一個客觀事實承認下來，接著用單數動詞 doesn't 一刀切斷推論，語氣冷靜理性、完全不帶情緒謾罵，在職場辯論與 IELTS Speaking Part 3 非常有說服力。",
+      "avoid": "✗ The fact which the donor believed the story doesn't make it real.（同位語子句誤用 which） → ✓ The fact that the donor believed the story doesn't make it real.（必用 that 接完整句）",
+      "soundTip": "fact that 的兩個 t 會做無聲除阻停頓，唸成 /ðə fæk̚ ðət/，that 弱讀成 /ðət/。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>The fact that</mark> a restaurant has a long queue <mark>doesn't</mark> automatically make the food authentic.",
+          "zh": "一間餐廳排隊很長這個事實，並不代表它的料理就一定道地。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>The fact that</mark> we already spent two months on this prototype <mark>doesn't</mark> mean we should ship a flawed product.",
+          "zh": "我們已經在這個原型上花了兩個月，並不代表就該把有瑕疵的產品硬推出去。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>The fact that</mark> digital tools save time <mark>doesn't</mark> turn every classroom into an effective learning environment.",
+          "zh": "數位工具能省時間這個事實，並不會讓每間教室自動變成有效的學習環境。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "威靈頓預付剪髮卡",
+      "title": "Two Balances at the Counter: The Prepaid Haircut Card in Wellington",
+      "setting": "威靈頓海濱巷弄獨立美髮廳結帳櫃檯旁，Theo 剛游完早泳剪完頭髮準備刷預付卡，卻發現系統故障且剛才的迷迭香頭皮溫洗要另收加價。",
+      "roleA": "Rowan（32 歲紐西蘭籍美髮師，語氣溫和、重視儀式感）",
+      "roleB": "Theo（68 歲澳洲籍退休早泳長輩，講求效率、直爽吐槽）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Rowan (🇳🇿)",
+          "en": "<mark>Sweet as</mark>, Theo—all brushed off. Just a quick <mark>heads-up</mark> before you tap your prepaid card: our booking app <mark>hit a glitch</mark>, and the rosemary scalp rinse isn't covered.",
+          "phonetic": "SWEE-daz, THEE-oh / jəst ə kwik HED-zʌp / hɪɾ‿ə glɪtʃ",
+          "zh": "搞定啦席歐，碎髮都清乾淨了。在你嗶儲值卡前先提醒一下：我們預約系統出了點小故障，而且剛才那個迷迭香頭皮溫洗不包含在卡裡面。",
+          "tutorPoint": "Sweet as 是紐澳最招牌的口語，意思就是『搞定／沒問題』；後面用 Just a quick heads-up 軟化壞消息，搭配 hit a glitch（系統出小包）把收費意外講得輕描淡寫。",
+          "avoid": "✗ Before you use your card, I want to notice you something.（notice 是『注意到』不是『通知』） → ✓ Just a quick heads-up before you tap your card.（自然口語提醒）",
+          "toneNote": "紐西蘭腔 en-NZ 語調輕鬆微揚，heads-up 重音落在 heads，tap your card 唸得輕快帶過，試探對方反應。"
+        },
+        {
+          "role": "B",
+          "speaker": "Theo (🇦🇺)",
+          "en": "<mark>Hang on</mark>—the list of rules printed on my card says nothing about an extra surcharge. You should've <mark>been upfront</mark> before pouring oil on my head.",
+          "phonetic": "HÆNG‿on / ðə lɪst‿əv ruːlz / ʃʊdəv bɪn‿ʌpˈfrʌnt",
+          "zh": "等等——我卡上印的規則清單根本沒寫要多收加價費。你在我頭上倒精油之前就該先講清楚吧。",
+          "tutorPoint": "這句同時示範兩招：主詞 the list of rules... 核心是單數 list 所以配 says；責怪沒先交代費用用 should've been upfront，比囉嗦的 should have told me 更有力道。",
+          "avoid": "✗ You should tell me clearly in advance before pouring oil.（時態沒用過去責備且直譯冗長） → ✓ You should've been upfront before pouring oil.（到位責備沒事前講明）",
+          "toneNote": "語速偏快，重音狠狠咬在 list、surcharge 與 upfront 上，展現直率不滿、點出資訊落差。"
+        },
+        {
+          "role": "A",
+          "speaker": "Rowan (🇳🇿)",
+          "en": "<mark>Fair point</mark>, I thought you knew we <mark>split the wash off</mark> last month. It's twenty-five dollars <mark>on top of</mark> the trim.",
+          "phonetic": "FEƏ pɔɪnt / splɪt ðə wɒʃ‿ɒf / ɒn tɒp‿əv ðə trɪm",
+          "zh": "說得也是，我以為你知道我們上個月把洗髮拆開計費了。剪髮之外要再加收二十五紐幣。",
+          "tutorPoint": "Fair point 是職場與生活極好用的退一步承接語，承認對方有理但不想硬吵；on top of 精準表達『在原價之外再疊加』。",
+          "avoid": "✗ Besides the haircut, it needs twenty-five dollars more.（中式堆疊） → ✓ It's twenty-five dollars on top of the trim.（母語者報加價最自然）",
+          "toneNote": "語氣微顯尷尬，Fair point 稍微放軟拉長，報出 twenty-five dollars 時聲音略微收小。"
+        },
+        {
+          "role": "B",
+          "speaker": "Theo (🇦🇺)",
+          "en": "Twenty-five bucks for warm water? Buying ten prepaid cuts <mark>in one hasty go</mark> was clearly my own mistake, mate.",
+          "phonetic": "TWEN-ti faɪv bʌks / ɪn wʌn ˈheɪsti ɡəʊ / maɪ‿əʊn mɪˈsteɪk, meɪt",
+          "zh": "溫水沖個頭要二十五塊？當初一時衝動一次買十張預付剪髮券，顯然是我自己太草率了，老兄。",
+          "tutorPoint": "in one hasty go 既有『一次全砸下去』又有『太倉促沒看細則』的畫面感；結尾補一聲澳式 mate 帶點自嘲苦笑，把火氣收回來。",
+          "avoid": "✗ Buying ten cards in a careless quick decision was my mistake.（中式名詞硬湊） → ✓ Buying ten prepaid cuts in one hasty go was clearly my own mistake.（口語節奏流暢）",
+          "toneNote": "開頭問句語調上揚帶澳式吐槽，重音咬在 hasty 與 my own mistake，帶出無奈自嘲。"
+        },
+        {
+          "role": "A",
+          "speaker": "Rowan (🇳🇿)",
+          "en": "I can <mark>knock ten dollars off</mark> the rinse today while I log your card balance manually, <mark>if that helps</mark>.",
+          "phonetic": "nɒk ten ˈdɒləz‿ɒf / lɒɡ jə kɑːd ˈbæləns / ɪf ðæt helps",
+          "zh": "如果這樣有幫助的話，今天洗護我先幫你折十塊，順便手動幫你登記卡裡剩下的次數。",
+          "tutorPoint": "店家給折扣口語很少講 give you a discount of ten dollars，母語者直接講 knock ten dollars off，畫面感就像把價格砍掉一塊；句尾加 if that helps 讓讓步顯得有誠意。",
+          "avoid": "✗ I can reduce ten dollars for the rinse today.（reduce 不能直接接人或這類口語折讓） → ✓ I can knock ten dollars off the rinse today.（道地減價口語）",
+          "toneNote": "語氣轉為務實協商，knock ten dollars off 說得乾脆俐落，句尾 if that helps 輕輕上揚釋出善意。"
+        },
+        {
+          "role": "B",
+          "speaker": "Theo (🇦🇺)",
+          "en": "<mark>No drama</mark>—deduct one cut off the card and take fifteen in cash. The balance of cuts left on this card keeps me coming back, though next time I'll <mark>give the trim-only option a crack</mark>.",
+          "phonetic": "nəʊ ˈdrɑːmə / dɪˈdʌkt wʌn kʌt‿ɒf / ɡɪv ðə trɪm‿ˈəʊnli ˈɒpʃən‿ə kræk",
+          "zh": "算了沒事——儲值卡扣一次剪髮，這十五塊現金給你。這張儲值卡剩下的次數還是逼得我得再回來，不過下次我就試試看只剪髮就好。",
+          "tutorPoint": "No drama 是澳式招牌『沒事／算了』；give X a crack 表『試試看某個選項或做法』，注意這裡搭配的是『只剪髮的選項』而非實體工具，自然道地。",
+          "avoid": "✗ Next time I will try only cutting hair.（直譯生硬） → ✓ Next time I'll give the trim-only option a crack.（道地澳式口語收尾）",
+          "toneNote": "語氣轉平靜乾脆，No drama 俐落帶過，重音咬在 keeps（對齊單數 balance）與 trim-only。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Rowan (🇳🇿)",
+        "en": "Deal—plain trim only next month, and I'll print the updated balance on your receipt right now. Want me to text you the new price list too?",
+        "phonetic": "diːl / pleɪn trɪm‿ˈəʊnli / wɒnt mi tə tekst ju",
+        "zh": "成交——下個月只剪純的，我現在就把更新後的餘額印在收據上。要我順便把新價目表傳簡訊給你嗎？",
+        "tutorPoint": "用 Deal 一字拍板止血，並以 Want me to...（省略 Do you）主動提供後續服務，收尾乾淨又有人情味。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "墨爾本暴雨卡榫",
+      "title": "Fifteen Minutes to the Downpour: The Jammed Storm Pit in Melbourne",
+      "setting": "墨爾本內城區聯排老屋後巷，大雨警報倒數 15 分鐘登陸，新鋪透水磚卡死地下滯洪箱鐵蓋，老鄰居催促硬撬，屋主卻顧忌新磚面一再委婉拖延。",
+      "roleA": "Declan（67 歲澳洲籍退休水電老鄰居，直來直往、看重緊急搶救）",
+      "roleB": "Caleb（31 歲澳洲籍上班族屋主，客氣委婉、捨不得剛驗收的新磚）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Declan (🇦🇺)",
+          "en": "Caleb, the radar says this Melbourne storm cell hits Fitzroy in fifteen minutes, and your new permeable pavers are wedging the shared stormwater grate shut. If we don't lift this lid and clear the silt basket right now, the whole back lane drains straight down your cellar steps. Hand me the crowbar and we'll <mark>wrap up</mark> in two minutes.",
+          "phonetic": "ˈwedʒɪŋ ðə ʃeəd ˈstɔːmwɔːtə ɡreɪt / wiːl ræp‿ʌp‿ɪn tuː ˈmɪnɪts",
+          "zh": "凱勒，雷達顯示這波墨爾本暴雨十五分鐘後就會掃進菲茨羅伊，你剛鋪的透水磚把共用雨水格柵卡死了。我們現在不把鐵蓋掀開清掉泥沙濾籃，整條後巷的水會直接灌進你地下室樓梯。把鐵撬遞給我，兩分鐘就能搞定。",
+          "tutorPoint": "wedge X shut 把『磚塊把鐵蓋硬卡死』的物理阻力講得極傳神；句尾用 wrap up in two minutes 取代 finish quickly，展現老手俐落收工的自信。",
+          "avoid": "✗ Your new bricks are sticking the iron cover closed.（stick 用法錯誤） → ✓ Your new pavers are wedging the grate shut.（精準動詞＋受詞補語）",
+          "toneNote": "澳式快語速帶緊迫感，重音落在 fifteen minutes、right now 與 wrap up，營造倒數計時壓力。"
+        },
+        {
+          "role": "B",
+          "speaker": "Caleb (🇦🇺)",
+          "en": "I appreciate you jumping in, Declan, though <mark>I wonder if we might</mark> avoid prying along that edge. The landscaper only signed off on the mortar yesterday, and it could arguably crack two corner bricks if we force it. Could we perhaps flush the grate from above with the garden hose first and see if the silt clears on its own?",
+          "phonetic": "aɪ ˈwʌndər‿ɪf wi maɪɾ‿əˈvɔɪd ˈpraɪɪŋ / saɪnd‿ɒf‿ɒn ðə ˈmɔːtə",
+          "zh": "迪克蘭，很感謝你來幫忙，不過我在想我們能不能先別硬撬那個邊角？景觀師傅昨天才剛驗收完水泥縫，硬撬的話大概會把兩塊轉角磚撬裂。我們是不是可以先用水管從上面沖沖看，看泥沙會不會自己沖掉？",
+          "trapTag": "干擾提案",
+          "trapNote": "Caleb 雖然語氣客氣，但真正意圖是反對硬撬；他提出『用水管從上面沖洗』只是拖延方案，下一句立刻會被老鄰居否決，聽對話時別誤以為他們真的照做。",
+          "tutorPoint": "標準委婉緩衝連發（I appreciate... / I wonder if we might... / could arguably / Could we perhaps...），把『別碰我新磚』包裝得超禮貌；sign off on 表『正式驗收通過』。",
+          "avoid": "✗ I wonder if could we avoid to pry that edge?（avoid 後必接 V-ing，且間接問句不可倒裝） → ✓ I wonder if we might avoid prying along that edge.（文法與語氣雙滿分）",
+          "toneNote": "語速比 Declan 慢且猶豫，might avoid 連讀柔化，句尾問句微揚顯露想拖延的試探心態。"
+        },
+        {
+          "role": "A",
+          "speaker": "Declan (🇦🇺)",
+          "en": "A garden hose won't shift packed gum leaves, mate, and we're <mark>flat out of time</mark>. Look under the rim—you have to <mark>disengage</mark> the brass safety latch before the grate swings open anyway. Every minute we stand here debating mortar lines is another bucket of water heading for your fuse box. Either we chip one brick now or you lose the whole basement.",
+          "phonetic": "wəʊnt ʃɪft pækt ɡʌm liːvz / wɪə flæt ˈaʊɾə taɪm / ˌdɪsɪnˈɡeɪdʒ ðə brɑːs ˈseɪfti lætʃ",
+          "zh": "水管根本沖不動結塊的尤加利樹葉啦，而且我們快沒時間了。你看蓋緣底下——本來就得先鬆開黃銅安全卡榫，鐵蓋才掀得開。我們站在這裡討論水泥縫多花一分鐘，等一下就多一桶水衝向你的配電箱。不是現在撬崩一塊磚，就是整間地下室報銷。",
+          "tutorPoint": "flat out of time 比 completely out of time 更有緊急催促感；disengage the safety latch 是機械／工程超精準搭配（鬆開安全卡榫），最後用 Either... or... 逼出二選一。",
+          "avoid": "✗ You have to open the safety lock first.（open 無法區分卡榫鬆脫動作） → ✓ You have to disengage the safety latch first.（精準機械動詞）",
+          "toneNote": "語氣急躁果斷，won't shift 與 flat out of time 咬字短促，最後一句 Either... or... 放慢加重警告。"
+        },
+        {
+          "role": "B",
+          "speaker": "Caleb (🇦🇺)",
+          "en": "I suppose that might be the safer call, let me grab a rag so the steel doesn't scratch—oh, <mark>there goes the first sheet of rain</mark>. The lane is already pooling over the grate and I can't even see the latch now. That's ten centimetres of brown water pouring under my cellar door, and the tiles are still pristine <mark>for all the good they're doing</mark>.",
+          "phonetic": "ðeə ɡəʊz ðə fɜːst ʃiːt‿əv reɪn / fər‿ɔːl ðə ɡʊd ðeə ˈduːɪŋ",
+          "zh": "我想這樣或許比較保險，我去拿塊抹布墊著免得鐵撬刮花——糟了，第一波大雨直接砸下來了。後巷已經淹過格柵，我現在連卡榫都看不到。十公分深的泥水正從我地下室門縫灌進去，那些新磚倒是完好無缺，真是一點屁用都沒有。",
+          "trapTag": "關鍵轉折",
+          "trapNote": "破折號後的 oh, there goes the first sheet of rain 是整場搶救宣告失敗的轉折點，代表他們根本來不及撬開鐵蓋，地下室確定淹水。",
+          "tutorPoint": "for all the good they're doing 是母語者超道地的反諷慣用語，意思就是『根本一點用都沒有』，比直接講 completely useless 帶出濃濃苦笑自嘲感。",
+          "avoid": "✗ The tiles are still perfect, which is completely useless.（平鋪直敘缺反諷味） → ✓ The tiles are still pristine for all the good they're doing.（道地苦笑收尾）",
+          "toneNote": "前半句還在猶豫拿抹布，破折號處語氣驟變驚慌，最後一句轉為無奈苦笑、語調下沉。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "雪梨黃銅測潮計打臉",
+      "title": "The 1920s Brass Gauge with Metric Threads: A Storage-Room Reversal in Sydney",
+      "setting": "雪梨海事博物館地下文物整理室，策展人 Sienna 請南非籍品管工程師 Clara 幫忙看一台號稱 1920 年代黃銅測潮計的鏽蝕，卻當場被拆穿是 1968 年後的公制螺紋。",
+      "roleA": "Sienna（40 歲澳洲籍策展人，對特展頭牌很有信心、習慣緩和氣氛）",
+      "roleB": "Clara（36 歲南非籍硬體品管工程師，實事求是、眼尖直說）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Sienna (🇦🇺)",
+          "en": "Thanks for <mark>swinging by</mark>, Clara. This brass tide recorder, <mark>our top priority</mark> for Friday's harbour exhibition, supposedly came off a 1924 Sydney steam ferry. I just need you to <mark>suss out</mark> whether the green patches near the dial will corrode further under display lights.",
+          "phonetic": "θæŋks fə ˈswɪŋɪŋ baɪ / ˌsʌs‿ˈaʊt ˈweðə ðə ɡriːn ˈpætʃɪz",
+          "zh": "謝啦克拉拉，特地下來一趟。這台黃銅測潮計是我們週五海港特展的第一優先，據說是從 1924 年雪梨蒸汽渡輪拆下來的。我只需要你幫忙看一下刻度盤旁那些綠斑在展燈下會不會繼續腐蝕。",
+          "tutorPoint": "兩組澳英超實用口語：swing by（順道過來）當道謝開場超自然，suss out（摸清楚／查出端倪）比正式的 inspect 更親切；中間用逗號夾出同位語 our top priority 省去囉嗦的 which is。",
+          "avoid": "✗ Thank you for coming here specially to check the patches.（直譯生硬） → ✓ Thanks for swinging by—I just need you to suss out the patches.（自然道謝＋請託）",
+          "toneNote": "語氣自信輕鬆，suss out whether 連讀成 suh-sout weh-thuh，澳式 whether 尾音不捲舌。"
+        },
+        {
+          "role": "B",
+          "speaker": "Clara (🇿🇦)",
+          "en": "<mark>Is it?</mark> Let me flip the casing over first—ja, that patina looks lekker under the lamp, sure. <mark>Wait a second, though</mark>. These hex bolts along the backplate, standard ISO metric threads adopted after 1968, have never seen the 1920s in their lives.",
+          "phonetic": "ˈɪzɪt? / jɑː, ðæt pəˈtiːnə lʊks ˈlekə / weɪɾ‿ə ˈsekənd ðəʊ",
+          "zh": "真的假的？我先把外殼翻過來看——對啦，這層銅鏽在燈下看起來確實蠻有味道的。等一下喔，背板旁邊這些六角螺栓，是 1968 年之後才推行的標準 ISO 公制螺紋，它們這輩子根本沒見過 1920 年代。",
+          "trapTag": "立場反轉",
+          "trapNote": "Clara 先用南非語 ja 與 lekker 稱讚銅鏽好看，這只是鋪陳；聽到 Wait a second, though 才是真正的立場大反轉，直接點破螺紋年代造假。",
+          "tutorPoint": "南非英語 en-ZA 招牌耳標：Is it?（/ˈɪzɪt/，真的假的？）、ja（對啦）與 lekker（很棒／有味道）；後面用 have never seen the 1920s in their lives 幽默戳穿假古董。",
+          "avoid": "✗ These bolts were not made in the 1920s at all.（平淡像報告書） → ✓ These hex bolts have never seen the 1920s in their lives.（生動帶冷幽默）",
+          "toneNote": "Is it? 唸成緊湊一拍微揚；Wait a second, though 語速瞬間放慢，重音壓在 after 1968 上。"
+        },
+        {
+          "role": "A",
+          "speaker": "Sienna (🇦🇺)",
+          "en": "Hold on, could a dockyard mechanic have swapped the screws during a routine repair? The donor's grandfather wrote a whole card claiming the ferry captain handed him this exact instrument, <mark>a family heirloom</mark> kept in a cedar box for decades.",
+          "phonetic": "həʊld‿ɒn / kʊd‿ə ˈdɒkjɑːd məˈkænɪk əv swɒpt / ə ˈfæməli ˈeəluːm",
+          "zh": "等等，會不會是船廠技師做例行維修時換過螺絲？捐贈者的阿公還寫了整張卡片，說渡輪船長親手把這台儀器交給他，當成傳家寶收在雪松木盒裡好幾十年耶。",
+          "tutorPoint": "用 could have + p.p.（could a mechanic have swapped）推測過去可能發生的補救理由；heirloom 的 h 完全不發音（/ˈeəluːm/），口說常被唸錯要特別留心。",
+          "avoid": "✗ Maybe a mechanic changed the screws before?（語氣太像猜謎，缺乏推測層次） → ✓ Could a dockyard mechanic have swapped the screws during a routine repair?（精準過去推測）",
+          "toneNote": "語氣急著替展品辯護，Hold on 拉高音調，重音落在 routine repair 與 exact instrument。"
+        },
+        {
+          "role": "B",
+          "speaker": "Clara (🇿🇦)",
+          "en": "Not with a serial number stamped beside a 1974 port-authority stamp on the inside flange. <mark>The fact that</mark> the donor believed the story doesn't turn a retired tide recorder into a twenties relic. Still, good on you for <mark>drafting the wall plaques in pencil</mark> first—wait, you did draft them in pencil, right?",
+          "phonetic": "ðə fæk̚ ðət ðə ˈdəʊnə / ɡʊd‿ɒn ju fə ˈdrɑːftɪŋ / ju dɪd drɑːft ðəm",
+          "zh": "裡面法蘭盤旁邊還壓印著序號跟 1974 年港務局鋼印，這可不是換螺絲能解釋的。捐贈者自己深信這個故事，也不會讓一台報廢的測潮計變成 1920 年代古董。不過好險你展牆說明牌是先用鉛筆打草稿的——等等，你應該還沒拿去印正式牌子吧？",
+          "tutorPoint": "用 Not with... 一刀駁回『換螺絲』假設；接著用 The fact that... doesn't turn A into B 冷靜收尾；最後用 good on you（紐澳南非口語：做得好／幸好你）引出冷幽默補刀。",
+          "avoid": "✗ Good on you for printing the wall plaques in pencil first.（鉛筆只能手寫打草稿，不能用 print） → ✓ Good on you for drafting the wall plaques in pencil first.（精準動詞搭配）",
+          "toneNote": "前半句冷靜斬釘截鐵，破折號後 wait, you did draft them in pencil, right? 重音死咬在 did 上，帶著促狹的冷幽默停頓。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "We can finish this quickly in two minutes.",
+      "better": "We'll <mark>wrap up</mark> in two minutes.",
+      "phonetic": "wiːl ræp‿ʌp‿ɪn tuː ˈmɪnɪts",
+      "register": "自然口語",
+      "note": "不管是修繕、開會還是收尾工作，母語者說『迅速搞定收工』幾乎都用 wrap up，比 finish quickly 俐落許多。",
+      "pitfall": "✗ We will wrap up the meeting to finish.（語意重複） → ✓ Let's wrap up the meeting now."
+    },
+    {
+      "plain": "We are completely out of time now.",
+      "better": "We're <mark>flat out of time</mark>.",
+      "phonetic": "wɪə flæt ˈaʊɾə taɪm",
+      "register": "緊急催促",
+      "note": "在 out of time 前加上 flat，就像中文的『徹底沒時間了』，特別適合倒數趕進度或緊急搶救場合。",
+      "pitfall": "✗ We are flat out of the time.（慣用語不加定冠詞 the） → ✓ We're flat out of time."
+    },
+    {
+      "plain": "I need you to check whether the metal will rust.",
+      "better": "I just need you to <mark>suss out</mark> whether it will corrode further.",
+      "phonetic": "ˌsʌs‿ˈaʊt ˈweðər‿ɪt wɪl kəˈrəʊd",
+      "register": "澳英口語",
+      "note": "suss out 在英國與紐澳極高頻，表『仔細端詳、查出端倪』，請行家幫忙看問題時說這句超顯道地。",
+      "pitfall": "✗ Can you suss the problem?（漏掉副詞 out） → ✓ Can you suss out the problem?"
+    },
+    {
+      "plain": "The tiles look nice, even though they are useless right now.",
+      "better": "The tiles are still pristine <mark>for all the good they're doing</mark>.",
+      "phonetic": "fər‿ɔːl ðə ɡʊd ðeə ˈduːɪŋ",
+      "register": "道地反諷",
+      "note": "想吐槽『某樣東西看起來很棒但此刻毫無用處』，在句尾加上 for all the good + S + be doing，母語幽默感瞬間拉滿。",
+      "pitfall": "✗ For all the good they do to us is nothing.（結構誤當主詞） → ✓ The tiles are still pristine for all the good they're doing."
+    },
+    {
+      "plain": "You should have told me about the extra fee earlier.",
+      "better": "You should've <mark>been upfront about</mark> the surcharge.",
+      "phonetic": "ʃʊdəv bɪn‿ʌpˈfrʌnt‿əˈbaʊt",
+      "register": "職場與客訴",
+      "note": "be upfront about 專門用來談金錢、條款與潛在風險的『事前坦白』，客訴或商務談判立場站得最穩。",
+      "pitfall": "✗ You should be upfront me about the fee.（upfront 是形容詞不能直接接人） → ✓ You should be upfront with me about the fee."
+    },
+    {
+      "plain": "Next time I will try only getting a haircut.",
+      "better": "Next time I'll <mark>give the trim-only option a crack</mark>.",
+      "phonetic": "ɡɪv ðə trɪm‿ˈəʊnli ˈɒpʃən‿ə kræk",
+      "register": "紐澳口語",
+      "note": "give X a crack（或 give it a go）表『試試看某個方案或選項』，語氣輕鬆灑脫；注意搭配的是選項或動作，不要硬配實體工具。",
+      "pitfall": "✗ I'll give the crowbar a crack.（硬配實體工具不自然） → ✓ I'll give the trim-only option a crack."
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "結帳發現隱藏加價：冷靜止血與談判",
+      "context": "生活／職場客訴改編",
+      "timeLimit": "60 秒",
+      "scenario": "你在外地修車或美髮結帳時，對方突然多收一筆事前沒提的「深度保養費」。請在 60 秒內表達不滿、點出事前沒講明，並提出折衷止血方案。",
+      "mustUse": [
+        "be upfront about",
+        "on top of",
+        "knock ... off"
+      ],
+      "prepKeywords": [
+        "unexpected surcharge",
+        "upfront pricing",
+        "partial discount",
+        "plain service"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Hang on, I didn't expect an extra fee on top of the basic service.",
+        "Step 2｜加上理由與細節：You really should've <mark>been upfront about</mark> the surcharge before starting, because the price list on the wall says nothing about an add-on <mark>on top of</mark> the base rate.",
+        "Step 3｜考試高分完整版：I appreciate the extra care, though you really should've <mark>been upfront about</mark> the additional charge before starting. Since the printed menu leaves no mention of an add-on <mark>on top of</mark> the base rate, I wonder if you could <mark>knock half off</mark> the extra fee today so we can wrap this up fairly."
+      ],
+      "stepNotes": [
+        "先用一句自然好唸的立場句叫停，點出『沒預期有額外費用』。",
+        "補上『事前沒講明（be upfront about）』與『價目表沒寫』兩個具體證據，把抱怨變成有理有據。",
+        "加上先禮後兵的 I appreciate... 與委婉談判 I wonder if you could knock... off，完整示範高情商止血。"
+      ],
+      "upgradeSteps": [
+        "① 先停損叫停（Hang on）→ 再丟客觀證據（價目表沒寫）",
+        "② 把情緒抱怨轉成具體折讓提案（knock ... off），聽起來像成熟談判者"
+      ]
+    },
+    {
+      "title": "IELTS Speaking Part 3：急迫決定 vs. 謹慎確認",
+      "context": "IELTS / TOEIC 口說延伸",
+      "timeLimit": "60–90 秒",
+      "scenario": "考官問：When people face an urgent problem, why do some still hesitate to take decisive action?（面對緊急狀況時，為什麼有些人還是猶豫不決？）請用今日「墨爾本暴雨」或「草率消費」概念作答。",
+      "mustUse": [
+        "flat out of time",
+        "hasty",
+        "The fact that ... doesn't"
+      ],
+      "prepKeywords": [
+        "urgent pressure",
+        "sunk cost",
+        "hesitation risk",
+        "decisive call"
+      ],
+      "steps": [
+        "Step 1｜核心立場：People often hesitate during emergencies because they are afraid of making a costly mistake.",
+        "Step 2｜加上理由與細節：Even when they are <mark>flat out of time</mark>, they worry that a <mark>hasty</mark> move might damage something they just paid for, so they keep looking for a gentler fix.",
+        "Step 3｜考試高分完整版：In urgent situations, people often hesitate because they want to avoid a <mark>hasty</mark> move that could damage something valuable. However, <mark>the fact that</mark> a softer option feels safer <mark>doesn't</mark> mean it will actually work when you are <mark>flat out of time</mark>. As a result, delaying a tough call frequently turns a minor inconvenience into a far bigger loss."
+      ],
+      "stepNotes": [
+        "一句話直球點出核心心理：怕犯下昂貴錯誤。",
+        "帶入今日語塊 flat out of time 與 hasty，具體描寫『捨不得剛花錢的東西、想找溫和替代方案』的猶豫畫面。",
+        "套用 The fact that... doesn't 破除『溫和＝安全』的迷思，最後補上連鎖後果，達到 IELTS 8.0 議論深度。"
+      ],
+      "upgradeSteps": [
+        "① 立場先給心理歸因 → ② 用反差轉折（However, the fact that...）拉出深度",
+        "③ 結尾用 As a result 收斂成普遍規律，自然撐滿 60 秒不句點"
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "澳式閃音 T ＋ of 弱讀連滑",
+        "type": "Flap T + Reduction",
+        "explanation": "澳洲與北美口語在快語速下，會把母音間的 t 柔化成輕彈舌的 d（/ɾ/），並把 of 弱讀成極短的 /ə/，三字黏成一氣呵成。",
+        "pattern": "out + of → /ˈaʊɾə/（聽起來像 ow-da）",
+        "example": "A garden hose won't shift packed gum leaves, and we're <mark>flat out of time</mark>.",
+        "phonetic": "flæt ˈaʊɾə taɪm (en-AU)",
+        "tip": "不要刻意把 of 的 f 咬出來，舌尖輕點上顎彈一下就滑到 time。"
+      },
+      {
+        "name": "委婉情態詞尾音 T 連讀進母音",
+        "type": "Linking ‿",
+        "explanation": "情態助動詞 might 碰到母音開頭的 avoid 時，尾音 t 直接閃音化並跨字連進下一字的開頭母音，是聽力裡極易漏聽的委婉訊號。",
+        "pattern": "might + avoid → /maɪɾ‿əˈvɔɪd/",
+        "example": "I wonder if we <mark>might avoid</mark> prying along that edge.",
+        "phonetic": "wi maɪɾ‿əˈvɔɪd ˈpraɪɪŋ (en-AU)",
+        "tip": "練習把 might avoid 當成一個三音節字 my-da-VOID 來唸，順口度瞬間倍增。"
+      },
+      {
+        "name": "子音連母音 ＋ 非捲舌尾音 R",
+        "type": "Linking + Non-rhotic R",
+        "explanation": "澳英與英式英語屬於非捲舌口音，whether 字尾的 r 不捲舌而弱化成 /ə/；前面的 suss out 則透過 s 連音緊黏成一個語塊。",
+        "pattern": "suss + out + whether → /ˌsʌs‿ˈaʊt ˈweðə/",
+        "example": "I just need you to <mark>suss out whether</mark> the green patches will corrode further.",
+        "phonetic": "ˌsʌs‿ˈaʊt ˈweðə ðə ɡriːn ˈpætʃɪz (en-AU)",
+        "tip": "聽到 suh-sout 別以為是陌生單字，拆開就是澳洲人超愛的片語動詞 suss out。"
+      },
+      {
+        "name": "南非腔一拍壓縮反問",
+        "type": "Compression (en-ZA)",
+        "explanation": "南非英語常把 Is it? 壓縮成極快的一拍 /ˈɪzɪt/，母音偏中央短促、語尾微揚，用來表達驚訝或半信半疑的『真的假的？』。",
+        "pattern": "Is + it? → /ˈɪzɪt/（一拍快問）",
+        "example": "<mark>Is it?</mark> Let me flip the casing over first.",
+        "phonetic": "ˈɪzɪt? let mi flɪp ðə ˈkeɪsɪŋ (en-ZA)",
+        "tip": "南非人無論前面動詞是不是 be 動詞都能丟出 Is it?，語氣等同美式的 Really?，不帶反諷。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "Sweet as / No drama",
+      "focus": "紐澳日常回應",
+      "accents": [
+        {
+          "code": "NZ",
+          "label": "🇳🇿 NZ",
+          "note": "Sweet as（/swiːt æz/，沒問題／搞定）是紐西蘭國民口頭禪，母音偏高偏緊。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "常用 No drama / No worries（沒事／別在意），語調尾端略微平放灑脫。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "多說 All good / No problem，幾乎不用 Sweet as。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "常講 Lovely / No bother，語氣較收斂。"
+        }
+      ],
+      "trap": "聽到紐西蘭人說 Sweet as 別在等後面還有形容詞，as 在這裡已經是完整句尾，代表『超讚／搞定』。"
+    },
+    {
+      "expression": "Is it? / Ja, lekker",
+      "focus": "南非驚訝與讚美",
+      "accents": [
+        {
+          "code": "ZA",
+          "label": "🇿🇦 ZA",
+          "note": "Is it?（真的假的？）壓縮成一拍 /ˈɪzɪt/；ja（對啦）與 lekker（很棒）源自南非荷蘭語。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "同等語氣會說 Really? / No way!，讚美說 looks great。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "常用 Oh, really? / Does it?（會嚴格對齊前句助動詞）。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "常說 Fair dinkum? 或 Seriously?。"
+        }
+      ],
+      "trap": "南非人說 Is it? 是單純表驚訝或半信半疑，不是文法沒對齊，也不同於帶強烈反諷的口氣。"
+    },
+    {
+      "expression": "Suss out / Give it a crack",
+      "focus": "查探與嘗試片語",
+      "accents": [
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "兩組都是高頻日常口語，out 的母音帶有明顯澳式滑音。"
+        },
+        {
+          "code": "NZ",
+          "label": "🇳🇿 NZ",
+          "note": "同樣高頻，give 的短母音 /ɪ/ 聽起來偏中央像 guv。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "suss out 很常見；『試試看』偏用 give it a go。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "較少用 suss out，通常直接說 figure out 或 give it a shot。"
+        }
+      ],
+      "trap": "紐西蘭腔的短母音 i（如 give / six）常聽起來像 u，聽力裡聽到 guv it a crack 別誤判成別的動詞。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "在你嗶儲值卡之前，先快速提醒你一下我們系統出了點小故障。",
+        "en": "Just a quick <mark>heads-up</mark> before you tap your prepaid card: our system <mark>hit a glitch</mark>.",
+        "hint": "提醒用 heads-up，故障用 hit a glitch"
+      },
+      {
+        "zh": "你在開始服務之前，就應該先把額外收費講清楚。",
+        "en": "You should've <mark>been upfront about</mark> the extra charge before starting.",
+        "hint": "用 should've been upfront about"
+      },
+      {
+        "zh": "我今天可以先幫你折十塊，如果這樣有幫助的話。",
+        "en": "I can <mark>knock ten dollars off</mark> today, <mark>if that helps</mark>.",
+        "hint": "減價用 knock ... off"
+      },
+      {
+        "zh": "很感謝你幫忙，不過我在想我們能不能先別硬撬那個邊角。",
+        "en": "I appreciate you jumping in, though <mark>I wonder if we might</mark> avoid prying along that edge.",
+        "hint": "委婉反對用 I wonder if we might + V（句點結尾）"
+      },
+      {
+        "zh": "我們徹底沒時間了，把工具遞給我，兩分鐘就能搞定。",
+        "en": "We're <mark>flat out of time</mark>—hand me the tool and we'll <mark>wrap up</mark> in two minutes.",
+        "hint": "徹底沒時間 flat out of time + 收尾 wrap up"
+      },
+      {
+        "zh": "他自己深信這個故事，並不代表這件東西就是真品。",
+        "en": "<mark>The fact that</mark> he believed the story <mark>doesn't</mark> make it authentic.",
+        "hint": "同位語子句 The fact that... 配單數 doesn't"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽抓重音）：關閉中譯與拆音，先聽或自唸微短劇 6 句，抓出 upfront、hasty、keeps 三處核心重音。",
+      "第二輪（開拆音校連音）：打開拆音提示，專攻 flat out of time（/ˈaʊɾə/）、might avoid（/maɪɾ‿əˈvɔɪd/）與 suss out whether 三組連讀。",
+      "第三輪（對戲遮罩實戰）：切換「扮演 B」遮罩，練熟 Theo 的直率吐槽與 Caleb 的委婉緩衝，不看英文說出整句。",
+      "第四輪（30 秒內化輸出）：挑 PART 04 其中 1 張任務卡，只看 4 個英文關鍵字，計時 60 秒錄音並回聽檢查是否卡頓。"
+    ],
+    "qaBank": [
+      {
+        "question": "Have you ever been surprised by hidden fees when paying for a service?",
+        "angle": "情境切入（當時買了什麼）→ 對方沒事先講明（be upfront）→ 你的處理方式與教訓。",
+        "starter": "Yes, a while ago I had an awkward moment at [場所], where they added [額外費用] on top of the base price...",
+        "dailySample": "Yes, last year a repair shop added a steep inspection fee on top of the parts. I told them politely that they should've been upfront before starting, and they knocked half off.",
+        "examSample": "Yes, I once encountered an unexpected surcharge after a routine maintenance appointment. Because the staff had failed to <mark>be upfront about</mark> the extra cost <mark>on top of</mark> the quoted rate, I calmly pointed out the printed price list and negotiated a partial discount to <mark>wrap up</mark> the dispute fairly.",
+        "avoid": "別說 hidden money 或 extra pay，請用 hidden fees / surcharge / extra charge。"
+      },
+      {
+        "question": "Why do people sometimes buy prepaid packages that they later regret?",
+        "angle": "折扣誘因 → 倉促決定（in one hasty go）→ 沒看清條款與後續綁定感。",
+        "starter": "Most people jump on prepaid deals because [折扣吸引力], without realizing that [隱藏限制]...",
+        "dailySample": "Usually the upfront discount looks too good to pass up, so people buy ten sessions in one hasty go and only notice the restrictions later.",
+        "examSample": "Prepaid bundles often appeal to consumers who want to lock in a lower unit price. However, committing to a large package <mark>in one hasty go</mark> can easily backfire, since <mark>the fact that</mark> a deal looks cheaper on paper <mark>doesn't</mark> guarantee it will fit your long-term schedule or remain free of extra surcharges.",
+        "avoid": "別把「太倉促」直譯成 too fastly，形容決定草率請用 hasty。"
+      },
+      {
+        "question": "How do you politely disagree with someone who is trying to help you?",
+        "angle": "先感謝好意（I appreciate...）→ 用委婉骨架提出顧慮（I wonder if we might...）→ 給替代方案。",
+        "starter": "I usually start by thanking them for stepping in, and then I soften my concern by saying...",
+        "dailySample": "I always thank them first so it doesn't sound rude, and then I say something like, I wonder if we might try a gentler way first.",
+        "examSample": "When turning down well-meaning advice, tone matters just as much as logic. I typically acknowledge the other person's effort first, then introduce my reservation with a softer frame such as <mark>I wonder if we might</mark> consider an alternative approach. That way, I can protect the relationship while still standing firm on what matters.",
+        "avoid": "別直接說 I don't agree your idea（agree 須配 with），且口說用 softening frame 更自然。"
+      },
+      {
+        "question": "Should museums always verify the origin of donated items before displaying them?",
+        "angle": "公信力優先（top priority）→ 個人故事不等於證據（The fact that...）→ 專業查核流程。",
+        "starter": "Absolutely, because a museum's credibility depends on [核心理由], even when donors [善意誤解]...",
+        "dailySample": "Definitely. A donor might genuinely believe a family story, but museums still need experts to suss out the real history before putting up a display.",
+        "examSample": "Without question, verifying provenance should be a museum's <mark>top priority</mark>. <mark>The fact that</mark> a donor sincerely believes a family heirloom's backstory <mark>doesn't</mark> make it historically authentic. Having specialists <mark>suss out</mark> technical details beforehand protects the institution's credibility and prevents embarrassing public corrections.",
+        "avoid": "別把「真品」誤寫成 realistic（逼真），請用 authentic 或 genuine。"
+      }
+    ]
+  }
+}

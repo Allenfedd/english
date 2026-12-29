@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-29T13:41:36.721Z",
+  "count": 14,
+  "items": [
+    {
+      "id": "2026-12-29-reading-writing",
+      "date": "2026-12-29",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫教練講義（高階精編版）",
+      "file": "2026-12-29-reading-writing.json",
+      "legacyHtml": "2026-12-29-reading-writing.html"
+    },
+    {
+      "id": "2026-12-29-speaking",
+      "date": "2026-12-29",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說教練講義（家教精講版）",
+      "file": "2026-12-29-speaking.json",
+      "legacyHtml": "2026-12-29-speaking.html"
+    },
+    {
+      "id": "2026-12-28-2-reading-writing",
+      "date": "2026-12-28",
+      "seq": 2,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義（第 2 包）",
+      "title": "英文讀寫教練講義（高階精編版）",
+      "file": "2026-12-28-2-reading-writing.json",
+      "legacyHtml": "2026-12-28-2-reading-writing.html"
+    },
+    {
+      "id": "2026-12-28-reading-writing",
+      "date": "2026-12-28",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫教練講義（v2 高階精編版）",
+      "file": "2026-12-28-reading-writing.json",
+      "legacyHtml": "2026-12-28-reading-writing.html"
+    },
+    {
+      "id": "2026-12-28-2-speaking-1",
+      "date": "2026-12-28",
+      "seq": 2,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義（第 2 包） #1",
+      "title": "英文口說教練講義（v2 家教精講版）",
+      "file": "2026-12-28-2-speaking-1.json",
+      "legacyHtml": "2026-12-28-2-speaking-1.html"
+    },
+    {
+      "id": "2026-12-28-speaking",
+      "date": "2026-12-28",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說教練講義（v2 家教精講版）",
+      "file": "2026-12-28-speaking.json",
+      "legacyHtml": "2026-12-28-speaking.html"
+    },
+    {
+      "id": "2026-12-27-reading-writing",
+      "date": "2026-12-27",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫教練講義（v2 高階精編版）",
+      "file": "2026-12-27-reading-writing.json",
+      "legacyHtml": "2026-12-27-reading-writing.html"
+    },
+    {
+      "id": "2026-12-27-weekend-reading-writing",
+      "date": "2026-12-27",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": true,
+      "label": "週末讀寫講義",
+      "title": "英文讀寫教練講義（v2 週末長篇精編版）",
+      "file": "2026-12-27-weekend-reading-writing.json",
+      "legacyHtml": "2026-12-27-weekend-reading-writing.html"
+    },
+    {
+      "id": "2026-12-27-speaking",
+      "date": "2026-12-27",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說教練講義（v2 家教精講版）",
+      "file": "2026-12-27-speaking.json",
+      "legacyHtml": "2026-12-27-speaking.html"
+    },
+    {
+      "id": "2026-12-27-weekend-speaking",
+      "date": "2026-12-27",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": true,
+      "label": "週末口說講義",
+      "title": "英文口說教練講義（v2 週末長獨白精講版）",
+      "file": "2026-12-27-weekend-speaking.json",
+      "legacyHtml": "2026-12-27-weekend-speaking.html"
+    },
+    {
+      "id": "2026-12-26-reading-writing",
+      "date": "2026-12-26",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫教練講義（v2 週末深讀精編版）",
+      "file": "2026-12-26-reading-writing.json",
+      "legacyHtml": "2026-12-26-reading-writing.html"
+    },
+    {
+      "id": "2026-12-26-reading-writing-weekend",
+      "date": "2026-12-26",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": true,
+      "label": "週末讀寫講義",
+      "title": "英文讀寫教練講義（v2 高階精編版）",
+      "file": "2026-12-26-reading-writing-weekend.json",
+      "legacyHtml": "2026-12-26-reading-writing-weekend.html"
+    },
+    {
+      "id": "2026-12-25-reading-writing",
+      "date": "2026-12-25",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫教練講義（v2 高階精編版）",
+      "file": "2026-12-25-reading-writing.json",
+      "legacyHtml": "2026-12-25-reading-writing.html"
+    },
+    {
+      "id": "2026-12-25-speaking",
+      "date": "2026-12-25",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說教練講義（v2 家教精講版）",
+      "file": "2026-12-25-speaking.json",
+      "legacyHtml": "2026-12-25-speaking.html"
+    }
+  ]
+}

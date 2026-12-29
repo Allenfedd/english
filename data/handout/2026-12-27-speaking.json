@@ -1,0 +1,597 @@
+{
+  "title": "英文口說教練講義（v2 家教精講版）",
+  "date": "2026-12-27",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日口說課程整合 1 齣孟買合租帳單微短劇（🇮🇳×🇬🇧）與 2 篇跨國實戰精聽（🇺🇸×🇬🇧 職場緊急簡報分流、🇦🇺×🇨🇦 超市晚餐決策）。帶你練熟 4 組高頻口說骨架、14 句逐句家教拆解與多國口音辨音，並透過 3 步展開任務卡徹底擺脫句點尷尬。",
+  "reviewHits": [
+    "receipt",
+    "logistics",
+    "slot",
+    "backlog",
+    "flaw"
+  ],
+  "topWeapons": [
+    {
+      "label": "萬用降溫與認帳",
+      "content": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the peak surcharge is <mark>on me</mark>.",
+      "tip": "面對帳單或責任分歧時，先用 Point taken 降溫接球，再用 Strictly speaking 爽快劃清責任。"
+    },
+    {
+      "label": "職場緊急分流",
+      "content": "Let's <mark>do quick triage</mark> so we're all <mark>on the same page</mark>.",
+      "tip": "突發改需求、時間被壓縮時，一句話穩住團隊軍心並啟動優先級排序。"
+    },
+    {
+      "label": "現場感連音與弱讀",
+      "content": "move our <mark>slot up</mark> (/slɑːɾʌp/) · ten minutes <mark>flat</mark> (/flæʔ/)",
+      "tip": "抓準美式閃音 t 連讀與北美句尾不爆破喉塞音，聽力不再漏抓關鍵時間點。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "降溫認帳與界定責任",
+      "name": "Point taken + Strictly speaking / To be fair 插入語",
+      "whenToUse": "對方提出合理抱怨或指正，需要體面承擔又不顯得低聲下氣時",
+      "formula": "Point taken. Strictly speaking / To be fair, [核心事實] is on me / makes sense.",
+      "logic": "台灣人被指出問題時常急著道歉說 Sorry, you are right，語氣容易顯得卑微；母語者用 Point taken 表達『你說的有道理，我聽進去了』，再接 Strictly speaking 理性劃清責任歸屬，既有大人感又能瞬間化解尷尬。",
+      "avoid": "✗ Your point is right, I will pay the extra money. → ✓ Point taken. Strictly speaking, the extra charge is on me.",
+      "soundTip": "Point taken 裡的兩個 t 相鄰會合音，聽起來像 poin-taken，重音落在 Point 與 ta-。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Point taken.</mark> <mark>To be fair</mark>, I did leave the space heater on all morning, so the extra bill is <mark>on me</mark>.",
+          "zh": "有道理。說句公道話，我確實整個早上都開著電暖器，所以多出來的帳單算我的。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the delay happened on our end, so we will cover the rush shipping fee.",
+          "zh": "我接受你的說法。嚴格來說，延誤是我們這邊造成的，所以急件運費由我們吸收。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>To be fair</mark>, instant delivery saves time, yet supporting neighborhood stalls keeps a community connected.",
+          "zh": "平心而論，即時外送確實省時間，但支持社區攤販能讓鄰里保持連結。"
+        }
+      ]
+    },
+    {
+      "tag": "突發加碼強調",
+      "name": "Not only + 助動詞倒裝（連環狀況回報）",
+      "whenToUse": "職場臨時被改需求、條件雙重加碼，或雅思口說要強調雙重好處／衝擊時",
+      "formula": "Not only + did / have / does + S + V, (but) S + also + V",
+      "logic": "平常說 She moved our slot and wanted mockups 語氣平淡；把 Not only 拉到句首並啟動倒裝，聽眾耳朵會瞬間豎起來，感受到『事情不只這樣，後面還有更勁爆的加碼』。",
+      "avoid": "✗ Not only she moved our meeting to nine, she also wants mockups. → ✓ Not only did she move our slot up to nine sharp, she also wants live mockups.",
+      "soundTip": "Not only did she 唸快時 did 與 she 會同化連音，聽起來像 not only di-ji，重音咬在 only 與 move。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "<mark>Not only did the client move</mark> the deadline up, <mark>they also requested</mark> three extra dashboard screens.",
+          "zh": "客戶不只把截止日提前，還多要求了三張儀表板畫面。"
+        },
+        {
+          "scene": "日常",
+          "en": "<mark>Not only did the bakery stall sell out</mark> of sourdough, <mark>the card reader also stalled</mark> the whole line.",
+          "zh": "麵包攤不只酸種麵包賣光了，刷卡機還把整條排隊人龍都卡住了。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Not only does automation cut</mark> unit costs, <mark>but it also forces</mark> managers to rethink staff training.",
+          "zh": "自動化不只降低單次成本，也迫使主管重新思考員工培訓。"
+        }
+      ]
+    },
+    {
+      "tag": "倒數計時現場背景",
+      "name": "With + 受詞 + V-ing（拉滿緊迫畫面感）",
+      "whenToUse": "時間快來不及、現場人潮湧現，需要快速交代背景並催促做決定時",
+      "formula": "With + [人事物] + [V-ing 進行狀態], S + really need to / should + V",
+      "logic": "用 Because the counter is closing... 聽起來像在寫國小造句；換成 With + 名詞 + V-ing 就像電影開頭直接拉近鏡頭拍時鐘倒數，立刻把對方拉進『現在就得拍板』的節奏裡。",
+      "avoid": "✗ With the butcher counter closes in twelve minutes, we need to decide. → ✓ With the butcher counter closing in twelve minutes, we really need to pick a lane.",
+      "soundTip": "With the 連讀時 th 音合併，closing in 連讀成 clo-zin-gin，語速要輕快集中。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>With the deli queue already wrapping</mark> around the aisle, let's skip roast chicken and cook pasta.",
+          "zh": "眼看熟食區排隊人龍已經繞過走道了，我們別買烤雞，改煮義大利麵吧。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>With the exec demo starting</mark> at nine sharp, we should do quick triage and trim the deck to twelve slides.",
+          "zh": "眼看高層展示九點整就要開始，我們該趕快分流排序，把簡報精簡到十二頁。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>With AI subscription fees sliding</mark> downward every quarter, firms still need to budget for human review.",
+          "zh": "隨著 AI 訂閱費每季持續下滑，企業仍須為人工覆核編列預算。"
+        }
+      ]
+    },
+    {
+      "tag": "俐落收尾與拍板",
+      "name": "get [something] sorted + on the same page",
+      "whenToUse": "分工確認完畢、承諾在期限前搞定任務並確保雙方資訊同步時",
+      "formula": "Give me until [時間] to get [任務] sorted, and I'll ping you so we're on the same page.",
+      "logic": "職場收尾最怕只說 I will finish it soon（太模糊）；用英式高頻口語 get it sorted 搭配明確時間點，再補上 ping you（傳訊息敲你），聽起來既可靠又有真實跨國團隊的流暢度。",
+      "avoid": "✗ Give me until 6:30 to sort out the three screens order. → ✓ Give me until 6:30 to get the three screens sorted.",
+      "soundTip": "英式唸 sorted 不捲舌，r 音消失拉長為 /ˈsɔːtɪd/；美式唸 same page 注意雙母音 /eɪ/ 飽滿。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "Give me until noon to <mark>get the itemized invoice sorted</mark>, and I'll ping you once accounting signs off.",
+          "zh": "給我到中午把明細發票搞定，會計簽核後我就敲你。"
+        },
+        {
+          "scene": "日常",
+          "en": "Let's check the power bill tonight so we're <mark>on the same page</mark> before January's split.",
+          "zh": "我們今晚對一下電費帳單，確保一月分攤前彼此資訊同步。"
+        },
+        {
+          "scene": "職場",
+          "en": "Don't worry about the clinic photos—marketing already sent the raw files, so we'll <mark>get the deck sorted</mark> by six.",
+          "zh": "別擔心診所照片，行銷已經寄原圖了，我們六點前就能把簡報搞定。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "孟買電費帳單爭議",
+      "title": "The December Power Bill: Space Heaters and Split Surcharges in Mumbai",
+      "setting": "孟買合租公寓客廳餐桌，剛收到十二月電費帳單的週日早晨（🇮🇳 印度美髮師 Lachlan × 🇬🇧 英國退休室友 Toby）",
+      "roleA": "Lachlan（🇮🇳 印度｜務實冷靜、就事論事）",
+      "roleB": "Toby（🇬🇧 英國｜坦蕩自嘲、爽快承擔）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Lachlan (🇮🇳)",
+          "en": "Toby, the December power receipt just landed—it jumped four thousand rupees. Can we <mark>take a call</mark> on how to split this <mark>on priority</mark>?",
+          "phonetic": "pow-er re-CEIPT just LAN-ded — jumped four THOU-sand ru-pees / take‿a CALL on how to SPLIT this on pri-OR-i-ty",
+          "zh": "Toby，十二月電費收據剛寄來了，暴增四千盧比。我們能優先決定一下這筆怎麼分嗎？",
+          "tutorPoint": "印度英語職場與日常超高頻片語 take a call 不是『接電話』，而是『做決定、拍板』；on priority 也是印式商務常見說法，相當於美式的 as a top priority。",
+          "avoid": "✗ The power bill increased a lot, can we make a phone call on how to divide it? → ✓ The power receipt just landed—can we take a call on how to split this?",
+          "toneNote": "語氣平穩直接，重音落在 jumped four thousand 與 split，表現對事不對人的冷靜。"
+        },
+        {
+          "role": "B",
+          "speaker": "Toby (🇬🇧)",
+          "en": "<mark>To be fair</mark>, my room gets <mark>oddly drafty</mark> after my six a.m. swim, so I did run that little heater most mornings.",
+          "phonetic": "to be FAIR / my room gets ODD-ly DRAF-ty (/ˈdrɑːfti/) af-ter my six‿a.m. SWIM / so I DID run that lit-tle HEA-ter",
+          "zh": "說句公道話，我早上六點游完泳回來房間怪透風的，所以我確實多數早上都有開那台小暖氣。",
+          "tutorPoint": "Toby 用助動詞 did run 強化『我確實有開』，前面墊一個 To be fair 承認事實，既坦率又不讓氣氛變僵；英式 drafty 的 a 發長音 /ɑː/。",
+          "avoid": "✗ My room is very windy after swimming. → ✓ My room gets oddly drafty after my swim.（室內冷風滲入用 drafty，windy 聽起來像窗戶破了）",
+          "toneNote": "To be fair 放慢定調，重音落 oddly drafty 與 did run，語氣坦蕩帶自嘲。"
+        },
+        {
+          "role": "A",
+          "speaker": "Lachlan (🇮🇳)",
+          "en": "<mark>I figured.</mark> I'm at the salon ten hours a day, so splitting the extra <mark>surcharge</mark> fifty-fifty <mark>feels a bit steep</mark>.",
+          "phonetic": "I FI-gured / at the sa-LON ten‿hours‿a DAY / split-ting the EX-tra SUR-charge fif-ty-FIF-ty feels‿a bit STEEP",
+          "zh": "我猜也是。我每天在髮廊待十小時，多出來的附加費要對半分實在有點硬。",
+          "tutorPoint": "I figured 是極自然的口語『我猜也是、果然如此』；形容費用偏高或分攤太硬，母語者超愛用 steep（原本指陡峭，口語指價格太貴、負擔太重）。",
+          "avoid": "✗ Paying half of the extra fine is too hard for me. → ✓ Splitting the extra surcharge fifty-fifty feels a bit steep.",
+          "toneNote": "I figured 輕輕帶過不帶指責，重音落在 ten hours 與 a bit steep，立場溫和但明確。"
+        },
+        {
+          "role": "B",
+          "speaker": "Toby (🇬🇧)",
+          "en": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the peak surcharge is <mark>on me</mark>—let's check the <mark>itemized bill</mark> so I cover the extra units.",
+          "phonetic": "POINT TA-ken / STRICT-ly SPEA-king, the peak SUR-charge is‿on ME / check the I-te-mized BILL so I CO-ver the EX-tra U-nits",
+          "zh": "有道理。嚴格來說，尖峰附加費算我的——我們核對一下明細帳單，多出來的度數我來出。",
+          "tutorPoint": "堪稱高情商協商範本！Point taken 先接住對方立場，Strictly speaking 理性界定責任，on me 俐落買單，最後用 itemized bill 讓解決方案客觀有憑據。",
+          "avoid": "✗ Your point is right, I will pay the list bill. → ✓ Point taken. Let's check the itemized bill so I cover the extra units.",
+          "toneNote": "Point taken 乾脆有力，重音落在 on me 與 itemized，展現爽快承擔的風度。"
+        },
+        {
+          "role": "A",
+          "speaker": "Lachlan (🇮🇳)",
+          "en": "<mark>Appreciate that.</mark> Let's have a quick look tonight at eight and <mark>lock in</mark> a fair split for January too.",
+          "phonetic": "ap-PRE-ci-ate that / have‿a QUICK look to-NIGHT at‿EIGHT / LOCK‿in a fair SPLIT for JAN-u-a-ry too",
+          "zh": "謝啦。我們今晚八點快速對一下，順便把一月的合理分攤方式定下來。",
+          "tutorPoint": "口語道謝省去主詞直接說 Appreciate that 非常自然道地；lock in 表示『敲定、鎖定（方案或價格）』，在租屋與商業談判都極常用。",
+          "avoid": "✗ Thank you, let's decide a fair way to pay for January. → ✓ Appreciate that. Let's lock in a fair split for January too.",
+          "toneNote": "Appreciate that 語調微揚表示鬆口氣，tonight at eight 節奏俐落。"
+        },
+        {
+          "role": "B",
+          "speaker": "Toby (🇬🇧)",
+          "en": "Deal—<mark>if I'm honest</mark>, I should probably just buy a thicker <mark>jumper</mark> instead of heating all of Bandra.",
+          "phonetic": "DEAL — if‿I'm HO-nest / pro-bab-ly just buy‿a THIC-ker JUM-per (/ˈdʒʌmpə/) in-stead‿of HEA-ting all‿of BAN-dra",
+          "zh": "成交——老實說，我大概該直接買件厚一點的毛衣，別再幫整個 Bandra 區供暖了。",
+          "tutorPoint": "英式幽默收尾！if I'm honest 是母語者自嘲時極愛用的插入語，jumper 是英式『毛衣』（美式說 sweater），誇飾說『幫整個社區供暖』瞬間讓氣氛回暖。",
+          "avoid": "✗ Honestly speaking, I should buy a thick sweater instead of warming the whole area. → ✓ If I'm honest, I should probably just buy a thicker jumper instead of heating all of Bandra.",
+          "toneNote": "Deal 俐落拍板，if I'm honest 帶點笑意，heating all of Bandra 語氣誇張幽默。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Lachlan (🇮🇳)",
+        "en": "If you buy the jumper, I'll <mark>throw in</mark> a free trim before New Year's.",
+        "phonetic": "if you BUY the JUM-per / I'll THROW‿in a free TRIM be-fore New YEAR'S",
+        "zh": "如果你真去買毛衣，跨年前我免費幫你修個頭髮。",
+        "tutorPoint": "throw in 在口語與商務談判都超實用，意思是『額外附贈、順便送你』，呼應 Lachlan 美髮設計師的職業背景，溫馨又自然。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "波特蘭簡報緊急分流",
+      "title": "Last-Minute Pivot in Portland: Triage Before Tomorrow's Deck",
+      "setting": "波特蘭市中心辦公室，跨部門產品簡報前一天下午三點半（🇺🇸 業務總監 Sora × 🇬🇧 資深設計師 Connor）",
+      "roleA": "Sora（🇺🇸 美國｜果斷冷靜、愛開玩笑）",
+      "roleB": "Connor（🇬🇧 英國｜細心但容易緊張）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Sora (🇺🇸)",
+          "en": "Connor, grab a second coffee before you sit down. Rachel just walked out of the Portland exec meeting and <mark>flipped tomorrow's brief</mark>. Instead of pitching the retail roadmap, we're focusing on the hospital logistics rollout. <mark>Not only did she move our slot up</mark> to nine sharp, she also wants live mockups. Don't panic yet—let's <mark>get on the same page</mark>.",
+          "phonetic": "WALKED‿out‿of the PORT-land ex-EC mee-ting / FLIPPED to-mor-row's BRIEF / NOT‿on-ly did she move‿our SLAH-dup (/slɑːɾʌp/) to NINE SHARP / get‿on the SAME PAGE",
+          "zh": "Connor，坐下前先去倒第二杯咖啡吧。Rachel 剛從波特蘭高層會議出來，把明天的簡報方向整個翻掉了。我們不報零售路線圖了，要改成醫院物流導入案。她不只把我們的場次提前到九點整，還要看互動原型。先別慌，我們先把進度對齊。",
+          "tutorPoint": "move our slot up 在排程語境是『把場次提前』而非『往上移』；搭配 G22 倒裝 Not only did she... 一次丟出雙重突發任務，最後用 get on the same page 穩住節奏。",
+          "avoid": "✗ Not only she moved our time earlier to nine, she also wants mockups. → ✓ Not only did she move our slot up to nine sharp, she also wants live mockups.",
+          "toneNote": "開場語氣帶點幽默鋪陳（grab a second coffee），Not only did she... 語調拉高強調緊急感。"
+        },
+        {
+          "role": "B",
+          "speaker": "Connor (🇬🇧)",
+          "en": "Nine sharp? Bloody hell, I spent all morning polishing the retail charts. <mark>Rarely have we had to revamp</mark> an entire deck in under eighteen hours. Wait—if we're switching to hospital accounts, do we even have the updated clinic photos? I thought marketing <mark>pushed that shoot</mark> to Thursday.",
+          "phonetic": "NINE SHARP? BLOO-dy hell / RARE-ly have we had to re-VAMP an‿en-TIRE deck / PUSHED that SHOOT to THURS-day (/ˈθɜːzdeɪ/)",
+          "zh": "九點整？天啊，我整個早上都在精修零售那套圖表耶。我們很少得在十八小時內把整份簡報打掉重做。等等，如果改報醫院客戶，我們手上有最新診所照片嗎？我以為行銷部把那場拍攝延到週四了。",
+          "tutorPoint": "英式驚呼 Bloody hell 相當於美式的 Oh no / No way；push [a meeting/shoot] to Thursday 是職場極高頻口語，意思是『把行程往後延到週四』。",
+          "avoid": "✗ Rarely we have to change completely the whole presentation. → ✓ Rarely have we had to revamp an entire deck.",
+          "toneNote": "Nine sharp? 尾音上揚表震驚，Rarely 咬重音帶出崩潰無奈感。"
+        },
+        {
+          "role": "A",
+          "speaker": "Sora (🇺🇸)",
+          "en": "<mark>Good catch, though</mark> marketing actually sent the raw hospital shots an hour ago—<mark>it's the warehouse video that slipped</mark> to Thursday. Look, let's <mark>do quick triage</mark>. You focus strictly on three clean dashboard screens, and I'll rewrite the pricing slides and chase finance for the numbers. We don't need twenty slides; twelve sharp ones will save us.",
+          "phonetic": "GOOD CATCH, though / WARE-house VI-deo that SLIPPED to THURS-day / do QUICK TRI-age (/ˈtriːɑːʒ/) / CHASE FI-nance for the NUM-bers",
+          "zh": "問得好，不過行銷一小時前其實已經寄了醫院原圖，延到週四的是倉儲影片。聽著，我們快點分輕重緩急。你專心做三張乾淨的儀表板畫面就好，我來重寫報價頁順便去催財務給數字。我們不需要二十頁，精準的十二頁就能救場。",
+          "trapTag": "self_correction",
+          "trapNote": "多益經典反轉陷阱！Connor 誤以為診所照片延到週四，Sora 用 Good catch, though 翻盤修正：照片已寄到，真正延期的是倉儲影片。",
+          "tutorPoint": "chase finance for the numbers 是超道地職場口語『去催財務給數字』；do quick triage 借用醫療檢傷分類，表達時間緊迫時立刻抓最核心的任務先救火。",
+          "avoid": "✗ Let's sort urgent tasks and urge finance to give us numbers. → ✓ Let's do quick triage and chase finance for the numbers.",
+          "toneNote": "Good catch 先肯定對方，接著用 Look 切換到指揮分工模式，語速果斷明快。"
+        },
+        {
+          "role": "B",
+          "speaker": "Connor (🇬🇧)",
+          "en": "Twelve slides I can actually breathe through. <mark>Never before have I been</mark> so glad we saved those modular colour templates last month. Give me until six-thirty to <mark>get the three screens sorted</mark>, and I'll <mark>ping you</mark> before I head out for the Burnside bus. Tomorrow's coffee is officially on you.",
+          "phonetic": "TWELVE slides I can AC-tually BREATHE through / NE-ver be-FORE have‿I been / get (/ɡeʔ/) the three screens SOR-ted (/ˈsɔːtɪd/) / I'll PING you",
+          "zh": "十二頁的話我還喘得過氣。我從來沒這麼慶幸我們上個月存了那些模組化配色範本。給我到六點半把三張畫面搞定，去搭 Burnside 公車前我會敲你。明天的咖啡算你請客喔。",
+          "tutorPoint": "英式職場神級口語 get something sorted = 把事情妥善搞定（千萬別誤聽成『排序』）；ping someone = 在 Slack/Teams 上敲某人傳訊息。",
+          "avoid": "✗ Never before I have been so glad... I will message you after I finish sorting the screens. → ✓ Never before have I been so glad... I'll ping you once I get the three screens sorted.",
+          "toneNote": "前半段鬆了一口氣，最後一句 officially on you 帶點調侃笑意收尾。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "布里斯本超市搶買晚餐",
+      "title": "Aisle Five Triage in Brisbane: Dinner Deals Before the Counter Closes",
+      "setting": "布里斯本南岸超市生鮮走道，週六下午五點半、朋友六點半要來吃晚餐（🇦🇺 澳籍外送員 Chloe × 🇨🇦 加籍退休長輩 Julian）",
+      "roleA": "Chloe（🇦🇺 澳洲｜剛跑完外送、節奏急促）",
+      "roleB": "Julian（🇨🇦 加拿大｜從容愛吐槽、務實細心）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Chloe (🇦🇺)",
+          "en": "<mark>With the butcher counter closing</mark> in twelve minutes, we really need to <mark>pick a lane</mark>, Julian. My delivery slot ran twenty minutes late, so Sam's arriving at six-thirty sharp. <mark>I reckon</mark> we grab these marked-down prawns—they're twelve bucks a kilo, which is a <mark>massive bargain</mark> for Brisbane.",
+          "phonetic": "with the BUT-cher COUN-ter CLO-sing‿in twelve MI-nutes / PICK‿a LANE / I RECK-on (/ˈrekən/) wi GRAB / MAS-sive BAR-gain",
+          "zh": "肉鋪再十二分鐘就要收了，Julian，我們真的得趕快決定。我剛才的外送時段拖了二十分鐘，Sam 六點半準時會到。我覺得拿這盒特價蝦吧，一公斤十二澳幣，在布里斯本超划算。",
+          "tutorPoint": "澳式口語標誌 I reckon = 我覺得（取代 I think）；pick a lane 原指開車選好車道，口語超常用來催促別人『別猶豫了，快點拍板選一個方案』。",
+          "avoid": "✗ With the counter closes in twelve minutes, we need to make a decision fast. → ✓ With the butcher counter closing in twelve minutes, we really need to pick a lane.",
+          "toneNote": "語速偏快帶有趕時間的急促感，重音放在 twelve minutes、pick a lane 與 massive bargain。"
+        },
+        {
+          "role": "B",
+          "speaker": "Julian (🇨🇦)",
+          "en": "<mark>Hang tight</mark>, Chloe—you're sprinting like we're defusing a bomb. <mark>Checking the unit price</mark> on that sticker, it's twelve dollars per <mark>half kilo</mark>, not a full one. Nice try, though. Plus, Sam hates peeling shells while trying to chat, so prawns might <mark>backfire</mark>.",
+          "phonetic": "HANG TIGHT / CHECK-ing the U-nit PRICE / twelve DOL-lars per HALF KI-lo, NOT‿a FULL one / prawns might BACK-fire",
+          "zh": "先別急，Chloe，妳衝得好像我們在拆炸彈一樣。看一眼標籤上的單價，那是半公斤十二塊，不是一公斤喔。算妳有眼光啦。而且 Sam 討厭邊聊天邊剝蝦殼，買蝦可能會弄巧成拙。",
+          "trapTag": "price_correction",
+          "trapNote": "經典比價數字陷阱！s1 先丟出 twelve bucks a kilo 當誘答，Julian 在此句立刻修正其實是『半公斤十二塊』。",
+          "tutorPoint": "Hang tight 溫和叫人『先穩住、別急』；backfire 原指引擎逆火，口語用來形容『好意或計畫弄巧成拙、適得其反』非常傳神。",
+          "avoid": "✗ Checked the price, it will have a bad result if we buy prawns. → ✓ Checking the unit price, buying prawns might backfire.",
+          "toneNote": "語調悠哉沉穩，與 Chloe 的急躁形成喜劇反差，half kilo 刻意拉慢強調。"
+        },
+        {
+          "role": "A",
+          "speaker": "Chloe (🇦🇺)",
+          "en": "Oh, <mark>fair point</mark>—my eyes are <mark>totally fried</mark> after six hours on the bike. <mark>Seeing how packed</mark> the deli queue already is, waiting for roast chicken isn't happening either. What about <mark>tossing together</mark> a quick pesto pasta with those cherry tomatoes and baby spinach?",
+          "phonetic": "FAIR POINT — my eyes‿are TO-tally FRIED / SEE-ing how PACKED the DE-li queue / TOS-sing to-GE-ther a quick PES-to PAS-ta",
+          "zh": "喔，有道理，騎了六小時外送車我眼睛真的花了。看熟食區排成那樣，等烤雞大概也沒戲了。那用那些小番茄跟嫩菠菜，快速拌個青醬義大利麵怎麼樣？",
+          "tutorPoint": "totally fried 不是油炸，而是年輕人口語『累到當機、眼睛或腦袋燒乾了』；toss together 形容快速把幾樣食材拌一拌做成料理，畫面感十足。",
+          "avoid": "✗ My eyes are very tired. How about cooking a simple pasta? → ✓ My eyes are totally fried. What about tossing together a quick pesto pasta?",
+          "toneNote": "Oh, fair point 語氣放軟認錯，最後提議青醬義大利麵時語調重新亮起來。"
+        },
+        {
+          "role": "B",
+          "speaker": "Julian (🇨🇦)",
+          "en": "Now that <mark>sounds solid</mark>. Pasta boiling in <mark>ten minutes flat</mark>, we'll even have time to toast some sourdough before Sam knocks. You grab the fresh basil and pine nuts; I'll <mark>line up</mark> at express checkout so we're out before the six o'clock rush.",
+          "phonetic": "now that SOUNDS SO-lid / ten MI-nutes FLAT (/flæʔ/) / LINE‿up at‿ex-PRESS CHECK-out / six‿o'clock RUSH",
+          "zh": "這聽起來靠譜多了。義大利麵十分鐘就能煮好，Sam 敲門前我們甚至還有空烤點酸種麵包。妳去拿新鮮羅勒跟松子，我先去快速結帳排隊，趕在六點人潮前閃人。",
+          "tutorPoint": "北美超自然附和詞 sounds solid = 聽起來很穩、很靠譜；時間後面加 flat（如 ten minutes flat）強調『整整十分鐘、一分不差』。",
+          "avoid": "✗ That sounds like a good plan, it only needs ten minutes exactly. → ✓ Now that sounds solid. Pasta boiling in ten minutes flat.",
+          "toneNote": "Now that sounds solid 語氣讚許拍板，最後分工明確俐落。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "You are right, I accept your opinion.",
+      "better": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, that's on me.",
+      "phonetic": "POINT TA-ken / STRICT-ly SPEA-king, that's‿on ME",
+      "register": "高情商協商",
+      "note": "討論帳單或責任分歧時最萬用的降溫句，比 You are right 更有成熟大人感。",
+      "pitfall": "✗ Your point is right. → ✓ Point taken."
+    },
+    {
+      "plain": "Let's agree on the plan first.",
+      "better": "Let's do a quick huddle so we're all <mark>on the same page</mark>.",
+      "phonetic": "all‿on the SAME PAGE",
+      "register": "美式職場高頻",
+      "note": "跨部門突發改需求時，用來確保每個人對進度與方向資訊完全同步。",
+      "pitfall": "✗ Let's be in the same page. → ✓ Let's get on the same page.（介系詞固定用 on）"
+    },
+    {
+      "plain": "I will take care of the three screens before 6:30.",
+      "better": "Give me until six-thirty to <mark>get the three screens sorted</mark>.",
+      "phonetic": "get (/ɡeʔ/) the three screens SOR-ted (/ˈsɔːtɪd/)",
+      "register": "英式道地職場",
+      "note": "英澳職場超高頻口語 get something sorted 表示『妥善處理好、搞定』，展現俐落可靠感。",
+      "pitfall": "✗ I will sort the screens before 6:30.（容易被誤解成『把畫面重新排序』） → ✓ I'll get the screens sorted."
+    },
+    {
+      "plain": "Please make up your mind quickly.",
+      "better": "The counter closes in ten minutes—we need to <mark>pick a lane</mark>.",
+      "phonetic": "need to PICK‿a LANE",
+      "register": "輕鬆催促口語",
+      "note": "朋友間或團隊討論卡關時，用選車道的畫面感輕鬆催促對方快做決定。",
+      "pitfall": "✗ Please choose a road quickly. → ✓ Let's pick a lane."
+    },
+    {
+      "plain": "That sounds like a good plan.",
+      "better": "Now that <mark>sounds solid</mark>.",
+      "phonetic": "now that SOUNDS SO-lid",
+      "register": "北美自然附和",
+      "note": "比 good plan 更有肯定與信任感，日常與職場提案附和都極百搭。",
+      "pitfall": "✗ That sounds solidly. → ✓ That sounds solid.（感官動詞 sound 後接形容詞）"
+    },
+    {
+      "plain": "My eyes are very tired after work.",
+      "better": "My eyes are <mark>totally fried</mark> after six hours on the bike.",
+      "phonetic": "eyes‿are TO-tally FRIED",
+      "register": "年輕人道地口語",
+      "note": "形容過勞到腦袋或眼睛當機，比 very tired 生動十倍，也常說 My brain is fried。",
+      "pitfall": "✗ My eyes are very fried. → ✓ My eyes are totally / completely fried."
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場突發改向：18 小時內簡報緊急分流",
+      "context": "TOEIC 職場實戰情境",
+      "timeLimit": "60–90 秒",
+      "scenario": "主管剛通知明早九點客戶簡報要從原本的零售方案改成醫院物流導入案，你必須安撫焦慮的同事、快速分工並確保準時上台。",
+      "mustUse": [
+        "Not only did...",
+        "do quick triage",
+        "on the same page",
+        "get it sorted"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Our boss changed tomorrow's topic to hospital logistics, so let's cut the slides down and split the work.",
+        "Step 2｜加上理由與細節：<mark>Not only did Rachel move our slot up</mark> to nine sharp, she also wants live mockups. Don't panic—let's <mark>do quick triage</mark> so we're <mark>on the same page</mark>.",
+        "Step 3｜考試高分完整版：<mark>Not only did leadership flip our brief</mark> to hospital logistics, they also moved the slot up to nine sharp. Rather than trying to revamp twenty slides overnight, let's <mark>do quick triage</mark>: you focus on <mark>getting three clean dashboard screens sorted</mark>, while I rewrite the pricing slides and chase finance for the updated figures."
+      ],
+      "stepNotes": [
+        "先用一句自然正確的立場交代變故與對策，讓自己馬上開口不卡頓。",
+        "加入 G22 倒裝句帶出雙重突發壓力，並用 quick triage 與 on the same page 穩住團隊節奏。",
+        "升級成高階商業口語：用 Rather than... 對比策略，明確切分兩人任務與交付產出，輕鬆撐滿 60 秒。"
+      ],
+      "upgradeSteps": [
+        "① 先用 Not only 倒裝交代『突發雙重壓力』，立刻製造職場臨場感。",
+        "② 再用『先分流（triage）→ 再分工（you focus on... while I...）』兩步收束，邏輯清晰又專業。"
+      ]
+    },
+    {
+      "title": "生活與消費選擇：慢步調實體體驗 vs. 一鍵數位便利",
+      "context": "IELTS Speaking Part 2 / 3",
+      "timeLimit": "60–90 秒",
+      "scenario": "考官問你：現在網購外送跟電子書這麼快，你週末還會花時間去逛農夫市集或實體圖書館嗎？為什麼？",
+      "mustUse": [
+        "To be fair",
+        "linger",
+        "savor a quiet hour",
+        "if anything"
+      ],
+      "prepKeywords": [
+        "weekend market",
+        "slower pace",
+        "small trade-off",
+        "real connection"
+      ],
+      "steps": [
+        "Step 1｜核心立場：I still like visiting weekend markets and local libraries even though online delivery is much faster.",
+        "Step 2｜加上理由與細節：<mark>To be fair</mark>, ordering online saves time on busy weekdays. However, I love to <mark>linger</mark> by local stalls and <mark>savor a quiet hour</mark> away from screens on Saturdays.",
+        "Step 3｜考試高分完整版：<mark>Admittedly</mark>, instant delivery and e-books win every race measured purely in minutes. Yet <mark>if anything</mark>, the minor inconveniences of a weekend market force me to slow down, chat with neighbors, and <mark>savor a quiet hour</mark> offline. <mark>To be fair</mark>, trading half an hour of efficiency for a calmer weekend remains a deal worth taking."
+      ],
+      "stepNotes": [
+        "直球給出偏好，避免開場支支吾吾。",
+        "用 To be fair 先承認網購優點（展現客觀），再帶出 linger 與 savor 的生活畫面。",
+        "完整套用 IELTS 8.0 三段論：讓步（Admittedly）→ 價值翻轉（Yet if anything）→ 精準總結（a deal worth taking）。"
+      ],
+      "upgradeSteps": [
+        "① 遇二選一題型必用『先讓步（Admittedly）＋ 後翻轉（Yet if anything）』，展現思辨深度。",
+        "② 用具體畫面詞（linger by stalls / savor a quiet hour）取代空泛的 it is relaxing。"
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "美式閃音 T 連讀（Flap T Linking）",
+        "type": "連音 ‿ · 閃音",
+        "explanation": "美式英語中，字尾 t 夾在兩個母音之間時，不會發出清脆的 /t/，而是輕彈舌尖變成像輕 d 的閃音 /ɾ/ 並直接連進下一個字。",
+        "pattern": "slot + up → /slɑːɾʌp/  ｜  not + only → /nɑːɾˈoʊnli/",
+        "example": "Not only did she <mark>move our slot up</mark> to nine sharp, she also wants live mockups.",
+        "phonetic": "move‿our SLAH-dup (/slɑːɾʌp/) to NINE SHARP",
+        "tip": "聽力聽到 slah-dup 別反應不過來！記住 move up 在排程語境就是『提前』。"
+      },
+      {
+        "name": "英式非捲舌與喉塞音（Non-rhotic & Glottal Stop）",
+        "type": "口音特徵 · 弱化",
+        "explanation": "英式英語（en-GB）母音後的 r 不捲舌，而是把母音拉長；字尾 t 在子音前常收成喉嚨輕頓的喉塞音 /ʔ/。",
+        "pattern": "get + the → /ɡeʔ ðə/  ｜  sorted → /ˈsɔːtɪd/",
+        "example": "Give me until six-thirty to <mark>get the three screens sorted</mark>.",
+        "phonetic": "/ɡeʔ ðə θriː skriːnz ˈsɔːtɪd/",
+        "tip": "習慣美式捲舌耳的學習者，聽到 /ˈsɔːtɪd/ 常會漏聽 r 而反應不及，跟讀時刻意拉長 /ɔː/ 就能抓到韻律。"
+      },
+      {
+        "name": "北美句尾不爆破收音（Unreleased Final T）",
+        "type": "省音 · 節奏",
+        "explanation": "美加口語在句子結尾的 t（如 flat、tight、steep 的尾音）常只做口型不送氣爆破，讓語氣聽起來更俐落不拖泥帶水。",
+        "pattern": "ten minutes flat → /ten ˈmɪnɪts flæʔ/  ｜  hang tight → /hæŋ taɪʔ/",
+        "example": "Pasta boiling in <mark>ten minutes flat</mark>, we'll even have time to toast sourdough.",
+        "phonetic": "ten MI-nutes FLAT (/flæʔ/)",
+        "tip": "唸 flat 時舌尖頂住上齒齦就停住，不要刻意吐氣唸成 fla-tuh，立刻像北美母語者。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "sorted / drafty",
+      "focus": "捲舌與長母音差異",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "捲舌明顯 /ˈsɔːrtɪd/，drafty 發蝴蝶音 /ˈdræfti/。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "不捲舌 /ˈsɔːtɪd/，drafty 的 a 發長音 /ˈdrɑːfti/。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "不捲舌且母音偏高，drafty 同樣接近 /ˈdrɑːfti/。"
+        }
+      ],
+      "trap": "多益與雅思聽力出現英式 /ˈsɔːtɪd/ 或 /ˈdrɑːfti/ 時，常因沒聽到美式捲舌或 /æ/ 而誤判成其他單字。"
+    },
+    {
+      "expression": "I reckon / massive bargain",
+      "focus": "澳式詞彙與母音滑動",
+      "accents": [
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "高頻用 reckon 取代 think，bargain 不捲舌偏 /ˈbɑːɡən/。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "日常多說 I think / I guess，bargain 帶捲舌 /ˈbɑːrɡən/。"
+        },
+        {
+          "code": "CA",
+          "label": "🇨🇦 CA",
+          "note": "與美式相近，但 out / about 等雙母音起點較高（Canadian Raising）。"
+        }
+      ],
+      "trap": "澳洲講者唸 I reckon we grab 語速快、we 高度弱化，沒聽過 reckon 容易整句漏接提案內容。"
+    },
+    {
+      "expression": "take a call / on priority",
+      "focus": "印度英語語用與子音節奏",
+      "accents": [
+        {
+          "code": "IN",
+          "label": "🇮🇳 IN",
+          "note": "t/d 常帶捲舌彈音，語調偏音節等時，take a call 指『做決定』。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "take a call 多指『接電話』，表決定會說 make a call。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "表決定習慣說 make a call 或 make a decision，優先說 top priority。"
+        }
+      ],
+      "trap": "跨國團隊會議聽到印度同事說 take a call on this，別誤會成要打電話，他是在請大家拍板定案！"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "有道理。嚴格來說，這筆尖峰附加費算我的。",
+        "en": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the peak surcharge is <mark>on me</mark>.",
+        "hint": "套用 Point taken + Strictly speaking + on me"
+      },
+      {
+        "zh": "她不只把我們的簡報提前到九點整，還要看互動原型。",
+        "en": "<mark>Not only did she move our slot up</mark> to nine sharp, she also wants live mockups.",
+        "hint": "G22 否定副詞倒裝 + move up"
+      },
+      {
+        "zh": "眼看肉鋪再十二分鐘就要關了，我們真的得快點做決定。",
+        "en": "<mark>With the butcher counter closing</mark> in twelve minutes, we really need to <mark>pick a lane</mark>.",
+        "hint": "G18 With + O + V-ing + pick a lane"
+      },
+      {
+        "zh": "給我到六點半把這三張畫面搞定，好了我就敲你。",
+        "en": "Give me until six-thirty to <mark>get the three screens sorted</mark>, and I'll <mark>ping you</mark>.",
+        "hint": "英式高頻 get something sorted + ping"
+      },
+      {
+        "zh": "我們快點分輕重緩急，確保大家資訊都同步。",
+        "en": "Let's <mark>do quick triage</mark> so we're all <mark>on the same page</mark>.",
+        "hint": "職場急救兩大語塊 triage + on the same page"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽抓重音）：關掉中譯與拆音，專聽情緒轉折字（Not only / Good catch, though / Point taken）。",
+      "第二輪（開拆音校音）：打開拆音列，重點模仿 slot up (/slɑːɾʌp/)、sorted (/ˈsɔːtɪd/) 與 ten minutes flat (/flæʔ/)。",
+      "第三輪（角色遮罩對戲）：切換「扮演 B」遮罩，分別演練 Toby 的爽快認帳、Connor 的緊急分工與 Julian 的冷靜煞車。",
+      "第四輪（3 秒暖身驗收）：遮罩附錄 5 句中翻英，要求每句 3 秒內流暢脫口而出。"
+    ],
+    "qaBank": [
+      {
+        "question": "How do you usually handle a sudden change of direction right before an important deadline?",
+        "angle": "情緒穩住 → 緊急分流（triage）→ 精簡交付重點",
+        "starter": "Whenever leadership flips a brief at the last minute, the first thing I do is...",
+        "dailySample": "Honestly, I take a deep breath first and talk to my teammate so we don't panic. Then we cut out the extra stuff and just focus on the most important slides.",
+        "examSample": "Whenever leadership flips a brief at the last minute, I avoid trying to <mark>revamp an entire deck</mark> blindly. Instead, I gather the team to <mark>do quick triage</mark> so everyone is <mark>on the same page</mark> about which core deliverables actually matter.",
+        "avoid": "避免把『分輕重緩急』直譯成 divide important and not important things。"
+      },
+      {
+        "question": "How should roommates or colleagues resolve a disagreement over shared expenses fairly?",
+        "angle": "對事不對人 → 核對明細（itemized bill）→ 建立後續規則",
+        "starter": "To be fair, the cleanest way to handle shared bills is to...",
+        "dailySample": "I think it's best to sit down calmly and look at the bill together. If one person clearly used more electricity, it's fair for them to cover the extra part.",
+        "examSample": "<mark>To be fair</mark>, assumptions usually create unnecessary tension. The fairest approach is to review an <mark>itemized bill</mark> together, acknowledge extra usage openly with a simple <mark>point taken</mark>, and <mark>lock in</mark> a clear split for future months.",
+        "avoid": "別把『對半分』直譯成 half and half divide；道地說 split it fifty-fifty。"
+      },
+      {
+        "question": "Do you prefer shopping at slow weekend markets or ordering groceries online for convenience?",
+        "angle": "先讓步肯定數位效率 → 轉折點出實體慢活的心理價值",
+        "starter": "Admittedly, online delivery saves a ton of time during the week, yet...",
+        "dailySample": "On weekdays I definitely order online because I'm too tired after work. On weekends, though, I love walking through a local market and picking fresh fruit myself.",
+        "examSample": "<mark>Admittedly</mark>, instant delivery wins on sheer speed when my weekday schedule is packed. Yet <mark>if anything</mark>, taking time to <mark>linger</mark> by neighborhood stalls and chat with growers helps me reset mentally, which makes that small trade-off well worth taking.",
+        "avoid": "別直譯成 although it spends more time, it is very worth；應用 even though it takes longer, it's worth it。"
+      },
+      {
+        "question": "Why are many companies still cautious about adopting AI tools even though prices have dropped sharply?",
+        "angle": "帳面便宜 vs. 隱性人工覆核成本與公眾信任疑慮",
+        "starter": "On paper, cheaper AI tools look irresistible, but in practice...",
+        "dailySample": "Even if the software is cheap, managers still worry about mistakes. If staff have to double-check every single draft, the company doesn't really save much time.",
+        "examSample": "While falling subscription fees make AI <mark>look irresistible</mark> on paper, inconsistent outputs still <mark>leave senior leaders hesitant</mark>. Once firms factor in expensive human review and growing <mark>public skepticism</mark>, rushing a <mark>comprehensive rollout</mark> can easily backfire.",
+        "avoid": "別誤寫成 leave leaders feel hesitate；leave + O 直接接形容詞 hesitant。"
+      }
+    ]
+  }
+}

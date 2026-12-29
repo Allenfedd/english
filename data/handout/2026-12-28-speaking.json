@@ -1,0 +1,617 @@
+{
+  "title": "英文口說教練講義（v2 家教精講版）",
+  "date": "2026-12-28",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日口說實戰橫跨美加職場預警、英國曼徹斯特瑜伽館吐槽，以及南非×澳洲社區訂閱防坑微短劇。我們會先拆解 3 副萬用開口骨架，再逐句精講 16 句實戰對戲（含連音拆音、反直譯與語氣重音），最後用 3 步展開任務卡與 3 秒開口暖身幫你把話撐長、徹底擺脫句點王。",
+  "strategyFocus": {
+    "cardId": "I-L-01",
+    "title": "聽力干擾、假設陷阱與最終分工拍板",
+    "coreRule": "聽到問句假設或第二條件句先別急著選，盯緊後面的糾正（not...）與 Tell you what 拍板分工。",
+    "timeBudgetSec": 40
+  },
+  "reviewHits": [
+    "compromise",
+    "busker",
+    "haggle"
+  ],
+  "topWeapons": [
+    {
+      "label": "萬用骨架",
+      "content": "We <mark>might want to avoid</mark> cutting corners on the hardware.",
+      "tip": "職場提醒別人別偷懶或別漏步驟時，用 might want to 取代 must not，專業又不傷和氣。"
+    },
+    {
+      "label": "避坑替換",
+      "content": "cancel the fee → <mark>waive</mark> the early exit fee",
+      "tip": "取消整張訂單才用 cancel；請銀行、電信或業者「破例免收某筆費用」一律用 waive。"
+    },
+    {
+      "label": "手感連音",
+      "content": "<mark>grab a bite</mark> → /ɡræbə baɪt/ ｜ <mark>bit of a faff</mark> → /bɪʔəvə fæf/",
+      "tip": "美加連音把 b 直接黏上弱讀 /ə/；北英口音把 bit 的 t 弱化成喉塞音，跟讀時輕快帶過最道地。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "職場委婉預警",
+      "name": "might want to + 原形動詞（禮貌給建議）",
+      "whenToUse": "發現流程有風險、想提醒同事或客戶別省步驟，但不想聽起來像上司訓話時。",
+      "formula": "We / You might want to + V (avoid V-ing / double-check ...), because ...",
+      "logic": "中文直接說「我們最好不要…」很容易翻成生硬的 We must not 或 You should not。母語者用 might want to 把指令包裝成「你也許會想這樣做」，聽起來既冷靜專業，又把決定權留給對方。",
+      "avoid": "✗ We must not cut corners on the hardware.（太像訓話） → ✓ We might want to avoid cutting corners on the hardware.（圓滑且堅定）",
+      "soundTip": "want to 在自然口語常弱化成 /ˈwɑːnə/，might 尾音 t 幾乎不爆破，連起來唸成 /maɪʔ ˈwɑːnə/。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "We <mark>might want to double-check</mark> the backup slides before the finance directors arrive.",
+          "zh": "財務主管抵達前，我們最好再確認一下備份簡報。"
+        },
+        {
+          "scene": "日常",
+          "en": "You <mark>might want to grab</mark> a jacket—the ferry deck gets freezing after sunset.",
+          "zh": "你最好帶件外套——日落後渡輪甲板會冷到發抖。"
+        },
+        {
+          "scene": "考試",
+          "en": "City planners <mark>might want to expand</mark> off-peak rail schedules before raising parking fees.",
+          "zh": "都市規劃者或許應該先增加離峰班次，再來調漲停車費。"
+        }
+      ]
+    },
+    {
+      "tag": "懊惱與委婉吐槽",
+      "name": "If I'd known ..., I wouldn't have ... / I wish you'd ...",
+      "whenToUse": "剛踩雷懊惱「早知道就不…」或想半開玩笑吐槽朋友／同事改不掉的習慣時。",
+      "formula": "If I'd known [過去事實], I wouldn't have + p.p.  |  I wish you'd stop + V-ing",
+      "logic": "英文靠時態退格表達「與事實相反的距離感」：懊惱已經發生的事用過去完成式配 wouldn't have；抱怨對方老是重複的壞習慣則用 I wish you'd stop + V-ing，比直接罵 Don't do that 更有朋友間鬥嘴的真實溫度。",
+      "avoid": "✗ If I knew it was packed, I won't rush over.（時態全錯） → ✓ If I'd known it was this packed, I wouldn't have bothered rushing over.（道地第三條件句）",
+      "soundTip": "wouldn't have 的 have 幾乎只剩弱母音 /əv/，整串輕輕滑成 /ˈwʊdənt əv/，重音直接落在後面的動詞 bothered。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>If I'd known</mark> the hall was this packed, <mark>I wouldn't have bothered</mark> rushing over.",
+          "zh": "早知道禮堂這麼擠，我就懶得這麼趕著衝過來了。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>If I'd known</mark> about the fine print, <mark>I wouldn't have signed</mark> up for the six-month bundle.",
+          "zh": "早知道有那些小字條款，我就不會簽那個六個月的綁定套餐了。"
+        },
+        {
+          "scene": "生活",
+          "en": "<mark>I wish you'd stop</mark> checking work chats during dinner so we can actually unwind.",
+          "zh": "真希望你吃晚餐時別再看工作訊息，這樣我們才能好好放鬆。"
+        }
+      ]
+    },
+    {
+      "tag": "折衷拍板分工",
+      "name": "Tell you what: I'll ..., and you just ...",
+      "whenToUse": "討論卡關、各持己見或突發狀況需要立刻分工收尾時，一句話把球接起來拍板。",
+      "formula": "Tell you what: I'll [我負責的事], and you (just) [你負責的事].",
+      "logic": "美加與英國母語者想拋出「這樣好了，我來做 A、你做 B」的雙贏方案時，幾乎都會用 Tell you what 開場。它自帶「別煩了，我想到好辦法」的積極氣場，能瞬間把僵局轉成具體行動。",
+      "avoid": "✗ I have a suggestion, let me do A and you do B.（太像課本翻譯） → ✓ Tell you what: I'll grab the adapter, and you handle the backup slides.（俐落有擔當）",
+      "soundTip": "Tell you what 連讀時 you 弱化成 /jə/，整句像兩拍輕快節奏 /ˈteljə wʌʔ/，尾音 t 不爆破。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "<mark>Tell you what:</mark> I'll send the schedule update now, and you handle the backup slides.",
+          "zh": "這樣吧：我現在先發改期通知，你來處理備份簡報。"
+        },
+        {
+          "scene": "日常",
+          "en": "<mark>Tell you what—</mark>I'll arrive early to save you a corner, and you promise not to bolt out early.",
+          "zh": "這樣好了——我提早到幫你佔個角落，你答應我別提早溜走。"
+        },
+        {
+          "scene": "談判",
+          "en": "<mark>Tell you what:</mark> we can add that filter this week, and swap the export tool into next month's phase.",
+          "zh": "這樣吧：我們這週先把篩選器加上去，把匯出功能挪到下個月的階段。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "約翰尼斯堡訂閱防坑",
+      "title": "The Bundle Trap: Unpacking Community Subscriptions in Johannesburg",
+      "setting": "約翰尼斯堡社區中心咖啡桌旁，兩人正對著平板上的社區月費帳單核對各項「省錢訂閱方案」。",
+      "roleA": "Hugo（68歲南非籍社區銀髮志工，做事謹慎容易緊張）",
+      "roleB": "Alistair（27歲澳洲籍社區活動企劃，語氣犀利愛開玩笑吐槽）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Hugo",
+          "en": "Alistair, I <mark>signed us up for</mark> that discount coffee-and-printing plan just now—forty percent off sounds brilliant, is it?",
+          "phonetic": "signed‿us‿up for /saɪnd‿əz‿ʌp fər/ ｜ forty percent off /ˈfɔːti pəˈsent ɒf/",
+          "zh": "Alistair，我剛才把我們簽進那個咖啡加列印優惠方案了——打六折聽起來超划算，對吧？",
+          "tutorPoint": "sign someone up for 是「幫某人報名／簽訂某方案」的道地片語；結尾的 is it? 是南非英語（en-ZA）極具特色的萬用附加問句，語氣帶點得意又想討拍。",
+          "avoid": "✗ I registered us to that plan（register 較偏正式登記，訂閱方案講 sign up for 更自然） → ✓ I signed us up for that plan",
+          "toneNote": "語氣帶點小得意，brilliant 重讀拉長，結尾 is it? 微微上揚求認可。"
+        },
+        {
+          "role": "B",
+          "speaker": "Alistair",
+          "en": "Hang on, Hugo—did you actually check the <mark>fine print</mark>? Companies love selling a <mark>shiny bundle</mark> so you <mark>stop noticing</mark> what you never use.",
+          "phonetic": "Hang‿on /hæŋ‿ɒn/ ｜ fine print /faɪn prɪnt/ ｜ stop noticing /stɒp ˈnəʊtɪsɪŋ/",
+          "zh": "等等喔 Hugo——你真的有看小字條款嗎？廠商最愛推亮晶晶的綁定套餐，好讓你忘記自己根本沒用到的項目。",
+          "tutorPoint": "fine print 專指合約裡藏著陷阱的密密麻麻小字條款；shiny bundle 帶點諷刺味，吐槽那些包裝得很划算、其實塞滿廢功能的綁定方案。",
+          "avoid": "✗ so you stop to notice（stop to V 是「停下來去注意」，意思完全相反） → ✓ so you stop noticing（stop + V-ing 才是「不再去注意」）",
+          "toneNote": "語速明快，重音放在 fine print 與 shiny bundle，帶輕鬆吐槽感。"
+        },
+        {
+          "role": "A",
+          "speaker": "Hugo",
+          "en": "Oh dear, don't tell me I've <mark>blown the volunteer budget</mark> before Saturday's community braai!",
+          "phonetic": "don't tell me /dəʊnʔ ˈtel mi/ ｜ blown the budget /bləʊn ðə ˈbʌdʒɪt/",
+          "zh": "哎呀，別跟我說週六社區烤肉前我就把志工預算燒光了！",
+          "tutorPoint": "blow the budget 是口語「把預算花光／爆表」的超傳神用法；braai 是南非特有的「戶外炭火烤肉聚會」，瞬間拉出在地文化畫面。",
+          "avoid": "✗ I burned all the budget（中式直譯） → ✓ I've blown the volunteer budget（母語者最常用 blow 形容花爆預算）",
+          "toneNote": "Oh dear 語氣微抖，blown 重讀拉出瞬間緊張感。"
+        },
+        {
+          "role": "B",
+          "speaker": "Alistair",
+          "en": "<mark>No worries yet, mate</mark>—we just need to <mark>avoid paying for</mark> three hundred colour flyers when we only print sixty.",
+          "phonetic": "No worries yet /nəʊ ˈwʌriz jet/ ｜ avoid paying for /əˈvɔɪd ˈpeɪɪŋ fə/",
+          "zh": "先別緊張啦老兄——我們只要避免明明只印六十張，卻傻傻付了三百張彩色傳單的錢就好。",
+          "tutorPoint": "No worries, mate 是澳洲人安撫人的招牌神句，比 Don't worry 親切十倍；後方用 three hundred 與 sixty 數字對比，一秒點出浪費在哪。",
+          "avoid": "✗ avoid to pay for（avoid 後方不可接 to V） → ✓ avoid paying for（avoid 永遠接動名詞 V-ing）",
+          "toneNote": "No worries yet 放軟安撫，three hundred 與 sixty 拉出反差重音。"
+        },
+        {
+          "role": "A",
+          "speaker": "Hugo",
+          "en": "The sales rep promised a <mark>free delivery perk</mark> if we kept the tier for six months.",
+          "phonetic": "sales rep /seɪlz rep/ ｜ kept the tier /kepʔ ðə tɪə/",
+          "zh": "業務明明說只要我們續這個方案六個月，就送免費外送福利啊。",
+          "tutorPoint": "sales rep（sales representative 的口語簡稱）與 tier（訂閱方案的「階級／檔次」）都是商務與消費場景的超高頻字，比一直說 level 道地得多。",
+          "avoid": "✗ a free delivery welfare（welfare 是政府社會福利） → ✓ a free delivery perk（附加小甜頭一律用 perk）",
+          "toneNote": "語氣急著替自己辯護，重音落在 promised 與 free delivery perk。"
+        },
+        {
+          "role": "B",
+          "speaker": "Alistair",
+          "en": "Classic trap—they <mark>dangle one tiny perk</mark> to keep you locked in. I'm <mark>keen as</mark> to call them and ask them to <mark>waive the early exit fee</mark>.",
+          "phonetic": "locked‿in /lɒkt‿ɪn/ ｜ keen‿as /kiːn‿æz/ ｜ waive the fee /weɪv ðə fiː/",
+          "zh": "經典陷阱——他們丟一個小甜頭把你綁死。我超樂意打去請他們免掉提前解約費。",
+          "tutorPoint": "dangle a perk 畫面感像「拿胡蘿蔔在面前晃誘你上鉤」；keen as 是澳紐口語「超樂意、躍躍欲試」，搭配 waive the early exit fee（免除提前解約費）俐落又專業。",
+          "avoid": "✗ ask them to cancel the early exit fee（cancel 是取消合約，免收某筆費用要用 waive） → ✓ ask them to waive the early exit fee",
+          "toneNote": "Classic trap 俐落斷句，keen as 語調上揚，waive 吐字清楚。"
+        },
+        {
+          "role": "A",
+          "speaker": "Hugo",
+          "en": "If they refuse, should we <mark>compromise</mark> and <mark>downgrade to</mark> the basic coffee pass instead?",
+          "phonetic": "If they refuse /ɪf ðeɪ rɪˈfjuːz/ ｜ downgrade to /ˈdaʊnɡreɪd tə/",
+          "zh": "如果他們不肯，我們要不要退一步折衷，改降成基本咖啡卡就好？",
+          "tutorPoint": "downgrade to（降級方案）對應 upgrade to，談訂閱、機票或會員方案時必備；搭配舊字複習 compromise（折衷讓步），呈現冷靜找備案的語氣。",
+          "avoid": "✗ lower to the basic plan（不自然直譯） → ✓ downgrade to the basic coffee pass",
+          "toneNote": "語氣明顯冷靜下來，instead 尾音微微上揚徵詢同意。"
+        },
+        {
+          "role": "B",
+          "speaker": "Alistair",
+          "en": "Let's <mark>remember to cancel</mark> the print add-on tonight before the <mark>billing cycle resets</mark> tomorrow—<mark>spot on</mark> plan.",
+          "phonetic": "add-on /ˈæd‿ɒn/ ｜ resets tomorrow /ˌriːˈsets təˈmɒrəʊ/ ｜ spot‿on /spɒt‿ɒn/",
+          "zh": "我們記得今晚就先把列印加購退掉，趁明天帳單週期重算前處理好——這計畫正中紅心。",
+          "tutorPoint": "billing cycle resets（帳單週期重算）是退訂或客訴電話裡最實用的死線表達；英澳口語 spot on（完全正確、正中紅心）拿來肯定對方提案超帥氣。",
+          "avoid": "✗ remember canceling the add-on tonight（V-ing 表示「記得曾經退訂過」） → ✓ remember to cancel the add-on tonight（to V 才是「記得要去退訂」）",
+          "toneNote": "語氣乾脆肯定，remember to cancel 清楚重讀表提醒，spot on 俐落收尾。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Hugo（加碼回應）",
+        "en": "Deal—and next time I'll let you read the <mark>fine print</mark> before I touch any \"forty percent off\" button!",
+        "phonetic": "read the fine print /riːd ðə faɪn prɪnt/ ｜ touch‿any /tʌtʃ‿ˈeni/",
+        "zh": "一言為定——下次我按任何「打六折」按鈕前一定先給你過目小字條款！",
+        "tutorPoint": "用 Deal 一字乾脆拍板，並幽默自嘲下次不敢亂按折扣鈕，完美呼應第一句的衝突。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "西雅圖出差轉接頭",
+      "title": "Ten Minutes Before the Stand-Up: Rail Schedules and Missing Adapters in Seattle",
+      "setting": "西雅圖市中心共享辦公室外廊，團隊週例會開始前十分鐘，兩人拿著平板核對下週出差班表與投影轉接清單。",
+      "roleA": "Gideon（29歲美國籍數據分析師，實事求是直奔重點）",
+      "roleB": "Nolan（38歲加拿大籍甲方窗口，擅長緩和氣氛並微帶冷幽默）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Gideon",
+          "en": "Nolan, <mark>quick heads-up</mark> before the nine-thirty meeting. The Tuesday morning train from Seattle to Tacoma just <mark>shifted back</mark> forty minutes, which <mark>could push</mark> our site walkthrough past eleven. Also, our ops checklist still lists the older ceiling unit in Room 4B, and it seems we are <mark>short one</mark> HDMI adapter for the quarterly slides.",
+          "phonetic": "heads-up /ˈhedz‿ʌp/ ｜ shifted back /ˈʃɪftɪd bæk/ ｜ short one /ʃɔːrʔ wʌn/",
+          "zh": "Nolan，九點半開會前先跟你同步一下。週二早上從西雅圖開往塔科馬的火車剛延後四十分鐘，可能會把我們現場場勘往後推過十一點。另外，營運清單上 4B 會議室列的還是舊款吊掛投影機，我們似乎還少一條簡報用的 HDMI 轉接線。",
+          "tutorPoint": "quick heads-up 是北美職場最自然的「先快速提醒一聲」開場；用 could push（而非肯定句 will）做委婉推估，既點出連鎖風險又不把話說死；short one 則是「缺一個」的俐落口語。",
+          "avoid": "✗ we lack of one HDMI adapter（lack 當動詞不加 of，且口語太書面） → ✓ we are short one HDMI adapter",
+          "toneNote": "開頭 quick heads-up 輕快俐落，forty minutes 與 short one 稍微加重讓對方抓到兩大重點。"
+        },
+        {
+          "role": "B",
+          "speaker": "Nolan",
+          "en": "Forty minutes? That would explain why the commuter alerts have been buzzing all morning. Look, we don't need to panic yet. If the train doesn't get us in until ten-forty, we <mark>could possibly move</mark> the client briefing to eleven-fifteen instead of squeezing it before lunch. What about the adapter—didn't Maya pack <mark>two spare ones</mark> yesterday?",
+          "phonetic": "get‿us‿in /ɡeɾ‿əz‿ɪn/ ｜ instead‿of /ɪnˈsted‿əv/ ｜ two spare ones /tuː speər wʌnz/",
+          "zh": "延後四十分鐘？難怪早上的通勤通知一直震動。別慌，我們還沒到火燒眉毛的地步。如果火車十點四十才到，我們也許可以把客戶簡報挪到十一點十五，總比硬塞在午飯前好。那轉接線呢——Maya 昨天不是打包了兩條備用的嗎？",
+          "trapTag": "distractor_assumption",
+          "trapNote": "典型多益反轉誘答！Nolan 以為 Maya 收了兩條備用轉接頭，但下一段 Gideon 立刻糾正其實是 USB-C 線，聽題時別聽到 two spare ones 就急著選。",
+          "tutorPoint": "That would explain why... 是恍然大悟時超自然的「難怪…」，比 No wonder 在職場更沉穩；squeezing it before lunch 精準描繪把行程硬塞進空檔的壓迫感。",
+          "avoid": "✗ we could possibly to move（情態助動詞後不可加 to） → ✓ we could possibly move the client briefing",
+          "toneNote": "開頭 Forty minutes? 語調上揚表驚訝，Look 後放慢語速穩住節奏。"
+        },
+        {
+          "role": "A",
+          "speaker": "Gideon",
+          "en": "She packed two USB-C cables, <mark>not HDMI adapters</mark>. I <mark>double-checked</mark> the travel pouch ten minutes ago right by the Pike Place entrance while a street <mark>busker</mark> was tuning a violin next to me. We <mark>might want to avoid cutting corners</mark> on the hardware, because Room 4B has no wireless casting and the finance directors tend to arrive early.",
+          "phonetic": "not HDMI /nɑːʔ eɪtʃ diː em aɪ/ ｜ cutting corners /ˈkʌɾɪŋ ˈkɔːrnərz/",
+          "zh": "她收的是兩條 USB-C 線，不是 HDMI 轉接頭。十分鐘前我才在派克市場入口旁再三檢查過出差收納袋，當時旁邊還有個街頭藝人在調小提琴。硬體這塊我們最好別省事偷工，因為 4B 室沒有無線投影，而且財務主管們通常都會提早到。",
+          "trapTag": "correction",
+          "trapNote": "推翻上一輪假設的關鍵句！直接點破實際打包的是 USB-C cables，直接對應多益 Q2 正解。",
+          "tutorPoint": "We might want to avoid cutting corners 是美加職場超實用的委婉提醒（直譯我們也許想，其實意思就是「我們最好別偷工減料」），比 You must not 圓滑許多。",
+          "avoid": "✗ We might want avoid to cut corners（漏掉 to 且 avoid 誤接 to V） → ✓ We might want to avoid cutting corners",
+          "toneNote": "USB-C 與 not HDMI 拉出清楚對比重音，might want to 語氣平穩務實。"
+        },
+        {
+          "role": "B",
+          "speaker": "Nolan",
+          "en": "<mark>Fair point</mark>—nobody wants to mime a revenue chart in front of finance. <mark>Tell you what:</mark> I'll grab an adapter from the electronics shop across Third Avenue right after we <mark>grab a bite</mark> at noon, and I'll send the eleven-fifteen schedule update to the Tacoma office now. You handle the backup slides on a flash drive, and <mark>we're set</mark>.",
+          "phonetic": "Fair point /feər pɔɪnʔ/ ｜ Tell you what /ˈteljə wʌʔ/ ｜ grab‿a bite /ɡræbə baɪʔ/",
+          "zh": "有道理——沒人想在財務主管面前用比的演營收圖表。這樣吧：我中午吃個便飯後直接去第三大道對面的電器行買一條轉接頭，現在先發十一點十五的改期通知給塔科馬辦公室。你把備份簡報存進隨身碟，這樣就穩了。",
+          "trapTag": "task_split",
+          "trapNote": "多益最後一題最愛考分工！買轉接頭＋發改期通知是 Nolan 做，存隨身碟備份是 Gideon 做，切勿搞混。",
+          "tutorPoint": "Fair point（有道理）接冷幽默 mime a revenue chart（用默劇比劃營收圖）瞬間化解緊張；Tell you what 拍板分工，結尾 and we're set（這樣就搞定／穩了）超俐落。",
+          "avoid": "✗ eat a quick lunch at noon（文法對但較平淡） → ✓ grab a bite at noon（北美口語最道地的吃點便飯）",
+          "toneNote": "Fair point 語氣輕鬆帶笑，Tell you what 後節奏明快，清楚切分 I'll 與 You handle。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "曼徹斯特瑜伽館吐槽",
+      "title": "Mat Space and Five-Minute Chats: Unwritten Rules at the Manchester Yoga Hall",
+      "setting": "曼徹斯特北區社區中心走廊，剛下完傍晚六點的社區瑜伽課，兩人邊收瑜伽墊邊走去搭公車。",
+      "roleA": "Gemma（18歲高中社團學姐，講求效率、說話委婉留餘地）",
+      "roleB": "Phoebe（16歲學妹，重視上課儀式感與步調，語氣活潑愛鬥嘴）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Gemma",
+          "en": "Did you see that bloke in the front row rolling his mat out across two whole spots? Honestly, <mark>if I'd known</mark> the hall was this packed on Mondays, <mark>I wouldn't have bothered</mark> rushing over straight after sixth-form revision. Getting a decent corner here is <mark>a bit of a faff</mark>.",
+          "phonetic": "wouldn't have bothered /ˈwʊdənt əv ˈbɒðəd/ ｜ bit‿of‿a faff /bɪʔəvə fæf/",
+          "zh": "妳剛有看到前排那個男的把瑜伽墊橫跨兩個位子鋪嗎？老實說，早知道週一禮堂擠成這樣，我剛考前複習完就不會這麼趕著衝過來了。在這裡搶個像樣的角落還真有點折騰。",
+          "tutorPoint": "英式口語三連發：bloke（那個男的）、wouldn't have bothered（根本懶得費事）、a bit of a faff（有點折騰麻煩），整句充滿道地的英國日常吐槽感。",
+          "avoid": "✗ If I knew the hall was packed, I wouldn't rush over（與過去相反須用完成式） → ✓ If I'd known the hall was this packed, I wouldn't have bothered rushing over",
+          "toneNote": "Honestly 拖長帶出無奈，bothered 尾音不捲舌，bit of a faff 輕快吐槽。"
+        },
+        {
+          "role": "B",
+          "speaker": "Phoebe",
+          "en": "Come on, Gemma, we were five minutes late—you can't really <mark>haggle over</mark> floor space once the instructor starts the breathing warm-up. <mark>I wish you'd stop</mark> treating community yoga like a sprint. Part of the charm is arriving ten minutes early, grabbing a herbal tea, and actually <mark>settling in</mark>.",
+          "phonetic": "haggle‿over /ˈhæɡəl‿ˈəʊvə/ ｜ wish you'd stop /wɪʃ juːd stɒp/ ｜ settling‿in /ˈsetlɪŋ‿ɪn/",
+          "zh": "拜託喔 Gemma，我們自己晚了五分鐘欸——老師一開始帶呼吸暖身，妳總不能還跟人討價還價搶地板吧。真希望妳別再把社區瑜伽當百米衝刺。這堂課的樂趣本來就是提早十分鐘到、倒杯花草茶慢慢靜下心來啊。",
+          "tutorPoint": "I wish you'd stop + V-ing 專門用來吐槽朋友一直改不掉的習慣，語氣親近不帶惡意；settling in 描繪「慢慢安頓、進入放鬆狀態」，比 just sitting there 有畫面多了。",
+          "avoid": "✗ I wish you will stop treating yoga like a sprint（wish 後不可用 will） → ✓ I wish you'd stop treating community yoga like a sprint",
+          "toneNote": "Come on, Gemma 語氣活潑微嗔，like a sprint 重讀製造誇張對比。"
+        },
+        {
+          "role": "A",
+          "speaker": "Gemma",
+          "en": "I'll <mark>take that on board</mark>, though I'm not sure ten minutes of small talk about Manchester rain counts as mindfulness. <mark>If we had</mark> a proper booking grid on the floor, nobody <mark>would have to</mark> hover awkwardly near the doorway waiting for someone to shuffle sideways.",
+          "phonetic": "take that‿on board /teɪk ðæʔ‿ɒn bɔːd/ ｜ would have to /wʊd ˈhæf tə/",
+          "zh": "好啦，這點我聽進去，不過聊十分鐘曼徹斯特下不下雨算不算正念我就不好說了。如果地板上有畫好預約格線，大家就不用尷尬地卡在門口等別人往旁邊挪位子了。",
+          "trapTag": "hypothetical_trap",
+          "trapNote": "第二條件句（If we had... nobody would...）談的是純假設！聽力題常把這句改成「禮堂地板已經畫好格線」當誘答，要認出 had + would 代表目前並沒有。",
+          "tutorPoint": "take that on board 是英式職場與日常都超愛用的「把你的建議聽進去／納入考量」，先退一步給台階，再用 though 轉回自己的務實觀點，吵架都不傷和氣。",
+          "avoid": "✗ I will accept your advice, but...（語氣偏硬像公文） → ✓ I'll take that on board, though...",
+          "toneNote": "take that on board 語氣溫和誠懇，Manchester rain 帶點英式冷幽默。"
+        },
+        {
+          "role": "B",
+          "speaker": "Phoebe",
+          "en": "If they painted boxes on the hall floor, it'd feel more like a <mark>car park</mark> than a stretch class! <mark>Tell you what—</mark>I'll arrive early next week and <mark>save you a corner</mark> near the radiator, and you just promise not to <mark>bolt out</mark> the door before the final bell.",
+          "phonetic": "car park /kɑː pɑːk/ ｜ Tell you what /ˈteljə wɒʔ/ ｜ bolt‿out /bəʊlt‿aʊʔ/",
+          "zh": "如果在禮堂地板畫滿格子，感覺會比較像停車場而不是伸展課吧！這樣好了——下週我提早到，幫妳留一個靠暖氣機的角落，妳就答應我別在最後一聲鈴響前就衝出門。",
+          "tutorPoint": "英式說停車場叫 car park（美式叫 parking lot）；bolt out 像受驚的馬一樣「一聲不響箭步衝出門」，用來吐槽學姐下課秒閃超有畫面感。",
+          "avoid": "✗ promise not to run out quickly（平淡直譯） → ✓ promise not to bolt out the door",
+          "toneNote": "car park 語氣帶著笑意誇張吐槽，Tell you what 後俐落提出雙贏交換條件。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "quick reminder before we start",
+      "better": "<mark>quick heads-up</mark> before the meeting",
+      "phonetic": "/kwɪk ˈhedz‿ʌp/",
+      "register": "職場預警",
+      "note": "北美職場開會或私訊同步突發狀況最常用的開場詞，簡短又有警覺性。",
+      "pitfall": "✗ give you a head-up（漏掉複數 s） → ✓ give you a quick heads-up"
+    },
+    {
+      "plain": "skip important steps to save time",
+      "better": "<mark>cut corners</mark> on the hardware",
+      "phonetic": "/kʌt ˈkɔːrnərz/",
+      "register": "職場品質",
+      "note": "形象表達「為了圖快或省錢而偷工減料」，談專案品質與測試時必備。",
+      "pitfall": "✗ avoid to cut corners（avoid 後不可接 to V） → ✓ avoid cutting corners"
+    },
+    {
+      "plain": "a bit of a hassle",
+      "better": "<mark>a bit of a faff</mark>",
+      "phonetic": "/ə bɪʔəvə fæf/",
+      "register": "英式日常",
+      "note": "英國人日常吐槽「某件事瑣碎又折騰人」的高頻神詞，聽力與看英劇極常見。",
+      "pitfall": "✗ It is very faff.（faff 這裡當可數名詞，不可當形容詞） → ✓ It is a bit of a faff."
+    },
+    {
+      "plain": "keep your feedback in mind",
+      "better": "<mark>take that on board</mark>",
+      "phonetic": "/teɪk ðæʔ‿ɒn bɔːd/",
+      "register": "禮貌接招",
+      "note": "展現高情商接納建議的黃金片語，比 I will remember your advice 自然十倍。",
+      "pitfall": "✗ take that in board（介係詞誤用 in） → ✓ take that on board"
+    },
+    {
+      "plain": "cancel the early exit fee",
+      "better": "<mark>waive</mark> the early exit fee",
+      "phonetic": "/weɪv ði ˈɜːrli ˈeksɪt fiː/",
+      "register": "商務談判",
+      "note": "請銀行、電信商或場館破例免除手續費或違約金的唯一專業動詞。",
+      "pitfall": "✗ cancel the late fee（cancel 是取消訂單本身） → ✓ waive the late fee"
+    },
+    {
+      "plain": "eat a quick lunch",
+      "better": "<mark>grab a bite</mark> at noon",
+      "phonetic": "/ɡræbə baɪʔ/",
+      "register": "自然口語",
+      "note": "美加同事約吃便飯或快速墊肚子的最自然說法，輕快不拘謹。",
+      "pitfall": "✗ grab a food（food 不可數） → ✓ grab a bite / grab something to eat"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場突發狀況：行程延誤＋硬體缺件的冷靜分工",
+      "context": "職場實戰改編",
+      "timeLimit": "60 秒",
+      "scenario": "距離客戶簡報只剩一小時，但外勤交通延誤 30 分鐘，且會議室少了一條轉接線。請向主管或窗口快速預警、提醒別省測試步驟，並主動提出分工方案。",
+      "mustUse": [
+        "quick heads-up",
+        "might want to avoid cutting corners",
+        "Tell you what: I'll ..., and you ..."
+      ],
+      "prepKeywords": [
+        "heads-up",
+        "delay",
+        "adapter",
+        "backup"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Quick heads-up—our train is delayed by thirty minutes, and we are short one HDMI adapter for the client room.",
+        "Step 2｜加上理由與細節：That <mark>could push our setup past ten</mark>, and we <mark>might want to avoid cutting corners</mark> on the hardware check because the room has no wireless casting.",
+        "Step 3｜考試高分完整版：Quick heads-up before the briefing—our train just shifted back thirty minutes, which <mark>could push our setup past ten</mark>. We <mark>might want to avoid cutting corners</mark> on the adapter check since the room has no wireless casting. <mark>Tell you what:</mark> I'll grab a spare adapter across the street right now, and you send the updated schedule to the client so <mark>we're completely set</mark>."
+      ],
+      "stepNotes": [
+        "先用一句話把兩件突發狀況講完，不拖泥帶水。",
+        "加上 could push 預估風險，並用 might want to 委婉說明為什麼不能偷工減料。",
+        "最後用 Tell you what 直接拋出具體分工與收尾，展現資深 PM 的控場力。"
+      ],
+      "upgradeSteps": [
+        "① 結構公式：預警現況（heads-up）→ 評估風險（could push / might want to）→ 主動拍板（Tell you what）",
+        "② 只要把「我做什麼、你做什麼」拆成兩半說完，60 秒職場應變立刻聽起來沉穩專業"
+      ]
+    },
+    {
+      "title": "IELTS Speaking Part 2/3：談一次後悔簽下的訂閱或消費方案",
+      "context": "IELTS Speaking 延伸",
+      "timeLimit": "60–90 秒",
+      "scenario": "考官問你是否曾因為優惠或贈品簽下不划算的會員／訂閱方案，後來怎麼處理，以及你從中學到什麼。",
+      "mustUse": [
+        "shiny bundle",
+        "If I'd known ..., I wouldn't have ...",
+        "waive the early exit fee"
+      ],
+      "prepKeywords": [
+        "bundle",
+        "perk",
+        "fine-print",
+        "waive"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Last year, I signed up for a gym bundle because of a steep discount, but I barely used half of the facilities.",
+        "Step 2｜加上理由與細節：They dangled a <mark>free guest-pass perk</mark> to keep me locked in, and <mark>if I'd known about the fine print</mark>, I <mark>wouldn't have signed up</mark> for a full year.",
+        "Step 3｜考試高分完整版：Last year, I got enticed by a <mark>shiny gym bundle</mark> that promised forty percent off plus a <mark>free guest-pass perk</mark>. Honestly, <mark>if I'd known</mark> how strict the <mark>fine print</mark> was, I <mark>wouldn't have bothered</mark> committing for a full year. Thankfully, after a polite call, the manager agreed to <mark>waive the early exit fee</mark>, and I downgraded to a basic pass instead."
+      ],
+      "stepNotes": [
+        "先交代時間、品項與後悔的核心原因，建立清楚敘事起點。",
+        "補上「對方用什麼甜頭誘惑」與第三條件句懊惱語氣，拉高文法分（GRA）。",
+        "加入解決方案（waive the early exit fee + downgrade），讓故事有完整起承轉合。"
+      ],
+      "upgradeSteps": [
+        "① 敘事三拍：入坑誘因（bundle / perk）→ 事後懊惱（If I'd known...）→ 優雅收尾（waive / downgrade）",
+        "② 把第三條件句與職場消費字彙自然揉進生活故事，最容易在雅思口說拿 8.0"
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "美式喉塞音（Glottal T）",
+        "type": "省音／喉塞",
+        "explanation": "美式口語中，字尾 t 遇到下一個子音（特別是 w / n / m）常不送氣，改在喉嚨輕輕卡住一下。",
+        "pattern": "short one → /ʃɔːrʔ wʌn/",
+        "example": "It seems we are <mark>short one</mark> HDMI adapter.",
+        "phonetic": "/ɪt siːmz wɪr ʃɔːrʔ wʌn/",
+        "tip": "別死等清脆的 /t/ 尾音，否則很容易把 short one 聽成 sure one。"
+      },
+      {
+        "name": "輔音連元音（C + V Linking）",
+        "type": "連音 ‿",
+        "explanation": "前字結尾輔音直接滑入後方弱讀的冠詞 a 或介係詞 of，讓口語節奏流暢不卡頓。",
+        "pattern": "grab a bite → /ɡræbə baɪʔ/",
+        "example": "I'll grab an adapter right after we <mark>grab a bite</mark> at noon.",
+        "phonetic": "/raɪʔ ˈæftər wi ɡræbə baɪʔ/",
+        "tip": "把 grab a 當成一個雙音節字 /ɡræbə/ 來唸，整句立刻變道地美加口語。"
+      },
+      {
+        "name": "助動詞完成式弱讀（Reduction）",
+        "type": "弱讀",
+        "explanation": "條件句中的 wouldn't have 在自然語速下，have 幾乎完全弱化成 /əv/，絕不重讀成 /hæv/。",
+        "pattern": "wouldn't have bothered → /ˈwʊdənt əv ˈbɒðəd/",
+        "example": "I <mark>wouldn't have bothered</mark> rushing over straight after revision.",
+        "phonetic": "/aɪ ˈwʊdənt əv ˈbɒðəd ˈrʌʃɪŋ ˈəʊvə/",
+        "tip": "聽力時耳朵要習慣把 /ˈwʊdəntəv/ 直接還原成 wouldn't have，才不會漏掉第三條件句。"
+      },
+      {
+        "name": "北英喉塞音與連讀（Northern UK）",
+        "type": "口音連讀",
+        "explanation": "曼徹斯特等北英口音常把 bit 的尾音 t 喉塞化，並將 of a 壓縮成輕快的雙弱母音 /əvə/。",
+        "pattern": "bit of a faff → /bɪʔəvə fæf/",
+        "example": "Getting a decent corner here is a <mark>bit of a faff</mark>.",
+        "phonetic": "/ˈɡetɪŋ ə ˈdiːsənt ˈkɔːnə hɪər ɪz ə bɪʔəvə fæf/",
+        "tip": "前面 a bit of a 輕快帶過，重音全部砸在最後的 faff 上最有英式味道。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "bothered / car park",
+      "focus": "r 音捲舌 vs. 非捲舌",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "捲舌明顯：bothered /ˈbɑːðərd/，停車場通常說 parking lot"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "字尾與子音前 r 不捲舌：bothered /ˈbɒðəd/，car park /kɑː pɑːk/"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "同樣非捲舌，但 car 的母音更靠前清亮 /kaː paːk/"
+        }
+      ],
+      "trap": "英澳聽力裡聽到 /kɑː pɑːk/ 反應要跟 parking lot 同步，且別等捲舌 r 才認出 bothered。"
+    },
+    {
+      "expression": "keen as / no worries, mate",
+      "focus": "澳式 vs. 北美日常用語",
+      "accents": [
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "澳洲超高頻：keen as（超樂意）、no worries, mate（別擔心老兄）"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "美式較常說 I'm totally down to... 或 Don't sweat it, man"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "英式常用 I'd be happy to... 或 No problem at all, mate"
+        }
+      ],
+      "trap": "聽到澳洲人說 I'm keen as 時別以為句子沒講完，keen as 後面本來就不必再補比較對象。"
+    },
+    {
+      "expression": "forty / bit of a",
+      "focus": "Flap T（閃音）vs. 喉塞音",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "母音間 t 變閃音 /ɾ/：forty 聽起來像 /ˈfɔːrɾi/"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "曼徹斯特等北英口音常把 bit 的 t 變喉塞音 /bɪʔ/"
+        },
+        {
+          "code": "ZA",
+          "label": "🇿🇦 ZA",
+          "note": "南非口音 forty 尾音不捲舌，t 咬字較清脆接近 /ˈfɔːti/"
+        }
+      ],
+      "trap": "多益與雅思常把美式閃音 forty (/ˈfɔːrɾi/) 與 fourteen 混在一起考數字陷阱，務必靠重音位置區分。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "開會前先跟你快速提醒一聲，週二早班火車延後四十分鐘。",
+        "en": "<mark>Quick heads-up</mark> before the meeting—the Tuesday morning train just <mark>shifted back</mark> forty minutes.",
+        "hint": "用 quick heads-up + shifted back"
+      },
+      {
+        "zh": "硬體這塊我們最好別偷工減料，因為會議室沒有無線投影。",
+        "en": "We <mark>might want to avoid cutting corners</mark> on the hardware because the room has no wireless casting.",
+        "hint": "用 might want to avoid + V-ing"
+      },
+      {
+        "zh": "早知道週一禮堂這麼擠，我就懶得這麼趕著衝過來了。",
+        "en": "<mark>If I'd known</mark> the hall was this packed on Mondays, <mark>I wouldn't have bothered</mark> rushing over.",
+        "hint": "第三條件句 + wouldn't have bothered"
+      },
+      {
+        "zh": "好啦，這點我聽進去，不過我還是覺得畫預約格線比較有效率。",
+        "en": "I'll <mark>take that on board</mark>, though I still think a booking grid would be more efficient.",
+        "hint": "用 take that on board, though..."
+      },
+      {
+        "zh": "打去問問看他們願不願意免除提前解約費吧。",
+        "en": "Let's call them and ask them to <mark>waive the early exit fee</mark>.",
+        "hint": "免除費用固定用 waive"
+      },
+      {
+        "zh": "我們記得今晚就把列印加購退掉，趁明天帳單週期重算前處理好。",
+        "en": "Let's <mark>remember to cancel</mark> the print add-on tonight before the <mark>billing cycle resets</mark> tomorrow.",
+        "hint": "remember to V + billing cycle resets"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽抓情緒）：不看字幕聽完微短劇與兩篇精聽，分辨 Hugo 的緊張、Alistair 的吐槽與 Nolan 的冷靜控場。",
+      "第二輪（開拆音校音）：開啟「🔊 拆音」逐句跟讀，重點模仿 short one 的喉塞音、grab a bite 的連音與 wouldn't have 的弱讀。",
+      "第三輪（遮罩對戲）：切換頂部「扮演 A」與「扮演 B」遮罩，看著中文情境把台詞說出口，卡殼時才點擊單句偷看。",
+      "第四輪（3 秒反射）：不看英文完成附錄 6 題「3 秒中翻英開口暖身」，確認核心骨架已內化成肌肉記憶。"
+    ],
+    "qaBank": [
+      {
+        "question": "How do you usually handle last-minute technical problems before an important presentation?",
+        "angle": "先穩住節奏（不慌）→ 提早預警（heads-up）→ 準備備案（backup）",
+        "starter": "Whenever a tech glitch pops up before a briefing, I try not to panic and give everyone a <mark>quick heads-up</mark> right away.",
+        "dailySample": "I stay calm, tell my teammate right away, and always keep a backup copy on a flash drive just in case.",
+        "examSample": "Whenever a technical glitch arises, I give the team a <mark>quick heads-up</mark> rather than hiding the issue. We <mark>might want to avoid cutting corners</mark> on hardware checks, so I always keep backup slides on a flash drive and divide urgent tasks clearly.",
+        "avoid": "別直譯成 I will not nervous and tell boss；改用 stay calm / give a quick heads-up 更自然。"
+      },
+      {
+        "question": "Do you think discount subscription bundles usually save people money?",
+        "angle": "立場保留（看使用頻率）→ 拆穿行銷手法（shiny bundle / perk）→ 實用建議（看 fine print）",
+        "starter": "On paper they look brilliant, but companies often use a <mark>shiny bundle</mark> to hide features you barely touch.",
+        "dailySample": "Not always. They look cheap at first, but I usually end up paying for extras I never actually use.",
+        "examSample": "While discount bundles appear cost-effective at first glance, providers often dangle one <mark>tiny perk</mark> to keep customers locked in. Unless you read the <mark>fine print</mark> carefully, you easily end up paying for unused tiers instead of saving money.",
+        "avoid": "別直譯成 companies want to cheat your money；用 dangle a perk to keep customers locked in 更具雅思客觀分析感。"
+      },
+      {
+        "question": "When you join a group class or community activity, do you prefer focusing on efficiency or socializing?",
+        "angle": "先肯定效率 → 讓步接納儀式感（take that on board / settling in）→ 提出折衷平衡",
+        "starter": "I used to treat classes like a sprint, though I've learned that <mark>settling in</mark> a few minutes early actually helps.",
+        "dailySample": "A mix of both. I like starting on time, but chatting for five minutes before class makes it feel way more welcoming.",
+        "examSample": "Although I naturally value efficiency and hate when finding a spot becomes <mark>a bit of a faff</mark>, I've learned to <mark>take that on board</mark> that brief small talk is part of the charm. Arriving ten minutes early lets me <mark>settle in</mark> without feeling rushed.",
+        "avoid": "別把「靜下心來」直譯成 calm down my heart；直接用 settle in 或 unwind 最道地。"
+      },
+      {
+        "question": "Have you ever regretted signing up for a service or membership? What did you do?",
+        "angle": "簡述入坑原因 → 用第三條件句表懊惱（If I'd known...）→ 交代解決結果（waive / downgrade）",
+        "starter": "Yes—<mark>if I'd known</mark> how strict the cancellation terms were, I <mark>wouldn't have bothered</mark> signing up.",
+        "dailySample": "Yeah, I once joined a gym plan I barely used. I called them before the renewal date and downgraded to a cheaper pass.",
+        "examSample": "Definitely. I once signed up for an annual streaming bundle without checking the <mark>fine print</mark>. <mark>If I'd known</mark> the auto-renewal kicked in so early, I <mark>wouldn't have committed</mark>. Luckily, customer support agreed to <mark>waive the exit fee</mark> after I called.",
+        "avoid": "別說 cancel the exit fee；免除費用一律用 waive the fee。"
+      }
+    ]
+  }
+}
