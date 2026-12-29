@@ -416,6 +416,11 @@ function main() {
     : ([1, 2, 3].includes(Number(ledger.difficultyTier)) ? Number(ledger.difficultyTier) : 1);
   const topicIdx = args.indexOf('--topic');
   const customTopic = (topicIdx !== -1 && args[topicIdx + 1]) ? String(args[topicIdx + 1]).trim() : '';
+  const topic2Idx = args.indexOf('--topic2');
+  const customTopic2 = (topic2Idx !== -1 && args[topic2Idx + 1]) ? String(args[topic2Idx + 1]).trim() : '';
+  const pairIdx = args.indexOf('--pair');
+  const pairRaw = (pairIdx !== -1 && args[pairIdx + 1]) ? String(args[pairIdx + 1]).trim().toUpperCase() : '';
+  const pairSlot = (customTopic && (pairRaw === 'L1' || pairRaw === 'L2')) ? pairRaw : '';
   const today = new Date().toISOString().slice(0, 10);
 
   const buildReviewWords = (pool, dueChunks, count = 7) => {
@@ -590,14 +595,14 @@ function main() {
   // Random news lottery: ~30% chance one reading slot uses recent 7-14 day real-world news
   const newsRoll = Math.random();
   const r1UseNews = customTopic ? false : newsRoll < 0.15;
-  const r2UseNews = newsRoll >= 0.15 && newsRoll < 0.30;
+  const r2UseNews = customTopic2 ? false : (newsRoll >= 0.15 && newsRoll < 0.30);
 
   // Draw categories FIRST, then match category-compatible personas and accents
   const r1S = drawSlot('reading', 'R1_DAILY', { manualTopic: customTopic });
-  const r2S = drawSlot('reading', 'R2_IELTS');
-  const l1S = drawSlot('listening', 'L1_TOEIC');
-  const l2S = drawSlot('listening', 'L2_CASUAL');
-  const d1S = drawSlot('drama', 'D1_DRAMA', { domainAffinityHint: dramaDomain });
+  const r2S = drawSlot('reading', 'R2_IELTS', { manualTopic: customTopic2 });
+  const l1S = drawSlot('listening', 'L1_TOEIC', { manualTopic: pairSlot === 'L1' ? customTopic : '' });
+  const l2S = drawSlot('listening', 'L2_CASUAL', { manualTopic: pairSlot === 'L2' ? customTopic : '' });
+  const d1S = drawSlot('drama', 'D1_DRAMA', { domainAffinityHint: dramaDomain, manualTopic: pairSlot ? customTopic : '' });
   const personas = [
     pickCombinatorialPersona('workplace', usedPersonas, l1S.topicCategory),
     pickCombinatorialPersona('slang', usedPersonas, l2S.topicCategory),
@@ -627,6 +632,8 @@ function main() {
   const seed = {
     mode: 'daily', date: today, difficultyTier,
     ...(customTopic ? { customTopic } : {}),
+    ...(customTopic2 ? { customTopic2 } : {}),
+    ...(pairSlot ? { pairSlot } : {}),
     reviewWords,
     wordRegisters: reviewWords.reduce((acc, w) => { const k = normalizeKey(w); if (k && wordRegisterMap[k]) acc[k] = wordRegisterMap[k]; return acc; }, {}),
     targetErrors: (ledger.targetErrors || []).slice(0, 4),
@@ -637,45 +644,48 @@ function main() {
       {
         slot: 'R1', track: 'DAILY', level: waveLvl.r1, domain: 'culture',
         useNews: r1UseNews, ...(customTopic ? { customTopic } : {}),
-        newsOutletPref: r1UseNews ? 'NPR, The New York Times (Lifestyle / Culture), The Atlantic, or The New Yorker' : '',
+        newsOutletPref: r1UseNews ? 'NPR, The Guardian (Life & Style), BBC Future, Smithsonian Magazine, ABC News Australia, CBC News Canada, Ars Technica, or Vox' : '',
         ...slotFields(r1S, customTopic),
         targetGrammar: pickedGrammar[0], avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[${customTopic ? '自訂' : r1S.categoryLabelZh}] ${r1UseNews ? '近 7–14 天國際新聞' : (customTopic || r1S.categoryLabelZh)}（${joinMeta(r1S.tensionLabelZh, r1S.endingLabelZh, pickedGrammar[0].id, waveLvl.r1)}）`
+        brief: `[${customTopic ? '時事主線' : r1S.categoryLabelZh}] ${r1UseNews ? '近 7–14 天國際新聞' : (customTopic || r1S.categoryLabelZh)}（${joinMeta(r1S.tensionLabelZh, r1S.endingLabelZh, pickedGrammar[0].id, waveLvl.r1)}）`
       },
       {
         slot: 'R2', track: 'IELTS', level: waveLvl.r2, domain: 'culture',
-        useNews: r2UseNews,
-        newsOutletPref: r2UseNews ? 'The Economist, The Guardian, The Conversation, or BBC News (Science / Technology / Environment)' : '',
-        ...slotFields(r2S),
+        useNews: r2UseNews, ...(customTopic2 ? { customTopic: customTopic2 } : {}),
+        newsOutletPref: r2UseNews ? 'AP News, Reuters, BBC News, The Conversation, NHK World, or The Guardian' : '',
+        ...slotFields(r2S, customTopic2),
         targetGrammar: pickedGrammar[1], avoidTitles: recentTitles.reading.slice(0, 5),
-        brief: `[${r2S.categoryLabelZh}] ${r2UseNews ? '近 7–14 天科技經濟新聞' : r2S.categoryLabelZh}（${joinMeta(r2S.tensionLabelZh, r2S.endingLabelZh, pickedGrammar[1].id, waveLvl.r2)}）`
+        brief: `[${customTopic2 ? '時事副線' : r2S.categoryLabelZh}] ${r2UseNews ? '近 7–14 天科技經濟新聞' : (customTopic2 || r2S.categoryLabelZh)}（${joinMeta(r2S.tensionLabelZh, r2S.endingLabelZh, pickedGrammar[1].id, waveLvl.r2)}）`
       }
     ],
     listening: [
       {
         slot: 'L1', track: 'TOEIC', level: adLvl.l1, domain: personas[0].domain,
-        ...slotFields(l1S),
+        ...(pairSlot === 'L1' ? { customTopic } : {}),
+        ...slotFields(l1S, pairSlot === 'L1' ? customTopic : ''),
         accentPair: l1Resolved.accentPair, settingCity: l1Resolved.settingCity,
         speakers: [names[0], names[1]], persona: personas[0].persona,
         cultureCues: [getCultureCue(l1Resolved.accentPair.locales[0]), getCultureCue(l1Resolved.accentPair.locales[1])],
         positiveIdiomCandidates: getIdiomsForLocales(l1Resolved.accentPair.locales),
         targetGrammar: pickedGrammar[2], avoidTitles: recentTitles.listening.slice(0, 5),
-        brief: `[${l1S.categoryLabelZh}] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona}${l1S.tensionLabelZh || l1S.endingLabelZh ? ` ｜ ${[l1S.tensionLabelZh, l1S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.l1}）`
+        brief: `[${pairSlot === 'L1' ? '主線延伸' : l1S.categoryLabelZh}] ${l1Resolved.accentPair.label}（${l1Resolved.settingCity}） ｜ ${personas[0].persona}${l1S.tensionLabelZh || l1S.endingLabelZh ? ` ｜ ${[l1S.tensionLabelZh, l1S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.l1}）`
       },
       {
         slot: 'L2', track: 'CASUAL', level: adLvl.l2, domain: personas[1].domain,
-        ...slotFields(l2S),
+        ...(pairSlot === 'L2' ? { customTopic } : {}),
+        ...slotFields(l2S, pairSlot === 'L2' ? customTopic : ''),
         accentPair: l2Resolved.accentPair, settingCity: l2Resolved.settingCity,
         speakers: [names[2], names[3]], persona: personas[1].persona,
         cultureCues: [getCultureCue(l2Resolved.accentPair.locales[0]), getCultureCue(l2Resolved.accentPair.locales[1])],
         positiveIdiomCandidates: getIdiomsForLocales(l2Resolved.accentPair.locales),
         targetGrammar: pickedGrammar[3], avoidTitles: recentTitles.listening.slice(0, 5),
-        brief: `[${l2S.categoryLabelZh}] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona}${l2S.tensionLabelZh || l2S.endingLabelZh ? ` ｜ ${[l2S.tensionLabelZh, l2S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.l2}）`
+        brief: `[${pairSlot === 'L2' ? '主線延伸' : l2S.categoryLabelZh}] ${l2Resolved.accentPair.label}（${l2Resolved.settingCity}） ｜ ${personas[1].persona}${l2S.tensionLabelZh || l2S.endingLabelZh ? ` ｜ ${[l2S.tensionLabelZh, l2S.endingLabelZh].filter(Boolean).join(' → ')}` : ''}（${adLvl.l2}）`
       }
     ],
     drama: {
       slot: 'D1', track: '實境／高張力微短劇', level: adLvl.d1, domain: personas[2].domain,
-      ...slotFields(d1S),
+      ...(pairSlot ? { customTopic } : {}),
+      ...slotFields(d1S, pairSlot ? customTopic : ''),
       accentPair: d1Resolved.accentPair, settingCity: d1Resolved.settingCity,
       speakers: [names[4], names[5]], persona: personas[2].persona,
       cultureCues: [getCultureCue(d1Resolved.accentPair.locales[0]), getCultureCue(d1Resolved.accentPair.locales[1])],
@@ -805,11 +815,14 @@ function buildPromptMarkdown(seed) {
     const rwLine = assignedRw.length
       ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
       : '';
+    const focusBlock = l.customTopic
+      ? `\n- **STRICT TOPIC FOCUS (主線延伸)**: Adapt the real-world event "${l.customTopic}" into an on-the-ground spoken scene (e.g., travel counter, customer service, workplace response, or reaction to the event). Keep the assigned speakers, accents, tension engine, and ending variant.`
+      : '';
     return `### ${l.slot} (${l.track} · ${l.level})
 - Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
 - Setting / City: ${l.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${l.persona}${cueLine}${vibeLine}
-- Topic / Angle: ${l.topicAngle}${conflictLine}
+- Topic / Angle: ${l.topicAngle}${conflictLine}${focusBlock}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})${rhythmLine}
 - Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}${rwLine}
@@ -834,11 +847,14 @@ function buildPromptMarkdown(seed) {
   const dramaRwLine = slotRw.D1.length
     ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${slotRw.D1.join(', ')}`
     : '';
+  const dramaFocusBlock = d.customTopic
+    ? `\n- **STRICT TOPIC FOCUS (主線口說延伸)**: Stage a practical real-life / travel conversation directly inspired by "${d.customTopic}" so the learner can speak about or handle it aloud. Keep the assigned speakers, accents, tension engine, and ending variant.`
+    : '';
   const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
 - Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
 - Setting / City: ${d.settingCity} (ground everyday details in this city naturally)
 - Persona Dynamic: ${d.persona}${dramaCueLine}${dramaVibeLine}
-- Topic / Angle: ${d.topicAngle}${dramaConflictLine}
+- Topic / Angle: ${d.topicAngle}${dramaConflictLine}${dramaFocusBlock}
 - Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
 - Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})${dramaRhythmLine}
 - Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}${dramaRwLine}
