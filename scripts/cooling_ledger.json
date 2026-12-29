@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-28T07:20:56.781Z",
+  "lastUpdated": "2026-12-29T05:01:07.180Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -157,10 +157,47 @@
     "authentic",
     "upfront",
     "markup",
-    "hasty"
+    "hasty",
+    "nausea",
+    "cramp",
+    "dilute",
+    "deplete",
+    "mask",
+    "bland",
+    "subtle",
+    "soggy",
+    "declare",
+    "detour",
+    "accessible",
+    "feasible",
+    "alienate"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Why Tomato Juice Tastes Sharper Above the Clouds",
+        "topic_angle": "反直覺科普與感官／認知機制（由 AI 動態生成具體鉤子）",
+        "topic_category": "science_curiosity",
+        "ending_variant": "dry_humor_open",
+        "tension_engine": "no_tension",
+        "topic_hook": "許多乘客在地面從不買番茄汁，一上飛機卻偏偏點它；機艙低頻噪音與乾燥空氣會壓低甜鹹敏感度，反而放大鮮味。",
+        "savedAt": "2026-12-29",
+        "grammar_ids": [
+          "G11"
+        ]
+      },
+      {
+        "topic": "Gut or Legs: The Heat-Day Trade-Off Endurance Runners Cannot Outrun",
+        "topic_angle": "身體機制、耐力運動與飲食生理（由 AI 動態生成具體鉤子）",
+        "topic_category": "body_fitness",
+        "ending_variant": "partial_damage_control",
+        "tension_engine": "forced_choice",
+        "topic_hook": "高溫長跑後半段，血液被抽去散熱與供肌，跑者得在繼續吞膠引發胃絞痛，或停補保腸胃卻掉速之間二選一。",
+        "savedAt": "2026-12-29",
+        "grammar_ids": [
+          "G19"
+        ]
+      },
       {
         "topic": "Eight Million Euros and a Backwards Valve: How a Harbour Cold Store Cooked Its Own Catch",
         "topic_angle": "真實商業、工程或營運翻車案例（由 AI 動態生成具體鉤子）",
@@ -347,6 +384,58 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Clean Boots, Wrong Coat: A Biosecurity Detour at Auckland Airport",
+        "topic_angle": "海外旅遊突發危機與現場攻防（由 AI 動態生成具體鉤子）",
+        "topic_category": "travel_crisis",
+        "ending_variant": "absurd_twist",
+        "tension_engine": "counterintuitive_mechanism",
+        "topic_hook": "顧問為求準時主動走奧克蘭機場申報通道，反因鞋底須拆檢耽擱；正要放行時，檢疫犬竟從她借來的外套聞出同事遺留的橘子皮。",
+        "accent_pair": "nz_au",
+        "setting_city": "Auckland",
+        "persona_dynamic": "機場海關人員（32–48歲）（不疾不徐照步驟來） vs. 常飛科技業顧問（33–42歲）（趕時間但保持禮貌）",
+        "vibe": "",
+        "characters": [
+          "Mateo",
+          "Pippa"
+        ],
+        "regional_idioms": [
+          "good on you (en-AU)",
+          "yeah nah (en-NZ)",
+          "give it a crack (en-AU)",
+          "choice (en-NZ)"
+        ],
+        "savedAt": "2026-12-29",
+        "grammar_ids": [
+          "G23"
+        ]
+      },
+      {
+        "topic": "Soggy Scallops at the Back Door: A Packaging Upgrade Gone Wrong in Chicago",
+        "topic_angle": "幕後職人、技術故障與非白領現場（由 AI 動態生成具體鉤子）",
+        "topic_category": "backstage_craft",
+        "ending_variant": "firm_boundary",
+        "tension_engine": "unintended_backfire",
+        "topic_hook": "芝加哥餐廳晚餐開餐前，冷鏈供應商好心改用真空封袋運送干貝想保水，反讓表面出水煎不出焦殼，主廚當場全數退貨並考慮終止合作。",
+        "accent_pair": "gb_us",
+        "setting_city": "Chicago",
+        "persona_dynamic": "餐廳主廚（34–46歲）（務實冷靜） vs. 冷鏈食材供應商（32–45歲）（熱心積極）",
+        "vibe": "",
+        "characters": [
+          "Marcus",
+          "Callum"
+        ],
+        "regional_idioms": [
+          "heads up (en-US)",
+          "chuffed (en-GB)",
+          "ballpark figure (en-US)",
+          "straightforward (en-GB)"
+        ],
+        "savedAt": "2026-12-29",
+        "grammar_ids": [
+          "G21"
+        ]
+      },
       {
         "topic": "The 1920s Brass Gauge with Metric Threads: A Storage-Room Reversal in Sydney",
         "topic_angle": "冷門歷史事件、誤判與時代趣聞（由 AI 動態生成具體鉤子）",
@@ -835,6 +924,32 @@
     ],
     "drama": [
       {
+        "topic": "Quiet Lawn or Step-Free Path: Caught Between Two Neighbours in London",
+        "topic_angle": "無標準答案的社會／倫理兩難（由 AI 動態生成具體鉤子）",
+        "topic_category": "social_dilemma",
+        "ending_variant": "unresolved_dilemma",
+        "tension_engine": "third_party_squeeze",
+        "topic_hook": "倫敦老街草地擬改建無障礙步道，退休父親夾在輪椅家庭與老友之間想微調空間配置折衷，女兒直言兩邊都不領情。",
+        "accent_pair": "gb_au",
+        "setting_city": "London",
+        "persona_dynamic": "退休爸媽（65–72歲）（隨性樂觀） vs. 成年子女（24–32歲）（偏注重細節）",
+        "vibe": "",
+        "characters": [
+          "Kieran",
+          "Tessa"
+        ],
+        "regional_idioms": [
+          "take it on board (en-GB)",
+          "straightforward (en-GB)",
+          "pop over (en-GB)",
+          "ring a bell (en-GB)"
+        ],
+        "savedAt": "2026-12-29",
+        "grammar_ids": [
+          "G19"
+        ]
+      },
+      {
         "topic": "Two Balances at the Counter: The Prepaid Haircut Card in Wellington",
         "topic_angle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
         "topic_category": "money_psychology",
@@ -1106,36 +1221,7 @@
   },
   "grammarMapState": {},
   "grammarStats": {},
-  "plannedQueue": [
-    {
-      "unitId": "u_20261227_4",
-      "unitIdx": 3,
-      "r1Level": "B2",
-      "r2Level": "B2",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B2",
-      "grammarIds": [
-        "G19",
-        "G11",
-        "G21",
-        "G23"
-      ],
-      "dramaDomain": "slang",
-      "l1AccentId": "gb_us",
-      "l2AccentId": "nz_au",
-      "dramaAccentId": "gb_au",
-      "recycleWords": [
-        "leverage",
-        "erode",
-        "permission",
-        "hassle",
-        "fleeting",
-        "concede",
-        "reschedule"
-      ]
-    }
-  ],
+  "plannedQueue": [],
   "strategyFlashLog": [
     "2026-12-26",
     "2026-12-28"
@@ -1272,6 +1358,18 @@
     "tactful": "正式",
     "waive": "正式",
     "embark": "正式",
-    "entice": "正式"
+    "entice": "正式",
+    "ordinance": "正式",
+    "enforce": "通用",
+    "backfire": "通用",
+    "retrofit": "正式",
+    "seep": "通用",
+    "latch": "通用",
+    "corrode": "通用",
+    "inscribe": "正式",
+    "authentic": "通用",
+    "upfront": "口語",
+    "markup": "通用",
+    "hasty": "通用"
   }
 }

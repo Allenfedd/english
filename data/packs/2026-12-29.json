@@ -1,0 +1,2706 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_0_nausea",
+      "word": "nausea",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "the unpleasant feeling that you are about to vomit",
+      "zhDef": "噁心、反胃感",
+      "collocation": "waves of nausea / relieve nausea",
+      "synonyms": "",
+      "exampleEn": "Skipping breakfast before a bumpy ferry crossing triggered a sudden wave of nausea.",
+      "exampleZh": "搭顛簸渡輪前沒吃早餐，讓他突然一陣反胃。",
+      "upgrade_from": "feeling like vomiting",
+      "normKey": "nausea",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_1_cramp",
+      "word": "cramp",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "a sudden, painful tightening of a muscle or the stomach",
+      "zhDef": "抽筋、絞痛",
+      "collocation": "a sharp cramp / muscle cramps",
+      "synonyms": "",
+      "exampleEn": "She had to pull over at the thirty-kilometre mark because of a sharp cramp in her calf.",
+      "exampleZh": "她在三十公里處因為小腿一陣劇烈抽筋，只好停到路邊。",
+      "upgrade_from": "sudden leg pain",
+      "normKey": "cramp",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_2_dilute",
+      "word": "dilute",
+      "pos": "v.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "to make a liquid weaker or less concentrated by adding water or another liquid",
+      "zhDef": "稀釋、沖淡",
+      "collocation": "dilute with water / diluted solution",
+      "synonyms": "thin",
+      "exampleEn": "Many cyclists dilute their sports drink with plain water on humid summer mornings.",
+      "exampleZh": "許多單車騎士在悶熱的夏晨會拿白開水把運動飲料稀釋。",
+      "confusables": [
+        {
+          "word": "dissolve",
+          "diff_zh": "dilute 是把濃液體加水沖淡；dissolve 是固體（糖、鹽、藥錠）融解進液體裡，對象完全不同。",
+          "wrong_en": "Add warm water to dilute the sugar cube completely.",
+          "right_en": "Add warm water to dissolve the sugar cube completely."
+        }
+      ],
+      "upgrade_from": "add water to make less strong",
+      "normKey": "dilute",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_3_deplete",
+      "word": "deplete",
+      "pos": "v.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "to reduce the amount of something valuable or necessary until very little remains",
+      "zhDef": "耗盡、大幅消耗",
+      "collocation": "deplete reserves / deplete energy",
+      "synonyms": "drain",
+      "exampleEn": "Two weeks without rain began to deplete the village's hillside water tanks.",
+      "exampleZh": "連續兩週沒下雨，村裡山坡上的蓄水塔開始見底。",
+      "upgrade_from": "use up",
+      "normKey": "deplete",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_4_mask",
+      "word": "mask",
+      "pos": "v.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "to hide or cover a taste, smell, sound, or feeling so it is less noticeable",
+      "zhDef": "掩蓋、遮蔽（味道／聲音／症狀）",
+      "collocation": "mask a flavour / mask the odour",
+      "synonyms": "hide",
+      "exampleEn": "Strong background noise in a crowded hall can mask subtle details in a cello solo.",
+      "exampleZh": "擁擠大廳裡吵雜的背景音，會掩蓋大提琴獨奏中細微的細節。",
+      "upgrade_from": "cover up",
+      "normKey": "mask",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_5_bland",
+      "word": "bland",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "having very little taste, excitement, or distinctive character",
+      "zhDef": "清淡無味的、平淡乏味的",
+      "collocation": "taste bland / bland diet",
+      "synonyms": "tasteless",
+      "exampleEn": "Without a pinch of salt and lemon zest, the roasted squash tasted surprisingly bland.",
+      "exampleZh": "沒加一點鹽和檸檬皮屑，這道烤南瓜吃起來意外地平淡無味。",
+      "confusables": [
+        {
+          "word": "mild",
+          "diff_zh": "mild 指溫和、不嗆不辣（偏中性或正面）；bland 則帶貶義，指索然無味、缺乏層次。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "upgrade_from": "having no taste",
+      "normKey": "bland",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_6_subtle",
+      "word": "subtle",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "not loud, bright, or obvious, and therefore needing careful attention to notice",
+      "zhDef": "細微的、淡雅不易察覺的",
+      "collocation": "a subtle shift / subtle flavour",
+      "synonyms": "slight",
+      "exampleEn": "There is a subtle shift in light over the harbour about twenty minutes before sunset.",
+      "exampleZh": "日落前約二十分鐘，港口上空的光線會出現細微的變化。",
+      "upgrade_from": "very small and hard to see",
+      "normKey": "subtle",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_7_soggy",
+      "word": "soggy",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "口語",
+      "enDef": "unpleasantly wet and soft, especially food that should be crisp or dry",
+      "zhDef": "濕軟的、軟爛的",
+      "collocation": "turn soggy / soggy crust",
+      "synonyms": "",
+      "exampleEn": "Leave fried dumplings sealed in a plastic container too long and the bottoms turn soggy.",
+      "exampleZh": "煎餃悶在塑膠盒裡太久，底部就會變得濕軟不酥。",
+      "upgrade_from": "wet and soft",
+      "normKey": "soggy",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_8_declare",
+      "word": "declare",
+      "pos": "v.",
+      "level": "B1",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "to officially inform customs or authorities about goods you are carrying or money earned",
+      "zhDef": "申報、正式聲明",
+      "collocation": "declare goods / nothing to declare",
+      "synonyms": "",
+      "exampleEn": "Travellers arriving with wooden carvings or dried herbs must declare them at the inspection desk.",
+      "exampleZh": "攜帶木雕或乾燥香草入境的旅客，必須在查驗櫃檯主動申報。",
+      "confusables": [
+        {
+          "word": "claim",
+          "diff_zh": "海關主動通報攜帶物品用 declare；claim 則是主張權利、認領行李（baggage claim）或申請理賠。",
+          "wrong_en": "You have to claim any fresh fruit before leaving the airport.",
+          "right_en": "You have to declare any fresh fruit before leaving the airport."
+        }
+      ],
+      "upgrade_from": "report to customs",
+      "normKey": "declare",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_9_detour",
+      "word": "detour",
+      "pos": "n.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "a longer route taken to avoid a problem, or an unexpected delay along the way",
+      "zhDef": "繞道、意外耽擱",
+      "collocation": "take a detour / an unexpected detour",
+      "synonyms": "",
+      "exampleEn": "A fallen pine tree forced the coastal bus to take a twenty-minute detour through the valley.",
+      "exampleZh": "一棵倒塌的松樹迫使海岸公車繞道山谷，多花了二十分鐘。",
+      "upgrade_from": "going another way",
+      "normKey": "detour",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_10_accessible",
+      "word": "accessible",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "easy to reach, enter, or use, especially for people with limited mobility",
+      "zhDef": "無障礙的、容易進入或取得的",
+      "collocation": "wheelchair accessible / easily accessible",
+      "synonyms": "",
+      "exampleEn": "Installing a gentle ramp made the community library accessible to parents with strollers and wheelchair users alike.",
+      "exampleZh": "增設緩坡道後，推嬰兒車的家長和輪椅使用者都能輕鬆進出社區圖書館。",
+      "upgrade_from": "easy to enter",
+      "normKey": "accessible",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_11_feasible",
+      "word": "feasible",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "TOEIC",
+      "register": "正式",
+      "enDef": "practical and possible to achieve with the time, space, or resources available",
+      "zhDef": "可行的、切合實際的",
+      "collocation": "technically feasible / a feasible option",
+      "synonyms": "viable",
+      "exampleEn": "Restoring the old brick kiln looked charming on paper, but the structural engineer said it was not feasible.",
+      "exampleZh": "修復那座老磚窯在紙上看起來很迷人，但結構技師說實務上不可行。",
+      "confusables": [
+        {
+          "word": "possible",
+          "diff_zh": "possible 只代表理論上有可能發生；feasible 強調考量時間、預算與技術後「實務上做得到」。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "upgrade_from": "practical to do",
+      "normKey": "feasible",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261229_12_alienate",
+      "word": "alienate",
+      "pos": "v.",
+      "level": "C1",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "to make someone feel unfriendly, excluded, or no longer willing to support you",
+      "zhDef": "使疏遠、得罪（原本友善或支持的人）",
+      "collocation": "alienate neighbours / alienate supporters",
+      "synonyms": "estrange",
+      "exampleEn": "Changing the park's evening rules without asking residents would quickly alienate long-time volunteers.",
+      "exampleZh": "沒先問過住戶就更改公園夜間規定，很快會讓長期幫忙的志工寒心疏遠。",
+      "confusables": [
+        {
+          "word": "isolate",
+          "diff_zh": "isolate 側重物理或空間上隔離孤立；alienate 側重情感與立場上的疏遠或把人得罪跑。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "upgrade_from": "push people away",
+      "normKey": "alienate",
+      "addedDate": "2026-12-29",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-29",
+      "date": "2026-12-29",
+      "idbKey": "hist_grammar_drills_pack_2026-12-29",
+      "grammarIds": [
+        "G19",
+        "G11",
+        "G21",
+        "G23"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261229_1",
+        "savedAt": "2026-12-29",
+        "title": "Gut or Legs: The Heat-Day Trade-Off Endurance Runners Cannot Outrun",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261229_1"
+      },
+      {
+        "id": "reading_20261229_2",
+        "savedAt": "2026-12-29",
+        "title": "Why Tomato Juice Tastes Sharper Above the Clouds",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261229_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261229_1",
+        "savedAt": "2026-12-29",
+        "title": "Soggy Scallops at the Back Door: A Packaging Upgrade Gone Wrong in Chicago",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "週五下午四點，芝加哥一家海味小酒館後巷的冷鏈卸貨口，距離晚餐開餐只剩一小時。",
+            "relationship": "務實冷靜的餐廳主廚 Marcus（38歲）與熱心積極的冷鏈食材供應商業務 Callum（36歲）。",
+            "conflict": "供應商為了幫廚房省拆箱時間並提升保鮮度，私自改用緊密真空袋浸冰水運送干貝，導致干貝受壓出水、下鍋煎不出焦殼；主廚直接退貨劃清界線。",
+            "topic_hook": "芝加哥餐廳晚餐開餐前，冷鏈供應商好心改用真空封袋運送干貝想保水，反讓表面出水煎不出焦殼，主廚當場全數退貨並考慮終止合作。",
+            "tension_engine": "unintended_backfire",
+            "resolution_type": "firm_boundary"
+          },
+          "title": "Soggy Scallops at the Back Door: A Packaging Upgrade Gone Wrong in Chicago",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 9,
+          "grammar_ids": [
+            "G21"
+          ],
+          "review_hits": [
+            "retention"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Marcus",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Callum",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Callum, hold on before you roll the rest of these crates inside. I opened the first box ten minutes ago, and all four cases of sea scallops are vacuum-sealed in thick plastic pouches sitting in melted slush. I should have gotten a heads up before you changed the packing. Our standing order specifies dry-packed scallops on absorbent trays, not compressed bags.",
+              "zh": "Callum，先等一下，別急著把剩下的貨箱推進來。我十分鐘前開了第一箱，四箱干貝全都被真空封在厚塑膠袋裡，還泡在融化的碎冰水裡。你改包裝前應該先知會我一聲。我們固定訂單寫得很清楚，要鋪在吸水紙盤上的乾式干貝，不是這種壓扁的真空袋。",
+              "cloze_words": [
+                "heads up",
+                "standing order",
+                "absorbent trays"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Ah, let me explain that, Marcus. To be fair, our warehouse team were quite chuffed with this new pouch system because it improves moisture retention during long Chicago traffic delays and saves your prep cooks ten minutes of unwrapping. I honestly thought it would be a straightforward upgrade for your Friday service, and the cold-chain sensor stayed at two degrees the whole way.",
+              "zh": "啊，這點我跟你解釋一下，Marcus。老實說，我們倉儲團隊對這套新封袋系統還滿得意的，因為芝加哥塞車延誤時這能提升保水度，還能幫你備料廚師省下十分鐘拆包裝的時間。我真心以為這對你週五晚餐出餐會是很直接的升級，而且冷鏈感測器全程都維持在兩度。",
+              "cloze_words": [
+                "moisture retention",
+                "straightforward upgrade",
+                "cold-chain sensor"
+              ],
+              "part5_quiz": {
+                "question": "It is the dry outer surface ___ allows a sea scallop to form a crisp golden crust in a hot pan.",
+                "options": [
+                  "what",
+                  "where",
+                  "that",
+                  "who"
+                ],
+                "answerIndex": 2,
+                "tip_zh": "強調句標準結構為 It is + 被強調對象 + that + 其餘子句；此處強調事物 the dry outer surface，故選 that。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Temperature isn't the problem here, Callum—moisture is. It is the dry surface that gives a scallop a proper crust when it hits a hot cast-iron pan. When you seal them tight under vacuum, the pressure squeezes liquid right out of the meat, so they turn soggy and steam instead of searing. I tested two pieces on the line five minutes ago, and they turned pale and rubbery.",
+              "zh": "Callum，問題不在溫度，在水分。干貝下滾燙鑄鐵鍋時，靠的就是乾爽的表面才能煎出漂亮的焦殼。你一抽緊真空，壓力直接把肉裡的水分擠出來，結果表面濕軟，下鍋變成用蒸的根本煎不上色。我五分鐘前才在爐台試煎了兩顆，整顆發白又像橡皮。",
+              "cloze_words": [
+                "proper crust",
+                "turn soggy",
+                "cast-iron pan"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "I see—that's rather unfortunate, and I clearly should have checked with your kitchen first. Look, if your cooks blot them dry on kitchen towels for tonight's dinner shift, I could knock thirty percent off the invoice right now and make sure our warehouse switches your account back to open trays on Tuesday.",
+              "zh": "我明白了——這還真不巧，我顯然應該先跟你們廚房確認一聲。這樣吧，如果今晚晚餐班廚師先拿廚房紙巾把水吸乾，我現在就能直接幫這張帳單打七折，並且確保倉儲週二就把你的訂單換回開放式紙盤。",
+              "cloze_words": [
+                "kitchen towels",
+                "knock thirty percent off",
+                "open trays"
+              ],
+              "part5_quiz": {
+                "question": "What the chef needs before five o'clock ___ dry-packed shellfish rather than a discounted invoice.",
+                "options": [
+                  "are",
+                  "is",
+                  "were",
+                  "have been"
+                ],
+                "answerIndex": 1,
+                "tip_zh": "What 引導的名詞子句作主詞、強調單一需求事物（dry-packed shellfish）時，動詞須用單數 is。"
+              }
+            },
+            {
+              "seg_id": "s5",
+              "speaker": "A",
+              "text": "No, thanks. What I need before five o'clock is dry-packed stock, not a discount on soft shellfish I can't put on a thirty-eight-dollar plate. Please load all four cases back onto your van and send a credit note tonight. I'll pull scallops from the menu for the weekend and let you know Monday whether we're keeping the account.",
+              "zh": "不用了，謝謝。我五點前需要的是乾式貨源，不是對這些我端不上三十八美元主菜的軟爛貝類打折。麻煩把四箱全搬回你貨車上，今晚寄折讓單給我。這個週末我先把干貝從菜單撤掉，週一再通知你我們還要不要繼續合作。",
+              "cloze_words": [
+                "credit note",
+                "pull scallops",
+                "keeping the account"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did the supplier's warehouse switch to vacuum-sealed pouches?",
+              "options": [
+                "To reduce the delivery fee for Friday orders.",
+                "To keep the shellfish at a lower temperature than usual.",
+                "To retain moisture during traffic delays and shorten kitchen prep time.",
+                "To follow a new health regulation issued in Chicago."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What happened when Marcus tested two scallops in the kitchen?",
+              "options": [
+                "They steamed instead of browning and became rubbery.",
+                "They burned too quickly on the cast-iron pan.",
+                "They smelled spoiled because the cold-chain sensor failed.",
+                "They were too small for the thirty-eight-dollar dish."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Marcus decide to do at the end of the conversation?",
+              "options": [
+                "Accept a thirty-percent discount and dry the scallops with towels.",
+                "Keep two cases for Friday and return the other two on Tuesday.",
+                "Place an emergency order for open trays to arrive before five.",
+                "Return all four cases and remove scallops from the weekend menu."
+              ],
+              "answerIndex": 3,
+              "answer_seg_id": "s5"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "gotten a heads up",
+              "note_zh": "美式常用口語 heads up 指「提前知會、先打招呼」，比提前通知（advance notice）更自然；台灣人常直譯成 tell me in advance，改用 get a heads up 更貼近真實職場對話。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "quite chuffed with",
+              "note_zh": "英式口語 chuffed 表示「非常滿意、挺得意的」，搭配英式委婉副詞 quite 反而顯得克制有禮；聽力遇到時要聽出說話者原本是出於好意，別誤以為在抱怨。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "signpost",
+              "exact_quote": "It is the dry surface that gives a scallop a proper crust",
+              "note_zh": "G21 強調句（It is ... that ...）直接把焦點鎖定在 dry surface，推翻前面供應商引以為傲的溫度數據，是多益聽力常見的觀點反轉訊號。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "knock thirty percent off the invoice",
+              "note_zh": "多益典型誘答陷阱！供應商提議打七折（knock 30% off，口語「砍掉三成價格」），但主廚在下一輪直接拒絕，選項常拿這個被拒條件來混淆。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "a heads up",
+              "meaning_zh": "提前知會、先打個招呼",
+              "tone_tag": "美式日常與職場通用",
+              "plain_alt": "advance notice",
+              "prompt_en": "Just giving you a heads up—the delivery truck is running twenty minutes late.",
+              "prompt_zh": "先跟你說一聲——貨車會晚二十分鐘到。",
+              "reply_en": "Thanks for the heads up. I'll shift prep around until they get here.",
+              "reply_zh": "謝啦先通知我，那我先把備料順序調一下等他們來。"
+            },
+            {
+              "phrase": "knock thirty percent off",
+              "meaning_zh": "直接減價／打七折",
+              "tone_tag": "口語議價、商務折讓",
+              "plain_alt": "offer a thirty-percent discount",
+              "prompt_en": "The outer box is dented, even though the mixer inside works fine.",
+              "prompt_zh": "雖然裡面的攪拌機沒壞，但外箱撞凹了。",
+              "reply_en": "Fair enough—we can knock fifteen percent off the price if you still want it.",
+              "reply_zh": "有道理，如果你還要的話，我們可以直接幫你折價一成五。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "gotten a heads up",
+              "sound_hint": "/ˈɡɑːʔn ə ˈhɛdzʌp/",
+              "tip_zh": "美式 en-US 的 gotten 常把中間 tt 唸成喉塞音 /ʔ/，接著 heads 的尾音 z 緊緊連到 up 變成 /hɛdzʌp/，聽起來像一整串單字。"
+            },
+            {
+              "phrase": "straightforward upgrade",
+              "sound_hint": "/ˌstreɪtˈfɔːwəd ˈʌpɡreɪd/",
+              "tip_zh": "英式 en-GB 非捲舌口音會省掉 forward 裡的兩個 r，尾音 /d/ 在母音 /ʌ/ 前輕輕帶過，習慣美式捲舌耳的學習者容易漏聽 forward。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Temperature isn't the problem here, Callum—moisture is.",
+              "explanation_zh": "主廚直接否決供應商剛報出的兩度冷鏈數據，用破折號對比點出真正死穴是「水分」，推動劇情從解釋轉向退貨。"
+            },
+            {
+              "signal": "No, thanks. What I need before five o'clock is dry-packed stock",
+              "explanation_zh": "主廚拒絕七折折衷方案，以 G21 What 強調句劃清品質底線，明確退貨並暫緩後續合作。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261229_2",
+        "savedAt": "2026-12-29",
+        "title": "Clean Boots, Wrong Coat: A Biosecurity Detour at Auckland Airport",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "週二早上七點半，紐西蘭奧克蘭國際機場入境生物安全查驗櫃檯。",
+            "relationship": "不疾不徐照章辦事的紐西蘭機場海關／生檢人員 Mateo（39歲）與趕著九點開會的澳洲常飛科技業顧問 Pippa（36歲）。",
+            "conflict": "Pippa 為了省時間主動走申報通道，以為乾淨登山鞋與密封咖啡豆能秒過，反因裝備壓在托運行李最底層得整箱拆檢；正要放行時，檢疫犬卻從她向同事借來的風衣口袋聞出乾掉的橘子皮。",
+            "topic_hook": "顧問為求準時主動走奧克蘭機場申報通道，反因鞋底須拆檢耽擱；正要放行時，檢疫犬竟從她借來的外套聞出同事遺留的橘子皮。",
+            "tension_engine": "counterintuitive_mechanism",
+            "resolution_type": "absurd_twist"
+          },
+          "title": "Clean Boots, Wrong Coat: A Biosecurity Detour at Auckland Airport",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 9,
+          "grammar_ids": [
+            "G23"
+          ],
+          "review_hits": [
+            "punctual"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Mateo",
+              "accent": "en-NZ",
+              "accent_label": "🇳🇿 紐西蘭"
+            },
+            "B": {
+              "name": "Pippa",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "B",
+              "text": "Morning! I ticked the declaration box for a tin of roasted coffee and a brand-new pair of hiking boots. I'm usually pretty punctual for my nine o'clock client meeting, so I reckoned declaring clean gear up front would get me waved straight through in ten seconds flat.",
+              "zh": "早安！我勾選了申報欄，帶了一罐烘焙咖啡豆跟一雙全新的登山鞋。我趕九點的客戶會議一向都很準時，心想老實先申報乾淨裝備，應該十秒內就會揮手放我過了吧。",
+              "cloze_words": [
+                "declaration box",
+                "reckoned",
+                "waved straight through"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "A",
+              "text": "Yeah nah, it actually works the opposite way here. Even scrubbed boots have to go under the inspection lamp, which is why the declaration lane takes longer whenever outdoor gear sits at the bottom of your checked bag. Mind popping your suitcase open so I can check the treads?",
+              "zh": "喔不太是這樣喔，這邊運作剛好相反。就算刷洗過的鞋子也得拿到檢驗燈下照，這就是為什麼只要戶外裝備塞在托運行李最底層，走申報通道反而更久。方便打開行李箱讓我檢查一下鞋底紋路嗎？",
+              "cloze_words": [
+                "Yeah nah",
+                "inspection lamp",
+                "check the treads"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "B",
+              "text": "Fair call—I'll give it a crack and dig them out without spilling my cables everywhere. There you go, spotless soles, and the coffee tin is factory-sealed. Wait, why is that little beagle sitting right next to the trench coat I borrowed from my colleague back in Melbourne?",
+              "zh": "有道理——我試著把它們挖出來，希望線材別灑滿地。給你，鞋底一塵不染，咖啡罐也是原廠密封的。等等，那隻小比格犬怎麼一屁股坐到我跟墨爾本同事借來的風衣旁邊？",
+              "cloze_words": [
+                "give it a crack",
+                "spotless soles",
+                "trench coat"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "A",
+              "text": "Good catch, buddy—looks like there's something organic in the left pocket. Oh, dear: a squashed packet of dried orange peel and a wooden coaster. Since it's undeclared fruit material in a coat whose owner isn't even on this flight, I'll have to write up an infringement form, which means your nine o'clock meeting might be in trouble.",
+              "zh": "抓得好，夥伴——左邊口袋好像有有機物。喔天哪：一包壓扁的乾橘子皮和一個木頭杯墊。因為這屬於未申報的水果類物品，而且外套主人甚至不在這班機上，我得幫你開一張違規處理單，看來你九點的會議可能有點危險了。",
+              "cloze_words": [
+                "organic",
+                "undeclared fruit material",
+                "infringement form"
+              ]
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Auckland Airport Biosecurity Inspection — Key Details",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Pippa declared a tin of roasted coffee and a pair of ",
+                "blank_answer": "hiking boots",
+                "accepted_variants": [
+                  "new hiking boots",
+                  "brand-new hiking boots"
+                ],
+                "suffix": " hoping for a quick clearance.",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Mateo explains that even clean footwear must be checked under the ",
+                "blank_answer": "inspection lamp",
+                "accepted_variants": [
+                  "lamp"
+                ],
+                "suffix": " before passengers can leave.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "Pippa tries to unpack her boots carefully without spilling her ",
+                "blank_answer": "cables",
+                "accepted_variants": [],
+                "suffix": " across the counter.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "The detector dog alerts on ",
+                "blank_answer": "dried orange peel",
+                "accepted_variants": [
+                  "orange peel"
+                ],
+                "suffix": " hidden inside the borrowed coat's left pocket.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Pippa's plan to save time in the declaration lane backfire?",
+              "options": [
+                "Her coffee tin had already been opened before the flight.",
+                "Declared outdoor footwear still requires a manual lamp check, and hers was packed at the bottom.",
+                "She forgot to fill out her arrival card on the plane.",
+                "The biosecurity counter was closed until nine o'clock."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "Where did the trench coat come from?",
+              "options": [
+                "Pippa bought it at Melbourne Airport before boarding.",
+                "It belonged to a client she was meeting in Auckland.",
+                "She picked up the wrong coat from the overhead bin.",
+                "She borrowed it from a colleague who was not on the flight."
+              ],
+              "answerIndex": 3,
+              "answer_seg_id": "s4"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What will Mateo do next?",
+              "options": [
+                "Issue an infringement form for the undeclared orange peel.",
+                "Let Pippa leave immediately since the coat is not hers.",
+                "Confiscate her hiking boots for a full wash.",
+                "Call her colleague in Australia to confirm ownership."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "waved straight through",
+              "note_zh": "口語常用畫面片語：海關或安檢看一眼就「揮手直接放行」。台灣人常直譯成 let me pass directly，改用 get waved straight through 生動自然得多。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "Yeah nah",
+              "note_zh": "紐澳經典口語（en-NZ / en-AU）：先說 yeah 表示聽懂對方意思、再接 nah 委婉否定，整體意思就是「沒有喔／不太是那樣」，語氣比直接丟 No 客氣許多。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "which is why the declaration lane takes longer",
+              "note_zh": "G23 非限定關係子句（, which ...）直接指代前面整件事「鞋子都要照燈檢查」，把反直覺機制的因果俐落串成一句長句。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "give it a crack",
+              "note_zh": "澳洲與紐西蘭常見口語（en-AU / en-NZ），意思是「試試看、動手搞搞看」，等同於日常平替 give it a try，語氣輕鬆不緊繃。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "a coat whose owner isn't even on this flight",
+              "note_zh": "G23 所有格關係代名詞 whose（其主人不在這班機上）精準壓縮人物歸屬，避免拆成兩句囉嗦的短句，口說與寫作都極實用。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "Yeah nah",
+              "meaning_zh": "嗯，不太是那樣（委婉否定）",
+              "tone_tag": "紐澳日常口語專用",
+              "plain_alt": "Actually, not really",
+              "prompt_en": "Does the shuttle bus stop right outside the ferry terminal?",
+              "prompt_zh": "接駁公車會直接停在渡輪碼頭正門口嗎？",
+              "reply_en": "Yeah nah, it drops you two blocks up because of the roadworks.",
+              "reply_zh": "喔沒有耶，因為前面施工，它會在兩個街口外放你下車。"
+            },
+            {
+              "phrase": "give it a crack",
+              "meaning_zh": "試試看、挑戰看看",
+              "tone_tag": "紐澳口語，輕鬆友善",
+              "plain_alt": "give it a try",
+              "prompt_en": "The latch on the overhead locker is a bit stiff.",
+              "prompt_zh": "上方置物櫃的扣鎖有點緊。",
+              "reply_en": "No drama, I'll give it a crack with both hands.",
+              "reply_zh": "沒事，我雙手一起來開開看。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "check the treads",
+              "sound_hint": "/tʃɪk ðə trɪdz/",
+              "tip_zh": "紐西蘭 en-NZ 著名的短母音上移（short-e raising）會讓 check 與 treads 的 /ɛ/ 聽起來偏近 /ɪ/，初次聽紐西蘭口音常把 check 誤聽成 chick。"
+            },
+            {
+              "phrase": "give it a crack",
+              "sound_hint": "/ˈɡɪvɪɾə kræk/",
+              "tip_zh": "澳洲 en-AU 口語裡 give it a 三字連成一氣，it 的 t 弱化成輕彈音 /ɾ/，a 縮成 /ə/，整串飛快滑過，重音只落在 give 和 crack 上。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Yeah nah, it actually works the opposite way here.",
+              "explanation_zh": "海關人員用紐西蘭口語委婉打破顧問的常識預期，揭開「誠實申報反而更耗時」的反直覺機制。"
+            },
+            {
+              "signal": "Wait, why is that little beagle sitting right next to the trench coat",
+              "explanation_zh": "眼看鞋子和咖啡豆都過關了，檢疫犬突然在借來的外套旁坐下，急轉進入荒謬烏龍反轉。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261229_1",
+        "savedAt": "2026-12-29",
+        "title": "Quiet Lawn or Step-Free Path: Caught Between Two Neighbours in London",
+        "_examLong": false,
+        "track": "無標準答案的社會／倫理兩難",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "週日傍晚，倫敦北區老宅餐桌，桌上攤著明天要送交區議會的社區綠地改建意見表。",
+            "roles": "Kieran（68歲，退休父親兼社區委員會義工協調人，隨性樂觀、愛用自嘲化解尷尬）vs. Tessa（29歲，成年女兒，注重細節、講話留餘地但直指盲點）。",
+            "hook": "街尾草地擬改建無障礙輪椅坡道與步道，父親夾在推輪椅鄰居與怕吵的退休老友之間想微調空間配置折衷，女兒點破這只會兩邊都得罪。",
+            "topic_hook": "倫敦老街草地擬改建無障礙步道，退休父親夾在輪椅家庭與老友之間想微調空間配置折衷，女兒直言兩邊都不領情。",
+            "tension_engine": "third_party_squeeze",
+            "resolution_type": "unresolved_dilemma"
+          },
+          "episode_title": "Quiet Lawn or Step-Free Path: Caught Between Two Neighbours in London",
+          "level": "B2",
+          "est_minutes": 8,
+          "grammar_ids": [
+            "G19"
+          ],
+          "review_hits": [
+            "tweak"
+          ],
+          "target_words": [
+            "accessible",
+            "feasible",
+            "alienate"
+          ],
+          "core_idiom": "take it on board",
+          "bonus_idioms": [
+            {
+              "phrase": "popped over",
+              "zh": "（英式口語）順道過來串門子"
+            },
+            {
+              "phrase": "drew the short straw",
+              "zh": "（英式常見慣用語）抽到下下籤、接了吃力不討好的差事"
+            }
+          ],
+          "speakers": {
+            "A": {
+              "name": "Kieran",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            },
+            "B": {
+              "name": "Tessa",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "I've drafted a polite compromise for tomorrow's council form—keep half the lawn untouched and put the ramp by the gate.",
+              "zh": "我幫明天的區議會意見表擬了個客氣的折衷案——保留一半草地不動，坡道設在大門口旁。",
+              "emotion_zh": "樂觀自認想出好點子",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "If the council had consulted both ends of the street earlier, you wouldn't be stuck playing referee now, Dad.",
+              "zh": "爸，如果區議會當初早點徵詢街頭街尾兩邊的意見，你現在就不用卡在中間當和事佬了。",
+              "emotion_zh": "替父親抱屈又務實無奈",
+              "acting_cue_zh": "語速平穩，重音放在 earlier 與 referee，語氣帶點嘆氣。",
+              "l2_anti_literal_hint": "別把「夾在中間當和事佬」直譯成 be a peacemaker in the middle！母語者說 stuck playing referee，畫面感立刻出來，順便練到 G19 過去假設配現在結果的混搭句。"
+            },
+            {
+              "speaker": "A",
+              "en": "Fair point, though someone had to coordinate it, and I clearly drew the short straw when Arthur popped over for tea.",
+              "zh": "說得沒錯，但總得有人協調嘛，Arthur 上次順道過來喝茶時，明顯就是我抽到這支下下籤。",
+              "emotion_zh": "低調自嘲、苦笑聳肩",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "The trouble is, a half-lawn plan isn't even feasible. Mrs. Patel needs a full step-free path to make the garden genuinely accessible.",
+              "zh": "問題是，切一半草地的方案根本不可行。Patel 太太需要一整條無階梯步道，這座小公園才算真正無障礙。",
+              "emotion_zh": "冷靜點出硬限制",
+              "acting_cue_zh": "在 feasible 與 accessible 放慢加重，語氣客氣但堅定。",
+              "l2_anti_literal_hint": "別直譯成 can't be done！討論計畫在空間或規定上行不行得通，用 isn't feasible 簡潔專業；「無障礙」道地說法是 step-free 或 accessible，別硬翻成 no barrier。"
+            },
+            {
+              "speaker": "A",
+              "en": "Right, but if the diggers move in, Arthur and his walking group lose the only quiet patch on the street. Surely they'll meet halfway?",
+              "zh": "沒錯，但怪手一開進來，Arthur 跟他的散步老友就沒了這條街唯一安靜的草地。他們總願意各退一步吧？",
+              "emotion_zh": "帶著客氣反問表達猶豫",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "I wish there were a neat middle ground, Dad, because trying to tweak the layout to please everyone will only alienate both sides.",
+              "zh": "爸，我也希望有漂亮的折衷方案，但想靠微調空間配置來兩邊討好，只會把兩派鄰居都得罪光。",
+              "emotion_zh": "溫和卻不留幻想地直言",
+              "acting_cue_zh": "開頭放軟語氣，尾段 alienate both sides 吐字清楚。",
+              "l2_anti_literal_hint": "別把「我也希望有好辦法」直譯成 I hope there is a good way！面對現實中不存在的理想解，用 G19 的 I wish there were ...；「得罪雙方」用 alienate both sides 精準不失禮。"
+            },
+            {
+              "speaker": "A",
+              "en": "So whichever box I tick tonight, half the street will cross the road when they see me coming tomorrow.",
+              "zh": "所以今晚不管我勾哪一格，明天出門大概都會有一半鄰居看到我就繞道走。",
+              "emotion_zh": "無奈苦笑、看清僵局",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Honestly, both groups have a fair case. I'd take it on board, sleep on it, and accept that nobody's walking away thrilled.",
+              "zh": "老實說，兩邊講的都有道理。我會把兩邊的意見都聽進去、睡一覺再決定，然後接受這件事本來就沒辦法讓所有人都開心。",
+              "emotion_zh": "理性收束、承認無解",
+              "acting_cue_zh": "take it on board 語氣平實沉穩，尾句略微降調留下餘韻。",
+              "l2_anti_literal_hint": "英式職場與日常常見慣用語 take it on board 指「把建議認真聽進去納入考量」，比 accept your opinion 更自然；別直譯成 put it on the boat 喔！"
+            }
+          ],
+          "episode_summary": "倫敦老街草地改建無障礙步道引發兩派鄰居對立，擔任協調人的退休父親想微調配置折衷，女兒直言兩邊都有理卻無法兼顧，意見表只能懸而未決。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Well, at least the kettle doesn't hold a grudge—fancy a cuppa while this form stares at me?",
+            "zh": "好吧，至少熱水壺不會記仇——這張表盯著我看的時候，要來杯茶嗎？"
+          }
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261229_1": {
+      "_angle_card": {
+        "tension": "高溫長跑後半段，身體同時要幫肌肉供氧又要靠皮膚散熱，消化道血流被迫大幅縮減，讓跑者在繼續補碳水引發胃絞痛、或停補導致後半程掉速之間陷入零和抉擇。",
+        "tone": "冷靜寫實、帶著運動生理拆解視角的雜誌深度專欄",
+        "topic_hook": "高溫長跑後半段，血液被抽去散熱與供肌，跑者得在繼續吞膠引發胃絞痛，或停補保腸胃卻掉速之間二選一。",
+        "tension_engine": "forced_choice",
+        "resolution_type": "partial_damage_control"
+      },
+      "title": "Gut or Legs: The Heat-Day Trade-Off Endurance Runners Cannot Outrun",
+      "track": "DAILY",
+      "level": "B2",
+      "est_minutes": 11,
+      "register_tone": "Crisp magazine-style physiology feature, analytical yet grounded",
+      "grammar_ids": [
+        "G19"
+      ],
+      "review_hits": [
+        "flaw",
+        "seep"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Halfway through a humid summer marathon,",
+            "an experienced runner faces a quiet biological conflict",
+            "that no amount of grit can erase."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在悶熱夏季馬拉松的中途 / 一名有經驗的跑者面臨一場安靜的生理衝突 / 沒有任何毅力能抹除它。",
+          "nat_zh": "悶熱夏季馬拉松跑到一半時，再有經驗的跑者都會遇到一場靠硬撐也解決不了的生理拉鋸。",
+          "g": [
+            "G09"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "As core body temperature climbs,",
+            "the circulatory system diverts blood toward working leg muscles",
+            "and outward to the skin for cooling."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "隨著核心體溫攀升 / 循環系統將血液分流到運作中的腿部肌肉 / 以及向外送往皮膚來散熱。",
+          "nat_zh": "隨著核心體溫升高，循環系統會把血液調往正在發力的腿部肌肉，同時送到皮膚表層幫助散熱。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Because total blood volume is fixed,",
+            "the digestive tract pays the immediate price",
+            "by losing a large share of its usual supply."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "因為總血量是固定的 / 消化道付出立即的代價 / 透過失去很大一部分它平常的供應。",
+          "nat_zh": "由於人體總血量固定，消化道首當其衝，原本流向腸胃的血液被迫大幅縮減。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "If the body could fuel both the gut and the legs at full capacity,",
+            "hot-weather racing would feel far less unforgiving."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "如果身體能同時全速供應腸胃與雙腿 / 酷熱天氣的比賽就會感覺沒那麼無情。",
+          "nat_zh": "如果身體能同時滿載供應腸胃和雙腿，高溫賽事就不會這麼殘酷了。",
+          "g": [
+            "G19"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "That sudden drop in digestive blood flow",
+            "turns routine mid-race nutrition",
+            "into a blunt zero-sum choice."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "消化道血流的突然驟降 / 把例行的賽中補給 / 變成一個赤裸的零和選擇。",
+          "nat_zh": "消化道血流一驟降，原本例行的賽中補給立刻變成赤裸裸的二選一。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Keep swallowing concentrated carbohydrate gels on schedule,",
+            "and the slowed stomach struggles to empty them,",
+            "triggering sharp cramps and waves of nausea."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "照表繼續吞下高濃度碳水能量膠 / 變慢的胃就很難排空它們 / 引發劇烈絞痛與陣陣噁心。",
+          "nat_zh": "照原定計畫繼續吞高濃度能量膠，蠕動變慢的胃根本消化不了，隨之而來的就是劇烈絞痛與陣陣反胃。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Skip those gels to calm the stomach,",
+            "however, and muscle glycogen begins to deplete rapidly,",
+            "forcing pace to collapse long before the finish."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "跳過那些能量膠來安撫胃部 / 然而肌肉肝醣就開始快速耗盡 / 迫使配速在終點前老早就崩盤。",
+          "nat_zh": "但要是為了保住腸胃而停吃能量膠，肌肉肝醣又會迅速見底，離終點還很遠配速就會直接掉下去。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At thirty kilometres under direct sun,",
+            "even a thirty-gram packet of sweet syrup",
+            "can sit in the stomach like wet cement."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在烈日直曬的三十公里處 / 就連一包三十克的甜糖漿 / 都可能像濕水泥一樣卡在胃裡。",
+          "nat_zh": "在烈日直曬的三十公里處，就算只是小小一包三十克的甜味能量膠，都可能像濕水泥一樣死死壓在胃裡。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Neither option protects the original goal time,",
+            "and hesitation only lets fatigue seep deeper into the stride."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "兩個選項都保不住原本的目標時間 / 而猶豫只會讓疲勞滲進步伐更深處。",
+          "nat_zh": "選哪一邊都保不住原本的目標成績，猶豫不決只會讓疲憊更深地滲進每一步。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Looking back at a rough race,",
+            "many athletes spot the same preparation flaw",
+            "in their training logs."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "回顧一場艱難的比賽 / 許多選手發現同樣的備戰漏洞 / 在他們的訓練紀錄裡。",
+          "nat_zh": "賽後回頭檢討慘痛經驗時，許多選手都在訓練日誌裡看到同一個備戰盲點。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "They tested shoes, pacing watches, and hydration vests,",
+            "yet rarely practiced digesting thick sugar mixtures",
+            "while running at high heat and heart rate."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "他們測試了跑鞋、配速錶與水袋背心 / 卻很少練習消化濃稠的糖分混合液 / 在高溫與高心率下奔跑時。",
+          "nat_zh": "他們反覆測試跑鞋、配速錶和水袋背心，卻很少在高溫、高心率的狀態下練習消化濃稠的糖膠。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Because cool morning workouts rarely stress the gut,",
+            "a fuelling plan that felt effortless in spring",
+            "can fail abruptly once summer humidity arrives."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "因為涼爽的晨間訓練很少給腸胃帶來壓力 / 一套在春天感覺毫不費力的補給計畫 / 一旦夏季濕氣到來就可能突然失靈。",
+          "nat_zh": "由於涼爽的晨跑幾乎不會給腸胃帶來負擔，春天練起來毫不費力的補給計畫，一碰上夏季悶熱就可能瞬間失靈。",
+          "g": [
+            "G06",
+            "G09"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Had they rehearsed taking smaller, diluted doses during warm long runs,",
+            "their stomachs might have handled the race-day load with less distress."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "如果他們曾在悶熱長跑中演練攝取較小份且稀釋過的劑量 / 他們的胃或許就能在比賽日以較少不適承受負荷。",
+          "nat_zh": "如果他們平時就在悶熱的長距離訓練中演練過小口稀釋補給，比賽當天腸胃承受負荷時或許就不會這麼痛苦。",
+          "g": [
+            "G19"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Even more commonly, runners later wish",
+            "they had eased off their target pace",
+            "at the first hint of stomach tightness."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "更常見的是跑者事後希望 / 他們當時有放慢目標配速 / 在胃部發緊的第一個徵兆出現時。",
+          "nat_zh": "更常見的後悔，則是跑者賽後才希望自己在胃部剛開始發緊的那一刻，就先主動降速。",
+          "g": [
+            "G19"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Once race-day distress starts,",
+            "sports dietitians admit there is no miracle fix",
+            "that restores both comfort and top speed."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "一旦比賽日的不適開始 / 運動營養師承認沒有神奇解方 / 能同時恢復舒適度與最高速度。",
+          "nat_zh": "運動營養師坦言，比賽當天一旦開始反胃，根本沒有能同時兼顧舒服與全速前進的特效藥。",
+          "g": [
+            "G09"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Instead, seasoned racers shift immediately",
+            "from chasing a personal record",
+            "to limiting the damage."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "取而代之的是資深跑者會立刻轉向 / 從追逐個人最佳紀錄 / 轉為控制損害。",
+          "nat_zh": "相反地，資深跑者會立刻調整心態，從拼個人最佳成績切換成先止血。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "They deliberately drop ten to fifteen seconds per kilometre,",
+            "wash down half a gel with plain water,",
+            "and pour cups of cold water over their neck and wrists."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "他們刻意每公里放慢十到十五秒 / 用白開水配著吞下半包能量膠 / 並把整杯冷水倒在脖子與手腕上。",
+          "nat_zh": "他們會刻意把每公里配速放慢十到十五秒、拿白開水配著喝半包能量膠，再把整杯冷水淋在脖子和手腕降溫。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Lowering heart rate even slightly returns a modest trickle of blood to the gut,",
+            "just enough to process simple fluids without triggering another cramp."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "哪怕只是稍微降低心率也能讓一小股血液回流腸胃 / 剛好足以處理單純液體而不引發另一次絞痛。",
+          "nat_zh": "哪怕只是稍微把心率降下來，都能讓一小股血液回流腸胃，剛好足以消化簡單液體而不至於再度絞痛。",
+          "g": [
+            "G12"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Accepting a finish five minutes slower stings,",
+            "yet it usually beats watching the final ten kilometres dissolve",
+            "into a cramped walk to the medical tent."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "接受慢五分鐘完賽很刺痛 / 但通常勝過眼睜睜看著最後十公里瓦解 / 變成一場抽筋走向醫療帳篷的步行。",
+          "nat_zh": "接受比原定慢五分鐘完賽雖然很不甘心，但總比最後十公里抽筋走到醫療站好得多。",
+          "g": [
+            "G12"
+          ]
+        }
+      ],
+      "summary_zh": "高溫長跑時血液大量分流至肌肉與皮膚，導致消化道缺血，跑者面臨吞膠絞痛或停補掉速的零和選擇；資深跑者會及早降速並稀釋補給來止血，以小幅讓步換取順利完賽。",
+      "highlights": [
+        {
+          "expr": "diverts blood toward",
+          "lemma": "divert",
+          "pos": "v.",
+          "zh": "將血液分流至",
+          "collocation": "divert blood / resources toward",
+          "casual_alt": "sends blood to",
+          "reason_badge": "生理與資源調度精準動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人常直譯成 move blood to，聽起來像搬重物；divert 精準點出「從原本路線改道分流」的畫面，在生理科普與預算分配文章都很常見，日常口語則可用 send ... away from。",
+          "roles": [
+            "blocker",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "zero-sum choice",
+          "lemma": "zero-sum",
+          "pos": "adj.",
+          "zh": "零和選擇（顧此失彼）",
+          "collocation": "a zero-sum choice / game",
+          "casual_alt": "an either-or trade-off",
+          "reason_badge": "精準概括取捨張力",
+          "grammar_node_id": null,
+          "why_used_zh": "別直譯成 win-lose choice！母語者用 zero-sum 形容「總量固定、多拿一邊就必扣另一邊」的硬約束，常見於經濟、體育與政策評論，口語平替可說 an either-or trade-off。",
+          "roles": [
+            "curated",
+            "glossary"
+          ]
+        },
+        {
+          "expr": "waves of nausea",
+          "lemma": "nausea",
+          "pos": "n.",
+          "zh": "陣陣噁心反胃",
+          "collocation": "waves of nausea",
+          "casual_alt": "feeling sick in waves",
+          "reason_badge": "道地身體不適搭配詞",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人常寫 very want to vomit，既不自然又過於直白；英文用不可數名詞 nausea 搭配 waves of，生動描寫一陣一陣湧上來的反胃感，口語平替是 feel sick to my stomach。",
+          "roles": [
+            "blocker",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "deplete rapidly",
+          "lemma": "deplete",
+          "pos": "v.",
+          "zh": "快速耗盡",
+          "collocation": "deplete glycogen / reserves",
+          "casual_alt": "run low fast",
+          "reason_badge": "能源與庫存消耗書面動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "別只會用 use up！deplete 專門指儲備、體力或資源被逐步掏空見底，屬偏正式書面語氣；日常聊天時改用 run low 或 burn through 會更自然。",
+          "roles": [
+            "curated",
+            "glossary"
+          ]
+        },
+        {
+          "expr": "Had they rehearsed",
+          "lemma": "rehearse",
+          "pos": "v.",
+          "zh": "若當時曾演練過（倒裝假設）",
+          "collocation": "Had + S + p.p., S + might have p.p.",
+          "casual_alt": "If they had practiced",
+          "reason_badge": "G19 省略 If 倒裝假設",
+          "grammar_node_id": "G19",
+          "why_used_zh": "這句省略 If 並把助動詞 Had 提到主詞前，專門回顧「過去沒做到的事」；書面評論用起來俐落有層次，日常對話則直接講 If they'd practiced 就好，避免太正式。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "eased off",
+          "lemma": "ease off",
+          "pos": "phr. v.",
+          "zh": "放緩、減輕力道",
+          "collocation": "ease off the pace / pressure",
+          "casual_alt": "slowed down a bit",
+          "reason_badge": "精準表達漸進減速",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人常只用 slow down，但 ease off 多了一層「把繃緊的油門或配速稍微鬆開」的細膩手感，常用在運動配速、工作壓力或雨勢減弱，口語平替是 back off a little。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "diluted doses",
+          "lemma": "dilute",
+          "pos": "v.",
+          "zh": "稀釋過的劑量",
+          "collocation": "diluted solution / doses",
+          "casual_alt": "watered-down amounts",
+          "reason_badge": "精準區分稀釋與溶解",
+          "grammar_node_id": null,
+          "why_used_zh": "dilute 是把原本濃稠的液體或凝膠加水變淡，別和「固體溶進水裡」的 dissolve 搞混；日常口語形容飲料被加水變淡常說 watered-down。",
+          "roles": [
+            "blocker",
+            "glossary"
+          ]
+        },
+        {
+          "expr": "limiting the damage",
+          "lemma": "limit the damage",
+          "pos": "phr.",
+          "zh": "控制損害、及早止血",
+          "collocation": "limit the damage",
+          "casual_alt": "keep things from getting worse",
+          "reason_badge": "策略止損地道說法",
+          "grammar_node_id": null,
+          "why_used_zh": "別把「止血」直譯成 stop bleeding！英文談賽事、專案或危機處理時的及早止損，母語者常用 limit the damage 或 cut your losses，語氣務實俐落。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果在重要比賽或截止日前發現身體或進度出狀況，你會選擇硬拼原目標，還是及早降速止血？為什麼？",
+      "read_to_speak_starter": "Honestly, I'd rather [先做的止血動作] early than [硬撐可能導致的後果], because [具體原因].",
+      "read_to_speak_anti_literal_zh": "別把「止血」直譯成 stop bleeding！英文講控制損害或及早止損，自然用法是 limit the damage 或 cut my losses，聽起來才像母語者在談策略。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I'd back off early before things get ugly. Finishing a bit slower beats burning out completely.",
+          "moves": [
+            "直覺選擇",
+            "代價比較"
+          ]
+        },
+        "exam": {
+          "en": "Although slowing down early feels frustrating, I prefer to limit the damage before physical strain escalates. If an athlete pushes through early distress, energy reserves deplete rapidly, turning a manageable setback into an avoidable withdrawal.",
+          "used_collocations": [
+            "limit the damage",
+            "deplete rapidly"
+          ],
+          "moves": [
+            "讓步",
+            "核心觀點",
+            "機制與後果"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why does a runner's digestive system struggle during a hot marathon?",
+          "options": [
+            "Total blood volume drops sharply from dehydration in the first kilometre.",
+            "The body redirects blood away from the gut to support muscles and skin cooling.",
+            "Carbohydrate gels harden inside the stomach when mixed with cold water.",
+            "Runners usually forget to bring hydration vests on humid days."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 1,
+          "evidence_quote": "the circulatory system diverts blood toward working leg muscles and outward to the skin for cooling.",
+          "logic_explanation_zh": "第一段說明體溫上升時血液會被分流去腿部肌肉與皮膚散熱，消化道因而失血。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What common mistake do runners notice when reviewing their training logs after a tough race?",
+          "options": [
+            "They wore brand-new shoes without testing them first.",
+            "They drank too much plain water before the race started.",
+            "They rarely practiced digesting thick gels under high heat and heart rate.",
+            "They skipped speed workouts in the final month."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 10,
+          "evidence_quote": "rarely practiced digesting thick sugar mixtures while running at high heat and heart rate.",
+          "logic_explanation_zh": "第三段指出選手測過裝備，卻很少在高溫高心率下練習消化濃稠糖膠。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "How do experienced racers respond once stomach distress begins mid-race?",
+          "options": [
+            "They intentionally slow their pace and dilute smaller amounts of gel with water.",
+            "They switch to double doses of gel to finish before cramps worsen.",
+            "They stop drinking completely until the final ten kilometres.",
+            "They sprint to the nearest medical tent for a quick cure."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 16,
+          "evidence_quote": "They deliberately drop ten to fifteen seconds per kilometre, wash down half a gel with plain water",
+          "logic_explanation_zh": "第四段點出資深跑者會主動放慢配速、配白開水喝半包能量膠來止血。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 3,
+          "grammar_tag": "#非真實現在假設",
+          "formula": "If + S + could/過去式動詞, S + would + 原形動詞",
+          "core_trunk_en": "hot-weather racing would feel far less unforgiving",
+          "core_trunk_zh": "酷熱天氣的比賽就會感覺沒那麼無情",
+          "sentence_evolution": {
+            "basic_version": "The body cannot supply both the gut and the legs fully, so hot races are very hard.",
+            "mid_version": "If the body could supply both the gut and the legs at full capacity, hot races would be much easier.",
+            "upgrade_steps_zh": [
+              "① 把事實因果改寫成 If + could 與 would 的第二類假設語氣",
+              "② 用 fuel 取代 supply、以 far less unforgiving 提升評論張力"
+            ],
+            "word_order_restore_zh": "先拋出與現況相反的條件，再用 would 帶出假設結果。"
+          },
+          "chunks": [
+            {
+              "en": "If the body could fuel both the gut and the legs at full capacity,",
+              "zh": "如果身體能同時滿載供應腸胃與雙腿，",
+              "role": "connector"
+            },
+            {
+              "en": "hot-weather racing would feel",
+              "zh": "酷熱天氣的比賽就會感覺",
+              "role": "core"
+            },
+            {
+              "en": "far less unforgiving.",
+              "zh": "沒那麼殘酷無情。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "台灣人表達「如果可以的話」常誤用 If the body can ... will ...，把不可能發生的生理假設講成真實條件；改用 could + would 立刻區分現實與假想。",
+          "anti_literal_tip_zh": "別把「很殘酷、不留情面」直譯成 very cruel！形容賽道、氣候或規則絲毫不給容錯空間，母語者愛用 unforgiving，畫面感比 hard 強得多。",
+          "grammar_tip_zh": "與現在生理事實相反的假設，條件子句用過去式或 could，主要子句配 would + 原形動詞。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "If my phone battery could last two full days, I would stop carrying a power bank.",
+              "zh": "如果我的手機電量能撐滿兩天，我就不用再帶行動電源了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 12,
+          "grammar_tag": "#倒裝過去假設",
+          "formula": "Had + S + 過去分詞, S + might/would have + 過去分詞",
+          "core_trunk_en": "their stomachs might have handled the race-day load",
+          "core_trunk_zh": "他們的胃或許就能承受比賽日的負荷",
+          "sentence_evolution": {
+            "basic_version": "They did not practice taking diluted gels in warm runs, so their stomachs struggled on race day.",
+            "mid_version": "If they had practiced taking diluted doses during warm runs, their stomachs might have handled the race load better.",
+            "upgrade_steps_zh": [
+              "① 改用與過去事實相反的第三類假設，表達事後檢討的遺憾",
+              "② 省略 If 並將 Had 倒裝至句首，換用 rehearsed 與 with less distress"
+            ],
+            "word_order_restore_zh": "將 Had 提至句首直接等於 If they had，語氣更凝練。"
+          },
+          "chunks": [
+            {
+              "en": "Had they rehearsed taking smaller, diluted doses during warm long runs,",
+              "zh": "如果他們曾在悶熱長跑中演練小口稀釋補給，",
+              "role": "connector"
+            },
+            {
+              "en": "their stomachs might have handled the race-day load",
+              "zh": "他們的胃或許就能承受比賽日的負荷",
+              "role": "core"
+            },
+            {
+              "en": "with less distress.",
+              "zh": "而沒那麼不舒服。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "台灣人寫過去假設常漏掉主要子句的 have 或把時態退回現在式；Had + S + p.p. 配 might have p.p. 是標準書面檢討結構，口語則改用 If they'd practiced。",
+          "anti_literal_tip_zh": "別直譯成 handle the burden with less uncomfortable！英文講身體或系統承受負荷，用 handle the load 配名詞 distress 最精簡道地。",
+          "grammar_tip_zh": "與過去事實相反的假設句可省略 If 並把 Had 倒裝到主詞前，主要子句以 would/might/could have + p.p. 呼應。",
+          "portable_examples": [
+            {
+              "scene": "旅行",
+              "en": "Had we booked the ferry a week earlier, we might have avoided the long standby line.",
+              "zh": "如果我們早一週訂渡輪，或許就能避開長長的候補隊伍了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 13,
+          "grammar_tag": "#Wish過去遺憾",
+          "formula": "S + wish + (that) + S + had + 過去分詞",
+          "core_trunk_en": "runners later wish they had eased off their target pace",
+          "core_trunk_zh": "跑者事後希望當時有放慢目標配速",
+          "sentence_evolution": {
+            "basic_version": "Runners regret that they did not slow down when their stomachs first felt tight.",
+            "mid_version": "Even more commonly, runners later wish they had slowed down when their stomachs first felt tight.",
+            "upgrade_steps_zh": [
+              "① 以 wish + 過去完成式取代 regret that，直擊「早知道就…」的語氣",
+              "② 將 slowed down 換成片語動詞 eased off，並以名詞片語精簡時間子句"
+            ],
+            "word_order_restore_zh": "中文「早知道就先降速」，英文直接用 wish + had p.p. 呈現。"
+          },
+          "chunks": [
+            {
+              "en": "Even more commonly, runners later wish",
+              "zh": "更常見的是，跑者事後希望",
+              "role": "core"
+            },
+            {
+              "en": "they had eased off their target pace",
+              "zh": "他們當時有放緩目標配速",
+              "role": "modifier"
+            },
+            {
+              "en": "at the first hint of stomach tightness.",
+              "zh": "在胃部剛開始發緊的第一刻。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "台灣人講「早知道當時就…」常誤用 wish they slowed down（這是對現在的願望）；後悔已經發生的過去選擇，wish 後面必須退一格用過去完成式 had + p.p.。",
+          "anti_literal_tip_zh": "別把「剛開始有一點不舒服跡象時」直譯成 when the first sign appeared！用介係詞片語 at the first hint of + 名詞，簡潔又非常有母語感。",
+          "grammar_tip_zh": "wish 後接過去完成式（had + p.p.）表示對「過去已發生的事」感到遺憾或懊悔。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "I wish I had packed a light jacket at the first hint of wind.",
+              "zh": "早知道剛起風時就帶件薄外套了。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 3,
+          "prompt_zh": "如果身體能同時滿載供應腸胃和雙腿，高溫賽事就不會這麼殘酷了。",
+          "scaffold_en": "If the body could ___ both the gut and the legs ___, hot-weather racing would feel ___.",
+          "answer_en": "If the body could fuel both the gut and the legs at full capacity, hot-weather racing would feel far less unforgiving.",
+          "key_chunks": [
+            "fuel",
+            "at full capacity",
+            "far less unforgiving"
+          ],
+          "grammar_id": "G19",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 13,
+          "prompt_zh": "更常見的後悔，則是跑者賽後才希望自己在胃部剛開始發緊的那一刻，就先主動降速。",
+          "scaffold_en": "Even more commonly, runners later wish they ___ their target pace ___ stomach tightness.",
+          "answer_en": "Even more commonly, runners later wish they had eased off their target pace at the first hint of stomach tightness.",
+          "key_chunks": [
+            "had eased off",
+            "at the first hint of"
+          ],
+          "grammar_id": "G19",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 15,
+          "prompt_zh": "相反地，資深跑者會立刻調整心態，從拼個人最佳成績切換成先止血。",
+          "scaffold_en": null,
+          "answer_en": "Instead, seasoned racers shift immediately from chasing a personal record to limiting the damage.",
+          "key_chunks": [
+            "shift immediately",
+            "chasing a personal record",
+            "limiting the damage"
+          ],
+          "grammar_id": "G19",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Halfway through a humid summer marathon, an experienced runner faces a quiet biological conflict that no amount of grit can erase. As core body temperature climbs, the circulatory system diverts blood toward working leg muscles and outward to the skin for cooling. Because total blood volume is fixed, the digestive tract pays the immediate price by losing a large share of its usual supply. If the body could fuel both the gut and the legs at full capacity, hot-weather racing would feel far less unforgiving.",
+          "zh": "悶熱夏季馬拉松跑到一半時，再有經驗的跑者都會遇到一場靠硬撐也解決不了的生理拉鋸。隨著核心體溫升高，循環系統會把血液調往正在發力的腿部肌肉，同時送到皮膚表層幫助散熱。由於人體總血量固定，消化道首當其衝，原本流向腸胃的血液被迫大幅縮減。如果身體能同時滿載供應腸胃和雙腿，高溫賽事就不會這麼殘酷了。"
+        },
+        {
+          "p_id": "p2",
+          "text": "That sudden drop in digestive blood flow turns routine mid-race nutrition into a blunt zero-sum choice. Keep swallowing concentrated carbohydrate gels on schedule, and the slowed stomach struggles to empty them, triggering sharp cramps and waves of nausea. Skip those gels to calm the stomach, however, and muscle glycogen begins to deplete rapidly, forcing pace to collapse long before the finish. At thirty kilometres under direct sun, even a thirty-gram packet of sweet syrup can sit in the stomach like wet cement. Neither option protects the original goal time, and hesitation only lets fatigue seep deeper into the stride.",
+          "zh": "消化道血流一驟降，原本例行的賽中補給立刻變成赤裸裸的二選一。照原定計畫繼續吞高濃度能量膠，蠕動變慢的胃根本消化不了，隨之而來的就是劇烈絞痛與陣陣反胃。但要是為了保住腸胃而停吃能量膠，肌肉肝醣又會迅速見底，離終點還很遠配速就會直接掉下去。在烈日直曬的三十公里處，就算只是小小一包三十克的甜味能量膠，都可能像濕水泥一樣死死壓在胃裡。選哪一邊都保不住原本的目標成績，猶豫不決只會讓疲憊更深地滲進每一步。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Looking back at a rough race, many athletes spot the same preparation flaw in their training logs. They tested shoes, pacing watches, and hydration vests, yet rarely practiced digesting thick sugar mixtures while running at high heat and heart rate. Because cool morning workouts rarely stress the gut, a fuelling plan that felt effortless in spring can fail abruptly once summer humidity arrives. Had they rehearsed taking smaller, diluted doses during warm long runs, their stomachs might have handled the race-day load with less distress. Even more commonly, runners later wish they had eased off their target pace at the first hint of stomach tightness.",
+          "zh": "賽後回頭檢討慘痛經驗時，許多選手都在訓練日誌裡看到同一個備戰盲點。他們反覆測試跑鞋、配速錶和水袋背心，卻很少在高溫、高心率的狀態下練習消化濃稠的糖膠。由於涼爽的晨跑幾乎不會給腸胃帶來負擔，春天練起來毫不費力的補給計畫，一碰上夏季悶熱就可能瞬間失靈。如果他們平時就在悶熱的長距離訓練中演練過小口稀釋補給，比賽當天腸胃承受負荷時或許就不會這麼痛苦。更常見的後悔，則是跑者賽後才希望自己在胃部剛開始發緊的那一刻，就先主動降速。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Once race-day distress starts, sports dietitians admit there is no miracle fix that restores both comfort and top speed. Instead, seasoned racers shift immediately from chasing a personal record to limiting the damage. They deliberately drop ten to fifteen seconds per kilometre, wash down half a gel with plain water, and pour cups of cold water over their neck and wrists. Lowering heart rate even slightly returns a modest trickle of blood to the gut, just enough to process simple fluids without triggering another cramp. Accepting a finish five minutes slower stings, yet it usually beats watching the final ten kilometres dissolve into a cramped walk to the medical tent.",
+          "zh": "運動營養師坦言，比賽當天一旦開始反胃，根本沒有能同時兼顧舒服與全速前進的特效藥。相反地，資深跑者會立刻調整心態，從拼個人最佳成績切換成先止血。他們會刻意把每公里配速放慢十到十五秒、拿白開水配著喝半包能量膠，再把整杯冷水淋在脖子和手腕降溫。哪怕只是稍微把心率降下來，都能讓一小股血液回流腸胃，剛好足以消化簡單液體而不至於再度絞痛。接受比原定慢五分鐘完賽雖然很不甘心，但總比最後十公里抽筋走到醫療站好得多。"
+        }
+      ],
+      "word_count": 399,
+      "vocab_glossary": [
+        {
+          "t": "diverts blood toward",
+          "l": "divert",
+          "pos": "v.",
+          "zh": "將血液分流至",
+          "hl": 1
+        },
+        {
+          "t": "zero-sum choice",
+          "l": "zero-sum",
+          "pos": "adj.",
+          "zh": "零和選擇（顧此失彼）",
+          "hl": 1
+        },
+        {
+          "t": "waves of nausea",
+          "l": "nausea",
+          "pos": "n.",
+          "zh": "陣陣噁心反胃",
+          "hl": 1
+        },
+        {
+          "t": "deplete rapidly",
+          "l": "deplete",
+          "pos": "v.",
+          "zh": "快速耗盡",
+          "hl": 1
+        },
+        {
+          "t": "diluted doses",
+          "l": "dilute",
+          "pos": "v.",
+          "zh": "稀釋過的劑量",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261229_2": {
+      "_angle_card": {
+        "tension": "許多人在地面從不點番茄汁，一上飛機卻偏偏點它；文章拆解機艙低頻轟鳴與極低濕度如何壓低甜鹹敏感度、反而讓鮮味更突出，不硬造衝突。",
+        "tone": "輕鬆好奇、條理分明的科普觀察，帶點冷幽默餘韻",
+        "topic_hook": "許多乘客在地面從不買番茄汁，一上飛機卻偏偏點它；機艙低頻噪音與乾燥空氣會壓低甜鹹敏感度，反而放大鮮味。",
+        "tension_engine": "no_tension",
+        "resolution_type": "dry_humor_open"
+      },
+      "title": "Why Tomato Juice Tastes Sharper Above the Clouds",
+      "track": "IELTS",
+      "level": "B2",
+      "est_minutes": 11,
+      "register_tone": "Clear IELTS-style explanatory essay with dry observational humor",
+      "grammar_ids": [
+        "G11"
+      ],
+      "review_hits": [
+        "momentum",
+        "burnout"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "On the ground,",
+            "few people walk into a supermarket",
+            "craving a chilled can of plain tomato juice."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在地面上 / 很少人走進超市 / 渴望一罐冰的純番茄汁。",
+          "nat_zh": "在地面上，很少有人會走進超市，突然很想買一罐冰的原味番茄汁。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Yet during a long-haul flight,",
+            "cabin crew routinely hand out tomato juice",
+            "at rates that surprise even frequent flyers."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而在一趟長途飛行期間 / 空服員例行發出的番茄汁 / 比例連常旅客都感到驚訝。",
+          "nat_zh": "但在長途航班上，空服員發出的番茄汁數量卻高到連常飛的旅客都覺得意外。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Ask passengers down the aisle why they picked it,",
+            "and most simply shrug and say",
+            "it just feels right on a plane."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "問走道上的乘客為何選它 / 大多數人只是聳肩說 / 在飛機上喝起來就是特別對味。",
+          "nat_zh": "問走道上的乘客為什麼點這杯，大多數人只是聳聳肩，說在飛機上喝起來就是特別對味。",
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "This sudden shift in taste",
+            "has little to do with nostalgia",
+            "or a sudden interest in vegetables."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "這種口味上的突然轉變 / 和懷舊沒什麼關係 / 或突然對蔬菜產生興趣。",
+          "nat_zh": "這種突然的口味轉變，和懷舊沒什麼關係，也不是大家上了飛機才突然想多吃蔬菜。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Instead, it reflects how the physical environment of an aircraft cabin",
+            "quietly reshapes human sensory perception."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "相反地它反映出飛機客艙的物理環境 / 如何悄悄重塑人類的感官知覺。",
+          "nat_zh": "真正的原因，是機艙內的物理環境悄悄改變了人類的味覺與感官判斷。",
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Two cabin conditions do most of the work:",
+            "extremely dry air and constant low-frequency engine noise."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "兩種機艙條件起了大部分作用 / 極度乾燥的空氣與持續的低頻引擎噪音。",
+          "nat_zh": "背後出力最大的有兩個機艙條件：極度乾燥的空氣，以及持續不斷的低頻引擎聲。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Because of the low cabin humidity,",
+            "nasal passages dry out quickly,",
+            "weakening the aroma signals that normally make food feel vivid."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "因為低機艙濕度 / 鼻腔迅速乾燥 / 削弱了平常讓食物感覺鮮明的香氣訊號。",
+          "nat_zh": "由於機艙濕度極低，鼻腔會迅速變乾，原本讓食物顯得有層次的香氣訊號也跟著變弱。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Lower cabin pressure adds another quiet barrier,",
+            "dulling taste buds further",
+            "until ordinary seasonings seem strangely muted."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "較低的機艙氣壓又加上另一層安靜的阻隔 / 進一步讓味蕾變鈍 / 直到平常的調味顯得莫名平淡。",
+          "nat_zh": "偏低的機艙氣壓又補上一層無形阻隔，讓味蕾更不敏感，平時剛好的調味吃起來竟顯得莫名清淡。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Meanwhile, although passengers stop noticing the steady roar after takeoff,",
+            "their brains still process that background sound continuously."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "同時雖然乘客起飛後就不再注意穩定的轟鳴 / 他們的大腦仍持續處理那股背景音。",
+          "nat_zh": "與此同時，雖然乘客起飛後就不太會特別去注意那股穩定的引擎轟鳴，大腦卻仍在持續處理這個背景噪音。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Food-science experiments show that loud ambient noise",
+            "can noticeably mask sweet and salty notes,",
+            "leaving familiar biscuits and pasta oddly bland."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "食品科學實驗顯示響亮的環境噪音 / 能明顯掩蓋甜與鹹的風味 / 讓熟悉的餅乾與義大利麵顯得莫名平淡。",
+          "nat_zh": "食品科學實驗顯示，偏大的環境噪音會明顯壓低甜味與鹹味的感受，讓平時熟悉的餅乾和義大利麵吃起來莫名平淡。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Umami, the deep savoury taste found in tomatoes, mushrooms, and aged cheese,",
+            "behaves quite differently under noise."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "鮮味也就是番茄、蘑菇與熟成起司中深沉的鹹鮮味 / 在噪音下的表現截然不同。",
+          "nat_zh": "但存在於番茄、蘑菇和熟成起司裡的「鮮味」，在噪音環境下的表現卻截然不同。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Despite the noisy cabin,",
+            "umami signals remain remarkably intact",
+            "and can even register as fuller and fresher."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "儘管機艙吵雜 / 鮮味訊號依然驚人地完整 / 甚至能被感知為更飽滿且更清新。",
+          "nat_zh": "儘管機艙相當吵雜，鮮味訊號卻依然維持得相當完整，甚至讓人覺得喝起來更飽滿、更爽口。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "A pinch of salt and black pepper on top",
+            "gives that natural acidity an extra lift,",
+            "waking up a palate dulled by recycled cabin air."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "灑上一小撮鹽和黑胡椒 / 幫那股天然酸度多添一層提振 / 喚醒被循環機艙空氣弄鈍的味蕾。",
+          "nat_zh": "再灑上一點鹽和黑胡椒，就能把番茄天然的酸度襯得更亮眼，瞬間喚醒被機艙乾燥空氣弄鈍的味蕾。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "In recent years, airline caterers have built quiet momentum",
+            "around this sensory quirk,",
+            "layering roasted garlic, miso, and tomato paste into in-flight sauces."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "近年來航空空廚已建立起一股安靜的動能 / 圍繞著這個感官特性 / 把烤大蒜、味噌與番茄糊層疊進機上醬汁。",
+          "nat_zh": "近年來，航空空廚順著這個感官特性默默發展出新趨勢，在機上醬汁裡疊加烤大蒜、味噌和番茄糊來提味。",
+          "g": [
+            "G13"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Even travellers battling mid-week travel burnout",
+            "often report that a cold glass of spiced tomato juice",
+            "feels more grounding than a sugary soda."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "就連對抗週間出差倦怠的旅客 / 也常回報說一杯冰的香料番茄汁 / 感覺比含糖汽水更能讓人回神。",
+          "nat_zh": "就連深受週間出差疲憊折磨的旅客，也常覺得來一杯冰的調味番茄汁比含糖汽水更能提神醒腦。",
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "The effect disappears the moment the wheels touch down",
+            "and normal humidity and quiet return."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這個效果在機輪觸地的那一刻就消失了 / 正常的濕度與安靜回來時。",
+          "nat_zh": "然而只要機輪一落地、空氣恢復正常濕度與安靜，這種魔力立刻就消失了。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "While the drink itself never changes,",
+            "its subtle earthy notes feel far heavier",
+            "in a silent kitchen at sea level."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "雖然這杯飲料本身從未改變 / 它細微的泥土草本調性卻感覺沉重得多 / 在海平面安靜的廚房裡。",
+          "nat_zh": "飲料本身明明一模一樣，但在平地安靜的廚房裡喝起來，那股細微的生青味卻顯得厚重許多。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Without the cabin hum masking its sharpness,",
+            "a glass that tasted crisp beside a window seat",
+            "suddenly resembles cold pasta sauce in a tumbler."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "少了機艙轟鳴掩蓋它的銳利感 / 一杯在靠窗座位喝起來清爽的飲料 / 突然像裝在玻璃杯裡的冷義大利麵醬。",
+          "nat_zh": "少了機艙低鳴幫忙修飾尖銳感，原本在靠窗座位喝起來爽口的一杯，回家一喝竟像玻璃杯裡裝著冷掉的義大利麵醬。",
+          "g": [
+            "G11"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "More than one passenger has bought a carton after landing,",
+            "taken a single sip at home,",
+            "and wondered what on earth seemed so irresistible three hours earlier."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "不只一位乘客落地後買了一盒 / 在家喝了一口 / 然後納悶三個小時前到底是什麼讓它看起來這麼難以抗拒。",
+          "nat_zh": "不只一位乘客落地後興沖沖買了一整盒回家，喝了一口卻滿頭問號，想不通三個小時前在天上到底在著迷什麼。",
+          "g": [
+            "G08"
+          ]
+        }
+      ],
+      "summary_zh": "飛機機艙的低濕度、低氣壓與持續低頻噪音會壓低人類對甜、鹹味的敏感度，卻讓鮮味訊號保持完整甚至更突出，這正是番茄汁在萬尺高空特別受歡迎、落地後卻瞬間失色之因。",
+      "highlights": [
+        {
+          "expr": "During a long-haul flight",
+          "lemma": "long-haul",
+          "pos": "adj.",
+          "zh": "在長途飛行期間",
+          "collocation": "during + 名詞片語（長途航班）",
+          "casual_alt": "on a long flight",
+          "reason_badge": "G11 介係詞配名詞片語",
+          "grammar_node_id": "G11",
+          "why_used_zh": "台灣人常把 during 和 while 搞混，寫出 during we fly；during 是介係詞，後面只能接名詞片語（如 a long-haul flight），若要接完整子句必須換成 while。",
+          "roles": [
+            "curated",
+            "collocation"
+          ]
+        },
+        {
+          "expr": "Because of the low cabin humidity",
+          "lemma": "humidity",
+          "pos": "n.",
+          "zh": "由於機艙濕度偏低",
+          "collocation": "because of + 名詞片語",
+          "casual_alt": "since the cabin air is so dry",
+          "reason_badge": "G11 介係詞片語表原因",
+          "grammar_node_id": "G11",
+          "why_used_zh": "許多人常不小心寫成 because the low humidity（漏掉 of）或 because of the air is dry；because of 後面只能放名詞片語，想寫完整主詞＋動詞時要改用 because 或 since。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "mask sweet and salty notes",
+          "lemma": "mask",
+          "pos": "v.",
+          "zh": "掩蓋甜鹹風味層次",
+          "collocation": "mask a flavour / odour / symptom",
+          "casual_alt": "hide the sweet and salty taste",
+          "reason_badge": "感官與醫學常用動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "別直譯成 cover the taste！英文形容噪音、香料或藥物把某種味道或症狀「遮蔽蓋過去」，最道地的動詞就是 mask，口語平替則可用 hide 或 drown out。",
+          "roles": [
+            "blocker",
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "oddly bland",
+          "lemma": "bland",
+          "pos": "adj.",
+          "zh": "莫名平淡無味",
+          "collocation": "taste bland / bland food",
+          "casual_alt": "pretty tasteless",
+          "reason_badge": "形容食物索然無味",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人常說 no taste 或 very light，但 light 在英文偏向「清爽少油」，要表達食物平淡、提不起勁的無聊味道，用 bland 最精準，口語也常說 flat 或 tasteless。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "Despite the noisy cabin",
+          "lemma": "despite",
+          "pos": "prep.",
+          "zh": "儘管機艙吵雜",
+          "collocation": "despite + 名詞／V-ing",
+          "casual_alt": "even though the cabin is loud",
+          "reason_badge": "G11 讓步介係詞零 of 陷阱",
+          "grammar_node_id": "G11",
+          "why_used_zh": "台灣學習者最常把 despite 和 in spite of 混在一起寫成 despite of！記住 despite 本身就是介係詞，後面直接接名詞片語，絕不加 of，也不可直接接完整子句。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "remain remarkably intact",
+          "lemma": "intact",
+          "pos": "adj.",
+          "zh": "維持得相當完整未受損",
+          "collocation": "remain intact",
+          "casual_alt": "stay pretty much the same",
+          "reason_badge": "科普常見精準形容詞",
+          "grammar_node_id": null,
+          "why_used_zh": "形容訊號、建築或結構歷經干擾仍「完好無缺」，用 remain intact 比 keep complete 自然得多，在學術閱讀與新聞中常見，口語平替可用 stay untouched。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "subtle earthy notes",
+          "lemma": "subtle",
+          "pos": "adj.",
+          "zh": "細微的草本泥土調性",
+          "collocation": "subtle difference / note / hint",
+          "casual_alt": "slight background taste",
+          "reason_badge": "感官細微差異常用字",
+          "grammar_node_id": null,
+          "why_used_zh": "注意 subtle 裡的 b 不發音！台灣人常直譯成 small difference，但形容味道、語氣或表情那種「淡淡的、要細品才察覺」的層次，用 subtle 最傳神。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "你有沒有過「換了一個環境，原本普通或討厭的食物突然變好吃（或變難吃）」的經驗？你覺得環境因素對味覺影響有多大？",
+      "read_to_speak_starter": "I definitely notice a difference when [特定環境或場合], because [感官或心情上的原因].",
+      "read_to_speak_anti_literal_zh": "別把「吃起來沒什麼味道」直譯成 it has no taste！母語者常講 it tastes kind of bland 或 it falls flat，語氣自然又有畫面感。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "Instant noodles always taste way better after a rainy hike. At home, they just feel pretty bland.",
+          "moves": [
+            "生活對照",
+            "口語收尾"
+          ]
+        },
+        "exam": {
+          "en": "Despite eating the exact same dish, people often judge its flavour differently depending on noise and humidity. Because background roar can mask sweet and salty notes, even familiar dishes can turn oddly bland in flight.",
+          "used_collocations": [
+            "mask sweet and salty notes",
+            "oddly bland"
+          ],
+          "moves": [
+            "讓步對照",
+            "機制解釋",
+            "總結觀察"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Loud background noise in an aircraft cabin reduces people's sensitivity to sweet and salty flavours.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 9,
+          "evidence_quote": "loud ambient noise can noticeably mask sweet and salty notes, leaving familiar biscuits and pasta oddly bland.",
+          "logic_explanation_zh": "第二段明確指出響亮的環境噪音會明顯掩蓋甜味與鹹味，與題目一致，故選 TRUE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "TFNG",
+          "question": "Most international airlines now charge an extra fee for umami-rich in-flight sauces.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 13,
+          "evidence_quote": "airline caterers have built quiet momentum around this sensory quirk, layering roasted garlic, miso, and tomato paste into in-flight sauces.",
+          "logic_explanation_zh": "第三段僅提到空廚在機上醬汁中加入鮮味食材，完全未提及是否額外收費，故選 NOT GIVEN。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "Why does the author mention passengers buying a carton of tomato juice after landing?",
+          "options": [
+            "To prove that airport supermarkets sell fresher juice than airlines.",
+            "To show that frequent flyers prefer spicy drinks at home.",
+            "To argue that airlines should stop serving sugary sodas.",
+            "To illustrate how quickly the flavour appeal fades outside cabin conditions."
+          ],
+          "answerIndex": 3,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 15,
+          "evidence_quote": "The effect disappears the moment the wheels touch down and normal humidity and quiet return.",
+          "logic_explanation_zh": "第四段用乘客落地買回家喝卻覺得不對勁的畫面，對照機艙環境一消失、風味加成也立刻消退。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p2",
+          "sentence_idx": 6,
+          "grammar_tag": "#介係詞表原因",
+          "formula": "Because of + 名詞片語, S + V, V-ing ...",
+          "core_trunk_en": "nasal passages dry out quickly",
+          "core_trunk_zh": "鼻腔迅速變乾",
+          "sentence_evolution": {
+            "basic_version": "The cabin humidity is low, so nasal passages dry out quickly and food smells weaker.",
+            "mid_version": "Because of the low cabin humidity, nasal passages dry out quickly and weaken the aroma signals.",
+            "upgrade_steps_zh": [
+              "① 把原因子句壓縮成 Because of + 名詞片語，精簡開頭節奏",
+              "② 以分詞片語 weakening ... 銜接連鎖結果，取代平鋪直敘的 and"
+            ],
+            "word_order_restore_zh": "先用 Because of 交代背景條件，主句寫直接變化，分詞帶出後續影響。"
+          },
+          "chunks": [
+            {
+              "en": "Because of the low cabin humidity,",
+              "zh": "由於機艙濕度偏低，",
+              "role": "connector"
+            },
+            {
+              "en": "nasal passages dry out quickly,",
+              "zh": "鼻腔會迅速變乾，",
+              "role": "core"
+            },
+            {
+              "en": "weakening the aroma signals that normally make food feel vivid.",
+              "zh": "進而削弱平常讓食物顯得鮮明的香氣訊號。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "台灣人常把 because 與 because of 互換誤用；這裡用 because of 直接帶名詞片語，再配分詞結果子句，讓科普因果說明緊湊流暢。",
+          "anti_literal_tip_zh": "別把「讓食物吃起來很有味道」直譯成 make food feel delicious！這裡談的是感官訊號鮮明度，用 feel vivid 精準對比後文的 bland。",
+          "grammar_tip_zh": "because of 是介係詞片語，後接名詞片語；若後面要接完整主詞＋動詞，必須改用連接詞 because。",
+          "portable_examples": [
+            {
+              "scene": "生活",
+              "en": "Because of the heavy rain, traffic slowed to a crawl, delaying every bus on the route.",
+              "zh": "因為大雨滂沱，車流慢如龜速，導致這條路線上每班公車都誤點。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 8,
+          "grammar_tag": "#連接詞表讓步",
+          "formula": "Although + S + V, S + V",
+          "core_trunk_en": "their brains still process that background sound continuously",
+          "core_trunk_zh": "他們的大腦仍持續處理那股背景音",
+          "sentence_evolution": {
+            "basic_version": "Passengers stop noticing the roar after takeoff, but their brains still process it.",
+            "mid_version": "Although passengers stop noticing the roar after takeoff, their brains still process that sound.",
+            "upgrade_steps_zh": [
+              "① 用從屬連接詞 Although 取代 but，凸顯前後反差並避免重複連詞",
+              "② 加上轉折副詞 Meanwhile 與精確修飾 steady roar、continuously"
+            ],
+            "word_order_restore_zh": "英文用了 Although 就絕對不可在後句再加 but！"
+          },
+          "chunks": [
+            {
+              "en": "Meanwhile, although passengers stop noticing the steady roar after takeoff,",
+              "zh": "同時，雖然乘客起飛後就不再注意穩定的轟鳴，",
+              "role": "connector"
+            },
+            {
+              "en": "their brains still process that background sound continuously.",
+              "zh": "他們的大腦卻仍在持續處理那股背景音。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "台灣學習者常犯的中式結構是 Although ..., but ... 兩邊都放連接詞；英文二擇一，且 although 後必須接完整子句，不可只接名詞。",
+          "anti_literal_tip_zh": "別直譯成 stop to notice（那是停下手邊工作去注意）！表示「不再注意到」，一定要用 stop + V-ing（stop noticing）。",
+          "grammar_tip_zh": "although 為連接詞，後接完整子句（S + V），且主要子句前不可再加 but。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Although I stopped noticing the fridge hum weeks ago, guests still mention it right away.",
+              "zh": "雖然我幾週前就不太會注意冰箱的嗡嗡聲，但客人一來還是立刻就提到。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 11,
+          "grammar_tag": "#介係詞表讓步",
+          "formula": "Despite + 名詞片語, S + V",
+          "core_trunk_en": "umami signals remain remarkably intact",
+          "core_trunk_zh": "鮮味訊號依然驚人地完整",
+          "sentence_evolution": {
+            "basic_version": "The cabin is noisy, yet umami signals stay strong and taste fresh.",
+            "mid_version": "Despite the noisy cabin, umami signals stay intact and taste fuller.",
+            "upgrade_steps_zh": [
+              "① 把完整讓步子句壓縮成介係詞片語 Despite the noisy cabin",
+              "② 將 stay / taste 升級為 remain remarkably intact 與 register as fuller and fresher"
+            ],
+            "word_order_restore_zh": "Despite 直接帶名詞片語開頭，讓主句聚焦在感官反差。"
+          },
+          "chunks": [
+            {
+              "en": "Despite the noisy cabin,",
+              "zh": "儘管機艙相當吵雜，",
+              "role": "connector"
+            },
+            {
+              "en": "umami signals remain remarkably intact",
+              "zh": "鮮味訊號依然維持得相當完整，",
+              "role": "core"
+            },
+            {
+              "en": "and can even register as fuller and fresher.",
+              "zh": "甚至能被感知為更飽滿且更清新。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "對應前一段的 although + 子句，這裡用 Despite + 名詞片語展現 G11 核心對比，同時避開台灣人常誤加的 despite of。",
+          "anti_literal_tip_zh": "register 在這裡不是「註冊」，而是感官或大腦「接收到並判讀為…」（register as），在科普與評論文章很常見，口語平替是 come across as。",
+          "grammar_tip_zh": "despite 是介係詞，後接名詞片語或動名詞，不可加 of，也不可直接接主詞＋動詞。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "Despite the tight schedule, the museum tour felt unhurried and well paced.",
+              "zh": "儘管行程很緊湊，這趟博物館導覽卻讓人覺得節奏剛剛好。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 6,
+          "prompt_zh": "由於機艙濕度極低，鼻腔會迅速變乾，原本讓食物顯得有層次的香氣訊號也跟著變弱。",
+          "scaffold_en": "___ the low cabin humidity, nasal passages ___ quickly, ___ the aroma signals that normally make food feel vivid.",
+          "answer_en": "Because of the low cabin humidity, nasal passages dry out quickly, weakening the aroma signals that normally make food feel vivid.",
+          "key_chunks": [
+            "Because of",
+            "dry out",
+            "weakening"
+          ],
+          "grammar_id": "G11",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 11,
+          "prompt_zh": "儘管機艙相當吵雜，鮮味訊號卻依然維持得相當完整，甚至讓人覺得喝起來更飽滿、更爽口。",
+          "scaffold_en": "___ the noisy cabin, umami signals ___ and can even ___ fuller and fresher.",
+          "answer_en": "Despite the noisy cabin, umami signals remain remarkably intact and can even register as fuller and fresher.",
+          "key_chunks": [
+            "Despite",
+            "remain remarkably intact",
+            "register as"
+          ],
+          "grammar_id": "G11",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 8,
+          "prompt_zh": "與此同時，雖然乘客起飛後就不太會特別去注意那股穩定的引擎轟鳴，大腦卻仍在持續處理這個背景噪音。",
+          "scaffold_en": null,
+          "answer_en": "Meanwhile, although passengers stop noticing the steady roar after takeoff, their brains still process that background sound continuously.",
+          "key_chunks": [
+            "stop noticing",
+            "steady roar",
+            "process that background sound"
+          ],
+          "grammar_id": "G11",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "On the ground, few people walk into a supermarket craving a chilled can of plain tomato juice. Yet during a long-haul flight, cabin crew routinely hand out tomato juice at rates that surprise even frequent flyers. Ask passengers down the aisle why they picked it, and most simply shrug and say it just feels right on a plane. This sudden shift in taste has little to do with nostalgia or a sudden interest in vegetables. Instead, it reflects how the physical environment of an aircraft cabin quietly reshapes human sensory perception.",
+          "zh": "在地面上，很少有人會走進超市，突然很想買一罐冰的原味番茄汁。但在長途航班上，空服員發出的番茄汁數量卻高到連常飛的旅客都覺得意外。問走道上的乘客為什麼點這杯，大多數人只是聳聳肩，說在飛機上喝起來就是特別對味。這種突然的口味轉變，和懷舊沒什麼關係，也不是大家上了飛機才突然想多吃蔬菜。真正的原因，是機艙內的物理環境悄悄改變了人類的味覺與感官判斷。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Two cabin conditions do most of the work: extremely dry air and constant low-frequency engine noise. Because of the low cabin humidity, nasal passages dry out quickly, weakening the aroma signals that normally make food feel vivid. Lower cabin pressure adds another quiet barrier, dulling taste buds further until ordinary seasonings seem strangely muted. Meanwhile, although passengers stop noticing the steady roar after takeoff, their brains still process that background sound continuously. Food-science experiments show that loud ambient noise can noticeably mask sweet and salty notes, leaving familiar biscuits and pasta oddly bland.",
+          "zh": "背後出力最大的有兩個機艙條件：極度乾燥的空氣，以及持續不斷的低頻引擎聲。由於機艙濕度極低，鼻腔會迅速變乾，原本讓食物顯得有層次的香氣訊號也跟著變弱。偏低的機艙氣壓又補上一層無形阻隔，讓味蕾更不敏感，平時剛好的調味吃起來竟顯得莫名清淡。與此同時，雖然乘客起飛後就不太會特別去注意那股穩定的引擎轟鳴，大腦卻仍在持續處理這個背景噪音。食品科學實驗顯示，偏大的環境噪音會明顯壓低甜味與鹹味的感受，讓平時熟悉的餅乾和義大利麵吃起來莫名平淡。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Umami, the deep savoury taste found in tomatoes, mushrooms, and aged cheese, behaves quite differently under noise. Despite the noisy cabin, umami signals remain remarkably intact and can even register as fuller and fresher. A pinch of salt and black pepper on top gives that natural acidity an extra lift, waking up a palate dulled by recycled cabin air. In recent years, airline caterers have built quiet momentum around this sensory quirk, layering roasted garlic, miso, and tomato paste into in-flight sauces. Even travellers battling mid-week travel burnout often report that a cold glass of spiced tomato juice feels more grounding than a sugary soda.",
+          "zh": "但存在於番茄、蘑菇和熟成起司裡的「鮮味」，在噪音環境下的表現卻截然不同。儘管機艙相當吵雜，鮮味訊號卻依然維持得相當完整，甚至讓人覺得喝起來更飽滿、更爽口。再灑上一點鹽和黑胡椒，就能把番茄天然的酸度襯得更亮眼，瞬間喚醒被機艙乾燥空氣弄鈍的味蕾。近年來，航空空廚順著這個感官特性默默發展出新趨勢，在機上醬汁裡疊加烤大蒜、味噌和番茄糊來提味。就連深受週間出差疲憊折磨的旅客，也常覺得來一杯冰的調味番茄汁比含糖汽水更能提神醒腦。"
+        },
+        {
+          "p_id": "p4",
+          "text": "The effect disappears the moment the wheels touch down and normal humidity and quiet return. While the drink itself never changes, its subtle earthy notes feel far heavier in a silent kitchen at sea level. Without the cabin hum masking its sharpness, a glass that tasted crisp beside a window seat suddenly resembles cold pasta sauce in a tumbler. More than one passenger has bought a carton after landing, taken a single sip at home, and wondered what on earth seemed so irresistible three hours earlier.",
+          "zh": "然而只要機輪一落地、空氣恢復正常濕度與安靜，這種魔力立刻就消失了。飲料本身明明一模一樣，但在平地安靜的廚房裡喝起來，那股細微的生青味卻顯得厚重許多。少了機艙低鳴幫忙修飾尖銳感，原本在靠窗座位喝起來爽口的一杯，回家一喝竟像玻璃杯裡裝著冷掉的義大利麵醬。不只一位乘客落地後興沖沖買了一整盒回家，喝了一口卻滿頭問號，想不通三個小時前在天上到底在著迷什麼。"
+        }
+      ],
+      "word_count": 375,
+      "vocab_glossary": [
+        {
+          "t": "mask sweet and salty notes",
+          "l": "mask",
+          "pos": "v.",
+          "zh": "掩蓋甜鹹風味層次",
+          "hl": 1
+        },
+        {
+          "t": "oddly bland",
+          "l": "bland",
+          "pos": "adj.",
+          "zh": "莫名平淡無味",
+          "hl": 1
+        },
+        {
+          "t": "remain remarkably intact",
+          "l": "intact",
+          "pos": "adj.",
+          "zh": "維持得相當完整未受損",
+          "hl": 1
+        },
+        {
+          "t": "subtle earthy notes",
+          "l": "subtle",
+          "pos": "adj.",
+          "zh": "細微的草本泥土調性",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-29": [
+      {
+        "grammar_id": "G19",
+        "logic_zh": "非真實假設用「時態退一格」拉開現實距離：現在假設用過去式／could 配 would，過去遺憾用 had + p.p. 配 would have p.p.，避免套用中文直譯的 will。",
+        "mnemonic_zh": "假設退一格，遺憾用 had",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 12
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 5
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "I wish I checked the tide chart before we hiked around the headland yesterday.",
+            "error_span": "checked",
+            "correct_en": "I wish I had checked the tide chart before we hiked around the headland yesterday.",
+            "why_zh": "台灣人講「昨天早知道就查潮汐表」常直接用過去式 checked，但在 wish 後面表達對「過去事實」的遺憾，必須再退一格用過去完成式 had checked。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ the ferry company warned passengers earlier, fewer families would have been stranded at the pier.",
+            "options": [
+              "If",
+              "Should",
+              "Had",
+              "Were"
+            ],
+            "answerIndex": 2,
+            "why_zh": "主要子句為 would have been stranded（過去假設結果），前句省略 If 改採倒裝結構，須把過去完成式的助動詞 Had 提至句首。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "If the runners had diluted their gels during training, they would have suffered fewer cramps.",
+            "target_pattern": "Had + S + 過去分詞（省略 If 倒裝假設）",
+            "answer_en": "Had the runners diluted their gels during training, they would have suffered fewer cramps.",
+            "why_zh": "省略第三類條件句的 If 並將 Had 移至主詞前，語氣更凝練正式；注意不可同時保留 If 與倒裝。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G11",
+        "logic_zh": "中文「因為／雖然／在…期間」不分詞性，但英文嚴格區分介係詞（despite, because of, during ＋名詞片語）與連接詞（although, because, while ＋完整子句）。",
+        "mnemonic_zh": "介係配名詞，連詞接子句",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 6
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 11
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Despite of the freezing wind on the ridge, the hikers finished the loop before dusk.",
+            "error_span": "Despite of",
+            "correct_en": "Despite the freezing wind on the ridge, the hikers finished the loop before dusk.",
+            "why_zh": "台灣學習者常把 despite 與 in spite of 混用而多加 of；despite 本身就是介係詞，後方直接接名詞片語即可，不可加 of。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ the orchestra tuned its instruments backstage, the lighting crew checked the balcony spots.",
+            "options": [
+              "During",
+              "While",
+              "Despite",
+              "Because of"
+            ],
+            "answerIndex": 1,
+            "why_zh": "空格後方是完整主詞＋動詞子句（the orchestra tuned...），必須選從屬連接詞 While；During 是介係詞，後面只能接名詞片語。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "Although the cabin air is unusually dry, umami flavours remain noticeable.",
+            "target_pattern": "Despite + 名詞片語（改寫為介係詞片語）",
+            "answer_en": "Despite the unusually dry cabin air, umami flavours remain noticeable.",
+            "why_zh": "把 Although + 子句壓縮成 Despite + 名詞片語，去掉 be 動詞並將形容詞前移修飾名詞，句子立刻更精簡有力。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G21",
+        "logic_zh": "英文靠 It is ... that ... 或 What ... is ... 把焦點推到句首或補語位置，讓聽者一眼鎖定真正關鍵，比平鋪直敘更能凸顯對比與立場。",
+        "mnemonic_zh": "鎖焦用 It is，點題用 What is",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 2
+          },
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 4
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "It was the cracked rubber seal what caused cold air to leak from the cooler.",
+            "error_span": "what",
+            "correct_en": "It was the cracked rubber seal that caused cold air to leak from the cooler.",
+            "why_zh": "台灣人常把 It is/was 強調句與 What 強調句混寫成 It was ... what ...；It 分裂句後方只能配 that（或指人時配 who），不可用 what。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "What the bakery needs before the holiday rush ___ a reliable second oven.",
+            "options": [
+              "are",
+              "were",
+              "have been",
+              "is"
+            ],
+            "answerIndex": 3,
+            "why_zh": "What 引導的名詞子句當主詞且補語為單數名詞 a reliable second oven 時，動詞須用單數 is，不可被複數背景字誤導。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "The extra moisture ruined the sear on the scallops.",
+            "target_pattern": "It was ... that ...（強調主詞）",
+            "answer_en": "It was the extra moisture that ruined the sear on the scallops.",
+            "why_zh": "用 It was ... that ... 包住主詞 the extra moisture，直接反駁其他猜測並把焦點精準鎖定在真正原因。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G23",
+        "logic_zh": "高階長句常用「逗號＋which」補充整件事的結果，或用 whose 壓縮所屬關係；避免一直切碎成短句或濫用 and it，讓口說與寫作銜接更自然。",
+        "mnemonic_zh": "整句補用 , which；所屬用 whose",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 3
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The train skipped two suburban stops, that made everyone miss the ferry connection.",
+            "error_span": "that",
+            "correct_en": "The train skipped two suburban stops, which made everyone miss the ferry connection.",
+            "why_zh": "非限定關係子句（前面有逗號）絕不可用 that；指代前面整件事「火車過站不停」導致的後果，一律必須用 , which。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "The violinist ___ instrument was damaged in transit borrowed a spare from the conservatory.",
+            "options": [
+              "whose",
+              "who",
+              "which",
+              "whom"
+            ],
+            "answerIndex": 0,
+            "why_zh": "空格後面緊接名詞 instrument，表示「其樂器在運送中受損的小提琴家」，必須使用所有格關係代名詞 whose。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "Even clean boots go under the lamp. This is why the line moves slowly.",
+            "target_pattern": ", which is why ...（合併為非限定關係子句）",
+            "answer_en": "Even clean boots go under the lamp, which is why the line moves slowly.",
+            "why_zh": "用 , which is why 取代句點後的 This is why，將原因與結果無縫銜接成一句流暢的高階長句。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      }
+    ]
+  }
+}
