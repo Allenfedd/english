@@ -143,8 +143,9 @@
 
 ---
 
-## 5. New Vocabulary (`words[]` · 10–15 B1–C1 Words · R7)
-- Curate **10–15** practical high-value words (~70% B1, ~20% B2, ~10% C1; NEVER A1–A2; omit `srsBox`/`nextReviewDate`/`modeLevel`).
+## 5. New Vocabulary (`words[]` · Optional 0–15 B1–C1 Words · R7)
+- **OPTIONAL (default `[]` or `3–5` focal words)**: Learners collect contextual words/chunks directly from readings, listenings, and dramas; do NOT pad extra disconnected words just to hit a quota. Focus AI quality budget on passage depth, dialogues, `highlights`, and `xray_sentences`.
+- If you include words (up to **15**), keep them practical B1–C1 (~70% B1, ~20% B2, ~10% C1; NEVER A1–A2; omit `srsBox`/`nextReviewDate`/`modeLevel`).
 - `register` MUST be one of `"口語" | "通用" | "正式"`.
 - `synonyms`: **0–2** words strictly syntactically substitutable into `exampleEn` without breaking grammar or nuance; leave `""` if no true drop-in synonym exists (never force a rough match).
 - `confusables`: Provide on **at least 4 words** in the pack (`word`, `diff_zh` `50–100` chars contrasting collocation/register boundary, `wrong_en`, `right_en`), plus optional `upgrade_from`. Only fill `wrong_en` / `right_en` when `wrong_en` is genuinely incorrect (collocation/grammar error); for nuance-only pairs where both sentences are valid, leave `wrong_en: ""` and `right_en: ""` and explain the nuance solely in `diff_zh`.

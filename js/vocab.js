@@ -6,8 +6,8 @@ window.DTVocab = (() => {
   const C = () => window.DTCore;
   const V = () => window.DTVoice;
 
-  let vaultTab = 'words'; // 'words' | 'idiom' | 'grammar'
-  let sourceTab = 'daily'; // 'daily' | 'real' | 'all'
+  let vaultTab = 'srs'; // 'srs' | 'words' | 'idiom' | 'grammar'
+  let sourceTab = 'real'; // 'real' | 'daily' | 'all'
   let swipeRoundIds = null; // optional array of IDs when started via startSourceReview (max 12)
   let idiomTagFilter = 'ALL';
   let grammarVaultTagFilter = 'ALL';
@@ -31,6 +31,134 @@ window.DTVocab = (() => {
   let restockError = null;
   let pendingRestockPreview = null; // { kind: 'ai'|'manual', total, addItems, dupCount }
   let showNormKeysBaseline = false;
+
+  // 3-Word Mini-Dialogue Weaver state
+  let tripletWords = [];
+  let tripletResult = null; // { scene_zh, lines: [{ speaker, en, zh }], tip_zh }
+  let tripletLoading = false;
+  let tripletError = '';
+
+  function getTripletCandidates() {
+    const s = C().getState();
+    const list = (s.words || []).filter(w => w.type !== 'sentence_fix' && w.word);
+    const prioritized = [
+      ...list.filter(w => normStatus(w.status) === 'review'),
+      ...list.filter(w => normStatus(w.status) === 'unreviewed'),
+      ...list.filter(w => normStatus(w.status) === 'mastered')
+    ];
+    return prioritized;
+  }
+
+  function ensureTripletWords(forceReroll = false) {
+    const pool = getTripletCandidates();
+    if (!pool.length) {
+      tripletWords = [];
+      return;
+    }
+    if (!forceReroll && tripletWords.length >= Math.min(3, pool.length)) return;
+    const shuffled = [...pool];
+    // Prefer mixing top-priority review/unreviewed items
+    const headSize = Math.min(shuffled.length, 24);
+    const head = shuffled.slice(0, headSize);
+    for (let i = head.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [head[i], head[j]] = [head[j], head[i]];
+    }
+    tripletWords = head.slice(0, Math.min(3, head.length)).map(w => ({
+      id: w.id,
+      word: w.word,
+      zhDef: w.zhDef || '',
+      collocation: w.collocation || ''
+    }));
+  }
+
+  function rerollTriplet() {
+    tripletResult = null;
+    tripletError = '';
+    ensureTripletWords(true);
+    render();
+  }
+
+  async function generateTripletDialogue() {
+    ensureTripletWords(false);
+    if (!tripletWords.length) {
+      C().showToast('請先在精讀／精聽／短劇收藏至少 1 個單字或語塊');
+      return;
+    }
+    if (!C().getApiKey?.()) {
+      tripletError = '尚未設定 Gemini API Key（請點擊右上角 ☰ 設定）。';
+      render();
+      return;
+    }
+    tripletLoading = true;
+    tripletError = '';
+    tripletResult = null;
+    render();
+    try {
+      const targetList = tripletWords.map(w => w.word).join(', ');
+      const prompt = [
+        `Create a natural, vivid 2-line everyday English mini-dialogue (Speaker A and Speaker B) that weaves ALL of these target words/chunks naturally: ${targetList}.`,
+        'Return strict JSON with keys:',
+        '{ "scene_zh": "10-20字台灣繁中場景", "lines": [{ "speaker": "A", "en": "...", "zh": "自然台灣繁中" }, { "speaker": "B", "en": "...", "zh": "自然台灣繁中" }], "tip_zh": "一句台灣繁中點出搭配記憶鉤子" }'
+      ].join('\n');
+      const data = await C().callGeminiJSON({
+        prompt,
+        temperature: 0.85,
+        systemInstruction: 'You are an expert Taiwanese bilingual English coach. Output strictly valid JSON only.'
+      });
+      if (!data || !Array.isArray(data.lines) || !data.lines.length) {
+        throw new Error('回傳格式不完整，請再試一次。');
+      }
+      tripletResult = data;
+    } catch (err) {
+      tripletError = String(err?.message || err || '生成失敗');
+    } finally {
+      tripletLoading = false;
+      render();
+    }
+  }
+
+  function renderTripletCard() {
+    ensureTripletWords(false);
+    const chips = tripletWords.length
+      ? tripletWords.map(w => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold font-en" style="background:var(--accent-soft);color:var(--accent-hover);" title="${C().escapeAttr(w.zhDef)}">${C().escapeHtml(w.word)}</span>`).join('')
+      : `<span class="text-xs" style="color:var(--muted);">目前尚無收藏字彙，先在精讀／精聽／短劇收藏幾個字吧。</span>`;
+    const bodyHtml = tripletLoading
+      ? `<div class="text-xs py-3" style="color:var(--muted);">正在將 3 個詞編織進同一個情境對話…</div>`
+      : tripletError
+        ? `<div class="text-xs p-2.5 rounded-xl" style="background:var(--error-bg, rgba(244,63,94,0.12));color:var(--coral);">${C().escapeHtml(tripletError)}</div>`
+        : tripletResult
+          ? `<div class="space-y-2 pt-2 border-t border-white/[0.06]">
+              ${tripletResult.scene_zh ? `<div class="text-[11px] font-semibold" style="color:var(--accent-hover);">場景：${C().escapeHtml(tripletResult.scene_zh)}</div>` : ''}
+              ${tripletResult.lines.map(ln => `
+                <div class="p-2.5 rounded-xl flex items-start justify-between gap-2" style="background:var(--elevated);">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="font-en text-[13px] font-medium leading-snug" style="color:var(--fg);"><strong>${C().escapeHtml(ln.speaker || '')}:</strong> ${C().escapeHtml(ln.en || '')}</div>
+                    <div class="font-zh text-xs" style="color:var(--muted);">${C().escapeHtml(ln.zh || '')}</div>
+                  </div>
+                  ${ln.en ? `<button type="button" onclick="DTVoice.speak('${C().escapeAttr(ln.en)}', {rate:0.95})" class="btn-press p-1.5 rounded-lg shrink-0" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3.5 h-3.5')}</button>` : ''}
+                </div>
+              `).join('')}
+              ${tripletResult.tip_zh ? `<div class="font-zh text-xs" style="color:var(--warning);">💡 ${C().escapeHtml(tripletResult.tip_zh)}</div>` : ''}
+            </div>`
+          : '';
+    return `
+      <section class="v5-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold" style="color:var(--fg);">🎬 3 詞串燒小對話</h3>
+            <p class="text-[11px]" style="color:var(--muted);">把 3 個零散弱詞綁進同一個真實畫面，比死背單字表更容易記住</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="DTVocab.rerollTriplet()" class="btn-press h-8 px-2.5 rounded-xl text-xs font-medium" style="background:var(--elevated);color:var(--fg);">換 3 個</button>
+            <button type="button" onclick="DTVocab.generateTripletDialogue()" ${tripletLoading || !tripletWords.length ? 'disabled' : ''} class="btn-press h-8 px-3 rounded-xl text-xs font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">${tripletLoading ? '生成中…' : '生成 2 輪對話'}</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">${chips}</div>
+        ${bodyHtml}
+      </section>
+    `;
+  }
 
   // Sprint-5 state
   let sprintItems = [];
@@ -1073,11 +1201,13 @@ Return strict JSON ONLY:
               ${(() => {
                 const exSent = item.context_sentence || item.exampleEn || '';
                 const hasCtx = Boolean(item.context_sentence);
+                const srcMap = { reading: '精讀', listening: '精聽', drama: '短劇', speaking: '口說' };
+                const srcBadge = srcMap[item.sourceModule] || srcMap[item.source] || '';
                 return exSent ? `
                   <div class="pt-2 border-t space-y-1" style="border-color:var(--border);">
                     <div class="flex items-start justify-between gap-2">
                       <p class="font-en text-[13.5px] leading-relaxed" style="color:var(--fg-soft);">
-                        ${hasCtx ? `<span class="text-[10px] px-1.5 py-0.5 rounded mr-1 font-semibold align-middle" style="background:var(--accent-soft);color:var(--accent-hover);">實戰原句</span>` : ''}${C().escapeHtml(exSent)}
+                        ${hasCtx ? `<span class="text-[10px] px-1.5 py-0.5 rounded mr-1 font-semibold align-middle" style="background:var(--accent-soft);color:var(--accent-hover);">實戰原句${srcBadge ? ' · ' + srcBadge : ''}</span>` : (srcBadge ? `<span class="text-[10px] px-1.5 py-0.5 rounded mr-1 font-semibold align-middle" style="background:var(--elevated);color:var(--muted);">${srcBadge}</span>` : '')}${C().escapeHtml(exSent)}
                       </p>
                       <button onclick="DTVoice.speak('${C().escapeAttr(exSent)}', {rate:0.95})" class="text-xs shrink-0 opacity-75 hover:opacity-100 inline-flex items-center" style="color:var(--muted);" aria-label="播放例句">${C().icon('volume', 'w-3.5 h-3.5')}</button>
                     </div>
@@ -1247,6 +1377,7 @@ Return strict JSON ONLY:
         <div class="space-y-4">
           ${vaultTabsHtml}
           ${window.DTChunkSRS?.renderTab ? window.DTChunkSRS.renderTab() : ''}
+          ${renderTripletCard()}
         </div>
       `;
       return;
@@ -1798,6 +1929,8 @@ Return strict JSON ONLY:
     answerSprint,
     openQuizModal,
     closeQuizModal,
+    rerollTriplet,
+    generateTripletDialogue,
     setQuizMode,
     pickQuizOption,
     submitQuizSpell,

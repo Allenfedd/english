@@ -339,6 +339,7 @@ function validateReading(r, idx, errors, warnings, opts = {}) {
 
 function validateWords(rawWords, errors, warnings, opts = {}) {
   const { legacyPack = false } = opts;
+  if (!Array.isArray(rawWords) || rawWords.length === 0) return;
   const strictList = legacyPack ? warnings : errors;
   let confusableWordCount = 0;
 
@@ -1356,7 +1357,7 @@ function main() {
   assert(readings.length >= 1, 'At least 1 reading required', errors);
   assert(listenings.length >= 1, 'At least 1 listening required', errors);
   assert(dramas.length >= 1, 'At least 1 drama required', errors);
-  assert(rawWords.length >= 1, 'At least 1 word required', errors);
+  assert(Array.isArray(rawWords), 'words must be an array (0–15 optional)', errors);
 
   const recentOpeners = loadRecentOpeners(dateStr, 5);
   const activeSeed = readSeedSafe();
