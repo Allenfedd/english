@@ -524,7 +524,7 @@
             {
               "phrase": "flat out of time",
               "meaning_zh": "徹底沒時間了",
-              "tone_tag": "澳式緊急催促",
+              "tone_tag": "口語緊急催促",
               "plain_alt": "completely out of time",
               "prompt_en": "Can we double-check the drain sketch first?",
               "prompt_zh": "我們可以先再對一下排水圖嗎？",
@@ -596,8 +596,8 @@
             {
               "seg_id": "s1",
               "speaker": "A",
-              "text": "Thanks for swinging by, Clara. This brass sounding gauge, our top priority for Friday's harbour exhibition, supposedly came off a 1924 Sydney steam ferry. I just need you to suss out whether the green patches near the dial will corrode further under display lights.",
-              "zh": "謝啦克拉拉，特地下來一趟。這台黃銅測深儀是我們週五海港特展的第一優先，據說是從 1924 年雪梨蒸汽渡輪拆下來的。我只需要你幫忙看一下刻度盤旁那些綠斑在展燈下會不會繼續腐蝕。",
+              "text": "Thanks for swinging by, Clara. This brass tide recorder, our top priority for Friday's harbour exhibition, supposedly came off a 1924 Sydney steam ferry. I just need you to suss out whether the green patches near the dial will corrode further under display lights.",
+              "zh": "謝啦克拉拉，特地下來一趟。這台黃銅測潮計是我們週五海港特展的第一優先，據說是從 1924 年雪梨蒸汽渡輪拆下來的。我只需要你幫忙看一下刻度盤旁那些綠斑在展燈下會不會繼續腐蝕。",
               "cloze_words": [
                 "swinging by",
                 "priority",
@@ -716,7 +716,7 @@
             {
               "seg_id": "s1",
               "type": "paraphrase",
-              "exact_quote": "This brass sounding gauge, our top priority for Friday's harbour exhibition",
+              "exact_quote": "This brass tide recorder, our top priority for Friday's harbour exhibition",
               "note_zh": "標準 G26 同位語！用兩個逗號把 our top priority... 夾在名詞後面補充身分，完全不用寫囉嗦的 which is，是新聞與策展簡報超省字的壓縮技巧。"
             },
             {
@@ -808,7 +808,7 @@
             "markup",
             "hasty"
           ],
-          "core_idiom": "give it a crack",
+          "core_idiom": "give the trim-only option a crack",
           "bonus_idioms": [
             {
               "phrase": "Sweet as",
@@ -842,10 +842,10 @@
             },
             {
               "speaker": "B",
-              "en": "Hang on—the list of rules printed on my card says nothing about an extra markup. You should've been upfront before pouring oil on my head.",
+              "en": "Hang on—the list of rules printed on my card says nothing about an extra surcharge. You should've been upfront before pouring oil on my head.",
               "zh": "等等——我卡上印的規則清單根本沒寫要多收加價費。你在我頭上倒精油之前就該先講清楚吧。",
               "emotion_zh": "直率不滿、立刻點出資訊落差",
-              "acting_cue_zh": "語速偏快，重音落在 list、markup 與 upfront",
+              "acting_cue_zh": "語速偏快，重音落在 list、surcharge 與 upfront",
               "l2_anti_literal_hint": "別把「事先講清楚」直譯成 tell me in advance clearly！母語者責怪對方沒先交代收費一律用 be upfront，短而有力又超道地。"
             },
             {
@@ -874,11 +874,11 @@
             },
             {
               "speaker": "B",
-              "en": "No drama—deduct one cut off the card and take fifteen in cash. The balance of cuts left on this card keeps me coming back, though next time I'll give it a crack with plain scissors only.",
-              "zh": "算了沒事——儲值卡扣一次剪髮，這十五塊現金給你。這張儲值卡剩下的次數還是逼得我得再回來，不過下次我就只剪純的試試看就好。",
+              "en": "No drama—deduct one cut off the card and take fifteen in cash. The balance of cuts left on this card keeps me coming back, though next time I'll give the trim-only option a crack.",
+              "zh": "算了沒事——儲值卡扣一次剪髮，這十五塊現金給你。這張儲值卡剩下的次數還是逼得我得再回來，不過下次我就試試看只剪髮就好。",
               "emotion_zh": "無奈止血、語氣乾脆收尾",
-              "acting_cue_zh": "語氣轉平靜，重音咬在 keeps 與 plain scissors",
-              "l2_anti_literal_hint": "別把「下次只剪純的試試看」直譯成 try only cutting hair！澳式口語常用 give it a crack 表『試試看』，前面 The balance of cuts... keeps 更是 G10 單數主詞神示範。"
+              "acting_cue_zh": "語氣轉平靜，重音咬在 keeps 與 trim-only",
+              "l2_anti_literal_hint": "別把「下次試試看只剪髮」直譯成 try only cutting hair！澳式口語常用 give X a crack 表『試試看某個選項』，前面 The balance of cuts... keeps 更是 G10 單數主詞示範。"
             }
           ],
           "episode_summary": "威靈頓理髮廳結帳時，早泳退休長輩席歐才得知預付卡遇系統故障且不含剛才的迷迭香洗護。他點出店家沒事先講明加價，最後各自止血：扣一次剪髮、補十五元現金，決定下次只剪純的。",

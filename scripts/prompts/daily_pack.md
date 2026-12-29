@@ -63,6 +63,9 @@
    - `topic_hook` 裡的數字、比例與事實必須與內文／對話 100% 一致（若內文修改了金額或情節，必須回頭同步 `topic_hook`）。
    - 聽力填空題（`ielts_notes.bullets`）的整句敘述（`prefix + blank_answer + suffix`）必須忠實符合原文主詞與歸屬關係，不可張冠李戴。
    - 文法 `fix` 題的 `wrong_en` 必須是**確定不合文法或語意錯誤**的句子（不可拿本身合文法的句子硬判成錯）。
+   - **禁止硬塞詞彙／慣用語與誤標地區**：`target_words`、`core_idiom` 與 `tone_tag` 若放進當下情節會語義走樣（例如把成本加成 `markup` 混作結帳臨時加價 `surcharge`、把 `give it a crack` 硬接不合邏輯的工具，或把通用強調語 `flat out of time` 誤標為特定地區俚語），寧可改寫受詞／換表達，不可硬貼。
+   - **動詞搭配與器物一致性**：具體動作動詞須符合常識（`draft` / `write in pencil`，不用 `print in pencil`）；若劇情要玩「誤認器物 A 其實是 B」的反轉，必須在台詞點明誤認來源，否則統一器物名稱。
+   - **中譯諧音與道具統一**：校對常見諧音錯字（例如「逼」儲值卡→「嗶」儲值卡）與道具名詞前後一致（感應儲值卡 vs. 剪格紙卡）。
 
 9. **TEACHING-SENTENCE SAFETY（僅限教學句與考試版範例）**
    - `xray_sentences`（含 `sentence_evolution`、`portable_examples`）、`recall_drills`、`grammar_drills` 的示範句與正解，以及 `read_to_speak_models.exam`，只用標準、無爭議、可直接用於多益或雅思的句型；時間片語須與時態相配（例如 `By + 過去時間點` 多配過去完成式或狀態描述，背景進行＋突發事件改用 `In / One [時間]`）。有疑慮時**優先改選別句**；若改寫原句，須同步更新 `paragraphs`、`sentences`、`recall_drills` 與 `grammar_tip_zh`。

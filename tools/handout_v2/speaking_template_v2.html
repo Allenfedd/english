@@ -517,6 +517,22 @@
       cursor: pointer;
       user-select: none;
     }
+    body[data-mask="A"] .line-card.role-A .tutor-notes:not(.peeked),
+    body[data-mask="B"] .line-card.role-B .tutor-notes:not(.peeked),
+    body[data-mask="ALL"] .line-card .tutor-notes:not(.peeked) {
+      display: none;
+    }
+    .route-card {
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .route-card b { color: var(--gold); }
     .peek-hint {
       display: none;
       font-size: 11px;
@@ -996,6 +1012,7 @@
     body.edge-mode .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
     body.edge-mode .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
     body.edge-mode[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
+    body.edge-mode .line-card .tutor-notes { display: flex !important; }
 
     @media print {
       @page { size: A4; margin: 11mm 11mm 13mm; }
@@ -1005,6 +1022,7 @@
       .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
       .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
       body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
+      body[data-mask] .line-card .tutor-notes { display: flex !important; }
       html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip { break-inside: avoid; }
     }
@@ -1064,6 +1082,26 @@ __JSON_DATA__
       const fallback = si === total - 1 ? `Step ${si + 1}｜高分完整版` : `Step ${si + 1}`;
       return { tag: fallback, text: str };
     }
+
+    const TRAP_TAG_ZH = {
+      paraphrase: "同義替換",
+      verbatim_lure: "原字誘答",
+      similar_sound: "近似音陷阱",
+      self_correction: "自我修正",
+      not_given_overreach: "過度推論",
+      extreme_word: "極端用詞",
+      partial_match: "部分符合",
+      wrong_speaker: "說話者錯位",
+      wrong_time: "時間錯位",
+      opposite: "語意相反",
+      word_limit: "字數限制",
+      grammar_fit: "文法搭配",
+      time_pressure: "時間壓力",
+      distractor_proposal: "干擾提案",
+      turning_point: "關鍵轉折",
+      status_reversal: "立場反轉",
+      refuted_hypothesis: "遭推翻假設",
+    };
 
     function render() {
       const app = document.getElementById("app");
@@ -1156,7 +1194,7 @@ __JSON_DATA__
                   ${isMono
                     ? `<span class="role-pill MONO">第 ${idx + 1} 段</span>${line.signpost ? `<span class="signpost-pill">轉折訊號：<span lang="en">${esc(line.signpost)}</span></span>` : ""}`
                     : `<span class="role-pill ${role}">角色 ${role}</span><span>${esc(line.speaker)}</span><span class="muted line-num" style="font-weight:400;">#${idx + 1}</span>`}
-                  ${line.trapTag ? `<span class="badge accent" style="margin-left:4px;">陷阱：${esc(line.trapTag)}</span>` : ""}
+                  ${line.trapTag ? `<span class="badge accent" style="margin-left:4px;">陷阱：${esc(TRAP_TAG_ZH[line.trapTag] || line.trapTag)}</span>` : ""}
                 </div>
                 <span class="peek-hint" onclick="togglePeek(this)">點擊偷看／隱藏</span>
               </div>
@@ -1165,7 +1203,7 @@ __JSON_DATA__
               ${line.trapAlert ? `<div class="trap-alert-box">${esc(line.trapAlert)}</div>` : ""}
               <div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(line.zh)}</div>
               ${hasRichNotes ? `
-                <div class="tutor-notes">
+                <div class="tutor-notes mask-target">
                   ${line.tutorPoint ? `<div class="tn-row core"><b>家教拆解：</b>${esc(line.tutorPoint)}</div>` : ""}
                   ${line.trapNote ? `<div class="tn-row avoid"><b>聽力陷阱提醒：</b>${esc(line.trapNote)}</div>` : ""}
                   ${line.avoid ? `<div class="tn-row avoid"><b>避開直譯：</b>${esc(line.avoid)}</div>` : ""}
@@ -1424,6 +1462,9 @@ __JSON_DATA__
           ${DATA.strategyFocus && DATA.strategyFocus.title ? `<div class="strategy-banner" style="margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13.5px;"><b><span class="emoji-hide">🎯 </span>本週考場策略焦點（${esc(DATA.strategyFocus.cardId || "")}）：</b>${esc(DATA.strategyFocus.title)}${DATA.strategyFocus.coreRule ? `<div class="muted" style="margin-top:4px;">核心口訣：${esc(DATA.strategyFocus.coreRule)}</div>` : ""}</div>` : ""}
           ${reviewHitsHtml}
           ${weaponsHtml}
+          <div class="route-card">
+            <b><span class="emoji-hide">⏱️ </span>今日 30 分鐘路線：</b>${esc(DATA.dailyRoute || "PART 01 挑骨架 1 組（8 分）→ PART 02 只練微短劇 1 篇並開角色遮罩（12 分）→ PART 04 只做 Step 1 錄音 60 秒（10 分）；其餘升級表、口音雷達與快問快答當選讀。")}
+          </div>
         </header>
 
         <div class="toolbar">

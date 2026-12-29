@@ -493,6 +493,45 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
     for qi, q in enumerate(qa, 1):
         if not q.get("dailySample") or not q.get("examSample"):
             errors.append(f"附錄快問快答 #{qi} 缺少 dailySample 或 examSample")
+
+    # 品質防呆：擋幽靈題號、英文 trapTag、間接問句誤打問號、常見硬傷
+    ghost_ref_re = re.compile(r"(?:Q[1-4]|選項\s*[A-D]|[A-D]\s*選項)")
+    snake_code_re = re.compile(r"[a-z_]{3,}")
+    indirect_q_re = re.compile(r"\bI wonder if[^.?!]*\?", re.IGNORECASE)
+    bad_print_pencil_re = re.compile(r"\bprint\w*\s+[^.?!]{0,30}\bin pencil\b", re.IGNORECASE)
+    bad_sarcasm_re = re.compile(r"\bYeah,\s*right\?")
+    bad_zh_card_re = re.compile(r"逼.{0,4}卡")
+
+    for si, sc in enumerate(scripts, 1):
+        for li, ln in enumerate(sc.get("lines", []) if isinstance(sc, dict) else [], 1):
+            for field in ("trapNote", "tutorPoint", "trapAlert"):
+                val = str(ln.get(field) or "")
+                if ghost_ref_re.search(val):
+                    errors.append(f"scripts[{si}].lines[{li}].{field} 含有口說講義未收錄的幽靈題號／選項參照：{val[:40]}")
+            ttag = str(ln.get("trapTag") or "").strip()
+            if ttag and snake_code_re.search(ttag):
+                errors.append(f"scripts[{si}].lines[{li}].trapTag 不可為英文代碼（請輸出中文標籤）：{ttag}")
+
+    def scan_quality_patterns(obj, path="root"):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in EN_ONLY_KEYS and isinstance(v, str):
+                    stripped = re.sub(r"<[^>]+>", "", v)
+                    if indirect_q_re.search(stripped):
+                        errors.append(f"{path}.{k} 間接問句 'I wonder if...' 不可誤用問號：'{stripped[:60]}'")
+                    if bad_print_pencil_re.search(stripped):
+                        errors.append(f"{path}.{k} 疑似動詞搭配錯誤（鉛筆不能印，請改 draft/write in pencil）：'{stripped[:60]}'")
+                    if bad_sarcasm_re.search(stripped):
+                        errors.append(f"{path}.{k} 'Yeah, right?' 易帶反諷，請核對語氣並避免誤當一般疑問")
+                elif k in ("zh", "exZh") and isinstance(v, str):
+                    if bad_zh_card_re.search(v):
+                        errors.append(f"{path}.{k} 疑似錯字「逼…卡」（應為「嗶」儲值卡）：'{v[:40]}'")
+                else:
+                    scan_quality_patterns(v, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, it in enumerate(obj):
+                scan_quality_patterns(it, f"{path}[{i}]")
+    scan_quality_patterns(data)
     return errors
 ```
 
@@ -509,8 +548,13 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
 
 2. **口說講義（Turn 2 · `speaking_template_v2.html`）**：
    - 頂層 `strategyFocus`（選填）：`{ "cardId": "I-L-01", "title": "聽力干擾與自我修正", "coreRule": "≤50字核心口訣", "timeBudgetSec": 40 }` → 渲染於頁首 `.strategy-banner`。
-   - `scripts[].lines[]` 新增選填欄位：`trapTag`（如 `"self_correction"` 或 `"similar_sound"`）與 `trapNote`（家教提醒此句聽力／對話轉折陷阱）。
+   - 頂層 `dailyRoute`（選填，建議每次輸出）：一句精簡的「今日 30 分鐘最低完成線」（例如 `"PART 01 挑骨架 1 組 → PART 02 只練微短劇 1 篇（開角色遮罩）→ PART 04 只做 Step 1 錄音 60 秒；其餘升級表、口音雷達與快問快答當選讀。"`）。
+   - `scripts[].lines[]` 新增選填欄位：`trapTag`（**須輸出中文標籤**，如 `"自我修正"`、`"近似音陷阱"`、`"干擾提案"`；勿直接輸出英文 snake_case 代碼）與 `trapNote`（家教提醒此句聽力／對話轉折陷阱）。
    - `adaptationCards[]` 新增選填欄位：`prepKeywords`（陣列，4 個純英文關鍵字，供 IELTS Speaking Part 2 一分鐘筆記預演用；已納入 `EN_LIST_KEYS` 檢查）。
+   - **Turn 2 引入先審後放紅線**：
+     - 引用原 JSON 詞句進 `patternLab`、`speakingUpgrades`、`adaptationCards`、`quickDrills` 前，先做一次母語搭配檢查；原句有瑕（如 `extra markup`、`give it a crack` 硬配工具）不可複製擴散，須於講義端修正並備註。
+     - `trapNote` / `trapAlert` 嚴禁引用口說 HTML 未收錄的題號或選項（如「多益 Q3、C 選項」），改寫為白話對話轉折說明。
+     - `pitfall` 只放明確錯誤（語感差異或單純漏冠詞不硬標 `✗`）；`accentRadar` 對等詞須確認無誤帶反諷（如 `Yeah, right?`）；`I wonder if...` 間接問句結尾禁用 `?`。
 
 
 # 產出與交付規範
