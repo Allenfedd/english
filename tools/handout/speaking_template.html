@@ -1443,6 +1443,27 @@ __JSON_DATA__
           </div>
         `;
 
+        const exArr = Array.isArray(m.examples) ? m.examples : [];
+        const examplesHtml = exArr.length ? `
+          <div class="ladder-box" style="margin-top:9px;">
+            <div class="ladder-head">
+              <div class="ladder-title">換情境</div>
+            </div>
+            <div class="ladder-list">
+              ${exArr.map(ex => `
+                <div class="ladder-step">
+                  <div class="ladder-step-en" lang="en">${ex.tag ? `<span class="ladder-tag">${esc(ex.tag)}</span>` : ""}${allowMark(ex.en || "")}</div>
+                  ${ex.zh ? `<div class="muted" style="font-size:12.4px;margin-top:3px;">${esc(ex.zh)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        const prepLabel = /part\s*2/i.test(String(m.context || ""))
+          ? "⏱ 1 分鐘筆記關鍵字（I-S-01）："
+          : "🔑 回答提示詞：";
+
         return `
           <div class="mission-card">
             <div class="mission-head">
@@ -1458,10 +1479,11 @@ __JSON_DATA__
               ${(m.mustUse || []).map(c => `<span class="chip" lang="en">${esc(c)}</span>`).join("")}
             </div>
             ${Array.isArray(m.prepKeywords) && m.prepKeywords.length ? `
-              <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:6px;">⏱ 1 分鐘筆記關鍵字（I-S-01）：</div>
+              <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:6px;">${prepLabel}</div>
               <div class="mission-chips">${m.prepKeywords.map(k => `<span class="chip" lang="en">${esc(k)}</span>`).join("")}</div>
             ` : ""}
             ${ladderHtml}
+            ${examplesHtml}
           </div>
         `;
       }).join("");

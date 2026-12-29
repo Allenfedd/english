@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文口說教練講義 v2（家教精講版）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 深炭黑編輯部色票（與讀寫講義 v2 統一，預設 Dark，可切換 Light） ===== */
+    :root {
+      --bg: #13161b;
+      --surface: #1a1e25;
+      --surface-2: #20252e;
+      --surface-3: #161a20;
+      --border: #2d3440;
+      --text: #e6e9ef;
+      --text-muted: #9aa3b2;
+      --subtle: #768092;
+      --accent: #df7b4d;
+      --accent-soft: rgba(223, 123, 77, 0.14);
+      --accent-line: rgba(223, 123, 77, 0.45);
+      --cyan: #89b4f8;
+      --cyan-bg: #1b2534;
+      --cyan-line: #2f4769;
+      --cyan-soft: rgba(137, 180, 248, 0.14);
+      --amber: #f0c36d;
+      --amber-soft: rgba(240, 195, 109, 0.16);
+      --amber-line: rgba(240, 195, 109, 0.45);
+      --rose: #f28b82;
+      --rose-soft: rgba(242, 139, 130, 0.14);
+      --rose-line: rgba(242, 139, 130, 0.34);
+      --emerald: #5cc992;
+      --emerald-soft: rgba(92, 201, 146, 0.14);
+      --emerald-line: rgba(92, 201, 146, 0.35);
+      --violet: #b39ddb;
+      --violet-soft: rgba(179, 157, 219, 0.15);
+      --violet-line: rgba(179, 157, 219, 0.38);
+      --radius: 10px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f4f8;
+      --surface-3: #fafbfd;
+      --border: #dde2ea;
+      --text: #1b2330;
+      --text-muted: #4d586a;
+      --subtle: #6d788a;
+      --accent: #c85a2b;
+      --accent-soft: rgba(200, 90, 43, 0.1);
+      --accent-line: rgba(200, 90, 43, 0.38);
+      --cyan: #1d56a8;
+      --cyan-bg: #edf3fc;
+      --cyan-line: #bfd4f2;
+      --cyan-soft: #edf3fc;
+      --amber: #8a5a00;
+      --amber-soft: #fff2cc;
+      --amber-line: #e6c25b;
+      --rose: #b8322a;
+      --rose-soft: #fceceb;
+      --rose-line: #ebc0bd;
+      --emerald: #1f7a4c;
+      --emerald-soft: #e8f6ee;
+      --emerald-line: #a7dec0;
+      --violet: #5d3fa0;
+      --violet-soft: #f0ebfb;
+      --violet-line: #cfc0ee;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-accent { height: 3px; background: linear-gradient(90deg, var(--accent), #f0a06b 45%, var(--cyan)); }
+
+    .container {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    mark {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-bottom: 1.5px solid var(--amber-line);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* ===== 刊頭與「今日 3 大必帶走口說武器」 ===== */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge.gold { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-line); }
+    .badge.cyan { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan-line); }
+    .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-line); }
+    .badge.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-line); }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 29px);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .hero-intro {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .weapons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 700px) {
+      .weapons-grid { grid-template-columns: 1fr; }
+    }
+    .weapon-card {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan-line);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .weapon-card.w-1 { border-top-color: var(--cyan); }
+    .weapon-card.w-2 { border-top-color: var(--accent); }
+    .weapon-card.w-3 { border-top-color: var(--emerald); }
+    .weapon-label {
+      font: 700 11.5px/1.3 var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .weapon-main {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .weapon-tip {
+      color: var(--subtle);
+      font-size: 12.2px;
+    }
+
+    /* ===== 置頂工具列與快速導覽 ===== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .toolbar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+      font-family: var(--mono);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-line);
+    }
+    .btn.cyan-active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan-line);
+    }
+    .btn.primary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-line);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .quick-nav a:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ===== 章節標題 ===== */
+    .section { margin-bottom: 34px; scroll-margin-top: 64px; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 13px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      margin: 0;
+      font-size: 18.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .part-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .section-sub { font-size: 12.8px; color: var(--text-muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .muted { color: var(--text-muted); font-size: 13.3px; }
+
+    /* ===== 共用公式列與細節條（比照讀寫講義） ===== */
+    .formula-bar {
+      font: 600 13px/1.55 var(--mono);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-line);
+      color: var(--cyan);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin: 6px 0 10px;
+      overflow-x: auto;
+    }
+    .detail-box {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .detail-box.warn { border-left: 2.5px solid var(--accent); }
+    .detail-box.info { border-left: 2.5px solid var(--cyan); }
+    .detail-box.good { border-left: 2.5px solid var(--emerald); }
+    .detail-box b.lbl { margin-right: 5px; font-size: 12.5px; }
+    .detail-box.info b.lbl { color: var(--cyan); }
+    .detail-box.warn b.lbl { color: var(--accent); }
+    .detail-box.good b.lbl { color: var(--emerald); }
+
+    /* ===== PART 01：萬用口說骨架實驗室（1 句改 3 句替換練） ===== */
+    .pattern-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 15px 17px;
+      margin-bottom: 13px;
+    }
+    .pattern-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pattern-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .drill-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    .drill-head-title {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .drill-item {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(92, 201, 146, 0.24);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .drill-tag {
+      display: inline-block;
+      font: 700 11px/1.25 var(--sans);
+      color: var(--emerald);
+      background: var(--surface);
+      border: 1px solid var(--emerald-line);
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .drill-en { transition: filter 0.16s, opacity 0.16s; }
+    .drill-zh { display: block; color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+    .pattern-card.drill-quiz .drill-en:not(.peeked) {
+      filter: blur(6px);
+      opacity: 0.36;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.hide-zh .drill-zh,
+    body.hide-zh .line-zh { display: none !important; }
+
+    /* ===== PART 02：實戰對戲腳本（支援多篇：微短劇 ＋ 精聽對話全收錄） ===== */
+    .script-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .script-block {
+      margin-bottom: 22px;
+    }
+    .script-block:last-child { margin-bottom: 0; }
+    .script-block.is-hidden { display: none; }
+    .script-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .script-block-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .script-meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+    .dialogue-list { display: flex; flex-direction: column; gap: 10px; }
+    .line-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      border-left: 4px solid var(--border);
+    }
+    .line-card.role-A { border-left-color: var(--accent); }
+    .line-card.role-B { border-left-color: var(--cyan); }
+    .line-card.is-bonus { border-left-color: var(--violet); background: var(--surface-3); }
+    .line-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .speaker-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .role-pill.A { background: var(--accent-soft); color: var(--accent); }
+    .role-pill.B { background: var(--cyan-soft); color: var(--cyan); }
+    .role-pill.BONUS { background: var(--violet-soft); color: var(--violet); }
+
+    .line-en {
+      font-size: 15.2px;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 4px 0 6px;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .phonetic-box {
+      font-family: var(--mono);
+      font-size: 12.6px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--cyan);
+      color: var(--cyan);
+      padding: 6px 10px;
+      border-radius: 5px;
+      margin: 6px 0;
+      word-break: break-word;
+    }
+    body.hide-phonetics .phonetic-line,
+    body.hide-phonetics .phonetic-only { display: none !important; }
+    .line-zh { font-size: 13.2px; color: var(--text-muted); margin-bottom: 5px; }
+
+    /* Roleplay Masking */
+    body[data-mask="A"] .line-card.role-A .mask-target:not(.peeked),
+    body[data-mask="B"] .line-card.role-B .mask-target:not(.peeked),
+    body[data-mask="ALL"] .line-card .mask-target:not(.peeked) {
+      filter: blur(6px);
+      opacity: 0.35;
+      cursor: pointer;
+      user-select: none;
+    }
+    .peek-hint {
+      display: none;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    body[data-mask="A"] .line-card.role-A .peek-hint,
+    body[data-mask="B"] .line-card.role-B .peek-hint,
+    body[data-mask="ALL"] .line-card .peek-hint { display: inline-block; }
+
+    .tutor-notes {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tn-row {
+      font-size: 12.6px;
+      line-height: 1.55;
+      background: var(--surface-2);
+      border-radius: 5px;
+      padding: 5px 10px;
+      color: var(--text-muted);
+    }
+    .tn-row.core { border-left: 2.5px solid var(--cyan); color: var(--text); }
+    .tn-row.avoid { border-left: 2.5px solid var(--accent); background: var(--accent-soft); color: var(--text); }
+    .tn-row b { margin-right: 4px; }
+    .tn-row.core b { color: var(--cyan); }
+    .tn-row.avoid b { color: var(--accent); }
+
+    /* ===== PART 03：道地表達升級表 ===== */
+    .upgrade-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .upgrade-table th, .upgrade-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13.3px;
+    }
+    .upgrade-table th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .upgrade-table tr:last-child td { border-bottom: none; }
+    .plain-text { color: var(--text-muted); }
+    .better-text { color: var(--emerald); font-weight: 600; }
+    .pitfall-text { color: var(--rose); font-size: 12.2px; margin-top: 4px; }
+
+    /* ===== PART 04：3 步展開任務卡（比照讀寫 X-Ray 階梯） ===== */
+    .mission-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--violet);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .mission-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mission-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 7px 0 11px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid var(--violet-line);
+    }
+
+    .ladder-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .ladder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ladder-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ladder-step {
+      padding: 8px 11px;
+      border-left: 2.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 0 6px 6px 0;
+    }
+    .ladder-step.is-final {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .ladder-step-en {
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .ladder-step.is-final .ladder-step-en { font-weight: 500; }
+    .ladder-tag {
+      display: inline-block;
+      font: 700 11px/1.25 var(--mono);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .ladder-step.is-final .ladder-tag {
+      color: var(--emerald);
+      background: var(--surface);
+      border-color: var(--emerald-line);
+    }
+    .ladder-note {
+      margin-top: 4px;
+      font-size: 12.2px;
+      color: var(--subtle);
+      line-height: 1.5;
+    }
+    .ladder-summary {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-top: 1px dashed var(--border);
+      background: var(--amber-soft);
+      border-left: 2.5px solid var(--amber);
+      border-radius: 0 4px 4px 0;
+      color: var(--amber);
+      font-size: 12.4px;
+      line-height: 1.6;
+    }
+    .ladder-summary b { font-weight: 700; margin-right: 4px; }
+    .ladder-box.practice-mode .ladder-step.is-hidden { display: none; }
+    .ladder-reveal-btn {
+      display: none;
+      margin-top: 7px;
+      border: 1px dashed var(--accent-line);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 5px;
+      padding: 4px 11px;
+      font: 600 12px/1.4 var(--sans);
+      cursor: pointer;
+    }
+    .ladder-box.practice-mode .ladder-reveal-btn.show { display: inline-block; }
+
+    /* Legacy fallback model box */
+    .model-reveal {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .model-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .model-box.c1 { border-color: var(--emerald-line); background: var(--emerald-soft); }
+
+    /* ===== PART 05：發音實驗室與口音雷達 ===== */
+    .sub-head {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-head span { color: var(--text-muted); font-weight: 500; font-size: 12.5px; }
+    .rule-example {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px;
+    }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .radar-term {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .accent-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .accent-row:last-of-type { border-bottom: none; }
+    .accent-flag { font-weight: 700; font-size: 12px; color: var(--cyan); }
+    .trap-note {
+      margin-top: 9px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 12.2px;
+    }
+
+    /* ===== APPENDIX：3 秒中翻英暖身 ＋ 檢核清單 ＋ 快問快答 ===== */
+    .quick-drill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .qd-row {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .qd-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .qd-zh { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .qd-en {
+      color: var(--emerald);
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.16s, opacity 0.16s;
+    }
+    .qd-hint { font-size: 12px; color: var(--subtle); margin-left: 6px; font-weight: 400; }
+    .quick-drill-card.masked .qd-en:not(.revealed) {
+      filter: blur(6px);
+      opacity: 0.35;
+      user-select: none;
+    }
+
+    .checklist-ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .checklist-ul li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qa-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    .qa-q { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+    details summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 12.8px;
+      font-weight: 600;
+      user-select: none;
+    }
+    .qa-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.3px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .qa-sample-daily {
+      background: var(--surface-2);
+      border-left: 2.5px solid var(--amber);
+      border-radius: 0 5px 5px 0;
+      padding: 6px 10px;
+    }
+    .qa-sample-exam {
+      background: var(--emerald-soft);
+      border-left: 2.5px solid var(--emerald);
+      border-radius: 0 5px 5px 0;
+      padding: 6px 10px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--subtle);
+      font: 500 11.5px/1.5 var(--mono);
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== v6.1+ 螺旋複習語塊與週末長獨白樣式 ===== */
+    .review-hits-bar {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .review-hits-bar b { color: var(--amber); }
+    .review-hit-chip {
+      font: 600 11.8px/1.3 var(--mono);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .role-pill.MONO { background: var(--emerald-soft); color: var(--emerald); }
+    .signpost-pill {
+      font: 600 11.5px/1.3 var(--mono);
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-line);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ===== 週末長篇聽力減壓鷹架：防卡詞彙 blockerGloss ＋ 陷阱標註 trapAlert ===== */
+    mark.bg-hl {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-bottom: 1.5px dotted var(--violet);
+      border-radius: 2px;
+      padding: 0 2px;
+      font-weight: 500;
+      cursor: help;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    body:not(.show-inline-bg) mark.bg-hl {
+      background: transparent;
+      color: inherit;
+      border-bottom: none;
+      padding: 0;
+      font-weight: inherit;
+      cursor: inherit;
+    }
+    .spk-blocker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 6px;
+      padding: 7px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .spk-blocker-panel {
+      display: none;
+      margin: 0 0 10px;
+      padding: 11px 13px;
+      background: var(--surface-3);
+      border: 1px dashed var(--violet-line);
+      border-radius: 8px;
+    }
+    .script-block.show-blockers .spk-blocker-panel { display: block; }
+    .spk-bgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) { .spk-bgrid { grid-template-columns: 1fr; } }
+    .spk-bchip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2.5px solid var(--violet);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12.3px;
+      line-height: 1.5;
+    }
+    .spk-bchip-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+    .spk-bchip-word { font-weight: 700; color: var(--text); font-size: 13.2px; }
+    .spk-bchip-meta { font: 500 11px/1.3 var(--mono); color: var(--subtle); }
+    .spk-bchip-cefr {
+      font: 700 10.5px/1.2 var(--mono);
+      background: var(--violet-soft);
+      color: var(--violet);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .spk-bchip-zh { color: var(--amber); font-weight: 600; }
+    .spk-bchip-why { color: var(--text-muted); font-size: 11.6px; margin-top: 1px; }
+
+    .trap-alert-box {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-line);
+      border-left: 3px solid var(--rose);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin: 6px 0;
+      font-size: 12.6px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* ===== MS Edge 導讀淨化模式 ===== */
+    body.edge-mode .phonetic-box,
+    body.edge-mode .line-num,
+    body.edge-mode .peek-hint,
+    body.edge-mode .emoji-hide { display: none !important; }
+    body.edge-mode .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
+    body.edge-mode .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
+    body.edge-mode[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
+
+    @media print {
+      @page { size: A4; margin: 11mm 11mm 13mm; }
+      .toolbar, .quick-nav, .peek-hint, .btn, .ladder-reveal-btn, .script-tabs, .spk-blocker-bar { display: none !important; }
+      .script-block.is-hidden { display: block !important; }
+      .ladder-box.practice-mode .ladder-step.is-hidden { display: block !important; }
+      .quick-drill-card.masked .qd-en { filter: none !important; opacity: 1 !important; }
+      .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
+      body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
+      html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-mask="NONE">
+  <div class="top-accent"></div>
+  <div class="container" id="app"></div>
+
+  <!-- ★ 腳本只替換下方 script#data 標籤內的佔位符，勿修改其他 HTML/CSS/JS -->
+  <script type="application/json" id="data">
+{
+  "title": "英文口說教練講義（v2 家教精講版）",
+  "date": "2026-12-27",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日口說課程整合 1 齣孟買合租帳單微短劇（🇮🇳×🇬🇧）與 2 篇跨國實戰精聽（🇺🇸×🇬🇧 職場緊急簡報分流、🇦🇺×🇨🇦 超市晚餐決策）。帶你練熟 4 組高頻口說骨架、14 句逐句家教拆解與多國口音辨音，並透過 3 步展開任務卡徹底擺脫句點尷尬。",
+  "reviewHits": [
+    "receipt",
+    "logistics",
+    "slot",
+    "backlog",
+    "flaw"
+  ],
+  "topWeapons": [
+    {
+      "label": "萬用降溫與認帳",
+      "content": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the peak surcharge is <mark>on me</mark>.",
+      "tip": "面對帳單或責任分歧時，先用 Point taken 降溫接球，再用 Strictly speaking 爽快劃清責任。"
+    },
+    {
+      "label": "職場緊急分流",
+      "content": "Let's <mark>do quick triage</mark> so we're all <mark>on the same page</mark>.",
+      "tip": "突發改需求、時間被壓縮時，一句話穩住團隊軍心並啟動優先級排序。"
+    },
+    {
+      "label": "現場感連音與弱讀",
+      "content": "move our <mark>slot up</mark> (/slɑːɾʌp/) · ten minutes <mark>flat</mark> (/flæʔ/)",
+      "tip": "抓準美式閃音 t 連讀與北美句尾不爆破喉塞音，聽力不再漏抓關鍵時間點。"
+    }
+  ],
+  "patternLab": [
+    {
+      "tag": "降溫認帳與界定責任",
+      "name": "Point taken + Strictly speaking / To be fair 插入語",
+      "whenToUse": "對方提出合理抱怨或指正，需要體面承擔又不顯得低聲下氣時",
+      "formula": "Point taken. Strictly speaking / To be fair, [核心事實] is on me / makes sense.",
+      "logic": "台灣人被指出問題時常急著道歉說 Sorry, you are right，語氣容易顯得卑微；母語者用 Point taken 表達『你說的有道理，我聽進去了』，再接 Strictly speaking 理性劃清責任歸屬，既有大人感又能瞬間化解尷尬。",
+      "avoid": "✗ Your point is right, I will pay the extra money. → ✓ Point taken. Strictly speaking, the extra charge is on me.",
+      "soundTip": "Point taken 裡的兩個 t 相鄰會合音，聽起來像 poin-taken，重音落在 Point 與 ta-。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Point taken.</mark> <mark>To be fair</mark>, I did leave the space heater on all morning, so the extra bill is <mark>on me</mark>.",
+          "zh": "有道理。說句公道話，我確實整個早上都開著電暖器，所以多出來的帳單算我的。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the delay happened on our end, so we will cover the rush shipping fee.",
+          "zh": "我接受你的說法。嚴格來說，延誤是我們這邊造成的，所以急件運費由我們吸收。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>To be fair</mark>, instant delivery saves time, yet supporting neighborhood stalls keeps a community connected.",
+          "zh": "平心而論，即時外送確實省時間，但支持社區攤販能讓鄰里保持連結。"
+        }
+      ]
+    },
+    {
+      "tag": "突發加碼強調",
+      "name": "Not only + 助動詞倒裝（連環狀況回報）",
+      "whenToUse": "職場臨時被改需求、條件雙重加碼，或雅思口說要強調雙重好處／衝擊時",
+      "formula": "Not only + did / have / does + S + V, (but) S + also + V",
+      "logic": "平常說 She moved our slot and wanted mockups 語氣平淡；把 Not only 拉到句首並啟動倒裝，聽眾耳朵會瞬間豎起來，感受到『事情不只這樣，後面還有更勁爆的加碼』。",
+      "avoid": "✗ Not only she moved our meeting to nine, she also wants mockups. → ✓ Not only did she move our slot up to nine sharp, she also wants live mockups.",
+      "soundTip": "Not only did she 唸快時 did 與 she 會同化連音，聽起來像 not only di-ji，重音咬在 only 與 move。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "<mark>Not only did the client move</mark> the deadline up, <mark>they also requested</mark> three extra dashboard screens.",
+          "zh": "客戶不只把截止日提前，還多要求了三張儀表板畫面。"
+        },
+        {
+          "scene": "日常",
+          "en": "<mark>Not only did the bakery stall sell out</mark> of sourdough, <mark>the card reader also stalled</mark> the whole line.",
+          "zh": "麵包攤不只酸種麵包賣光了，刷卡機還把整條排隊人龍都卡住了。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Not only does automation cut</mark> unit costs, <mark>but it also forces</mark> managers to rethink staff training.",
+          "zh": "自動化不只降低單次成本，也迫使主管重新思考員工培訓。"
+        }
+      ]
+    },
+    {
+      "tag": "倒數計時現場背景",
+      "name": "With + 受詞 + V-ing（拉滿緊迫畫面感）",
+      "whenToUse": "時間快來不及、現場人潮湧現，需要快速交代背景並催促做決定時",
+      "formula": "With + [人事物] + [V-ing 進行狀態], S + really need to / should + V",
+      "logic": "用 Because the counter is closing... 聽起來像在寫國小造句；換成 With + 名詞 + V-ing 就像電影開頭直接拉近鏡頭拍時鐘倒數，立刻把對方拉進『現在就得拍板』的節奏裡。",
+      "avoid": "✗ With the butcher counter closes in twelve minutes, we need to decide. → ✓ With the butcher counter closing in twelve minutes, we really need to pick a lane.",
+      "soundTip": "With the 連讀時 th 音合併，closing in 連讀成 clo-zin-gin，語速要輕快集中。",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>With the deli queue already wrapping</mark> around the aisle, let's skip roast chicken and cook pasta.",
+          "zh": "眼看熟食區排隊人龍已經繞過走道了，我們別買烤雞，改煮義大利麵吧。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>With the exec demo starting</mark> at nine sharp, we should do quick triage and trim the deck to twelve slides.",
+          "zh": "眼看高層展示九點整就要開始，我們該趕快分流排序，把簡報精簡到十二頁。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>With AI subscription fees sliding</mark> downward every quarter, firms still need to budget for human review.",
+          "zh": "隨著 AI 訂閱費每季持續下滑，企業仍須為人工覆核編列預算。"
+        }
+      ]
+    },
+    {
+      "tag": "俐落收尾與拍板",
+      "name": "get [something] sorted + on the same page",
+      "whenToUse": "分工確認完畢、承諾在期限前搞定任務並確保雙方資訊同步時",
+      "formula": "Give me until [時間] to get [任務] sorted, and I'll ping you so we're on the same page.",
+      "logic": "職場收尾最怕只說 I will finish it soon（太模糊）；用英式高頻口語 get it sorted 搭配明確時間點，再補上 ping you（傳訊息敲你），聽起來既可靠又有真實跨國團隊的流暢度。",
+      "avoid": "✗ Give me until 6:30 to sort out the three screens order. → ✓ Give me until 6:30 to get the three screens sorted.",
+      "soundTip": "英式唸 sorted 不捲舌，r 音消失拉長為 /ˈsɔːtɪd/；美式唸 same page 注意雙母音 /eɪ/ 飽滿。",
+      "drills": [
+        {
+          "scene": "職場",
+          "en": "Give me until noon to <mark>get the itemized invoice sorted</mark>, and I'll ping you once accounting signs off.",
+          "zh": "給我到中午把明細發票搞定，會計簽核後我就敲你。"
+        },
+        {
+          "scene": "日常",
+          "en": "Let's check the power bill tonight so we're <mark>on the same page</mark> before January's split.",
+          "zh": "我們今晚對一下電費帳單，確保一月分攤前彼此資訊同步。"
+        },
+        {
+          "scene": "職場",
+          "en": "Don't worry about the clinic photos—marketing already sent the raw files, so we'll <mark>get the deck sorted</mark> by six.",
+          "zh": "別擔心診所照片，行銷已經寄原圖了，我們六點前就能把簡報搞定。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "孟買電費帳單爭議",
+      "title": "The December Power Bill: Space Heaters and Split Surcharges in Mumbai",
+      "setting": "孟買合租公寓客廳餐桌，剛收到十二月電費帳單的週日早晨（🇮🇳 印度美髮師 Lachlan × 🇬🇧 英國退休室友 Toby）",
+      "roleA": "Lachlan（🇮🇳 印度｜務實冷靜、就事論事）",
+      "roleB": "Toby（🇬🇧 英國｜坦蕩自嘲、爽快承擔）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Lachlan (🇮🇳)",
+          "en": "Toby, the December power receipt just landed—it jumped four thousand rupees. Can we <mark>take a call</mark> on how to split this <mark>on priority</mark>?",
+          "phonetic": "pow-er re-CEIPT just LAN-ded — jumped four THOU-sand ru-pees / take‿a CALL on how to SPLIT this on pri-OR-i-ty",
+          "zh": "Toby，十二月電費收據剛寄來了，暴增四千盧比。我們能優先決定一下這筆怎麼分嗎？",
+          "tutorPoint": "印度英語職場與日常超高頻片語 take a call 不是『接電話』，而是『做決定、拍板』；on priority 也是印式商務常見說法，相當於美式的 as a top priority。",
+          "avoid": "✗ The power bill increased a lot, can we make a phone call on how to divide it? → ✓ The power receipt just landed—can we take a call on how to split this?",
+          "toneNote": "語氣平穩直接，重音落在 jumped four thousand 與 split，表現對事不對人的冷靜。"
+        },
+        {
+          "role": "B",
+          "speaker": "Toby (🇬🇧)",
+          "en": "<mark>To be fair</mark>, my room gets <mark>oddly drafty</mark> after my six a.m. swim, so I did run that little heater most mornings.",
+          "phonetic": "to be FAIR / my room gets ODD-ly DRAF-ty (/ˈdrɑːfti/) af-ter my six‿a.m. SWIM / so I DID run that lit-tle HEA-ter",
+          "zh": "說句公道話，我早上六點游完泳回來房間怪透風的，所以我確實多數早上都有開那台小暖氣。",
+          "tutorPoint": "Toby 用助動詞 did run 強化『我確實有開』，前面墊一個 To be fair 承認事實，既坦率又不讓氣氛變僵；英式 drafty 的 a 發長音 /ɑː/。",
+          "avoid": "✗ My room is very windy after swimming. → ✓ My room gets oddly drafty after my swim.（室內冷風滲入用 drafty，windy 聽起來像窗戶破了）",
+          "toneNote": "To be fair 放慢定調，重音落 oddly drafty 與 did run，語氣坦蕩帶自嘲。"
+        },
+        {
+          "role": "A",
+          "speaker": "Lachlan (🇮🇳)",
+          "en": "<mark>I figured.</mark> I'm at the salon ten hours a day, so splitting the extra <mark>surcharge</mark> fifty-fifty <mark>feels a bit steep</mark>.",
+          "phonetic": "I FI-gured / at the sa-LON ten‿hours‿a DAY / split-ting the EX-tra SUR-charge fif-ty-FIF-ty feels‿a bit STEEP",
+          "zh": "我猜也是。我每天在髮廊待十小時，多出來的附加費要對半分實在有點硬。",
+          "tutorPoint": "I figured 是極自然的口語『我猜也是、果然如此』；形容費用偏高或分攤太硬，母語者超愛用 steep（原本指陡峭，口語指價格太貴、負擔太重）。",
+          "avoid": "✗ Paying half of the extra fine is too hard for me. → ✓ Splitting the extra surcharge fifty-fifty feels a bit steep.",
+          "toneNote": "I figured 輕輕帶過不帶指責，重音落在 ten hours 與 a bit steep，立場溫和但明確。"
+        },
+        {
+          "role": "B",
+          "speaker": "Toby (🇬🇧)",
+          "en": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the peak surcharge is <mark>on me</mark>—let's check the <mark>itemized bill</mark> so I cover the extra units.",
+          "phonetic": "POINT TA-ken / STRICT-ly SPEA-king, the peak SUR-charge is‿on ME / check the I-te-mized BILL so I CO-ver the EX-tra U-nits",
+          "zh": "有道理。嚴格來說，尖峰附加費算我的——我們核對一下明細帳單，多出來的度數我來出。",
+          "tutorPoint": "堪稱高情商協商範本！Point taken 先接住對方立場，Strictly speaking 理性界定責任，on me 俐落買單，最後用 itemized bill 讓解決方案客觀有憑據。",
+          "avoid": "✗ Your point is right, I will pay the list bill. → ✓ Point taken. Let's check the itemized bill so I cover the extra units.",
+          "toneNote": "Point taken 乾脆有力，重音落在 on me 與 itemized，展現爽快承擔的風度。"
+        },
+        {
+          "role": "A",
+          "speaker": "Lachlan (🇮🇳)",
+          "en": "<mark>Appreciate that.</mark> Let's have a quick look tonight at eight and <mark>lock in</mark> a fair split for January too.",
+          "phonetic": "ap-PRE-ci-ate that / have‿a QUICK look to-NIGHT at‿EIGHT / LOCK‿in a fair SPLIT for JAN-u-a-ry too",
+          "zh": "謝啦。我們今晚八點快速對一下，順便把一月的合理分攤方式定下來。",
+          "tutorPoint": "口語道謝省去主詞直接說 Appreciate that 非常自然道地；lock in 表示『敲定、鎖定（方案或價格）』，在租屋與商業談判都極常用。",
+          "avoid": "✗ Thank you, let's decide a fair way to pay for January. → ✓ Appreciate that. Let's lock in a fair split for January too.",
+          "toneNote": "Appreciate that 語調微揚表示鬆口氣，tonight at eight 節奏俐落。"
+        },
+        {
+          "role": "B",
+          "speaker": "Toby (🇬🇧)",
+          "en": "Deal—<mark>if I'm honest</mark>, I should probably just buy a thicker <mark>jumper</mark> instead of heating all of Bandra.",
+          "phonetic": "DEAL — if‿I'm HO-nest / pro-bab-ly just buy‿a THIC-ker JUM-per (/ˈdʒʌmpə/) in-stead‿of HEA-ting all‿of BAN-dra",
+          "zh": "成交——老實說，我大概該直接買件厚一點的毛衣，別再幫整個 Bandra 區供暖了。",
+          "tutorPoint": "英式幽默收尾！if I'm honest 是母語者自嘲時極愛用的插入語，jumper 是英式『毛衣』（美式說 sweater），誇飾說『幫整個社區供暖』瞬間讓氣氛回暖。",
+          "avoid": "✗ Honestly speaking, I should buy a thick sweater instead of warming the whole area. → ✓ If I'm honest, I should probably just buy a thicker jumper instead of heating all of Bandra.",
+          "toneNote": "Deal 俐落拍板，if I'm honest 帶點笑意，heating all of Bandra 語氣誇張幽默。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Lachlan (🇮🇳)",
+        "en": "If you buy the jumper, I'll <mark>throw in</mark> a free trim before New Year's.",
+        "phonetic": "if you BUY the JUM-per / I'll THROW‿in a free TRIM be-fore New YEAR'S",
+        "zh": "如果你真去買毛衣，跨年前我免費幫你修個頭髮。",
+        "tutorPoint": "throw in 在口語與商務談判都超實用，意思是『額外附贈、順便送你』，呼應 Lachlan 美髮設計師的職業背景，溫馨又自然。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "波特蘭簡報緊急分流",
+      "title": "Last-Minute Pivot in Portland: Triage Before Tomorrow's Deck",
+      "setting": "波特蘭市中心辦公室，跨部門產品簡報前一天下午三點半（🇺🇸 業務總監 Sora × 🇬🇧 資深設計師 Connor）",
+      "roleA": "Sora（🇺🇸 美國｜果斷冷靜、愛開玩笑）",
+      "roleB": "Connor（🇬🇧 英國｜細心但容易緊張）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Sora (🇺🇸)",
+          "en": "Connor, grab a second coffee before you sit down. Rachel just walked out of the Portland exec meeting and <mark>flipped tomorrow's brief</mark>. Instead of pitching the retail roadmap, we're focusing on the hospital logistics rollout. <mark>Not only did she move our slot up</mark> to nine sharp, she also wants live mockups. Don't panic yet—let's <mark>get on the same page</mark>.",
+          "phonetic": "WALKED‿out‿of the PORT-land ex-EC mee-ting / FLIPPED to-mor-row's BRIEF / NOT‿on-ly did she move‿our SLAH-dup (/slɑːɾʌp/) to NINE SHARP / get‿on the SAME PAGE",
+          "zh": "Connor，坐下前先去倒第二杯咖啡吧。Rachel 剛從波特蘭高層會議出來，把明天的簡報方向整個翻掉了。我們不報零售路線圖了，要改成醫院物流導入案。她不只把我們的場次提前到九點整，還要看互動原型。先別慌，我們先把進度對齊。",
+          "tutorPoint": "move our slot up 在排程語境是『把場次提前』而非『往上移』；搭配 G22 倒裝 Not only did she... 一次丟出雙重突發任務，最後用 get on the same page 穩住節奏。",
+          "avoid": "✗ Not only she moved our time earlier to nine, she also wants mockups. → ✓ Not only did she move our slot up to nine sharp, she also wants live mockups.",
+          "toneNote": "開場語氣帶點幽默鋪陳（grab a second coffee），Not only did she... 語調拉高強調緊急感。"
+        },
+        {
+          "role": "B",
+          "speaker": "Connor (🇬🇧)",
+          "en": "Nine sharp? Bloody hell, I spent all morning polishing the retail charts. <mark>Rarely have we had to revamp</mark> an entire deck in under eighteen hours. Wait—if we're switching to hospital accounts, do we even have the updated clinic photos? I thought marketing <mark>pushed that shoot</mark> to Thursday.",
+          "phonetic": "NINE SHARP? BLOO-dy hell / RARE-ly have we had to re-VAMP an‿en-TIRE deck / PUSHED that SHOOT to THURS-day (/ˈθɜːzdeɪ/)",
+          "zh": "九點整？天啊，我整個早上都在精修零售那套圖表耶。我們很少得在十八小時內把整份簡報打掉重做。等等，如果改報醫院客戶，我們手上有最新診所照片嗎？我以為行銷部把那場拍攝延到週四了。",
+          "tutorPoint": "英式驚呼 Bloody hell 相當於美式的 Oh no / No way；push [a meeting/shoot] to Thursday 是職場極高頻口語，意思是『把行程往後延到週四』。",
+          "avoid": "✗ Rarely we have to change completely the whole presentation. → ✓ Rarely have we had to revamp an entire deck.",
+          "toneNote": "Nine sharp? 尾音上揚表震驚，Rarely 咬重音帶出崩潰無奈感。"
+        },
+        {
+          "role": "A",
+          "speaker": "Sora (🇺🇸)",
+          "en": "<mark>Good catch, though</mark> marketing actually sent the raw hospital shots an hour ago—<mark>it's the warehouse video that slipped</mark> to Thursday. Look, let's <mark>do quick triage</mark>. You focus strictly on three clean dashboard screens, and I'll rewrite the pricing slides and chase finance for the numbers. We don't need twenty slides; twelve sharp ones will save us.",
+          "phonetic": "GOOD CATCH, though / WARE-house VI-deo that SLIPPED to THURS-day / do QUICK TRI-age (/ˈtriːɑːʒ/) / CHASE FI-nance for the NUM-bers",
+          "zh": "問得好，不過行銷一小時前其實已經寄了醫院原圖，延到週四的是倉儲影片。聽著，我們快點分輕重緩急。你專心做三張乾淨的儀表板畫面就好，我來重寫報價頁順便去催財務給數字。我們不需要二十頁，精準的十二頁就能救場。",
+          "trapTag": "self_correction",
+          "trapNote": "多益經典反轉陷阱！Connor 誤以為診所照片延到週四，Sora 用 Good catch, though 翻盤修正：照片已寄到，真正延期的是倉儲影片。",
+          "tutorPoint": "chase finance for the numbers 是超道地職場口語『去催財務給數字』；do quick triage 借用醫療檢傷分類，表達時間緊迫時立刻抓最核心的任務先救火。",
+          "avoid": "✗ Let's sort urgent tasks and urge finance to give us numbers. → ✓ Let's do quick triage and chase finance for the numbers.",
+          "toneNote": "Good catch 先肯定對方，接著用 Look 切換到指揮分工模式，語速果斷明快。"
+        },
+        {
+          "role": "B",
+          "speaker": "Connor (🇬🇧)",
+          "en": "Twelve slides I can actually breathe through. <mark>Never before have I been</mark> so glad we saved those modular colour templates last month. Give me until six-thirty to <mark>get the three screens sorted</mark>, and I'll <mark>ping you</mark> before I head out for the Burnside bus. Tomorrow's coffee is officially on you.",
+          "phonetic": "TWELVE slides I can AC-tually BREATHE through / NE-ver be-FORE have‿I been / get (/ɡeʔ/) the three screens SOR-ted (/ˈsɔːtɪd/) / I'll PING you",
+          "zh": "十二頁的話我還喘得過氣。我從來沒這麼慶幸我們上個月存了那些模組化配色範本。給我到六點半把三張畫面搞定，去搭 Burnside 公車前我會敲你。明天的咖啡算你請客喔。",
+          "tutorPoint": "英式職場神級口語 get something sorted = 把事情妥善搞定（千萬別誤聽成『排序』）；ping someone = 在 Slack/Teams 上敲某人傳訊息。",
+          "avoid": "✗ Never before I have been so glad... I will message you after I finish sorting the screens. → ✓ Never before have I been so glad... I'll ping you once I get the three screens sorted.",
+          "toneNote": "前半段鬆了一口氣，最後一句 officially on you 帶點調侃笑意收尾。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "布里斯本超市搶買晚餐",
+      "title": "Aisle Five Triage in Brisbane: Dinner Deals Before the Counter Closes",
+      "setting": "布里斯本南岸超市生鮮走道，週六下午五點半、朋友六點半要來吃晚餐（🇦🇺 澳籍外送員 Chloe × 🇨🇦 加籍退休長輩 Julian）",
+      "roleA": "Chloe（🇦🇺 澳洲｜剛跑完外送、節奏急促）",
+      "roleB": "Julian（🇨🇦 加拿大｜從容愛吐槽、務實細心）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Chloe (🇦🇺)",
+          "en": "<mark>With the butcher counter closing</mark> in twelve minutes, we really need to <mark>pick a lane</mark>, Julian. My delivery slot ran twenty minutes late, so Sam's arriving at six-thirty sharp. <mark>I reckon</mark> we grab these marked-down prawns—they're twelve bucks a kilo, which is a <mark>massive bargain</mark> for Brisbane.",
+          "phonetic": "with the BUT-cher COUN-ter CLO-sing‿in twelve MI-nutes / PICK‿a LANE / I RECK-on (/ˈrekən/) wi GRAB / MAS-sive BAR-gain",
+          "zh": "肉鋪再十二分鐘就要收了，Julian，我們真的得趕快決定。我剛才的外送時段拖了二十分鐘，Sam 六點半準時會到。我覺得拿這盒特價蝦吧，一公斤十二澳幣，在布里斯本超划算。",
+          "tutorPoint": "澳式口語標誌 I reckon = 我覺得（取代 I think）；pick a lane 原指開車選好車道，口語超常用來催促別人『別猶豫了，快點拍板選一個方案』。",
+          "avoid": "✗ With the counter closes in twelve minutes, we need to make a decision fast. → ✓ With the butcher counter closing in twelve minutes, we really need to pick a lane.",
+          "toneNote": "語速偏快帶有趕時間的急促感，重音放在 twelve minutes、pick a lane 與 massive bargain。"
+        },
+        {
+          "role": "B",
+          "speaker": "Julian (🇨🇦)",
+          "en": "<mark>Hang tight</mark>, Chloe—you're sprinting like we're defusing a bomb. <mark>Checking the unit price</mark> on that sticker, it's twelve dollars per <mark>half kilo</mark>, not a full one. Nice try, though. Plus, Sam hates peeling shells while trying to chat, so prawns might <mark>backfire</mark>.",
+          "phonetic": "HANG TIGHT / CHECK-ing the U-nit PRICE / twelve DOL-lars per HALF KI-lo, NOT‿a FULL one / prawns might BACK-fire",
+          "zh": "先別急，Chloe，妳衝得好像我們在拆炸彈一樣。看一眼標籤上的單價，那是半公斤十二塊，不是一公斤喔。算妳有眼光啦。而且 Sam 討厭邊聊天邊剝蝦殼，買蝦可能會弄巧成拙。",
+          "trapTag": "price_correction",
+          "trapNote": "經典比價數字陷阱！s1 先丟出 twelve bucks a kilo 當誘答，Julian 在此句立刻修正其實是『半公斤十二塊』。",
+          "tutorPoint": "Hang tight 溫和叫人『先穩住、別急』；backfire 原指引擎逆火，口語用來形容『好意或計畫弄巧成拙、適得其反』非常傳神。",
+          "avoid": "✗ Checked the price, it will have a bad result if we buy prawns. → ✓ Checking the unit price, buying prawns might backfire.",
+          "toneNote": "語調悠哉沉穩，與 Chloe 的急躁形成喜劇反差，half kilo 刻意拉慢強調。"
+        },
+        {
+          "role": "A",
+          "speaker": "Chloe (🇦🇺)",
+          "en": "Oh, <mark>fair point</mark>—my eyes are <mark>totally fried</mark> after six hours on the bike. <mark>Seeing how packed</mark> the deli queue already is, waiting for roast chicken isn't happening either. What about <mark>tossing together</mark> a quick pesto pasta with those cherry tomatoes and baby spinach?",
+          "phonetic": "FAIR POINT — my eyes‿are TO-tally FRIED / SEE-ing how PACKED the DE-li queue / TOS-sing to-GE-ther a quick PES-to PAS-ta",
+          "zh": "喔，有道理，騎了六小時外送車我眼睛真的花了。看熟食區排成那樣，等烤雞大概也沒戲了。那用那些小番茄跟嫩菠菜，快速拌個青醬義大利麵怎麼樣？",
+          "tutorPoint": "totally fried 不是油炸，而是年輕人口語『累到當機、眼睛或腦袋燒乾了』；toss together 形容快速把幾樣食材拌一拌做成料理，畫面感十足。",
+          "avoid": "✗ My eyes are very tired. How about cooking a simple pasta? → ✓ My eyes are totally fried. What about tossing together a quick pesto pasta?",
+          "toneNote": "Oh, fair point 語氣放軟認錯，最後提議青醬義大利麵時語調重新亮起來。"
+        },
+        {
+          "role": "B",
+          "speaker": "Julian (🇨🇦)",
+          "en": "Now that <mark>sounds solid</mark>. Pasta boiling in <mark>ten minutes flat</mark>, we'll even have time to toast some sourdough before Sam knocks. You grab the fresh basil and pine nuts; I'll <mark>line up</mark> at express checkout so we're out before the six o'clock rush.",
+          "phonetic": "now that SOUNDS SO-lid / ten MI-nutes FLAT (/flæʔ/) / LINE‿up at‿ex-PRESS CHECK-out / six‿o'clock RUSH",
+          "zh": "這聽起來靠譜多了。義大利麵十分鐘就能煮好，Sam 敲門前我們甚至還有空烤點酸種麵包。妳去拿新鮮羅勒跟松子，我先去快速結帳排隊，趕在六點人潮前閃人。",
+          "tutorPoint": "北美超自然附和詞 sounds solid = 聽起來很穩、很靠譜；時間後面加 flat（如 ten minutes flat）強調『整整十分鐘、一分不差』。",
+          "avoid": "✗ That sounds like a good plan, it only needs ten minutes exactly. → ✓ Now that sounds solid. Pasta boiling in ten minutes flat.",
+          "toneNote": "Now that sounds solid 語氣讚許拍板，最後分工明確俐落。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "You are right, I accept your opinion.",
+      "better": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, that's on me.",
+      "phonetic": "POINT TA-ken / STRICT-ly SPEA-king, that's‿on ME",
+      "register": "高情商協商",
+      "note": "討論帳單或責任分歧時最萬用的降溫句，比 You are right 更有成熟大人感。",
+      "pitfall": "✗ Your point is right. → ✓ Point taken."
+    },
+    {
+      "plain": "Let's agree on the plan first.",
+      "better": "Let's do a quick huddle so we're all <mark>on the same page</mark>.",
+      "phonetic": "all‿on the SAME PAGE",
+      "register": "美式職場高頻",
+      "note": "跨部門突發改需求時，用來確保每個人對進度與方向資訊完全同步。",
+      "pitfall": "✗ Let's be in the same page. → ✓ Let's get on the same page.（介系詞固定用 on）"
+    },
+    {
+      "plain": "I will take care of the three screens before 6:30.",
+      "better": "Give me until six-thirty to <mark>get the three screens sorted</mark>.",
+      "phonetic": "get (/ɡeʔ/) the three screens SOR-ted (/ˈsɔːtɪd/)",
+      "register": "英式道地職場",
+      "note": "英澳職場超高頻口語 get something sorted 表示『妥善處理好、搞定』，展現俐落可靠感。",
+      "pitfall": "✗ I will sort the screens before 6:30.（容易被誤解成『把畫面重新排序』） → ✓ I'll get the screens sorted."
+    },
+    {
+      "plain": "Please make up your mind quickly.",
+      "better": "The counter closes in ten minutes—we need to <mark>pick a lane</mark>.",
+      "phonetic": "need to PICK‿a LANE",
+      "register": "輕鬆催促口語",
+      "note": "朋友間或團隊討論卡關時，用選車道的畫面感輕鬆催促對方快做決定。",
+      "pitfall": "✗ Please choose a road quickly. → ✓ Let's pick a lane."
+    },
+    {
+      "plain": "That sounds like a good plan.",
+      "better": "Now that <mark>sounds solid</mark>.",
+      "phonetic": "now that SOUNDS SO-lid",
+      "register": "北美自然附和",
+      "note": "比 good plan 更有肯定與信任感，日常與職場提案附和都極百搭。",
+      "pitfall": "✗ That sounds solidly. → ✓ That sounds solid.（感官動詞 sound 後接形容詞）"
+    },
+    {
+      "plain": "My eyes are very tired after work.",
+      "better": "My eyes are <mark>totally fried</mark> after six hours on the bike.",
+      "phonetic": "eyes‿are TO-tally FRIED",
+      "register": "年輕人道地口語",
+      "note": "形容過勞到腦袋或眼睛當機，比 very tired 生動十倍，也常說 My brain is fried。",
+      "pitfall": "✗ My eyes are very fried. → ✓ My eyes are totally / completely fried."
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場突發改向：18 小時內簡報緊急分流",
+      "context": "TOEIC 職場實戰情境",
+      "timeLimit": "60–90 秒",
+      "scenario": "主管剛通知明早九點客戶簡報要從原本的零售方案改成醫院物流導入案，你必須安撫焦慮的同事、快速分工並確保準時上台。",
+      "mustUse": [
+        "Not only did...",
+        "do quick triage",
+        "on the same page",
+        "get it sorted"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Our boss changed tomorrow's topic to hospital logistics, so let's cut the slides down and split the work.",
+        "Step 2｜加上理由與細節：<mark>Not only did Rachel move our slot up</mark> to nine sharp, she also wants live mockups. Don't panic—let's <mark>do quick triage</mark> so we're <mark>on the same page</mark>.",
+        "Step 3｜考試高分完整版：<mark>Not only did leadership flip our brief</mark> to hospital logistics, they also moved the slot up to nine sharp. Rather than trying to revamp twenty slides overnight, let's <mark>do quick triage</mark>: you focus on <mark>getting three clean dashboard screens sorted</mark>, while I rewrite the pricing slides and chase finance for the updated figures."
+      ],
+      "stepNotes": [
+        "先用一句自然正確的立場交代變故與對策，讓自己馬上開口不卡頓。",
+        "加入 G22 倒裝句帶出雙重突發壓力，並用 quick triage 與 on the same page 穩住團隊節奏。",
+        "升級成高階商業口語：用 Rather than... 對比策略，明確切分兩人任務與交付產出，輕鬆撐滿 60 秒。"
+      ],
+      "upgradeSteps": [
+        "① 先用 Not only 倒裝交代『突發雙重壓力』，立刻製造職場臨場感。",
+        "② 再用『先分流（triage）→ 再分工（you focus on... while I...）』兩步收束，邏輯清晰又專業。"
+      ]
+    },
+    {
+      "title": "生活與消費選擇：慢步調實體體驗 vs. 一鍵數位便利",
+      "context": "IELTS Speaking Part 2 / 3",
+      "timeLimit": "60–90 秒",
+      "scenario": "考官問你：現在網購外送跟電子書這麼快，你週末還會花時間去逛農夫市集或實體圖書館嗎？為什麼？",
+      "mustUse": [
+        "To be fair",
+        "linger",
+        "savor a quiet hour",
+        "if anything"
+      ],
+      "prepKeywords": [
+        "weekend market",
+        "slower pace",
+        "small trade-off",
+        "real connection"
+      ],
+      "steps": [
+        "Step 1｜核心立場：I still like visiting weekend markets and local libraries even though online delivery is much faster.",
+        "Step 2｜加上理由與細節：<mark>To be fair</mark>, ordering online saves time on busy weekdays. However, I love to <mark>linger</mark> by local stalls and <mark>savor a quiet hour</mark> away from screens on Saturdays.",
+        "Step 3｜考試高分完整版：<mark>Admittedly</mark>, instant delivery and e-books win every race measured purely in minutes. Yet <mark>if anything</mark>, the minor inconveniences of a weekend market force me to slow down, chat with neighbors, and <mark>savor a quiet hour</mark> offline. <mark>To be fair</mark>, trading half an hour of efficiency for a calmer weekend remains a deal worth taking."
+      ],
+      "stepNotes": [
+        "直球給出偏好，避免開場支支吾吾。",
+        "用 To be fair 先承認網購優點（展現客觀），再帶出 linger 與 savor 的生活畫面。",
+        "完整套用 IELTS 8.0 三段論：讓步（Admittedly）→ 價值翻轉（Yet if anything）→ 精準總結（a deal worth taking）。"
+      ],
+      "upgradeSteps": [
+        "① 遇二選一題型必用『先讓步（Admittedly）＋ 後翻轉（Yet if anything）』，展現思辨深度。",
+        "② 用具體畫面詞（linger by stalls / savor a quiet hour）取代空泛的 it is relaxing。"
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "美式閃音 T 連讀（Flap T Linking）",
+        "type": "連音 ‿ · 閃音",
+        "explanation": "美式英語中，字尾 t 夾在兩個母音之間時，不會發出清脆的 /t/，而是輕彈舌尖變成像輕 d 的閃音 /ɾ/ 並直接連進下一個字。",
+        "pattern": "slot + up → /slɑːɾʌp/  ｜  not + only → /nɑːɾˈoʊnli/",
+        "example": "Not only did she <mark>move our slot up</mark> to nine sharp, she also wants live mockups.",
+        "phonetic": "move‿our SLAH-dup (/slɑːɾʌp/) to NINE SHARP",
+        "tip": "聽力聽到 slah-dup 別反應不過來！記住 move up 在排程語境就是『提前』。"
+      },
+      {
+        "name": "英式非捲舌與喉塞音（Non-rhotic & Glottal Stop）",
+        "type": "口音特徵 · 弱化",
+        "explanation": "英式英語（en-GB）母音後的 r 不捲舌，而是把母音拉長；字尾 t 在子音前常收成喉嚨輕頓的喉塞音 /ʔ/。",
+        "pattern": "get + the → /ɡeʔ ðə/  ｜  sorted → /ˈsɔːtɪd/",
+        "example": "Give me until six-thirty to <mark>get the three screens sorted</mark>.",
+        "phonetic": "/ɡeʔ ðə θriː skriːnz ˈsɔːtɪd/",
+        "tip": "習慣美式捲舌耳的學習者，聽到 /ˈsɔːtɪd/ 常會漏聽 r 而反應不及，跟讀時刻意拉長 /ɔː/ 就能抓到韻律。"
+      },
+      {
+        "name": "北美句尾不爆破收音（Unreleased Final T）",
+        "type": "省音 · 節奏",
+        "explanation": "美加口語在句子結尾的 t（如 flat、tight、steep 的尾音）常只做口型不送氣爆破，讓語氣聽起來更俐落不拖泥帶水。",
+        "pattern": "ten minutes flat → /ten ˈmɪnɪts flæʔ/  ｜  hang tight → /hæŋ taɪʔ/",
+        "example": "Pasta boiling in <mark>ten minutes flat</mark>, we'll even have time to toast sourdough.",
+        "phonetic": "ten MI-nutes FLAT (/flæʔ/)",
+        "tip": "唸 flat 時舌尖頂住上齒齦就停住，不要刻意吐氣唸成 fla-tuh，立刻像北美母語者。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "sorted / drafty",
+      "focus": "捲舌與長母音差異",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "捲舌明顯 /ˈsɔːrtɪd/，drafty 發蝴蝶音 /ˈdræfti/。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "不捲舌 /ˈsɔːtɪd/，drafty 的 a 發長音 /ˈdrɑːfti/。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "不捲舌且母音偏高，drafty 同樣接近 /ˈdrɑːfti/。"
+        }
+      ],
+      "trap": "多益與雅思聽力出現英式 /ˈsɔːtɪd/ 或 /ˈdrɑːfti/ 時，常因沒聽到美式捲舌或 /æ/ 而誤判成其他單字。"
+    },
+    {
+      "expression": "I reckon / massive bargain",
+      "focus": "澳式詞彙與母音滑動",
+      "accents": [
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "高頻用 reckon 取代 think，bargain 不捲舌偏 /ˈbɑːɡən/。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "日常多說 I think / I guess，bargain 帶捲舌 /ˈbɑːrɡən/。"
+        },
+        {
+          "code": "CA",
+          "label": "🇨🇦 CA",
+          "note": "與美式相近，但 out / about 等雙母音起點較高（Canadian Raising）。"
+        }
+      ],
+      "trap": "澳洲講者唸 I reckon we grab 語速快、we 高度弱化，沒聽過 reckon 容易整句漏接提案內容。"
+    },
+    {
+      "expression": "take a call / on priority",
+      "focus": "印度英語語用與子音節奏",
+      "accents": [
+        {
+          "code": "IN",
+          "label": "🇮🇳 IN",
+          "note": "t/d 常帶捲舌彈音，語調偏音節等時，take a call 指『做決定』。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "take a call 多指『接電話』，表決定會說 make a call。"
+        },
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "表決定習慣說 make a call 或 make a decision，優先說 top priority。"
+        }
+      ],
+      "trap": "跨國團隊會議聽到印度同事說 take a call on this，別誤會成要打電話，他是在請大家拍板定案！"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "有道理。嚴格來說，這筆尖峰附加費算我的。",
+        "en": "<mark>Point taken.</mark> <mark>Strictly speaking</mark>, the peak surcharge is <mark>on me</mark>.",
+        "hint": "套用 Point taken + Strictly speaking + on me"
+      },
+      {
+        "zh": "她不只把我們的簡報提前到九點整，還要看互動原型。",
+        "en": "<mark>Not only did she move our slot up</mark> to nine sharp, she also wants live mockups.",
+        "hint": "G22 否定副詞倒裝 + move up"
+      },
+      {
+        "zh": "眼看肉鋪再十二分鐘就要關了，我們真的得快點做決定。",
+        "en": "<mark>With the butcher counter closing</mark> in twelve minutes, we really need to <mark>pick a lane</mark>.",
+        "hint": "G18 With + O + V-ing + pick a lane"
+      },
+      {
+        "zh": "給我到六點半把這三張畫面搞定，好了我就敲你。",
+        "en": "Give me until six-thirty to <mark>get the three screens sorted</mark>, and I'll <mark>ping you</mark>.",
+        "hint": "英式高頻 get something sorted + ping"
+      },
+      {
+        "zh": "我們快點分輕重緩急，確保大家資訊都同步。",
+        "en": "Let's <mark>do quick triage</mark> so we're all <mark>on the same page</mark>.",
+        "hint": "職場急救兩大語塊 triage + on the same page"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽抓重音）：關掉中譯與拆音，專聽情緒轉折字（Not only / Good catch, though / Point taken）。",
+      "第二輪（開拆音校音）：打開拆音列，重點模仿 slot up (/slɑːɾʌp/)、sorted (/ˈsɔːtɪd/) 與 ten minutes flat (/flæʔ/)。",
+      "第三輪（角色遮罩對戲）：切換「扮演 B」遮罩，分別演練 Toby 的爽快認帳、Connor 的緊急分工與 Julian 的冷靜煞車。",
+      "第四輪（3 秒暖身驗收）：遮罩附錄 5 句中翻英，要求每句 3 秒內流暢脫口而出。"
+    ],
+    "qaBank": [
+      {
+        "question": "How do you usually handle a sudden change of direction right before an important deadline?",
+        "angle": "情緒穩住 → 緊急分流（triage）→ 精簡交付重點",
+        "starter": "Whenever leadership flips a brief at the last minute, the first thing I do is...",
+        "dailySample": "Honestly, I take a deep breath first and talk to my teammate so we don't panic. Then we cut out the extra stuff and just focus on the most important slides.",
+        "examSample": "Whenever leadership flips a brief at the last minute, I avoid trying to <mark>revamp an entire deck</mark> blindly. Instead, I gather the team to <mark>do quick triage</mark> so everyone is <mark>on the same page</mark> about which core deliverables actually matter.",
+        "avoid": "避免把『分輕重緩急』直譯成 divide important and not important things。"
+      },
+      {
+        "question": "How should roommates or colleagues resolve a disagreement over shared expenses fairly?",
+        "angle": "對事不對人 → 核對明細（itemized bill）→ 建立後續規則",
+        "starter": "To be fair, the cleanest way to handle shared bills is to...",
+        "dailySample": "I think it's best to sit down calmly and look at the bill together. If one person clearly used more electricity, it's fair for them to cover the extra part.",
+        "examSample": "<mark>To be fair</mark>, assumptions usually create unnecessary tension. The fairest approach is to review an <mark>itemized bill</mark> together, acknowledge extra usage openly with a simple <mark>point taken</mark>, and <mark>lock in</mark> a clear split for future months.",
+        "avoid": "別把『對半分』直譯成 half and half divide；道地說 split it fifty-fifty。"
+      },
+      {
+        "question": "Do you prefer shopping at slow weekend markets or ordering groceries online for convenience?",
+        "angle": "先讓步肯定數位效率 → 轉折點出實體慢活的心理價值",
+        "starter": "Admittedly, online delivery saves a ton of time during the week, yet...",
+        "dailySample": "On weekdays I definitely order online because I'm too tired after work. On weekends, though, I love walking through a local market and picking fresh fruit myself.",
+        "examSample": "<mark>Admittedly</mark>, instant delivery wins on sheer speed when my weekday schedule is packed. Yet <mark>if anything</mark>, taking time to <mark>linger</mark> by neighborhood stalls and chat with growers helps me reset mentally, which makes that small trade-off well worth taking.",
+        "avoid": "別直譯成 although it spends more time, it is very worth；應用 even though it takes longer, it's worth it。"
+      },
+      {
+        "question": "Why are many companies still cautious about adopting AI tools even though prices have dropped sharply?",
+        "angle": "帳面便宜 vs. 隱性人工覆核成本與公眾信任疑慮",
+        "starter": "On paper, cheaper AI tools look irresistible, but in practice...",
+        "dailySample": "Even if the software is cheap, managers still worry about mistakes. If staff have to double-check every single draft, the company doesn't really save much time.",
+        "examSample": "While falling subscription fees make AI <mark>look irresistible</mark> on paper, inconsistent outputs still <mark>leave senior leaders hesitant</mark>. Once firms factor in expensive human review and growing <mark>public skepticism</mark>, rushing a <mark>comprehensive rollout</mark> can easily backfire.",
+        "avoid": "別誤寫成 leave leaders feel hesitate；leave + O 直接接形容詞 hesitant。"
+      }
+    ]
+  }
+}
+  </script>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById("data").textContent);
+
+    function esc(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function allowMark(str) {
+      return esc(str).replace(/&lt;mark&gt;(.*?)&lt;\/mark&gt;/g, "<mark>$1</mark>");
+    }
+
+    function highlightBlockers(htmlStr, list) {
+      let out = String(htmlStr ?? "");
+      if (!Array.isArray(list) || !list.length) return out;
+      const items = list
+        .filter(b => b && typeof b.word === "string" && b.word.trim().length >= 3)
+        .sort((a, b) => b.word.trim().length - a.word.trim().length);
+      for (const b of items) {
+        const w = b.word.trim();
+        const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const stem = w.endsWith("e") && !w.includes(" ")
+          ? `${escaped.slice(0, -1)}(?:e|es|ed|ing)`
+          : `${escaped}(?:s|es|ed|ing)?`;
+        const re = new RegExp(`\\b(${stem})\\b`, "gi");
+        const tip = esc(`${b.zh || ""}${b.cefr ? `（${b.cefr}）` : ""}`);
+        out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
+          if (tag) return tag;
+          return text.replace(re, `<mark class="bg-hl" title="${tip}">$1</mark>`);
+        });
+      }
+      return out;
+    }
+
+    function parseStepParts(rawStep, si, total) {
+      const str = String(rawStep ?? "").trim();
+      const m = str.match(/^([^：:]{1,26})[：:]\s*(.+)$/);
+      if (m) return { tag: m[1].trim(), text: m[2].trim() };
+      const fallback = si === total - 1 ? `Step ${si + 1}｜高分完整版` : `Step ${si + 1}`;
+      return { tag: fallback, text: str };
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      document.title = `${DATA.title || "英文口說教練講義 v2"}${DATA.date ? "｜" + DATA.date : ""}`;
+
+      // ===== 刊頭：今日 3 大必帶走口說武器 ＋ 本回重現複習語塊 =====
+      const weaponsArr = Array.isArray(DATA.topWeapons) ? DATA.topWeapons : [];
+      const weaponsHtml = weaponsArr.length ? `
+        <div class="weapons-grid">
+          ${weaponsArr.map((w, idx) => `
+            <div class="weapon-card w-${(idx % 3) + 1}">
+              <div class="weapon-label">${esc(w.label || `今日武器 #${idx + 1}`)}</div>
+              <div class="weapon-main">${allowMark(w.content || "")}</div>
+              ${w.tip ? `<div class="weapon-tip">${esc(w.tip)}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const reviewHitsArr = Array.isArray(DATA.reviewHits) ? DATA.reviewHits : [];
+      const reviewHitsHtml = reviewHitsArr.length ? `
+        <div class="review-hits-bar">
+          <b><span class="emoji-hide">🔁 </span>本回重現複習語塊：</b>
+          ${reviewHitsArr.map(h => `<span class="review-hit-chip" lang="en">${esc(h)}</span>`).join("")}
+        </div>
+      ` : "";
+
+      // ===== PART 01：萬用口說骨架實驗室 =====
+      const patternsArr = Array.isArray(DATA.patternLab) ? DATA.patternLab : [];
+      const patternLabHtml = patternsArr.length ? patternsArr.map((p, pi) => `
+        <article class="pattern-card" id="pat-${pi}">
+          <div class="pattern-head">
+            <div class="pattern-title">
+              <span class="badge cyan">${esc(p.tag || `骨架 #${pi + 1}`)}</span>
+              <span>${esc(p.name)}</span>
+            </div>
+            ${p.whenToUse ? `<span class="badge gold">${esc(p.whenToUse)}</span>` : ""}
+          </div>
+          ${p.formula ? `<div class="formula-bar" lang="en">${esc(p.formula)}</div>` : ""}
+          ${p.logic ? `<div class="detail-box info"><b class="lbl">家教拆解</b>${esc(p.logic)}</div>` : ""}
+          ${p.avoid ? `<div class="detail-box warn"><b class="lbl">避開直譯</b>${esc(p.avoid)}</div>` : ""}
+          ${p.soundTip ? `<div class="phonetic-box phonetic-only">🗣️ 順口唸法：${esc(p.soundTip)}</div>` : ""}
+          ${Array.isArray(p.drills) && p.drills.length ? `
+            <div class="drill-head">
+              <span class="drill-head-title">1 句改 ${p.drills.length} 句替換練（鎖定黃底骨架，只換情境詞）</span>
+              <button class="btn" type="button" onclick="togglePatternQuiz('pat-${pi}', this)">遮英文練中翻英：關</button>
+            </div>
+            <div class="drill-list">
+              ${p.drills.map(d => `
+                <div class="drill-item">
+                  <div class="drill-en" onclick="peekDrillEn(this)">
+                    ${d.scene ? `<span class="drill-tag">${esc(d.scene)}</span>` : ""}<span lang="en">${allowMark(d.en || "")}</span>
+                  </div>
+                  ${d.zh ? `<span class="drill-zh">${esc(d.zh)}</span>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `).join("") : `<div class="card muted">（本篇尚未配置口說骨架實驗室資料）</div>`;
+
+      // ===== PART 02：實戰對戲腳本（支援多篇 scripts 陣列、單篇 script 及週末 isMonologue 長獨白） =====
+      const scriptsArr = Array.isArray(DATA.scripts) && DATA.scripts.length
+        ? DATA.scripts
+        : (DATA.script ? [DATA.script] : []);
+
+      const totalScriptLines = scriptsArr.reduce((sum, sc) => sum + ((sc.lines || []).length), 0);
+
+      const scriptTabsHtml = scriptsArr.length > 1 ? `
+        <div class="script-tabs" id="script-tabs">
+          <button class="btn active" type="button" data-sc="ALL" onclick="filterScripts('ALL', this)">全部展開（${scriptsArr.length} 篇・共 ${totalScriptLines} 句）</button>
+          ${scriptsArr.map((sc, si) => `
+            <button class="btn" type="button" data-sc="${si}" onclick="filterScripts('${si}', this)">${esc(sc.kind || `對話 ${si + 1}`)}：${esc(sc.shortTitle || sc.title || `第 ${si + 1} 篇`)}</button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const scriptsHtml = scriptsArr.map((sc, si) => {
+        const isMono = Boolean(sc.isMonologue);
+        const blockers = Array.isArray(sc.blockerGloss) ? sc.blockerGloss : [];
+        const hasBlockers = blockers.length > 0;
+        const linesHtml = (sc.lines || []).map((line, idx) => {
+          const role = (line.role || "A").toUpperCase() === "B" ? "B" : "A";
+          const hasRichNotes = Boolean(line.tutorPoint || line.avoid || line.toneNote || line.trapTag || line.trapNote);
+          const lineEnHtml = hasBlockers ? highlightBlockers(allowMark(line.en), blockers) : allowMark(line.en);
+          return `
+            <div class="line-card ${isMono ? "role-B" : `role-${role}`}">
+              <div class="line-top">
+                <div class="speaker-name">
+                  ${isMono
+                    ? `<span class="role-pill MONO">第 ${idx + 1} 段</span>${line.signpost ? `<span class="signpost-pill">轉折訊號：<span lang="en">${esc(line.signpost)}</span></span>` : ""}`
+                    : `<span class="role-pill ${role}">角色 ${role}</span><span>${esc(line.speaker)}</span><span class="muted line-num" style="font-weight:400;">#${idx + 1}</span>`}
+                  ${line.trapTag ? `<span class="badge accent" style="margin-left:4px;">陷阱：${esc(line.trapTag)}</span>` : ""}
+                </div>
+                <span class="peek-hint" onclick="togglePeek(this)">點擊偷看／隱藏</span>
+              </div>
+              <div class="line-en mask-target" lang="en" onclick="togglePeekFromText(this)">${lineEnHtml}</div>
+              ${line.phonetic ? `<div class="phonetic-box phonetic-line mask-target" onclick="togglePeekFromText(this)"><span class="emoji-hide">🔊 </span>${esc(line.phonetic)}</div>` : ""}
+              ${line.trapAlert ? `<div class="trap-alert-box">${esc(line.trapAlert)}</div>` : ""}
+              <div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(line.zh)}</div>
+              ${hasRichNotes ? `
+                <div class="tutor-notes">
+                  ${line.tutorPoint ? `<div class="tn-row core"><b>家教拆解：</b>${esc(line.tutorPoint)}</div>` : ""}
+                  ${line.trapNote ? `<div class="tn-row avoid"><b>聽力陷阱提醒：</b>${esc(line.trapNote)}</div>` : ""}
+                  ${line.avoid ? `<div class="tn-row avoid"><b>避開直譯：</b>${esc(line.avoid)}</div>` : ""}
+                  ${line.toneNote ? `<div class="tn-row"><b>語氣與重音：</b>${esc(line.toneNote)}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        const bonus = sc.bonusLine;
+        const bonusHtml = bonus && bonus.en ? `
+          <div class="line-card is-bonus">
+            <div class="line-top">
+              <div class="speaker-name">
+                <span class="role-pill BONUS">彩蛋延伸句</span>
+                <span>${esc(bonus.speaker || "加碼回應")}</span>
+              </div>
+            </div>
+            <div class="line-en" lang="en">${allowMark(bonus.en)}</div>
+            ${bonus.phonetic ? `<div class="phonetic-box phonetic-line"><span class="emoji-hide">🔊 </span>${esc(bonus.phonetic)}</div>` : ""}
+            ${bonus.zh ? `<div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(bonus.zh)}</div>` : ""}
+            ${bonus.tutorPoint ? `<div class="tutor-notes"><div class="tn-row core"><b>加碼亮點：</b>${esc(bonus.tutorPoint)}</div></div>` : ""}
+          </div>
+        ` : "";
+
+        const blockerBarHtml = hasBlockers ? `
+          <div class="spk-blocker-bar">
+            <span>預設關閉以保留裸聽沉浸，檢討時可一鍵展開高階防卡詞彙（只認不背）</span>
+            <button class="btn" type="button" onclick="toggleSpkBlockers(this)">🟣 防卡詞彙：關</button>
+          </div>
+          <div class="spk-blocker-panel">
+            <div style="font-size:12px;font-weight:700;color:var(--violet);margin-bottom:7px;">🟣 隨文防卡詞彙（共 ${blockers.length} 詞・滑鼠移到正文紫色點底線也可直接看中譯）</div>
+            <div class="spk-bgrid">
+              ${blockers.map(b => `
+                <div class="spk-bchip">
+                  <div class="spk-bchip-top">
+                    <span class="spk-bchip-word" lang="en">${esc(b.word || "")}</span>
+                    <span class="spk-bchip-meta">${esc(b.seg || "")}${b.seg && b.pos ? " · " : ""}${esc(b.pos || "")} ${b.cefr ? `<span class="spk-bchip-cefr">${esc(b.cefr)}</span>` : ""}</span>
+                  </div>
+                  <div class="spk-bchip-zh">${esc(b.zh || "")}</div>
+                  ${b.why ? `<div class="spk-bchip-why">${esc(b.why)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        const badgeCls = isMono ? "emerald" : (/微短劇|短劇/.test(sc.kind || "") ? "accent" : "cyan");
+        return `
+          <div class="script-block" data-sc-idx="${si}">
+            <div class="script-block-head">
+              <div class="script-block-title">
+                <span class="badge ${badgeCls}">${esc(sc.kind || (isMono ? "長獨白分段精講" : `對話 ${si + 1}`))}</span>
+                <span>${esc(sc.title || `今日情境對戲 ${si + 1}`)}</span>
+              </div>
+              <span class="badge gold">${(sc.lines || []).length} ${isMono ? "段" : "句"}${bonus && bonus.en ? " ＋ 1 彩蛋" : ""}</span>
+            </div>
+            <div class="script-meta">
+              <div>
+                <strong>情境設定：</strong>${esc(sc.setting || "")}
+                ${isMono
+                  ? `<div class="muted" style="margin-top:4px;">單人長獨白模式（聚焦段落轉折訊號詞與語氣節奏）</div>`
+                  : `<div class="muted" style="margin-top:4px;">角色 A：${esc(sc.roleA || "Speaker A")} ｜ 角色 B：${esc(sc.roleB || "Speaker B")}</div>`}
+              </div>
+              <span class="badge gold">遮罩模式下點擊台詞可單句偷看</span>
+            </div>
+            ${blockerBarHtml}
+            <div class="dialogue-list">${linesHtml}${bonusHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      // ===== PART 03：道地表達升級表 =====
+      const upgradesHtml = (DATA.speakingUpgrades || []).map(u => `
+        <tr>
+          <td class="plain-text" lang="en">${esc(u.plain || u.b1)}</td>
+          <td>
+            <div class="better-text" lang="en">${allowMark(u.better || u.c1)}</div>
+            ${u.phonetic ? `<div class="phonetic-box phonetic-only" style="margin:6px 0 0;padding:4px 8px;font-size:12px;">${esc(u.phonetic)}</div>` : ""}
+          </td>
+          <td>
+            <div><span class="badge emerald" style="margin-bottom:4px;">${esc(u.register || "道地自然")}</span></div>
+            <div>${esc(u.note)}</div>
+            ${u.pitfall ? `<div class="pitfall-text"><span class="emoji-hide">⚠️ </span>${esc(u.pitfall)}</div>` : ""}
+          </td>
+        </tr>
+      `).join("");
+
+      // ===== PART 04：3 步展開任務卡 =====
+      const missionsHtml = (DATA.adaptationCards || []).map((m, idx) => {
+        const stepsArr = Array.isArray(m.steps) ? m.steps : [];
+        const notesArr = Array.isArray(m.stepNotes) ? m.stepNotes : [];
+        const upArr = Array.isArray(m.upgradeSteps) ? m.upgradeSteps : [];
+        const hasLadder = stepsArr.length > 0;
+        const noteOffset = notesArr.length === stepsArr.length - 1 ? 1 : 0;
+
+        const ladderHtml = hasLadder ? `
+          <div class="ladder-box" id="ml-${idx}" data-total="${stepsArr.length}">
+            <div class="ladder-head">
+              <span class="ladder-title">3 步展開階梯（黃底標記＝該步新增語塊與加分結構）</span>
+              ${stepsArr.length > 1 ? `<button class="btn" type="button" onclick="toggleLadderPractice('ml-${idx}', this)">逐步練習：關</button>` : ""}
+            </div>
+            <div class="ladder-list">
+              ${stepsArr.map((s, si) => {
+                const parts = parseStepParts(s, si, stepsArr.length);
+                const isFinal = si === stepsArr.length - 1;
+                const note = si >= noteOffset ? (notesArr[si - noteOffset] || "") : "";
+                return `
+                  <div class="ladder-step${isFinal ? " is-final" : ""}" data-step-idx="${si}">
+                    <div class="ladder-step-en"><span class="ladder-tag">${esc(parts.tag)}</span><span lang="en">${allowMark(parts.text)}</span></div>
+                    ${note ? `<div class="ladder-note">${esc(note)}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            ${stepsArr.length > 1 ? `<button class="ladder-reveal-btn" type="button" onclick="revealNextStep('ml-${idx}', this)">顯示 Step 2 提示</button>` : ""}
+            ${upArr.length ? `<div class="ladder-summary"><b>展開思路：</b>${upArr.map(esc).join(' <span style="opacity:.65">｜</span> ')}</div>` : ""}
+          </div>
+        ` : `
+          <div class="model-reveal">
+            <div class="model-box">
+              <div style="font-weight:700;color:var(--text-muted);margin-bottom:4px;">基礎自然版</div>
+              <div lang="en">${esc(m.b1Model)}</div>
+            </div>
+            <div class="model-box c1">
+              <div style="font-weight:700;color:var(--emerald);margin-bottom:4px;">考試高分版（IELTS 8.0）</div>
+              <div lang="en">${allowMark(m.c1Model)}</div>
+              ${m.c1Note ? `<div class="muted" style="margin-top:6px;font-size:12.5px;"><span class="emoji-hide">✨ </span><strong>加分關鍵：</strong>${esc(m.c1Note)}</div>` : ""}
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="mission-card">
+            <div class="mission-head">
+              <h3 style="margin:0;font-size:16px;"><span class="emoji-hide">🎬 </span>任務 ${idx + 1}：${esc(m.title)}</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge violet">${esc(m.context || "情境改編")}</span>
+                <span class="badge gold"><span class="emoji-hide">⏱️ </span>${esc(m.timeLimit || "60–90 秒")}</span>
+              </div>
+            </div>
+            <p style="margin:6px 0 9px;font-size:13.8px;">${esc(m.scenario)}</p>
+            <div class="muted" style="font-size:12.2px;font-weight:600;">必用骨架／語塊：</div>
+            <div class="mission-chips">
+              ${(m.mustUse || []).map(c => `<span class="chip" lang="en">${esc(c)}</span>`).join("")}
+            </div>
+            ${Array.isArray(m.prepKeywords) && m.prepKeywords.length ? `
+              <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:6px;">⏱ 1 分鐘筆記關鍵字（I-S-01）：</div>
+              <div class="mission-chips">${m.prepKeywords.map(k => `<span class="chip" lang="en">${esc(k)}</span>`).join("")}</div>
+            ` : ""}
+            ${ladderHtml}
+          </div>
+        `;
+      }).join("");
+
+      // ===== PART 05：發音連音實驗室 ＋ 口音雷達 =====
+      const rulesHtml = (DATA.pronunciationLab?.rules || []).map(r => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <h3>${esc(r.name)}</h3>
+            <span class="badge cyan">${esc(r.type || "音變規則")}</span>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">${esc(r.explanation)}</p>
+          <div class="phonetic-box phonetic-only">${esc(r.pattern)}</div>
+          <div class="rule-example">
+            <div><strong>例句：</strong><span lang="en">${allowMark(r.example)}</span></div>
+            <div class="phonetic-box phonetic-only" style="margin-top:6px;"><span class="emoji-hide">🗣️ </span>${esc(r.phonetic)}</div>
+            <div class="muted" style="margin-top:4px;"><span class="emoji-hide">💡 </span>${esc(r.tip)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const ACCENT_META = [
+        ["us", "🇺🇸 ", "US"],
+        ["uk", "🇬🇧 ", "UK"],
+        ["au", "🇦🇺 ", "AU"],
+        ["nz", "🇳🇿 ", "NZ"],
+        ["ie", "🇮🇪 ", "IE"]
+      ];
+      const radarHtml = (DATA.accentRadar || []).map(item => {
+        let rowsHtml = "";
+        if (Array.isArray(item.accents) && item.accents.length) {
+          rowsHtml = item.accents.map(a => {
+            const rawLbl = String(a.label || a.code || "").trim();
+            const m = rawLbl.match(/^([^A-Za-z0-9\u4e00-\u9fff]+)\s*(.+)$/);
+            const flagHtml = m
+              ? `<span class="emoji-hide">${esc(m[1])} </span>${esc(m[2])}`
+              : esc(rawLbl || a.code || "");
+            return `<div class="accent-row"><span class="accent-flag">${flagHtml}</span><span>${esc(a.note || a.text || "")}</span></div>`;
+          }).join("");
+        } else {
+          rowsHtml = ACCENT_META
+            .filter(([k]) => item[k])
+            .map(([k, flag, code]) => `<div class="accent-row"><span class="accent-flag"><span class="emoji-hide">${flag}</span>${code}</span><span>${esc(item[k])}</span></div>`)
+            .join("");
+        }
+        return `
+        <div class="radar-card">
+          <div class="radar-term">
+            <span lang="en">${esc(item.expression)}</span>
+            <span class="badge gold">${esc(item.focus || "口音差異")}</span>
+          </div>
+          ${rowsHtml}
+          <div class="trap-note"><span class="emoji-hide">🎯 </span><strong>聽力／口說陷阱：</strong>${esc(item.trap)}</div>
+        </div>
+      `;
+      }).join("");
+
+      // ===== APPENDIX：3 秒中翻英開口暖身 ＋ 跟讀檢核 ＋ 延伸快問快答 =====
+      const qdArr = Array.isArray(DATA.appendix?.quickDrills) ? DATA.appendix.quickDrills : [];
+      const quickDrillsHtml = qdArr.length ? `
+        <div class="quick-drill-card masked" id="qd-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;"><span class="emoji-hide">⚡ </span>3 秒中翻英開口暖身（先看中文說出口，點英文揭曉）</h3>
+            <button class="btn" type="button" onclick="toggleAllQuickDrills(this)">顯示全部答案</button>
+          </div>
+          ${qdArr.map((q, i) => `
+            <div class="qd-row">
+              <div class="qd-zh">${i + 1}. ${esc(q.zh)}</div>
+              <div class="qd-en" onclick="this.classList.toggle('revealed')"><span lang="en">${allowMark(q.en)}</span>${q.hint ? `<span class="qd-hint">（${esc(q.hint)}）</span>` : ""}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const checklistHtml = (DATA.appendix?.shadowingChecklist || []).map(item => `
+        <li><input type="checkbox" /> <span>${esc(item)}</span></li>
+      `).join("");
+
+      const qaHtml = (DATA.appendix?.qaBank || []).map((q, idx) => `
+        <div class="qa-item">
+          <div class="qa-q">Q${idx + 1}. <span lang="en">${esc(q.question)}</span></div>
+          <details>
+            <summary>展開家教切入框架與雙層示範</summary>
+            <div class="qa-body">
+              <div><strong><span class="emoji-hide">🎯 </span>思考框架：</strong>${esc(q.angle)}</div>
+              <div><strong><span class="emoji-hide">💬 </span>起手式：</strong><em lang="en">${allowMark(q.starter)}</em></div>
+              ${q.dailySample ? `<div class="qa-sample-daily"><strong>日常口語示範：</strong><span lang="en">${allowMark(q.dailySample)}</span></div>` : ""}
+              ${q.examSample ? `<div class="qa-sample-exam"><strong>考試升級示範：</strong><span lang="en">${allowMark(q.examSample)}</span></div>` : ""}
+              <div class="muted"><strong><span class="emoji-hide">🚫 </span>避雷提醒：</strong>${esc(q.avoid)}</div>
+            </div>
+          </details>
+        </div>
+      `).join("");
+
+      app.innerHTML = `
+        <header class="hero">
+          <div class="hero-badges">
+            <span class="badge gold"><span class="emoji-hide">🎙️ </span>SPEAKING STUDIO · V2 家教精講版</span>
+            <span class="badge cyan"><span class="emoji-hide">📅 </span>${esc(DATA.date)}</span>
+            <span class="badge emerald"><span class="emoji-hide">🎯 </span>${esc(DATA.target || "TOEIC 900+ / IELTS 8.0")}</span>
+          </div>
+          <h1>${esc(DATA.title || "英文口說教練講義（v2 家教精講版）")}</h1>
+          <p class="hero-intro">${esc(DATA.intro)}</p>
+          ${DATA.strategyFocus && DATA.strategyFocus.title ? `<div class="strategy-banner" style="margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13.5px;"><b><span class="emoji-hide">🎯 </span>本週考場策略焦點（${esc(DATA.strategyFocus.cardId || "")}）：</b>${esc(DATA.strategyFocus.title)}${DATA.strategyFocus.coreRule ? `<div class="muted" style="margin-top:4px;">核心口訣：${esc(DATA.strategyFocus.coreRule)}</div>` : ""}</div>` : ""}
+          ${reviewHitsHtml}
+          ${weaponsHtml}
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">對戲遮罩</span>
+            <button class="btn active" id="mask-NONE" onclick="setMask('NONE')">完整</button>
+            <button class="btn" id="mask-A" onclick="setMask('A')">扮演 A</button>
+            <button class="btn" id="mask-B" onclick="setMask('B')">扮演 B</button>
+            <button class="btn" id="mask-ALL" onclick="setMask('ALL')">全遮</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn" id="btn-edge" onclick="toggleEdgeMode()">🎧 Edge 導讀：關</button>
+            <button class="btn cyan-active" id="btn-phonetics" onclick="togglePhonetics()">🔊 拆音：開</button>
+            <button class="btn cyan-active" id="btn-zh" onclick="toggleZh()">🇹🇼 中譯：開</button>
+            <button class="btn" id="btn-theme" onclick="toggleTheme()">切換淺色</button>
+            <button class="btn primary" onclick="window.print()">列印／PDF</button>
+          </div>
+        </div>
+
+        <nav class="quick-nav">
+          <a href="#part1">PART 01 口說骨架</a>
+          <a href="#part2">PART 02 實戰對戲</a>
+          <a href="#part3">PART 03 表達升級</a>
+          <a href="#part4">PART 04 3步展開任務</a>
+          <a href="#part5">PART 05 發音與口音</a>
+          <a href="#appendix">APPENDIX 暖身與快問快答</a>
+        </nav>
+
+        <section class="section" id="part1">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 01</span> 萬用口說骨架實驗室（1 句改 3 句）</h2>
+            <span class="section-sub">先掌握今日最高頻的開口公式，再做三場景替換練習</span>
+          </div>
+          ${patternLabHtml}
+        </section>
+
+        <section class="section" id="part2">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 02</span> 實戰對戲腳本（微短劇 ＋ 精聽全收錄）</h2>
+            <span class="section-sub">共 ${scriptsArr.length} 篇・${totalScriptLines} 句逐句家教三層精講，支援 A/B 遮罩對戲與長獨白精講</span>
+          </div>
+          ${scriptTabsHtml}
+          ${scriptsHtml}
+        </section>
+
+        <section class="section" id="part3">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 03</span> 道地表達升級表（基礎自然 → 高分升級）</h2>
+            <span class="section-sub">把「文法對但平庸」升級成母語者高分口語</span>
+          </div>
+          <table class="upgrade-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">基礎自然說法</th>
+                <th style="width:36%;">高分道地升級</th>
+                <th style="width:36%;">適用場合 &amp; 中式英文避雷</th>
+              </tr>
+            </thead>
+            <tbody>${upgradesHtml}</tbody>
+          </table>
+        </section>
+
+        <section class="section" id="part4">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 04</span> 3 步展開任務卡（防句點實戰）</h2>
+            <span class="section-sub">從 1 句立場 → 2 句理由 → 考試高分版，一步步把話撐長</span>
+          </div>
+          ${missionsHtml}
+        </section>
+
+        <section class="section" id="part5">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 05</span> 發音連音實驗室 ＋ 口音雷達</h2>
+            <span class="section-sub">解決唸起來卡頓與多益／雅思多國口音辨音陷阱</span>
+          </div>
+          <div class="sub-head">A. 核心音變與連音拆解 <span>（連音 ‿ · 弱讀 · 省音 · 重音）</span></div>
+          <div class="grid-2">${rulesHtml}</div>
+          <div class="sub-head">B. 口音雷達 <span>（US / UK / AU / NZ / IE 多國實戰辨音差異）</span></div>
+          <div class="radar-grid">${radarHtml}</div>
+        </section>
+
+        <section class="section" id="appendix">
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">APPENDIX</span> 3 秒開口暖身、跟讀檢核與快問快答</h2>
+            <span class="section-sub">供自我快測與週末 NotebookLM 週考</span>
+          </div>
+          ${quickDrillsHtml}
+          <div class="card" style="margin-bottom:14px;">
+            <h3 style="margin-bottom:10px;"><span class="emoji-hide">🎧 </span>跟讀（Shadowing）三輪檢核清單</h3>
+            <ul class="checklist-ul">${checklistHtml}</ul>
+          </div>
+          ${qaHtml}
+        </section>
+
+        <div class="footer-note">英語實戰｜口說教練講義 v2${DATA.date ? " ｜ " + esc(DATA.date) : ""} · 1-on-1 Tutor &amp; IELTS 8.0 Studio Edition</div>
+      `;
+    }
+
+    function toggleEdgeMode() {
+      const on = document.body.classList.toggle("edge-mode");
+      const btn = document.getElementById("btn-edge");
+      if (btn) {
+        btn.textContent = on ? "🎧 Edge 導讀：開" : "🎧 Edge 導讀：關";
+        btn.classList.toggle("cyan-active", on);
+      }
+      if (on) {
+        document.querySelectorAll("details").forEach(d => { d.open = true; });
+      }
+    }
+
+    function setMask(mode) {
+      document.body.setAttribute("data-mask", mode);
+      document.querySelectorAll(".mask-target.peeked").forEach(el => el.classList.remove("peeked"));
+      ["NONE", "A", "B", "ALL"].forEach(m => {
+        const btn = document.getElementById("mask-" + m);
+        if (btn) btn.classList.toggle("active", m === mode);
+      });
+    }
+
+    function togglePeek(hintEl) {
+      const card = hintEl.closest(".line-card");
+      if (!card) return;
+      card.querySelectorAll(".mask-target").forEach(el => el.classList.toggle("peeked"));
+    }
+
+    function togglePeekFromText(el) {
+      const mode = document.body.getAttribute("data-mask");
+      if (mode === "NONE") return;
+      const card = el.closest(".line-card");
+      if (!card) return;
+      card.querySelectorAll(".mask-target").forEach(t => t.classList.toggle("peeked"));
+    }
+
+    function togglePhonetics() {
+      const hidden = document.body.classList.toggle("hide-phonetics");
+      const btn = document.getElementById("btn-phonetics");
+      btn.textContent = hidden ? "🔊 拆音：關" : "🔊 拆音：開";
+      btn.classList.toggle("cyan-active", !hidden);
+    }
+
+    function toggleZh() {
+      const hidden = document.body.classList.toggle("hide-zh");
+      const btn = document.getElementById("btn-zh");
+      btn.textContent = hidden ? "🇹🇼 中譯：關" : "🇹🇼 中譯：開";
+      btn.classList.toggle("cyan-active", !hidden);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      document.getElementById("btn-theme").textContent = next === "dark" ? "切換淺色" : "切換深色";
+    }
+
+    function togglePatternQuiz(id, btn) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      const on = card.classList.toggle("drill-quiz");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "遮英文練中翻英：開" : "遮英文練中翻英：關";
+      if (!on) card.querySelectorAll(".drill-en.peeked").forEach(el => el.classList.remove("peeked"));
+    }
+
+    function peekDrillEn(el) {
+      const card = el.closest(".pattern-card");
+      if (!card || !card.classList.contains("drill-quiz")) return;
+      el.classList.toggle("peeked");
+    }
+
+    function toggleLadderPractice(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const on = box.classList.toggle("practice-mode");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "逐步練習：開" : "逐步練習：關";
+      const steps = box.querySelectorAll(".ladder-step");
+      const revBtn = box.querySelector(".ladder-reveal-btn");
+      if (on) {
+        steps.forEach((el, idx) => el.classList.toggle("is-hidden", idx > 0));
+        if (revBtn && steps.length > 1) {
+          revBtn.textContent = "顯示 Step 2 提示";
+          revBtn.classList.add("show");
+        }
+      } else {
+        steps.forEach(el => el.classList.remove("is-hidden"));
+        if (revBtn) revBtn.classList.remove("show");
+      }
+    }
+
+    function revealNextStep(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const hidden = box.querySelectorAll(".ladder-step.is-hidden");
+      if (hidden.length > 0) {
+        hidden[0].classList.remove("is-hidden");
+        const nextHidden = box.querySelectorAll(".ladder-step.is-hidden");
+        if (nextHidden.length > 0) {
+          const nextIdx = Number(nextHidden[0].dataset.stepIdx) + 1;
+          btn.textContent = `顯示 Step ${nextIdx} 提示`;
+        } else {
+          btn.classList.remove("show");
+        }
+      }
+    }
+
+    function toggleAllQuickDrills(btn) {
+      const box = document.getElementById("qd-box");
+      if (!box) return;
+      const isMasked = box.classList.toggle("masked");
+      box.querySelectorAll(".qd-en.revealed").forEach(el => el.classList.remove("revealed"));
+      btn.textContent = isMasked ? "顯示全部答案" : "全部遮罩自測";
+      btn.classList.toggle("active", !isMasked);
+    }
+
+    function filterScripts(target, btn) {
+      document.querySelectorAll("#script-tabs .btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".script-block").forEach(blk => {
+        const show = target === "ALL" || blk.dataset.scIdx === String(target);
+        blk.classList.toggle("is-hidden", !show);
+      });
+    }
+
+    function toggleSpkBlockers(btn) {
+      const blk = btn.closest(".script-block");
+      if (!blk) return;
+      const on = blk.classList.toggle("show-blockers");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "🟣 防卡詞彙：開" : "🟣 防卡詞彙：關";
+      const anyOn = document.querySelectorAll(".script-block.show-blockers").length > 0;
+      document.body.classList.toggle("show-inline-bg", anyOn);
+    }
+
+    // 列印／存 PDF 前自動展開所有 <details>（如延伸快問快答示範）
+    window.addEventListener("beforeprint", () => {
+      document.querySelectorAll("details").forEach(d => { d.open = true; });
+    });
+
+    render();
+  </script>
+</body>
+</html>

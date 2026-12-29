@@ -1512,7 +1512,7 @@ function main() {
     .trim() || '情境微短劇';
 
   const primaryDailyReadTitle = String(readings[0]?.title || '').trim();
-  const isDailyDramaPaired = Boolean(seed?.pairSlot && seed?.customTopic);
+  const isDailyDramaPaired = Boolean(dailySeed?.pairSlot && dailySeed?.customTopic);
 
   const dramaHistory = dramas.map((d, i) => {
     const isExt = Boolean(d._isExtension || (i === 0 && isDailyDramaPaired));

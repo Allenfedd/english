@@ -600,6 +600,7 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
    - **口說學習體驗增強選填欄位（減肥取捨版，全部向下相容）**：
      - `patternLab[].survival`：一句 8–10 字純英文保底短句（上限 14 字），長句卡住時救命用。
      - `adaptationCards[].steps[0]`：不新增第 4 步，直接把 `Step 1` 本身壓短在 **8–10 字**作為保底短句。
+     - `adaptationCards[].examples`（選填，推薦每張 3 句、單句自然口說且邏輯完整，不硬限字數，視任務保留緩衝／讓步／取捨結構）：同骨架換情境短句 `[{ "tag": "借公司停車證", "en": "...（可用 <mark>...</mark> 標記核心骨架）", "zh": "自然繁中譯文" }]`，直接渲染於 3 步階梯下方。
      - `scripts[].preListenQs`：2–3 題中文導聽題 `[{ "q": "...", "a": "..." }]`（誰／出了什麼事／最後決定），置於逐字稿上方方便盲聽。
      - `scripts[].lines[].pauseMark`：**僅標 > 20 字的長台詞**，每 5–8 字用 `/` 斷開、每句最多 2–3 個 `**重音詞**`（模板預設隱藏，開 `✂️ 斷句` 顯示，Edge 導讀強制隱藏防念出 `"slash"`）。
      - `appendix.quickDrills[].tag`：若原 JSON 含 `reviewHits`，將舊字改寫成整句中翻英題並加 `"tag": "🔁 舊字回收"`，直接整併進 `quickDrills`（總數維持 8 題上下）。
