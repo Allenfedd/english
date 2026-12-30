@@ -1720,7 +1720,7 @@ __JSON_DATA__
       const lqArr = Array.isArray(DATA.appendix?.listeningQuiz) ? DATA.appendix.listeningQuiz : [];
       const listeningQuizHtml = lqArr.length ? `
         <div style="margin:14px 0;">
-          <div class="sub-head"><span class="emoji-hide">📝 </span>聽力理解題庫 <span>（共 ${lqArr.length} 題 · 供 NotebookLM 週考）</span></div>
+          <div class="sub-head"><span class="emoji-hide">📝 </span>聽力理解題庫 <span>（共 ${lqArr.length} 題）</span></div>
           ${lqArr.map((q, i) => `
             <div class="qa-item">
               <div class="qa-q">${q.source ? `<span class="badge cyan" style="margin-right:6px;">${esc(q.source)}</span>` : ""}Q${i + 1}. <span lang="en">${esc(q.q || "")}</span></div>
@@ -1872,7 +1872,7 @@ __JSON_DATA__
         <section class="section" id="appendix">
           <div class="section-header">
             <h2 class="section-title"><span class="part-tag">APPENDIX</span> 3 秒開口暖身、跟讀檢核與快問快答</h2>
-            <span class="section-sub">供自我快測與週末 NotebookLM 週考</span>
+            <span class="section-sub">今日快測與解析</span>
           </div>
           ${quickDrillsHtml}
           ${rapidRepliesHtml}

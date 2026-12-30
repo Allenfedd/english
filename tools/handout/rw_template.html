@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英文讀寫講義</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== 深炭黑編輯部色票（預設 Dark，可一鍵切換 Light） ===== */
 :root{
@@ -22,7 +22,6 @@
   --ielts:#c4a7f5;--ielts-bg:rgba(196,167,245,.15);
   --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
   --sans:'Inter','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
-  --serif:'Lora',Georgia,'Times New Roman',serif;
 }
 html[data-theme="light"]{
   --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f1f4f8;--surface-3:#fafbfd;
@@ -269,7 +268,7 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .p-btn.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
 
 .passage-box{padding:14px 18px}
-.passage-p{position:relative;padding-left:2.3rem;margin:0 0 14px;font-family:var(--serif);font-size:1.02rem;line-height:1.88;letter-spacing:.004em;color:var(--ink)}
+.passage-p{position:relative;padding-left:2.3rem;margin:0 0 14px;font-size:.95rem;line-height:1.85;color:var(--ink)}
 .passage-p:last-child{margin-bottom:0}
 .p-badge{position:absolute;left:0;top:4px;font:700 .7rem/1.3 var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:3px;padding:1px 5px}
 
@@ -1260,7 +1259,7 @@ const sections = [
   ['PART 01', '核心文法（結構解析 × 易混對比）', '文法', grammarHtml, ''],
   ['PART 02', `今日核心單字（共 ${totalWords} 字・含詞性家族與辨析）`, '單字', vocabHtml, ''],
   ['PART 03', '精讀文章、長難句拆解與讀後口說', '精讀', readingHtml, ''],
-  ['APPENDIX', '附錄｜今日題庫與解析存檔（供 NotebookLM 週考用）', '附錄', appendixHtml, 'appendix-sec']
+  ['APPENDIX', '附錄｜今日題庫與解析', '附錄', appendixHtml, 'appendix-sec']
 ];
 
 document.getElementById('app').innerHTML =
