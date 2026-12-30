@@ -13,7 +13,7 @@
 | `js/config.js` | 179 | 5.7 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
 | `js/core.js` | 2018 | 77.2 KB | 核心門面（狀態 CRUD、IDB offload、歷史/週末/指標、工廠組裝與 206 匯出鍵） |
 | `js/core_ai.js` | 929 | 44.2 KB | DTCore 子模組：Gemini API、word cache、錯誤橫幅、ActiveGen 與 Decision2 |
-| `js/core_grammar_diversity.js` | 1343 | 80.0 KB | DTCore 子模組：G01–G27/M01–M03 文法地圖、Coach Picks 與多樣性控制 |
+| `js/core_grammar_diversity.js` | 1380 | 81.9 KB | DTCore 子模組：G01–G27/M01–M03 文法地圖、Coach Picks 與多樣性控制 |
 | `js/core_sync.js` | 889 | 35.4 KB | DTCore 子模組：備份/還原/合併、靜態教材同步、Gist 同步與 compact state |
 | `js/core_ui.js` | 225 | 13.4 KB | DTCore 子模組：圖示、字體縮放、Toast、單字/句型卡與頂部指標渲染 |
 | `js/core_vaults_logs.js` | 712 | 26.6 KB | DTCore 子模組：雙 Vault、零成本跟讀、error/input/output log 與 AI 配額 |
@@ -23,10 +23,10 @@
 | `js/extensive_input.js` | 434 | 20.1 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 1858 | 94.4 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/grammar_lessons_data.js` | 297 | 19.8 KB | DTGrammar 靜態教案資料（LESSONS 規則、TOEIC/IELTS 升級範例） |
-| `js/listening.js` | 1423 | 55.9 KB | 精聽門面（狀態機、正規化、AI 產文、判分 isNoteAnswerCorrect 與 72 匯出鍵） |
+| `js/listening.js` | 1424 | 56.0 KB | 精聽門面（狀態機、正規化、AI 產文、判分 isNoteAnswerCorrect 與 72 匯出鍵） |
 | `js/listening_exam_long.js` | 1011 | 47.7 KB | DTListening 子模組：週末長篇精聽（多段播放、ielts_monologue 與詳解 UI） |
 | `js/listening_render.js` | 1079 | 78.3 KB | DTListening 子模組：Stage 1–3、題組、TTS 橫幅與重播按鈕 HTML 樣板 |
-| `js/reading.js` | 1790 | 80.1 KB | 精讀門面（狀態機、正規化、AI 產文、R2S/Recall/X-Ray 互動與 90 匯出鍵） |
+| `js/reading.js` | 1791 | 80.2 KB | 精讀門面（狀態機、正規化、AI 產文、R2S/Recall/X-Ray 互動與 90 匯出鍵） |
 | `js/reading_exam_long.js` | 776 | 40.7 KB | DTReading 子模組：週末長篇閱讀（倒數、多篇/match_heading/TFNG 與詳解 UI） |
 | `js/reading_lookup.js` | 457 | 18.3 KB | DTReading 子模組：4 層點字查詞、AI 補全與 0-Token 系統朗讀器 |
 | `js/reading_render.js` | 1360 | 100.2 KB | DTReading 子模組：Landing、Pre-Read、Stage 1–3 與 X-Ray HTML 樣板 |
@@ -43,7 +43,7 @@
 | `scripts/generator_lottery.mjs` | 1010 | 57.8 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 113 | 4.6 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1728 | 82.8 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
-| `tools/handout/SKILL.md` | 618 | 52.3 KB | 英文講義家教生成技能與防幻覺規範 |
+| `tools/handout/SKILL.md` | 661 | 56.7 KB | 英文講義家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
 
@@ -94,7 +94,7 @@
 | `DATA_LS_FALLBACK_PREFIX` | `dt_blob_fb_` | `js/core.js:L340` |
 | `WORD_CACHE_KEY` | `dt_word_cache` | `js/core_ai.js:L98` |
 | `GRAMMAR_MAP_STATE_KEY` | `dt_grammar_map_state` | `js/core_grammar_diversity.js:L41` |
-| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core_grammar_diversity.js:L901` |
+| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core_grammar_diversity.js:L938` |
 | `GRAMMAR_VAULT_KEY` | `dt_grammar_vault` | `js/core_vaults_logs.js:L33` |
 | `IDIOM_VAULT_KEY` | `dt_idiom_vault` | `js/core_vaults_logs.js:L34` |
 | `SCAFFOLD_PREF_KEY` | `dt_reading_scaffold_mode_v1` | `js/reading.js:L14` |
@@ -126,14 +126,14 @@
 | `js/grammar.js:L704` | `callGeminiJSON` | `generateAIDrill (L670)` | thinking:low, profile:feedback |
 | `js/grammar.js:L924` | `callGeminiJSON` | `submitSurgery (L893)` | thinking:low, profile:feedback |
 | `js/grammar.js:L1043` | `callGeminiJSON` | `generateAISurgery (L1021)` | thinking:low, profile:feedback |
-| `js/listening.js:L493` | `callGeminiJSON` | `generateExamListening (L329)` | thinking:medium, maxTok:examTrack |
+| `js/listening.js:L494` | `callGeminiJSON` | `generateExamListening (L330)` | thinking:medium, maxTok:examTrack |
 | `js/listening_exam_long.js:L645` | `callGeminiJSON` | `explainExamLongSentence (L550)` | thinking:low, profile:min, maxTok:2048 |
-| `js/reading.js:L589` | `callGeminiJSON` | `generateAIArticle (L391)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
-| `js/reading.js:L751` | `callGeminiJSON` | `processCustomArticle (L671)` | thinking:low, maxTok:wcEst |
-| `js/reading.js:L832` | `callGeminiJSON` | `toggleStage1Zh (L822)` | thinking:low, timeout:35000 |
-| `js/reading.js:L895` | `callGeminiJSON` | `submitR2S (L877)` | default |
-| `js/reading.js:L1008` | `callGeminiJSON` | `submitXrayImitation (L978)` | thinking:low, profile:feedback |
-| `js/reading.js:L1330` | `callGeminiJSON` | `submitMicroWrite (L1303)` | thinking:low, profile:feedback |
+| `js/reading.js:L590` | `callGeminiJSON` | `generateAIArticle (L392)` | thinking:resolvedThinking, maxTok:resolvedMaxTokens |
+| `js/reading.js:L752` | `callGeminiJSON` | `processCustomArticle (L672)` | thinking:low, maxTok:wcEst |
+| `js/reading.js:L833` | `callGeminiJSON` | `toggleStage1Zh (L823)` | thinking:low, timeout:35000 |
+| `js/reading.js:L896` | `callGeminiJSON` | `submitR2S (L878)` | default |
+| `js/reading.js:L1009` | `callGeminiJSON` | `submitXrayImitation (L979)` | thinking:low, profile:feedback |
+| `js/reading.js:L1331` | `callGeminiJSON` | `submitMicroWrite (L1304)` | thinking:low, profile:feedback |
 | `js/reading_exam_long.js:L377` | `callGeminiJSON` | `explainExamLongSentence (L335)` | thinking:low, profile:min, maxTok:2048 |
 | `js/reading_lookup.js:L208` | `callGeminiJSON` | `enhanceLookupWithAI (L198)` | maxTok:320 |
 | `js/speaking.js:L1481` | `callGeminiJSON` | `requestStarterChunks (L1474)` | thinking:low, profile:feedback |
@@ -149,18 +149,18 @@
 |---|---|---|---|---|---|---|
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L119 | ✓ validate_and_pack.mjs:L586 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
 | Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L64 | ✓ validate_and_pack.mjs:L594 | ✓ listening_render.js:L292 | ✓ rw_template.html:L350 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L117 | ✓ validate_and_pack.mjs:L1644 | ✓ listening.js:L579 | — | 物件鍵 A/B（週末才是陣列） |
-| Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L571 | ✓ listening.js:L220 | ✓ SKILL.md:L152 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L47 | ✓ validate_and_pack.mjs:L606 | ✓ listening_render.js:L969 | ✓ SKILL.md:L152 | 連音提示（搭配 sound_hint） |
+| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L117 | ✓ validate_and_pack.mjs:L1644 | ✓ listening.js:L580 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L571 | ✓ listening.js:L220 | ✓ SKILL.md:L158 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L47 | ✓ validate_and_pack.mjs:L606 | ✓ listening_render.js:L969 | ✓ SKILL.md:L158 | 連音提示（搭配 sound_hint） |
 | Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L85 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L39 | ✓ validate_and_pack.mjs:L1151 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L71 | ✓ validate_and_pack.mjs:L412 | ✓ reading.js:L473 | ✓ SKILL.md:L108 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L94 | ✓ validate_and_pack.mjs:L278 | ✓ reading.js:L474 | — | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L647 | ✓ drama.js:L532 | ✓ SKILL.md:L152 | Role B 必填情緒提示與反直譯提示 |
-| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L5 | ✓ validate_and_pack.mjs:L463 | ✓ grammar.js:L135 | ✓ SKILL.md:L70 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
-| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L960 | ✓ SKILL.md:L162 | ✓ SKILL.md:L162 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L71 | ✓ validate_and_pack.mjs:L412 | ✓ reading.js:L474 | ✓ SKILL.md:L111 | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L94 | ✓ validate_and_pack.mjs:L278 | ✓ reading.js:L475 | — | 讀後轉說鷹架與雙軌範文 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L647 | ✓ drama.js:L532 | ✓ SKILL.md:L158 | Role B 必填情緒提示與反直譯提示 |
+| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L5 | ✓ validate_and_pack.mjs:L463 | ✓ grammar.js:L135 | ✓ SKILL.md:L73 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
+| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L960 | ✓ SKILL.md:L168 | ✓ SKILL.md:L168 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
 | Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✓ validate_and_pack.mjs:L1264 | ✓ drama.js:L2191 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
-| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L796 | ✓ validate_and_pack.mjs:L1286 | ✓ SKILL.md:L163 | ✓ SKILL.md:L162 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
+| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L796 | ✓ validate_and_pack.mjs:L1286 | ✓ SKILL.md:L169 | ✓ SKILL.md:L168 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
 

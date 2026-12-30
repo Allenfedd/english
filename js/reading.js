@@ -207,7 +207,8 @@ window.DTReading = (() => {
               target_vault: h.grammar_node_id ? 'grammar' : (h.expr.includes(' ') ? 'idiom' : 'word'),
               expr: h.expr, zh: h.zh, casual_alt: h.casual_alt, reason_badge: h.reason_badge || '🔗 黃金搭配詞',
               tag: h.tag, grammar_node_id: h.grammar_node_id, example_en: h.example_en, why_used_zh: h.why_used_zh || h.zh,
-              is_regional_slang: h.is_regional_slang, region_badge: h.region_badge
+              is_regional_slang: h.is_regional_slang, region_badge: h.region_badge,
+              roles: h.roles, is_blocker: Array.isArray(h.roles) && h.roles.includes('blocker')
             }));
           }
         }
