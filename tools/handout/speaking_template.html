@@ -83,9 +83,9 @@
     .top-accent { height: 3px; background: linear-gradient(90deg, var(--accent), #f0a06b 45%, var(--cyan)); }
 
     .container {
-      max-width: 52rem;
+      max-width: 56rem;
       margin: 0 auto;
-      padding: 24px 20px 80px;
+      padding: 24px 24px 80px;
     }
 
     mark {
@@ -1109,6 +1109,56 @@
       details > * { display: block !important; }
       html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip, .self-check-card { break-inside: avoid; }
+    }
+    /* ===== 手機版完整閱讀體驗優化（僅螢幕，不影響列印） ===== */
+    @media screen and (max-width: 768px) {
+      body { font-size: 16.5px; line-height: 1.72; }
+      .container { padding: 16px 14px 72px; }
+      .hero { padding: 16px 15px; }
+      .badge { font-size: 12px; }
+      .weapon-main { font-size: 14.5px; line-height: 1.5; }
+      .weapon-tip { font-size: 13px; line-height: 1.5; }
+
+      /* 置頂工具列與快速導覽列改為單行橫向可滑動，避免遮擋太多閱讀面積 */
+      .toolbar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 2px;
+        gap: 6px;
+      }
+      .toolbar::-webkit-scrollbar { display: none; }
+      .toolbar-group { flex-wrap: nowrap; flex-shrink: 0; }
+      .toolbar-label { font-size: 12px; white-space: nowrap; }
+      .btn {
+        font-size: 13px;
+        min-height: 36px;
+        padding: 5px 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .quick-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        margin-bottom: 18px;
+      }
+      .quick-nav::-webkit-scrollbar { display: none; }
+      .quick-nav a {
+        font-size: 13px;
+        min-height: 34px;
+        padding: 5px 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+      }
     }
   </style>
 </head>

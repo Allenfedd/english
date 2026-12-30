@@ -41,7 +41,7 @@ html[data-theme="light"]{
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
 .top-accent{height:3px;background:linear-gradient(90deg,var(--accent),#f0a06b 45%,var(--blue))}
-main{max-width:52rem;margin:0 auto;padding:24px 22px 72px}
+main{max-width:56rem;margin:0 auto;padding:24px 24px 72px}
 
 /* ===== 雜誌編輯部刊頭 ===== */
 .masthead{padding:6px 0 18px;border-bottom:1px solid var(--line)}
@@ -494,6 +494,74 @@ body.edge-mode .reading-block.is-hidden{display:block!important}
   .gcard,.vcard,.xray-card,.quiz-item,.passage-wrap,.writing-box,.recall-box,.micro-xray-item,.mx-layer,.blocker-card,table.clean-table tr,.callout,.xo-bar,.cloze-row,.xray-step,.weapon-card,.rw-checklist-card{break-inside:avoid}
   .sec-head,.track-head,.reading-title,.sub-head{break-after:avoid}
   .appendix-sec{break-before:page}
+}
+/* ===== 手機版完整閱讀體驗優化（僅螢幕，不影響列印） ===== */
+@media screen and (max-width:768px){
+  html,body{font-size:16.5px;line-height:1.72}
+  main{padding:16px 14px 68px}
+  h1{font-size:1.45rem;line-height:1.35}
+  .intro-box{padding:12px 14px;font-size:.9rem}
+
+  /* 置頂導覽列改為單行橫向可滑動，避免折成多行佔滿畫面 */
+  nav.toolbar{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:8px 2px;
+    gap:6px;
+  }
+  nav.toolbar::-webkit-scrollbar{display:none}
+  nav.toolbar a,
+  .tool-btn,
+  .p-btn,
+  .reading-tab-btn,
+  .g-quiz-btn,
+  .xray-practice-btn{
+    white-space:nowrap;
+    flex-shrink:0;
+    min-height:36px;
+    display:inline-flex;
+    align-items:center;
+    padding:5px 12px;
+    font-size:.8rem;
+  }
+  .tool-actions{margin-left:4px;flex-wrap:nowrap;flex-shrink:0}
+
+  /* 長文閱讀最佳化 */
+  .passage-box{padding:12px 13px}
+  .passage-p{padding-left:1.95rem;font-size:.98rem;line-height:1.86;margin-bottom:13px}
+  .p-badge{top:3px;font-size:.68rem;padding:1px 4px}
+  .passage-bar{padding:8px 12px}
+  .passage-controls{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+  .passage-controls::-webkit-scrollbar{display:none}
+
+  /* 卡片內距與字級保護 */
+  .gcard,.xray-card,.writing-box,.recall-box,.micro-xray-wrap{padding:13px 13px}
+  .vcard{padding:12px 13px}
+  .vword{font-size:1.14rem}
+  .formula-bar{font-size:.82rem;padding:8px 10px}
+  .tier-pill,.lv-pill,.src-badge,.g-form-pill,.g-cp-badge,.g-xo-tag,.g-detail-pill,.xr-trunk-pill,.blocker-cefr,.upgrade-reg{
+    font-size:.72rem;
+  }
+  .g-ex-zh,.xo-row .blind-note,.xray-eg-zh,.xray-eg-tip,.xray-step-note,.vconf,.blocker-why{
+    font-size:.8rem;
+    line-height:1.58;
+  }
+
+  /* 表格防撐破螢幕 */
+  table.clean-table{
+    display:block;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table.clean-table th,
+  table.clean-table td{
+    white-space:nowrap;
+  }
+  .sec-head{margin:2rem 0 .9rem}
+  .sec-head h2{font-size:1.18rem}
+  .weapons-grid{grid-template-columns:1fr}
 }
 </style>
 </head>

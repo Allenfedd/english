@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 34 檔、33,771 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 34 檔、33,772 行）
 
 ## 檔案總覽
 
@@ -13,7 +13,7 @@
 | `js/core_ai.js` | 929 | 建議分段讀 | `__DTCoreModules` | 36 |
 | `js/core_grammar_diversity.js` | 1380 | 建議分段讀 | `__DTCoreModules` | 40 |
 | `js/core_sync.js` | 889 | 建議分段讀 | `__DTCoreModules` | 14 |
-| `js/core_ui.js` | 225 | 可整檔讀 | `__DTCoreModules` | 8 |
+| `js/core_ui.js` | 226 | 可整檔讀 | `__DTCoreModules` | 8 |
 | `js/core_vaults_logs.js` | 712 | 可整檔讀 | `__DTCoreModules` | 41 |
 | `js/data.js` | 647 | 可整檔讀 | `DTData` | 6 |
 | `js/drama.js` | 2339 | 禁整檔讀（先 rg/查區間） | `DTDrama` | 47 |
@@ -85,9 +85,9 @@
 - **Exports**: `buildBackupPayload`, `restoreBackupPayload`, `mergeBackupPayload`, `getLoadedPackIds`, `syncStaticPacks`, `resetAllLearningData`, `getGistConfig`, `saveGistConfig`, `buildSyncStateSnapshot`, `buildCompactGeneratorState`, `setDifficultyTier`, `copyGeneratorStateCode`, `mergeSyncStateSnapshot`, `syncWithGist`
 - **Functions**: buildBackupPayload:L79-L79(1L) · restoreBackupPayload:L139-L139(1L) · mergeBackupPayload:L199-L335(137L) · getLoadedPackIds:L340-L346(7L) · saveLoadedPackIds:L348-L352(5L) · syncStaticPacks:L354-L354(1L) · resetAllLearningData:L398-L424(27L) · getGistConfig:L429-L437(9L) · saveGistConfig:L439-L439(1L) · buildSyncStateSnapshot:L446-L486(41L) · buildCompactGeneratorState:L488-L614(127L) · setDifficultyTier:L616-L622(7L) · copyGeneratorStateCode:L624-L634(11L) · mergeSyncStateSnapshot:L636-L794(159L)[LARGE] · syncWithGist:L796-L796(1L)
 
-### `js/core_ui.js` (225 lines)
+### `js/core_ui.js` (226 lines)
 - **Exports**: `renderVocabCard`, `renderGrammarPatternCard`, `icon`, `getFontScale`, `setFontScale`, `hideToast`, `showToast`, `renderGlobalMetrics`
-- **Functions**: renderVocabCard:L24-L24(1L) · renderGrammarPatternCard:L74-L74(1L) · icon:L126-L151(26L) · getFontScale:L154-L156(3L) · setFontScale:L158-L169(12L) · hideToast:L171-L175(5L) · showToast:L177-L184(8L) · renderGlobalMetrics:L186-L212(27L)
+- **Functions**: renderVocabCard:L24-L24(1L) · renderGrammarPatternCard:L74-L74(1L) · icon:L126-L151(26L) · getFontScale:L154-L156(3L) · setFontScale:L158-L170(13L) · hideToast:L172-L176(5L) · showToast:L178-L185(8L) · renderGlobalMetrics:L187-L213(27L)
 
 ### `js/core_vaults_logs.js` (712 lines)
 - **Exports**: `GRAMMAR_VAULT_TAGS`, `IDIOM_VAULT_TAGS`, `inferGrammarVaultTag`, `inferIdiomVaultTag`, `getGrammarVault`, `hasGrammarVaultItem`, `addGrammarVaultItem`, `reviewGrammarVaultItem`, `removeGrammarVaultItem`, `pickFamiliarGrammarItem`, `getIdiomVault`, `hasIdiomVaultItem`, `addIdiomVaultItem`, `reviewIdiomVaultItem`, `removeIdiomVaultItem`, `pickDueIdiomItems`, `pickFamiliarIdiomItem`, `shadowCheckSentence`, `safeReadJson`, `safeWriteJson`, `getErrorLog`, `saveErrorLog`, `recordErrorLogEntry`, `recordErrorLogHit`, `getChunkSrsStore`, `saveChunkSrsStore`, `getInputLog`, `saveInputLog`, `addInputLogEntry`, `getOutputLog`, `saveOutputLog`, `addOutputLogEntry`, `mergeErrorLogData`, `mergeChunkSrsData`, `mergeByIdLog`, `getAiQuotaStats`, `recordAiCall`, `canRunWritingReview`, `setDailyWritingLimit`, `getHideEstimatedScore`, `setHideEstimatedScore`

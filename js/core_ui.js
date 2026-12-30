@@ -157,7 +157,8 @@ window.__DTCoreModules.ui = (deps) => {
 
   function setFontScale(scale) {
     const valid = scale === 'large' ? 'large' : 'normal';
-    document.documentElement.style.fontSize = valid === 'large' ? '115%' : '100%';
+    document.documentElement.dataset.fontScale = valid;
+    document.documentElement.style.fontSize = '';
     safeStorageSet(FONT_SCALE_STORAGE, valid);
     ['normal', 'large'].forEach(sc => {
       const b = document.getElementById('fs-' + sc);

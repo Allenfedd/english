@@ -70,18 +70,26 @@
       --radius-elev: 12px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 42%);
+      --font-scale: 1;
+    }
+    html[data-font-scale="large"] {
+      --font-scale: 1.12;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body { overflow-x: clip; max-width: 100%; }
 
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--fg);
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      font-size: 15px;
+      font-size: 1rem;
       line-height: 1.65;
       letter-spacing: -0.003em;
       font-feature-settings: 'ss01', 'cv11';
@@ -89,14 +97,56 @@
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      padding-bottom: calc(112px + env(safe-area-inset-bottom));
     }
+
+    /* ── Mobile Readability Floor (< 1024px) ──
+       主流行動閱讀標準：抬升全站寫死的 10px/11px 微字體，
+       避免使用者在手機上瞇眼看輔助資訊與題目說明，且不影響桌機排版。 */
+    @media (max-width: 1023px) {
+      .text-\[10px\],
+      .text-\[10\.5px\] {
+        font-size: calc(12px * var(--font-scale)) !important;
+        line-height: 1.45 !important;
+      }
+      .text-\[11px\] {
+        font-size: calc(12.5px * var(--font-scale)) !important;
+        line-height: 1.5 !important;
+      }
+      .text-xs {
+        font-size: 0.84rem !important;
+        line-height: 1.55 !important;
+      }
+      .text-sm {
+        font-size: 0.96rem !important;
+        line-height: 1.6 !important;
+      }
+      .font-reading {
+        font-size: 1.0625rem;
+        line-height: 1.84;
+      }
+      /* 防止 iOS Safari 點擊輸入框時強制縮放頁面 */
+      input[type="text"],
+      input[type="password"],
+      input[type="search"],
+      input[type="url"],
+      input[type="email"],
+      textarea,
+      select {
+        font-size: 16px;
+      }
+      .cloze-input {
+        font-size: 16px;
+        min-height: 36px;
+      }
+    }
+
     @media (min-width: 1024px) {
-      html { font-size: 17.5px; }
+      html { font-size: calc(17.5px * var(--font-scale)); }
       body { font-size: 16.5px; padding-bottom: 48px; }
     }
     @media (min-width: 1280px) {
-      html { font-size: 18.5px; }
+      html { font-size: calc(18.5px * var(--font-scale)); }
       body { font-size: 17.5px; }
     }
 
@@ -182,10 +232,10 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 1px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       font-variant-numeric: tabular-nums;
@@ -195,6 +245,61 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
       line-height: 1.5;
       white-space: nowrap;
+    }
+
+    /* ── Handout Reader Modal (PC Floating Paper + Sidebar) ── */
+    #modal-handout {
+      background: rgba(6, 6, 12, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #handout-shell {
+      background: var(--bg);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+      #modal-handout {
+        padding: 22px 24px;
+        align-items: center;
+        justify-content: center;
+      }
+      #handout-shell {
+        max-width: 1220px;
+        height: 100%;
+        border-radius: 20px;
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition: max-width 0.22s var(--ease-out), border-radius 0.22s var(--ease-out);
+      }
+      #modal-handout.handout-wide {
+        padding: 0;
+      }
+      #modal-handout.handout-wide #handout-shell {
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+      }
+      #modal-handout.handout-sidebar-closed .handout-sidebar-panel {
+        display: none;
+      }
+    }
+    #handout-iframe {
+      background: #13161b;
+    }
+    .handout-side-item {
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .handout-side-item:hover {
+      background: rgba(255, 255, 255, 0.055);
+    }
+    .handout-side-item.is-active {
+      background: var(--accent-soft);
+      color: var(--fg);
+      border-color: rgba(160, 143, 255, 0.45);
     }
 
     /* ── Cloze ── */
@@ -344,24 +449,24 @@
   <!-- ======================================================================
        Mobile & Tablet Bottom Navigation (< lg) — Translucent blur + top fade
        ====================================================================== -->
-  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#0e0e15]/90 backdrop-blur-xl border-t border-white/5"
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#0e0e15]/92 backdrop-blur-xl border-t border-white/[0.08]"
     style="padding-bottom: env(safe-area-inset-bottom);">
     <div class="pointer-events-none absolute -top-6 inset-x-0 h-6 bg-gradient-to-t from-[#0e0e15] to-transparent"></div>
-    <div class="max-w-3xl w-full mx-auto grid grid-cols-4 px-2 py-2 gap-1">
-      <button id="mnav-today" onclick="DTApp.switchTab('today')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+    <div class="max-w-3xl w-full mx-auto grid grid-cols-4 px-2 py-2 gap-1.5">
+      <button id="mnav-today" onclick="DTApp.switchTab('today')" class="min-w-0 w-full min-h-[52px] flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl text-[12px] font-semibold transition-colors">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         <span class="truncate">今日任務</span>
       </button>
-      <button id="mnav-listening" onclick="DTApp.switchTab('listening')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+      <button id="mnav-listening" onclick="DTApp.switchTab('listening')" class="min-w-0 w-full min-h-[52px] flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl text-[12px] font-semibold transition-colors">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
         <span class="truncate">精聽</span>
       </button>
-      <button id="mnav-reading" onclick="DTApp.switchTab('reading')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <button id="mnav-reading" onclick="DTApp.switchTab('reading')" class="min-w-0 w-full min-h-[52px] flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl text-[12px] font-semibold transition-colors">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span class="truncate">精讀</span>
       </button>
-      <button id="mnav-vocab" onclick="DTApp.switchTab('vocab')" class="min-w-0 w-full flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+      <button id="mnav-vocab" onclick="DTApp.switchTab('vocab')" class="min-w-0 w-full min-h-[52px] flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl text-[12px] font-semibold transition-colors">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
         <span class="truncate">詞庫</span>
       </button>
     </div>
@@ -381,6 +486,18 @@
         <button onclick="DTApp.closeDrawer()" class="btn-press w-9 h-9 rounded-xl shrink-0 flex items-center justify-center" style="background:var(--elevated);color:var(--muted);" aria-label="關閉設定選單">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
+      </div>
+
+      <!-- 0. Reading Font Scale -->
+      <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--elevated);">
+        <div class="min-w-0">
+          <div class="text-xs font-bold" style="color:var(--fg);">閱讀字級</div>
+          <div class="text-[11px]" style="color:var(--muted);">等比調整手機與桌機內文大小</div>
+        </div>
+        <div class="inline-flex items-center p-0.5 rounded-xl shrink-0" style="background:var(--card);">
+          <button id="fs-normal" type="button" onclick="DTCore.setFontScale('normal')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">標準</button>
+          <button id="fs-large" type="button" onclick="DTCore.setFontScale('large')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">大字</button>
+        </div>
       </div>
 
       <!-- 1. AI Coach Connection -->
@@ -628,32 +745,64 @@
 
   <!-- ======================================================================
        Modal: Handout Center (#modal-handout)
+       Mobile: Fullscreen | PC (lg+): Floating Paper Reader + Quick Sidebar
        ====================================================================== -->
-  <div id="modal-handout" class="hidden fixed inset-0 z-50 flex flex-col" style="background:rgba(10,10,16,0.96);">
-    <div class="shrink-0 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3 border-b border-white/[0.08]"
-      style="background:rgba(20,20,29,0.96); padding-top: max(10px, env(safe-area-inset-top));">
-      <div class="flex items-center gap-2 min-w-0">
-        <button id="handout-back-btn" onclick="DTApp.showHandoutList()" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold shrink-0"
-          style="background:var(--elevated);color:var(--fg);">← 清單</button>
-        <div class="min-w-0">
-          <h3 id="handout-modal-title" class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">英文講義目錄</h3>
-          <p id="handout-modal-sub" class="text-[11px] truncate" style="color:var(--muted);">純 JSON 動態渲染 · 留在本頁不跳網址</p>
+  <div id="modal-handout" class="hidden fixed inset-0 z-50 flex flex-col" onclick="if(event.target===this) DTApp.closeHandouts()">
+    <div id="handout-shell">
+      <div class="shrink-0 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3 border-b border-white/[0.08]"
+        style="background:rgba(20,20,29,0.96); padding-top: max(10px, env(safe-area-inset-top));">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="handout-back-btn" onclick="DTApp.showHandoutList()" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold shrink-0 lg:hidden"
+            style="background:var(--elevated);color:var(--fg);">← 清單</button>
+          <button id="handout-sidebar-toggle" onclick="DTApp.toggleHandoutSidebar()" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold shrink-0 items-center gap-1.5"
+            style="background:var(--elevated);color:var(--fg-soft);" title="顯示／隱藏講義目錄側欄">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span>目錄</span>
+          </button>
+          <div class="min-w-0">
+            <h3 id="handout-modal-title" class="text-sm sm:text-base font-bold truncate" style="color:var(--fg);">英文講義目錄</h3>
+            <p id="handout-modal-sub" class="text-[11px] truncate" style="color:var(--muted);">純 JSON 動態渲染 · 留在本頁不跳網址</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="handout-wide-btn" onclick="DTApp.toggleHandoutWide()" class="hidden lg:inline-flex btn-press h-8 px-2.5 rounded-xl text-xs font-semibold items-center gap-1.5"
+            style="background:var(--elevated);color:var(--muted);" title="切換置中閱讀／滿版模式">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span id="handout-wide-label">滿版</span>
+          </button>
+          <a id="handout-open-tab" href="#" target="_blank" rel="noopener" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1"
+            style="background:var(--elevated);color:var(--muted);" title="在新分頁開啟完整講義">
+            <span>新分頁</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <button onclick="DTApp.closeHandouts()" aria-label="關閉講義目錄" title="關閉 (ESC)" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0"
+            style="background:var(--elevated);color:var(--muted);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <a id="handout-open-tab" href="#" target="_blank" rel="noopener" class="hidden btn-press h-8 px-2.5 rounded-xl text-xs font-semibold inline-flex items-center"
-          style="background:var(--elevated);color:var(--muted);">新分頁</a>
-        <button onclick="DTApp.closeHandouts()" aria-label="關閉講義目錄" class="btn-press w-8 h-8 rounded-xl inline-flex items-center justify-center shrink-0"
-          style="background:var(--elevated);color:var(--muted);">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+
+      <div class="flex-1 min-h-0 flex overflow-hidden">
+        <!-- List View (shown before picking a handout, and on mobile when returning) -->
+        <div id="handout-list-view" class="flex-1 min-h-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6">
+          <div id="handout-list-body" class="max-w-4xl mx-auto space-y-6"></div>
+        </div>
+
+        <!-- Reader View (PC sidebar + iframe) -->
+        <div id="handout-frame-view" class="hidden flex-1 min-h-0 flex overflow-hidden">
+          <aside class="handout-sidebar-panel hidden lg:flex flex-col w-[264px] shrink-0 border-r border-white/[0.08] overflow-y-auto px-3 py-3 space-y-4"
+            style="background:rgba(16,16,24,0.92);">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-bold tracking-wider uppercase" style="color:var(--muted);">快速切換講義</span>
+              <button onclick="DTApp.showHandoutList()" class="text-[11px] font-semibold hover:underline" style="color:var(--accent-hover);">全部清單</button>
+            </div>
+            <div id="handout-sidebar-body" class="space-y-4"></div>
+          </aside>
+          <div class="flex-1 min-w-0 min-h-0 relative">
+            <iframe id="handout-iframe" class="w-full h-full border-0" title="英文講義內容"></iframe>
+          </div>
+        </div>
       </div>
-    </div>
-    <div id="handout-list-view" class="flex-1 min-h-0 overflow-y-auto px-4 py-4 sm:px-6">
-      <div id="handout-list-body" class="max-w-3xl mx-auto space-y-5"></div>
-    </div>
-    <div id="handout-frame-view" class="hidden flex-1 min-h-0">
-      <iframe id="handout-iframe" class="w-full h-full border-0" title="英文講義內容"></iframe>
     </div>
   </div>
 
@@ -745,8 +894,8 @@
 
   <!-- Floating Toast & Non-Blocking Global Generation Bar -->
   <style>
-    #global-gen-bar { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); left: 0.75rem; right: 0.75rem; }
-    #toast { bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px)); }
+    #global-gen-bar { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); left: 0.75rem; right: 0.75rem; }
+    #toast { bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
     @media (min-width: 768px) {
       #global-gen-bar { top: 4.5rem; bottom: auto; left: auto; right: 1.5rem; width: 22rem; max-width: calc(100vw - 3rem); }
       #toast { bottom: 1.5rem; }
@@ -762,7 +911,7 @@
   <script src="./js/data.js?v=20261218b"></script>
   <script src="./js/config.js?v=20261225a"></script>
   <script src="./js/shared_matrix.js?v=20261220a"></script>
-  <script src="./js/core_ui.js?v=20261227b"></script>
+  <script src="./js/core_ui.js?v=20261230a"></script>
   <script src="./js/core_ai.js?v=20261227b"></script>
   <script src="./js/core_vaults_logs.js?v=20261227b"></script>
   <script src="./js/core_grammar_diversity.js?v=20261227b"></script>
@@ -1179,10 +1328,18 @@
 
       function init() {
         const s = C().loadState();
+        try { C().setFontScale?.(C().getFontScale?.() || 'normal'); } catch (e) {}
         C().renderGlobalMetrics();
         try { syncDrawerUI(); } catch (e) { console.error('init syncDrawerUI error:', e); }
         switchTab(s.activeTab || 'today');
         runBackgroundSync();
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key !== 'Escape') return;
+          const hm = document.getElementById('modal-handout');
+          if (hm && !hm.classList.contains('hidden')) { closeHandouts(); return; }
+          const dm = document.getElementById('modal-drawer');
+          if (dm && !dm.classList.contains('hidden')) { closeDrawer(); }
+        });
       }
 
       if (document.readyState === 'loading') {
@@ -1192,6 +1349,7 @@
       }
 
       let __handoutCache = null;
+      let __handoutActiveId = null;
 
       function escapeHandoutText(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1214,6 +1372,7 @@
           const manifest = await res.json();
           __handoutCache = Array.isArray(manifest.items) ? manifest.items : [];
           renderHandoutList(__handoutCache);
+          renderHandoutSidebar(__handoutCache);
         } catch (err) {
           body.innerHTML = `<div class="v5-card p-5 text-sm" style="color:var(--coral);">無法載入講義清單（${escapeHandoutText(err?.message || err)}）。請透過 HTTPS 或本地伺服器開啟。</div>`;
         }
@@ -1238,12 +1397,16 @@
         body.innerHTML = dates.map(date => {
           const cards = groups[date].map(it => {
             const accent = it.kind === 'rw' ? '#38bdf8' : '#34d399';
-            const wk = it.isWeekend ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(251,191,36,0.16);color:#fbbf24;">週末</span>' : '';
+            const wk = it.isWeekend ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0" style="background:rgba(251,191,36,0.16);color:#fbbf24;">週末</span>' : '';
             const safeId = escapeHandoutText(it.id);
+            const subTitle = it.title ? `<span class="block text-[11px] truncate mt-0.5 font-normal" style="color:var(--muted);">${escapeHandoutText(it.title)}</span>` : '';
             return `<button onclick="DTApp.openHandoutItem('${safeId}')" class="btn-press w-full flex items-center gap-2.5 px-4 py-3.5 rounded-xl text-left border border-white/[0.06]" style="background:var(--card);border-left:3.5px solid ${accent};color:var(--fg);">
-              <span class="flex-1 text-sm font-semibold truncate">${escapeHandoutText(it.label)}</span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-sm font-semibold truncate">${escapeHandoutText(it.label)}</span>
+                ${subTitle}
+              </span>
               ${wk}
-              <span class="text-xs" style="color:var(--muted);">→</span>
+              <span class="text-xs shrink-0" style="color:var(--muted);">→</span>
             </button>`;
           }).join('');
           return `<section class="space-y-2.5">
@@ -1253,17 +1416,52 @@
         }).join('');
       }
 
+      function renderHandoutSidebar(items) {
+        const side = document.getElementById('handout-sidebar-body');
+        if (!side) return;
+        if (!Array.isArray(items) || !items.length) {
+          side.innerHTML = '';
+          return;
+        }
+        const groups = {};
+        items.forEach(it => {
+          const d = it.date || '未分類';
+          if (!groups[d]) groups[d] = [];
+          groups[d].push(it);
+        });
+        const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+        side.innerHTML = dates.map(date => {
+          const rows = groups[date].map(it => {
+            const accent = it.kind === 'rw' ? '#38bdf8' : '#34d399';
+            const isActive = it.id === __handoutActiveId;
+            const safeId = escapeHandoutText(it.id);
+            return `<button type="button" data-hid="${safeId}" onclick="DTApp.openHandoutItem('${safeId}')"
+              class="handout-side-item ${isActive ? 'is-active' : ''} w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left text-xs border border-transparent"
+              style="color:${isActive ? 'var(--fg)' : 'var(--fg-soft)'};">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${accent};"></span>
+              <span class="truncate font-medium">${escapeHandoutText(it.label)}</span>
+            </button>`;
+          }).join('');
+          return `<div class="space-y-1">
+            <div class="text-[10.5px] font-bold px-2 tracking-wide" style="color:var(--muted);">${escapeHandoutText(date)}</div>
+            <div class="space-y-0.5">${rows}</div>
+          </div>`;
+        }).join('');
+      }
+
       function openHandoutItem(id) {
         const it = (__handoutCache || []).find(x => x.id === id);
         if (!it) return;
+        __handoutActiveId = it.id;
         const tpl = it.kind === 'rw' ? 'tools/handout/rw_template.html' : 'tools/handout/speaking_template.html';
-        const ver = '20261230d';
+        const ver = '20261230e';
         const embedUrl = `${tpl}?id=${encodeURIComponent(it.id)}&embed=1&v=${ver}`;
         const tabUrl = `${tpl}?id=${encodeURIComponent(it.id)}&v=${ver}`;
         const iframe = document.getElementById('handout-iframe');
         const listView = document.getElementById('handout-list-view');
         const frameView = document.getElementById('handout-frame-view');
         const backBtn = document.getElementById('handout-back-btn');
+        const sideToggle = document.getElementById('handout-sidebar-toggle');
         const openTab = document.getElementById('handout-open-tab');
         const title = document.getElementById('handout-modal-title');
         const sub = document.getElementById('handout-modal-sub');
@@ -1271,24 +1469,42 @@
         if (listView) listView.classList.add('hidden');
         if (frameView) frameView.classList.remove('hidden');
         if (backBtn) backBtn.classList.remove('hidden');
+        if (sideToggle) { sideToggle.classList.remove('hidden'); sideToggle.classList.add('lg:inline-flex'); }
         if (openTab) { openTab.href = tabUrl; openTab.classList.remove('hidden'); }
         if (title) title.textContent = `${it.date} · ${it.label}`;
         if (sub) sub.textContent = it.title || '';
+        renderHandoutSidebar(__handoutCache || []);
       }
 
       function showHandoutList() {
         const listView = document.getElementById('handout-list-view');
         const frameView = document.getElementById('handout-frame-view');
         const backBtn = document.getElementById('handout-back-btn');
+        const sideToggle = document.getElementById('handout-sidebar-toggle');
         const openTab = document.getElementById('handout-open-tab');
         const title = document.getElementById('handout-modal-title');
         const sub = document.getElementById('handout-modal-sub');
         if (listView) listView.classList.remove('hidden');
         if (frameView) frameView.classList.add('hidden');
         if (backBtn) backBtn.classList.add('hidden');
+        if (sideToggle) { sideToggle.classList.add('hidden'); sideToggle.classList.remove('lg:inline-flex'); }
         if (openTab) openTab.classList.add('hidden');
         if (title) title.textContent = '英文講義目錄';
         if (sub && __handoutCache) sub.textContent = `共 ${__handoutCache.length} 份講義 · 純 JSON 動態渲染`;
+      }
+
+      function toggleHandoutSidebar() {
+        const modal = document.getElementById('modal-handout');
+        if (!modal) return;
+        modal.classList.toggle('handout-sidebar-closed');
+      }
+
+      function toggleHandoutWide() {
+        const modal = document.getElementById('modal-handout');
+        const lbl = document.getElementById('handout-wide-label');
+        if (!modal) return;
+        const isWide = modal.classList.toggle('handout-wide');
+        if (lbl) lbl.textContent = isWide ? '置中' : '滿版';
       }
 
       function closeHandouts() {
@@ -1306,6 +1522,8 @@
         openHandouts,
         openHandoutItem,
         showHandoutList,
+        toggleHandoutSidebar,
+        toggleHandoutWide,
         closeHandouts,
         saveApiKeyFromDrawer,
         testGeminiConnection,
