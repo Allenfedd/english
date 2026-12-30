@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120">
+  <defs>
+    <clipPath id="clip-en">
+      <rect width="120" height="120" rx="28"/>
+    </clipPath>
+    <linearGradient id="base-en" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1633"/>
+      <stop offset="100%" stop-color="#0B0A16"/>
+    </linearGradient>
+    <linearGradient id="rim-en" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.68)"/>
+      <stop offset="48%" stop-color="rgba(255,255,255,0.14)"/>
+      <stop offset="100%" stop-color="rgba(160,143,255,0.22)"/>
+    </linearGradient>
+    <linearGradient id="sheen-en" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.34)"/>
+      <stop offset="38%" stop-color="rgba(255,255,255,0.06)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <linearGradient id="text-en" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="60%" stop-color="#E4DEFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.82"/>
+    </linearGradient>
+    <filter id="blur-lg-en" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blur-md-en" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="shadow-en" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#clip-en)">
+    <rect width="120" height="120" rx="28" fill="url(#base-en)"/>
+    <circle cx="28" cy="24" r="34" fill="#A08FFF" fill-opacity="0.85" filter="url(#blur-lg-en)"/>
+    <circle cx="94" cy="96" r="32" fill="#5EDBA6" fill-opacity="0.65" filter="url(#blur-lg-en)"/>
+    <circle cx="96" cy="28" r="22" fill="#6FC6FF" fill-opacity="0.45" filter="url(#blur-md-en)"/>
+    <rect width="120" height="120" rx="28" fill="url(#sheen-en)"/>
+    <ellipse cx="38" cy="14" rx="52" ry="26" fill="rgba(255,255,255,0.16)" transform="rotate(-12 38 14)"/>
+    <g filter="url(#shadow-en)">
+      <text x="60" y="83" text-anchor="middle" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif" font-size="68" font-weight="800" fill="url(#text-en)">英</text>
+    </g>
+    <rect x="1.5" y="1.5" width="117" height="117" rx="26.5" fill="none" stroke="url(#rim-en)" stroke-width="2.2"/>
+  </g>
+</svg>
