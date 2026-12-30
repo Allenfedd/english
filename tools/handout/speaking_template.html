@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>英文口說教練講義（家教精講版）</title>
+  <title>英文口說講義</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     /* ===== 深炭黑編輯部色票（與讀寫講義統一，預設 Dark，可切換 Light） ===== */
@@ -324,12 +324,13 @@
       font-size: 13px;
       line-height: 1.6;
     }
-    .detail-box.warn { border-left: 2.5px solid var(--accent); }
-    .detail-box.info { border-left: 2.5px solid var(--cyan); }
-    .detail-box.good { border-left: 2.5px solid var(--emerald); }
-    .detail-box b.lbl { margin-right: 5px; font-size: 12.5px; }
+    .detail-box.warn { border-left: 3.5px solid var(--rose); background: var(--surface-2); border-color: var(--border); border-left-color: var(--rose); }
+    .detail-box.info { border-left: 3px solid var(--cyan); }
+    .detail-box.good { border-left: 3px solid var(--emerald); }
+    .detail-box b.lbl { margin-right: 6px; font-size: 12px; display: inline-block; }
     .detail-box.info b.lbl { color: var(--cyan); }
-    .detail-box.warn b.lbl { color: var(--accent); }
+    .detail-box.warn b.lbl { background: #c94a46; color: #fff; padding: 1px 7px; border-radius: 4px; font-weight: 700; }
+    html[data-theme="light"] .detail-box.warn b.lbl { background: #b8322a; color: #fff; }
     .detail-box.good b.lbl { color: var(--emerald); }
 
     /* ===== PART 01：萬用口說骨架實驗室（1 句改 3 句替換練） ===== */
@@ -640,11 +641,12 @@
       padding: 5px 10px;
       color: var(--text-muted);
     }
-    .tn-row.core { border-left: 2.5px solid var(--cyan); color: var(--text); }
-    .tn-row.avoid { border-left: 2.5px solid var(--accent); background: var(--accent-soft); color: var(--text); }
-    .tn-row b { margin-right: 4px; }
+    .tn-row.core { border-left: 3px solid var(--cyan); color: var(--text); }
+    .tn-row.avoid { border: 1px solid var(--border); border-left: 3.5px solid var(--rose); background: var(--surface); color: var(--text); }
+    .tn-row b { margin-right: 5px; }
     .tn-row.core b { color: var(--cyan); }
-    .tn-row.avoid b { color: var(--accent); }
+    .tn-row.avoid b { background: #c94a46; color: #fff; padding: 1px 6px; border-radius: 4px; font-size: 11.5px; font-weight: 700; }
+    html[data-theme="light"] .tn-row.avoid b { background: #b8322a; color: #fff; }
 
     /* ===== PART 03：道地表達升級表 ===== */
     .upgrade-table {
@@ -1194,7 +1196,7 @@ __JSON_DATA__
 
     function render() {
       const app = document.getElementById("app");
-      document.title = `${DATA.title || "英文口說教練講義"}${DATA.date ? "｜" + DATA.date : ""}`;
+      document.title = `${DATA.title || "英文口說講義"}${DATA.date ? "｜" + DATA.date : ""}`;
 
       // ===== 刊頭：今日 3 大必帶走口說武器 ＋ 本回重現複習語塊 =====
       const weaponsArr = Array.isArray(DATA.topWeapons) ? DATA.topWeapons : [];
@@ -1218,7 +1220,7 @@ __JSON_DATA__
         </div>
       ` : "";
 
-      // ===== PART 01：萬用口說骨架實驗室 =====
+      // ===== PART 01：核心口說骨架 =====
       const patternsArr = Array.isArray(DATA.patternLab) ? DATA.patternLab : [];
       const patternLabHtml = patternsArr.length ? patternsArr.map((p, pi) => `
         <article class="pattern-card" id="pat-${pi}">
@@ -1251,7 +1253,7 @@ __JSON_DATA__
             </div>
           ` : ""}
         </article>
-      `).join("") : `<div class="card muted">（本篇尚未配置口說骨架實驗室資料）</div>`;
+      `).join("") : `<div class="card muted">（本篇尚未配置核心口說骨架資料）</div>`;
 
       // ===== PART 02：實戰對戲腳本（支援多篇 scripts 陣列、單篇 script 及週末 isMonologue 長獨白） =====
       const scriptsArr = Array.isArray(DATA.scripts) && DATA.scripts.length
@@ -1720,7 +1722,7 @@ __JSON_DATA__
             <span class="badge cyan"><span class="emoji-hide">📅 </span>${esc(DATA.date)}</span>
             <span class="badge emerald"><span class="emoji-hide">🎯 </span>${esc(DATA.target || "TOEIC 900+ / IELTS 8.0")}</span>
           </div>
-          <h1>${esc(DATA.title || "英文口說教練講義（v2 家教精講版）")}</h1>
+          <h1>${esc(DATA.title || "英文口說講義")}</h1>
           <p class="hero-intro">${esc(DATA.intro)}</p>
           ${DATA.strategyFocus && DATA.strategyFocus.title ? `<div class="strategy-banner" style="margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13.5px;"><b><span class="emoji-hide">🎯 </span>本週考場策略焦點（${esc(DATA.strategyFocus.cardId || "")}）：</b>${esc(DATA.strategyFocus.title)}${DATA.strategyFocus.coreRule ? `<div class="muted" style="margin-top:4px;">核心口訣：${esc(DATA.strategyFocus.coreRule)}</div>` : ""}</div>` : ""}
           ${reviewHitsHtml}

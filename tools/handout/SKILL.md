@@ -63,7 +63,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## 頂層欄位
 
-  - `title`: `"英文讀寫教練講義"`
+  - `title`: `"英文讀寫講義"`
   - `date`: 從原始 JSON 抓取（如 `"2026-12-23"`）
   - `target`: `"TOEIC 900+ / IELTS 8.0"`
   - `intro`: 簡述本日定位（支援家教導讀、視讀斷句、遮罩複習與 NotebookLM 週考）
@@ -144,7 +144,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## 頂層欄位與課前總覽
 
-  - `title`: `"英文口說教練講義（家教精講版）"`
+  - `title`: `"英文口說講義"`
   - `date`: 從原始 JSON 抓取（如 `"2026-12-23"`）
   - `target`: `"TOEIC 900+ / IELTS 8.0"`
   - `intro`: 簡述本日口說定位（以 1 對 1 家教實戰課節奏，帶練今日口說骨架、三層對戲精講、3 步展開防句點與聽說校音）

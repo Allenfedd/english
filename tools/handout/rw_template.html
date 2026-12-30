@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英文讀寫教練講義</title>
+<title>英文讀寫講義</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== 深炭黑編輯部色票（預設 Dark，可一鍵切換 Light） ===== */
@@ -119,14 +119,15 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .g-examples li{background:var(--surface-3);border:1px solid var(--line);border-radius:5px;padding:6px 10px;line-height:1.6}
 .g-examples li .g-ex-tag{display:inline-block;font:700 .7rem/1.25 var(--sans);color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .g-examples li .g-ex-zh{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;padding-left:2px}
-.xo-bar{background:var(--red-bg);border:1px solid var(--red-line);border-left:3px solid var(--red);border-radius:5px;padding:8px 12px;margin:10px 0;font-size:.85rem;line-height:1.65}
-.xo-row{margin:5px 0}
-.xo-row:first-child{margin-top:0}
-.xo-row:last-child{margin-bottom:0}
-.xo-row .bad{color:var(--red);text-decoration:line-through;opacity:.92}
-.xo-row .arr{color:var(--muted);margin:0 6px}
+.xo-bar{background:var(--surface-3);border:1px solid var(--line);border-left:3.5px solid var(--red);border-radius:7px;padding:11px 14px;margin:10px 0;font-size:.85rem;line-height:1.68}
+.xo-row{padding:8px 0}
+.xo-row + .xo-row{border-top:1px solid var(--line)}
+.xo-row:first-child{padding-top:0}
+.xo-row:last-child{padding-bottom:0}
+.xo-row .bad{color:var(--red);text-decoration:line-through;opacity:.95}
+.xo-row .arr{color:var(--subtle);margin:0 7px}
 .xo-row .good{color:var(--green);font-weight:600}
-.xo-row .blind-note{display:block;font-size:.78rem;color:var(--muted);margin-top:1px;padding-left:.4rem}
+.xo-row .blind-note{display:block;font-size:.78rem;color:var(--muted);margin-top:3px;padding-left:.1rem}
 .callout{background:var(--surface-2);border-left:3px solid var(--blue);border-radius:0 5px 5px 0;padding:8px 13px;margin:9px 0 0;font-size:.85rem;color:var(--ink);line-height:1.65}
 .callout.warn{border-left-color:var(--accent);background:var(--accent-soft)}
 .callout.gold{border-left-color:var(--amber);background:var(--amber-bg)}
@@ -173,14 +174,18 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .g-cp-note{font-size:.75rem;color:var(--muted);margin-top:2px}
 .g-ex-plain{display:block;font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:3px 0 2px}
 .g-ex-arrow{color:var(--green);font-weight:700;margin-right:4px}
-.g-xo-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:2px}
-.g-xo-tag{font:700 .69rem/1.25 var(--sans);color:var(--red);background:rgba(220,76,76,.14);border-radius:3px;padding:1px 6px}
-.g-xo-ref{font-size:.75rem;color:var(--muted)}
-.g-detail-box{background:var(--accent-soft);border:1px solid rgba(223,123,77,.28);border-left:3px solid var(--accent);border-radius:6px;padding:9px 12px;font-size:.83rem;line-height:1.6}
-.g-detail-item + .g-detail-item{margin-top:8px;padding-top:8px;border-top:1px solid rgba(223,123,77,.22)}
-.g-detail-ref{font-size:.76rem;font-weight:700;color:var(--accent);margin-bottom:2px}
-.g-detail-en{font-family:var(--mono);font-size:.79rem;margin-top:2px}
-.g-detail-en .bad{color:var(--red);text-decoration:line-through;opacity:.92}
+.g-xo-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:4px}
+.g-xo-tag{font:700 .7rem/1.25 var(--sans);color:#fff;background:#c94a46;border-radius:4px;padding:2px 7px;letter-spacing:.02em;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+html[data-theme="light"] .g-xo-tag{background:#b8322a;color:#fff;box-shadow:none}
+.g-xo-ref{font-size:.77rem;color:var(--ink);opacity:.88}
+.g-detail-box{background:var(--surface-3);border:1px solid var(--line);border-left:3.5px solid var(--amber);border-radius:7px;padding:11px 14px;font-size:.84rem;line-height:1.65}
+.g-detail-item + .g-detail-item{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.g-detail-ref{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.g-detail-pill{font:700 .69rem/1.25 var(--sans);color:#1a1e25;background:var(--amber);border-radius:4px;padding:1px 7px;white-space:nowrap}
+html[data-theme="light"] .g-detail-pill{color:#fff;background:#b45309}
+.g-detail-box code{font-family:var(--mono);font-size:.76rem;background:var(--surface-2);border:1px solid var(--line);color:var(--code-ink);border-radius:4px;padding:1px 5px}
+.g-detail-en{font-family:var(--mono);font-size:.8rem;margin-top:4px;padding:5px 9px;background:var(--surface);border:1px solid var(--line);border-radius:5px}
+.g-detail-en .bad{color:var(--red);text-decoration:line-through;opacity:.95}
 .g-detail-en .good{color:var(--green);font-weight:600}
 .g-usage-box{background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:6px;padding:9px 12px;font-size:.83rem;line-height:1.6}
 .g-usage-item + .g-usage-item{margin-top:8px;padding-top:8px;border-top:1px solid var(--blue-line)}
@@ -209,7 +214,7 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .xr-chip.hl .xr-role{color:var(--accent)}
 .xr-chip .xr-txt{font-family:var(--mono);color:var(--ink)}
 .xr-read-note{font-size:.76rem;color:var(--muted);margin-top:6px}
-.xr-avoid-box{background:var(--red-bg);border:1px solid var(--red-line);border-left:3px solid var(--red);border-radius:6px;padding:8px 11px;font-size:.82rem;line-height:1.6}
+.xr-avoid-box{background:var(--surface-3);border:1px solid var(--line);border-left:3.5px solid var(--red);border-radius:7px;padding:9px 12px;font-size:.82rem;line-height:1.62}
 .xr-avoid-line .bad{color:var(--red);text-decoration:line-through;opacity:.92}
 .xr-avoid-line .arr{color:var(--muted);margin:0 5px}
 .xr-avoid-line .good{color:var(--green);font-weight:600}
@@ -546,7 +551,7 @@ const tierBadge = tier => {
 };
 
 const dateStr = D.date || '';
-if (dateStr) document.title = `${D.title || '英文讀寫教練講義'}｜${dateStr}`;
+if (dateStr) document.title = `${D.title || '英文讀寫講義'}｜${dateStr}`;
 const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
 const totalXrays = (D.reading || []).reduce((n, r) => n + ((r.xray || []).length), 0);
 const A = D.appendix || {};
@@ -637,7 +642,7 @@ const masthead = `<header class="masthead">
     <span>ENGLISH READING &amp; WRITING STUDIO</span>
     <span class="meta-right">${dateStr ? `${dateStr} ｜ ` : ''}${D.target || 'TOEIC 900+ / IELTS 8.0'}</span>
   </div>
-  <h1>${esc(D.title || '英文讀寫教練講義')}</h1>
+  <h1>${esc(D.title || '英文讀寫講義')}</h1>
   <p class="subtitle">Grammar Lab · Core Vocabulary (+Word Family) · Sight-Reading &amp; X-Ray · Writing Micro-Task</p>
   <div class="intro-box">${D.intro || ''}</div>
   ${D.strategyFocus && D.strategyFocus.title ? `<div class="strategy-banner" style="margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:.86rem;"><b>🎯 本週考場策略焦點（${D.strategyFocus.cardId || ''}）：</b>${D.strategyFocus.title}${D.strategyFocus.coreRule ? `<div style="margin-top:4px;color:var(--muted);">核心口訣：${D.strategyFocus.coreRule}</div>` : ''}</div>` : ''}
@@ -726,11 +731,17 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       </div>`)}</div>` : ''}` : '';
 
     const detailHtml = Array.isArray(g.detailChecks) && g.detailChecks.length ? `<div class="g-sec-lbl">⑥ 寫作細節檢查</div>
-      <div class="g-detail-box">${map(g.detailChecks, dc => `<div class="g-detail-item">
-        ${dc.ref ? `<div class="g-detail-ref">${dc.ref}</div>` : ''}
+      <div class="g-detail-box">${map(g.detailChecks, dc => {
+        const refParts = String(dc.ref || '').split('｜');
+        const refHead = refParts.length > 1
+          ? `<span class="g-detail-pill">${refParts[0].trim()}</span><span>${refParts.slice(1).join('｜').trim()}</span>`
+          : `<span>${dc.ref || ''}</span>`;
+        return `<div class="g-detail-item">
+        ${dc.ref ? `<div class="g-detail-ref">${refHead}</div>` : ''}
         ${dc.explain ? `<div>${dc.explain}</div>` : ''}
         ${(dc.wrong || dc.right) ? `<div class="g-detail-en" lang="en">${dc.wrong ? `<span class="bad"><span class="sym-hide">✗ </span>${dc.wrong}</span>` : ''}${(dc.wrong && dc.right) ? `<span class="arr sym-hide"> → </span>` : ''}${dc.right ? `<span class="good"><span class="sym-hide">✓ </span>${dc.right}</span>` : ''}${dc.note ? `<span class="g-form-note">（${dc.note}）</span>` : ''}</div>` : ''}
-      </div>`)}</div>` : '';
+      </div>`;
+      })}</div>` : '';
 
     const u = g.usageNotes;
     const usageHtml = (u && (u.readingTitle || u.speakingTitle)) ? `<div class="g-sec-lbl">⑦ 讀說實戰補充（閱讀怎麼掃 × 口說怎麼講）</div>
