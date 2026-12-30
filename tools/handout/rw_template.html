@@ -155,16 +155,16 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .vmeta{font:500 .71rem/1.3 var(--mono);color:var(--subtle)}
 .src-badge{font:600 .68rem/1.25 var(--sans);background:var(--surface-2);border:1px solid var(--line);color:var(--muted);padding:1px 6px;border-radius:999px}
 .vzh{color:var(--amber);font-weight:600;font-size:.88rem}
-.vdef{color:var(--muted);font-style:italic;font-size:.8rem;line-height:1.5}
-.vcolloc{font-size:.8rem;color:var(--muted);margin-top:2px}
+.vdef{color:var(--muted);font-style:italic;font-size:.84rem;line-height:1.55}
+.vcolloc{font-size:.84rem;color:var(--muted);margin-top:2px}
 .vcolloc b{color:var(--blue);font-weight:600}
-.vfamily{font-size:.78rem;color:var(--subtle);background:var(--surface-3);border:1px solid var(--line);border-radius:4px;padding:4px 8px;margin-top:3px}
+.vfamily{font-size:.82rem;color:var(--subtle);background:var(--surface-3);border:1px solid var(--line);border-radius:4px;padding:4px 8px;margin-top:3px}
 .vfamily b{color:var(--violet);font-weight:600}
-.vex{margin-top:6px;padding-top:7px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink);line-height:1.55}
-.vex .vzh-ex{display:block;color:var(--subtle);font-size:.78rem;margin-top:2px}
+.vex{margin-top:6px;padding-top:7px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--ink);line-height:1.58}
+.vex .vzh-ex{display:block;color:var(--subtle);font-size:.82rem;margin-top:2px}
 .v-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
 @media (max-width:640px){.v-notes{grid-template-columns:1fr}}
-.v-notes .callout{margin:0;font-size:.82rem}
+.v-notes .callout{margin:0;font-size:.84rem}
 .v-notes ul{margin:4px 0 0;padding-left:1.1rem}
 .v-notes li{margin:3px 0}
 
@@ -405,6 +405,7 @@ body.edge-mode .reading-block.is-hidden{display:block!important}
   .reading-block.is-hidden{display:block!important}
   .xray-steps.practice-mode .xray-step.is-hidden{display:block!important}
   .zh-fold{display:block!important}
+  details > *{display:block!important}
   html,body{font-size:9.2pt;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .top-accent{height:2px}
   main{max-width:none;padding:0 2px 6px}
@@ -557,7 +558,7 @@ const masthead = `<header class="masthead">
     <span>ENGLISH READING &amp; WRITING STUDIO</span>
     <span class="meta-right">${dateStr ? `${dateStr} ｜ ` : ''}${D.target || 'TOEIC 900+ / IELTS 8.0'}</span>
   </div>
-  <h1>${esc(D.title || '英文讀寫教練講義（高階精編版）')}</h1>
+  <h1>${esc(D.title || '英文讀寫教練講義')}</h1>
   <p class="subtitle">Grammar Lab · Core Vocabulary (+Word Family) · Sight-Reading &amp; X-Ray · Writing Micro-Task</p>
   <div class="intro-box">${D.intro || ''}</div>
   ${D.strategyFocus && D.strategyFocus.title ? `<div class="strategy-banner" style="margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:.86rem;"><b>🎯 本週考場策略焦點（${D.strategyFocus.cardId || ''}）：</b>${D.strategyFocus.title}${D.strategyFocus.coreRule ? `<div style="margin-top:4px;color:var(--muted);">核心口訣：${D.strategyFocus.coreRule}</div>` : ''}</div>` : ''}
@@ -582,7 +583,7 @@ const grammarHtml = map(D.grammar, (g, gi) => {
   const hasExtras = Array.isArray(g.extraExamples) && g.extraExamples.length;
   const hasQuiz = Boolean(hasPairs || hasExtras);
   const xoRows = hasPairs
-    ? map(g.wrongRightPairs, p => `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${p.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${p.right || ''}</span></span>${p.blindspot ? `<span class="blind-note">中文腦盲點：${p.blindspot}</span>` : ''}</div>`)
+    ? map(g.wrongRightPairs, p => `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${p.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${p.right || ''}</span></span>${p.blindspot ? `<span class="blind-note">錯誤原因：${p.blindspot}</span>` : ''}</div>`)
     : ((g.wrong || g.right) ? `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${g.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${g.right || ''}</span></span></div>` : '');
   return `<article class="gcard" id="gc-${gi}">
     <div class="gcard-head">
@@ -607,7 +608,7 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       return `<li><span class="g-ex-en" lang="en">${raw}</span></li>`;
     })}</ul>` : ''}
     ${xoRows ? `<div class="xo-bar">${xoRows}</div>` : ''}
-    ${g.blind ? `<div class="callout warn"><b class="lbl">中文腦常踩的坑：</b>${g.blind}</div>` : ''}
+    ${g.blind ? `<div class="callout warn"><b class="lbl">常見誤用：</b>${g.blind}</div>` : ''}
     ${g.mnemonic ? `<div class="callout"><b class="lbl">秒記口訣：</b>${g.mnemonic}</div>` : ''}
     ${g.compareWith ? `<div class="callout"><b class="lbl">易混對比：</b>${g.compareWith}</div>` : ''}
   </article>`;
@@ -792,8 +793,8 @@ const readingHtml = readingTabsHtml + map(readingArr, (r, ri) => {
              ${stepsBoxHtml}
              ${x.wordOrderRestore ? `<div class="xray-order"><b>🔄 語序還原：</b>${x.wordOrderRestore}</div>` : ''}
              ${x.logic ? `<div class="xray-row detail-box"><b class="lbl">邏輯</b>${x.logic}</div>` : ''}
-             ${x.avoid ? `<div class="xray-row detail-box warn"><b class="lbl" style="color:var(--accent)">避坑</b>${x.avoid}</div>` : ''}
-             ${x.blind ? `<div class="xray-row detail-box warn"><b class="lbl" style="color:var(--accent)">盲點</b>${x.blind}</div>` : ''}
+             ${x.avoid ? `<div class="xray-row detail-box warn"><b class="lbl" style="color:var(--accent)">常見誤用</b>${x.avoid}</div>` : ''}
+             ${x.blind ? `<div class="xray-row detail-box warn"><b class="lbl" style="color:var(--accent)">易混處</b>${x.blind}</div>` : ''}
            </div>
            ${Array.isArray(x.examples) && x.examples.length ? `<div class="xray-egs">${map(x.examples, renderEx)}</div>` : ''}
          </div>`;
@@ -830,7 +831,7 @@ const readingHtml = readingTabsHtml + map(readingArr, (r, ri) => {
   const upgradesHtml = Array.isArray(r.upgrades) && r.upgrades.length
     ? `<div class="sub-head">語塊升級表 <span>（平庸說法 → 高分替換）</span></div>
        <table class="clean-table">
-         <thead><tr><th style="width:24%">平庸說法</th><th style="width:32%">高分替換</th><th>選詞理由、搭配 &amp; 避雷</th></tr></thead>
+         <thead><tr><th style="width:24%">平庸說法</th><th style="width:32%">高分替換</th><th>選詞理由、搭配 &amp; 誤用提醒</th></tr></thead>
          <tbody>${map(r.upgrades, u => `<tr>
            <td lang="en">${u.plain || ''}</td>
            <td class="better"><span lang="en">${u.better || ''}</span>${u.register ? `<span class="upgrade-reg">${esc(u.register)}</span>` : ''}${u.note ? `<br><span style="color:var(--subtle);font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>

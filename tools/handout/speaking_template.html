@@ -83,7 +83,7 @@
     .top-accent { height: 3px; background: linear-gradient(90deg, var(--accent), #f0a06b 45%, var(--cyan)); }
 
     .container {
-      max-width: 54rem;
+      max-width: 52rem;
       margin: 0 auto;
       padding: 24px 20px 80px;
     }
@@ -1104,6 +1104,7 @@
       .pattern-card.drill-quiz .drill-en { filter: none !important; opacity: 1 !important; }
       body[data-mask] .mask-target { filter: none !important; opacity: 1 !important; }
       body[data-mask] .line-card .tutor-notes { display: flex !important; }
+      details > * { display: block !important; }
       html, body { font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .card, .pattern-card, .line-card, .mission-card, .radar-card, .qa-item, .upgrade-table tr, .ladder-step, .weapon-card, .trap-alert-box, .spk-bchip, .self-check-card { break-inside: avoid; }
     }
@@ -1579,20 +1580,20 @@ __JSON_DATA__
         <div class="card" style="margin:14px 0;">
           <h3 style="margin-bottom:10px;"><span class="emoji-hide">🔁 </span>同義替換定位表（音檔原話 → 題幹改寫）</h3>
           <div style="overflow-x:auto;">
-            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <table class="upgrade-table">
               <thead>
-                <tr style="border-bottom:1px solid var(--border);text-align:left;">
-                  <th style="padding:6px 8px;">音檔原話</th>
-                  <th style="padding:6px 8px;">題幹改寫</th>
-                  <th style="padding:6px 8px;">陷阱／備註</th>
+                <tr>
+                  <th>音檔原話</th>
+                  <th>題幹改寫</th>
+                  <th>陷阱／備註</th>
                 </tr>
               </thead>
               <tbody>
                 ${pmArr.map(pm => `
-                  <tr style="border-bottom:1px solid var(--border);">
-                    <td style="padding:6px 8px;" lang="en">${allowMark(pm.audioQuote || "")}</td>
-                    <td style="padding:6px 8px;" lang="en"><b>${allowMark(pm.questionParaphrase || "")}</b></td>
-                    <td style="padding:6px 8px;">${pm.trapType ? `<span class="tag">${esc(pm.trapType)}</span> ` : ""}${esc(pm.note || "")}</td>
+                  <tr>
+                    <td lang="en">${allowMark(pm.audioQuote || "")}</td>
+                    <td lang="en"><b>${allowMark(pm.questionParaphrase || "")}</b></td>
+                    <td>${pm.trapType ? `<span class="tag">${esc(pm.trapType)}</span> ` : ""}${esc(pm.note || "")}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1606,15 +1607,15 @@ __JSON_DATA__
         <div class="card" style="margin:14px 0;">
           <h3 style="margin-bottom:10px;"><span class="emoji-hide">📝 </span>聽力理解題庫（共 ${lqArr.length} 題 · 供 NotebookLM 週考）</h3>
           ${lqArr.map((q, i) => `
-            <div style="padding:10px 0;${i > 0 ? "border-top:1px solid var(--border);" : ""}">
-              <div style="font-weight:600;margin-bottom:6px;">${q.source ? `<span class="tag" style="margin-right:6px;">${esc(q.source)}</span>` : ""}Q${i + 1}. <span lang="en">${esc(q.q || "")}</span></div>
-              ${Array.isArray(q.options) && q.options.length ? `<ul style="margin:4px 0 6px 18px;font-size:13px;" lang="en">${q.options.map(opt => `<li>${esc(opt)}</li>`).join("")}</ul>` : ""}
-              <details style="font-size:13px;margin-top:4px;">
-                <summary style="cursor:pointer;color:var(--accent);font-weight:600;">查看答案與解析</summary>
-                <div style="margin-top:6px;">
+            <div class="qa-item">
+              <div class="qa-q">${q.source ? `<span class="tag">${esc(q.source)}</span> ` : ""}Q${i + 1}. <span lang="en">${esc(q.q || "")}</span></div>
+              ${Array.isArray(q.options) && q.options.length ? `<ul class="qa-opts" lang="en">${q.options.map(opt => `<li>${esc(opt)}</li>`).join("")}</ul>` : ""}
+              <details class="qa-details">
+                <summary>查看答案與解析</summary>
+                <div class="qa-ans">
                   <div><b>答案：</b><span lang="en">${esc(q.answer || "")}</span></div>
-                  ${q.evidence ? `<div style="margin-top:2px;"><b>證據句：</b><span lang="en">${esc(q.evidence)}</span></div>` : ""}
-                  ${q.explain ? `<div style="margin-top:2px;" class="muted">${esc(q.explain)}</div>` : ""}
+                  ${q.evidence ? `<div><b>證據句：</b><span lang="en">${esc(q.evidence)}</span></div>` : ""}
+                  ${q.explain ? `<div class="muted">${esc(q.explain)}</div>` : ""}
                 </div>
               </details>
             </div>
@@ -1627,8 +1628,8 @@ __JSON_DATA__
       const ieltsNotesHtml = inArr.length ? `
         <div class="card" style="margin:14px 0;">
           <h3 style="margin-bottom:8px;"><span class="emoji-hide">🎯 </span>IELTS 聽力／口說延伸筆記</h3>
-          <ul style="margin:0 0 0 18px;font-size:13px;">
-            ${inArr.map(item => `<li>${esc(typeof item === "string" ? item : JSON.stringify(item))}</li>`).join("")}
+          <ul class="checklist-ul">
+            ${inArr.map(item => `<li><span>${esc(typeof item === "string" ? item : JSON.stringify(item))}</span></li>`).join("")}
           </ul>
         </div>
       ` : "";
@@ -1647,7 +1648,7 @@ __JSON_DATA__
               <div><strong><span class="emoji-hide">💬 </span>起手式：</strong><em lang="en">${allowMark(q.starter)}</em></div>
               ${q.dailySample ? `<div class="qa-sample-daily"><strong>日常口語示範：</strong><span lang="en">${allowMark(q.dailySample)}</span></div>` : ""}
               ${q.examSample ? `<div class="qa-sample-exam"><strong>考試升級示範：</strong><span lang="en">${allowMark(q.examSample)}</span></div>` : ""}
-              <div class="muted"><strong><span class="emoji-hide">🚫 </span>避雷提醒：</strong>${esc(q.avoid)}</div>
+              <div class="muted"><strong><span class="emoji-hide">🚫 </span>使用提醒：</strong>${esc(q.avoid)}</div>
             </div>
           </details>
         </div>
@@ -1724,7 +1725,7 @@ __JSON_DATA__
               <tr>
                 <th style="width:28%;">基礎自然說法</th>
                 <th style="width:36%;">高分道地升級</th>
-                <th style="width:36%;">適用場合 &amp; 中式英文避雷</th>
+                <th style="width:36%;">適用場合 &amp; 常見誤用</th>
               </tr>
             </thead>
             <tbody>${upgradesHtml}</tbody>
@@ -1780,7 +1781,7 @@ __JSON_DATA__
               </div>
               <div class="self-check-field">
                 <label for="sc-missed">2. 哪個音沒聽出來</label>
-                <textarea id="sc-missed" placeholder="記下連音、弱讀或口音盲點…"></textarea>
+                <textarea id="sc-missed" placeholder="記下連音、弱讀或口音差異…"></textarea>
               </div>
               <div class="self-check-field">
                 <label for="sc-retry">3. 明天重練哪一句</label>

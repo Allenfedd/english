@@ -43,8 +43,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - **嚴禁**省略後半段文章、縮減 X-Ray、漏收短劇台詞、跳過單字或省略附錄題目。
 2.  **禁止原檔搬運**：原始 JSON 只是骨架，每個文法節點、單字組、精讀文章、口說骨架、短劇精講與展開任務卡都必須產出原檔沒有的名師家教深度補充。
 3.  **主體純吸收，題庫進附錄**：讀寫 PART 01–03 不放隨堂抽考；完整題庫與解析統一收錄於文末 APPENDIX，方便週末餵給 NotebookLM 週考。
-4.  **雙語精準分工**：底層邏輯、中文腦盲點、近義辨析、語氣潛台詞與考點解析使用「台灣繁體中文」；例句、搭配詞、拆音與升級表達使用「自然道地英文」。
-5.  **防矛盾鐵律（避坑一致性檢查）**：所有基礎句、日常口語示範、基礎自然版寫作與起手式，**必須文法正確且自然，嚴禁踩到該篇自己列出的 `avoid`、`blind`、`pitfalls` 誤用雷區**（中式錯誤用法一律集中寫在錯句對照或避坑欄位）。
+4.  **雙語精準分工**：底層邏輯、常見錯誤原因、近義辨析、語氣潛台詞與考點解析使用「台灣繁體中文」；例句、搭配詞、拆音與升級表達使用「自然道地英文」。
+5.  **防矛盾鐵律（誤用一致性檢查）**：所有基礎句、日常口語示範、基礎自然版寫作與起手式，**必須文法正確且自然，嚴禁踩到該篇自己列出的 `avoid`、`blind`、`pitfalls` 誤用項目**（中式錯誤用法一律集中寫在錯句對照或常見誤用欄位）。
 6.  **全站新命名與 MS Edge 導讀寫作鐵律**：
       - 全文中文術語統一採用定案命名：`英語實戰`、`長難句拆解`、`讀後口說`、`間隔複習`、`改錯實戰`、`泛聽泛讀`。
       - **嚴禁在英文例句內夾雜中文括號註解**（如 `I took a fare (車資)`）；所有中文說明一律獨立放於 `zh`、`note`、`tip`、`blindspot` 等中文欄位，確保 MS Edge 朗讀英文句不卡頓。
@@ -52,6 +52,10 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - 當偵測到原始 JSON 含 `_examLong: true` 或 `longReadings` / `longListenings` 時自動切換為週末深讀模式：
         - **Turn 1（讀寫）**：支援多文件長篇閱讀（`reading[].documents: [{ label, paragraphs }]`）、`MATCH_HEADING` 段落標題配對、跨篇雙證據題（`evidenceRefs`）與刊頭 `reviewWordsBanner`（取自 `weekReviewWords`）。
         - **Turn 2（口說）**：支援多組長聽力與 IELTS Section 4 單人長獨白（於該篇 `scripts[]` 設 `isMonologue: true`，不硬套 A/B 角色，逐段保留轉折訊號詞 `signpost` 與 `tutorPoint`）。
+8.  **用語質感與符號分工（耐讀度規範）**：
+      - **去 AI 誇飾味**：少用「超道地」「一秒看懂」「瞬間拉升」「極為俐落」等空泛形容詞，改用冷靜具體的家教語氣（例如「語氣比 confirm 柔和」「常見於財經評論」「避免逗號黏連」）。
+      - **固定符號分工**：`✗` 只標示**真正錯句／中式直譯**；`≈` 標示**語氣或場合差異（兩者皆對）**；`✓` 標示推薦自然說法；`💡` 標示帶讀技巧／驗證法；`⚠️` 標示考題干擾陷阱。
+      - **單段控長**：`logic` 與 `tutorPoint` 盡量控制在 **2 句內（約 65–85 字）**，超過 100 字就拆點條列，方便掃讀。
 
 -----
 
@@ -59,7 +63,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## 頂層欄位
 
-  - `title`: `"英文讀寫教練講義（高階精編版）"`
+  - `title`: `"英文讀寫教練講義"`
   - `date`: 從原始 JSON 抓取（如 `"2026-12-23"`）
   - `target`: `"TOEIC 900+ / IELTS 8.0"`
   - `intro`: 簡述本日定位（支援家教導讀、視讀斷句、遮罩複習與 NotebookLM 週考）
@@ -135,7 +139,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `target`: `"TOEIC 900+ / IELTS 8.0"`
   - `intro`: 簡述本日口說定位（以 1 對 1 家教實戰課節奏，帶練今日口說骨架、三層對戲精講、3 步展開防句點與聽說校音）
   - `reviewHits`（選填，v6.1+）：本回短劇／精聽重現的螺旋複習語塊字串陣列（供刊頭顯示）
-  - `topWeapons`: **固定 3 組「今日 3 大必帶走口說武器」**陣列，每組含 `label`（如 `"萬用骨架"`、`"避坑替換"`、`"手感連音"`）、`content`（核心句子或對照，亮點加 `<mark>...</mark>`）、`tip`（一句白話使用時機）
+  - `topWeapons`: **固定 3 組「今日 3 大必帶走口說武器」**陣列，每組含 `label`（如 `"萬用骨架"`、`"表達替換"`、`"手感連音"`）、`content`（核心句子或對照，亮點加 `<mark>...</mark>`）、`tip`（一句白話使用時機）
   - `dailyRoute`（**固定輸出**）：一句「今日 30 分鐘最低完成線」（與讀寫講義對齊，消除版型飄移）
   - `strategyFocus`（來源教材含策略卡時必帶，選填）：`{ "cardId", "title", "coreRule", "timeBudgetSec" }`
 
@@ -211,7 +215,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `quickDrills`: **至少 5 題「3 秒中翻英開口暖身」**（橫跨今日短劇與精聽核心語塊），每題必填 `zh`（自然中文情境句）、`en`（對應自然英文，亮點骨架加 `<mark>...</mark>`）、`hint`（一句簡短提示）
   - `shadowingChecklist`: **至少 4 項**三輪跟讀具體檢核點（盲聽抓重音 → 開拆音跟讀 → 關遮罩扮演 A/B）
   - `qaBank`: **至少 4 題**延伸口說快問快答（結合今日主題與多益／雅思口說題型），每題必填：
-      - `question`, `angle`（思考框架）, `starter`（起手式）, `dailySample`（自然好唸的日常口語完整示範，不限等級）, `examSample`（TOEIC／IELTS 考試升級示範，亮點加 `<mark>...</mark>`）, `avoid`（避雷提醒）
+      - `question`, `angle`（思考框架）, `starter`（起手式）, `dailySample`（自然好唸的日常口語完整示範，不限等級）, `examSample`（TOEIC／IELTS 考試升級示範，亮點加 `<mark>...</mark>`）, `avoid`（使用提醒）
   - `listeningQuiz`（**來源含 `toeic_questions` 或週末 `sets[].questions` 時必收，零遺漏**）：完整收錄精聽／長聽力理解題 `[{ "source": "精聽 L1" | "週末長獨白", "q", "options", "answer", "evidence", "explain" }]`，方便週末直接餵給 NotebookLM 週考（避免只考閱讀不考聽力）。
   - `ieltsNotes`（來源含 `ielts_notes` 時必收，選填）：保留精聽／長獨白的雅思題型與應考補充（陣列或物件字串摘要）。
   - `paraphraseMap`（週末長獨白強烈建議，4–6 列）：「**音檔原話 → 題幹改寫**」同義替換定位表 `[{ "audioQuote": "...", "questionParaphrase": "...", "trapType": "...", "note": "..." }]`。
@@ -626,7 +630,7 @@ def run_speaking_gate(
 1. **讀寫講義（Turn 1 · `rw_template.html`）**：
    - 頂層 `strategyFocus`（選填）：`{ "cardId": "I-R-01", "title": "TFNG：False 和 Not Given 怎麼分", "coreRule": "≤50字核心口訣", "timeBudgetSec": 60 }` → 渲染於頁首 `.strategy-banner`。
    - 頂層 `topWeapons`（選填）：3 組讀寫武器 `[{ "label", "content", "tip" }]`；頂層 `dailyRoute`（選填）：一句「今日 30 分鐘路線」。
-   - `reading[].upgrades[]` 新增選填：`register`（語域標籤）與 `pitfall`（`✗ ... → ✓ ...` 避雷提醒）。
+   - `reading[].upgrades[]` 新增選填：`register`（語域標籤）與 `pitfall`（`✗ ... → ✓ ...` 誤用提醒）。
    - `reading[].writingTask` 新增選填：`steps`（3 步展開階梯）、`stepNotes`、`upgradeSteps`、`mustUse`（複用既有 `.xray-steps` 逐步練習元件，舊資料僅填 `b1`/`c1` 亦相容）。
    - `appendix.reading[].items[]` 新增選填欄位：`trapType`（可使用 13 種標準枚舉，模板會自動翻成中文標籤）、`ngReason`（NG 判定理由）、`paraphrasePair: { "text_quote": "...", "option_phrase": "..." }`、`distractorRationale: [{ "option_idx": 0, "why_tempting_zh": "..." }]`。
    - `appendix.strategyFlash`（選填，當來源 `readings[0].strategy_flash` 存在時轉入）：`{ "cardId": "I-R-01", "items": [{ "q": "...", "options": [...], "answer": "...", "trapType": "...", "explain": "..." }] }` → 渲染於附錄 D 區。
