@@ -140,14 +140,14 @@
       "wrongRightPairs": [
         {
           "tag": "多加 to",
-          "ref": "對應形式 1｜主動使役 make 後接原形動詞",
+          "ref": "形式 1｜主動使役 make 後接原形動詞",
           "wrong": "Every delayed quarter made pausing to look even riskier.",
           "right": "Every delayed quarter made pausing look even riskier.",
           "blindspot": "主動使役句 make + 受詞 後面固定接原形動詞，不可手滑多加 to。"
         },
         {
           "tag": "補語詞性錯",
-          "ref": "對應形式 2｜持續進行的狀態要用 V-ing",
+          "ref": "形式 2｜持續進行的狀態要用 V-ing",
           "wrong": "Cloud builders worked overnight to keep the server halls to run.",
           "right": "Cloud builders worked overnight to keep the server halls running.",
           "blindspot": "keep + 受詞 + 持續進行動作，受詞補語必須用 V-ing（running）。"
@@ -155,13 +155,13 @@
       ],
       "detailChecks": [
         {
-          "ref": "對應形式 1｜make 改成「被動語態」時，to 必須補回來",
+          "ref": "形式 1｜make 改成「被動語態」時，to 必須補回來",
           "explain": "主動句省略 to，但一旦把人搬到主詞位置寫成 be made，後面就要把 to 還回去。",
           "wrong": "Applicants were made wait an hour.",
           "right": "Applicants were made to wait an hour."
         },
         {
-          "ref": "對應形式 2｜受詞是「被做完」的狀態時，改用 p.p.",
+          "ref": "形式 2｜受詞是「被做完」的狀態時，改用 p.p.",
           "explain": "主動進行用 V-ing（engines running），被動結果用過去分詞 p.p.（door locked）。",
           "right": "He left the front door locked all night.",
           "note": "門是被鎖住的"
@@ -291,14 +291,14 @@
       "wrongRightPairs": [
         {
           "tag": "漏掉 had",
-          "ref": "對應形式 2｜過去基準點之前已完成的動作",
+          "ref": "形式 2｜過去基準點之前已完成的動作",
           "wrong": "When the officer arrived at four, volunteers already bolted the steel frame.",
           "right": "When the officer arrived at four, volunteers had already bolted the steel frame.",
           "blindspot": "抵達是過去基準點，更早完成的動作需補上 had 形成過去完成式。"
         },
         {
           "tag": "錯配 has",
-          "ref": "對應形式 3｜主句是過去式 came back，不可配現在完成式",
+          "ref": "形式 3｜主句是過去式 came back，不可配現在完成式",
           "wrong": "By the time the ranger came back, the frame has blocked half the track.",
           "right": "By the time the ranger came back, the frame had blocked half the track.",
           "blindspot": "主句基準點 came back 是過去式，不可錯配現在完成式 has。"
@@ -306,13 +306,13 @@
       ],
       "detailChecks": [
         {
-          "ref": "對應形式 1｜現在完成式不能搭「明確已結束的過去時間」",
+          "ref": "形式 1｜現在完成式不能搭「明確已結束的過去時間」",
           "explain": "句子裡只要出現 <code>yesterday / last week / in 2022</code>，就要改回單純過去式。",
           "wrong": "We have sent the file yesterday.",
           "right": "We sent the file yesterday."
         },
         {
-          "ref": "對應形式 3｜用 before / after 且先後很明顯時，口語常可簡化",
+          "ref": "形式 3｜用 before / after 且先後很明顯時，口語常可簡化",
           "explain": "如果已經用 <code>before / after</code> 講清楚順序，英文也接受兩個動詞都用過去式；但 <code>by the time</code> 幾乎都保留 <code>had</code>。",
           "right": "After they fixed the leak, power returned."
         }
@@ -442,14 +442,14 @@
       "wrongRightPairs": [
         {
           "tag": "多補 be 動詞",
-          "ref": "對應形式 2｜固定口語短評語塊不加 is",
+          "ref": "形式 2｜固定口語短評語塊不加 is",
           "wrong": "Crisis is sorted, I found the receipt inside my coat.",
           "right": "Crisis sorted, I found the receipt inside my coat.",
           "blindspot": "輕鬆口語說「搞定、危機解除」固定省去 be 動詞，直接丟出 Crisis sorted。"
         },
         {
           "tag": "時態錯誤",
-          "ref": "對應形式 1｜當下揭曉的事實固定用現在式 Turns out",
+          "ref": "形式 1｜當下揭曉的事實固定用現在式 Turns out",
           "wrong": "Turned out I accidentally bought your supper.",
           "right": "Turns out I accidentally bought your supper.",
           "blindspot": "指當下才發現的意外事實時，固定省略 It 的說法是 Turns out (that)...。"
@@ -457,13 +457,13 @@
       ],
       "detailChecks": [
         {
-          "ref": "對應形式 1｜gotta 是 have got to 的縮寫，不可亂套過去式或 he/she",
+          "ref": "形式 1｜gotta 是 have got to 的縮寫，不可亂套過去式或 he/she",
           "explain": "口語只會在現在必須做時說 <code>Gotta go</code>；講過去或正式書面一定要還原成 <code>had to / have to</code>。",
           "wrong": "Yesterday I gotta finish the deck.",
           "right": "Yesterday I had to finish the deck."
         },
         {
-          "ref": "對應形式 3｜話語標記放在句首時，記得補逗號再接主句",
+          "ref": "形式 3｜話語標記放在句首時，記得補逗號再接主句",
           "explain": "逗號對應說話時的小停頓，幫助讀者切開「態度開場」與「真正訊息」。",
           "right": "Mind you, the parking lot fills up by eight."
         }
@@ -594,21 +594,21 @@
       "wrongRightPairs": [
         {
           "tag": "逗號黏連",
-          "ref": "對應形式 1｜逗號後面不能接完整句子",
+          "ref": "形式 1｜逗號後面不能接完整句子",
           "wrong": "They found a mudbrick complex, it was a sprawling quarter built for daily life.",
           "right": "They found a mudbrick complex, a sprawling quarter built for daily life.",
           "blindspot": "逗號不能黏接兩個獨立完整句（comma splice）；拿掉 it was 留下名詞片語當同位語才正確。"
         },
         {
           "tag": "缺容器外殼",
-          "ref": "對應形式 3｜整件事當主詞，要套上 The fact that",
+          "ref": "形式 3｜整件事當主詞，要套上 The fact that",
           "wrong": "Ordinary service rooms survived near the temple forces historians to rethink the town.",
           "right": "The fact that ordinary service rooms survived near the temple forces historians to rethink the town.",
           "blindspot": "整件事當主詞時不可省略外殼，需加上 The fact that 打包成名詞片語。"
         },
         {
           "tag": "誤用 which",
-          "ref": "對應形式 3｜後面是完整子句，只能用 that",
+          "ref": "形式 3｜後面是完整子句，只能用 that",
           "wrong": "The claim which the data was rigged surprised the board.",
           "right": "The claim that the data was rigged surprised the board.",
           "blindspot": "同位語子句後面結構已完整，that 只負責連接容器名詞，不可換成 which。"
@@ -616,19 +616,19 @@
       ],
       "detailChecks": [
         {
-          "ref": "對應形式 1｜非限定同位語放「句中」，逗號要前後成對",
+          "ref": "形式 1｜非限定同位語放「句中」，逗號要前後成對",
           "explain": "就像括號一樣把補充標籤夾起來；漏掉後面那個逗號，句子結構會斷裂。",
           "wrong": "My boss, a former lawyer left early.",
           "right": "My boss, a former lawyer, left early."
         },
         {
-          "ref": "對應形式 2｜有沒有加冠詞 the，會連帶決定要不要逗號",
+          "ref": "形式 2｜有沒有加冠詞 the，會連帶決定要不要逗號",
           "explain": "頭銜直接貼名字不加 <code>the</code> 也不加逗號；若先寫出單一特定身分（<code>the lead designer</code>），名字就變成補充資訊，要補逗號。",
           "right": "the lead designer, Kenji Sato, rebuilt the flow.",
           "note": "對比不加 the：Lead designer Kenji Sato"
         },
         {
-          "ref": "對應形式 3｜同位語子句當主詞，動詞看「容器名詞」單複數",
+          "ref": "形式 3｜同位語子句當主詞，動詞看「容器名詞」單複數",
           "explain": "中間那整句 <code>that ...</code> 只是解釋內容，主詞本身是前面的 <code>The fact</code>（單數），所以不管子句裡面是不是複數名詞，主句動詞還是要加 <code>-s</code>。",
           "right": "The fact that several orders arrived late is worrying.",
           "note": "看 The fact，不是看 orders"

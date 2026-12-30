@@ -85,7 +85,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - **② 常見形式與標點**：`forms` 陣列（建議 2–3 項），每項含 `{ "label": "形式 1", "title", "punct", "how", "nouns"（選填常用搭配名詞陣列）, "en"（用 <mark> 標出重點）, "note" }`
   - **③ 易混對比表**：`contrast` 物件（選填，但凡有容易混淆的結構強烈建議撰寫）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`。**表格內維持精簡規則與短詞組（勿塞整句）；需要句子體感的項目，統一在 `pairs` 補 1–2 組（2–4 句短句）並列對照**。
   - **④ 分場景實戰例句**：`extraExamples`（**3 句**，依序 `日常` / `職場` / `學術`），採物件格式 `{ "scene", "plain"（選填：一般人原本會寫的碎短句，純英文）, "en"（升級版，必須用 <mark>...</mark> 標出文法結構）, "zh" }`
-  - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "對應形式 1｜..."）, "wrong", "right", "blindspot" }`
+  - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "形式 1｜..."）, "wrong", "right", "blindspot" }`
   - **⑥ 寫作細節檢查**：`detailChecks` 陣列（**優先逐形式對齊檢查，但嚴禁重複 ② 已講過的規則；若某形式真的沒有額外隱藏陷阱，就直接省略不硬湊**），每項含 `{ "ref", "explain", "wrong"（選填）, "right"（選填）, "note"（選填） }`
   - **⑦ 讀說實戰補充（純吸收）**：`usageNotes` 物件：`{ "readingTitle", "readingDesc", "readingEn"（長句可包 <span class="g-dim">...</span> 示範先跳過）, "speakingTitle", "speakingDesc", "formalLabel", "formalEn", "casualLabel", "casualEn" }`
   - **本篇出處**：`compareWith`（標註今日精讀／精聽／短劇實例句；新版模板已改標為「本篇出處：」，不再冒充「易混對比」）
