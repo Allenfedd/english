@@ -263,14 +263,14 @@
     }
     @media (min-width: 1024px) {
       #modal-handout {
-        padding: 22px 24px;
+        padding: 16px 22px;
         align-items: center;
         justify-content: center;
       }
       #handout-shell {
-        max-width: 1220px;
+        max-width: min(1560px, 94vw);
         height: 100%;
-        border-radius: 20px;
+        border-radius: 18px;
         border: 1px solid var(--border-strong);
         box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         transition: max-width 0.22s var(--ease-out), border-radius 0.22s var(--ease-out);
@@ -285,6 +285,11 @@
       }
       #modal-handout.handout-sidebar-closed .handout-sidebar-panel {
         display: none;
+      }
+    }
+    @media (min-width: 1600px) {
+      #handout-shell {
+        max-width: min(1680px, 92vw);
       }
     }
     #handout-iframe {
@@ -790,13 +795,13 @@
 
         <!-- Reader View (PC sidebar + iframe) -->
         <div id="handout-frame-view" class="hidden flex-1 min-h-0 flex overflow-hidden">
-          <aside class="handout-sidebar-panel hidden lg:flex flex-col w-[264px] shrink-0 border-r border-white/[0.08] overflow-y-auto px-3 py-3 space-y-4"
+          <aside class="handout-sidebar-panel hidden lg:flex flex-col w-[240px] shrink-0 border-r border-white/[0.08] overflow-y-auto px-3 py-3 space-y-3.5"
             style="background:rgba(16,16,24,0.92);">
             <div class="flex items-center justify-between px-1">
               <span class="text-[11px] font-bold tracking-wider uppercase" style="color:var(--muted);">快速切換講義</span>
               <button onclick="DTApp.showHandoutList()" class="text-[11px] font-semibold hover:underline" style="color:var(--accent-hover);">全部清單</button>
             </div>
-            <div id="handout-sidebar-body" class="space-y-4"></div>
+            <div id="handout-sidebar-body" class="space-y-3.5"></div>
           </aside>
           <div class="flex-1 min-w-0 min-h-0 relative">
             <iframe id="handout-iframe" class="w-full h-full border-0" title="英文講義內容"></iframe>
@@ -1436,7 +1441,7 @@
             const isActive = it.id === __handoutActiveId;
             const safeId = escapeHandoutText(it.id);
             return `<button type="button" data-hid="${safeId}" onclick="DTApp.openHandoutItem('${safeId}')"
-              class="handout-side-item ${isActive ? 'is-active' : ''} w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left text-xs border border-transparent"
+              class="handout-side-item ${isActive ? 'is-active' : ''} w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left text-[13px] leading-snug border border-transparent"
               style="color:${isActive ? 'var(--fg)' : 'var(--fg-soft)'};">
               <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${accent};"></span>
               <span class="truncate font-medium">${escapeHandoutText(it.label)}</span>
@@ -1454,7 +1459,7 @@
         if (!it) return;
         __handoutActiveId = it.id;
         const tpl = it.kind === 'rw' ? 'tools/handout/rw_template.html' : 'tools/handout/speaking_template.html';
-        const ver = '20261230e';
+        const ver = '20261230f';
         const embedUrl = `${tpl}?id=${encodeURIComponent(it.id)}&embed=1&v=${ver}`;
         const tabUrl = `${tpl}?id=${encodeURIComponent(it.id)}&v=${ver}`;
         const iframe = document.getElementById('handout-iframe');

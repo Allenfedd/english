@@ -83,9 +83,13 @@
     .top-accent { height: 3px; background: linear-gradient(90deg, var(--accent), #f0a06b 45%, var(--cyan)); }
 
     .container {
-      max-width: 56rem;
+      max-width: 60rem;
       margin: 0 auto;
-      padding: 24px 24px 80px;
+      padding: 24px 28px 80px;
+    }
+    @media screen and (min-width: 1100px) {
+      body { font-size: 16px; }
+      .container { max-width: 66rem; padding: 28px 36px 88px; }
     }
 
     mark {
