@@ -651,6 +651,37 @@
     .tn-row.core b { color: var(--cyan); }
     .tn-row.avoid b { color: var(--rose); background: rgba(242, 139, 130, 0.14); border: 1px solid rgba(242, 139, 130, 0.36); padding: 1px 6px; border-radius: 3px; font-size: 11.5px; font-weight: 700; }
     html[data-theme="light"] .tn-row.avoid b { color: #b8322a; background: #fceceb; border-color: #ebc0bd; }
+    .tn-row.natural {
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--rose);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 10px;
+    }
+    .tn-row.natural .tn-nat-lbl {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rose);
+      background: rgba(242, 139, 130, 0.14);
+      border: 1px solid rgba(242, 139, 130, 0.36);
+      padding: 0 6px;
+      border-radius: 3px;
+      margin-bottom: 4px;
+    }
+    html[data-theme="light"] .tn-row.natural .tn-nat-lbl { color: #b8322a; background: #fceceb; border-color: #ebc0bd; }
+    .tn-avoid-stack { display: flex; flex-direction: column; gap: 3px; }
+    .tn-avoid-line { font-size: 12.6px; line-height: 1.55; }
+    .tn-avoid-line .mark-x { color: var(--rose); font-weight: 700; margin-right: 4px; }
+    .tn-avoid-line .mark-ok { color: var(--emerald); font-weight: 700; margin-right: 4px; }
+    .tn-avoid-line.bad { color: var(--text-muted); }
+    .tn-avoid-line.good { color: var(--emerald); font-weight: 600; }
+    .tn-row.tone {
+      background: transparent;
+      padding: 2px 4px 0;
+      color: var(--text-muted);
+      font-size: 12.2px;
+    }
 
     /* ===== PART 03：道地表達升級表 ===== */
     .upgrade-table {
@@ -1288,7 +1319,7 @@ __JSON_DATA__
           ${p.formula ? `<div class="formula-bar" lang="en">${esc(p.formula)}</div>` : ""}
           ${p.survival ? `<div class="survival-line"><b><span class="emoji-hide">🛟 </span>保底短句：</b><span lang="en">${esc(p.survival)}</span></div>` : ""}
           ${p.logic ? `<div class="detail-box info"><b class="lbl">家教拆解</b>${esc(p.logic)}</div>` : ""}
-          ${p.avoid ? `<div class="detail-box warn"><b class="lbl">避開直譯</b>${esc(p.avoid)}</div>` : ""}
+          ${p.avoid ? `<div class="detail-box warn"><b class="lbl">常見誤用</b>${esc(p.avoid)}</div>` : ""}
           ${p.soundTip ? `<div class="phonetic-box phonetic-only">🗣️ 順口唸法：${esc(p.soundTip)}</div>` : ""}
           ${Array.isArray(p.drills) && p.drills.length ? `
             <div class="drill-head">
@@ -1329,6 +1360,21 @@ __JSON_DATA__
         const isMono = Boolean(sc.isMonologue);
         const blockers = Array.isArray(sc.blockerGloss) ? sc.blockerGloss : [];
         const hasBlockers = blockers.length > 0;
+        const formatAvoidRow = (raw) => {
+          const txt = String(raw || "").trim();
+          if (!txt) return "";
+          const m = txt.match(/^\s*(?:✗|✘|×|x)\s*(.+?)\s*(?:→|->)\s*(?:✓|✔)\s*(.+)\s*$/i);
+          if (m) {
+            return `<div class="tn-row natural">
+              <span class="tn-nat-lbl">常見誤用</span>
+              <div class="tn-avoid-stack">
+                <div class="tn-avoid-line bad"><span class="mark-x">✗</span>${esc(m[1])}</div>
+                <div class="tn-avoid-line good"><span class="mark-ok">✓</span>${esc(m[2])}</div>
+              </div>
+            </div>`;
+          }
+          return `<div class="tn-row natural"><span class="tn-nat-lbl">常見誤用</span><div>${esc(txt)}</div></div>`;
+        };
         const linesHtml = (sc.lines || []).map((line, idx) => {
           const role = (line.role || "A").toUpperCase() === "B" ? "B" : "A";
           const hasRichNotes = Boolean(line.tutorPoint || line.avoid || line.toneNote || line.trapTag || line.trapNote);
@@ -1351,10 +1397,10 @@ __JSON_DATA__
               <div class="line-zh"><span class="emoji-hide">🇹🇼 </span>${esc(line.zh)}</div>
               ${hasRichNotes ? `
                 <div class="tutor-notes mask-target">
-                  ${line.tutorPoint ? `<div class="tn-row core"><b>家教拆解：</b>${esc(line.tutorPoint)}</div>` : ""}
+                  ${line.tutorPoint ? `<div class="tn-row core"><b>重點拆解：</b>${esc(line.tutorPoint)}</div>` : ""}
                   ${line.trapNote ? `<div class="tn-row avoid"><b>聽力陷阱提醒：</b>${esc(line.trapNote)}</div>` : ""}
-                  ${line.avoid ? `<div class="tn-row avoid"><b>避開直譯：</b>${esc(line.avoid)}</div>` : ""}
-                  ${line.toneNote ? `<div class="tn-row"><b>語氣與重音：</b>${esc(line.toneNote)}</div>` : ""}
+                  ${line.avoid ? formatAvoidRow(line.avoid) : ""}
+                  ${line.toneNote ? `<div class="tn-row tone"><b>語氣與重音：</b>${esc(line.toneNote)}</div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -1403,7 +1449,7 @@ __JSON_DATA__
         const preListenHtml = preQs.length ? `
           <div class="pre-listen-box">
             <div class="pre-listen-head">
-              <b><span class="emoji-hide">🎧 </span>聽前三題（先想大意，再看逐字稿）</b>
+              <b><span class="emoji-hide">🎧 </span>聽前 ${preQs.length} 題（先想大意，再看逐字稿）</b>
               <button class="btn" type="button" onclick="toggleTranscript(this)">收合逐字稿</button>
             </div>
             ${preQs.map((item, qi) => {
