@@ -27,13 +27,19 @@
 - **規格文件**：`docs/01_PRODUCT_AND_ARCHITECTURE.md` ～ `docs/04_DAILY_GENERATOR_SPEC.md`
 - **迭代歷史**：以 `git log --oneline -n 15` 為準，不另維護手寫 `CHANGELOG.md`。
 
-## 3. 四大工程禁忌（絕不可違反）
+## 3. 產包前聯網選題（今日／平日／週末學習）
+- 收到「今日學習／平日學習／週末學習／產包」時，跑完 `generator_lottery.mjs` 後**先暫停**，不可直接寫 `raw_pack.json`。
+- 先用 `search_web` 查近期真實新聞／趨勢（避開 `scripts/today_prompt.md` 近 21 天禁忌清單），整理 **15–20+ 個跨領域候選主題**（科技、商業經濟、科學環境、健康醫療、城市建築、旅遊消費、文化社會、生活娛樂等），**並附上精選推薦搭配**（逐一對應 `R1` / `R2` / `L1` / `L2` / `D1` 或週末各篇，寫明**推薦理由**：為何貼合該模組、文法目標、張力引擎與不撞題）供使用者挑選；僅在使用者明確說「不用查新聞／直接虛構」時才跳過。
+- 列新聞來源**只寫乾淨媒體／機構名稱**（如 `ScienceDaily / Nature`、`Forbes`），**嚴禁**貼上 `vertexaisearch.cloud.google.com/grounding-api-redirect/...` 長轉址網址（避免 token 重複跳針）。
+- **講義預設輸出純 JSON**：產出講義時預設只寫入 `data/handout/*.json` 並執行 `node scripts/extract_handout_json.mjs` 更新 `manifest.json`（APP 透過 `?src=` 動態渲染）；僅在使用者明確要求離線單檔時才另外產出 `.html`。
+
+## 4. 四大工程禁忌（絕不可違反）
 1. 頂層 `root.innerHTML` 容器**禁止**加 `.fade-in`（會造成全螢幕閃黑）。
 2. **禁止**覆寫 `.hidden { display: none !important; }`（桌面版導覽依賴 Tailwind `lg:flex`）。
 3. 所有 `localStorage` 與 `IndexedDB` 讀寫一律包在 `try/catch` 內。
 4. 絕不可破壞或清空既有 `state.words` 與 `recentHistory` 結構。
 
-## 4. 驗證與交付
+## 5. 驗證與交付
 - 修改後必跑：
   ```bash
   node --test tests/phase1_validator.test.mjs tests/phase2_srs_and_merge.test.mjs tests/phase3_4_5_full_loop.test.mjs

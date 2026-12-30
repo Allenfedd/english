@@ -64,6 +64,9 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `target`: `"TOEIC 900+ / IELTS 8.0"`
   - `intro`: 簡述本日定位（支援家教導讀、視讀斷句、遮罩複習與 NotebookLM 週考）
   - `reviewWordsBanner`（選填，v6.1+）：彙整原始 JSON 各模組 `review_hits`（或週末 `weekReviewWords`）的「今日螺旋複習舊字列」字串陣列
+  - `topWeapons`（**固定輸出**）：3 組「今日 3 大必帶走讀寫武器」`[{ "label", "content", "tip" }]`
+  - `dailyRoute`（**固定輸出**）：一句「今日 30 分鐘最低完成線」（避免不同批次講義版型飄移）
+  - `strategyFocus`（來源教材含策略卡時必帶，選填）：`{ "cardId", "title", "coreRule", "timeBudgetSec" }`
 
 ## PART 01｜`grammar`（M1 文法實驗室）
 
@@ -108,7 +111,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `recallDrills`（選填，v6.1+ 平日包有則必保留）：直接吸收 R2 `recall_drills` 3 題主動回想自測 `[{ prompt_zh, scaffold_en, answer_en, key_chunks }]`
   - `paraphrases`: 同義替換對照表（`source`, `target`, `note`）
   - `upgrades`: 語塊升級表（`plain`, `better`, `note`, `colloc`, `why`）
-  - `writingTask`: 寫作微輸出（`mission`, `b1`（畫面顯示為「基礎自然版」）, `c1`（句數須與 `mission` 指示一致，或 `mission` 明確寫明 `"1–2 句"`）, `upgradeTip`（1–2 句點出基礎自然版 → C1 範句最關鍵的升級動作））
+    - **`highlights` 零遺失原則**：原檔 `highlights` 數量大於上述兩表精選筆數時，其餘高價值表達應盡量自然涵蓋進 `vocab[].colloc`、`recallDrills` 或 `xray[].examples`，避免好語塊默默消失。
+  - `writingTask`: 寫作微輸出（`mission`, `b1`（畫面顯示為「基礎自然版」）, `c1`（句數須與 `mission` 指示一致，或 `mission` 明確寫明 `"1–2 句"`）, `upgradeTip`（1–2 句點出基礎自然版 → C1 範句最關鍵的升級動作））；**週末多文件長篇模式**應升級為 **2–3 句跨文件整合微寫作**（例如同時引用 ≥2 份文件的關鍵數據或對策）。
   - `prompt`: 讀後口說提示（**優先直接吸收 R5 `read_to_speak_models.casual` / `exam`（含 `moves` 與 `used_collocations`）**，`question`, `starter`（起手式）, `dailySample`（自然好唸的日常口語完整示範，不限制等級）, `examSample`（TOEIC／IELTS 口說升級完整示範，亮點加 `<mark>...</mark>`）, `avoid`（避開直譯））
   - `furtherInput`（選填，v6.1+ 有則必保留）：直接吸收 B5 `input_suggestion`（`{ source_id, search_keywords, why_zh }`）
 
@@ -116,7 +120,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
   - `grammar`: 核心文法題（每節點 1 題）＋ 自動搬入原始 JSON `recentHistory.listening` 全部 `part5_quiz` ＋ **自動併入 `_idbBlobs[grammarDrillsIndex[].idbKey]`（向下相容頂層 `grammar_drills`）全部 `fix` / `choose` / `rewrite` 題目**（零遺漏），每題含 `q`, `options`, `answer`, `explain`
   - `vocabCloze`: **8–12 題單字克漏字填空**（若當日總字數少於 8 則等於總字數），每項含 `sentence`（以 `_____` 挖空）、`answer`、`hint`
-  - `reading`: **分篇巢狀陣列**（務必符合模板結構，勿扁平化）：每篇為 `{ "title": "篇名", "items": [ { "q", "options", "answer", "evidence", "evidenceRefs"（週末跨篇選填）, "explain" }, ... ] }`，完整保留每篇精讀全部閱讀理解題（含 MC、TFNG、MATCH_HEADING 與跨篇題）
+  - `reading`: **分篇巢狀陣列**（務必符合模板結構，勿扁平化）：每篇為 `{ "title": "篇名", "items": [ { "q", "options", "answer", "evidence", "evidenceRefs"（週末跨篇選填）, "explain", "distractorRationale"（週末／易錯題建議：`[{ "option_idx": 0, "why_tempting_zh": "偷換主詞／過度推論／數字對象錯置…" }]`） }, ... ] }`，完整保留每篇精讀全部閱讀理解題（含 MC、TFNG、MATCH_HEADING 與跨篇題）
 
 > **TEACHING-SENTENCE SAFETY（講義二次生成必守）**：講義內的 `formula`、`examSample` 與 `grammar` 題庫僅使用標準無爭議句型與通用結構（留意時間片語×時態相配）；口語／地區用法須註明標記；禁止使用「考試最愛考／高分必備／出現頻率最高／必考」等無法查證的說法，改用「常見考點」「易混淆陷阱」。
 
@@ -132,6 +136,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `intro`: 簡述本日口說定位（以 1 對 1 家教實戰課節奏，帶練今日口說骨架、三層對戲精講、3 步展開防句點與聽說校音）
   - `reviewHits`（選填，v6.1+）：本回短劇／精聽重現的螺旋複習語塊字串陣列（供刊頭顯示）
   - `topWeapons`: **固定 3 組「今日 3 大必帶走口說武器」**陣列，每組含 `label`（如 `"萬用骨架"`、`"避坑替換"`、`"手感連音"`）、`content`（核心句子或對照，亮點加 `<mark>...</mark>`）、`tip`（一句白話使用時機）
+  - `dailyRoute`（**固定輸出**）：一句「今日 30 分鐘最低完成線」（與讀寫講義對齊，消除版型飄移）
+  - `strategyFocus`（來源教材含策略卡時必帶，選填）：`{ "cardId", "title", "coreRule", "timeBudgetSec" }`
 
 ## PART 01｜`patternLab`（萬用口說骨架實驗室・1 句改 3 句替換練）
 
@@ -170,6 +176,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 - ✅ **1v1 真人家教洞察**（必學標準：中式直譯痛點 → 母語者語氣／使用邊界 → 道地替代）：
   - `tutorPoint`: `"北美人跟主管確認提案很少講生硬的 confirm with my boss，改說 run it by her 畫面感就像『拿過去讓她掃一眼點個頭』，既尊重對方決定權又不會顯得像在拷問。"`
   - `avoid`: `"✗ Let me confirm this plan with Sarah first.（太像公文審核） → ✓ Let me run this by Sarah first.（自然口語對齊共識）"`
+- **吸收原檔 `l2_anti_literal_hint` 格式統一規定**：優先吸收原檔提示，但**不可整段純文字原樣貼上**；須統一重排成 `✗ 中式直譯 → ✓ 道地說法（語氣／畫面差）`，提升視覺掃讀一致性。
+- **跨模組連結標記（輕量）**：若該句台詞重現當日讀寫講義已教的文法節點或核心語塊，在 `tutorPoint` 句尾順手加短括號如 `（同今日讀寫 G26）`。
 
 ## PART 03｜`speakingUpgrades`（道地表達升級表・基礎自然 → 高分升級）
 
@@ -204,6 +212,9 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `shadowingChecklist`: **至少 4 項**三輪跟讀具體檢核點（盲聽抓重音 → 開拆音跟讀 → 關遮罩扮演 A/B）
   - `qaBank`: **至少 4 題**延伸口說快問快答（結合今日主題與多益／雅思口說題型），每題必填：
       - `question`, `angle`（思考框架）, `starter`（起手式）, `dailySample`（自然好唸的日常口語完整示範，不限等級）, `examSample`（TOEIC／IELTS 考試升級示範，亮點加 `<mark>...</mark>`）, `avoid`（避雷提醒）
+  - `listeningQuiz`（**來源含 `toeic_questions` 或週末 `sets[].questions` 時必收，零遺漏**）：完整收錄精聽／長聽力理解題 `[{ "source": "精聽 L1" | "週末長獨白", "q", "options", "answer", "evidence", "explain" }]`，方便週末直接餵給 NotebookLM 週考（避免只考閱讀不考聽力）。
+  - `ieltsNotes`（來源含 `ielts_notes` 時必收，選填）：保留精聽／長獨白的雅思題型與應考補充（陣列或物件字串摘要）。
+  - `paraphraseMap`（週末長獨白強烈建議，4–6 列）：「**音檔原話 → 題幹改寫**」同義替換定位表 `[{ "audioQuote": "...", "questionParaphrase": "...", "trapType": "...", "note": "..." }]`。
 
 -----
 
@@ -221,7 +232,8 @@ EN_ONLY_KEYS = {
     "scaffold_en", "dailySample", "examSample", "b1", "c1", "plain",
     "better", "search_keywords", "signpost", "upgradeFrom", "example",
     "text_quote", "option_phrase", "word", "sentence", "trunk",
-    "survival", "pauseMark", "prompt_en", "reply_en"
+    "survival", "pauseMark", "prompt_en", "reply_en",
+    "audioQuote", "questionParaphrase"
 }
 EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords"}
 
@@ -425,11 +437,19 @@ def run_rw_gate(
             errors.append(f"精讀 {r.get('id')} writingTask.steps 啟用時須為 3 步階梯")
     return errors
 
-def run_speaking_gate(data: dict, expected_lines_n: int):
-    """支援多篇 scripts 陣列並向下相容單數 script，同時相容週末 isMonologue 長獨白（signpost 為選填，全篇至少標註 min(2, 總段數) 處）。"""
+def run_speaking_gate(
+    data: dict,
+    expected_lines_n: int,
+    expected_ext_drama_n: int = 0,
+    expected_ext_speaking_n: int = 0,
+    expected_listening_q_n: int = 0,
+):
+    """支援多篇 scripts 陣列並向下相容單數 script，同時相容週末 isMonologue 長獨白（signpost 為選填，全篇至少標註 min(2, 總段數) 處），並可強校驗延伸模組與聽力理解題。"""
     errors = []
     if len(data.get("topWeapons", [])) < 3:
         errors.append("今日 3 大必帶走口說武器少於 3 組")
+    if not str(data.get("dailyRoute") or "").strip():
+        errors.append("頂層 dailyRoute（今日 30 分鐘路線）不可為空")
     patterns = data.get("patternLab", [])
     if len(patterns) < 3:
         errors.append("萬用口說骨架實驗室少於 3 組")
@@ -482,6 +502,14 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
                     errors.append(f"scripts[{si}] 第 {li} 段 trapAlert 不可為空字串")
     if total_lines < expected_lines_n:
         errors.append(f"對戲／精聽台詞總句數有刪減：{total_lines} < {expected_lines_n}")
+    if expected_ext_drama_n > 0:
+        found_ext_drama = sum(1 for sc in scripts if isinstance(sc, dict) and "延伸微短劇" in str(sc.get("kind") or ""))
+        if found_ext_drama < expected_ext_drama_n:
+            errors.append(f"漏收延伸微短劇：{found_ext_drama} < {expected_ext_drama_n}")
+    if expected_ext_speaking_n > 0:
+        found_ext_spk = sum(1 for sc in scripts if isinstance(sc, dict) and "延伸口說" in str(sc.get("kind") or ""))
+        if found_ext_spk < expected_ext_speaking_n:
+            errors.append(f"漏收延伸口說任務：{found_ext_spk} < {expected_ext_speaking_n}")
     if len(data.get("speakingUpgrades", [])) < 5:
         errors.append("口語升級對照少於 5 組")
     cards = data.get("adaptationCards", [])
@@ -508,9 +536,24 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
     for qi, q in enumerate(qa, 1):
         if not q.get("dailySample") or not q.get("examSample"):
             errors.append(f"附錄快問快答 #{qi} 缺少 dailySample 或 examSample")
+    l_quiz = app.get("listeningQuiz") or []
+    if expected_listening_q_n > 0 and len(l_quiz) < expected_listening_q_n:
+        errors.append(f"附錄聽力理解題不足：{len(l_quiz)} < {expected_listening_q_n}（須收錄原檔 toeic_questions / sets[].questions）")
+    for lqi, lq in enumerate(l_quiz, 1):
+        if not isinstance(lq, dict) or not lq.get("q") or not lq.get("answer") or not lq.get("explain"):
+            errors.append(f"附錄 listeningQuiz[{lqi}] 缺少 q/answer/explain")
+    pmap = app.get("paraphraseMap")
+    if pmap is not None:
+        if not isinstance(pmap, list) or len(pmap) == 0:
+            errors.append("appendix.paraphraseMap 啟用時不可為空陣列")
+        else:
+            for pmi, pm in enumerate(pmap, 1):
+                if not isinstance(pm, dict) or not pm.get("audioQuote") or not pm.get("questionParaphrase"):
+                    errors.append(f"appendix.paraphraseMap[{pmi}] 缺少 audioQuote 或 questionParaphrase")
 
-    # 品質防呆：擋幽靈題號、英文 trapTag、間接問句誤打問號、常見硬傷
+    # 品質防呆：擋幽靈題號（已收錄 listeningQuiz 時允許引用對應 Q 題號）、英文 trapTag、間接問句誤打問號、常見硬傷
     ghost_ref_re = re.compile(r"(?:Q[1-4]|選項\s*[A-D]|[A-D]\s*選項)")
+    has_l_quiz = len(l_quiz) > 0
     snake_code_re = re.compile(r"[a-z_]{3,}")
     indirect_q_re = re.compile(r"\bI wonder if[^.?!]*\?", re.IGNORECASE)
     bad_print_pencil_re = re.compile(r"\bprint\w*\s+[^.?!]{0,30}\bin pencil\b", re.IGNORECASE)
@@ -521,7 +564,7 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
         for li, ln in enumerate(sc.get("lines", []) if isinstance(sc, dict) else [], 1):
             for field in ("trapNote", "tutorPoint", "trapAlert"):
                 val = str(ln.get(field) or "")
-                if ghost_ref_re.search(val):
+                if not has_l_quiz and ghost_ref_re.search(val):
                     errors.append(f"scripts[{si}].lines[{li}].{field} 含有口說講義未收錄的幽靈題號／選項參照：{val[:40]}")
             ttag = str(ln.get("trapTag") or "").strip()
             if ttag and snake_code_re.search(ttag):
@@ -613,5 +656,5 @@ def run_speaking_gate(data: dict, expected_lines_n: int):
 2.  回報時提供下載連結，並以精簡條列呈現**驗收摘要**：
       - **Turn 1（讀寫）**：文法節點數、單字總數、精讀篇數（含 X-Ray 句數）、附錄總題數，並提示可回覆「繼續口說講義」啟動 Turn 2。
       - **Turn 2（口說）**：口說骨架組數、短劇台詞句數、口語升級組數、3 步任務卡數、音變與口音組數、附錄暖身與快問快答題數。
-3.  **APP 動態渲染模式（純 JSON ＋ 單一渲染器）**：
-      - 兩支模板已支援 `?src=../../data/handout/<檔名>.json` 動態載入；新增或更新講義後，執行 `node scripts/extract_handout_json.mjs` 可抽出純 `.json` 並自動重建 `data/handout/manifest.json`（供 [index.html](../../data/handout/index.html) 與主 APP「講義」按鈕讀取）。
+3.  **APP 動態渲染模式（預設純 JSON ＋ 單一渲染器）**：
+      - 兩支模板已支援 `?src=../../data/handout/<檔名>.json` 動態載入；**預設僅輸出純 `.json` 至 `data/handout/`**（仍須通過 Python 自動驗收關卡），並執行 `node scripts/extract_handout_json.mjs` 重建 `data/handout/manifest.json`（供 [index.html](../../data/handout/index.html) 與主 APP「講義」按鈕讀取）。僅在使用者明確要求離線單檔時，才額外注入產出 `.html`。

@@ -1,8 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T13:41:36.721Z",
-  "count": 14,
+  "updatedAt": "2026-12-30T02:29:08.218Z",
+  "count": 16,
   "items": [
+    {
+      "id": "2026-12-30-reading-writing",
+      "date": "2026-12-30",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫教練講義（高階精編版）",
+      "file": "2026-12-30-reading-writing.json",
+      "legacyHtml": "2026-12-30-reading-writing.html"
+    },
+    {
+      "id": "2026-12-30-speaking",
+      "date": "2026-12-30",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說教練講義（家教精講版）",
+      "file": "2026-12-30-speaking.json",
+      "legacyHtml": "2026-12-30-speaking.html"
+    },
     {
       "id": "2026-12-29-reading-writing",
       "date": "2026-12-29",

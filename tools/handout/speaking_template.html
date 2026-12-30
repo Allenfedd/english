@@ -1574,6 +1574,65 @@ __JSON_DATA__
         </div>
       ` : "";
 
+      const pmArr = Array.isArray(DATA.appendix?.paraphraseMap) ? DATA.appendix.paraphraseMap : [];
+      const paraphraseMapHtml = pmArr.length ? `
+        <div class="card" style="margin:14px 0;">
+          <h3 style="margin-bottom:10px;"><span class="emoji-hide">🔁 </span>同義替換定位表（音檔原話 → 題幹改寫）</h3>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border);text-align:left;">
+                  <th style="padding:6px 8px;">音檔原話</th>
+                  <th style="padding:6px 8px;">題幹改寫</th>
+                  <th style="padding:6px 8px;">陷阱／備註</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pmArr.map(pm => `
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:6px 8px;" lang="en">${allowMark(pm.audioQuote || "")}</td>
+                    <td style="padding:6px 8px;" lang="en"><b>${allowMark(pm.questionParaphrase || "")}</b></td>
+                    <td style="padding:6px 8px;">${pm.trapType ? `<span class="tag">${esc(pm.trapType)}</span> ` : ""}${esc(pm.note || "")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : "";
+
+      const lqArr = Array.isArray(DATA.appendix?.listeningQuiz) ? DATA.appendix.listeningQuiz : [];
+      const listeningQuizHtml = lqArr.length ? `
+        <div class="card" style="margin:14px 0;">
+          <h3 style="margin-bottom:10px;"><span class="emoji-hide">📝 </span>聽力理解題庫（共 ${lqArr.length} 題 · 供 NotebookLM 週考）</h3>
+          ${lqArr.map((q, i) => `
+            <div style="padding:10px 0;${i > 0 ? "border-top:1px solid var(--border);" : ""}">
+              <div style="font-weight:600;margin-bottom:6px;">${q.source ? `<span class="tag" style="margin-right:6px;">${esc(q.source)}</span>` : ""}Q${i + 1}. <span lang="en">${esc(q.q || "")}</span></div>
+              ${Array.isArray(q.options) && q.options.length ? `<ul style="margin:4px 0 6px 18px;font-size:13px;" lang="en">${q.options.map(opt => `<li>${esc(opt)}</li>`).join("")}</ul>` : ""}
+              <details style="font-size:13px;margin-top:4px;">
+                <summary style="cursor:pointer;color:var(--accent);font-weight:600;">查看答案與解析</summary>
+                <div style="margin-top:6px;">
+                  <div><b>答案：</b><span lang="en">${esc(q.answer || "")}</span></div>
+                  ${q.evidence ? `<div style="margin-top:2px;"><b>證據句：</b><span lang="en">${esc(q.evidence)}</span></div>` : ""}
+                  ${q.explain ? `<div style="margin-top:2px;" class="muted">${esc(q.explain)}</div>` : ""}
+                </div>
+              </details>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const inRaw = DATA.appendix?.ieltsNotes;
+      const inArr = Array.isArray(inRaw) ? inRaw : (inRaw ? [inRaw] : []);
+      const ieltsNotesHtml = inArr.length ? `
+        <div class="card" style="margin:14px 0;">
+          <h3 style="margin-bottom:8px;"><span class="emoji-hide">🎯 </span>IELTS 聽力／口說延伸筆記</h3>
+          <ul style="margin:0 0 0 18px;font-size:13px;">
+            ${inArr.map(item => `<li>${esc(typeof item === "string" ? item : JSON.stringify(item))}</li>`).join("")}
+          </ul>
+        </div>
+      ` : "";
+
       const checklistHtml = (DATA.appendix?.shadowingChecklist || []).map(item => `
         <li><input type="checkbox" /> <span>${esc(item)}</span></li>
       `).join("");
@@ -1703,6 +1762,9 @@ __JSON_DATA__
             <ul class="checklist-ul">${checklistHtml}</ul>
           </div>
           ${qaHtml}
+          ${paraphraseMapHtml}
+          ${listeningQuizHtml}
+          ${ieltsNotesHtml}
           <div class="self-check-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <h3 style="margin:0;font-size:15px;"><span class="emoji-hide">📝 </span>今日 3 格自評紀錄（自動存於本機，列印可手寫）<span class="sc-status" id="sc-status"></span></h3>

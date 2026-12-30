@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-29T07:51:29.906Z",
+  "lastUpdated": "2026-12-30T02:26:10.980Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -182,10 +182,70 @@
     "appraise",
     "provenance",
     "premium",
-    "workaround"
+    "workaround",
+    "blunder",
+    "battered",
+    "patina",
+    "resale",
+    "varnish",
+    "rogue",
+    "sprawling",
+    "scrutiny",
+    "outlay",
+    "instalment",
+    "overdraft",
+    "backfill"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Winners and Questions: The Growing Split Inside AI Infrastructure",
+        "topic_angle": "",
+        "topic_category": "",
+        "ending_variant": "",
+        "tension_engine": "sunk_cost_escalation",
+        "topic_hook": "2026 年底 AI 算力熱潮出現兩極化：記憶體廠 Micron 訂單飆升，但 Oracle 的鉅額資料中心支出遭投資人嚴格檢視何時變現。",
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G01"
+        ]
+      },
+      {
+        "topic": "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+        "topic_angle": "",
+        "topic_category": "",
+        "ending_variant": "",
+        "tension_engine": "info_asymmetry",
+        "topic_hook": "考古團隊在埃及丹德拉教區出土橫跨古埃及、希臘與羅馬時期的泥磚建築群，改寫外界對當地只重視神廟祭儀的印象。",
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
+      {
+        "topic": "When a Smart Thermostat Kept a Greenhouse Chilled All Winter",
+        "topic_angle": "真實商業、工程或營運翻車案例（由 AI 動態生成具體鉤子）",
+        "topic_category": "real_blunder",
+        "ending_variant": "unresolved_dilemma",
+        "tension_engine": "sunk_cost_escalation",
+        "topic_hook": "一座番茄溫室把手動通風換成自動溫控，卻因感測器讀到陰影平均溫度而整季開錯天窗；團隊砸下更多預算硬撐，不願承認應該停損。",
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G01"
+        ]
+      },
+      {
+        "topic": "The Stamp That Outran the Letter: A Harbour Auction Misread",
+        "topic_angle": "冷門歷史事件、誤判與時代趣聞（由 AI 動態生成具體鉤子）",
+        "topic_category": "history_story",
+        "ending_variant": "partial_damage_control",
+        "tension_engine": "info_asymmetry",
+        "topic_hook": "一場暴風雨沖斷鐵路支線，讓一疊蓋著提前郵戳的拍賣帳本比原信早兩週出現，害港鎮文書誤判成交價、當場賤賣整批羊毛。",
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
       {
         "topic": "From Postcard Hype to Caution: Why Travel Writers Are Turning Protective",
         "topic_angle": "演算法、平台設計與現代數位陷阱（由 AI 動態生成具體鉤子）",
@@ -420,6 +480,100 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
+        "topic_angle": "",
+        "topic_category": "",
+        "ending_variant": "",
+        "tension_engine": "countdown_pressure",
+        "topic_hook": "英籍旅客仿效「貨架探索」逛奧斯汀街角老店，打烊前八分鐘搶買當地麵包與雜貨，卻意外把老闆私藏的晚餐麵包掃回家。",
+        "accent_pair": "",
+        "setting_city": "",
+        "persona_dynamic": "",
+        "vibe": "倒數壓力下的文化探索烏龍、美式吐槽與英式委婉反差",
+        "characters": [
+          "Julian",
+          "Hannah"
+        ],
+        "regional_idioms": [],
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G24"
+        ]
+      },
+      {
+        "topic": "The Wellness Rail Park in Brisbane: Blocked by a Rule Loophole",
+        "topic_angle": "",
+        "topic_category": "",
+        "ending_variant": "",
+        "tension_engine": "rule_loophole",
+        "topic_hook": "布里斯本舊鐵道改造成健康城市線性公園，大學生卻鑽規則漏洞把伸展架塞進救護通道，導致開幕活動直接被退件罰款。",
+        "accent_pair": "",
+        "setting_city": "",
+        "persona_dynamic": "",
+        "vibe": "澳英雙口音對戲、直白提醒與委婉苦笑交錯、真實搞砸",
+        "characters": [
+          "Imogen",
+          "Iris"
+        ],
+        "regional_idioms": [],
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G03"
+        ]
+      },
+      {
+        "topic": "Tipping the Wrong Boots in Austin: Nine Minutes to Closing",
+        "topic_angle": "跨文化衝擊與地方潛規則（由 AI 動態生成具體鉤子）",
+        "topic_category": "culture_shock",
+        "ending_variant": "absurd_twist",
+        "tension_engine": "countdown_pressure",
+        "topic_hook": "打烊前九分鐘，英籍客人在奧斯汀拒按修理小費平板，趕著結帳卻陰錯陽差把小費刷進前一筆牛仔靴保養單裡。",
+        "accent_pair": "gb_us",
+        "setting_city": "Austin",
+        "persona_dynamic": "經營三十年的老派五金／裁縫店老闆（64–72歲）（愛開玩笑吐槽） vs. 自以為懂的固執客戶（38–58歲）（比較容易緊張）",
+        "vibe": "倒數壓力下的文化誤會、美式吐槽與英式委婉反差",
+        "characters": [
+          "Julian",
+          "Hannah"
+        ],
+        "regional_idioms": [
+          "touch base (en-US)",
+          "bit of a faff (en-GB)",
+          "ballpark figure (en-US)",
+          "rain check (en-US)"
+        ],
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G24"
+        ]
+      },
+      {
+        "topic": "The Bolted Bench in Brisbane: A Footpath Rule Gone Sideways",
+        "topic_angle": "城市建築、基礎設施與隱藏空間設計（由 AI 動態生成具體鉤子）",
+        "topic_category": "architecture_urban",
+        "ending_variant": "botched_lesson",
+        "tension_engine": "rule_loophole",
+        "topic_hook": "大學生抓著人行道規定字面漏洞把活動長凳鎖在巷弄欄杆，結果卡住書店消防捲門、壓壞展示木牌，最後吞下兩百澳幣罰單。",
+        "accent_pair": "gb_au",
+        "setting_city": "Brisbane",
+        "persona_dynamic": "獨立書店老闆（48–58歲）（偏注重細節） vs. 大學生（19–22歲）（隨性樂觀）",
+        "vibe": "澳洲直率提醒與英國委婉苦笑交錯、問題確實沒救回來",
+        "characters": [
+          "Imogen",
+          "Iris"
+        ],
+        "regional_idioms": [
+          "straightforward (en-GB)",
+          "wrap up (en-AU)",
+          "keep me posted (en-GB)",
+          "flat out (en-AU)"
+        ],
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G03"
+        ]
+      },
       {
         "topic": "Five-Pound Minimums in Bristol: The Unspoken Queue Rule",
         "topic_angle": "跨文化衝擊與地方潛規則（由 AI 動態生成具體鉤子）",
@@ -1012,6 +1166,53 @@
     ],
     "drama": [
       {
+        "topic": "Four Easy Splits in Portland: The Pay-Later Trap",
+        "topic_angle": "",
+        "topic_category": "",
+        "ending_variant": "",
+        "tension_engine": "unintended_backfire",
+        "topic_hook": "租客拿先買後付拆四期搶買高價家電，打算賣舊機補差價，結果算盤打錯、當場被鑑定師退件並劃清界線。",
+        "accent_pair": "",
+        "setting_city": "",
+        "persona_dynamic": "",
+        "vibe": "直球點破消費心理盲區、不給面子也不拖泥帶水",
+        "characters": [
+          "Chloe",
+          "Mina"
+        ],
+        "regional_idioms": [],
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
+      {
+        "topic": "Scrubbed Clean in Portland: The Lamp That Lost Its Value",
+        "topic_angle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
+        "topic_category": "money_psychology",
+        "ending_variant": "firm_boundary",
+        "tension_engine": "unintended_backfire",
+        "topic_hook": "租客貪小便宜搶下標價四百二砍到一百八的黃銅舊燈，回家還拿小蘇打刷亮想賺差價，結果毀掉古董價值、當場被鑑定師退件。",
+        "accent_pair": "gb_us",
+        "setting_city": "Portland",
+        "persona_dynamic": "古董拍賣鑑定師（44–62歲）（實事求是直說） vs. 租客（24–32歲）（傾向緩和氣氛）",
+        "vibe": "直球點破心理盲區、不給面子也不拖泥帶水",
+        "characters": [
+          "Chloe",
+          "Mina"
+        ],
+        "regional_idioms": [
+          "play it by ear (en-US)",
+          "heads up (en-US)",
+          "touch base (en-US)",
+          "have a word (en-GB)"
+        ],
+        "savedAt": "2026-12-30",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
+      {
         "topic": "Export Hype in Brooklyn: Appraising Two Legacy Server Boards",
         "topic_angle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
         "topic_category": "money_psychology",
@@ -1337,34 +1538,6 @@
   "grammarStats": {},
   "plannedQueue": [
     {
-      "unitId": "u_20261229_1",
-      "unitIdx": 0,
-      "r1Level": "B1",
-      "r2Level": "B2",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B1",
-      "grammarIds": [
-        "G26",
-        "G01",
-        "G03",
-        "G24"
-      ],
-      "dramaDomain": "culture",
-      "l1AccentId": "gb_au",
-      "l2AccentId": "gb_us",
-      "dramaAccentId": "gb_us",
-      "recycleWords": [
-        "straightforward",
-        "comprehensive",
-        "unhurried",
-        "mitigate",
-        "pivotal",
-        "compensate for",
-        "dilute"
-      ]
-    },
-    {
       "unitId": "u_20261229_2",
       "unitIdx": 1,
       "r1Level": "B1",
@@ -1610,6 +1783,18 @@
     "detour": "通用",
     "accessible": "通用",
     "feasible": "正式",
-    "alienate": "正式"
+    "alienate": "正式",
+    "restrict": "通用",
+    "supply chain": "正式",
+    "bottleneck": "通用",
+    "enforcement": "正式",
+    "overtourism": "通用",
+    "ecosystem": "通用",
+    "stewardship": "正式",
+    "caution": "通用",
+    "appraise": "正式",
+    "provenance": "正式",
+    "premium": "通用",
+    "workaround": "口語"
   }
 }

@@ -1,0 +1,2059 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261230_0_sprawling",
+      "word": "sprawling",
+      "pos": "adj.",
+      "level": "B2",
+      "register": "通用",
+      "zh": "綿延廣闊的、攤開延伸的",
+      "exampleEn": "The museum sits inside a sprawling park along the riverfront.",
+      "exampleZh": "博物館坐落在河畔一座綿延廣闊的公園裡。",
+      "synonyms": "",
+      "collocation": "a sprawling complex / city",
+      "upgrade_from": "very big and wide",
+      "confusables": [
+        {
+          "word": "cramped",
+          "diff_zh": "sprawling 是範圍廣大四處延伸；cramped 是狹窄擁擠，兩者語義相反。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "normKey": "sprawling",
+      "addedDate": "2026-12-30",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261230_1_scrutiny",
+      "word": "scrutiny",
+      "pos": "n.",
+      "level": "B2",
+      "register": "正式",
+      "zh": "嚴格檢視、仔細審查",
+      "exampleEn": "The sudden budget jump drew tough scrutiny from board members.",
+      "exampleZh": "預算突然暴增引來董事們的嚴格檢視。",
+      "synonyms": "",
+      "collocation": "face tough scrutiny",
+      "upgrade_from": "very careful checking",
+      "confusables": [
+        {
+          "word": "glance",
+          "diff_zh": "scrutiny 是放大鏡般逐項細查；glance 只是快速掃一眼。",
+          "wrong_en": "Investors gave the debt report a quick scrutiny in one second.",
+          "right_en": "Investors gave the debt report a quick glance in one second."
+        }
+      ],
+      "normKey": "scrutiny",
+      "addedDate": "2026-12-30",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261230_2_outlay",
+      "word": "outlay",
+      "pos": "n.",
+      "level": "C1",
+      "register": "正式",
+      "zh": "前期支出、資本投入",
+      "exampleEn": "The initial outlay for solar panels paid off within four years.",
+      "exampleZh": "太陽能板的前期投入在四年內就回本了。",
+      "synonyms": "",
+      "collocation": "upfront / initial outlay",
+      "upgrade_from": "big money spent first",
+      "confusables": [
+        {
+          "word": "income",
+          "diff_zh": "outlay 是先砸出去的支出；income 是賺進來的收入，方向相反。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "normKey": "outlay",
+      "addedDate": "2026-12-30",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261230_3_instalment",
+      "word": "instalment",
+      "pos": "n.",
+      "level": "B2",
+      "register": "通用",
+      "zh": "分期付款（每期款項）",
+      "exampleEn": "She paid off the laptop in four monthly instalments.",
+      "exampleZh": "她把這台筆電分四個月分期付清。",
+      "synonyms": "",
+      "collocation": "pay in instalments",
+      "upgrade_from": "part of the bill",
+      "confusables": [
+        {
+          "word": "deposit",
+          "diff_zh": "instalment 是分期支付的一期期款項；deposit 是下訂先押的訂金或押金。",
+          "wrong_en": "We paid the entire bike in four monthly deposits.",
+          "right_en": "We paid the entire bike in four monthly instalments."
+        }
+      ],
+      "normKey": "instalment",
+      "addedDate": "2026-12-30",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261230_4_overdraft",
+      "word": "overdraft",
+      "pos": "n.",
+      "level": "B2",
+      "register": "通用",
+      "zh": "銀行帳戶透支",
+      "exampleEn": "Auto-billing pushed her checking account into an overdraft.",
+      "exampleZh": "自動扣款讓她的支票帳戶陷入透支。",
+      "synonyms": "",
+      "collocation": "overdraft fee / risk",
+      "upgrade_from": "minus money in bank",
+      "normKey": "overdraft",
+      "addedDate": "2026-12-30",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261230_5_backfill",
+      "word": "backfill",
+      "pos": "v.",
+      "level": "B2",
+      "register": "正式",
+      "zh": "重新回填（坑洞／遺址）",
+      "exampleEn": "Crews backfilled the trench before the weekend storm arrived.",
+      "exampleZh": "工班在週末暴風雨來臨前就把溝渠回填了。",
+      "synonyms": "",
+      "collocation": "backfill a section / trench",
+      "upgrade_from": "put dirt back in",
+      "normKey": "backfill",
+      "addedDate": "2026-12-30",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-30",
+      "date": "2026-12-30",
+      "idbKey": "hist_grammar_drills_pack_2026-12-30",
+      "grammarIds": [
+        "G26",
+        "G01",
+        "G03",
+        "G24"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261230_1",
+        "savedAt": "2026-12-30",
+        "title": "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261230_1"
+      },
+      {
+        "id": "reading_20261230_2",
+        "savedAt": "2026-12-30",
+        "title": "Winners and Questions: The Growing Split Inside AI Infrastructure",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261230_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261230_1",
+        "savedAt": "2026-12-30",
+        "title": "The Wellness Rail Park in Brisbane: Blocked by a Rule Loophole",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "布里斯本一條剛改造成「健康城市」線性運動公園的舊鐵道入口，獨立書店老闆 Imogen 正看著剛貼出的驗收不合格公告與大學生 Iris 的活動攤位藍圖。",
+            "tension": "市府推行健康城市計畫將廢棄高架鐵道改成慢跑公園，但規定「只有可移動器材能免審」；Iris 把重型伸展鐵架硬說成「臨時道具」，結果擋住緊急救護車通道、直接吃下退件罰單。",
+            "vibe": "澳英雙口音對戲、直白提醒與委婉苦笑交錯、真實搞砸",
+            "topic_hook": "布里斯本舊鐵道改造成健康城市線性公園，大學生卻鑽規則漏洞把伸展架塞進救護通道，導致開幕活動直接被退件罰款。",
+            "tension_engine": "rule_loophole",
+            "resolution_type": "botched_lesson"
+          },
+          "title": "The Wellness Rail Park in Brisbane: Blocked by a Rule Loophole",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 8,
+          "grammar_ids": [
+            "G03"
+          ],
+          "review_hits": [
+            "concede"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Imogen",
+              "accent": "en-AU",
+              "accent_label": "🇦🇺 澳洲"
+            },
+            "B": {
+              "name": "Iris",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Iris, I have just walked down the new wellness park along the old rail line, and the council has shut down our pop-up reading corner. They love turning old viaducts into running tracks, sure, but we have already had one reminder this month about keeping the emergency lane clear.",
+              "zh": "Iris，我剛沿著舊鐵道改造的新健康公園走下來，市府已經把我們的快閃閱讀角停掉了。他們確實很愛把舊高架鐵道改成跑道，但我們這個月早就收過一次保持緊急通道暢通的提醒了。",
+              "cloze_words": [
+                "wellness park",
+                "pop-up reading",
+                "emergency lane"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Honestly, the briefing sheet wasn't very straightforward, Imogen. It said temporary gear didn't need a permit, so I assumed bolting a steel stretching frame beside our book crates was fine. It isn't ideal, I concede, now that the ambulance van couldn't squeeze past.",
+              "zh": "老實說，那張說明單寫得不太直白，Imogen。上面說臨時器材不用申請許可，所以我以為在書箱旁鎖一座鋼製伸展架沒關係。現在救護車擠不過去了，我承認狀況真的不太理想。",
+              "cloze_words": [
+                "briefing sheet",
+                "stretching frame",
+                "squeeze past"
+              ],
+              "part5_quiz": {
+                "q_id": "P5_1",
+                "stem_en": "By the time the safety officer arrived, the volunteers _____ already bolted the steel frame beside the lane.",
+                "options": [
+                  "has",
+                  "had",
+                  "was",
+                  "have"
+                ],
+                "answerIndex": 1,
+                "explain_zh": "By the time + 過去式（arrived）表示基準點，更早發生的「鎖上鋼架」必須用過去完成式 had + p.p.。"
+              }
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "By the time the park ranger came back at four, our frame had blocked half the cycle track as well. She cancelled our launch slot on the spot and issued a hundred-and-fifty-dollar penalty. I have been flat out explaining the mess to three local authors.",
+              "zh": "公園巡查員四點繞回來時，我們的架子連一半的腳踏車道都擋住了。她當場取消我們的開幕檔期，還開了一百五十澳幣罰單。我忙得焦頭爛額，還得跟三位在地作家解釋這場烏龍。",
+              "cloze_words": [
+                "cycle track",
+                "on the spot",
+                "flat out"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Oh, that really didn't pan out as planned. Trying to dodge one form just cost us the whole Saturday launch. I'll cover the penalty myself, though I suppose getting our deposit back is completely off the table now.",
+              "zh": "唉，結果真的完全不如預期。想省掉填一張申請表，結果反而賠掉整個週六的開幕活動。罰款我來自己付，不過訂金我看現在大概完全沒指望拿回來了。",
+              "cloze_words": [
+                "pan out",
+                "dodge one form",
+                "off the table"
+              ]
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "wasn't very straightforward",
+              "note_zh": "英式委婉語氣（understatement）：講「沒很直白清楚」其實是在抱怨規定寫得模稜兩可、害人看錯。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "trap",
+              "exact_quote": "hundred-and-fifty-dollar penalty",
+              "note_zh": "考題陷阱常把前面的「本月提醒一次」跟這裡的「150 澳幣罰款＋取消檔期」混在一起考，聽的時候要鎖定時間點。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "completely off the table",
+              "note_zh": "商務與日常慣用語：指某件事「完全沒得談、不可能實現了」，這裡用在確認訂金拿不回來。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "flat out",
+              "sound_hint": "/ˌflætˈæʊt/",
+              "tip_zh": "澳式 en-AU 的 flat 尾音 /t/ 直接滑進 out，母音略微拉開偏前，快念時聽起來像 fla-tout，意思是忙翻了。"
+            },
+            {
+              "phrase": "squeeze past",
+              "sound_hint": "/ˈskwiːzˌpɑːst/",
+              "tip_zh": "英式 en-GB 把 past 的 a 唸成後長音 /ɑː/，且 squeeze 尾音 /z/ 緊黏 /p/，沒聽慣英音容易漏掉。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "off the table",
+              "meaning_zh": "沒得談、不可能實現",
+              "tone_tag": "商務與口語通用",
+              "plain_alt": "no longer possible",
+              "prompt_en": "Any chance we can move the launch to Sunday morning?",
+              "prompt_zh": "我們還有機會把開幕改到週日早上嗎？",
+              "reply_en": "After today's penalty, Sunday is completely off the table.",
+              "reply_zh": "今天吃罰單後，週日完全沒得談了。"
+            },
+            {
+              "phrase": "on the spot",
+              "meaning_zh": "當場、立刻",
+              "tone_tag": "高頻動作片語",
+              "plain_alt": "immediately",
+              "prompt_en": "Did they wait for Monday to cancel your booking?",
+              "prompt_zh": "他們有等到週一才取消你的預約嗎？",
+              "reply_en": "Nope, the ranger cancelled it right on the spot.",
+              "reply_zh": "沒有，巡查員當場就取消了。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Oh, that really didn't pan out",
+              "explanation_zh": "聽到罰單與開幕取消後，Iris 從原本解釋漏洞轉為承認搞砸，並主動扛下罰金。"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Iris bolt the steel stretching frame beside the book crates?",
+              "options": [
+                "She thought temporary gear did not require a permit.",
+                "Imogen ordered her to reserve half the cycle track.",
+                "The council asked her to decorate the emergency lane.",
+                "Three local authors brought it as a gift."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What happened when the park ranger returned at four o'clock?",
+              "options": [
+                "She issued only a polite first reminder.",
+                "She approved the layout for Sunday.",
+                "She cancelled the launch slot and issued a $150 penalty.",
+                "She helped carry the book crates to the viaduct."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Iris agree to do at the end of the dialogue?",
+              "options": [
+                "Pay for the penalty herself.",
+                "Refund every local author's travel ticket.",
+                "Build a new running track next month.",
+                "Appeal to get the deposit doubled."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s4"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261230_2",
+        "savedAt": "2026-12-30",
+        "title": "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "奧斯汀一間週六下午快打烊的社區街角老店（旁邊就是手工麵包與雜貨貨架），距離六點關門只剩八分鐘，英籍旅客 Hannah 正照著「貨架探索（Shelf Discovery）」清單搶買在地食材。",
+            "tension": "Hannah 不想當觀光客急行軍，特地學當地人九點去逛街角雜貨與麵包店，卻因拖到傍晚打烊前才趕著結帳而緊張爆表；最後以為終於買齊，沒想到結完帳發現拿到的竟是老闆自己留著吃的鹹黃油法國麵包。",
+            "vibe": "倒數壓力下的文化探索烏龍、美式吐槽與英式委婉反差",
+            "topic_hook": "英籍旅客仿效「貨架探索」逛奧斯汀街角老店，打烊前八分鐘搶買當地麵包與雜貨，卻意外把老闆私藏的晚餐麵包掃回家。",
+            "tension_engine": "countdown_pressure",
+            "resolution_type": "absurd_twist"
+          },
+          "title": "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 8,
+          "grammar_ids": [
+            "G24"
+          ],
+          "review_hits": [
+            "standoff"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Julian",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Hannah",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Eight minutes till six, ma'am, so if you're doing that whole slow-travel supermarket thing, gotta move a bit quicker. We lock the back pantry door sharp at six, and half these shelves are already bare.",
+              "zh": "夫人，只剩八分鐘就六點了，如果你在玩那套慢旅逛街角超市的行程，腳步得加快點喔。我們六點準時鎖後門，而且這些貨架一半都已經空了。",
+              "cloze_words": [
+                "gotta move",
+                "sharp at six"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Honestly, I hate those rushed tourist checklists. Reading about buying bread like a local sounded lovely, though turning up at ten to six wasn't my brightest plan. Don't want a standoff over the last loaf, obviously.",
+              "zh": "老實說，我討厭那種趕場的觀光客清單。之前看到「像當地人一樣買麵包」感覺很棒，不過快六點才衝來確實不是最聰明的打算。當然啦，我可不想為了最後一條麵包跟你起僵持。",
+              "cloze_words": [
+                "tourist checklists",
+                "last loaf"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Hah, locals grab sourdough at nine in the morning, not right before mop-up time. Tell you what—grab that brown paper bag by the register and hit tap-to-pay. Six minutes left.",
+              "zh": "哈，當地人都是早上九點來搶酸種麵包的，不是挑我們快拖地的時候。這樣吧——把收銀機旁邊那個牛皮紙袋拿去感應付款，剩六分鐘囉。",
+              "cloze_words": [
+                "grab sourdough",
+                "hit tap-to-pay"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Brilliant, crisis sorted—wait a second. Why is there a sticky note saying 'Julian's supper' on the crust? Turns out I just bought your own dinner, didn't I?",
+              "zh": "太好了，危機解除——等等一下。這條麵包皮上怎麼貼著一張寫著『Julian 的晚餐』的便利貼？結果我剛剛把你自己的晚餐買走了對吧？",
+              "cloze_words": [
+                "crisis sorted",
+                "Turns out"
+              ]
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Local Grocery Habits & Closing-Time Rush",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Julian warns that the shop locks the back pantry door strictly at ",
+                "blank_answer": "six",
+                "accepted_variants": [
+                  "6",
+                  "six o'clock"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Hannah prefers exploring local shops instead of following rushed ",
+                "blank_answer": "tourist checklists",
+                "accepted_variants": [
+                  "checklists"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "According to Julian, locals normally pick up fresh ",
+                "blank_answer": "sourdough",
+                "accepted_variants": [
+                  "bread"
+                ],
+                "suffix": " at nine in the morning.",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "The sticky note on the brown bag actually reads ",
+                "blank_answer": "Julian's supper",
+                "accepted_variants": [
+                  "dinner"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "gotta move a bit quicker",
+              "note_zh": "口語自然省略（G24）：完整是 you have got to move，美式日常直接省略主詞並縮成 gotta。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "wasn't my brightest plan",
+              "note_zh": "英式自嘲委婉語：表面說「不是我最聰明的計畫」，實際就是承認「這步超蠢、抓錯時間了」。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "Turns out",
+              "note_zh": "經典口語省略（G24）：省掉句首 It，直接用 Turns out 揭露「原來是……」的荒謬反轉。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "Tell you what",
+              "sound_hint": "/ˈtɛljəˌwɑːt/",
+              "tip_zh": "美式 en-US 快講時 you 弱讀成 /jə/，整串連成 tell-ya-what，是用來「乾脆這樣吧，我給個提議」的高頻開頭。"
+            },
+            {
+              "phrase": "crisis sorted",
+              "sound_hint": "/ˈkraɪsɪsˈsɔːtɪd/",
+              "tip_zh": "英式 en-GB 把 sorted 中間的 r 吃掉拉長母音 /ɔː/，是英國日常講「搞定、危機解除」的超自然口語。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "Tell you what",
+              "meaning_zh": "這樣吧（提出折衷點子）",
+              "tone_tag": "美英高頻口語開場",
+              "plain_alt": "Here is an idea",
+              "prompt_en": "We're out of seats inside until seven.",
+              "prompt_zh": "裡面七點前都沒有位子了。",
+              "reply_en": "Tell you what—we'll grab two coffees by the window bench.",
+              "reply_zh": "這樣吧，我們拿兩杯咖啡去窗邊長凳坐。"
+            },
+            {
+              "phrase": "crisis sorted",
+              "meaning_zh": "搞定、危機解除",
+              "tone_tag": "英式輕鬆口語",
+              "plain_alt": "problem solved",
+              "prompt_en": "Did you find the missing key before the guests arrived?",
+              "prompt_zh": "客人都還沒到之前你有找到不見的鑰匙嗎？",
+              "reply_en": "Yep, checked my coat pocket—crisis sorted!",
+              "reply_zh": "有，摸到外套口袋了，危機解除！"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "wait a second.",
+              "explanation_zh": "Hannah 才剛說危機解除，立刻急煞車發現牛皮紙袋上的便利貼，氣氛瞬間反轉成尷尬爆笑。"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "What time do locals usually buy fresh sourdough at the shop?",
+              "options": [
+                "At nine in the morning.",
+                "Right before six in the evening.",
+                "Only on Sunday afternoons."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What funny mistake happens at the end of the conversation?",
+              "options": [
+                "Hannah drops the register tablet on the floor.",
+                "Hannah accidentally buys the loaf saved for Julian's supper.",
+                "Julian locks Hannah inside the back pantry."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261230_1",
+        "savedAt": "2026-12-30",
+        "title": "Four Easy Splits in Portland: The Pay-Later Trap",
+        "_examLong": false,
+        "track": "情境微短劇",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "波特蘭一間光線俐落的舊物寄賣估價室，桌上放著一台差點被拿去分期買下的中古咖啡機與一張寫著「先買後付零負擔」的零售分期傳單。",
+            "tension": "租客 Mina 被零售兩極化與先買後付（BNPL）促銷吸引，想靠「拆成四期」買高價設備來省現金流、還順手賣掉舊機貼補；結果發現分期帳單與違約金反而吃掉全部差價，鑑定師 Chloe 冷靜劃下界線拒絕收件。",
+            "vibe": "直球點破消費心理盲區、不給面子也不拖泥帶水",
+            "topic_hook": "租客拿先買後付拆四期搶買高價家電，打算賣舊機補差價，結果算盤打錯、當場被鑑定師退件並劃清界線。",
+            "tension_engine": "unintended_backfire",
+            "resolution_type": "firm_boundary"
+          },
+          "title": "Four Easy Splits in Portland: The Pay-Later Trap",
+          "level": "B1",
+          "est_minutes": 6,
+          "grammar_ids": [
+            "G26"
+          ],
+          "review_hits": [
+            "ballpark"
+          ],
+          "target_words": [
+            "instalment",
+            "overdraft",
+            "retailer"
+          ],
+          "speakers": {
+            "A": {
+              "name": "Chloe",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Mina",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "core_idiom": "heads up",
+          "bonus_idioms": [
+            {
+              "phrase": "play it by ear",
+              "zh": "看情況再說、邊走邊看"
+            },
+            {
+              "phrase": "call it a day",
+              "zh": "今天就到這吧、收工不談了"
+            }
+          ],
+          "dialogue": [
+            {
+              "turn": 1,
+              "speaker": "A",
+              "en": "Let me give you a quick heads up—those buy-now-pay-later flyers make big bills look painless.",
+              "zh": "我先給你打個預防針——那種先買後付的傳單，最會把大額帳單包裝得像不痛不癢。",
+              "emotion_zh": "冷靜直白、一眼看穿",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 2,
+              "speaker": "B",
+              "en": "I know, I saw the retailer offer four tiny splits, an instalment trick I fell for, so I rushed to sell this old mixer to cover my overdraft risk.",
+              "zh": "我知道，我看到零售商推拆四期，這種分期把戲我直接中招了，所以才趕快拿這台舊攪拌機來賣，怕帳戶透支。",
+              "emotion_zh": "有點慌張、坦白承認中招",
+              "acting_cue_zh": "語速略快，重音放在 instalment 與 overdraft。",
+              "l2_anti_literal_hint": "別把「我上當／中招了」直譯成 I was cheated into it！口語形容不小心被行銷花招吸引進去，固定說 a trick I fell for，自然又帶點自嘲。"
+            },
+            {
+              "turn": 3,
+              "speaker": "A",
+              "en": "That old mixer only fetches a ballpark sum of forty bucks. It won't touch your upcoming payment cycle.",
+              "zh": "這台舊攪拌機大概只賣得到四十美元左右的行情價，根本補不到你接下來的分期帳單。",
+              "emotion_zh": "實事求是、不給幻想",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 4,
+              "speaker": "B",
+              "en": "Oh dear—selling gear to dodge fees, a tidy plan in my head, completely backfired. Could we just play it by ear and hold it on the counter?",
+              "zh": "哎呀——賣舊機來閃費用，我腦袋裡覺得很俐落的計畫，結果完全反噬。我們不能先看情況，暫時幫我放櫃檯嗎？",
+              "emotion_zh": "尷尬賠笑、試圖留退路",
+              "acting_cue_zh": "帶點試探語氣，重音放 backfired 與 play it by ear。",
+              "l2_anti_literal_hint": "別把「看情況再說」直譯成 look at the situation then decide！英美口語固定用 play it by ear，表示先不把話說死、邊走邊看。"
+            },
+            {
+              "turn": 5,
+              "speaker": "A",
+              "en": "No. I don't hold low-margin stock for personal debt plans. I have to draw the line right here.",
+              "zh": "不行。我不會為了私人還款計畫代管低毛利二手貨。我必須在這裡劃清界線。",
+              "emotion_zh": "斬釘截鐵、守住專業原則",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "turn": 6,
+              "speaker": "B",
+              "en": "Alright, you're right. I shouldn't split everyday bills just to look calm. Let's call it a day—I'll cancel that order tonight.",
+              "zh": "好啦，你說得對。我不該為了表面看起來輕鬆就把日常帳單拆成好幾期。今天就到這吧——我今晚就把那筆訂單退掉。",
+              "emotion_zh": "清醒止血、乾脆收場",
+              "acting_cue_zh": "語氣轉平靜放慢，重音落 cancel that order。",
+              "l2_anti_literal_hint": "別把「今天就到這吧／收工不談了」直譯成 finish today here！口語結束討論或作業固定用 call it a day，乾淨又禮貌。"
+            }
+          ],
+          "episode_summary": "租客 Mina 被零售商先買後付（BNPL）拆四期吸引，想靠賣掉舊攪拌機補帳戶透支風險；鑑定師 Chloe 點破舊機行情僅四十美元並拒絕代管劃清界線，Mina 決定今晚退單止血。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Next time, pay the full price on paper before you tap the split-payment button.",
+            "zh": "下次按下分期按鈕之前，先把總價完整寫在紙上算一次吧。",
+            "note_zh": "Chloe 最後補上務實建議，語氣冷靜俐落不煽情。"
+          }
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261230_1": {
+      "_angle_card": {
+        "tension": "考古團隊原本期待在埃及丹德拉神廟周邊只找到零星祭祀遺跡，卻意外挖出規模龐大的泥磚住宅與服務建築群，揭示跨越數個朝代的日常經濟與信仰交織。",
+        "tone": "知性敘事、帶點發現歷史拼圖的驚喜感",
+        "topic_hook": "考古團隊在埃及丹德拉教區出土橫跨古埃及、希臘與羅馬時期的泥磚建築群，改寫外界對當地只重視神廟祭儀的印象。",
+        "tension_engine": "info_asymmetry",
+        "resolution_type": "partial_damage_control"
+      },
+      "title": "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+      "track": "DAILY",
+      "level": "B1",
+      "est_minutes": 10,
+      "register_tone": "general_natural",
+      "grammar_ids": [
+        "G26"
+      ],
+      "review_hits": [
+        "overlap",
+        "spontaneous"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "In late December 2026,",
+            "archaeologists working near the Diocese of Dendera in Egypt",
+            "announced the discovery of an ancient mudbrick complex,",
+            "a sprawling quarter",
+            "built for everyday living and local services."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "二零二六年十二月下旬 / 在埃及丹德拉教區附近工作的考古學家 / 宣布發現一座古老的泥磚建築群 / 一個廣闊的街區 / 為日常生活與當地服務而建。",
+          "nat_zh": "二零二六年十二月下旬，在埃及丹德拉教區附近挖掘的考古團隊宣布發現一座古老泥磚建築群，一個專供日常生活與社區服務使用的廣大區域。",
+          "g": [
+            "G26"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "For decades, visitors mostly knew the site",
+            "for its famous stone temple halls",
+            "and carved astronomical ceilings",
+            "that drew travellers from across the Nile valley."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "數十年來，訪客大多只認識這個遺址 / 因為它著名的石造神廟大廳 / 以及雕刻的天文天花板 / 吸引來自尼羅河谷各地的旅人。",
+          "nat_zh": "幾十年來，遊客認識這裡多半只停留在石造神廟大廳與天文浮雕天花板，這些景觀吸引了來自尼羅河谷各地的旅人。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "What surprised the field crew",
+            "was not a single royal tomb,",
+            "but clusters of practical workrooms",
+            "linked closely to religious life."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "令現場團隊驚訝的事 / 並不是單一的皇室陵墓 / 而是一群群實用的工作房 / 與宗教生活緊密相連。",
+          "nat_zh": "真正讓團隊意外的不是什麼皇室陵墓，而是一排排與宗教生活息息相關的實用工作間。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Pottery fragments and foundation walls revealed",
+            "a clear overlap",
+            "across Egyptian, Greek, and Roman periods,",
+            "showing that residents kept reusing the same plots."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "陶器碎片與地基牆體揭示了 / 一個清楚的重疊 / 橫跨埃及、希臘與羅馬時期 / 顯示居民持續重複使用同一批地塊。",
+          "nat_zh": "現場的陶片與牆基顯示，古埃及、希臘與羅馬時期的活動痕跡在此清楚重疊，證明當地人世世代代都在沿用同一片土地。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "The site did not grow from one rigid blueprint;",
+            "instead, rooms shifted through spontaneous repairs",
+            "as local families and church helpers needed space."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這個遺址並非源自單一死板的藍圖 / 相反地，房間透過隨興即時的修補而不斷改變 / 隨著當地家庭與教會幫手需要空間。",
+          "nat_zh": "這個街區並不是照單一死板藍圖蓋出來的；隨著當地家庭與教會幫手的需求變化，空間是不斷靠臨時修補慢慢演變的。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Storage areas stood beside simple residential rooms,",
+            "a practical layout",
+            "that blurred the line between work and worship."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "儲藏區緊鄰簡單的起居室 / 一個實用的格局 / 模糊了工作與信仰之間的界線。",
+          "nat_zh": "儲藏區就緊鄰樸素的居住房間，這種務實的配置徹底模糊了日常工作與宗教信仰的界線。",
+          "g": [
+            "G26"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Early assumptions had treated Dendera mainly",
+            "as a silent, ceremonial monument for pilgrims and priests."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "早先的假設主要把丹德拉視為 / 一座給朝聖者與祭司使用的安靜、儀式性紀念碑。",
+          "nat_zh": "過去學界多半把丹德拉當成專屬於朝聖者與祭司的肅穆儀式遺址。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Archaeologists stress that future seasons will take patience and steady funding."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "考古學家強調未來的發掘季將需要耐心與穩定的資金。",
+          "nat_zh": "考古學家強調，接下來的發掘季需要耐心與穩定的經費支持。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "The fact that ordinary service buildings",
+            "survived so close to sacred ground",
+            "forces historians to rethink how the town funded itself."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "普通服務建築這件事 / 竟然緊鄰神聖地帶保存下來 / 迫使歷史學家重新思考這座城鎮如何養活自己。",
+          "nat_zh": "這些普通的服務建築竟然就貼著聖地保存下來，迫使歷史學家重新思考當年這座城鎮究竟是如何維持經濟運作的。",
+          "g": [
+            "G26"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Still, fragile sun-dried bricks",
+            "crumble rapidly once exposed to desert wind and moisture",
+            "after lying safely buried beneath dry sand for centuries."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而，脆弱的日曬泥磚 / 一旦暴露於沙漠風沙與濕氣就會迅速碎裂 / 在乾燥黃沙下安全埋藏數世紀之後。",
+          "nat_zh": "不過，在乾燥沙土下安穩埋藏了數個世紀的脆弱日曬泥磚，一旦暴露在沙漠風沙和濕氣下很快就會剝落崩解。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Because excavating every wall at once",
+            "would risk losing delicate plaster layers and painted markings,",
+            "conservation teams chose to document key rooms first",
+            "and backfill vulnerable sections before winter rains arrive."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "因為一次挖出每面牆 / 可能會失去脆弱的灰泥層與彩繪標記 / 保護團隊選擇先記錄關鍵房間 / 並在冬季降雨來臨前重新回填脆弱區段。",
+          "nat_zh": "由於一次全面開挖會讓脆弱的灰泥層與彩繪標記受損，保存團隊決定先記錄關鍵房間，並在冬季降雨前把易碎區段重新回填保護。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "That compromise keeps tourists from seeing everything immediately,",
+            "yet it buys time to protect the fragile remains",
+            "and plan sturdy shelters for deeper study in the seasons ahead."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "那個折衷讓遊客無法立刻看到全部 / 但它爭取了時間保護脆弱的遺骸 / 並規劃穩固遮蔽設施好在接下來的季節做更深入研究。",
+          "nat_zh": "雖然這種折衷讓遊客暫時看不到全貌，但卻替遺址爭取時間保護脆弱遺骸，並規劃穩固的遮蔽設施以便後續深入研究。",
+          "g": []
+        }
+      ],
+      "summary_zh": "2026 年 12 月下旬，考古團隊在埃及丹德拉教區出土一座泥磚住宅與服務建築群，顯示古埃及、希臘與羅馬時期的日常與宗教活動在同一塊土地上交疊。這項發現打破過去只聚焦神廟建築的印象，但因日曬泥磚極為脆弱，團隊選擇先記錄重點並回填保護區段來止損。",
+      "highlights": [
+        {
+          "expr": "a sprawling quarter",
+          "lemma": "sprawling",
+          "pos": "adj.",
+          "zh": "綿延廣闊的街區",
+          "collocation": "a sprawling complex / quarter",
+          "casual_alt": "a really wide area",
+          "reason_badge": "建築與考古高頻",
+          "grammar_node_id": "G26",
+          "why_used_zh": "別只會說 a very big area！英文描寫建築群、城區或遺址自然向四周攤開時，固定用 sprawling，畫面感立刻從平面變成空拍鳥瞰。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "blurred the line",
+          "lemma": "blur",
+          "pos": "v.",
+          "zh": "模糊……之間的界線",
+          "collocation": "blur the line between A and B",
+          "casual_alt": "made the difference unclear",
+          "reason_badge": "評論寫作高頻搭配",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人常直譯成 make the edge not clear；母語者討論兩種概念混在一起（例如工作與生活、宗教與商業）固定用 blur the line between A and B，簡潔又地道。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "sacred ground",
+          "lemma": "sacred",
+          "pos": "adj.",
+          "zh": "神聖地帶／宗教聖地",
+          "collocation": "sacred ground / site",
+          "casual_alt": "a holy place",
+          "reason_badge": "文化歷史精準詞",
+          "grammar_node_id": null,
+          "why_used_zh": "相較於口語的 holy place，新聞與人文報導講歷史遺址或受敬重的宗教空間時多用 sacred ground，語域更莊重自然。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "crumble rapidly",
+          "lemma": "crumble",
+          "pos": "v.",
+          "zh": "迅速剝落碎裂",
+          "collocation": "crumble under wind / pressure",
+          "casual_alt": "fall apart quickly",
+          "reason_badge": "生動狀態動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "描述泥磚、石膏、餅乾或甚至制度「一塊塊碎掉」，用 crumble 比籠統的 break 精準得多，一眼就看得出材質的脆弱。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "backfill vulnerable sections",
+          "lemma": "backfill",
+          "pos": "v.",
+          "zh": "重新回填脆弱區段",
+          "collocation": "backfill a trench / section",
+          "casual_alt": "cover the fragile parts back up",
+          "reason_badge": "考古與工程專詞",
+          "grammar_node_id": null,
+          "why_used_zh": "工程與考古現場把挖開的土重新填回去保護結構，動詞直接用 backfill，精確又專業。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "buys time",
+          "lemma": "buy",
+          "pos": "v.",
+          "zh": "爭取時間",
+          "collocation": "buy time to do something",
+          "casual_alt": "give them more time",
+          "reason_badge": "日常與商務高頻",
+          "grammar_node_id": null,
+          "why_used_zh": "別把「爭取時間」直譯成 fight for time！英文講先做個緩衝動作來多爭取時間，固定用 buy time，在救災、談判與工程都超常用。",
+          "roles": [
+            "collocation"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果一個剛出土的歷史遺址非常脆弱，你贊成先回填保護起來不開放，還是應該邊修邊讓大家參觀？",
+      "read_to_speak_starter": "Honestly, I'd rather [你的選擇] because [最核心的風險或好處], even though visitors might feel disappointed.",
+      "read_to_speak_anti_literal_zh": "別把「爭取時間」直譯成 fight for time！英文最道地的說法是 buy time，搭配 to protect / to study 都很順口。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I'd cover the fragile parts back up first. Once those old bricks crumble, you can't get them back.",
+          "zh": "我會先把脆弱的部分蓋回去保護。那些老泥磚一旦碎掉，就永遠救不回來了。",
+          "moves": [
+            "直接給立場",
+            "點出不可逆損失"
+          ]
+        },
+        "exam": {
+          "en": "Although sealing newly uncovered rooms limits immediate public access, allowing fragile mudbrick walls to crumble rapidly would cause irreversible historical loss. Choosing to backfill vulnerable sections buys time for proper documentation and future research.",
+          "zh": "雖然封存新出土的房間會限制大眾立即參觀，但放任脆弱的泥磚牆迅速剝落將造成不可逆的歷史損失。選擇回填脆弱區段能為妥善記錄與未來研究爭取時間。",
+          "moves": [
+            "讓步遊客觀感",
+            "指出不可逆後果",
+            "提出保存價值"
+          ],
+          "used_collocations": [
+            "crumble rapidly",
+            "backfill vulnerable sections"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "What made the Dendera discovery surprising to the archaeological team?",
+          "options": [
+            "It revealed everyday living and service rooms beside sacred temple grounds.",
+            "It uncovered a golden royal tomb beneath the river.",
+            "It proved the temple ceilings were painted in modern times.",
+            "It showed that Greek and Roman settlers never entered Egypt."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "What surprised the field crew was not a single royal tomb, but clusters of practical workrooms linked closely to religious life.",
+          "logic_explanation_zh": "第一段指出團隊意外的不是皇室陵墓，而是與宗教生活緊密相連的實用工作間，打破過去只看神廟紀念碑的印象，故選 A。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "What does the overlap of pottery fragments and walls suggest about the site?",
+          "options": [
+            "Every building was completed under one strict imperial blueprint.",
+            "The town was completely abandoned after the Egyptian era.",
+            "Different historical periods reused and adapted the same ground over time.",
+            "Residents imported all of their bricks from northern Europe."
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 3,
+          "evidence_quote": "showing that residents kept reusing the same plots.",
+          "logic_explanation_zh": "第二段說明古埃及、希臘與羅馬時期的陶片和牆基重疊，顯示當地人持續重複使用同一批地塊，故選 C。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "Why did conservation teams choose to backfill some sections before winter?",
+          "options": [
+            "To prepare the ground for a new shopping street.",
+            "Because the excavation budget was cancelled overnight.",
+            "To hide the pottery fragments from visiting historians.",
+            "To prevent fragile mudbrick and plaster layers from decaying rapidly."
+          ],
+          "answerIndex": 3,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 9,
+          "evidence_quote": "conservation teams chose to document key rooms first and backfill vulnerable sections before winter rains arrive.",
+          "logic_explanation_zh": "末段說明一次挖開會損毀脆弱灰泥層與日曬泥磚，因此先記錄並回填易碎區段來爭取研究時間，故選 D。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 0,
+          "grammar_tag": "G26 同位語名詞片語",
+          "formula": "S + announced the discovery of N, a + adj. + N + built for...",
+          "core_trunk_en": "Archaeologists announced the discovery of an ancient mudbrick complex.",
+          "core_trunk_zh": "考古學家宣布發現一座古老的泥磚建築群。",
+          "sentence_evolution": {
+            "basic_version": "Archaeologists announced an ancient mudbrick complex. People built that large quarter for everyday living and local services.",
+            "mid_version": "Archaeologists announced the discovery of an ancient mudbrick complex, which was a sprawling quarter built for everyday living and local services.",
+            "upgrade_steps_zh": [
+              "先用 which 非限定關代把兩句短句串起來，減少主詞重複。",
+              "再省掉 which was，直接壓成同位語 a sprawling quarter，句尾俐落又具新聞報導感。"
+            ],
+            "word_order_restore_zh": "先看主句「考古團隊宣布發現泥磚建築群」，逗號後再貼標籤「專供日常生活的廣大區域」。"
+          },
+          "chunks": [
+            "In late December 2026,",
+            "archaeologists working near the Diocese of Dendera in Egypt",
+            "announced the discovery of an ancient mudbrick complex,",
+            "a sprawling quarter",
+            "built for everyday living and local services."
+          ],
+          "why_used_zh": "新聞首段常需要一句話同時交代「發現什麼」跟「它的規模與用途」；用逗號＋同位語名詞片語直接附掛說明，資訊緊湊不拖泥帶水。",
+          "anti_literal_tip_zh": "台灣人常寫成 complex, it was a sprawling quarter（逗號黏連兩完整句是大忌）；記得拿掉 it was，只留名詞片語當同位語才道地合法。",
+          "grammar_tip_zh": "a sprawling quarter 是 complex 的同位語；built for... 是過去分詞後位修飾 quarter，表「被建造來作為……」。",
+          "portable_examples": [
+            {
+              "en": "City planners reopened the riverside market, a historic hall built for local growers.",
+              "zh": "城市規劃團隊重開了河岸市場，一座為當地農戶建造的歷史大廳。"
+            },
+            {
+              "en": "Researchers mapped a buried canal, a narrow channel carved for summer irrigation.",
+              "zh": "研究人員測繪出一條埋藏的運河，一條為夏季灌溉開鑿的窄水道。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 5,
+          "grammar_tag": "G26 同位語＋關係子句",
+          "formula": "S + V + O, a + adj. + N + that + V...",
+          "core_trunk_en": "Storage areas stood beside simple residential rooms.",
+          "core_trunk_zh": "儲藏區緊鄰簡單的起居室。",
+          "sentence_evolution": {
+            "basic_version": "Storage areas stood beside simple residential rooms. This practical layout blurred the line between work and worship.",
+            "mid_version": "Storage areas stood beside simple residential rooms, which was a practical layout that blurred the line between work and worship.",
+            "upgrade_steps_zh": [
+              "先將評價格局的第二句用 which 併入前句。",
+              "再省掉 which was 壓成同位語 a practical layout，接著用 that 帶出「模糊工作與信仰界線」的核心洞見。"
+            ],
+            "word_order_restore_zh": "先讀具體空間「儲藏區貼著起居室」，再接作者評論「一個模糊工作與信仰界線的務實配置」。"
+          },
+          "chunks": [
+            "Storage areas stood beside simple residential rooms,",
+            "a practical layout",
+            "that blurred the line between work and worship."
+          ],
+          "why_used_zh": "這種「具體事實，＋評價標籤＋that 解釋影響」是雜誌特寫最常用的句型，讀者一秒就懂為什麼這個空間配置值得寫。",
+          "anti_literal_tip_zh": "別直譯成 that made work and worship look the same；用 blur the line between A and B 搭配同位語，學術與人文質感立刻拉開差距。",
+          "grammar_tip_zh": "這裡的同位語 a practical layout 概括前面「儲藏與起居緊鄰」的整件事，that 子句則修飾 layout。",
+          "portable_examples": [
+            {
+              "en": "The cafe placed long oak tables beside the entrance, a smart layout that encouraged quick chats.",
+              "zh": "咖啡館在入口旁放了長橡木桌，這個聰明的配置促進了短暫交流。"
+            },
+            {
+              "en": "The studio combined offices with a woodshop, an open layout that kept designers close to prototypes.",
+              "zh": "工作室把辦公室和木工坊結合在一起，這種開放格局讓設計師貼近原型製作。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "G26 同位語子句 the fact that",
+          "formula": "The fact that + S + V + forces O + to V.",
+          "core_trunk_en": "The fact forces historians to rethink how the town funded itself.",
+          "core_trunk_zh": "這個事實迫使歷史學家重新思考這座城鎮如何養活自己。",
+          "sentence_evolution": {
+            "basic_version": "Ordinary service buildings survived close to sacred ground. This fact forces historians to rethink the town's economy.",
+            "mid_version": "Because ordinary service buildings survived close to sacred ground, historians must rethink how the town funded itself.",
+            "upgrade_steps_zh": [
+              "先用 Because 合併前後因果，避免語氣碎片化。",
+              "再把整件事打包成 The fact that + 子句 當主詞，直接推向 forces historians to rethink，論證張力最強。"
+            ],
+            "word_order_restore_zh": "先看完主詞包「普通建築貼近聖地保存下來這件事」，再接「迫使歷史學家重新思考城鎮財源」。"
+          },
+          "chunks": [
+            "The fact that ordinary service buildings",
+            "survived so close to sacred ground",
+            "forces historians to rethink how the town funded itself."
+          ],
+          "why_used_zh": "想讓一段證據直接變成強而有力的論點時，用 The fact that... 當主詞，比寫 Because... 更能凸顯「這個鐵證擺在眼前，不得不重想」。",
+          "anti_literal_tip_zh": "台灣人常漏掉 the fact，直接把完整句當主詞接 forces；記得一定要加 The fact that 打包，主句動詞才不會撞車。",
+          "grammar_tip_zh": "The fact that 子句整體視為單數名詞主詞，所以主句動詞必須加 s（forces）。",
+          "portable_examples": [
+            {
+              "en": "The fact that old rail ties stayed dry forces engineers to check the drainage map.",
+              "zh": "舊鐵路枕木保持乾燥這件事，迫使工程師重新檢查排水圖。"
+            },
+            {
+              "en": "The fact that buyers skipped late sales forces retailers to start discounts in November.",
+              "zh": "買家跳過年末促銷這件事，迫使零售商從十一月就開始打折。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 5,
+          "prompt_zh": "儲藏區就緊鄰樸素的居住房間，這種務實的配置徹底模糊了日常工作與宗教信仰的界線。",
+          "scaffold_en": "Storage areas stood beside simple residential rooms, ___ that ___ between work and worship.",
+          "answer_en": "Storage areas stood beside simple residential rooms, a practical layout that blurred the line between work and worship.",
+          "key_chunks": [
+            "a practical layout",
+            "blurred the line"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "這些普通的服務建築竟然就貼著聖地保存下來，迫使歷史學家重新思考當年這座城鎮究竟是如何維持經濟運作的。",
+          "scaffold_en": "___ ordinary service buildings survived so close to ___ forces historians to rethink how the town funded itself.",
+          "answer_en": "The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink how the town funded itself.",
+          "key_chunks": [
+            "The fact that",
+            "sacred ground"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 11,
+          "prompt_zh": "雖然這種折衷讓遊客暫時看不到全貌，但卻替遺址爭取時間保護脆弱遺骸，並規劃穩固的遮蔽設施以便後續深入研究。",
+          "scaffold_en": null,
+          "answer_en": "That compromise keeps tourists from seeing everything immediately, yet it buys time to protect the fragile remains and plan sturdy shelters for deeper study in the seasons ahead.",
+          "key_chunks": [
+            "buys time to protect",
+            "for deeper study"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "In late December 2026, archaeologists working near the Diocese of Dendera in Egypt announced the discovery of an ancient mudbrick complex, a sprawling quarter built for everyday living and local services. For decades, visitors mostly knew the site for its famous stone temple halls and carved astronomical ceilings that drew travellers from across the Nile valley. What surprised the field crew was not a single royal tomb, but clusters of practical workrooms linked closely to religious life.",
+          "zh": "二零二六年十二月下旬，在埃及丹德拉教區附近挖掘的考古團隊宣布發現一座古老泥磚建築群，一個專供日常生活與社區服務使用的廣大區域。幾十年來，遊客認識這裡多半只停留在石造神廟大廳與天文浮雕天花板，這些景觀吸引了來自尼羅河谷各地的旅人。真正讓團隊意外的不是什麼皇室陵墓，而是一排排與宗教生活息息相關的實用工作間。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Pottery fragments and foundation walls revealed a clear overlap across Egyptian, Greek, and Roman periods, showing that residents kept reusing the same plots. The site did not grow from one rigid blueprint; instead, rooms shifted through spontaneous repairs as local families and church helpers needed space. Storage areas stood beside simple residential rooms, a practical layout that blurred the line between work and worship.",
+          "zh": "現場的陶片與牆基顯示，古埃及、希臘與羅馬時期的活動痕跡在此清楚重疊，證明當地人世世代代都在沿用同一片土地。這個街區並不是照單一死板藍圖蓋出來的；隨著當地家庭與教會幫手的需求變化，空間是不斷靠臨時修補慢慢演變的。儲藏區就緊鄰樸素的居住房間，這種務實的配置徹底模糊了日常工作與宗教信仰的界線。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Early assumptions had treated Dendera mainly as a silent, ceremonial monument for pilgrims and priests. Archaeologists stress that future seasons will take patience and steady funding. The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink how the town funded itself. Still, fragile sun-dried bricks crumble rapidly once exposed to desert wind and moisture after lying safely buried beneath dry sand for centuries.",
+          "zh": "過去學界多半把丹德拉當成專屬於朝聖者與祭司的肅穆儀式遺址。考古學家強調，接下來的發掘季需要耐心與穩定的經費支持。這些普通的服務建築竟然就貼著聖地保存下來，迫使歷史學家重新思考當年這座城鎮究竟是如何維持經濟運作的。不過，在乾燥沙土下安穩埋藏了數個世紀的脆弱日曬泥磚，一旦暴露在沙漠風沙和濕氣下很快就會剝落崩解。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Because excavating every wall at once would risk losing delicate plaster layers and painted markings, conservation teams chose to document key rooms first and backfill vulnerable sections before winter rains arrive. That compromise keeps tourists from seeing everything immediately, yet it buys time to protect the fragile remains and plan sturdy shelters for deeper study in the seasons ahead.",
+          "zh": "由於一次全面開挖會讓脆弱的灰泥層與彩繪標記受損，保存團隊決定先記錄關鍵房間，並在冬季降雨前把易碎區段重新回填保護。雖然這種折衷讓遊客暫時看不到全貌，但卻替遺址爭取時間保護脆弱遺骸，並規劃穩固的遮蔽設施以便後續深入研究。"
+        }
+      ],
+      "word_count": 269,
+      "vocab_glossary": [
+        {
+          "t": "a sprawling quarter",
+          "l": "sprawling",
+          "pos": "adj.",
+          "zh": "綿延廣闊的街區",
+          "hl": 1
+        },
+        {
+          "t": "sacred ground",
+          "l": "sacred",
+          "pos": "adj.",
+          "zh": "神聖地帶／宗教聖地",
+          "hl": 1
+        },
+        {
+          "t": "crumble rapidly",
+          "l": "crumble",
+          "pos": "v.",
+          "zh": "迅速剝落碎裂",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261230_2": {
+      "_angle_card": {
+        "tension": "AI 算力基建熱潮進入 2026 年底的現實檢驗：記憶體廠 Micron 吃下暴漲訂單，但企業軟體與雲端巨頭 Oracle 砸重金蓋資料中心卻遭投資人追問回收期；已投入的龐大資本讓企業既不能輕易停手，又無法保證利潤馬上到位。",
+        "tone": "冷靜財經剖析、直面資本兩難",
+        "topic_hook": "2026 年底 AI 算力熱潮出現兩極化：記憶體廠 Micron 訂單飆升，但 Oracle 的鉅額資料中心支出遭投資人嚴格檢視何時變現。",
+        "tension_engine": "sunk_cost_escalation",
+        "resolution_type": "unresolved_dilemma"
+      },
+      "title": "Winners and Questions: The Growing Split Inside AI Infrastructure",
+      "track": "IELTS",
+      "level": "B2",
+      "est_minutes": 14,
+      "register_tone": "editorial_nonfiction",
+      "grammar_ids": [
+        "G01"
+      ],
+      "review_hits": [
+        "tactful",
+        "congested"
+      ],
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "By December 2026,",
+            "the multi-year rush to build artificial intelligence infrastructure",
+            "had split investors into two very different moods",
+            "across global technology markets, separating chip suppliers from cloud platforms."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "到了二零二六年十二月 / 這場持續數年的 AI 基礎設施搶建熱潮 / 已把投資人分成兩種截然不同的情緒 / 橫跨全球科技市場，把晶片供應商與雲端平台分開。",
+          "nat_zh": "到了 2026 年 12 月，這場持續數年的 AI 基建搶建潮，已讓全球科技市場的投資人分裂成兩種截然不同的情緒，晶片供應商與雲端平台命運明顯分岔。",
+          "g": []
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Hardware suppliers selling essential memory chips",
+            "enjoyed surging demand from cloud builders",
+            "racing to keep massive server halls running day and night."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "販售關鍵記憶體晶片的硬體供應商 / 享受到來自雲端建設者的暴增需求 / 他們搶著讓龐大的伺服器機房日夜運轉。",
+          "nat_zh": "販售關鍵記憶體晶片的硬體廠享受著暴增需求，因為雲端業者正搶著讓龐大的伺服器機房日夜不停運轉。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Memory maker Micron stood out sharply,",
+            "closing the year with historic growth",
+            "backed by relentless appetite for AI memory",
+            "inside newly opened computing centres worldwide."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "記憶體廠美光表現特別突出 / 以歷史性成長結束這一年 / 背後是對 AI 記憶體無止境的需求 / 在全球新開張的運算中心內部。",
+          "nat_zh": "記憶體大廠 Micron 表現格外搶眼，在全球新建運算中心強勁不減的 AI 記憶體需求撐腰下，寫下歷史性的年終成長。",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Yet further up the stack,",
+            "massive data-centre expansion left enterprise buyers",
+            "facing much tougher scrutiny from shareholders."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而在產業鏈更上層 / 龐大的資料中心擴張讓企業買家 / 面臨來自股東更嚴厲的檢視。",
+          "nat_zh": "然而往產業鏈上層看，龐大的資料中心擴建，卻讓投入重金的企業面臨股東遠更嚴格的檢視。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "At firms such as Oracle,",
+            "analysts kept asking whether heavy capital spending",
+            "on vast cloud regions and specialised server clusters",
+            "would translate into steady recurring profits",
+            "fast enough to justify the massive upfront outlay."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在像是甲骨文這樣的公司 / 分析師不斷追問龐大的資本支出 / 在廣大雲端區域與專用伺服器叢集上 / 是否能轉化為穩定的經常性利潤 / 快到足以合理化龐大的前期投入。",
+          "nat_zh": "以 Oracle 為例，分析師不斷追問：投入在雲端區域與專用伺服器叢集的龐大資本支出，究竟能不能夠快轉化為穩定的經常性獲利，證明前期投入值得？",
+          "g": []
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Power grids and construction queues also grew congested,",
+            "pushing project timelines backward by months",
+            "while equipment bills kept climbing every quarter",
+            "for regional campuses waiting on electrical substations and cooling water."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "電網與建設排程也變得擁擠堵塞 / 把專案時程往後推遲數月 / 同時設備帳單每季持續攀升 / 對於等待變電所與冷卻水的區域園區而言。",
+          "nat_zh": "電網容量與施工排程也同步塞車，等待變電所接電與冷卻水的區域園區時程被推遲好幾個月，設備帳單卻每一季照樣往上跳。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Still, executives rarely find it easy",
+            "to hit the brakes mid-build",
+            "after committing billions of dollars to land, cooling gear, power leases, and long-term supplier contracts."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "儘管如此，高層很少覺得容易 / 在建設中途踩煞車 / 在已為土地、冷卻設備、電力租約與長期供應商合約投入數十億美元之後。",
+          "nat_zh": "即便如此，一旦土地、冷卻設備、電力租約與長期供應合約都已經砸下數十億美元，高層在擴建中途要喊踩煞車幾乎不可能。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "On earnings calls,",
+            "leaders tried to remain tactful",
+            "when balancing optimistic AI forecasts",
+            "against nervous questions about cash flow, debt levels, and multi-year depreciation schedules."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在財報電話會議上 / 領導階層試著保持圓滑委婉 / 當他們在樂觀的 AI 預測 / 與對現金流、債務水準及多年期折舊時程的焦慮提問之間取得平衡時。",
+          "nat_zh": "在財報會議上，主管們面對股東對現金流、債務與多年期折舊時程的焦慮追問時，還得小心拿捏措辭、保持圓滑。",
+          "g": []
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Every additional quarter of construction",
+            "made pausing look even riskier,",
+            "since falling behind rivals could lock a firm out",
+            "of future enterprise cloud deals."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "多出每一季的施工期 / 都讓暫停看起來風險更大 / 因為落後競爭對手可能會把一間公司鎖在門外 / 錯失未來的企業雲端合約。",
+          "nat_zh": "多拖一季施工，喊停看起來就更冒險，因為一旦落後對手，未來可能連企業雲端大單的門都進不去。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "As a result, the market enters 2027",
+            "with no simple verdict",
+            "on whether today's data-centre buildout is brilliant foresight or costly excess",
+            "once depreciation and financing charges settle into quarterly statements."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "結果，市場進入二零二七年 / 沒有簡單的判決 / 關於今天的資料中心擴建是高明遠見還是昂貴過度 / 一旦折舊與融資費用落入季報之後。",
+          "nat_zh": "結果，市場帶著一個無解的疑問跨進 2027 年：當折舊與融資費用開始反映在季報上，今天的資料中心擴建究竟是高瞻遠矚，還是代價高昂的過度投資？",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Chipmakers collect real revenue right away,",
+            "whereas cloud platforms must prove",
+            "that long-term software demand will keep expensive halls busy",
+            "enough to repay heavy borrowing costs over the coming decade."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "晶片製造商立刻收進真實營收 / 而雲端平台必須證明 / 長期軟體需求能讓昂貴的機房保持忙碌運作 / 足以在未來十年償還沉重借貸成本。",
+          "nat_zh": "晶片廠已經先把真金白銀收進口袋，而雲端平台還得證明未來長期的軟體需求足以養活這些昂貴機房，並在未來十年內償還沉重借貸成本。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Slowing down risks ceding vital ground to competitors,",
+            "yet pressing ahead unchecked can leave balance sheets vulnerable",
+            "if commercial returns arrive slower than promised."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "放慢腳步冒著將關鍵陣地讓給對手的風險 / 然而毫無節制往前衝可能讓資產負債表變得脆弱 / 如果商業回報比承諾來得慢的話。",
+          "nat_zh": "放慢腳步可能把關鍵市佔拱手讓給對手，但盲目往前衝又怕商業回收不如預期、讓資產負債表暴露在風險之中。",
+          "g": []
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Until genuine customer usage catches up with concrete, steel, and silicon,",
+            "both optimistic bulls and cautious sceptics can point to solid financial evidence",
+            "supporting two sharply competing stories about the future of AI computing."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在真實的客戶使用量追上水泥、鋼鐵與矽晶片之前 / 樂觀的多頭與謹慎的懷疑論者都能指出紮實的財務證據 / 支持兩個對 AI 運算未來截然不同的故事。",
+          "nat_zh": "在真實的客戶使用量追上已投入的水泥、鋼鐵與晶片之前，樂觀與謹慎兩派各自都能拿出紮實的財務證據，說出兩種截然不同的 AI 運算未來。",
+          "g": []
+        }
+      ],
+      "summary_zh": "2026 年底 AI 算力基建呈現明顯兩極：賣記憶體晶片的 Micron 立刻吃下歷史性成長，但投資重金擴建資料中心的 Oracle 等企業，卻面臨股東追問回收期、電網塞車與成本攀升。因前期資本龐大且怕落後對手，市場帶著「放慢怕輸、硬衝怕傷財報」的兩難邁向 2027 年。",
+      "highlights": [
+        {
+          "expr": "historic growth",
+          "lemma": "historic",
+          "pos": "adj.",
+          "zh": "歷史性的成長",
+          "collocation": "achieve / post historic growth",
+          "casual_alt": "record-breaking growth",
+          "reason_badge": "財經報導高頻詞",
+          "grammar_node_id": null,
+          "why_used_zh": "注意 historic（具歷史意義的、破紀錄的）與 historical（與歷史相關的）常被台灣人混用；講業績創新高一定要用 historic。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "tougher scrutiny",
+          "lemma": "scrutiny",
+          "pos": "n.",
+          "zh": "更嚴厲的檢視",
+          "collocation": "face tough / intense scrutiny",
+          "casual_alt": "hard questions from investors",
+          "reason_badge": "商業與新聞高頻",
+          "grammar_node_id": null,
+          "why_used_zh": "別直譯成 more serious checking！新聞寫投資人或主管機關嚴格盯緊帳目與決策，固定用 face scrutiny，語氣精準俐落。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "upfront outlay",
+          "lemma": "outlay",
+          "pos": "n.",
+          "zh": "前期投入／資本支出",
+          "collocation": "heavy / initial upfront outlay",
+          "casual_alt": "money spent at the start",
+          "reason_badge": "商務財報進階詞",
+          "grammar_node_id": null,
+          "why_used_zh": "比起重複用 cost 或 spending，outlay 專門指「為了未來回報而先砸出去的一筆大錢」，在雅思圖表或商務評論非常加分。",
+          "roles": [
+            "blocker",
+            "curated"
+          ]
+        },
+        {
+          "expr": "hit the brakes",
+          "lemma": "brake",
+          "pos": "n.",
+          "zh": "踩煞車、喊停減速",
+          "collocation": "hit the brakes on spending",
+          "casual_alt": "slow things down suddenly",
+          "reason_badge": "生動商務慣用語",
+          "grammar_node_id": null,
+          "why_used_zh": "用來形容企業在擴張熱潮中緊急放慢花錢腳步，比平淡的 stop spending 更有畫面與決斷力。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "ceding vital ground",
+          "lemma": "cede",
+          "pos": "v.",
+          "zh": "讓出關鍵陣地／市佔",
+          "collocation": "cede ground / market share",
+          "casual_alt": "giving up space to rivals",
+          "reason_badge": "IELTS 高分動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "表達「一退讓就被對手搶走地盤」，cede ground 比 lose market 更有戰略交鋒的語感，寫作極為俐落。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "balance sheets vulnerable",
+          "lemma": "vulnerable",
+          "pos": "adj.",
+          "zh": "讓資產負債表變得脆弱",
+          "collocation": "leave balance sheets vulnerable",
+          "casual_alt": "put company finances at risk",
+          "reason_badge": "G01 受詞補語示範",
+          "grammar_node_id": "G01",
+          "why_used_zh": "搭配 leave + 受詞 + 形容詞補語，精準寫出過度擴張對公司財務體質的直接衝擊。",
+          "roles": [
+            "collocation"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "面對 AI 算力投資潮，你覺得企業應該跟著搶建避免落後，還是先踩煞車確認回收期再投錢？",
+      "read_to_speak_starter": "On one hand, moving slowly risks [落後對手的後果], yet I still think companies should [你建議的財務底線].",
+      "read_to_speak_anti_literal_zh": "別把「讓出市佔／陣地」直譯成 give the market to others！用 cede ground to competitors 一句話就能拉高評論質感。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I'd slow down a bit and check real customer demand first. Spending billions without clear returns feels way too risky.",
+          "zh": "我會先放慢一點，確認真實的客戶需求。看不到明確回報就先砸幾十億，風險真的太高了。",
+          "moves": [
+            "直接給立場",
+            "點出財務風險"
+          ]
+        },
+        "exam": {
+          "en": "While slowing data-centre expansion risks ceding vital ground to faster rivals, pressing ahead without proof of steady demand invites tougher scrutiny from shareholders. Phasing investments alongside verified revenue keeps growth ambitious yet financially disciplined.",
+          "zh": "雖然放慢資料中心擴建可能讓關鍵陣地被更快的對手搶走，但在缺乏穩定需求證明前盲目推進，只會招致股東更嚴格的檢視。配合已驗證的營收分階段投資，能同時兼顧成長企圖與財務紀律。",
+          "moves": [
+            "讓步競爭壓力",
+            "指出盲衝代價",
+            "提出分階段解法"
+          ],
+          "used_collocations": [
+            "tougher scrutiny",
+            "ceding vital ground"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "Why did Micron stand out in late 2026 according to the passage?",
+          "options": [
+            "It halted all AI memory production to save electricity.",
+            "It achieved historic growth driven by strong AI memory demand.",
+            "It bought Oracle's delayed data-centre construction sites.",
+            "It lowered its upfront outlays by switching to manual servers."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "closing the year with historic growth backed by relentless appetite for AI memory.",
+          "logic_explanation_zh": "第一段指出 Micron 受惠於不減的 AI 記憶體需求，締造歷史性成長，故選 B。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "TFNG",
+          "question": "TRUE / FALSE / NOT GIVEN: By late 2026, power grids and construction schedules were completely free of delays.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 5,
+          "evidence_quote": "Power grids and construction queues also grew congested, pushing project timelines backward",
+          "logic_explanation_zh": "原文第二段明確寫電網與施工排程變得擁擠堵塞並推遲時程，與題幹「完全沒有延誤」相反，判定為 FALSE。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What core dilemma do cloud platforms face heading into 2027?",
+          "options": [
+            "Pausing risks losing market ground, while spending unchecked strains their balance sheets.",
+            "They cannot find any suppliers capable of building cooling equipment.",
+            "Shareholders have demanded that they stop signing enterprise contracts.",
+            "Chipmakers refuse to accept payment until 2030."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 11,
+          "evidence_quote": "Slowing down risks ceding vital ground to competitors, yet pressing ahead unchecked can leave balance sheets vulnerable",
+          "logic_explanation_zh": "末段點出兩難：放慢怕失去關鍵陣地給對手，硬衝又可能讓資產負債表變得脆弱，故選 A。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "G01 受詞補語 keep + O + V-ing",
+          "formula": "S + V + O, racing to keep + O2 + V-ing.",
+          "core_trunk_en": "Hardware suppliers enjoyed surging demand from cloud builders.",
+          "core_trunk_zh": "硬體供應商享受到來自雲端建設者的暴增需求。",
+          "sentence_evolution": {
+            "basic_version": "Hardware suppliers enjoyed surging demand from cloud builders. Those builders wanted massive server halls to run all day.",
+            "mid_version": "Hardware suppliers enjoyed surging demand from cloud builders who were racing to keep server halls running.",
+            "upgrade_steps_zh": [
+              "先用 who 合併兩句，把「雲端業者急著讓機房運轉」接進需求來源。",
+              "再省掉 who were，用分詞 racing to keep + 受詞 + running，畫面更緊湊有力。"
+            ],
+            "word_order_restore_zh": "先看完「供應商吃下暴增需求」，後面順勢接「搶著讓大型機房日夜運轉」。"
+          },
+          "chunks": [
+            "Hardware suppliers selling essential memory chips",
+            "enjoyed surging demand from cloud builders",
+            "racing to keep massive server halls running day and night."
+          ],
+          "why_used_zh": "財經文章喜歡用 keep + 大型設施 + running 的受詞補語結構，直接表達「維持龐大系統不間斷運作」的燒錢與壓力感。",
+          "anti_literal_tip_zh": "別寫成 keep the server halls to run！keep + 受詞 + 持續動作 固定接 V-ing（running），加 to 會直接文法出錯。",
+          "grammar_tip_zh": "selling... 與 racing... 都是現在分詞後位修飾名詞，用來取代冗長的 who/that 子句。",
+          "portable_examples": [
+            {
+              "en": "Local engineers worked overtime to keep the harbour cranes running through the storm.",
+              "zh": "當地工程師加班，讓港口吊車在暴風雨中持續運轉。"
+            },
+            {
+              "en": "Backup batteries kept the clinic monitors running during the grid outage.",
+              "zh": "備用電池在電網停電期間讓診所監測器持續運作。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 3,
+          "grammar_tag": "G01 受詞補語 leave + O + V-ing",
+          "formula": "S + left + O + V-ing + from...",
+          "core_trunk_en": "Massive data-centre expansion left enterprise buyers facing tougher scrutiny.",
+          "core_trunk_zh": "龐大的資料中心擴張讓企業買家面臨更嚴厲的檢視。",
+          "sentence_evolution": {
+            "basic_version": "There was massive data-centre expansion. Because of this, enterprise buyers faced tougher scrutiny.",
+            "mid_version": "Massive data-centre expansion caused enterprise buyers to face tougher scrutiny from shareholders.",
+            "upgrade_steps_zh": [
+              "先拿掉 There was，讓擴建潮直接當主詞製造因果推動感。",
+              "再把 caused...to face 壓縮成 left enterprise buyers facing，生動呈現「被推到股東檢視台前」的狀態。"
+            ],
+            "word_order_restore_zh": "主詞「龐大資料中心擴建」→ 動詞 left 帶出「讓企業買家正面迎上股東更嚴厲的檢視」。"
+          },
+          "chunks": [
+            "Yet further up the stack,",
+            "massive data-centre expansion left enterprise buyers",
+            "facing much tougher scrutiny from shareholders."
+          ],
+          "why_used_zh": "leave + 人 + facing 是英文評論表達「策略做完反而讓當事人陷入被盯緊的處境」的高頻俐落寫法。",
+          "anti_literal_tip_zh": "台灣人常硬寫 let buyers face more check；用 left buyers facing tougher scrutiny 精準又專業。",
+          "grammar_tip_zh": "leave + 受詞 + V-ing 強調動作造成的持續被動／進行狀態，這裡 buyers 主動面對 scrutiny 故用 facing。",
+          "portable_examples": [
+            {
+              "en": "Delayed freight left small retailers facing empty shelves before the holiday.",
+              "zh": "貨運延誤讓小型零售商在假日前面臨空貨架的窘境。"
+            },
+            {
+              "en": "Rising fuel prices left regional airlines facing narrower profit margins.",
+              "zh": "油價上漲讓區域航空面臨更窄的利潤空間。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "G01 受詞補語 make + O + look adj.",
+          "formula": "S + made + V-ing + look + even + adj.-er.",
+          "core_trunk_en": "Every additional quarter made pausing look even riskier.",
+          "core_trunk_zh": "多出每一季都讓暫停看起來風險更大。",
+          "sentence_evolution": {
+            "basic_version": "Construction continued for another quarter. Pausing began to look even riskier.",
+            "mid_version": "Every additional quarter of construction caused pausing to look even riskier to executives.",
+            "upgrade_steps_zh": [
+              "先將「每多一季施工」合成主詞，強化時間推進的壓迫感。",
+              "再用 made pausing look even riskier，精準寫出「不是真的更危險，而是心理上看起來更難停損」。"
+            ],
+            "word_order_restore_zh": "主詞「多出一季施工」→ 使役 made 讓「暫停」在主管眼裡顯得風險更高。"
+          },
+          "chunks": [
+            "Every additional quarter of construction",
+            "made pausing look even riskier,",
+            "since falling behind rivals could lock a firm out",
+            "of future enterprise cloud deals."
+          ],
+          "why_used_zh": "精妙之處在 look 一字：作者刻意不說「is riskier」，而說「look riskier」，一秒點出沉沒成本的心理陷阱。",
+          "anti_literal_tip_zh": "別手滑寫 made pausing to look！使役動詞 make 後面固定接原形動詞 look，不可加 to。",
+          "grammar_tip_zh": "pausing 是動名詞當受詞；since 在這裡當原因連接詞「因為」，語氣比 because 稍顯正式。",
+          "portable_examples": [
+            {
+              "en": "Another week of rain made cancelling the outdoor festival look even more likely.",
+              "zh": "又多下了一週的雨，讓取消戶外音樂節看起來更勢在必行。"
+            },
+            {
+              "en": "Three months of silence made negotiating a fair price look much harder.",
+              "zh": "三個月的沉默讓談出合理價格看起來難了許多。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 3,
+          "prompt_zh": "然而往產業鏈上層看，龐大的資料中心擴建，卻讓投入重金的企業面臨股東遠更嚴格的檢視。",
+          "scaffold_en": "Yet further up the stack, massive data-centre expansion ___ from shareholders.",
+          "answer_en": "Yet further up the stack, massive data-centre expansion left enterprise buyers facing much tougher scrutiny from shareholders.",
+          "key_chunks": [
+            "left enterprise buyers facing",
+            "much tougher scrutiny"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "多拖一季施工，喊停看起來就更冒險，因為一旦落後對手，未來可能連企業雲端大單的門都進不去。",
+          "scaffold_en": "Every additional quarter of construction ___, since falling behind rivals could ___ future enterprise cloud deals.",
+          "answer_en": "Every additional quarter of construction made pausing look even riskier, since falling behind rivals could lock a firm out of future enterprise cloud deals.",
+          "key_chunks": [
+            "made pausing look even riskier",
+            "lock a firm out of"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 11,
+          "prompt_zh": "放慢腳步可能把關鍵市佔拱手讓給對手，但盲目往前衝又怕商業回收不如預期、讓資產負債表暴露在風險之中。",
+          "scaffold_en": null,
+          "answer_en": "Slowing down risks ceding vital ground to competitors, yet pressing ahead unchecked can leave balance sheets vulnerable if commercial returns arrive slower than promised.",
+          "key_chunks": [
+            "ceding vital ground",
+            "leave balance sheets vulnerable"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "By December 2026, the multi-year rush to build artificial intelligence infrastructure had split investors into two very different moods across global technology markets, separating chip suppliers from cloud platforms. Hardware suppliers selling essential memory chips enjoyed surging demand from cloud builders racing to keep massive server halls running day and night. Memory maker Micron stood out sharply, closing the year with historic growth backed by relentless appetite for AI memory inside newly opened computing centres worldwide.",
+          "zh": "到了 2026 年 12 月，這場持續數年的 AI 基建搶建潮，已讓全球科技市場的投資人分裂成兩種截然不同的情緒，晶片供應商與雲端平台命運明顯分岔。販售關鍵記憶體晶片的硬體廠享受著暴增需求，因為雲端業者正搶著讓龐大的伺服器機房日夜不停運轉。記憶體大廠 Micron 表現格外搶眼，在全球新建運算中心強勁不減的 AI 記憶體需求撐腰下，寫下歷史性的年終成長。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Yet further up the stack, massive data-centre expansion left enterprise buyers facing much tougher scrutiny from shareholders. At firms such as Oracle, analysts kept asking whether heavy capital spending on vast cloud regions and specialised server clusters would translate into steady recurring profits fast enough to justify the massive upfront outlay. Power grids and construction queues also grew congested, pushing project timelines backward by months while equipment bills kept climbing every quarter for regional campuses waiting on electrical substations and cooling water.",
+          "zh": "然而往產業鏈上層看，龐大的資料中心擴建，卻讓投入重金的企業面臨股東遠更嚴格的檢視。以 Oracle 為例，分析師不斷追問：投入在雲端區域與專用伺服器叢集的龐大資本支出，究竟能不能夠快轉化為穩定的經常性獲利，證明前期投入值得？電網容量與施工排程也同步塞車，等待變電所接電與冷卻水的區域園區時程被推遲好幾個月，設備帳單卻每一季照樣往上跳。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Still, executives rarely find it easy to hit the brakes mid-build after committing billions of dollars to land, cooling gear, power leases, and long-term supplier contracts. On earnings calls, leaders tried to remain tactful when balancing optimistic AI forecasts against nervous questions about cash flow, debt levels, and multi-year depreciation schedules. Every additional quarter of construction made pausing look even riskier, since falling behind rivals could lock a firm out of future enterprise cloud deals.",
+          "zh": "即便如此，一旦土地、冷卻設備、電力租約與長期供應合約都已經砸下數十億美元，高層在擴建中途要喊踩煞車幾乎不可能。在財報會議上，主管們面對股東對現金流、債務與多年期折舊時程的焦慮追問時，還得小心拿捏措辭、保持圓滑。多拖一季施工，喊停看起來就更冒險，因為一旦落後對手，未來可能連企業雲端大單的門都進不去。"
+        },
+        {
+          "p_id": "p4",
+          "text": "As a result, the market enters 2027 with no simple verdict on whether today's data-centre buildout is brilliant foresight or costly excess once depreciation and financing charges settle into quarterly statements. Chipmakers collect real revenue right away, whereas cloud platforms must prove that long-term software demand will keep expensive halls busy enough to repay heavy borrowing costs over the coming decade. Slowing down risks ceding vital ground to competitors, yet pressing ahead unchecked can leave balance sheets vulnerable if commercial returns arrive slower than promised. Until genuine customer usage catches up with concrete, steel, and silicon, both optimistic bulls and cautious sceptics can point to solid financial evidence supporting two sharply competing stories about the future of AI computing.",
+          "zh": "結果，市場帶著一個無解的疑問跨進 2027 年：當折舊與融資費用開始反映在季報上，今天的資料中心擴建究竟是高瞻遠矚，還是代價高昂的過度投資？晶片廠已經先把真金白銀收進口袋，而雲端平台還得證明未來長期的軟體需求足以養活這些昂貴機房，並在未來十年內償還沉重借貸成本。放慢腳步可能把關鍵市佔拱手讓給對手，但盲目往前衝又怕商業回收不如預期、讓資產負債表暴露在風險之中。在真實的客戶使用量追上已投入的水泥、鋼鐵與晶片之前，樂觀與謹慎兩派各自都能拿出紮實的財務證據，說出兩種截然不同的 AI 運算未來。"
+        }
+      ],
+      "word_count": 352,
+      "vocab_glossary": [
+        {
+          "t": "tougher scrutiny",
+          "l": "scrutiny",
+          "pos": "n.",
+          "zh": "更嚴厲的檢視",
+          "hl": 1
+        },
+        {
+          "t": "upfront outlay",
+          "l": "outlay",
+          "pos": "n.",
+          "zh": "前期投入／資本支出",
+          "hl": 1
+        },
+        {
+          "t": "ceding vital ground",
+          "l": "cede",
+          "pos": "v.",
+          "zh": "讓出關鍵陣地／市佔",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-30": [
+      {
+        "grammar_id": "G26",
+        "logic_zh": "英文敘事不愛連寫兩句短句重複主詞，而是用逗號＋同位語名詞片語直接幫前面的人事物貼標籤；想把整件事情打包當主詞時，則套上 the fact that + 完整子句。",
+        "mnemonic_zh": "逗號貼標籤，整句加 fact that",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 0
+          },
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 8
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 1
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "They found a mudbrick complex, it was a sprawling quarter built for daily life.",
+            "error_span": "it was a sprawling quarter",
+            "correct_en": "They found a mudbrick complex, a sprawling quarter built for daily life.",
+            "why_zh": "典型逗號黏連錯句（comma splice）：英文不能只用逗號接兩句完整子句。拿掉 it was，只留名詞片語當同位語，句構才合法俐落。"
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ ordinary service rooms survived near the temple forces historians to rethink the town.",
+            "options": [
+              "Because",
+              "The fact that",
+              "Although",
+              "When"
+            ],
+            "answerIndex": 1,
+            "why_zh": "主句動詞是 forces，前面整個子句要當單數名詞主詞，必須用 The fact that 打包；Because/Although/When 都是副詞連接詞，不能當主詞。"
+          }
+        ]
+      },
+      {
+        "grammar_id": "G01",
+        "logic_zh": "英文的五大基本句型常靠受詞補語（S + V + O + OC）一口氣交代「誰讓某事物變成什麼狀態」，像 keep + O + V-ing、leave + O + adj.，省去冗長連接詞。",
+        "mnemonic_zh": "keep 接進行，make 接原形",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 8
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Every delayed quarter made pausing to look even riskier for executives.",
+            "error_span": "to look",
+            "correct_en": "Every delayed quarter made pausing look even riskier for executives.",
+            "why_zh": "主動使役句 make + 受詞 後面必須直接接原形動詞（look），不可多加 to；轉被動語態時才會補回 to。"
+          },
+          {
+            "type": "choose",
+            "stem_en": "Cloud builders worked overnight to keep the massive server halls ___.",
+            "options": [
+              "run",
+              "to run",
+              "running",
+              "ran"
+            ],
+            "answerIndex": 2,
+            "why_zh": "keep + 受詞 + 持續進行動作，受詞補語固定用現在分詞 running（讓機房維持運轉）。"
+          }
+        ]
+      },
+      {
+        "grammar_id": "G03",
+        "logic_zh": "英文完成式用來把「先發生」與「後發生」釘在同一條時間軸上。看到 By the time + 過去式，代表在那個過去時間點以前已經完成，必須用過去完成式 had + p.p.。",
+        "mnemonic_zh": "過去的過去，一律 had 加 p.p.",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "choose",
+            "stem_en": "By the time the park ranger came back, the frame ___ already blocked the cycle track.",
+            "options": [
+              "has",
+              "had",
+              "was",
+              "is"
+            ],
+            "answerIndex": 1,
+            "why_zh": "came back 是過去式基準點，架子擋住車道發生在更早之前，屬於「過去的過去」，必須用 had blocked。"
+          },
+          {
+            "type": "fix",
+            "wrong_en": "When the officer arrived at four, volunteers already bolted the steel frame.",
+            "error_span": "already bolted",
+            "correct_en": "When the officer arrived at four, volunteers had already bolted the steel frame.",
+            "why_zh": "抵達是過去時間錨點，鎖上鐵架更早就已完成，需補上 had 形成過去完成式 had already bolted，時間先後才會清楚。"
+          }
+        ]
+      },
+      {
+        "grammar_id": "G24",
+        "logic_zh": "道地英文口語在上下文夠清楚時，常會自然省掉句首的 It / You have（如 Turns out...、Gotta move...），再配上話語標記抓聽眾注意力，聽起來遠比背課文自然。",
+        "mnemonic_zh": "語境清楚就省主詞，口語不背書",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 3
+          }
+        ],
+        "items": [
+          {
+            "type": "choose",
+            "stem_en": "___ I accidentally bought the loaf saved for Julian's supper.",
+            "options": [
+              "Turned out",
+              "Turns out",
+              "Turn out",
+              "Turning out"
+            ],
+            "answerIndex": 1,
+            "why_zh": "口語固定省略 It 的表達為 Turns out (that)...（結果原來是……），保留第三人稱單數 s。"
+          },
+          {
+            "type": "fix",
+            "wrong_en": "Crisis is sorted, I found the bakery bag behind the shelf.",
+            "error_span": "Crisis is sorted",
+            "correct_en": "Crisis sorted, I found the bakery bag behind the shelf.",
+            "why_zh": "英式輕鬆口語講「搞定、危機解除」固定省略動詞，直接丟出 Crisis sorted，加了 is 反而變得生硬像新聞稿。"
+          }
+        ]
+      }
+    ]
+  }
+}

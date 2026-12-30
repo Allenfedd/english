@@ -1,0 +1,2614 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文讀寫教練講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 深炭黑編輯部色票（預設 Dark，可一鍵切換 Light） ===== */
+:root{
+  --bg:#13161b;--surface:#1a1e25;--surface-2:#20252e;--surface-3:#161a20;
+  --ink:#e6e9ef;--muted:#9aa3b2;--subtle:#768092;--line:#2d3440;
+  --accent:#df7b4d;--accent-soft:rgba(223,123,77,.14);--accent-line:rgba(223,123,77,.45);
+  --blue:#89b4f8;--blue-bg:#1b2534;--blue-line:#2f4769;
+  --green:#5cc992;--green-bg:rgba(92,201,146,.12);
+  --amber:#f0c36d;--amber-bg:rgba(240,195,109,.16);--amber-line:rgba(240,195,109,.45);
+  --violet:#b39ddb;--violet-bg:rgba(179,157,219,.15);
+  --red:#f28b82;--red-bg:rgba(242,139,130,.12);--red-line:rgba(242,139,130,.32);
+  --code-bg:#272d38;--code-ink:#f0c36d;
+  --daily:#5cc992;--daily-bg:rgba(92,201,146,.14);
+  --toeic:#89b4f8;--toeic-bg:rgba(137,180,248,.14);
+  --ielts:#c4a7f5;--ielts-bg:rgba(196,167,245,.15);
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+  --sans:'Inter','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f1f4f8;--surface-3:#fafbfd;
+  --ink:#1b2330;--muted:#4d586a;--subtle:#6d788a;--line:#dde2ea;
+  --accent:#c85a2b;--accent-soft:rgba(200,90,43,.09);--accent-line:rgba(200,90,43,.38);
+  --blue:#1d56a8;--blue-bg:#edf3fc;--blue-line:#bfd4f2;
+  --green:#1f7a4c;--green-bg:#e8f6ee;
+  --amber:#8a5a00;--amber-bg:#fff2cc;--amber-line:#e6c25b;
+  --violet:#5d3fa0;--violet-bg:#f0ebfb;
+  --red:#b8322a;--red-bg:#fceceb;--red-line:#ebc0bd;
+  --code-bg:#eef1f6;--code-ink:#9a4c00;
+  --daily:#1f7a4c;--daily-bg:#e8f6ee;
+  --toeic:#1d56a8;--toeic-bg:#edf3fc;
+  --ielts:#5d3fa0;--ielts-bg:#f0ebfb;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+.top-accent{height:3px;background:linear-gradient(90deg,var(--accent),#f0a06b 45%,var(--blue))}
+main{max-width:52rem;margin:0 auto;padding:24px 22px 72px}
+
+/* ===== 雜誌編輯部刊頭 ===== */
+.masthead{padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.eyebrow-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 .72rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.eyebrow-row .meta-right{color:var(--muted);letter-spacing:.04em}
+h1{font-size:1.82rem;line-height:1.3;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.subtitle{font-size:.9rem;font-style:italic;color:var(--subtle);margin:0 0 16px}
+.intro-box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 16px;font-size:.88rem;color:var(--muted);line-height:1.7}
+.intro-box strong{color:var(--ink)}
+
+/* ===== 4 欄摘要儀表板表格 ===== */
+.dash-table{width:100%;border-collapse:collapse;margin:16px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:.83rem}
+.dash-table th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);font-size:.76rem;letter-spacing:.04em}
+.dash-table td{padding:9px 12px;border-right:1px solid var(--line);vertical-align:top;color:var(--muted);line-height:1.5}
+.dash-table td:last-child{border-right:0}
+.dash-table td b{color:var(--blue);font-weight:700}
+@media (max-width:600px){
+  .dash-table thead{display:none}
+  .dash-table tr{display:grid;grid-template-columns:1fr 1fr}
+  .dash-table td{border-bottom:1px solid var(--line)}
+}
+
+/* ===== 螢幕導覽與工具列（列印隱藏） ===== */
+nav.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;margin:16px 0 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toolbar a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+nav.toolbar a:hover{color:var(--ink);background:var(--surface);border-color:var(--line)}
+.tool-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.tool-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;font:600 .76rem/1.4 var(--sans);cursor:pointer;transition:all .15s}
+.tool-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tool-btn.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.tool-btn.primary{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+
+/* ===== 主動回想遮罩模式 ===== */
+body.recall-mode .maskable{
+  filter:blur(5px);
+  opacity:.42;
+  cursor:pointer;
+  transition:filter .18s, opacity .18s;
+  user-select:none;
+}
+body.recall-mode .maskable:hover{opacity:.7}
+body.recall-mode .maskable.revealed{
+  filter:none;
+  opacity:1;
+  user-select:text;
+}
+
+/* ===== 章節標題與學習分級標籤 ===== */
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:2.6rem 0 1.1rem;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:54px}
+.sec-head .part-no{font:700 .78rem/1 var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.sec-head h2{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:.01em}
+
+.tier-pill{font:700 .68rem/1.25 var(--sans);padding:2px 7px;border-radius:4px;letter-spacing:.02em}
+.tier-must{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.tier-bonus{background:var(--violet-bg);color:var(--violet);border:1px solid rgba(179,157,219,.35)}
+.tier-review{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-line)}
+
+/* ===== 畫重點與行內代碼 ===== */
+mark,.hl-w{background:var(--amber-bg);color:var(--amber);border-bottom:1.5px solid var(--amber-line);border-radius:3px;padding:0 3px;font-weight:600}
+code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-ink);padding:1px 5px;border-radius:4px}
+
+/* ===== PART 01：一體成形文法卡片 ===== */
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 14px}
+.gcard-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lv-pill{font:700 .72rem/1.3 var(--sans);padding:3px 9px;border-radius:4px;letter-spacing:.02em}
+.lv-1{background:var(--green-bg);color:var(--green);border:1px solid rgba(92,201,146,.28)}
+.lv-2{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(223,123,77,.28)}
+.lv-3{background:var(--violet-bg);color:var(--violet);border:1px solid rgba(179,157,219,.28)}
+.gcard-title{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.gcard-title .gcode{font-family:var(--mono);color:var(--muted);margin-right:4px}
+.formula-bar{font:600 .84rem/1.55 var(--mono);background:var(--blue-bg);border:1px solid var(--blue-line);color:var(--blue);border-radius:5px;padding:8px 12px;margin:0 0 11px;overflow-x:auto}
+.g-block{font-size:.9rem;color:var(--ink);margin:0 0 8px;line-height:1.7}
+.g-block strong.lbl{color:var(--muted);font-weight:700;margin-right:4px}
+.g-examples{margin:8px 0 11px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--ink)}
+.g-examples li{background:var(--surface-3);border:1px solid var(--line);border-radius:5px;padding:6px 10px;line-height:1.6}
+.g-examples li .g-ex-tag{display:inline-block;font:700 .7rem/1.25 var(--sans);color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.g-examples li .g-ex-zh{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;padding-left:2px}
+.xo-bar{background:var(--red-bg);border:1px solid var(--red-line);border-left:3px solid var(--red);border-radius:5px;padding:8px 12px;margin:10px 0;font-size:.85rem;line-height:1.65}
+.xo-row{margin:5px 0}
+.xo-row:first-child{margin-top:0}
+.xo-row:last-child{margin-bottom:0}
+.xo-row .bad{color:var(--red);text-decoration:line-through;opacity:.92}
+.xo-row .arr{color:var(--muted);margin:0 6px}
+.xo-row .good{color:var(--green);font-weight:600}
+.xo-row .blind-note{display:block;font-size:.78rem;color:var(--muted);margin-top:1px;padding-left:.4rem}
+.callout{background:var(--surface-2);border-left:3px solid var(--blue);border-radius:0 5px 5px 0;padding:8px 13px;margin:9px 0 0;font-size:.85rem;color:var(--ink);line-height:1.65}
+.callout.warn{border-left-color:var(--accent);background:var(--accent-soft)}
+.callout.gold{border-left-color:var(--amber);background:var(--amber-bg)}
+.callout.violet{border-left-color:var(--violet);background:var(--violet-bg)}
+.callout b.lbl{color:var(--blue);margin-right:4px}
+.callout.warn b.lbl{color:var(--accent)}
+.callout.gold b.lbl{color:var(--amber)}
+.callout.violet b.lbl{color:var(--violet)}
+
+/* ===== PART 02：質感雙欄單字卡片（含學習分級＋出處標籤＋詞性家族） ===== */
+.track-head{display:flex;align-items:center;gap:8px;margin:1.5rem 0 .7rem;font-size:.98rem;font-weight:700}
+.track-pill{font:700 .7rem/1.3 var(--mono);padding:2px 8px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase}
+.track-pill.daily{background:var(--daily-bg);color:var(--daily)}
+.track-pill.toeic{background:var(--toeic-bg);color:var(--toeic)}
+.track-pill.ielts{background:var(--ielts-bg);color:var(--ielts)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 10px}
+@media (max-width:640px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--blue-line);border-radius:7px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.86rem;line-height:1.6}
+.vcard.daily{border-top-color:var(--daily)}
+.vcard.toeic{border-top-color:var(--toeic)}
+.vcard.ielts{border-top-color:var(--ielts)}
+.vcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.vword-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vword{font-size:1.12rem;font-weight:700;color:var(--ink)}
+.vmeta-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vmeta{font:500 .71rem/1.3 var(--mono);color:var(--subtle)}
+.src-badge{font:600 .68rem/1.25 var(--sans);background:var(--surface-2);border:1px solid var(--line);color:var(--muted);padding:1px 6px;border-radius:999px}
+.vzh{color:var(--amber);font-weight:600;font-size:.88rem}
+.vdef{color:var(--muted);font-style:italic;font-size:.8rem;line-height:1.5}
+.vcolloc{font-size:.8rem;color:var(--muted);margin-top:2px}
+.vcolloc b{color:var(--blue);font-weight:600}
+.vfamily{font-size:.78rem;color:var(--subtle);background:var(--surface-3);border:1px solid var(--line);border-radius:4px;padding:4px 8px;margin-top:3px}
+.vfamily b{color:var(--violet);font-weight:600}
+.vex{margin-top:6px;padding-top:7px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink);line-height:1.55}
+.vex .vzh-ex{display:block;color:var(--subtle);font-size:.78rem;margin-top:2px}
+.v-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+@media (max-width:640px){.v-notes{grid-template-columns:1fr}}
+.v-notes .callout{margin:0;font-size:.82rem}
+.v-notes ul{margin:4px 0 0;padding-left:1.1rem}
+.v-notes li{margin:3px 0}
+
+/* ===== PART 03：精讀文章與方案 A 視讀斷句 ===== */
+.reading-title{font-size:1.15rem;font-weight:700;color:var(--blue);margin:2rem 0 .65rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.r-meta-bar{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:4px;padding:9px 13px;font-size:.83rem;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.r-meta-bar b{color:var(--ink)}
+
+.passage-wrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 16px}
+.passage-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.passage-bar-title{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+.passage-controls{display:flex;gap:6px;flex-wrap:wrap}
+.p-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:600 .74rem/1.35 var(--sans);cursor:pointer;transition:all .15s}
+.p-btn:hover{border-color:var(--accent);color:var(--ink)}
+.p-btn.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+
+.passage-box{padding:14px 18px}
+.passage-p{position:relative;padding-left:2.3rem;margin:0 0 14px;font-size:.95rem;line-height:1.85;color:var(--ink)}
+.passage-p:last-child{margin-bottom:0}
+.p-badge{position:absolute;left:0;top:4px;font:700 .7rem/1.3 var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:3px;padding:1px 5px}
+
+/* 視讀斷句模式樣式（方案 A 核心） */
+.chunk-sep{display:none;color:var(--accent);font-weight:700;margin:0 4px;opacity:.75}
+.passage-wrap.sight-mode .chunk-sep{display:inline}
+.passage-wrap.sight-mode .c-mod{color:var(--muted);transition:color .15s}
+.passage-wrap.sight-mode .c-core{
+  color:var(--ink);
+  font-weight:700;
+  border-bottom:1.5px solid rgba(137,180,248,.55);
+  padding-bottom:1px;
+}
+.sight-legend{display:none;padding:6px 14px;background:var(--surface-3);border-bottom:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+.passage-wrap.sight-mode .sight-legend{display:block}
+.sight-legend b{color:var(--ink);border-bottom:1.5px solid rgba(137,180,248,.55)}
+
+/* 摺疊整段自然中譯 */
+.zh-fold{border-top:1px dashed var(--line);padding:10px 18px;background:var(--surface-3);display:none}
+.passage-wrap.show-zh .zh-fold{display:block}
+.zh-fold-item{font-size:.82rem;color:var(--muted);line-height:1.65;margin:0 0 7px}
+.zh-fold-item:last-child{margin-bottom:0}
+.zh-fold-item b{font-family:var(--mono);color:var(--green);margin-right:6px;font-size:.74rem}
+
+.sub-head{font-size:.9rem;font-weight:700;color:var(--ink);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.sub-head span{color:var(--muted);font-weight:500;font-size:.8rem}
+
+/* X-Ray 拆解卡片（垂直 3 步階梯升級＋差異反白＋淡色提示） */
+.xray-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 7px 7px 0;padding:12px 15px;margin:0 0 11px;font-size:.84rem;line-height:1.65}
+.xray-quote{font-size:.94rem;font-weight:700;color:var(--ink);margin:0 0 8px;font-style:italic}
+.xray-grid{display:grid;grid-template-columns:1fr;gap:5px}
+.xray-row b.lbl{color:var(--blue);font-size:.78rem;margin-right:6px;letter-spacing:.02em}
+.xray-steps{margin:6px 0;padding:9px 12px;background:var(--surface-3);border:1px solid var(--line);border-radius:6px;font-size:.82rem}
+.xray-steps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.xray-steps-title{font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.xray-practice-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 9px;font:600 .7rem/1.35 var(--sans);cursor:pointer;transition:all .15s}
+.xray-practice-btn:hover{border-color:var(--accent);color:var(--ink)}
+.xray-practice-btn.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.xray-step-list{display:flex;flex-direction:column;gap:7px}
+.xray-step{padding:6px 10px;border-left:2px solid var(--line);background:var(--surface);border-radius:0 5px 5px 0;transition:border-color .15s}
+.xray-step.is-final{border-left-color:var(--blue);background:var(--blue-bg)}
+.xray-step-en{color:var(--ink);line-height:1.6;font-size:.84rem}
+.xray-step.is-final .xray-step-en{font-weight:600}
+.xray-step-tag{display:inline-block;font:700 .68rem/1.25 var(--mono);color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.xray-step.is-final .xray-step-tag{color:var(--blue);background:var(--surface);border-color:var(--blue-line)}
+.xray-step-en mark{background:var(--amber-bg);color:var(--amber);border-bottom:1.5px solid var(--amber-line);border-radius:3px;padding:0 3px;font-weight:600}
+.xray-step-note{margin-top:3px;font-size:.76rem;color:var(--subtle);line-height:1.5;padding-left:2px}
+.xray-upsteps{margin-top:8px;padding:7px 10px;border-top:1px dashed var(--line);background:var(--amber-bg);border-left:2.5px solid var(--amber);border-radius:0 4px 4px 0;color:var(--amber);font-size:.79rem;line-height:1.6}
+.xray-upsteps b{color:var(--amber);font-weight:700;margin-right:4px}
+.xray-steps.practice-mode .xray-step.is-hidden{display:none}
+.xray-reveal-btn{display:none;margin-top:6px;border:1px dashed var(--accent-line);background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:4px 10px;font:600 .74rem/1.4 var(--sans);cursor:pointer;width:fit-content}
+.xray-steps.practice-mode .xray-reveal-btn.show{display:inline-block}
+.xray-row{padding:3px 0;line-height:1.7}
+.xray-row.detail-box{background:var(--surface-3);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin-top:2px;font-size:.82rem}
+.xray-row.detail-box.warn{border-left:2.5px solid var(--accent)}
+.xray-egs{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.xray-eg{background:var(--green-bg);border:1px solid rgba(92,201,146,.22);border-radius:5px;padding:6px 10px;font-size:.81rem;color:var(--ink);line-height:1.6}
+.xray-eg-tag{display:inline-block;font:700 .69rem/1.25 var(--sans);color:var(--green);background:var(--surface);border:1px solid rgba(92,201,146,.35);border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.xray-eg-en mark{background:var(--amber-bg);color:var(--amber);border-bottom:1.5px solid var(--amber-line);border-radius:3px;padding:0 3px;font-weight:600}
+.xray-eg-zh{display:block;color:var(--muted);font-size:.77rem;margin-top:2px;padding-left:2px}
+.xray-eg-tip{display:block;color:var(--subtle);font-size:.75rem;margin-top:2px;padding-left:2px}
+
+/* 三欄表格（同義替換表 & 語塊升級表） */
+table.clean-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:.83rem;margin:0 0 12px}
+table.clean-table th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);font-size:.76rem}
+table.clean-table td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;color:var(--muted)}
+table.clean-table tr:last-child td{border-bottom:0}
+table.clean-table td.better{color:var(--ink);font-weight:700}
+table.clean-table td.para-tgt{color:var(--green);font-weight:600}
+
+/* 1-Minute Writing Micro-Task */
+.writing-box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:0 7px 7px 0;padding:11px 14px;margin:10px 0;font-size:.84rem;line-height:1.65}
+.writing-box .w-head{font-weight:700;color:var(--violet);margin-bottom:4px;font-size:.86rem}
+.w-compare{display:grid;grid-template-columns:1fr;gap:5px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:.81rem}
+.w-b1{color:var(--muted)}
+.w-c1{color:var(--green);font-weight:600}
+.w-tip{margin-top:3px;padding:5px 9px;background:var(--surface-3);border-radius:4px;color:var(--muted);font-size:.78rem;line-height:1.55}
+.w-tip b{color:var(--violet)}
+.prompt-samples{margin-top:7px;padding-top:7px;border-top:1px dashed var(--amber-line);display:grid;grid-template-columns:1fr;gap:5px;font-size:.82rem;line-height:1.6}
+.prompt-sample-row b{font-weight:700;margin-right:4px}
+.prompt-sample-daily{color:var(--ink)}
+.prompt-sample-daily b{color:var(--amber)}
+.prompt-sample-exam{color:var(--green)}
+.prompt-sample-exam b{color:var(--green)}
+
+/* ===== APPENDIX：附錄題庫 ===== */
+.appendix-sec{break-before:page}
+.quiz-item{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:11px 14px;margin:0 0 9px;font-size:.84rem;line-height:1.6}
+.quiz-q{font-weight:700;color:var(--ink);margin-bottom:4px}
+.quiz-opts{color:var(--muted);font-size:.81rem;margin-bottom:4px}
+.quiz-ans{color:var(--green);font-weight:700;font-size:.82rem}
+.quiz-meta{color:var(--subtle);font-size:.79rem;margin-top:2px}
+.quiz-ev{color:var(--amber);font-size:.79rem;margin-top:2px}
+
+.cloze-list{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 14px;margin:0 0 12px}
+.cloze-row{padding:7px 0;border-bottom:1px solid var(--line);font-size:.83rem;line-height:1.55}
+.cloze-row:last-child{border-bottom:0}
+.cloze-ans-line{font-size:.79rem;color:var(--green);margin-top:2px}
+.cloze-ans-line span.hint{color:var(--subtle);margin-left:8px}
+
+.footer-note{text-align:center;color:var(--subtle);font:500 .74rem/1.5 var(--mono);margin-top:2.5rem;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ===== v6.1+ 新增區塊樣式（100% 向下相容舊 JSON） ===== */
+.review-banner{margin:12px 0 0;padding:8px 13px;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:5px;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.review-banner b{color:var(--amber)}
+.review-chip{font:600 .76rem/1.3 var(--mono);background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:2px 8px;border-radius:999px}
+.vupgrade{font-size:.77rem;color:var(--green);background:var(--green-bg);border:1px solid rgba(92,201,146,.28);border-radius:4px;padding:3px 8px;margin-top:3px}
+.vconf{margin-top:5px;padding:6px 9px;background:var(--surface-3);border:1px solid var(--line);border-left:2.5px solid var(--accent);border-radius:4px;font-size:.78rem;line-height:1.55}
+.vconf .bad{color:var(--red);text-decoration:line-through}
+.vconf .good{color:var(--green);font-weight:600}
+.xray-order{margin-top:6px;padding:6px 10px;background:var(--violet-bg);border-left:2.5px solid var(--violet);border-radius:0 5px 5px 0;font-size:.8rem;color:var(--ink);line-height:1.6}
+.xray-order b{color:var(--violet);margin-right:4px}
+.recall-box{background:var(--surface);border:1px dashed var(--blue-line);border-left:3px solid var(--blue);border-radius:0 7px 7px 0;padding:11px 14px;margin:12px 0;font-size:.84rem;line-height:1.65}
+.recall-box .r-head{font-weight:700;color:var(--blue);margin-bottom:6px;font-size:.86rem}
+.recall-item{padding:7px 0;border-bottom:1px dashed var(--line)}
+.recall-item:last-child{border-bottom:0;padding-bottom:0}
+.recall-scaffold{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:3px 0}
+.recall-item details summary{cursor:pointer;color:var(--accent);font-size:.78rem;font-weight:600;margin-top:3px}
+.recall-ans{margin-top:4px;color:var(--green);font-weight:600}
+.recall-chunks{margin-top:3px;display:flex;flex-wrap:wrap;gap:5px}
+.further-input{margin:10px 0;padding:8px 13px;background:var(--blue-bg);border:1px solid var(--blue-line);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;font-size:.82rem;color:var(--ink)}
+.doc-block{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.doc-block:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.doc-label{display:inline-block;font:700 .74rem/1.3 var(--mono);color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:4px;padding:2px 8px;margin-bottom:8px}
+
+/* ===== 週末長篇減壓鷹架：防卡詞彙 blockerGloss ＋ 輕量純拆骨 microXray ===== */
+mark.bg-hl{background:var(--violet-bg);color:var(--violet);border-bottom:1.5px dotted var(--violet);border-radius:2px;padding:0 2px;font-weight:500;cursor:help;transition:background .15s,color .15s,border-color .15s}
+body:not(.show-inline-bg) mark.bg-hl{background:transparent;color:inherit;border-bottom:none;padding:0;font-weight:inherit;cursor:inherit}
+.blocker-panel{display:none;border-top:1px dashed var(--line);padding:12px 16px;background:var(--surface-3)}
+.passage-wrap.show-blockers .blocker-panel{display:block}
+.blocker-panel-head{font-size:.76rem;font-weight:700;color:var(--violet);margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.blocker-panel-head span{color:var(--subtle);font-weight:400}
+.blocker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.blocker-grid{grid-template-columns:1fr}}
+.blocker-card{background:var(--surface);border:1px solid var(--line);border-left:2.5px solid var(--violet);border-radius:5px;padding:7px 10px;font-size:.79rem;line-height:1.55}
+.blocker-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.blocker-word{font-weight:700;color:var(--ink);font-size:.86rem}
+.blocker-meta{font:500 .69rem/1.3 var(--mono);color:var(--subtle)}
+.blocker-cefr{font:700 .66rem/1.2 var(--mono);background:var(--violet-bg);color:var(--violet);padding:1px 5px;border-radius:3px}
+.blocker-zh{color:var(--amber);font-weight:600}
+.blocker-why{color:var(--muted);font-size:.74rem;margin-top:1px}
+
+.micro-xray-wrap{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 7px 7px 0;padding:12px 15px;margin:14px 0 12px;font-size:.83rem;line-height:1.65}
+.micro-xray-head{font-size:.9rem;font-weight:700;color:var(--green);margin:0 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.micro-xray-head span{color:var(--muted);font-weight:500;font-size:.78rem}
+.micro-xray-item{background:var(--surface-3);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 10px}
+.micro-xray-item:last-child{margin-bottom:0}
+.mx-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.mx-p{font:700 .7rem/1.25 var(--mono);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:3px;padding:1px 6px}
+.mx-tag{font:600 .71rem/1.25 var(--sans);background:var(--green-bg);color:var(--green);border:1px solid rgba(92,201,146,.32);border-radius:3px;padding:1px 7px}
+.mx-sent{font-size:.88rem;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.6}
+.mx-trunk{font-size:.81rem;color:var(--ink);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:4px;padding:5px 9px;margin:0 0 7px}
+.mx-trunk b.lbl{color:var(--blue);margin-right:6px}
+.mx-layers{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.mx-layer{background:var(--surface);border:1px solid var(--line);border-left:2.5px solid var(--violet);border-radius:0 5px 5px 0;padding:6px 10px}
+.mx-layer-step{font:700 .72rem/1.3 var(--sans);color:var(--violet);margin-bottom:2px}
+.mx-layer-en{color:var(--ink);font-size:.82rem;line-height:1.55}
+.mx-layer-en span.dim{color:var(--subtle)}
+.mx-layer-note{color:var(--muted);font-size:.76rem;margin-top:2px;line-height:1.5}
+.mx-tutor{background:var(--amber-bg);border-left:2.5px solid var(--amber);border-radius:0 4px 4px 0;padding:6px 10px;margin:7px 0 6px;color:var(--ink);font-size:.79rem;line-height:1.6}
+.mx-zh{color:var(--muted);font-size:.8rem;padding-top:5px;border-top:1px dashed var(--line)}
+.mx-zh b{color:var(--green);margin-right:5px}
+
+/* ===== MS Edge 導讀淨化模式 ===== */
+.sr-prefix{display:none;font-weight:700}
+body.edge-mode .sym-hide,
+body.edge-mode .chunk-sep,
+body.edge-mode .tier-pill,
+body.edge-mode .passage-controls,
+body.edge-mode .xray-practice-btn,
+body.edge-mode .xray-reveal-btn{display:none!important}
+body.edge-mode .sr-prefix{display:inline!important}
+body.edge-mode .zh-fold{display:block!important}
+
+body.edge-mode .gcard.drill-quiz .g-ex-en,
+body.edge-mode .gcard.drill-quiz .xo-row .good{filter:none!important;opacity:1!important}
+body.edge-mode .reading-tabs,
+body.edge-mode .g-quiz-btn{display:none!important}
+body.edge-mode .reading-block.is-hidden{display:block!important}
+
+/* ===== 教練開場・互動升級樣式 ===== */
+.weapons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 6px}
+.weapon-card{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2)}
+.weapon-card.w-1{border-top:3px solid var(--blue)}
+.weapon-card.w-2{border-top:3px solid var(--accent)}
+.weapon-card.w-3{border-top:3px solid var(--gold,#d97706)}
+.weapon-label{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:4px}
+.weapon-main{font-size:.86rem;font-weight:600;line-height:1.45}
+.weapon-tip{font-size:.76rem;color:var(--muted);margin-top:4px;line-height:1.45}
+.route-card{margin:10px 0;padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-size:.82rem;line-height:1.55}
+.route-card b{color:var(--gold,#d97706)}
+.gcard-head{justify-content:space-between}
+.gcard-head-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g-quiz-btn{font-size:.74rem;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;font-weight:600}
+.g-quiz-btn.on{border-color:var(--blue);color:var(--blue);background:var(--surface-3)}
+.gcard.drill-quiz .g-ex-en:not(.peeked),
+.gcard.drill-quiz .xo-row .good:not(.peeked){filter:blur(5px);opacity:.38;cursor:pointer;user-select:none}
+.reading-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.reading-tab-btn{font-size:.78rem;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;font-weight:600}
+.reading-tab-btn.active{border-color:var(--blue);background:var(--blue);color:#fff}
+.reading-block.is-hidden{display:none}
+.upgrade-reg{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:.68rem;font-weight:700;background:var(--surface-3);color:var(--muted);border:1px solid var(--line);vertical-align:middle}
+.upgrade-pitfall{margin-top:4px;font-size:.76rem;color:var(--accent)}
+.writing-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.writing-chip{font-size:.76rem;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface-3);font-weight:600}
+.quiz-ans-details{margin-top:6px}
+.quiz-ans-details summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--blue);display:inline-block;padding:2px 0}
+.quiz-ans-details[open] summary{margin-bottom:4px;color:var(--muted)}
+.rw-checklist-card{margin-top:16px;padding:12px 15px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2)}
+.rw-checklist-ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.83rem}
+.rw-checklist-ul li{display:flex;align-items:flex-start;gap:8px}
+.rw-checklist-ul input{margin-top:3px;accent-color:var(--blue)}
+
+/* ===== 列印保護 ===== */
+@media print{
+  @page{size:A4;margin:11mm 11mm 13mm}
+  nav.toolbar,.tool-actions,.passage-controls,.xray-practice-btn,.xray-reveal-btn,.reading-tabs,.g-quiz-btn{display:none!important}
+  body.recall-mode .maskable{filter:none!important;opacity:1!important}
+  .gcard.drill-quiz .g-ex-en,.gcard.drill-quiz .xo-row .good{filter:none!important;opacity:1!important}
+  .reading-block.is-hidden{display:block!important}
+  .xray-steps.practice-mode .xray-step.is-hidden{display:block!important}
+  .zh-fold{display:block!important}
+  html,body{font-size:9.2pt;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .top-accent{height:2px}
+  main{max-width:none;padding:0 2px 6px}
+  .gcard,.vcard,.xray-card,.quiz-item,.passage-wrap,.writing-box,.recall-box,.micro-xray-item,.mx-layer,.blocker-card,table.clean-table tr,.callout,.xo-bar,.cloze-row,.xray-step,.weapon-card,.rw-checklist-card{break-inside:avoid}
+  .sec-head,.track-head,.reading-title,.sub-head{break-after:avoid}
+  .appendix-sec{break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="top-accent"></div>
+<main id="app"></main>
+
+<!-- ★ 腳本只替換下方 script#data 標籤內的佔位符，勿修改其他 HTML/CSS/JS -->
+<script type="application/json" id="data">
+{
+  "title": "英文讀寫教練講義（高階精編版）",
+  "date": "2026-12-30",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日採全聯網真實新聞改編（埃及丹德拉泥磚建築群 × AI 算力基建兩極化），涵蓋 4 條核心文法、6 個實戰單字、2 篇精讀（6 句 3 步 X-Ray 拆解）與完整 NotebookLM 週考題庫。",
+  "reviewWordsBanner": [
+    "overlap",
+    "spontaneous",
+    "tactful",
+    "congested",
+    "concede",
+    "standoff",
+    "ballpark"
+  ],
+  "topWeapons": [
+    {
+      "label": "G26 同位語",
+      "content": "a complex, <mark>a sprawling quarter</mark> built for daily life",
+      "tip": "用逗號直接貼標籤，別硬塞 it was 變逗號黏連錯句。"
+    },
+    {
+      "label": "G01 受詞補語",
+      "content": "<mark>left enterprise buyers facing</mark> tougher scrutiny",
+      "tip": "交代策略造成的後續狀態，比寫 caused...to face 更俐落。"
+    },
+    {
+      "label": "避坑搭配",
+      "content": "✗ fight for time → ✓ <mark>buy time</mark> to protect",
+      "tip": "表達先做緩衝措施來爭取時間，固定用 buy time。"
+    }
+  ],
+  "dailyRoute": "PART 01 掃過 G26/G01 口訣 → PART 03 精讀 R1+R2（開視讀斷句）＋完成 2 句 X-Ray 回想 → 附錄刷 6 題閱讀＋6 題克漏字。",
+  "grammar": [
+    {
+      "code": "G01",
+      "name": "五大基本骨架與受詞補語",
+      "tier": "★必學",
+      "level": "B1–B2",
+      "formula": "S + keep/make/leave + O + OC (adj. / V-ing / V)",
+      "logic": "英文的五大基本句型常靠受詞補語（S + V + O + OC）一口氣交代「誰讓某事物變成什麼狀態」，像 keep + O + V-ing、leave + O + adj.，省去冗長連接詞。 特別在財經與科技報導裡，這類結構能精準表達『某個動作造成受詞陷入某種狀態』，句構簡潔又有力。",
+      "whyNeed": "避免用冗長的 because / and 連寫碎句，直接把因果與狀態變化釘進同一個句子。",
+      "whyImportant": "多益與雅思寫作常考受詞補語的詞性搭配（形容詞／分詞／原形動詞），也是閱讀長難句抓主幹的關鍵。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "Leaving the window open <mark>kept the kitchen cool</mark> all afternoon.",
+          "zh": "開著窗戶讓廚房整個下午都保持涼爽。"
+        },
+        {
+          "scene": "職場",
+          "en": "Unexpected server outages <mark>left the support team scrambling</mark> for backup notes.",
+          "zh": "突發的伺服器當機讓支援團隊手忙腳亂地找備援紀錄。"
+        },
+        {
+          "scene": "學術",
+          "en": "Heavy debt loads <mark>made rapid expansion look riskier</mark> to cautious analysts.",
+          "zh": "沉重的債務負擔讓謹慎的分析師覺得快速擴張風險更高。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Every delayed quarter made pausing to look even riskier.",
+          "right": "Every delayed quarter made pausing look even riskier.",
+          "blindspot": "主動使役句 make + 受詞 後面固定接原形動詞，不可手滑多加 to。"
+        },
+        {
+          "wrong": "Cloud builders worked overnight to keep the server halls to run.",
+          "right": "Cloud builders worked overnight to keep the server halls running.",
+          "blindspot": "keep + 受詞 + 持續進行動作，受詞補語必須用 V-ing（running）。"
+        }
+      ],
+      "blind": "台灣學習者常在 make + O + V 後面誤加 to，或在 leave + O + adj. 處多塞一個 become。",
+      "mnemonic": "keep 接進行，make 接原形",
+      "compareWith": "精讀 R2 p2：「massive data-centre expansion left enterprise buyers facing much tougher scrutiny」"
+    },
+    {
+      "code": "G03",
+      "name": "完成式時間軸 (have/had + p.p.)",
+      "tier": "★必學",
+      "level": "B1–B2",
+      "formula": "By the time + S + V-ed, S + had already + p.p.",
+      "logic": "英文完成式用來把「先發生」與「後發生」釘在同一條時間軸上。看到 By the time + 過去式，代表在那個過去時間點以前已經完成，必須用過去完成式 had + p.p.。 只要句中存在兩個先後不同的過去事件，把較早發生的動作往左推到 had + p.p.，讀者或聽眾就不會搞混時間順序。",
+      "whyNeed": "講職場事故報告、時程延誤或法律責任時，必須精準區分『誰先發生、誰後到場』。",
+      "whyImportant": "是精聽 Part 3 與文法 Part 5 的常見考點，用來檢驗能否辨識過去時間錨點。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "When I reached the bakery, they <mark>had already sold</mark> the last warm loaf.",
+          "zh": "我到麵包店的時候，他們早就把最後一條熱麵包賣光了。"
+        },
+        {
+          "scene": "職場",
+          "en": "By the time the client replied, our team <mark>had drafted</mark> two backup quotes.",
+          "zh": "等客戶回覆時，我們團隊早已經擬好兩份備案報價了。"
+        },
+        {
+          "scene": "學術",
+          "en": "Before the canal reopened, local traders <mark>had relied</mark> on narrow mountain roads.",
+          "zh": "在運河重開之前，當地商人一直仰賴狹窄的山路。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "When the officer arrived at four, volunteers already bolted the steel frame.",
+          "right": "When the officer arrived at four, volunteers had already bolted the steel frame.",
+          "blindspot": "抵達是過去基準點，更早完成的動作需補上 had 形成過去完成式。"
+        },
+        {
+          "wrong": "By the time the ranger came back, the frame has blocked half the track.",
+          "right": "By the time the ranger came back, the frame had blocked half the track.",
+          "blindspot": "主句基準點 came back 是過去式，不可錯配現在完成式 has。"
+        }
+      ],
+      "blind": "看到 already 就反射用現在完成式，忽略句子裡其實有過去式動詞（arrived / came back）當時間錨點。",
+      "mnemonic": "過去的過去，一律 had 加 p.p.",
+      "compareWith": "精聽 L1 s3：「By the time the park ranger came back at four, our frame had blocked half the cycle track as well.」"
+    },
+    {
+      "code": "G24",
+      "name": "口語自然省略與話語標記",
+      "tier": "☆加分",
+      "level": "B1–B2",
+      "formula": "[It] Turns out... / [You've] Gotta V / Crisis sorted",
+      "logic": "道地英文口語在上下文夠清楚時，常會自然省掉句首的 It / You have（如 Turns out...、Gotta move...），再配上話語標記抓聽眾注意力，聽起來遠比背課文自然。 聽懂這些省略式能讓英美雙口音的對戲突然變清晰，自己開口時也更不像在唸書面稿。",
+      "whyNeed": "母語者在日常對話中很少每句都把主詞和助動詞唸滿，知道省略規則才不會漏聽關鍵轉折。",
+      "whyImportant": "區分『正式寫作完整句』與『自然口語省略句』的語域邊界，避免在雅思作文誤用口語縮略。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "<mark>Turns out</mark> the corner shop closes at six on Saturdays, not seven.",
+          "zh": "結果那間街角老店週六六點就關門了，不是七點。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Gotta wrap up</mark> this inventory check before the delivery truck arrives.",
+          "zh": "得在貨車抵達前把這次盤點收尾掉。"
+        },
+        {
+          "scene": "學術",
+          "en": "Note the contrast: spoken <mark>Fair enough</mark> becomes I acknowledge your point in formal essays.",
+          "zh": "留意語域對比：口語的 Fair enough 在正式論文會改寫成 I acknowledge your point。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "Crisis is sorted, I found the receipt inside my coat.",
+          "right": "Crisis sorted, I found the receipt inside my coat.",
+          "blindspot": "輕鬆口語說「搞定、危機解除」固定省去 be 動詞，直接丟出 Crisis sorted。"
+        },
+        {
+          "wrong": "Turned out I accidentally bought your supper.",
+          "right": "Turns out I accidentally bought your supper.",
+          "blindspot": "指當下揭曉的事實時，固定省略 It 的現在式說法是 Turns out (that)...。"
+        }
+      ],
+      "blind": "把口語固定省略硬補回 be 動詞（如 Fair is enough）會顯得非常不自然；反之在正式信件不可直接丟 Gotta。",
+      "mnemonic": "語境清楚就省主詞，口語不背書",
+      "compareWith": "精聽 L2 s4：「Turns out I just bought your own dinner, didn't I?」"
+    },
+    {
+      "code": "G26",
+      "name": "同位語與同位語子句",
+      "tier": "★必學",
+      "level": "B2–C1",
+      "formula": "N, a + adj. + N｜The fact that + S + V",
+      "logic": "英文敘事不愛連寫兩句短句重複主詞，而是用逗號＋同位語名詞片語直接幫前面的人事物貼標籤；想把整件事情打包當主詞時，則套上 the fact that + 完整子句。 不論是考古特寫還是短劇自嘲，只要把背景資訊貼成名詞標籤，就能大幅減少主詞重複與句子碎裂。",
+      "whyNeed": "寫出緊湊且具資訊密度的長句，同時避免中文直譯常見的逗號黏連錯句。",
+      "whyImportant": "新聞報導、評論文章與高分口說極常出現，能精準區分同位語與一般完整句。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "en": "I grabbed the last seat near the oven, <mark>a warm spot</mark> out of the wind.",
+          "zh": "我搶到烤爐旁的最後一個位子，一個吹不到風的溫暖角落。"
+        },
+        {
+          "scene": "職場",
+          "en": "The firm introduced a quarterly review, <mark>a strict safeguard</mark> against runaway budgets.",
+          "zh": "公司導入季度審查，一項防範預算失控的嚴格護欄。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>The fact that pottery layers overlapped</mark> suggests centuries of continuous use.",
+          "zh": "陶層重疊這件事顯示該處歷經了數世紀的連續使用。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "wrong": "They found a mudbrick complex, it was a sprawling quarter built for daily life.",
+          "right": "They found a mudbrick complex, a sprawling quarter built for daily life.",
+          "blindspot": "逗號不能黏接兩個獨立完整句（comma splice）；拿掉 it was 留下名詞片語當同位語才正確。"
+        },
+        {
+          "wrong": "Ordinary service rooms survived near the temple forces historians to rethink the town.",
+          "right": "The fact that ordinary service rooms survived near the temple forces historians to rethink the town.",
+          "blindspot": "整件事當主詞時不可省略外殼，需加上 The fact that 打包成名詞片語。"
+        }
+      ],
+      "blind": "一秒驗證法：試著遮住逗號後那段名詞標籤，主幹仍完整通順就是同位語；絕不能在裡面硬塞 it is / it was。",
+      "mnemonic": "逗號貼標籤，整句加 fact that",
+      "compareWith": "精讀 R1 p3：「The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink...」／微短劇 D1 turn 2"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常與歷史空間高頻",
+      "words": [
+        {
+          "word": "sprawling",
+          "tier": "★必學",
+          "meta": "adj. · B2 · 通用",
+          "sourceTag": "📖 精讀 R1",
+          "zh": "綿延廣闊的、攤開延伸的",
+          "def": "形容建築群、城區或公園範圍廣大且向四周自然延伸。",
+          "colloc": "a sprawling complex / city",
+          "syn": "vast / expansive（但 sprawling 更強調橫向攤開）",
+          "family": [
+            "sprawl (v./n.) 伸展／無序擴張",
+            "urban sprawl 都市蔓延",
+            "a sprawling complex 龐大建築群"
+          ],
+          "ex": "The museum sits inside a <mark>sprawling</mark> park along the riverfront.",
+          "exZh": "博物館坐落在河畔一座綿延廣闊的公園裡。",
+          "upgradeFrom": "very big and wide",
+          "confusables": [
+            {
+              "word": "cramped",
+              "diff_zh": "sprawling 是範圍廣大四處延伸；cramped 是狹窄擁擠，兩者語義相反。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "backfill",
+          "tier": "☆加分",
+          "meta": "v. · B2 · 正式",
+          "sourceTag": "📖 精讀 R1",
+          "zh": "重新回填（坑洞／遺址）",
+          "def": "在考古或工程現場，把先前挖開的溝渠或脆弱區段重新填土保護。",
+          "colloc": "backfill a section / trench",
+          "syn": "refill（工程考古語境仍以 backfill 最精準）",
+          "family": [
+            "backfill a trench 回填溝渠",
+            "backfill a role（職場引申）補上職缺",
+            "backfill vulnerable sections 回填脆弱區段"
+          ],
+          "ex": "Crews <mark>backfilled</mark> the trench before the weekend storm arrived.",
+          "exZh": "工班在週末暴風雨來臨前就把溝渠回填了。",
+          "upgradeFrom": "put dirt back in"
+        }
+      ],
+      "pitfalls": [
+        "✗ a very sprawl city → ✓ a sprawling city（形容詞字尾要加 -ing）",
+        "✗ fill back the fragile room → ✓ backfill the vulnerable section（固定合寫單一動詞 backfill）"
+      ],
+      "nuances": [
+        "sprawling（廣大四處攤開）vs. cramped（狹窄擁擠，常見於形容租屋或走道）。",
+        "backfill（原指填土回填）vs. replenish（指補充庫存或補給品）。"
+      ]
+    },
+    {
+      "track": "TOEIC｜職場與消費金融核心",
+      "words": [
+        {
+          "word": "instalment",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "🎭 微短劇 D1",
+          "zh": "分期付款（每期款項）",
+          "def": "將一筆較大款項拆成多期定額償還的單期付款（美式常拼 installment）。",
+          "colloc": "pay in instalments",
+          "syn": "split payment（口語近似）",
+          "family": [
+            "pay in instalments 分期付款",
+            "monthly instalment 每月期款",
+            "final instalment 最後一期款"
+          ],
+          "ex": "She paid off the laptop in four monthly <mark>instalments</mark>.",
+          "exZh": "她把這台筆電分四個月分期付清。",
+          "upgradeFrom": "part of the bill",
+          "confusables": [
+            {
+              "word": "deposit",
+              "diff_zh": "instalment 是分期支付的一期期款項；deposit 是下訂先押的訂金或押金。",
+              "wrong_en": "We paid the entire bike in four monthly deposits.",
+              "right_en": "We paid the entire bike in four monthly instalments."
+            }
+          ]
+        },
+        {
+          "word": "overdraft",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "🎭 微短劇 D1",
+          "zh": "銀行帳戶透支",
+          "def": "銀行帳戶扣款超過現有餘額所產生的透支狀態或額度。",
+          "colloc": "overdraft fee / risk",
+          "syn": "negative balance（語域較白話）",
+          "family": [
+            "overdraft fee 透支手續費",
+            "overdraft protection 透支保護",
+            "slip into overdraft 陷入透支"
+          ],
+          "ex": "Auto-billing pushed her checking account into an <mark>overdraft</mark>.",
+          "exZh": "自動扣款讓她的支票帳戶陷入透支。",
+          "upgradeFrom": "minus money in bank"
+        }
+      ],
+      "pitfalls": [
+        "✗ pay the bike in four deposits → ✓ pay the bike in four monthly instalments（deposit 是訂金／押金，不是分期期款）",
+        "✗ my bank is overdraft → ✓ my account is in overdraft / overdrawn（描述帳戶狀態要加 in 或用形容詞 overdrawn）"
+      ],
+      "nuances": [
+        "instalment（英式拼法，分期每一期）vs. installment（美式拼法，意思完全相同）。",
+        "overdraft（銀行扣款超出餘額）vs. loan（事先約定的借款）。"
+      ]
+    },
+    {
+      "track": "IELTS｜商業分析與評論加分",
+      "words": [
+        {
+          "word": "scrutiny",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 精讀 R2",
+          "zh": "嚴格檢視、仔細審查",
+          "def": "來自股東、分析師或監管機關極度嚴格且細緻的審查與檢視。",
+          "colloc": "face tough scrutiny",
+          "syn": "close examination",
+          "family": [
+            "face tough scrutiny 面臨嚴厲檢視",
+            "under scrutiny 受到密切關注",
+            "scrutinize (v.) 細查"
+          ],
+          "ex": "The sudden budget jump drew tough <mark>scrutiny</mark> from board members.",
+          "exZh": "預算突然暴增引來董事們的嚴格檢視。",
+          "upgradeFrom": "very careful checking",
+          "confusables": [
+            {
+              "word": "glance",
+              "diff_zh": "scrutiny 是放大鏡般逐項細查；glance 只是快速掃一眼。",
+              "wrong_en": "Investors gave the debt report a quick scrutiny in one second.",
+              "right_en": "Investors gave the debt report a quick glance in one second."
+            }
+          ]
+        },
+        {
+          "word": "outlay",
+          "tier": "☆加分",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "📖 精讀 R2",
+          "zh": "前期支出、資本投入",
+          "def": "為啟動專案或購置設備而先投入的大筆前期資金。",
+          "colloc": "upfront / initial outlay",
+          "syn": "initial expenditure / capital spending",
+          "family": [
+            "upfront outlay 前期投入",
+            "heavy capital outlay 鉅額資本支出",
+            "justify the outlay 證明投入值得"
+          ],
+          "ex": "The initial <mark>outlay</mark> for solar panels paid off within four years.",
+          "exZh": "太陽能板的前期投入在四年內就回本了。",
+          "upgradeFrom": "big money spent first",
+          "confusables": [
+            {
+              "word": "income",
+              "diff_zh": "outlay 是先砸出去的支出；income 是賺進來的收入，方向相反。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "✗ give the report a quick scrutiny → ✓ give the report a quick glance（scrutiny 必須是細查，不能配 quick）",
+        "✗ earn a large outlay → ✓ recover / justify a large outlay（outlay 是支出不是收入）"
+      ],
+      "nuances": [
+        "scrutiny（放大鏡般嚴格審查）vs. glance（快速掃一眼）。",
+        "outlay（先砸出去的資本投入）vs. overhead（日常維持營運的固定開銷，如租金水電）。"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "R1",
+      "title": "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+      "meta": [
+        "軌跡：DAILY ｜ 程度：B1",
+        "建議閱讀時間：10 分鐘",
+        "核心文法：G26",
+        "複習舊字：overlap, spontaneous"
+      ],
+      "structureFormula": "考古新發現（反差預期）→ 多朝代重疊證據 → 打破單一神廟視角 → 泥磚脆弱與回填止損",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "二零二六年十二月下旬，在埃及丹德拉教區附近挖掘的考古團隊宣布發現一座古老泥磚建築群，一個專供日常生活與社區服務使用的廣大區域。幾十年來，遊客認識這裡多半只停留在石造神廟大廳與天文浮雕天花板，這些景觀吸引了來自尼羅河谷各地的旅人。真正讓團隊意外的不是什麼皇室陵墓，而是一排排與宗教生活息息相關的實用工作間。",
+          "sentences": [
+            {
+              "chunks": [
+                "In late December 2026,",
+                "archaeologists working near the Diocese of Dendera in Egypt",
+                "announced the discovery of an ancient mudbrick complex,",
+                "a sprawling quarter",
+                "built for everyday living and local services."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "For decades, visitors mostly knew the site",
+                "for its famous stone temple halls",
+                "and carved astronomical ceilings",
+                "that drew travellers from across the Nile valley."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "What surprised the field crew",
+                "was not a single royal tomb,",
+                "but clusters of practical workrooms",
+                "linked closely to religious life."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "現場的陶片與牆基顯示，古埃及、希臘與羅馬時期的活動痕跡在此清楚重疊，證明當地人世世代代都在沿用同一片土地。這個街區並不是照單一死板藍圖蓋出來的；隨著當地家庭與教會幫手的需求變化，空間是不斷靠臨時修補慢慢演變的。儲藏區就緊鄰樸素的居住房間，這種務實的配置徹底模糊了日常工作與宗教信仰的界線。",
+          "sentences": [
+            {
+              "chunks": [
+                "Pottery fragments and foundation walls revealed",
+                "a clear overlap",
+                "across Egyptian, Greek, and Roman periods,",
+                "showing that residents kept reusing the same plots."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "The site did not grow from one rigid blueprint;",
+                "instead, rooms shifted through spontaneous repairs",
+                "as local families and church helpers needed space."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Storage areas stood beside simple residential rooms,",
+                "a practical layout",
+                "that blurred the line between work and worship."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "過去學界多半把丹德拉當成專屬於朝聖者與祭司的肅穆儀式遺址。考古學家強調，接下來的發掘季需要耐心與穩定的經費支持。這些普通的服務建築竟然就貼著聖地保存下來，迫使歷史學家重新思考當年這座城鎮究竟是如何維持經濟運作的。不過，在乾燥沙土下安穩埋藏了數個世紀的脆弱日曬泥磚，一旦暴露在沙漠風沙和濕氣下很快就會剝落崩解。",
+          "sentences": [
+            {
+              "chunks": [
+                "Early assumptions had treated Dendera mainly",
+                "as a silent, ceremonial monument for pilgrims and priests."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Archaeologists stress that future seasons will take patience and steady funding."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "The fact that ordinary service buildings",
+                "survived so close to sacred ground",
+                "forces historians to rethink how the town funded itself."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Still, fragile sun-dried bricks",
+                "crumble rapidly once exposed to desert wind and moisture",
+                "after lying safely buried beneath dry sand for centuries."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "由於一次全面開挖會讓脆弱的灰泥層與彩繪標記受損，保存團隊決定先記錄關鍵房間，並在冬季降雨前把易碎區段重新回填保護。雖然這種折衷讓遊客暫時看不到全貌，但卻替遺址爭取時間保護脆弱遺骸，並規劃穩固的遮蔽設施以便後續深入研究。",
+          "sentences": [
+            {
+              "chunks": [
+                "Because excavating every wall at once",
+                "would risk losing delicate plaster layers and painted markings,",
+                "conservation teams chose to document key rooms first",
+                "and backfill vulnerable sections before winter rains arrive."
+              ],
+              "core_idx": [
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "That compromise keeps tourists from seeing everything immediately,",
+                "yet it buys time to protect the fragile remains",
+                "and plan sturdy shelters for deeper study in the seasons ahead."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "In late December 2026, archaeologists working near the Diocese of Dendera in Egypt announced the discovery of an ancient mudbrick complex, a sprawling quarter built for everyday living and local services.",
+          "formula": "S + announced the discovery of N, a + adj. + N + built for...",
+          "trunk": "<b>Archaeologists announced the discovery of an ancient mudbrick complex.</b>",
+          "blocks": [
+            "In late December 2026,",
+            "archaeologists working near the Diocese of Dendera in Egypt",
+            "announced the discovery of an ancient mudbrick complex,",
+            "a sprawling quarter",
+            "built for everyday living and local services."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Archaeologists announced an ancient mudbrick complex. People built that large quarter for everyday living and local services.",
+            "Step 2｜進階句：Archaeologists announced the discovery of an ancient mudbrick complex, <mark>which was a sprawling quarter</mark> built for everyday living and local services.",
+            "Step 3｜高階完整版：In late December 2026, archaeologists working near the Diocese of Dendera in Egypt announced the discovery of an ancient mudbrick complex, <mark>a sprawling quarter built for everyday living and local services</mark>."
+          ],
+          "stepNotes": [
+            "兩句拆成獨立短句，complex 與 large quarter 重複指稱同一對象。",
+            "用 which was 非限定關代合併句子，減少重複並建立主從關係。",
+            "省掉 which was 壓成同位語名詞片語，資訊密度與新聞質感大幅拉升。"
+          ],
+          "upgradeSteps": [
+            "① 先用 which 非限定關代把兩句短句串起來，減少主詞重複。",
+            "② 再省掉 which was，直接壓成同位語 a sprawling quarter，句尾俐落又具新聞報導感。"
+          ],
+          "wordOrderRestore": "先看主句「考古團隊宣布發現泥磚建築群」，逗號後再貼標籤「專供日常生活的廣大區域」。",
+          "logic": "新聞首段常需要一句話同時交代「發現什麼」跟「它的規模與用途」；用逗號＋同位語名詞片語直接附掛說明，資訊緊湊不拖泥帶水。",
+          "avoid": "台灣人常寫成 complex, it was a sprawling quarter（逗號黏連兩完整句是大忌）；記得拿掉 it was，只留名詞片語當同位語才道地合法。",
+          "blind": "a sprawling quarter 是 complex 的同位語；built for... 是過去分詞後位修飾 quarter，表「被建造來作為……」。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>City planners reopened the riverside market, a historic hall built for local growers.</mark>",
+              "zh": "城市規劃團隊重開了河岸市場，一座為當地農戶建造的歷史大廳。",
+              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+            },
+            {
+              "tag": "補充｜職場/生活",
+              "en": "<mark>Researchers mapped a buried canal, a narrow channel carved for summer irrigation.</mark>",
+              "zh": "研究人員測繪出一條埋藏的運河，一條為夏季灌溉開鑿的窄水道。",
+              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+            }
+          ]
+        },
+        {
+          "sentence": "Storage areas stood beside simple residential rooms, a practical layout that blurred the line between work and worship.",
+          "formula": "S + V + O, a + adj. + N + that + V...",
+          "trunk": "<b>Storage areas stood beside simple residential rooms.</b>",
+          "blocks": [
+            "Storage areas stood beside simple residential rooms,",
+            "a practical layout",
+            "that blurred the line between work and worship."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Storage areas stood beside simple residential rooms. This practical layout blurred the line between work and worship.",
+            "Step 2｜進階句：Storage areas stood beside simple residential rooms, <mark>which was a practical layout</mark> that blurred the line between work and worship.",
+            "Step 3｜高階完整版：Storage areas stood beside simple residential rooms, <mark>a practical layout that blurred the line between work and worship</mark>."
+          ],
+          "stepNotes": [
+            "把空間描述和作者評論拆成兩句，讀起來略顯停頓。",
+            "透過 which was 併成單一句，明確指向前面整個格局。",
+            "省略 which was 改用同位語＋that 子句，一口氣拋出觀察洞見。"
+          ],
+          "upgradeSteps": [
+            "① 先將評價格局的第二句用 which 併入前句。",
+            "② 再省掉 which was 壓成同位語 a practical layout，接著用 that 帶出「模糊工作與信仰界線」的核心洞見。"
+          ],
+          "wordOrderRestore": "先讀具體空間「儲藏區貼著起居室」，再接作者評論「一個模糊工作與信仰界線的務實配置」。",
+          "logic": "這種「具體事實，＋評價標籤＋that 解釋影響」是雜誌特寫最常用的句型，讀者一秒就懂為什麼這個空間配置值得寫。",
+          "avoid": "別直譯成 that made work and worship look the same；用 blur the line between A and B 搭配同位語，學術與人文質感立刻拉開差距。",
+          "blind": "這裡的同位語 a practical layout 概括前面「儲藏與起居緊鄰」的整件事，that 子句則修飾 layout。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>The cafe placed long oak tables beside the entrance, a smart layout that encouraged quick chats.</mark>",
+              "zh": "咖啡館在入口旁放了長橡木桌，這個聰明的配置促進了短暫交流。",
+              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+            },
+            {
+              "tag": "補充｜職場/生活",
+              "en": "<mark>The studio combined offices with a woodshop, an open layout that kept designers close to prototypes.</mark>",
+              "zh": "工作室把辦公室和木工坊結合在一起，這種開放格局讓設計師貼近原型製作。",
+              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+            }
+          ]
+        },
+        {
+          "sentence": "The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink how the town funded itself.",
+          "formula": "The fact that + S + V + forces O + to V.",
+          "trunk": "<b>The fact forces historians to rethink how the town funded itself.</b>",
+          "blocks": [
+            "The fact that ordinary service buildings",
+            "survived so close to sacred ground",
+            "forces historians to rethink how the town funded itself."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Ordinary service buildings survived close to sacred ground. This fact forces historians to rethink the town's economy.",
+            "Step 2｜進階句：<mark>Because ordinary service buildings survived</mark> so close to sacred ground, historians must rethink how the town funded itself.",
+            "Step 3｜高階完整版：<mark>The fact that ordinary service buildings survived so close to sacred ground</mark> forces historians to rethink how the town funded itself."
+          ],
+          "stepNotes": [
+            "兩個短句分開陳述，因果推動力道較弱。",
+            "改用 Because 副詞子句連結前後事件。",
+            "打包成 The fact that... 名詞主詞搭配 forces，強調證據本身迫使學界重想。"
+          ],
+          "upgradeSteps": [
+            "① 先用 Because 合併前後因果，避免語氣碎片化。",
+            "② 再把整件事打包成 The fact that + 子句 當主詞，直接推向 forces historians to rethink，論證張力最強。"
+          ],
+          "wordOrderRestore": "先看完主詞包「普通建築貼近聖地保存下來這件事」，再接「迫使歷史學家重新思考城鎮財源」。",
+          "logic": "想讓一段證據直接變成強而有力的論點時，用 The fact that... 當主詞，比寫 Because... 更能凸顯「這個鐵證擺在眼前，不得不重想」。",
+          "avoid": "台灣人常漏掉 the fact，直接把完整句當主詞接 forces；記得一定要加 The fact that 打包，主句動詞才不會撞車。",
+          "blind": "The fact that 子句整體視為單數名詞主詞，所以主句動詞必須加 s（forces）。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>The fact that old rail ties stayed dry forces engineers to check the drainage map.</mark>",
+              "zh": "舊鐵路枕木保持乾燥這件事，迫使工程師重新檢查排水圖。",
+              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+            },
+            {
+              "tag": "補充｜職場/生活",
+              "en": "<mark>The fact that buyers skipped late sales forces retailers to start discounts in November.</mark>",
+              "zh": "買家跳過年末促銷這件事，迫使零售商從十一月就開始打折。",
+              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 5,
+          "prompt_zh": "儲藏區就緊鄰樸素的居住房間，這種務實的配置徹底模糊了日常工作與宗教信仰的界線。",
+          "scaffold_en": "Storage areas stood beside simple residential rooms, ___ that ___ between work and worship.",
+          "answer_en": "Storage areas stood beside simple residential rooms, a practical layout that blurred the line between work and worship.",
+          "key_chunks": [
+            "a practical layout",
+            "blurred the line"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "這些普通的服務建築竟然就貼著聖地保存下來，迫使歷史學家重新思考當年這座城鎮究竟是如何維持經濟運作的。",
+          "scaffold_en": "___ ordinary service buildings survived so close to ___ forces historians to rethink how the town funded itself.",
+          "answer_en": "The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink how the town funded itself.",
+          "key_chunks": [
+            "The fact that",
+            "sacred ground"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 11,
+          "prompt_zh": "雖然這種折衷讓遊客暫時看不到全貌，但卻替遺址爭取時間保護脆弱遺骸，並規劃穩固的遮蔽設施以便後續深入研究。",
+          "scaffold_en": null,
+          "answer_en": "That compromise keeps tourists from seeing everything immediately, yet it buys time to protect the fragile remains and plan sturdy shelters for deeper study in the seasons ahead.",
+          "key_chunks": [
+            "buys time to protect",
+            "for deeper study"
+          ],
+          "grammar_id": "G26",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "a really wide area",
+          "target": "a sprawling quarter",
+          "note": "空間向四周攤開延伸的畫面感"
+        },
+        {
+          "source": "made the difference unclear",
+          "target": "blurred the line between A and B",
+          "note": "評論寫作常用固定搭配"
+        },
+        {
+          "source": "cover the fragile parts back up",
+          "target": "backfill vulnerable sections",
+          "note": "考古／工程現場專用語"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "fall apart quickly",
+          "better": "crumble rapidly",
+          "note": "形容泥磚或脆性材質一塊塊剝落",
+          "colloc": "crumble rapidly",
+          "why": "比泛用 break 更具材質畫面感"
+        },
+        {
+          "plain": "a holy place",
+          "better": "sacred ground",
+          "note": "人文與歷史報導常用莊重語域",
+          "colloc": "sacred ground",
+          "why": "比口語 holy place 更貼合新聞特寫"
+        },
+        {
+          "plain": "give them more time",
+          "better": "buy time to protect",
+          "note": "先採取緩衝措施以爭取時間",
+          "colloc": "buy time",
+          "why": "避免直譯成 fight for time"
+        }
+      ],
+      "writingTask": {
+        "mission": "請寫 1–2 句，說明考古團隊為什麼寧可先回填脆弱遺跡，也不一次全部挖開開放參觀。",
+        "b1": "The team covered the old bricks again because desert wind can break them very fast. It gives researchers more time to study the place safely.",
+        "c1": "Although keeping newly uncovered walls sealed limits immediate access, choosing to <mark>backfill vulnerable sections</mark> prevents sun-dried bricks from <mark>crumbling rapidly</mark> and <mark>buys time</mark> for thorough documentation.",
+        "upgradeTip": "把 because 兩句短句升級為 Although 讓步＋動名詞主詞（choosing to backfill...），並將 break fast 換成 crumble rapidly。"
+      },
+      "prompt": {
+        "question": "如果一個剛出土的歷史遺址非常脆弱，你贊成先回填保護起來不開放，還是應該邊修邊讓大家參觀？",
+        "starter": "Honestly, I'd rather [你的選擇] because [最核心的風險或好處], even though visitors might feel disappointed.",
+        "dailySample": "I'd cover the fragile parts back up first. Once those old bricks crumble, you can't get them back.",
+        "examSample": "Although sealing newly uncovered rooms limits immediate public access, allowing fragile mudbrick walls to <mark>crumble rapidly</mark> would cause irreversible historical loss. Choosing to backfill vulnerable sections buys time for proper documentation and future research.",
+        "avoid": "別把「爭取時間」直譯成 fight for time！英文最道地的說法是 buy time，搭配 to protect / to study 都很順口。"
+      }
+    },
+    {
+      "id": "R2",
+      "title": "Winners and Questions: The Growing Split Inside AI Infrastructure",
+      "meta": [
+        "軌跡：IELTS ｜ 程度：B2",
+        "建議閱讀時間：14 分鐘",
+        "核心文法：G01",
+        "複習舊字：tactful, congested"
+      ],
+      "structureFormula": "市場分裂現象（Micron vs Oracle）→ 成本與電網塞車壓力 → 沉沒成本心理陷阱 → 2027 無解兩難",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "到了 2026 年 12 月，這場持續數年的 AI 基建搶建潮，已讓全球科技市場的投資人分裂成兩種截然不同的情緒，晶片供應商與雲端平台命運明顯分岔。販售關鍵記憶體晶片的硬體廠享受著暴增需求，因為雲端業者正搶著讓龐大的伺服器機房日夜不停運轉。記憶體大廠 Micron 表現格外搶眼，在全球新建運算中心強勁不減的 AI 記憶體需求撐腰下，寫下歷史性的年終成長。",
+          "sentences": [
+            {
+              "chunks": [
+                "By December 2026,",
+                "the multi-year rush to build artificial intelligence infrastructure",
+                "had split investors into two very different moods",
+                "across global technology markets, separating chip suppliers from cloud platforms."
+              ],
+              "core_idx": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunks": [
+                "Hardware suppliers selling essential memory chips",
+                "enjoyed surging demand from cloud builders",
+                "racing to keep massive server halls running day and night."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Memory maker Micron stood out sharply,",
+                "closing the year with historic growth",
+                "backed by relentless appetite for AI memory",
+                "inside newly opened computing centres worldwide."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "然而往產業鏈上層看，龐大的資料中心擴建，卻讓投入重金的企業面臨股東遠更嚴格的檢視。以 Oracle 為例，分析師不斷追問：投入在雲端區域與專用伺服器叢集的龐大資本支出，究竟能不能夠快轉化為穩定的經常性獲利，證明前期投入值得？電網容量與施工排程也同步塞車，等待變電所接電與冷卻水的區域園區時程被推遲好幾個月，設備帳單卻每一季照樣往上跳。",
+          "sentences": [
+            {
+              "chunks": [
+                "Yet further up the stack,",
+                "massive data-centre expansion left enterprise buyers",
+                "facing much tougher scrutiny from shareholders."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "At firms such as Oracle,",
+                "analysts kept asking whether heavy capital spending",
+                "on vast cloud regions and specialised server clusters",
+                "would translate into steady recurring profits",
+                "fast enough to justify the massive upfront outlay."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Power grids and construction queues also grew congested,",
+                "pushing project timelines backward by months",
+                "while equipment bills kept climbing every quarter",
+                "for regional campuses waiting on electrical substations and cooling water."
+              ],
+              "core_idx": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "即便如此，一旦土地、冷卻設備、電力租約與長期供應合約都已經砸下數十億美元，高層在擴建中途要喊踩煞車幾乎不可能。在財報會議上，主管們面對股東對現金流、債務與多年期折舊時程的焦慮追問時，還得小心拿捏措辭、保持圓滑。多拖一季施工，喊停看起來就更冒險，因為一旦落後對手，未來可能連企業雲端大單的門都進不去。",
+          "sentences": [
+            {
+              "chunks": [
+                "Still, executives rarely find it easy",
+                "to hit the brakes mid-build",
+                "after committing billions of dollars to land, cooling gear, power leases, and long-term supplier contracts."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "On earnings calls,",
+                "leaders tried to remain tactful",
+                "when balancing optimistic AI forecasts",
+                "against nervous questions about cash flow, debt levels, and multi-year depreciation schedules."
+              ],
+              "core_idx": [
+                1
+              ]
+            },
+            {
+              "chunks": [
+                "Every additional quarter of construction",
+                "made pausing look even riskier,",
+                "since falling behind rivals could lock a firm out",
+                "of future enterprise cloud deals."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "結果，市場帶著一個無解的疑問跨進 2027 年：當折舊與融資費用開始反映在季報上，今天的資料中心擴建究竟是高瞻遠矚，還是代價高昂的過度投資？晶片廠已經先把真金白銀收進口袋，而雲端平台還得證明未來長期的軟體需求足以養活這些昂貴機房，並在未來十年內償還沉重借貸成本。放慢腳步可能把關鍵市佔拱手讓給對手，但盲目往前衝又怕商業回收不如預期、讓資產負債表暴露在風險之中。在真實的客戶使用量追上已投入的水泥、鋼鐵與晶片之前，樂觀與謹慎兩派各自都能拿出紮實的財務證據，說出兩種截然不同的 AI 運算未來。",
+          "sentences": [
+            {
+              "chunks": [
+                "As a result, the market enters 2027",
+                "with no simple verdict",
+                "on whether today's data-centre buildout is brilliant foresight or costly excess",
+                "once depreciation and financing charges settle into quarterly statements."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Chipmakers collect real revenue right away,",
+                "whereas cloud platforms must prove",
+                "that long-term software demand will keep expensive halls busy",
+                "enough to repay heavy borrowing costs over the coming decade."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Slowing down risks ceding vital ground to competitors,",
+                "yet pressing ahead unchecked can leave balance sheets vulnerable",
+                "if commercial returns arrive slower than promised."
+              ],
+              "core_idx": [
+                0
+              ]
+            },
+            {
+              "chunks": [
+                "Until genuine customer usage catches up with concrete, steel, and silicon,",
+                "both optimistic bulls and cautious sceptics can point to solid financial evidence",
+                "supporting two sharply competing stories about the future of AI computing."
+              ],
+              "core_idx": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "sentence": "Hardware suppliers selling essential memory chips enjoyed surging demand from cloud builders racing to keep massive server halls running day and night.",
+          "formula": "S + V + O, racing to keep + O2 + V-ing.",
+          "trunk": "<b>Hardware suppliers enjoyed surging demand from cloud builders.</b>",
+          "blocks": [
+            "Hardware suppliers selling essential memory chips",
+            "enjoyed surging demand from cloud builders",
+            "racing to keep massive server halls running day and night."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Hardware suppliers enjoyed surging demand from cloud builders. Those builders wanted massive server halls to run all day.",
+            "Step 2｜進階句：Hardware suppliers enjoyed surging demand from cloud builders <mark>who were racing to keep server halls running</mark>.",
+            "Step 3｜高階完整版：Hardware suppliers selling essential memory chips enjoyed surging demand from cloud builders <mark>racing to keep massive server halls running day and night</mark>."
+          ],
+          "stepNotes": [
+            "兩句分開交代需求與機房運轉目的，畫面較鬆散。",
+            "用 who were racing to keep... running 接出需求背後的原因。",
+            "省略 who were 轉為分詞後位修飾，並補上 selling... 與 day and night 強化緊迫感。"
+          ],
+          "upgradeSteps": [
+            "① 先用 who 合併兩句，把「雲端業者急著讓機房運轉」接進需求來源。",
+            "② 再省掉 who were，用分詞 racing to keep + 受詞 + running，畫面更緊湊有力。"
+          ],
+          "wordOrderRestore": "先看完「供應商吃下暴增需求」，後面順勢接「搶著讓大型機房日夜運轉」。",
+          "logic": "財經文章喜歡用 keep + 大型設施 + running 的受詞補語結構，直接表達「維持龐大系統不間斷運作」的燒錢與壓力感。",
+          "avoid": "別寫成 keep the server halls to run！keep + 受詞 + 持續動作 固定接 V-ing（running），加 to 會直接文法出錯。",
+          "blind": "selling... 與 racing... 都是現在分詞後位修飾名詞，用來取代冗長的 who/that 子句。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Local engineers worked overtime to keep the harbour cranes running through the storm.</mark>",
+              "zh": "當地工程師加班，讓港口吊車在暴風雨中持續運轉。",
+              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+            },
+            {
+              "tag": "補充｜職場/生活",
+              "en": "<mark>Backup batteries kept the clinic monitors running during the grid outage.</mark>",
+              "zh": "備用電池在電網停電期間讓診所監測器持續運作。",
+              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+            }
+          ]
+        },
+        {
+          "sentence": "Yet further up the stack, massive data-centre expansion left enterprise buyers facing much tougher scrutiny from shareholders.",
+          "formula": "S + left + O + V-ing + from...",
+          "trunk": "<b>Massive data-centre expansion left enterprise buyers facing tougher scrutiny.</b>",
+          "blocks": [
+            "Yet further up the stack,",
+            "massive data-centre expansion left enterprise buyers",
+            "facing much tougher scrutiny from shareholders."
+          ],
+          "steps": [
+            "Step 1｜基礎句：There was massive data-centre expansion. Because of this, enterprise buyers faced tougher scrutiny.",
+            "Step 2｜進階句：Massive data-centre expansion <mark>caused enterprise buyers to face</mark> tougher scrutiny from shareholders.",
+            "Step 3｜高階完整版：Yet further up the stack, massive data-centre expansion <mark>left enterprise buyers facing much tougher scrutiny</mark> from shareholders."
+          ],
+          "stepNotes": [
+            "以 There was 開頭，推動因果的主體不明顯。",
+            "去掉 There was，改用擴建當主詞搭配 caused...to face。",
+            "壓縮成 left + 人 + facing，並加轉折 Yet further up the stack，精準點出產業鏈上下差異。"
+          ],
+          "upgradeSteps": [
+            "① 先拿掉 There was，讓擴建潮直接當主詞製造因果推動感。",
+            "② 再把 caused...to face 壓縮成 left enterprise buyers facing，生動呈現「被推到股東檢視台前」的狀態。"
+          ],
+          "wordOrderRestore": "主詞「龐大資料中心擴建」→ 動詞 left 帶出「讓企業買家正面迎上股東更嚴厲的檢視」。",
+          "logic": "leave + 人 + facing 是英文評論表達「策略做完反而讓當事人陷入被盯緊的處境」的高頻俐落寫法。",
+          "avoid": "台灣人常硬寫 let buyers face more check；用 left buyers facing tougher scrutiny 精準又專業。",
+          "blind": "leave + 受詞 + V-ing 強調動作造成的持續被動／進行狀態，這裡 buyers 主動面對 scrutiny 故用 facing。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Delayed freight left small retailers facing empty shelves before the holiday.</mark>",
+              "zh": "貨運延誤讓小型零售商在假日前面臨空貨架的窘境。",
+              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+            },
+            {
+              "tag": "補充｜職場/生活",
+              "en": "<mark>Rising fuel prices left regional airlines facing narrower profit margins.</mark>",
+              "zh": "油價上漲讓區域航空面臨更窄的利潤空間。",
+              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+            }
+          ]
+        },
+        {
+          "sentence": "Every additional quarter of construction made pausing look even riskier, since falling behind rivals could lock a firm out of future enterprise cloud deals.",
+          "formula": "S + made + V-ing + look + even + adj.-er.",
+          "trunk": "<b>Every additional quarter made pausing look even riskier.</b>",
+          "blocks": [
+            "Every additional quarter of construction",
+            "made pausing look even riskier,",
+            "since falling behind rivals could lock a firm out",
+            "of future enterprise cloud deals."
+          ],
+          "steps": [
+            "Step 1｜基礎句：Construction continued for another quarter. Pausing began to look even riskier.",
+            "Step 2｜進階句：Every additional quarter of construction <mark>caused pausing to look even riskier</mark> to executives.",
+            "Step 3｜高階完整版：Every additional quarter of construction <mark>made pausing look even riskier</mark>, <mark>since falling behind rivals could lock a firm out</mark> of future enterprise cloud deals."
+          ],
+          "stepNotes": [
+            "單純陳述施工延續與暫停風險，兩者心理連結不夠緊。",
+            "將「多一季施工」合成主詞，強化時間推進壓力。",
+            "精簡為 made pausing look（原形動詞）並用 since 補上「怕被鎖在雲端大單門外」的真實恐懼。"
+          ],
+          "upgradeSteps": [
+            "① 先將「每多一季施工」合成主詞，強化時間推進的壓迫感。",
+            "② 再用 made pausing look even riskier，精準寫出「不是真的更危險，而是心理上看起來更難停損」。"
+          ],
+          "wordOrderRestore": "主詞「多出一季施工」→ 使役 made 讓「暫停」在主管眼裡顯得風險更高。",
+          "logic": "精妙之處在 look 一字：作者刻意不說「is riskier」，而說「look riskier」，一秒點出沉沒成本的心理陷阱。",
+          "avoid": "別手滑寫 made pausing to look！使役動詞 make 後面固定接原形動詞 look，不可加 to。",
+          "blind": "pausing 是動名詞當受詞；since 在這裡當原因連接詞「因為」，語氣比 because 稍顯正式。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Another week of rain made cancelling the outdoor festival look even more likely.</mark>",
+              "zh": "又多下了一週的雨，讓取消戶外音樂節看起來更勢在必行。",
+              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+            },
+            {
+              "tag": "補充｜職場/生活",
+              "en": "<mark>Three months of silence made negotiating a fair price look much harder.</mark>",
+              "zh": "三個月的沉默讓談出合理價格看起來難了許多。",
+              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 3,
+          "prompt_zh": "然而往產業鏈上層看，龐大的資料中心擴建，卻讓投入重金的企業面臨股東遠更嚴格的檢視。",
+          "scaffold_en": "Yet further up the stack, massive data-centre expansion ___ from shareholders.",
+          "answer_en": "Yet further up the stack, massive data-centre expansion left enterprise buyers facing much tougher scrutiny from shareholders.",
+          "key_chunks": [
+            "left enterprise buyers facing",
+            "much tougher scrutiny"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "多拖一季施工，喊停看起來就更冒險，因為一旦落後對手，未來可能連企業雲端大單的門都進不去。",
+          "scaffold_en": "Every additional quarter of construction ___, since falling behind rivals could ___ future enterprise cloud deals.",
+          "answer_en": "Every additional quarter of construction made pausing look even riskier, since falling behind rivals could lock a firm out of future enterprise cloud deals.",
+          "key_chunks": [
+            "made pausing look even riskier",
+            "lock a firm out of"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 11,
+          "prompt_zh": "放慢腳步可能把關鍵市佔拱手讓給對手，但盲目往前衝又怕商業回收不如預期、讓資產負債表暴露在風險之中。",
+          "scaffold_en": null,
+          "answer_en": "Slowing down risks ceding vital ground to competitors, yet pressing ahead unchecked can leave balance sheets vulnerable if commercial returns arrive slower than promised.",
+          "key_chunks": [
+            "ceding vital ground",
+            "leave balance sheets vulnerable"
+          ],
+          "grammar_id": "G01",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "hard questions from investors",
+          "target": "tougher scrutiny from shareholders",
+          "note": "財經新聞常用高階名詞"
+        },
+        {
+          "source": "money spent at the start",
+          "target": "upfront outlay",
+          "note": "避免重複使用 cost / spending"
+        },
+        {
+          "source": "giving up space to rivals",
+          "target": "ceding vital ground to competitors",
+          "note": "戰略競爭感更強"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "record-breaking growth",
+          "better": "historic growth",
+          "note": "業績寫下里程碑時用 historic",
+          "colloc": "historic growth",
+          "why": "留意不可混用 historical"
+        },
+        {
+          "plain": "slow things down suddenly",
+          "better": "hit the brakes mid-build",
+          "note": "擴張熱潮中喊停減速的生動說法",
+          "colloc": "hit the brakes",
+          "why": "比 stop spending 更有畫面"
+        },
+        {
+          "plain": "put company finances at risk",
+          "better": "leave balance sheets vulnerable",
+          "note": "搭配 G01 受詞補語結構",
+          "colloc": "leave + O + vulnerable",
+          "why": "精簡並直擊財務風險"
+        }
+      ],
+      "writingTask": {
+        "mission": "請寫 1–2 句，總結雲端平台在 2027 年面臨的 AI 基建投資兩難。",
+        "b1": "Cloud companies are stuck because stopping now helps their rivals. However, spending too much money can also hurt their finances.",
+        "c1": "Slowing data-centre expansion risks <mark>ceding vital ground</mark> to faster competitors, yet pressing ahead unchecked invites <mark>tougher scrutiny</mark> and can <mark>leave balance sheets vulnerable</mark>.",
+        "upgradeTip": "以 Slowing... yet pressing ahead... 形成對稱平行結構，直接帶出兩種選項各自不可迴避的代價。"
+      },
+      "prompt": {
+        "question": "面對 AI 算力投資潮，你覺得企業應該跟著搶建避免落後，還是先踩煞車確認回收期再投錢？",
+        "starter": "On one hand, moving slowly risks [落後對手的後果], yet I still think companies should [你建議的財務底線].",
+        "dailySample": "I'd slow down a bit and check real customer demand first. Spending billions without clear returns feels way too risky.",
+        "examSample": "While slowing data-centre expansion risks ceding vital ground to faster rivals, pressing ahead without proof of steady demand invites <mark>tougher scrutiny</mark> from shareholders. Phasing investments alongside verified revenue keeps growth ambitious yet financially disciplined.",
+        "avoid": "別把「讓出市佔／陣地」直譯成 give the market to others！用 cede ground to competitors 一句話就能拉高評論質感。"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "Cloud builders raced to keep the massive server halls _____ through the winter.",
+        "options": [
+          "run",
+          "to run",
+          "running",
+          "ran"
+        ],
+        "answer": "running",
+        "explain": "G01：keep + 受詞 + 持續進行動作，補語固定用 V-ing（running）。"
+      },
+      {
+        "q": "By the time the safety officer arrived, the volunteers _____ already bolted the steel frame.",
+        "options": [
+          "has",
+          "had",
+          "was",
+          "have"
+        ],
+        "answer": "had",
+        "explain": "G03：基準點 arrived 為過去式，更早完成的動作須用過去完成式 had + p.p.。"
+      },
+      {
+        "q": "Which phrase fits naturally in a casual spoken update meaning 'the problem is solved'?",
+        "options": [
+          "Crisis is sorted",
+          "Crisis sorted",
+          "Crisis sorts",
+          "Sorted the crisis is"
+        ],
+        "answer": "Crisis sorted",
+        "explain": "G24：英式輕鬆口語固定省去 be 動詞，直接用 Crisis sorted。"
+      },
+      {
+        "q": "They uncovered a mudbrick complex, _____ built for everyday living.",
+        "options": [
+          "it was a sprawling quarter",
+          "which a sprawling quarter",
+          "a sprawling quarter",
+          "was a sprawling quarter"
+        ],
+        "answer": "a sprawling quarter",
+        "explain": "G26：逗號後直接接名詞片語作同位語，不可硬加 it was 造成逗號黏連。"
+      },
+      {
+        "q": "[精聽 L1 Part 5] By the time the safety officer arrived, the volunteers _____ already bolted the steel frame beside the lane.",
+        "options": [
+          "has",
+          "had",
+          "was",
+          "have"
+        ],
+        "answer": "had",
+        "explain": "By the time + 過去式（arrived）表示基準點，更早發生的「鎖上鋼架」必須用過去完成式 had + p.p.。"
+      },
+      {
+        "q": "[G26 改錯] 請找出並修正錯誤：They found a mudbrick complex, it was a sprawling quarter built for daily life.",
+        "options": [
+          "They found a mudbrick complex, a sprawling quarter built for daily life.",
+          "They found a mudbrick complex, it was a sprawling quarter built for daily life."
+        ],
+        "answer": "They found a mudbrick complex, a sprawling quarter built for daily life.",
+        "explain": "錯誤片段「it was a sprawling quarter」。典型逗號黏連錯句（comma splice）：英文不能只用逗號接兩句完整子句。拿掉 it was，只留名詞片語當同位語，句構才合法俐落。"
+      },
+      {
+        "q": "[G26 選擇] ___ ordinary service rooms survived near the temple forces historians to rethink the town.",
+        "options": [
+          "Because",
+          "The fact that",
+          "Although",
+          "When"
+        ],
+        "answer": "The fact that",
+        "explain": "主句動詞是 forces，前面整個子句要當單數名詞主詞，必須用 The fact that 打包；Because/Although/When 都是副詞連接詞，不能當主詞。"
+      },
+      {
+        "q": "[G01 改錯] 請找出並修正錯誤：Every delayed quarter made pausing to look even riskier for executives.",
+        "options": [
+          "Every delayed quarter made pausing look even riskier for executives.",
+          "Every delayed quarter made pausing to look even riskier for executives."
+        ],
+        "answer": "Every delayed quarter made pausing look even riskier for executives.",
+        "explain": "錯誤片段「to look」。主動使役句 make + 受詞 後面必須直接接原形動詞（look），不可多加 to；轉被動語態時才會補回 to。"
+      },
+      {
+        "q": "[G01 選擇] Cloud builders worked overnight to keep the massive server halls ___.",
+        "options": [
+          "run",
+          "to run",
+          "running",
+          "ran"
+        ],
+        "answer": "running",
+        "explain": "keep + 受詞 + 持續進行動作，受詞補語固定用現在分詞 running（讓機房維持運轉）。"
+      },
+      {
+        "q": "[G03 選擇] By the time the park ranger came back, the frame ___ already blocked the cycle track.",
+        "options": [
+          "has",
+          "had",
+          "was",
+          "is"
+        ],
+        "answer": "had",
+        "explain": "came back 是過去式基準點，架子擋住車道發生在更早之前，屬於「過去的過去」，必須用 had blocked。"
+      },
+      {
+        "q": "[G03 改錯] 請找出並修正錯誤：When the officer arrived at four, volunteers already bolted the steel frame.",
+        "options": [
+          "When the officer arrived at four, volunteers had already bolted the steel frame.",
+          "When the officer arrived at four, volunteers already bolted the steel frame."
+        ],
+        "answer": "When the officer arrived at four, volunteers had already bolted the steel frame.",
+        "explain": "錯誤片段「already bolted」。抵達是過去時間錨點，鎖上鐵架更早就已完成，需補上 had 形成過去完成式 had already bolted，時間先後才會清楚。"
+      },
+      {
+        "q": "[G24 選擇] ___ I accidentally bought the loaf saved for Julian's supper.",
+        "options": [
+          "Turned out",
+          "Turns out",
+          "Turn out",
+          "Turning out"
+        ],
+        "answer": "Turns out",
+        "explain": "口語固定省略 It 的表達為 Turns out (that)...（結果原來是……），保留第三人稱單數 s。"
+      },
+      {
+        "q": "[G24 改錯] 請找出並修正錯誤：Crisis is sorted, I found the bakery bag behind the shelf.",
+        "options": [
+          "Crisis sorted, I found the bakery bag behind the shelf.",
+          "Crisis is sorted, I found the bakery bag behind the shelf."
+        ],
+        "answer": "Crisis sorted, I found the bakery bag behind the shelf.",
+        "explain": "錯誤片段「Crisis is sorted」。英式輕鬆口語講「搞定、危機解除」固定省略動詞，直接丟出 Crisis sorted，加了 is 反而變得生硬像新聞稿。"
+      }
+    ],
+    "vocabCloze": [
+      {
+        "sentence": "The museum sits inside a _____ park along the riverfront.",
+        "answer": "sprawling",
+        "hint": "綿延廣闊的（B2）"
+      },
+      {
+        "sentence": "Crews _____ the fragile trench before winter rains arrived.",
+        "answer": "backfilled",
+        "hint": "重新回填（過去式）"
+      },
+      {
+        "sentence": "She paid off the laptop in four monthly _____.",
+        "answer": "instalments",
+        "hint": "分期付款期款（複數）"
+      },
+      {
+        "sentence": "Auto-billing pushed her checking account into an _____.",
+        "answer": "overdraft",
+        "hint": "帳戶透支"
+      },
+      {
+        "sentence": "The sudden budget jump drew tough _____ from board members.",
+        "answer": "scrutiny",
+        "hint": "嚴格檢視"
+      },
+      {
+        "sentence": "The initial _____ for solar panels paid off within four years.",
+        "answer": "outlay",
+        "hint": "前期資本支出"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+        "items": [
+          {
+            "q": "What made the Dendera discovery surprising to the archaeological team?",
+            "options": [
+              "It revealed everyday living and service rooms beside sacred temple grounds.",
+              "It uncovered a golden royal tomb beneath the river.",
+              "It proved the temple ceilings were painted in modern times.",
+              "It showed that Greek and Roman settlers never entered Egypt."
+            ],
+            "answer": "It revealed everyday living and service rooms beside sacred temple grounds.",
+            "evidence": "What surprised the field crew was not a single royal tomb, but clusters of practical workrooms linked closely to religious life.",
+            "explain": "第一段指出團隊意外的不是皇室陵墓，而是與宗教生活緊密相連的實用工作間，打破過去只看神廟紀念碑的印象，故選 A。",
+            "distractorRationale": [
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "原文特地反駁『並非皇室陵墓（not a single royal tomb）』，屬於偷換否定陷阱。"
+              }
+            ]
+          },
+          {
+            "q": "What does the overlap of pottery fragments and walls suggest about the site?",
+            "options": [
+              "Every building was completed under one strict imperial blueprint.",
+              "The town was completely abandoned after the Egyptian era.",
+              "Different historical periods reused and adapted the same ground over time.",
+              "Residents imported all of their bricks from northern Europe."
+            ],
+            "answer": "Different historical periods reused and adapted the same ground over time.",
+            "evidence": "showing that residents kept reusing the same plots.",
+            "explain": "第二段說明古埃及、希臘與羅馬時期的陶片和牆基重疊，顯示當地人持續重複使用同一批地塊，故選 C。",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "原文說不是源自單一死板藍圖（not from one rigid blueprint），選項相反。"
+              }
+            ]
+          },
+          {
+            "q": "Why did conservation teams choose to backfill some sections before winter?",
+            "options": [
+              "To prepare the ground for a new shopping street.",
+              "Because the excavation budget was cancelled overnight.",
+              "To hide the pottery fragments from visiting historians.",
+              "To prevent fragile mudbrick and plaster layers from decaying rapidly."
+            ],
+            "answer": "To prevent fragile mudbrick and plaster layers from decaying rapidly.",
+            "evidence": "conservation teams chose to document key rooms first and backfill vulnerable sections before winter rains arrive.",
+            "explain": "末段說明一次挖開會損毀脆弱灰泥層與日曬泥磚，因此先記錄並回填易碎區段來爭取研究時間，故選 D。",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "開發商店街完全未提及，屬於無中生有干擾項。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Winners and Questions: The Growing Split Inside AI Infrastructure",
+        "items": [
+          {
+            "q": "Why did Micron stand out in late 2026 according to the passage?",
+            "options": [
+              "It halted all AI memory production to save electricity.",
+              "It achieved historic growth driven by strong AI memory demand.",
+              "It bought Oracle's delayed data-centre construction sites.",
+              "It lowered its upfront outlays by switching to manual servers."
+            ],
+            "answer": "It achieved historic growth driven by strong AI memory demand.",
+            "evidence": "closing the year with historic growth backed by relentless appetite for AI memory.",
+            "explain": "第一段指出 Micron 受惠於不減的 AI 記憶體需求，締造歷史性成長，故選 B。",
+            "distractorRationale": [
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文未提 Micron 收購 Oracle 任何場地，屬於張冠李戴干擾項。"
+              }
+            ]
+          },
+          {
+            "q": "TRUE / FALSE / NOT GIVEN: By late 2026, power grids and construction schedules were completely free of delays.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": "FALSE",
+            "evidence": "Power grids and construction queues also grew congested, pushing project timelines backward",
+            "explain": "原文第二段明確寫電網與施工排程變得擁擠堵塞並推遲時程，與題幹「完全沒有延誤」相反，判定為 FALSE。",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "原文寫電網與排程擁擠推遲，與題幹『完全沒有延誤』直接衝突。"
+              }
+            ]
+          },
+          {
+            "q": "What core dilemma do cloud platforms face heading into 2027?",
+            "options": [
+              "Pausing risks losing market ground, while spending unchecked strains their balance sheets.",
+              "They cannot find any suppliers capable of building cooling equipment.",
+              "Shareholders have demanded that they stop signing enterprise contracts.",
+              "Chipmakers refuse to accept payment until 2030."
+            ],
+            "answer": "Pausing risks losing market ground, while spending unchecked strains their balance sheets.",
+            "evidence": "Slowing down risks ceding vital ground to competitors, yet pressing ahead unchecked can leave balance sheets vulnerable",
+            "explain": "末段點出兩難：放慢怕失去關鍵陣地給對手，硬衝又可能讓資產負債表變得脆弱，故選 A。",
+            "distractorRationale": [
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "股東是要求檢視投資回報，並非禁止簽約，屬於過度推論。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+(async function __bootRw() {
+  const __qs = new URLSearchParams(location.search);
+  const __id = __qs.get('id');
+  const __embed = __qs.get('embed') === '1';
+  const __src = __id ? `../../data/handout/${__id}.json` : __qs.get('src');
+  let D = null;
+  if (__src) {
+    const __validId = __id ? /^[a-zA-Z0-9._-]+$/.test(__id) : /^(?:\.\.\/){0,2}data\/handout\/[a-zA-Z0-9._-]+\.json$/.test(__src);
+    if (!__validId) {
+      document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif">無效的講義路徑</main>';
+      return;
+    }
+    try {
+      const __resp = await fetch(__src, { cache: 'no-cache' });
+      if (!__resp.ok) throw new Error('HTTP ' + __resp.status);
+      D = await __resp.json();
+    } catch (err) {
+      document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif">無法載入講義資料：' + String(err && err.message || err) + '</main>';
+      return;
+    }
+  } else {
+    D = JSON.parse(document.getElementById('data').textContent);
+  }
+  if (__src && !__embed && !document.getElementById('back-to-handouts')) {
+    const __back = document.createElement('a');
+    __back.id = 'back-to-handouts';
+    __back.href = '../../data/handout/index.html';
+    __back.textContent = '← 講義目錄';
+    __back.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:999;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#f1f5f9;border:1px solid rgba(148,163,184,.35);text-decoration:none;font-size:12.5px;font-weight:700;backdrop-filter:blur(8px);';
+    document.body.appendChild(__back);
+  }
+const map = (a, f) => (Array.isArray(a) ? a : []).map(f).join('');
+const esc = s => String(s ?? '');
+const lvCls = lv => /Lv\.?3|雅思/i.test(lv) ? 'lv-3' : (/Lv\.?2|多益必考|多益專攻/i.test(lv) ? 'lv-2' : 'lv-1');
+const trackCls = t => /DAILY|CASUAL/i.test(t) ? 'daily' : (/IELTS/i.test(t) ? 'ielts' : 'toeic');
+const tierBadge = tier => {
+  if (!tier) return '';
+  const cls = /★|必/.test(tier) ? 'tier-must' : (/↻|複習/.test(tier) ? 'tier-review' : 'tier-bonus');
+  return `<span class="tier-pill ${cls}">${esc(tier)}</span>`;
+};
+
+const dateStr = D.date || '';
+if (dateStr) document.title = `${D.title || '英文讀寫教練講義'}｜${dateStr}`;
+const totalWords = (D.vocab || []).reduce((n, t) => n + ((t.words || []).length), 0);
+const totalXrays = (D.reading || []).reduce((n, r) => n + ((r.xray || []).length), 0);
+const A = D.appendix || {};
+const totalGrammarQuiz = (A.grammar || []).length;
+const totalReadingQuiz = (A.reading || []).reduce((n, s) => n + ((s.items || []).length), 0);
+const totalCloze = (A.vocabCloze || []).length;
+const gCodes = (D.grammar || []).map(g => g.code).filter(Boolean).join(' · ');
+
+// 強化版自動單字標註：支援全域比對與去 e 加 ing/ed 變化
+const vocabPatterns = (D.vocab || [])
+  .flatMap(t => (t.words || []).map(w => String(w.word || '').trim()))
+  .filter(w => w.length >= 4)
+  .sort((a, b) => b.length - a.length)
+  .map(w => {
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const stem = w.endsWith('e') && !w.includes(' ')
+      ? `${escaped.slice(0, -1)}(?:e|es|ed|ing)`
+      : `${escaped}(?:s|es|ed|ing)?`;
+    return new RegExp(`\\b(${stem})\\b`, 'gi');
+  });
+
+function escapeHtmlAttr(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildBlockerPatterns(blockerGloss) {
+  if (!Array.isArray(blockerGloss) || !blockerGloss.length) return [];
+  return blockerGloss
+    .filter(b => b && typeof b.word === 'string' && b.word.trim().length >= 3)
+    .sort((a, b) => b.word.trim().length - a.word.trim().length)
+    .map(b => {
+      const w = b.word.trim();
+      const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const stem = w.endsWith('e') && !w.includes(' ')
+        ? `${escaped.slice(0, -1)}(?:e|es|ed|ing)`
+        : `${escaped}(?:s|es|ed|ing)?`;
+      const title = escapeHtmlAttr(`${b.zh || ''}${b.cefr ? `（${b.cefr}）` : ''}`);
+      return { re: new RegExp(`\\b(${stem})\\b`, 'gi'), title };
+    });
+}
+
+function highlightChunkText(rawText, blockerPatterns) {
+  let out = String(rawText ?? '');
+  for (const re of vocabPatterns) {
+    out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
+      if (tag) return tag;
+      return text.replace(re, '<mark class="hl-w">$1</mark>');
+    });
+  }
+  if (Array.isArray(blockerPatterns) && blockerPatterns.length) {
+    for (const bp of blockerPatterns) {
+      out = out.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
+        if (tag) return tag;
+        return text.replace(bp.re, `<mark class="bg-hl" title="${bp.title}">$1</mark>`);
+      });
+    }
+  }
+  return out;
+}
+
+// 拆解「Step 1｜基礎句：...」或「基礎版：...」的標籤與英文句
+function parseStepParts(rawStep, si, total) {
+  const str = String(rawStep ?? '').trim();
+  const m = str.match(/^([^：:]{1,22})[：:]\s*(.+)$/);
+  if (m) return { tag: m[1].trim(), text: m[2].trim() };
+  const fallback = si === total - 1 ? `Step ${si + 1}｜高階完整版` : `Step ${si + 1}`;
+  return { tag: fallback, text: str };
+}
+
+// ===== 刊頭與 4 欄摘要儀表板 =====
+const reviewBannerHtml = Array.isArray(D.reviewWordsBanner) && D.reviewWordsBanner.length
+  ? `<div class="review-banner"><b>🔁 今日螺旋複習舊字：</b>${map(D.reviewWordsBanner, rw => `<span class="review-chip" lang="en">${esc(rw)}</span>`)}</div>`
+  : '';
+
+const rwWeaponsArr = Array.isArray(D.topWeapons) ? D.topWeapons : [];
+const rwWeaponsHtml = rwWeaponsArr.length
+  ? `<div class="weapons-grid">${map(rwWeaponsArr, (w, idx) => `<div class="weapon-card w-${(idx % 3) + 1}"><div class="weapon-label">${esc(w.label || `今日武器 #${idx + 1}`)}</div><div class="weapon-main">${w.content || ''}</div>${w.tip ? `<div class="weapon-tip">${esc(w.tip)}</div>` : ''}</div>`)}</div>`
+  : '';
+
+const rwRouteHtml = `<div class="route-card"><b>⏱️ 今日 30 分鐘路線：</b>${esc(D.dailyRoute || '文法挑 1 節點（6 分）→ 精讀 1 篇（先盲讀抓主旨、再開視讀斷句掃長句，16 分）→ 寫作微輸出寫 Step 1（8 分）；其餘文章與附錄當選讀／週末週考。')}</div>`;
+
+const masthead = `<header class="masthead">
+  <div class="eyebrow-row">
+    <span>ENGLISH READING &amp; WRITING STUDIO</span>
+    <span class="meta-right">${dateStr ? `${dateStr} ｜ ` : ''}${D.target || 'TOEIC 900+ / IELTS 8.0'}</span>
+  </div>
+  <h1>${esc(D.title || '英文讀寫教練講義（高階精編版）')}</h1>
+  <p class="subtitle">Grammar Lab · Core Vocabulary (+Word Family) · Sight-Reading &amp; X-Ray · Writing Micro-Task</p>
+  <div class="intro-box">${D.intro || ''}</div>
+  ${D.strategyFocus && D.strategyFocus.title ? `<div class="strategy-banner" style="margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:.86rem;"><b>🎯 本週考場策略焦點（${D.strategyFocus.cardId || ''}）：</b>${D.strategyFocus.title}${D.strategyFocus.coreRule ? `<div style="margin-top:4px;color:var(--muted);">核心口訣：${D.strategyFocus.coreRule}</div>` : ''}</div>` : ''}
+  ${reviewBannerHtml}
+  ${rwWeaponsHtml}
+  ${rwRouteHtml}
+  <table class="dash-table">
+    <thead><tr><th>文法實驗室</th><th>核心單字庫</th><th>精讀與寫作</th><th>附錄題庫</th></tr></thead>
+    <tbody><tr>
+      <td><b>${(D.grammar || []).length} 核心節點</b>${gCodes ? `<br>${gCodes}` : ''}</td>
+      <td><b>${totalWords} 關鍵字</b><br>含出處標籤・詞性家族・辨析</td>
+      <td><b>${(D.reading || []).length} 篇視讀拆解</b><br>${totalXrays} X-Ray・同義替換・微寫作</td>
+      <td><b>${totalGrammarQuiz + totalReadingQuiz} 題 + ${totalCloze} 填空</b><br>含精聽 Part 5 與改錯擴充</td>
+    </tr></tbody>
+  </table>
+</header>`;
+
+// ===== PART 01：文法實驗室 =====
+const grammarHtml = map(D.grammar, (g, gi) => {
+  const shortLv = String(g.level || '').replace(/·\s*/g, '').replace(/🎯|🏆/g, '').trim();
+  const hasPairs = Array.isArray(g.wrongRightPairs) && g.wrongRightPairs.length;
+  const hasExtras = Array.isArray(g.extraExamples) && g.extraExamples.length;
+  const hasQuiz = Boolean(hasPairs || hasExtras);
+  const xoRows = hasPairs
+    ? map(g.wrongRightPairs, p => `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${p.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${p.right || ''}</span></span>${p.blindspot ? `<span class="blind-note">中文腦盲點：${p.blindspot}</span>` : ''}</div>`)
+    : ((g.wrong || g.right) ? `<div class="xo-row"><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${g.wrong || ''}</span></span><span class="arr sym-hide">→</span><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${g.right || ''}</span></span></div>` : '');
+  return `<article class="gcard" id="gc-${gi}">
+    <div class="gcard-head">
+      <div class="gcard-head-left">
+        ${tierBadge(g.tier)}
+        <span class="lv-pill ${lvCls(g.level || '')}">${shortLv || '核心'}</span>
+        <span class="gcard-title"><span class="gcode">${g.code || ''}</span>｜${g.name || ''}</span>
+      </div>
+      ${hasQuiz ? `<button class="g-quiz-btn" type="button" data-target="gc-${gi}">遮英文練改寫：關</button>` : ''}
+    </div>
+    ${g.formula ? `<div class="formula-bar" lang="en">${g.formula}</div>` : ''}
+    ${g.logic ? `<p class="g-block"><strong class="lbl">家教白話拆解：</strong>${g.logic}</p>` : ''}
+    ${g.whyNeed ? `<p class="g-block"><strong class="lbl">什麼時候用得上：</strong>${g.whyNeed}</p>` : ''}
+    ${g.whyImportant ? `<p class="g-block"><strong class="lbl">寫錯會扣在哪：</strong>${g.whyImportant}</p>` : ''}
+    ${hasExtras ? `<ul class="g-examples">${map(g.extraExamples, e => {
+      if (e && typeof e === 'object') {
+        return `<li>${e.scene ? `<span class="g-ex-tag">${e.scene}</span>` : ''}<span class="g-ex-en" lang="en">${e.en || ''}</span>${e.zh ? `<span class="g-ex-zh maskable">${e.zh}</span>` : ''}</li>`;
+      }
+      const raw = String(e || '');
+      const m = raw.match(/^（補充例句｜([^）]+)）\s*(.*)$/);
+      if (m) return `<li><span class="g-ex-tag">${m[1]}</span><span class="g-ex-en" lang="en">${m[2]}</span></li>`;
+      return `<li><span class="g-ex-en" lang="en">${raw}</span></li>`;
+    })}</ul>` : ''}
+    ${xoRows ? `<div class="xo-bar">${xoRows}</div>` : ''}
+    ${g.blind ? `<div class="callout warn"><b class="lbl">中文腦常踩的坑：</b>${g.blind}</div>` : ''}
+    ${g.mnemonic ? `<div class="callout"><b class="lbl">秒記口訣：</b>${g.mnemonic}</div>` : ''}
+    ${g.compareWith ? `<div class="callout"><b class="lbl">易混對比：</b>${g.compareWith}</div>` : ''}
+  </article>`;
+});
+
+// ===== PART 02：質感雙欄單字卡片 =====
+const vocabHtml = map(D.vocab, t => {
+  const cls = trackCls(t.track || '');
+  const parts = String(t.track || '').split('｜');
+  const cards = map(t.words, w => {
+    const upFrom = w.upgradeFrom || w.upgrade_from || '';
+    const confList = Array.isArray(w.confusables) ? w.confusables : (Array.isArray(w.confusable) ? w.confusable : []);
+    return `<div class="vcard ${cls}">
+    <div class="vcard-top">
+      <div class="vword-wrap">
+        <span class="vword" lang="en">${w.word || ''}</span>
+        ${tierBadge(w.tier)}
+      </div>
+      <div class="vmeta-right">
+        ${w.sourceTag ? `<span class="src-badge">${w.sourceTag}</span>` : ''}
+        <span class="vmeta">${w.meta || ''}</span>
+      </div>
+    </div>
+    <div class="vzh maskable">${w.zh || ''}</div>
+    ${w.def ? `<div class="vdef" lang="en">${w.def}</div>` : ''}
+    <div class="vcolloc">${w.colloc ? `<b>搭配</b>：<span lang="en">${w.colloc}</span>` : ''}${w.colloc && w.syn ? ' ｜ ' : ''}${w.syn ? `<b>同義</b>：<span lang="en">${w.syn}</span>` : ''}</div>
+    ${upFrom ? `<div class="vupgrade"><b>升級替換</b>：<span lang="en">${upFrom}</span> <span class="sym-hide">→</span> <span lang="en">${w.word || ''}</span></div>` : ''}
+    ${w.family ? `<div class="vfamily"><b>詞性家族</b>：<span lang="en">${w.family}</span></div>` : ''}
+    ${confList.length ? map(confList, c => `<div class="vconf"><b>易混辨析 <span lang="en">${c.word || ''}</span>：</b>${c.diff_zh || ''}${c.wrong_en ? `<br><span class="bad"><span class="sym-hide">✗ </span><span class="sr-prefix">錯誤寫法：</span><span lang="en">${c.wrong_en}</span></span>` : ''}${c.right_en ? `<br><span class="good"><span class="sym-hide">✓ </span><span class="sr-prefix">正確寫法：</span><span lang="en">${c.right_en}</span></span>` : ''}</div>`) : ''}
+    ${w.ex ? `<div class="vex"><span class="vex-en" lang="en">${w.ex}</span>${w.exZh ? `<span class="vzh-ex maskable">${w.exZh}</span>` : ''}</div>` : ''}
+  </div>`;
+  });
+  const notes = (Array.isArray(t.pitfalls) && t.pitfalls.length) || (Array.isArray(t.nuances) && t.nuances.length)
+    ? `<div class="v-notes">
+        ${Array.isArray(t.pitfalls) && t.pitfalls.length ? `<div class="callout warn"><b class="lbl">搭配誤用提醒（✗ → ✓）</b><ul>${map(t.pitfalls, p => `<li>${p}</li>`)}</ul></div>` : ''}
+        ${Array.isArray(t.nuances) && t.nuances.length ? `<div class="callout"><b class="lbl">近義詞辨析</b><ul>${map(t.nuances, n => `<li>${n}</li>`)}</ul></div>` : ''}
+      </div>`
+    : '';
+  return `<div class="track-head"><span class="track-pill ${cls}">${parts[0] || ''}</span><span>${parts[1] || ''}（${(t.words || []).length} 字）</span></div>
+    <div class="vgrid">${cards}</div>${notes}`;
+});
+
+// ===== PART 03：精讀文章（方案 A 視讀斷句開關 ＋ 高階補充 ＋ 週末多文件） =====
+const readingArr = Array.isArray(D.reading) ? D.reading : [];
+const readingTabsHtml = readingArr.length > 1
+  ? `<div class="reading-tabs" id="reading-tabs"><button class="reading-tab-btn active" type="button" data-ri="ALL">全部展開（${readingArr.length} 篇）</button>${map(readingArr, (r, ri) => `<button class="reading-tab-btn" type="button" data-ri="${ri}">篇 ${ri + 1}：${esc((r.title || '').slice(0, 18))}${(r.title || '').length > 18 ? '…' : ''}</button>`)}</div>`
+  : '';
+const readingHtml = readingTabsHtml + map(readingArr, (r, ri) => {
+  const metaHtml = `<div class="r-meta-bar">
+    ${map(r.meta, m => `<div>${m}</div>`)}
+    ${r.structureFormula ? `<div><b>篇章結構</b>：${r.structureFormula}</div>` : ''}
+  </div>`;
+
+  const hasDocs = Array.isArray(r.documents) && r.documents.length > 0;
+  const hasBlockers = Array.isArray(r.blockerGloss) && r.blockerGloss.length > 0;
+  const blockerPatterns = hasBlockers ? buildBlockerPatterns(r.blockerGloss) : [];
+  const checkHasSentences = ps => Array.isArray(ps) && ps.some(p => p && typeof p === 'object' && Array.isArray(p.sentences) && p.sentences.length > 0);
+  const hasSightChunks = hasDocs
+    ? r.documents.some(doc => checkHasSentences(doc && doc.paragraphs))
+    : checkHasSentences(r.paragraphs);
+
+  const renderParagraphs = hasDocs
+    ? map(r.documents, (doc, di) => `<div class="doc-block">
+        <div class="doc-label">Document ${di + 1}${doc.label ? `｜${doc.label}` : ''}</div>
+        ${map(doc.paragraphs, (p, pi) => {
+          if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>`;
+          const sentsHtml = map(p.sentences, s => {
+            const coreSet = new Set(s.core_idx || []);
+            const chunksHtml = (s.chunks || []).map((ch, ci) => {
+              const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
+              const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
+              return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
+            }).join(' ');
+            return `<span class="p-sent">${chunksHtml}</span>`;
+          });
+          return `<p class="passage-p" lang="en"><span class="p-badge">${p.p_id || `p${pi+1}`}</span>${sentsHtml || highlightChunkText(p.en || '', blockerPatterns)}</p>`;
+        })}
+      </div>`)
+    : map(r.paragraphs, (p, pi) => {
+        if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>`;
+        const sentsHtml = map(p.sentences, s => {
+          const coreSet = new Set(s.core_idx || []);
+          const chunksHtml = (s.chunks || []).map((ch, ci) => {
+            const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
+            const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
+            return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
+          }).join(' ');
+          return `<span class="p-sent">${chunksHtml}</span>`;
+        });
+        return `<p class="passage-p" lang="en"><span class="p-badge">${p.p_id || `p${pi+1}`}</span>${sentsHtml}</p>`;
+      });
+
+  const zhFoldHtml = hasDocs
+    ? map(r.documents, (doc, di) => map(doc.paragraphs, (p, pi) => p && typeof p === 'object' && p.zh ? `<div class="zh-fold-item"><b>Doc ${di+1} ${p.p_id || `p${pi+1}`}</b>${p.zh}</div>` : ''))
+    : map(r.paragraphs, (p, pi) =>
+        `<div class="zh-fold-item"><b>${p.p_id || `p${pi+1}`}</b>${p.zh || ''}</div>`
+      );
+
+  const blockerPanelHtml = hasBlockers
+    ? `<div class="blocker-panel">
+        <div class="blocker-panel-head">🟣 隨文防卡詞彙（共 ${r.blockerGloss.length} 詞）<span>只認不背・不進單字卡・滑鼠移到正文紫色點底線也可直接看中譯</span></div>
+        <div class="blocker-grid">${map(r.blockerGloss, b => `<div class="blocker-card">
+          <div class="blocker-card-top">
+            <span class="blocker-word" lang="en">${esc(b.word || '')}</span>
+            <span class="blocker-meta">${esc(b.p || '')}${b.p && b.pos ? ' · ' : ''}${esc(b.pos || '')} ${b.cefr ? `<span class="blocker-cefr">${esc(b.cefr)}</span>` : ''}</span>
+          </div>
+          <div class="blocker-zh">${esc(b.zh || '')}</div>
+          ${b.why ? `<div class="blocker-why">${esc(b.why)}</div>` : ''}
+        </div>`)}</div>
+      </div>`
+    : '';
+
+  const passageWrap = `<div class="passage-wrap" id="pw-${ri}">
+    <div class="passage-bar">
+      <span class="passage-bar-title">精讀原文 <span style="font-weight:400;color:var(--subtle)">（預設純英文沉浸，可隨時開啟視讀輔助）</span></span>
+      <div class="passage-controls">
+        ${hasSightChunks ? `<button class="p-btn sight-toggle" data-target="pw-${ri}" type="button">視讀斷句：關</button>` : ''}
+        ${hasBlockers ? `<button class="p-btn blocker-toggle" data-target="pw-${ri}" type="button">防卡詞彙：關</button>` : ''}
+        <button class="p-btn zh-toggle" data-target="pw-${ri}" type="button">整段中譯：收合</button>
+      </div>
+    </div>
+    <div class="sight-legend">視讀模式已開啟：<b>底線加粗＝核心主幹（主詞＋動詞）</b>，淺色＝修飾語，<span style="color:var(--accent);font-weight:700">/</span>＝意群斷句點。</div>
+    <div class="passage-box">${renderParagraphs}</div>
+    ${blockerPanelHtml}
+    ${zhFoldHtml ? `<div class="zh-fold">${zhFoldHtml}</div>` : ''}
+  </div>`;
+
+  const xrayHtml = Array.isArray(r.xray) && r.xray.length
+    ? `<div class="sub-head">長難句拆解 <span>（垂直 3 步升級・語序還原・升級思路・延伸例句）</span></div>
+       ${map(r.xray, (x, xi) => {
+         const stepsArr = Array.isArray(x.steps) ? x.steps : [];
+         const stepNotesArr = Array.isArray(x.stepNotes) ? x.stepNotes : [];
+         const upArr = Array.isArray(x.upgradeSteps) ? x.upgradeSteps : [];
+         const hasStepNotes = stepNotesArr.length > 0;
+         const noteOffset = hasStepNotes && stepNotesArr.length === stepsArr.length - 1 ? 1 : 0;
+         const stepItemsHtml = stepsArr.map((s, si) => {
+           const parts = parseStepParts(s, si, stepsArr.length);
+           const isFinal = si === stepsArr.length - 1;
+           const note = hasStepNotes && si >= noteOffset ? (stepNotesArr[si - noteOffset] || '') : '';
+           return `<div class="xray-step${isFinal ? ' is-final' : ''}" data-step-idx="${si}">
+             <div class="xray-step-en"><span class="xray-step-tag">${parts.tag}</span><span lang="en">${parts.text}</span></div>
+             ${note ? `<div class="xray-step-note">${note}</div>` : ''}
+           </div>`;
+         }).join('');
+         const footerNotes = upArr.length
+           ? `<div class="xray-upsteps"><b>升級思路：</b>${upArr.join(' <span style="opacity:.65">｜</span> ')}</div>`
+           : '';
+         const stepsBoxHtml = stepsArr.length
+           ? `<div class="xray-steps" id="xs-${ri}-${xi}" data-total="${stepsArr.length}">
+                <div class="xray-steps-head">
+                  <span class="xray-steps-title">升級對照（黃底標記＝該步新增重點）</span>
+                  ${stepsArr.length > 1 ? `<button class="xray-practice-btn" type="button" data-target="xs-${ri}-${xi}">逐步練習：關</button>` : ''}
+                </div>
+                <div class="xray-step-list">${stepItemsHtml}</div>
+                ${stepsArr.length > 1 ? `<button class="xray-reveal-btn" type="button" data-target="xs-${ri}-${xi}">顯示下一步提示</button>` : ''}
+                ${footerNotes}
+              </div>`
+           : '';
+
+         const renderEx = e => {
+           if (e && typeof e === 'object') {
+             return `<div class="xray-eg">
+               <div class="xray-eg-en">${e.tag ? `<span class="xray-eg-tag">${e.tag}</span>` : '<span class="xray-eg-tag">延伸例句</span>'}<span lang="en">${e.en || ''}</span></div>
+               ${e.zh ? `<span class="xray-eg-zh maskable">${e.zh}</span>` : ''}
+               ${e.tip ? `<span class="xray-eg-tip">套用關鍵：${e.tip}</span>` : ''}
+             </div>`;
+           }
+           const raw = String(e || '');
+           const m = raw.match(/^（([^）]+)）\s*(.*)$/);
+           if (m) {
+             return `<div class="xray-eg"><div class="xray-eg-en"><span class="xray-eg-tag">${m[1]}</span><span lang="en">${m[2]}</span></div></div>`;
+           }
+           return `<div class="xray-eg"><div class="xray-eg-en"><span class="xray-eg-tag">延伸例句</span><span lang="en">${raw}</span></div></div>`;
+         };
+
+         return `<div class="xray-card">
+           <div class="xray-quote" lang="en">${xi + 1}. ${x.sentence || ''}</div>
+           ${x.formula ? `<div class="formula-bar" style="margin:6px 0 8px;padding:6px 10px;font-size:.8rem" lang="en">${x.formula}</div>` : ''}
+           <div class="xray-grid">
+             ${x.trunk ? `<div class="xray-row"><b class="lbl">主幹</b><span lang="en">${x.trunk}</span></div>` : ''}
+             ${Array.isArray(x.blocks) && x.blocks.length ? `<div class="xray-row"><b class="lbl">區塊</b>${x.blocks.join(' <span style="color:var(--accent)">＋</span> ')}</div>` : ''}
+             ${stepsBoxHtml}
+             ${x.wordOrderRestore ? `<div class="xray-order"><b>🔄 語序還原：</b>${x.wordOrderRestore}</div>` : ''}
+             ${x.logic ? `<div class="xray-row detail-box"><b class="lbl">邏輯</b>${x.logic}</div>` : ''}
+             ${x.avoid ? `<div class="xray-row detail-box warn"><b class="lbl" style="color:var(--accent)">避坑</b>${x.avoid}</div>` : ''}
+             ${x.blind ? `<div class="xray-row detail-box warn"><b class="lbl" style="color:var(--accent)">盲點</b>${x.blind}</div>` : ''}
+           </div>
+           ${Array.isArray(x.examples) && x.examples.length ? `<div class="xray-egs">${map(x.examples, renderEx)}</div>` : ''}
+         </div>`;
+       })}`
+    : '';
+
+  const recallHtml = Array.isArray(r.recallDrills) && r.recallDrills.length
+    ? `<div class="recall-box">
+         <div class="r-head">🧠 主動回想自測（中翻英骨架回想）</div>
+         ${map(r.recallDrills, (rc, rci) => `<div class="recall-item">
+           <div><b>Q${rci + 1}：</b>${rc.prompt_zh || ''}</div>
+           ${rc.scaffold_en ? `<div class="recall-scaffold" lang="en">${rc.scaffold_en}</div>` : '<div class="recall-scaffold">（全盲回想挑戰，不給英文骨架）</div>'}
+           <details>
+             <summary>揭曉原句與核心語塊</summary>
+             <div class="recall-ans" lang="en">${rc.answer_en || ''}</div>
+             ${Array.isArray(rc.key_chunks) && rc.key_chunks.length ? `<div class="recall-chunks">${map(rc.key_chunks, kc => `<span class="review-chip" lang="en">${kc}</span>`)}</div>` : ''}
+           </details>
+         </div>`)}
+       </div>`
+    : '';
+
+  const paraphraseHtml = Array.isArray(r.paraphrases) && r.paraphrases.length
+    ? `<div class="sub-head">同義替換對照表 <span>（Paraphrase Map｜雅思／多益高分核心）</span></div>
+       <table class="clean-table">
+         <thead><tr><th style="width:32%">原文表達</th><th style="width:33%">題目／高階改寫</th><th>考點與寫作應用</th></tr></thead>
+         <tbody>${map(r.paraphrases, p => `<tr>
+           <td lang="en">${p.source || ''}</td>
+           <td class="para-tgt" lang="en">${p.target || ''}</td>
+           <td>${p.note || ''}</td>
+         </tr>`)}</tbody>
+       </table>`
+    : '';
+
+  const upgradesHtml = Array.isArray(r.upgrades) && r.upgrades.length
+    ? `<div class="sub-head">語塊升級表 <span>（平庸說法 → 高分替換）</span></div>
+       <table class="clean-table">
+         <thead><tr><th style="width:24%">平庸說法</th><th style="width:32%">高分替換</th><th>選詞理由、搭配 &amp; 避雷</th></tr></thead>
+         <tbody>${map(r.upgrades, u => `<tr>
+           <td lang="en">${u.plain || ''}</td>
+           <td class="better"><span lang="en">${u.better || ''}</span>${u.register ? `<span class="upgrade-reg">${esc(u.register)}</span>` : ''}${u.note ? `<br><span style="color:var(--subtle);font-weight:400;font-size:.76rem">${u.note}</span>` : ''}</td>
+           <td>${u.why || ''}${u.colloc ? `<br><code lang="en">${u.colloc}</code>` : ''}${u.pitfall ? `<div class="upgrade-pitfall">⚠️ ${u.pitfall}</div>` : ''}</td>
+         </tr>`)}</tbody>
+       </table>`
+    : '';
+
+  const wt = r.writingTask;
+  const wtSteps = wt && Array.isArray(wt.steps) ? wt.steps : [];
+  const wtNotes = wt && Array.isArray(wt.stepNotes) ? wt.stepNotes : [];
+  const wtUp = wt && Array.isArray(wt.upgradeSteps) ? wt.upgradeSteps : [];
+  const wtChips = wt && Array.isArray(wt.mustUse) && wt.mustUse.length
+    ? `<div class="writing-chips">${map(wt.mustUse, c => `<span class="writing-chip" lang="en">${esc(c)}</span>`)}</div>`
+    : '';
+  const wtBodyHtml = wtSteps.length
+    ? `<div class="xray-steps" id="ws-${ri}" data-total="${wtSteps.length}">
+         <div class="xray-steps-head">
+           <span class="xray-steps-title">3 步展開寫作階梯（黃底標記＝該步新增重點）</span>
+           ${wtSteps.length > 1 ? `<button class="xray-practice-btn" type="button" data-target="ws-${ri}">逐步練習：關</button>` : ''}
+         </div>
+         <div class="xray-step-list">${map(wtSteps, (s, si) => {
+           const parts = parseStepParts(s, si, wtSteps.length);
+           const note = wtNotes[si] || '';
+           return `<div class="xray-step${si === wtSteps.length - 1 ? ' is-final' : ''}" data-step-idx="${si}"><div class="xray-step-en"><span class="xray-step-tag">${esc(parts.tag)}</span><span lang="en">${parts.text}</span></div>${note ? `<div class="xray-step-note">${note}</div>` : ''}</div>`;
+         })}</div>
+         ${wtSteps.length > 1 ? `<button class="xray-reveal-btn" type="button" data-target="ws-${ri}">顯示 Step 2 提示</button>` : ''}
+         ${wtUp.length ? `<div class="xray-upgrade-sum"><b>升級思路：</b>${wtUp.join(' ｜ ')}</div>` : ''}
+       </div>`
+    : `<div class="w-compare">
+         <div class="w-b1"><b>基礎自然版：</b><span lang="en">${wt?.b1 || ''}</span></div>
+         <div class="w-c1 maskable"><b>C1 範句（IELTS 8.0）：</b><span lang="en">${wt?.c1 || ''}</span></div>
+         ${wt?.upgradeTip ? `<div class="w-tip"><b>升級關鍵：</b>${wt.upgradeTip}</div>` : ''}
+       </div>`;
+  const writingHtml = wt
+    ? `<div class="writing-box">
+         <div class="w-head">✍️ 1-Minute Writing Micro-Task（寫作微輸出）</div>
+         <div>${wt.mission || ''}</div>
+         ${wtChips}
+         ${wtBodyHtml}
+       </div>`
+    : '';
+
+  const promptHtml = r.prompt
+    ? `<div class="callout gold"><b class="lbl">🎙️ 讀後口說：</b>${r.prompt.question || ''}${r.prompt.starter ? `<br><b>起手式：</b><em lang="en">${r.prompt.starter}</em>` : ''}${(r.prompt.dailySample || r.prompt.examSample) ? `<div class="prompt-samples">${r.prompt.dailySample ? `<div class="prompt-sample-row prompt-sample-daily maskable"><b>日常口語示範：</b><span lang="en">${r.prompt.dailySample}</span></div>` : ''}${r.prompt.examSample ? `<div class="prompt-sample-row prompt-sample-exam maskable"><b>考試升級示範：</b><span lang="en">${r.prompt.examSample}</span></div>` : ''}</div>` : ''}${r.prompt.avoid ? `<br><span style="color:var(--muted)">避開直譯：${r.prompt.avoid}</span>` : ''}</div>`
+    : '';
+
+  const furtherInputHtml = r.furtherInput
+    ? `<div class="further-input"><b>🎧 延伸泛聽泛讀建議：</b>${r.furtherInput.why_zh || ''}${r.furtherInput.search_keywords ? `（搜尋關鍵字：<code lang="en">${r.furtherInput.search_keywords}</code>）` : ''}</div>`
+    : '';
+
+  const microXrayHtml = Array.isArray(r.microXray) && r.microXray.length
+    ? `<div class="micro-xray-wrap">
+         <div class="micro-xray-head">🦴 輕量純拆骨｜家教多層次帶讀 <span>（沒進重型 X-Ray、但最易卡句的 ${r.microXray.length} 句）</span></div>
+         ${map(r.microXray, mx => `
+           <div class="micro-xray-item">
+             <div class="mx-top">
+               ${mx.p_id ? `<span class="mx-p">${esc(mx.p_id)}</span>` : ''}
+               ${mx.tag ? `<span class="mx-tag">${esc(mx.tag)}</span>` : ''}
+             </div>
+             ${mx.sentence ? `<div class="mx-sent" lang="en">${esc(mx.sentence)}</div>` : ''}
+             ${mx.trunk ? `<div class="mx-trunk"><b class="lbl">核心主幹</b><span lang="en">${mx.trunk}</span></div>` : ''}
+             ${Array.isArray(mx.layers) && mx.layers.length ? `<div class="mx-layers">${map(mx.layers, ly => `
+               <div class="mx-layer">
+                 ${ly.step ? `<div class="mx-layer-step">${esc(ly.step)}</div>` : ''}
+                 ${ly.en ? `<div class="mx-layer-en" lang="en">${ly.en}</div>` : ''}
+                 ${ly.note ? `<div class="mx-layer-note">${esc(ly.note)}</div>` : ''}
+               </div>
+             `)}</div>` : ''}
+             ${mx.tutorNote ? `<div class="mx-tutor">${mx.tutorNote}</div>` : ''}
+             ${mx.zh ? `<div class="mx-zh"><b>完整白話</b>${esc(mx.zh)}</div>` : ''}
+           </div>
+         `)}
+       </div>`
+    : '';
+
+  return `<div class="reading-block" data-ri="${ri}"><div class="reading-title">${r.title || ''}</div>${metaHtml}${passageWrap}${xrayHtml}${microXrayHtml}${recallHtml}${paraphraseHtml}${upgradesHtml}${writingHtml}${promptHtml}${furtherInputHtml}</div>`;
+});
+
+// ===== APPENDIX：附錄題庫 =====
+const TRAP_TYPE_ZH = {
+  paraphrase: '同義替換',
+  verbatim_lure: '原字誘答',
+  similar_sound: '近似音陷阱',
+  self_correction: '自我修正',
+  not_given_overreach: '過度推論',
+  extreme_word: '極端用詞',
+  partial_match: '部分符合',
+  wrong_speaker: '說話者錯位',
+  wrong_time: '時間錯位',
+  opposite: '語意相反',
+  word_limit: '字數限制',
+  grammar_fit: '文法搭配',
+  time_pressure: '時間壓力',
+  distractor_proposal: '干擾提案',
+  turning_point: '關鍵轉折',
+  status_reversal: '立場反轉',
+  refuted_hypothesis: '遭推翻假設',
+};
+
+const quizCard = (q, idx) => `<div class="quiz-item">
+  <div class="quiz-q" lang="en">${idx + 1}. ${q.q || ''}${q.trapType ? ` <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(225,29,72,.12);color:var(--accent);">${esc(TRAP_TYPE_ZH[q.trapType] || q.trapType)}</span>` : ''}</div>
+  ${Array.isArray(q.options) && q.options.length ? `<div class="quiz-opts" lang="en">${q.options.join(' ｜ ')}</div>` : ''}
+  <details class="quiz-ans-details">
+    <summary>看正解與解析</summary>
+    <div class="quiz-ans maskable">正解：<span lang="en">${q.answer || ''}</span></div>
+    ${q.evidence ? `<div class="quiz-ev maskable">原文證據：「<span lang="en">${q.evidence}</span>」</div>` : ''}
+    ${Array.isArray(q.evidenceRefs) && q.evidenceRefs.length ? `<div class="quiz-ev maskable">${map(q.evidenceRefs, (ref, rfi) => `跨篇證據 ${rfi + 1}（Doc ${(Number(ref.passageIndex) || 0) + 1}）：「<span lang="en">${ref.quote || ''}</span>」<br>`)}</div>` : ''}
+    ${q.ngReason ? `<div class="quiz-meta maskable">NG 判定理由：${q.ngReason}</div>` : ''}
+    ${q.paraphrasePair && q.paraphrasePair.text_quote ? `<div class="quiz-ev maskable">同義替換：「<span lang="en">${q.paraphrasePair.text_quote}</span>」→「<span lang="en">${q.paraphrasePair.option_phrase || ''}</span>」</div>` : ''}
+    ${Array.isArray(q.distractorRationale) && q.distractorRationale.length ? `<div class="quiz-meta maskable">誘答拆解：${map(q.distractorRationale, dr => `選項 ${(Number(dr.option_idx) || 0) + 1}（${dr.why_tempting_zh || ''}）`)}</div>` : ''}
+    ${q.explain ? `<div class="quiz-meta maskable">解析：${q.explain}</div>` : ''}
+  </details>
+</div>`;
+
+const vocabQuickTable = `<table class="clean-table">
+  <thead><tr><th style="width:20%">單字</th><th style="width:14%">出處</th><th style="width:26%">核心中譯</th><th>黃金搭配</th></tr></thead>
+  <tbody>${map(D.vocab, t => map(t.words, w => `<tr>
+    <td class="better" lang="en">${w.word || ''}</td>
+    <td>${w.sourceTag || ''}</td>
+    <td class="maskable">${w.zh || ''}</td>
+    <td><code lang="en">${w.colloc || ''}</code></td>
+  </tr>`))}</tbody>
+</table>`;
+
+const clozeHtml = Array.isArray(A.vocabCloze) && A.vocabCloze.length
+  ? `<div class="cloze-list">${map(A.vocabCloze, (c, i) => `<div class="cloze-row">
+      <div lang="en"><b>${i + 1}.</b> ${c.sentence || ''}</div>
+      <details class="quiz-ans-details"><summary>看答案</summary><div class="cloze-ans-line maskable">正解：<b lang="en">${c.answer || ''}</b><span class="hint">（${c.hint || ''}）</span></div></details>
+    </div>`)}</div>`
+  : '';
+
+const strategyFlashHtml = A.strategyFlash && Array.isArray(A.strategyFlash.items) && A.strategyFlash.items.length
+  ? `<div class="sub-head">D. 週間策略快練 <span>（${A.strategyFlash.cardId || ''} · 3 題題型快測）</span></div>${map(A.strategyFlash.items, quizCard)}`
+  : '';
+
+const rwChecklistHtml = `<div class="rw-checklist-card">
+  <div style="font-size:.86rem;font-weight:700;">✅ 今日精讀三輪檢核</div>
+  <ul class="rw-checklist-ul">
+    <li><input type="checkbox" /> <span>第 1 輪：不開中譯與斷句，盲讀抓主旨與轉折。</span></li>
+    <li><input type="checkbox" /> <span>第 2 輪：開啟「視讀斷句」與「防卡詞彙」，掃過 X-Ray 長難句。</span></li>
+    <li><input type="checkbox" /> <span>第 3 輪：蓋住英文做一次文法改寫或寫作微輸出 Step 1。</span></li>
+  </ul>
+</div>`;
+
+const appendixHtml = `
+  <div class="sub-head">A. 今日文法題 <span>（共 ${totalGrammarQuiz} 題｜含精聽 Part 5 與改錯實戰擴充）</span></div>
+  ${map(A.grammar, quizCard)}
+  <div class="sub-head">B. 單字填空測驗與速查表 <span>（專供週考自測）</span></div>
+  ${clozeHtml}
+  ${vocabQuickTable}
+  <div class="sub-head">C. 今日閱讀理解題 <span>（含 A–D 選項、正解、原文證據與邏輯解析）</span></div>
+  ${map(A.reading, s => `<div style="font-size:.86rem;font-weight:700;color:var(--blue);margin:10px 0 6px">${s.title || ''}</div>${map(s.items, quizCard)}`)}
+  ${strategyFlashHtml}
+  ${rwChecklistHtml}`;
+
+const sections = [
+  ['PART 01', 'M1 文法實驗室（核心邏輯 × 改錯實戰）', '文法', grammarHtml, ''],
+  ['PART 02', `今日核心單字（共 ${totalWords} 字・含詞性家族與辨析）`, '單字', vocabHtml, ''],
+  ['PART 03', '精讀文章、長難句拆解與讀後口說', '精讀', readingHtml, ''],
+  ['APPENDIX', '附錄｜今日題庫與解析存檔（供 NotebookLM 週考用）', '附錄', appendixHtml, 'appendix-sec']
+];
+
+document.getElementById('app').innerHTML =
+  masthead +
+  `<nav class="toolbar">
+    ${map(sections, (s, i) => `<a href="#s${i}">${s[2]}</a>`)}
+    <div class="tool-actions">
+      <button class="tool-btn" id="edgeBtn" type="button">🎧 Edge 導讀：關</button>
+      <button class="tool-btn" id="recallBtn" type="button">遮罩複習：關</button>
+      <button class="tool-btn" id="themeBtn" type="button">切換淺色</button>
+      <button class="tool-btn primary" type="button" onclick="window.print()">列印／存 PDF</button>
+    </div>
+  </nav>` +
+  map(sections, (s, i) => `<section class="${s[4]}"><div class="sec-head" id="s${i}"><span class="part-no">${s[0]}</span><h2>${s[1]}</h2></div>${s[3]}</section>`) +
+  `<div class="footer-note">英語實戰｜讀寫教練講義${dateStr ? ` ｜ ${dateStr}` : ''} · Sight-Reading &amp; IELTS 8.0 Editorial Edition</div>`;
+
+document.getElementById('edgeBtn').addEventListener('click', e => {
+  const on = document.body.classList.toggle('edge-mode');
+  e.target.classList.toggle('active', on);
+  e.target.textContent = on ? '🎧 Edge 導讀：開' : '🎧 Edge 導讀：關';
+  if (on) {
+    document.querySelectorAll('details').forEach(d => { d.open = true; });
+  }
+});
+
+document.getElementById('themeBtn').addEventListener('click', e => {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  e.target.textContent = next === 'dark' ? '切換淺色' : '切換深色';
+});
+
+document.getElementById('recallBtn').addEventListener('click', e => {
+  const on = document.body.classList.toggle('recall-mode');
+  e.target.classList.toggle('active', on);
+  e.target.textContent = on ? '遮罩複習：開（點字揭曉）' : '遮罩複習：關';
+  if (!on) {
+    document.querySelectorAll('.maskable.revealed').forEach(el => el.classList.remove('revealed'));
+  }
+});
+
+document.addEventListener('click', e => {
+  if (!document.body.classList.contains('recall-mode')) return;
+  const target = e.target.closest('.maskable');
+  if (target) target.classList.toggle('revealed');
+});
+
+document.querySelectorAll('.sight-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = document.getElementById(btn.dataset.target);
+    const on = wrap.classList.toggle('sight-mode');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '視讀斷句：開' : '視讀斷句：關';
+  });
+});
+
+document.querySelectorAll('.blocker-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = document.getElementById(btn.dataset.target);
+    if (!wrap) return;
+    const on = wrap.classList.toggle('show-blockers');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '防卡詞彙：開' : '防卡詞彙：關';
+    const anyOn = document.querySelectorAll('.passage-wrap.show-blockers').length > 0;
+    document.body.classList.toggle('show-inline-bg', anyOn);
+  });
+});
+
+document.querySelectorAll('.zh-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = document.getElementById(btn.dataset.target);
+    const on = wrap.classList.toggle('show-zh');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '整段中譯：展開' : '整段中譯：收合';
+  });
+});
+
+// X-Ray 升級對照：逐步練習開關與逐階揭曉
+document.querySelectorAll('.xray-practice-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const box = document.getElementById(btn.dataset.target);
+    const on = box.classList.toggle('practice-mode');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '逐步練習：開' : '逐步練習：關';
+    const steps = box.querySelectorAll('.xray-step');
+    const revBtn = box.querySelector('.xray-reveal-btn');
+    if (on) {
+      steps.forEach((el, idx) => el.classList.toggle('is-hidden', idx > 0));
+      if (revBtn && steps.length > 1) {
+        revBtn.textContent = '顯示 Step 2 提示';
+        revBtn.classList.add('show');
+      }
+    } else {
+      steps.forEach(el => el.classList.remove('is-hidden'));
+      if (revBtn) revBtn.classList.remove('show');
+    }
+  });
+});
+
+document.querySelectorAll('.xray-reveal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const box = document.getElementById(btn.dataset.target);
+    const hidden = box.querySelectorAll('.xray-step.is-hidden');
+    if (hidden.length > 0) {
+      hidden[0].classList.remove('is-hidden');
+      const nextHidden = box.querySelectorAll('.xray-step.is-hidden');
+      if (nextHidden.length > 0) {
+        const nextIdx = Number(nextHidden[0].dataset.stepIdx) + 1;
+        btn.textContent = `顯示 Step ${nextIdx} 提示`;
+      } else {
+        btn.classList.remove('show');
+      }
+    }
+  });
+});
+
+// 文法單卡：遮英文練改寫開關與單句偷看
+document.querySelectorAll('.g-quiz-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = document.getElementById(btn.dataset.target);
+    if (!card) return;
+    const on = card.classList.toggle('drill-quiz');
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '遮英文練改寫：開' : '遮英文練改寫：關';
+    if (!on) card.querySelectorAll('.peeked').forEach(el => el.classList.remove('peeked'));
+  });
+});
+
+document.addEventListener('click', e => {
+  const target = e.target.closest('.gcard.drill-quiz .g-ex-en, .gcard.drill-quiz .xo-row .good');
+  if (target) target.classList.toggle('peeked');
+});
+
+// 精讀分篇 Tab 切換
+document.querySelectorAll('.reading-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.reading-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.ri;
+    document.querySelectorAll('.reading-block').forEach(blk => {
+      const show = target === 'ALL' || blk.dataset.ri === String(target);
+      blk.classList.toggle('is-hidden', !show);
+    });
+  });
+});
+
+// 列印／存 PDF 前自動展開所有 <details>（如主動回想自測解答）
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details').forEach(d => { d.open = true; });
+});
+})();
+</script>
+</body>
+</html>

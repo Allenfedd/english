@@ -1,0 +1,782 @@
+{
+  "title": "英文口說教練講義（家教精講版）",
+  "date": "2026-12-30",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日口說聚焦『事前提醒、劃清界線、英式委婉自嘲與倒數搶結帳』，完整收錄微短劇與兩組精聽（共 14 句 zero 刪減），並附上 5 題聽力理解題庫與 IELTS 填空筆記。",
+  "reviewHits": [
+    "ballpark",
+    "concede",
+    "standoff"
+  ],
+  "topWeapons": [
+    {
+      "label": "事前打預防針",
+      "content": "Let me give you a quick <mark>heads up</mark>—...",
+      "tip": "想善意提醒對方避雷、又不想語氣像在訓話時用。"
+    },
+    {
+      "label": "劃清底線",
+      "content": "I have to <mark>draw the line</mark> right here.",
+      "tip": "冷靜拒絕越界要求，簡短有力不帶情緒。"
+    },
+    {
+      "label": "跨模組 G26",
+      "content": "four tiny splits, <mark>an instalment trick I fell for</mark>",
+      "tip": "口說也能用逗號貼標籤補充背景（同今日讀寫 G26）。"
+    }
+  ],
+  "dailyRoute": "PART 01 挑 1 組骨架替換練 → PART 02 只練微短劇 D1（開角色遮罩）→ PART 04 做 Step 1 錄音 60 秒；附錄聽力題留作週末週考。",
+  "patternLab": [
+    {
+      "tag": "事前友善提醒",
+      "name": "Let me give you a quick heads up",
+      "whenToUse": "即將出現陷阱、費用或變動，先幫對方打預防針。",
+      "formula": "Let me give you a quick heads up—[重點事實].",
+      "logic": "比 I want to warn you 溫和得多，聽起來是站在同一陣線先提點對方。",
+      "avoid": "✗ I give you a warning first. → ✓ Let me give you a quick heads up.",
+      "soundTip": "heads up 連音成 /ˈhɛdzˌʌp/，重音在 heads 與 up。",
+      "survival": "Quick heads up—it closes early.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Let me give you a quick heads up</mark>—that corner bakery sells out by noon.",
+          "zh": "先提醒你一下——那家街角麵包店中午就賣光了。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Let me give you a quick heads up</mark>—the client moved Friday's review to ten.",
+          "zh": "先跟你打聲招呼——客戶把週五審查提前到十點了。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Let me give you a quick heads up</mark>—parking near the park entrance gets congested early.",
+          "zh": "先提醒一下——公園入口附近的車位很早就停滿了。"
+        }
+      ]
+    },
+    {
+      "tag": "坦承失誤認栽",
+      "name": "That really didn't pan out",
+      "whenToUse": "計畫結果不如預期，需要平靜坦白檢討而不是找藉口。",
+      "formula": "[Plan / Idea] really didn't pan out as [expected / planned].",
+      "logic": "語氣坦率成熟，不用一直重複 failed，職場檢討與日常自嘲都超好用。",
+      "avoid": "✗ My plan didn't succeed well. → ✓ That plan really didn't pan out.",
+      "soundTip": "didn't pan out 連音時 t 弱化，out 收音俐落。",
+      "survival": "It didn't pan out as planned.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "Arriving ten minutes before closing <mark>really didn't pan out</mark>.",
+          "zh": "關門前十分鐘才衝到，結果真的沒搞頭。"
+        },
+        {
+          "scene": "職場",
+          "en": "Skipping the permit form <mark>really didn't pan out</mark> for our Saturday launch.",
+          "zh": "想省一張申請表，對週六開幕來說真的搞砸了。"
+        },
+        {
+          "scene": "考試",
+          "en": "Their plan to sell used gear for fees <mark>didn't pan out</mark> as expected.",
+          "zh": "他們想賣舊設備來補費用的計畫不如預期。"
+        }
+      ]
+    },
+    {
+      "tag": "提出折衷建議",
+      "name": "Tell you what—...",
+      "whenToUse": "時間趕或卡僵局時，主動丟一個簡單可行的折衷方案。",
+      "formula": "Tell you what—[具體可執行動作].",
+      "logic": "瞬間把氣氛從『卡死抱怨』切換成『我們先解決它』，母語者超愛用。",
+      "avoid": "✗ I tell you one method. → ✓ Tell you what—we'll check it together.",
+      "soundTip": "you 弱讀成 /jə/，整串快唸像 /ˈtɛljəˌwɑːt/。",
+      "survival": "Tell you what—let's keep it simple.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Tell you what</mark>—grab that warm loaf and I'll make tea.",
+          "zh": "這樣吧——拿那條熱麵包，我去泡茶。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Tell you what</mark>—let's backfill the spreadsheet today and double-check tomorrow.",
+          "zh": "這樣吧——我們今天先把試算表補齊，明天再覆核。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Tell you what</mark>—we can phase the project so the budget stays safe.",
+          "zh": "這樣吧——我們分階段執行，讓預算維持在安全範圍。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "Portland 分期陷阱",
+      "title": "Four Easy Splits in Portland: The Pay-Later Trap",
+      "setting": "波特蘭一間光線俐落的舊物寄賣估價室，桌上放著一台差點被拿去分期買下的中古咖啡機與一張寫著「先買後付零負擔」的零售分期傳單。",
+      "roleA": "Chloe（🇺🇸 鑑定師，直球務實、守住底線）",
+      "roleB": "Mina（🇬🇧 租客，衝動搶分期後試圖止血）",
+      "preListenQs": [
+        {
+          "q": "Mina 為什麼急著把舊攪拌機拿來估價？",
+          "a": "她刷了拆四期分期買東西，怕帳戶透支想賣舊機補錢。"
+        },
+        {
+          "q": "Chloe 最後有沒有答應幫她代管？",
+          "a": "沒有，直接劃清界線拒絕收件。"
+        }
+      ],
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Chloe",
+          "en": "Let me give you a quick <mark>heads up</mark>—those buy-now-pay-later flyers make big bills look painless.",
+          "phonetic": "lɛt mi ɡɪv ju ə kwɪk ˈhɛdzˌʌp | lʊk ˈpeɪnləs",
+          "zh": "我先給你打個預防針——那種先買後付的傳單，最會把大額帳單包裝得像不痛不癢。",
+          "tutorPoint": "美式開場 heads up 是『先提醒你一下、打預防針』，比生硬的 I want to warn you 聽起來像在照顧對方而不是指責。",
+          "avoid": "✗ Let me give you a warning first.（太像正式警告） → ✓ Let me give you a quick heads up.（友善直白提醒）",
+          "toneNote": "冷靜直球，語速平穩，重音放在 heads up 與 painless。",
+          "pauseMark": "Let me give you a quick **heads up**— / those buy-now-pay-later flyers / make big bills look **painless**."
+        },
+        {
+          "role": "B",
+          "speaker": "Mina",
+          "en": "I know, I saw the retailer offer four tiny splits, <mark>an instalment trick I fell for</mark>, so I rushed to sell this old mixer to cover my overdraft risk.",
+          "phonetic": "fɔː ˈtaɪni splɪts | ən ɪnˈstɔːlmənt trɪk | ˈəʊvədrɑːft rɪsk",
+          "zh": "我知道，我看到零售商推拆四期，這種分期把戲我直接中招了，所以才趕快拿這台舊攪拌機來賣，怕帳戶透支。",
+          "tutorPoint": "Mina 用逗號直接貼上同位語 an instalment trick I fell for，一口氣交代被行銷吸引的心理盲區（同今日讀寫 G26）。",
+          "avoid": "✗ I was cheated into buying four splits.（像被詐騙報警） → ✓ It was an instalment trick I fell for.（自然承認被促銷吸引中招）",
+          "toneNote": "語速略快、帶點心虛自嘲，重音落在 instalment 與 overdraft。",
+          "pauseMark": "I saw the retailer offer four tiny splits, / an **instalment** trick I fell for, / so I rushed to sell this old mixer / to cover my **overdraft** risk."
+        },
+        {
+          "role": "A",
+          "speaker": "Chloe",
+          "en": "That old mixer only fetches a <mark>ballpark sum</mark> of forty bucks. It won't touch your upcoming payment cycle.",
+          "phonetic": "ˈfɛtʃɪz ə ˈbɔːlpɑːk sʌm | ˈfɔːɾi bʌks",
+          "zh": "這台舊攪拌機大概只賣得到四十美元左右的行情價，根本補不到你接下來的分期帳單。",
+          "tutorPoint": "舊物拍賣說『賣得到某個價錢』常用 fetch，搭配 ballpark sum（大概行情價，回收今日複習舊字）既專業又接地氣。",
+          "avoid": "✗ This mixer can sell forty dollars.（中式主詞錯誤） → ✓ This mixer only fetches a ballpark sum of forty bucks.（道地行情表達）",
+          "toneNote": "實事求是不留幻想，把 only 與 forty bucks 壓實。",
+          "pauseMark": "That old mixer only **fetches** / a **ballpark** sum of forty bucks. / It won't touch your upcoming payment cycle."
+        },
+        {
+          "role": "B",
+          "speaker": "Mina",
+          "en": "Oh dear—selling gear to dodge fees, <mark>a tidy plan in my head</mark>, completely backfired. Could we just <mark>play it by ear</mark> and hold it on the counter?",
+          "phonetic": "ˈdɒdʒ fiːz | kəmˈpliːtli ˈbækfaɪəd | pleɪ ɪt baɪ ˈɪə",
+          "zh": "哎呀——賣舊機來閃費用，我腦袋裡覺得很俐落的計畫，結果完全反噬。我們不能先看情況，暫時幫我放櫃檯嗎？",
+          "tutorPoint": "再次運用同位語 a tidy plan in my head 自嘲理想與現實落差（同今日讀寫 G26）；後句 play it by ear 表『邊走邊看、先別把話說死』。",
+          "avoid": "✗ Look at the situation then decide.（中式硬譯） → ✓ Play it by ear.（自然口語保持彈性）",
+          "toneNote": "帶點試探與尷尬賠笑，重音放 backfired 與 play it by ear。",
+          "pauseMark": "Oh dear—selling gear to dodge fees, / a tidy plan in my head, / completely **backfired**. / Could we just **play it by ear** / and hold it on the counter?"
+        },
+        {
+          "role": "A",
+          "speaker": "Chloe",
+          "en": "No. I don't hold low-margin stock for personal debt plans. I have to <mark>draw the line</mark> right here.",
+          "phonetic": "ləʊ ˈmɑːrdʒɪn stɑːk | drɔː ðə ˈlaɪn raɪt hɪr",
+          "zh": "不行。我不會為了私人還款計畫代管低毛利二手貨。我必須在這裡劃清界線。",
+          "tutorPoint": "draw the line 是劃清底線的標準職場句型；前面先給簡短 No. 再講原則，不拖泥帶水也不帶情緒攻擊。",
+          "avoid": "✗ I must cut a clear border here.（直譯怪異） → ✓ I have to draw the line right here.（冷靜俐落設界線）",
+          "toneNote": "斬釘截鐵、語調平低，重音落 No 與 draw the line。"
+        },
+        {
+          "role": "B",
+          "speaker": "Mina",
+          "en": "Alright, you're right. I shouldn't split everyday bills just to look calm. Let's <mark>call it a day</mark>—I'll cancel that order tonight.",
+          "phonetic": "ˌɔːlˈraɪt jʊə raɪt | kɔːl ɪt ə ˈdeɪ",
+          "zh": "好啦，你說得對。我不該為了表面看起來輕鬆就把日常帳單拆成好幾期。今天就到這吧——我今晚就把那筆訂單退掉。",
+          "tutorPoint": "俐落收尾用 call it a day，表示『今天就討論到這裡、不糾纏了』，同時展現成熟的停損態度。",
+          "avoid": "✗ Finish today here.（中式直譯） → ✓ Let's call it a day.（禮貌自然結束討論）",
+          "toneNote": "語氣轉平靜放慢，重音落 cancel that order。",
+          "pauseMark": "I shouldn't split everyday bills / just to look calm. / Let's **call it a day**— / I'll **cancel** that order tonight."
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Chloe",
+        "en": "Next time, pay the full price on paper before you tap the split-payment button.",
+        "phonetic": "peɪ ðə fʊl praɪs ɒn ˈpeɪpər | splɪt ˈpeɪmənt",
+        "zh": "下次按下分期按鈕之前，先把總價完整寫在紙上算一次吧。",
+        "tutorPoint": "Chloe 最後補上務實建議，語氣冷靜俐落不煽情。 這句把『總價攤開算清楚』講得既有畫面又具警示感。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "Brisbane 健康公園",
+      "title": "The Wellness Rail Park in Brisbane: Blocked by a Rule Loophole",
+      "setting": "布里斯本一條剛改造成「健康城市」線性運動公園的舊鐵道入口，獨立書店老闆 Imogen 正看著剛貼出的驗收不合格公告與大學生 Iris 的活動攤位藍圖。",
+      "roleA": "Imogen（🇦🇺 獨立書店老闆，直率務實、注重細節）",
+      "roleB": "Iris（🇬🇧 大學生，隨性樂觀、語氣委婉）",
+      "preListenQs": [
+        {
+          "q": "為什麼救護車擠不過去？",
+          "a": "Iris 把鋼製伸展架鎖在緊急通道旁，佔用通行空間。"
+        },
+        {
+          "q": "巡查員最後怎麼處理？",
+          "a": "當場取消開幕檔期並開出 150 澳幣罰單。"
+        }
+      ],
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Imogen",
+          "en": "Iris, I have just walked down the new <mark>wellness park</mark> along the old rail line, and the council has shut down our pop-up reading corner. They love turning old viaducts into running tracks, sure, but we have already had one reminder this month about keeping the emergency lane clear.",
+          "phonetic": "ˈwɛlnəs pɑːk | ɪˈmɜːdʒənsi leɪn klɪə",
+          "zh": "Iris，我剛沿著舊鐵道改造的新健康公園走下來，市府已經把我們的快閃閱讀角停掉了。他們確實很愛把舊高架鐵道改成跑道，但我們這個月早就收過一次保持緊急通道暢通的提醒了。",
+          "tutorPoint": "現在完成式 have just walked / have already had 把剛剛發生的結果與本月累積的提醒連成一條線（同今日讀寫 G03）。",
+          "avoid": "✗ Keep the emergency road no car.（中式硬拼） → ✓ Keep the emergency lane clear.（道地交通與空間用語）",
+          "toneNote": "澳式直率開場，無奈中帶著焦急，重音落 shut down 與 emergency lane。",
+          "pauseMark": "Iris, I have just walked down the new **wellness park** / along the old rail line, / and the council has **shut down** / our pop-up reading corner. / we have already had one reminder this month / about keeping the **emergency lane** clear."
+        },
+        {
+          "role": "B",
+          "speaker": "Iris",
+          "en": "Honestly, the briefing sheet wasn't very <mark>straightforward</mark>, Imogen. It said temporary gear didn't need a permit, so I assumed bolting a steel stretching frame beside our book crates was fine. It isn't ideal, I <mark>concede</mark>, now that the ambulance van couldn't squeeze past.",
+          "phonetic": "ˌstreɪtˈfɔːwəd | ˈskwiːzˌpɑːst",
+          "zh": "老實說，那張說明單寫得不太直白，Imogen。上面說臨時器材不用申請許可，所以我以為在書箱旁鎖一座鋼製伸展架沒關係。現在救護車擠不過去了，我承認狀況真的不太理想。",
+          "tutorPoint": "兩處經典英式委婉語：wasn't very straightforward（抱怨規定寫得模稜兩可）與 It isn't ideal（其實狀況挺糟），加上 I concede 坦承失誤（回收今日複習舊字）。",
+          "avoid": "✗ The paper was not very easy to read.（表達太弱） → ✓ The briefing sheet wasn't very straightforward.（精準抱怨指引不清）",
+          "toneNote": "略帶辯解但轉為認錯，squeeze past 的英式長音 /ɑː/ 壓清楚。",
+          "trapTag": "英式委婉語",
+          "trapNote": "聽到 wasn't very straightforward 別以為只是小瑕疵，其實是在抱怨規定本身令人誤會。",
+          "pauseMark": "Honestly, the briefing sheet / wasn't very **straightforward**, Imogen. / It said temporary gear didn't need a permit, / so I assumed bolting a steel stretching frame / beside our book crates was fine. / It isn't ideal, I **concede**, / now that the ambulance van couldn't **squeeze past**."
+        },
+        {
+          "role": "A",
+          "speaker": "Imogen",
+          "en": "By the time the park ranger came back at four, our frame <mark>had blocked</mark> half the cycle track as well. She cancelled our launch slot <mark>on the spot</mark> and issued a hundred-and-fifty-dollar penalty. I have been <mark>flat out</mark> explaining the mess to three local authors.",
+          "phonetic": "hæd blɒkt | ɒn ðə spɒt | ˌflætˈæʊt",
+          "zh": "公園巡查員四點繞回來時，我們的架子連一半的腳踏車道都擋住了。她當場取消我們的開幕檔期，還開了一百五十澳幣罰單。我忙得焦頭爛額，還得跟三位在地作家解釋這場烏龍。",
+          "tutorPoint": "By the time... came back, ... had blocked 是過去完成式標準範本（同今日讀寫 G03）；flat out（澳英高頻）表達忙到翻掉。",
+          "avoid": "✗ I was very busy to explain to authors.（busy 後不能接 to V） → ✓ I have been flat out explaining to authors.（道地又生動）",
+          "toneNote": "語氣急促帶壓力，重音壓 on the spot 與 150-dollar penalty。",
+          "trapTag": "金額時間陷阱",
+          "trapNote": "別把前面『本月提醒一次』和這裡的『150 澳幣罰款＋取消檔期』混為一談，兩者發生在不同時間點。",
+          "pauseMark": "By the time the park ranger came back at four, / our frame **had blocked** half the cycle track as well. / She cancelled our launch slot **on the spot** / and issued a hundred-and-fifty-dollar penalty. / I have been **flat out** explaining the mess / to three local authors."
+        },
+        {
+          "role": "B",
+          "speaker": "Iris",
+          "en": "Oh, that really didn't <mark>pan out</mark> as planned. Trying to dodge one form just cost us the whole Saturday launch. I'll cover the penalty myself, though I suppose getting our deposit back is completely <mark>off the table</mark> now.",
+          "phonetic": "pæn æʊt | ɒf ðə ˈteɪbəl",
+          "zh": "唉，結果真的完全不如預期。想省掉填一張申請表，結果反而賠掉整個週六的開幕活動。罰款我來自己付，不過訂金我看現在大概完全沒指望拿回來了。",
+          "tutorPoint": "pan out 表事情發展如預期（否定 didn't pan out＝不如預期）；off the table 是談判裡『完全沒得談、不可能了』的必背語塊。",
+          "avoid": "✗ Getting money back is not on the table menu.（硬譯錯誤） → ✓ Getting our deposit back is completely off the table.（自然慣用語）",
+          "toneNote": "苦笑認賠，語速放緩，重音落在 completely off the table。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "Austin 貨架探索",
+      "title": "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
+      "setting": "奧斯汀一間週六下午快打烊的社區街角老店（旁邊就是手工麵包與雜貨貨架），距離六點關門只剩八分鐘，英籍旅客 Hannah 正照著「貨架探索（Shelf Discovery）」清單搶買在地食材。",
+      "roleA": "Julian（🇺🇸 老派街角店老闆，愛吐槽、直率幽默）",
+      "roleB": "Hannah（🇬🇧 慢旅英國旅客，討厭趕場、偶爾委婉自嘲）",
+      "preListenQs": [
+        {
+          "q": "當地人通常幾點來買酸種麵包？",
+          "a": "早上九點，不是快打烊的六點前。"
+        },
+        {
+          "q": "Hannah 最後鬧出什麼烏龍？",
+          "a": "不小心買走了老闆自己留著當晚餐的麵包。"
+        }
+      ],
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Julian",
+          "en": "Eight minutes till six, ma'am, so if you're doing that whole slow-travel supermarket thing, <mark>gotta move a bit quicker</mark>. We lock the back pantry door sharp at six, and half these shelves are already bare.",
+          "phonetic": "ˈɡɑːɾə muːv | ʃɑːrp æt sɪks",
+          "zh": "夫人，只剩八分鐘就六點了，如果你在玩那套慢旅逛街角超市的行程，腳步得加快點喔。我們六點準時鎖後門，而且這些貨架一半都已經空了。",
+          "tutorPoint": "gotta move 省掉主詞與助動詞，屬於自然口語省略（同今日讀寫 G24）；sharp at six 表『六點整準時』。",
+          "avoid": "✗ We lock the door at six on time very sharply.（冗長不自然） → ✓ We lock the door sharp at six.（美式俐落講準時）",
+          "toneNote": "帶點美式輕鬆吐槽，語速偏快，強調 sharp at six。",
+          "pauseMark": "Eight minutes till six, ma'am, / so if you're doing that whole slow-travel thing, / **gotta move** a bit quicker. / We lock the back pantry door **sharp at six**, / and half these shelves are already **bare**."
+        },
+        {
+          "role": "B",
+          "speaker": "Hannah",
+          "en": "Honestly, I hate those rushed tourist checklists. Reading about buying bread like a local sounded lovely, though turning up at ten to six <mark>wasn't my brightest plan</mark>. Don't want a <mark>standoff</mark> over the last loaf, obviously.",
+          "phonetic": "ˈtʊərɪst ˈtʃɛklɪsts | ˈbrɑɪtɪst plæn | ˈstændɒf",
+          "zh": "老實說，我討厭那種趕場的觀光客清單。之前看到「像當地人一樣買麵包」感覺很棒，不過快六點才衝來確實不是最聰明的打算。當然啦，我可不想為了最後一條麵包跟你起僵持。",
+          "tutorPoint": "wasn't my brightest plan 是英式經典自嘲委婉語，實質等同『這招超蠢』；standoff（今日複習舊字）指雙方對峙僵持。",
+          "avoid": "✗ I don't want to fight with you about the bread.（火藥味過重） → ✓ Don't want a standoff over the last loaf.（幽默保留分寸）",
+          "toneNote": "略微緊張又自嘲，最後 obviously 帶點英式乾幽默。",
+          "trapTag": "英式反話自嘲",
+          "trapNote": "字面說『不是最聰明的計畫』，語氣上其實在承認『時間真的抓太糟了』。",
+          "pauseMark": "Honestly, I hate those rushed tourist checklists. / though turning up at ten to six / wasn't my **brightest** plan. / Don't want a **standoff** / over the last loaf, obviously."
+        },
+        {
+          "role": "A",
+          "speaker": "Julian",
+          "en": "Hah, locals grab sourdough at nine in the morning, not right before mop-up time. <mark>Tell you what</mark>—grab that brown paper bag by the register and hit tap-to-pay. Six minutes left.",
+          "phonetic": "ˈtɛljəˌwɑːt | ˈsaʊərdoʊ | ˈtæp tə peɪ",
+          "zh": "哈，當地人都是早上九點來搶酸種麵包的，不是挑我們快拖地的時候。這樣吧——把收銀機旁邊那個牛皮紙袋拿去感應付款，剩六分鐘囉。",
+          "tutorPoint": "Tell you what 弱讀成 /ˈtɛljəˌwɑːt/，用來友善丟出『乾脆這樣吧』的折衷解法；six minutes left 維持倒數張力。",
+          "avoid": "✗ I tell you something: take this bag.（硬翻譯腔） → ✓ Tell you what—grab that brown paper bag.（自然提出解法）",
+          "toneNote": "笑著吐槽但樂意幫忙，重音落在 nine in the morning 與 Tell you what。",
+          "pauseMark": "locals grab **sourdough** at nine in the morning, / not right before mop-up time. / **Tell you what**— / grab that brown paper bag by the register / and hit **tap-to-pay**."
+        },
+        {
+          "role": "B",
+          "speaker": "Hannah",
+          "en": "Brilliant, <mark>crisis sorted</mark>—wait a second. Why is there a sticky note saying 'Julian's supper' on the crust? <mark>Turns out</mark> I just bought your own dinner, didn't I?",
+          "phonetic": "ˈkraɪsɪsˈsɔːtɪd | ˈtɜːnz aʊt",
+          "zh": "太好了，危機解除——等等一下。這條麵包皮上怎麼貼著一張寫著『Julian 的晚餐』的便利貼？結果我剛剛把你自己的晚餐買走了對吧？",
+          "tutorPoint": "crisis sorted 與 Turns out 都是經典口語省略句（同今日讀寫 G24）；wait a second 把節奏急煞車製造爆笑反轉。",
+          "avoid": "✗ It turns out that I...（較偏書面） → ✓ Turns out I just bought your own dinner!（自然口語揭曉烏龍）",
+          "toneNote": "先開心後瞬間傻眼，Turns out 語氣上揚帶不可置信。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "really busy",
+      "better": "been <mark>flat out</mark> all day",
+      "phonetic": "/ˌflætˈæʊt/",
+      "register": "澳英自然口語",
+      "note": "比重複說 busy 更有臨場忙碌感。",
+      "pitfall": "✗ I am flat out to do homework. → ✓ I am flat out doing homework."
+    },
+    {
+      "plain": "no longer possible",
+      "better": "completely <mark>off the table</mark>",
+      "phonetic": "/ɒf ðə ˈteɪbəl/",
+      "register": "商務與口語",
+      "note": "表示選項已經完全出局、沒得談了。",
+      "pitfall": "✗ Sunday is out of the table. → ✓ Sunday is off the table."
+    },
+    {
+      "plain": "immediately",
+      "better": "cancelled <mark>on the spot</mark>",
+      "phonetic": "/ɒn ðə spɒt/",
+      "register": "職場敘事高頻",
+      "note": "強調當場立刻做出決定或開罰。",
+      "pitfall": "✗ Cancelled in the spot. → ✓ Cancelled on the spot."
+    },
+    {
+      "plain": "problem solved",
+      "better": "<mark>crisis sorted</mark>",
+      "phonetic": "/ˈkraɪsɪsˈsɔːtɪd/",
+      "register": "英式輕鬆口語",
+      "note": "幽默誇飾小狀況終於搞定（同今日讀寫 G24）。",
+      "pitfall": "✗ Crisis is sorted in casual slang. → ✓ Crisis sorted!"
+    },
+    {
+      "plain": "didn't work out well",
+      "better": "didn't <mark>pan out</mark>",
+      "phonetic": "/ˈpæn aʊt/",
+      "register": "自然檢討語氣",
+      "note": "冷靜承認計畫沒照預期發展。",
+      "pitfall": "✗ It didn't pan good. → ✓ It didn't pan out."
+    },
+    {
+      "plain": "give me an approximate price",
+      "better": "a <mark>ballpark sum</mark>",
+      "phonetic": "/ˈbɔːlpɑːk sʌm/",
+      "register": "美式日常商務",
+      "note": "回收今日複習舊字 ballpark，講大概估價超道地。",
+      "pitfall": "✗ a ballpark number of exact forty → ✓ a ballpark sum of forty bucks"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場卡關：向主管解釋活動被取消",
+      "context": "職場／專案檢討",
+      "timeLimit": "60 秒",
+      "scenario": "你負責的快閃書展因器材擋住通道被開罰取消，主管問你發生什麼事與後續處理。",
+      "mustUse": [
+        "heads up",
+        "didn't pan out",
+        "on the spot"
+      ],
+      "prepKeywords": [
+        "permit",
+        "lane",
+        "penalty",
+        "refund"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Quick heads up—our Saturday launch got cancelled.",
+        "Step 2｜加上理由與細節：The briefing sheet wasn't very straightforward, so our setup blocked the lane and <mark>didn't pan out</mark>—the ranger cancelled it <mark>on the spot</mark>.",
+        "Step 3｜考試高分完整版：Let me give you a quick <mark>heads up</mark> before the meeting. Unfortunately, our reading corner plan <mark>didn't pan out</mark> because the frame blocked the emergency lane and the ranger issued a penalty <mark>on the spot</mark>. I am covering the fee and confirming written rules next time."
+      ],
+      "stepNotes": [
+        "一句 8 字保底開場，先穩住節奏。",
+        "交代誤判來源＋當場結果，話就自然撐到 25 秒。",
+        "補上擔當與預防措施，直接達到多益／雅思口說完整架構。"
+      ],
+      "upgradeSteps": [
+        "① 先拋結果打預防針（heads up），不繞彎找藉口。",
+        "② 用『起因 → 當場後果 → 負責修正』三拍撐滿 60 秒。"
+      ],
+      "examples": [
+        {
+          "tag": "攤位延誤",
+          "en": "<mark>Quick heads up</mark>—our delivery van missed the loading slot.",
+          "zh": "先提醒一下——我們的貨車錯過卸貨時段了。"
+        },
+        {
+          "tag": "報價檢討",
+          "en": "Cutting the review step <mark>didn't pan out</mark> at all.",
+          "zh": "省掉覆核步驟結果完全不如預期。"
+        },
+        {
+          "tag": "現場止血",
+          "en": "We approved a backup tent <mark>on the spot</mark>.",
+          "zh": "我們當場核准了備用帳篷。"
+        }
+      ]
+    },
+    {
+      "title": "IELTS Part 2/3：談論衝動消費與分期付款",
+      "context": "TOEIC / IELTS 口說延伸",
+      "timeLimit": "60 秒",
+      "scenario": "考官問你：『你覺得先買後付（BNPL）對年輕人來說是方便工具還是風險？』",
+      "mustUse": [
+        "draw the line",
+        "play it by ear",
+        "call it a day"
+      ],
+      "prepKeywords": [
+        "instalments",
+        "budget",
+        "overdraft",
+        "discipline"
+      ],
+      "steps": [
+        "Step 1｜核心立場：Splitting small bills feels easy, yet risky.",
+        "Step 2｜加上理由與細節：Many shoppers just <mark>play it by ear</mark> when checkout splits a big bill into tiny pieces, which can trigger overdraft fees.",
+        "Step 3｜考試高分完整版：On paper, instalment plans look harmless, but I think buyers need to <mark>draw the line</mark> on everyday items. If you just <mark>play it by ear</mark>, several tiny payments quickly overlap. Once your budget gets tight, it is wiser to <mark>call it a day</mark> and pay upfront next time."
+      ],
+      "stepNotes": [
+        "先給一句短立場，避免一開口就卡住。",
+        "舉出分期拆分造成的真實心理盲區與手續費。",
+        "用讓步＋立場＋行動建議收尾，結構完整像滿分範答。"
+      ],
+      "upgradeSteps": [
+        "① 先讓步承認表面方便（On paper...）。",
+        "② 再點出心理陷阱與具體財務後果，拉開層次感。"
+      ],
+      "examples": [
+        {
+          "tag": "設底線",
+          "en": "I <mark>draw the line</mark> at paying groceries in instalments.",
+          "zh": "我的底線是絕不用分期買日常雜貨。"
+        },
+        {
+          "tag": "彈性觀望",
+          "en": "Let's <mark>play it by ear</mark> until next month's bill arrives.",
+          "zh": "等下個月帳單寄來再看情況決定吧。"
+        },
+        {
+          "tag": "果斷停損",
+          "en": "Better to <mark>call it a day</mark> before the overdraft fee hits.",
+          "zh": "在透支費扣下來前先喊停會更聰明。"
+        }
+      ]
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "Flap T / 連音滑音",
+        "type": "連音",
+        "explanation": "澳式與美式快講時，字尾 t 遇到母音開頭會直接滑接過去，不再停頓爆破。",
+        "pattern": "t + V → -t‿V",
+        "example": "I have been <mark>flat out</mark> all morning.",
+        "phonetic": "/ˌflætˈæʊt/",
+        "tip": "澳式 en-AU 的 flat 尾音 /t/ 直接滑進 out，母音略微拉開偏前，快念時聽起來像 fla-tout，意思是忙翻了。"
+      },
+      {
+        "name": "子音群黏合＋英式長母音",
+        "type": "連音",
+        "explanation": "英式 en-GB 的 past 唸成後長母音 /ɑː/，前詞尾音 /z/ 緊黏 /p/。",
+        "pattern": "z + p + /ɑː/",
+        "example": "The ambulance couldn't <mark>squeeze past</mark>.",
+        "phonetic": "/ˈskwiːzˌpɑːst/",
+        "tip": "英式 en-GB 把 past 的 a 唸成後長音 /ɑː/，且 squeeze 尾音 /z/ 緊黏 /p/，沒聽慣英音容易漏掉。"
+      },
+      {
+        "name": "Reduction 弱讀滑音",
+        "type": "弱讀",
+        "explanation": "美式口語裡的 you 在快速提案片語中弱讀成 /jə/，與動詞融合成一拍。",
+        "pattern": "Tell you → /ˈtɛljə/",
+        "example": "<mark>Tell you what</mark>—grab that brown bag.",
+        "phonetic": "/ˈtɛljəˌwɑːt/",
+        "tip": "美式 en-US 快講時 you 弱讀成 /jə/，整串連成 tell-ya-what，是用來「乾脆這樣吧，我給個提議」的高頻開頭。"
+      },
+      {
+        "name": "Non-rhotic R 省音拉長",
+        "type": "省音",
+        "explanation": "英式 en-GB 在母音後的 r 不捲舌，直接將母音拉長為 /ɔː/。",
+        "pattern": "sorted → /ˈsɔːtɪd/",
+        "example": "Brilliant, <mark>crisis sorted</mark>!",
+        "phonetic": "/ˈkraɪsɪsˈsɔːtɪd/",
+        "tip": "英式 en-GB 把 sorted 中間的 r 吃掉拉長母音 /ɔː/，是英國日常講「搞定、危機解除」的超自然口語。"
+      }
+    ]
+  },
+  "accentRadar": [
+    {
+      "expression": "instalment / flat out",
+      "focus": "英澳拼法與常用忙碌語",
+      "trap": "澳英說忙翻常講 flat out，美式常說 swamped / slammed。",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "常拼 installment，口語忙碌多說 swamped。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "常拼 instalment，常用 flat out / hectic。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "超常用 flat out 表忙到翻掉，母音較前。"
+        }
+      ]
+    },
+    {
+      "expression": "squeeze past / sharp at six",
+      "focus": "母音 /ɑː/ vs /æ/ 與捲舌差異",
+      "trap": "英音 past 聽起來像 pahst，美音則接近 pæst。",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "past 偏扁音 /æ/，sharp 帶明顯捲舌 /r/。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "past 拉長成後音 /ɑː/，sharp 不捲舌。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "past 同樣偏 /ɑː/，但整體語調更平穩滑順。"
+        }
+      ]
+    },
+    {
+      "expression": "gotta move / crisis sorted",
+      "focus": "口語省略與慣用收尾",
+      "trap": "兩者都是高頻口語省略，不可直接放進正式書信。",
+      "accents": [
+        {
+          "code": "US",
+          "label": "🇺🇸 US",
+          "note": "愛說 gotta move / crisis averted / all set。"
+        },
+        {
+          "code": "UK",
+          "label": "🇬🇧 UK",
+          "note": "愛說 crisis sorted / sorted out。"
+        },
+        {
+          "code": "AU",
+          "label": "🇦🇺 AU",
+          "note": "常說 sorted / no worries 來表達搞定。"
+        }
+      ]
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "先提醒你一下——那家商店六點準時關門。",
+        "en": "Let me give you a quick <mark>heads up</mark>—that shop closes sharp at six.",
+        "hint": "友善打預防針"
+      },
+      {
+        "zh": "我今天一整天都在理貨，忙到翻掉。",
+        "en": "I have been <mark>flat out</mark> sorting deliveries all day.",
+        "hint": "澳英高頻口語"
+      },
+      {
+        "zh": "想省一張申請表，結果真的搞砸了。",
+        "en": "Skipping one form really <mark>didn't pan out</mark>.",
+        "hint": "不如預期"
+      },
+      {
+        "zh": "這件事我必須在這裡劃清界線。",
+        "en": "I have to <mark>draw the line</mark> right here.",
+        "hint": "設底線"
+      },
+      {
+        "zh": "今天先到這裡吧，我晚上就退單。",
+        "en": "Let's <mark>call it a day</mark>—I'll cancel the order tonight.",
+        "hint": "收工結束討論"
+      },
+      {
+        "zh": "這台舊機器大概只值四十美元左右。",
+        "en": "This old machine only fetches a <mark>ballpark sum</mark> of forty bucks.",
+        "hint": "大概行情價",
+        "tag": "🔁 舊字回收"
+      },
+      {
+        "zh": "我承認狀況真的不太理想。",
+        "en": "It isn't ideal, I <mark>concede</mark>.",
+        "hint": "坦承讓步",
+        "tag": "🔁 舊字回收"
+      },
+      {
+        "zh": "我可不想為了最後一條麵包跟你僵持。",
+        "en": "I don't want a <mark>standoff</mark> over the last loaf.",
+        "hint": "對峙僵持",
+        "tag": "🔁 舊字回收"
+      }
+    ],
+    "rapidReplies": [
+      {
+        "prompt_en": "Any chance we can move the launch to Sunday morning?",
+        "prompt_zh": "我們還有機會把開幕改到週日早上嗎？",
+        "reply_en": "After today's penalty, Sunday is completely <mark>off the table</mark>.",
+        "reply_zh": "今天吃罰單後，週日完全沒得談了。",
+        "hint": "沒得談、不可能實現 · 商務與口語通用"
+      },
+      {
+        "prompt_en": "Did they wait for Monday to cancel your booking?",
+        "prompt_zh": "他們有等到週一才取消你的預約嗎？",
+        "reply_en": "Nope, the ranger cancelled it right <mark>on the spot</mark>.",
+        "reply_zh": "沒有，巡查員當場就取消了。",
+        "hint": "當場、立刻 · 高頻動作片語"
+      },
+      {
+        "prompt_en": "We're out of seats inside until seven.",
+        "prompt_zh": "裡面七點前都沒有位子了。",
+        "reply_en": "<mark>Tell you what</mark>—we'll grab two coffees by the window bench.",
+        "reply_zh": "這樣吧，我們拿兩杯咖啡去窗邊長凳坐。",
+        "hint": "這樣吧（提出折衷點子） · 美英高頻口語開場"
+      },
+      {
+        "prompt_en": "Did you find the missing key before the guests arrived?",
+        "prompt_zh": "客人都還沒到之前你有找到不見的鑰匙嗎？",
+        "reply_en": "Yep, checked my coat pocket—<mark>crisis sorted</mark>!",
+        "reply_zh": "有，摸到外套口袋了，危機解除！",
+        "hint": "搞定、危機解除 · 英式輕鬆口語"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽）：不看逐字稿，抓出三個故事的轉折句（draw the line / off the table / wait a second）。",
+      "第二輪（開拆音）：特別模仿 flat out、squeeze past 與 Tell you what 的連音與弱讀。",
+      "第三輪（關遮罩）：切換 Role A / Role B，用自己的語速順暢接完 6 句微短劇。",
+      "第四輪（加碼）：完成 1 張 60 秒展開任務卡錄音，確認至少塞進 2 個今日標記語塊。"
+    ],
+    "qaBank": [
+      {
+        "question": "Why do people sometimes get tripped up by small-print rules in public spaces?",
+        "angle": "規則寫法模稜兩可 ＋ 投機心態",
+        "starter": "Usually it happens because...",
+        "dailySample": "People skim the signs too fast and miss the real point behind the rule.",
+        "examSample": "Confusion often arises when briefing sheets are not <mark>straightforward</mark>, encouraging people to chase loopholes that eventually <mark>fail to pan out</mark>.",
+        "avoid": "✗ People are easy to trick by words. → ✓ People easily misread unclear wording."
+      },
+      {
+        "question": "Is buying everyday items in instalments a smart habit?",
+        "angle": "短期便利 vs. 長期現金流風險",
+        "starter": "Honestly, I'd draw the line at...",
+        "dailySample": "I only use it for big emergencies; splitting groceries just makes budgeting messy.",
+        "examSample": "While split payments feel harmless on paper, losing track of overlapping due dates can trigger <mark>overdraft</mark> fees and strain personal budgets.",
+        "avoid": "✗ Paying by deposits is bad. → ✓ Paying everyday bills in instalments is risky."
+      },
+      {
+        "question": "How do you politely tell someone no at work without sounding rude?",
+        "angle": "先肯定＋直接講原則＋給替代建議",
+        "starter": "I usually give them a quick heads up and...",
+        "dailySample": "I keep it short, explain my reason calmly, and suggest another option if I can.",
+        "examSample": "The most effective approach is to state where you <mark>draw the line</mark> calmly, explain the practical impact, and avoid dragging out false hopes.",
+        "avoid": "✗ I must reject your face politely. → ✓ I need to set a clear boundary politely."
+      },
+      {
+        "question": "Do you prefer famous landmarks or exploring local grocery stores when travelling?",
+        "angle": "打卡急行軍 vs. 在地日常觀察",
+        "starter": "Personally, I enjoy...",
+        "dailySample": "I love visiting small bakeries in the morning because it feels relaxed and real.",
+        "examSample": "Slow travel habits like morning shelf discovery offer a far richer glimpse into everyday culture than rushed <mark>tourist checklists</mark>.",
+        "avoid": "✗ I like watching supermarket goods very much. → ✓ I enjoy discovering everyday local products."
+      }
+    ],
+    "listeningQuiz": [
+      {
+        "source": "精聽 L1",
+        "q": "Why did Iris bolt the steel stretching frame beside the book crates?",
+        "options": [
+          "She thought temporary gear did not require a permit.",
+          "Imogen ordered her to reserve half the cycle track.",
+          "The council asked her to decorate the emergency lane.",
+          "Three local authors brought it as a gift."
+        ],
+        "answer": "She thought temporary gear did not require a permit.",
+        "evidence": "Honestly, the briefing sheet wasn't very straightforward, Imogen. It said temporary gear didn't need a permit, so I assumed bolting a steel stretching frame beside our book crates was fine. It isn't ideal, I concede, now that the ambulance van couldn't squeeze past.",
+        "explain": "對應段落 s2（老實說，那張說明單寫得不太直白，Imogen。上面說臨時器材不用申請許可，所以我以為在書箱旁鎖一…），正確選項為「She thought temporary gear did not require a permit.」。"
+      },
+      {
+        "source": "精聽 L1",
+        "q": "What happened when the park ranger returned at four o'clock?",
+        "options": [
+          "She issued only a polite first reminder.",
+          "She approved the layout for Sunday.",
+          "She cancelled the launch slot and issued a $150 penalty.",
+          "She helped carry the book crates to the viaduct."
+        ],
+        "answer": "She cancelled the launch slot and issued a $150 penalty.",
+        "evidence": "By the time the park ranger came back at four, our frame had blocked half the cycle track as well. She cancelled our launch slot on the spot and issued a hundred-and-fifty-dollar penalty. I have been flat out explaining the mess to three local authors.",
+        "explain": "對應段落 s3（公園巡查員四點繞回來時，我們的架子連一半的腳踏車道都擋住了。她當場取消我們的開幕檔期，還開了一百…），正確選項為「She cancelled the launch slot and issued a $150 penalty.」。"
+      },
+      {
+        "source": "精聽 L1",
+        "q": "What does Iris agree to do at the end of the dialogue?",
+        "options": [
+          "Pay for the penalty herself.",
+          "Refund every local author's travel ticket.",
+          "Build a new running track next month.",
+          "Appeal to get the deposit doubled."
+        ],
+        "answer": "Pay for the penalty herself.",
+        "evidence": "Oh, that really didn't pan out as planned. Trying to dodge one form just cost us the whole Saturday launch. I'll cover the penalty myself, though I suppose getting our deposit back is completely off the table now.",
+        "explain": "對應段落 s4（唉，結果真的完全不如預期。想省掉填一張申請表，結果反而賠掉整個週六的開幕活動。罰款我來自己付，不…），正確選項為「Pay for the penalty herself.」。"
+      },
+      {
+        "source": "精聽 L2",
+        "q": "What time do locals usually buy fresh sourdough at the shop?",
+        "options": [
+          "At nine in the morning.",
+          "Right before six in the evening.",
+          "Only on Sunday afternoons."
+        ],
+        "answer": "At nine in the morning.",
+        "evidence": "Hah, locals grab sourdough at nine in the morning, not right before mop-up time. Tell you what—grab that brown paper bag by the register and hit tap-to-pay. Six minutes left.",
+        "explain": "對應段落 s3（哈，當地人都是早上九點來搶酸種麵包的，不是挑我們快拖地的時候。這樣吧——把收銀機旁邊那個牛皮紙袋…），正確選項為「At nine in the morning.」。"
+      },
+      {
+        "source": "精聽 L2",
+        "q": "What funny mistake happens at the end of the conversation?",
+        "options": [
+          "Hannah drops the register tablet on the floor.",
+          "Hannah accidentally buys the loaf saved for Julian's supper.",
+          "Julian locks Hannah inside the back pantry."
+        ],
+        "answer": "Hannah accidentally buys the loaf saved for Julian's supper.",
+        "evidence": "Brilliant, crisis sorted—wait a second. Why is there a sticky note saying 'Julian's supper' on the crust? Turns out I just bought your own dinner, didn't I?",
+        "explain": "對應段落 s4（太好了，危機解除——等等一下。這條麵包皮上怎麼貼著一張寫著『Julian 的晚餐』的便利貼？結果…），正確選項為「Hannah accidentally buys the loaf saved for Julian's supper.」。"
+      }
+    ],
+    "ieltsNotes": [
+      "B1: Julian warns that the shop locks the back pantry door strictly at _____ (six). [seg: s1]",
+      "B2: Hannah prefers exploring local shops instead of following rushed _____ (tourist checklists). [seg: s2]",
+      "B3: According to Julian, locals normally pick up fresh _____ (sourdough) at nine in the morning. [seg: s3]",
+      "B4: The sticky note on the brown bag actually reads _____ (Julian's supper). [seg: s4]"
+    ]
+  }
+}
