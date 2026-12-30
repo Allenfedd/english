@@ -1465,6 +1465,24 @@ __JSON_DATA__
           ? "⏱ 1 分鐘筆記關鍵字（I-S-01）："
           : "🔑 回答提示詞：";
 
+        const ideaPromptsHtml = Array.isArray(m.ideaPrompts) && m.ideaPrompts.length ? `
+          <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:8px;">🧭 思路 3 格提示（先看提示自己開口，卡住再看範本）：</div>
+          <div class="mission-chips" style="margin-top:4px;">
+            ${m.ideaPrompts.map(ip => `<span class="chip"><b>${esc(ip.step || "")}</b>${ip.cue ? `：${esc(ip.cue)}` : ""}</span>`).join("")}
+          </div>
+        ` : "";
+
+        const connectorsHtml = Array.isArray(m.connectors) && m.connectors.length ? `
+          <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:8px;">🔗 接句橋樑（講完上一句就接這組）：</div>
+          <div class="mission-chips" style="margin-top:4px;">
+            ${m.connectors.map(cn => `<span class="chip" lang="en">${esc(cn)}</span>`).join("")}
+          </div>
+        ` : "";
+
+        const buyTimeHtml = m.buyTimeLine ? `
+          <div class="qa-sample-daily" style="margin:8px 0 6px;"><strong><span class="emoji-hide">🛟 </span>卡住救命緩衝句：</strong><span lang="en">${esc(m.buyTimeLine)}</span></div>
+        ` : "";
+
         return `
           <div class="mission-card">
             <div class="mission-head">
@@ -1483,6 +1501,9 @@ __JSON_DATA__
               <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:6px;">${prepLabel}</div>
               <div class="mission-chips">${m.prepKeywords.map(k => `<span class="chip" lang="en">${esc(k)}</span>`).join("")}</div>
             ` : ""}
+            ${ideaPromptsHtml}
+            ${connectorsHtml}
+            ${buyTimeHtml}
             ${ladderHtml}
             ${examplesHtml}
           </div>
@@ -1543,43 +1564,39 @@ __JSON_DATA__
       }).join("");
 
       const fuArr = Array.isArray(DATA.followUpDrills) ? DATA.followUpDrills : [];
-      const followUpDrillsHtml = fuArr.length ? `
-        <div class="card" style="margin:10px 0 16px;">
-          ${fuArr.map((f, i) => `
-            <div class="qa-item">
-              <div class="qa-q">${f.context ? `<span class="tag">${esc(f.context)}</span> ` : ""}情境 ${i + 1}：<span lang="en">${esc(f.pushback_en || "")}</span>${f.pushback_zh ? `<div class="muted" style="font-size:12px;font-weight:400;margin-top:2px;">${esc(f.pushback_zh)}</div>` : ""}</div>
-              <div style="margin-top:6px;font-size:13px;"><b>保底接法：</b><span lang="en">${allowMark(f.safeReply || "")}</span></div>
-              <div style="margin-top:4px;font-size:13px;"><b>高分展開：</b><span lang="en">${allowMark(f.upgradeReply || "")}</span></div>
-              ${f.coachTip ? `<div class="muted" style="font-size:12px;margin-top:4px;">💡 ${esc(f.coachTip)}</div>` : ""}
-            </div>
-          `).join("")}
+      const followUpDrillsHtml = fuArr.length ? fuArr.map((f, i) => `
+        <div class="qa-item">
+          <div class="qa-q">${f.context ? `<span class="badge accent" style="margin-right:6px;">${esc(f.context)}</span>` : ""}情境 ${i + 1}：<span lang="en">${esc(f.pushback_en || "")}</span>${f.pushback_zh ? `<div class="muted" style="font-size:12.5px;font-weight:400;margin-top:3px;">${esc(f.pushback_zh)}</div>` : ""}</div>
+          <div class="qa-body">
+            <div class="qa-sample-daily"><strong>保底接法：</strong><span lang="en">${allowMark(f.safeReply || "")}</span></div>
+            <div class="qa-sample-exam"><strong>高分展開：</strong><span lang="en">${allowMark(f.upgradeReply || "")}</span></div>
+            ${f.coachTip ? `<div class="muted" style="font-size:12.5px;margin-top:2px;"><span class="emoji-hide">💡 </span>${esc(f.coachTip)}</div>` : ""}
+          </div>
         </div>
-      ` : "";
+      `).join("") : "";
 
       const rsArr = Array.isArray(DATA.registerShifts) ? DATA.registerShifts : [];
       const registerShiftsHtml = rsArr.length ? `
-        <div class="card" style="margin:10px 0 16px;overflow-x:auto;">
-          <table class="upgrade-table">
-            <thead>
+        <table class="upgrade-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">想表達的事</th>
+              <th style="width:26%;">跟朋友（輕鬆）</th>
+              <th style="width:28%;">跟同事／客戶（委婉專業）</th>
+              <th style="width:28%;">考試論述（完整句）</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rsArr.map(r => `
               <tr>
-                <th style="width:18%;">想表達的事</th>
-                <th style="width:26%;">跟朋友（輕鬆）</th>
-                <th style="width:28%;">跟同事／客戶（委婉專業）</th>
-                <th style="width:28%;">考試論述（完整句）</th>
+                <td><b>${esc(r.intent || "")}</b>${r.note ? `<div class="muted" style="font-size:11.5px;margin-top:3px;">${esc(r.note)}</div>` : ""}</td>
+                <td lang="en">${allowMark(r.casual || "")}</td>
+                <td lang="en">${allowMark(r.workplace || "")}</td>
+                <td lang="en">${allowMark(r.exam || "")}</td>
               </tr>
-            </thead>
-            <tbody>
-              ${rsArr.map(r => `
-                <tr>
-                  <td><b>${esc(r.intent || "")}</b>${r.note ? `<div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(r.note)}</div>` : ""}</td>
-                  <td lang="en">${allowMark(r.casual || "")}</td>
-                  <td lang="en">${allowMark(r.workplace || "")}</td>
-                  <td lang="en">${allowMark(r.exam || "")}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
+            `).join("")}
+          </tbody>
+        </table>
       ` : "";
 
       const hasNewPart5 = fuArr.length > 0 || rsArr.length > 0;
@@ -1635,7 +1652,7 @@ __JSON_DATA__
                   <tr>
                     <td lang="en">${allowMark(pm.audioQuote || "")}</td>
                     <td lang="en"><b>${allowMark(pm.questionParaphrase || "")}</b></td>
-                    <td>${pm.trapType ? `<span class="tag">${esc(pm.trapType)}</span> ` : ""}${esc(pm.note || "")}</td>
+                    <td>${pm.trapType ? `<span class="badge gold" style="margin-right:4px;">${esc(pm.trapType)}</span>` : ""}${esc(pm.note || "")}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1646,17 +1663,17 @@ __JSON_DATA__
 
       const lqArr = Array.isArray(DATA.appendix?.listeningQuiz) ? DATA.appendix.listeningQuiz : [];
       const listeningQuizHtml = lqArr.length ? `
-        <div class="card" style="margin:14px 0;">
-          <h3 style="margin-bottom:10px;"><span class="emoji-hide">📝 </span>聽力理解題庫（共 ${lqArr.length} 題 · 供 NotebookLM 週考）</h3>
+        <div style="margin:14px 0;">
+          <div class="sub-head"><span class="emoji-hide">📝 </span>聽力理解題庫 <span>（共 ${lqArr.length} 題 · 供 NotebookLM 週考）</span></div>
           ${lqArr.map((q, i) => `
             <div class="qa-item">
-              <div class="qa-q">${q.source ? `<span class="tag">${esc(q.source)}</span> ` : ""}Q${i + 1}. <span lang="en">${esc(q.q || "")}</span></div>
-              ${Array.isArray(q.options) && q.options.length ? `<ul class="qa-opts" lang="en">${q.options.map(opt => `<li>${esc(opt)}</li>`).join("")}</ul>` : ""}
-              <details class="qa-details">
-                <summary>查看答案與解析</summary>
-                <div class="qa-ans">
-                  <div><b>答案：</b><span lang="en">${esc(q.answer || "")}</span></div>
-                  ${q.evidence ? `<div><b>證據句：</b><span lang="en">${esc(q.evidence)}</span></div>` : ""}
+              <div class="qa-q">${q.source ? `<span class="badge cyan" style="margin-right:6px;">${esc(q.source)}</span>` : ""}Q${i + 1}. <span lang="en">${esc(q.q || "")}</span></div>
+              ${Array.isArray(q.options) && q.options.length ? `<ul style="margin:6px 0 8px 18px;font-size:13.5px;line-height:1.55;" lang="en">${q.options.map(opt => `<li>${esc(opt)}</li>`).join("")}</ul>` : ""}
+              <details>
+                <summary style="cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;">查看答案與解析</summary>
+                <div class="qa-body" style="margin-top:8px;">
+                  <div><strong>答案：</strong><span lang="en">${esc(q.answer || "")}</span></div>
+                  ${q.evidence ? `<div><strong>證據句：</strong><span lang="en">${esc(q.evidence)}</span></div>` : ""}
                   ${q.explain ? `<div class="muted">${esc(q.explain)}</div>` : ""}
                 </div>
               </details>
@@ -1732,36 +1749,31 @@ __JSON_DATA__
         </div>
 
         <nav class="quick-nav">
-          <a href="#part1">PART 01 口說骨架</a>
-          <a href="#part2">PART 02 實戰對戲</a>
-          <a href="#part3">PART 03 表達升級</a>
-          <a href="#part4">PART 04 3步展開任務</a>
-          <a href="#part5">PART 05 發音與口音</a>
-          <a href="#appendix">APPENDIX 暖身與快問快答</a>
+          <a href="#part1">PART 01 看懂對戲</a>
+          <a href="#part2">PART 02 提煉武器</a>
+          <a href="#part3">PART 03 獨白撐長</a>
+          <a href="#part4">PART 04 互動接招</a>
+          <a href="#appendix">APPENDIX 驗收題庫</a>
         </nav>
 
         <section class="section" id="part1">
           <div class="section-header">
-            <h2 class="section-title"><span class="part-tag">PART 01</span> 萬用口說骨架實驗室（1 句改 3 句）</h2>
-            <span class="section-sub">先掌握今日最高頻的開口公式，再做三場景替換練習</span>
-          </div>
-          ${patternLabHtml}
-        </section>
-
-        <section class="section" id="part2">
-          <div class="section-header">
-            <h2 class="section-title"><span class="part-tag">PART 02</span> 實戰對戲腳本（微短劇 ＋ 精聽全收錄）</h2>
-            <span class="section-sub">共 ${scriptsArr.length} 篇・${totalScriptLines} 句逐句家教三層精講，支援 A/B 遮罩對戲與長獨白精講</span>
+            <h2 class="section-title"><span class="part-tag">PART 01</span> 看懂對戲（微短劇 ＋ 精聽全收錄）</h2>
+            <span class="section-sub">共 ${scriptsArr.length} 篇・${totalScriptLines} 句逐句家教精講，支援 A/B 遮罩對戲與長獨白精講</span>
           </div>
           ${scriptTabsHtml}
           ${scriptsHtml}
         </section>
 
-        <section class="section" id="part3">
+        <section class="section" id="part2">
           <div class="section-header">
-            <h2 class="section-title"><span class="part-tag">PART 03</span> 道地表達升級表（基礎自然 → 高分升級）</h2>
-            <span class="section-sub">把「文法對但平庸」升級成母語者高分口語</span>
+            <h2 class="section-title"><span class="part-tag">PART 02</span> 提煉武器（骨架 ＋ 語氣切換 ＋ 表達升級）</h2>
+            <span class="section-sub">把剛剛對戲裡的句子抽成萬用公式，掌握不同對象與場合的換句話說</span>
           </div>
+          <div class="sub-head">A. 萬用口說骨架實驗室 <span>（1 句改 3 句替換練）</span></div>
+          ${patternLabHtml}
+          ${registerShiftsHtml ? `<div class="sub-head">B. 三種語氣切換表 <span>（跟朋友 ↔ 同事客戶 ↔ 考試論述）</span></div>${registerShiftsHtml}` : ""}
+          <div class="sub-head">${registerShiftsHtml ? "C." : "B."} 道地表達升級表 <span>（基礎自然 → 高分升級）</span></div>
           <table class="upgrade-table">
             <thead>
               <tr>
@@ -1774,26 +1786,25 @@ __JSON_DATA__
           </table>
         </section>
 
-        <section class="section" id="part4">
+        <section class="section" id="part3">
           <div class="section-header">
-            <h2 class="section-title"><span class="part-tag">PART 04</span> 3 步展開任務卡（防句點實戰）</h2>
-            <span class="section-sub">從 1 句立場 → 2 句理由 → 考試高分版，一步步把話撐長</span>
+            <h2 class="section-title"><span class="part-tag">PART 03</span> 獨白撐長（3 步展開任務卡 ＋ 防詞窮腳手架）</h2>
+            <span class="section-sub">先看思路提示與接句橋樑自己開口，卡住再對照 1→2→3 完整範本</span>
           </div>
           ${missionsHtml}
         </section>
 
-        <section class="section" id="part5">
-          ${hasNewPart5 ? `
+        <section class="section" id="part4">
+          ${followUpDrillsHtml ? `
           <div class="section-header">
-            <h2 class="section-title"><span class="part-tag">PART 05</span> 追問接招 ＋ 語氣切換實戰</h2>
-            <span class="section-sub">練遇到反問不腦袋空白，以及同一件事依對象換說法</span>
+            <h2 class="section-title"><span class="part-tag">PART 04</span> 互動接招（對方追問／刁難實戰）</h2>
+            <span class="section-sub">先用 1 句保底接住球，再展開理由與替代方案</span>
           </div>
-          ${followUpDrillsHtml ? `<div class="sub-head">A. 對方追問／刁難接招 <span>（先保底接住，再展開理由與替代方案）</span></div>${followUpDrillsHtml}` : ""}
-          ${registerShiftsHtml ? `<div class="sub-head">B. 三種語氣切換表 <span>（跟朋友 ↔ 同事客戶 ↔ 考試論述）</span></div>${registerShiftsHtml}` : ""}
+          ${followUpDrillsHtml}
           ` : `
           <div class="section-header">
-            <h2 class="section-title"><span class="part-tag">PART 05</span> 發音連音實驗室 ＋ 口音雷達</h2>
-            <span class="section-sub">解決唸起來卡頓與多益／雅思多國口音辨音陷阱</span>
+            <h2 class="section-title"><span class="part-tag">PART 04</span> 發音連音實驗室 ＋ 口音雷達</h2>
+            <span class="section-sub">舊版講義相容顯示</span>
           </div>
           <div class="sub-head">A. 核心音變與連音拆解 <span>（連音 ‿ · 弱讀 · 省音 · 重音）</span></div>
           <div class="grid-2">${rulesHtml}</div>

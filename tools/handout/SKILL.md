@@ -194,11 +194,14 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - `note`: 為什麼母語者這樣說、適用場合
       - `pitfall`: 台灣學習者常見中式英文誤用提醒（`✗ ... → ✓ ...`）
 
-## PART 04｜`adaptationCards`（3 步展開任務卡・防句點實戰）
+## PART 03｜`adaptationCards`（獨白撐長・3 步展開任務卡 ＋ 防詞窮腳手架）
 
   - **至少 2 張**情境改編任務卡（1 張職場／日常改編、1 張 TOEIC / IELTS Speaking 延伸），每張必填：
       - `title`, `context`, `timeLimit`, `scenario`
       - `mustUse`: 必用骨架／語塊陣列（至少 3 項）
+      - `ideaPrompts`（**新版推薦・防詞窮**）: 3 格簡短中文思路提示 `[{ "step": "① 發生什麼", "cue": "..." }, ...]`，顯示在範本上方協助先自己開口
+      - `connectors`（**新版推薦・防詞窮**）: 3 個純英文接句轉折橋陣列（如 `["The main issue was...", "As a result,", "Going forward,"]`）
+      - `buyTimeLine`（**新版推薦・防詞窮**）: 1 句純英文救命緩衝句（卡住時先買 1 秒思考時間，如 `"Let me walk you through what happened."`）
       - `steps`: **固定 3 步口說展開階梯**：
           - `Step 1｜核心立場：...`（1 句自然好唸、不卡頓，不綁 B1 標籤）
           - `Step 2｜加上理由與細節：...`（2 句展開，用 `<mark>...</mark>` 標出新增語塊與銜接詞）
@@ -251,9 +254,10 @@ EN_ONLY_KEYS = {
     "text_quote", "option_phrase", "word", "sentence", "trunk",
     "survival", "pauseMark", "prompt_en", "reply_en",
     "audioQuote", "questionParaphrase",
-    "pushback_en", "safeReply", "upgradeReply", "casual", "workplace", "exam"
+    "pushback_en", "safeReply", "upgradeReply", "casual", "workplace", "exam",
+    "buyTimeLine"
 }
-EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords"}
+EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords", "connectors"}
 
 def run_common_gate(template_html: str, data: dict, out_html: str):
     errors = []
@@ -539,6 +543,10 @@ def run_speaking_gate(
             errors.append(f"任務卡 {c.get('title')} 的 steps 必須為 3 步且 Step 2/3 含 <mark>")
         if len(c.get("stepNotes", [])) < 2 or not c.get("upgradeSteps") or len(c.get("mustUse", [])) < 3:
             errors.append(f"任務卡 {c.get('title')} 缺少 stepNotes、upgradeSteps 或 mustUse 不足 3 項")
+        if c.get("ideaPrompts") is not None and len(c.get("ideaPrompts") or []) < 2:
+            errors.append(f"任務卡 {c.get('title')} 的 ideaPrompts 啟用時至少需 2 格思路提示")
+        if c.get("connectors") is not None and len(c.get("connectors") or []) < 2:
+            errors.append(f"任務卡 {c.get('title')} 的 connectors 啟用時至少需 2 個接句橋樑")
     if data.get("followUpDrills") is not None or data.get("registerShifts") is not None:
         fus = data.get("followUpDrills") or []
         if len(fus) < 3:

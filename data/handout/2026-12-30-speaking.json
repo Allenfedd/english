@@ -432,7 +432,27 @@
           "en": "We approved a backup tent <mark>on the spot</mark>.",
           "zh": "我們當場核准了備用帳篷。"
         }
-      ]
+      ],
+      "ideaPrompts": [
+        {
+          "step": "① 發生什麼",
+          "cue": "說明單寫得模糊 → 誤放鋼架"
+        },
+        {
+          "step": "② 造成後果",
+          "cue": "擋住救護通道 → 當場取消＋150 罰單"
+        },
+        {
+          "step": "③ 後續補救",
+          "cue": "自付罰款＋下次一律書面確認"
+        }
+      ],
+      "connectors": [
+        "The main issue was that...",
+        "As a result,",
+        "To prevent this next time,"
+      ],
+      "buyTimeLine": "Let me walk you through what happened step by step."
     },
     {
       "title": "IELTS Part 2/3：談論衝動消費與分期付款",
@@ -480,7 +500,27 @@
           "en": "Better to <mark>call it a day</mark> before the overdraft fee hits.",
           "zh": "在透支費扣下來前先喊停會更聰明。"
         }
-      ]
+      ],
+      "ideaPrompts": [
+        {
+          "step": "① 先承認方便",
+          "cue": "拆四期看起來沒壓力"
+        },
+        {
+          "step": "② 點出真風險",
+          "cue": "小額期款疊加 → 帳戶透支"
+        },
+        {
+          "step": "③ 給具體建議",
+          "cue": "日常支出一次付清，大額才評估"
+        }
+      ],
+      "connectors": [
+        "On the surface,",
+        "The problem is that...",
+        "So my rule of thumb is..."
+      ],
+      "buyTimeLine": "Let me put it this way—it really depends on how you budget."
     }
   ],
   "pronunciationLab": {
