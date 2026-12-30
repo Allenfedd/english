@@ -126,7 +126,8 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `vocabCloze`: **8–12 題單字克漏字填空**（若當日總字數少於 8 則等於總字數），每項含 `sentence`（以 `_____` 挖空）、`answer`、`hint`
   - `reading`: **分篇巢狀陣列**（務必符合模板結構，勿扁平化）：每篇為 `{ "title": "篇名", "items": [ { "q", "options", "answer", "evidence", "evidenceRefs"（週末跨篇選填）, "explain", "distractorRationale"（週末／易錯題建議：`[{ "option_idx": 0, "why_tempting_zh": "偷換主詞／過度推論／數字對象錯置…" }]`） }, ... ] }`，完整保留每篇精讀全部閱讀理解題（含 MC、TFNG、MATCH_HEADING 與跨篇題）
 
-> **TEACHING-SENTENCE SAFETY（講義二次生成必守）**：講義內的 `formula`、`examSample` 與 `grammar` 題庫僅使用標準無爭議句型與通用結構（留意時間片語×時態相配）；口語／地區用法須註明標記；禁止使用「考試最愛考／高分必備／出現頻率最高／必考」等無法查證的說法，改用「常見考點」「易混淆陷阱」。
+> **TEACHING-SENTENCE SAFETY（講義二次生成必守）**：講義內的 `formula`、`examSample` 與 `grammar` 題庫僅使用標準無爭議句型與通用結構（留意時間片語×時態相配）；口語／地區用法須註明標記；禁止使用「考試最愛考／高分必備／出現頻率最高／必考」等無法查證的說法，改用「常見考點」「易混淆陷阱」。**不確定就換常見句**：只要某個搭配或句型有一點不確定是否自然，一律改用最確定、最常見的表達，寧可平實也絕不硬炫技。
+> **交付前母語審稿 4 檢（強制自檢）**：① 所有標 `✗` 的錯句確認**真的錯**（純語氣／正式度差異改標 `≈`）；② 所有選擇題逐項代回空格確認**只有 1 個唯一正解**（無雙解）；③ 所有時間片語 × 時態（`by the time` / `since` / `ago` / `already`）逐句核對無矛盾；④ 所有 `colloc`、`safeReply`、`upgradeReply`、`registerShifts` 確認為母語者真實高頻說法，非中文硬譯。
 
 -----
 
@@ -205,10 +206,22 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - `stepNotes`: **對應 3 步的展開說明陣列**（顯示於每步下方灰色副字），具體講清楚怎麼把話從 1 句撐長到 60 秒
       - `upgradeSteps`: **展開思路總結陣列**（顯示於底部琥珀色橫條，以 `"① ..."`、`"② ..."` 濃縮防句點框架）
 
-## PART 05｜`pronunciationLab` ＋ `accentRadar`（聽說校音區）
+## PART 05｜`followUpDrills` ＋ `registerShifts`（追問接招 ＋ 語氣切換實戰）
 
-  - `pronunciationLab.rules`: **至少 3 條**核心音變規則（**優先直接吸收精聽頂層 `connected_speech`（含 `sound_hint` 與 `tip_zh`），前端單篇包可一併吸收 `segments[].pronunciation_breakdown`**；涵蓋 Linking 連音 `‿`、Elision 省音、Reduction 弱讀、Flap T、語調重音），每條必填 `name`, `type`, `explanation`, `pattern`, `example`（目標處用 `<mark>...</mark>`）, `phonetic`, `tip`
-  - `accentRadar`: **至少 3 組**跨口音差異，每組必填 `expression`, `focus`, `trap`，以及動態口音陣列 `accents: [{ "code": "US"|"UK"|"AU"|"NZ"|"IE", "label": "🇺🇸 US", "note": "..." }]`（或使用舊欄位 `us` / `uk` / `au` ＋ 選填 `nz` / `ie`，皆 100% 相容；若當日素材含 🇳🇿 紐西蘭 `en-NZ` 或 🇮🇪 愛爾蘭 `en-IE` 口音務必納入比對）
+  > 新版口說講義將原 `pronunciationLab` / `accentRadar` 升級為更貼近紙本實戰的兩塊練習（模板仍向下相容舊資料的 `pronunciationLab` / `accentRadar`；逐句連音提示直接保留於 `lines[].phonetic` 與 `pauseMark` 即可）：
+  - `followUpDrills`: **至少 3 組「對方追問／刁難接招」**，針對今日短劇與精聽情境模擬最容易卡住的追問，每組必填：
+      - `context`: 簡短情境標籤（如 `"被要求通融"`、`"被質疑可行性"`）
+      - `pushback_en`: 對方丟球／追問的英文句
+      - `pushback_zh`: 自然繁中譯文
+      - `safeReply`: 1 句自然好唸的保底接法
+      - `upgradeReply`: 2 句高分展開（理由＋替代方案，亮點加 `<mark>...</mark>`）
+      - `coachTip`: 1 句簡短提示，點出這句的接招邏輯
+  - `registerShifts`: **至少 3 組「同一件事的三種語氣切換」**，每組必填：
+      - `intent`: 想表達的核心意圖（如 `"提醒有風險"`、`"委婉拒絕"`）
+      - `casual`: 跟朋友說的輕鬆口語
+      - `workplace`: 跟同事／客戶說的委婉專業表達
+      - `exam`: TOEIC / IELTS 考試論述完整句
+      - `note`: 選填，一句話點出語域差異
 
 ## APPENDIX｜`appendix`（3 秒開口暖身、跟讀檢核與延伸快問快答）
 
@@ -237,7 +250,8 @@ EN_ONLY_KEYS = {
     "better", "search_keywords", "signpost", "upgradeFrom", "example",
     "text_quote", "option_phrase", "word", "sentence", "trunk",
     "survival", "pauseMark", "prompt_en", "reply_en",
-    "audioQuote", "questionParaphrase"
+    "audioQuote", "questionParaphrase",
+    "pushback_en", "safeReply", "upgradeReply", "casual", "workplace", "exam"
 }
 EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords"}
 
@@ -525,10 +539,24 @@ def run_speaking_gate(
             errors.append(f"任務卡 {c.get('title')} 的 steps 必須為 3 步且 Step 2/3 含 <mark>")
         if len(c.get("stepNotes", [])) < 2 or not c.get("upgradeSteps") or len(c.get("mustUse", [])) < 3:
             errors.append(f"任務卡 {c.get('title')} 缺少 stepNotes、upgradeSteps 或 mustUse 不足 3 項")
-    if len(data.get("pronunciationLab", {}).get("rules", [])) < 3:
-        errors.append("發音實驗室音變規則少於 3 條")
-    if len(data.get("accentRadar", [])) < 3:
-        errors.append("口音雷達少於 3 組")
+    if data.get("followUpDrills") is not None or data.get("registerShifts") is not None:
+        fus = data.get("followUpDrills") or []
+        if len(fus) < 3:
+            errors.append(f"追問接招 followUpDrills 少於 3 組：{len(fus)}")
+        for fi, fu in enumerate(fus, 1):
+            if not isinstance(fu, dict) or not fu.get("pushback_en") or not fu.get("safeReply") or not fu.get("upgradeReply"):
+                errors.append(f"followUpDrills[{fi}] 缺少 pushback_en/safeReply/upgradeReply")
+        rss = data.get("registerShifts") or []
+        if len(rss) < 3:
+            errors.append(f"語氣切換 registerShifts 少於 3 組：{len(rss)}")
+        for ri, rs in enumerate(rss, 1):
+            if not isinstance(rs, dict) or not rs.get("intent") or not rs.get("casual") or not rs.get("workplace") or not rs.get("exam"):
+                errors.append(f"registerShifts[{ri}] 缺少 intent/casual/workplace/exam")
+    else:
+        if len(data.get("pronunciationLab", {}).get("rules", [])) < 3:
+            errors.append("發音實驗室音變規則少於 3 條")
+        if len(data.get("accentRadar", [])) < 3:
+            errors.append("口音雷達少於 3 組")
     app = data.get("appendix", {})
     if len(app.get("quickDrills", [])) < 5:
         errors.append("附錄 3 秒中翻英開口暖身少於 5 題")

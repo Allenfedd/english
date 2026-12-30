@@ -778,5 +778,54 @@
       "B3: According to Julian, locals normally pick up fresh _____ (sourdough) at nine in the morning. [seg: s3]",
       "B4: The sticky note on the brown bag actually reads _____ (Julian's supper). [seg: s4]"
     ]
-  }
+  },
+  "followUpDrills": [
+    {
+      "context": "被要求通融代管",
+      "pushback_en": "Could you just hold the mixer for a week until I get paid?",
+      "pushback_zh": "你可以先幫我留著攪拌機一週，等我領薪水嗎？",
+      "safeReply": "Sorry, I have to draw the line here.",
+      "upgradeReply": "I understand money is tight this week, but I have to <mark>draw the line</mark> at holding low-margin stock. You could list it locally online so you keep the full resale cash.",
+      "coachTip": "先簡短體諒對方壓力，再平靜守住原則並順手給替代管道。"
+    },
+    {
+      "context": "被質疑規定太模糊",
+      "pushback_en": "Wait—your flyer never said stretching frames were banned, did it?",
+      "pushback_zh": "等一下——你們傳單從沒寫禁止放伸展架，對吧？",
+      "safeReply": "The flyer was unclear, yet safety still comes first.",
+      "upgradeReply": "You are right that the briefing sheet wasn't very <mark>straightforward</mark>, I <mark>concede</mark> that. Still, blocking the emergency lane isn't safe, so we need to confirm layouts in writing next time.",
+      "coachTip": "先承認對方講得有理（concede）降低防備，再把焦點拉回安全底線。"
+    },
+    {
+      "context": "打烊前搶結帳",
+      "pushback_en": "Can't you reopen the pantry door for two minutes so I can grab another loaf?",
+      "pushback_zh": "你不能重開後門兩分鐘，讓我再拿一條麵包嗎？",
+      "safeReply": "Sorry, it locks automatically right at six.",
+      "upgradeReply": "I wish I could, though the back pantry <mark>locks sharp at six</mark> and the till is already closed. <mark>Tell you what</mark>—swing by around nine tomorrow morning and I'll set a fresh loaf aside for you.",
+      "coachTip": "說完不可行的系統限制後，立刻用 Tell you what 給一個友善可行的明天方案。"
+    }
+  ],
+  "registerShifts": [
+    {
+      "intent": "提前提醒有風險",
+      "casual": "Quick <mark>heads up</mark>—that deal looks risky.",
+      "workplace": "Just a <mark>heads up</mark>, those split terms could affect our cash flow.",
+      "exam": "It is important to flag potential <mark>financial risks</mark> before signing any agreement.",
+      "note": "口語與職場都可用 heads up，考試論述改用 flag / highlight risks 更正式。"
+    },
+    {
+      "intent": "坦承計畫不如預期",
+      "casual": "That plan really <mark>didn't pan out</mark>.",
+      "workplace": "Unfortunately, skipping that form <mark>didn't pan out</mark> as planned.",
+      "exam": "The initial approach <mark>failed to deliver</mark> the expected outcome and led to extra costs.",
+      "note": "日常與同事間講 didn't pan out 很自然，寫作或正式報告改用 failed to deliver。"
+    },
+    {
+      "intent": "表達已經沒得談",
+      "casual": "Sorry, that's <mark>off the table</mark> now.",
+      "workplace": "After today's penalty, moving the launch to Sunday is <mark>off the table</mark>.",
+      "exam": "Due to regulatory constraints, <mark>rescheduling the event</mark> is no longer a viable option.",
+      "note": "職場談判愛用 off the table，學術或考試可升級為 no longer a viable option。"
+    }
+  ]
 }

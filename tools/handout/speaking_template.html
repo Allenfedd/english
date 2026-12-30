@@ -1542,6 +1542,48 @@ __JSON_DATA__
       `;
       }).join("");
 
+      const fuArr = Array.isArray(DATA.followUpDrills) ? DATA.followUpDrills : [];
+      const followUpDrillsHtml = fuArr.length ? `
+        <div class="card" style="margin:10px 0 16px;">
+          ${fuArr.map((f, i) => `
+            <div class="qa-item">
+              <div class="qa-q">${f.context ? `<span class="tag">${esc(f.context)}</span> ` : ""}情境 ${i + 1}：<span lang="en">${esc(f.pushback_en || "")}</span>${f.pushback_zh ? `<div class="muted" style="font-size:12px;font-weight:400;margin-top:2px;">${esc(f.pushback_zh)}</div>` : ""}</div>
+              <div style="margin-top:6px;font-size:13px;"><b>保底接法：</b><span lang="en">${allowMark(f.safeReply || "")}</span></div>
+              <div style="margin-top:4px;font-size:13px;"><b>高分展開：</b><span lang="en">${allowMark(f.upgradeReply || "")}</span></div>
+              ${f.coachTip ? `<div class="muted" style="font-size:12px;margin-top:4px;">💡 ${esc(f.coachTip)}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const rsArr = Array.isArray(DATA.registerShifts) ? DATA.registerShifts : [];
+      const registerShiftsHtml = rsArr.length ? `
+        <div class="card" style="margin:10px 0 16px;overflow-x:auto;">
+          <table class="upgrade-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">想表達的事</th>
+                <th style="width:26%;">跟朋友（輕鬆）</th>
+                <th style="width:28%;">跟同事／客戶（委婉專業）</th>
+                <th style="width:28%;">考試論述（完整句）</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rsArr.map(r => `
+                <tr>
+                  <td><b>${esc(r.intent || "")}</b>${r.note ? `<div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(r.note)}</div>` : ""}</td>
+                  <td lang="en">${allowMark(r.casual || "")}</td>
+                  <td lang="en">${allowMark(r.workplace || "")}</td>
+                  <td lang="en">${allowMark(r.exam || "")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : "";
+
+      const hasNewPart5 = fuArr.length > 0 || rsArr.length > 0;
+
       // ===== APPENDIX：3 秒中翻英開口暖身 ＋ 跟讀檢核 ＋ 延伸快問快答 =====
       const qdArr = Array.isArray(DATA.appendix?.quickDrills) ? DATA.appendix.quickDrills : [];
       const quickDrillsHtml = qdArr.length ? `
@@ -1741,6 +1783,14 @@ __JSON_DATA__
         </section>
 
         <section class="section" id="part5">
+          ${hasNewPart5 ? `
+          <div class="section-header">
+            <h2 class="section-title"><span class="part-tag">PART 05</span> 追問接招 ＋ 語氣切換實戰</h2>
+            <span class="section-sub">練遇到反問不腦袋空白，以及同一件事依對象換說法</span>
+          </div>
+          ${followUpDrillsHtml ? `<div class="sub-head">A. 對方追問／刁難接招 <span>（先保底接住，再展開理由與替代方案）</span></div>${followUpDrillsHtml}` : ""}
+          ${registerShiftsHtml ? `<div class="sub-head">B. 三種語氣切換表 <span>（跟朋友 ↔ 同事客戶 ↔ 考試論述）</span></div>${registerShiftsHtml}` : ""}
+          ` : `
           <div class="section-header">
             <h2 class="section-title"><span class="part-tag">PART 05</span> 發音連音實驗室 ＋ 口音雷達</h2>
             <span class="section-sub">解決唸起來卡頓與多益／雅思多國口音辨音陷阱</span>
@@ -1749,6 +1799,7 @@ __JSON_DATA__
           <div class="grid-2">${rulesHtml}</div>
           <div class="sub-head">B. 口音雷達 <span>（US / UK / AU / NZ / IE 多國實戰辨音差異）</span></div>
           <div class="radar-grid">${radarHtml}</div>
+          `}
         </section>
 
         <section class="section" id="appendix">
