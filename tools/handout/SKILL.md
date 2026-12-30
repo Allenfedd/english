@@ -72,14 +72,24 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `dailyRoute`（**固定輸出**）：一句「今日 30 分鐘最低完成線」（避免不同批次講義版型飄移）
   - `strategyFocus`（來源教材含策略卡時必帶，選填）：`{ "cardId", "title", "coreRule", "timeBudgetSec" }`
 
-## PART 01｜`grammar`（M1 文法實驗室）
+## PART 01｜`grammar`（核心文法）
 
-從原始 JSON 出現的 `grammar_ids`（涵蓋精讀、精聽、短劇全部不重複節點，依編號排序）展開；**優先直接吸收原始 JSON 的文法練習包——透過頂層 `grammarDrillsIndex[].idbKey` 從 `_idbBlobs[idbKey]` 讀取（並向下相容舊版頂層 `grammar_drills`）——吸收其 `logic_zh`、`mnemonic_zh` 與真實台灣人錯句 `fix` 題（省算力防縮水）**，再補齊每個節點必填欄位：
+從原始 JSON 出現的 `grammar_ids`（涵蓋精讀、精聽、短劇全部不重複節點，依編號排序）展開；**優先直接吸收原始 JSON 的文法練習包——透過頂層 `grammarDrillsIndex[].idbKey` 從 `_idbBlobs[idbKey]` 讀取（並向下相容舊版頂層 `grammar_drills`）——吸收其 `logic_zh`、`mnemonic_zh` 與真實台灣人錯句 `fix` 題（省算力防縮水）**，並依 **①–⑦ ＋ 本篇出處** 結構補齊每個節點（模板向下相容舊 JSON）：
 
-  - `code`, `name`, `tier`（`"★必學"` / `"☆加分"` / `"↻複習"`）, `level`, `formula`, `logic`（2–3 句）, `whyNeed`, `whyImportant`
-  - `extraExamples`: **3 句全新分場景補充例句**陣列，採物件格式 `{ "scene": "日常" | "職場" | "學術", "en": "...（必須用 <mark>...</mark> 標出該條文法結構）...", "zh": "自然繁體中譯" }`
-  - `wrongRightPairs`: **至少 2 組**中式英文錯句對照（含 `wrong`、`right`、`blindspot`）
-  - `blind`, `mnemonic`, `compareWith`（標註今日精讀或精聽實例句）
+  - **基本欄位**：`code`, `name`, `tier`（`"★必學"` / `"☆加分"` / `"↻複習"`）, `level`, `formula`（相容舊版，建議同步寫入 `formulas` 陣列）
+  - **① 一句話抓核心**：
+    - `core`: 1 句白話定義（先講「它是什麼」，不直接跳修辭好處）
+    - `coreBullets`: 2 點子結構區分（選填陣列）
+    - `whenToUse`: 具體使用時機
+    - `formulas`: 2–3 個並列句型公式字串陣列（避免只寫死一種窄句型）
+  - **② 常見形式與標點**：`forms` 陣列（建議 2–3 項），每項含 `{ "label": "形式 1", "title", "punct", "how", "nouns"（選填常用搭配名詞陣列）, "en"（用 <mark> 標出重點）, "note" }`
+  - **③ 易混對比表**：`contrast` 物件（選填，但凡有容易混淆的結構強烈建議撰寫）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`
+  - **④ 分場景實戰例句**：`extraExamples`（**3 句**，依序 `日常` / `職場` / `學術`），採物件格式 `{ "scene", "plain"（選填：一般人原本會寫的碎短句，純英文）, "en"（升級版，必須用 <mark>...</mark> 標出文法結構）, "zh" }`
+  - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "對應形式 1｜..."）, "wrong", "right", "blindspot" }`
+  - **⑥ 寫作細節檢查**：`detailChecks` 陣列（**優先逐形式對齊檢查，但嚴禁重複 ② 已講過的規則；若某形式真的沒有額外隱藏陷阱，就直接省略不硬湊**），每項含 `{ "ref", "explain", "wrong"（選填）, "right"（選填）, "note"（選填） }`
+  - **⑦ 讀說實戰補充（純吸收）**：`usageNotes` 物件：`{ "readingTitle", "readingDesc", "readingEn"（長句可包 <span class="g-dim">...</span> 示範先跳過）, "speakingTitle", "speakingDesc", "formalLabel", "formalEn", "casualLabel", "casualEn" }`
+  - **本篇出處**：`compareWith`（標註今日精讀／精聽／短劇實例句；新版模板已改標為「本篇出處：」，不再冒充「易混對比」）
+  - *（舊版向下相容保留欄位：`logic`、`whyNeed`、`whyImportant`、`blind`、`mnemonic` 可視需要留存或省略）*
 
 ## PART 02｜`vocab`（今日核心單字，按軌跡分組）
 
@@ -255,7 +265,7 @@ EN_ONLY_KEYS = {
     "survival", "pauseMark", "prompt_en", "reply_en",
     "audioQuote", "questionParaphrase",
     "pushback_en", "safeReply", "upgradeReply", "casual", "workplace", "exam",
-    "buyTimeLine"
+    "buyTimeLine", "readingEn", "formalEn", "casualEn"
 }
 EN_LIST_KEYS = {"reviewWordsBanner", "reviewHits", "prepKeywords", "connectors"}
 
@@ -318,6 +328,11 @@ def run_rw_gate(
                 errors.append(f"文法 {g.get('code')} 補充例句 #{ei} 須為物件含 scene/en(<mark>)/zh")
         if len(g.get("wrongRightPairs", [])) < 2:
             errors.append(f"文法 {g.get('code')} 錯句對照少於 2 組")
+        if g.get("core") or g.get("forms"):
+            if not g.get("core") or not g.get("whenToUse"):
+                errors.append(f"文法 {g.get('code')} v2.2 卡片缺少 core 或 whenToUse")
+            if not isinstance(g.get("forms"), list) or len(g.get("forms", [])) < 2:
+                errors.append(f"文法 {g.get('code')} v2.2 卡片 forms 至少需 2 種形式")
 
     v_groups = data.get("vocab", [])
     total_words = sum(len(grp.get("words", [])) for grp in v_groups)

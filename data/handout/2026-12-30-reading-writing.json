@@ -37,38 +37,133 @@
       "tier": "★必學",
       "level": "B1–B2",
       "formula": "S + keep/make/leave + O + OC (adj. / V-ing / V)",
-      "logic": "英文的五大基本句型常靠受詞補語（S + V + O + OC）一口氣交代「誰讓某事物變成什麼狀態」，像 keep + O + V-ing、leave + O + adj.，省去冗長連接詞。 特別在財經與科技報導裡，這類結構能精準表達『某個動作造成受詞陷入某種狀態』，句構簡潔又有力。",
+      "core": "受詞補語（<code>OC</code>）＝緊跟在受詞後面，用來說明這個動作<strong>讓受詞變成什麼狀態、或正在做什麼</strong>。",
+      "coreBullets": [
+        "<b>動作類（使役）</b>：<code>make / let / have + O + 原形 V</code>，直接表達「叫／讓某人做某事」。",
+        "<b>狀態類（持續／遺留）</b>：<code>keep / leave / find + O + V-ing / adj.</code>，說明受詞被維持在某種狀態。"
+      ],
+      "whenToUse": "想一口氣交代「某件事造成了誰／什麼的狀態變化」，省掉又開一句 <code>because...</code> 或 <code>so that...</code> 時。",
+      "formulas": [
+        "make / let / have + O + 原形 V",
+        "keep / leave + O + V-ing",
+        "keep / make / leave + O + adj."
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "使役動詞（讓／迫使某人做動作）",
+          "punct": "不加 to",
+          "how": "<code>make / let / have + O + 原形 V</code>（主動語態直接接原形動詞，不可塞 <code>to</code>）",
+          "en": "The coach <mark>made every runner stretch</mark> for ten minutes.",
+          "note": "make 後面是原形 stretch，不是 to stretch"
+        },
+        {
+          "label": "形式 2",
+          "title": "持續／陷入某動作（主動進行）",
+          "punct": "用 V-ing",
+          "how": "<code>keep / leave / find + O + V-ing</code>（強調受詞「一直維持在做的狀態」）",
+          "en": "The sudden outage <mark>left engineers scrambling</mark> for logs.",
+          "note": "工程師主動在手忙腳亂，所以用 scrambling"
+        },
+        {
+          "label": "形式 3",
+          "title": "變成／維持某狀態（形容詞）",
+          "punct": "用 adj.",
+          "how": "<code>keep / make / leave + O + adj.</code>（中文常翻「讓⋯保持／變得⋯」）",
+          "en": "Leaving the window open <mark>kept the kitchen cool</mark>.",
+          "note": "cool 形容 the kitchen，不用副詞 coolly"
+        }
+      ],
+      "contrast": {
+        "title": "make + O + V（原形）vs. cause / force / get + O + to V",
+        "colA": "make / let / have",
+        "colB": "cause / force / get",
+        "rows": [
+          { "item": "後面動詞型態", "a": "<strong>原形動詞 (V)</strong>，不加 <code>to</code>", "b": "<strong>不定詞 (to + V)</strong>，必須加 <code>to</code>" },
+          { "item": "語氣強度", "a": "口語自然、直接造成結果", "b": "<code>force</code> 較強硬；<code>cause</code> 偏書面因果" },
+          { "item": "常見搭配", "a": "<code>make him wait / let her go</code>", "b": "<code>force them to cut / cause delays to grow</code>" }
+        ],
+        "pairs": [
+          {
+            "label": "make（原形）",
+            "badge": "不加 to",
+            "badgeTone": "good",
+            "en": "Tight budgets <mark>made the team delay</mark> hiring.",
+            "note": "delay 是原形動詞，前面不可放 to"
+          },
+          {
+            "label": "force（不定詞）",
+            "badge": "要加 to",
+            "badgeTone": "warn",
+            "en": "Tight budgets <u>forced the team to delay</u> hiring.",
+            "note": "換成 force / require 後，就必須補上 to"
+          }
+        ]
+      },
+      "logic": "英文的五大基本句型常靠受詞補語（S + V + O + OC）一口氣交代「誰讓某事物變成什麼狀態」，像 keep + O + V-ing、leave + O + adj.，省去冗長連接詞。",
       "whyNeed": "避免用冗長的 because / and 連寫碎句，直接把因果與狀態變化釘進同一個句子。",
-      "whyImportant": "多益與雅思寫作常考受詞補語的詞性搭配（形容詞／分詞／原形動詞），也是閱讀長難句抓主幹的關鍵。",
+      "whyImportant": "多益與雅思寫作常考受詞補語的詞性搭配（形容詞／分詞／原形動詞）。",
       "extraExamples": [
         {
           "scene": "日常",
+          "plain": "The window was open, so the kitchen stayed cool all afternoon.",
           "en": "Leaving the window open <mark>kept the kitchen cool</mark> all afternoon.",
           "zh": "開著窗戶讓廚房整個下午都保持涼爽。"
         },
         {
           "scene": "職場",
+          "plain": "Servers went down suddenly, so the support team had to scramble for backup notes.",
           "en": "Unexpected server outages <mark>left the support team scrambling</mark> for backup notes.",
           "zh": "突發的伺服器當機讓支援團隊手忙腳亂地找備援紀錄。"
         },
         {
           "scene": "學術",
+          "plain": "Because debt loads were heavy, cautious analysts thought rapid expansion looked riskier.",
           "en": "Heavy debt loads <mark>made rapid expansion look riskier</mark> to cautious analysts.",
           "zh": "沉重的債務負擔讓謹慎的分析師覺得快速擴張風險更高。"
         }
       ],
       "wrongRightPairs": [
         {
+          "tag": "多加 to",
+          "ref": "對應形式 1｜主動使役 make 後接原形動詞",
           "wrong": "Every delayed quarter made pausing to look even riskier.",
           "right": "Every delayed quarter made pausing look even riskier.",
           "blindspot": "主動使役句 make + 受詞 後面固定接原形動詞，不可手滑多加 to。"
         },
         {
+          "tag": "補語詞性錯",
+          "ref": "對應形式 2｜持續進行的狀態要用 V-ing",
           "wrong": "Cloud builders worked overnight to keep the server halls to run.",
           "right": "Cloud builders worked overnight to keep the server halls running.",
           "blindspot": "keep + 受詞 + 持續進行動作，受詞補語必須用 V-ing（running）。"
         }
       ],
+      "detailChecks": [
+        {
+          "ref": "對應形式 1｜make 改成「被動語態」時，to 必須補回來",
+          "explain": "主動句省略 to，但一旦把人搬到主詞位置寫成 be made，後面就要把 to 還回去。",
+          "wrong": "Applicants were made wait an hour.",
+          "right": "Applicants were made to wait an hour."
+        },
+        {
+          "ref": "對應形式 2｜受詞是「被做完」的狀態時，改用 p.p.",
+          "explain": "主動進行用 V-ing（engines running），被動結果用過去分詞 p.p.（door locked）。",
+          "right": "He left the front door locked all night.",
+          "note": "門是被鎖住的"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀掃描｜看到 left / kept / made，直接往下找受詞的狀態詞",
+        "readingDesc": "商務長句常把受詞寫得很長，記得先把動作與受詞框起來，再往右抓真正交代結果的形容詞或 V-ing。",
+        "readingEn": "Massive data-centre expansion <mark>left</mark> <span class=\"g-dim\">enterprise buyers who need steady budgets</span> <mark>facing</mark> tougher scrutiny.",
+        "speakingTitle": "口說語域｜不用硬把每句都壓成受詞補語",
+        "speakingDesc": "書面評論愛用 made X look / left X facing 提高密度，日常口語也可以輕鬆拆成兩半講：",
+        "formalLabel": "正式寫作（精簡因果）",
+        "formalEn": "The fee hike made small teams reconsider the plan.",
+        "casualLabel": "自然口說（聽起來順）",
+        "casualEn": "After the fee hike, small teams started rethinking the plan."
+      },
       "blind": "台灣學習者常在 make + O + V 後面誤加 to，或在 leave + O + adj. 處多塞一個 become。",
       "mnemonic": "keep 接進行，make 接原形",
       "compareWith": "精讀 R2 p2：「massive data-centre expansion left enterprise buyers facing much tougher scrutiny」"
@@ -79,38 +174,132 @@
       "tier": "★必學",
       "level": "B1–B2",
       "formula": "By the time + S + V-ed, S + had already + p.p.",
-      "logic": "英文完成式用來把「先發生」與「後發生」釘在同一條時間軸上。看到 By the time + 過去式，代表在那個過去時間點以前已經完成，必須用過去完成式 had + p.p.。 只要句中存在兩個先後不同的過去事件，把較早發生的動作往左推到 had + p.p.，讀者或聽眾就不會搞混時間順序。",
+      "core": "完成式用來標記<strong>「兩個時間點之間的先後或連結」</strong>——重點不是動作本身，而是它<strong>在某個基準點之前已經完成了</strong>。",
+      "coreBullets": [
+        "<b>現在完成式（have/has + p.p.）</b>：錨點在<strong>現在</strong>（到目前為止已完成／仍在持續）。",
+        "<b>過去完成式（had + p.p.）</b>：錨點在<strong>過去</strong>（比另一個過去事件更早發生）。"
+      ],
+      "whenToUse": "報告時程延誤、事故責任或背景脈絡，需要讓聽眾一眼分出「誰先發生、誰後來才到」時。",
+      "formulas": [
+        "have / has + p.p.（連到現在）",
+        "had + p.p.（過去的過去）",
+        "By the time + 過去式, S + had already + p.p."
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "現在完成式（錨點在現在）",
+          "punct": "不配明確過去時間點",
+          "how": "<code>S + have / has + p.p.</code>（常搭 <code>already / yet / since / so far</code>）",
+          "en": "We <mark>have sent</mark> the revised quote twice this week.",
+          "note": "這週還沒結束，結果仍影響現在"
+        },
+        {
+          "label": "形式 2",
+          "title": "過去完成式（過去的過去）",
+          "punct": "句子裡必有過去基準點",
+          "how": "<code>S + had (already) + p.p.</code>（必須能指得出另一個較晚的過去動詞）",
+          "en": "When I reached the bakery, they <mark>had already sold</mark> the last loaf.",
+          "note": "到達（reached）在後，賣光（had sold）在前"
+        },
+        {
+          "label": "形式 3",
+          "title": "時間錨點句型（強調早已完成）",
+          "punct": "從屬子句放句首加逗號",
+          "how": "<code>By the time + S + V-ed, S + had (already) + p.p.</code>",
+          "en": "By the time the ranger returned, the frame <mark>had blocked</mark> half the track.",
+          "note": "巡守員回來以前，框架早已經擋住路了"
+        }
+      ],
+      "contrast": {
+        "title": "過去完成式 (had + p.p.) vs. 現在完成式 (have/has + p.p.)",
+        "colA": "過去完成式 (had + p.p.)",
+        "colB": "現在完成式 (have/has + p.p.)",
+        "rows": [
+          { "item": "時間錨點", "a": "<strong>過去的某個時刻</strong>（如 <code>arrived / came back</code>）", "b": "<strong>說話的當下（現在）</strong>" },
+          { "item": "使用前提", "a": "通常要有兩個有先後順序的過去事件", "b": "強調經驗、剛完成或持續到現在" },
+          { "item": "常見訊號詞", "a": "<code>by the time + V-ed / before + V-ed</code>", "b": "<code>since / so far / yet / recently</code>" }
+        ],
+        "pairs": [
+          {
+            "label": "錨點在過去",
+            "badge": "用 had",
+            "badgeTone": "good",
+            "en": "When he called, I <mark>had left</mark> the office.",
+            "note": "他打來是過去式，我更早離開所以用 had left"
+          },
+          {
+            "label": "錨點在現在",
+            "badge": "用 have",
+            "badgeTone": "warn",
+            "en": "I <u>have left</u> the office, so I am on the train now.",
+            "note": "結果影響現在（人已在車上），所以用 have left"
+          }
+        ]
+      },
+      "logic": "英文完成式用來把「先發生」與「後發生」釘在同一條時間軸上。看到 By the time + 過去式，代表在那個過去時間點以前已經完成，必須用過去完成式 had + p.p.。",
       "whyNeed": "講職場事故報告、時程延誤或法律責任時，必須精準區分『誰先發生、誰後到場』。",
       "whyImportant": "是精聽 Part 3 與文法 Part 5 的常見考點，用來檢驗能否辨識過去時間錨點。",
       "extraExamples": [
         {
           "scene": "日常",
+          "plain": "I reached the bakery at noon. They sold the last warm loaf earlier.",
           "en": "When I reached the bakery, they <mark>had already sold</mark> the last warm loaf.",
           "zh": "我到麵包店的時候，他們早就把最後一條熱麵包賣光了。"
         },
         {
           "scene": "職場",
+          "plain": "The client finally replied. Earlier, our team drafted two backup quotes.",
           "en": "By the time the client replied, our team <mark>had drafted</mark> two backup quotes.",
           "zh": "等客戶回覆時，我們團隊早已經擬好兩份備案報價了。"
         },
         {
           "scene": "學術",
+          "plain": "The canal reopened in 1995. Before that, local traders relied on narrow mountain roads.",
           "en": "Before the canal reopened, local traders <mark>had relied</mark> on narrow mountain roads.",
           "zh": "在運河重開之前，當地商人一直仰賴狹窄的山路。"
         }
       ],
       "wrongRightPairs": [
         {
+          "tag": "漏掉 had",
+          "ref": "對應形式 2｜過去基準點之前已完成的動作",
           "wrong": "When the officer arrived at four, volunteers already bolted the steel frame.",
           "right": "When the officer arrived at four, volunteers had already bolted the steel frame.",
           "blindspot": "抵達是過去基準點，更早完成的動作需補上 had 形成過去完成式。"
         },
         {
+          "tag": "錯配 has",
+          "ref": "對應形式 3｜主句是過去式 came back，不可配現在完成式",
           "wrong": "By the time the ranger came back, the frame has blocked half the track.",
           "right": "By the time the ranger came back, the frame had blocked half the track.",
           "blindspot": "主句基準點 came back 是過去式，不可錯配現在完成式 has。"
         }
       ],
+      "detailChecks": [
+        {
+          "ref": "對應形式 1｜現在完成式不能搭「明確已結束的過去時間」",
+          "explain": "句子裡只要出現 <code>yesterday / last week / in 2022</code>，就要改回單純過去式。",
+          "wrong": "We have sent the file yesterday.",
+          "right": "We sent the file yesterday."
+        },
+        {
+          "ref": "對應形式 3｜用 before / after 且先後很明顯時，口語常可簡化",
+          "explain": "如果已經用 <code>before / after</code> 講清楚順序，英文也接受兩個動詞都用過去式；但 <code>by the time</code> 幾乎都保留 <code>had</code>。",
+          "right": "After they fixed the leak, power returned."
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀掃描｜看到 had + p.p.，在腦中把事件往左移一格",
+        "readingDesc": "敘事文章常先寫結果再補背景；只要看到 had，就知道這是「發生在目前這場戲更早以前」的前情提要。",
+        "readingEn": "The team paused testing <span class=\"g-dim\">after an independent lab found that</span> earlier batches <mark>had failed</mark> heat checks.",
+        "speakingTitle": "口說語域｜不用每句硬唸完整 had already",
+        "speakingDesc": "正式報告與考試寫作保留 <code>had + p.p.</code> 最精準；日常聊天只要有 <code>already</code>，母語者常把 <code>had</code> 輕讀成 <code>'d</code>：",
+        "formalLabel": "正式寫作（時間軸精準）",
+        "formalEn": "By the time we noticed the gap, sales had already fallen.",
+        "casualLabel": "自然口說（常縮讀 'd）",
+        "casualEn": "When we caught it, sales'd already dropped."
+      },
       "blind": "看到 already 就反射用現在完成式，忽略句子裡其實有過去式動詞（arrived / came back）當時間錨點。",
       "mnemonic": "過去的過去，一律 had 加 p.p.",
       "compareWith": "精聽 L1 s3：「By the time the park ranger came back at four, our frame had blocked half the cycle track as well.」"
@@ -121,38 +310,133 @@
       "tier": "☆加分",
       "level": "B1–B2",
       "formula": "[It] Turns out... / [You've] Gotta V / Crisis sorted",
-      "logic": "道地英文口語在上下文夠清楚時，常會自然省掉句首的 It / You have（如 Turns out...、Gotta move...），再配上話語標記抓聽眾注意力，聽起來遠比背課文自然。 聽懂這些省略式能讓英美雙口音的對戲突然變清晰，自己開口時也更不像在唸書面稿。",
+      "core": "口語省略＝在上下文已經很清楚時，<strong>自然拿掉句首主詞或助動詞</strong>，聽起來更像真人聊天而不是唸書面稿。",
+      "coreBullets": [
+        "<b>省句首主詞／助動詞</b>：像 <code>[It] Turns out...</code>、<code>[I] Gotta go.</code>",
+        "<b>話語標記（Discourse markers）</b>：像 <code>Fair enough</code>、<code>Mind you</code>，用來表態、轉折或抓對方注意力。"
+      ],
+      "whenToUse": "日常對話、團隊 Slack 訊息、聽懂英美雙口音微短劇時；<strong>正式報告與雅思作文請還原成完整句</strong>。",
+      "formulas": [
+        "[It] Turns out (that) + S + V",
+        "[I/You] Gotta + 原形 V",
+        "話語標記, + 完整句"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "省句首虛主詞／主詞＋助動詞",
+          "punct": "只用在口語與非正式訊息",
+          "how": "省略 <code>It / I / You have</code>，直接從動詞或縮寫起頭",
+          "en": "<mark>Turns out</mark> the corner bakery closes at six on Saturdays.",
+          "note": "完整版是 It turns out (that)..."
+        },
+        {
+          "label": "形式 2",
+          "title": "省 be 動詞的短評語塊",
+          "punct": "常單獨成句或配逗號",
+          "how": "<code>名詞 + p.p.</code> 或 <code>adj. + enough</code>，直接丟出結論",
+          "en": "<mark>Crisis sorted</mark>, I found the receipt inside my coat.",
+          "note": "輕鬆說「搞定、危機解除」，不用說 Crisis is sorted"
+        },
+        {
+          "label": "形式 3",
+          "title": "話語標記（開場／轉折／讓步）",
+          "punct": "放句首時後面加逗號",
+          "how": "用固定短語先交代態度，再說真正重點",
+          "nouns": ["Fair enough", "Mind you", "To be honest", "Funny thing is"],
+          "en": "<mark>Fair enough</mark>, let's test your layout first.",
+          "note": "表示「有道理、算你說得對」"
+        }
+      ],
+      "contrast": {
+        "title": "自然口語省略 vs. 正式書面完整句",
+        "colA": "自然口語（朋友／同事口頭）",
+        "colB": "正式書面（信件／報告／作文）",
+        "rows": [
+          { "item": "表達結果揭曉", "a": "<code>Turns out we missed the cutoff.</code>", "b": "<code>It turns out that we missed the deadline.</code>" },
+          { "item": "表達必須去做", "a": "<code>Gotta wrap this up now.</code>", "b": "<code>We need to finalize this immediately.</code>" },
+          { "item": "表達讓步認可", "a": "<code>Fair enough, I see your point.</code>", "b": "<code>I acknowledge your concern.</code>" }
+        ],
+        "pairs": [
+          {
+            "label": "口語聊天",
+            "badge": "自然省略",
+            "badgeTone": "good",
+            "en": "<mark>Turns out</mark> the shipment arrived early.",
+            "note": "對戲與日常對話最常見，乾淨俐落"
+          },
+          {
+            "label": "正式信件",
+            "badge": "完整主詞",
+            "badgeTone": "warn",
+            "en": "<u>It turns out that</u> the shipment arrived early.",
+            "note": "書面寫作請補回 It，避免顯得太隨便"
+          }
+        ]
+      },
+      "logic": "道地英文口語在上下文夠清楚時，常會自然省掉句首的 It / You have，再配上話語標記抓聽眾注意力，聽起來遠比背課文自然。",
       "whyNeed": "母語者在日常對話中很少每句都把主詞和助動詞唸滿，知道省略規則才不會漏聽關鍵轉折。",
       "whyImportant": "區分『正式寫作完整句』與『自然口語省略句』的語域邊界，避免在雅思作文誤用口語縮略。",
       "extraExamples": [
         {
           "scene": "日常",
+          "plain": "It turns out that the corner shop closes at six on Saturdays, not seven.",
           "en": "<mark>Turns out</mark> the corner shop closes at six on Saturdays, not seven.",
           "zh": "結果那間街角老店週六六點就關門了，不是七點。"
         },
         {
           "scene": "職場",
+          "plain": "I have got to wrap up this inventory check before the delivery truck arrives.",
           "en": "<mark>Gotta wrap up</mark> this inventory check before the delivery truck arrives.",
           "zh": "得在貨車抵達前把這次盤點收尾掉。"
         },
         {
           "scene": "學術",
-          "en": "Note the contrast: spoken <mark>Fair enough</mark> becomes I acknowledge your point in formal essays.",
-          "zh": "留意語域對比：口語的 Fair enough 在正式論文會改寫成 I acknowledge your point。"
+          "plain": "Fair enough, your sample size is still small.",
+          "en": "<mark>While I acknowledge your point</mark>, the sample size remains limited.",
+          "zh": "（語域升級）雖然我認可你的觀點，但樣本數仍然有限。"
         }
       ],
       "wrongRightPairs": [
         {
+          "tag": "多補 be 動詞",
+          "ref": "對應形式 2｜固定口語短評語塊不加 is",
           "wrong": "Crisis is sorted, I found the receipt inside my coat.",
           "right": "Crisis sorted, I found the receipt inside my coat.",
           "blindspot": "輕鬆口語說「搞定、危機解除」固定省去 be 動詞，直接丟出 Crisis sorted。"
         },
         {
+          "tag": "時態錯誤",
+          "ref": "對應形式 1｜當下揭曉的事實固定用現在式 Turns out",
           "wrong": "Turned out I accidentally bought your supper.",
           "right": "Turns out I accidentally bought your supper.",
-          "blindspot": "指當下揭曉的事實時，固定省略 It 的現在式說法是 Turns out (that)...。"
+          "blindspot": "指當下才發現的意外事實時，固定省略 It 的說法是 Turns out (that)...。"
         }
       ],
+      "detailChecks": [
+        {
+          "ref": "對應形式 1｜gotta 是 have got to 的縮寫，不可亂套過去式或 he/she",
+          "explain": "口語只會在現在必須做時說 <code>Gotta go</code>；講過去或正式書面一定要還原成 <code>had to / have to</code>。",
+          "wrong": "Yesterday I gotta finish the deck.",
+          "right": "Yesterday I had to finish the deck."
+        },
+        {
+          "ref": "對應形式 3｜話語標記放在句首時，記得補逗號再接主句",
+          "explain": "逗號對應說話時的小停頓，幫助讀者切開「態度開場」與「真正訊息」。",
+          "right": "Mind you, the parking lot fills up by eight."
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "聽讀掃描｜沒聽到主詞別慌，先補回 [It] / [I] 再翻",
+        "readingDesc": "英美劇本與對話常直接從動詞開始講，只要在腦中把被省掉的 <code>[It]</code> 或 <code>[I]</code> 補回去，句意就會立刻清楚。",
+        "readingEn": "<span class=\"g-dim\">[It]</span> <mark>Turns out</mark> <span class=\"g-dim\">I</span> just bought your own dinner, didn't I?",
+        "speakingTitle": "口說語域｜不要把口語縮略帶進正式簡報",
+        "speakingDesc": "同一句提醒，跟同事邊走邊講和寫給客戶看的英文完全不同：",
+        "formalLabel": "正式寫作（完整專業）",
+        "formalEn": "We will need to finalize this schedule before Friday.",
+        "casualLabel": "自然口說（輕鬆直接）",
+        "casualEn": "Gotta lock this schedule in before Friday."
+      },
       "blind": "把口語固定省略硬補回 be 動詞（如 Fair is enough）會顯得非常不自然；反之在正式信件不可直接丟 Gotta。",
       "mnemonic": "語境清楚就省主詞，口語不背書",
       "compareWith": "精聽 L2 s4：「Turns out I just bought your own dinner, didn't I?」"
@@ -163,39 +447,149 @@
       "tier": "★必學",
       "level": "B2–C1",
       "formula": "N, a + adj. + N｜The fact that + S + V",
-      "logic": "英文敘事不愛連寫兩句短句重複主詞，而是用逗號＋同位語名詞片語直接幫前面的人事物貼標籤；想把整件事情打包當主詞時，則套上 the fact that + 完整子句。 不論是考古特寫還是短劇自嘲，只要把背景資訊貼成名詞標籤，就能大幅減少主詞重複與句子碎裂。",
+      "core": "<strong>同位語</strong>＝緊跟在名詞後面，直接用來<strong>解釋、補充或等於前面名詞</strong>（<strong>A = B</strong>），省掉重開一句 <code>It is...</code>。",
+      "coreBullets": [
+        "<b>名詞片語同位語</b>：幫名詞貼一張身分／特徵便利貼。",
+        "<b>同位語子句</b>：用<strong>「容器名詞 + that + 完整句」</strong>，寫出那個抽象名詞的具體內容。"
+      ],
+      "whenToUse": "想補充人／事／物的身分或背景、但不想寫一堆碎短句；或想把「整件事」打包當主詞／受詞時。",
+      "formulas": [
+        "N, a + adj. + N,",
+        "頭銜 + 專有名詞",
+        "抽象名詞 + that + 完整子句 (S + V)"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "非限定名詞片語（補充資訊）",
+          "punct": "加逗號或破折號",
+          "how": "<code>N, a + adj. + N,</code>（把第二句重複的 <code>It is</code> 砍掉，換成逗號貼上）",
+          "en": "My manager, <mark>a former chef</mark>, handles every dinner shift.",
+          "note": "拔掉逗號內資訊，句子依然完整"
+        },
+        {
+          "label": "形式 2",
+          "title": "限定名詞片語（缺了指不清）",
+          "punct": "不加逗號",
+          "how": "<code>頭銜／類別 + 專有名詞</code>（用來指認到底是哪一位／哪一項）",
+          "en": "Lead designer <mark>Kenji Sato</mark> rebuilt the checkout flow.",
+          "note": "拿掉名字就不知道是哪位設計師"
+        },
+        {
+          "label": "形式 3",
+          "title": "同位語子句（整件事當名詞）",
+          "punct": "不加逗號",
+          "how": "<code>容器名詞 + that + 完整子句</code>",
+          "nouns": ["fact", "news", "claim", "rumor", "concern", "decision"],
+          "en": "<mark>The fact that the server crashed twice</mark> forced a rollback.",
+          "note": "整件事打包成單數主詞，後接動詞 forced"
+        }
+      ],
+      "contrast": {
+        "title": "同位語子句 vs. 關係子句（形容詞子句）",
+        "colA": "同位語子句",
+        "colB": "關係子句（形容詞子句）",
+        "rows": [
+          { "item": "功能", "a": "說明名詞的<strong>具體內容</strong>（A = B）", "b": "限定前面名詞（是哪一個）" },
+          { "item": "子句完整性", "a": "<strong>完整</strong>（不缺主詞或受詞）", "b": "<strong>不完整</strong>（缺主詞或受詞）" },
+          { "item": "that 能否換 which", "a": "不行（只是連接包裝袋）", "b": "指物時通常可以" },
+          { "item": "常見搭配名詞", "a": "<code>fact, news, claim, rumor, concern, belief, decision</code>", "b": "幾乎所有名詞皆可" }
+        ],
+        "pairs": [
+          {
+            "label": "同位語子句",
+            "badge": "完整",
+            "badgeTone": "good",
+            "en": "The rumor <mark>that the cafe would close</mark> was false.",
+            "note": "the cafe would close 完整，謠言內容就是「店要關」"
+          },
+          {
+            "label": "關係子句",
+            "badge": "缺受詞",
+            "badgeTone": "warn",
+            "en": "The rumor <u>that my coworker started</u> spread fast.",
+            "note": "started [?] 缺受詞，指同事放出的那則謠言"
+          }
+        ]
+      },
+      "logic": "英文敘事不愛連寫兩句短句重複主詞，而是用逗號＋同位語名詞片語直接幫前面的人事物貼標籤；想把整件事情打包當主詞時，則套上 the fact that + 完整子句。",
       "whyNeed": "寫出緊湊且具資訊密度的長句，同時避免中文直譯常見的逗號黏連錯句。",
       "whyImportant": "新聞報導、評論文章與高分口說極常出現，能精準區分同位語與一般完整句。",
       "extraExamples": [
         {
           "scene": "日常",
+          "plain": "I grabbed the last seat near the oven. It was a warm spot out of the wind.",
           "en": "I grabbed the last seat near the oven, <mark>a warm spot</mark> out of the wind.",
           "zh": "我搶到烤爐旁的最後一個位子，一個吹不到風的溫暖角落。"
         },
         {
           "scene": "職場",
-          "en": "The firm introduced a quarterly review, <mark>a strict safeguard</mark> against runaway budgets.",
-          "zh": "公司導入季度審查，一項防範預算失控的嚴格護欄。"
+          "plain": "Some clients worry that fees may rise. That concern slowed sign-ups.",
+          "en": "<mark>The concern that fees may rise</mark> slowed sign-ups.",
+          "zh": "對費用可能調漲的顧慮，拖慢了新客戶的簽約速度。"
         },
         {
           "scene": "學術",
+          "plain": "Pottery layers overlapped. This suggests centuries of continuous use.",
           "en": "<mark>The fact that pottery layers overlapped</mark> suggests centuries of continuous use.",
-          "zh": "陶層重疊這件事顯示該處歷經了數世紀的連續使用。"
+          "zh": "陶層重疊這件事，顯示該處歷經了數世紀的連續使用。"
         }
       ],
       "wrongRightPairs": [
         {
+          "tag": "逗號黏連",
+          "ref": "對應形式 1｜逗號後面不能接完整句子",
           "wrong": "They found a mudbrick complex, it was a sprawling quarter built for daily life.",
           "right": "They found a mudbrick complex, a sprawling quarter built for daily life.",
           "blindspot": "逗號不能黏接兩個獨立完整句（comma splice）；拿掉 it was 留下名詞片語當同位語才正確。"
         },
         {
+          "tag": "缺容器外殼",
+          "ref": "對應形式 3｜整件事當主詞，要套上 The fact that",
           "wrong": "Ordinary service rooms survived near the temple forces historians to rethink the town.",
           "right": "The fact that ordinary service rooms survived near the temple forces historians to rethink the town.",
           "blindspot": "整件事當主詞時不可省略外殼，需加上 The fact that 打包成名詞片語。"
+        },
+        {
+          "tag": "誤用 which",
+          "ref": "對應形式 3｜後面是完整子句，只能用 that",
+          "wrong": "The claim which the data was rigged surprised the board.",
+          "right": "The claim that the data was rigged surprised the board.",
+          "blindspot": "同位語子句後面結構已完整，that 只負責連接容器名詞，不可換成 which。"
         }
       ],
-      "blind": "一秒驗證法：試著遮住逗號後那段名詞標籤，主幹仍完整通順就是同位語；絕不能在裡面硬塞 it is / it was。",
+      "detailChecks": [
+        {
+          "ref": "對應形式 1｜非限定同位語放「句中」，逗號要前後成對",
+          "explain": "就像括號一樣把補充標籤夾起來；漏掉後面那個逗號，句子結構會斷裂。",
+          "wrong": "My boss, a former lawyer left early.",
+          "right": "My boss, a former lawyer, left early."
+        },
+        {
+          "ref": "對應形式 2｜有沒有加冠詞 the，會連帶決定要不要逗號",
+          "explain": "頭銜直接貼名字不加 <code>the</code> 也不加逗號；若先寫出單一特定身分（<code>the lead designer</code>），名字就變成補充資訊，要補逗號。",
+          "right": "the lead designer, Kenji Sato, rebuilt the flow.",
+          "note": "對比不加 the：Lead designer Kenji Sato"
+        },
+        {
+          "ref": "對應形式 3｜同位語子句當主詞，動詞看「容器名詞」單複數",
+          "explain": "中間那整句 <code>that ...</code> 只是解釋內容，主詞本身是前面的 <code>The fact</code>（單數），所以不管子句裡面是不是複數名詞，主句動詞還是要加 <code>-s</code>。",
+          "right": "The fact that several orders arrived late is worrying.",
+          "note": "看 The fact，不是看 orders"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀掃描｜遇到長句夾同位語，先跳過再補讀",
+        "readingDesc": "新聞與學術文章常把一串很長的解釋塞在兩個逗號（或破折號）之間；先整塊跳過抓出主幹 <code>S + V</code>，句意就不會迷路。",
+        "readingEn": "The new policy<span class=\"g-dim\">, a three-stage rollout drafted after last year's audit,</span> <mark>takes effect in May.</mark>",
+        "speakingTitle": "口說語域｜不用硬套 The fact that... 像在唸稿",
+        "speakingDesc": "同位語子句在<strong>正式寫作</strong>很加分，但<strong>日常口說</strong>太頻繁用 <code>The fact that...</code> 會顯得生硬；講話時換成更順口的句型即可：",
+        "formalLabel": "正式寫作（精簡高密度）",
+        "formalEn": "The fact that it rained all week delayed repairs.",
+        "casualLabel": "自然口說（聽起來輕鬆）",
+        "casualEn": "It rained all week, so repairs got delayed."
+      },
+      "blind": "逗號後不可硬塞 it is / it was；子句完整時 that 不可換 which。",
       "mnemonic": "逗號貼標籤，整句加 fact that",
       "compareWith": "精讀 R1 p3：「The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink...」／微短劇 D1 turn 2"
     }
