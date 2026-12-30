@@ -97,6 +97,20 @@
             "badgeTone": "warn",
             "en": "Tight budgets <u>forced the team to delay</u> hiring.",
             "note": "換成 force / require 後，就必須補上 to"
+          },
+          {
+            "label": "let（允許・原形）",
+            "badge": "不加 to",
+            "badgeTone": "good",
+            "en": "Our lead <mark>let us test</mark> the shortcut locally.",
+            "note": "let 表允許，語氣比 make 柔和，一樣接原形"
+          },
+          {
+            "label": "cause（書面因果）",
+            "badge": "要加 to",
+            "badgeTone": "warn",
+            "en": "Heavy rain <u>caused flights to slip</u> past noon.",
+            "note": "cause 偏書面客觀因果，後面必須補 to"
           }
         ]
       },
@@ -234,6 +248,20 @@
             "badgeTone": "warn",
             "en": "I <u>have left</u> the office, so I am on the train now.",
             "note": "結果影響現在（人已在車上），所以用 have left"
+          },
+          {
+            "label": "by the time 過去點",
+            "badge": "用 had",
+            "badgeTone": "good",
+            "en": "By the time we arrived, the show <mark>had started</mark>.",
+            "note": "arrived 是過去基準點，開場發生得更早"
+          },
+          {
+            "label": "since 連到現在",
+            "badge": "用 has",
+            "badgeTone": "warn",
+            "en": "She <u>has worked</u> here since 2021.",
+            "note": "從過去一路持續到說話當下，用現在完成式"
           }
         ]
       },
@@ -371,6 +399,20 @@
             "badgeTone": "warn",
             "en": "<u>It turns out that</u> the shipment arrived early.",
             "note": "書面寫作請補回 It，避免顯得太隨便"
+          },
+          {
+            "label": "口語催進度",
+            "badge": "自然省略",
+            "badgeTone": "good",
+            "en": "<mark>Gotta double-check</mark> the guest list before five.",
+            "note": "口頭講話省掉 I've，節奏更像真人"
+          },
+          {
+            "label": "書面提醒",
+            "badge": "正式用詞",
+            "badgeTone": "warn",
+            "en": "<u>We need to verify</u> the guest list before 5 p.m.",
+            "note": "寫進 email 或報告時改用完整主詞與動詞"
           }
         ]
       },
@@ -509,6 +551,20 @@
             "badgeTone": "warn",
             "en": "The rumor <u>that my coworker started</u> spread fast.",
             "note": "started [?] 缺受詞，指同事放出的那則謠言"
+          },
+          {
+            "label": "同位語子句（不可換 which）",
+            "badge": "只能用 that",
+            "badgeTone": "good",
+            "en": "The claim <mark>that prices fell</mark> surprised us.",
+            "note": "prices fell 完整，寫 which 會直接文法錯誤"
+          },
+          {
+            "label": "關係子句（可換 which）",
+            "badge": "可換 which",
+            "badgeTone": "warn",
+            "en": "The claim <u>which she repeated</u> sounded weak.",
+            "note": "repeated [?] 缺受詞，這裡可自由用 that / which"
           }
         ]
       },
@@ -942,11 +998,12 @@
           "formula": "S + announced the discovery of N, a + adj. + N + built for...",
           "trunk": "<b>Archaeologists announced the discovery of an ancient mudbrick complex.</b>",
           "blocks": [
-            "In late December 2026,",
-            "archaeologists working near the Diocese of Dendera in Egypt",
-            "announced the discovery of an ancient mudbrick complex,",
-            "a sprawling quarter",
-            "built for everyday living and local services."
+            { "role": "時間", "text": "In late December 2026," },
+            { "role": "主詞", "text": "archaeologists", "tone": "core" },
+            { "role": "後位修飾", "text": "working near the Diocese of Dendera in Egypt" },
+            { "role": "動詞＋受詞", "text": "announced the discovery of an ancient mudbrick complex,", "tone": "core" },
+            { "role": "同位語", "text": "a sprawling quarter", "tone": "hl" },
+            { "role": "被動用途", "text": "built for everyday living and local services." }
           ],
           "steps": [
             "Step 1｜基礎句：Archaeologists announced an ancient mudbrick complex. People built that large quarter for everyday living and local services.",
@@ -956,28 +1013,25 @@
           "stepNotes": [
             "兩句拆成獨立短句，complex 與 large quarter 重複指稱同一對象。",
             "用 which was 非限定關代合併句子，減少重複並建立主從關係。",
-            "省掉 which was 壓成同位語名詞片語，資訊密度與新聞質感大幅拉升。"
+            "省掉 which was 壓成同位語名詞片語，句尾緊湊且具報導感。"
           ],
-          "upgradeSteps": [
-            "① 先用 which 非限定關代把兩句短句串起來，減少主詞重複。",
-            "② 再省掉 which was，直接壓成同位語 a sprawling quarter，句尾俐落又具新聞報導感。"
-          ],
-          "wordOrderRestore": "先看主句「考古團隊宣布發現泥磚建築群」，逗號後再貼標籤「專供日常生活的廣大區域」。",
-          "logic": "新聞首段常需要一句話同時交代「發現什麼」跟「它的規模與用途」；用逗號＋同位語名詞片語直接附掛說明，資訊緊湊不拖泥帶水。",
-          "avoid": "台灣人常寫成 complex, it was a sprawling quarter（逗號黏連兩完整句是大忌）；記得拿掉 it was，只留名詞片語當同位語才道地合法。",
-          "blind": "a sprawling quarter 是 complex 的同位語；built for... 是過去分詞後位修飾 quarter，表「被建造來作為……」。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "wordOrderRestore": "先抓「考古團隊宣布發現泥磚建築群」，逗號後再補讀「專供日常生活的廣大區域」。",
+          "avoidPair": {
+            "tag": "逗號黏連",
+            "wrong": "...complex, it was a sprawling quarter.",
+            "right": "...complex, a sprawling quarter.",
+            "note": "a sprawling quarter 是前面 complex 的同位語；built for... 是過去分詞修飾 quarter（被建造來作為⋯）。"
+          },
           "examples": [
             {
               "tag": "原文仿寫",
-              "en": "<mark>City planners reopened the riverside market, a historic hall built for local growers.</mark>",
-              "zh": "城市規劃團隊重開了河岸市場，一座為當地農戶建造的歷史大廳。",
-              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+              "en": "City planners reopened the riverside market, <mark>a historic hall built for local growers</mark>.",
+              "zh": "城市規劃團隊重開了河岸市場，一座為當地農戶建造的歷史大廳。"
             },
             {
               "tag": "補充｜職場/生活",
-              "en": "<mark>Researchers mapped a buried canal, a narrow channel carved for summer irrigation.</mark>",
-              "zh": "研究人員測繪出一條埋藏的運河，一條為夏季灌溉開鑿的窄水道。",
-              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+              "en": "The team shipped a lightweight dashboard, <mark>a focused tool built for daily check-ins</mark>.",
+              "zh": "團隊推出了一套輕量儀表板，一個專為每日檢核打造的聚焦工具。"
             }
           ]
         },
@@ -986,9 +1040,9 @@
           "formula": "S + V + O, a + adj. + N + that + V...",
           "trunk": "<b>Storage areas stood beside simple residential rooms.</b>",
           "blocks": [
-            "Storage areas stood beside simple residential rooms,",
-            "a practical layout",
-            "that blurred the line between work and worship."
+            { "role": "主詞＋動詞＋地點", "text": "Storage areas stood beside simple residential rooms,", "tone": "core" },
+            { "role": "同位語", "text": "a practical layout", "tone": "hl" },
+            { "role": "關係子句", "text": "that blurred the line between work and worship." }
           ],
           "steps": [
             "Step 1｜基礎句：Storage areas stood beside simple residential rooms. This practical layout blurred the line between work and worship.",
@@ -1000,26 +1054,23 @@
             "透過 which was 併成單一句，明確指向前面整個格局。",
             "省略 which was 改用同位語＋that 子句，一口氣拋出觀察洞見。"
           ],
-          "upgradeSteps": [
-            "① 先將評價格局的第二句用 which 併入前句。",
-            "② 再省掉 which was 壓成同位語 a practical layout，接著用 that 帶出「模糊工作與信仰界線」的核心洞見。"
-          ],
-          "wordOrderRestore": "先讀具體空間「儲藏區貼著起居室」，再接作者評論「一個模糊工作與信仰界線的務實配置」。",
-          "logic": "這種「具體事實，＋評價標籤＋that 解釋影響」是雜誌特寫最常用的句型，讀者一秒就懂為什麼這個空間配置值得寫。",
-          "avoid": "別直譯成 that made work and worship look the same；用 blur the line between A and B 搭配同位語，學術與人文質感立刻拉開差距。",
-          "blind": "這裡的同位語 a practical layout 概括前面「儲藏與起居緊鄰」的整件事，that 子句則修飾 layout。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "wordOrderRestore": "先讀具體空間「儲藏區貼著起居室」，再接評論標籤「模糊工作與信仰界線的務實配置」。",
+          "avoidPair": {
+            "tag": "中式直譯",
+            "wrong": "...that made work and worship look the same.",
+            "right": "...that blurred the line between work and worship.",
+            "note": "同位語 a practical layout 概括前句格局，搭配 blur the line between A and B 更有評論質感。"
+          },
           "examples": [
             {
               "tag": "原文仿寫",
-              "en": "<mark>The cafe placed long oak tables beside the entrance, a smart layout that encouraged quick chats.</mark>",
-              "zh": "咖啡館在入口旁放了長橡木桌，這個聰明的配置促進了短暫交流。",
-              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+              "en": "The cafe placed long oak tables beside the entrance, <mark>a smart layout that encouraged quick chats</mark>.",
+              "zh": "咖啡館在入口旁放了長橡木桌，這個聰明的配置促進了短暫交流。"
             },
             {
               "tag": "補充｜職場/生活",
-              "en": "<mark>The studio combined offices with a woodshop, an open layout that kept designers close to prototypes.</mark>",
-              "zh": "工作室把辦公室和木工坊結合在一起，這種開放格局讓設計師貼近原型製作。",
-              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+              "en": "The studio combined offices with a woodshop, <mark>an open layout that kept designers close to prototypes</mark>.",
+              "zh": "工作室把辦公室和木工坊結合在一起，這種開放格局讓設計師貼近原型製作。"
             }
           ]
         },
@@ -1028,9 +1079,9 @@
           "formula": "The fact that + S + V + forces O + to V.",
           "trunk": "<b>The fact forces historians to rethink how the town funded itself.</b>",
           "blocks": [
-            "The fact that ordinary service buildings",
-            "survived so close to sacred ground",
-            "forces historians to rethink how the town funded itself."
+            { "role": "主詞外殼", "text": "The fact", "tone": "core" },
+            { "role": "同位語子句", "text": "that ordinary service buildings survived so close to sacred ground", "tone": "hl" },
+            { "role": "動詞＋受詞＋補語", "text": "forces historians to rethink how the town funded itself.", "tone": "core" }
           ],
           "steps": [
             "Step 1｜基礎句：Ordinary service buildings survived close to sacred ground. This fact forces historians to rethink the town's economy.",
@@ -1040,28 +1091,25 @@
           "stepNotes": [
             "兩個短句分開陳述，因果推動力道較弱。",
             "改用 Because 副詞子句連結前後事件。",
-            "打包成 The fact that... 名詞主詞搭配 forces，強調證據本身迫使學界重想。"
-          ],
-          "upgradeSteps": [
-            "① 先用 Because 合併前後因果，避免語氣碎片化。",
-            "② 再把整件事打包成 The fact that + 子句 當主詞，直接推向 forces historians to rethink，論證張力最強。"
+            "打包成 The fact that... 單數名詞主詞搭配 forces，凸顯證據本身迫使學界重想。"
           ],
           "wordOrderRestore": "先看完主詞包「普通建築貼近聖地保存下來這件事」，再接「迫使歷史學家重新思考城鎮財源」。",
-          "logic": "想讓一段證據直接變成強而有力的論點時，用 The fact that... 當主詞，比寫 Because... 更能凸顯「這個鐵證擺在眼前，不得不重想」。",
-          "avoid": "台灣人常漏掉 the fact，直接把完整句當主詞接 forces；記得一定要加 The fact that 打包，主句動詞才不會撞車。",
-          "blind": "The fact that 子句整體視為單數名詞主詞，所以主句動詞必須加 s（forces）。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "avoidPair": {
+            "tag": "缺容器外殼",
+            "wrong": "Ordinary service buildings survived near sacred ground forces historians...",
+            "right": "The fact that ordinary service buildings survived near sacred ground forces historians...",
+            "note": "整件事當主詞不可省略 The fact that；且主詞是單數 The fact，動詞要加 s（forces）。"
+          },
           "examples": [
             {
               "tag": "原文仿寫",
-              "en": "<mark>The fact that old rail ties stayed dry forces engineers to check the drainage map.</mark>",
-              "zh": "舊鐵路枕木保持乾燥這件事，迫使工程師重新檢查排水圖。",
-              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+              "en": "<mark>The fact that old rail ties stayed dry</mark> forces engineers to check the drainage map.",
+              "zh": "舊鐵路枕木保持乾燥這件事，迫使工程師重新檢查排水圖。"
             },
             {
               "tag": "補充｜職場/生活",
-              "en": "<mark>The fact that buyers skipped late sales forces retailers to start discounts in November.</mark>",
-              "zh": "買家跳過年末促銷這件事，迫使零售商從十一月就開始打折。",
-              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+              "en": "<mark>The fact that buyers skipped late sales</mark> forces retailers to start discounts in November.",
+              "zh": "買家跳過年末促銷這件事，迫使零售商從十一月就開始打折。"
             }
           ]
         }
@@ -1346,9 +1394,10 @@
           "formula": "S + V + O, racing to keep + O2 + V-ing.",
           "trunk": "<b>Hardware suppliers enjoyed surging demand from cloud builders.</b>",
           "blocks": [
-            "Hardware suppliers selling essential memory chips",
-            "enjoyed surging demand from cloud builders",
-            "racing to keep massive server halls running day and night."
+            { "role": "主詞", "text": "Hardware suppliers", "tone": "core" },
+            { "role": "後位修飾", "text": "selling essential memory chips" },
+            { "role": "動詞＋受詞", "text": "enjoyed surging demand from cloud builders", "tone": "core" },
+            { "role": "分詞補語", "text": "racing to keep massive server halls running day and night.", "tone": "hl" }
           ],
           "steps": [
             "Step 1｜基礎句：Hardware suppliers enjoyed surging demand from cloud builders. Those builders wanted massive server halls to run all day.",
@@ -1360,26 +1409,23 @@
             "用 who were racing to keep... running 接出需求背後的原因。",
             "省略 who were 轉為分詞後位修飾，並補上 selling... 與 day and night 強化緊迫感。"
           ],
-          "upgradeSteps": [
-            "① 先用 who 合併兩句，把「雲端業者急著讓機房運轉」接進需求來源。",
-            "② 再省掉 who were，用分詞 racing to keep + 受詞 + running，畫面更緊湊有力。"
-          ],
           "wordOrderRestore": "先看完「供應商吃下暴增需求」，後面順勢接「搶著讓大型機房日夜運轉」。",
-          "logic": "財經文章喜歡用 keep + 大型設施 + running 的受詞補語結構，直接表達「維持龐大系統不間斷運作」的燒錢與壓力感。",
-          "avoid": "別寫成 keep the server halls to run！keep + 受詞 + 持續動作 固定接 V-ing（running），加 to 會直接文法出錯。",
-          "blind": "selling... 與 racing... 都是現在分詞後位修飾名詞，用來取代冗長的 who/that 子句。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "avoidPair": {
+            "tag": "補語詞性錯",
+            "wrong": "keep the server halls to run",
+            "right": "keep the server halls running",
+            "note": "selling... 與 racing... 都是現在分詞後位修飾名詞，取代冗長的 who 子句。"
+          },
           "examples": [
             {
               "tag": "原文仿寫",
-              "en": "<mark>Local engineers worked overtime to keep the harbour cranes running through the storm.</mark>",
-              "zh": "當地工程師加班，讓港口吊車在暴風雨中持續運轉。",
-              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+              "en": "Local engineers worked overtime to <mark>keep the harbour cranes running</mark> through the storm.",
+              "zh": "當地工程師加班，讓港口吊車在暴風雨中持續運轉。"
             },
             {
               "tag": "補充｜職場/生活",
-              "en": "<mark>Backup batteries kept the clinic monitors running during the grid outage.</mark>",
-              "zh": "備用電池在電網停電期間讓診所監測器持續運作。",
-              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+              "en": "Backup batteries <mark>kept the clinic monitors running</mark> during the grid outage.",
+              "zh": "備用電池在電網停電期間讓診所監測器持續運作。"
             }
           ]
         },
@@ -1388,9 +1434,9 @@
           "formula": "S + left + O + V-ing + from...",
           "trunk": "<b>Massive data-centre expansion left enterprise buyers facing tougher scrutiny.</b>",
           "blocks": [
-            "Yet further up the stack,",
-            "massive data-centre expansion left enterprise buyers",
-            "facing much tougher scrutiny from shareholders."
+            { "role": "轉折＋位置", "text": "Yet further up the stack," },
+            { "role": "主詞＋動詞＋受詞", "text": "massive data-centre expansion left enterprise buyers", "tone": "core" },
+            { "role": "受詞補語", "text": "facing much tougher scrutiny from shareholders.", "tone": "hl" }
           ],
           "steps": [
             "Step 1｜基礎句：There was massive data-centre expansion. Because of this, enterprise buyers faced tougher scrutiny.",
@@ -1400,28 +1446,25 @@
           "stepNotes": [
             "以 There was 開頭，推動因果的主體不明顯。",
             "去掉 There was，改用擴建當主詞搭配 caused...to face。",
-            "壓縮成 left + 人 + facing，並加轉折 Yet further up the stack，精準點出產業鏈上下差異。"
+            "壓縮成 left + 人 + facing，並加轉折 Yet further up the stack 點出產業鏈上下差異。"
           ],
-          "upgradeSteps": [
-            "① 先拿掉 There was，讓擴建潮直接當主詞製造因果推動感。",
-            "② 再把 caused...to face 壓縮成 left enterprise buyers facing，生動呈現「被推到股東檢視台前」的狀態。"
-          ],
-          "wordOrderRestore": "主詞「龐大資料中心擴建」→ 動詞 left 帶出「讓企業買家正面迎上股東更嚴厲的檢視」。",
-          "logic": "leave + 人 + facing 是英文評論表達「策略做完反而讓當事人陷入被盯緊的處境」的高頻俐落寫法。",
-          "avoid": "台灣人常硬寫 let buyers face more check；用 left buyers facing tougher scrutiny 精準又專業。",
-          "blind": "leave + 受詞 + V-ing 強調動作造成的持續被動／進行狀態，這裡 buyers 主動面對 scrutiny 故用 facing。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "wordOrderRestore": "主詞「龐大資料中心擴建」→ left 帶出「讓企業買家正面迎上股東更嚴厲的檢視」。",
+          "avoidPair": {
+            "tag": "中式直譯",
+            "wrong": "let buyers face more check",
+            "right": "left enterprise buyers facing tougher scrutiny",
+            "note": "leave + 受詞 + V-ing 表動作造成的持續狀態；buyers 主動面對 scrutiny 故用 facing。"
+          },
           "examples": [
             {
               "tag": "原文仿寫",
-              "en": "<mark>Delayed freight left small retailers facing empty shelves before the holiday.</mark>",
-              "zh": "貨運延誤讓小型零售商在假日前面臨空貨架的窘境。",
-              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+              "en": "Delayed freight <mark>left small retailers facing empty shelves</mark> before the holiday.",
+              "zh": "貨運延誤讓小型零售商在假日前面臨空貨架的窘境。"
             },
             {
               "tag": "補充｜職場/生活",
-              "en": "<mark>Rising fuel prices left regional airlines facing narrower profit margins.</mark>",
-              "zh": "油價上漲讓區域航空面臨更窄的利潤空間。",
-              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+              "en": "Rising fuel prices <mark>left regional airlines facing narrower profit margins</mark>.",
+              "zh": "油價上漲讓區域航空面臨更窄的利潤空間。"
             }
           ]
         },
@@ -1430,10 +1473,9 @@
           "formula": "S + made + V-ing + look + even + adj.-er.",
           "trunk": "<b>Every additional quarter made pausing look even riskier.</b>",
           "blocks": [
-            "Every additional quarter of construction",
-            "made pausing look even riskier,",
-            "since falling behind rivals could lock a firm out",
-            "of future enterprise cloud deals."
+            { "role": "主詞", "text": "Every additional quarter of construction", "tone": "core" },
+            { "role": "使役＋補語", "text": "made pausing look even riskier,", "tone": "hl" },
+            { "role": "原因子句", "text": "since falling behind rivals could lock a firm out of future enterprise cloud deals." }
           ],
           "steps": [
             "Step 1｜基礎句：Construction continued for another quarter. Pausing began to look even riskier.",
@@ -1443,28 +1485,25 @@
           "stepNotes": [
             "單純陳述施工延續與暫停風險，兩者心理連結不夠緊。",
             "將「多一季施工」合成主詞，強化時間推進壓力。",
-            "精簡為 made pausing look（原形動詞）並用 since 補上「怕被鎖在雲端大單門外」的真實恐懼。"
-          ],
-          "upgradeSteps": [
-            "① 先將「每多一季施工」合成主詞，強化時間推進的壓迫感。",
-            "② 再用 made pausing look even riskier，精準寫出「不是真的更危險，而是心理上看起來更難停損」。"
+            "精簡為 made pausing look（原形）並用 since 補上怕被鎖在大單門外的真實恐懼。"
           ],
           "wordOrderRestore": "主詞「多出一季施工」→ 使役 made 讓「暫停」在主管眼裡顯得風險更高。",
-          "logic": "精妙之處在 look 一字：作者刻意不說「is riskier」，而說「look riskier」，一秒點出沉沒成本的心理陷阱。",
-          "avoid": "別手滑寫 made pausing to look！使役動詞 make 後面固定接原形動詞 look，不可加 to。",
-          "blind": "pausing 是動名詞當受詞；since 在這裡當原因連接詞「因為」，語氣比 because 稍顯正式。 一秒驗證法：先把後位修飾或逗號補充遮起來，確認核心主幹仍完整通順。",
+          "avoidPair": {
+            "tag": "多加 to",
+            "wrong": "made pausing to look even riskier",
+            "right": "made pausing look even riskier",
+            "note": "主動使役動詞 make 後面固定接原形動詞 look；刻意用 look 而非 is，點出沉沒成本的心理錯覺。"
+          },
           "examples": [
             {
               "tag": "原文仿寫",
-              "en": "<mark>Another week of rain made cancelling the outdoor festival look even more likely.</mark>",
-              "zh": "又多下了一週的雨，讓取消戶外音樂節看起來更勢在必行。",
-              "tip": "套用同一組骨架時，保留核心動詞或同位語位置，只替換場景名詞即可。"
+              "en": "Another week of rain <mark>made cancelling the outdoor festival look even more likely</mark>.",
+              "zh": "又多下了一週的雨，讓取消戶外音樂節看起來更勢在必行。"
             },
             {
               "tag": "補充｜職場/生活",
-              "en": "<mark>Three months of silence made negotiating a fair price look much harder.</mark>",
-              "zh": "三個月的沉默讓談出合理價格看起來難了許多。",
-              "tip": "換到日常或職場報告也成立，留意動詞後補語形態保持一致。"
+              "en": "Three months of silence <mark>made negotiating a fair price look much harder</mark>.",
+              "zh": "三個月的沉默讓談出合理價格看起來難了許多。"
             }
           ]
         }

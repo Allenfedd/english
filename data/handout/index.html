@@ -62,7 +62,7 @@
           const cards = groups[date].map(it => {
             const tpl = it.kind === 'rw' ? '../../tools/handout/rw_template.html' : '../../tools/handout/speaking_template.html';
             const cls = it.kind === 'rw' ? 'rw' : 'sp';
-            const href = `${tpl}?id=${encodeURIComponent(it.id)}`;
+            const href = `${tpl}?id=${encodeURIComponent(it.id)}&v=20261230b`;
             const badge = it.isWeekend ? '<span class="tag wk">週末</span>' : '';
             return `<a class="item ${cls}" href="${href}"><span class="name">${esc(it.label)}</span>${badge}<span class="arrow">→</span></a>`;
           }).join('');

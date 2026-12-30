@@ -1257,8 +1257,9 @@
         const it = (__handoutCache || []).find(x => x.id === id);
         if (!it) return;
         const tpl = it.kind === 'rw' ? 'tools/handout/rw_template.html' : 'tools/handout/speaking_template.html';
-        const embedUrl = `${tpl}?id=${encodeURIComponent(it.id)}&embed=1`;
-        const tabUrl = `${tpl}?id=${encodeURIComponent(it.id)}`;
+        const ver = '20261230b';
+        const embedUrl = `${tpl}?id=${encodeURIComponent(it.id)}&embed=1&v=${ver}`;
+        const tabUrl = `${tpl}?id=${encodeURIComponent(it.id)}&v=${ver}`;
         const iframe = document.getElementById('handout-iframe');
         const listView = document.getElementById('handout-list-view');
         const frameView = document.getElementById('handout-frame-view');

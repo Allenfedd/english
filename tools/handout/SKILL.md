@@ -83,7 +83,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
     - `whenToUse`: 具體使用時機
     - `formulas`: 2–3 個並列句型公式字串陣列（避免只寫死一種窄句型）
   - **② 常見形式與標點**：`forms` 陣列（建議 2–3 項），每項含 `{ "label": "形式 1", "title", "punct", "how", "nouns"（選填常用搭配名詞陣列）, "en"（用 <mark> 標出重點）, "note" }`
-  - **③ 易混對比表**：`contrast` 物件（選填，但凡有容易混淆的結構強烈建議撰寫）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`
+  - **③ 易混對比表**：`contrast` 物件（選填，但凡有容易混淆的結構強烈建議撰寫）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`。**表格內維持精簡規則與短詞組（勿塞整句）；需要句子體感的項目，統一在 `pairs` 補 1–2 組（2–4 句短句）並列對照**。
   - **④ 分場景實戰例句**：`extraExamples`（**3 句**，依序 `日常` / `職場` / `學術`），採物件格式 `{ "scene", "plain"（選填：一般人原本會寫的碎短句，純英文）, "en"（升級版，必須用 <mark>...</mark> 標出文法結構）, "zh" }`
   - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "對應形式 1｜..."）, "wrong", "right", "blindspot" }`
   - **⑥ 寫作細節檢查**：`detailChecks` 陣列（**優先逐形式對齊檢查，但嚴禁重複 ② 已講過的規則；若某形式真的沒有額外隱藏陷阱，就直接省略不硬湊**），每項含 `{ "ref", "explain", "wrong"（選填）, "right"（選填）, "note"（選填） }`
@@ -113,15 +113,14 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `xray`: 保留全部 X-Ray 長難句（**優先直接吸收原始 JSON 的 `sentence_evolution.basic_version`、`mid_version`、原句、`upgrade_steps_zh` 與 `word_order_restore_zh`**），每句必填：
       - `sentence`, `formula`
       - `trunk`: 主幹須保留關鍵受詞／對象（如 `gives people a break` 不可省略 `people`），確保句意完整通順
-      - `blocks`: 意群區塊陣列
+      - `blocks`: 意群區塊陣列，推薦使用角色標籤物件 `[{ "role": "主詞" | "動詞＋受詞" | "同位語" | "時間" | "後位修飾" | ..., "text": "...", "tone": "core" | "hl" | "muted" }]`（向下相容純字串陣列）
       - `steps`: 升級對照**固定寫成 3 步**（`Step 1｜基礎句：...` → `Step 2｜進階句：...` → `Step 3｜高階完整版：...`），且 Step 2 與 Step 3 **必須用 `<mark>...</mark>` 反白該步新加或改寫的重點**
       - `stepNotes`: **對應 3 步的改動明細陣列**（顯示在每一步正下方灰色副字），逐一寫明該步與前一步相比改了什麼結構、搭配或畫面感
-      - `upgradeSteps`: **固定保留「升級思路」總結條**（顯示於升級框底部的琥珀色橫條，以 `"① ..."`、`"② ..."` 濃縮 2–3 個最值得帶走的寫作／句型升級心法，**不可拿 `stepNotes` 覆蓋或省略**）
-      - `wordOrderRestore`（選填，v6.1+ 有則必保留）：取自 `sentence_evolution.word_order_restore_zh` 的中英倒裝語序還原提示
-      - `logic`: **2 句白話結構與效果對比**——① 先用「原本長這樣 → 換成這樣」白話交代為什麼要這樣排（提到文法術語須順手翻白話）；② 點出這樣寫帶來的閱讀流暢度、畫面感或語氣優勢
-      - `avoid`: 統一寫成 **「`✗ 常見直譯錯法` → `✓ 道地搭配` ＋ 語氣／畫面差在哪」**
-      - `blind`: 至少 2 句，包含 **「最容易看錯／寫錯的地方 ＋ 一秒驗證法 ＋ `✗ 錯例` vs. `✓ 正例`」**
-      - `examples`: **2 句「延伸例句」**（1 句原文仿寫＋1 句跨場景日常／職場／學術補充），採物件格式 `{ "tag": "原文仿寫" | "補充｜職場/學術/日常", "en": "...（必須用 <mark>...</mark> 標出套用的核心骨架）...", "zh": "自然繁中譯文", "tip": "一句話點出怎麼套用原句骨架" }`
+      - `upgradeSteps`: **選填**（若已由 `stepNotes` 寫清楚改動，精修版卡片可省略或只留 1–2 句不同角度的濃縮；舊版模板與既有驗收仍支援）
+      - `wordOrderRestore`（選填，v6.1+ 有則必保留）：取自 `sentence_evolution.word_order_restore_zh` 的中英倒裝語序還原提示（精修版整合顯示於「① 視讀拆解」底部）
+      - `logic`: **選填**（精修版卡片不再重複渲染 `stepNotes` 已講過的概念）
+      - `avoidPair`: **推薦新版紅綠對照** `{ "tag": "逗號黏連" | ..., "wrong": "...", "right": "...", "note": "簡短結構提醒" }`（取代大段純文字 `avoid`；舊 JSON 仍向下相容 `avoid` / `blind`）
+      - `examples`: **2 句「延伸仿寫」**（1 句原文仿寫＋1 句跨場景日常／職場／學術補充），採物件格式 `{ "tag": "原文仿寫" | "補充｜職場/學術/日常", "en": "...（**只反白 <mark>核心骨架</mark>，嚴禁反白整句**）...", "zh": "自然繁中譯文", "tip"（選填，避免萬用罐頭句） }`
   - `recallDrills`（選填，v6.1+ 平日包有則必保留）：直接吸收 R2 `recall_drills` 3 題主動回想自測 `[{ prompt_zh, scaffold_en, answer_en, key_chunks }]`
   - `paraphrases`: 同義替換對照表（`source`, `target`, `note`）
   - `upgrades`: 語塊升級表（`plain`, `better`, `note`, `colloc`, `why`）
@@ -392,14 +391,15 @@ def run_rw_gate(
                     errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 的 Step 2/3 缺少 <mark> 差異反白")
             if len(x.get("stepNotes", [])) < 2:
                 errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 缺少 stepNotes")
-            if not x.get("upgradeSteps"):
+            has_role_blocks = any(isinstance(b, dict) and b.get("role") for b in x.get("blocks", []))
+            if not has_role_blocks and not x.get("upgradeSteps"):
                 errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 缺少 upgradeSteps（升級思路總結）")
             exs = x.get("examples", [])
             if len(exs) < 2:
                 errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句少於 2 句")
             for ei, ex in enumerate(exs, 1):
-                if not isinstance(ex, dict) or not ex.get("en") or not ex.get("zh") or not ex.get("tip") or "<mark>" not in ex.get("en", ""):
-                    errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句 #{ei} 缺 en(<mark>)/zh/tip")
+                if not isinstance(ex, dict) or not ex.get("en") or not ex.get("zh") or "<mark>" not in ex.get("en", ""):
+                    errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句 #{ei} 缺 en(<mark>)/zh")
 
         if is_weekend_rw:
             all_paras = []
