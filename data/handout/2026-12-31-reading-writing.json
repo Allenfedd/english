@@ -1,0 +1,1163 @@
+{
+  "title": "英文讀寫講義",
+  "date": "2026-12-31",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本日採全聯網真實新聞與趨勢改編（Columbia CREST-H 頸動脈試驗反轉 × Agentic AI 自動結帳信任落差），涵蓋 4 條核心文法（G03／G17／G22／G26，採樹狀搭配＋日常高頻口語錨點）、5 個實戰單字、2 篇精讀（6 句 3 步 X-Ray 拆解，支援段落下方就地展開）與完整 NotebookLM 週考題庫。",
+  "reviewWordsBanner": [
+    "blunder",
+    "renegotiate",
+    "drift",
+    "ritual",
+    "socket",
+    "intentional",
+    "backfill"
+  ],
+  "topWeapons": [
+    {
+      "label": "G26 同位語",
+      "content": "CREST-H, <mark>a major clinical trial</mark>, tested that assumption.",
+      "tip": "用逗號直接貼標籤，別硬塞 it was 造成逗號黏連錯句。"
+    },
+    {
+      "label": "G22 否定倒裝",
+      "content": "<mark>Little do many executives realise</mark> that...",
+      "tip": "否定副詞放句首時強制倒裝（助動詞＋主詞＋原形動詞）。"
+    },
+    {
+      "label": "G17 動名詞主詞",
+      "content": "<mark>Removing those safety checks</mark> makes shoppers nervous.",
+      "tip": "整個行為打包當主詞時視為單數，別被中間的複數名詞騙了。"
+    }
+  ],
+  "dailyRoute": "PART 01 掃過 G26／G22 樹狀搭配與口語短句 → PART 03 讀 R1＋R2（卡住直接點段落下方「本段長難句拆解」）→ 附錄刷文法＋閱讀題。",
+  "grammar": [
+    {
+      "code": "G03",
+      "name": "完成式時間軸 (have/had + p.p.)",
+      "tier": "↻複習",
+      "level": "B1–B2",
+      "formula": "By the time + S + V-ed, S + had already + p.p.",
+      "core": "完成式用來標記<strong>「兩個時間點之間的先後或連結」</strong>——關鍵不是動作本身，而是它相對於另一個錨點<strong>已經完成或持續到現在</strong>。",
+      "coreBullets": [
+        "<b>└ 現在完成式（連到現在）</b>：<code>have / has + p.p.</code> → <i>I've already sent the email.</i> / <i>She's lived here since 2021.</i>",
+        "<b>└ 過去完成式（過去的過去）</b>：<code>had + p.p.</code> → <i>By the time I got home, the battery had died.</i> / <i>The train had already left when we arrived.</i>"
+      ],
+      "whenToUse": "敘述中同時出現「先發生」與「後發生」兩個過去動作，想避免讀者誤會順序時。",
+      "formulas": [
+        "have / has + p.p.（錨點在現在）",
+        "had + p.p.（錨點在過去，退一階表更早）",
+        "By the time + S + V-ed, S + had already + p.p."
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "現在完成式（結果影響現在）",
+          "punct": "常搭 already / yet / since / for",
+          "how": "<code>have / has + p.p.</code>",
+          "en": "I <mark>have checked</mark> the booking twice, and there's still no email.",
+          "note": "重點是「到現在這個當下，還是沒收到」。"
+        },
+        {
+          "label": "形式 2",
+          "title": "過去完成式（過去的過去）",
+          "punct": "需有明確過去時間錨點",
+          "how": "<code>By the time / When + S + V-ed, S + had + p.p.</code>",
+          "en": "By the time Caleb tapped the panel, the fan <mark>had already shut off</mark> twice.",
+          "note": "先關兩次、後點面板，用 had 把順序鎖清楚。"
+        }
+      ],
+      "contrast": {
+        "title": "錨點在現在 vs 錨點在過去",
+        "colA": "have / has + p.p.（現在）",
+        "colB": "had + p.p.（過去基準前）",
+        "rows": [
+          { "item": "時間基準", "a": "說話當下（now）", "b": "另一個過去動作（V-ed）" },
+          { "item": "常見訊號", "a": "since / so far / just / yet", "b": "by the time / before / when + V-ed" }
+        ],
+        "pairs": [
+          {
+            "label": "現在錨點",
+            "badge": "✓",
+            "badgeTone": "good",
+            "en": "I <mark>have left</mark> the office, so I'm on the train now.",
+            "note": "強調「現在人已經在車上了」。"
+          },
+          {
+            "label": "過去錨點",
+            "badge": "✓",
+            "badgeTone": "good",
+            "en": "When he called, I <mark>had already left</mark> the office.",
+            "note": "打電話是過去式，我更早離開所以用 had left。"
+          }
+        ]
+      },
+      "logic": "中文靠「已經、早就、之前」表達時間先後，動詞本身不變形；英文則用 had + p.p. 把更早發生的動作往過去退一階，讓聽者不必靠猜順序。",
+      "whyNeed": "寫作與多益聽力常用兩個過去事件並排，沒有 had 容易讓人以為兩件事同時發生。",
+      "whyImportant": "常見考點：By the time + 過去式子句後面固定搭配過去完成式 had + p.p.。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "I got to the cafe. They sold the last croissant.",
+          "en": "By the time I got to the cafe, they <mark>had already sold</mark> the last croissant.",
+          "zh": "等我走到咖啡館時，最後一個可頌早就被賣掉了。"
+        },
+        {
+          "scene": "職場",
+          "en": "Before the December report came out, thousands of patients <mark>had already accepted</mark> the surgery.",
+          "zh": "在 12 月報告公布前，早已有數千名病患接受了這項手術。"
+        },
+        {
+          "scene": "學術",
+          "en": "By the time a major artery appears narrow on a scan, tiny vessels <mark>have often carried</mark> silent damage for years.",
+          "zh": "等到掃描片看得出大動脈狹窄時，微血管往往早已累積了好幾年的隱性損傷。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "缺過去完成",
+          "ref": "形式 2｜正式寫作與測驗",
+          "wrong": "When I reached the counter, the host already cancelled our table.",
+          "right": "When I reached the counter, the host had already cancelled our table.",
+          "blindspot": "正式測驗與寫作中，reached 是過去時間錨點，更早發生的取消訂位須補上 had 形成 had already cancelled。"
+        },
+        {
+          "tag": "時態混用",
+          "ref": "形式 1｜By the time 過去基準",
+          "wrong": "By the time she arrived, the meeting has already started.",
+          "right": "By the time she arrived, the meeting had already started.",
+          "blindspot": "arrived 是過去式，基準點不在現在，不能用現在完成式 has，必須退成過去完成式 had。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "口語備註",
+          "explain": "日常美式口語偶爾會省略 had 直接講 already cancelled，但在多益／雅思與正式寫作仍建議補齊 had。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀快掃｜抓時間錨點",
+        "readingDesc": "看到 By the time 先掃逗號後的 had，立刻在腦中排出「1 → 2」順序。",
+        "readingEn": "By the time the results arrived, <span class=\"g-dim\">thousands of patients</span> had already signed up.",
+        "speakingTitle": "口說節奏｜I'd / we'd 縮讀",
+        "speakingDesc": "口語裡的 had 多半縮讀成 /d/，很容易聽漏。",
+        "formalLabel": "書面",
+        "formalEn": "He had already left before the notice arrived.",
+        "casualLabel": "口語",
+        "casualEn": "He'd already left before I even got the message."
+      },
+      "blind": "易把 had 與 has 混用，關鍵只在「基準點是現在還是過去」。",
+      "mnemonic": "過去的過去，had 加 p.p.",
+      "compareWith": "R1 第 7、12 句（have carried / had already accepted）；L2 s2（had already turned itself off twice）"
+    },
+    {
+      "code": "G17",
+      "name": "動名詞片語當主詞與名詞化",
+      "tier": "★必學",
+      "level": "B1–B2",
+      "formula": "[V-ing + (O)] + V(單數) ...",
+      "core": "把一個<strong>「動作或整件事」</strong>用 <code>V-ing</code> 打包成<strong>單數名詞主詞</strong>，讓句子更緊湊俐落。",
+      "coreBullets": [
+        "<b>└ 動名詞當主詞（日常最常見）</b>：<code>V-ing + 單數動詞</code> → <i>Getting up early helps me focus.</i> / <i>Checking twice saves time.</i>",
+        "<b>└ 動名詞帶受詞當主詞</b>：<code>[V-ing + 複數名詞] + 單數動詞</code> → <i>Removing those checks <b>makes</b> shoppers nervous.</i>（看行為本身，不看 checks！）",
+        "<b>└ 動詞名詞化（評論／新聞常用）</b>：用抽象名詞取代冗長子句 → <i>blind delegation</i>（取代 delegating blindly without checking）"
+      ],
+      "whenToUse": "想把 If you do X, it causes Y 壓縮成 Doing X causes Y，讓觀點更直接有力時。",
+      "formulas": [
+        "V-ing + 單數 V（如 keeps / makes / saves）",
+        "[V-ing + O(複數名詞)] + 單數 V",
+        "名詞化片語（如 autonomous purchasing / blind delegation）"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "動名詞片語當主詞（視為單數）",
+          "punct": "不加逗號，主詞與動詞直接相連",
+          "how": "<code>[V-ing + O] + 單數 V</code>",
+          "en": "<mark>Forcing human confirmation at every step</mark> keeps risk lower.",
+          "note": "整件事「強迫真人確認」是單數概念，所以配 keeps。"
+        },
+        {
+          "label": "形式 2",
+          "title": "名詞化收束（偏正式／評論）",
+          "punct": "搭配精準形容詞",
+          "how": "<code>adj. + 抽象名詞</code>",
+          "en": "Supporters argue that <mark>autonomous purchasing</mark> saves hours of clicks.",
+          "note": "用名詞片語當主詞，語氣比 When people let software buy things 更精煉。"
+        }
+      ],
+      "contrast": {
+        "title": "動名詞當主詞 vs 原形動詞誤放句首",
+        "colA": "V-ing（正確主詞）",
+        "colB": "原形動詞（錯誤／變祈使句）",
+        "rows": [
+          { "item": "句子功能", "a": "討論「做這件事」的結果", "b": "會變成下命令（祈使句）" },
+          { "item": "後接動詞", "a": "單數動詞（is / makes / helps）", "b": "無法直接接第二個動詞" }
+        ],
+        "pairs": [
+          {
+            "label": "正確",
+            "badge": "✓",
+            "badgeTone": "good",
+            "en": "<mark>Skipping warm-ups</mark> raises injury risk.",
+            "note": "Skipping warm-ups 是單數主詞，後接 raises。"
+          },
+          {
+            "label": "錯誤",
+            "badge": "✗",
+            "badgeTone": "warn",
+            "en": "Skip warm-ups raises injury risk.",
+            "note": "原形 Skip 不能直接當主詞接 raises。"
+          }
+        ]
+      },
+      "logic": "中文可以直接說「跳過暖身會增加風險」，動詞長相不變；英文則規定動作要站上主詞位置，必須先穿上 V-ing 外套，而且一律算單數。",
+      "whyNeed": "避免寫出一長串 If you... then it will... 的口語碎句。",
+      "whyImportant": "多益 Part 5 常見陷阱：在動名詞主詞後面故意放複數受詞（如 Removing those safety checks），誘導考生誤選複數動詞 make。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "When you skip breakfast, you feel tired later.",
+          "en": "<mark>Skipping breakfast</mark> usually leaves me exhausted by noon.",
+          "zh": "不吃早餐通常讓我中午就累垮了。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Trusting an unverified AI itinerary</mark> led to a last-minute cancellation fee.",
+          "zh": "太相信未查證的 AI 行程，結果惹出一筆臨時取消費。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>Fixing what shows up clearly on a screen</mark> does not guarantee fixing the real problem.",
+          "zh": "修好螢幕上清楚顯示的東西，不保證能修好真正的問題。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "主詞動詞不一致",
+          "ref": "形式 1｜防被複數受詞騙",
+          "wrong": "Removing those safety checks make shoppers nervous.",
+          "right": "Removing those safety checks makes shoppers nervous.",
+          "blindspot": "主詞是整個「移除動作」（單數），不是 checks；後接動詞必須用單數 makes。"
+        },
+        {
+          "tag": "缺名詞化 V-ing",
+          "ref": "形式 1｜句首主詞位置",
+          "wrong": "Trust an unverified app cost us the dinner reservation.",
+          "right": "Trusting an unverified app cost us the dinner reservation.",
+          "blindspot": "句首放原形動詞 Trust 後面不能再接 cost，必須改用動名詞 Trusting 當主詞。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "口語提醒",
+          "explain": "如果同時有兩個獨立動作並用 and 連接（如 Eating well and sleeping enough），此時主詞變複數，動詞改用複數（help）。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀快掃｜抓主詞邊界",
+        "readingDesc": "看到句首 V-ing，眼睛直接往右找第一個主要單數動詞（is / does / keeps / makes）。",
+        "readingEn": "Forcing human confirmation <span class=\"g-dim\">at every step</span> keeps risk lower.",
+        "speakingTitle": "口說捷徑｜一秒開句",
+        "speakingDesc": "表達觀點直接用 V-ing 開頭，比繞一圈說 In my opinion if you... 俐落得多。",
+        "formalLabel": "書面",
+        "formalEn": "Cancelling the backup booking created unnecessary risk.",
+        "casualLabel": "口語",
+        "casualEn": "Dropping our backup plan was a huge mistake."
+      },
+      "blind": "最常被動名詞後面的複數受詞誤導而選錯複數動詞。",
+      "mnemonic": "行為當主詞，V-ing 配單數",
+      "compareWith": "R1 第 8、11、14、15 句；R2 第 4、7、8 句；L1 s1 Part 5（Trusting an unverified AI itinerary...）"
+    },
+    {
+      "code": "G22",
+      "name": "否定副詞與強調倒裝",
+      "tier": "★必學",
+      "level": "B2–C1",
+      "formula": "否定副詞(Little / Rarely / Not only) + 助動詞 + S + V",
+      "core": "把<strong>否定或準否定副詞</strong>拉到句首強調時，後面必須立刻啟動<strong>疑問句語序倒裝</strong>（助動詞跳到主詞前面）。",
+      "coreBullets": [
+        "<b>└ 一般動詞句（補 do / does / did）</b>：<code>Little + do/did + S + 原形 V</code> → <i>Little did I know!</i> / <i>Little do many executives realise...</i>",
+        "<b>└ 現在完成式 / be 動詞（直接往前搬）</b>：<code>Rarely + have/has/is + S + ...</code> → <i>Rarely has a feature looked so impressive.</i> / <i>Never have I been so confused.</i>",
+        "<b>└ Not only ... but also（只倒裝前半）</b>：<code>Not only + 倒裝句, but also + 正常句</code> → <i>Not only does it waste time, but it also costs more.</i>"
+      ],
+      "whenToUse": "想打破平鋪直敘、拉高對比或評論語氣的強調感（如社論開場、口語驚呼 Little did I know）。",
+      "formulas": [
+        "Little / Rarely / Never + do/does/did + S + 原形 V",
+        "Rarely / Never + have/has/had + S + p.p.",
+        "Not only + 助動詞 + S + V, but S + also + V"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "Little / Rarely 句首倒裝",
+          "punct": "中間不加逗號",
+          "how": "<code>Little / Rarely + do/does/did + S + 原形 V</code>",
+          "en": "<mark>Little do many executives realise</mark> that only fifteen percent of shoppers feel safe.",
+          "note": "先給否定情緒，再拋出反差數據，張力十足。"
+        },
+        {
+          "label": "形式 2",
+          "title": "Not only 句首倒裝（前半倒、後半正）",
+          "punct": "兩子句間用逗號隔開",
+          "how": "<code>Not only + 助動詞 + S + V, but it also + V</code>",
+          "en": "<mark>Not only does every mistake erase</mark> hard-won trust, but it also shifts legal blame.",
+          "note": "只有緊接 Not only 的那一句需要倒裝。"
+        }
+      ],
+      "contrast": {
+        "title": "句首倒裝 vs 句中正常語序",
+        "colA": "放句首（強制倒裝）",
+        "colB": "放句中（正常直述）",
+        "rows": [
+          { "item": "語序", "a": "助動詞 ＋ 主詞 ＋ 原形 V", "b": "主詞 ＋ 副詞 ＋ 動詞" },
+          { "item": "語氣", "a": "高度強調／評論／驚訝", "b": "中性陳述事實" }
+        ],
+        "pairs": [
+          {
+            "label": "句首強調",
+            "badge": "✓",
+            "badgeTone": "good",
+            "en": "<mark>Rarely have I seen</mark> a system fail so quietly.",
+            "note": "have 跳到主詞 I 前面。"
+          },
+          {
+            "label": "句中平述",
+            "badge": "✓",
+            "badgeTone": "good",
+            "en": "I have <mark>rarely</mark> seen a system fail so quietly.",
+            "note": "rarely 在句中，維持正常語序就好。"
+          }
+        ]
+      },
+      "logic": "中文說「高層很少意識到」，把「很少」放哪邊語序都不會變；英文則為了製造「先煞車再亮燈」的強調效果，只要把否定詞丟到句首，後面就強制切成疑問句語序。",
+      "whyNeed": "寫作與雅思論說文常用來製造有力的轉折或雙重負面強調。",
+      "whyImportant": "高頻考點：同時測試「記得倒裝」與「助動詞／時態／單複數一致」。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "I didn't know the flight was already cancelled.",
+          "en": "<mark>Little did I know</mark> that the flight had already been cancelled.",
+          "zh": "我完全不知道班機早就被取消了。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Rarely does a quick workaround</mark> stay temporary for long.",
+          "zh": "急就章的權宜方案很少真的只維持很短時間。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>Not only does automation cut</mark> response time, but it also introduces new liability gaps.",
+          "zh": "自動化不只縮短了回應時間，也帶來了新的責任缺口。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "忘記倒裝",
+          "ref": "形式 1｜Little 放句首",
+          "wrong": "Little many executives realise that shoppers dislike automatic checkout.",
+          "right": "Little do many executives realise that shoppers dislike automatic checkout.",
+          "blindspot": "否定副詞放句首不可維持直述語序，必須補上助動詞 do 跳到主詞前面。"
+        },
+        {
+          "tag": "兩邊都倒裝",
+          "ref": "形式 2｜Not only... but also...",
+          "wrong": "Not only does it save time, but also does it lower costs.",
+          "right": "Not only does it save time, but it also lowers costs.",
+          "blindspot": "Not only 管轄範圍只在逗號前半句；but also 後面恢復正常直述句語序。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "常見誤解",
+          "explain": "注意 little 在這裡是「幾乎沒有」（否定），不同於 a little（一點點，肯定）；句首放 A little 不會觸發倒裝。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀快掃｜還原直述意",
+        "readingDesc": "看到 Little do... / Rarely has... 不必卡在問句感，直接在腦中翻回「幾乎沒有……」。",
+        "readingEn": "Little do many executives realise <span class=\"g-dim\">that only 15% feel safe</span>.",
+        "speakingTitle": "口說最愛的一句",
+        "speakingDesc": "日常講故事想營造「早知道就不…」的反差，只記 Little did I know 就夠用一輩子。",
+        "formalLabel": "書面",
+        "formalEn": "Rarely has convenience felt so risky.",
+        "casualLabel": "口語",
+        "casualEn": "Little did I know I'd be stuck there all night!"
+      },
+      "blind": "忘記補 do/does/did 或把 Not only 後面的 but also 子句也一起倒裝。",
+      "mnemonic": "否定放句首，助動跳前面",
+      "compareWith": "R2 第 2、6、13 句（Little do... / Not only does... / Rarely has...）"
+    },
+    {
+      "code": "G26",
+      "name": "同位語與同位語子句",
+      "tier": "★必學",
+      "level": "B2–C1",
+      "formula": "N, a + adj. + N｜The fact [that + S + V] + V",
+      "core": "<strong>同位語</strong>＝緊跟在名詞後面，直接用來<strong>解釋、補充或等於前面名詞</strong>（A = B），省掉重開一句 <code>It is...</code>。",
+      "coreBullets": [
+        "<b>└ 非限定名詞片語（貼補充標籤）</b>：<code>N, a + adj. + N,</code> → <i>My boss, a former chef, runs every shift.</i> / <i>CREST-H, a major clinical trial, tested that assumption.</i>",
+        "<b>└ 限定名詞（直接指身分）</b>：<code>頭銜 + 專有名詞</code>（不加逗號）→ <i>Lead designer Kenji Sato rebuilt the app.</i>",
+        "<b>└ 同位語子句（整件事打包當名詞）</b>：<code>The fact / idea / rumor [that + 完整子句] + V</code> → <i>The fact that it rained surprised nobody.</i>（注意 <b>that</b> 後面必須是完整句，不可換 which！）"
+      ],
+      "whenToUse": "想在同一句裡補充專有名詞背景，或把「整件事」打包成主詞接動詞時。",
+      "formulas": [
+        "N, a + adj. + N,（句中雙逗號；句尾單逗號）",
+        "頭銜 + 專有名詞（無逗號）",
+        "抽象名詞 [that + 完整子句 (S + V)] + 單數 V"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "非限定名詞片語（雙逗號貼標籤）",
+          "punct": "句中夾一對逗號，句尾只放前逗號",
+          "how": "<code>S, a + adj. + N, + V</code>",
+          "en": "In late 2026, CREST-H, <mark>a major clinical trial led by Columbia University</mark>, tested that assumption.",
+          "note": "直接把身分標籤夾在主詞與動詞之間，不要塞 it was。"
+        },
+        {
+          "label": "形式 2",
+          "title": "同位語子句（打包成單數主詞）",
+          "punct": "that 後接完整 S+V，不加逗號",
+          "how": "<code>The fact [that + S + V] + 單數 V</code>",
+          "en": "<mark>The fact that the surgery restored strong blood flow</mark> did not produce better scores.",
+          "note": "整組 The fact that... 當單數主詞，後面才能接 did not produce。"
+        }
+      ],
+      "contrast": {
+        "title": "同位語子句 vs 關係子句（最易混淆）",
+        "colA": "同位語子句（內容＝名詞本身）",
+        "colB": "關係子句（修飾名詞，句內缺主/受詞）",
+        "rows": [
+          { "item": "that 後結構", "a": "完整句子（不缺主詞或受詞）", "b": "不完整（缺主詞或受詞）" },
+          { "item": "能否換 which", "a": "✗ 絕對不可換 which", "b": "✓ 物可換 which" }
+        ],
+        "pairs": [
+          {
+            "label": "同位語",
+            "badge": "✓ 不可換 which",
+            "badgeTone": "good",
+            "en": "The rumor <mark>that the cafe would close</mark> was false.",
+            "note": "the cafe would close 本身完整，說明謠言「內容」。"
+          },
+          {
+            "label": "關係子句",
+            "badge": "✓ 可換 which",
+            "badgeTone": "good",
+            "en": "The rumor <u>which my coworker started</u> spread fast.",
+            "note": "started 後面缺受詞，這裡指同事放出的那則謠言。"
+          }
+        ]
+      },
+      "logic": "中文常寫「CREST-H，它是一個大型試驗」；但英文逗號不能連接兩個完整句，只要刪掉「它是（it was）」直接貼上名詞片語，立刻俐落又合文法。",
+      "whyNeed": "是新聞、財經評論與高分寫作把資訊密度拉高的核心工具。",
+      "whyImportant": "同時避開兩個台灣人最高頻地雷：① 逗號黏連（多寫 it was）；② 漏掉 The fact 直接拿完整句當主詞。",
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "My friend Leo is a huge coffee fan. He dragged me to three cafes.",
+          "en": "My friend Leo, <mark>a huge coffee fan</mark>, dragged me to three cafes.",
+          "zh": "我朋友 Leo 超愛咖啡，硬拖著我跑了三家店。"
+        },
+        {
+          "scene": "職場",
+          "en": "Privacy advocates call this hesitation intentional, <mark>a healthy brake on blind delegation</mark>.",
+          "zh": "隱私倡議者稱這份猶豫是刻意的——對盲目授權的一道健康煞車。"
+        },
+        {
+          "scene": "學術",
+          "en": "<mark>The fact that half our squad cramped</mark> last autumn worries me more.",
+          "zh": "去年秋天我們有一半隊員抽筋這件事，更讓我擔心。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "逗號黏連",
+          "ref": "形式 1｜名詞片語同位語",
+          "wrong": "CREST-H, it was a major clinical trial, tested that old assumption.",
+          "right": "CREST-H, a major clinical trial, tested that old assumption.",
+          "blindspot": "逗號不能夾完整子句 it was...，拿掉 it was 直接留下名詞片語即可。"
+        },
+        {
+          "tag": "漏名詞外殼",
+          "ref": "形式 2｜同位語子句當主詞",
+          "wrong": "The surgery restored blood flow did not produce better scores.",
+          "right": "The fact that the surgery restored blood flow did not produce better scores.",
+          "blindspot": "完整句子不能直接當主詞接動詞，須加上 The fact that 打包成名詞。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "標點對稱",
+          "explain": "句中同位語必須成對出現逗號（前面有、後面也要有），不能只打前逗號漏掉後逗號。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "閱讀快掃｜跳過逗號插話",
+        "readingDesc": "雙逗號中間的補充資訊可以先眼神跳過，直連前後主幹。",
+        "readingEn": "CREST-H, <span class=\"g-dim\">a major clinical trial led by Columbia University</span>, tested that old assumption.",
+        "speakingTitle": "口說也超常用",
+        "speakingDesc": "聊到對方不認識的人或東西時，停半秒補一個名詞標籤就超道地。",
+        "formalLabel": "書面",
+        "formalEn": "Hyponatremia, a drop in blood sodium, poses a real risk.",
+        "casualLabel": "口語",
+        "casualEn": "Meet Sam, my neighbour from upstairs."
+      },
+      "blind": "最常在逗號後多寫 it was，或把同位語子句的 that 誤寫成 which。",
+      "mnemonic": "逗號貼標籤，事實 that 打包",
+      "compareWith": "R1 第 3、5 句；R2 第 9 句；D1 Clara 台詞（a fixed drinking rule / The fact that half our squad cramped）"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY / IELTS / DRAMA｜今日新增 5 詞",
+      "words": [
+        {
+          "w": "reopen",
+          "pos": "v.",
+          "cefr": "B1",
+          "register": "通用",
+          "zh": "重新開啟、重新疏通",
+          "colloc": "reopen a blocked artery / reopen a store / reopen talks",
+          "en": "Doctors used to assume that <mark>reopening</mark> a blocked artery would sharpen memory.",
+          "exZh": "醫生過去以為重新打通阻塞的動脈能讓記憶變清晰。",
+          "tip": "對象必須是「原本就開著／暢通、後來關閉或塞住」的東西。"
+        },
+        {
+          "w": "absorb",
+          "pos": "v.",
+          "cefr": "B2",
+          "register": "正式",
+          "zh": "吸收（液體、成本或損失）",
+          "colloc": "absorb the loss / absorb higher costs / absorb information",
+          "en": "No automated checkout bot wants to <mark>absorb the loss</mark> when a booking goes wrong.",
+          "exZh": "當訂位出錯時，沒有自動結帳機器人願意自行吸收損失。",
+          "tip": "商業評論裡「自己吞下虧損」固定用 absorb the loss。"
+        },
+        {
+          "w": "delegation",
+          "pos": "n.",
+          "cefr": "B2",
+          "register": "正式",
+          "zh": "授權、委派（也可指代表團）",
+          "colloc": "blind delegation / clear delegation of duties",
+          "en": "Shoppers are treating hesitation as a healthy brake on <mark>blind delegation</mark>.",
+          "exZh": "消費者把猶豫視為對盲目授權的一道健康煞車。",
+          "tip": "指把決策或執行權移交出去，語氣比 letting others do it 正式精準。"
+        },
+        {
+          "w": "quota",
+          "pos": "n.",
+          "cefr": "B2",
+          "register": "通用",
+          "zh": "定額、配額",
+          "colloc": "a strict quota / meet a daily quota / sales quota",
+          "en": "My old PE teacher swore by a strict drinking <mark>quota</mark> during long runs.",
+          "exZh": "我以前的體育老師很信長跑時要嚴格照喝水定額。",
+          "tip": "強調規定要達到的固定數量，不同於不可超過的上限 limit。"
+        },
+        {
+          "w": "slosh",
+          "pos": "v.",
+          "cefr": "B2",
+          "register": "口語",
+          "zh": "（液體在容器或胃裡）晃動拍打",
+          "colloc": "slosh inside your stomach / water sloshing around",
+          "en": "If you drink too fast before a race, water starts to <mark>slosh</mark> in your stomach.",
+          "exZh": "如果賽前喝太快，水會開始在胃裡晃來晃去。",
+          "tip": "形容水還沒灑出來、只是在裡面晃蕩有聲音的生動動詞。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "wrong": "Surgeons unlocked the blocked neck artery.",
+          "right": "Surgeons reopened the blocked neck artery.",
+          "note": "unlock 用於解開實體或數位鎖；疏通血管或重開通道要用 reopen。"
+        },
+        {
+          "wrong": "The airline refused to absorb the money back to my card.",
+          "right": "The airline refused to refund the money to my card.",
+          "note": "absorb the loss 是自己承受虧損；把錢退回顧客帳戶要用 refund。"
+        },
+        {
+          "wrong": "Water started to spill inside my stomach during the jog.",
+          "right": "Water started to slosh inside my stomach during the jog.",
+          "note": "spill 是灑到外面；在胃裡或杯子裡面晃蕩要用 slosh。"
+        }
+      ],
+      "nuances": [
+        {
+          "pair": "delegation vs permission",
+          "diff": "delegation 是把「做事或做決策的權力」移交出去；permission 只是「允許你做某件事」，權責轉移程度不同。"
+        },
+        {
+          "pair": "quota vs limit",
+          "diff": "quota 偏「規定要達到的固定配額／目標」；limit 是「不可超過的上限」。"
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "R1",
+      "title": "Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+      "meta": [
+        "難度：DAILY · B1（約 290 字）",
+        "題材：反直覺科普 × 醫療臨床試驗",
+        "文法重點：G26 同位語／同位語子句",
+        "螺旋複習：blunder / drift"
+      ],
+      "structureFormula": "多年醫學直覺（修水管） → CREST-H 臨床試驗推翻假設 → 底層原因（微血管隱性損傷） → 盲目手術的代價",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "數十年來，許多醫生以為打通阻塞的頸動脈就能讓記憶變清晰，聽起來就像修水管一樣直覺。然而 2026 年底，哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個舊假設。",
+          "sentences": [
+            { "chunks": ["For decades, many doctors assumed", "that reopening a blocked neck artery", "would sharpen a patient's memory."], "core_idx": [0] },
+            { "chunks": ["It sounds like plain plumbing:", "more blood reaching the brain", "should reverse the slow drift toward confusion."], "core_idx": [0, 1] },
+            { "chunks": ["In late 2026, CREST-H,", "a major clinical trial led by Columbia University,", "tested that old assumption directly."], "core_idx": [0, 2] }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "研究團隊比較單純服藥與額外動手術的病患後發現，即使手術確實恢復了強勁血流，認知分數卻沒有比單靠藥物更好。原因在於大腦退化很少只是單一管路的問題——等掃描看得出大動脈狹窄時，微血管往往已累積多年隱性損傷。",
+          "sentences": [
+            { "chunks": ["Researchers compared patients who took standard medication", "with patients who also had surgery", "to clear a severely narrowed carotid artery."], "core_idx": [0] },
+            { "chunks": ["The fact that the surgery restored strong blood flow", "did not produce better thinking scores", "than medication alone."], "core_idx": [0, 1] },
+            { "chunks": ["Why did such a tidy theory collapse?", "Because brain decline is rarely a single-pipe problem."], "core_idx": [0] },
+            { "chunks": ["By the time a major artery looks narrow on a scan,", "tiny vessels deep inside the tissue", "have often carried silent damage for years."], "core_idx": [1, 2] },
+            { "chunks": ["Opening the main road helps little", "when the side streets inside the brain", "already struggle to deliver oxygen."], "core_idx": [0] }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "一間早年急著替病患動手術的診所坦言，這對期待腦力快速回升的人是個代價高昂的誤判。多年侵入性治療最後只留下手術帳單、復原壓力與幾乎沒動的記憶分數。如今醫生更強調早期全面預防，而非只追著螢幕影像跑。",
+          "sentences": [
+            { "chunks": ["One clinic that rushed early patients into procedures", "later called the assumption a costly blunder", "for anyone expecting a quick mental rebound."], "core_idx": [0, 1] },
+            { "chunks": ["Years of invasive treatment left families", "with surgical bills, recovery stress,", "and memory tests that barely moved."], "core_idx": [0] },
+            { "chunks": ["The takeaway is blunt, not comforting:", "fixing what shows up clearly on a screen", "does not guarantee fixing how the brain actually works."], "core_idx": [0] },
+            { "chunks": ["Before the results were released in December 2026,", "thousands of patients had already accepted the procedure", "hoping their daily recall would steadily improve."], "core_idx": [1] },
+            { "chunks": ["Doctors now emphasise slower, broader prevention—", "controlling blood pressure, managing sleep, and protecting small vessels", "long before a scan ever rings an alarm bell."], "core_idx": [0] },
+            { "chunks": ["For hospitals built around dramatic interventions,", "accepting that quieter reality", "remains one of the hardest lessons of the decade."], "core_idx": [1, 2] },
+            { "chunks": ["In medicine, chasing the cleanest image on a monitor", "sometimes pulls attention away", "from the stubborn biology happening underneath."], "core_idx": [0, 1] }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "p_id": "p1",
+          "sentence": "In late 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly.",
+          "formula": "In [時間], S, a + adj. + N led by..., + V + O.",
+          "trunk": "<b>CREST-H tested that old assumption directly.</b>",
+          "blocks": [
+            { "role": "時間", "text": "In late 2026," },
+            { "role": "主詞", "text": "CREST-H,", "tone": "core" },
+            { "role": "同位語", "text": "a major clinical trial led by Columbia University,", "tone": "hl" },
+            { "role": "動詞＋受詞", "text": "tested that old assumption directly.", "tone": "core" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：CREST-H was a major clinical trial. It tested that old assumption.",
+            "Step 2｜進階句：In late 2026, CREST-H, <mark>which was led by Columbia University</mark>, tested that old assumption.",
+            "Step 3｜高階完整版：In late 2026, CREST-H, <mark>a major clinical trial led by Columbia University</mark>, tested that old assumption <mark>directly</mark>."
+          ],
+          "stepNotes": [
+            "兩句分開交代試驗名稱與目的，節奏鬆散。",
+            "先用關係子句把機構背景拉進主詞旁。",
+            "省略 which was 轉成簡潔名詞同位語，並補上 directly 強化力道。"
+          ],
+          "wordOrderRestore": "先讀主幹「CREST-H 直接檢驗了舊假設」，中間逗號標籤當補充資料順勢掃過去。",
+          "avoidPair": {
+            "tag": "逗號黏連",
+            "wrong": "CREST-H, it was a major trial, tested that assumption.",
+            "right": "CREST-H, a major trial, tested that assumption.",
+            "note": "逗號後不可硬塞 it was；拿掉 it was 直接留下名詞同位語片語。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Next week, Nova, <mark>a free transit app launched by the city</mark>, will replace paper passes.",
+              "zh": "下週，市府推出的免費交通 App Nova 將取代紙本票卡。"
+            },
+            {
+              "tag": "補充｜日常/健康",
+              "en": "The report highlights sleep debt, <mark>a quiet drain on focus</mark> that coffee cannot fix.",
+              "zh": "這份報告點出睡眠債——一種光靠咖啡無法解決、卻默默消耗專注力的問題。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence": "The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone.",
+          "formula": "The fact [that + S + V] + did not produce + O.",
+          "trunk": "<b>The fact did not produce better thinking scores.</b>",
+          "blocks": [
+            { "role": "主詞外殼", "text": "The fact", "tone": "core" },
+            { "role": "同位語子句", "text": "that the surgery restored strong blood flow", "tone": "hl" },
+            { "role": "動詞＋受詞", "text": "did not produce better thinking scores than medication alone.", "tone": "core" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：The surgery restored strong blood flow. Still, thinking scores did not improve.",
+            "Step 2｜進階句：<mark>Although</mark> the surgery restored strong blood flow, it did not produce better thinking scores.",
+            "Step 3｜高階完整版：<mark>The fact that</mark> the surgery restored strong blood flow did not produce better thinking scores than medication alone."
+          ],
+          "stepNotes": [
+            "先用兩句短句對比結果。",
+            "用 Although 合併轉折關係。",
+            "改用 The fact [that + S + V] 打包成單數主詞，語氣更冷靜客觀。"
+          ],
+          "wordOrderRestore": "抓住核心骨架「這個事實沒有帶來更高分數」，that 後面只是解釋是什麼事實。",
+          "avoidPair": {
+            "tag": "漏名詞外殼",
+            "wrong": "The surgery restored blood flow did not produce better scores.",
+            "right": "The fact that the surgery restored blood flow did not produce better scores.",
+            "note": "完整子句不能直接當主詞接動詞，必須用 The fact that 打包。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>The fact that the train arrived on time</mark> did not make up for the broken heating.",
+              "zh": "火車準點抵達這個事實，並沒有彌補暖氣壞掉的問題。"
+            },
+            {
+              "tag": "補充｜職場/產品",
+              "en": "<mark>The fact that users clicked quickly</mark> does not mean they trusted the final bill.",
+              "zh": "使用者很快點下去，並不代表他們信任最後的帳單。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence": "Years of invasive treatment left families with surgical bills, recovery stress, and memory tests that barely moved.",
+          "formula": "S + left + O + with + N1, N2, and N3.",
+          "trunk": "<b>Years of invasive treatment left families with bills, stress, and flat memory tests.</b>",
+          "blocks": [
+            { "role": "主詞", "text": "Years of invasive treatment", "tone": "core" },
+            { "role": "動詞＋受詞", "text": "left families with", "tone": "hl" },
+            { "role": "並列代價", "text": "surgical bills, recovery stress, and memory tests that barely moved." }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Families paid surgical bills. They also felt stressed, and memory tests stayed flat.",
+            "Step 2｜進階句：Years of treatment <mark>left families dealing with</mark> bills and stress, while tests barely moved.",
+            "Step 3｜高階完整版：Years of invasive treatment <mark>left families with</mark> surgical bills, recovery stress, and memory tests that barely moved."
+          ],
+          "stepNotes": [
+            "三件事各自成句，力道分散。",
+            "改用 left families 統合後續處境。",
+            "壓成平行名詞片語清單，收尾畫面更俐落。"
+          ],
+          "wordOrderRestore": "順著「多年治療讓家屬面臨什麼？」一路接下三個具體代價。",
+          "avoidPair": {
+            "tag": "動詞語意誤用",
+            "wrong": "Years of treatment let families have bills and stress.",
+            "right": "Years of treatment left families with bills and stress.",
+            "note": "let 是「允許」，表「事後把負擔留在誰身上」固定用 leave someone with something。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "The sudden flood <mark>left shopkeepers with</mark> ruined stock and three weeks of cleanup.",
+              "zh": "這場突如其來的淹水讓店主面對報廢存貨與三週善後。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "Switching systems too early <mark>left the support team with</mark> angry calls all Monday.",
+              "zh": "太早切換系統，讓客服團隊整個週一都在接抱怨電話。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "prompt_zh": "2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
+          "scaffold_en": "In late 2026, CREST-H, ___, ___ directly.",
+          "answer_en": "In late 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly.",
+          "key_chunks": ["a major clinical trial led by Columbia University", "tested that old assumption"]
+        },
+        {
+          "prompt_zh": "即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。",
+          "scaffold_en": "___ restored strong blood flow ___ than medication alone.",
+          "answer_en": "The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone.",
+          "key_chunks": ["The fact that the surgery", "did not produce better thinking scores"]
+        },
+        {
+          "prompt_zh": "多年侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。",
+          "scaffold_en": null,
+          "answer_en": "Years of invasive treatment left families with surgical bills, recovery stress, and memory tests that barely moved.",
+          "key_chunks": ["left families with", "memory tests that barely moved"]
+        }
+      ],
+      "paraphrases": [
+        { "source": "reopening a blocked neck artery", "target": "restoring flow through a narrowed vessel", "note": "醫學文章常交替使用 block / narrow 與 reopen / restore flow。" },
+        { "source": "a costly blunder", "target": "an expensive miscalculation", "note": "評論語境下用來替代平庸的 big mistake。" },
+        { "source": "silent damage", "target": "undetected long-term harm", "note": "強調症狀出現前早已累積。" }
+      ],
+      "upgrades": [
+        { "plain": "open the pipe again", "better": "reopen a blocked artery", "note": "醫學與工程類更精準的動作動詞。" },
+        { "plain": "memory slowly gets worse", "better": "slow drift toward confusion", "note": "用 drift 帶出「無煞車偏離」畫面。" },
+        { "plain": "brain gets smart again fast", "better": "a quick mental rebound", "note": "rebound 常用於健康與職場恢復力。" }
+      ],
+      "writingTask": {
+        "mission": "用 1–2 句寫出一個你曾「以為修好表面問題，結果沒解決根本原因」的經驗，至少用到 1 個 G26 同位語。",
+        "b1": "I changed my old router because my calls kept dropping. It turned out my laptop was the real problem.",
+        "c1": "I replaced my router, an expensive guess that solved nothing, because the fact that my old laptop kept dropping Wi-Fi was the real bottleneck.",
+        "upgradeTip": "用逗號貼上同位語 an expensive guess that solved nothing，再用 The fact that... 打包真正原因。"
+      },
+      "prompt": "Have you ever fixed the most obvious problem only to realise it was not the real cause? Share a quick example in 2–3 sentences."
+    },
+    {
+      "id": "R2",
+      "title": "Hands Off the Card: The Automation Trust Gap",
+      "meta": [
+        "難度：IELTS · B2（約 390 字）",
+        "題材：AI 倫理 × 消費信任兩難",
+        "文法重點：G22 否定副詞與強調倒裝",
+        "螺旋複習：renegotiate / intentional"
+      ],
+      "structureFormula": "代理式 AI 搶自動結帳 → 15% 信任落差（零和選擇） → 責任轉嫁與兩難僵局 → 冷幽默收尾",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "2026 年底，零售與旅遊業搶著導入可自動比價並付款的代理式 AI，但許多高層沒意識到僅約 15% 消費者敢讓軟體碰信用卡。這個落差揭露了一場被迫選擇：取悅投資人的速度，還是保護買家的掌控權。",
+          "sentences": [
+            { "chunks": ["Across retail and travel in late 2026,", "companies raced to deploy agentic AI", "designed to compare prices, select options, and pay automatically."], "core_idx": [1] },
+            { "chunks": ["Little do many executives realise", "that only about fifteen percent of shoppers", "actually feel safe letting software touch their cards."], "core_idx": [0] },
+            { "chunks": ["The gap exposes a forced choice", "between speed that delights investors", "and control that protects ordinary buyers."], "core_idx": [0] }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "支持者認為自主下單能省下繁瑣點擊，但一旦 AI 買錯不可退的機票，沒有機器人會吸收虧損或跟航空櫃檯協商。每次失誤不只抹掉信任，還把責任轉嫁給當初按同意的顧客。",
+          "sentences": [
+            { "chunks": ["Supporters argue that autonomous purchasing", "saves hours of tedious checkout clicks", "and catches flash discounts faster than any human."], "core_idx": [0, 1] },
+            { "chunks": ["Yet when an AI buys the wrong non-refundable flight,", "no chatbot wants to absorb the loss", "or renegotiate with a stubborn airline desk."], "core_idx": [1] },
+            { "chunks": ["Not only does every mistake erase hard-won trust,", "but it also shifts legal blame", "onto the customer who clicked approve once."], "core_idx": [0, 1] },
+            { "chunks": ["Forcing human confirmation at every step", "keeps risk lower, yet it quietly kills", "the seamless experience firms promised to sell."], "core_idx": [0, 1] },
+            { "chunks": ["Removing that friction altogether", "makes investors cheer while leaving shoppers", "to police accidental charges on their own statements."], "core_idx": [0, 1] }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "隱私倡議者認為這份猶豫是有意為之——對盲目授權的健康煞車。銀行與軟體商互踢皮球、監管單位也難以界定無真人簽名交易的責任。在發明能賠回毀掉週末的道歉演算法前，多數買家仍會留一隻手按住錢包。",
+          "sentences": [
+            { "chunks": ["Privacy advocates insist that this hesitation is intentional,", "a healthy brake on blind delegation", "rather than stubborn resistance to new technology."], "core_idx": [0] },
+            { "chunks": ["In other words, there is no neat middle lane:", "either software spends independently and gambles with accountability,", "or humans stay in charge and wait in line."], "core_idx": [0] },
+            { "chunks": ["Regulators in several countries have already struggled", "to write liability rules that cover purchases", "made without a clear human signature at the register."], "core_idx": [0] },
+            { "chunks": ["Banks often point consumers back to the software vendor,", "while vendors remind buyers that automated permissions", "were technically switched on inside the user's own profile."], "core_idx": [0] },
+            { "chunks": ["Rarely has a convenience feature looked so impressive in a demo", "yet felt so unsettling", "once real rent money sits behind the button."], "core_idx": [0] },
+            { "chunks": ["Even enthusiastic early adopters who love smart calendars", "tend to draw a sharp boundary", "the moment a tool asks to store an open payment token."], "core_idx": [0, 1] },
+            { "chunks": ["Surveys suggest that buyers happily let software draft comparisons,", "summarise reviews, or watch price drops overnight,", "yet they still insist on pressing the final payment button themselves."], "core_idx": [0] },
+            { "chunks": ["That small pause at checkout reflects a broader truth:", "convenience matters right up until someone has to pay", "for a mistake they never consciously approved."], "core_idx": [0] },
+            { "chunks": ["Until someone invents an apology algorithm", "that actually refunds a ruined weekend,", "most shoppers appear happy to keep one hand on the wallet."], "core_idx": [2] }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "p_id": "p1",
+          "sentence": "Little do many executives realise that only about fifteen percent of shoppers actually feel safe letting software touch their cards.",
+          "formula": "Little + do + S + realise [that + S2 + V2].",
+          "trunk": "<b>Many executives rarely realise that few shoppers trust software with their cards.</b>",
+          "blocks": [
+            { "role": "否定倒裝", "text": "Little do many executives realise", "tone": "hl" },
+            { "role": "名詞子句", "text": "that only about fifteen percent of shoppers actually feel safe", "tone": "core" },
+            { "role": "受詞補語結構", "text": "letting software touch their cards." }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Many executives do not realise how few shoppers trust automatic checkout.",
+            "Step 2｜進階句：Many executives <mark>rarely realise</mark> that only fifteen percent of shoppers feel safe letting software pay.",
+            "Step 3｜高階完整版：<mark>Little do many executives realise</mark> that only about fifteen percent of shoppers actually feel safe letting software touch their cards."
+          ],
+          "stepNotes": [
+            "直述語氣平緩，缺乏數據衝擊。",
+            "加入 rarely 與 15% 具體數字。",
+            "把 Little 拉到句首啟動助動詞倒裝，社論張力瞬間拉高。"
+          ],
+          "wordOrderRestore": "看到句首 Little do... 先轉回「高層其實幾乎沒意識到」，再順接 that 後的調查事實。",
+          "avoidPair": {
+            "tag": "忘記倒裝",
+            "wrong": "Little many executives realise that shoppers dislike it.",
+            "right": "Little do many executives realise that shoppers dislike it.",
+            "note": "否定副詞 Little 放句首時強制倒裝，不可漏掉助動詞 do。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Little do commuters realise</mark> that this shortcut adds ten minutes during rain.",
+              "zh": "通勤族很少意識到，這條捷徑一下雨反而多花十分鐘。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>Little did the new manager know</mark> that the client had already cancelled the event.",
+              "zh": "新主管完全不知道客戶早已經取消活動了。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence": "Not only does every mistake erase hard-won trust, but it also shifts legal blame onto the customer who clicked approve once.",
+          "formula": "Not only + does + S + V, but S + also + V.",
+          "trunk": "<b>Every mistake erases trust and shifts legal blame onto the customer.</b>",
+          "blocks": [
+            { "role": "倒裝前半", "text": "Not only does every mistake erase hard-won trust,", "tone": "hl" },
+            { "role": "正常後半", "text": "but it also shifts legal blame onto the customer", "tone": "core" },
+            { "role": "後位修飾", "text": "who clicked approve once." }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Every mistake erases trust. It also puts legal blame on the customer.",
+            "Step 2｜進階句：Every mistake <mark>not only</mark> erases hard-won trust <mark>but also</mark> shifts legal blame onto the customer.",
+            "Step 3｜高階完整版：<mark>Not only does every mistake erase</mark> hard-won trust, but it also shifts legal blame onto the customer who clicked approve once."
+          ],
+          "stepNotes": [
+            "兩句短句並列，語氣普通。",
+            "用 not only... but also... 串聯雙重後果。",
+            "Not only 移至句首只倒裝前半句，後半維持正常語序。"
+          ],
+          "wordOrderRestore": "順讀「不只抹掉信任，還把法律責任丟給只按過一次同意的消費者」。",
+          "avoidPair": {
+            "tag": "兩邊都倒裝",
+            "wrong": "Not only does it erase trust, but also does it shift blame.",
+            "right": "Not only does it erase trust, but it also shifts blame.",
+            "note": "只有緊貼 Not only 的第一句要倒裝，but also 後面照正常語序寫。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Not only does skipping warm-ups slow recovery</mark>, but it also raises injury risk.",
+              "zh": "跳過暖身不只拖慢恢復，還會提高受傷風險。"
+            },
+            {
+              "tag": "補充｜職場/系統",
+              "en": "<mark>Not only did the outage freeze billing</mark>, but it also wiped the evening schedule.",
+              "zh": "停電不只凍結了帳務，還清空了晚上的排程。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence": "Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology.",
+          "formula": "S + insist that + S2 + is + adj., a + adj. + N rather than + N.",
+          "trunk": "<b>Privacy advocates insist that this hesitation is intentional.</b>",
+          "blocks": [
+            { "role": "主幹", "text": "Privacy advocates insist that this hesitation is intentional,", "tone": "core" },
+            { "role": "同位語", "text": "a healthy brake on blind delegation", "tone": "hl" },
+            { "role": "對比片語", "text": "rather than stubborn resistance to new technology." }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Privacy advocates say people hesitate on purpose. They say it is a healthy brake.",
+            "Step 2｜進階句：Privacy advocates insist that this hesitation is intentional <mark>because it acts as</mark> a healthy brake.",
+            "Step 3｜高階完整版：Privacy advocates insist that this hesitation is intentional, <mark>a healthy brake on blind delegation</mark> rather than stubborn resistance to new technology."
+          ],
+          "stepNotes": [
+            "兩句分開交代立場與原因。",
+            "合併成 because 子句，邏輯變緊。",
+            "改用同位語貼標籤並補上 rather than 拉出對比。"
+          ],
+          "wordOrderRestore": "抓主幹「倡議者堅持猶豫是刻意的」，後面解釋它代表「健康煞車，而非頑固抗拒」。",
+          "avoidPair": {
+            "tag": "逗號黏連",
+            "wrong": "This hesitation is intentional, it is a healthy brake.",
+            "right": "This hesitation is intentional, a healthy brake.",
+            "note": "拿掉多餘的 it is，直接用名詞同位語貼標籤。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Critics called the fee intentional, <mark>a subtle way to push users toward annual plans</mark>.",
+              "zh": "批評者稱這筆費用是有意為之——把用戶推向年約的委婉手段。"
+            },
+            {
+              "tag": "補充｜團隊管理",
+              "en": "The delay felt intentional, <mark>a quiet pause before the team chose a safer route</mark>.",
+              "zh": "這次延遲感覺是刻意的，團隊選更安全路線前的一次冷靜停頓。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "prompt_zh": "許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。",
+          "scaffold_en": "___ that only about fifteen percent of shoppers ___.",
+          "answer_en": "Little do many executives realise that only about fifteen percent of shoppers actually feel safe letting software touch their cards.",
+          "key_chunks": ["Little do many executives realise", "actually feel safe letting software touch their cards"]
+        },
+        {
+          "prompt_zh": "每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。",
+          "scaffold_en": "___, but it also ___ who clicked approve once.",
+          "answer_en": "Not only does every mistake erase hard-won trust, but it also shifts legal blame onto the customer who clicked approve once.",
+          "key_chunks": ["Not only does every mistake erase hard-won trust", "shifts legal blame onto the customer"]
+        },
+        {
+          "prompt_zh": "在有人發明出能真正賠回一整個毀掉週末的「道歉演算法」之前，大多數消費者顯然還是樂意留一隻手按住錢包。",
+          "scaffold_en": null,
+          "answer_en": "Until someone invents an apology algorithm that actually refunds a ruined weekend, most shoppers appear happy to keep one hand on the wallet.",
+          "key_chunks": ["refunds a ruined weekend", "keep one hand on the wallet"]
+        }
+      ],
+      "paraphrases": [
+        { "source": "absorb the loss", "target": "bear the financial shortfall", "note": "商業與保險語境常見替換。" },
+        { "source": "blind delegation", "target": "unchecked transfer of control", "note": "雅思寫作討論 AI 授權時極實用。" },
+        { "source": "keep one hand on the wallet", "target": "remain cautious about spending", "note": "原文具畫面感，題目常改寫為中性表述。" }
+      ],
+      "upgrades": [
+        { "plain": "take the money loss", "better": "absorb the loss", "note": "道地商務搭配。" },
+        { "plain": "trust we worked hard for", "better": "hard-won trust", "note": "一個複合形容詞俐落修飾。" },
+        { "plain": "say no to giving all power", "better": "a healthy brake on blind delegation", "note": "用 brake 比喻「理性克制」。" }
+      ],
+      "writingTask": {
+        "mission": "用 1–2 句表達你對「讓 AI 自動刷卡下單」的看法，至少用到 1 個 G22 否定倒裝。",
+        "b1": "Many companies do not realise that buyers still feel nervous. It takes away control and adds risk.",
+        "c1": "Little do companies realise that shoppers hesitate on purpose; not only does blind delegation erase trust, but it also leaves buyers absorbing costly mistakes.",
+        "upgradeTip": "用 Little do... 開場製造數據反差，再用 Not only does..., but it also... 串起雙重風險。"
+      },
+      "prompt": "Would you let an AI agent pay for flights or groceries automatically? Explain your boundary in 2–3 sentences."
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "[G26 改錯] 請找出並修正錯誤：CREST-H, it was a major clinical trial, tested that old assumption.",
+        "options": [
+          "CREST-H, a major clinical trial, tested that old assumption.",
+          "CREST-H, it was a major clinical trial, tested that old assumption."
+        ],
+        "answer": "CREST-H, a major clinical trial, tested that old assumption.",
+        "explain": "英文不能只靠逗號連接兩句完整句子（逗號黏連）；拿掉 it was，直接用名詞片語作同位語。"
+      },
+      {
+        "q": "[G26 選擇] ___ the surgery restored blood flow did not improve memory scores.",
+        "options": ["Because", "Although", "The fact that", "Which"],
+        "answer": "The fact that",
+        "explain": "主要動詞是 did not improve，前面必須是一個單數名詞主詞；只有 The fact that 能打包整個完整子句。"
+      },
+      {
+        "q": "[G22 改錯] 請找出並修正錯誤：Little many executives realise that shoppers dislike automatic checkout.",
+        "options": [
+          "Little do many executives realise that shoppers dislike automatic checkout.",
+          "Little many executives realise that shoppers dislike automatic checkout."
+        ],
+        "answer": "Little do many executives realise that shoppers dislike automatic checkout.",
+        "explain": "否定副詞 Little 放句首時必須強制倒裝，補上助動詞 do 放在主詞前面。"
+      },
+      {
+        "q": "[G22 選擇] Not only ___ trust, but it also shifts legal blame onto the buyer.",
+        "options": [
+          "every mistake erases",
+          "erases every mistake",
+          "every mistake does erase",
+          "does every mistake erase"
+        ],
+        "answer": "does every mistake erase",
+        "explain": "Not only 放句首只倒裝前半子句（does + 主詞 + 原形 V），but also 後面維持正常語序。"
+      },
+      {
+        "q": "[G17 選擇] ___ human confirmation at every step keeps financial risk lower.",
+        "options": ["Forcing", "Forced", "Force", "Forces"],
+        "answer": "Forcing",
+        "explain": "句首需要主動動名詞片語當單數主詞，表達「強迫真人確認這件事」。"
+      },
+      {
+        "q": "[G17 改錯] 請找出並修正錯誤：Removing those safety checks make shoppers nervous about hidden fees.",
+        "options": [
+          "Removing those safety checks makes shoppers nervous about hidden fees.",
+          "Removing those safety checks make shoppers nervous about hidden fees."
+        ],
+        "answer": "Removing those safety checks makes shoppers nervous about hidden fees.",
+        "explain": "主詞是「Removing ...」整個單數行為，不可被 checks 誤導，動詞應加 s 用 makes。"
+      },
+      {
+        "q": "[G03 選擇] By the time Caleb tapped the hidden panel, the fan ___ already shut off twice.",
+        "options": ["has", "had", "was", "did"],
+        "answer": "had",
+        "explain": "tapped 是過去時間錨點，電風扇關兩次發生在更早之前，須用過去完成式 had + p.p.。"
+      },
+      {
+        "q": "[G03 改錯] 請找出並修正錯誤：When I reached the counter, the host already cancelled our table.",
+        "options": [
+          "When I reached the counter, the host had already cancelled our table.",
+          "When I reached the counter, the host already cancelled our table."
+        ],
+        "answer": "When I reached the counter, the host had already cancelled our table.",
+        "explain": "正式測驗與寫作中，reached 是過去基準點，更早發生的取消訂位須補上 had 形成 had already cancelled。"
+      }
+    ],
+    "vocabCloze": [
+      { "sentence": "Surgeons tried to _____ the blocked neck artery to improve blood flow.", "answer": "reopen", "hint": "重新開啟／疏通" },
+      { "sentence": "No chatbot wants to _____ the loss when it books a non-refundable ticket by mistake.", "answer": "absorb", "hint": "自行吸收（損失）" },
+      { "sentence": "Privacy advocates call hesitation a healthy brake on blind _____.", "answer": "delegation", "hint": "授權／委派" },
+      { "sentence": "My coach insisted on a strict drinking _____ before the ten-kilometre race.", "answer": "quota", "hint": "定額／配額" },
+      { "sentence": "If you drink too fast before running, water starts to _____ inside your stomach.", "answer": "slosh", "hint": "液體在容器裡晃動" }
+    ],
+    "reading": [
+      {
+        "title": "R1｜Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+        "items": [
+          {
+            "q": "What was the main finding of the CREST-H clinical trial?",
+            "options": [
+              "Standard medication worked worse than surgery for everyone.",
+              "Restoring blood flow through surgery did not beat medication alone on thinking scores.",
+              "Scans could not detect narrowed neck arteries accurately.",
+              "Most patients recovered memory within weeks after surgery."
+            ],
+            "answer": "Restoring blood flow through surgery did not beat medication alone on thinking scores.",
+            "explain": "證據句：The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone."
+          },
+          {
+            "q": "Why does the author compare the brain to a road system?",
+            "options": [
+              "To show why main-artery surgery fails when smaller vessels are already damaged.",
+              "To suggest that patients should travel less after treatment.",
+              "To explain how hospitals measure blood speed on scans.",
+              "To argue that medication only clears large arteries."
+            ],
+            "answer": "To show why main-artery surgery fails when smaller vessels are already damaged.",
+            "explain": "證據句：Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen."
+          },
+          {
+            "q": "What tone does the final sentence convey?",
+            "options": [
+              "Optimistic about future quick fixes.",
+              "Angry at researchers for running the trial.",
+              "Blunt and realistic about the limits of visible scans.",
+              "Humorous about medical plumbing."
+            ],
+            "answer": "Blunt and realistic about the limits of visible scans.",
+            "explain": "結尾冷靜點出醫學上追逐清楚影像、卻忽略底層生理機制的真實盲點。"
+          }
+        ]
+      },
+      {
+        "title": "R2｜Hands Off the Card: The Automation Trust Gap",
+        "items": [
+          {
+            "q": "TRUE / FALSE / NOT GIVEN: Most shoppers surveyed in late 2026 felt comfortable letting AI agents complete payments automatically.",
+            "options": ["TRUE", "FALSE", "NOT GIVEN"],
+            "answer": "FALSE",
+            "explain": "原文指出 only about fifteen percent of shoppers actually feel safe letting software touch their cards."
+          },
+          {
+            "q": "According to the passage, what happens when companies force human confirmation at every step?",
+            "options": [
+              "Legal blame shifts completely to the airline.",
+              "Investors immediately fund more automation.",
+              "Risk stays lower, but the seamless experience disappears.",
+              "Shoppers stop comparing prices online."
+            ],
+            "answer": "Risk stays lower, but the seamless experience disappears.",
+            "explain": "證據句：Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell."
+          },
+          {
+            "q": "How do privacy advocates interpret consumer hesitation?",
+            "options": [
+              "As proof that people dislike all software updates.",
+              "As a deliberate, healthy brake on blind delegation.",
+              "As a temporary problem caused by slow internet.",
+              "As evidence that chatbots need faster checkout buttons."
+            ],
+            "answer": "As a deliberate, healthy brake on blind delegation.",
+            "explain": "證據句：Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology."
+          }
+        ]
+      }
+    ]
+  }
+}

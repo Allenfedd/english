@@ -1,0 +1,2009 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261231_0_reopen",
+      "word": "reopen",
+      "pos": "v.",
+      "cefr": "B1",
+      "register": "通用",
+      "zh": "重新開啟、重新疏通",
+      "exampleEn": "Doctors used to assume that reopening a blocked artery would sharpen memory.",
+      "exampleZh": "醫生過去以為重新打通阻塞的動脈能讓記憶變清晰。",
+      "synonyms": [],
+      "confusables": [
+        {
+          "word": "unlock",
+          "diff_zh": "reopen 指把原本就開放或暢通、後來關閉或阻塞的空間／血管重新打開；unlock 則指解開實體或數位的鎖。兩者對象完全不同。",
+          "wrong_en": "Surgeons unlocked the blocked neck artery.",
+          "right_en": "Surgeons reopened the blocked neck artery."
+        }
+      ],
+      "normKey": "reopen",
+      "addedDate": "2026-12-31",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261231_1_absorb",
+      "word": "absorb",
+      "pos": "v.",
+      "cefr": "B2",
+      "register": "正式",
+      "zh": "吸收（液體、成本或損失）",
+      "exampleEn": "No automated checkout bot wants to absorb the loss when a booking goes wrong.",
+      "exampleZh": "當訂位出錯時，沒有自動結帳機器人願意自行吸收損失。",
+      "synonyms": [],
+      "confusables": [
+        {
+          "word": "refund",
+          "diff_zh": "absorb the loss 表自己承受虧損；refund 則是把對方付的錢退回，語意方向相反。",
+          "wrong_en": "The airline refused to absorb the money back to my card.",
+          "right_en": "The airline refused to refund the money to my card."
+        }
+      ],
+      "normKey": "absorb",
+      "addedDate": "2026-12-31",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261231_2_delegation",
+      "word": "delegation",
+      "pos": "n.",
+      "cefr": "B2",
+      "register": "正式",
+      "zh": "授權、委派（也可指代表團）",
+      "exampleEn": "Shoppers are treating hesitation as a healthy brake on blind delegation.",
+      "exampleZh": "消費者把猶豫視為對盲目授權的一道健康煞車。",
+      "synonyms": [],
+      "confusables": [
+        {
+          "word": "permission",
+          "diff_zh": "delegation 指把任務或決策權力交給對方；permission 只是允許對方做某事，權責不同。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "normKey": "delegation",
+      "addedDate": "2026-12-31",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261231_3_quota",
+      "word": "quota",
+      "pos": "n.",
+      "cefr": "B2",
+      "register": "通用",
+      "zh": "定額、配額",
+      "exampleEn": "My old PE teacher swore by a strict drinking quota during long runs.",
+      "exampleZh": "我以前的體育老師很信長跑時要嚴格照喝水定額。",
+      "synonyms": [],
+      "confusables": [
+        {
+          "word": "limit",
+          "diff_zh": "quota 強調規定必須達到的「固定配額／數量目標」；limit 指不可超過的「上限」。兩者在口語與考試閱讀裡方向常被看反。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "normKey": "quota",
+      "addedDate": "2026-12-31",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20261231_4_slosh",
+      "word": "slosh",
+      "pos": "v.",
+      "cefr": "B2",
+      "register": "口語",
+      "zh": "（液體在容器或胃裡）晃動拍打",
+      "exampleEn": "If you drink too fast before a race, water starts to slosh in your stomach.",
+      "exampleZh": "如果賽前喝太快，水會開始在胃裡晃來晃去。",
+      "synonyms": [],
+      "confusables": [
+        {
+          "word": "spill",
+          "diff_zh": "slosh 是液體在容器裡晃動；spill 是灑到外面。形容喝太漲要用 slosh。",
+          "wrong_en": "Water started to spill inside my stomach during the jog.",
+          "right_en": "Water started to slosh inside my stomach during the jog."
+        }
+      ],
+      "normKey": "slosh",
+      "addedDate": "2026-12-31",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2026-12-31",
+      "date": "2026-12-31",
+      "idbKey": "hist_grammar_drills_pack_2026-12-31",
+      "grammarIds": [
+        "G26",
+        "G22",
+        "G17",
+        "G03"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20261231_1",
+        "savedAt": "2026-12-31",
+        "title": "Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261231_1"
+      },
+      {
+        "id": "reading_20261231_2",
+        "savedAt": "2026-12-31",
+        "title": "Hands Off the Card: The Automation Trust Gap",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20261231_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20261231_1",
+        "savedAt": "2026-12-31",
+        "title": "Hidden Fees in Boston: When an AI Itinerary Hits Reality",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "category": "travel_crisis",
+            "topic_hook": "波士頓跨年旅遊現場，顧問照 AI 排的「省時神行程」訂了晚餐與接駁，卻撞見隱藏的 85 美元未報到罰金與提前截單規定，兩人最後禮貌劃清界線。",
+            "tension_engine": "invisible_cost",
+            "resolution_type": "firm_boundary"
+          },
+          "id": "l1_20261231",
+          "track": "TOEIC",
+          "level": "B1",
+          "title": "Hidden Fees in Boston: When an AI Itinerary Hits Reality",
+          "city": "Boston",
+          "grammar_ids": [
+            "G17"
+          ],
+          "review_hits": [
+            "backfill"
+          ],
+          "est_minutes": 9,
+          "speakers": {
+            "A": {
+              "name": "Gideon",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Elena",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Hey Elena, I hate to be the bearer of bad news outside South Station, but trusting that AI-built itinerary just cost us our Harbor dinner slot. The seafood spot doesn't accept third-party bookings on New Year's Eve, and their host desk confirmed our table vanished at five-thirty sharp. Cancelling the backup steakhouse earlier looked like a smart shortcut, though clearly we cut corners there.",
+              "zh": "嘿 Elena，我不想在南站外當報壞消息的人，但太相信那份 AI 排的行程，剛害我們丟了港邊晚餐的位子。那家海鮮餐廳跨年夜根本不收第三方訂位，櫃檯確認我們的位子五點半準時就被取消了。剛剛提早退掉備案牛排館看起來像省事捷徑，結果顯然是我們抄近路翻車了。",
+              "cloze_words": [
+                "itinerary",
+                "third-party bookings",
+                "cut corners"
+              ],
+              "part5_quiz": {
+                "stem": "_____ an unverified AI itinerary without calling the restaurant led to a last-minute cancellation fee.",
+                "options": [
+                  "Trusting",
+                  "Trusted",
+                  "Trust",
+                  "To be trusted"
+                ],
+                "answerIndex": 0,
+                "explain_zh": "G17：句首需要一個主動動名詞片語當單數主詞（Trusting ... led to ...），表示「相信未查證行程這件事」。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Right, I did wonder whether skipping the phone call was slightly optimistic. Still, the bigger surprise is sitting in my email right now. Because the AI app held a private shuttle slot as well, missing the pickup window triggers an eighty-five-dollar no-show fee, plus a forty-dollar administrative surcharge if we try to rebook after six o'clock. Not quite the free convenience the screen promised, is it?",
+              "zh": "對，我剛才就覺得沒打電話確認好像有點太樂觀。不過更大的驚喜現在正躺在我信箱裡。因為那個 AI App 同時鎖了一輛私人接駁車，錯過上車時段會直接觸發 85 美元的未報到罰金，如果我們六點後想改訂，還要多加 40 美元行政手續費。跟螢幕上說的免費方便差挺遠的，對吧？",
+              "cloze_words": [
+                "no-show fee",
+                "administrative surcharge",
+                "rebook"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Whoa, eighty-five dollars for a car nobody got into? My client team also asked if I could backfill tomorrow morning's agenda with the vendor notes tonight, so burning two hours arguing with a booking bot is completely off the table for me. Look, since I'm a Boston local, I can walk you to a quiet ramen counter near Back Bay that doesn't charge deposit penalties, and we can call it a day after that.",
+              "zh": "哇，一台誰都沒坐到的車要罰 85 美元？我客戶那邊還問我今晚能不能把明天早上的議程補齊，所以花兩小時跟訂位機器人吵架對我來說完全免談。這樣吧，既然我是波士頓在地人，我可以帶你走到後灣附近一間不用收訂金罰金的安靜拉麵吧台，吃完我們今天就到此為止。",
+              "cloze_words": [
+                "backfill",
+                "off the table",
+                "call it a day"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "I appreciate the ramen offer, Gideon, genuinely, though I think I'll have to draw a firm line on splitting that shuttle fee. Since your account pushed the automatic confirmation, covering half of an eighty-five-dollar mistake isn't something I'm comfortable doing. I'll sort out my own dinner near the hotel and keep the receipt separate, so we're both clear before tomorrow's meeting.",
+              "zh": "Gideon，我真的很感謝你的拉麵邀約，不過在分攤那筆接駁車罰金這件事上，我恐怕得把界線劃清楚。既然是你的帳號推了自動確認，要我分擔一半的 85 美元失誤，我不太能接受。我會自己在飯店附近解決晚餐、發票分開算，這樣明天開會前我們兩邊都清清楚楚。",
+              "cloze_words": [
+                "draw a firm line",
+                "automatic confirmation",
+                "keep the receipt separate"
+              ]
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "trap",
+              "exact_quote": "five-thirty sharp",
+              "note_zh": "多益聽力常見精準時間干擾：題目可能會混入 six o'clock（改訂截止時間），務必區分位子被取消是 5:30 準時。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "Still, the bigger surprise is sitting in my email right now.",
+              "note_zh": "Still 在英式委婉語氣裡用來自然轉場到更嚴重的壞消息，提示後面將揭露隱藏費用。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "completely off the table",
+              "note_zh": "口語表「完全不考慮、沒得談」，在考題選項裡常被改寫成 rejected 或 no longer possible。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "cut corners",
+              "sound_hint": "/kʌt ˈkɔːrnərz/",
+              "tip_zh": "美式 en-US 的 cut 尾音 t 常形成無聲停頓（不爆破），直接黏上 corners 的 /k/，快唸容易聽成 cah-corners。"
+            },
+            {
+              "phrase": "not quite the free convenience",
+              "sound_hint": "/nɒt kwaɪt ðə friː kənˈviːniəns/",
+              "tip_zh": "英式 en-GB 把 not 與 quite 唸得短促俐落、母音不捲舌，語尾反問 is it? 降調表示委婉吐槽。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "cut corners",
+              "meaning_zh": "抄近路、偷工減料",
+              "tone_tag": "美式日常／職場通用",
+              "plain_alt": "skip important steps to save time",
+              "prompt_en": "Should we skip testing the checkout page to launch early?",
+              "prompt_zh": "我們要不要跳過結帳頁測試，早點上線？",
+              "reply_en": "No way—cutting corners there will cost us way more later.",
+              "reply_zh": "不行啦——在那裡偷工減料，之後代價只會更大。"
+            },
+            {
+              "phrase": "call it a day",
+              "meaning_zh": "今天先到這裡收工",
+              "tone_tag": "輕鬆口語／會議結尾",
+              "plain_alt": "stop for today",
+              "prompt_en": "It's already past eight. Should we finish the slides tonight?",
+              "prompt_zh": "已經八點多了，我們今晚要把簡報做完嗎？",
+              "reply_en": "Let's call it a day and check them fresh tomorrow.",
+              "reply_zh": "今天就先到這，明天精神好再看吧。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Still, the bigger surprise is sitting in my email right now.",
+              "explanation_zh": "從單純「丟掉晚餐訂位」急轉直下，帶出更棘手的 85 美元未報到罰金與 40 美元行政費。"
+            },
+            {
+              "signal": "I appreciate the ramen offer, Gideon, genuinely, though...",
+              "explanation_zh": "先肯定善意再用 though 反轉，以英式禮貌但堅定的態度拒絕分攤罰金，完成劃清界線。"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did the speakers lose their Harbor dinner reservation?",
+              "options": [
+                "They arrived after six o'clock due to traffic.",
+                "The restaurant did not accept third-party bookings on New Year's Eve.",
+                "They forgot to pay the forty-dollar surcharge online.",
+                "The backup steakhouse cancelled their table first."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What triggers the eighty-five-dollar fee?",
+              "options": [
+                "Ordering ramen without a deposit.",
+                "Backfilling vendor notes after midnight.",
+                "Missing the private shuttle pickup window.",
+                "Cancelling the hotel room before five-thirty."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Elena decide to do at the end of the conversation?",
+              "options": [
+                "Split the shuttle fee evenly with Gideon.",
+                "Walk to Back Bay with Gideon for ramen.",
+                "Argue with the booking bot for two hours.",
+                "Refuse to split the fee and eat separately near her hotel."
+              ],
+              "answerIndex": 3,
+              "answer_seg_id": "s4"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20261231_2",
+        "savedAt": "2026-12-31",
+        "title": "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "category": "everyday_social",
+            "topic_hook": "班加羅爾一個追求「隱形智慧家電」的家，爸媽為了極簡美感把開關全藏起來，青少年回家想插個充電器卻像玩密室逃脫，最後發現暖氣早已自動關掉。",
+            "tension_engine": "no_tension",
+            "resolution_type": "absurd_twist"
+          },
+          "id": "l2_20261231",
+          "track": "CASUAL",
+          "level": "B2",
+          "title": "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
+          "city": "Bengaluru",
+          "grammar_ids": [
+            "G03"
+          ],
+          "review_hits": [
+            "socket"
+          ],
+          "est_minutes": 8,
+          "speakers": {
+            "A": {
+              "name": "Nadia",
+              "accent": "en-IN",
+              "accent_label": "🇮🇳 印度"
+            },
+            "B": {
+              "name": "Caleb",
+              "accent": "en-IN",
+              "accent_label": "🇮🇳 印度"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Caleb, I know the new living room looks a bit plain without plastic plates on the wall, but we wanted quiet tech—no clunky buttons spoiling the timber panel. Have you checked the app for the study lamp yet? I'll circle back with the electrician tomorrow if it's still acting funny.",
+              "zh": "Caleb，我知道新客廳牆上沒那些塑膠開關面板，看起來有點空，但我們就想要隱形科技——不要笨重的按鈕破壞木質牆面。你有用 App 看書房檯燈了嗎？如果它還是怪怪的，我明天再跟水電師傅回報。",
+              "cloze_words": [
+                "quiet tech",
+                "circle back",
+                "acting funny"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Mum, I literally just spent twelve minutes searching for a socket behind the sofa to charge my tablet. By the time I actually tapped the right hidden corner on the wall panel, the living-room fan had already turned itself off twice. It feels like living inside an escape room.",
+              "zh": "媽，我剛剛真的花了十二分鐘在沙發後面找插座，只為了充平板。等我終於點對牆板上那個隱藏角落時，客廳電風扇已經自己關掉兩次了。這根本像住在密室逃脫裡。",
+              "cloze_words": [
+                "socket",
+                "hidden corner",
+                "escape room"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Fair point, maybe hiding every single switch was slightly ambitious. I've left a tiny sticky note inside the drawer so we can touch base after dinner and rename all the zones properly—no more guessing which tile controls the kitchen kettle versus the balcony strip.",
+              "zh": "說得也是，把每一個開關都藏起來可能有點太野心勃勃了。我在抽屜裡留了張小便利貼，晚飯後我們再對齊一下、把每個區域好好重新命名——不用再猜哪塊觸控磚管熱水壺、哪塊管陽台燈條。",
+              "cloze_words": [
+                "sticky note",
+                "touch base",
+                "balcony strip"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "That sounds great, except I just opened the drawer to grab that sticky note, and the app immediately read 'drawer light motion detected—entering cinema mode'. Now the blinds have shut completely, the TV's glowing purple, and our dinner's still sitting on the counter in total darkness.",
+              "zh": "聽起來很棒，只不過我剛拉開抽屜想拿那張便利貼，App 馬上跳出「偵測到抽屜燈光動作——進入電影模式」。現在百葉窗整個關死了、電視發著紫光，我們的晚餐還全黑摸索地擺在流理台上。",
+              "cloze_words": [
+                "sticky note",
+                "blinds have shut",
+                "total darkness"
+              ]
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Living With Hidden Smart-Home Controls (Bengaluru)",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Nadia avoided plastic plates so clunky buttons would not spoil the ",
+                "blank_answer": "timber panel",
+                "accepted_variants": [
+                  "timber",
+                  "wood panel"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Caleb spent twelve minutes looking for a ",
+                "blank_answer": "socket",
+                "accepted_variants": [
+                  "power socket",
+                  "wall socket"
+                ],
+                "suffix": " behind the sofa.",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "By the time he tapped the right tile, the fan had turned off ",
+                "blank_answer": "twice",
+                "accepted_variants": [
+                  "two times"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "Opening the drawer accidentally triggered ",
+                "blank_answer": "cinema mode",
+                "accepted_variants": [
+                  "movie mode"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "I'll circle back with the electrician",
+              "note_zh": "印度英語與職場高頻用法，意思同 follow up with，表示之後再回頭聯繫確認進度。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "trap",
+              "exact_quote": "had already turned itself off twice",
+              "note_zh": "G03 過去完成式：tapped 是過去基準點，電風扇關兩次發生在點對之前的更早時間，因此用 had already turned off。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "signpost",
+              "exact_quote": "except I just opened the drawer",
+              "note_zh": "except 在口語裡用來急轉彎引入烏龍反轉，把原本「總算要解決問題」瞬間翻盤成全黑電影模式。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "touch base after dinner",
+              "sound_hint": "/tʌtʃ beɪs ˈɑːftər ˈdɪnər/",
+              "tip_zh": "印度英語 en-IN 節奏較平均、子音清晰，base 與 after 之間仍會自然連成 /beɪsɑːf/。"
+            },
+            {
+              "phrase": "the TV's glowing purple",
+              "sound_hint": "/ðə tiːˈviːz ˈɡloʊɪŋ ˈpɜːrpəl/",
+              "tip_zh": "TV's 為 TV is 的縮寫，弱讀成 /tiːˈviːz/，快聽時容易漏掉 is。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "touch base",
+              "meaning_zh": "簡單對齊、碰個面聊一下",
+              "tone_tag": "印度／國際職場與日常通用",
+              "plain_alt": "have a quick chat to check in",
+              "prompt_en": "Are we still on track for the weekend trip?",
+              "prompt_zh": "我們週末的旅行計畫還照舊嗎？",
+              "reply_en": "Let's touch base after dinner and lock in the train times.",
+              "reply_zh": "我們晚飯後簡單對一下，順便把火車時間敲定。"
+            },
+            {
+              "phrase": "acting funny",
+              "meaning_zh": "運作怪怪的、有點秀逗",
+              "tone_tag": "口語描述電器或系統異常",
+              "plain_alt": "not working properly",
+              "prompt_en": "Why aren't you using the hallway printer?",
+              "prompt_zh": "你怎麼不用走廊那台印表機？",
+              "reply_en": "It's been acting funny all morning—keeps jamming on page two.",
+              "reply_zh": "它整個早上都在秀逗，每次到第二頁就卡紙。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "By the time I actually tapped the right hidden corner...",
+              "explanation_zh": "點出 G03 時間先後落差：人好不容易按到開關時，機器早一步關掉兩次了。"
+            },
+            {
+              "signal": "That sounds great, except I just opened the drawer...",
+              "explanation_zh": "尾段荒謬烏龍反轉——為了拿「操作提示便利貼」反而觸發電影模式關燈關窗。"
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Nadia remove the traditional wall plates?",
+              "options": [
+                "To stop clunky buttons from spoiling the timber panel.",
+                "To cut the electricity bill in half.",
+                "To make room for extra kitchen sockets.",
+                "Because Caleb asked for an escape room."
+              ],
+              "answerIndex": 0,
+              "answer_seg_id": "s1"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What happened when Caleb opened the drawer for the sticky note?",
+              "options": [
+                "The electrician arrived immediately.",
+                "The living-room fan turned on high speed.",
+                "The system triggered cinema mode and darkened the room.",
+                "The kettle boiled automatically."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s4"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20261231_1",
+        "savedAt": "2026-12-31",
+        "title": "Two Bottles, One Track: Hydration Rules in Manchester",
+        "_examLong": false,
+        "track": "身體機制",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "category": "body_fitness",
+            "topic_hook": "曼徹斯特高中長跑社賽前，社員為了照表防抽筋狂灌水，新教練卻改推「渴了再喝」，學長姐夾在隊友與規定之間兩邊不是人。",
+            "tension_engine": "third_party_squeeze",
+            "resolution_type": "unresolved_dilemma"
+          },
+          "id": "d1_20261231",
+          "title": "Two Bottles, One Track: Hydration Rules in Manchester",
+          "city": "Manchester",
+          "level": "B2",
+          "grammar_ids": [
+            "G26"
+          ],
+          "review_hits": [
+            "ritual"
+          ],
+          "est_minutes": 8,
+          "role_a": {
+            "name": "Freya",
+            "accent": "en-GB",
+            "accent_label": "🇬🇧 英國"
+          },
+          "role_b": {
+            "name": "Clara",
+            "accent": "en-GB",
+            "accent_label": "🇬🇧 英國"
+          },
+          "target_words": [
+            "quota",
+            "slosh",
+            "overdrink"
+          ],
+          "core_idiom": "ring a bell",
+          "bonus_idioms": [
+            {
+              "phrase": "take it on board",
+              "zh": "認真聽進去、採納考量（英式高頻）"
+            },
+            {
+              "phrase": "pop over",
+              "zh": "順路過去一下（英式輕鬆口語）"
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Clara, hold on a second by the track gate—are you really about to finish a second litre before we even jog our warm-up?",
+              "zh": "Clara，在跑道門口等一下——你真的打算在我們慢跑熱身之前就把第二公升灌完？",
+              "emotion_zh": "驚訝又帶點無奈",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Of course. My old PE teacher swore by a strict quota, a fixed drinking rule meant to stop leg cramps during long runs.",
+              "zh": "當然啊。我以前的體育老師超信嚴格定額，也就是專門預防長跑抽筋的固定喝水規定。",
+              "emotion_zh": "理直氣壯",
+              "acting_cue_zh": "語氣堅定，重音落在 strict quota，停頓一下帶出同位語補充。",
+              "l2_anti_literal_hint": "別把「嚴格定額」直譯成 hard number of water；母語者常用 strict quota，後面不加 it was 直接貼上同位語名詞片語，俐落又有說服力。"
+            },
+            {
+              "speaker": "A",
+              "en": "I get that it's your pre-race ritual, honestly, though the new coach sent a memo last night warning everyone not to force fluids.",
+              "zh": "我懂那是你的賽前儀式，真的，不過新教練昨晚才發通知，提醒大家別硬灌水。",
+              "emotion_zh": "夾在中間試圖緩和",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Does hyponatremia ring a bell? Coach keeps quoting that word, yet the fact that half our squad cramped last autumn worries me more.",
+              "zh": "「低血鈉症」這詞你有印象嗎？教練一直搬那個詞出來，但去年秋天我們一半隊員抽筋這件事更讓我擔心。",
+              "emotion_zh": "不服氣又焦慮",
+              "acting_cue_zh": "微挑眉反問 ring a bell，後面放慢咬字。",
+              "l2_anti_literal_hint": "台灣人問「你有聽過嗎？」常只講 do you remember that word；道地英式口語用 Does [詞] ring a bell?，輕鬆帶點「你應該有印象吧」的語氣。"
+            },
+            {
+              "speaker": "A",
+              "en": "Look, I'm hardly thrilled to play referee here—if I side with you, Coach benches me; if I take her bottle rule literally, the team glares at me.",
+              "zh": "你看，我才不想在這裡當裁判呢——如果我挺你，教練就讓我坐冷板凳；如果我照她的喝水規定硬執行，全隊都在瞪我。",
+              "emotion_zh": "低調自嘲又為難",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Just take it on board for a minute: if you overdrink before the whistle, water starts to slosh inside your stomach—still, thirsty runners panic too.",
+              "zh": "你先聽我說一秒：鳴槍前喝過頭，水會在胃裡晃來晃去；但口渴的跑者一樣會慌啊。",
+              "emotion_zh": "稍微認同風險但仍堅持兩難",
+              "acting_cue_zh": "開頭語氣放柔，後段加重 overdrink 與 slosh。",
+              "l2_anti_literal_hint": "別把「你先聽進去／參考一下」翻成 put it in your mind；英式高頻片語是 take it on board，意思是願意認真考慮對方說的重點。"
+            },
+            {
+              "speaker": "A",
+              "en": "That's exactly why nobody wins this argument. Should I pop over to the coach's bench and ask her to rewrite the handout before ten?",
+              "zh": "這就是為什麼這場爭執誰也贏不了啊。我要不要跑去教練板凳那邊，問她十點前能不能重寫那份說明？",
+              "emotion_zh": "疲憊反問",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Do what you like, Freya, though you're walking straight into a fight neither of us knows how to settle.",
+              "zh": "隨你高興吧，Freya，但你這是直接走進一場我們誰也不知道怎麼收場的爭論。",
+              "emotion_zh": "冷靜保留、不退讓",
+              "acting_cue_zh": "平靜收尾，語尾微微下沉，不帶說教也不妥協。",
+              "l2_anti_literal_hint": "表達「你愛怎樣就怎樣」別硬翻 do whatever you want carelessly；Do what you like 簡短自然，英式語境裡常帶點無奈與保留距離感。"
+            }
+          ],
+          "episode_summary": "賽前跑道口，Clara 堅持照舊體育老師的定額喝水法防抽筋，學長姐 Freya 夾在新教練「別硬灌水防低血鈉」規定與隊員焦慮之間左右為難。兩人各自點出風險，最後仍停在沒有標準答案的僵局。",
+          "bonus_improv_line": {
+            "en": "Brilliant—nothing says pre-race calm like holding two contradictory water rules in the Manchester drizzle.",
+            "zh": "真棒——沒有什麼比在曼徹斯特毛毛雨裡拿著兩套互相矛盾的喝水規定更有賽前平靜感了。"
+          }
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20261231_1": {
+      "_angle_card": {
+        "category": "science_curiosity",
+        "topic_hook": "美國 CREST-H 臨床試驗推翻多年醫學直覺：替嚴重阻塞的頸動脈做手術疏通血流，認知分數卻沒有比單靠藥物更好。",
+        "tension_engine": "counterintuitive_mechanism",
+        "resolution_type": "botched_lesson"
+      },
+      "id": "r1_20261231",
+      "track": "DAILY",
+      "level": "B1",
+      "title": "Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+      "grammar_ids": [
+        "G26"
+      ],
+      "review_hits": [
+        "blunder",
+        "drift"
+      ],
+      "est_minutes": 10,
+      "sentences": [
+        {
+          "chunks": [
+            "For decades, many doctors assumed",
+            "that reopening a blocked neck artery",
+            "would sharpen a patient's memory."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "數十年來，許多醫生假設 / 重新打通阻塞的頸動脈 / 會讓病人的記憶變清晰。",
+          "nat_zh": null,
+          "g": []
+        },
+        {
+          "chunks": [
+            "It sounds like plain plumbing:",
+            "more blood reaching the brain",
+            "should reverse the slow drift toward confusion."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "這聽起來像單純的水電管路 / 更多血液流向大腦 / 應該能逆轉逐漸滑向混亂的趨勢。",
+          "nat_zh": "這聽起來就像修水管一樣直覺：腦部血流量一多，應該就能扭轉認知慢慢退化的情況。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "In late 2026, CREST-H,",
+            "a major clinical trial led by Columbia University,",
+            "tested that old assumption directly."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "在 2026 年底，CREST-H / 一項由哥倫比亞大學主導的大型臨床試驗 / 直接檢驗了那個舊假設。",
+          "nat_zh": "2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
+          "g": [
+            "G26"
+          ]
+        },
+        {
+          "chunks": [
+            "Researchers compared patients who took standard medication",
+            "with patients who also had surgery",
+            "to clear a severely narrowed carotid artery."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "研究人員比較了服用標準藥物的病患 / 與同時接受手術的病患 / 用來清除嚴重狹窄的頸動脈。",
+          "nat_zh": "研究團隊把只吃標準藥物的病患，跟額外動手術打通嚴重狹窄頸動脈的病患放在一起對比。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "The fact that the surgery restored strong blood flow",
+            "did not produce better thinking scores",
+            "than medication alone."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "手術恢復了強勁血流這個事實 / 沒有產生更好的思考分數 / 相較於單靠藥物。",
+          "nat_zh": "即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。",
+          "g": [
+            "G26"
+          ]
+        },
+        {
+          "chunks": [
+            "Why did such a tidy theory collapse?",
+            "Because brain decline is rarely a single-pipe problem."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "為什麼這麼整齊的理論會瓦解 / 因為大腦退化很少是單一管路的問題。",
+          "nat_zh": "為什麼聽起來如此合理的理論會失效？因為大腦退化幾乎從來不是「單一血管塞住」這麼簡單。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "By the time a major artery looks narrow on a scan,",
+            "tiny vessels deep inside the tissue",
+            "have often carried silent damage for years."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "當一條大動脈在掃描上看起來變窄時 / 組織深處的微小血管 / 往往已經承受了多年的隱性損傷。",
+          "nat_zh": "等到檢查片看得出大動脈狹窄時，大腦深處的微血管往往早已默默累積了好幾年的損傷。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "chunks": [
+            "Opening the main road helps little",
+            "when the side streets inside the brain",
+            "already struggle to deliver oxygen."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "打通主幹道幫不上什麼忙 / 當大腦裡面的小路 / 已經難以運送氧氣時。",
+          "nat_zh": "如果腦內微血管早已難以把氧氣送進去，光靠打通大血管這條主幹道，效果非常有限。",
+          "g": [
+            "G17"
+          ]
+        },
+        {
+          "chunks": [
+            "One clinic that rushed early patients into procedures",
+            "later called the assumption a costly blunder",
+            "for anyone expecting a quick mental rebound."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "一間太早趕著替病患動手術的診所 / 後來稱這個假設是代價高昂的失誤 / 對於任何期待心智快速反彈的人。",
+          "nat_zh": "一間早年急著替病患安排手術的診所，後來坦言這個假設對期待腦力迅速回升的人來說，是個代價高昂的誤判。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Years of invasive treatment left families",
+            "with surgical bills, recovery stress,",
+            "and memory tests that barely moved."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "多年的侵入性治療留下家屬 / 面對手術帳單、復原壓力 / 以及幾乎沒動的記憶測驗。",
+          "nat_zh": "多年的侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。",
+          "g": [
+            "G01"
+          ]
+        },
+        {
+          "chunks": [
+            "The takeaway is blunt, not comforting:",
+            "fixing what shows up clearly on a screen",
+            "does not guarantee fixing how the brain actually works."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "結論很直接，不怎麼安慰人 / 修好在螢幕上清楚顯示的東西 / 不保證能修好大腦實際的運作方式。",
+          "nat_zh": "這個教訓很不留情面：把掃描畫面上看得見的地方修好，不代表就能修好大腦真正的運作。",
+          "g": [
+            "G17",
+            "G26"
+          ]
+        },
+        {
+          "chunks": [
+            "Before the results were released in December 2026,",
+            "thousands of patients had already accepted the procedure",
+            "hoping their daily recall would steadily improve."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在 2026 年 12 月結果公布之前 / 數千名病患已經接受了這項手術 / 希望他們的日常記憶力會穩定進步。",
+          "nat_zh": "在 2026 年 12 月研究結果正式公布前，早已有數千名病患抱著記憶力會慢慢改善的期待動了手術。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "chunks": [
+            "Doctors now emphasise slower, broader prevention—",
+            "controlling blood pressure, managing sleep, and protecting small vessels",
+            "long before a scan ever rings an alarm bell."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "醫生現在強調更慢、更廣泛的預防 / 控制血壓、管理睡眠並保護微血管 / 早在掃描發出警訊很久之前。",
+          "nat_zh": "如今醫生更強調趁早做全面預防——在掃描片亮起紅燈很久之前，就先顧好血壓、睡眠與微血管健康。",
+          "g": [
+            "G17"
+          ]
+        },
+        {
+          "chunks": [
+            "For hospitals built around dramatic interventions,",
+            "accepting that quieter reality",
+            "remains one of the hardest lessons of the decade."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "對於圍繞戲劇性治療建立起來的醫院而言 / 接受那個更安靜的現實 / 仍是這十年最難的課題之一。",
+          "nat_zh": "對於習慣靠立竿見影手術解決問題的醫院而言，接受這個不那麼戲劇化的事實，仍是這十年最難學會的一課。",
+          "g": [
+            "G17"
+          ]
+        },
+        {
+          "chunks": [
+            "In medicine, chasing the cleanest image on a monitor",
+            "sometimes pulls attention away",
+            "from the stubborn biology happening underneath."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "在醫學中，追逐螢幕上最乾淨的影像 / 有時會把注意力拉走 / 遠離底下正在發生的頑固生理機制。",
+          "nat_zh": "在醫學領域，一味追著螢幕上最清楚的影像跑，有時反而會讓人忽略底下真正棘手的生理變化。",
+          "g": [
+            "G17"
+          ]
+        }
+      ],
+      "summary_zh": "2026 年底由哥倫比亞大學主導的 CREST-H 試驗發現，替嚴重狹窄的頸動脈進行手術疏通，雖然恢復了血流，但病患的認知表現並未勝過單純服藥。原因是腦部微血管的長期隱性損傷無法靠打通大動脈解決，這項結果讓過去急著以「疏通管路」邏輯推動侵入性治療的做法付出高昂代價。",
+      "highlights": [
+        {
+          "phrase": "reopening a blocked neck artery",
+          "lemma": "reopen",
+          "zh": "重新打通阻塞的頸動脈",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "clearing a clogged vessel",
+          "reason_badge": "精準動作動詞",
+          "why_used_zh": "台灣人常直譯成 open the pipe again，英文醫學科普固定用 reopen 搭配 blocked/narrowed artery；語氣客觀精準，清楚交代「恢復原本暢通狀態」。"
+        },
+        {
+          "phrase": "slow drift toward confusion",
+          "lemma": "drift",
+          "zh": "逐漸滑向思緒混亂的趨勢",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "gradually getting foggy",
+          "reason_badge": "螺旋舊字・畫面感",
+          "why_used_zh": "直接寫 memory becomes bad 太扁平；用 drift toward 把認知退化比喻成「沒有煞車、慢慢偏離航道」，在英文評論與健康報導中極常見。"
+        },
+        {
+          "phrase": "carotid artery",
+          "lemma": "carotid artery",
+          "zh": "頸動脈",
+          "roles": [
+            "blocker",
+            "glossary"
+          ],
+          "grammar_node_id": null
+        },
+        {
+          "phrase": "invasive treatment",
+          "lemma": "invasive",
+          "zh": "侵入性治療",
+          "roles": [
+            "blocker",
+            "glossary"
+          ],
+          "grammar_node_id": null
+        },
+        {
+          "phrase": "a costly blunder",
+          "lemma": "blunder",
+          "zh": "代價高昂的失誤",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "an expensive mistake",
+          "reason_badge": "螺旋舊字・加重判斷",
+          "why_used_zh": "比 big mistake 更有評論文質感，blunder 專門指「本可以避免的粗心或判斷失誤」，搭配 costly 明確指出金錢與復原成本都白花了。"
+        },
+        {
+          "phrase": "CREST-H, a major clinical trial led by Columbia University,",
+          "lemma": "clinical trial",
+          "zh": "由哥倫比亞大學主導的大型臨床試驗 CREST-H",
+          "roles": [
+            "curated"
+          ],
+          "grammar_node_id": "G26",
+          "casual_alt": "a big Columbia study called CREST-H",
+          "reason_badge": "G26 同位語典範",
+          "why_used_zh": "台灣人常硬拆成兩句寫 CREST-H. It was a major trial...；用逗號直接貼上名詞同位語，一句就能交代試驗名稱與機構背書，新聞報導最常見。"
+        },
+        {
+          "phrase": "a quick mental rebound",
+          "lemma": "rebound",
+          "zh": "腦力快速回升",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "getting sharp again fast",
+          "reason_badge": "隱喻名詞搭配",
+          "why_used_zh": "不要直譯成 brain speed goes up quickly；英文常用 rebound 表「從低谷反彈恢復」，搭配 mental 在健康與職場疲勞文章都很好用。"
+        },
+        {
+          "phrase": "silent damage",
+          "lemma": "silent damage",
+          "zh": "沒有症狀的隱性損傷",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "hidden harm",
+          "reason_badge": "醫學新聞常見搭配",
+          "why_used_zh": "silent 在醫學語境不是「安靜無聲」，而是「在出現明顯症狀前悄悄累積」，搭配 damage 一眼傳達為什麼掃描發現時往往已經太遲。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "sentence_idx": 2,
+          "grammar_tip_zh": "主詞 CREST-H 後面用一對逗號夾入名詞片語同位語，直接補齊背景身分，避免多寫 which was 或硬開新句。",
+          "anti_literal_tip_zh": "台灣人常直譯成 CREST-H, it was a big trial...，這是典型逗號黏連錯句！英文同位語只要把 it was 拿掉，直接把名詞標籤貼在後面就好。",
+          "sentence_evolution": {
+            "basic_version": "CREST-H was a major clinical trial. It tested that old assumption.",
+            "mid_version": "In late 2026, CREST-H, which was led by Columbia University, tested that old assumption.",
+            "upgrade_steps_zh": [
+              "把兩句短句合併，用關係子句交代哥倫比亞大學主導的背景。",
+              "省略 which was，轉成簡潔的名詞同位語片語並補上 directly 強化力道。"
+            ],
+            "word_order_restore_zh": "先讀主幹「CREST-H 檢驗了舊假設」，中間逗號標籤當補充資料順勢掃過去即可。"
+          },
+          "portable_examples": [
+            {
+              "en": "Next week, Nova, a free transit app launched by the city, will replace paper passes.",
+              "zh": "下週，市府推出的免費交通 App Nova 將取代紙本票卡。"
+            },
+            {
+              "en": "The report highlights sleep debt, a quiet drain on focus that coffee cannot fix.",
+              "zh": "這份報告點出睡眠債——一種光靠咖啡無法解決、卻默默消耗專注力的問題。"
+            }
+          ]
+        },
+        {
+          "sentence_idx": 4,
+          "grammar_tip_zh": "整件事當單數主詞必須用 The fact [that + 完整子句] 打包，後面才能接主要動詞 did not produce。",
+          "anti_literal_tip_zh": "很多台灣學習者會漏掉 The fact，直接把完整句當主詞接動詞（The surgery restored blood flow did not...），文法直接崩壞；用 The fact that 打包才是正解。",
+          "sentence_evolution": {
+            "basic_version": "The surgery restored strong blood flow. Still, thinking scores did not improve.",
+            "mid_version": "Although the surgery restored strong blood flow, it did not produce better thinking scores.",
+            "upgrade_steps_zh": [
+              "先用 Although 把轉折關係合併到同一句。",
+              "改寫成 The fact [that + S + V] 同位語子句當單數主詞，語氣更冷靜客觀。"
+            ],
+            "word_order_restore_zh": "先抓住核心骨架「這個事實沒有帶來更高分數」，that 後面的內容只是說明是什麼事實。"
+          },
+          "portable_examples": [
+            {
+              "en": "The fact that the train arrived on time did not make up for the broken heating.",
+              "zh": "火車準點抵達這個事實，並沒有彌補暖氣壞掉的問題。"
+            },
+            {
+              "en": "The fact that users clicked quickly does not mean they trusted the final bill.",
+              "zh": "使用者很快點下去，並不代表他們信任最後的帳單。"
+            }
+          ]
+        },
+        {
+          "sentence_idx": 9,
+          "grammar_tip_zh": "leave + 受詞 + with... 表「事後只留下某種結果／負擔」，一次收束三個並列名詞。",
+          "anti_literal_tip_zh": "別直譯成 let families have surgical bills；let 是「允許」，這裡要表達「治療結束後把負擔留在家人身上」，英文固定用 leave someone with something。",
+          "sentence_evolution": {
+            "basic_version": "Families paid surgical bills. They also felt stressed, and memory tests stayed flat.",
+            "mid_version": "Years of treatment left families dealing with bills and stress, while tests barely moved.",
+            "upgrade_steps_zh": [
+              "改用 left families 一次整合「造成的後續處境」。",
+              "把三個後果壓成平行名詞片語（bills, stress, and tests that barely moved），收尾更有畫面。"
+            ],
+            "word_order_restore_zh": "順著「多年治療讓家屬面臨什麼？」一路接下三個具體代價。"
+          },
+          "portable_examples": [
+            {
+              "en": "The sudden flood left shopkeepers with ruined stock and three weeks of cleanup.",
+              "zh": "這場突如其來的淹水讓店主面對報廢的存貨與三週的善後工作。"
+            },
+            {
+              "en": "Switching systems too early left the support team with angry calls all Monday.",
+              "zh": "太早切換系統，讓客服團隊整個週一都得應付氣沖沖的來電。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "sentence_idx": 2,
+          "prompt_zh": "2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
+          "scaffold_en": "In late 2026, CREST-H, ___, ___ directly.",
+          "answer_en": "In late 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly.",
+          "key_chunks": [
+            "a major clinical trial led by Columbia University",
+            "tested that old assumption"
+          ]
+        },
+        {
+          "sentence_idx": 4,
+          "prompt_zh": "即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。",
+          "scaffold_en": "___ restored strong blood flow ___ than medication alone.",
+          "answer_en": "The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone.",
+          "key_chunks": [
+            "The fact that the surgery",
+            "did not produce better thinking scores"
+          ]
+        },
+        {
+          "sentence_idx": 9,
+          "prompt_zh": "多年侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。",
+          "scaffold_en": null,
+          "answer_en": "Years of invasive treatment left families with surgical bills, recovery stress, and memory tests that barely moved.",
+          "key_chunks": [
+            "left families with",
+            "memory tests that barely moved"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q_id": "Q1",
+          "question": "What was the main finding of the CREST-H clinical trial?",
+          "options": [
+            "Standard medication worked worse than surgery for everyone.",
+            "Restoring blood flow through surgery did not beat medication alone on thinking scores.",
+            "Scans could not detect narrowed neck arteries accurately.",
+            "Most patients recovered memory within weeks after surgery."
+          ],
+          "answerIndex": 1,
+          "evidence_sentence_idx": 4,
+          "evidence_quote": "The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone."
+        },
+        {
+          "q_id": "Q2",
+          "question": "Why does the author compare the brain to a road system?",
+          "options": [
+            "To show why main-artery surgery fails when smaller vessels are already damaged.",
+            "To suggest that patients should travel less after treatment.",
+            "To explain how hospitals measure blood speed on scans.",
+            "To argue that medication only clears large arteries."
+          ],
+          "answerIndex": 0,
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen."
+        },
+        {
+          "q_id": "Q3",
+          "question": "What tone does the final sentence convey?",
+          "options": [
+            "Optimistic about future quick fixes.",
+            "Angry at researchers for running the trial.",
+            "Blunt and realistic about the limits of visible scans.",
+            "Humorous about medical plumbing."
+          ],
+          "answerIndex": 2,
+          "evidence_sentence_idx": 10,
+          "evidence_quote": "The takeaway is blunt, not comforting: fixing what shows up clearly on a screen does not guarantee fixing how the brain actually works."
+        }
+      ],
+      "read_to_speak_prompt_zh": "你有沒有遇過「以為把最明顯的問題修好了，結果根本沒解決真正問題」的經驗？用 2–3 句分享。",
+      "read_to_speak_anti_literal_zh": "別把「治標不治本」硬翻成 cure the surface not the root；在日常或分析情境裡直接講 fixing what shows up on the screen doesn't fix the real cause，或用 a costly blunder 點出誤判代價，更自然道地。",
+      "read_to_speak_starter": "At first, I assumed [原本以為的原因], so I tried [採取的做法]. It turned out to be [實際結果或盲點].",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I once upgraded my router to stop calls from dropping. Turns out my old laptop was the real bottleneck the whole time.",
+          "zh": "我曾經為了通話不斷線去換路由器，結果根本是舊筆電一直在拖後腿。",
+          "moves": [
+            "生活例子",
+            "直覺反轉"
+          ]
+        },
+        "exam": {
+          "en": "Although clearing a visible bottleneck seems like the obvious fix, complex systems rarely fail for one reason alone. When deeper layers already carry silent damage, treating only what shows up on a scan can become a costly blunder.",
+          "zh": "雖然清除眼前的瓶頸看似是最直覺的解法，但複雜系統很少只因單一問題失靈。當底層早已累積隱性損傷，只處理檢查畫面上看得見的地方，反而可能成為代價高昂的誤判。",
+          "moves": [
+            "讓步",
+            "核心觀點",
+            "機制與後果"
+          ],
+          "used_collocations": [
+            "silent damage",
+            "a costly blunder"
+          ]
+        }
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "For decades, many doctors assumed that reopening a blocked neck artery would sharpen a patient's memory. It sounds like plain plumbing: more blood reaching the brain should reverse the slow drift toward confusion. In late 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly. Researchers compared patients who took standard medication with patients who also had surgery to clear a severely narrowed carotid artery. The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone. Why did such a tidy theory collapse? Because brain decline is rarely a single-pipe problem. By the time a major artery looks narrow on a scan, tiny vessels deep inside the tissue have often carried silent damage for years. Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen. One clinic that rushed early patients into procedures later called the assumption a costly blunder for anyone expecting a quick mental rebound. Years of invasive treatment left families with surgical bills, recovery stress, and memory tests that barely moved. The takeaway is blunt, not comforting: fixing what shows up clearly on a screen does not guarantee fixing how the brain actually works. Before the results were released in December 2026, thousands of patients had already accepted the procedure hoping their daily recall would steadily improve. Doctors now emphasise slower, broader prevention— controlling blood pressure, managing sleep, and protecting small vessels long before a scan ever rings an alarm bell. For hospitals built around dramatic interventions, accepting that quieter reality remains one of the hardest lessons of the decade. In medicine, chasing the cleanest image on a monitor sometimes pulls attention away from the stubborn biology happening underneath.",
+          "zh": "數十年來，許多醫生假設重新打通阻塞的頸動脈會讓病人的記憶變清晰。這聽起來就像修水管一樣直覺：腦部血流量一多，應該就能扭轉認知慢慢退化的情況。2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。研究團隊把只吃標準藥物的病患，跟額外動手術打通嚴重狹窄頸動脈的病患放在一起對比。即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。為什麼聽起來如此合理的理論會失效？因為大腦退化幾乎從來不是「單一血管塞住」這麼簡單。等到檢查片看得出大動脈狹窄時，大腦深處的微血管往往早已默默累積了好幾年的損傷。如果腦內微血管早已難以把氧氣送進去，光靠打通大血管這條主幹道，效果非常有限。一間早年急著替病患安排手術的診所，後來坦言這個假設對期待腦力迅速回升的人來說，是個代價高昂的誤判。多年的侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。這個教訓很不留情面：把掃描畫面上看得見的地方修好，不代表就能修好大腦真正的運作。在 2026 年 12 月研究結果正式公布前，早已有數千名病患抱著記憶力會慢慢改善的期待動了手術。如今醫生更強調趁早做全面預防——在掃描片亮起紅燈很久之前，就先顧好血壓、睡眠與微血管健康。對於習慣靠立竿見影手術解決問題的醫院而言，接受這個不那麼戲劇化的事實，仍是這十年最難學會的一課。在醫學領域，一味追著螢幕上最清楚的影像跑，有時反而會讓人忽略底下真正棘手的生理變化。"
+        }
+      ],
+      "word_count": 292,
+      "vocab_glossary": [
+        {
+          "t": "",
+          "l": "carotid artery",
+          "pos": "",
+          "zh": "頸動脈",
+          "hl": 1
+        },
+        {
+          "t": "",
+          "l": "invasive",
+          "pos": "",
+          "zh": "侵入性治療",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20261231_2": {
+      "_angle_card": {
+        "category": "social_dilemma",
+        "topic_hook": "2026 年底企業全力衝刺 Agentic AI 自動下單，但調查顯示只有約 15% 消費者願意把直接刷卡權交給 AI，效率與信任陷入零和拉鋸。",
+        "tension_engine": "forced_choice",
+        "resolution_type": "dry_humor_open"
+      },
+      "id": "r2_20261231",
+      "track": "IELTS",
+      "level": "B2",
+      "title": "Hands Off the Card: The Automation Trust Gap",
+      "grammar_ids": [
+        "G22"
+      ],
+      "review_hits": [
+        "renegotiate",
+        "intentional"
+      ],
+      "est_minutes": 12,
+      "sentences": [
+        {
+          "chunks": [
+            "Across retail and travel in late 2026,",
+            "companies raced to deploy agentic AI",
+            "designed to compare prices, select options, and pay automatically."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "在 2026 年底的零售與旅遊業中 / 企業競相部署代理式 AI / 設計用來比價、選方案並自動付款。",
+          "nat_zh": "2026 年底，零售與旅遊業者紛紛搶著導入「代理式 AI」，讓系統自動完成比價、挑方案甚至直接結帳。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Little do many executives realise",
+            "that only about fifteen percent of shoppers",
+            "actually feel safe letting software touch their cards."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "很少高層意識到 / 只有大約百分之十五的消費者 / 真正覺得放心讓軟體碰他們的卡片。",
+          "nat_zh": "許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。",
+          "g": [
+            "G22"
+          ]
+        },
+        {
+          "chunks": [
+            "The gap exposes a forced choice",
+            "between speed that delights investors",
+            "and control that protects ordinary buyers."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這個落差揭露了一個被迫的選擇 / 在取悅投資人的速度之間 / 以及保護一般買家的掌控權之間。",
+          "nat_zh": "這個落差把業者逼進一場零和選擇：要嘛追求讓投資人滿意的速度，要嘛守住一般買家需要的掌控權。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Supporters argue that autonomous purchasing",
+            "saves hours of tedious checkout clicks",
+            "and catches flash discounts faster than any human."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "支持者主張自主購買 / 省下數小時繁瑣的結帳點擊 / 並比任何人類更快抓住閃電折扣。",
+          "nat_zh": "支持者認為，自主下單能省下大把繁瑣的結帳操作，搶限時折扣的速度也遠勝真人。",
+          "g": [
+            "G17"
+          ]
+        },
+        {
+          "chunks": [
+            "Yet when an AI buys the wrong non-refundable flight,",
+            "no chatbot wants to absorb the loss",
+            "or renegotiate with a stubborn airline desk."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "然而當 AI 買錯一張不可退票的機票時 / 沒有聊天機器人願意吸收損失 / 或跟固執的航空公司櫃檯重新談判。",
+          "nat_zh": "然而，一旦 AI 買錯不可退的機票，沒有哪個聊天機器人會替你吸收虧損，或去跟硬碰硬的航空櫃檯重新協商。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Not only does every mistake erase hard-won trust,",
+            "but it also shifts legal blame",
+            "onto the customer who clicked approve once."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "每個錯誤不僅會抹掉得來不易的信任 / 還把法律責任轉移 / 到只點過一次同意的顧客身上。",
+          "nat_zh": "每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。",
+          "g": [
+            "G22"
+          ]
+        },
+        {
+          "chunks": [
+            "Forcing human confirmation at every step",
+            "keeps risk lower, yet it quietly kills",
+            "the seamless experience firms promised to sell."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "在每一步強迫真人確認 / 讓風險維持較低，但它卻悄悄毀了 / 企業承諾要賣出的無縫體驗。",
+          "nat_zh": "如果每一步都要求真人確認，雖然風險變低，卻也悄悄扼殺了企業主打賣點的「無縫體驗」。",
+          "g": [
+            "G17"
+          ]
+        },
+        {
+          "chunks": [
+            "Removing that friction altogether",
+            "makes investors cheer while leaving shoppers",
+            "to police accidental charges on their own statements."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "完全移除那個阻力 / 讓投資人歡呼，同時留下買家 / 自己在帳單上盯著意外扣款。",
+          "nat_zh": "反之，把確認關卡徹底拿掉，固然讓投資人鼓掌，卻讓消費者得自己盯緊帳單、處理莫名其妙的扣款。",
+          "g": [
+            "G01",
+            "G17"
+          ]
+        },
+        {
+          "chunks": [
+            "Privacy advocates insist that this hesitation is intentional,",
+            "a healthy brake on blind delegation",
+            "rather than stubborn resistance to new technology."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "隱私倡議者堅持這種猶豫是刻意的 / 一個對盲目授權的健康煞車 / 而非對新科技的固執抗拒。",
+          "nat_zh": "隱私倡議者強調，民眾的猶豫其實是有意為之——那是對盲目授權的健康煞車，而不是單純抗拒新科技。",
+          "g": [
+            "G26"
+          ]
+        },
+        {
+          "chunks": [
+            "In other words, there is no neat middle lane:",
+            "either software spends independently and gambles with accountability,",
+            "or humans stay in charge and wait in line."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "換句話說，沒有整齊的中間車道 / 要嘛軟體獨立花錢並賭上問責性 / 要嘛人類保持掌控並乖乖排隊。",
+          "nat_zh": "換言之，根本不存在漂亮的折衷方案：要嘛交給軟體自動花錢、一起承擔責任真空，要嘛由人親手把關、繼續慢一點。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Regulators in several countries have already struggled",
+            "to write liability rules that cover purchases",
+            "made without a clear human signature at the register."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "幾個國家的監管機構已經陷入掙扎 / 試圖寫出能涵蓋購買行為的責任規範 / 這些交易在結帳時沒有明確人類簽名。",
+          "nat_zh": "多個國家的監管單位至今仍傷透腦筋，不知該如何訂出明確規範，去界定「沒有真人親自確認」的交易究竟由誰負責。",
+          "g": [
+            "G03"
+          ]
+        },
+        {
+          "chunks": [
+            "Banks often point consumers back to the software vendor,",
+            "while vendors remind buyers that automated permissions",
+            "were technically switched on inside the user's own profile."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "銀行常把消費者指回給軟體供應商 / 而供應商提醒買家那些自動權限 / 技術上是在使用者自己的帳號裡開啟的。",
+          "nat_zh": "遇到爭議時，銀行常把消費者推給軟體商，而軟體商則反過來提醒用戶：自動授權可是你自己在帳號設定裡打開的。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Rarely has a convenience feature looked so impressive in a demo",
+            "yet felt so unsettling",
+            "once real rent money sits behind the button."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "很少有一項便利功能在展示中看起來如此令人印象深刻 / 卻感覺如此令人不安 / 一旦真正的房租錢就放在按鈕背後。",
+          "nat_zh": "很少有便利功能在發表會簡報上看起來如此驚豔，但只要按鈕背後連動的是你下個月的房租錢，用起來卻讓人如此心驚。",
+          "g": [
+            "G22"
+          ]
+        },
+        {
+          "chunks": [
+            "Even enthusiastic early adopters who love smart calendars",
+            "tend to draw a sharp boundary",
+            "the moment a tool asks to store an open payment token."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "就連熱愛智慧行事曆的積極早期使用者 / 也往往會劃出一條銳利界線 / 一旦工具要求儲存開放式付款權杖。",
+          "nat_zh": "就連平常最愛試用智慧行事曆的科技擁護者，只要某個工具要求綁定可隨時扣款的付款權限，往往也會立刻劃清界線。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Surveys suggest that buyers happily let software draft comparisons,",
+            "summarise reviews, or watch price drops overnight,",
+            "yet they still insist on pressing the final payment button themselves."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "調查顯示買家樂意讓軟體草擬比較 / 摘要評論或半夜盯著降價 / 但他們仍堅持自己按下最後的付款鈕。",
+          "nat_zh": "調查顯示，買家很樂意讓軟體幫忙整理比較、摘要評價或半夜盯著降價，但最後那一下「確認付款」，多數人還是堅持要自己按。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "That small pause at checkout reflects a broader truth:",
+            "convenience matters right up until someone has to pay",
+            "for a mistake they never consciously approved."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "結帳時那個小停頓反映出更廣泛的真相 / 便利很重要，直到有人必須買單 / 為一個他們從未有意識批准的錯誤。",
+          "nat_zh": "結帳前那個短短的停頓點出了一個現實：大家都愛方便，但前提是不用自己替一個「沒親手點頭的錯誤」買單。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "Until someone invents an apology algorithm",
+            "that actually refunds a ruined weekend,",
+            "most shoppers appear happy to keep one hand on the wallet."
+          ],
+          "core_idx": [
+            2
+          ],
+          "lit_zh": "直到有人發明一個道歉演算法 / 真的能賠償一個毀掉的週末 / 多數買家看來很樂意留一隻手按在錢包上。",
+          "nat_zh": "在有人發明出能真正賠回一整個毀掉週末的「道歉演算法」之前，大多數消費者顯然還是樂意留一隻手按住錢包。",
+          "g": []
+        }
+      ],
+      "summary_zh": "2026 年底零售與旅遊業搶著推出可自動下單付款的代理式 AI，但僅約 15% 消費者願意交出刷卡權。文章分析這是一場沒有中間地帶的兩難：拿掉確認步驟能實現投資人期待的無縫體驗，卻將錯單與責任轉嫁給顧客；保留真人把關能降低風險，卻削弱自動化的賣點。",
+      "highlights": [
+        {
+          "phrase": "agentic AI",
+          "lemma": "agentic AI",
+          "zh": "可自主執行任務的代理式 AI",
+          "roles": [
+            "blocker",
+            "glossary"
+          ],
+          "grammar_node_id": null
+        },
+        {
+          "phrase": "tedious checkout clicks",
+          "lemma": "tedious",
+          "zh": "繁瑣無聊的結帳點擊",
+          "roles": [
+            "blocker",
+            "glossary"
+          ],
+          "grammar_node_id": null
+        },
+        {
+          "phrase": "absorb the loss",
+          "lemma": "absorb",
+          "zh": "自行吸收損失",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "eat the cost",
+          "reason_badge": "商務核心搭配",
+          "why_used_zh": "台灣人常直譯 take the money loss；商業與新聞評論固定用 absorb the loss 表「由某一方默默承擔虧損」，比 pay for it 更精準道地。"
+        },
+        {
+          "phrase": "renegotiate with a stubborn airline desk",
+          "lemma": "renegotiate",
+          "zh": "與強硬的航空櫃檯重新協商",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "argue for a better deal",
+          "reason_badge": "螺旋舊字・正式搭配",
+          "why_used_zh": "renegotiate 直接點出「條件已經談定或出錯後，再回頭重談」，接具體的 airline desk 讓抽象責任瞬間有了現實畫面。"
+        },
+        {
+          "phrase": "erase hard-won trust",
+          "lemma": "hard-won",
+          "zh": "抹除得來不易的信任",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "ruin trust we worked hard for",
+          "reason_badge": "高階複合形容詞",
+          "why_used_zh": "硬寫 trust that took a long time to build 拖泥帶水；hard-won 一個複合形容詞就能俐落修飾 trust 或 progress，社論極高頻。"
+        },
+        {
+          "phrase": "blind delegation",
+          "lemma": "delegation",
+          "zh": "盲目授權",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "handing things over blindly",
+          "reason_badge": "精準抽象名詞",
+          "why_used_zh": "描述把決策與付款權交給 AI 而不檢查時，盲目授權用 blind delegation 簡短有力，比 giving all power without looking 專業許多。"
+        },
+        {
+          "phrase": "intentional",
+          "lemma": "intentional",
+          "zh": "有意為之的／刻意的",
+          "roles": [
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "on purpose",
+          "reason_badge": "螺旋舊字・正反對比",
+          "why_used_zh": "在分析文章中用 intentional 取代口語的 on purpose，能把「消費者不敢交出卡片」重新定性成理性判斷而非恐慌。"
+        },
+        {
+          "phrase": "keep one hand on the wallet",
+          "lemma": "wallet",
+          "zh": "留一隻手按住錢包（保持戒心）",
+          "roles": [
+            "collocation",
+            "curated"
+          ],
+          "grammar_node_id": null,
+          "casual_alt": "stay cautious with spending",
+          "reason_badge": "畫面收尾語塊",
+          "why_used_zh": "與其說 shoppers stay careful，用具體肢體畫面 keep one hand on the wallet 收尾，既有冷幽默又完整呼應全篇信任落差。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "sentence_idx": 1,
+          "grammar_tip_zh": "否定副詞 Little 放句首強調「幾乎沒有」，後接助動詞倒裝 do + 主詞 + 原形動詞 realise。",
+          "anti_literal_tip_zh": "台灣人看到「很少高層知道」會寫 Little executives realise，忘了否定副詞放句首必須強制倒裝；而且要用助動詞 do，不可直接寫 Little realise executives。",
+          "sentence_evolution": {
+            "basic_version": "Many executives do not realise how few shoppers trust automatic checkout.",
+            "mid_version": "Many executives rarely realise that only fifteen percent of shoppers feel safe letting software pay.",
+            "upgrade_steps_zh": [
+              "先用 rarely 強化落差感，並帶出 15% 的具體調查數據。",
+              "把否定概念 Little 提前到句首並啟動助動詞倒裝，開場張力瞬間拉高。"
+            ],
+            "word_order_restore_zh": "看到句首 Little do... 先在腦中轉回「高層其實幾乎沒意識到」，再順接 that 後面的事實。"
+          },
+          "portable_examples": [
+            {
+              "en": "Little do commuters realise that this shortcut adds ten minutes during rain.",
+              "zh": "通勤族很少意識到，這條捷徑一下雨反而會多花十分鐘。"
+            },
+            {
+              "en": "Little did the new manager know that the client had already cancelled the event.",
+              "zh": "新主管完全不知道客戶早已經取消活動了。"
+            }
+          ]
+        },
+        {
+          "sentence_idx": 5,
+          "grammar_tip_zh": "Not only 放句首時，前半子句必須倒裝（does every mistake erase），後半 but also 子句維持正常語序。",
+          "anti_literal_tip_zh": "最常見錯誤是兩邊都倒裝，或兩邊都忘記倒裝！記住口訣：只有緊貼 Not only 的第一句要倒裝，but also 後面照正常主詞＋動詞寫。",
+          "sentence_evolution": {
+            "basic_version": "Every mistake erases trust. It also puts legal blame on the customer.",
+            "mid_version": "Every mistake not only erases hard-won trust but also shifts legal blame onto the customer.",
+            "upgrade_steps_zh": [
+              "用 not only... but also... 把兩個負面後果串成平行結構。",
+              "將 Not only 拉到句首並啟動前半句倒裝，強化評論文章的批判節奏。"
+            ],
+            "word_order_restore_zh": "先讀「不只抹掉信任」，接著順讀「還把責任轉到顧客身上」。"
+          },
+          "portable_examples": [
+            {
+              "en": "Not only does skipping warm-ups slow recovery, but it also raises injury risk.",
+              "zh": "跳過暖身不只拖慢恢復速度，還會提高受傷風險。"
+            },
+            {
+              "en": "Not only did the power outage freeze billing, but it also wiped the evening schedule.",
+              "zh": "停電不只癱瘓了結帳系統，還把晚上的排程整個清空。"
+            }
+          ]
+        },
+        {
+          "sentence_idx": 8,
+          "grammar_tip_zh": "逗號後接 a healthy brake on... 作同位語，直接定義「這種猶豫」的真實性質，不另開句子。",
+          "anti_literal_tip_zh": "別硬寫 this hesitation is intentional, it is a healthy brake；拿掉多餘的 it is，用名詞同位語直接貼標籤，句子俐落又不會踩逗號黏連。",
+          "sentence_evolution": {
+            "basic_version": "Privacy advocates say people hesitate on purpose. They say it is a healthy brake.",
+            "mid_version": "Privacy advocates insist that this hesitation is intentional because it acts as a healthy brake.",
+            "upgrade_steps_zh": [
+              "把兩句拆開的引述合併成 that 名詞子句。",
+              "改用同位語名詞片語，再用 rather than 拉出鮮明對比。"
+            ],
+            "word_order_restore_zh": "抓主幹「倡議者堅持猶豫是刻意的」，後面就是解釋這份刻意代表什麼。"
+          },
+          "portable_examples": [
+            {
+              "en": "Critics called the fee intentional, a subtle way to push users toward annual plans.",
+              "zh": "批評者稱這筆費用是刻意的，一種把用戶推向年約方案的委婉手段。"
+            },
+            {
+              "en": "The delay felt intentional, a quiet pause before the team chose a safer route.",
+              "zh": "這個延遲感覺是有意為之，團隊在選出更安全路線前的一次冷靜停頓。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "sentence_idx": 1,
+          "prompt_zh": "許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。",
+          "scaffold_en": "___ that only about fifteen percent of shoppers ___.",
+          "answer_en": "Little do many executives realise that only about fifteen percent of shoppers actually feel safe letting software touch their cards.",
+          "key_chunks": [
+            "Little do many executives realise",
+            "actually feel safe letting software touch their cards"
+          ]
+        },
+        {
+          "sentence_idx": 5,
+          "prompt_zh": "每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。",
+          "scaffold_en": "___, but it also ___ who clicked approve once.",
+          "answer_en": "Not only does every mistake erase hard-won trust, but it also shifts legal blame onto the customer who clicked approve once.",
+          "key_chunks": [
+            "Not only does every mistake erase hard-won trust",
+            "shifts legal blame onto the customer"
+          ]
+        },
+        {
+          "sentence_idx": 16,
+          "prompt_zh": "在有人發明出能真正賠回一整個毀掉週末的「道歉演算法」之前，大多數消費者顯然還是樂意留一隻手按住錢包。",
+          "scaffold_en": null,
+          "answer_en": "Until someone invents an apology algorithm that actually refunds a ruined weekend, most shoppers appear happy to keep one hand on the wallet.",
+          "key_chunks": [
+            "refunds a ruined weekend",
+            "keep one hand on the wallet"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q_id": "Q1",
+          "question": "TRUE / FALSE / NOT GIVEN: Most shoppers surveyed in late 2026 felt comfortable letting AI agents complete payments automatically.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_sentence_idx": 1,
+          "evidence_quote": "only about fifteen percent of shoppers actually feel safe letting software touch their cards."
+        },
+        {
+          "q_id": "Q2",
+          "question": "According to the passage, what happens when companies force human confirmation at every step?",
+          "options": [
+            "Legal blame shifts completely to the airline.",
+            "Investors immediately fund more automation.",
+            "Risk stays lower, but the seamless experience disappears.",
+            "Shoppers stop comparing prices online."
+          ],
+          "answerIndex": 2,
+          "evidence_sentence_idx": 6,
+          "evidence_quote": "Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell."
+        },
+        {
+          "q_id": "Q3",
+          "question": "How do privacy advocates interpret consumer hesitation?",
+          "options": [
+            "As proof that people dislike all software updates.",
+            "As a deliberate, healthy brake on blind delegation.",
+            "As a temporary problem caused by slow internet.",
+            "As evidence that chatbots need faster checkout buttons."
+          ],
+          "answerIndex": 1,
+          "evidence_sentence_idx": 8,
+          "evidence_quote": "Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology."
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果今天有 AI 可以幫你自動搶票或自動買日用品，你願意讓它直接刷卡嗎？原因是什麼？",
+      "read_to_speak_anti_literal_zh": "想表達「風險太高、我不敢」別只說 too dangerous, I dare not；用 I'd rather keep one hand on the wallet 或 point out legal blame shifts to the user，語氣立刻從學生英文拉到評論等級。",
+      "read_to_speak_starter": "I would let AI [可以接受的事], but not [絕對不想交給 AI 的事], because [擔心的責任或風險].",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "Let it compare flights for me, sure. Just don't give it my card until I click yes myself.",
+          "zh": "讓它幫我比價機票當然可以，但沒經過我自己按同意前，別碰我的卡。",
+          "moves": [
+            "限定允許",
+            "劃清底線"
+          ]
+        },
+        "exam": {
+          "en": "While automated checkout promises remarkable speed, consumers are right to keep one hand on the wallet. When errors carry real financial consequences, blind delegation simply shifts risk onto buyers without offering genuine accountability.",
+          "zh": "雖然自動結帳承諾了驚人的速度，但消費者保持戒心其實十分合理。當錯誤牽涉實際財務後果時，盲目授權只是在缺乏真正問責機制下，把風險轉嫁給買家。",
+          "moves": [
+            "讓步",
+            "核心立場",
+            "責任機制"
+          ],
+          "used_collocations": [
+            "keep one hand on the wallet",
+            "blind delegation"
+          ]
+        }
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Across retail and travel in late 2026, companies raced to deploy agentic AI designed to compare prices, select options, and pay automatically. Little do many executives realise that only about fifteen percent of shoppers actually feel safe letting software touch their cards. The gap exposes a forced choice between speed that delights investors and control that protects ordinary buyers. Supporters argue that autonomous purchasing saves hours of tedious checkout clicks and catches flash discounts faster than any human. Yet when an AI buys the wrong non-refundable flight, no chatbot wants to absorb the loss or renegotiate with a stubborn airline desk. Not only does every mistake erase hard-won trust, but it also shifts legal blame onto the customer who clicked approve once. Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell. Removing that friction altogether makes investors cheer while leaving shoppers to police accidental charges on their own statements. Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology. In other words, there is no neat middle lane: either software spends independently and gambles with accountability, or humans stay in charge and wait in line. Regulators in several countries have already struggled to write liability rules that cover purchases made without a clear human signature at the register. Banks often point consumers back to the software vendor, while vendors remind buyers that automated permissions were technically switched on inside the user's own profile. Rarely has a convenience feature looked so impressive in a demo yet felt so unsettling once real rent money sits behind the button. Even enthusiastic early adopters who love smart calendars tend to draw a sharp boundary the moment a tool asks to store an open payment token. Surveys suggest that buyers happily let software draft comparisons, summarise reviews, or watch price drops overnight, yet they still insist on pressing the final payment button themselves. That small pause at checkout reflects a broader truth: convenience matters right up until someone has to pay for a mistake they never consciously approved. Until someone invents an apology algorithm that actually refunds a ruined weekend, most shoppers appear happy to keep one hand on the wallet.",
+          "zh": "2026 年底，零售與旅遊業者紛紛搶著導入「代理式 AI」，讓系統自動完成比價、挑方案甚至直接結帳。許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。這個落差把業者逼進一場零和選擇：要嘛追求讓投資人滿意的速度，要嘛守住一般買家需要的掌控權。支持者認為，自主下單能省下大把繁瑣的結帳操作，搶限時折扣的速度也遠勝真人。然而，一旦 AI 買錯不可退的機票，沒有哪個聊天機器人會替你吸收虧損，或去跟硬碰硬的航空櫃檯重新協商。每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。如果每一步都要求真人確認，雖然風險變低，卻也悄悄扼殺了企業主打賣點的「無縫體驗」。反之，把確認關卡徹底拿掉，固然讓投資人鼓掌，卻讓消費者得自己盯緊帳單、處理莫名其妙的扣款。隱私倡議者強調，民眾的猶豫其實是有意為之——那是對盲目授權的健康煞車，而不是單純抗拒新科技。換言之，根本不存在漂亮的折衷方案：要嘛交給軟體自動花錢、一起承擔責任真空，要嘛由人親手把關、繼續慢一點。多個國家的監管單位至今仍傷透腦筋，不知該如何訂出明確規範，去界定「沒有真人親自確認」的交易究竟由誰負責。遇到爭議時，銀行常把消費者推給軟體商，而軟體商則反過來提醒用戶：自動授權可是你自己在帳號設定裡打開的。很少有便利功能在發表會簡報上看起來如此驚豔，但只要按鈕背後連動的是你下個月的房租錢，用起來卻讓人如此心驚。就連平常最愛試用智慧行事曆的科技擁護者，只要某個工具要求綁定可隨時扣款的付款權限，往往也會立刻劃清界線。調查顯示，買家很樂意讓軟體幫忙整理比較、摘要評價或半夜盯著降價，但最後那一下「確認付款」，多數人還是堅持要自己按。結帳前那個短短的停頓點出了一個現實：大家都愛方便，但前提是不用自己替一個「沒親手點頭的錯誤」買單。在有人發明出能真正賠回一整個毀掉週末的「道歉演算法」之前，大多數消費者顯然還是樂意留一隻手按住錢包。"
+        }
+      ],
+      "word_count": 378,
+      "vocab_glossary": [
+        {
+          "t": "",
+          "l": "agentic AI",
+          "pos": "",
+          "zh": "可自主執行任務的代理式 AI",
+          "hl": 1
+        },
+        {
+          "t": "",
+          "l": "tedious",
+          "pos": "",
+          "zh": "繁瑣無聊的結帳點擊",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2026-12-31": [
+      {
+        "grammar_id": "G26",
+        "logic_zh": "同位語（N, a + adj. + N）用逗號直接給名詞貼標籤，省掉多餘的 it was，避免逗號黏連；同位語子句則用 The fact [that + 完整子句] 把整件事打包成單數主詞，才能接主要動詞。",
+        "mnemonic_zh": "逗號貼標籤，事實 that 打包",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 2
+          },
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 4
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 1
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "CREST-H, it was a major clinical trial, tested that old assumption.",
+            "error_span": "it was a major clinical trial",
+            "correct_en": "CREST-H, a major clinical trial, tested that old assumption.",
+            "why_zh": "英文不能只靠逗號連接兩句完整句子（逗號黏連）；把多餘的 it was 拿掉，直接用名詞片語作同位語貼在 CREST-H 後面才正確。"
+          },
+          {
+            "type": "choose",
+            "stem_en": "___ the surgery restored blood flow did not improve memory scores.",
+            "options": [
+              "Because",
+              "Although",
+              "The fact that",
+              "Which"
+            ],
+            "answerIndex": 2,
+            "why_zh": "主要動詞是 did not improve，前面必須是一個單數名詞主詞；Because 與 Although 是副詞連接詞無法當主詞，只有 The fact that 能打包整個子句。"
+          }
+        ]
+      },
+      {
+        "grammar_id": "G22",
+        "logic_zh": "當否定或準否定副詞（Little / Rarely / Not only）移到句首強調時，英文會強制啟動「疑問句語序倒裝」：把助動詞 do/does/did 或 be 動詞搬到主詞前面，語氣立刻比平鋪直敘更有評論張力。",
+        "mnemonic_zh": "否定放句首，助動跳前面",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 5
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Little many executives realise that shoppers dislike automatic checkout.",
+            "error_span": "Little many executives realise",
+            "correct_en": "Little do many executives realise that shoppers dislike automatic checkout.",
+            "why_zh": "否定副詞 Little 提前到句首時，必須補上助動詞 do 放在主詞 many executives 前面形成倒裝，不能維持一般直述句語序。"
+          },
+          {
+            "type": "choose",
+            "stem_en": "Not only ___ trust, but it also shifts legal blame onto the buyer.",
+            "options": [
+              "every mistake erases",
+              "erases every mistake",
+              "every mistake does erase",
+              "does every mistake erase"
+            ],
+            "answerIndex": 3,
+            "why_zh": "Not only 放句首只倒裝緊接的第一個子句（does + 主詞 + 原形 V），後面的 but also 子句維持正常直述語序即可。"
+          }
+        ]
+      },
+      {
+        "grammar_id": "G17",
+        "logic_zh": "英文喜歡把一個「行為」直接包裝成主詞，用動名詞片語 V-ing 開頭並視為單數；這樣比寫 If you trust... 這種條件句更精煉，也是多益與雅思寫作提升分析感的常見骨架。",
+        "mnemonic_zh": "行為當主詞，V-ing 配單數",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 6
+          },
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 0
+          }
+        ],
+        "items": [
+          {
+            "type": "choose",
+            "stem_en": "___ human confirmation at every step keeps financial risk lower.",
+            "options": [
+              "Forcing",
+              "Forced",
+              "Force",
+              "Forces"
+            ],
+            "answerIndex": 0,
+            "why_zh": "主要動詞是 keeps，句首缺一個單數名詞主詞；主動動作「強迫真人確認」須用動名詞 Forcing 當主詞，不能用原形動詞 Force。"
+          },
+          {
+            "type": "fix",
+            "wrong_en": "Removing those safety checks make shoppers nervous about hidden fees.",
+            "error_span": "make",
+            "correct_en": "Removing those safety checks makes shoppers nervous about hidden fees.",
+            "why_zh": "不要被 checks 這個複數名詞騙了！真正的主詞是整件事「Removing those safety checks」，動名詞主詞視為單數，動詞要加 s 用 makes。"
+          }
+        ]
+      },
+      {
+        "grammar_id": "G03",
+        "logic_zh": "完成式是用來標記「兩個時間點之間的先後關係」：錨點在過去（By the time + 過去式 / tapped），更早發生的動作就要退一階用 had + p.p.，幫聽者瞬間理清誰先誰後。",
+        "mnemonic_zh": "過去的過去，had 加 p.p.",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 6
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 1
+          }
+        ],
+        "items": [
+          {
+            "type": "choose",
+            "stem_en": "By the time Caleb tapped the hidden panel, the fan ___ already shut off twice.",
+            "options": [
+              "has",
+              "had",
+              "was",
+              "did"
+            ],
+            "answerIndex": 1,
+            "why_zh": "基準點 tapped 是過去式，電風扇關兩次發生在更早之前，屬於「過去的過去」，必須搭配過去完成式 had + p.p.。"
+          },
+          {
+            "type": "fix",
+            "wrong_en": "When I reached the counter, the host already cancelled our table.",
+            "error_span": "already cancelled",
+            "correct_en": "When I reached the counter, the host had already cancelled our table.",
+            "why_zh": "在正式測驗與寫作裡，reached 是過去時間錨點，更早發生的「取消訂位」須補上 had 形成 had already cancelled，時間軸才會精準。"
+          }
+        ]
+      }
+    ]
+  }
+}

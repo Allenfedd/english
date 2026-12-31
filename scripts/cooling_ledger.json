@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T02:26:10.980Z",
+  "lastUpdated": "2026-12-31T08:39:19.970Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -194,10 +194,39 @@
     "outlay",
     "instalment",
     "overdraft",
-    "backfill"
+    "backfill",
+    "reopen",
+    "absorb",
+    "delegation",
+    "quota",
+    "slosh"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Hands Off the Card: The Automation Trust Gap",
+        "topic_angle": "無標準答案的社會／倫理兩難（由 AI 動態生成具體鉤子）",
+        "topic_category": "social_dilemma",
+        "ending_variant": "dry_humor_open",
+        "tension_engine": "forced_choice",
+        "topic_hook": "2026 年底企業全力衝刺 Agentic AI 自動下單，但調查顯示只有約 15% 消費者願意把直接刷卡權交給 AI，效率與信任陷入零和拉鋸。",
+        "savedAt": "2026-12-31",
+        "grammar_ids": [
+          "G22"
+        ]
+      },
+      {
+        "topic": "Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+        "topic_angle": "反直覺科普與感官／認知機制（由 AI 動態生成具體鉤子）",
+        "topic_category": "science_curiosity",
+        "ending_variant": "botched_lesson",
+        "tension_engine": "counterintuitive_mechanism",
+        "topic_hook": "美國 CREST-H 臨床試驗推翻多年醫學直覺：替嚴重阻塞的頸動脈做手術疏通血流，認知分數卻沒有比單靠藥物更好。",
+        "savedAt": "2026-12-31",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
       {
         "topic": "Winners and Questions: The Growing Split Inside AI Infrastructure",
         "topic_angle": "",
@@ -480,6 +509,58 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
+        "topic_angle": "人際摩擦、友情界線與家庭互動（由 AI 動態生成具體鉤子）",
+        "topic_category": "everyday_social",
+        "ending_variant": "absurd_twist",
+        "tension_engine": "no_tension",
+        "topic_hook": "班加羅爾一個追求「隱形智慧家電」的家，爸媽為了極簡美感把開關全藏起來，青少年回家想插個充電器卻像玩密室逃脫，最後發現暖氣早已自動關掉。",
+        "accent_pair": "in_gb",
+        "setting_city": "Bengaluru",
+        "persona_dynamic": "職場爸媽（42–52歲）（傾向緩和氣氛） vs. 國高中生（15–18歲）（實事求是直說）",
+        "vibe": "",
+        "characters": [
+          "Nadia",
+          "Caleb"
+        ],
+        "regional_idioms": [
+          "touch base (en-IN)",
+          "at the earliest (en-IN)",
+          "take a call (en-IN)",
+          "circle back (en-IN)"
+        ],
+        "savedAt": "2026-12-31",
+        "grammar_ids": [
+          "G03"
+        ]
+      },
+      {
+        "topic": "Hidden Fees in Boston: When an AI Itinerary Hits Reality",
+        "topic_angle": "海外旅遊突發危機與現場攻防（由 AI 動態生成具體鉤子）",
+        "topic_category": "travel_crisis",
+        "ending_variant": "firm_boundary",
+        "tension_engine": "invisible_cost",
+        "topic_hook": "波士頓跨年旅遊現場，顧問照 AI 排的「省時神行程」訂了晚餐與接駁，卻撞見隱藏的 85 美元未報到罰金與提前截單規定，兩人最後禮貌劃清界線。",
+        "accent_pair": "gb_us",
+        "setting_city": "Boston",
+        "persona_dynamic": "在地美食饕客（28–38歲）（傾向緩和氣氛） vs. 常飛科技業顧問（33–42歲）（實事求是直說）",
+        "vibe": "",
+        "characters": [
+          "Gideon",
+          "Elena"
+        ],
+        "regional_idioms": [
+          "cut corners (en-US)",
+          "call it a day (en-US)",
+          "low-key (en-US)",
+          "on the same page (en-US)"
+        ],
+        "savedAt": "2026-12-31",
+        "grammar_ids": [
+          "G17"
+        ]
+      },
       {
         "topic": "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
         "topic_angle": "",
@@ -1166,6 +1247,29 @@
     ],
     "drama": [
       {
+        "topic": "Two Bottles, One Track: Hydration Rules in Manchester",
+        "topic_angle": "身體機制、耐力運動與飲食生理（由 AI 動態生成具體鉤子）",
+        "topic_category": "body_fitness",
+        "ending_variant": "unresolved_dilemma",
+        "tension_engine": "third_party_squeeze",
+        "topic_hook": "曼徹斯特高中長跑社賽前，社員為了照表防抽筋狂灌水，新教練卻改推「渴了再喝」，學長姐夾在隊友與規定之間兩邊不是人。",
+        "accent_pair": "gb_us",
+        "setting_city": "Manchester",
+        "persona_dynamic": "高中社團學長姐（17–18歲）（傾向緩和氣氛） vs. 國高中生（15–18歲）（實事求是直說）",
+        "vibe": "",
+        "characters": [],
+        "regional_idioms": [
+          "ring a bell (en-GB)",
+          "pop over (en-GB)",
+          "chuffed (en-GB)",
+          "take it on board (en-GB)"
+        ],
+        "savedAt": "2026-12-31",
+        "grammar_ids": [
+          "G26"
+        ]
+      },
+      {
         "topic": "Four Easy Splits in Portland: The Pay-Later Trap",
         "topic_angle": "",
         "topic_category": "",
@@ -1538,34 +1642,6 @@
   "grammarStats": {},
   "plannedQueue": [
     {
-      "unitId": "u_20261229_2",
-      "unitIdx": 1,
-      "r1Level": "B1",
-      "r2Level": "B2",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B2",
-      "grammarIds": [
-        "G26",
-        "G22",
-        "G17",
-        "G03"
-      ],
-      "dramaDomain": "slang",
-      "l1AccentId": "gb_us",
-      "l2AccentId": "in_gb",
-      "dramaAccentId": "gb_us",
-      "recycleWords": [
-        "thermostat",
-        "backlog",
-        "spontaneous",
-        "deliverable",
-        "bundle",
-        "transparent",
-        "blunt"
-      ]
-    },
-    {
       "unitId": "u_20261229_3",
       "unitIdx": 2,
       "r1Level": "B1",
@@ -1795,6 +1871,12 @@
     "appraise": "正式",
     "provenance": "正式",
     "premium": "通用",
-    "workaround": "口語"
+    "workaround": "口語",
+    "sprawling": "通用",
+    "scrutiny": "正式",
+    "outlay": "正式",
+    "instalment": "通用",
+    "overdraft": "通用",
+    "backfill": "正式"
   }
 }
