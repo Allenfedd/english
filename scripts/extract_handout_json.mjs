@@ -45,6 +45,57 @@ function inferMeta(baseName, data) {
   };
 }
 
+function validateSpeakingSchema(baseName, data) {
+  const issues = [];
+  const rules = data?.pronunciationLab?.rules;
+  if (Array.isArray(rules)) {
+    rules.forEach((r, i) => {
+      if (!r || !r.name || !r.explanation || !r.example) {
+        issues.push(`pronunciationLab.rules[${i}] 缺少 name/explanation/example（易變空白）`);
+      }
+    });
+  }
+  const radar = data?.accentRadar;
+  if (Array.isArray(radar)) {
+    radar.forEach((item, i) => {
+      const hasArr = Array.isArray(item?.accents) && item.accents.length > 0;
+      const hasFlat = ['us', 'uk', 'au', 'nz', 'ie'].some(k => Boolean(item?.[k]));
+      if (!hasArr && !hasFlat) {
+        issues.push(`accentRadar[${i}] 的 accents 須為陣列 [{ code, label, note }] 或頂層 us/uk/au/nz/ie`);
+      }
+    });
+  }
+  const app = data?.appendix || {};
+  if (Array.isArray(app.quickDrills)) {
+    app.quickDrills.forEach((q, i) => {
+      if (!q || typeof q !== 'object' || !q.zh || !q.en) {
+        issues.push(`appendix.quickDrills[${i}] 須為物件 { zh, en, hint? }`);
+      }
+    });
+  }
+  if (Array.isArray(app.rapidReplies)) {
+    app.rapidReplies.forEach((r, i) => {
+      if (!r || typeof r !== 'object' || !r.prompt_en || !r.reply_en) {
+        issues.push(`appendix.rapidReplies[${i}] 缺少 prompt_en 或 reply_en`);
+      }
+    });
+  }
+  if (Array.isArray(app.qaBank)) {
+    app.qaBank.forEach((q, i) => {
+      if (!q || typeof q !== 'object' || !q.question || !q.dailySample || !q.examSample) {
+        issues.push(`appendix.qaBank[${i}] 缺少 question/dailySample/examSample`);
+      }
+    });
+  }
+  if (app.ieltsNotes && !Array.isArray(app.ieltsNotes) && typeof app.ieltsNotes !== 'string') {
+    issues.push('appendix.ieltsNotes 須為字串陣列（物件會被 JSON.stringify 印出）');
+  }
+  if (issues.length) {
+    console.warn(`[SCHEMA WARN] ${baseName}.json:\n  - ${issues.join('\n  - ')}`);
+  }
+  return issues;
+}
+
 function main() {
   if (!fs.existsSync(HANDOUT_DIR)) {
     console.error(`Missing directory: ${HANDOUT_DIR}`);
@@ -76,10 +127,15 @@ function main() {
     .reverse();
 
   const items = [];
+  let schemaIssueCount = 0;
   for (const jf of jsonFiles) {
     const baseName = jf.replace(/\.json$/i, '');
     const data = JSON.parse(fs.readFileSync(path.join(HANDOUT_DIR, jf), 'utf8'));
-    items.push(inferMeta(baseName, data));
+    const meta = inferMeta(baseName, data);
+    if (meta.kind === 'speaking') {
+      schemaIssueCount += validateSpeakingSchema(baseName, data).length;
+    }
+    items.push(meta);
   }
 
   // Sort newest date first, then rw before speaking, then filename
@@ -96,7 +152,7 @@ function main() {
     items
   };
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  console.log(`Extracted ${extractedCount} JSON file(s). Indexed ${items.length} handout(s) -> ${MANIFEST_PATH}`);
+  console.log(`Extracted ${extractedCount} JSON file(s). Indexed ${items.length} handout(s) -> ${MANIFEST_PATH}${schemaIssueCount ? ` (${schemaIssueCount} schema warning(s))` : ''}`);
 }
 
 main();

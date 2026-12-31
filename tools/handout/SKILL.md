@@ -137,7 +137,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `reading`: **分篇巢狀陣列**（務必符合模板結構，勿扁平化）：每篇為 `{ "title": "篇名", "items": [ { "q", "options", "answer", "evidence", "evidenceRefs"（週末跨篇選填）, "explain", "distractorRationale"（週末／易錯題建議：`[{ "option_idx": 0, "why_tempting_zh": "偷換主詞／過度推論／數字對象錯置…" }]`） }, ... ] }`，完整保留每篇精讀全部閱讀理解題（含 MC、TFNG、MATCH_HEADING 與跨篇題）
 
 > **TEACHING-SENTENCE SAFETY（講義二次生成必守）**：講義內的 `formula`、`examSample` 與 `grammar` 題庫僅使用標準無爭議句型與通用結構（留意時間片語×時態相配）；口語／地區用法須註明標記；禁止使用「考試最愛考／高分必備／出現頻率最高／必考」等無法查證的說法，改用「常見考點」「易混淆陷阱」。**不確定就換常見句**：只要某個搭配或句型有一點不確定是否自然，一律改用最確定、最常見的表達，寧可平實也絕不硬炫技。
-> **交付前母語審稿 4 檢（強制自檢）**：① 所有標 `✗` 的錯句確認**真的錯**（純語氣／正式度差異改標 `≈`）；② 所有選擇題逐項代回空格確認**只有 1 個唯一正解**（無雙解）；③ 所有時間片語 × 時態（`by the time` / `since` / `ago` / `already`）逐句核對無矛盾；④ 所有 `colloc`、`safeReply`、`upgradeReply`、`registerShifts` 確認為母語者真實高頻說法，非中文硬譯。
+> **交付前母語審稿 8 檢（強制自檢）**：① 所有標 `✗` 的錯句確認**真的錯**（純語氣／正式度差異改標 `≈`）；② 所有選擇題逐項代回空格確認**只有 1 個唯一正解**（無雙解）；③ 所有時間片語 × 時態（`by the time` / `since` / `ago` / `already`）逐句核對無矛盾；④ 所有 `colloc`、`safeReply`、`upgradeReply`、`registerShifts` 確認為母語者真實高頻說法，非中文硬譯；⑤ `pronunciationLab`／`accentRadar` 引用的單字與說話者必須實際存在於對應台詞，且音標須標明 `(US)`／`(UK)`／`(IN)`（避免混用或把弱化短音 `/ə/` 誤寫成長母音）；⑥ `stepNotes` 寫「X 字」須實數單字，`Step 3` 若約 40–50 字須註明為「15–22 秒核心骨幹（講滿 60 秒再補細節）」；⑦ `quickDrills` 中英文須一對一對齊（不漏譯主要資訊），`rapidReplies` 回覆須接得上提問句型（是非問句不可突兀接 `Fair point`）；⑧ `pauseMark` 須完整對應原句連續詞串，不可跳字漏截。
 
 -----
 
@@ -221,7 +221,9 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## PART 05｜`followUpDrills` ＋ `registerShifts`（追問接招 ＋ 語氣切換實戰）
 
-  > 新版口說講義將原 `pronunciationLab` / `accentRadar` 升級為更貼近紙本實戰的兩塊練習（模板仍向下相容舊資料的 `pronunciationLab` / `accentRadar`；逐句連音提示直接保留於 `lines[].phonetic` 與 `pauseMark` 即可）：
+  > 新版口說講義將原 `pronunciationLab` / `accentRadar` 升級為更貼近紙本實戰的兩塊練習（**預設必出 `followUpDrills` ＋ `registerShifts`，勿退回舊版除非使用者指定**；逐句連音提示保留於 `lines[].phonetic` 與 `pauseMark` 即可）。若確實需要輸出舊版相容欄位，鍵名必須嚴格對齊模板：
+  > - `pronunciationLab.rules[]`: `{ name, type, explanation, pattern, example, phonetic, tip }`（**禁寫成** `title`/`en`/`note`）
+  > - `accentRadar[]`: `{ expression, focus, trap, accents: [{ code, label, note }] }`（`accents` 須為陣列，**禁寫成** `{ UK, US, IN }` 物件；或改用頂層小寫 `us`/`uk`/`au`/`nz`/`ie` 字串）
   - `followUpDrills`: **至少 3 組「對方追問／刁難接招」**，針對今日短劇與精聽情境模擬最容易卡住的追問，每組必填：
       - `context`: 簡短情境標籤（如 `"被要求通融"`、`"被質疑可行性"`）
       - `pushback_en`: 對方丟球／追問的英文句
@@ -243,7 +245,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `qaBank`: **至少 4 題**延伸口說快問快答（結合今日主題與多益／雅思口說題型），每題必填：
       - `question`, `angle`（思考框架）, `starter`（起手式）, `dailySample`（自然好唸的日常口語完整示範，不限等級）, `examSample`（TOEIC／IELTS 考試升級示範，亮點加 `<mark>...</mark>`）, `avoid`（使用提醒）
   - `listeningQuiz`（**來源含 `toeic_questions` 或週末 `sets[].questions` 時必收，零遺漏**）：完整收錄精聽／長聽力理解題 `[{ "source": "精聽 L1" | "週末長獨白", "q", "options", "answer", "evidence", "explain" }]`，方便週末直接餵給 NotebookLM 週考（避免只考閱讀不考聽力）。
-  - `ieltsNotes`（來源含 `ielts_notes` 時必收，選填）：保留精聽／長獨白的雅思題型與應考補充（陣列或物件字串摘要）。
+  - `ieltsNotes`（來源含 `ielts_notes` 時必收，選填）：保留精聽／長獨白的雅思題型與應考補充（**必須為字串陣列 `string[]`**，禁寫成 `{ heading, bullets }` 物件，否則模板會印出原始 JSON）。
   - `paraphraseMap`（週末長獨白強烈建議，4–6 列）：「**音檔原話 → 題幹改寫**」同義替換定位表 `[{ "audioQuote": "...", "questionParaphrase": "...", "trapType": "...", "note": "..." }]`。
 
 -----
@@ -577,21 +579,38 @@ def run_speaking_gate(
             if not isinstance(rs, dict) or not rs.get("intent") or not rs.get("casual") or not rs.get("workplace") or not rs.get("exam"):
                 errors.append(f"registerShifts[{ri}] 缺少 intent/casual/workplace/exam")
     else:
-        if len(data.get("pronunciationLab", {}).get("rules", [])) < 3:
+        rules = data.get("pronunciationLab", {}).get("rules", [])
+        if len(rules) < 3:
             errors.append("發音實驗室音變規則少於 3 條")
-        if len(data.get("accentRadar", [])) < 3:
+        for rli, rl in enumerate(rules, 1):
+            if not isinstance(rl, dict) or not rl.get("name") or not rl.get("explanation") or not rl.get("example"):
+                errors.append(f"pronunciationLab.rules[{rli}] 缺少 name/explanation/example")
+        radars = data.get("accentRadar", [])
+        if len(radars) < 3:
             errors.append("口音雷達少於 3 組")
+        for rdi, rd in enumerate(radars, 1):
+            has_arr = isinstance(rd, dict) and isinstance(rd.get("accents"), list) and len(rd.get("accents")) > 0
+            has_flat = isinstance(rd, dict) and any(rd.get(k) for k in ("us", "uk", "au", "nz", "ie"))
+            if not (has_arr or has_flat):
+                errors.append(f"accentRadar[{rdi}] 的 accents 須為陣列或頂層 us/uk/au/nz/ie")
     app = data.get("appendix", {})
-    if len(app.get("quickDrills", [])) < 5:
+    qds = app.get("quickDrills", [])
+    if len(qds) < 5:
         errors.append("附錄 3 秒中翻英開口暖身少於 5 題")
+    for qdi, qd in enumerate(qds, 1):
+        if not isinstance(qd, dict) or not qd.get("zh") or not qd.get("en"):
+            errors.append(f"appendix.quickDrills[{qdi}] 須為物件且含 zh/en")
     if len(app.get("shadowingChecklist", [])) < 4:
         errors.append("附錄三輪跟讀檢核點 shadowingChecklist 少於 4 項")
     qa = app.get("qaBank", [])
     if len(qa) < 4:
         errors.append("附錄延伸口說題庫少於 4 題")
     for qi, q in enumerate(qa, 1):
-        if not q.get("dailySample") or not q.get("examSample"):
-            errors.append(f"附錄快問快答 #{qi} 缺少 dailySample 或 examSample")
+        if not isinstance(q, dict) or not q.get("question") or not q.get("dailySample") or not q.get("examSample"):
+            errors.append(f"附錄快問快答 #{qi} 缺少 question/dailySample/examSample")
+    inotes = app.get("ieltsNotes")
+    if inotes is not None and not isinstance(inotes, list) and not isinstance(inotes, str):
+        errors.append("appendix.ieltsNotes 須為字串陣列（不可為物件）")
     l_quiz = app.get("listeningQuiz") or []
     if expected_listening_q_n > 0 and len(l_quiz) < expected_listening_q_n:
         errors.append(f"附錄聽力理解題不足：{len(l_quiz)} < {expected_listening_q_n}（須收錄原檔 toeic_questions / sets[].questions）")
