@@ -154,18 +154,18 @@
       "name": "動名詞片語當主詞與名詞化",
       "tier": "★必學",
       "level": "B1–B2",
-      "formula": "[V-ing + (O)] + V(單數) ...",
-      "core": "把一個<strong>「動作或整件事」</strong>用 <code>V-ing</code> 打包成<strong>單數名詞主詞</strong>，讓句子更緊湊俐落。",
+      "formula": "[V-ing + (O)] + V(單數)｜抽象名詞片語",
+      "core": "把一個<strong>「動作或整件事」</strong>打包成<strong>名詞</strong>（<code>V-ing</code> 或抽象名詞），讓句子更緊湊俐落。",
       "coreBullets": [
-        "<b>└ 動名詞當主詞（日常最常見）</b>：<code>V-ing + 單數動詞</code> → <i>Getting up early helps me focus.</i> / <i>Checking twice saves time.</i>",
-        "<b>└ 動名詞帶受詞當主詞</b>：<code>[V-ing + 複數名詞] + 單數動詞</code> → <i>Removing those checks <b>makes</b> shoppers nervous.</i>（看行為本身，不看 checks！）",
-        "<b>└ 動詞名詞化（評論／新聞常用）</b>：用抽象名詞取代冗長子句 → <i>blind delegation</i>（取代 delegating blindly without checking）"
+        "<b>└ 動名詞當主詞（日常最常見）</b>：<code>V-ing + 單數動詞</code> → <i>Getting up early <b>helps</b> me focus.</i> / <i>Checking twice <b>saves</b> time.</i>",
+        "<b>└ 動名詞帶受詞當主詞</b>：<code>[V-ing + O（易錯：複數名詞）] + 單數 V</code> → <i>Removing those checks <b>makes</b> shoppers nervous.</i>（看行為本身，不看 checks！）",
+        "<b>└ 動詞名詞化（評論／新聞常用）</b>：用抽象名詞取代冗長寫法 → <i><b>Blind delegation</b> creates new risks.</i>（取代 delegating blindly）"
       ],
       "whenToUse": "想把 If you do X, it causes Y 壓縮成 Doing X causes Y，讓觀點更直接有力時。",
       "formulas": [
-        "V-ing + 單數 V（如 keeps / makes / saves）",
-        "[V-ing + O(複數名詞)] + 單數 V",
-        "名詞化片語（如 autonomous purchasing / blind delegation）"
+        "V-ing + 單數 V（如 helps / saves / makes）",
+        "[V-ing + O（易錯：複數名詞）] + 單數 V",
+        "名詞化片語（如 blind delegation）"
       ],
       "forms": [
         {
