@@ -297,6 +297,12 @@ code{font:600 .83em/1.4 var(--mono);background:var(--code-bg);color:var(--code-i
 .sub-head span{color:var(--muted);font-weight:500;font-size:.8rem}
 
 /* X-Ray 拆解卡片（垂直 3 步階梯升級＋差異反白＋淡色提示） */
+.para-xray-details{margin:-4px 0 14px;padding:0;border-left:2px solid var(--blue-line);padding-left:10px}
+.para-xray-details>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:999px;padding:3px 11px;margin:2px 0 6px;user-select:none;transition:all .15s}
+.para-xray-details>summary::-webkit-details-marker{display:none}
+.para-xray-details>summary:hover{border-color:var(--blue)}
+.para-xray-details[open]>summary{background:var(--surface-2);color:var(--ink)}
+.para-xray-body{padding-top:4px}
 .xray-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 7px 7px 0;padding:12px 15px;margin:0 0 11px;font-size:.84rem;line-height:1.65}
 .xray-quote{font-size:.94rem;font-weight:700;color:var(--ink);margin:0 0 8px;font-style:italic}
 .xray-grid{display:grid;grid-template-columns:1fr;gap:5px}
@@ -915,75 +921,8 @@ const readingHtml = readingTabsHtml + map(readingArr, (r, ri) => {
     ? r.documents.some(doc => checkHasSentences(doc && doc.paragraphs))
     : checkHasSentences(r.paragraphs);
 
-  const renderParagraphs = hasDocs
-    ? map(r.documents, (doc, di) => `<div class="doc-block">
-        <div class="doc-label">Document ${di + 1}${doc.label ? `｜${doc.label}` : ''}</div>
-        ${map(doc.paragraphs, (p, pi) => {
-          if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>`;
-          const sentsHtml = map(p.sentences, s => {
-            const coreSet = new Set(s.core_idx || []);
-            const chunksHtml = (s.chunks || []).map((ch, ci) => {
-              const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
-              const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
-              return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
-            }).join(' ');
-            return `<span class="p-sent">${chunksHtml}</span>`;
-          });
-          return `<p class="passage-p" lang="en"><span class="p-badge">${p.p_id || `p${pi+1}`}</span>${sentsHtml || highlightChunkText(p.en || '', blockerPatterns)}</p>`;
-        })}
-      </div>`)
-    : map(r.paragraphs, (p, pi) => {
-        if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>`;
-        const sentsHtml = map(p.sentences, s => {
-          const coreSet = new Set(s.core_idx || []);
-          const chunksHtml = (s.chunks || []).map((ch, ci) => {
-            const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
-            const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
-            return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
-          }).join(' ');
-          return `<span class="p-sent">${chunksHtml}</span>`;
-        });
-        return `<p class="passage-p" lang="en"><span class="p-badge">${p.p_id || `p${pi+1}`}</span>${sentsHtml}</p>`;
-      });
-
-  const zhFoldHtml = hasDocs
-    ? map(r.documents, (doc, di) => map(doc.paragraphs, (p, pi) => p && typeof p === 'object' && p.zh ? `<div class="zh-fold-item"><b>Doc ${di+1} ${p.p_id || `p${pi+1}`}</b>${p.zh}</div>` : ''))
-    : map(r.paragraphs, (p, pi) =>
-        `<div class="zh-fold-item"><b>${p.p_id || `p${pi+1}`}</b>${p.zh || ''}</div>`
-      );
-
-  const blockerPanelHtml = hasBlockers
-    ? `<div class="blocker-panel">
-        <div class="blocker-panel-head">🟣 隨文防卡詞彙（共 ${r.blockerGloss.length} 詞）<span>只認不背・不進單字卡・滑鼠移到正文紫色點底線也可直接看中譯</span></div>
-        <div class="blocker-grid">${map(r.blockerGloss, b => `<div class="blocker-card">
-          <div class="blocker-card-top">
-            <span class="blocker-word" lang="en">${esc(b.word || '')}</span>
-            <span class="blocker-meta">${esc(b.p || '')}${b.p && b.pos ? ' · ' : ''}${esc(b.pos || '')} ${b.cefr ? `<span class="blocker-cefr">${esc(b.cefr)}</span>` : ''}</span>
-          </div>
-          <div class="blocker-zh">${esc(b.zh || '')}</div>
-          ${b.why ? `<div class="blocker-why">${esc(b.why)}</div>` : ''}
-        </div>`)}</div>
-      </div>`
-    : '';
-
-  const passageWrap = `<div class="passage-wrap" id="pw-${ri}">
-    <div class="passage-bar">
-      <span class="passage-bar-title">精讀原文 <span style="font-weight:400;color:var(--subtle)">（預設純英文沉浸，可隨時開啟視讀輔助）</span></span>
-      <div class="passage-controls">
-        ${hasSightChunks ? `<button class="p-btn sight-toggle" data-target="pw-${ri}" type="button">視讀斷句：關</button>` : ''}
-        ${hasBlockers ? `<button class="p-btn blocker-toggle" data-target="pw-${ri}" type="button">防卡詞彙：關</button>` : ''}
-        <button class="p-btn zh-toggle" data-target="pw-${ri}" type="button">整段中譯：收合</button>
-      </div>
-    </div>
-    <div class="sight-legend">視讀模式已開啟：<b>底線加粗＝核心主幹（主詞＋動詞）</b>，淺色＝修飾語，<span style="color:var(--accent);font-weight:700">/</span>＝意群斷句點。</div>
-    <div class="passage-box">${renderParagraphs}</div>
-    ${blockerPanelHtml}
-    ${zhFoldHtml ? `<div class="zh-fold">${zhFoldHtml}</div>` : ''}
-  </div>`;
-
-  const xrayHtml = Array.isArray(r.xray) && r.xray.length
-    ? `<div class="sub-head">長難句拆解 <span>（視讀拆解・3 步升級・常見誤用・延伸仿寫）</span></div>
-       ${map(r.xray, (x, xi) => {
+  const xrayList = Array.isArray(r.xray) ? r.xray : [];
+  const xrayCards = xrayList.map((x, xi) => {
          const stepsArr = Array.isArray(x.steps) ? x.steps : [];
          const stepNotesArr = Array.isArray(x.stepNotes) ? x.stepNotes : [];
          const upArr = Array.isArray(x.upgradeSteps) ? x.upgradeSteps : [];
@@ -1065,7 +1004,114 @@ const readingHtml = readingTabsHtml + map(readingArr, (r, ri) => {
            </div>
            ${Array.isArray(x.examples) && x.examples.length ? `${hasRoleBlocks ? `<div class="xr-sec-lbl">④ 延伸仿寫（黃底＝套用的骨架）</div>` : ''}<div class="xray-egs">${map(x.examples, renderEx)}</div>` : ''}
          </div>`;
-       })}`
+  });
+
+  // 自動將 X-Ray 掛載到對應段落正下方（優先讀 p_id，無 p_id 時自動比對句首）
+  const normText = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const paraListForMatch = hasDocs
+    ? r.documents.flatMap((doc, di) => (doc.paragraphs || []).map((p, pi) => ({ key: `${di}:${(p && p.p_id) || `p${pi+1}`}`, pid: (p && p.p_id) || `p${pi+1}`, text: normText(typeof p === 'string' ? p : (Array.isArray(p.sentences) ? p.sentences.map(s => (s.chunks || []).join(' ')).join(' ') : (p.en || ''))) })))
+    : (r.paragraphs || []).map((p, pi) => ({ key: (p && p.p_id) || `p${pi+1}`, pid: (p && p.p_id) || `p${pi+1}`, text: normText(typeof p === 'string' ? p : (Array.isArray(p.sentences) ? p.sentences.map(s => (s.chunks || []).join(' ')).join(' ') : (p.en || ''))) }));
+  const inlineXrayMap = new Map();
+  const unmatchedXrayCards = [];
+  xrayList.forEach((x, xi) => {
+    let targetKey = null;
+    if (x.p_id) {
+      const hit = paraListForMatch.find(pm => pm.pid === x.p_id);
+      if (hit) targetKey = hit.key;
+    }
+    if (!targetKey && x.sentence) {
+      const probe = normText(x.sentence).slice(0, 32);
+      if (probe.length >= 10) {
+        const hit = paraListForMatch.find(pm => pm.text.includes(probe));
+        if (hit) targetKey = hit.key;
+      }
+    }
+    if (targetKey) {
+      if (!inlineXrayMap.has(targetKey)) inlineXrayMap.set(targetKey, []);
+      inlineXrayMap.get(targetKey).push(xrayCards[xi]);
+    } else {
+      unmatchedXrayCards.push(xrayCards[xi]);
+    }
+  });
+  const renderInlineXray = key => {
+    const list = inlineXrayMap.get(key);
+    if (!list || !list.length) return '';
+    return `<details class="para-xray-details"><summary>↳ 本段長難句拆解（${list.length}）</summary><div class="para-xray-body">${list.join('')}</div></details>`;
+  };
+
+  const renderParagraphs = hasDocs
+    ? map(r.documents, (doc, di) => `<div class="doc-block">
+        <div class="doc-label">Document ${di + 1}${doc.label ? `｜${doc.label}` : ''}</div>
+        ${map(doc.paragraphs, (p, pi) => {
+          const pid = (p && typeof p === 'object' && p.p_id) ? p.p_id : `p${pi+1}`;
+          const inlineBox = renderInlineXray(`${di}:${pid}`);
+          if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>${inlineBox}`;
+          const sentsHtml = map(p.sentences, s => {
+            const coreSet = new Set(s.core_idx || []);
+            const chunksHtml = (s.chunks || []).map((ch, ci) => {
+              const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
+              const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
+              return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
+            }).join(' ');
+            return `<span class="p-sent">${chunksHtml}</span>`;
+          });
+          return `<p class="passage-p" lang="en"><span class="p-badge">${pid}</span>${sentsHtml || highlightChunkText(p.en || '', blockerPatterns)}</p>${inlineBox}`;
+        })}
+      </div>`)
+    : map(r.paragraphs, (p, pi) => {
+        const pid = (p && typeof p === 'object' && p.p_id) ? p.p_id : `p${pi+1}`;
+        const inlineBox = renderInlineXray(pid);
+        if (typeof p === 'string') return `<p class="passage-p" lang="en"><span class="p-badge">p${pi + 1}</span>${highlightChunkText(p, blockerPatterns)}</p>${inlineBox}`;
+        const sentsHtml = map(p.sentences, s => {
+          const coreSet = new Set(s.core_idx || []);
+          const chunksHtml = (s.chunks || []).map((ch, ci) => {
+            const cls = coreSet.has(ci) ? 'c-core' : 'c-mod';
+            const sep = ci < s.chunks.length - 1 ? '<span class="chunk-sep">/</span>' : '';
+            return `<span class="${cls}">${highlightChunkText(ch, blockerPatterns)}</span>${sep}`;
+          }).join(' ');
+          return `<span class="p-sent">${chunksHtml}</span>`;
+        });
+        return `<p class="passage-p" lang="en"><span class="p-badge">${pid}</span>${sentsHtml}</p>${inlineBox}`;
+      });
+
+  const zhFoldHtml = hasDocs
+    ? map(r.documents, (doc, di) => map(doc.paragraphs, (p, pi) => p && typeof p === 'object' && p.zh ? `<div class="zh-fold-item"><b>Doc ${di+1} ${p.p_id || `p${pi+1}`}</b>${p.zh}</div>` : ''))
+    : map(r.paragraphs, (p, pi) =>
+        `<div class="zh-fold-item"><b>${p.p_id || `p${pi+1}`}</b>${p.zh || ''}</div>`
+      );
+
+  const blockerPanelHtml = hasBlockers
+    ? `<div class="blocker-panel">
+        <div class="blocker-panel-head">🟣 隨文防卡詞彙（共 ${r.blockerGloss.length} 詞）<span>只認不背・不進單字卡・滑鼠移到正文紫色點底線也可直接看中譯</span></div>
+        <div class="blocker-grid">${map(r.blockerGloss, b => `<div class="blocker-card">
+          <div class="blocker-card-top">
+            <span class="blocker-word" lang="en">${esc(b.word || '')}</span>
+            <span class="blocker-meta">${esc(b.p || '')}${b.p && b.pos ? ' · ' : ''}${esc(b.pos || '')} ${b.cefr ? `<span class="blocker-cefr">${esc(b.cefr)}</span>` : ''}</span>
+          </div>
+          <div class="blocker-zh">${esc(b.zh || '')}</div>
+          ${b.why ? `<div class="blocker-why">${esc(b.why)}</div>` : ''}
+        </div>`)}</div>
+      </div>`
+    : '';
+
+  const passageWrap = `<div class="passage-wrap" id="pw-${ri}">
+    <div class="passage-bar">
+      <span class="passage-bar-title">精讀原文 <span style="font-weight:400;color:var(--subtle)">（預設純英文沉浸，可隨時開啟視讀輔助）</span></span>
+      <div class="passage-controls">
+        ${hasSightChunks ? `<button class="p-btn sight-toggle" data-target="pw-${ri}" type="button">視讀斷句：關</button>` : ''}
+        ${hasBlockers ? `<button class="p-btn blocker-toggle" data-target="pw-${ri}" type="button">防卡詞彙：關</button>` : ''}
+        <button class="p-btn zh-toggle" data-target="pw-${ri}" type="button">整段中譯：收合</button>
+      </div>
+    </div>
+    <div class="sight-legend">視讀模式已開啟：<b>底線加粗＝核心主幹（主詞＋動詞）</b>，淺色＝修飾語，<span style="color:var(--accent);font-weight:700">/</span>＝意群斷句點。</div>
+    <div class="passage-box">${renderParagraphs}</div>
+    ${blockerPanelHtml}
+    ${zhFoldHtml ? `<div class="zh-fold">${zhFoldHtml}</div>` : ''}
+  </div>`;
+
+  const xrayHtml = unmatchedXrayCards.length
+    ? `<div class="sub-head">長難句拆解 <span>（視讀拆解・3 步升級・常見誤用・延伸仿寫）</span></div>
+       ${unmatchedXrayCards.join('')}`
     : '';
 
   const recallHtml = Array.isArray(r.recallDrills) && r.recallDrills.length

@@ -39,8 +39,10 @@
       "formula": "S + keep/make/leave + O + OC (adj. / V-ing / V)",
       "core": "受詞補語（<code>OC</code>）＝緊跟在受詞後面，用來說明這個動作<strong>讓受詞變成什麼狀態、或正在做什麼</strong>。",
       "coreBullets": [
-        "<b>動作類（使役）</b>：<code>make / let / have + O + 原形 V</code>，直接表達「叫／讓某人做某事」。",
-        "<b>狀態類（持續／遺留）</b>：<code>keep / leave / find + O + V-ing / adj.</code>，說明受詞被維持在某種狀態。"
+        "<b>└ 形容詞（adj.）</b>：<code>keep / make / leave + O + adj.</code> → <i>Keep it simple.</i> / <i>Leaving the window open kept the kitchen cool.</i>",
+        "<b>└ 原形動詞（使役）</b>：<code>make / let / have + O + 原形 V</code> → <i>Let me know.</i> / <i>That made me rethink.</i>",
+        "<b>└ 不定詞（to V）</b>：<code>force / cause / ask + O + to V</code> → <i>She asked me to wait.</i>",
+        "<b>└ 分詞補語（用分詞 V-ing / p.p. 當受詞補語）</b>：<code>keep / leave / find + O + V-ing / p.p.</code> — <code>V-ing</code> 表主動進行（<i>Sorry to keep you waiting!</i> / <i>You left the water running!</i>）；<code>p.p.</code> 表被動狀態（<i>Keep me posted.</i> / <i>I found my phone cracked.</i>）。<small>（註：「受詞補語」看位置與功能，「分詞補語」看詞性；兩者為包含關係，分詞也能放在主詞補語如 <i>I feel excited</i>。）</small>"
       ],
       "whenToUse": "想一口氣交代「某件事造成了誰／什麼的狀態變化」，省掉又開一句 <code>because...</code> 或 <code>so that...</code> 時。",
       "formulas": [
@@ -363,8 +365,8 @@
           "title": "省 be 動詞的短評語塊",
           "punct": "常單獨成句或配逗號",
           "how": "<code>名詞 + p.p.</code> 或 <code>adj. + enough</code>，直接丟出結論",
-          "en": "<mark>Crisis sorted</mark>, I found the receipt inside my coat.",
-          "note": "輕鬆說「搞定、危機解除」，不用說 Crisis is sorted"
+          "en": "<mark>Crisis sorted</mark>—I found the receipt inside my coat.",
+          "note": "輕鬆口語常省掉 is，直接說「搞定、危機解除」（寫作若接完整句請用破折號 — 或句號，避免逗號黏連）"
         },
         {
           "label": "形式 3",
@@ -442,10 +444,10 @@
       "wrongRightPairs": [
         {
           "tag": "多補 be 動詞",
-          "ref": "形式 2｜固定口語短評語塊不加 is",
-          "wrong": "Crisis is sorted, I found the receipt inside my coat.",
-          "right": "Crisis sorted, I found the receipt inside my coat.",
-          "blindspot": "輕鬆口語說「搞定、危機解除」固定省去 be 動詞，直接丟出 Crisis sorted。"
+          "ref": "形式 2｜固定口語短評語塊省掉 is（語氣自然度）",
+          "wrong": "Crisis is sorted—I found the receipt inside my coat.",
+          "right": "Crisis sorted—I found the receipt inside my coat.",
+          "blindspot": "≈ 兩者文法皆對；但英式輕鬆口語說「搞定、危機解除」習慣省去 be 動詞，直接丟出 Crisis sorted（書面請用破折號 — 或句號，避免逗號黏連）。"
         },
         {
           "tag": "時態錯誤",
@@ -994,6 +996,7 @@
       ],
       "xray": [
         {
+          "p_id": "p1",
           "sentence": "In late December 2026, archaeologists working near the Diocese of Dendera in Egypt announced the discovery of an ancient mudbrick complex, a sprawling quarter built for everyday living and local services.",
           "formula": "S + announced the discovery of N, a + adj. + N + built for...",
           "trunk": "<b>Archaeologists announced the discovery of an ancient mudbrick complex.</b>",
@@ -1036,6 +1039,7 @@
           ]
         },
         {
+          "p_id": "p2",
           "sentence": "Storage areas stood beside simple residential rooms, a practical layout that blurred the line between work and worship.",
           "formula": "S + V + O, a + adj. + N + that + V...",
           "trunk": "<b>Storage areas stood beside simple residential rooms.</b>",
@@ -1075,8 +1079,9 @@
           ]
         },
         {
+          "p_id": "p3",
           "sentence": "The fact that ordinary service buildings survived so close to sacred ground forces historians to rethink how the town funded itself.",
-          "formula": "The fact that + S + V + forces O + to V.",
+          "formula": "The fact [that + S + V] + forces O + to V.",
           "trunk": "<b>The fact forces historians to rethink how the town funded itself.</b>",
           "blocks": [
             { "role": "主詞外殼", "text": "The fact", "tone": "core" },
@@ -1390,14 +1395,15 @@
       ],
       "xray": [
         {
+          "p_id": "p1",
           "sentence": "Hardware suppliers selling essential memory chips enjoyed surging demand from cloud builders racing to keep massive server halls running day and night.",
-          "formula": "S + V + O, racing to keep + O2 + V-ing.",
+          "formula": "S + V + O racing to keep + O2 + V-ing.",
           "trunk": "<b>Hardware suppliers enjoyed surging demand from cloud builders.</b>",
           "blocks": [
             { "role": "主詞", "text": "Hardware suppliers", "tone": "core" },
             { "role": "後位修飾", "text": "selling essential memory chips" },
             { "role": "動詞＋受詞", "text": "enjoyed surging demand from cloud builders", "tone": "core" },
-            { "role": "分詞補語", "text": "racing to keep massive server halls running day and night.", "tone": "hl" }
+            { "role": "後位修飾｜內含 keep+O+OC", "text": "racing to keep massive server halls running day and night.", "tone": "hl" }
           ],
           "steps": [
             "Step 1｜基礎句：Hardware suppliers enjoyed surging demand from cloud builders. Those builders wanted massive server halls to run all day.",
@@ -1430,6 +1436,7 @@
           ]
         },
         {
+          "p_id": "p2",
           "sentence": "Yet further up the stack, massive data-centre expansion left enterprise buyers facing much tougher scrutiny from shareholders.",
           "formula": "S + left + O + V-ing + from...",
           "trunk": "<b>Massive data-centre expansion left enterprise buyers facing tougher scrutiny.</b>",
@@ -1453,7 +1460,7 @@
             "tag": "中式直譯",
             "wrong": "let buyers face more check",
             "right": "left enterprise buyers facing tougher scrutiny",
-            "note": "leave + 受詞 + V-ing 表動作造成的持續狀態；buyers 主動面對 scrutiny 故用 facing。"
+            "note": "let（允許）與 left（使陷入…狀態）語意不同，此處應改用 leave + 受詞 + V-ing；more check 也不自然，應改為 tougher scrutiny。"
           },
           "examples": [
             {
@@ -1469,8 +1476,9 @@
           ]
         },
         {
+          "p_id": "p3",
           "sentence": "Every additional quarter of construction made pausing look even riskier, since falling behind rivals could lock a firm out of future enterprise cloud deals.",
-          "formula": "S + made + V-ing + look + even + adj.-er.",
+          "formula": "S + made + O(N/V-ing) + look + even + adj.-er.",
           "trunk": "<b>Every additional quarter made pausing look even riskier.</b>",
           "blocks": [
             { "role": "主詞", "text": "Every additional quarter of construction", "tone": "core" },
@@ -1736,13 +1744,13 @@
         "explain": "口語固定省略 It 的表達為 Turns out (that)...（結果原來是……），保留第三人稱單數 s。"
       },
       {
-        "q": "[G24 改錯] 請找出並修正錯誤：Crisis is sorted, I found the bakery bag behind the shelf.",
+        "q": "[G24 口語自然度] 哪一句在英式輕鬆聊天裡最自然？（註：兩句文法皆對，比的是口語自然度）",
         "options": [
-          "Crisis sorted, I found the bakery bag behind the shelf.",
-          "Crisis is sorted, I found the bakery bag behind the shelf."
+          "Crisis sorted—I found the bakery bag behind the shelf.",
+          "Crisis is sorted—I found the bakery bag behind the shelf."
         ],
-        "answer": "Crisis sorted, I found the bakery bag behind the shelf.",
-        "explain": "錯誤片段「Crisis is sorted」。英式輕鬆口語講「搞定、危機解除」固定省略動詞，直接丟出 Crisis sorted，加了 is 反而變得生硬像新聞稿。"
+        "answer": "Crisis sorted—I found the bakery bag behind the shelf.",
+        "explain": "文法上 Crisis is sorted 本身沒有錯，但在英式輕鬆口語中「搞定、危機解除」習慣省略 be 動詞，直接說 Crisis sorted 更自然；書面銜接完整句請用破折號 — 或句號，避免逗號黏連。"
       }
     ],
     "vocabCloze": [
