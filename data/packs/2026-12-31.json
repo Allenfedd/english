@@ -228,7 +228,7 @@
             {
               "seg_id": "s1",
               "speaker": "A",
-              "text": "Hey Elena, I hate to be the bearer of bad news outside South Station, but trusting that AI-built itinerary just cost us our Harbor dinner slot. The seafood spot doesn't accept third-party bookings on New Year's Eve, and their host desk confirmed our table vanished at five-thirty sharp. Cancelling the backup steakhouse earlier looked like a smart shortcut, though clearly we cut corners there.",
+              "text": "Hey Elena, I hate to be the bearer of bad news outside South Station, but trusting that AI-built itinerary just cost us our Harbor dinner slot. The seafood spot doesn't accept third-party bookings on New Year's Eve, and their host desk confirmed our table vanished at five-thirty sharp. Canceling the backup steakhouse earlier looked like a smart shortcut, though clearly we cut corners there.",
               "zh": "嘿 Elena，我不想在南站外當報壞消息的人，但太相信那份 AI 排的行程，剛害我們丟了港邊晚餐的位子。那家海鮮餐廳跨年夜根本不收第三方訂位，櫃檯確認我們的位子五點半準時就被取消了。剛剛提早退掉備案牛排館看起來像省事捷徑，結果顯然是我們抄近路翻車了。",
               "cloze_words": [
                 "itinerary",
@@ -262,7 +262,7 @@
               "seg_id": "s3",
               "speaker": "A",
               "text": "Whoa, eighty-five dollars for a car nobody got into? My client team also asked if I could backfill tomorrow morning's agenda with the vendor notes tonight, so burning two hours arguing with a booking bot is completely off the table for me. Look, since I'm a Boston local, I can walk you to a quiet ramen counter near Back Bay that doesn't charge deposit penalties, and we can call it a day after that.",
-              "zh": "哇，一台誰都沒坐到的車要罰 85 美元？我客戶那邊還問我今晚能不能把明天早上的議程補齊，所以花兩小時跟訂位機器人吵架對我來說完全免談。這樣吧，既然我是波士頓在地人，我可以帶你走到後灣附近一間不用收訂金罰金的安靜拉麵吧台，吃完我們今天就到此為止。",
+              "zh": "哇，一台誰都沒坐到的車要罰 85 美元？我客戶那邊還問我今晚能不能用供應商筆記補齊明天早上的議程，所以花兩小時跟訂位機器人吵架對我來說完全免談。這樣吧，既然我是波士頓在地人，我可以帶你走到後灣附近一間不用收訂金罰金的安靜拉麵吧台，吃完我們今天就到此為止。",
               "cloze_words": [
                 "backfill",
                 "off the table",
@@ -272,7 +272,7 @@
             {
               "seg_id": "s4",
               "speaker": "B",
-              "text": "I appreciate the ramen offer, Gideon, genuinely, though I think I'll have to draw a firm line on splitting that shuttle fee. Since your account pushed the automatic confirmation, covering half of an eighty-five-dollar mistake isn't something I'm comfortable doing. I'll sort out my own dinner near the hotel and keep the receipt separate, so we're both clear before tomorrow's meeting.",
+              "text": "I appreciate the ramen offer, Gideon, genuinely, though I think I'll have to draw a firm line on splitting that shuttle fee. Since your account submitted the automatic confirmation, covering half of an eighty-five-dollar mistake isn't something I'm comfortable doing. I'll sort out my own dinner near the hotel and keep the receipt separate, so we're both clear before tomorrow's meeting.",
               "zh": "Gideon，我真的很感謝你的拉麵邀約，不過在分攤那筆接駁車罰金這件事上，我恐怕得把界線劃清楚。既然是你的帳號推了自動確認，要我分擔一半的 85 美元失誤，我不太能接受。我會自己在飯店附近解決晚餐、發票分開算，這樣明天開會前我們兩邊都清清楚楚。",
               "cloze_words": [
                 "draw a firm line",
@@ -308,9 +308,9 @@
               "tip_zh": "美式 en-US 的 cut 尾音 t 常形成無聲停頓（不爆破），直接黏上 corners 的 /k/，快唸容易聽成 cah-corners。"
             },
             {
-              "phrase": "not quite the free convenience",
-              "sound_hint": "/nɒt kwaɪt ðə friː kənˈviːniəns/",
-              "tip_zh": "英式 en-GB 把 not 與 quite 唸得短促俐落、母音不捲舌，語尾反問 is it? 降調表示委婉吐槽。"
+              "phrase": "the bigger surprise earlier",
+              "sound_hint": "/ðə ˈbɪɡə səˈpraɪz ˈɜːliə/",
+              "tip_zh": "英式 en-GB 把母音後的 r 不捲舌並拉長前面母音（bigger /ˈbɪɡə/、surprise /səˈpraɪz/、earlier /ˈɜːliə/）。"
             }
           ],
           "real_life_uses": [
@@ -353,7 +353,7 @@
                 "They arrived after six o'clock due to traffic.",
                 "The restaurant did not accept third-party bookings on New Year's Eve.",
                 "They forgot to pay the forty-dollar surcharge online.",
-                "The backup steakhouse cancelled their table first."
+                "The backup steakhouse canceled their table first."
               ],
               "answerIndex": 1,
               "answer_seg_id": "s1"
@@ -397,7 +397,7 @@
         "data": {
           "_scene_card": {
             "category": "everyday_social",
-            "topic_hook": "班加羅爾一個追求「隱形智慧家電」的家，爸媽為了極簡美感把開關全藏起來，青少年回家想插個充電器卻像玩密室逃脫，最後發現暖氣早已自動關掉。",
+            "topic_hook": "班加羅爾一個追求「隱形智慧家電」的家，爸媽為了極簡美感把開關全藏起來，青少年回家想插個充電器卻像玩密室逃脫，最後發現電風扇早已自動關掉。",
             "tension_engine": "no_tension",
             "resolution_type": "absurd_twist"
           },
@@ -462,10 +462,10 @@
             {
               "seg_id": "s4",
               "speaker": "B",
-              "text": "That sounds great, except I just opened the drawer to grab that sticky note, and the app immediately read 'drawer light motion detected—entering cinema mode'. Now the blinds have shut completely, the TV's glowing purple, and our dinner's still sitting on the counter in total darkness.",
+              "text": "That sounds great, except I just opened the drawer to grab that sticky note, and the app immediately read 'motion detected in drawer—entering cinema mode'. Now the blinds have shut completely, the TV's glowing purple, and our dinner's still sitting on the counter in total darkness.",
               "zh": "聽起來很棒，只不過我剛拉開抽屜想拿那張便利貼，App 馬上跳出「偵測到抽屜內有動作——進入電影模式」。現在百葉窗整個關死了、電視發著紫光，我們的晚餐還擺在漆黑的流理台上。",
               "cloze_words": [
-                "sticky note",
+                "cinema mode",
                 "blinds have shut",
                 "total darkness"
               ]
@@ -547,7 +547,7 @@
             {
               "phrase": "the TV's glowing purple",
               "sound_hint": "/ðə tiːˈviːz ˈɡloʊɪŋ ˈpɜːrpəl/",
-              "tip_zh": "TV's 為 TV is 的縮寫，弱讀成 /tiːˈviːz/，快聽時容易漏掉 is。"
+              "tip_zh": "TV's 為 TV is 的縮讀／字尾黏連（contraction）成 /tiːˈviːz/；印度英語 glowing 常唸單元音 /oː/ 而非美式 /oʊ/。"
             }
           ],
           "real_life_uses": [
@@ -624,7 +624,7 @@
         "data": {
           "_scene_card": {
             "category": "body_fitness",
-            "topic_hook": "曼徹斯特高中長跑社賽前，社員為了照表防抽筋狂灌水，新教練卻改推「渴了再喝」，學長姐夾在隊友與規定之間兩邊不是人。",
+            "topic_hook": "曼徹斯特長跑社賽前，社員為了照表防抽筋狂灌水，新教練卻發通知提醒大家別硬灌水，學姊夾在隊友與規定之間兩邊不是人。",
             "tension_engine": "third_party_squeeze",
             "resolution_type": "unresolved_dilemma"
           },
@@ -716,7 +716,7 @@
             },
             {
               "speaker": "A",
-              "en": "That's exactly why nobody wins this argument. Should I pop over to the coach's bench and ask her to rewrite the handout before ten?",
+              "en": "That's exactly why nobody wins this argument. Should I pop over to the Coach and ask her to rewrite the guidelines before ten?",
               "zh": "這就是為什麼這場爭執誰也贏不了啊。我要不要跑去教練板凳那邊，問她十點前能不能重寫那份說明？",
               "emotion_zh": "疲憊反問",
               "acting_cue_zh": "",

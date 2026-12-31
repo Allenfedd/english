@@ -2,7 +2,7 @@
   "title": "英文口說講義",
   "date": "2026-12-31",
   "target": "TOEIC 900+ / IELTS 8.0",
-  "intro": "本日口說聚焦『劃清界線、採納考量、口語收工與英印美三地腔調差異』，完整收錄微短劇 D1（8 句＋彩蛋句）與兩組精聽 L1／L2（各 4 段，共 16 句零刪減），並附上 5 題聽力理解題庫與 IELTS 填空筆記。",
+  "intro": "本日口說聚焦『劃清界線、採納考量、口語收工與英印美三地腔調差異』，完整收錄微短劇 D1（8 輪＋彩蛋句）與兩組精聽 L1／L2（各 4 段、共 23 句零刪減），並附上 5 題聽力理解題庫與 IELTS 填空筆記。",
   "reviewHits": [
     "backfill",
     "socket",
@@ -22,19 +22,19 @@
     {
       "label": "跨模組 G26",
       "content": "a strict quota, <mark>a fixed drinking rule</mark> meant to stop cramps",
-      "tip": "口說一樣能用逗號貼標籤補充名詞（同今日讀寫 G26）。"
+      "tip": "口說一樣能用短停頓貼標籤補充名詞（書面寫作對應逗號，同今日讀寫 G26）。"
     }
   ],
-  "dailyRoute": "PART 01 挑 1 組骨架換詞開口練 → PART 02 只練微短劇 D1（開角色遮罩）→ PART 04 做 60 秒錄音；附錄聽力題留作週末週考。",
+  "dailyRoute": "PART 01 挑 1 組骨架換詞開口練 → PART 02 只練微短劇 D1（開角色遮罩）→ PART 03 挑 2 組口說升級對照唸熟 → PART 04 做 60 秒錄音；附錄聽力題留作當日複習或週末總檢。",
   "patternLab": [
     {
       "tag": "委婉劃清界線",
       "name": "I'll have to draw a firm line on...",
       "whenToUse": "對方提出你無法接受的分攤、要求或加班條件時。",
       "formula": "I appreciate [善意], though I'll have to draw a firm line on [V-ing / N].",
-      "logic": "先肯定善意再落界線，比 I refuse to pay 成熟得多，對方也比較好下台。",
+      "logic": "先肯定善意再落界線，比 I refuse to pay 成熟得多，對方也比較好下台。另外也常說更精簡的 draw the line at [V-ing / N]（注意介系詞差異：firm line on vs. the line at，例如 draw the line at splitting that fee）。",
       "avoid": "✗ I must make a hard line for that money. → ✓ I'll have to draw a firm line on splitting that fee.",
-      "soundTip": "draw a 連音成 /drɔːrə/（英式常補 linking r），重音在 firm 與 line。",
+      "soundTip": "draw a 連音成 /drɔːrə/（常見於英式非捲舌腔的 intrusive r 侵入 r，並非所有英式母語者都會加音），重音在 firm 與 line。",
       "survival": "Sorry, I can't split that fee.",
       "drills": [
         {
@@ -56,17 +56,17 @@
       "formula": "Does [名詞／事件] ring a bell?",
       "logic": "比 Do you remember that word? 更輕鬆道地，像是輕輕敲一下對方記憶。",
       "avoid": "✗ Does that word sound like a bell to you? → ✓ Does hyponatremia ring a bell?",
-      "soundTip": "ring a bell 連唸成 /rɪŋə bɛl/，句尾上揚。",
+      "soundTip": "ring a bell 連唸成 /rɪŋə bel/（一般子母連音），句尾上揚。",
       "survival": "Have you heard that word before?",
       "drills": [
         {
           "scene": "日常",
-          "en": "I met someone named Marco from Bristol—<mark>does that ring a bell</mark>?",
+          "en": "I met someone named Marco from Bristol—<mark>does that name ring a bell</mark>?",
           "zh": "我遇到一個從布里斯托來的 Marco——這名字你有印象嗎？"
         },
         {
           "scene": "職場",
-          "en": "We tested a similar layout last spring; <mark>does that ticket ring a bell</mark>?",
+          "en": "We opened a similar ticket last spring; <mark>does that ticket ring a bell</mark>?",
           "zh": "我們去年春天測過類似版面，那張工單你有印象嗎？"
         }
       ]
@@ -78,12 +78,12 @@
       "formula": "Just take [it / this point] on board before you [決定/動作].",
       "logic": "語氣比 You must listen to me 溫和許多，聽起來是在提醒重點而非下命令。",
       "avoid": "✗ Put my advice into your mind. → ✓ Just take my point on board.",
-      "soundTip": "take it on 連成 /ˈteɪkɪtɒn/，board 唸長母音 /bɔːd/（英式不捲舌）。",
+      "soundTip": "take it on 連成 /ˈteɪkɪtɒn/，主重音同時落在 take 與 board；board 唸長母音 /bɔːd/（英式不捲舌）。",
       "survival": "Please keep that in mind.",
       "drills": [
         {
           "scene": "日常",
-          "en": "It's your trip, so just <mark>take the rain forecast on board</mark> when you pack.",
+          "en": "It's your trip, so just <mark>take my tip about the rain on board</mark> when you pack.",
           "zh": "這是你的旅行，收拾行李時把下雨預報參考一下就好。"
         },
         {
@@ -99,8 +99,8 @@
       "kind": "drama",
       "shortTitle": "D1 微短劇",
       "title": "Two Bottles, One Track: Hydration Rules in Manchester",
-      "setting": "曼徹斯特高中長跑社跑道口｜🇬🇧 Freya（學長姐）× 🇬🇧 Clara（社員）｜第三人夾心餅乾 → 無標準答案兩難",
-      "roleA": "Freya（學長姐｜低調自嘲）",
+      "setting": "曼徹斯特長跑社跑道口｜🇬🇧 Freya（學姊）× 🇬🇧 Clara（社員）｜第三人夾心餅乾 → 無標準答案兩難（註：短時間內大量灌水有低血鈉風險；本劇僅呈現賽前兩難討論，並非建議做法。）",
+      "roleA": "Freya（學姊｜低調自嘲）",
       "roleB": "Clara（社員｜實事求是直說）",
       "preListenQs": [
         "為什麼 Clara 堅持賽前喝到第二公升？",
@@ -110,8 +110,8 @@
         {
           "role": "A",
           "speaker": "Freya",
-          "en": "Clara, hold on a second by the track gate—are you really about to finish a second litre before we even jog our warm-up?",
-          "phonetic": "hold on /hoʊldɒn/ ｜ about to /əˈbaʊttə/",
+          "en": "Clara, hold on a second by the track gate—are you really about to finish a second litre before we even do our warm-up jog?",
+          "phonetic": "hold on /həʊld ɒn/ ｜ about to /əˈbaʊt tə/（兩個 /t/ 合併短停頓）",
           "zh": "Clara，在跑道門口等一下——你真的打算在我們慢跑熱身之前就把第二公升灌完？",
           "tutorPoint": "hold on a second 用於急忙攔住對方；are you really about to... 表驚訝反問。",
           "avoid": "✗ Wait one second near the door, do you really drink? → ✓ hold on a second—are you really about to finish...",
@@ -122,7 +122,7 @@
           "role": "B",
           "speaker": "Clara",
           "en": "Of course. My old PE teacher swore by a strict quota, a fixed drinking rule meant to stop leg cramps during long runs.",
-          "phonetic": "swore by /swɔː baɪ/ ｜ quota /ˈkwoʊtə/",
+          "phonetic": "swore by /swɔː baɪ/ ｜ quota /ˈkwəʊtə/",
           "zh": "當然啊。我以前的體育老師超信嚴格定額，也就是專門預防長跑抽筋的固定喝水規定。",
           "tutorPoint": "swear by 意為「非常信賴／奉為圭臬」；後面不加 it was 直接貼上同位語名詞片語（同 G26）。",
           "avoid": "✗ strict quota, it was a fixed rule → ✓ strict quota, a fixed drinking rule",
@@ -132,8 +132,8 @@
         {
           "role": "A",
           "speaker": "Freya",
-          "en": "I get that it's your pre-race ritual, honestly, though the new coach sent a memo last night warning everyone not to force fluids.",
-          "phonetic": "pre-race ritual /ˈriːtʃuəl/ ｜ force fluids /fɔːs ˈfluːɪdz/",
+          "en": "I get that it's your pre-race ritual, honestly, though the new coach sent a message last night warning everyone not to force fluids.",
+          "phonetic": "pre-race ritual /ˈrɪtʃuəl/ ｜ force fluids /fɔːs ˈfluːɪdz/",
           "zh": "我懂那是你的賽前儀式，真的，不過新教練昨晚才發通知，提醒大家別硬灌水。",
           "tutorPoint": "I get that... 先同理對方再轉折 though；含螺旋複習舊字 ritual。",
           "avoid": "✗ Don't drink water hard. → ✓ don't force fluids.",
@@ -144,7 +144,7 @@
           "role": "B",
           "speaker": "Clara",
           "en": "Does hyponatremia ring a bell? Coach keeps quoting that word, yet the fact that half our squad cramped last autumn worries me more.",
-          "phonetic": "ring a bell /rɪŋə bɛl/ ｜ half our squad /hɑːf aʊə skwɒd/",
+          "phonetic": "hyponatremia /ˌhaɪpəʊnəˈtriːmiə/ ｜ ring a bell /rɪŋə bel/ ｜ half our squad /hɑːf aʊə skwɒd/",
           "zh": "「低血鈉症」這詞你有印象嗎？教練一直搬那個詞出來，但去年秋天我們一半隊員抽筋這件事更讓我擔心。",
           "tutorPoint": "同時示範口語 ring a bell 與 G26 同位語子句 the fact that half our squad cramped...",
           "avoid": "✗ Half our squad cramped worries me. → ✓ The fact that half our squad cramped worries me.",
@@ -154,7 +154,7 @@
         {
           "role": "A",
           "speaker": "Freya",
-          "en": "Look, I'm hardly thrilled to play referee here—if I side with you, Coach benches me; if I take her bottle rule literally, the team glares at me.",
+          "en": "Look, I'm hardly thrilled to play referee here—if I side with you, Coach drops me from the squad; if I take her bottle rule literally, the team glares at me.",
           "phonetic": "hardly thrilled /ˈhɑːdli θrɪld/ ｜ side with /saɪd wɪð/",
           "zh": "你看，我才不想在這裡當裁判呢——如果我挺你，教練就讓我坐冷板凳；如果我照她的喝水規定硬執行，全隊都在瞪我。",
           "tutorPoint": "hardly thrilled 是典型英式委婉自嘲（其實完全不想）；play referee 比喻夾在中間調解。",
@@ -165,20 +165,20 @@
         {
           "role": "B",
           "speaker": "Clara",
-          "en": "Just take it on board for a minute: if you overdrink before the whistle, water starts to slosh inside your stomach—still, thirsty runners panic too.",
+          "en": "Just hear me out for a minute: if you overdrink before the gun, water starts to slosh inside your stomach—still, thirsty runners panic too.",
           "phonetic": "take it on board /ˈteɪkɪtɒn bɔːd/ ｜ slosh /slɒʃ/",
           "zh": "你先聽我說一秒：鳴槍前喝過頭，水會在胃裡晃來晃去；但口渴的跑者一樣會慌啊。",
-          "tutorPoint": "用 slosh 精準描寫水在胃裡晃動（而非 spill 灑出來）；take it on board 為英式高頻片語。",
+          "tutorPoint": "用 slosh 精準描寫水在胃裡晃動（而非 spill 灑出來）；before the gun 為田徑賽跑「鳴槍前」。",
           "avoid": "✗ water spills inside my stomach → ✓ water starts to slosh inside your stomach",
           "toneNote": "承認風險但維持兩難",
-          "pauseMark": "before the whistle, | still, thirsty runners"
+          "pauseMark": "before the gun, | still, thirsty runners"
         },
         {
           "role": "A",
           "speaker": "Freya",
-          "en": "That's exactly why nobody wins this argument. Should I pop over to the coach's bench and ask her to rewrite the handout before ten?",
-          "phonetic": "pop over /pɒp ˈoʊvə/ ｜ rewrite /ˌriːˈraɪt/",
-          "zh": "這就是為什麼這場爭執誰也贏不了啊。我要不要跑去教練板凳那邊，問她十點前能不能重寫那份說明？",
+          "en": "That's exactly why nobody wins this argument. Should I pop over to Coach and ask her to rewrite the guidelines before ten?",
+          "phonetic": "pop over /pɒp ˈəʊvə/ ｜ rewrite /ˌriːˈraɪt/",
+          "zh": "這就是為什麼這場爭執誰也贏不了啊。我要不要跑去教練那邊，問她十點前能不能重寫那份說明？",
           "tutorPoint": "pop over（英式）表「順道過去一下」，語氣輕鬆。",
           "avoid": "✗ go shortly to the coach → ✓ pop over to the coach's bench",
           "toneNote": "疲憊反問",
@@ -188,7 +188,7 @@
           "role": "B",
           "speaker": "Clara",
           "en": "Do what you like, Freya, though you're walking straight into a fight neither of us knows how to settle.",
-          "phonetic": "walk straight into /wɔːk streɪt ˈɪntuː/ ｜ settle /ˈsɛtəl/",
+          "phonetic": "walk straight into /wɔːk streɪt ˈɪntuː/ ｜ settle /ˈsetl̩/",
           "zh": "隨你高興吧，Freya，但你這是直接走進一場我們誰也不知道怎麼收場的爭論。",
           "tutorPoint": "Do what you like 在英式語境裡常帶點無奈與保留距離感。",
           "avoid": "✗ fix this fight → ✓ settle this fight",
@@ -217,9 +217,9 @@
         {
           "role": "A",
           "speaker": "Gideon",
-          "en": "Hey Elena, I hate to be the bearer of bad news outside South Station, but trusting that AI-built itinerary just cost us our Harbor dinner slot. The seafood spot doesn't accept third-party bookings on New Year's Eve, and their host desk confirmed our table vanished at five-thirty sharp. Cancelling the backup steakhouse earlier looked like a smart shortcut, though clearly we cut corners there.",
-          "phonetic": "cut corners /kʌt ˈkɔːrnərz/ ｜ five-thirty sharp",
-          "zh": "嘿 Elena，我不想在南站外當報壞消息的人，但太相信那份 AI 排的行程，剛害我們丟了港邊晚餐的位子。那家海鮮餐廳跨年夜根本不收第三方訂位，櫃檯確認我們的位子五點半準時就被取消了。剛剛提早退掉備案牛排館看起來像省事捷徑，結果顯然是我們抄近路翻車了。",
+          "en": "Hey Elena, I hate to be the bearer of bad news outside South Station, but trusting that AI-built itinerary just cost us our Harbor dinner slot. The seafood spot doesn't accept third-party bookings on New Year's Eve, and their host desk confirmed our table was released at five-thirty sharp. Canceling the backup steakhouse earlier looked like a smart shortcut, though clearly we jumped the gun there.",
+          "phonetic": "jumped the gun /dʒʌmpt ðə ɡʌn/ ｜ five-thirty sharp",
+          "zh": "嘿 Elena，我不想在南站外當報壞消息的人，但太相信那份 AI 排的行程，剛害我們丟了港邊晚餐的位子。那家海鮮餐廳跨年夜根本不收第三方訂位，櫃檯確認我們的位子五點半準時就被釋出了。剛剛提早退掉備案牛排館看起來像省事捷徑，結果顯然是我們太早下決定了。",
           "tutorPoint": "示範 G17 動名詞主詞：trusting that AI-built itinerary just cost us...；注意時間干擾陷阱 five-thirty sharp。",
           "avoid": "✗ Trust AI itinerary cost us → ✓ Trusting that AI-built itinerary just cost us",
           "toneNote": "懊惱自責",
@@ -229,7 +229,7 @@
           "role": "B",
           "speaker": "Elena",
           "en": "Right, I did wonder whether skipping the phone call was slightly optimistic. Still, the bigger surprise is sitting in my email right now. Because the AI app held a private shuttle slot as well, missing the pickup window triggers an eighty-five-dollar no-show fee, plus a forty-dollar administrative surcharge if we try to rebook after six o'clock. Not quite the free convenience the screen promised, is it?",
-          "phonetic": "no-show fee /ˈnoʊʃoʊ fiː/ ｜ is it?（降調反問）",
+          "phonetic": "no-show fee /ˈnəʊʃəʊ fiː/ ｜ is it?（降調反問）",
           "zh": "對，我剛才就覺得沒打電話確認好像有點太樂觀。不過更大的驚喜現在正躺在我信箱裡。因為那個 AI App 同時鎖了一輛私人接駁車，錯過上車時段會直接觸發 85 美元的未報到罰金，如果我們六點後想改訂，還要多加 40 美元行政手續費。跟螢幕上說的免費方便差挺遠的，對吧？",
           "tutorPoint": "英式委婉吐槽 slightly optimistic；Still 轉折引出更嚴重的 85 美元罰金與 40 美元行政手續費。",
           "avoid": "✗ didn't go fee → ✓ no-show fee",
@@ -239,21 +239,21 @@
         {
           "role": "A",
           "speaker": "Gideon",
-          "en": "Whoa, eighty-five dollars for a car nobody got into? My client team also asked if I could backfill tomorrow morning's agenda with the vendor notes tonight, so burning two hours arguing with a booking bot is completely off the table for me. Look, since I'm a Boston local, I can walk you to a quiet ramen counter near Back Bay that doesn't charge deposit penalties, and we can call it a day after that.",
-          "phonetic": "off the table /ɒf ðə ˈteɪbəl/ ｜ call it a day",
-          "zh": "哇，一台誰都沒坐到的車要罰 85 美元？我客戶那邊還問我今晚能不能把明天早上的議程補齊，所以花兩小時跟訂位機器人吵架對我來說完全免談。這樣吧，既然我是波士頓在地人，我可以帶你走到後灣附近一間不用收訂金罰金的安靜拉麵吧台，吃完我們今天就到此為止。",
+          "en": "Whoa, eighty-five dollars for a car nobody got into? My client team also asked if I could fill in tomorrow morning's agenda with the vendor notes tonight, so burning two hours arguing with a booking bot is completely off the table for me. Look, since I'm a Boston local, I can walk you to a quiet ramen counter near Back Bay that doesn't require a deposit, and we can call it a day after that.",
+          "phonetic": "off the table /ɔːf ðə ˈteɪbəl/（美式 GA，波士頓亦常見 /ɒf/） ｜ call it a day",
+          "zh": "哇，一台誰都沒坐到的車要罰 85 美元？我客戶那邊還問我今晚能不能用供應商筆記補齊明天早上的議程，所以花兩小時跟訂位機器人吵架對我來說完全免談。這樣吧，既然我是波士頓在地人，我可以帶你走到後灣附近一間不用收訂金的安靜拉麵吧台，吃完我們今天就到此為止。",
           "tutorPoint": "含螺旋舊字 backfill（補齊資料）；off the table（沒得談）與 call it a day（收工）都是超高頻口語。",
-          "avoid": "✗ stop thinking about it → ✓ completely off the table",
+          "avoid": "✗ impossible to talk about → ✓ completely off the table（表「不列入考慮、沒得談」）",
           "toneNote": "驚訝後想快速止血",
           "pauseMark": "completely off the table | call it a day after that."
         },
         {
           "role": "B",
           "speaker": "Elena",
-          "en": "I appreciate the ramen offer, Gideon, genuinely, though I think I'll have to draw a firm line on splitting that shuttle fee. Since your account pushed the automatic confirmation, covering half of an eighty-five-dollar mistake isn't something I'm comfortable doing. I'll sort out my own dinner near the hotel and keep the receipt separate, so we're both clear before tomorrow's meeting.",
-          "phonetic": "draw a firm line /drɔːrə fɜːm laɪn/ ｜ sort out",
+          "en": "I appreciate the ramen offer, Gideon, genuinely, though I think I'll have to draw a firm line on splitting that shuttle fee. Since your account submitted the automatic confirmation, covering half of an eighty-five-dollar mistake isn't something I'm comfortable doing. I'll sort out my own dinner near the hotel and keep the receipt separate, so we're both clear before tomorrow's meeting.",
+          "phonetic": "draw a firm line /drɔːrə fɜːm laɪn/（/r/ 為英式 intrusive r 侵入 r） ｜ sort out",
           "zh": "Gideon，我真的很感謝你的拉麵邀約，不過在分攤那筆接駁車罰金這件事上，我恐怕得把界線劃清楚。既然是你的帳號推了自動確認，要我分擔一半的 85 美元失誤，我不太能接受。我會自己在飯店附近解決晚餐、發票分開算，這樣明天開會前我們兩邊都清清楚楚。",
-          "tutorPoint": "先致謝再轉折 though，禮貌堅定地拒絕分攤罰金，完整示範 firm_boundary 收尾。",
+          "tutorPoint": "先致謝再轉折 though，禮貌堅定地拒絕分攤罰金，完整示範「委婉劃清界線」的收尾方式。",
           "avoid": "✗ I don't want to pay half → ✓ covering half ... isn't something I'm comfortable doing",
           "toneNote": "禮貌但毫無讓步",
           "pauseMark": "genuinely, though | keep the receipt separate"
@@ -264,7 +264,7 @@
       "kind": "listening",
       "shortTitle": "L2 精聽",
       "title": "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
-      "setting": "班加羅爾極簡智慧宅｜🇮🇳 Nadia（職場爸媽）× 🇮🇳 Caleb（高中生）｜中性日常 → 烏龍反轉",
+      "setting": "班加羅爾極簡智慧宅｜🇮🇳 Nadia（職場媽媽）× 🇮🇳 Caleb（青少年）｜中性日常 → 烏龍反轉",
       "roleA": "Nadia (en-IN)",
       "roleB": "Caleb (en-IN)",
       "preListenQs": [
@@ -276,8 +276,8 @@
           "role": "A",
           "speaker": "Nadia",
           "en": "Caleb, I know the new living room looks a bit plain without plastic plates on the wall, but we wanted quiet tech—no clunky buttons spoiling the timber panel. Have you checked the app for the study lamp yet? I'll circle back with the electrician tomorrow if it's still acting funny.",
-          "phonetic": "circle back /ˈsɜːrkəl bæk/ ｜ acting funny",
-          "zh": "Caleb，我知道新客廳牆上沒那些塑膠開關面板，看起來有點空，但我們就想要隱形科技——不要笨重的按鈕破壞木質牆面。你有用 App 看書房檯燈了嗎？如果它還是怪怪的，我明天再跟水電師傅回報。",
+          "phonetic": "circle back /ˈsɜːrkəl bæk/（美式參考音；部分印度講者捲舌較弱或帶彈舌音） ｜ acting funny",
+          "zh": "Caleb，我知道新客廳牆上沒那些塑膠開關面板，看起來有點空，但我們就想要隱形科技——不要笨重的按鈕破壞木質牆面。你有用 App 看書房檯燈了嗎？如果它還是怪怪的，我明天再跟水電師傅聯絡確認。",
           "tutorPoint": "acting funny 口語表「電器秀逗、怪怪的」；circle back 為印度與國際職場高頻詞。",
           "avoid": "✗ acting strangely like a joke → ✓ acting funny",
           "toneNote": "溫和解釋裝潢理念",
@@ -290,29 +290,29 @@
           "phonetic": "socket /ˈsɒkɪt/ ｜ had already turned",
           "zh": "媽，我剛剛真的花了十二分鐘在沙發後面找插座，只為了充平板。等我終於點對牆板上那個隱藏角落時，客廳電風扇已經自己關掉兩次了。這根本像住在密室逃脫裡。",
           "tutorPoint": "示範 G03 過去完成式：tapped 是過去基準點，電風扇先關掉兩次故用 had already turned off twice。",
-          "avoid": "✗ the fan already turned off twice → ✓ the fan had already turned itself off twice",
+          "avoid": "✗ the fan already turned off twice → ✓ the fan had already turned itself off twice（註：美式日常口語偶爾可省 had，正式考試或強調先後順序時建議補齊）",
           "toneNote": "無奈又帶點誇張吐槽",
           "pauseMark": "behind the sofa | had already turned itself off twice."
         },
         {
           "role": "A",
           "speaker": "Nadia",
-          "en": "Fair point, maybe hiding every single switch was slightly ambitious. I've left a tiny sticky note inside the drawer so we can touch base after dinner and rename all the zones properly—no more guessing which tile controls the kitchen kettle versus the balcony strip.",
-          "phonetic": "touch base /tʌtʃ beɪs/ ｜ kettle /ˈkɛtəl/",
+          "en": "Fair point, maybe hiding every single switch was slightly ambitious. I've left a tiny sticky note inside the drawer so we can touch base after dinner and rename all the zones properly—no more guessing which tile controls the kitchen kettle versus the balcony strip light.",
+          "phonetic": "touch base /tʌtʃ beɪs/（美式參考音；印度英語 base 常唸單元音 /beːs/） ｜ kettle /ˈketl̩/",
           "zh": "說得也是，把每一個開關都藏起來可能有點太野心勃勃了。我在抽屜裡留了張小便利貼，晚飯後我們再對齊一下、把每個區域好好重新命名——不用再猜哪塊觸控磚管熱水壺、哪塊管陽台燈條。",
           "tutorPoint": "Fair point 用於大方承認對方說得有道理；touch base 表「晚點碰面簡單對齊」。",
-          "avoid": "✗ Your point is fair. → ✓ Fair point.",
+          "avoid": "≈ 較書面／生硬：Your point is fair. → 道地口語：Fair point.",
           "toneNote": "自嘲退一步",
           "pauseMark": "slightly ambitious. | touch base after dinner"
         },
         {
           "role": "B",
           "speaker": "Caleb",
-          "en": "That sounds great, except I just opened the drawer to grab that sticky note, and the app immediately read 'drawer light motion detected—entering cinema mode'. Now the blinds have shut completely, the TV's glowing purple, and our dinner's still sitting on the counter in total darkness.",
+          "en": "That sounds great, except I just opened the drawer to grab that sticky note, and the app immediately read 'motion detected in drawer—entering cinema mode'. Now the blinds have shut completely, the TV's glowing purple, and our dinner's still sitting on the counter in total darkness.",
           "phonetic": "TV's /tiːˈviːz/ ｜ blinds have shut",
-          "zh": "聽起來很棒，只不過我剛拉開抽屜想拿那張便利貼，App 馬上跳出「偵測到抽屜燈光動作——進入電影模式」。現在百葉窗整個關死了、電視發著紫光，我們的晚餐還全黑摸索地擺在流理台上。",
+          "zh": "聽起來很棒，只不過我剛拉開抽屜想拿那張便利貼，App 馬上跳出「偵測到抽屜內有動作——進入電影模式」。現在百葉窗整個關死了、電視發著紫光，我們的晚餐還擺在漆黑的流理台上。",
           "tutorPoint": "except 在口語中急轉彎引出荒謬烏龍反轉；blinds have shut 用現在完成式強調此刻「已關死」的結果。",
-          "avoid": "✗ TV is glowing（唸慢） → ✓ the TV's glowing purple",
+          "avoid": "完整式（逐字／較平）：the TV is glowing purple → 自然口語縮讀：the TV's glowing purple",
           "toneNote": "崩潰傻眼又好笑",
           "pauseMark": "except I just opened the drawer, | in total darkness."
         }
@@ -323,7 +323,7 @@
     {
       "plain": "I don't want to pay half.",
       "better": "Covering half isn't something I'm comfortable doing.",
-      "phonetic": "/ˈkʌvərɪŋ hɑːf/",
+      "phonetic": "/ˈkʌvərɪŋ hɑːf/（僅標前兩字）",
       "register": "職場／委婉劃界線",
       "note": "比直接說 No 柔和許多，但態度依然毫無鬆動。",
       "pitfall": "別漏掉動名詞主詞（✗ Cover half isn't...）。"
@@ -355,21 +355,30 @@
   ],
   "adaptationCards": [
     {
-      "title": "任務卡｜劃清不合理的分攤或加班要求",
-      "context": "L1 波士頓隱藏罰金 × D1 曼徹斯特夾心餅乾",
-      "timeLimit": "60 秒（推薦 4-3-2 壓縮錄音：60s → 45s → 30s）",
+      "title": "任務卡｜委婉劃清不合理的分攤要求",
+      "context": "L1 波士頓隱藏罰金（D1 僅借用「面對壓力仍堅持立場」的語氣）",
+      "timeLimit": "60 秒（推薦類 4-3-2 遞減壓縮錄音：60s → 45s → 30s）",
       "scenario": "朋友或同事用 AI 工具訂錯東西產生罰金，想跟你平分。用委婉但堅定的方式拒絕，並提出替代方案。",
-      "mustUse": ["draw a firm line", "off the table", "call it a day"],
-      "prepKeywords": ["AI booking", "extra fee", "separate receipt", "backup dinner"],
+      "mustUse": [
+        "draw a firm line",
+        "off the table",
+        "call it a day"
+      ],
+      "prepKeywords": [
+        "AI booking",
+        "extra fee",
+        "separate receipt",
+        "backup dinner"
+      ],
       "steps": [
         "Step 1｜基礎自然版：Sorry, I don't want to split the extra fee. It was booked on your account, so let's keep our dinners separate tonight.",
         "Step 2｜進階流暢版：I appreciate the dinner invite, <mark>though I'll have to draw a firm line on splitting that fee</mark>. Arguing with the app tonight is <mark>off the table</mark> for me.",
-        "Step 3｜高階完整版：I genuinely appreciate the offer, though <mark>covering half of an unverified booking mistake isn't something I'm comfortable doing</mark>. Let's sort out dinner separately and <mark>call it a day</mark> before tomorrow's meeting."
+        "Step 3｜高階完整版：I genuinely appreciate the offer, though <mark>I'll have to draw a firm line on splitting that fee</mark>—covering half of an unverified booking mistake isn't something I'm comfortable doing. Arguing with a bot is <mark>off the table</mark>, so let's <mark>call it a day</mark>. See you at tomorrow's meeting."
       ],
       "stepNotes": [
         "清楚但語氣略直接。",
         "補上 draw a firm line 與 off the table，語氣更成熟。",
-        "套用 G17 動名詞主詞，委婉堅定且邏輯完整。"
+        "完整收齊 3 個 mustUse 片語，並用動名詞主詞保持委婉堅定。"
       ],
       "upgradeSteps": [
         "先致謝對方善意，再用 though 轉折落界線。",
@@ -387,31 +396,31 @@
   "pronunciationLab": {
     "rules": [
       {
-        "title": "美式不爆破 t vs 英式清晰短促 t",
-        "en": "cut corners / not quite",
-        "note": "美式 Gideon 的 cut 尾音 t 常無聲停頓直接黏下一個子音；英式 Elena 的 not 與 quite 母音短促且不捲舌。"
+        "title": "美式捲舌／t 不爆破 vs 英式非捲舌／t 處理",
+        "en": "cut corners / bigger surprise earlier / not quite",
+        "note": "美式 Gideon 的 cut 尾音 t 常無聲停頓直接黏下一個子音，且母音後 r 會捲舌（Harbor / earlier）；英式 Elena 在 not quite 的子音前 t 也常不爆破或喉塞音 [ʔ]，母音後的 r 則不捲舌並拉長前一個母音（surprise /səˈpraɪz/、earlier /ˈɜːliə/）。"
       },
       {
-        "title": "印度英語平均節奏與縮讀弱音",
+        "title": "印度英語音節等長節奏與口語縮讀",
         "en": "the TV's glowing purple",
-        "note": "en-IN 子音清楚、重音節奏偏平，但 TV's（TV is）一樣會弱讀成 /tiːˈviːz/，快聽要留意。"
+        "note": "en-IN 子音清楚、傾向音節等長（syllable-timed）節奏，輕重音落差通常較英美式小；TV's（TV is）為縮讀／字尾黏連（contraction）成 /tiːˈviːz/，且 glowing 常唸單元音 /oː/ 而非美式雙母音 /oʊ/。"
       },
       {
-        "title": "英式 Linking R 連音",
-        "en": "draw a firm line / ring a bell",
-        "note": "draw a 常連唸成 /drɔːrə/，ring a 連唸成 /rɪŋə/，連音能讓句流大幅加速。"
+        "title": "英式 Linking R 與 Intrusive R（增音 r）",
+        "en": "for a minute / Pop over in a bit / draw a firm line",
+        "note": "拼字原本就有字尾 r 的 for a（/fɔːr ə/）與 over in（/ˈəʊvər ɪn/）是真正的 linking r；draw 字尾沒有 r，唸 /drɔːrə/ 則屬 intrusive r（侵入 r，常見於英式非捲舌腔，但並非所有英式母語者都會加音）。兩者都能讓語流更順暢自然。"
       }
     ]
   },
   "accentRadar": [
     {
       "expression": "sort it out / pop over / take it on board",
-      "focus": "英式（en-GB）委婉與短促日常動詞",
-      "trap": "英式不捲舌，常把 r 吞掉拉長前母音（board /bɔːd/、hardly /ˈhɑːdli/）。",
+      "focus": "英式（en-GB）委婉片語與短促日常動詞",
+      "trap": "字尾或子音前的 r 不捲舌／不發音，並拉長 r 前面的母音（board /bɔːd/、hardly /ˈhɑːdli/）。",
       "accents": {
         "UK": "Take it on board /bɔːd/｜Pop over in a bit.",
-        "US": "Keep that in mind /maɪnd/｜Swing by real quick.",
-        "IN": "Kindly keep it in mind｜I'll drop by shortly."
+        "US": "Keep that in mind /maɪnd/（對比 board /bɔːrd/）｜Swing by real quick.",
+        "IN": "Kindly keep it in mind（偏印度職場正式書信語氣）｜I'll drop by shortly."
       }
     }
   ],
@@ -422,8 +431,14 @@
       "用 acting funny 形容家裡或公司最近怪怪的電器。"
     ],
     "rapidReplies": [
-      { "prompt": "Should we skip testing to save time?", "reply": "No way—cutting corners there will cost us later." },
-      { "prompt": "It's already 8 PM. Finish the deck tonight?", "reply": "Let's call it a day and check it fresh tomorrow." }
+      {
+        "prompt": "Should we skip testing to save time?",
+        "reply": "No way—cutting corners there will cost us later."
+      },
+      {
+        "prompt": "It's already 8 PM. Finish the deck tonight?",
+        "reply": "Let's call it a day and check it fresh tomorrow."
+      }
     ],
     "shadowingChecklist": [
       "跟讀 D1 第 2 句（strict quota, a fixed drinking rule...）練習同位語停頓。",
@@ -431,8 +446,14 @@
       "跟讀 L2 第 2 句（had already turned itself off twice）抓準 G03 完成式。"
     ],
     "qaBank": [
-      { "q": "如果你是 Freya，會支持新教練還是老隊友？", "hint": "試著用 take it on board 或 on one hand / on the other hand 講 30 秒。" },
-      { "q": "你家或辦公室有沒有「設計很漂亮但超難用」的科技？", "hint": "試著用 acting funny 與 by the time... had already... 講 30 秒。" }
+      {
+        "q": "如果你是 Freya，會支持新教練還是隊友 Clara？",
+        "hint": "試著用 take it on board 或 on one hand / on the other hand 講 30 秒。"
+      },
+      {
+        "q": "你家或辦公室有沒有「設計很漂亮但超難用」的科技？",
+        "hint": "試著用 acting funny 與 by the time... had already... 講 30 秒。"
+      }
     ],
     "listeningQuiz": [
       {
@@ -441,7 +462,7 @@
           "They arrived after six o'clock due to traffic.",
           "The restaurant did not accept third-party bookings on New Year's Eve.",
           "They forgot to pay the forty-dollar surcharge online.",
-          "The backup steakhouse cancelled their table first."
+          "The backup steakhouse canceled their table first."
         ],
         "answer": "The restaurant did not accept third-party bookings on New Year's Eve.",
         "explain": "L1 s1 明確說明：doesn't accept third-party bookings on New Year's Eve。"
@@ -452,7 +473,7 @@
           "Ordering ramen without a deposit.",
           "Backfilling vendor notes after midnight.",
           "Missing the private shuttle pickup window.",
-          "Cancelling the hotel room before five-thirty."
+          "Canceling the hotel room before five-thirty."
         ],
         "answer": "Missing the private shuttle pickup window.",
         "explain": "L1 s2：missing the pickup window triggers an eighty-five-dollar no-show fee。"
@@ -492,7 +513,7 @@
       }
     ],
     "ieltsNotes": {
-      "heading": "Living With Hidden Smart-Home Controls (Bengaluru)",
+      "heading": "Living With Hidden Smart-Home Controls (Bengaluru) — NO MORE THAN TWO WORDS",
       "bullets": [
         "Nadia avoided plastic plates so clunky buttons would not spoil the [timber panel].",
         "Caleb spent twelve minutes looking for a [socket] behind the sofa.",
