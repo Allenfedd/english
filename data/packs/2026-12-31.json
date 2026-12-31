@@ -42,7 +42,7 @@
       "word": "absorb",
       "pos": "v.",
       "cefr": "B2",
-      "register": "正式",
+      "register": "通用",
       "zh": "吸收（液體、成本或損失）",
       "exampleEn": "No automated checkout bot wants to absorb the loss when a booking goes wrong.",
       "exampleZh": "當訂位出錯時，沒有自動結帳機器人願意自行吸收損失。",
@@ -79,8 +79,8 @@
         {
           "word": "permission",
           "diff_zh": "delegation 指把任務或決策權力交給對方；permission 只是允許對方做某事，權責不同。",
-          "wrong_en": "",
-          "right_en": ""
+          "wrong_en": "She asked her manager for delegation to leave at three o'clock.",
+          "right_en": "She asked her manager for permission to leave at three o'clock."
         }
       ],
       "normKey": "delegation",
@@ -101,14 +101,14 @@
       "register": "通用",
       "zh": "定額、配額",
       "exampleEn": "My old PE teacher swore by a strict drinking quota during long runs.",
-      "exampleZh": "我以前的體育老師很信長跑時要嚴格照喝水定額。",
+      "exampleZh": "我以前的體育老師很信長跑時要嚴格遵守喝水定額。",
       "synonyms": [],
       "confusables": [
         {
           "word": "limit",
-          "diff_zh": "quota 強調規定必須達到的「固定配額／數量目標」；limit 指不可超過的「上限」。兩者在口語與考試閱讀裡方向常被看反。",
-          "wrong_en": "",
-          "right_en": ""
+          "diff_zh": "quota 依語境可指目標量（sales quota）或核定上限（import/API quota）；limit 是較泛用的上限。",
+          "wrong_en": "The company ignored the daily limit of five new orders to reach its minimum.",
+          "right_en": "The sales team hit its monthly quota of five new accounts."
         }
       ],
       "normKey": "quota",
@@ -463,7 +463,7 @@
               "seg_id": "s4",
               "speaker": "B",
               "text": "That sounds great, except I just opened the drawer to grab that sticky note, and the app immediately read 'drawer light motion detected—entering cinema mode'. Now the blinds have shut completely, the TV's glowing purple, and our dinner's still sitting on the counter in total darkness.",
-              "zh": "聽起來很棒，只不過我剛拉開抽屜想拿那張便利貼，App 馬上跳出「偵測到抽屜燈光動作——進入電影模式」。現在百葉窗整個關死了、電視發著紫光，我們的晚餐還全黑摸索地擺在流理台上。",
+              "zh": "聽起來很棒，只不過我剛拉開抽屜想拿那張便利貼，App 馬上跳出「偵測到抽屜內有動作——進入電影模式」。現在百葉窗整個關死了、電視發著紫光，我們的晚餐還擺在漆黑的流理台上。",
               "cloze_words": [
                 "sticky note",
                 "blinds have shut",
@@ -700,7 +700,7 @@
             },
             {
               "speaker": "A",
-              "en": "Look, I'm hardly thrilled to play referee here—if I side with you, Coach benches me; if I take her bottle rule literally, the team glares at me.",
+              "en": "Look, I'm hardly thrilled to play referee here—if I side with you, Coach drops me from the squad; if I take her bottle rule literally, the team glares at me.",
               "zh": "你看，我才不想在這裡當裁判呢——如果我挺你，教練就讓我坐冷板凳；如果我照她的喝水規定硬執行，全隊都在瞪我。",
               "emotion_zh": "低調自嘲又為難",
               "acting_cue_zh": "",
@@ -708,7 +708,7 @@
             },
             {
               "speaker": "B",
-              "en": "Just take it on board for a minute: if you overdrink before the whistle, water starts to slosh inside your stomach—still, thirsty runners panic too.",
+              "en": "Just take it on board for a minute: if you overdrink before the gun, water starts to slosh inside your stomach—still, thirsty runners panic too.",
               "zh": "你先聽我說一秒：鳴槍前喝過頭，水會在胃裡晃來晃去；但口渴的跑者一樣會慌啊。",
               "emotion_zh": "稍微認同風險但仍堅持兩難",
               "acting_cue_zh": "開頭語氣放柔，後段加重 overdrink 與 slosh。",
@@ -745,7 +745,7 @@
     "hist_reading_reading_20261231_1": {
       "_angle_card": {
         "category": "science_curiosity",
-        "topic_hook": "美國 CREST-H 臨床試驗推翻多年醫學直覺：替嚴重阻塞的頸動脈做手術疏通血流，認知分數卻沒有比單靠藥物更好。",
+        "topic_hook": "美國 CREST-H 臨床試驗（2026 年 9 月發表）推翻多年醫學直覺：替無症狀嚴重頸動脈狹窄患者疏通血流，認知分數並未優於單靠強化藥物（結論僅限認知，不否定預防中風作用）。",
         "tension_engine": "counterintuitive_mechanism",
         "resolution_type": "botched_lesson"
       },
@@ -757,7 +757,6 @@
         "G26"
       ],
       "review_hits": [
-        "blunder",
         "drift"
       ],
       "est_minutes": 10,
@@ -772,8 +771,10 @@
             0
           ],
           "lit_zh": "數十年來，許多醫生假設 / 重新打通阻塞的頸動脈 / 會讓病人的記憶變清晰。",
-          "nat_zh": null,
-          "g": []
+          "nat_zh": "數十年來，許多醫生以為重新打通阻塞的頸動脈就能讓病人的記憶變清晰。",
+          "g": [
+            "G17"
+          ]
         },
         {
           "chunks": [
@@ -791,7 +792,7 @@
         },
         {
           "chunks": [
-            "In late 2026, CREST-H,",
+            "In September 2026, CREST-H,",
             "a major clinical trial led by Columbia University,",
             "tested that old assumption directly."
           ],
@@ -799,37 +800,37 @@
             0,
             2
           ],
-          "lit_zh": "在 2026 年底，CREST-H / 一項由哥倫比亞大學主導的大型臨床試驗 / 直接檢驗了那個舊假設。",
-          "nat_zh": "2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
+          "lit_zh": "在 2026 年 9 月，CREST-H / 一項由哥倫比亞大學主導的大型臨床試驗 / 直接檢驗了那個舊假設。",
+          "nat_zh": "2026 年 9 月，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
           "g": [
             "G26"
           ]
         },
         {
           "chunks": [
-            "Researchers compared patients who took standard medication",
-            "with patients who also had surgery",
-            "to clear a severely narrowed carotid artery."
+            "Researchers compared asymptomatic patients with severe narrowing who took intensive medication",
+            "with patients who also had surgery or stenting",
+            "to clear a narrowed carotid artery."
           ],
           "core_idx": [
             0
           ],
-          "lit_zh": "研究人員比較了服用標準藥物的病患 / 與同時接受手術的病患 / 用來清除嚴重狹窄的頸動脈。",
-          "nat_zh": "研究團隊把只吃標準藥物的病患，跟額外動手術打通嚴重狹窄頸動脈的病患放在一起對比。",
+          "lit_zh": "研究人員比較了服用強化藥物的無症狀嚴重狹窄病患 / 與同時接受手術或支架的病患 / 以清除狹窄的頸動脈。",
+          "nat_zh": "研究團隊針對無症狀嚴重狹窄患者，比較單純接受強化藥物治療，與額外接受手術或支架處置的兩組病患。",
           "g": []
         },
         {
           "chunks": [
-            "The fact that the surgery restored strong blood flow",
-            "did not produce better thinking scores",
-            "than medication alone."
+            "The fact that revascularisation restored strong blood flow",
+            "did not translate into better thinking scores",
+            "than intensive medication alone."
           ],
           "core_idx": [
             0,
             1
           ],
-          "lit_zh": "手術恢復了強勁血流這個事實 / 沒有產生更好的思考分數 / 相較於單靠藥物。",
-          "nat_zh": "即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。",
+          "lit_zh": "血流重建恢復了強勁血流這個事實 / 並沒有轉化為更好的思考分數 / 相較於單靠強化藥物。",
+          "nat_zh": "血流恢復這個事實，並沒有轉化為比單靠強化藥物更好的認知分數。",
           "g": [
             "G26"
           ]
@@ -879,31 +880,28 @@
         },
         {
           "chunks": [
-            "One clinic that rushed early patients into procedures",
-            "later called the assumption a costly blunder",
-            "for anyone expecting a quick mental rebound."
-          ],
-          "core_idx": [
-            0,
-            1
-          ],
-          "lit_zh": "一間太早趕著替病患動手術的診所 / 後來稱這個假設是代價高昂的失誤 / 對於任何期待心智快速反彈的人。",
-          "nat_zh": "一間早年急著替病患安排手術的診所，後來坦言這個假設對期待腦力迅速回升的人來說，是個代價高昂的誤判。",
-          "g": []
-        },
-        {
-          "chunks": [
-            "Years of invasive treatment left families",
-            "with surgical bills, recovery stress,",
-            "and memory tests that barely moved."
+            "Crucially, the trial did not question the role of these procedures",
+            "in preventing strokes among high-risk patients."
           ],
           "core_idx": [
             0
           ],
-          "lit_zh": "多年的侵入性治療留下家屬 / 面對手術帳單、復原壓力 / 以及幾乎沒動的記憶測驗。",
-          "nat_zh": "多年的侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。",
+          "lit_zh": "關鍵的是，該試驗並未質疑這些處置的角色 / 在預防高風險病患中風方面。",
+          "nat_zh": "關鍵在於，這項試驗並未否定這些處置在預防高風險病患中風上的作用。",
+          "g": []
+        },
+        {
+          "chunks": [
+            "What it did challenge was the assumption",
+            "that opening one major vessel would reverse cognitive decline."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "它真正挑戰的是這個假設 / 打通一條大血管就能逆轉認知退化。",
+          "nat_zh": "它真正挑戰的，是「打通單一大血管就能逆轉認知退化」這個假設。",
           "g": [
-            "G01"
+            "G26"
           ]
         },
         {
@@ -918,55 +916,20 @@
           "lit_zh": "結論很直接，不怎麼安慰人 / 修好在螢幕上清楚顯示的東西 / 不保證能修好大腦實際的運作方式。",
           "nat_zh": "這個教訓很不留情面：把掃描畫面上看得見的地方修好，不代表就能修好大腦真正的運作。",
           "g": [
-            "G17",
-            "G26"
+            "G17"
           ]
         },
         {
           "chunks": [
-            "Before the results were released in December 2026,",
-            "thousands of patients had already accepted the procedure",
-            "hoping their daily recall would steadily improve."
-          ],
-          "core_idx": [
-            1
-          ],
-          "lit_zh": "在 2026 年 12 月結果公布之前 / 數千名病患已經接受了這項手術 / 希望他們的日常記憶力會穩定進步。",
-          "nat_zh": "在 2026 年 12 月研究結果正式公布前，早已有數千名病患抱著記憶力會慢慢改善的期待動了手術。",
-          "g": [
-            "G03"
-          ]
-        },
-        {
-          "chunks": [
-            "Doctors now emphasise slower, broader prevention—",
-            "controlling blood pressure, managing sleep, and protecting small vessels",
-            "long before a scan ever rings an alarm bell."
+            "Doctors now emphasise matching the intervention to the real goal—",
+            "stroke prevention where warranted, not promises of sharper memory."
           ],
           "core_idx": [
             0
           ],
-          "lit_zh": "醫生現在強調更慢、更廣泛的預防 / 控制血壓、管理睡眠並保護微血管 / 早在掃描發出警訊很久之前。",
-          "nat_zh": "如今醫生更強調趁早做全面預防——在掃描片亮起紅燈很久之前，就先顧好血壓、睡眠與微血管健康。",
-          "g": [
-            "G17"
-          ]
-        },
-        {
-          "chunks": [
-            "For hospitals built around dramatic interventions,",
-            "accepting that quieter reality",
-            "remains one of the hardest lessons of the decade."
-          ],
-          "core_idx": [
-            1,
-            2
-          ],
-          "lit_zh": "對於圍繞戲劇性治療建立起來的醫院而言 / 接受那個更安靜的現實 / 仍是這十年最難的課題之一。",
-          "nat_zh": "對於習慣靠立竿見影手術解決問題的醫院而言，接受這個不那麼戲劇化的事實，仍是這十年最難學會的一課。",
-          "g": [
-            "G17"
-          ]
+          "lit_zh": "醫生現在強調將處置對齊真正的目標— / 在有需要時預防中風，而非承諾更銳利的記憶。",
+          "nat_zh": "醫生如今更強調讓治療對準真正目標——在需要時用於預防中風，而不是承諾能讓記憶變好。",
+          "g": []
         },
         {
           "chunks": [
@@ -985,7 +948,7 @@
           ]
         }
       ],
-      "summary_zh": "2026 年底由哥倫比亞大學主導的 CREST-H 試驗發現，替嚴重狹窄的頸動脈進行手術疏通，雖然恢復了血流，但病患的認知表現並未勝過單純服藥。原因是腦部微血管的長期隱性損傷無法靠打通大動脈解決，這項結果讓過去急著以「疏通管路」邏輯推動侵入性治療的做法付出高昂代價。",
+      "summary_zh": "2026 年 9 月由哥倫比亞大學主導的 CREST-H 試驗發現，針對無症狀嚴重頸動脈狹窄患者，手術或支架疏通血流雖然恢復了血流，但認知表現並未轉化為比單純強化藥物更好的分數。研究強調這項結果僅限認知，並不否定預防中風的作用。",
       "highlights": [
         {
           "phrase": "reopening a blocked neck artery",
@@ -998,7 +961,7 @@
           "grammar_node_id": null,
           "casual_alt": "clearing a clogged vessel",
           "reason_badge": "精準動作動詞",
-          "why_used_zh": "台灣人常直譯成 open the pipe again，英文醫學科普固定用 reopen 搭配 blocked/narrowed artery；語氣客觀精準，清楚交代「恢復原本暢通狀態」。"
+          "why_used_zh": "台灣人常直譯成 open the pipe again，英文醫學科普常用 reopen 搭配 blocked/narrowed artery；語氣客觀精準，清楚交代「恢復原本暢通狀態」。"
         },
         {
           "phrase": "slow drift toward confusion",
@@ -1034,19 +997,6 @@
           "grammar_node_id": null
         },
         {
-          "phrase": "a costly blunder",
-          "lemma": "blunder",
-          "zh": "代價高昂的失誤",
-          "roles": [
-            "collocation",
-            "curated"
-          ],
-          "grammar_node_id": null,
-          "casual_alt": "an expensive mistake",
-          "reason_badge": "螺旋舊字・加重判斷",
-          "why_used_zh": "比 big mistake 更有評論文質感，blunder 專門指「本可以避免的粗心或判斷失誤」，搭配 costly 明確指出金錢與復原成本都白花了。"
-        },
-        {
           "phrase": "CREST-H, a major clinical trial led by Columbia University,",
           "lemma": "clinical trial",
           "zh": "由哥倫比亞大學主導的大型臨床試驗 CREST-H",
@@ -1057,19 +1007,6 @@
           "casual_alt": "a big Columbia study called CREST-H",
           "reason_badge": "G26 同位語典範",
           "why_used_zh": "台灣人常硬拆成兩句寫 CREST-H. It was a major trial...；用逗號直接貼上名詞同位語，一句就能交代試驗名稱與機構背書，新聞報導最常見。"
-        },
-        {
-          "phrase": "a quick mental rebound",
-          "lemma": "rebound",
-          "zh": "腦力快速回升",
-          "roles": [
-            "collocation",
-            "curated"
-          ],
-          "grammar_node_id": null,
-          "casual_alt": "getting sharp again fast",
-          "reason_badge": "隱喻名詞搭配",
-          "why_used_zh": "不要直譯成 brain speed goes up quickly；英文常用 rebound 表「從低谷反彈恢復」，搭配 mental 在健康與職場疲勞文章都很好用。"
         },
         {
           "phrase": "silent damage",
@@ -1112,11 +1049,11 @@
         },
         {
           "sentence_idx": 4,
-          "grammar_tip_zh": "整件事當單數主詞必須用 The fact [that + 完整子句] 打包，後面才能接主要動詞 did not produce。",
+          "grammar_tip_zh": "整件事當單數主詞必須用 The fact [that + 完整子句] 打包，後面才能接 did not translate into 這類適合搭配命題的動詞。",
           "anti_literal_tip_zh": "很多台灣學習者會漏掉 The fact，直接把完整句當主詞接動詞（The surgery restored blood flow did not...），文法直接崩壞；用 The fact that 打包才是正解。",
           "sentence_evolution": {
             "basic_version": "The surgery restored strong blood flow. Still, thinking scores did not improve.",
-            "mid_version": "Although the surgery restored strong blood flow, it did not produce better thinking scores.",
+            "mid_version": "Although revascularisation restored strong blood flow, it did not translate into better thinking scores.",
             "upgrade_steps_zh": [
               "先用 Although 把轉折關係合併到同一句。",
               "改寫成 The fact [that + S + V] 同位語子句當單數主詞，語氣更冷靜客觀。"
@@ -1136,25 +1073,25 @@
         },
         {
           "sentence_idx": 9,
-          "grammar_tip_zh": "leave + 受詞 + with... 表「事後只留下某種結果／負擔」，一次收束三個並列名詞。",
-          "anti_literal_tip_zh": "別直譯成 let families have surgical bills；let 是「允許」，這裡要表達「治療結束後把負擔留在家人身上」，英文固定用 leave someone with something。",
+          "grammar_tip_zh": "用 the assumption [that + 完整子句] 把整套假設打包成名詞片語，that 後句完整不可換 which。",
+          "anti_literal_tip_zh": "別把 that 誤換成 which；這裡不是在修飾 assumption，而是在說明它的內容。",
           "sentence_evolution": {
-            "basic_version": "Families paid surgical bills. They also felt stressed, and memory tests stayed flat.",
-            "mid_version": "Years of treatment left families dealing with bills and stress, while tests barely moved.",
+            "basic_version": "It challenged an assumption. People thought opening one vessel would reverse decline.",
+            "mid_version": "It challenged the assumption that opening one major vessel would reverse cognitive decline.",
             "upgrade_steps_zh": [
-              "改用 left families 一次整合「造成的後續處境」。",
-              "把三個後果壓成平行名詞片語（bills, stress, and tests that barely moved），收尾更有畫面。"
+              "用 the assumption [that + 完整子句] 打包整套假設。",
+              "用 What it did challenge was... 把焦點拉到句首強調。"
             ],
-            "word_order_restore_zh": "順著「多年治療讓家屬面臨什麼？」一路接下三個具體代價。"
+            "word_order_restore_zh": "先讀「它真正挑戰的是這個假設」，再用 that 補上假設的內容。"
           },
           "portable_examples": [
             {
-              "en": "The sudden flood left shopkeepers with ruined stock and three weeks of cleanup.",
-              "zh": "這場突如其來的淹水讓店主面對報廢的存貨與三週的善後工作。"
+              "en": "What the survey did confirm was the belief that shoppers still want final approval.",
+              "zh": "這份調查真正證實的是「買家仍想擁有最終核准權」這項認知。"
             },
             {
-              "en": "Switching systems too early left the support team with angry calls all Monday.",
-              "zh": "太早切換系統，讓客服團隊整個週一都得應付氣沖沖的來電。"
+              "en": "What surprised the team was the fact that a two-minute check prevented the whole outage.",
+              "zh": "讓團隊驚訝的是，一次兩分鐘的檢查竟擋下了整場停機。"
             }
           ]
         }
@@ -1162,9 +1099,9 @@
       "recall_drills": [
         {
           "sentence_idx": 2,
-          "prompt_zh": "2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
-          "scaffold_en": "In late 2026, CREST-H, ___, ___ directly.",
-          "answer_en": "In late 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly.",
+          "prompt_zh": "2026 年 9 月，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。",
+          "scaffold_en": "In September 2026, CREST-H, ___, ___ directly.",
+          "answer_en": "In September 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly.",
           "key_chunks": [
             "a major clinical trial led by Columbia University",
             "tested that old assumption"
@@ -1172,38 +1109,38 @@
         },
         {
           "sentence_idx": 4,
-          "prompt_zh": "即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。",
-          "scaffold_en": "___ restored strong blood flow ___ than medication alone.",
-          "answer_en": "The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone.",
+          "prompt_zh": "血流恢復這個事實，並沒有轉化為比單靠強化藥物更好的認知分數。",
+          "scaffold_en": "___ restored strong blood flow ___ than intensive medication alone.",
+          "answer_en": "The fact that revascularisation restored strong blood flow did not translate into better thinking scores than intensive medication alone.",
           "key_chunks": [
-            "The fact that the surgery",
-            "did not produce better thinking scores"
+            "The fact that revascularisation",
+            "did not translate into better thinking scores"
           ]
         },
         {
           "sentence_idx": 9,
-          "prompt_zh": "多年侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。",
+          "prompt_zh": "它真正挑戰的，是「打通單一大血管就能逆轉認知退化」這個假設。",
           "scaffold_en": null,
-          "answer_en": "Years of invasive treatment left families with surgical bills, recovery stress, and memory tests that barely moved.",
+          "answer_en": "What it did challenge was the assumption that opening one major vessel would reverse cognitive decline.",
           "key_chunks": [
-            "left families with",
-            "memory tests that barely moved"
+            "What it did challenge was",
+            "the assumption that"
           ]
         }
       ],
       "questions": [
         {
           "q_id": "Q1",
-          "question": "What was the main finding of the CREST-H clinical trial?",
+          "question": "What was the main finding of the CREST-H clinical trial regarding cognition?",
           "options": [
-            "Standard medication worked worse than surgery for everyone.",
-            "Restoring blood flow through surgery did not beat medication alone on thinking scores.",
-            "Scans could not detect narrowed neck arteries accurately.",
-            "Most patients recovered memory within weeks after surgery."
+            "Standard medication worked worse than surgery for every patient.",
+            "For asymptomatic patients, restoring blood flow did not translate into better thinking scores than intensive medication alone.",
+            "Carotid procedures are no longer effective for preventing strokes.",
+            "Most patients recovered full memory within weeks after surgery."
           ],
           "answerIndex": 1,
           "evidence_sentence_idx": 4,
-          "evidence_quote": "The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone."
+          "evidence_quote": "The fact that revascularisation restored strong blood flow did not translate into better thinking scores than intensive medication alone."
         },
         {
           "q_id": "Q2",
@@ -1220,7 +1157,7 @@
         },
         {
           "q_id": "Q3",
-          "question": "What tone does the final sentence convey?",
+          "question": "What tone does the author convey in the concluding takeaway of the passage?",
           "options": [
             "Optimistic about future quick fixes.",
             "Angry at researchers for running the trial.",
@@ -1233,7 +1170,7 @@
         }
       ],
       "read_to_speak_prompt_zh": "你有沒有遇過「以為把最明顯的問題修好了，結果根本沒解決真正問題」的經驗？用 2–3 句分享。",
-      "read_to_speak_anti_literal_zh": "別把「治標不治本」硬翻成 cure the surface not the root；在日常或分析情境裡直接講 fixing what shows up on the screen doesn't fix the real cause，或用 a costly blunder 點出誤判代價，更自然道地。",
+      "read_to_speak_anti_literal_zh": "別把「治標不治本」硬翻成 cure the surface not the root；在日常或分析情境裡直接講 fixing what shows up on the screen doesn't fix the real cause，更自然道地。",
       "read_to_speak_starter": "At first, I assumed [原本以為的原因], so I tried [採取的做法]. It turned out to be [實際結果或盲點].",
       "read_to_speak_models": {
         "casual": {
@@ -1245,27 +1182,26 @@
           ]
         },
         "exam": {
-          "en": "Although clearing a visible bottleneck seems like the obvious fix, complex systems rarely fail for one reason alone. When deeper layers already carry silent damage, treating only what shows up on a scan can become a costly blunder.",
-          "zh": "雖然清除眼前的瓶頸看似是最直覺的解法，但複雜系統很少只因單一問題失靈。當底層早已累積隱性損傷，只處理檢查畫面上看得見的地方，反而可能成為代價高昂的誤判。",
+          "en": "Although clearing a visible bottleneck seems like the obvious fix, complex systems rarely fail for one reason alone. When deeper layers already carry silent damage, treating only what shows up on a scan rarely resolves the underlying problem.",
+          "zh": "雖然清除眼前的瓶頸看似是最直覺的解法，但複雜系統很少只因單一問題失靈。當底層早已累積隱性損傷，只處理檢查畫面上看得見的地方，很少能真正解決根本問題。",
           "moves": [
             "讓步",
             "核心觀點",
             "機制與後果"
           ],
           "used_collocations": [
-            "silent damage",
-            "a costly blunder"
+            "silent damage"
           ]
         }
       },
       "paragraphs": [
         {
           "p_id": "p1",
-          "text": "For decades, many doctors assumed that reopening a blocked neck artery would sharpen a patient's memory. It sounds like plain plumbing: more blood reaching the brain should reverse the slow drift toward confusion. In late 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly. Researchers compared patients who took standard medication with patients who also had surgery to clear a severely narrowed carotid artery. The fact that the surgery restored strong blood flow did not produce better thinking scores than medication alone. Why did such a tidy theory collapse? Because brain decline is rarely a single-pipe problem. By the time a major artery looks narrow on a scan, tiny vessels deep inside the tissue have often carried silent damage for years. Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen. One clinic that rushed early patients into procedures later called the assumption a costly blunder for anyone expecting a quick mental rebound. Years of invasive treatment left families with surgical bills, recovery stress, and memory tests that barely moved. The takeaway is blunt, not comforting: fixing what shows up clearly on a screen does not guarantee fixing how the brain actually works. Before the results were released in December 2026, thousands of patients had already accepted the procedure hoping their daily recall would steadily improve. Doctors now emphasise slower, broader prevention— controlling blood pressure, managing sleep, and protecting small vessels long before a scan ever rings an alarm bell. For hospitals built around dramatic interventions, accepting that quieter reality remains one of the hardest lessons of the decade. In medicine, chasing the cleanest image on a monitor sometimes pulls attention away from the stubborn biology happening underneath.",
+          "text": "For decades, many doctors assumed that reopening a blocked neck artery would sharpen a patient's memory. It sounds like plain plumbing: more blood reaching the brain should reverse the slow drift toward confusion. In September 2026, CREST-H, a major clinical trial led by Columbia University, tested that old assumption directly. Researchers compared asymptomatic patients with severe narrowing who took intensive medication with patients who also had surgery or stenting to clear a narrowed carotid artery. The fact that revascularisation restored strong blood flow did not translate into better thinking scores than intensive medication alone. Why did such a tidy theory collapse? Because brain decline is rarely a single-pipe problem. By the time a major artery looks narrow on a scan, tiny vessels deep inside the tissue have often carried silent damage for years. Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen. Crucially, the trial did not question the role of these procedures in preventing strokes among high-risk patients. What it did challenge was the assumption that opening one major vessel would reverse cognitive decline. The takeaway is blunt, not comforting: fixing what shows up clearly on a screen does not guarantee fixing how the brain actually works. Doctors now emphasise matching the intervention to the real goal— stroke prevention where warranted, not promises of sharper memory. In medicine, chasing the cleanest image on a monitor sometimes pulls attention away from the stubborn biology happening underneath.",
           "zh": "數十年來，許多醫生假設重新打通阻塞的頸動脈會讓病人的記憶變清晰。這聽起來就像修水管一樣直覺：腦部血流量一多，應該就能扭轉認知慢慢退化的情況。2026 年底，由哥倫比亞大學主導的大型臨床試驗 CREST-H 直接檢驗了這個多年假設。研究團隊把只吃標準藥物的病患，跟額外動手術打通嚴重狹窄頸動脈的病患放在一起對比。即使手術確實恢復了順暢的血流，這些病患的認知分數卻沒有比單靠藥物更好。為什麼聽起來如此合理的理論會失效？因為大腦退化幾乎從來不是「單一血管塞住」這麼簡單。等到檢查片看得出大動脈狹窄時，大腦深處的微血管往往早已默默累積了好幾年的損傷。如果腦內微血管早已難以把氧氣送進去，光靠打通大血管這條主幹道，效果非常有限。一間早年急著替病患安排手術的診所，後來坦言這個假設對期待腦力迅速回升的人來說，是個代價高昂的誤判。多年的侵入性治療最後只留下手術費用、漫長復原壓力，以及幾乎沒有起色的測驗分數。這個教訓很不留情面：把掃描畫面上看得見的地方修好，不代表就能修好大腦真正的運作。在 2026 年 12 月研究結果正式公布前，早已有數千名病患抱著記憶力會慢慢改善的期待動了手術。如今醫生更強調趁早做全面預防——在掃描片亮起紅燈很久之前，就先顧好血壓、睡眠與微血管健康。對於習慣靠立竿見影手術解決問題的醫院而言，接受這個不那麼戲劇化的事實，仍是這十年最難學會的一課。在醫學領域，一味追著螢幕上最清楚的影像跑，有時反而會讓人忽略底下真正棘手的生理變化。"
         }
       ],
-      "word_count": 292,
+      "word_count": 245,
       "vocab_glossary": [
         {
           "t": "",
@@ -1278,7 +1214,7 @@
           "t": "",
           "l": "invasive",
           "pos": "",
-          "zh": "侵入性治療",
+          "zh": "侵入性的",
           "hl": 1
         }
       ],
@@ -1287,7 +1223,7 @@
     "hist_reading_reading_20261231_2": {
       "_angle_card": {
         "category": "social_dilemma",
-        "topic_hook": "2026 年底企業全力衝刺 Agentic AI 自動下單，但調查顯示只有約 15% 消費者願意把直接刷卡權交給 AI，效率與信任陷入零和拉鋸。",
+        "topic_hook": "2026 年底企業全力衝刺 Agentic AI 自動下單，但 Worldpay 報告顯示：對 AI 購物持開放態度者中僅 21% 願意讓 AI 自行完成購買，效率與信任陷入零和拉鋸。",
         "tension_engine": "forced_choice",
         "resolution_type": "dry_humor_open"
       },
@@ -1320,14 +1256,14 @@
         {
           "chunks": [
             "Little do many executives realise",
-            "that only about fifteen percent of shoppers",
-            "actually feel safe letting software touch their cards."
+            "that only 21 percent of shoppers open to AI shopping",
+            "would let an AI agent complete a purchase entirely on its own."
           ],
           "core_idx": [
             0
           ],
-          "lit_zh": "很少高層意識到 / 只有大約百分之十五的消費者 / 真正覺得放心讓軟體碰他們的卡片。",
-          "nat_zh": "許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。",
+          "lit_zh": "很少高層意識到 / 在對 AI 購物持開放態度的消費者中只有 21% / 願意讓 AI 代理完全自行完成購買。",
+          "nat_zh": "許多高層卻幾乎沒意識到，在願意用 AI 購物的消費者中，只有 21% 願意讓 AI 自行完成購買。",
           "g": [
             "G22"
           ]
@@ -1348,7 +1284,7 @@
         {
           "chunks": [
             "Supporters argue that autonomous purchasing",
-            "saves hours of tedious checkout clicks",
+            "saves hours of tedious manual clicking",
             "and catches flash discounts faster than any human."
           ],
           "core_idx": [
@@ -1377,7 +1313,7 @@
         {
           "chunks": [
             "Not only does every mistake erase hard-won trust,",
-            "but it also shifts legal blame",
+            "but it also shifts legal liability",
             "onto the customer who clicked approve once."
           ],
           "core_idx": [
@@ -1425,15 +1361,16 @@
         },
         {
           "chunks": [
-            "Privacy advocates insist that this hesitation is intentional,",
-            "a healthy brake on blind delegation",
-            "rather than stubborn resistance to new technology."
+            "Privacy advocates view this intentional hesitation,",
+            "a healthy brake on blind delegation,",
+            "as common sense rather than stubborn resistance to new technology."
           ],
           "core_idx": [
-            0
+            0,
+            2
           ],
-          "lit_zh": "隱私倡議者堅持這種猶豫是刻意的 / 一個對盲目授權的健康煞車 / 而非對新科技的固執抗拒。",
-          "nat_zh": "隱私倡議者強調，民眾的猶豫其實是有意為之——那是對盲目授權的健康煞車，而不是單純抗拒新科技。",
+          "lit_zh": "隱私倡議者將這份刻意的猶豫 / 一個對盲目授權的健康煞車 / 視為常識而非對新科技的固執抗拒。",
+          "nat_zh": "隱私倡議者將這份刻意的猶豫——對盲目授權的健康煞車——視為常識，而非單純抗拒新科技。",
           "g": [
             "G26"
           ]
@@ -1455,7 +1392,7 @@
           "chunks": [
             "Regulators in several countries have already struggled",
             "to write liability rules that cover purchases",
-            "made without a clear human signature at the register."
+            "made without a clear human signature at checkout."
           ],
           "core_idx": [
             0
@@ -1510,7 +1447,7 @@
         },
         {
           "chunks": [
-            "Surveys suggest that buyers happily let software draft comparisons,",
+            "The same Worldpay report shows that most buyers happily let software put together comparisons,",
             "summarise reviews, or watch price drops overnight,",
             "yet they still insist on pressing the final payment button themselves."
           ],
@@ -1548,7 +1485,7 @@
           "g": []
         }
       ],
-      "summary_zh": "2026 年底零售與旅遊業搶著推出可自動下單付款的代理式 AI，但僅約 15% 消費者願意交出刷卡權。文章分析這是一場沒有中間地帶的兩難：拿掉確認步驟能實現投資人期待的無縫體驗，卻將錯單與責任轉嫁給顧客；保留真人把關能降低風險，卻削弱自動化的賣點。",
+      "summary_zh": "2026 年底零售與旅遊業搶著推出代理式 AI，但 Worldpay 報告指出僅 21% 願接受 AI 購物的消費者敢讓 AI 自行完成購買。文章分析這是一場沒有中間地帶的兩難：拿掉確認步驟能實現無縫體驗，卻將錯單與責任轉嫁給顧客；保留真人把關能降低風險，卻削弱自動化的賣點。",
       "highlights": [
         {
           "phrase": "agentic AI",
@@ -1655,9 +1592,9 @@
           "anti_literal_tip_zh": "台灣人看到「很少高層知道」會寫 Little executives realise，忘了否定副詞放句首必須強制倒裝；而且要用助動詞 do，不可直接寫 Little realise executives。",
           "sentence_evolution": {
             "basic_version": "Many executives do not realise how few shoppers trust automatic checkout.",
-            "mid_version": "Many executives rarely realise that only fifteen percent of shoppers feel safe letting software pay.",
+            "mid_version": "Many executives rarely realise that only 21 percent of shoppers open to AI shopping would let an AI agent buy on its own.",
             "upgrade_steps_zh": [
-              "先用 rarely 強化落差感，並帶出 15% 的具體調查數據。",
+              "先用 rarely 強化落差感，並帶出 Worldpay 21% 的具體調查數據。",
               "把否定概念 Little 提前到句首並啟動助動詞倒裝，開場張力瞬間拉高。"
             ],
             "word_order_restore_zh": "看到句首 Little do... 先在腦中轉回「高層其實幾乎沒意識到」，再順接 that 後面的事實。"
@@ -1725,22 +1662,22 @@
       "recall_drills": [
         {
           "sentence_idx": 1,
-          "prompt_zh": "許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。",
-          "scaffold_en": "___ that only about fifteen percent of shoppers ___.",
-          "answer_en": "Little do many executives realise that only about fifteen percent of shoppers actually feel safe letting software touch their cards.",
+          "prompt_zh": "許多高層卻幾乎沒意識到，在願意用 AI 購物的消費者中，只有 21% 願意讓 AI 自行完成購買。",
+          "scaffold_en": "___ that only 21 percent of shoppers open to AI shopping ___.",
+          "answer_en": "Little do many executives realise that only 21 percent of shoppers open to AI shopping would let an AI agent complete a purchase entirely on its own.",
           "key_chunks": [
             "Little do many executives realise",
-            "actually feel safe letting software touch their cards"
+            "would let an AI agent complete a purchase entirely on its own"
           ]
         },
         {
           "sentence_idx": 5,
           "prompt_zh": "每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。",
           "scaffold_en": "___, but it also ___ who clicked approve once.",
-          "answer_en": "Not only does every mistake erase hard-won trust, but it also shifts legal blame onto the customer who clicked approve once.",
+          "answer_en": "Not only does every mistake erase hard-won trust, but it also shifts legal liability onto the customer who clicked approve once.",
           "key_chunks": [
             "Not only does every mistake erase hard-won trust",
-            "shifts legal blame onto the customer"
+            "shifts legal liability onto the customer"
           ]
         },
         {
@@ -1757,7 +1694,7 @@
       "questions": [
         {
           "q_id": "Q1",
-          "question": "TRUE / FALSE / NOT GIVEN: Most shoppers surveyed in late 2026 felt comfortable letting AI agents complete payments automatically.",
+          "question": "TRUE / FALSE / NOT GIVEN: According to the passage, most shoppers open to AI shopping would let an AI agent complete a purchase entirely on its own.",
           "options": [
             "TRUE",
             "FALSE",
@@ -1765,7 +1702,7 @@
           ],
           "answerIndex": 1,
           "evidence_sentence_idx": 1,
-          "evidence_quote": "only about fifteen percent of shoppers actually feel safe letting software touch their cards."
+          "evidence_quote": "Little do many executives realise that only 21 percent of shoppers open to AI shopping would let an AI agent complete a purchase entirely on its own."
         },
         {
           "q_id": "Q2",
@@ -1823,11 +1760,11 @@
       "paragraphs": [
         {
           "p_id": "p1",
-          "text": "Across retail and travel in late 2026, companies raced to deploy agentic AI designed to compare prices, select options, and pay automatically. Little do many executives realise that only about fifteen percent of shoppers actually feel safe letting software touch their cards. The gap exposes a forced choice between speed that delights investors and control that protects ordinary buyers. Supporters argue that autonomous purchasing saves hours of tedious checkout clicks and catches flash discounts faster than any human. Yet when an AI buys the wrong non-refundable flight, no chatbot wants to absorb the loss or renegotiate with a stubborn airline desk. Not only does every mistake erase hard-won trust, but it also shifts legal blame onto the customer who clicked approve once. Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell. Removing that friction altogether makes investors cheer while leaving shoppers to police accidental charges on their own statements. Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology. In other words, there is no neat middle lane: either software spends independently and gambles with accountability, or humans stay in charge and wait in line. Regulators in several countries have already struggled to write liability rules that cover purchases made without a clear human signature at the register. Banks often point consumers back to the software vendor, while vendors remind buyers that automated permissions were technically switched on inside the user's own profile. Rarely has a convenience feature looked so impressive in a demo yet felt so unsettling once real rent money sits behind the button. Even enthusiastic early adopters who love smart calendars tend to draw a sharp boundary the moment a tool asks to store an open payment token. Surveys suggest that buyers happily let software draft comparisons, summarise reviews, or watch price drops overnight, yet they still insist on pressing the final payment button themselves. That small pause at checkout reflects a broader truth: convenience matters right up until someone has to pay for a mistake they never consciously approved. Until someone invents an apology algorithm that actually refunds a ruined weekend, most shoppers appear happy to keep one hand on the wallet.",
-          "zh": "2026 年底，零售與旅遊業者紛紛搶著導入「代理式 AI」，讓系統自動完成比價、挑方案甚至直接結帳。許多高層卻幾乎沒意識到，真正放心把刷卡權交給軟體的消費者，竟然只有大約 15%。這個落差把業者逼進一場零和選擇：要嘛追求讓投資人滿意的速度，要嘛守住一般買家需要的掌控權。支持者認為，自主下單能省下大把繁瑣的結帳操作，搶限時折扣的速度也遠勝真人。然而，一旦 AI 買錯不可退的機票，沒有哪個聊天機器人會替你吸收虧損，或去跟硬碰硬的航空櫃檯重新協商。每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。如果每一步都要求真人確認，雖然風險變低，卻也悄悄扼殺了企業主打賣點的「無縫體驗」。反之，把確認關卡徹底拿掉，固然讓投資人鼓掌，卻讓消費者得自己盯緊帳單、處理莫名其妙的扣款。隱私倡議者強調，民眾的猶豫其實是有意為之——那是對盲目授權的健康煞車，而不是單純抗拒新科技。換言之，根本不存在漂亮的折衷方案：要嘛交給軟體自動花錢、一起承擔責任真空，要嘛由人親手把關、繼續慢一點。多個國家的監管單位至今仍傷透腦筋，不知該如何訂出明確規範，去界定「沒有真人親自確認」的交易究竟由誰負責。遇到爭議時，銀行常把消費者推給軟體商，而軟體商則反過來提醒用戶：自動授權可是你自己在帳號設定裡打開的。很少有便利功能在發表會簡報上看起來如此驚豔，但只要按鈕背後連動的是你下個月的房租錢，用起來卻讓人如此心驚。就連平常最愛試用智慧行事曆的科技擁護者，只要某個工具要求綁定可隨時扣款的付款權限，往往也會立刻劃清界線。調查顯示，買家很樂意讓軟體幫忙整理比較、摘要評價或半夜盯著降價，但最後那一下「確認付款」，多數人還是堅持要自己按。結帳前那個短短的停頓點出了一個現實：大家都愛方便，但前提是不用自己替一個「沒親手點頭的錯誤」買單。在有人發明出能真正賠回一整個毀掉週末的「道歉演算法」之前，大多數消費者顯然還是樂意留一隻手按住錢包。"
+          "text": "Across retail and travel in late 2026, companies raced to deploy agentic AI designed to compare prices, select options, and pay automatically. Little do many executives realise that only 21 percent of shoppers open to AI shopping would let an AI agent complete a purchase entirely on its own. The gap exposes a forced choice between speed that delights investors and control that protects ordinary buyers. Supporters argue that autonomous purchasing saves hours of tedious manual clicking and catches flash discounts faster than any human. Yet when an AI buys the wrong non-refundable flight, no chatbot wants to absorb the loss or renegotiate with a stubborn airline desk. Not only does every mistake erase hard-won trust, but it also shifts legal liability onto the customer who clicked approve once. Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell. Removing that friction altogether makes investors cheer while leaving shoppers to police accidental charges on their own statements. Privacy advocates view this intentional hesitation, a healthy brake on blind delegation, as common sense rather than stubborn resistance to new technology. In other words, there is no neat middle lane: either software spends independently and gambles with accountability, or humans stay in charge and wait in line. Regulators in several countries have already struggled to write liability rules that cover purchases made without a clear human signature at checkout. Banks often point consumers back to the software vendor, while vendors remind buyers that automated permissions were technically switched on inside the user's own profile. Rarely has a convenience feature looked so impressive in a demo yet felt so unsettling once real rent money sits behind the button. Even enthusiastic early adopters who love smart calendars tend to draw a sharp boundary the moment a tool asks to store an open payment token. The same Worldpay report shows that most buyers happily let software put together comparisons, summarise reviews, or watch price drops overnight, yet they still insist on pressing the final payment button themselves. That small pause at checkout reflects a broader truth: convenience matters right up until someone has to pay for a mistake they never consciously approved. Until someone invents an apology algorithm that actually refunds a ruined weekend, most shoppers appear happy to keep one hand on the wallet.",
+          "zh": "2026 年底，零售與旅遊業者紛紛搶著導入「代理式 AI」，讓系統自動完成比價、挑方案甚至直接結帳。許多高層卻幾乎沒意識到，在願意用 AI 購物的消費者中，只有 21% 願意讓 AI 自行完成購買。這個落差把業者逼進一場零和選擇：要嘛追求讓投資人滿意的速度，要嘛守住一般買家需要的掌控權。支持者認為，自主下單能省下大把繁瑣的結帳操作，搶限時折扣的速度也遠勝真人。然而，一旦 AI 買錯不可退的機票，沒有哪個聊天機器人會替你吸收虧損，或去跟硬碰硬的航空櫃檯重新協商。每一次出錯不僅會瞬間摧毀好不容易累積的信任，還會把法律責任丟回給當初只按過一次同意的消費者。如果每一步都要求真人確認，雖然風險變低，卻也悄悄扼殺了企業主打賣點的「無縫體驗」。反之，把確認關卡徹底拿掉，固然讓投資人鼓掌，卻讓消費者得自己盯緊帳單、處理莫名其妙的扣款。隱私倡議者強調，民眾的猶豫其實是有意為之——那是對盲目授權的健康煞車，而不是單純抗拒新科技。換言之，根本不存在漂亮的折衷方案：要嘛交給軟體自動花錢、一起承擔責任真空，要嘛由人親手把關、繼續慢一點。多個國家的監管單位至今仍傷透腦筋，不知該如何訂出明確規範，去界定「沒有真人親自確認」的交易究竟由誰負責。遇到爭議時，銀行常把消費者推給軟體商，而軟體商則反過來提醒用戶：自動授權可是你自己在帳號設定裡打開的。很少有便利功能在發表會簡報上看起來如此驚豔，但只要按鈕背後連動的是你下個月的房租錢，用起來卻讓人如此心驚。就連平常最愛試用智慧行事曆的科技擁護者，只要某個工具要求綁定可隨時扣款的付款權限，往往也會立刻劃清界線。調查顯示，買家很樂意讓軟體幫忙整理比較、摘要評價或半夜盯著降價，但最後那一下「確認付款」，多數人還是堅持要自己按。結帳前那個短短的停頓點出了一個現實：大家都愛方便，但前提是不用自己替一個「沒親手點頭的錯誤」買單。在有人發明出能真正賠回一整個毀掉週末的「道歉演算法」之前，大多數消費者顯然還是樂意留一隻手按住錢包。"
         }
       ],
-      "word_count": 378,
+      "word_count": 390,
       "vocab_glossary": [
         {
           "t": "",
@@ -1840,7 +1777,7 @@
           "t": "",
           "l": "tedious",
           "pos": "",
-          "zh": "繁瑣無聊的結帳點擊",
+          "zh": "繁瑣無聊的",
           "hl": 1
         }
       ],
@@ -1878,7 +1815,7 @@
           },
           {
             "type": "choose",
-            "stem_en": "___ the surgery restored blood flow did not improve memory scores.",
+            "stem_en": "___ revascularisation restored blood flow did not translate into better memory scores.",
             "options": [
               "Because",
               "Although",
@@ -1886,13 +1823,13 @@
               "Which"
             ],
             "answerIndex": 2,
-            "why_zh": "主要動詞是 did not improve，前面必須是一個單數名詞主詞；Because 與 Although 是副詞連接詞無法當主詞，只有 The fact that 能打包整個子句。"
+            "why_zh": "主要動詞是 did not translate into，前面必須是一個單數名詞主詞；只有 The fact that 能打包整個完整子句。"
           }
         ]
       },
       {
         "grammar_id": "G22",
-        "logic_zh": "當否定或準否定副詞（Little / Rarely / Not only）移到句首強調時，英文會強制啟動「疑問句語序倒裝」：把助動詞 do/does/did 或 be 動詞搬到主詞前面，語氣立刻比平鋪直敘更有評論張力。",
+        "logic_zh": "當否定或準否定副詞（Little / Rarely / Not only）移到句首強調時，英文會強制啟動疑問語序倒裝：把助動詞 do/does/did、have/has/had、be 動詞（is/was）或情態助動詞搬到主詞前面。",
         "mnemonic_zh": "否定放句首，助動跳前面",
         "linked_refs": [
           {
@@ -1930,7 +1867,7 @@
       },
       {
         "grammar_id": "G17",
-        "logic_zh": "英文喜歡把一個「行為」直接包裝成主詞，用動名詞片語 V-ing 開頭並視為單數；這樣比寫 If you trust... 這種條件句更精煉，也是多益與雅思寫作提升分析感的常見骨架。",
+        "logic_zh": "英文喜歡把「行為或整件事」打包成名詞：除了用動名詞片語 V-ing（視為單數主詞）外，也常用抽象名詞（名詞化）讓評論與寫作更精煉。",
         "mnemonic_zh": "行為當主詞，V-ing 配單數",
         "linked_refs": [
           {
@@ -1968,7 +1905,7 @@
       },
       {
         "grammar_id": "G03",
-        "logic_zh": "完成式是用來標記「兩個時間點之間的先後關係」：錨點在過去（By the time + 過去式 / tapped），更早發生的動作就要退一階用 had + p.p.，幫聽者瞬間理清誰先誰後。",
+        "logic_zh": "完成式標記「兩個時間點的先後」：過去錨點（By the time + V-ed）前退一階用 had + p.p.；現在式常態規律句（By the time + 現在式）則搭 have / has + p.p.。",
         "mnemonic_zh": "過去的過去，had 加 p.p.",
         "linked_refs": [
           {
