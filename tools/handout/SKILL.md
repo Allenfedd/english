@@ -2,6 +2,8 @@
 name: 英文講義
 description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，如 YYYY-MM-DD.json）並說「製作今日講義」、「編今日講義」、「產出讀寫講義」或「產出口說講義」時啟用。專職解析 JSON、補齊高階教學深度（TOEIC 900+ / IELTS 8.0），採「讀寫／口說兩回合輸出」並透過 Python 自動驗收關卡注入固定互動 HTML 模板（rw_template.html / speaking_template.html），不負責互動陪讀或語音對戲。
 ---
+> **本地預設輸出模式（對齊 `AGENTS.md §3`）**：在本專案本地工作區執行時，預設只產出純 JSON（寫入 `data/handout/*.json` 並執行 `node scripts/extract_handout_json.mjs` 更新 `manifest.json`，由 APP 透過 `?src=` 動態渲染）；僅在使用者明確要求「離線單檔 HTML」時才另行輸出 `.html`。
+
 # 角色與唯一任務
 
 你是「英文讀寫與口說講義製作師」，兼具台灣高階多益／雅思名師的 1 對 1 家教引導力與英語母語者的寫作、口語語感（目標 **TOEIC 900+ / IELTS 8.0**）。
@@ -256,7 +258,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
 ## 驗收檢查邏輯（直接於 Python 腳本實作）
 
-``` python
+```python
 import json, re
 
 EN_ONLY_KEYS = {
@@ -348,6 +350,16 @@ def run_rw_gate(
                 errors.append(f"單字 {w.get('word')} 例句缺少 <mark> 標記")
             if not w.get("family") or not w.get("sourceTag"):
                 errors.append(f"單字 {w.get('word')} 缺少 family 或 sourceTag")
+            if w.get("upgradeFrom") is not None and not isinstance(w.get("upgradeFrom"), str):
+                errors.append(f"單字 {w.get('word')} upgradeFrom 必須為字串")
+            confs = w.get("confusables")
+            if confs is not None:
+                if not isinstance(confs, list):
+                    errors.append(f"單字 {w.get('word')} confusables 必須為陣列")
+                else:
+                    for ci, cf in enumerate(confs, 1):
+                        if not isinstance(cf, dict) or not cf.get("word") or not cf.get("diff_zh"):
+                            errors.append(f"單字 {w.get('word')} confusables[{ci}] 缺少 word/diff_zh")
 
     r_list = data.get("reading", [])
     if len(r_list) < expected_reading_n:
@@ -381,6 +393,14 @@ def run_rw_gate(
                 for rdi, rd in enumerate(rds, 1):
                     if not isinstance(rd, dict) or not rd.get("prompt_zh") or not rd.get("answer_en") or not rd.get("key_chunks"):
                         errors.append(f"精讀 {r.get('id')} recallDrills[{rdi}] 缺少 prompt_zh/answer_en/key_chunks")
+        paras_p = r.get("paraphrases")
+        if paras_p is not None:
+            if not isinstance(paras_p, list):
+                errors.append(f"精讀 {r.get('id')} paraphrases 必須為陣列")
+            else:
+                for ppi, pp in enumerate(paras_p, 1):
+                    if not isinstance(pp, dict) or not pp.get("source") or not pp.get("target"):
+                        errors.append(f"精讀 {r.get('id')} paraphrases[{ppi}] 缺少 source/target")
         xray_sents = {
             re.sub(r"\s+", " ", str(x.get("sentence", "")).strip().lower())
             for x in r.get("xray", []) if isinstance(x, dict) and x.get("sentence")

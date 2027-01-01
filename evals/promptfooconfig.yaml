@@ -1,0 +1,16 @@
+# Promptfoo 回歸測試設定（僅於修改 Prompt、換模型或調溫度時手動執行）
+# 手動執行指令（需設定環境變數 GEMINI_API_KEY 或 OPENAI_API_KEY）：
+#   npx promptfoo eval -c evals/promptfooconfig.yaml
+
+description: "dt_english_os 12-Case Anti-Mislearning Reviewer Regression"
+
+prompts:
+  - file://../scripts/prompts/qa_reviewer.md
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      temperature: 0.15
+      responseMimeType: application/json
+
+tests: file://golden_cases.yaml

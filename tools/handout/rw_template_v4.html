@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>英文讀寫講義 · Workbench v4</title>
+<style>
+:root{
+  --bg:#faf8f3;--surface:#ffffff;--elevated:#f3efe6;--card:#ffffff;
+  --fg:#1f2328;--fg-soft:#3d444d;--muted:#68707a;--border:#e5dfd3;
+  --accent:#7c4dff;--accent-soft:rgba(124,77,255,0.1);--accent-fg:#ffffff;
+  --ok:#15803d;--ok-bg:rgba(21,128,61,0.09);
+  --warn:#b45309;--warn-bg:rgba(180,83,9,0.1);
+  --bad:#be123c;--bad-bg:rgba(190,18,60,0.09);
+  --mark-bg:#fef08a;--mark-fg:#1f2328;
+  --shadow:0 4px 18px rgba(31,35,40,0.06);
+  --font-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-en:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono","Consolas",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#16171b;--surface:#1e2026;--elevated:#262932;--card:#21242c;
+  --fg:#eef0f4;--fg-soft:#cfd5df;--muted:#949cab;--border:#323642;
+  --accent:#a78bfa;--accent-soft:rgba(167,139,250,0.16);--accent-fg:#131418;
+  --ok:#4ade80;--ok-bg:rgba(74,222,128,0.12);
+  --warn:#fbbf24;--warn-bg:rgba(251,191,36,0.12);
+  --bad:#fb7185;--bad-bg:rgba(251,113,133,0.13);
+  --mark-bg:rgba(250,204,21,0.24);--mark-fg:#fef9c3;
+  --shadow:0 6px 24px rgba(0,0,0,0.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font-zh);line-height:1.65;-webkit-font-smoothing:antialiased}
+mark{background:var(--mark-bg);color:var(--mark-fg);padding:0 3px;border-radius:4px;font-weight:600}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:10px;padding:6px 11px;transition:all .15s ease}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button.ghost{background:transparent;border-color:transparent}
+button.ghost:hover{background:var(--elevated)}
+
+/* 3-Column Workbench Shell */
+.wb-shell{display:grid;grid-template-columns:224px minmax(0,1fr) 348px;min-height:100vh}
+.wb-rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px;border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;gap:14px}
+.wb-brand{padding:4px 8px}
+.wb-brand .date{font-size:11px;font-family:var(--font-mono);color:var(--muted)}
+.wb-brand h1{font-size:16px;margin:2px 0 4px;line-height:1.3}
+.wb-brand .target{font-size:11px;color:var(--accent);font-weight:600}
+.wb-nav{display:flex;flex-direction:column;gap:4px}
+.wb-nav button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:9px 12px;border:1px solid transparent;background:transparent;font-size:13.5px;font-weight:500;color:var(--fg-soft)}
+.wb-nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:700;border-color:rgba(124,77,255,0.22)}
+.wb-nav .cnt{font-size:11px;font-family:var(--font-mono);opacity:.75}
+.wb-tools{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--border)}
+.wb-tools button{font-size:12px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+
+.wb-stage{min-width:0;padding:24px 32px 64px;max-width:960px;width:100%;margin:0 auto}
+.wb-panel{display:none}
+.wb-panel.active{display:block}
+.wb-panel-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.wb-panel-title h2{margin:0;font-size:20px}
+
+.wb-aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 16px;border-left:1px solid var(--border);background:var(--surface)}
+.aside-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.aside-head h3{margin:0;font-size:14px;color:var(--accent)}
+.aside-empty{padding:20px 14px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12.5px;line-height:1.6}
+
+/* Cards & Components */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.en{font-family:var(--font-en);letter-spacing:0.01em}
+.mono{font-family:var(--font-mono)}
+.muted{color:var(--muted);font-size:12.5px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+
+/* Reading Readest Dual-Column */
+.reading-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.reading-tabs button.active{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.reading-block.is-hidden{display:none}
+.para-row{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);margin-bottom:10px}
+.para-row.dual{display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;align-items:start}
+.para-en{font-family:var(--font-en);font-size:15.5px;line-height:1.78}
+.para-zh{font-size:13.5px;color:var(--fg-soft);border-left:2px solid var(--border);padding-left:12px}
+.para-row:not(.dual) .para-zh{border-left:none;padding-left:0;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.sent-hit{cursor:pointer;border-radius:5px;padding:1px 2px;transition:background .15s}
+.sent-hit:hover,.sent-hit.is-selected{background:var(--accent-soft)}
+.sent-hit.has-xray{border-bottom:2px dotted var(--accent)}
+.chunk-sep{color:var(--accent);opacity:.65;margin:0 4px;font-weight:700}
+.core-chunk{font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+
+/* Grammar & Vocab */
+.pair-box{border-radius:10px;padding:10px 12px;background:var(--elevated);margin-top:8px;font-size:13px}
+.bad-line{color:var(--bad)}
+.ok-line{color:var(--ok);font-weight:600}
+.zen-card{max-width:620px;margin:16px auto;padding:28px 24px;border-radius:18px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow);text-align:center}
+.zen-card .big-word{font-family:var(--font-en);font-size:30px;font-weight:800;margin:8px 0}
+.zen-reveal{text-align:left;margin-top:16px;padding-top:14px;border-top:1px dashed var(--border)}
+
+/* Quiz */
+.quiz-opt{display:block;width:100%;text-align:left;padding:9px 12px;margin:6px 0;font-family:var(--font-en);font-size:13.5px}
+.quiz-opt.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.quiz-opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+
+/* Command Palette (Cmd+K) */
+.cmdk-backdrop{position:fixed;inset:0;background:rgba(15,17,22,0.5);display:none;align-items:flex-start;justify-content:center;padding-top:12vh;z-index:9999}
+.cmdk-backdrop.open{display:flex}
+.cmdk-box{width:min(540px,92vw);background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,0.35);overflow:hidden}
+.cmdk-input{width:100%;border:none;border-bottom:1px solid var(--border);padding:14px 16px;font:inherit;font-size:14px;background:transparent;color:var(--fg);outline:none}
+.cmdk-list{max-height:320px;overflow-y:auto;padding:8px}
+.cmdk-item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:none;background:transparent;text-align:left;border-radius:8px;font-size:13px}
+.cmdk-item:hover{background:var(--accent-soft);color:var(--accent)}
+
+/* Responsive & Embed Mode (?embed=1 or <1200px) */
+.mobile-aside-btn{display:none}
+@media (max-width:1199px){
+  .wb-shell{grid-template-columns:1fr}
+  .wb-rail{position:sticky;top:0;height:auto;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 14px;z-index:30}
+  .wb-nav{flex-direction:row;flex-wrap:wrap}
+  .wb-tools{margin-top:0;margin-left:auto;flex-direction:row;border-top:none;padding-top:0}
+  .wb-stage{padding:18px 16px 56px}
+  .wb-aside{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);z-index:80;transform:translateX(100%);transition:transform .2s ease;box-shadow:-12px 0 32px rgba(0,0,0,0.2)}
+  .wb-aside.open{transform:translateX(0)}
+  .mobile-aside-btn{display:inline-flex}
+  .para-row.dual{grid-template-columns:1fr}
+}
+body.embed-mode .wb-shell{grid-template-columns:1fr}
+body.embed-mode .wb-rail{position:sticky;top:0;height:auto;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 12px;z-index:30}
+body.embed-mode .wb-nav{flex-direction:row;flex-wrap:wrap}
+body.embed-mode .wb-tools{margin-top:0;margin-left:auto;flex-direction:row;border-top:none;padding-top:0}
+body.embed-mode .wb-aside{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);z-index:80;transform:translateX(100%);transition:transform .2s ease}
+body.embed-mode .wb-aside.open{transform:translateX(0)}
+body.embed-mode .mobile-aside-btn{display:inline-flex}
+
+/* MS Edge Read Aloud Linear Safe Mode */
+body.edge-mode .wb-shell{display:block}
+body.edge-mode .wb-rail,body.edge-mode .wb-tools,body.edge-mode .reading-tabs,body.edge-mode .passage-controls,body.edge-mode .cmdk-backdrop,body.edge-mode .mobile-aside-btn{display:none!important}
+body.edge-mode .wb-panel{display:block!important;margin-bottom:28px}
+body.edge-mode .reading-block.is-hidden{display:block!important}
+body.edge-mode .wb-aside{position:static;height:auto;border-left:none;border-top:1px solid var(--border);transform:none}
+body.edge-mode .chunk-sep{display:none!important}
+body.edge-mode .para-row.dual{display:block}
+
+/* A4 Print Safe Mode */
+@media print{
+  @page{size:A4;margin:11mm 11mm 13mm}
+  html,body{background:#fff!important;color:#111!important;font-size:9.5pt;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wb-shell{display:block}
+  .wb-rail,.wb-aside,.reading-tabs,.passage-controls,.cmdk-backdrop,.mobile-aside-btn,#back-to-handouts{display:none!important}
+  .wb-stage{max-width:none;padding:0}
+  .wb-panel{display:block!important;page-break-inside:auto;margin-bottom:14pt}
+  .reading-block.is-hidden{display:block!important}
+  .card{box-shadow:none;break-inside:avoid;border-color:#d4d4d8}
+  .para-row.dual{display:block}
+  .print-xray-fallback{display:block!important}
+}
+.print-xray-fallback{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- 固定資料注入區：僅替換下方 script#data 內容，勿修改其他 HTML/CSS/JS -->
+<script type="application/json" id="data">
+__JSON_DATA__
+</script>
+
+<script>
+(async function __bootRw() {
+  const __qs = new URLSearchParams(location.search);
+  const __id = __qs.get('id');
+  const __embed = __qs.get('embed') === '1';
+  const __src = __id ? `../../data/handout/${__id}.json` : __qs.get('src');
+  let D = null;
+  if (__src) {
+    const __validId = __id ? /^[a-zA-Z0-9._-]+$/.test(__id) : /^(?:\.\.\/){0,2}data\/handout\/[a-zA-Z0-9._-]+\.json$/.test(__src);
+    if (!__validId) {
+      document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif">無效的講義路徑</main>';
+      return;
+    }
+    try {
+      const __resp = await fetch(__src, { cache: 'no-cache' });
+      if (!__resp.ok) throw new Error('HTTP ' + __resp.status);
+      D = await __resp.json();
+    } catch (err) {
+      document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif">無法載入講義資料：' + String(err && err.message || err) + '</main>';
+      return;
+    }
+  } else {
+    D = JSON.parse(document.getElementById('data').textContent);
+  }
+  if (__embed) document.body.classList.add('embed-mode');
+  if (__src && !__embed && !document.getElementById('back-to-handouts')) {
+    const __back = document.createElement('a');
+    __back.id = 'back-to-handouts';
+    __back.href = '../../data/handout/index.html';
+    __back.textContent = '← 返回講義列表';
+    __back.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:99;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--fg);font-size:12px;text-decoration:none;box-shadow:var(--shadow)';
+    document.body.appendChild(__back);
+  }
+
+  // Safe localStorage helpers (never touch APP keys)
+  const LS_THEME = 'dt_rw_wb_theme';
+  function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function rawHtml(s) { return String(s == null ? '' : s); }
+
+  // Apply persisted theme (warm paper light default)
+  const initTheme = safeGet(LS_THEME, 'light');
+  document.documentElement.setAttribute('data-theme', initTheme);
+  document.title = `${D.date || ''} ${D.title || '英文讀寫講義'} · Workbench v4`.trim();
+
+  // State
+  const state = {
+    tab: 'overview',      // overview | grammar | vocab | reading | quiz
+    readingIdx: 0,
+    dualCol: true,
+    showChunks: false,
+    vocabMode: 'list',    // list | zen
+    vocabZenIdx: 0,
+    vocabFlipped: false,
+    quizMode: 'zen',      // zen | all
+    quizZenIdx: 0,
+    quizAnswers: {},
+    asideHtml: '',
+    asideTitle: '即時助手欄',
+    asideOpen: false,
+    edgeMode: false,
+    cmdkOpen: false,
+    cmdkQuery: ''
+  };
+
+  const allWords = (D.vocab || []).flatMap(g => (g.words || []).map(w => ({ ...w, _track: g.track })));
+  const allQuizzes = [
+    ...(D.appendix?.grammar || []).map((q, i) => ({ _id: `g_${i}`, _kind: '文法題', q: q.q, options: q.options || [], answer: q.answer, explain: q.explain })),
+    ...(D.appendix?.vocabCloze || []).map((q, i) => ({ _id: `v_${i}`, _kind: '單字填空', q: q.sentence, options: [], answer: q.answer, hint: q.hint })),
+    ...(D.appendix?.reading || []).flatMap((r, ri) => (r.items || []).map((q, qi) => ({
+      _id: `r_${ri}_${qi}`, _kind: `精讀｜${r.title || '閱讀'}`, q: q.q, options: q.options || [], answer: q.answer, evidence: q.evidence, explain: q.explain
+    })))
+  ];
+
+  function renderXrayDetailHtml(x) {
+    if (!x) return '';
+    return `
+      <div class="space-y-2" style="font-size:13px">
+        <div class="en" style="font-weight:700;font-size:14px;margin-bottom:6px">${rawHtml(x.sentence || '')}</div>
+        ${x.formula ? `<div class="pill" style="margin-bottom:8px">${esc(x.formula)}</div>` : ''}
+        ${x.trunk ? `<div class="pair-box"><strong>核心主幹：</strong><span class="en">${rawHtml(x.trunk)}</span></div>` : ''}
+        ${Array.isArray(x.blocks) && x.blocks.length ? `
+          <div style="margin-top:10px">
+            <div class="muted" style="margin-bottom:4px">意群角色拆解</div>
+            ${x.blocks.map(b => typeof b === 'string'
+              ? `<div class="pair-box en">${rawHtml(b)}</div>`
+              : `<div class="pair-box"><span class="pill" style="margin-right:6px">${esc(b.role || '')}</span><span class="en">${rawHtml(b.text || '')}</span></div>`
+            ).join('')}
+          </div>
+        ` : ''}
+        ${Array.isArray(x.steps) && x.steps.length ? `
+          <div style="margin-top:10px">
+            <div class="muted" style="margin-bottom:4px">3 步升級階梯</div>
+            ${x.steps.map((st, si) => `
+              <div class="pair-box">
+                <div class="en">${rawHtml(st)}</div>
+                ${x.stepNotes?.[si] ? `<div class="muted" style="margin-top:3px">${esc(x.stepNotes[si])}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${x.avoidPair ? `
+          <div class="pair-box">
+            <div class="bad-line en">✗ ${rawHtml(x.avoidPair.wrong || '')}</div>
+            <div class="ok-line en">✓ ${rawHtml(x.avoidPair.right || '')}</div>
+            ${x.avoidPair.note ? `<div class="muted">${esc(x.avoidPair.note)}</div>` : ''}
+          </div>
+        ` : ''}
+        ${Array.isArray(x.examples) && x.examples.length ? `
+          <div style="margin-top:10px">
+            <div class="muted" style="margin-bottom:4px">延伸仿寫</div>
+            ${x.examples.map(ex => `
+              <div class="pair-box">
+                ${ex.tag ? `<span class="pill" style="margin-bottom:4px">${esc(ex.tag)}</span>` : ''}
+                <div class="en">${rawHtml(ex.en || ex)}</div>
+                ${ex.zh ? `<div class="muted">${esc(ex.zh)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function openAside(title, html) {
+    state.asideTitle = title;
+    state.asideHtml = html;
+    state.asideOpen = true;
+    render();
+  }
+
+  function renderOverview() {
+    return `
+      <div class="wb-panel-title">
+        <h2>今日總覽</h2>
+        <span class="pill">${esc(D.target || 'TOEIC 900+ / IELTS 8.0')}</span>
+      </div>
+      ${D.intro ? `<div class="card"><div style="font-size:14px">${esc(D.intro)}</div></div>` : ''}
+      ${D.dailyRoute ? `<div class="card" style="border-left:4px solid var(--accent)"><strong>今日 30 分鐘最低完成線</strong><div style="margin-top:4px">${esc(D.dailyRoute)}</div></div>` : ''}
+      ${Array.isArray(D.reviewWordsBanner) && D.reviewWordsBanner.length ? `
+        <div class="card">
+          <div class="muted" style="margin-bottom:6px">今日螺旋複習舊字</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${D.reviewWordsBanner.map(w => `<span class="pill en">${esc(w)}</span>`).join('')}</div>
+        </div>
+      ` : ''}
+      ${D.strategyFocus ? `
+        <div class="card">
+          <span class="pill warn">本週策略卡 · ${esc(D.strategyFocus.cardId || '')}</span>
+          <h3 style="margin:8px 0 4px">${esc(D.strategyFocus.title || '')}</h3>
+          <div>${esc(D.strategyFocus.coreRule || '')}</div>
+        </div>
+      ` : ''}
+      ${Array.isArray(D.topWeapons) && D.topWeapons.length ? `
+        <div class="grid-3">
+          ${D.topWeapons.map(w => `
+            <div class="card">
+              <span class="pill">${esc(w.label || '')}</span>
+              <div class="en" style="margin:8px 0;font-weight:600">${rawHtml(w.content || '')}</div>
+              <div class="muted">${esc(w.tip || '')}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function renderGrammar() {
+    const list = D.grammar || [];
+    return `
+      <div class="wb-panel-title">
+        <h2>核心文法（${list.length} 節點）</h2>
+      </div>
+      ${list.map(g => `
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px">
+            <span class="pill mono">${esc(g.code || '')}</span>
+            <strong style="font-size:16px">${esc(g.name || '')}</strong>
+            ${g.tier ? `<span class="pill warn">${esc(g.tier)}</span>` : ''}
+            ${g.level ? `<span class="muted">${esc(g.level)}</span>` : ''}
+          </div>
+          ${g.core ? `<div style="margin-bottom:8px">${esc(g.core)}</div>` : (g.logic ? `<div style="margin-bottom:8px">${esc(g.logic)}</div>` : '')}
+          ${Array.isArray(g.coreBullets) && g.coreBullets.length ? `<ul>${g.coreBullets.map(b => `<li>${rawHtml(b)}</li>`).join('')}</ul>` : ''}
+          ${(g.formulas || (g.formula ? [g.formula] : [])).map(f => `<div class="pair-box en mono">${esc(f)}</div>`).join('')}
+          ${Array.isArray(g.extraExamples) && g.extraExamples.length ? `
+            <div style="margin-top:10px">
+              <div class="muted">分場景實戰例句</div>
+              ${g.extraExamples.map(ex => `
+                <div class="pair-box">
+                  ${ex.scene ? `<span class="pill" style="margin-right:6px">${esc(ex.scene)}</span>` : ''}
+                  <span class="en">${rawHtml(ex.en || ex)}</span>
+                  ${ex.zh ? `<div class="muted">${esc(ex.zh)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${Array.isArray(g.wrongRightPairs) && g.wrongRightPairs.length ? `
+            <div style="margin-top:10px">
+              <div class="muted">常見錯句對照</div>
+              ${g.wrongRightPairs.map(p => `
+                <div class="pair-box">
+                  ${p.tag ? `<span class="pill bad" style="margin-bottom:4px">${esc(p.tag)}</span>` : ''}
+                  <div class="bad-line en">✗ ${rawHtml(p.wrong || '')}</div>
+                  <div class="ok-line en">✓ ${rawHtml(p.right || '')}</div>
+                  ${p.blindspot ? `<div class="muted" style="margin-top:4px">${esc(p.blindspot)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${g.compareWith ? `<div class="muted" style="margin-top:10px">本篇出處：${esc(g.compareWith)}</div>` : ''}
+        </div>
+      `).join('')}
+    `;
+  }
+
+  function renderVocab() {
+    if (state.vocabMode === 'zen' && allWords.length) {
+      const idx = Math.max(0, Math.min(allWords.length - 1, state.vocabZenIdx));
+      const w = allWords[idx];
+      return `
+        <div class="wb-panel-title">
+          <h2>核心單字 · Zen 翻卡（${idx + 1} / ${allWords.length}）</h2>
+          <button onclick="window.__wb.setVocabMode('list')">切回列表檢視</button>
+        </div>
+        <div class="zen-card">
+          <div class="muted">${esc(w._track || '')} · ${esc(w.meta || '')}</div>
+          <div class="big-word">${esc(w.word || '')}</div>
+          ${w.sourceTag ? `<span class="pill">${esc(w.sourceTag)}</span>` : ''}
+          <div style="margin-top:16px">
+            <button class="primary" onclick="window.__wb.flipVocab()">${state.vocabFlipped ? '隱藏詳解 (Space)' : '翻開詳解 (Space)'}</button>
+          </div>
+          ${state.vocabFlipped ? `
+            <div class="zen-reveal">
+              <div style="font-size:16px;font-weight:700">${esc(w.zh || '')}</div>
+              <div class="muted" style="margin:4px 0 8px">${esc(w.def || '')}</div>
+              ${w.colloc ? `<div class="pair-box"><strong>搭配：</strong><span class="en">${esc(w.colloc)}</span></div>` : ''}
+              ${w.syn ? `<div class="pair-box"><strong>近義：</strong><span class="en">${esc(w.syn)}</span></div>` : ''}
+              ${w.ex ? `<div class="pair-box"><div class="en">${rawHtml(w.ex)}</div><div class="muted">${esc(w.exZh || '')}</div></div>` : ''}
+            </div>
+          ` : ''}
+          <div style="display:flex;justify-content:space-between;margin-top:18px">
+            <button onclick="window.__wb.stepVocab(-1)" ${idx === 0 ? 'disabled' : ''}>← 上一字</button>
+            <button onclick="window.__wb.stepVocab(1)" ${idx === allWords.length - 1 ? 'disabled' : ''}>下一字 →</button>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="wb-panel-title">
+        <h2>核心單字（${allWords.length} 字）</h2>
+        <button class="primary" onclick="window.__wb.setVocabMode('zen')">Zen 翻卡模式</button>
+      </div>
+      ${(D.vocab || []).map(grp => `
+        <div class="card">
+          <h3 style="margin:0 0 10px;color:var(--accent)">${esc(grp.track || '')}</h3>
+          <div class="grid-2">
+            ${(grp.words || []).map((w, wi) => `
+              <div class="pair-box" style="cursor:pointer" onclick="window.__wb.inspectWord('${esc(w.word || '')}')">
+                <div style="display:flex;justify-content:space-between;gap:6px">
+                  <strong class="en" style="font-size:15px">${esc(w.word || '')}</strong>
+                  <span class="muted">${esc(w.meta || '')}</span>
+                </div>
+                <div style="font-weight:600;margin:3px 0">${esc(w.zh || '')}</div>
+                <div class="muted en">${esc(w.colloc || '')}</div>
+                ${w.upgradeFrom ? `<div class="muted">升級自：<span class="en">${esc(w.upgradeFrom)}</span></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          ${Array.isArray(grp.pitfalls) && grp.pitfalls.length ? `<div style="margin-top:10px"><div class="muted">常見誤用</div>${grp.pitfalls.map(p => `<div class="pair-box">${rawHtml(p)}</div>`).join('')}</div>` : ''}
+          ${Array.isArray(grp.nuances) && grp.nuances.length ? `<div style="margin-top:8px"><div class="muted">近義辨析</div>${grp.nuances.map(n => `<div class="pair-box">${rawHtml(n)}</div>`).join('')}</div>` : ''}
+        </div>
+      `).join('')}
+    `;
+  }
+
+  function renderReading() {
+    const list = D.reading || [];
+    return `
+      <div class="wb-panel-title">
+        <h2>精讀文章（${list.length} 篇）</h2>
+        <div class="passage-controls" style="display:flex;flex-wrap:wrap;gap:6px">
+          <button onclick="window.__wb.toggleDualCol()">${state.dualCol ? '雙欄 EN|ZH：開' : '雙欄 EN|ZH：關'}</button>
+          <button onclick="window.__wb.toggleChunks()">${state.showChunks ? '視讀斷句：開' : '視讀斷句：關'}</button>
+        </div>
+      </div>
+      ${list.length > 1 ? `
+        <div class="reading-tabs">
+          ${list.map((r, ri) => `<button class="${state.readingIdx === ri ? 'active' : ''}" onclick="window.__wb.setReading(${ri})">${esc(r.id || `R${ri+1}`)} · ${esc(r.title || '')}</button>`).join('')}
+        </div>
+      ` : ''}
+      ${list.map((r, ri) => {
+        const docs = Array.isArray(r.documents) && r.documents.length
+          ? r.documents
+          : [{ label: '', paragraphs: r.paragraphs || [] }];
+        const xrayList = r.xray || [];
+        return `
+          <div class="reading-block ${state.readingIdx === ri ? '' : 'is-hidden'}">
+            <div class="card">
+              <h3 class="en" style="margin:0 0 6px">${esc(r.title || '')}</h3>
+              ${Array.isArray(r.meta) ? `<div class="muted" style="margin-bottom:8px">${r.meta.map(m => esc(m)).join(' · ')}</div>` : ''}
+              ${r.structureFormula ? `<div class="pair-box"><strong>文章骨架：</strong>${esc(r.structureFormula)}</div>` : ''}
+            </div>
+            ${docs.map(doc => `
+              ${doc.label ? `<h4 style="margin:12px 0 6px;color:var(--accent)">${esc(doc.label)}</h4>` : ''}
+              ${(doc.paragraphs || []).map((p, pi) => {
+                const sents = p.sentences || [];
+                const enHtml = sents.map((s, si) => {
+                  const full = Array.isArray(s.chunks) ? s.chunks.join(' ') : (s.en || '');
+                  const xIdx = xrayList.findIndex(x => x.sentence && full && x.sentence.toLowerCase().includes(full.slice(0, 28).toLowerCase()));
+                  const inner = (state.showChunks && Array.isArray(s.chunks))
+                    ? s.chunks.map((ck, ci) => `<span class="${(s.core_idx || []).includes(ci) ? 'core-chunk' : ''}">${esc(ck)}</span>`).join('<span class="chunk-sep">/</span>')
+                    : esc(full);
+                  return `<span class="sent-hit ${xIdx >= 0 ? 'has-xray' : ''}" onclick="window.__wb.inspectSentence(${ri}, ${xIdx}, ${pi}, ${si})">${inner}</span> `;
+                }).join('');
+                return `
+                  <div class="para-row ${state.dualCol ? 'dual' : ''}">
+                    <div class="para-en">${enHtml}</div>
+                    <div class="para-zh">${esc(p.zh || '')}</div>
+                  </div>
+                `;
+              }).join('')}
+            `).join('')}
+
+            ${xrayList.length ? `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <strong>長難句 X-Ray（點擊於右側助手欄展開）</strong>
+                  <span class="pill">${xrayList.length} 句</span>
+                </div>
+                ${xrayList.map((x, xi) => `
+                  <div class="pair-box" style="cursor:pointer" onclick="window.__wb.inspectXray(${ri}, ${xi})">
+                    <div class="en" style="font-weight:600">${rawHtml(x.sentence || '')}</div>
+                    <div class="muted">${esc(x.formula || '')}</div>
+                  </div>
+                `).join('')}
+                <div class="print-xray-fallback">${xrayList.map(x => `<div class="pair-box">${renderXrayDetailHtml(x)}</div>`).join('')}</div>
+              </div>
+            ` : ''}
+
+            ${Array.isArray(r.microXray) && r.microXray.length ? `
+              <div class="card">
+                <strong>微拆解 Micro X-Ray</strong>
+                ${r.microXray.map(m => `
+                  <div class="pair-box">
+                    <span class="pill warn">${esc(m.tag || '')}</span>
+                    <div class="en" style="margin:4px 0;font-weight:600">${rawHtml(m.sentence || '')}</div>
+                    <div class="en">主幹：${rawHtml(m.trunk || '')}</div>
+                    <div class="muted">${esc(m.tutorNote || '')}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${r.writingTask ? `
+              <div class="card">
+                <strong>寫作微輸出</strong>
+                <div style="margin:6px 0">${esc(r.writingTask.mission || '')}</div>
+                <div class="pair-box"><strong>基礎自然版：</strong><span class="en">${rawHtml(r.writingTask.b1 || '')}</span></div>
+                <div class="pair-box"><strong>高分升級版：</strong><span class="en">${rawHtml(r.writingTask.c1 || '')}</span></div>
+                ${r.writingTask.upgradeTip ? `<div class="muted" style="margin-top:6px">${esc(r.writingTask.upgradeTip)}</div>` : ''}
+              </div>
+            ` : ''}
+
+            ${r.prompt ? `
+              <div class="card">
+                <strong>讀後口說示範</strong>
+                <div class="en" style="margin:6px 0;font-weight:600">${esc(r.prompt.question || '')}</div>
+                <div class="pair-box"><strong>日常版：</strong><span class="en">${rawHtml(r.prompt.dailySample || '')}</span></div>
+                <div class="pair-box"><strong>考試升級版：</strong><span class="en">${rawHtml(r.prompt.examSample || '')}</span></div>
+                ${r.prompt.avoid ? `<div class="muted" style="margin-top:6px">避開直譯：${esc(r.prompt.avoid)}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
+  function renderQuizItem(item) {
+    const picked = state.quizAnswers[item._id];
+    const hasOpts = Array.isArray(item.options) && item.options.length > 0;
+    return `
+      <div class="card">
+        <span class="pill">${esc(item._kind)}</span>
+        <div class="en" style="font-size:15px;font-weight:600;margin:8px 0">${esc(item.q || '')}</div>
+        ${hasOpts ? item.options.map(opt => {
+          let cls = 'quiz-opt';
+          if (picked) {
+            if (opt === item.answer) cls += ' correct';
+            else if (opt === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" onclick="window.__wb.answerQuiz('${item._id}', '${esc(opt).replace(/'/g, "\\'")}')">${esc(opt)}</button>`;
+        }).join('') : `
+          <div style="margin-top:8px">
+            ${item.hint ? `<div class="muted" style="margin-bottom:6px">提示：${esc(item.hint)}</div>` : ''}
+            <button onclick="window.__wb.answerQuiz('${item._id}', '__reveal__')">顯示正解</button>
+          </div>
+        `}
+        ${picked ? `
+          <div class="pair-box" style="margin-top:10px">
+            <div class="ok-line en">✓ 正解：${esc(item.answer || '')}</div>
+            ${item.evidence ? `<div class="muted en">證據句：${esc(item.evidence)}</div>` : ''}
+            ${item.explain ? `<div style="margin-top:4px">${esc(item.explain)}</div>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderQuiz() {
+    if (!allQuizzes.length) return '<div class="card muted">本份講義無附錄題庫。</div>';
+    if (state.quizMode === 'zen') {
+      const idx = Math.max(0, Math.min(allQuizzes.length - 1, state.quizZenIdx));
+      return `
+        <div class="wb-panel-title">
+          <h2>附錄刷題 · Zen 單題（${idx + 1} / ${allQuizzes.length}）</h2>
+          <button onclick="window.__wb.setQuizMode('all')">展開全部題目</button>
+        </div>
+        ${renderQuizItem(allQuizzes[idx])}
+        <div style="display:flex;justify-content:space-between">
+          <button onclick="window.__wb.stepQuiz(-1)" ${idx === 0 ? 'disabled' : ''}>← 上一題</button>
+          <button onclick="window.__wb.stepQuiz(1)" ${idx === allQuizzes.length - 1 ? 'disabled' : ''}>下一題 →</button>
+        </div>
+      `;
+    }
+    return `
+      <div class="wb-panel-title">
+        <h2>附錄刷題（共 ${allQuizzes.length} 題）</h2>
+        <button class="primary" onclick="window.__wb.setQuizMode('zen')">Zen 單題模式</button>
+      </div>
+      ${allQuizzes.map(renderQuizItem).join('')}
+    `;
+  }
+
+  function renderCmdk() {
+    if (!state.cmdkOpen) return '';
+    const q = state.cmdkQuery.trim().toLowerCase();
+    const actions = [
+      { label: '前往：總覽', run: "window.__wb.setTab('overview')" },
+      { label: '前往：核心文法', run: "window.__wb.setTab('grammar')" },
+      { label: '前往：核心單字', run: "window.__wb.setTab('vocab')" },
+      { label: '前往：精讀文章', run: "window.__wb.setTab('reading')" },
+      { label: '前往：附錄刷題', run: "window.__wb.setTab('quiz')" },
+      { label: '切換：暖紙淺色 / 炭灰深色', run: 'window.__wb.toggleTheme()' },
+      { label: '切換：MS Edge 導讀安全模式', run: 'window.__wb.toggleEdge()' },
+      { label: '列印 / 存成 A4 PDF', run: 'window.print()' },
+      ...allWords.slice(0, 20).map(w => ({ label: `查字：${w.word}（${w.zh || ''}）`, run: `window.__wb.inspectWord('${esc(w.word || '').replace(/'/g,"\\'")}')` }))
+    ].filter(a => !q || a.label.toLowerCase().includes(q));
+    return `
+      <div class="cmdk-backdrop open" onclick="if(event.target===this) window.__wb.closeCmdk()">
+        <div class="cmdk-box">
+          <input id="cmdk-inp" class="cmdk-input" value="${esc(state.cmdkQuery)}" oninput="window.__wb.setCmdkQuery(this.value)" placeholder="搜尋分頁、單字或指令（Esc 關閉）..." autofocus />
+          <div class="cmdk-list">
+            ${actions.map(a => `<button class="cmdk-item" onclick="window.__wb.closeCmdk();${a.run}">${esc(a.label)}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    const theme = document.documentElement.getAttribute('data-theme') || 'light';
+    const navItems = [
+      ['overview', '總覽', ''],
+      ['grammar', '文法', (D.grammar || []).length],
+      ['vocab', '單字', allWords.length],
+      ['reading', '精讀', (D.reading || []).length],
+      ['quiz', '刷題', allQuizzes.length]
+    ];
+    document.getElementById('app').innerHTML = `
+      <div class="wb-shell">
+        <aside class="wb-rail">
+          <div class="wb-brand">
+            <div class="date">${esc(D.date || '')}</div>
+            <h1>${esc(D.title || '英文讀寫講義')}</h1>
+            <div class="target">Workbench v4</div>
+          </div>
+          <nav class="wb-nav">
+            ${navItems.map(([k, lbl, cnt]) => `
+              <button class="${state.tab === k ? 'active' : ''}" onclick="window.__wb.setTab('${k}')">
+                <span>${lbl}</span>${cnt !== '' ? `<span class="cnt">${cnt}</span>` : ''}
+              </button>
+            `).join('')}
+          </nav>
+          <div class="wb-tools">
+            <button onclick="window.__wb.openCmdk()"><span>指令面板</span><span class="mono muted">⌘K</span></button>
+            <button onclick="window.__wb.toggleTheme()"><span>${theme === 'dark' ? '暖紙淺色' : '炭灰深色'}</span><span>${theme === 'dark' ? '☀️' : '🌙'}</span></button>
+            <button onclick="window.__wb.toggleEdge()"><span>Edge 導讀</span><span>${state.edgeMode ? '開' : '關'}</span></button>
+            <button class="mobile-aside-btn" onclick="window.__wb.toggleAside()"><span>右側助手</span><span>✨</span></button>
+          </div>
+        </aside>
+
+        <main class="wb-stage">
+          <section class="wb-panel ${state.tab === 'overview' ? 'active' : ''}">${renderOverview()}</section>
+          <section class="wb-panel ${state.tab === 'grammar' ? 'active' : ''}">${renderGrammar()}</section>
+          <section class="wb-panel ${state.tab === 'vocab' ? 'active' : ''}">${renderVocab()}</section>
+          <section class="wb-panel ${state.tab === 'reading' ? 'active' : ''}">${renderReading()}</section>
+          <section class="wb-panel ${state.tab === 'quiz' ? 'active' : ''}">${renderQuiz()}</section>
+        </main>
+
+        <aside class="wb-aside ${state.asideOpen ? 'open' : ''}">
+          <div class="aside-head">
+            <h3>${esc(state.asideTitle)}</h3>
+            <button class="ghost" onclick="window.__wb.closeAside()">✕</button>
+          </div>
+          ${state.asideHtml || '<div class="aside-empty">點擊精讀段落中的虛底線句（X-Ray）或單字卡片，這裡會即時顯示 3 步結構拆解與語塊筆記，不打斷閱讀焦點。</div>'}
+        </aside>
+      </div>
+      ${renderCmdk()}
+    `;
+    const inp = document.getElementById('cmdk-inp');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+
+  window.__wb = {
+    setTab(t) { state.tab = t; render(); window.scrollTo({ top: 0, behavior: 'instant' }); },
+    setReading(i) { state.readingIdx = i; render(); },
+    toggleDualCol() { state.dualCol = !state.dualCol; render(); },
+    toggleChunks() { state.showChunks = !state.showChunks; render(); },
+    setVocabMode(m) { state.vocabMode = m; state.vocabFlipped = false; render(); },
+    flipVocab() { state.vocabFlipped = !state.vocabFlipped; render(); },
+    stepVocab(d) { state.vocabZenIdx = Math.max(0, Math.min(allWords.length - 1, state.vocabZenIdx + d)); state.vocabFlipped = false; render(); },
+    setQuizMode(m) { state.quizMode = m; render(); },
+    stepQuiz(d) { state.quizZenIdx = Math.max(0, Math.min(allQuizzes.length - 1, state.quizZenIdx + d)); render(); },
+    answerQuiz(id, val) { state.quizAnswers[id] = val; render(); },
+    inspectXray(ri, xi) {
+      const x = D.reading?.[ri]?.xray?.[xi];
+      if (x) openAside(`X-Ray 長難句拆解 #${xi + 1}`, renderXrayDetailHtml(x));
+    },
+    inspectSentence(ri, xIdx, pi, si) {
+      if (xIdx >= 0) return window.__wb.inspectXray(ri, xIdx);
+      const r = D.reading?.[ri];
+      const paras = Array.isArray(r?.documents) ? r.documents.flatMap(d => d.paragraphs || []) : (r?.paragraphs || []);
+      const s = paras[pi]?.sentences?.[si];
+      const txt = Array.isArray(s?.chunks) ? s.chunks.join(' / ') : (s?.en || '');
+      openAside('句子意群快看', `<div class="pair-box en">${esc(txt)}</div><div class="muted" style="margin-top:8px">${esc(paras[pi]?.zh || '')}</div>`);
+    },
+    inspectWord(word) {
+      const w = allWords.find(x => String(x.word || '').toLowerCase() === String(word || '').toLowerCase());
+      if (!w) return;
+      openAside(`單字詳解 · ${w.word}`, `
+        <div class="en" style="font-size:20px;font-weight:800">${esc(w.word)}</div>
+        <div class="muted" style="margin-bottom:8px">${esc(w.meta || '')} · ${esc(w.sourceTag || '')}</div>
+        <div style="font-weight:700;margin-bottom:6px">${esc(w.zh || '')}</div>
+        <div class="muted" style="margin-bottom:8px">${esc(w.def || '')}</div>
+        ${w.colloc ? `<div class="pair-box"><strong>搭配：</strong><span class="en">${esc(w.colloc)}</span></div>` : ''}
+        ${w.syn ? `<div class="pair-box"><strong>近義：</strong><span class="en">${esc(w.syn)}</span></div>` : ''}
+        ${w.family ? `<div class="pair-box"><strong>詞族：</strong><span class="en">${esc(w.family)}</span></div>` : ''}
+        ${w.ex ? `<div class="pair-box"><div class="en">${rawHtml(w.ex)}</div><div class="muted">${esc(w.exZh || '')}</div></div>` : ''}
+        ${Array.isArray(w.confusables) && w.confusables.length ? w.confusables.map(cf => `
+          <div class="pair-box">
+            <strong>易混淆：${esc(cf.word || '')}</strong>
+            <div class="muted">${esc(cf.diff_zh || '')}</div>
+            ${cf.wrong_en ? `<div class="bad-line en">✗ ${esc(cf.wrong_en)}</div>` : ''}
+            ${cf.right_en ? `<div class="ok-line en">✓ ${esc(cf.right_en)}</div>` : ''}
+          </div>
+        `).join('') : ''}
+      `);
+    },
+    toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      safeSet(LS_THEME, cur);
+      render();
+    },
+    toggleEdge() {
+      state.edgeMode = !state.edgeMode;
+      document.body.classList.toggle('edge-mode', state.edgeMode);
+      render();
+    },
+    toggleAside() { state.asideOpen = !state.asideOpen; render(); },
+    closeAside() { state.asideOpen = false; render(); },
+    openCmdk() { state.cmdkOpen = true; state.cmdkQuery = ''; render(); },
+    closeCmdk() { state.cmdkOpen = false; render(); },
+    setCmdkQuery(v) { state.cmdkQuery = v; render(); }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      state.cmdkOpen ? window.__wb.closeCmdk() : window.__wb.openCmdk();
+    } else if (e.key === 'Escape' && state.cmdkOpen) {
+      window.__wb.closeCmdk();
+    } else if (state.tab === 'vocab' && state.vocabMode === 'zen' && !state.cmdkOpen) {
+      if (e.code === 'Space') { e.preventDefault(); window.__wb.flipVocab(); }
+      else if (e.key === 'ArrowRight') window.__wb.stepVocab(1);
+      else if (e.key === 'ArrowLeft') window.__wb.stepVocab(-1);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

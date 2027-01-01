@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { auditHandoutData } from './qa/handout_qa.mjs';
+import { buildReviewBundle } from './qa/extract_review_digest.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HANDOUT_DIR = path.join(ROOT, 'data', 'handout');
@@ -203,6 +205,37 @@ function main() {
       schemaIssueCount += validateRwSchema(baseName, data).length;
     }
     items.push(meta);
+  }
+
+  // Run deterministic QA + local plugins (harper-cli + nltk WordNet if installed) on the latest 2 handouts
+  const sortedForQa = [...items].sort((a, b) => (a.date !== b.date ? b.date.localeCompare(a.date) : a.id.localeCompare(b.id)));
+  const latestTargets = sortedForQa.slice(0, 2);
+  let qaIssueCount = 0;
+  for (const tgt of latestTargets) {
+    try {
+      const qaData = JSON.parse(fs.readFileSync(path.join(HANDOUT_DIR, tgt.file), 'utf8'));
+      const rep = auditHandoutData(qaData, { withPlugins: true });
+      if (rep.summary.totalIssues > 0) {
+        qaIssueCount += rep.summary.totalIssues;
+        console.warn(`[QA REPORT] ${tgt.file}: ${rep.summary.errors} error(s), ${rep.summary.warnings} warning(s)`);
+        for (const iss of rep.issues.slice(0, 8)) {
+          console.warn(`  - [${iss.rule}] ${iss.path}: ${iss.message}`);
+        }
+      } else {
+        console.log(`[QA OK] ${tgt.file}: 0 issues`);
+      }
+    } catch {}
+  }
+
+  // Auto-generate one-paste cross-model review packet (evals/review_latest.md)
+  if (latestTargets.length > 0) {
+    try {
+      const reviewOut = path.join(ROOT, 'evals', 'review_latest.md');
+      fs.mkdirSync(path.dirname(reviewOut), { recursive: true });
+      const md = buildReviewBundle(latestTargets.map(t => path.join(HANDOUT_DIR, t.file)));
+      fs.writeFileSync(reviewOut, md, 'utf8');
+      console.log(`[REVIEW PACKET] Ready to paste -> ${reviewOut}`);
+    } catch {}
   }
 
   // Sort newest date first, then rw before speaking, then filename

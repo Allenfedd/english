@@ -1848,11 +1848,13 @@ ${coreChunks.length ? `- CORE 3 CHUNKS (learner's main weapons — put them FIRS
 ${bonusChunks.length ? `- BONUS 2 CHUNKS (context / echo — put them LAST as chunks[3..4]; weave them naturally into the AI speaker's turn1Ai/turn2AiFallback or s1 so the learner hears them first without overload): ${bonusChunks.join(', ')}` : ''}
 Keep "chunks" as a flat 5-string array: [core1, core2, core3, bonus1, bonus2].` : '';
 
+      const grammarNodesRef = (C().ALL_GRAMMAR_NODES || C().GRAMMAR_MASTER_NODES || []).map(n => n.id).join(', ');
       const prompt = `Create a 3-stage English speaking quest for topic: "${topic}", CEFR level: ${level}.
 ${C().getAccentPromptInstruction()}
 ${personalizationBlock}
 ${div.promptBlock}
 ${prefillBlock}
+Valid grammar node IDs for "grammar_ids": ${grammarNodesRef || 'G01-G27, M01-M03'}.
 Use 100% authentic native spoken English (contractions, phrasal verbs, ZERO textbook words). Match the register naturally to the topic and speakers—allow brief reactions while avoiding repetitive filler openers.
 SCENE CARD RULE: Fill "_scene_card" FIRST, then write "s1", "s2", and "s3" following that relationship, friction_or_goal, and vibe. Use "_scene_card" only to anchor the starting tone—keep everyday/workplace pacing natural without over-dramatizing.
 Return ONLY pure JSON:
@@ -1864,6 +1866,8 @@ Return ONLY pure JSON:
   },
   "id": "custom_1",
   "title": "Short Traditional Chinese title",
+  "register_tone": "<concise register & tone positioning <= 30 zh chars>",
+  "grammar_ids": ["G05"],
   "track": "TOEIC or IELTS",
   "level": "${level}",
   "chunks": ["chunk1","chunk2","chunk3","chunk4","chunk5"],
@@ -1898,6 +1902,14 @@ Return ONLY pure JSON:
         maxOutputTokens: 12288,
         signal: customAbortCtrl.signal
       });
+      if (mission) {
+        if (C().normalizeGrammarIds) {
+          mission.grammar_ids = C().normalizeGrammarIds(mission.grammar_ids);
+        }
+        if (!mission.register_tone && mission._scene_card?.vibe) {
+          mission.register_tone = String(mission._scene_card.vibe).slice(0, 35);
+        }
+      }
       if (mission && div.pickedSeed?.speakerRoleA) {
         mission._speakerRole = div.pickedSeed.speakerRoleA;
       }

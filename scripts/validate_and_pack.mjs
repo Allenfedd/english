@@ -1174,6 +1174,31 @@ function main() {
         warnings.push(`⚠️ W2 週末螺旋舊字僅在文章／聽力中出現 ${hitCount}/${wkSeed.weekReviewWords.length} 個（建議至少 3 個）`);
       }
     }
+    if (wkSeed?.mode === 'weekend' && Array.isArray(wkSeed.targetErrors) && wkSeed.targetErrors.length > 0) {
+      const wkExplainText = [
+        ...longReadings.flatMap(lr => (lr.questions || []).map(q => `${q.prompt || ''} ${q.explanationZh || ''}`)),
+        ...longReadings.flatMap(lr => (lr.keySentences || []).map(k => `${k.grammar || ''} ${k.tip || ''}`)),
+        ...longListenings.flatMap(ll => (ll.sets || []).flatMap(s => (s.questions || []).map(q => `${q.prompt || ''} ${q.explanationZh || ''}`))),
+        ...longListenings.flatMap(ll => (ll.keySentences || []).map(k => `${k.grammar || ''} ${k.tip || ''}`))
+      ].join(' ');
+      const targetGids = [...new Set(wkSeed.targetErrors.map(e => String(e.grammar_id || '').trim()).filter(Boolean))];
+      const hitGids = targetGids.filter(gid => new RegExp(`\\b${gid}\\b`, 'i').test(wkExplainText));
+      if (targetGids.length > 0 && hitGids.length === 0) {
+        warnings.push(`⚠️ 週末錯題回流（targetErrors）未見目標文法節點 [${targetGids.join(', ')}] 出現在題目解析或 keySentences 中`);
+      }
+    }
+    const wkAllPrompts = [
+      ...longReadings.flatMap((lr, i) => (lr.questions || []).map((q, qi) => ({ id: `LR[${i}].Q${qi + 1}`, text: String(q.prompt || '').trim() }))),
+      ...longListenings.flatMap((ll, i) => (ll.sets || []).flatMap((st, si) => (st.questions || []).map((q, qi) => ({ id: `LL[${i}].S${si + 1}.Q${qi + 1}`, text: String(q.prompt || '').trim() }))))
+    ].filter(x => x.text.length >= 20);
+    for (let a = 0; a < wkAllPrompts.length; a++) {
+      for (let b = a + 1; b < wkAllPrompts.length; b++) {
+        const ov = tokenOverlapRatio(wkAllPrompts[a].text, wkAllPrompts[b].text);
+        if (ov >= 0.8) {
+          warnings.push(`⚠️ 週末題幹高度重複 (${Math.round(ov * 100)}%): ${wkAllPrompts[a].id} vs ${wkAllPrompts[b].id}`);
+        }
+      }
+    }
     const wkMc4Idxs = [];
     longReadings.forEach(lr => (lr.questions || []).forEach(q => {
       if (Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answerIndex)) wkMc4Idxs.push(q.answerIndex);
@@ -1466,6 +1491,10 @@ function main() {
       reviews: []
     });
   });
+
+  if (rawWords.length >= 4 && cleanWords.length < 4) {
+    warnings.push(`⚠️ 單字去重縮水警告：原始 ${rawWords.length} 字經冷卻帳本去重後僅剩 ${cleanWords.length} 字，建議補齊新字再發布`);
+  }
 
   const dailySeed = readSeedSafe();
   const dailyCustomTopic = (dailySeed?.mode === 'daily' && dailySeed?.customTopic) ? String(dailySeed.customTopic).trim() : '';

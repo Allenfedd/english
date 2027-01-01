@@ -515,6 +515,8 @@
       '中性日常對接（輕鬆交換情報，節奏明快）': 'low'
     },
     VIBE_FILTERS: [
+      { id: 'pragmatic_neutral', label: '務實中性 (Pragmatic & Neutral)' },
+      { id: 'everyday_calm', label: '日常平實 (Everyday Calm)' },
       { id: 'witty_banter', label: '快節奏鬥嘴 (Witty Banter)' },
       { id: 'heartfelt', label: '走心深聊 (Heartfelt & Candid)' },
       { id: 'investigative', label: '犀利剖析 (Investigative)' },
@@ -539,9 +541,13 @@
       'en-AU': ['no drama', 'flat out', 'give it a crack', 'keen as', 'good on you', 'duck out', 'hang on a sec', 'wrap up', 'suss out'],
       'en-CA': ['for sure', 'hang tight', 'run it by you', 'sounds solid', 'grab a bite', 'keep an eye out', 'head out', 'line up'],
       'en-IE': ['grand', 'dead right', 'give us a shout', 'fair play', 'no bother', 'pop down', 'sort it out', 'keep tabs on'],
-      'en-IN': ['on priority', 'touch base', 'line up', 'at the earliest', 'take a call', 'circle back'],
+      'en-IN': ['on priority', 'at the earliest', 'take a call', 'prepone', 'do the needful', 'kindly confirm'],
       'en-NZ': ['sweet as', 'keen', 'yeah nah', 'heaps good', 'choice'],
       'en-ZA': ['howzit', 'just now', 'now-now', 'is it', 'lekker', 'braai']
+    },
+    REGIONAL_EXPR_REGISTER: {
+      workplace: ['touch base', 'ballpark figure', 'on the same page', 'circle back', 'keep me posted', 'take it on board', 'run it by you', 'on priority', 'at the earliest', 'take a call', 'prepone', 'do the needful', 'kindly confirm', 'wrap up', 'straightforward'],
+      casual: ['call it a day', 'rain check', 'low-key', 'sorted', 'pop over', 'bit of a faff', 'chuffed', 'no drama', 'flat out', 'give it a crack', 'keen as', 'good on you', 'duck out', 'suss out', 'grab a bite', 'grand', 'dead right', 'fair play', 'no bother', 'sweet as', 'yeah nah', 'heaps good', 'howzit', 'lekker', 'braai']
     }
   };
 

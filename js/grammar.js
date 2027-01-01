@@ -268,8 +268,12 @@ window.DTGrammar = (() => {
     C().hideToast?.();
     const reqTab = tab === 'lessons' ? 'map' : (tab || 'map');
     activeTab = ['map', 'drill', 'surgery', 'radar'].includes(reqTab) ? reqTab : 'map';
-    if (focusTag && C().isValidGrammarId?.(focusTag)) {
-      const nid = String(focusTag).trim().toUpperCase();
+    const resolvedFocusId = focusTag && !C().isValidGrammarId?.(focusTag)
+      ? (C().resolveGrammarIdFromTagOrText?.(focusTag, '') || '')
+      : '';
+    const effectiveFocus = C().isValidGrammarId?.(focusTag) ? focusTag : resolvedFocusId;
+    if (effectiveFocus && C().isValidGrammarId?.(effectiveFocus)) {
+      const nid = String(effectiveFocus).trim().toUpperCase();
       const targetNode = C().getGrammarNodeById?.(nid) || C().getGrammarNode?.(nid);
       if (targetNode?.track === 'micro') {
         microExpanded = true;
@@ -280,6 +284,7 @@ window.DTGrammar = (() => {
         C().markGrammarNodeConcept?.(nid);
         if (activeTab === 'drill') startDrill(nid, false);
       }
+      if (focusTag && LESSONS[focusTag]) selectedTag = focusTag;
     } else {
       if (focusTag && LESSONS[focusTag]) selectedTag = focusTag;
       if (activeTab === 'drill') startDrill(focusTag || 'ALL', false);
@@ -321,7 +326,7 @@ window.DTGrammar = (() => {
   function retryLastAI() {
     if (aiLastAction === 'drill') return generateAIDrill();
     if (aiLastAction === 'surgery') return generateAISurgery();
-    return generateAILessonRefresh();
+    return generateAINodeRefresh(selectedNodeId);
   }
 
   function getTodayFocusWordsHint() {
@@ -477,87 +482,9 @@ Return strict JSON ONLY:
     window.DTVoice?.speak?.(clean, { useGeminiTTS: false, rate: 0.96 });
   }
 
+  // Legacy alias kept for export contract compatibility; delegates to G01-G27 map node refresh
   async function generateAILessonRefresh() {
-    if (isGeneratingAI) return;
-    if (!C().getApiKey()) {
-      aiError = new Error('NO_API_KEY');
-      aiLastAction = 'lesson';
-      render();
-      return;
-    }
-    const tag = selectedTag;
-    const base = LESSONS[tag] || LESSONS['#詞性與語態'];
-    aiError = null;
-    aiLastAction = 'lesson';
-    isGeneratingAI = true;
-    aiAbortCtrl = new AbortController();
-    render();
-    try {
-      const vocabHint = getTodayFocusWordsHint();
-      const prompt = `Create a fresh set of examples and 2 micro-check questions for the grammar category "${tag}" (${base.title}).
-${vocabHint}
-Return strict JSON:
-{
-  "register_tone": "語境與場合定位標籤（如：💼 商業書信與 IELTS 寫作核心句型）",
-  "ieltsUpgrade": "Band 6: <simple sentence> → Band 8: <high-scoring natural sentence>",
-  "chinglishTrap": "❌ <common Taiwanese Chinglish mistake>\\n✅ <natural corrected English + 1 short Chinese note>",
-  "chinglishBlindspot": "💡 1 concise Traditional Chinese sentence explaining WHY Taiwanese learners make this literal translation mistake",
-  "contrastPair": {
-    "labelA": "用法 A（3-8字繁中標籤）",
-    "enA": "Example sentence A",
-    "hlA": "exact substring to highlight in enA",
-    "zhA": "繁中翻譯",
-    "labelB": "反過來／對比用法 B（3-8字繁中標籤）",
-    "enB": "Example sentence B",
-    "hlB": "exact substring to highlight in enB",
-    "zhB": "繁中翻譯"
-  },
-  "checks": [
-    {
-      "q": "Realistic TOEIC/IELTS sentence with _____ blank",
-      "opts": ["opt1", "opt2", "opt3", "opt4"],
-      "ans": "exact matching option",
-      "tip": "Concise Traditional Chinese explanation (1 sentence)"
-    },
-    {
-      "q": "Second distinct sentence with _____ blank",
-      "opts": ["opt1", "opt2", "opt3", "opt4"],
-      "ans": "exact matching option",
-      "tip": "Concise Traditional Chinese explanation (1 sentence)"
-    }
-  ]
-}`;
-      const res = await C().callGeminiJSON(prompt, {
-        thinkingLevel: 'low',
-        signal: aiAbortCtrl.signal
-      });
-      const wasAborted = aiAbortCtrl?.signal?.aborted;
-      aiAbortCtrl = null;
-      isGeneratingAI = false;
-      if (wasAborted) { render(); return; }
-      if (!res || !Array.isArray(res.checks) || !res.checks.length) throw new Error('格式無效');
-      const s = C().getState();
-      if (!s.grammarCustomLessons) s.grammarCustomLessons = {};
-      s.grammarCustomLessons[tag] = {
-        register_tone: res.register_tone || base.register_tone,
-        ieltsUpgrade: res.ieltsUpgrade || base.ieltsUpgrade,
-        chinglishTrap: res.chinglishTrap || base.chinglishTrap,
-        chinglishBlindspot: res.chinglishBlindspot || base.chinglishBlindspot,
-        contrastPair: (res.contrastPair && res.contrastPair.enA && res.contrastPair.enB) ? res.contrastPair : undefined,
-        checks: res.checks
-      };
-      C().saveState();
-      delete lessonQuizState[`${tag}_0`];
-      delete lessonQuizState[`${tag}_1`];
-      render();
-      C().showToast(`已為「${tag}」換上一組全新例句（已保存）`);
-    } catch (e) {
-      const wasAborted = e?.aborted || aiAbortCtrl?.signal?.aborted;
-      aiAbortCtrl = null;
-      isGeneratingAI = false;
-      if (!wasAborted) aiError = e;
-      render();
-    }
+    return generateAINodeRefresh(selectedNodeId);
   }
 
   function resetLessonToDefault() {
@@ -1733,7 +1660,7 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
                     <span>${st.accuracy !== null ? `正確率 ${pct}% (${st.correct}對/${st.wrong}錯)` : '尚未測驗'} ${st.activeFixes > 0 ? `· 錯句 ${st.activeFixes}` : ''}</span>
                     <div class="flex items-center gap-2">
                       ${st.status === 'weak' ? `<button onclick="DTGrammar.sendWeaknessToDrama('${C().escapeAttr(st.tag)}')" class="px-2 py-0.5 rounded-lg font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">🎬 生成弱點情境微短劇</button>` : ''}
-                      <button onclick="DTGrammar.open('lessons', '${C().escapeAttr(st.tag)}')" class="font-semibold underline" style="color:var(--accent);">去補強 →</button>
+                      <button onclick="DTGrammar.open('map', '${C().escapeAttr(st.tag)}')" class="font-semibold underline" style="color:var(--accent);">去補強 →</button>
                     </div>
                   </div>
                 </div>

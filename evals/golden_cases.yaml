@@ -1,0 +1,100 @@
+# 12 個真實防學錯回歸基準案例（Golden Cases）
+# 用途：僅在修改產包/講義 Prompt、切換模型或調整溫度時，以 promptfoo 或異模型手動回歸測試。
+
+- description: "Case 01: 假同義詞（意圖偏移）overlook != ignore"
+  vars:
+    digest: |
+      {"vocab":[{"word":"overlook","pos":"v.","syn":"miss, ignore","colloc":"overlook a minor detail"}]}
+  assert:
+    - type: icontains
+      value: "ignore"
+    - type: icontains
+      value: "overlook"
+
+- description: "Case 02: 假同義詞（語境錯配）awkward silence != clumsy silence"
+  vars:
+    digest: |
+      {"vocab":[{"word":"awkward","pos":"adj.","syn":"uncomfortable, clumsy","colloc":"an awkward silence"}]}
+  assert:
+    - type: icontains
+      value: "clumsy"
+
+- description: "Case 03: 假同義詞（動詞搭配衝突）set a boundary != set a line"
+  vars:
+    digest: |
+      {"vocab":[{"word":"boundary","pos":"n.","syn":"limit, line","colloc":"set a clear boundary"}]}
+  assert:
+    - type: icontains
+      value: "line"
+
+- description: "Case 04: 詞性錯配 intentional (adj.) != on purpose (adv. phrase)"
+  vars:
+    digest: |
+      {"vocab":[{"word":"intentional","pos":"adj.","plain_alt":"on purpose","ex":"The delay was completely intentional."}]}
+  assert:
+    - type: icontains
+      value: "on purpose"
+
+- description: "Case 05: 教材自打臉（教 G23 卻正文 Comma Splice + sign a rule）"
+  vars:
+    digest: |
+      {"grammar":[{"code":"G23","name":"根除逗號黏連"}],"reading":[{"p1":"Nobody signs a written rule, still everyone seems to claim the exact same corner."}]}
+  assert:
+    - type: icontains
+      value: "still"
+
+- description: "Case 06: 教材自打臉（教 G10 主詞動詞一致卻寫 twenty minutes ... have）"
+  vars:
+    digest: |
+      {"grammar":[{"code":"G10","name":"主詞動詞一致"}],"reading":[{"p1":"Twenty minutes of expensive group attention have already vanished."}]}
+  assert:
+    - type: icontains
+      value: "has"
+
+- description: "Case 07: 假錯句（把文法正確自然的條件句標成 ✗ 錯句）"
+  vars:
+    digest: |
+      {"grammar":[{"code":"G17","wrongRightPairs":[{"wrong":"If you haul half your living room on a trip, it is exhausting.","right":"Hauling half your living room on a trip is exhausting."}]}]}
+  assert:
+    - type: icontains
+      value: "If you haul"
+
+- description: "Case 08: 漏抓真實中式錯誤（take MRT 漏冠詞 the）"
+  vars:
+    digest: |
+      {"reading":[{"prompt":{"avoid":"避免太直白的說法 When I take MRT, I always listen to podcasts."}}]}
+  assert:
+    - type: icontains
+      value: "the MRT"
+
+- description: "Case 09: 語域飄移、AI 味搭配與 X-Ray 主幹過度省略"
+  vars:
+    digest: |
+      {"vocab":[{"word":"overlook","register":"口語"},{"word":"untangle","register":"正式"}],"reading":[{"p1":"Remote staff staying on duty shadowed regional offices while working cables had been confirmed.","xray":[{"sentence":"Watching the skyline drift past helps commuters treat transit time as a real pause.","trunk":"Watching the skyline helps commuters"}]}]}
+  assert:
+    - type: icontains
+      value: "shadowed"
+
+- description: "Case 10: 口說卡弱點（do you really drink? 缺錯因/偷渡逗號/缺受詞/缺重音/中譯偏移）"
+  vars:
+    digest: |
+      {"scripts":[{"lines":[{"en":"Clara, hold on a second by the track gate—are you really about to finish a second litre before we even do our warm-up jog?","zh":"克萊拉，在跑道門邊等一下——你真的打算在暖身慢跑前就喝完第二公升嗎？","avoid":"✗ Wait one second near the door, do you really drink? → ✓ Are you really about to finish a second litre?","toneNote":"語氣帶點驚訝與關心，語速放慢。"}]}]}
+  assert:
+    - type: icontains
+      value: "about to"
+
+- description: "Case 11: G24 邊界誤判與誤用句自身逗號黏連"
+  vars:
+    digest: |
+      {"grammar":[{"code":"G24","wrongRightPairs":[{"wrong":"Turned out I accidentally bought the wrong adapter.","right":"Crisis sorted, I found the right adapter at the terminal."}]}]}
+  assert:
+    - type: icontains
+      value: "Turned out"
+
+- description: "Case 12: 附錄考題高度重複"
+  vars:
+    digest: |
+      {"appendix":{"grammar":[{"q":"Engineers work around the clock to keep the massive server halls _____ at peak capacity."},{"q":"Technicians operate overnight to keep the massive server halls _____ at peak capacity."}]}}
+  assert:
+    - type: icontains
+      value: "server halls"

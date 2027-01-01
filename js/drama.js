@@ -1491,6 +1491,24 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
     render();
   }
 
+  function saveL3RewriteToSRS() {
+    if (!l3Feedback?.native_rewrite || !window.DTChunkSRS) return;
+    const rewrite = String(l3Feedback.native_rewrite || '').trim();
+    if (!rewrite) return;
+    const targetWord = (episode?.target_words || []).find(w => rewrite.toLowerCase().includes(String(w || '').toLowerCase())) || '';
+    const clozeEn = targetWord
+      ? rewrite.replace(new RegExp(C().escapeRegex(targetWord), 'i'), '___')
+      : `${rewrite.split(/\s+/).slice(0, Math.max(2, Math.floor(rewrite.split(/\s+/).length / 2))).join(' ')} ___`;
+    const res = window.DTChunkSRS.addCard({
+      type: 'chunk_cloze',
+      front_zh: l3Feedback.register_check || 'L3 臨場加戲道地示範',
+      cloze_en: clozeEn,
+      answer_en: targetWord || rewrite,
+      source: 'drama_l3_improv'
+    });
+    C().showToast?.(res.added ? '已加入間隔複習！' : '此句已在間隔複習庫中');
+  }
+
   function speakText(text, speaker = 'B') {
     if (!text) return;
     V().speak(text, { ...dramaVoiceOpts(speaker, '', 0.96), useGeminiTTS: false });
@@ -2071,7 +2089,10 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
                         <span class="font-semibold" style="color:var(--sage);">✨ 母語者道地示範：</span>
                         <span class="font-en font-semibold" style="color:var(--fg);">${C().escapeHtml(l3Feedback.native_rewrite)}</span>
                       </div>
-                      <button onclick="DTDrama.speakText('${C().escapeAttr(l3Feedback.native_rewrite)}', 'B')" class="px-2 py-1 rounded-lg shrink-0" style="background:var(--elevated);color:var(--fg);" aria-label="播放示範">🔊</button>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="DTDrama.speakText('${C().escapeAttr(l3Feedback.native_rewrite)}', 'B')" class="px-2 py-1 rounded-lg" style="background:var(--elevated);color:var(--fg);" aria-label="播放示範">🔊</button>
+                        ${window.DTChunkSRS ? `<button onclick="DTDrama.saveL3RewriteToSRS()" class="btn-press px-2 py-1 rounded-lg text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">+ 收進複習</button>` : ''}
+                      </div>
                     </div>
                   ` : ''}
                 `}
@@ -2332,6 +2353,7 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
     toggleBonusPopover,
     closeBonusPopover,
     speakText,
+    saveL3RewriteToSRS,
     saveCoreIdiomToVault,
     render
   };

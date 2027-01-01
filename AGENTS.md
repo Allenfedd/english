@@ -24,14 +24,14 @@
 - **產包校驗器（R1–R10 / W5）**：`scripts/validate_and_pack.mjs`
 - **寫作批改 Rubric 與防幻覺**：`js/writing_coach.js`
 - **英文講義（1v1 家教規則與雙模板）**：`tools/handout/SKILL.md`、`rw_template.html`、`speaking_template.html`
-- **規格文件**：`docs/01_PRODUCT_AND_ARCHITECTURE.md` ～ `docs/04_DAILY_GENERATOR_SPEC.md`
+- **規格文件**：`docs/01_PRODUCT_AND_ARCHITECTURE.md` ～ `docs/05_QA_AND_REVIEW_GUIDE.md`（QA 工具鏈、自動審稿包 `evals/review_latest.md` 與本機維護見 `05`）
 - **迭代歷史**：以 `git log --oneline -n 15` 為準，不另維護手寫 `CHANGELOG.md`。
 
 ## 3. 產包前聯網選題（今日／平日／週末學習）
 - 收到「今日學習／平日學習／週末學習／產包」時，跑完 `generator_lottery.mjs` 後**先暫停**，不可直接寫 `raw_pack.json`。
 - 先用 `search_web` 查近期真實新聞／趨勢（避開 `scripts/today_prompt.md` 近 21 天禁忌清單），整理 **15–20+ 個跨領域候選主題**（科技、商業經濟、科學環境、健康醫療、城市建築、旅遊消費、文化社會、生活娛樂等），**並附上精選推薦搭配**（逐一對應 `R1` / `R2` / `L1` / `L2` / `D1` 或週末各篇，寫明**推薦理由**：為何貼合該模組、文法目標、張力引擎與不撞題）供使用者挑選；僅在使用者明確說「不用查新聞／直接虛構」時才跳過。
 - 列新聞來源**只寫乾淨媒體／機構名稱**（如 `ScienceDaily / Nature`、`Forbes`），**嚴禁**貼上 `vertexaisearch.cloud.google.com/grounding-api-redirect/...` 長轉址網址（避免 token 重複跳針）。
-- **講義預設輸出純 JSON**：產出講義時預設只寫入 `data/handout/*.json` 並執行 `node scripts/extract_handout_json.mjs` 更新 `manifest.json`（APP 透過 `?src=` 動態渲染）；僅在使用者明確要求離線單檔時才另外產出 `.html`。
+- **講義預設輸出純 JSON**：產出講義時預設只寫入 `data/handout/*.json` 並執行 `node scripts/extract_handout_json.mjs` 更新 `manifest.json`（腳本會**自動執行** `scripts/qa/handout_qa.mjs` 含本機 `tools/bin/harper-cli.exe` 離線文法檢查與 `nltk` WordNet 詞性檢查，看到 `[QA REPORT]` 請逐項覆核修正；僅在使用者明確要求離線單檔時才另外產出 `.html`）。
 
 ## 4. 四大工程禁忌（絕不可違反）
 1. 頂層 `root.innerHTML` 容器**禁止**加 `.fade-in`（會造成全螢幕閃黑）。
