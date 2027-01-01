@@ -1,0 +1,439 @@
+{
+  "title": "週末長獨白口說講義",
+  "date": "2027-01-01",
+  "isWeekend": true,
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本回週末口說聚焦 IELTS Section 4 單人長獨白〈The Hidden Collaboration Tax〉（加拿大口音 Lachlan）：解析混合辦公下的會議超載與關鍵樞紐過勞，演練 G06 名詞子句（what / whether / that）並附上同義替換定位表。",
+  "topWeapons": [
+    {
+      "label": "反直覺開場 (G06)",
+      "content": "<mark>What researchers rarely predicted was</mark> how sharply meeting loads would climb.",
+      "tip": "what 子句打包當單數主詞配 was，用來引出整場講座最核心的驚人發現。"
+    },
+    {
+      "label": "學術核心提問 (G06)",
+      "content": "The crucial question is <mark>whether</mark> firms can preserve autonomy without burnout.",
+      "tip": "在正式講座與雅思口說 Part 3，「是否」優先用 whether（少用 if）。"
+    },
+    {
+      "label": "先誤後正轉折",
+      "content": "<mark>Initially</mark>, executives assumed... <mark>In practice, however</mark>, silos hardened.",
+      "tip": "聽力長獨白常先放舊假設當干擾，真正答案緊跟在 In practice, however 後面。"
+    }
+  ],
+  "dailyRoute": "週末 35 分鐘聽說線：盲聽 s1–s7 抓 signpost 轉折 → 完成 6 題聽力測驗 → 精讀 3 組口說骨架與 1 分鐘長獨白展開練習。",
+  "patternLab": [
+    {
+      "tag": "強調核心發現",
+      "name": "What + S + V + was + ...",
+      "whenToUse": "簡報或 IELTS 口說 Part 3 想製造聚光燈效果、強調真正重點時。",
+      "formula": "What + S + rarely predicted / noticed + was + how / that...",
+      "logic": "把原本平淡的 Researchers didn't predict X 改寫為 what 子句主詞，把最關鍵的結論壓到 was 後面拋出。",
+      "avoid": "✗ What researchers predicted were how sharply meetings climbed.（what 名詞子句視為單數，動詞須用 was 而非 were） → ✓ What researchers rarely predicted was how sharply meeting loads would climb.",
+      "soundTip": "predicted 後微停半拍再弱讀 **was** (/wəz/)，重音壓在 **SHARPLY**。",
+      "drills": [
+        { "scene": "日常", "en": "<mark>What surprised me most was</mark> how fast the queue moved after five.", "zh": "最讓我驚訝的是五點過後排隊前進得有多快。" },
+        { "scene": "職場", "en": "<mark>What our audit revealed was</mark> that two teams kept duplicate spreadsheets.", "zh": "稽核揭露的重點是兩個團隊各維護一份重複表格。" },
+        { "scene": "考試", "en": "<mark>What scholars rarely predicted was</mark> how sharply hybrid meetings would expand.", "zh": "學者很少料到混合辦公下的會議會擴張得如此劇烈。" }
+      ]
+    },
+    {
+      "tag": "界定核心兩難",
+      "name": "The crucial question is whether...",
+      "whenToUse": "討論政策取捨或職場改革，不想直接下非黑即白結論時。",
+      "formula": "The crucial question is whether + S + can + V + without + V-ing",
+      "logic": "用 whether 完整打包「能否同時兼顧 A 與不犧牲 B」的條件，語域精準理性。",
+      "avoid": "✗ The question is if firms can protect staff without exhaust them.（正式語域用 whether，且介係詞 without 後須接 V-ing） → ✓ The crucial question is whether firms can preserve autonomy without exhausting staff.",
+      "soundTip": "重音落在 **CRUCIAL**、**WHETHER** 與 **EXHAUSTING**。",
+      "drills": [
+        { "scene": "日常", "en": "<mark>The real question is whether</mark> we can leave early without missing lunch.", "zh": "真正的問題是我們能不能提早出門又不錯過午餐。" },
+        { "scene": "職場", "en": "<mark>The crucial question is whether</mark> async logs cut calls without delaying decisions.", "zh": "關鍵問題在於非同步紀錄能否減少開會又不拖慢決策。" },
+        { "scene": "考試", "en": "<mark>The crucial question is whether</mark> cities can expand density without losing green space.", "zh": "關鍵問題在於城市能否提高密度又不犧牲綠地。" }
+      ]
+    },
+    {
+      "tag": "破除舊迷思",
+      "name": "Initially, ... In practice, however, ...",
+      "whenToUse": "反駁某項直覺假設（例如加了聊天軟體就會更有效率）時。",
+      "formula": "Initially, many assumed that... In practice, however, ...",
+      "logic": "先客氣承認大家原本也這麼以為，再用 In practice, however 翻轉帶出現實證據。",
+      "avoid": "✗ Initially people assumed chat helps, however silos grew.（逗號黏連：however 前不可只放逗號，須加句號或分號） → ✓ Initially, executives assumed chat would help. In practice, however, silos hardened.",
+      "soundTip": "念完 **INITIAL** 預留轉折空間，在 **IN PRACTICE** 放慢加強語氣。",
+      "drills": [
+        { "scene": "日常", "en": "<mark>Initially</mark>, I thought buying a second monitor saved time. <mark>In practice, however</mark>, I just kept twice as many tabs open.", "zh": "起初我以為買第二台螢幕能省時間，但實際上我只是多開了一倍分頁。" },
+        { "scene": "職場", "en": "<mark>Initially</mark>, teams assumed daily stand-ups kept everyone aligned. <mark>In practice, however</mark>, they fragmented focus blocks.", "zh": "起初團隊以為每日站會能對齊進度，實際上卻切碎了專注時段。" },
+        { "scene": "考試", "en": "<mark>Initially</mark>, planners assumed wider roads eased traffic. <mark>In practice, however</mark>, congestion returned within months.", "zh": "起初規劃者以為拓寬道路能紓解塞車，實際上幾個月內又塞回來了。" }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "週末長獨白",
+      "shortTitle": "混合辦公協作稅",
+      "isMonologue": true,
+      "title": "The Hidden Collaboration Tax: Rethinking Hybrid Meetings and Team Overload",
+      "setting": "多倫多大學組織心理學公開講座（IELTS Section 4 單人長獨白）",
+      "roleA": "Lachlan（🇨🇦 加拿大・大學講師）",
+      "roleB": "—",
+      "blockerGloss": [
+        { "seg": "s2", "word": "fragmented", "pos": "adj.", "cefr": "B2+", "zh": "支離破碎的", "why": "卡句：形容被會議切碎的時間" },
+        { "seg": "s3", "word": "connectors", "pos": "n.", "cefr": "B2", "zh": "關鍵樞紐聯絡人", "why": "卡句：L1Q3 正解核心概念" },
+        { "seg": "s4", "word": "silos", "pos": "n.", "cefr": "C1", "zh": "部門穀倉／孤島", "why": "卡句：L1Q4 描述各自為政" },
+        { "seg": "s4", "word": "tacit", "pos": "adj.", "cefr": "C1", "zh": "隱性的、未言明的", "why": "卡句：區分書面知識與實務默契" },
+        { "seg": "s5", "word": "autonomy", "pos": "n.", "cefr": "B2+", "zh": "自主性", "why": "卡句：混合辦公的核心賣點" },
+        { "seg": "s7", "word": "hoard", "pos": "v.", "cefr": "B2+", "zh": "囤積、不肯分享", "why": "卡句：個人 KPI 導致的負面行為" }
+      ],
+      "lines": [
+        {
+          "seg_id": "s1",
+          "speaker": "Lachlan",
+          "signpost": "開場悖論｜Opening paradox",
+          "en": "Good morning, everyone. Today we are examining a quiet paradox inside modern hybrid workplaces. Over the past few years, surveys have consistently shown that employees value the flexibility of working from home—cutting long commutes and gaining quieter blocks of deep concentration. Yet <mark>what researchers rarely predicted was</mark> how sharply cross-departmental meeting loads would climb once informal hallway conversations and quick desk-side clarifications disappeared from the daily rhythm of office life.",
+          "phonetic": "rarely predicted was /ˈrerli prɪˈdɪktɪd wəz/",
+          "zh": "大家早安。今天我們探討現代混合辦公職場一個安靜的悖論：員工珍惜遠距彈性與安靜專注時段，但學者當初很少料到，走廊隨興交談消失後，跨部門會議竟會飆升得如此劇烈。",
+          "tutorPoint": "what... was how sharply... 為雙名詞子句（G06），開場直接拋出反直覺發現。",
+          "avoid": "✗ What researchers predicted were how sharply meetings climbed.（what 子句為單數主詞，須配 was） → ✓ What researchers rarely predicted was how sharply meeting loads would climb.",
+          "toneNote": "學術演講穩定語速，重音放在 **PARADOX**、**RARELY** 與 **SHARPLY**。"
+        },
+        {
+          "seg_id": "s2",
+          "speaker": "Lachlan",
+          "signpost": "核心定義｜The collaboration tax",
+          "en": "Organizational scholars now refer to this mounting burden as the <mark>collaboration tax</mark>. Because different departments often operate on uncoordinated alternating schedules, managers frequently hesitate to trust brief written messages alone. Instead, they schedule live status calls to confirm <mark>whether everyone is working from the same timeline</mark>, costing typical knowledge workers more than one hundred hours a year in fragmented meetings that leave very little uninterrupted time for complex analytical work.",
+          "phonetic": "alternating /ˈɔːltərneɪtɪŋ/ ｜ fragmented /fræɡˈmentɪd/",
+          "zh": "學者稱這種負擔為「協作稅」：排班不同步讓主管不放心只看文字，改排即時進度會，導致一般知識工作者每年損失逾一百小時在零碎會議裡。",
+          "tutorPoint": "本段直接藏有 L1Q1（tax）與 L1Q2（hundred hours）兩題填空答案。",
+          "avoid": "✗ Managers confirm everyone works same timeline.（缺了介係詞片語 on the；確認「是否」可用 whether，但 confirm 後也可直接接 that 子句） → ✓ Managers confirm whether everyone is working from the same timeline.",
+          "toneNote": "唸到專有名詞 **COLLABORATION TAX** 與數字 **ONE HUNDRED** 時稍微放慢加重。"
+        },
+        {
+          "seg_id": "s3",
+          "speaker": "Lachlan",
+          "signpost": "網絡風險｜Central connectors",
+          "en": "What makes this pattern even riskier is that the workload is rarely shared evenly across the organization. Using organizational network analysis, researchers discovered that cross-functional knowledge transfer tends to fall on a tiny cluster of <mark>central connectors</mark>—usually experienced staff who understand both technical constraints and client needs. Because colleagues rely on these dependable helpers to translate priorities across teams, these connectors quickly become exhausted operational bottlenecks.",
+          "phonetic": "tiny cluster /ˈtaɪni ˈklʌstər/",
+          "zh": "更危險的是負擔很少均分。網絡分析顯示跨部門知識轉移常集中在少數「核心聯絡人」身上，最後把可靠的資深員工拖成營運瓶頸。",
+          "tutorPoint": "a tiny cluster of central connectors 即為 L1Q3 改寫為 a small group 的定位點。",
+          "avoid": "✗ Workload falls on connectors, they become bottlenecks.（逗號黏連） → ✓ Because colleagues rely on these helpers, these connectors quickly become operational bottlenecks.",
+          "toneNote": "破折號前後略頓，重音落在 **TINY CLUSTER** 與 **BOTTLENECKS**。"
+        },
+        {
+          "seg_id": "s4",
+          "speaker": "Lachlan",
+          "signpost": "誤判反轉｜Digital silos",
+          "en": "Initially, many executives assumed that adding new chat platforms would restore effortless teamwork overnight. <mark>In practice, however</mark>, digital channels frequently harden existing silos rather than breaking them down. People naturally keep posting updates inside their own familiar team rooms, while crucial tacit knowledge—the unwritten judgment and practical trade-offs passed along during shared problem-solving—gets quietly buried between disconnected message threads and forgotten archives.",
+          "phonetic": "hardens existing silos /ˈhɑːrdənz ɪɡˈzɪstɪŋ ˈsaɪloʊz/",
+          "zh": "起初主管以為多加聊天軟體就能恢復合作，實際上數位頻道反而加深部門穀倉，讓隱性知識被埋在互不相連的對話串裡。",
+          "tutorPoint": "Initially... assumed... 為干擾舊假設，In practice, however 後面才是真實結論（L1Q4）。",
+          "avoid": "✗ Digital tools solve silos easily, however people stay in rooms.（雙重錯誤：solve silos 搭配不自然，應用 break down silos；且逗號後不可直接放 however 連接兩句） → ✓ Digital tools promise teamwork. In practice, however, channels harden silos.",
+          "toneNote": "在 **IN PRACTICE, HOWEVER** 處清楚斷句，重讀 **HARDEN** 與 **SILOS**。"
+        },
+        {
+          "seg_id": "s5",
+          "speaker": "Lachlan",
+          "signpost": "解方一｜Async-first docs",
+          "en": "So the crucial question is <mark>whether organizations can preserve autonomy</mark> without exhausting their strongest contributors. A growing number of workplace studies suggest that <mark>async-first documentation</mark> is a practical starting point. When routine progress updates move out of recurring calendar invites and into structured written logs paired with concise weekly summaries, teams reclaim valuable hours of uninterrupted focus time and dramatically reduce duplicated clarification threads.",
+          "phonetic": "async-first /ˈeɪsɪŋk fɜːrst/",
+          "zh": "關鍵問題是能否保住自主性而不累垮核心員工。「非同步優先」書面紀錄將例行進度移出會議行事曆，協助團隊回收專注時間。",
+          "tutorPoint": "本段含 L1Q5 答案 async-first documentation，以及 G06 核心句型 whether。",
+          "avoid": "✗ Async docs lets teams reclaim focus time.（docs 為複數，動詞應為 let 而非 lets） → ✓ Written logs let teams reclaim focus time.",
+          "toneNote": "語氣轉為務實解方，重讀 **ASYNC-FIRST** 與 **UNINTERRUPTED**。"
+        },
+        {
+          "seg_id": "s6",
+          "speaker": "Lachlan",
+          "signpost": "解方二｜Strategic anchor days",
+          "en": "Alongside written updates, several firms have tested <mark>strategic anchor days</mark> rather than rigid return-to-office mandates. Instead of telling staff simply to sit quietly at assigned desks to satisfy attendance quotas, leaders reserve shared office days specifically for cross-department brainstorming, onboarding reviews, and tricky design trade-offs where face-to-face nuance and immediate whiteboard sketching genuinely accelerate mutual understanding.",
+          "phonetic": "anchor days /ˈæŋkər deɪz/",
+          "zh": "此外，不少企業測試「策略性錨定進辦日」，不要求硬坐固定座位，而是把共同進辦時間留給腦力激盪、新人回顧與面對面權衡。",
+          "tutorPoint": "對比 rigid return-to-office mandates 與 strategic anchor days（L1Q6 核心考點）。",
+          "avoid": "✗ Anchor days mean people must sit quietly in desks.（介係詞應用 at desks，且與原意相反） → ✓ Anchor days are reserved for cross-team brainstorming.",
+          "toneNote": "列舉三項活動時做出節奏區隔，重音放在 **BRAINSTORMING**、**ONBOARDING** 與 **TRADE-OFFS**。"
+        },
+        {
+          "seg_id": "s7",
+          "speaker": "Lachlan",
+          "signpost": "解方三｜Rewarding assists",
+          "en": "Finally, performance reviews matter just as much as calendars. When promotion systems only reward visible individual output, staff either hoard expertise or quietly avoid helping other units whose problems do not count toward their own targets. Organizations that track cross-team assists alongside personal deliverables have found that knowledge flows faster—and that their central connectors can finally step back without slowing the whole firm down.",
+          "phonetic": "hoard expertise /hɔːrd ˌekspɜːrˈtiːz/",
+          "zh": "最後，績效評估同樣關鍵。制度若只獎勵個人產出，員工會囤積知識或避開支援他組；追蹤「跨組助攻」的組織則能讓知識流動加快、釋放核心聯絡人。",
+          "tutorPoint": "收束全文：把 Calendars 與 Performance reviews 並列收尾，whose problems 順帶複習 G23。",
+          "avoid": "✗ Systems reward output only, so staff hide helping others.（搭配不自然，應用 avoid helping other units） → ✓ Staff quietly avoid helping other units.",
+          "toneNote": "結尾沉穩拉慢，重音落在 **ASSISTS** 與 **FLOWS FASTER**。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "We have too many useless meetings.",
+      "better": "Teams are paying a heavy <mark>collaboration tax</mark> in fragmented meetings.",
+      "phonetic": "collaboration tax /kəˌlæbəˈreɪʃn tæks/",
+      "register": "高分議論",
+      "note": "用經濟比喻精準濃縮「開會太多拖慢工作」。",
+      "pitfall": "✗ We pay a meeting money. → ✓ We pay a collaboration tax."
+    },
+    {
+      "plain": "Only a few senior staff answer everyone's questions.",
+      "better": "Knowledge transfer falls on a tiny cluster of <mark>central connectors</mark>.",
+      "phonetic": "central connectors /ˈsentrəl kəˈnektərz/",
+      "register": "職場／學術",
+      "note": "精準描繪組織裡的跨部門關鍵橋樑。",
+      "pitfall": "✗ Staff become middle people. → ✓ Staff become central connectors."
+    },
+    {
+      "plain": "People only chat with their own team.",
+      "better": "Digital channels often <mark>harden existing silos</mark>.",
+      "phonetic": "harden silos /ˈhɑːrdən ˈsaɪloʊz/",
+      "register": "管理評論",
+      "note": "IELTS Part 3 與職場報告高頻詞。",
+      "pitfall": "✗ Channels build team walls harder. → ✓ Channels harden existing silos."
+    },
+    {
+      "plain": "Write updates instead of holding calls.",
+      "better": "Shift routine updates to <mark>async-first documentation</mark>.",
+      "phonetic": "async-first /ˈeɪsɪŋk fɜːrst/",
+      "register": "科技職場",
+      "note": "精簡交代混合團隊減會核心手段。",
+      "pitfall": "✗ Use non-time writing. → ✓ Use async-first documentation."
+    },
+    {
+      "plain": "Pick one day to work together in the office.",
+      "better": "Reserve <mark>strategic anchor days</mark> for cross-team brainstorming.",
+      "phonetic": "anchor days /ˈæŋkər deɪz/",
+      "register": "職場制度",
+      "note": "區分「有目的共創」與「僵硬打卡」。",
+      "pitfall": "✗ Make fixed desk days. → ✓ Set strategic anchor days."
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "IELTS Part 3｜遠距與混合辦公真的比較有效率嗎？",
+      "context": "探討彈性工作與跨部門協作的兩難",
+      "timeLimit": "60 秒",
+      "scenario": "考官問你：混合辦公最大的優點與隱藏代價各是什麼？",
+      "mustUse": ["collaboration tax", "central connectors", "async-first documentation"],
+      "ideaPrompts": [
+        { "step": "① 肯定優點", "cue": "省通勤、個人專注時間多" },
+        { "step": "② 揭露代價", "cue": "會議暴增與核心聯絡人過勞" },
+        { "step": "③ 提出解方", "cue": "非同步紀錄＋錨定進辦日" }
+      ],
+      "connectors": ["On the surface,", "What researchers noticed, however,", "A practical fix is"],
+      "buyTimeLine": "That really comes down to how teams balance focus with coordination.",
+      "steps": [
+        "Step 1｜核心立場：Hybrid work saves commute time, but it often creates too many online meetings.",
+        "Step 2｜加上理由與細節：While employees gain flexibility, teams pay a <mark>collaboration tax</mark>, and cross-unit questions pile up on a few <mark>central connectors</mark>.",
+        "Step 3｜考試高分完整版：On the surface, hybrid schedules boost individual focus; <mark>what researchers noticed, however</mark>, is a steep <mark>collaboration tax</mark> that overloads <mark>central connectors</mark>. A practical fix is pairing <mark>async-first documentation</mark> for routine updates with strategic anchor days reserved for joint problem-solving."
+      ],
+      "stepNotes": [
+        "直白點出好壞兩面。",
+        "帶入協作稅與核心聯絡人兩個關鍵概念。",
+        "用 what... is 與 async-first documentation 撐起學術論述層次。"
+      ],
+      "upgradeSteps": [
+        "① 用優點→反轉→解方三拍推進。",
+        "② 把抽象抱怨「太多會」升級為具象機制「協作稅」。"
+      ]
+    },
+    {
+      "title": "職場提案｜向主管提議減少例行進度會",
+      "context": "每週例會切碎工程專注時間",
+      "timeLimit": "60 秒",
+      "scenario": "你想說服 PM 把每週三場進度會改成書面非同步更新。",
+      "mustUse": ["fragmented meetings", "uninterrupted focus time", "anchor days"],
+      "ideaPrompts": [
+        { "step": "① 點出痛點", "cue": "零碎會議切斷分析工作" },
+        { "step": "② 提出方案", "cue": "狀態更新改寫結構化週報" },
+        { "step": "③ 保留彈性", "cue": "複雜討論留到共同進辦日" }
+      ],
+      "connectors": ["To be transparent,", "Instead of booking another call,", "That way,"],
+      "buyTimeLine": "Let me propose a lighter way to keep everyone aligned.",
+      "steps": [
+        "Step 1｜核心立場：Can we turn some weekly status calls into written updates?",
+        "Step 2｜加上理由與細節：Our <mark>fragmented meetings</mark> break up <mark>uninterrupted focus time</mark>, so written logs could cover routine updates.",
+        "Step 3｜考試高分完整版：Rather than relying on <mark>fragmented meetings</mark> for routine checks, moving updates into concise written logs preserves <mark>uninterrupted focus time</mark>. That way, we can save our <mark>anchor days</mark> strictly for tricky trade-offs where face-to-face nuance matters."
+      ],
+      "stepNotes": [
+        "直接提出減會請求。",
+        "補上具體痛點「切碎專注時間」。",
+        "搭配 Rather than 與 anchor days 展現主管級規劃感。"
+      ],
+      "upgradeSteps": [
+        "① 先講減會省時間，再補上複雜議題仍會面對面討論。",
+        "② 避免聽起來像不想溝通。"
+      ]
+    }
+  ],
+  "followUpDrills": [
+    {
+      "context": "主管擔心不開會進度脫鉤",
+      "pushback_en": "If we cut our status calls, won't teams drift out of sync?",
+      "pushback_zh": "如果砍掉進度會，各組會不會各自脫鉤？",
+      "safeReply": "Written weekly logs keep timelines visible to everyone.",
+      "upgradeReply": "Not if we shift to <mark>async-first documentation</mark>—structured written logs actually make timelines clearer, while leaving <mark>live calls strictly for blockers</mark>.",
+      "coachTip": "用「只把卡點留給會議」安撫主管對失控的擔憂。"
+    },
+    {
+      "context": "同事質疑進辦日只是變相打卡",
+      "pushback_en": "Aren't anchor days just another strict return-to-office rule?",
+      "pushback_zh": "錨定進辦日不就是另一種變相強制回辦嗎？",
+      "safeReply": "They only work when used for real teamwork.",
+      "upgradeReply": "Only if poorly designed—<mark>strategic anchor days</mark> skip quiet desk work and focus strictly on <mark>brainstorming and tricky design trade-offs</mark> where being in one room genuinely helps.",
+      "coachTip": "明確區分「坐著打卡」與「高價值面對面共創」。"
+    },
+    {
+      "context": "被問為何資深同仁老是累垮",
+      "pushback_en": "Why do our best engineers keep burning out faster?",
+      "pushback_zh": "為什麼我們最強的工程師反而最快過勞？",
+      "safeReply": "Everyone asks them to solve cross-team questions.",
+      "upgradeReply": "Network data shows they act as <mark>central connectors</mark>, absorbing the <mark>collaboration tax</mark>—until reviews reward cross-team assists, that hidden burden stays invisible.",
+      "coachTip": "點出制度盲點：隱性協助若不算績效，優秀人才就會被掏空。"
+    }
+  ],
+  "registerShifts": [
+    {
+      "intent": "說開會太多浪費時間",
+      "casual": "All these quick calls keep breaking up my whole afternoon.",
+      "workplace": "Fragmented status calls are cutting into our uninterrupted focus time.",
+      "exam": "Cross-departmental scheduling friction imposes a significant collaboration tax.",
+      "note": "從生活感受（my afternoon）逐步升級為管理術語（collaboration tax）。"
+    },
+    {
+      "intent": "建議改成文字紀錄",
+      "casual": "Let's just drop a short note instead of hopping on Zoom.",
+      "workplace": "Moving routine checks to async logs would keep timelines visible.",
+      "exam": "Async-first documentation enables organizations to reclaim productive focus hours.",
+      "note": "口語用 drop a note，考試與報告用 async-first documentation。"
+    },
+    {
+      "intent": "點出部門各自為政",
+      "casual": "Every team just stays in its own little bubble.",
+      "workplace": "Our chat rooms tend to reinforce departmental silos.",
+      "exam": "Digital platforms inadvertently harden existing organizational silos.",
+      "note": "in own bubble（口語）→ silos（職場／學術標準詞）。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      { "zh": "研究人員很少料到會議負擔會飆升得這麼快。", "en": "<mark>What researchers rarely predicted was</mark> how sharply meeting loads would climb.", "hint": "用 G06 What 子句配單數 was" },
+      { "zh": "關鍵問題是組織能否保住自主性而不累垮核心員工。", "en": "The crucial question is <mark>whether organizations can preserve autonomy</mark> without exhausting key staff.", "hint": "正式語域用 whether + without V-ing" },
+      { "zh": "起初主管以為多加聊天軟體就能恢復合作。", "en": "<mark>Initially</mark>, executives assumed new chat tools would restore teamwork.", "hint": "先誤後正轉折起手" },
+      { "zh": "知識轉移往往落在少數核心聯絡人身上。", "en": "Knowledge transfer tends to fall on a tiny cluster of <mark>central connectors</mark>.", "hint": "名詞搭配 central connectors" },
+      { "zh": "追蹤跨組助攻能讓知識流動得更快。", "en": "Tracking <mark>cross-team assists</mark> helps knowledge flow faster.", "hint": "運動比喻跨組助攻" }
+    ],
+    "shadowingChecklist": [
+      "盲聽抓訊號：聽出 **PARADOX**、**COLLABORATION TAX**、**IN PRACTICE, HOWEVER** 三大段落轉折。",
+      "主詞打包感：把 What researchers rarely predicted 一口氣唸成單一主詞區塊再輕接 was。",
+      "學術重音練習：唸順 fragmented /fræɡˈmentɪd/、alternating /ˈɔːltərneɪtɪŋ/、autonomy /ɔːˈtɒnəmi/。",
+      "60 秒獨白輸出：不看稿用 3 個必用詞講完「混合辦公的協作稅與解方」。"
+    ],
+    "qaBank": [
+      {
+        "question": "Has remote work increased or decreased the number of meetings in your experience?",
+        "angle": "直覺比較 → 指出缺隨興對話的副作用",
+        "starter": "Surprisingly, it has actually [增加或減少] meetings because [原因].",
+        "dailySample": "Honestly it made more meetings—things that took two minutes at a desk now need a thirty-minute call.",
+        "examSample": "While remote work removes commuting stress, <mark>what surprised many teams was</mark> how quickly informal chats turned into scheduled calls, creating a heavy <mark>collaboration tax</mark>.",
+        "avoid": "避免寫 make more meeting 漏複數 s（應用 scheduled calls / meetings）"
+      },
+      {
+        "question": "How can managers protect their most helpful senior employees from burnout?",
+        "angle": "承認隱性負擔 → 制度化獎勵助攻",
+        "starter": "Managers first need to make [隱性工作] visible inside [績效制度].",
+        "dailySample": "Stop giving every random question to the same nice person, and count helping others in reviews.",
+        "examSample": "Leaders should redistribute requests away from overworked <mark>central connectors</mark> and track <mark>cross-team assists</mark> formally inside promotion criteria.",
+        "avoid": "避免重複使用 help people，換成 cross-team assists / redistribute requests"
+      },
+      {
+        "question": "Do you think every company should require employees to return to the office full time?",
+        "angle": "反對一刀切 → 推薦策略性錨定進辦日",
+        "starter": "A rigid mandate rarely solves the problem; instead, [更好的折衷設計].",
+        "dailySample": "Not full time—just pick one or two days for teamwork and let people focus at home on other days.",
+        "examSample": "Rather than enforcing rigid attendance quotas, <mark>strategic anchor days</mark> focus in-person time on brainstorming and tricky trade-offs where face-to-face nuance truly matters.",
+        "avoid": "避免硬寫 sit in office（應用 work on-site / in person）"
+      },
+      {
+        "question": "When is a live video call still better than a written message?",
+        "angle": "區分「單向狀態」vs「雙向權衡」",
+        "starter": "Written logs work best for [例行進度], whereas live calls still shine for [複雜討論].",
+        "dailySample": "Simple updates can stay in writing, but tricky arguments are way faster face to face.",
+        "examSample": "Routine updates belong in <mark>async-first documentation</mark>, <mark>whereas</mark> live conversations remain essential for sensitive trade-offs and open-ended problem solving.",
+        "avoid": "避免把例行更新與複雜協商混為一談"
+      }
+    ],
+    "listeningQuiz": [
+      {
+        "source": "週末長獨白",
+        "q": "Researchers call the heavy meeting burden in hybrid firms the collaboration ___.",
+        "options": [],
+        "answer": "tax",
+        "evidence": "Organizational scholars now refer to this mounting burden as the collaboration tax.",
+        "explain": "單字填空唯一解：collaboration tax。"
+      },
+      {
+        "source": "週末長獨白",
+        "q": "Fragmented status meetings cost typical knowledge workers over one ___ hours each year.",
+        "options": [],
+        "answer": "hundred",
+        "evidence": "costing typical knowledge workers more than one hundred hours a year",
+        "explain": "空格在 one 後面，填 hundred（或 100）。"
+      },
+      {
+        "source": "週末長獨白",
+        "q": "What did organizational network analysis reveal about cross-functional knowledge transfer?",
+        "options": [
+          "It is split equally among junior interns and senior staff.",
+          "It often concentrates on a small group of central connectors.",
+          "It happens mostly during automated weekend video calls.",
+          "It stops completely whenever firms hire remote engineers."
+        ],
+        "answer": "It often concentrates on a small group of central connectors.",
+        "evidence": "cross-functional knowledge transfer tends to fall on a tiny cluster of central connectors",
+        "explain": "同義改寫：tiny cluster → small group。"
+      },
+      {
+        "source": "週末長獨白",
+        "q": "Why do digital chat tools often fail to solve cross-department friction?",
+        "options": [
+          "They delete all project files every twenty-four hours.",
+          "Employees tend to stay inside their own team channels, reinforcing silos.",
+          "Managers prohibit any written messages during working hours.",
+          "They are incompatible with desktop computers."
+        ],
+        "answer": "Employees tend to stay inside their own team channels, reinforcing silos.",
+        "evidence": "digital channels frequently harden existing silos... posting updates inside their own familiar team rooms",
+        "explain": "數位工具常強化原有部門穀倉。"
+      },
+      {
+        "source": "週末長獨白",
+        "q": "Moving routine progress updates into structured written logs is known as ___ documentation.",
+        "options": [],
+        "answer": "async-first",
+        "evidence": "suggest that async-first documentation is a practical starting point.",
+        "explain": "專有名詞：async-first documentation。"
+      },
+      {
+        "source": "週末長獨白",
+        "q": "What is the main purpose of strategic anchor days described in the lecture?",
+        "options": [
+          "To require employees to sit quietly at assigned desks five days a week.",
+          "To eliminate all online project documentation immediately.",
+          "To dedicate shared in-office days to cross-team problem-solving and onboarding.",
+          "To penalize staff who miss afternoon status calls."
+        ],
+        "answer": "To dedicate shared in-office days to cross-team problem-solving and onboarding.",
+        "evidence": "reserve shared office days specifically for cross-department brainstorming, onboarding reviews, and tricky design trade-offs",
+        "explain": "共同進辦日聚焦跨部門腦力激盪、新人回顧與面對面權衡。"
+      }
+    ],
+    "ieltsNotes": [
+      "IELTS S4 常見結構：Opening paradox → Core term definition → Network risk → Misconception reversal → 3 Practical fixes.",
+      "聽力填空留意專有名詞（collaboration tax / async-first）與數字前綴（one hundred hours）。"
+    ],
+    "paraphraseMap": [
+      { "audioQuote": "a tiny cluster of central connectors", "questionParaphrase": "a small group of central connectors", "trapType": "paraphrase", "note": "tiny cluster 改寫為 small group。" },
+      { "audioQuote": "harden existing silos", "questionParaphrase": "reinforcing silos", "trapType": "paraphrase", "note": "harden 對應 reinforce。" },
+      { "audioQuote": "cross-department brainstorming, onboarding reviews", "questionParaphrase": "cross-team problem-solving and onboarding", "trapType": "paraphrase", "note": "跨組腦力激盪改寫為 cross-team problem-solving。" }
+    ]
+  }
+}

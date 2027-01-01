@@ -207,8 +207,13 @@ function main() {
     items.push(meta);
   }
 
-  // Run deterministic QA + local plugins (harper-cli + nltk WordNet if installed) on the latest 2 handouts
-  const sortedForQa = [...items].sort((a, b) => (a.date !== b.date ? b.date.localeCompare(a.date) : a.id.localeCompare(b.id)));
+  // Run deterministic QA + local plugins (harper-cli + nltk WordNet if installed) on the 2 most recently modified handouts
+  const sortedForQa = [...items].sort((a, b) => {
+    const mtimeA = fs.statSync(path.join(HANDOUT_DIR, a.file)).mtimeMs;
+    const mtimeB = fs.statSync(path.join(HANDOUT_DIR, b.file)).mtimeMs;
+    if (mtimeB !== mtimeA) return mtimeB - mtimeA;
+    return a.date !== b.date ? b.date.localeCompare(a.date) : b.id.localeCompare(a.id);
+  });
   const latestTargets = sortedForQa.slice(0, 2);
   let qaIssueCount = 0;
   for (const tgt of latestTargets) {

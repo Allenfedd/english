@@ -1,0 +1,397 @@
+{
+  "title": "週末長篇讀寫講義",
+  "date": "2027-01-01",
+  "isWeekend": true,
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本回週末深讀鎖定「地下捷運站防洪閘門與通風井加高改造（3 份串聯職場文件）」，重點訓練跨文件資訊比對（T-P7-01 同義替換）、工程契約條款判讀，以及 G24 內部溝通自然省略與話語標記。",
+  "topWeapons": [
+    {
+      "label": "跨篇定位 (T-P7-01)",
+      "content": "<mark>raise ... shafts</mark> ↔ <mark>elevate ventilation openings</mark>",
+      "tip": "TOEIC Part 7 多文件題常把施工動詞與名詞同義替換，作答時先抓數量與條件再對詞。"
+    },
+    {
+      "label": "內部簡訊省略 (G24)",
+      "content": "<mark>Caught your memo</mark> before the briefing—<mark>glad I did</mark>.",
+      "tip": "同事間 Email/即時訊息常省去句首 I 與重複動詞，正式對外合約則須寫完整句。"
+    },
+    {
+      "label": "工程推薦句型",
+      "content": "We recommend <mark>bundling</mark> X into Phase 1 rather than <mark>postponing</mark> it.",
+      "tip": "recommend 後直接接 V-ing，rather than 前後保持動名詞對稱。"
+    }
+  ],
+  "dailyRoute": "週末 40 分鐘深讀線：先限時 20 分鐘完成 3 份文件 6 題 → 打開視讀斷句＋X-Ray 精讀長句 → 完成跨文件 2 句整合微寫作。",
+  "strategyFocus": {
+    "cardId": "T-P7-01",
+    "title": "同義替換定位（Paraphrase Matching）",
+    "coreRule": "正確選項很少照抄原文動詞或片語，常見動作詞與專有名詞改寫（例如 step-free access ↔ wheelchair access、adjacent stations ↔ nearby stations、booked through ↔ availability ends）。",
+    "timeBudgetSec": 1200
+  },
+  "grammar": [
+    {
+      "code": "G24",
+      "name": "口語自然省略與話語標記",
+      "tier": "★必學",
+      "level": "Lv.2 · 職場溝通語感",
+      "formula": "[I] + V-ed ... — glad I did ｜ Fair call on ...",
+      "core": "在熟悉的同事 Email 或口語協作中，母語者會自然省略句首主詞（I）、重複動詞（用 do/did 代替），並使用 Fair call / Problem is 等簡短話語標記加速切換重點。",
+      "coreBullets": [
+        "句首主詞省略（口語／內部訊息）：如 Caught your memo before the press briefing.",
+        "話語標記切入重點：如 Fair call on the festival crowd... / Problem is, the seals arrive on January 18."
+      ],
+      "whenToUse": "僅用於同事間內部信件、Slack/Teams 或口語對話；正式公告與法律合約須維持完整主詞與動詞。",
+      "formulas": [
+        "(I) Caught your memo — glad I did.",
+        "Fair call on + N — we definitely don't want...",
+        "Problem is, S + V."
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "I saw your message in time, and I am glad I saw it.",
+          "en": "<mark>Saw your message</mark> before boarding—<mark>glad I did</mark>.",
+          "zh": "登機前看到你訊息了——還好有看到。"
+        },
+        {
+          "scene": "職場",
+          "plain": "You make a good point about the deadline. The problem is that shipping takes longer.",
+          "en": "<mark>Fair call</mark> on the deadline—<mark>problem is</mark>, customs takes an extra day.",
+          "zh": "你提醒截止日很對——問題是海關會多卡一天。"
+        },
+        {
+          "scene": "正式對比",
+          "plain": "We must keep full subjects in official notices.",
+          "en": "The transit agency <mark>has confirmed</mark> that late-night trains will suspend service.",
+          "zh": "捷運局已確認夜間列車將暫停營運。（正式對外公告不可省略主詞）"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "對外公告誤用省略",
+          "ref": "語域邊界",
+          "wrong": "Caught the storm alert, closing Exit B tomorrow.",
+          "right": "Following the storm alert, MetroGrid Transit will close Exit B tomorrow.",
+          "blindspot": "省略主詞的寫法僅限熟人內部信件或口語，不可放進正式對外公告或合約（會變成 Comma Splice 且語域過於隨便）。"
+        },
+        {
+          "tag": "助動詞代換錯誤",
+          "ref": "代動詞搭配",
+          "wrong": "Caught your memo before the briefing—glad I was.",
+          "right": "Caught your memo before the briefing—glad I did.",
+          "blindspot": "前句核心動詞是一般動詞 caught（過去式），後面須用代動詞 did 呼應，不可誤用 be 動詞 was。"
+        }
+      ],
+      "compareWith": "Document 3 Owen（Caught your memo... — glad I did.）、Maya（Fair call on... / Problem is...）。"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "TOEIC｜工程營運與基礎設施",
+      "words": [
+        {
+          "word": "bulkhead",
+          "tier": "★必學",
+          "meta": "n. · B2+ · 正式",
+          "sourceTag": "📖 Doc 2",
+          "zh": "防水隔艙／密封隔牆",
+          "def": "用來阻擋水或火勢蔓延至其他區域的堅固密封隔牆。",
+          "colloc": "a watertight bulkhead / install a bulkhead",
+          "syn": "",
+          "family": "watertight bulkhead (n. 防水隔艙)",
+          "ex": "We recommend building a watertight <mark>bulkhead</mark> around the substation in Phase 1.",
+          "exZh": "我們建議在第一期於變電站周圍興建防水隔艙。",
+          "confusables": [
+            {
+              "word": "partition",
+              "diff_zh": "bulkhead 是工程與船舶中用來擋水防火的厚重密封隔牆；partition 則是一般室內用來區隔空間的輕隔間。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "intrusion",
+          "tier": "★必學",
+          "meta": "n. · B2+ · 正式",
+          "sourceTag": "📖 Doc 2",
+          "zh": "滲入、闖入（水／未授權進入）",
+          "def": "液體、雜質或未授權者進入本應受保護的空間。",
+          "colloc": "water intrusion / security intrusion",
+          "syn": "",
+          "family": "intrude (v. 侵入)；intrusive (adj. 侵入式的)",
+          "ex": "A single water <mark>intrusion</mark> there would disable extraction equipment across three stations.",
+          "exZh": "只要一次進水，那邊就會癱瘓鄰近三站的抽排設備。",
+          "confusables": [
+            {
+              "word": "leak",
+              "diff_zh": "leak 指液體或氣體從破口進出（例如 The roof is leaking）；intrusion 則強調外部水氣或異物『侵入』受保護的空間或設備。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "✗ We recommend to bundle the bulkhead. → ✓ We recommend bundling the bulkhead.（recommend 直接接 V-ing）",
+        "✗ A single water leak into the panel disabled three stations. → ✓ A single water intrusion into the substation disabled three stations.（外部進水侵襲用 intrusion）"
+      ],
+      "nuances": [
+        "≈ leak（液體或氣體從破口進出） vs intrusion（外部水氣侵入受保護空間）",
+        "≈ booked through late March（檔期排滿至三月底） vs reserved through late March（已預留至三月底）"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "WR1",
+      "isExamLong": true,
+      "title": "Raising the Vents: Flood-Gate Retrofits at Harborline Station",
+      "meta": ["TOEIC Part 7 多文件 · B2", "3 份串聯文件（公告 / 備忘錄 / 信件）", "策略焦點：T-P7-01 同義替換", "文法：G24 自然省略與話語標記"],
+      "structureFormula": "Doc 1 營運公告（基準工期） → Doc 2 工程風險與追加預算 → Doc 3 音樂節衝突與排程取捨",
+      "documents": [
+        {
+          "label": "Document 1: Transit Operations Notice (Posted January 2, 2027)",
+          "paragraphs": [
+            {
+              "p_id": "d1p1",
+              "zh": "自 1 月 11 日（週一）起，MetroGrid 捷運將於夜間 11:30 至凌晨 4:30 暫停 Harborline 站營運八週，以完成防洪韌性升級工程。團隊將把三座地面通風井加高 60 公分（高於修訂後的 200 年防洪基準），並在兩處南大廳入口加裝自動鋼製防洪閘門。這些改善措施是因應去年夏季豪雨曾迫使低層大廳緊急堆放沙包，凸顯舊式排水口在滿潮時的脆弱性。",
+              "sentences": [
+                { "chunks": ["Beginning Monday, January 11,", "MetroGrid Transit will suspend late-night service at Harborline Station", "between 11:30 PM and 4:30 AM for eight weeks", "to complete flood-resilience upgrades."], "core_idx": [1] },
+                { "chunks": ["Crews will raise three street-level ventilation shafts", "to 60 centimeters above the revised 200-year flood mark", "and install automated steel barriers", "at both south concourse entrances."], "core_idx": [0, 2] },
+                { "chunks": ["These improvements follow heavy coastal storms last summer", "that briefly forced manual sandbagging along the lower fare hall", "and highlighted how vulnerable older drainage inlets can be during high tide."], "core_idx": [0] }
+              ]
+            },
+            {
+              "p_id": "d1p2",
+              "zh": "夜間施工時段，接駁巴士每 12 分鐘一班往返 Harborline、Central Pier 與 Market Square，自各廣場外標示清楚的藍色站位發車。日間列車照常行駛，但 B 出口因混凝土養護及重型吊架暫放人行道而封閉。需無障礙通行的旅客請改走 A 出口，該處設有臨時坡道、加寬閘門與雙語導引指標，並於早晚尖峰時段派駐站務大使。",
+              "sentences": [
+                { "chunks": ["During overnight work windows,", "shuttle buses will run every twelve minutes", "between Harborline, Central Pier, and Market Square,", "departing from clearly marked blue bays outside each plaza."], "core_idx": [1] },
+                { "chunks": ["Daytime trains will operate on normal schedules,", "though Exit B will remain closed to pedestrians", "while concrete curing takes place", "and heavy lifting frames stay staged on the sidewalk."], "core_idx": [0] },
+                { "chunks": ["Passengers needing step-free access", "should use Exit A,", "which features a temporary ramp, widened turnstiles,", "and bilingual directional signage, with station ambassadors on duty during morning and evening peak hours."], "core_idx": [1] }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Document 2: Engineering Memo — Subsurface Risk & Schedule",
+          "paragraphs": [
+            {
+              "p_id": "d2p1",
+              "zh": "收件人：專案督導委員會｜寄件人：主任土木工程師 Maya Chen｜日期：2027 年 1 月 4 日。初步勘驗確認，光靠加高通風井並無法消除連鎖淹水風險。同時供應排水泵與隧道排風扇電力的備用變電站位於月台版下方兩公尺處，只要發生一次進水，就會癱瘓鄰近三站的抽排設備，並中斷中央隧道走廊的緊急空氣循環。",
+              "sentences": [
+                { "chunks": ["Our preliminary inspection confirms", "that raising the ventilation shafts alone", "will not eliminate cascading flood risk."], "core_idx": [0] },
+                { "chunks": ["The auxiliary substation powering both the drainage pumps and tunnel exhaust fans", "sits two meters below the platform slab,", "meaning a single water intrusion there", "would disable extraction equipment across three adjacent stations", "and interrupt emergency air circulation throughout the central tunnel corridor."], "core_idx": [0, 1] }
+              ]
+            },
+            {
+              "p_id": "d2p2",
+              "zh": "因此，我們建議在第一期於變電站周圍興建防水隔艙，而不是延到秋天動工（屆時動員成本將增加近兩成）。這項追加工程會讓第一期預算由 180 萬美元提高至 215 萬美元，並在夜間封站期額外增加 10 個工作天。請注意，依土木合約第 14.3 條，發布強風暴雨警報或逾 36°C 極端高溫警示時必須強制停工，竣工日期將自動免罰順延。工地主管每週四下午會公布最新排班紀錄，方便調度組即時調整巴士班表。",
+              "sentences": [
+                { "chunks": ["Accordingly, we recommend building a watertight bulkhead around the substation in Phase 1", "rather than postponing it until autumn,", "when mobilization costs would climb by nearly twenty percent."], "core_idx": [0] },
+                { "chunks": ["That addition raises the Phase 1 budget", "from $1.8 million to $2.15 million", "and adds ten working days to the overnight closure window."], "core_idx": [0] },
+                { "chunks": ["Please note that under Clause 14.3 of the civil contract,", "severe storm alerts or extreme-heat advisories above 36 degrees Celsius", "trigger mandatory crew stand-downs,", "which automatically extend the final completion date without penalty to the contractor."], "core_idx": [1, 2] },
+                { "chunks": ["Site supervisors will publish revised weekly shift logs every Thursday afternoon", "so dispatch teams can adjust bus rosters promptly."], "core_idx": [0] }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Document 3: Internal Email Thread — Dispatch & Facilities",
+          "paragraphs": [
+            {
+              "p_id": "d3p1",
+              "zh": "寄件人：調度主管 Owen Patel｜收件人：Maya Chen｜2027 年 1 月 5 日上午 8:40。記者會前看到你的備忘錄了——還好有看到。第一期若順延 10 個工作天，剛好會撞上港灣爵士音樂節開幕週末，屆時列車會延長營運到凌晨一點，而且河濱環線的夜間運量通常會翻倍。隔艙工程有沒有可能改到 1 月 25 日（廠商送達防水密封件之後）再動工？延後兩週能保住市中心遊客的時刻表。",
+              "sentences": [
+                { "chunks": ["Caught your memo before the press briefing—", "glad I did."], "core_idx": [0] },
+                { "chunks": ["Pushing Phase 1 out by ten working days", "overlaps with the Harbor Jazz Festival opening weekend,", "when trains run until 1:00 AM", "and nightly ridership usually doubles along the waterfront loop."], "core_idx": [0, 1] },
+                { "chunks": ["Any chance the bulkhead work starts on January 25 instead,", "right after the vendor delivers the waterproof seals?"], "core_idx": [0] },
+                { "chunks": ["Holding off two weeks", "would keep our downtown timetable intact for visitors."], "core_idx": [0, 1] }
+              ]
+            },
+            {
+              "p_id": "d3p2",
+              "zh": "寄件人：Maya Chen｜收件人：Owen Patel｜2027 年 1 月 5 日上午 9:15。音樂節人潮你顧慮得沒錯——我們肯定不希望接駁車把河濱路段塞爆，也不想讓乘客在寒風裡排隊。問題是，密封件早就排定 1 月 18 日到貨，而我們的灌漿班組只排到三月底，之後要調去 Northbridge 鐵路機廠。還是現在就把隔艙鎖定進第一期，音樂節當晚讓 A 出口人力全開，若進度超過八週就加開 Harborline 過站不停列車比較穩妥。",
+              "sentences": [
+                { "chunks": ["Fair call on the festival crowd—", "we definitely don't want shuttles choking the riverfront", "or riders queuing in the cold."], "core_idx": [1] },
+                { "chunks": ["Problem is, the seals are already cleared to arrive on January 18,", "and our pouring crew is only booked through late March", "before moving to the Northbridge rail depot."], "core_idx": [1] },
+                { "chunks": ["Better to lock the bulkhead into Phase 1 now,", "keep Exit A fully staffed on festival nights,", "and run express bypass trains through Harborline if the schedule slips past week eight."], "core_idx": [0] }
+              ]
+            }
+          ]
+        }
+      ],
+      "blockerGloss": [
+        { "p": "d1p1", "word": "sandbagging", "pos": "n.", "cefr": "B2+", "zh": "堆放沙包擋水", "why": "卡句：說明去年豪雨的緊急應變畫面" },
+        { "p": "d1p2", "word": "curing", "pos": "n.", "cefr": "B2+", "zh": "混凝土養護凝固", "why": "卡句：解釋為何 B 出口須封閉" },
+        { "p": "d1p2", "word": "turnstiles", "pos": "n.", "cefr": "B2", "zh": "驗票旋轉閘門", "why": "卡句：無障礙加寬設施細節" },
+        { "p": "d2p1", "word": "cascading", "pos": "adj.", "cefr": "C1", "zh": "連鎖骨牌式的", "why": "卡句：點出單站進水波及多站的核心風險" },
+        { "p": "d2p2", "word": "stand-downs", "pos": "n.", "cefr": "C1", "zh": "強制停工待命", "why": "卡句：合約免罰順延的關鍵觸發詞" },
+        { "p": "d3p2", "word": "choking", "pos": "v.", "cefr": "B2", "zh": "塞爆、阻塞", "why": "卡句：生動描繪接駁車癱瘓河濱道路" }
+      ],
+      "microXray": [
+        {
+          "p_id": "d2p2",
+          "tag": "合約條件句 ＋ Q3/Q4 關聯",
+          "sentence": "Please note that under Clause 14.3 of the civil contract, severe storm alerts or extreme-heat advisories above 36 degrees Celsius trigger mandatory crew stand-downs, which automatically extend the final completion date without penalty to the contractor.",
+          "trunk": "<b>severe alerts trigger mandatory crew stand-downs</b>",
+          "layers": [
+            { "step": "Step 1｜先跨過合約前綴", "en": "under Clause 14.3 of the civil contract,", "note": "先知會依據哪一條款，眼睛直接找主詞 alerts。" },
+            { "step": "Step 2｜看懂補充結果", "en": "which automatically extend the final completion date without penalty", "note": "非限定 , which... 交代停工後的免罰順延後果。" }
+          ],
+          "tutorNote": "💡 遇到合約編號與長專有名詞，先跳過讀主幹「警報 → 觸發停工」，再讀逗號後的免罰結果。",
+          "zh": "請注意，依土木合約第 14.3 條，強風暴雨警報或逾 36°C 高溫警示會觸發強制停工，並自動免罰順延最終竣工日。"
+        },
+        {
+          "p_id": "d3p1",
+          "tag": "時程衝突長句 ＋ G24 省略脈絡",
+          "sentence": "Pushing Phase 1 out by ten working days overlaps with the Harbor Jazz Festival opening weekend, when trains stay open until 1:00 AM and nightly ridership usually doubles along the waterfront loop.",
+          "trunk": "<b>Pushing Phase 1 out overlaps with the festival weekend</b>",
+          "layers": [
+            { "step": "Step 1｜動名詞主詞", "en": "Pushing Phase 1 out by ten working days", "note": "把「順延十個工作天」打包當單數主詞，配單數動詞 overlaps。" },
+            { "step": "Step 2｜時間補充", "en": "when trains stay open until 1:00 AM and nightly ridership usually doubles", "note": "用 when 解釋為何那個週末不能封站。" }
+          ],
+          "tutorNote": "💡 跨文件題 Q5 的直接證據句，抓住 overlaps with 就能立刻對應選項裡的衝突意涵。",
+          "zh": "把第一期往後推十個工作天會撞上港灣爵士音樂節開幕週末，屆時列車開到凌晨一點且河濱環線夜運量通常翻倍。"
+        }
+      ],
+      "xray": [
+        {
+          "p_id": "d2p2",
+          "sentence": "Accordingly, we recommend building a watertight bulkhead around the substation in Phase 1 rather than postponing it until autumn, when mobilization costs would climb by nearly twenty percent.",
+          "formula": "Accordingly, S + recommend + V-ing rather than + V-ing",
+          "trunk": "<b>we recommend building a watertight bulkhead</b>",
+          "blocks": [
+            { "role": "因果轉折", "text": "Accordingly,", "tone": "muted" },
+            { "role": "主幹建議", "text": "we recommend building a watertight bulkhead around the substation in Phase 1", "tone": "core" },
+            { "role": "對稱排除", "text": "rather than postponing it until autumn, when mobilization costs would climb by nearly twenty percent.", "tone": "hl" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：We think we should add the bulkhead in Phase 1. We should not wait until autumn.",
+            "Step 2｜進階句：We recommend <mark>building the bulkhead in Phase 1</mark> rather than <mark>postponing it until autumn</mark>.",
+            "Step 3｜高階完整版：Accordingly, we recommend <mark>building a watertight bulkhead around the substation</mark> in Phase 1 rather than postponing it until autumn, <mark>when mobilization costs would climb</mark> by nearly twenty percent."
+          ],
+          "stepNotes": [
+            "拆成兩句平淡建議。",
+            "用 recommend + V-ing 與 rather than + V-ing 建立專業對稱。",
+            "補上 when 子句量化延後代價（近兩成動員成本）。"
+          ],
+          "avoidPair": {
+            "tag": "recommend 接不定詞錯誤",
+            "wrong": "We recommend to bundle the bulkhead into Phase 1.",
+            "right": "We recommend bundling the bulkhead into Phase 1.",
+            "note": "recommend 後直接接 V-ing，不可接 to + V。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "We recommend <mark>scheduling</mark> the database audit this week <mark>rather than postponing</mark> it until peak season.",
+              "zh": "我們建議本週就排入資料庫稽核，而不是拖到旺季。"
+            },
+            {
+              "tag": "補充｜商務",
+              "en": "Management recommended <mark>replacing</mark> the legacy pump now <mark>rather than risking</mark> another summer shutdown.",
+              "zh": "管理層建議現在就更換舊幫浦，而不是冒著夏天再度停擺的風險。"
+            }
+          ]
+        }
+      ],
+      "paraphrases": [
+        { "source": "step-free access", "target": "wheelchair access", "note": "無障礙通行的常見多益同義詞。" },
+        { "source": "adjacent stations", "target": "nearby stations", "note": "鄰近站點的改寫。" },
+        { "source": "booked through late March", "target": "availability ends in late March", "note": "人力檔期截止的抽象改寫。" }
+      ],
+      "upgrades": [
+        { "plain": "makes buses stop the road", "better": "choking the riverfront", "note": "擬人動詞讓內部協調信更有畫面。", "colloc": "choke the road/riverfront", "why": "避開平淡的 block traffic。" }
+      ],
+      "writingTask": {
+        "mission": "跨文件整合 2 句：同時引用 Doc 2 的預算差額（$350,000）與 Doc 3 的音樂節衝突，向主管說明為何維持第一期動工。",
+        "b1": "Adding the bulkhead costs $350,000 more and adds ten days during the festival. We still should do it now because the crew leaves in March.",
+        "c1": "Although bundling the sealed bulkhead adds <mark>$350,000</mark> and overlaps with the jazz festival, postponing work past March <mark>would risk losing the pouring crew</mark> and driving mobilization costs up by twenty percent.",
+        "upgradeTip": "將兩句平述改用 Although 讓步合併，精準帶出 Doc 2 與 Doc 3 的雙重證據。"
+      },
+      "prompt": {
+        "question": "When a public infrastructure project clashes with a major city festival, should agencies delay construction or keep the deadline?",
+        "starter": "Although delaying work helps [短期好處], keeping the schedule prevents [長期風險].",
+        "dailySample": "I'd keep the crew working if delaying costs way more money. Just add more staff and signs for the festival crowd.",
+        "examSample": "Although delaying upgrades avoids <mark>short-term congestion</mark>, pushing critical flood-resilience work past crew availability <mark>exposes the network to cascading failure</mark> during extreme weather.",
+        "avoid": "避免直譯 I think the transit operator should not make people angry during the festival.（改用 short-term congestion 與 cascading failure 說明取捨；原句若寫 on festival 為介係詞與冠詞錯誤）"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "___ your delivery note before the truck left—glad I did.",
+        "options": ["Check", "Checked", "Checking", "To check"],
+        "answer": "Checked",
+        "explain": "內部訊息自然省略句首主詞 I（I checked your delivery note），搭配後面 glad I did 呼應過去式。"
+      },
+      {
+        "q": "We recommend ___ the backup generator during off-peak hours rather than postponing the test.",
+        "options": ["inspect", "to inspect", "inspecting", "inspected"],
+        "answer": "inspecting",
+        "explain": "recommend 後直接接動名詞 V-ing，且與 rather than 後面的 postponing 保持平行。"
+      }
+    ],
+    "vocabCloze": [
+      { "sentence": "Engineers installed a sealed electrical _____ to protect the basement pumps.", "answer": "bulkhead", "hint": "防水密封隔艙（n.）" },
+      { "sentence": "A single water _____ could shut down fans across three neighboring stations.", "answer": "intrusion", "hint": "外部水氣侵入（n.）" }
+    ],
+    "reading": [
+      {
+        "title": "WR1 · Raising the Vents (3 Documents)",
+        "items": [
+          {
+            "q": "Why will late-night trains stop serving Harborline Station starting January 11?",
+            "options": [
+              "To replace all escalator motors along Exit A.",
+              "To elevate ventilation openings and fit automated flood barriers.",
+              "To prepare the south concourse for a weekend music festival.",
+              "To demolish the underground substation permanently."
+            ],
+            "answer": "To elevate ventilation openings and fit automated flood barriers.",
+            "evidence": "raise three street-level ventilation shafts to 60 centimeters above the revised 200-year flood mark and install automated steel barriers",
+            "explain": "同義替換題：raise → elevate，install → fit。"
+          },
+          {
+            "q": "By how much would adding the electrical bulkhead increase the Phase 1 budget and overnight closure duration?",
+            "options": [
+              "$350,000 and ten working days.",
+              "$1.8 million and eight weeks.",
+              "$2.15 million and ten festival nights.",
+              "$600,000 and seven calendar days."
+            ],
+            "answer": "$350,000 and ten working days.",
+            "evidence": "raises the Phase 1 budget from $1.8 million to $2.15 million and adds ten working days",
+            "explain": "跨篇計算：$2.15M - $1.8M = $350,000。"
+          },
+          {
+            "q": "Why does Owen Patel ask whether the bulkhead work can wait until January 25?",
+            "options": [
+              "Waterproof seals are delayed until February 15.",
+              "The city cancels all bus routes during January.",
+              "He prefers to wait until the contractor pays Clause 14.3 fines.",
+              "The extended closure coincides with heavier event-night rail demand."
+            ],
+            "answer": "The extended closure coincides with heavier event-night rail demand.",
+            "evidence": "overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM",
+            "explain": "同義改寫：overlaps with → coincides with。"
+          },
+          {
+            "q": "Why does Maya decline to push the bulkhead start date to January 25?",
+            "options": [
+              "Exit A is closed permanently until autumn.",
+              "No express bypass trains exist on the network.",
+              "Festival organizers rejected all late-night shuttle plans.",
+              "A specialized team's availability ends soon after winter."
+            ],
+            "answer": "A specialized team's availability ends soon after winter.",
+            "evidence": "our pouring crew is only booked through late March.",
+            "explain": "booked through late March 同義改寫為人力檔期在三月底結束。"
+          }
+        ]
+      }
+    ]
+  }
+}

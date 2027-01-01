@@ -52,13 +52,20 @@ export function extractReviewDigest(data) {
 
   if (Array.isArray(data?.reading) && data.reading.length) {
     digest.reading = data.reading.map(r => {
-      const paras = Array.isArray(r.documents)
-        ? r.documents.flatMap(d => d.paragraphs || [])
-        : (r.paragraphs || []);
+      const readDoc = Array.isArray(r.documents) && r.documents.length
+        ? {
+            documents: r.documents.map(d => ({
+              label: d.label || '',
+              text: (d.paragraphs || []).map(p => (p.sentences || []).map(s => Array.isArray(s.chunks) ? s.chunks.join(' ') : (s.en || '')).join(' ')).join(' ')
+            }))
+          }
+        : {
+            text: (r.paragraphs || []).map(p => (p.sentences || []).map(s => Array.isArray(s.chunks) ? s.chunks.join(' ') : (s.en || '')).join(' ')).join(' ')
+          };
       return {
         id: r.id,
         title: r.title,
-        text: paras.map(p => (p.sentences || []).map(s => Array.isArray(s.chunks) ? s.chunks.join(' ') : (s.en || '')).join(' ')).join(' '),
+        ...readDoc,
         xray: (r.xray || []).map(x => ({
           sentence: stripHtml(x.sentence),
           formula: x.formula,

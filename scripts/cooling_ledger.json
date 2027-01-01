@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2027-01-01T06:27:33.437Z",
+  "lastUpdated": "2027-01-01T06:56:16.559Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -210,6 +210,14 @@
   "recentHistory": {
     "reading": [
       {
+        "topic": "Raising the Vents: Flood-Gate Retrofits at Harborline Station",
+        "topic_angle": "城市建築、基礎設施與隱藏空間設計（由 AI 動態生成具體鉤子）",
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G24"
+        ]
+      },
+      {
         "topic": "Out of the Labyrinth: How New Rules Are Ending Subscription Traps",
         "topic_angle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
         "topic_category": "money_psychology",
@@ -416,129 +424,30 @@
         "grammar_ids": [
           "G27"
         ]
-      },
-      {
-        "topic": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybrid Teams More Than Office Hours",
-        "topic_angle": "跨時區遠端會議的時間喬不攏",
-        "savedAt": "2026-12-26",
-        "grammar_ids": [
-          "G18"
-        ]
-      },
-      {
-        "topic": "The Seniorised Entry Level: What 2026 Revealed About AI and Workplace Judgment",
-        "topic_angle": "外包廠商延誤交件後的責任釐清",
-        "savedAt": "2026-12-26",
-        "grammar_ids": [
-          "G14"
-        ]
-      },
-      {
-        "topic": "Tap to Tip: How Contactless Readers Are Quietly Reshaping Street Music",
-        "topic_angle": "無現金社會下街頭藝人與小費文化的轉變",
-        "savedAt": "2026-12-26",
-        "grammar_ids": [
-          "G15"
-        ]
-      },
-      {
-        "topic": "Beyond the Welcome Email: How Day-One Tool Access and Team Lunches Shape Onboarding",
-        "topic_angle": "新同事報到第一週的工具帳號開通與團隊午餐安排",
-        "savedAt": "2026-12-25",
-        "grammar_ids": [
-          "G13"
-        ]
-      },
-      {
-        "topic": "The Fifteen-Second Blur: How Short-Video Feeds Quietly Exhaust Our Taste",
-        "topic_angle": "短影音演算法對專注力與審美疲勞的影響",
-        "savedAt": "2026-12-25",
-        "grammar_ids": [
-          "G22"
-        ]
-      },
-      {
-        "topic": "Holding the Line Politely: Managing Unfunded Scope Creep Without Losing Clients",
-        "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
-        "savedAt": "2026-12-24",
-        "grammar_ids": [
-          "G04"
-        ]
-      },
-      {
-        "topic": "New Timetables, Fewer Familiar Faces: How City Commuters Adapt in Transit",
-        "topic_angle": "不同城市通勤族在電車或渡輪上的日常小習慣",
-        "savedAt": "2026-12-24",
-        "grammar_ids": [
-          "G11"
-        ]
-      },
-      {
-        "topic": "The Eve of the Pivot: Coordinating Cross-Department Briefings Under Sudden Shifts",
-        "topic_angle": "跨部門簡報前一天突然改方向的分工協調",
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G05"
-        ]
-      },
-      {
-        "topic": "No Laptops After 11 AM: The Quiet Renegotiation Over Café Tables",
-        "topic_angle": "城市咖啡廳限時與筆電禁令的雙面拉鋸",
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G03"
-        ]
-      },
-      {
-        "topic": "Shared Notes, Faster Teams: How Lightweight Documentation Doubles Clarity",
-        "topic_angle": "同事之間互相分享好用的筆記流程與工作小技巧",
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G14"
-        ]
-      },
-      {
-        "topic": "Saturday Tomatoes and Quiet Corners: Why Local Markets Still Beat Delivery Apps",
-        "topic_angle": "在地週末農夫市集與社區圖書館的慢步調觀察",
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G02"
-        ]
-      },
-      {
-        "topic": "Beyond the Annual Review: Negotiating Pay and Scope Without Losing Leverage",
-        "topic_angle": "年度績效面談中的加薪與職責談判",
-        "savedAt": "2026-12-22",
-        "grammar_ids": [
-          "G04"
-        ]
-      },
-      {
-        "topic": "No Coins Left: How Street Performers Adapted to a Tap-to-Pay World",
-        "topic_angle": "無現金社會下街頭藝人與小費文化的轉變",
-        "savedAt": "2026-12-22",
-        "grammar_ids": [
-          "G03"
-        ]
-      },
-      {
-        "topic": "Beyond the Welcome Handbook: Account Setup and Team Lunches in Week One",
-        "topic_angle": "新同事報到第一週的工具帳號開通與團隊午餐安排",
-        "savedAt": "2026-12-21",
-        "grammar_ids": [
-          "G22"
-        ]
-      },
-      {
-        "topic": "Seen at 2:14 PM: Why Punctuality and Read Receipts Split Generations",
-        "topic_angle": "不同世代對「準時」與「已讀不回」的文化認知差異",
-        "savedAt": "2026-12-21",
-        "grammar_ids": [
-          "G16"
-        ]
       }
     ],
     "listening": [
+      {
+        "topic": "The Hidden Collaboration Tax: Rethinking Hybrid Meetings and Team Overload",
+        "topic_angle": "辦公室專案、簡報與跨部門協作（由 AI 動態生成具體鉤子）",
+        "accent_pair": "au_ca",
+        "setting_city": "Toronto",
+        "persona_dynamic": "資深工程師（35–42歲）（不疾不徐照步驟來） vs. 新創 PM（28–34歲）（趕時間但保持禮貌）",
+        "vibe": "",
+        "characters": [
+          "Lachlan"
+        ],
+        "regional_idioms": [
+          "duck out (en-AU)",
+          "head out (en-CA)",
+          "keep an eye out (en-CA)",
+          "for sure (en-CA)"
+        ],
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G06"
+        ]
+      },
       {
         "topic": "Titanium on Parchment: An Edinburgh Exhibition Pulled Before Opening",
         "topic_angle": "冷門歷史事件、誤判與時代趣聞（由 AI 動態生成具體鉤子）",
@@ -995,335 +904,6 @@
         "savedAt": "2026-12-27",
         "grammar_ids": [
           "G22"
-        ]
-      },
-      {
-        "topic": "From Messy Tabs to Clear Handoffs: Rethinking Team Note-Taking in Bristol",
-        "topic_angle": "同事之間互相分享好用的筆記流程與工作小技巧",
-        "accent_pair": "gb_us",
-        "setting_city": "Bristol",
-        "persona_dynamic": "新創 PM（28–34歲）（比較容易緊張） vs. 資深設計師（32–40歲）（愛開玩笑吐槽）",
-        "vibe": "犀利剖析 (Investigative)",
-        "characters": [
-          "Hannah"
-        ],
-        "regional_idioms": [
-          "on the same page (en-US)",
-          "rain check (en-US)",
-          "play it by ear (en-US)",
-          "pop over (en-GB)"
-        ],
-        "savedAt": "2026-12-26",
-        "grammar_ids": [
-          "G08"
-        ]
-      },
-      {
-        "topic": "Slow Coffee, Fast Podcasts: Trading Weekend Picks Near Waverley Station",
-        "topic_angle": "朋友交換最近聽的 Podcast、好物推薦與週末出遊清單",
-        "accent_pair": "gb_us",
-        "setting_city": "Edinburgh",
-        "persona_dynamic": "車站／機場地勤（28–45歲）（重視儀式感與步調） vs. 常飛科技業顧問（33–42歲）（講求效率與時間）",
-        "vibe": "英式冷幽默 (Dry Humor)",
-        "characters": [
-          "Kieran",
-          "Owen"
-        ],
-        "regional_idioms": [
-          "circle back (en-US)",
-          "touch base (en-US)",
-          "have a word (en-GB)",
-          "call it a day (en-US)"
-        ],
-        "savedAt": "2026-12-26",
-        "grammar_ids": [
-          "G21"
-        ]
-      },
-      {
-        "topic": "Before the Six O'Clock Cutoff: Negotiating Pay and Scope in Brooklyn",
-        "topic_angle": "年度績效面談中的加薪與職責談判",
-        "accent_pair": "us_gb",
-        "setting_city": "Brooklyn",
-        "persona_dynamic": "資深業務總監（45歲左右）（熱心積極） vs. 資深工程師（35–42歲）（務實冷靜）",
-        "vibe": "突發緊急 (Urgent Triage)",
-        "characters": [
-          "Callum",
-          "Marcus"
-        ],
-        "regional_idioms": [
-          "low-key (en-US)",
-          "call it a day (en-US)",
-          "sorted (en-GB)",
-          "ring a bell (en-GB)"
-        ],
-        "savedAt": "2026-12-26",
-        "grammar_ids": [
-          "G06"
-        ]
-      },
-      {
-        "topic": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New Roastery in Auckland",
-        "topic_angle": "向鄰居或店員打聽附近新開咖啡廳／社區路線與營業時間",
-        "accent_pair": "nz_au",
-        "setting_city": "Auckland",
-        "persona_dynamic": "退休鄰居（62–72歲）（隨性樂觀） vs. 租客（24–32歲）（偏注重細節）",
-        "vibe": "快節奏鬥嘴 (Witty Banter)",
-        "characters": [
-          "Rowan",
-          "Iris"
-        ],
-        "regional_idioms": [
-          "keen (en-NZ)",
-          "choice (en-NZ)",
-          "heaps good (en-NZ)",
-          "sweet as (en-NZ)"
-        ],
-        "savedAt": "2026-12-25",
-        "grammar_ids": [
-          "G12"
-        ]
-      },
-      {
-        "topic": "Cutover Crisis on Wacker Drive: Patching the Billing Migration in Chicago",
-        "topic_angle": "新舊系統切換出包時的現場救火",
-        "accent_pair": "us_gb",
-        "setting_city": "Chicago",
-        "persona_dynamic": "資深業務總監（45歲左右）（實事求是直說） vs. 剛報到的實習生（21–24歲）（傾向緩和氣氛）",
-        "vibe": "英式冷幽默 (Dry Humor)",
-        "characters": [
-          "Pippa",
-          "Clara"
-        ],
-        "regional_idioms": [
-          "call it a day (en-US)",
-          "circle back (en-US)",
-          "ballpark figure (en-US)",
-          "keep me posted (en-GB)"
-        ],
-        "savedAt": "2026-12-25",
-        "grammar_ids": [
-          "G09"
-        ]
-      },
-      {
-        "topic": "Haggling Over a Cracked Dumbbell Clip in Johannesburg",
-        "topic_angle": "二手市集議價與買到瑕疵品的交涉",
-        "accent_pair": "za_au",
-        "setting_city": "Johannesburg",
-        "persona_dynamic": "健身房教練（25–35歲）（趕時間但保持禮貌） vs. 國高中生（15–18歲）（不疾不徐照步驟來）",
-        "vibe": "犀利剖析 (Investigative)",
-        "characters": [
-          "Hugo",
-          "Alistair"
-        ],
-        "regional_idioms": [
-          "keen as (en-AU)",
-          "lekker (en-ZA)",
-          "flat out (en-AU)",
-          "just now (en-ZA)"
-        ],
-        "savedAt": "2026-12-24",
-        "grammar_ids": [
-          "G23"
-        ]
-      },
-      {
-        "topic": "Rehearsing the Annual Appraisal in Manchester",
-        "topic_angle": "年度績效面談中的加薪與職責談判",
-        "accent_pair": "gb_au",
-        "setting_city": "Manchester",
-        "persona_dynamic": "資深業務總監（45歲左右）（比較容易緊張） vs. 剛報到的實習生（21–24歲）（愛開玩笑吐槽）",
-        "vibe": "英式冷幽默 (Dry Humor)",
-        "characters": [
-          "Theo",
-          "Caleb"
-        ],
-        "regional_idioms": [
-          "chuffed (en-GB)",
-          "sorted (en-GB)",
-          "ring a bell (en-GB)",
-          "bit of a faff (en-GB)"
-        ],
-        "savedAt": "2026-12-24",
-        "grammar_ids": [
-          "G08"
-        ]
-      },
-      {
-        "topic": "Yoga Mats and Unspoken Rules in Galway",
-        "topic_angle": "健身房或社區瑜伽課的微妙社交規則",
-        "accent_pair": "ie_gb",
-        "setting_city": "Galway",
-        "persona_dynamic": "退休爸媽（65–72歲）（傾向緩和氣氛） vs. 成年子女（24–32歲）（實事求是直說）",
-        "vibe": "走心深聊 (Heartfelt & Candid)",
-        "characters": [
-          "Phoebe",
-          "Finn"
-        ],
-        "regional_idioms": [
-          "fair play (en-IE)",
-          "keep tabs on (en-IE)",
-          "no bother (en-IE)",
-          "dead right (en-IE)"
-        ],
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G21"
-        ]
-      },
-      {
-        "topic": "Before the Team Huddle: Travel Rosters and the Spare Projector in Seattle",
-        "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
-        "accent_pair": "us_gb",
-        "setting_city": "Seattle",
-        "persona_dynamic": "資深業務總監（45歲左右）（趕時間但保持禮貌） vs. 剛報到的實習生（21–24歲）（不疾不徐照步驟來）",
-        "vibe": "快節奏鬥嘴 (Witty Banter)",
-        "characters": [
-          "Julian",
-          "Gemma"
-        ],
-        "regional_idioms": [
-          "keep me posted (en-GB)",
-          "low-key (en-US)",
-          "cut corners (en-US)",
-          "circle back (en-US)"
-        ],
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G20"
-        ]
-      },
-      {
-        "topic": "Cold Radiators and Split Bills in London",
-        "topic_angle": "合租公寓的暖氣與水電分攤摩擦",
-        "accent_pair": "gb_au",
-        "setting_city": "London",
-        "persona_dynamic": "高中社團學長姐（17–18歲）（務實冷靜） vs. 國高中生（15–18歲）（熱心積極）",
-        "vibe": "快節奏鬥嘴 (Witty Banter)",
-        "characters": [
-          "Sora",
-          "Chloe"
-        ],
-        "regional_idioms": [
-          "keep me posted (en-GB)",
-          "chuffed (en-GB)",
-          "have a word (en-GB)",
-          "ring a bell (en-GB)"
-        ],
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G01"
-        ]
-      },
-      {
-        "topic": "Juggling Time Zones Without Losing Friday in Bristol",
-        "topic_angle": "跨時區遠端會議的時間喬不攏",
-        "accent_pair": "gb_us",
-        "setting_city": "Bristol",
-        "persona_dynamic": "資深業務總監（45歲左右）（趕時間但保持禮貌） vs. 自由接案者（26–38歲）（不疾不徐照步驟來）",
-        "vibe": "快節奏鬥嘴 (Witty Banter)",
-        "characters": [
-          "Sienna",
-          "Tessa"
-        ],
-        "regional_idioms": [
-          "pop over (en-GB)",
-          "chuffed (en-GB)",
-          "rain check (en-US)",
-          "heads up (en-US)"
-        ],
-        "savedAt": "2026-12-23",
-        "grammar_ids": [
-          "G24"
-        ]
-      },
-      {
-        "topic": "Flaked Out Again: A Cape Town Backup Braai",
-        "topic_angle": "臨時被放鴿子後的週末備案",
-        "accent_pair": "za_au",
-        "setting_city": "Cape Town",
-        "persona_dynamic": "退休爸媽（65–72歲）（愛開玩笑吐槽） vs. 成年子女（24–32歲）（比較容易緊張）",
-        "vibe": "走心深聊 (Heartfelt & Candid)",
-        "characters": [
-          "Kieran",
-          "Marcus"
-        ],
-        "regional_idioms": [
-          "is it (en-ZA)",
-          "howzit (en-ZA)",
-          "now-now (en-ZA)",
-          "braai (en-ZA)"
-        ],
-        "savedAt": "2026-12-22",
-        "grammar_ids": [
-          "G01"
-        ]
-      },
-      {
-        "topic": "Sorting Out the Vendor Slip Before Launch in Brooklyn",
-        "topic_angle": "外包廠商延誤交件後的責任釐清",
-        "accent_pair": "us_gb",
-        "setting_city": "Brooklyn",
-        "persona_dynamic": "資深工程師（35–42歲）（趕時間但保持禮貌） vs. 自由接案者（26–38歲）（不疾不徐照步驟來）",
-        "vibe": "犀利剖析 (Investigative)",
-        "characters": [
-          "Toby",
-          "Maeve"
-        ],
-        "regional_idioms": [
-          "call it a day (en-US)",
-          "ballpark figure (en-US)",
-          "cut corners (en-US)",
-          "low-key (en-US)"
-        ],
-        "savedAt": "2026-12-22",
-        "grammar_ids": [
-          "G02"
-        ]
-      },
-      {
-        "topic": "Cold Brew, Podcasts, and One Overhyped Tote Bag in Mumbai",
-        "topic_angle": "朋友交換最近聽的 Podcast、好物推薦與週末出遊清單",
-        "accent_pair": "in_gb",
-        "setting_city": "Mumbai",
-        "persona_dynamic": "獨立咖啡廳店員（23–30歲）（重視儀式感與步調） vs. 遠端工作者（26–35歲）（講求效率與時間）",
-        "vibe": "快節奏鬥嘴 (Witty Banter)",
-        "characters": [
-          "Rowan",
-          "Owen"
-        ],
-        "regional_idioms": [
-          "touch base (en-IN)",
-          "pop over (en-GB)",
-          "at the earliest (en-IN)",
-          "circle back (en-IN)"
-        ],
-        "savedAt": "2026-12-21",
-        "grammar_ids": [
-          "G11"
-        ]
-      },
-      {
-        "topic": "Extra Churn Reports Before Friday in Brisbane",
-        "topic_angle": "客戶臨時加需求但預算不變的委婉推託",
-        "accent_pair": "au_ca",
-        "setting_city": "Brisbane",
-        "persona_dynamic": "數據分析師（27–35歲）（重視儀式感與步調） vs. 資深業務總監（45歲左右）（講求效率與時間）",
-        "vibe": "突發緊急 (Urgent Triage)",
-        "characters": [
-          "Clara",
-          "Elena"
-        ],
-        "regional_idioms": [
-          "line up (en-CA)",
-          "hang tight (en-CA)",
-          "sounds solid (en-CA)",
-          "no drama (en-AU)"
-        ],
-        "savedAt": "2026-12-21",
-        "grammar_ids": [
-          "G01"
         ]
       }
     ],

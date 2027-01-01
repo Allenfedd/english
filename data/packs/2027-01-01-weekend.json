@@ -1,0 +1,577 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_wk_20270101_1",
+        "savedAt": "2027-01-01",
+        "title": "Raising the Vents: Flood-Gate Retrofits at Harborline Station",
+        "_examLong": true,
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_wk_20270101_1"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_wk_20270101_1",
+        "savedAt": "2027-01-01",
+        "title": "The Hidden Collaboration Tax: Rethinking Hybrid Meetings and Team Overload",
+        "_examLong": true,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "The Hidden Collaboration Tax: Rethinking Hybrid Meetings and Team Overload",
+          "examType": "ielts_monologue",
+          "level": "B2",
+          "est_minutes": 22,
+          "weekReviewWords": [],
+          "sets": [
+            {
+              "setIndex": 1,
+              "contextLabel": "University Lecture — Organizational Psychology & Hybrid Work (IELTS Section 4)",
+              "speakers": [
+                {
+                  "name": "Lachlan",
+                  "role": "Lecturer",
+                  "accent": "en-CA"
+                }
+              ],
+              "segments": [
+                {
+                  "seg_id": "s1",
+                  "speaker": "Lachlan",
+                  "text": "Good morning, everyone. Today we are examining a quiet paradox inside modern hybrid workplaces. Over the past few years, surveys have consistently shown that employees value the flexibility of working from home—cutting long commutes and gaining quieter blocks of deep concentration. Yet what researchers rarely predicted was how sharply cross-departmental meeting loads would climb once informal hallway conversations and quick desk-side clarifications disappeared from the daily rhythm of office life.",
+                  "zh": "大家早安。今天我們要探討現代混合辦公職場裡一個安靜的悖論。過去幾年，調查一貫顯示員工很珍惜在家工作的彈性。然而研究人員當初很少料到，一旦走廊裡的隨興交談消失，跨部門會議負擔竟然會飆升得如此劇烈。"
+                },
+                {
+                  "seg_id": "s2",
+                  "speaker": "Lachlan",
+                  "text": "Organizational scholars now refer to this mounting burden as the collaboration tax. Because different departments often operate on uncoordinated alternating schedules, managers frequently hesitate to trust brief written messages alone. Instead, they schedule live status calls to confirm whether everyone is working from the same timeline, costing typical knowledge workers more than one hundred hours a year in fragmented meetings that leave very little uninterrupted time for complex analytical work.",
+                  "zh": "組織學者現在稱這股負擔為「協作稅」。由於各團隊採未協調的交替進辦排程，主管常常不放心只靠簡短文字訊息。相反地，他們改排即時進度會來確認大家是否對齊同一份時程，這讓一般知識工作者每年損失超過一百小時在零碎會議裡。"
+                },
+                {
+                  "seg_id": "s3",
+                  "speaker": "Lachlan",
+                  "text": "What makes this pattern even riskier is that the workload is rarely shared evenly across the organization. Using organizational network analysis, researchers discovered that cross-functional knowledge transfer tends to fall on a tiny cluster of central connectors—usually experienced staff who understand both technical constraints and client needs. Because colleagues rely on these dependable helpers to translate priorities across teams, these connectors quickly become exhausted operational bottlenecks.",
+                  "zh": "讓這種模式更危險的是，這份負擔很少被平均分攤。透過組織網絡分析，研究人員發現跨功能知識傳遞往往落在極少數「核心聯絡人」身上——通常是既懂技術限制又懂客戶需求的資深人員。若缺乏保護，這些可靠的救火隊很快就會變成營運瓶頸。"
+                },
+                {
+                  "seg_id": "s4",
+                  "speaker": "Lachlan",
+                  "text": "Initially, many executives assumed that adding new chat platforms would restore effortless teamwork overnight. In practice, however, digital channels frequently harden existing silos rather than breaking them down. People naturally keep posting updates inside their own familiar team rooms, while crucial tacit knowledge—the unwritten judgment and practical trade-offs passed along during shared problem-solving—gets quietly buried between disconnected message threads and forgotten archives.",
+                  "zh": "起初，許多高階主管以為導入新的聊天平台就能恢復輕鬆順暢的團隊合作。但實務上，數位頻道反而常加深既有的部門穀倉效應。大家很自然地只留在自己團隊的群組發文，而關鍵的隱性知識——也就是共同解題時傳遞的未言明判斷力——就流失在互不相連的訊息串之間。"
+                },
+                {
+                  "seg_id": "s5",
+                  "speaker": "Lachlan",
+                  "text": "So the crucial question is whether organizations can preserve autonomy without exhausting their strongest contributors. A growing number of workplace studies suggest that async-first documentation is a practical starting point. When routine progress updates move out of recurring calendar invites and into structured written logs paired with concise weekly summaries, teams reclaim valuable hours of uninterrupted focus time and dramatically reduce duplicated clarification threads.",
+                  "zh": "因此關鍵問題在於：組織能否在不累垮最強貢獻者的前提下保住自主性。越來越多研究指出，「非同步優先」的書面紀錄是務實起點。當例行進度更新移至結構化文字紀錄與精簡摘要，團隊每週就能回收數小時不受打擾的深度專注時間。"
+                },
+                {
+                  "seg_id": "s6",
+                  "speaker": "Lachlan",
+                  "text": "Alongside written updates, several firms have tested strategic anchor days rather than rigid return-to-office mandates. Instead of telling staff simply to sit quietly at assigned desks to satisfy attendance quotas, leaders reserve shared office days specifically for cross-department brainstorming, onboarding reviews, and tricky design trade-offs where face-to-face nuance and immediate whiteboard sketching genuinely accelerate mutual understanding.",
+                  "zh": "除了書面更新，不少企業也測試了策略性「錨定進辦日」，而非僵硬的強制全員回辦令。主管不再只是要員工坐在固定座位上，而是專門保留共同進辦日來進行跨部門腦力激盪、新人回顧與需要面對面細微語感的棘手設計權衡。"
+                },
+                {
+                  "seg_id": "s7",
+                  "speaker": "Lachlan",
+                  "text": "Finally, performance reviews matter just as much as calendars. When promotion systems only reward visible individual output, staff either hoard expertise or quietly avoid helping other units whose problems do not count toward their own targets. Organizations that track cross-team assists alongside personal deliverables have found that knowledge flows faster—and that their central connectors can finally step back without slowing the whole firm down.",
+                  "zh": "最後，績效評估和行事曆一樣重要。當升遷制度只獎勵看得見的個人產出，員工要不是囤積專業知識，就是悄悄避開協助其他部門。那些在個人目標之外也追蹤「跨組助攻」的組織發現，知識流動變快了——而他們的核心聯絡人也終於能退一步，不會拖慢整家公司。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "L1Q1",
+                  "type": "blank",
+                  "prompt": "Researchers call the heavy meeting burden in hybrid firms the collaboration ___.",
+                  "answerText": "tax",
+                  "acceptedVariants": [
+                    "tax"
+                  ],
+                  "strategy_card_id": "T-P7-01",
+                  "trap_type": "word_limit",
+                  "time_budget_sec": 60,
+                  "explanationZh": "講師於 s2 明確給出專有名詞 the collaboration tax（協作稅），為單字填空唯一解。"
+                },
+                {
+                  "id": "L1Q2",
+                  "type": "blank",
+                  "prompt": "Fragmented status meetings cost typical knowledge workers over one ___ hours each year.",
+                  "answerText": "hundred",
+                  "acceptedVariants": [
+                    "100",
+                    "hundred"
+                  ],
+                  "strategy_card_id": "T-P7-01",
+                  "trap_type": "verbatim_lure",
+                  "time_budget_sec": 60,
+                  "explanationZh": "s2 原話 more than one hundred hours a year，注意空格在 one 後面，因此填 hundred（或 100）。"
+                },
+                {
+                  "id": "L1Q3",
+                  "type": "mcq",
+                  "prompt": "What did organizational network analysis reveal about cross-functional knowledge transfer?",
+                  "options": [
+                    "It is split equally among junior interns and senior staff.",
+                    "It often concentrates on a small group of central connectors.",
+                    "It happens mostly during automated weekend video calls.",
+                    "It stops completely whenever firms hire remote engineers."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "T-P7-01",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 90,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "直接相反：講師明言 workload is rarely shared evenly。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "無中生有：並無週末自動視訊會議。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "極端詞陷阱（stops completely），與原文不符。"
+                    }
+                  ],
+                  "explanationZh": "a tiny cluster of central connectors 同義改寫為 a small group of central connectors，為 Section 4 典型改寫題。"
+                },
+                {
+                  "id": "L1Q4",
+                  "type": "mcq",
+                  "prompt": "Why do digital chat tools often fail to solve cross-department friction?",
+                  "options": [
+                    "They delete all project files every twenty-four hours.",
+                    "Employees tend to stay inside their own team channels, reinforcing silos.",
+                    "Managers prohibit any written messages during working hours.",
+                    "They are incompatible with desktop computers."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "T-P7-01",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 90,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "虛構細節：未提每日自動刪除檔案。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "直接相反：反而是主管對簡短文字不放心才改開會。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "無中生有：未涉及硬體相容性。"
+                    }
+                  ],
+                  "explanationZh": "s4 指出 digital channels frequently harden existing silos，大家只留在自己團隊群組發文。"
+                },
+                {
+                  "id": "L1Q5",
+                  "type": "blank",
+                  "prompt": "Moving routine progress updates into structured written logs is known as ___ documentation.",
+                  "answerText": "async-first",
+                  "acceptedVariants": [
+                    "async first",
+                    "asynchronous-first"
+                  ],
+                  "strategy_card_id": "T-P7-01",
+                  "trap_type": "word_limit",
+                  "time_budget_sec": 60,
+                  "explanationZh": "s5 提出解方 async-first documentation（非同步優先紀錄），拼法含連字號與空格變體皆接受。"
+                },
+                {
+                  "id": "L1Q6",
+                  "type": "mcq",
+                  "prompt": "What is the main purpose of strategic anchor days described in the lecture?",
+                  "options": [
+                    "To require employees to sit quietly at assigned desks five days a week.",
+                    "To eliminate all online project documentation immediately.",
+                    "To dedicate shared in-office days to cross-team problem-solving and onboarding.",
+                    "To penalize staff who miss afternoon status calls."
+                  ],
+                  "answerIndex": 2,
+                  "strategy_card_id": "T-P7-02",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 90,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "與講師觀點相反：特別對比 rigid return-to-office mandates。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "極端詞且矛盾：書面更新與錨定日是並行而非互相取代。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "無中生有：並未提及懲罰缺席會議。"
+                    }
+                  ],
+                  "explanationZh": "s6 說明錨定進辦日專用於腦力激盪、新人回顧與面對面設計權衡。"
+                }
+              ]
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "signpost",
+              "exact_quote": "Yet what researchers rarely predicted was how sharply cross-departmental meeting loads would climb",
+              "note_zh": "G06 雙名詞子句經典示範：what researchers rarely predicted 當主詞（接單數 was），後面再接 how sharply... 當補語；在 Section 4 開場常提示全篇核心反直覺論點。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "paraphrase",
+              "exact_quote": "cross-functional knowledge transfer tends to fall on a tiny cluster of central connectors",
+              "note_zh": "考題高頻改寫定位！a tiny cluster 被換成 a small group，請同時留意後面破折號補充的定義「既懂技術限制又懂客戶需求的資深員工」。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "Initially, many executives assumed that adding new chat platforms would restore effortless teamwork overnight. In practice, however",
+              "note_zh": "聽力反轉陷阱：Initially... assumed... 往往用來放「錯的舊假設」，真正的考題答案藏在轉折詞 In practice, however 後面的「加深部門穀倉效應」。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "what researchers rarely predicted was",
+              "sound_hint": "/wʌt rɪˈsɜːrtʃərz ˈrerli prɪˈdɪktɪd wəz/",
+              "tip_zh": "加拿大口音（en-CA）保留清晰 r 捲舌音，句末 was 常弱讀成 /wəz/；聽講時抓住句首 what 子句作為主詞區塊，不要誤以為是問句。"
+            },
+            {
+              "phrase": "hardens existing silos",
+              "sound_hint": "/ˈhɑːrdənz ɪɡˈzɪstɪŋ ˈsaɪloʊz/",
+              "tip_zh": "harden 的尾音黏住 existing 開頭母音，且 silos 為組織行為高頻比喻詞（指各自為政的「穀倉／孤島」）。"
+            }
+          ],
+          "keySentences": [
+            {
+              "sentence": "Yet what researchers rarely predicted was how sharply cross-departmental meeting loads would climb once informal hallway conversations and quick desk-side clarifications disappeared from the daily rhythm of office life.",
+              "zh": "然而研究人員當初很少料到，一旦走廊裡的隨興交談消失，跨部門會議負擔竟會飆升得如此劇烈。",
+              "grammar": "G06 名詞子句（what... 當主詞 ＋ how... 當主詞補語）",
+              "tip": "what... 子句當單數主詞配單數動詞 was，後面用 how sharply... 精準點出「飆升程度」，是 IELTS 聽講與學術寫作的高價值骨架。"
+            },
+            {
+              "sentence": "So the crucial question is whether organizations can preserve autonomy without exhausting their strongest contributors.",
+              "zh": "因此關鍵問題在於：組織能否在不累垮最強貢獻者的前提下保住自主性。",
+              "grammar": "G06 名詞子句（whether 引導疑問內容當補語）",
+              "tip": "接在 is 後面的「是否…」名詞子句在正式學術語域一律優先用 whether（少用 if），搭配 without + V-ing 清楚呈現兩難張力。"
+            }
+          ],
+          "_examLong": true,
+          "track": "長篇精聽",
+          "_sentenceNotes": {}
+        }
+      }
+    ],
+    "drama": [],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_wk_20270101_1": {
+      "title": "Raising the Vents: Flood-Gate Retrofits at Harborline Station",
+      "examType": "toeic_multi",
+      "level": "B2",
+      "time_limit_min": 20,
+      "est_minutes": 25,
+      "weekReviewWords": [],
+      "passages": [
+        {
+          "label": "Document 1: Transit Operations Notice (Posted January 2, 2027)",
+          "paragraphs": [
+            "Beginning Monday, January 11, MetroGrid Transit will suspend late-night service at Harborline Station between 11:30 PM and 4:30 AM for eight weeks to complete flood-resilience upgrades. Crews will raise three street-level ventilation shafts to 60 centimeters above the revised 200-year flood mark and install automated steel barriers at both south concourse entrances. These improvements follow heavy coastal storms last summer that briefly forced manual sandbagging along the lower fare hall and highlighted how vulnerable older drainage inlets can be during high tide.",
+            "During overnight work windows, shuttle buses will run every twelve minutes between Harborline, Central Pier, and Market Square, departing from clearly marked blue bays outside each plaza. Daytime trains will operate on normal schedules, though Exit B will remain closed to pedestrians while concrete curing takes place and heavy lifting frames stay staged on the sidewalk. Passengers needing step-free access should use Exit A, which features a temporary ramp, widened turnstiles, and bilingual directional signage, with station ambassadors on duty during morning and evening peak hours."
+          ]
+        },
+        {
+          "label": "Document 2: Engineering Memo — Subsurface Risk & Schedule",
+          "paragraphs": [
+            "To: Project Steering Committee | From: Maya Chen, Lead Civil Engineer | Date: January 4, 2027. Our preliminary inspection confirms that raising the ventilation shafts alone will not eliminate cascading flood risk. The auxiliary substation powering both the drainage pumps and tunnel exhaust fans sits two meters below the platform slab, meaning a single water intrusion there would disable extraction equipment across three adjacent stations and interrupt emergency air circulation throughout the central tunnel corridor.",
+            "Accordingly, we recommend building a watertight bulkhead around the substation in Phase 1 rather than postponing it until autumn, when mobilization costs would climb by nearly twenty percent. That addition raises the Phase 1 budget from $1.8 million to $2.15 million and adds ten working days to the overnight closure window. Please note that under Clause 14.3 of the civil contract, severe storm alerts or extreme-heat advisories above 36 degrees Celsius trigger mandatory crew stand-downs, which automatically extend the final completion date without penalty to the contractor. Site supervisors will publish revised weekly shift logs every Thursday afternoon so dispatch teams can adjust bus rosters promptly."
+          ]
+        },
+        {
+          "label": "Document 3: Internal Email Thread — Dispatch & Facilities",
+          "paragraphs": [
+            "From: Owen Patel (Operations Dispatch) | To: Maya Chen | Sent: January 5, 2027, 8:40 AM. Caught your memo before the press briefing—glad I did. Pushing Phase 1 out by ten working days overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM and nightly ridership usually doubles along the waterfront loop. Any chance the bulkhead work starts on January 25 instead, right after the vendor delivers the waterproof seals? Holding off two weeks would keep our downtown timetable intact for visitors.",
+            "From: Maya Chen | To: Owen Patel | Sent: January 5, 2027, 9:15 AM. Fair call on the festival crowd—we definitely don't want shuttles choking the riverfront or riders queuing in the cold. Problem is, the seals are already cleared to arrive on January 18, and our pouring crew is only booked through late March before moving to the Northbridge rail depot. Better to lock the bulkhead into Phase 1 now, keep Exit A fully staffed on festival nights, and run express bypass trains through Harborline if the schedule slips past week eight."
+          ]
+        }
+      ],
+      "paragraphGistsZh": [
+        "營運公告說明 Harborline 站將自 1 月 11 日起夜間停駛八週，加高三座通風井 60 公分並加裝自動防洪閘門。",
+        "夜間改派每 12 分鐘一班接駁巴士；日間正常營運但 B 出口因混凝土養護封閉，無障礙旅客改走設臨時坡道的 A 出口。",
+        "工程備忘錄指出僅加高通風井無法消除連鎖淹水風險，因排水泵與排風機的備用變電站低於月台兩公尺，一進水就會波及鄰近三站。",
+        "建議把密封電氣隔艙併入第一期（預算由 180 萬升至 215 萬美元、多 10 個工作天），且合約第 14.3 條規定遇豪雨警報或逾 36°C 高溫停工可免罰順延。",
+        "調度主管 Owen 在記者會前看到備忘錄，指出順延 10 天會撞上爵士音樂節加開至凌晨一點，詢問能否延到 1 月 25 日再動工。",
+        "Maya 表示防水密封件 1 月 18 日就到貨且灌漿班組只排到三月底，建議維持第一期併做，音樂節加派 A 出口人力並視需要啟動過站不停列車。"
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "type": "mcq",
+          "prompt": "Why will late-night trains stop serving Harborline Station starting January 11?",
+          "options": [
+            "To replace all escalator motors along Exit A.",
+            "To elevate ventilation openings and fit automated flood barriers.",
+            "To prepare the south concourse for a weekend music festival.",
+            "To demolish the underground substation permanently."
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 180,
+          "paraphrase_pair": {
+            "text_quote": "raise three street-level ventilation shafts to 60 centimeters above the revised 200-year flood mark and install automated steel barriers",
+            "option_phrase": "elevate ventilation openings and fit automated flood barriers"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "偷換工程項目：公告並未提及更換手扶梯馬達。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "混淆文件脈絡：音樂節是文件 3 提到的時程衝突，並非停駛施工原因。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "過度推論且與文件 2 矛盾：是要加設密封隔艙保護變電站，不是拆除。"
+            }
+          ],
+          "evidenceQuote": "raise three street-level ventilation shafts to 60 centimeters above the revised 200-year flood mark and install automated steel barriers at both south concourse entrances.",
+          "explanationZh": "典型 T-P7-01 同義替換：原文的 raise... ventilation shafts 與 install automated steel barriers 被改寫為 elevate ventilation openings and fit automated flood barriers。",
+          "evidenceBreakdown": "Document 1 第 1 段直接交代兩項夜間施工內容。"
+        },
+        {
+          "id": "Q2",
+          "type": "mcq",
+          "prompt": "According to Document 1, what should passengers requiring wheelchair access do during daytime hours?",
+          "options": [
+            "Use Exit B before concrete curing finishes.",
+            "Wait for a twelve-minute shuttle bus to Central Pier.",
+            "Enter or leave through Exit A using the temporary ramp.",
+            "Board overnight trains running after 11:30 PM."
+          ],
+          "answerIndex": 2,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 180,
+          "paraphrase_pair": {
+            "text_quote": "Passengers needing step-free access should use Exit A, which features a temporary ramp",
+            "option_phrase": "Enter or leave through Exit A using the temporary ramp"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "直接相反：B 出口在混凝土養護期間全面封閉。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "混淆時段：每 12 分鐘接駁車僅於夜間停駛期間行駛。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "時間與狀態錯配：11:30 PM 後站內停駛，無夜間列車可搭。"
+            }
+          ],
+          "evidenceQuote": "Passengers needing step-free access should use Exit A, which features a temporary ramp, widened turnstiles, and bilingual directional signage",
+          "explanationZh": "考題將 step-free access 同義改寫為 wheelchair access，正解明確指向 A 出口臨時坡道。",
+          "evidenceBreakdown": "Document 1 第 2 段尾句清楚區分封閉的 B 出口與無障礙 A 出口。"
+        },
+        {
+          "id": "Q3",
+          "type": "mcq",
+          "prompt": "What risk does Maya Chen identify in Document 2 if the auxiliary substation floods?",
+          "options": [
+            "Ticket gates at Harborline would charge double fares.",
+            "Drainage and exhaust systems across three nearby stations would fail.",
+            "Shuttle buses would stop operating between Central Pier and Market Square.",
+            "The contractor would owe immediate financial penalties."
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 200,
+          "paraphrase_pair": {
+            "text_quote": "a single water intrusion there would disable extraction equipment across three adjacent stations",
+            "option_phrase": "Drainage and exhaust systems across three nearby stations would fail"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "無中生有：文件未提票價收費系統。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "對象錯誤：受影響的是地下排水與排風設備，不是路面接駁巴士。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "與第 14.3 條相反：惡劣天候強制停工可免罰順延。"
+            }
+          ],
+          "evidenceQuote": "meaning a single water intrusion there would disable extraction equipment across three adjacent stations.",
+          "explanationZh": "adjacent stations 同義替換為 nearby stations，disable 同義替換為 fail，考查能否讀懂連鎖系統失效風險。",
+          "evidenceBreakdown": "Document 2 第 1 段解釋為何只加高通風井仍不夠。"
+        },
+        {
+          "id": "Q4",
+          "type": "multi_passage",
+          "prompt": "By how much would adding the electrical bulkhead increase the Phase 1 budget and overnight closure duration?",
+          "options": [
+            "$350,000 and ten working days.",
+            "$1.8 million and eight weeks.",
+            "$2.15 million and ten festival nights.",
+            "$600,000 and seven calendar days."
+          ],
+          "answerIndex": 0,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "partial_match",
+          "time_budget_sec": 240,
+          "distractor_rationale": [
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "原字誘答：180 萬與八週是「未追加隔艙前」的原訂基準。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "偷換概念：215 萬是總金額而非增加額，且工期不是十天音樂節。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "數字捏造：原文件並無 60 萬美元或七日曆天。"
+            }
+          ],
+          "evidenceQuote": "raises the Phase 1 budget from $1.8 million to $2.15 million and adds ten working days to the overnight closure window.",
+          "evidenceRefs": [
+            {
+              "passageIndex": 0,
+              "quote": "between 11:30 PM and 4:30 AM for eight weeks"
+            },
+            {
+              "passageIndex": 1,
+              "quote": "raises the Phase 1 budget from $1.8 million to $2.15 million and adds ten working days"
+            }
+          ],
+          "explanationZh": "跨篇計算陷阱：$2.15M - $1.8M = $350,000（三十五萬美元），工期額外增加 ten working days。選 B/C 者多半誤把總額或舊基準當增加量。",
+          "evidenceBreakdown": "對照 Document 1 原訂八週夜間封站與 Document 2 的追加費用差額。"
+        },
+        {
+          "id": "Q5",
+          "type": "multi_passage",
+          "prompt": "Why does Owen Patel ask whether the bulkhead work can wait until January 25?",
+          "options": [
+            "Waterproof seals are delayed until February 15.",
+            "The city cancels all bus routes during January.",
+            "He prefers to wait until the contractor pays Clause 14.3 fines.",
+            "The extended closure coincides with heavier event-night rail demand."
+          ],
+          "answerIndex": 3,
+          "strategy_card_id": "T-P7-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 220,
+          "paraphrase_pair": {
+            "text_quote": "Pushing Phase 1 out by ten working days overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM.",
+            "option_phrase": "The extended closure coincides with heavier event-night rail demand"
+          },
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "日期錯誤：Maya 回信指出防水密封件 1 月 18 日就到貨。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "無中生有：並無全面停駛接駁巴士的公告。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "誤讀條款：第 14.3 條為惡劣天候停工免罰順延。"
+            }
+          ],
+          "evidenceQuote": "Pushing Phase 1 out by ten working days overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM.",
+          "evidenceRefs": [
+            {
+              "passageIndex": 1,
+              "quote": "adds ten working days to the overnight closure window"
+            },
+            {
+              "passageIndex": 2,
+              "quote": "overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM"
+            }
+          ],
+          "explanationZh": "overlaps with 被同義改寫為 clash with。將 Document 2 的十天追加期與 Document 3 的音樂節凌晨一點延長營運串起來即可秒解。",
+          "evidenceBreakdown": "需結合 Document 2 的順延天數與 Document 3 Owen 提出的衝突原因。"
+        },
+        {
+          "id": "Q6",
+          "type": "mcq",
+          "prompt": "Why does Maya decline to push the bulkhead start date to January 25?",
+          "options": [
+            "Exit A is closed permanently until autumn.",
+            "No express bypass trains exist on the network.",
+            "Festival organizers rejected all late-night shuttle plans.",
+            "A specialized team's availability ends soon after winter."
+          ],
+          "answerIndex": 3,
+          "strategy_card_id": "T-P7-02",
+          "trap_type": "verbatim_lure",
+          "time_budget_sec": 180,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "出口混淆：封閉的是 B 出口，A 出口維持開放。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "直接相反：Maya 主動提議必要時可跑過站不停列車。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "無中生有：信件並無音樂節主辦方拒絕接駁車的說法。"
+            }
+          ],
+          "evidenceQuote": "our pouring crew is only booked through late March.",
+          "explanationZh": "booked through late March 同義替換為 reserved through early March，這是 Maya 拒絕延後開工的關鍵人力檔期限制。",
+          "evidenceBreakdown": "Document 3 Maya 回信第 2 句說明密封件到貨與灌漿班組檔期。"
+        }
+      ],
+      "keySentences": [
+        {
+          "sentence": "Accordingly, we recommend bundling a sealed electrical bulkhead into Phase 1 rather than postponing it until autumn.",
+          "zh": "因此，我們建議直接將密封電氣隔艙併入第一期工程，而不是延後到秋天再做。",
+          "grammar": "recommend + V-ing rather than + V-ing",
+          "tip": "商業備忘錄常用 recommend + V-ing 替代冗長的 I suggest that you should...；rather than 前後須維持動名詞對稱（bundling vs postponing）。"
+        },
+        {
+          "sentence": "Caught your memo before the press briefing—glad I did.",
+          "zh": "記者會前看到你的備忘錄了——還好有看到。",
+          "grammar": "G24 口語自然省略（省略 I + 代動詞 did）",
+          "tip": "內部 Email／即時通訊常省去句首主詞（Caught your memo = I caught your memo）並以 glad I did 收尾，避免重複整句 caught it；正式對外合約則須保留完整主詞。"
+        },
+        {
+          "sentence": "Fair call on the festival crowd—we definitely don't want shuttles choking the riverfront.",
+          "zh": "音樂節人潮你顧慮得沒錯——我們肯定不希望接駁車把河濱路段塞爆。",
+          "grammar": "G24 話語標記（Fair call）＋ don't want O + V-ing",
+          "tip": "Fair call 是職場協作俐落的認同起手式（等同 You make a good point）；choking the riverfront 用擬人動詞把交通癱瘓畫面生動呈現。"
+        }
+      ],
+      "_examLong": true,
+      "track": "長篇精讀",
+      "word_count": 526,
+      "_sentenceNotes": {}
+    }
+  }
+}
