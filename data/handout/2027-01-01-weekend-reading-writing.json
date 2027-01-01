@@ -110,18 +110,18 @@
         {
           "tag": "助動詞代換錯誤",
           "ref": "代動詞搭配",
-          "wrong": "Caught your memo before the briefing—glad I was.",
-          "right": "Caught your memo before the briefing—glad I did.",
-          "blindspot": "前句核心動詞是一般動詞 caught（過去式），後面須用代動詞 did 呼應，不可誤用 be 動詞 was。"
+          "wrong": "Read the safety update last night—glad I was.",
+          "right": "Read the safety update last night—glad I did.",
+          "blindspot": "前句核心動詞是一般動詞 read（過去式），後面須用代動詞 did 呼應，不可誤用 be 動詞 was。"
         }
       ],
       "detailChecks": [
         {
-          "ref": "代動詞一致｜一般動詞 vs be 動詞",
-          "explain": "回指前面已經出現的動作時，一般動詞用 do / does / did，只有 be 動詞才用 am / is / was。",
-          "wrong": "Caught your email before the meeting—glad I was.",
-          "right": "Caught your email before the meeting—glad I did.",
-          "note": "前句核心動詞 caught 是一般動詞，須配 did。"
+          "ref": "語域防混｜結尾正式就別省略主詞",
+          "explain": "一封信若打算用 Best regards / Sincerely 等正式結尾，內文就必須維持完整主詞與動詞，不要前半段像傳 Slack、後半段像發公文。",
+          "wrong": "Sent the revised quote yesterday—hope it works. Best regards, MetroGrid.",
+          "right": "We sent the revised quote yesterday and hope it meets your needs. Best regards, MetroGrid.",
+          "note": "同封信的語域要一致：要嘛全程口語熟人，要嘛全程正式完整。"
         },
         {
           "ref": "標點防黏｜破折號後保持節奏",

@@ -82,14 +82,14 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - **基本欄位**：`code`, `name`, `tier`（`"★必學"` / `"☆加分"` / `"↻複習"`）, `level`, `formula`（相容舊版，建議同步寫入 `formulas` 陣列）
   - **① 一句話抓核心**：
     - `core`: 1 句白話定義（先講「它是什麼」，不直接跳修辭好處）
-    - `coreBullets`: 2–4 點子結構區分（選填陣列）。**遇到多搭配節點（如 `G01` 受詞補語、`G03` 完成式、`G26` 同位語）推薦用樹狀層級列清搭配與包含關係**（例如分開講 `受詞補語`〔位置／功能〕與 `分詞補語`〔用分詞 `V-ing / p.p.` 當補語〕時，須明寫兩者關係）；搭配對照例句優先選**天天用、常出現的日常高頻口語句**（不限制單字等級，以讀者一秒有畫面為準），不做無謂加長。
+    - `coreBullets`: 2–4 點子結構區分（**與 `formulas` 條數對齊；有 3 條並列公式就寫 3 條**）。統一採樹狀格式：`<b>└ 分類名稱</b>：<code>公式</code> → <i>日常高頻短句</i>`（模板偵測到 `<code>` 後會自動隱藏下方重複的 `文法公式：` 膠囊列，並去除多餘 `•` 圓點）。搭配對照例句優先選**天天用、常出現的日常高頻口語句**（以讀者一秒有畫面為準），不做無謂加長。
     - `whenToUse`: 具體使用時機
     - `formulas`: 2–3 個並列句型公式字串陣列（避免只寫死一種窄句型）。**三區對齊鐵律**：① `core` 定義須涵蓋 `coreBullets` 全部子類型；② 每條 `coreBullets` 須附完整短句（不可只丟孤立片語）；③ `formulas` 內舉例的動詞與片語須與上方例句一致，不臨時冒出新詞。
   - **② 常見形式與標點**（**高價值選填，平日週末同標準**）：`forms` 陣列（有明顯句型變化或標點差異時才填 2–3 項，避免硬湊），每項含 `{ "label": "形式 1", "title", "punct", "how", "nouns"（選填常用搭配名詞陣列）, "en"（用 <mark> 標出重點）, "note" }`
-  - **③ 易混對比表**：`contrast` 物件（選填，但凡有容易混淆的結構強烈建議撰寫）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`。**表格內維持精簡規則與短詞組（勿塞整句）；需要句子體感的項目，統一在 `pairs` 補 1–2 組（2–4 句短句）並列對照**。
+  - **③ 易混對比表**：`contrast` 物件（**凡有 V2 `forms` 的文法卡皆應撰寫，平日週末同標準**）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`。**`rows` 不限死列數（通常 2–5 列），`title` 以 `/` 或 `vs` 點名的每個易混項都必須在表格有自己的一列**（QA `CONTRAST_TITLE_MISMATCH` 會自動檢核）。表格內維持精簡規則與短詞組（勿塞整句）；`pairs` 補 2 組並列短句。
   - **④ 分場景實戰例句**：`extraExamples`（**3 句**，依序 `日常` / `職場` / `學術`），採物件格式 `{ "scene", "plain"（選填：一般人原本會寫的碎短句，純英文）, "en"（升級版，必須用 <mark>...</mark> 標出文法結構）, "zh" }`
-  - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "形式 1｜..."）, "wrong", "right", "blindspot" }`
-  - **⑥ 寫作細節檢查**（**選填，平日週末同標準**）：`detailChecks` 陣列（**嚴禁重複 ② 或 ⑤ 已講過的規則；若沒有額外高頻陷阱，直接省略不硬湊**），每項含 `{ "ref", "explain", "wrong"（選填）, "right"（選填）, "note"（選填） }`
+  - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "形式 1｜..."）, "wrong", "right", "blindspot" }`；**例句勿直接照抄 `forms` 或 `detailChecks`**。
+  - **⑥ 寫作細節檢查**（**平日週末同標準**）：`detailChecks` 陣列（建議 2 條；**嚴禁重複 `forms` 或 `wrongRightPairs` 已講過的規則與例句**），每項含 `{ "ref"（採 "標籤｜標題" 觸發膠囊）, "explain", "wrong"（原則必填）, "right"（原則必填）, "note"（選填） }`，避免退化成空泛純文字。
   - **⑦ 讀說實戰補充（純吸收，選填，平日週末同標準）**：`usageNotes` 物件（只在閱讀掃讀或口說轉化有額外價值時填寫）：`{ "readingTitle", "readingDesc", "readingEn"（長句可包 <span class="g-dim">...</span> 示範先跳過）, "speakingTitle", "speakingDesc", "formalLabel", "formalEn", "casualLabel", "casualEn" }`
   - **本篇出處**：`compareWith`（標註今日精讀／精聽／短劇實例句；新版模板已改標為「本篇出處：」，不再冒充「易混對比」）
   - *（舊版向下相容保留欄位：`logic`、`whyNeed`、`whyImportant`、`blind`、`mnemonic` 可視需要留存或省略）*
