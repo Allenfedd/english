@@ -52,7 +52,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - **嚴禁在英文例句內夾雜中文括號註解**（如 `I took a fare (車資)`）；所有中文說明一律獨立放於 `zh`、`note`、`tip`、`blindspot` 等中文欄位，確保 MS Edge 朗讀英文句不卡頓。
 7.  **週末深讀包（`YYYY-MM-DD-weekend.json`）自動識別模式**：
       - 當偵測到原始 JSON 含 `_examLong: true` 或 `longReadings` / `longListenings` 時自動切換為週末深讀模式：
-        - **Turn 1（讀寫）**：支援多文件長篇閱讀（`reading[].documents: [{ label, paragraphs }]`）、`MATCH_HEADING` 段落標題配對、跨篇雙證據題（`evidenceRefs`）與刊頭 `reviewWordsBanner`（取自 `weekReviewWords`）。
+        - **Turn 1（讀寫）**：支援多文件長篇閱讀（`reading[].documents: [{ label, paragraphs }]`）、`MATCH_HEADING` 段落標題配對、跨篇雙證據題（`evidenceRefs`）與刊頭 `reviewWordsBanner`（取自 `weekReviewWords`）。**`PART 01 grammar` 須收齊 `W_READ` 與 `W_LISTEN` 兩篇的目標文法節點，並補入 1 個原文高頻結構（建議共 2–3 個節點，不可只列單一節點）**。
         - **Turn 2（口說）**：支援多組長聽力與 IELTS Section 4 單人長獨白（於該篇 `scripts[]` 設 `isMonologue: true`，不硬套 A/B 角色，逐段保留轉折訊號詞 `signpost` 與 `tutorPoint`）。
 8.  **用語質感與符號分工（耐讀度規範）**：
       - **去 AI 誇飾味**：少用「超道地」「一秒看懂」「瞬間拉升」「極為俐落」等空泛形容詞，改用冷靜具體的家教語氣（例如「語氣比 confirm 柔和」「常見於財經評論」「避免逗號黏連」）。

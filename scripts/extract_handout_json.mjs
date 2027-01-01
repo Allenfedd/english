@@ -92,6 +92,10 @@ function validateRwSchema(baseName, data) {
   }
   const grammar = data?.grammar;
   if (Array.isArray(grammar)) {
+    const isWk = /weekend/i.test(baseName) || Boolean(data?.isWeekend);
+    if (isWk && grammar.length < 2) {
+      issues.push(`週末讀寫講義 grammar 僅有 ${grammar.length} 個節點（建議至少收齊 W_READ + W_LISTEN 目標文法共 2–3 個）`);
+    }
     grammar.forEach((g, gi) => {
       if (Array.isArray(g?.extraExamples)) {
         g.extraExamples.forEach((ex, ei) => {

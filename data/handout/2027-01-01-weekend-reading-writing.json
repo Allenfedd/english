@@ -83,6 +83,108 @@
         }
       ],
       "compareWith": "Document 3 Owen（Caught your memo... — glad I did.）、Maya（Fair call on... / Problem is...）。"
+    },
+    {
+      "code": "G06",
+      "name": "名詞子句 (that / what / whether)",
+      "tier": "★必學",
+      "level": "Lv.2 · 學術與報告骨幹",
+      "formula": "What + S + V + is/was ... ｜ S + V + whether/that + S + V",
+      "core": "名詞子句能把一整句判斷或疑問打包成單數名詞，放在主詞、受詞或主詞補語位置，讓報告與演講邏輯更集中。",
+      "coreBullets": [
+        "what 子句（打包「…的事情」當單數主詞）：例：What researchers rarely predicted was how sharply meeting loads would climb.",
+        "whether 子句（表達「是否」，正式語域優先於 if）：例：The crucial question is whether organizations can preserve autonomy."
+      ],
+      "whenToUse": "講座點出反直覺發現、報告陳述確認事實，或提出兩難問題時。",
+      "formulas": [
+        "What + S + V + is / was + ...",
+        "The crucial question is whether + S + V.",
+        "S + confirms / notes + that + S + V."
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "The main surprise was the short wait time.",
+          "en": "<mark>What surprised me most was</mark> how quickly the line moved.",
+          "zh": "最讓我驚訝的是排隊前進得有多快。"
+        },
+        {
+          "scene": "職場",
+          "plain": "Please confirm if everyone received the schedule.",
+          "en": "Managers should confirm <mark>whether everyone is working</mark> from the same timeline.",
+          "zh": "主管應確認大家是否都在同一份時程上工作。"
+        },
+        {
+          "scene": "學術",
+          "plain": "The main question is about autonomy and burnout.",
+          "en": "The crucial question is <mark>whether organizations can preserve</mark> autonomy without burnout.",
+          "zh": "關鍵問題在於組織能否保住自主性而不致過勞。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "主詞動詞不一致",
+          "ref": "what 子句主詞",
+          "wrong": "What researchers rarely predicted were how sharply meetings would climb.",
+          "right": "What researchers rarely predicted was how sharply meetings would climb.",
+          "blindspot": "what 打包的整條名詞子句一律視為單數主詞，須搭配單數動詞 was（而非 were）。"
+        },
+        {
+          "tag": "漏連接詞",
+          "ref": "whether 子句",
+          "wrong": "The crucial question is organizations can preserve autonomy.",
+          "right": "The crucial question is whether organizations can preserve autonomy.",
+          "blindspot": "is 後面要接完整疑問子句時，必須補上 whether（不可直接把兩個子句黏在一起）。"
+        }
+      ],
+      "compareWith": "週末長獨白 s1（What researchers rarely predicted was...）、s2（whether everyone is working...）、s5（whether organizations can preserve...）。"
+    },
+    {
+      "code": "G23",
+      "name": "進階關係詞與長句銜接 (which / when)",
+      "tier": "☆加分",
+      "level": "Lv.3 · 長難句縫合器",
+      "formula": "N, which + V ｜ [時間], when + S + V",
+      "core": "非限定關係子句透過逗號補充已知特定名詞或時間點的額外資訊，拿掉不影響主句指涉對象，常見於合約條款與工程備忘錄。",
+      "coreBullets": [
+        "逗號 + which（補充前項事實或名詞特性，禁改用 that）：例：Exit A, which features a temporary ramp.",
+        "逗號 + when（補充特定季節或活動檔期的狀況）：例：postponing it until autumn, when mobilization costs would climb."
+      ],
+      "whenToUse": "補充設施功能、合約免責後果，或解釋特定時間點的額外成本時。",
+      "formulas": [
+        "N, which + V（逗號後禁用 that）",
+        "N / [時間], when + S + V"
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "We use Exit A. It has a ramp.",
+          "en": "Passengers should use Exit A, <mark>which features</mark> a temporary ramp.",
+          "zh": "旅客請改走 A 出口，該處設有臨時坡道。"
+        },
+        {
+          "scene": "職場",
+          "plain": "Storm alerts trigger stand-downs. That extends the deadline.",
+          "en": "Storm alerts trigger stand-downs, <mark>which automatically extend</mark> the completion date.",
+          "zh": "暴雨警報會觸發停工，並自動順延竣工日期。"
+        },
+        {
+          "scene": "學術",
+          "plain": "Do not wait until autumn. Costs climb then.",
+          "en": "Avoid postponing work until autumn, <mark>when mobilization costs</mark> climb sharply.",
+          "zh": "避免將工程延後至秋天，屆時動員成本將大幅攀升。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "逗號後誤用 that",
+          "ref": "非限定關係詞",
+          "wrong": "Passengers should use Exit A, that features a temporary ramp.",
+          "right": "Passengers should use Exit A, which features a temporary ramp.",
+          "blindspot": "非限定關係子句（有逗號隔開）嚴禁使用 that，指物須換成 which。"
+        }
+      ],
+      "compareWith": "Document 1（Exit A, which features...）、Document 2（stand-downs, which automatically extend...）、Document 3（festival weekend, when trains run...）。"
     }
   ],
   "vocab": [
@@ -332,10 +434,22 @@
         "options": ["inspect", "to inspect", "inspecting", "inspected"],
         "answer": "inspecting",
         "explain": "recommend 後直接接動名詞 V-ing，且與 rather than 後面的 postponing 保持平行。"
+      },
+      {
+        "q": "What surprised the engineering team most ___ how rapidly drainage capacity dropped during heavy rain.",
+        "options": ["were", "was", "are", "have been"],
+        "answer": "was",
+        "explain": "What 名詞子句當主詞時一律視為單數，搭配過去式敘述須用 was。"
+      },
+      {
+        "q": "Storm alerts trigger mandatory stand-downs, ___ automatically extend the final completion date.",
+        "options": ["that", "which", "when", "whose"],
+        "answer": "which",
+        "explain": "逗號後的非限定關係子句指代前項複數名詞 stand-downs，禁放 that，須選 which。"
       }
     ],
     "vocabCloze": [
-      { "sentence": "Engineers installed a sealed electrical _____ to protect the basement pumps.", "answer": "bulkhead", "hint": "防水密封隔艙（n.）" },
+      { "sentence": "Engineers installed a watertight _____ around the substation pumps.", "answer": "bulkhead", "hint": "防水密封隔艙（n.）" },
       { "sentence": "A single water _____ could shut down fans across three neighboring stations.", "answer": "intrusion", "hint": "外部水氣侵入（n.）" }
     ],
     "reading": [
