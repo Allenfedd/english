@@ -2152,9 +2152,9 @@ __JSON_DATA__
                 <div class="aa-row">
                   <span class="aa-lbl">字級</span>
                   <span class="aa-seg" id="fontScaleSeg">
-                    <button type="button" data-scale="0.95" onclick="setFontScale('0.95')">標準</button>
-                    <button type="button" data-scale="1" onclick="setFontScale('1')">舒適</button>
-                    <button type="button" data-scale="1.12" onclick="setFontScale('1.12')">放大</button>
+                    <button type="button" data-scale="1" onclick="setFontScale('1')">標準</button>
+                    <button type="button" data-scale="1.12" onclick="setFontScale('1.12')">舒適</button>
+                    <button type="button" data-scale="1.24" onclick="setFontScale('1.24')">放大</button>
                   </span>
                 </div>
                 <div class="aa-row">
@@ -2504,7 +2504,7 @@ __JSON_DATA__
     }
 
     // ===== v2 外觀偏好（字級 3 段、點陣紙紋、全部展開、Zen 模式、快捷鍵、章節高亮） =====
-    const PREF_KEY = "eng_handout_prefs_v1";
+    const PREF_KEY = "eng_handout_prefs_v2";
     let __allExpanded = false;
     function loadPrefs() {
       try { return JSON.parse(localStorage.getItem(PREF_KEY) || "{}") || {}; } catch (e) { return {}; }
@@ -2515,7 +2515,7 @@ __JSON_DATA__
       } catch (e) {}
     }
     function setFontScale(scale) {
-      const s = ["0.95", "1", "1.12"].includes(String(scale)) ? String(scale) : "1";
+      const s = ["1", "1.12", "1.24"].includes(String(scale)) ? String(scale) : "1.12";
       document.documentElement.style.setProperty("--font-scale", s);
       document.querySelectorAll("#fontScaleSeg button").forEach(b => b.classList.toggle("active", b.dataset.scale === s));
       savePrefs({ scale: s });
@@ -2561,7 +2561,7 @@ __JSON_DATA__
     }
     function initV2Enhancements() {
       const p = loadPrefs();
-      const s = ["0.95", "1", "1.12"].includes(String(p.scale)) ? String(p.scale) : "1";
+      const s = ["1", "1.12", "1.24"].includes(String(p.scale)) ? String(p.scale) : "1.12";
       document.documentElement.style.setProperty("--font-scale", s);
       document.querySelectorAll("#fontScaleSeg button").forEach(b => b.classList.toggle("active", b.dataset.scale === s));
       applyPaper(!!p.plainPaper);

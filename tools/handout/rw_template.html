@@ -584,6 +584,7 @@ body.edge-mode .reading-block.is-hidden{display:block!important}
 /* ===== v2 日系參考書 × A4 紙本微排版與列印終極收尾 ===== */
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;font-size:calc(15.5px * var(--font-scale))}
 @media screen and (min-width:1100px){html{font-size:calc(16px * var(--font-scale))}}
+.g-core-bullets{list-style:none;padding-left:.35rem}
 body{background-color:var(--desk);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font-family:var(--sans);letter-spacing:0.02em;line-height:1.72;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 body.plain-paper{background-image:none}
 body::-webkit-scrollbar{width:8px;height:8px}
@@ -916,13 +917,17 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       ? map(g.formulas, f => `<code class="g-formula-chip" lang="en">${f}</code>`)
       : (g.formula ? `<code class="g-formula-chip" lang="en">${g.formula}</code>` : '');
 
-    const coreHtml = (g.core || g.whenToUse || formulaChips) ? `<div class="g-core-box">
+    const bulletsArr = Array.isArray(g.coreBullets) ? g.coreBullets : [];
+    const bulletsHaveCode = bulletsArr.some(b => /<code>/i.test(String(b)));
+    const showFormulaChips = Boolean(formulaChips) && !bulletsHaveCode;
+
+    const coreHtml = (g.core || g.whenToUse || showFormulaChips) ? `<div class="g-core-box">
       <div class="g-core-head">${nextSec()} 一句話抓核心</div>
       ${g.core ? `<div>${g.core}</div>` : ''}
-      ${Array.isArray(g.coreBullets) && g.coreBullets.length ? `<ul class="g-core-bullets">${map(g.coreBullets, b => `<li>${b}</li>`)}</ul>` : ''}
-      ${(g.whenToUse || formulaChips) ? `<div class="g-core-meta">
+      ${bulletsArr.length ? `<ul class="g-core-bullets">${map(bulletsArr, b => `<li>${b}</li>`)}</ul>` : ''}
+      ${(g.whenToUse || showFormulaChips) ? `<div class="g-core-meta">
         ${g.whenToUse ? `<div><strong>使用時機：</strong>${g.whenToUse}</div>` : ''}
-        ${formulaChips ? `<div class="g-formula-chips"><strong>文法公式：</strong>${formulaChips}</div>` : ''}
+        ${showFormulaChips ? `<div class="g-formula-chips"><strong>文法公式：</strong>${formulaChips}</div>` : ''}
       </div>` : ''}
     </div>` : '';
 
@@ -1470,9 +1475,9 @@ document.getElementById('app').innerHTML =
           <div class="aa-row">
             <span class="aa-lbl">字級</span>
             <span class="aa-seg" id="fontScaleSeg">
-              <button type="button" data-scale="0.95">標準</button>
-              <button type="button" data-scale="1" class="active">舒適</button>
-              <button type="button" data-scale="1.12">放大</button>
+              <button type="button" data-scale="1">標準</button>
+              <button type="button" data-scale="1.12" class="active">舒適</button>
+              <button type="button" data-scale="1.24">放大</button>
             </span>
           </div>
           <div class="aa-row">
@@ -1623,7 +1628,7 @@ document.querySelectorAll('.reading-tab-btn').forEach(btn => {
 });
 
 // ===== v2 外觀偏好（字級 3 段、點陣紙紋、全部展開、Zen 模式、快捷鍵、章節高亮） =====
-const PREF_KEY = 'eng_handout_prefs_v1';
+const PREF_KEY = 'eng_handout_prefs_v2';
 function loadPrefs() {
   try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch { return {}; }
 }
@@ -1634,7 +1639,7 @@ function savePrefs(patch) {
   } catch {}
 }
 function applyScale(scale) {
-  const s = ['0.95', '1', '1.12'].includes(String(scale)) ? String(scale) : '1';
+  const s = ['1', '1.12', '1.24'].includes(String(scale)) ? String(scale) : '1.12';
   document.documentElement.style.setProperty('--font-scale', s);
   document.querySelectorAll('#fontScaleSeg button').forEach(b => b.classList.toggle('active', b.dataset.scale === s));
 }
@@ -1653,7 +1658,7 @@ function toggleZen(force) {
   }
 }
 const initPrefs = loadPrefs();
-applyScale(initPrefs.scale || '1');
+applyScale(initPrefs.scale || '1.12');
 applyPaper(!!initPrefs.plainPaper);
 
 const aaBtn = document.getElementById('aaBtn');

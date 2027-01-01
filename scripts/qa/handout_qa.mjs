@@ -330,6 +330,80 @@ export function auditHandoutData(data, opts = {}) {
     }
   }
 
+  // 6b. 文法卡內容厚度與動態對齊守門
+  if (Array.isArray(data?.grammar)) {
+    data.grammar.forEach((g, gi) => {
+      const base = `grammar[${gi}](${g?.code || ''})`;
+      const hasForms = Array.isArray(g?.forms) && g.forms.length > 0;
+      const bullets = Array.isArray(g?.coreBullets) ? g.coreBullets : [];
+      const formulas = Array.isArray(g?.formulas) ? g.formulas : [];
+
+      if (formulas.length >= 3 && bullets.length < 3) {
+        issues.push({
+          rule: 'CORE_BULLETS_FORMULA_GAP',
+          severity: 'warn',
+          path: base,
+          message: `formulas 有 ${formulas.length} 條但 coreBullets 只有 ${bullets.length} 條，建議補齊對應子結構與日常短句`
+        });
+      }
+
+      if (hasForms && !g?.contrast) {
+        issues.push({
+          rule: 'MISSING_GRAMMAR_CONTRAST',
+          severity: 'warn',
+          path: base,
+          message: 'V2 文法卡缺少 contrast 易混對比表（建議補 2–5 列＋2 組短句對照）'
+        });
+      } else if (g?.contrast) {
+        const rows = Array.isArray(g.contrast.rows) ? g.contrast.rows : [];
+        if (rows.length < 2) {
+          issues.push({
+            rule: 'CONTRAST_ROW_COUNT',
+            severity: 'warn',
+            path: `${base}.contrast`,
+            message: `易混對比表只有 ${rows.length} 列，構不成對比（建議 2–5 列）`
+          });
+        } else if (rows.length > 5) {
+          issues.push({
+            rule: 'CONTRAST_ROW_COUNT',
+            severity: 'warn',
+            path: `${base}.contrast`,
+            message: `易混對比表多達 ${rows.length} 列，建議精簡回核心對比（2–5 列）`
+          });
+        }
+        const title = String(g.contrast.title || '');
+        if (/[\/]|\bvs\.?\b/i.test(title)) {
+          const titleTokens = (title.match(/\b[a-z]{3,}\b/gi) || [])
+            .map(t => t.toLowerCase())
+            .filter(t => !['the', 'and', 'for', 'with', 'use', 'used', 'using'].includes(t));
+          const rowText = rows.map(r => `${r?.item || ''} ${r?.a || ''}`).join(' ').toLowerCase();
+          const missing = [...new Set(titleTokens)].filter(tok => !rowText.includes(tok));
+          if (missing.length > 0) {
+            issues.push({
+              rule: 'CONTRAST_TITLE_MISMATCH',
+              severity: 'warn',
+              path: `${base}.contrast.title`,
+              message: `標題提到 [${missing.join(', ')}]，但對比表前兩欄未找到對應列`
+            });
+          }
+        }
+      }
+
+      if (Array.isArray(g?.detailChecks)) {
+        g.detailChecks.forEach((dc, di) => {
+          if (!dc?.wrong && !dc?.right) {
+            issues.push({
+              rule: 'THIN_DETAIL_CHECK',
+              severity: 'warn',
+              path: `${base}.detailChecks[${di}]`,
+              message: '寫作細節檢查缺乏 wrong/right 改寫對照句，建議補齊具體 ✗ → ✓ 例句'
+            });
+          }
+        });
+      }
+    });
+  }
+
   // Optional external plugins (auto-uses local tools/bin/harper-cli.exe & scripts/qa/pos_check.py when available)
   const plugins = {};
   if (opts.withPlugins) {

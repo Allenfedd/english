@@ -34,16 +34,18 @@
       "tier": "★必學",
       "level": "Lv.1 · 基礎時態骨幹",
       "formula": "S + had + p.p.（過去錨點前）｜ S + have/has + p.p.（連結至今）",
-      "core": "完成式不是單純講「做完了」，而是標記「兩個時間點之間的先後或連結」：相對於過去某個時間點更早的常態用 had + p.p.，影響持續到現在的結果用 have/has + p.p.。",
+      "core": "完成式用來標記<strong>「兩個時間點之間的先後或連結」</strong>——關鍵不是動作本身，而是它相對於另一個錨點<strong>已經完成或持續到現在</strong>。",
       "coreBullets": [
-        "過去完成式（had + p.p.）：先發生在另一個過去事件之前。例：By the time the rule took effect, firms had relied on fine print for years.",
-        "現在完成式（have/has + p.p.）：從過去一路累積並影響至今。例：Regulators have drawn a firm legal boundary."
+        "<b>└ 現在完成式（連到現在）</b>：<code>have / has + p.p.</code> → <i>I've already sent the email.</i> / <i>She's lived here since 2021.</i>",
+        "<b>└ 過去完成式（過去的過去）</b>：<code>had + p.p.</code> → <i>By the time I got home, the battery had died.</i> / <i>The train had already left when we arrived.</i>",
+        "<b>└ 常態規律／反覆事件</b>：<code>By the time + S + 現在式, S + have / has + p.p.</code> → <i>By the time the alarm rings, the damage has already started.</i>"
       ],
-      "whenToUse": "交代政策轉折前的舊常態、比較事件先後順序，或強調某項行動對當下的持續影響時。",
+      "whenToUse": "敘述中同時出現「先發生」與「後發生」兩個過去動作，想避免讀者誤會順序時。",
       "formulas": [
-        "By 2026, S + had + p.p. for over a decade（須搭配過去時間錨點）",
-        "S + have / has + p.p.（結果持續至今）",
-        "By the time + S + V-ed, S + had + p.p."
+        "have / has + p.p.（錨點在現在）",
+        "had + p.p.（錨點在過去，退一階表更早）",
+        "By the time + S + V-ed, S + had + p.p.",
+        "By the time + S + 現在式, S + have / has + p.p."
       ],
       "forms": [
         {
@@ -63,6 +65,20 @@
           "note": "主要動詞是現在式 can，限定子句自然對齊 have not redesigned。"
         }
       ],
+      "contrast": {
+        "title": "三種過去／完成時間軸怎麼選？",
+        "colA": "句型",
+        "colB": "時間軸意義與常見信號詞",
+        "rows": [
+          { "item": "過去簡單式 (V-ed)", "a": "firms relied", "b": "單純講過去發生的點或已結束的時段（in 2024 / last year）" },
+          { "item": "過去完成式 (had + p.p.)", "a": "firms had relied", "b": "相對於「另一個過去錨點」更早之前（by the time + V-ed / by 2026）" },
+          { "item": "現在完成式 (have/has + p.p.)", "a": "firms have shifted", "b": "從過去累積並持續影響到「現在」（since / so far / yet）" }
+        ],
+        "pairs": [
+          { "label": "對照 A", "badge": "過去錨點", "badgeTone": "good", "en": "By 2026, firms had built frictionless sign-ups.", "note": "2026 是過去錨點，動作更早完成。" },
+          { "label": "對照 B", "badge": "影響至今", "badgeTone": "good", "en": "Since then, regulators have tightened exit rules.", "note": "從當時延續到現在仍生效。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -101,8 +117,18 @@
       ],
       "detailChecks": [
         {
-          "ref": "By the time 配對",
-          "explain": "看到 By the time + 過去式，主句優先檢查是否需要 had + p.p.；不要只憑中文「已經」就硬寫 has。"
+          "ref": "時間錨點｜By the time 時態配對",
+          "explain": "看到 By the time + 過去式，主句必須退一階用 had + p.p.；不要只憑中文「已經」就寫 has。",
+          "wrong": "By the time the law took effect, many firms have adapted.",
+          "right": "By the time the law took effect, many firms had adapted.",
+          "note": "took effect 是過去錨點，主句要對齊過去完成式。"
+        },
+        {
+          "ref": "明確過去詞｜不可誤用現在完成式",
+          "explain": "句中若出現明確結束的過去時間（last year / in 2022 / yesterday），一律改用過去簡單式，不可套 have/has + p.p.。",
+          "wrong": "The agency has published the draft bill in 2024.",
+          "right": "The agency published the draft bill in 2024.",
+          "note": "in 2024 已切斷與現在的連結。"
         }
       ],
       "usageNotes": {
@@ -126,8 +152,9 @@
       "formula": "While / Whereas + S + V, S + V",
       "core": "While 與 whereas 用來把兩個完整子句並排做對比或讓步，後方必須有主詞與動詞；介係詞 despite 後可接名詞或 V-ing，而 during 後只能接名詞（不可接 V-ing）。",
       "coreBullets": [
-        "對比並排（whereas）：兩件事相反、沒有因果先後。例：Whereas plastic tubs trapped steam, fibre lids vent moisture.",
-        "讓步轉折（while）：承認前半事實，但把重點放在後半。例：While the packaging is green, the meal cools down faster."
+        "<b>└ 對比並排</b>：<code>Whereas + S1 + V1, S2 + V2</code> → <i>I love mornings, whereas my brother works best at night.</i>",
+        "<b>└ 讓步轉折</b>：<code>While / Although + S1 + V1, S2 + V2</code> → <i>While the bag is light, it isn't waterproof.</i>",
+        "<b>└ 介係詞讓步</b>：<code>Despite + N / V-ing, S + V</code> → <i>Despite the rain, the market stayed packed.</i>"
       ],
       "whenToUse": "比較兩種方案、點出政策矛盾，或先肯定對方立場再提出現實限制時。",
       "formulas": [
@@ -153,6 +180,21 @@
           "note": "與 while/whereas 的詞性邊界是多益常見考點。"
         }
       ],
+      "contrast": {
+        "title": "連接詞 vs 介係詞（後面到底接什麼？）",
+        "colA": "詞類與代表詞",
+        "colB": "後方結構限制",
+        "rows": [
+          { "item": "對比連接詞", "a": "while / whereas", "b": "接完整子句（S + V），把兩個不同主體並排對照" },
+          { "item": "讓步連接詞", "a": "although / even though", "b": "接完整子句（S + V），承認前半事實再轉折（同主體談優缺點）" },
+          { "item": "讓步介係詞", "a": "despite / in spite of", "b": "只能接名詞片語或 V-ing；要接子句須加 the fact that" },
+          { "item": "時間介係詞", "a": "during", "b": "只能接名詞（during the flight），不可接 V-ing 或子句" }
+        ],
+        "pairs": [
+          { "label": "接子句", "badge": "連接詞", "badgeTone": "good", "en": "While the policy looks fair, small shops bear the cost.", "note": "後方有主詞 the policy 與動詞 looks。" },
+          { "label": "接名詞", "badge": "介係詞", "badgeTone": "good", "en": "Despite the clean layout, exit fees remain buried.", "note": "後方只有名詞片語 the clean layout。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -191,8 +233,18 @@
       ],
       "detailChecks": [
         {
-          "ref": "掃描空格後動詞",
-          "explain": "做多益 Part 5 時先看空格後面有沒有主要動詞：有動詞選 while / whereas；只有名詞片語選 despite / during / because of。"
+          "ref": "去贅詞｜Although 與 but 不並用",
+          "explain": "英文同一個對比關係只能放一個連接詞，寫了 Although / While 就不能再於後半句補 but。",
+          "wrong": "While the lid vents steam well, but the meal cools faster.",
+          "right": "While the lid vents steam well, the meal cools faster.",
+          "note": "中文「雖然…但是…」翻成英文時要砍掉其中一個。"
+        },
+        {
+          "ref": "語域區分｜whereas 不可與 although 混用",
+          "explain": "whereas 用來比較「兩個不同主體的相反特色」；若同一個方案既有優點又有缺點（讓步），優先用 while 或 although。",
+          "wrong": "The café is quiet, whereas it gets pricey on weekends.",
+          "right": "Although the café is quiet, it gets pricey on weekends.",
+          "note": "同一主體談優缺點用讓步詞更自然。"
         }
       ],
       "usageNotes": {
@@ -216,8 +268,9 @@
       "formula": "may / can / would probably / seem to / tend to + V",
       "core": "委婉語氣透過情態助動詞與軟化動詞調節斷言強度，避免把尚未完全證實或牽涉文化差異的觀察講得太武斷。",
       "coreBullets": [
-        "弱化動詞（appear / seem / tend to）：把「就是這樣」改為「往往／看來如此」。例：This convenience tends to trigger an awkward snag.",
-        "職場建議軟化（might be worth / would probably）：尊重對方決定權。例：A quiet rollback would probably protect tonight's traffic better."
+        "<b>└ 弱化動詞</b>：<code>appear / seem / tend to</code> → <i>The shop tends to get crowded after six.</i>",
+        "<b>└ 情態助動詞</b>：<code>may / might / would probably</code> → <i>A short break would probably help you focus.</i>",
+        "<b>└ 職場提案降溫</b>：<code>It might be worth + V-ing</code> → <i>It might be worth checking the backup first.</i>"
       ],
       "whenToUse": "評論文化差異、提出非強制性職場建議、或分析尚未完全定案的風險時。",
       "formulas": [
@@ -244,6 +297,21 @@
           "note": "注意 worth 後面固定接 V-ing，不接 to V。"
         }
       ],
+      "contrast": {
+        "title": "語氣強弱光譜（武斷 → 客觀保留 → 過度軟弱）",
+        "colA": "語氣強度",
+        "colB": "代表句型與適用情境",
+        "rows": [
+          { "item": "強斷言（易被扣分）", "a": "definitely is / always", "b": "僅適用於已驗證數據或法規條文，評論文化差異易顯武斷" },
+          { "item": "情態助動詞（推薦）", "a": "may / might / would probably", "b": "放在動詞前調節語氣，適合職場建議與預測" },
+          { "item": "軟化動詞（推薦）", "a": "seem to / appear / tend to", "b": "把「絕對如此」改成「往往／看來」，適合客觀分析" },
+          { "item": "過度軟化（失焦）", "a": "maybe it might possibly seem", "b": "連疊 3–4 個軟化詞會讓論點失去立場" }
+        ],
+        "pairs": [
+          { "label": "太武斷", "badge": "易挑剔", "badgeTone": "warn", "en": "Going cashless always makes travellers look rude.", "note": "always 屬於極端詞，論點很容易被反例推翻。" },
+          { "label": "剛好委婉", "badge": "高分語域", "badgeTone": "good", "en": "Going cashless can appear impolite in tip-heavy cities.", "note": "加一個 can appear 就足夠客觀精準。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -282,8 +350,18 @@
       ],
       "detailChecks": [
         {
-          "ref": "不要疊加過多軟化詞",
-          "explain": "一句放 1 個委婉標記即可（例如 seems to reduce），避免連用 maybe it might possibly seem 顯得毫無立場。"
+          "ref": "去疊加｜一句最多 1 個軟化詞",
+          "explain": "委婉語氣重在克制，一句放 1 個標記即可（如 seems to reduce），避免連疊多個助動詞與副詞顯得毫無立場。",
+          "wrong": "Maybe this fee might possibly seem to upset some guests.",
+          "right": "This fee seems to upset some guests.",
+          "note": "保留 seem / might / tend to 其中一個就夠了。"
+        },
+        {
+          "ref": "搭配檢查｜seem / appear 接法差異",
+          "explain": "seem / appear 後方可以直接接形容詞（seem unfair），或接 to + 原形動詞（seem to lower）；不可直接接名詞片語或漏掉 to。",
+          "wrong": "The checkout notice appears confuse new subscribers.",
+          "right": "The checkout notice appears to confuse new subscribers.",
+          "note": "後面接動詞 confuse 時必須補上不定詞 to。"
         }
       ],
       "usageNotes": {
@@ -307,8 +385,9 @@
       "formula": "N, which + V ｜ N, whose + N + V ｜ N, whom + S + V",
       "core": "進階關係代名詞把兩句零碎資訊縫合成同一句：非限定 , which... 用逗號補充背景，whose 表「…的」並直接接名詞，whom 用於正式或帶幽默鄭重感的受格。",
       "coreBullets": [
-        "非限定補充（, which）：修飾已知特定名詞，逗號後禁放 that。例：Titanium white pigment, which wasn't widely available until the 1920s.",
-        "所有格連接（whose + N）：取代 his / its / their，避免句構斷裂。例：The archive report, whose attachment sat in your inbox all Tuesday."
+        "<b>└ 非限定補充</b>：<code>, which + V</code> → <i>He missed the bus, which made him late.</i>（逗號後禁 that）",
+        "<b>└ 所有格連接</b>：<code>whose + N + V</code> → <i>We visited a cafe whose coffee tasted amazing.</i>",
+        "<b>└ 正式受格</b>：<code>prep + whom / , whom + S + V</code> → <i>The client to whom I wrote replied quickly.</i>"
       ],
       "whenToUse": "補充歷史年代、背景破綻，或把「它的某個部分…」壓縮進同一個句子裡。",
       "formulas": [
@@ -334,6 +413,21 @@
           "note": "直覺對應中文「那份報告的資料夾」。"
         }
       ],
+      "contrast": {
+        "title": "which / that / whose / whom 選詞速查",
+        "colA": "關係詞",
+        "colB": "先行詞角色與逗號規則",
+        "rows": [
+          { "item": ", which", "a": "物 / 整件事", "b": "非限定補充資訊，有逗號時禁用 that" },
+          { "item": "that", "a": "人 / 物", "b": "僅限「限定修飾」（無逗號），不可放逗號或介係詞後" },
+          { "item": "whose + N", "a": "人 / 物的所有格", "b": "翻譯成「它的／他的 + 名詞」，後方不可再加冠詞" },
+          { "item": "whom", "a": "人的受格（正式）", "b": "介係詞後（to whom）或正式書寫用；日常口語多用 who 或省略" }
+        ],
+        "pairs": [
+          { "label": "補充整件事", "badge": "非限定", "badgeTone": "good", "en": "The app hid the exit link, which sparked complaints.", "note": "which 指涉前面「隱藏連結」整件事。" },
+          { "label": "所有格銜接", "badge": "whose+N", "badgeTone": "good", "en": "The hotel, whose wifi dropped twice, refunded us.", "note": "指涉「飯店的 wifi」，不可漏寫主詞名詞。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -372,8 +466,18 @@
       ],
       "detailChecks": [
         {
-          "ref": "確認 whom 使用語域",
-          "explain": "日常口語幾乎都用 who 或省略；只有在正式書寫、介係詞後（to whom）或刻意帶點反差幽默時才用 whom。"
+          "ref": "所有格防漏｜whose 後禁加 the / its",
+          "explain": "whose 本身已經包含「它的／他的」語意，後面直接接名詞即可，不可重複加冠詞 the 或所有格 its。",
+          "wrong": "The bill targets apps whose the exit button stays hidden.",
+          "right": "The bill targets apps whose exit button stays hidden.",
+          "note": "whose + 單數/複數名詞直接相接，不加冠詞。"
+        },
+        {
+          "ref": "正式語域｜whom 與介係詞搭配",
+          "explain": "日常口語幾乎都用 who 或省略；只有在正式書寫或介係詞緊貼前方（to whom / with whom）時才必須用 whom。",
+          "wrong": "The regulator to who we sent the audit replied today.",
+          "right": "The regulator to whom we sent the audit replied today.",
+          "note": "介係詞 to 後方固定用受格 whom，不可用 who 或 that。"
         }
       ],
       "usageNotes": {
