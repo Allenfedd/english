@@ -3,6 +3,14 @@ name: 英文講義
 description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，如 YYYY-MM-DD.json）並說「製作今日講義」、「編今日講義」、「產出讀寫講義」或「產出口說講義」時啟用。專職解析 JSON、補齊高階教學深度（TOEIC 900+ / IELTS 8.0），採「讀寫／口說兩回合輸出」並透過 Python 自動驗收關卡注入固定互動 HTML 模板（rw_template.html / speaking_template.html），不負責互動陪讀或語音對戲。
 ---
 > **本地預設輸出模式（對齊 `AGENTS.md §3`）**：在本專案本地工作區執行時，預設只產出純 JSON（寫入 `data/handout/*.json` 並執行 `node scripts/extract_handout_json.mjs` 更新 `manifest.json`，由 APP 透過 `?src=` 動態渲染）；僅在使用者明確要求「離線單檔 HTML」時才另行輸出 `.html`。
+>
+> **3 路平行 Subagent 分工規範（本地防偷工減料）**：
+> 在本地工作區同時產出讀寫＋口說講義時，優先採「**共享 10–15 行小清單 ＋ 3 隻平行獨立寫 ＋ 主 Agent 合併與 QA 收口**」，不互傳完整草稿：
+> 1. **主 Agent（編導＋收口）**：先整理精簡共享清單（日期／標題／主軸、`grammar_ids` 與原文出處句、`PART 02` 單字清單、已進重型 `xray` 句子清單）派發給 3 隻；最後合併寫入 `data/handout/*.json`，執行 `node scripts/extract_handout_json.mjs` 與 `node scripts/qa/handout_qa.mjs`（含 `CORE_BULLETS_FORMULA_GAP`、`CONTRAST_TITLE_MISMATCH`、`THIN_DETAIL_CHECK` 等動態檢查）。
+> 2. **Subagent A（文法教練）**：專寫讀寫 `PART 01`（`grammar[]` 全欄位：`core`、`└` `coreBullets`、`forms`、`contrast`、`extraExamples`、`wrongRightPairs`、`detailChecks`、`usageNotes`）。
+> 3. **Subagent B（讀寫編輯）**：專寫讀寫 `PART 02`（`vocab`，含 `confusables.wrong_en/right_en`）＋ `PART 03`（`reading`、`xray`、`microXray`、`blockerGloss`）＋ `appendix`。
+> 4. **Subagent C（口說教練）**：專寫口說講義 JSON（平日／週末），與讀寫完全解耦。
+> *(註：平日教材 `raw_pack.json` 不必拆 Subagent，維持單線產出＋`validate_and_pack.mjs` 守門，避免跨模組漏字。)*
 
 # 角色與唯一任務
 
@@ -110,7 +118,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `id`, `title`, `meta`（4 行陣列）, `structureFormula`（不得照抄摘要）
   - `paragraphs`（平日短精讀）或 `documents`（週末多文件長篇 `[{ label, paragraphs: [...] }]`）：每段必填 `p_id`, `zh`（**逐句完整自然繁體中譯**；週末長篇 App 端僅存 1 句 `paragraphGistsZh`，講義生成端必須補齊完整自然繁中譯文）, `sentences`（完整保留原始 `chunks` 與 `core_idx`；週末長篇亦須切分 `sentences: [{ chunks: [...], core_idx: [...] }]` 以恢復「視讀斷句」開關，預設關閉）
   - `blockerGloss`（週末長篇選填／建議 8–12 詞，只認不背・預設關閉）：陣列 `[{ "p": "p2", "word": "mediated", "pos": "v.", "cefr": "C1", "zh": "中介、促成連結", "why": "卡句：核心統計因果動詞" }]`。篩選兩原則：① 排除 A1–B1，鎖定 B2+/C1 學術／商務評論字；② **卡句測試**（決定該句邏輯、因果、態度翻轉的樞紐詞或易誤判熟詞僻義）。**去重規則**：已收錄於 `PART 02` 單字卡的字不重複放入 `blockerGloss`。
-  - `microXray`（週末長篇選填／建議 2–3 句，置於重型 X-Ray 正下方、直接展開無收合按鈕）：專門拆解「未進重型 `xray`、但最容易讀卡住」的長難句（嚴格排除 `xray` 已選句）。選句訊號：句長 > 30 字、雙破折號（—…—）或冒號插入、先行詞與關代分離、句首修飾語 > 15–20 字、省略關代、考題直接證據句。結構：`[{ "p_id": "p2", "tag": "破折號定義 ＋ Q1 證據句", "sentence": "原文完整長句", "trunk": "<b>核心主幹</b>", "layers": [{ "step": "Step 1｜...", "en": "...", "note": "..." }], "tutorNote": "💡 家教帶讀心法：...", "zh": "完整自然白話翻譯" }]`。
+  - `microXray`（週末長篇選填／建議 2–5 句，置於重型 X-Ray 正下方、直接展開無收合按鈕）：專門拆解「未進重型 `xray`、但最容易讀卡住」的長難句（嚴格排除 `xray` 已選句）。選句訊號：句長 > 30 字、雙破折號（—…—）或冒號插入、先行詞與關代分離、句首修飾語 > 15–20 字、省略關代、考題直接證據句。結構：`[{ "p_id": "p2", "tag": "破折號定義 ＋ Q1 證據句", "sentence": "原文完整長句", "trunk": "<b>核心主幹</b>", "layers": [{ "step": "Step 1｜...", "en": "...", "note": "..." }], "tutorNote": "💡 家教帶讀心法：...", "zh": "完整自然白話翻譯" }]`。
     - **輕量文法連結規範**：不新增獨立文法說明欄位、公式或例句，也不重寫 `PART 01` 規則；僅透過 ① `tag`（用 `＋` 串接簡短結構名稱與考點用途，只寫名詞短標籤）與 ② `tutorNote`（若踩到當日 `PART 01` 已教節點，僅順手加短括號如 `（同 G18 分詞結構）`，重點仍放在眼睛掃描技巧）。
   - **明確排除**：閱讀講義**不要加入**「段落與數據路標（`signpost` / `signpost-card`）」。
   - `xray`: 保留全部 X-Ray 長難句（**優先直接吸收原始 JSON 的 `sentence_evolution.basic_version`、`mid_version`、原句、`upgrade_steps_zh` 與 `word_order_restore_zh`**），每句必填：
@@ -454,8 +462,8 @@ def run_rw_gate(
                                 errors.append(f"週末精讀 {r.get('id')} blockerGloss 單字 '{b.get('word')}' 與 PART 02 或複習舊字重複")
             mx = r.get("microXray")
             if mx is not None:
-                if not isinstance(mx, list) or not (2 <= len(mx) <= 3):
-                    errors.append(f"週末精讀 {r.get('id')} microXray 啟用時須為 2–3 句")
+                if not isinstance(mx, list) or not (2 <= len(mx) <= 5):
+                    errors.append(f"週末精讀 {r.get('id')} microXray 啟用時須為 2–5 句")
                 else:
                     for mi, m in enumerate(mx, 1):
                         if not isinstance(m, dict) or not all(m.get(k) for k in ("p_id", "tag", "sentence", "trunk", "tutorNote", "zh")):
