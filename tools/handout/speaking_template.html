@@ -1360,6 +1360,101 @@
       padding: 2px 10px;
     }
 
+    /* PART 03：3 拍作戰卡 ＋ 救命句折疊 ＋ 3 步升級範本折疊 */
+    .mission-beats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+    @media (max-width: 720px) {
+      .mission-beats { grid-template-columns: 1fr; }
+    }
+    .mission-beat {
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--accent-line);
+      border-radius: 6px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .mission-beat-title {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+    .mission-beat-cue {
+      color: var(--ink);
+    }
+    .mission-beat-conn {
+      margin-top: auto;
+      padding-top: 5px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .mission-beat-conn code {
+      color: var(--amber);
+      font-family: var(--mono);
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .mission-must-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .mission-rescue {
+      margin: 6px 0 8px;
+      padding: 6px 11px;
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .mission-rescue > summary {
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+    .mission-rescue-body {
+      padding-top: 6px;
+      color: var(--ink);
+    }
+    .mission-ladder-fold {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-3);
+      padding: 7px 11px;
+    }
+    .mission-ladder-fold > summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      user-select: none;
+    }
+    .mission-ladder-fold[open] > summary {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .mission-ladder-fold .ladder-box {
+      margin: 0;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
     /* 黏頂工具列（不透明底＋淡陰影）＋ Aa 外觀選單 */
     .toolbar {
       position: sticky;
@@ -1809,40 +1904,50 @@ __JSON_DATA__
         const hasLadder = stepsArr.length > 0;
         const noteOffset = notesArr.length === stepsArr.length - 1 ? 1 : 0;
 
+        const hasIdeas = Array.isArray(m.ideaPrompts) && m.ideaPrompts.length > 0;
+        const connsArr = Array.isArray(m.connectors) ? m.connectors : [];
+        const mustArr = Array.isArray(m.mustUse) ? m.mustUse : [];
+
         const ladderHtml = hasLadder ? `
-          <div class="ladder-box" id="ml-${idx}" data-total="${stepsArr.length}">
-            <div class="ladder-head">
-              <span class="ladder-title">3 步展開階梯（黃底標記＝該步新增語塊與加分結構）</span>
-              ${stepsArr.length > 1 ? `<button class="btn" type="button" onclick="toggleLadderPractice('ml-${idx}', this)">逐步練習：關</button>` : ""}
+          <details class="mission-ladder-fold">
+            <summary>展開 3 步升級範本（核心立場 → 加上細節 → 高分完整版）</summary>
+            <div class="ladder-box" id="ml-${idx}" data-total="${stepsArr.length}">
+              <div class="ladder-head">
+                <span class="ladder-title">黃底標記＝該步新增語塊與加分結構</span>
+                ${stepsArr.length > 1 ? `<button class="btn" type="button" onclick="toggleLadderPractice('ml-${idx}', this)">逐步練習：關</button>` : ""}
+              </div>
+              <div class="ladder-list">
+                ${stepsArr.map((s, si) => {
+                  const parts = parseStepParts(s, si, stepsArr.length);
+                  const isFinal = si === stepsArr.length - 1;
+                  const note = si >= noteOffset ? (notesArr[si - noteOffset] || "") : "";
+                  return `
+                    <div class="ladder-step${isFinal ? " is-final" : ""}" data-step-idx="${si}">
+                      <div class="ladder-step-en"><span class="ladder-tag">${esc(parts.tag)}</span><span lang="en">${allowMark(parts.text)}</span></div>
+                      ${note ? `<div class="ladder-note">${esc(note)}</div>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              ${stepsArr.length > 1 ? `<button class="ladder-reveal-btn" type="button" onclick="revealNextStep('ml-${idx}', this)">顯示 Step 2 提示</button>` : ""}
+              ${(!hasIdeas && upArr.length) ? `<div class="ladder-summary"><b>展開思路：</b>${upArr.map(esc).join(' <span style="opacity:.65">｜</span> ')}</div>` : ""}
             </div>
-            <div class="ladder-list">
-              ${stepsArr.map((s, si) => {
-                const parts = parseStepParts(s, si, stepsArr.length);
-                const isFinal = si === stepsArr.length - 1;
-                const note = si >= noteOffset ? (notesArr[si - noteOffset] || "") : "";
-                return `
-                  <div class="ladder-step${isFinal ? " is-final" : ""}" data-step-idx="${si}">
-                    <div class="ladder-step-en"><span class="ladder-tag">${esc(parts.tag)}</span><span lang="en">${allowMark(parts.text)}</span></div>
-                    ${note ? `<div class="ladder-note">${esc(note)}</div>` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-            ${stepsArr.length > 1 ? `<button class="ladder-reveal-btn" type="button" onclick="revealNextStep('ml-${idx}', this)">顯示 Step 2 提示</button>` : ""}
-            ${upArr.length ? `<div class="ladder-summary"><b>展開思路：</b>${upArr.map(esc).join(' <span style="opacity:.65">｜</span> ')}</div>` : ""}
-          </div>
+          </details>
         ` : `
-          <div class="model-reveal">
-            <div class="model-box">
-              <div style="font-weight:700;color:var(--text-muted);margin-bottom:4px;">基礎自然版</div>
-              <div lang="en">${esc(m.b1Model)}</div>
+          <details class="mission-ladder-fold">
+            <summary>展開參考範本（基礎自然版 → 考試高分版）</summary>
+            <div class="model-reveal">
+              <div class="model-box">
+                <div style="font-weight:700;color:var(--text-muted);margin-bottom:4px;">基礎自然版</div>
+                <div lang="en">${esc(m.b1Model)}</div>
+              </div>
+              <div class="model-box c1">
+                <div style="font-weight:700;color:var(--emerald);margin-bottom:4px;">考試高分版（IELTS 8.0）</div>
+                <div lang="en">${allowMark(m.c1Model)}</div>
+                ${m.c1Note ? `<div class="muted" style="margin-top:6px;font-size:12.5px;"><span class="emoji-hide">✨ </span><strong>加分關鍵：</strong>${esc(m.c1Note)}</div>` : ""}
+              </div>
             </div>
-            <div class="model-box c1">
-              <div style="font-weight:700;color:var(--emerald);margin-bottom:4px;">考試高分版（IELTS 8.0）</div>
-              <div lang="en">${allowMark(m.c1Model)}</div>
-              ${m.c1Note ? `<div class="muted" style="margin-top:6px;font-size:12.5px;"><span class="emoji-hide">✨ </span><strong>加分關鍵：</strong>${esc(m.c1Note)}</div>` : ""}
-            </div>
-          </div>
+          </details>
         `;
 
         const exArr = Array.isArray(m.examples) ? m.examples : [];
@@ -1866,22 +1971,33 @@ __JSON_DATA__
           ? "⏱ 1 分鐘筆記關鍵字（I-S-01）："
           : "🔑 回答提示詞：";
 
-        const ideaPromptsHtml = Array.isArray(m.ideaPrompts) && m.ideaPrompts.length ? `
-          <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:8px;">🧭 思路 3 格提示（先看提示自己開口，卡住再看範本）：</div>
-          <div class="mission-chips" style="margin-top:4px;">
-            ${m.ideaPrompts.map(ip => `<span class="chip"><b>${esc(ip.step || "")}</b>${ip.cue ? `：${esc(ip.cue)}` : ""}</span>`).join("")}
+        const beatsHtml = hasIdeas ? `
+          <div class="mission-beats">
+            ${m.ideaPrompts.map((ip, i) => `
+              <div class="mission-beat">
+                <div class="mission-beat-title">${esc(ip.step || `第 ${i + 1} 拍`)}</div>
+                ${ip.cue ? `<div class="mission-beat-cue">${esc(ip.cue)}</div>` : ""}
+                ${connsArr[i] ? `<div class="mission-beat-conn">起手：<code lang="en">${esc(connsArr[i])}</code></div>` : ""}
+              </div>
+            `).join("")}
           </div>
-        ` : "";
+          ${connsArr.length > m.ideaPrompts.length ? `<div class="mission-must-row"><span>補充起手：</span>${connsArr.slice(m.ideaPrompts.length).map(cn => `<span class="chip" lang="en">${esc(cn)}</span>`).join("")}</div>` : ""}
+        ` : (connsArr.length ? `
+          <div class="mission-must-row"><span>起手橋樑：</span>${connsArr.map(cn => `<span class="chip" lang="en">${esc(cn)}</span>`).join("")}</div>
+        ` : "");
 
-        const connectorsHtml = Array.isArray(m.connectors) && m.connectors.length ? `
-          <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:8px;">🔗 接句橋樑（講完上一句就接這組）：</div>
-          <div class="mission-chips" style="margin-top:4px;">
-            ${m.connectors.map(cn => `<span class="chip" lang="en">${esc(cn)}</span>`).join("")}
+        const mustHtml = mustArr.length ? `
+          <div class="mission-must-row">
+            <span>必用詞：</span>
+            ${mustArr.map(c => `<span class="chip" lang="en">${esc(c)}</span>`).join("")}
           </div>
         ` : "";
 
         const buyTimeHtml = m.buyTimeLine ? `
-          <div class="qa-sample-daily" style="margin:8px 0 6px;"><strong><span class="emoji-hide">🛟 </span>卡住救命緩衝句：</strong><span lang="en">${esc(m.buyTimeLine)}</span></div>
+          <details class="mission-rescue">
+            <summary>講到一半腦袋空白？點看救命緩衝句</summary>
+            <div class="mission-rescue-body" lang="en">${esc(m.buyTimeLine)}</div>
+          </details>
         ` : "";
 
         return `
@@ -1894,16 +2010,11 @@ __JSON_DATA__
               </div>
             </div>
             <p style="margin:6px 0 9px;font-size:13.8px;">${esc(m.scenario)}</p>
-            <div class="muted" style="font-size:12.2px;font-weight:600;">必用骨架／語塊：</div>
-            <div class="mission-chips">
-              ${(m.mustUse || []).map(c => `<span class="chip" lang="en">${esc(c)}</span>`).join("")}
-            </div>
             ${Array.isArray(m.prepKeywords) && m.prepKeywords.length ? `
-              <div class="muted" style="font-size:12.2px;font-weight:600;margin-top:6px;">${prepLabel}</div>
-              <div class="mission-chips">${m.prepKeywords.map(k => `<span class="chip" lang="en">${esc(k)}</span>`).join("")}</div>
+              <div class="mission-must-row"><span>${prepLabel}</span>${m.prepKeywords.map(k => `<span class="chip" lang="en">${esc(k)}</span>`).join("")}</div>
             ` : ""}
-            ${ideaPromptsHtml}
-            ${connectorsHtml}
+            ${beatsHtml}
+            ${mustHtml}
             ${buyTimeHtml}
             ${ladderHtml}
             ${examplesHtml}

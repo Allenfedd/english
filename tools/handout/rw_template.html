@@ -641,9 +641,9 @@ html[data-theme="dark"] mark,html[data-theme="dark"] .hl-w{color:var(--amber)}
 .xo-row + .xo-row,.g-detail-item + .g-detail-item{border-top:1px dashed var(--line)}
 
 /* 橫線表格 */
-.dash-table,table.clean-table{border-left:0;border-right:0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);border-radius:0;background:transparent}
-.dash-table td,table.clean-table td{border-right:0;border-bottom:1px dashed var(--line)}
-.dash-table tr:last-child td,table.clean-table tr:last-child td{border-bottom:0}
+.dash-table,table.clean-table,.g-contrast-wrap{border-left:0;border-right:0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);border-radius:0;background:transparent}
+.dash-table td,table.clean-table td,.g-contrast-tbl td{border-right:0;border-bottom:1px dashed var(--line)}
+.dash-table tr:last-child td,table.clean-table tr:last-child td,.g-contrast-tbl tr:last-child td{border-bottom:0}
 
 /* 黏頂工具列（不透明底＋極淡陰影，避免紙框邊緣漏字）＋ Aa 外觀選單 */
 nav.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 12px -6px rgba(0,0,0,.35);padding:9px 2px}
