@@ -35,10 +35,11 @@
       "tier": "★必學",
       "level": "Lv.2 · 職場溝通語感",
       "formula": "[I] + V-ed ... — glad I did ｜ Fair call on ...",
-      "core": "在熟悉的同事 Email 或口語協作中，母語者會自然省略句首主詞（I）、重複動詞（用 do/did 代替），並使用 Fair call / Problem is 等簡短話語標記加速切換重點。",
+      "core": "在熟悉的同事 Email 或口語協作中，母語者會自然省略<strong>句首主詞（I）與重複動詞</strong>，並搭配 <code>Fair call / Problem is</code> 等<strong>簡短話語標記</strong>加速切換重點。",
       "coreBullets": [
-        "句首主詞省略（口語／內部訊息）：如 Caught your memo before the press briefing.",
-        "話語標記切入重點：如 Fair call on the festival crowd... / Problem is, the seals arrive on January 18."
+        "<b>└ 句首主詞省略</b>：<code>[I] + V-ed ...</code> → <i>Saw your note—thanks for the heads-up.</i>",
+        "<b>└ 代動詞呼應</b>：<code>— glad I did / hope you can</code> → <i>Caught the early train—glad I did.</i>",
+        "<b>└ 話語標記切重點</b>：<code>Fair call on ... / Problem is, S + V</code> → <i>Fair call on the crowd—problem is, gates close at ten.</i>"
       ],
       "whenToUse": "僅用於同事間內部信件、Slack/Teams 或口語對話；正式公告與法律合約須維持完整主詞與動詞。",
       "formulas": [
@@ -46,6 +47,38 @@
         "Fair call on + N — we definitely don't want...",
         "Problem is, S + V."
       ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "句首主詞省略（內部訊息）",
+          "punct": "[I] + V-ed ... — glad I did",
+          "how": "在上下文清楚的一對一對話裡省去 I，並用 did 回指前面的一般動詞。",
+          "en": "<mark>Caught your memo</mark> before the briefing—<mark>glad I did</mark>.",
+          "note": "切勿用在對外官方聲明或合約書面。"
+        },
+        {
+          "label": "形式 2",
+          "title": "話語標記轉折（口語／協作）",
+          "punct": "Fair call on + N / Problem is, S + V",
+          "how": "先用短標記承認對方觀點，再用 Problem is 直接帶出限制條件。",
+          "en": "<mark>Fair call</mark> on the crowd—<mark>problem is</mark>, the seals arrive on January 18.",
+          "note": "比直接寫 I disagree because... 更有效率且自然。"
+        }
+      ],
+      "contrast": {
+        "title": "內部口語省略 vs 正式書面完整句",
+        "colA": "內部協作 / 口語",
+        "colB": "正式公告 / 合約（必補主詞）",
+        "rows": [
+          { "item": "句首主詞", "a": "Caught your memo.", "b": "I have reviewed your memorandum." },
+          { "item": "動詞回指", "a": "— glad I did.", "b": "I am glad that I noticed it in time." },
+          { "item": "轉折標記", "a": "Problem is, delivery slipped.", "b": "However, the delivery schedule has shifted." }
+        ],
+        "pairs": [
+          { "label": "內部簡訊", "badge": "自然", "badgeTone": "good", "en": "Checked the quote—looks fair to me.", "note": "同事間一對一訊息，簡短俐落。" },
+          { "label": "對外公告", "badge": "必寫完整", "badgeTone": "warn", "en": "MetroGrid Transit has confirmed a partial closure.", "note": "對外資訊須保留完整主詞與動詞。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -82,6 +115,33 @@
           "blindspot": "前句核心動詞是一般動詞 caught（過去式），後面須用代動詞 did 呼應，不可誤用 be 動詞 was。"
         }
       ],
+      "detailChecks": [
+        {
+          "ref": "代動詞一致｜一般動詞 vs be 動詞",
+          "explain": "回指前面已經出現的動作時，一般動詞用 do / does / did，只有 be 動詞才用 am / is / was。",
+          "wrong": "Caught your email before the meeting—glad I was.",
+          "right": "Caught your email before the meeting—glad I did.",
+          "note": "前句核心動詞 caught 是一般動詞，須配 did。"
+        },
+        {
+          "ref": "標點防黏｜破折號後保持節奏",
+          "explain": "口語省略短句常搭配破折號（—）切開兩個想法，避免用逗號硬黏成兩個獨立子句。",
+          "wrong": "Fair call on the deadline, problem is, shipping takes two days.",
+          "right": "Fair call on the deadline—problem is, shipping takes two days.",
+          "note": "改用破折號或句號切開，視覺更清晰。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "多文件題先看誰在說話",
+        "readingDesc": "TOEIC Part 7 看到省略主詞的句子，通常是內部人員的即時訊息或便條，常藏著臨時變更與個人提醒。",
+        "readingEn": "<span class=\"g-dim\">Caught your memo before the briefing—</span>glad I did.",
+        "speakingTitle": "開會接話更俐落",
+        "speakingDesc": "同意同事但想補現實卡點時，直接說 Fair call on X, though the catch is... 就能自然切換。",
+        "formalLabel": "書面",
+        "formalEn": "We acknowledge your concern; however, parts are delayed.",
+        "casualLabel": "口語",
+        "casualEn": "Fair call—problem is, the parts are still delayed."
+      },
       "compareWith": "Document 3 Owen（Caught your memo... — glad I did.）、Maya（Fair call on... / Problem is...）。"
     },
     {
@@ -90,10 +150,11 @@
       "tier": "★必學",
       "level": "Lv.2 · 學術與報告骨幹",
       "formula": "What + S + V + is/was ... ｜ S + V + whether/that + S + V",
-      "core": "名詞子句能把一整句判斷或疑問打包成單數名詞，放在主詞、受詞或主詞補語位置，讓報告與演講邏輯更集中。",
+      "core": "名詞子句能把一整句判斷或疑問打包成<strong>「單數名詞」</strong>，放在主詞、受詞或補語位置，讓報告與演講邏輯<strong>高度集中</strong>。",
       "coreBullets": [
-        "what 子句（打包「…的事情」當單數主詞）：例：What researchers rarely predicted was how sharply meeting loads would climb.",
-        "whether 子句（表達「是否」，正式語域優先於 if）：例：The crucial question is whether organizations can preserve autonomy."
+        "<b>└ what 子句（主詞焦點）</b>：<code>What + S + V + is/was ...</code> → <i>What helped most was the clear timeline.</i>",
+        "<b>└ whether 子句（表達是否）</b>：<code>... whether + S + V</code> → <i>We need to confirm whether the gate is sealed.</i>",
+        "<b>└ that 子句（陳述事實）</b>：<code>S + confirm / note + that + S + V</code> → <i>The memo notes that crews arrive Monday.</i>"
       ],
       "whenToUse": "講座點出反直覺發現、報告陳述確認事實，或提出兩難問題時。",
       "formulas": [
@@ -101,6 +162,38 @@
         "The crucial question is whether + S + V.",
         "S + confirms / notes + that + S + V."
       ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "what 子句當單數主詞（強調焦點）",
+          "punct": "What + S + V + is / was ...",
+          "how": "把「最讓人意外的事」打包放句首，後方一律配單數動詞 is / was。",
+          "en": "<mark>What surprised me most was</mark> how quickly the line moved.",
+          "note": "即使後面補語是複數名詞，主詞 what 子句本身仍視為單數。"
+        },
+        {
+          "label": "形式 2",
+          "title": "whether 子句（正式語域優先）",
+          "punct": "The question is whether + S + V",
+          "how": "在主詞位置、介係詞後或搭配 or not 時，一律用 whether 而非 if。",
+          "en": "The crucial question is <mark>whether organizations can preserve</mark> autonomy.",
+          "note": "正式報告與雅思寫作中，whether 幾乎總是優於 if。"
+        }
+      ],
+      "contrast": {
+        "title": "that vs what vs whether 選詞速查",
+        "colA": "引導詞",
+        "colB": "子句完整性與語意功能",
+        "rows": [
+          { "item": "that", "a": "後方句子完整", "b": "陳述確定事實，僅作連接符號不具實質意義" },
+          { "item": "what", "a": "後方缺主詞或受詞", "b": "等於「the thing(s) that」，整條子句視為單數名詞" },
+          { "item": "whether", "a": "後方句子完整（表是否）", "b": "表達不確定與二選一；正式寫作、句首、介係詞後首選" }
+        ],
+        "pairs": [
+          { "label": "確定事實", "badge": "that", "badgeTone": "good", "en": "The audit confirms that every pump passed.", "note": "every pump passed 結構已完整，用 that。" },
+          { "label": "打包焦點", "badge": "what", "badgeTone": "good", "en": "What worried engineers was the sub-slab leak.", "note": "worried 缺受詞／主詞焦點，用 what。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -137,6 +230,33 @@
           "blindspot": "is 後面要接完整疑問子句時，必須補上 whether（不可直接把兩個子句黏在一起）。"
         }
       ],
+      "detailChecks": [
+        {
+          "ref": "選詞｜whether vs if 的正式邊界",
+          "explain": "位於句首主詞、be 動詞補語或介係詞後方表達「是否」時，一律用 whether，不可用 if。",
+          "wrong": "The main issue is if the crew can finish before dark.",
+          "right": "The main issue is whether the crew can finish before dark.",
+          "note": "be 動詞後的名詞子句不可用 if 引導。"
+        },
+        {
+          "ref": "去重複｜what 不可再加先行詞",
+          "explain": "what 本身已包含「那件事（the thing that）」，前面不可再多寫名詞 the thing。",
+          "wrong": "The thing what bothered riders was the missing sign.",
+          "right": "What bothered riders was the missing sign.",
+          "note": "保留 what，或改寫成 the thing that。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "長句先找 what 子句的動詞",
+        "readingDesc": "看到句首 What... 時，往後掃到真正的 is / was，前面整串就是一個打包好的主詞。",
+        "readingEn": "What researchers rarely predicted <span class=\"g-dim\">was how sharply meeting loads would climb</span>.",
+        "speakingTitle": "開頭製造焦點",
+        "speakingDesc": "表達看法時先丟 What matters most is... 能幫聽眾一秒抓住你的核心結論。",
+        "formalLabel": "書面",
+        "formalEn": "The key concern is whether funding will persist.",
+        "casualLabel": "口語",
+        "casualEn": "What matters is whether we have enough time."
+      },
       "compareWith": "週末長獨白 s1（What researchers rarely predicted was...）、s2（whether everyone is working...）、s5（whether organizations can preserve...）。"
     },
     {
@@ -145,16 +265,50 @@
       "tier": "☆加分",
       "level": "Lv.3 · 長難句縫合器",
       "formula": "N, which + V ｜ [時間], when + S + V",
-      "core": "非限定關係子句透過逗號補充已知特定名詞或時間點的額外資訊，拿掉不影響主句指涉對象，常見於合約條款與工程備忘錄。",
+      "core": "非限定關係子句透過逗號補充<strong>已知特定名詞或時間點</strong>的額外資訊，拿掉<strong>不影響主句指涉對象</strong>，常見於合約條款與工程備忘錄。",
       "coreBullets": [
-        "逗號 + which（補充前項事實或名詞特性，禁改用 that）：例：Exit A, which features a temporary ramp.",
-        "逗號 + when（補充特定季節或活動檔期的狀況）：例：postponing it until autumn, when mobilization costs would climb."
+        "<b>└ 非限定補物／事</b>：<code>N, which + V</code> → <i>Exit A, which features a ramp, stays open.</i>（逗號後禁 that）",
+        "<b>└ 非限定補時間</b>：<code>[時間], when + S + V</code> → <i>Avoid autumn, when shipping fees climb.</i>",
+        "<b>└ 補充整句後果</b>：<code>S + V, which + V</code> → <i>Alerts trigger delays, which extend the deadline.</i>"
       ],
       "whenToUse": "補充設施功能、合約免責後果，或解釋特定時間點的額外成本時。",
       "formulas": [
         "N, which + V（逗號後禁用 that）",
-        "N / [時間], when + S + V"
+        "N / [時間], when + S + V",
+        "S + V, which + V（補充整句後果）"
       ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "逗號 + which（補充名詞或整句後果）",
+          "punct": "N / 子句, which + V",
+          "how": "補充已知設備特色或某項決定造成的自動後果，逗號後嚴禁用 that。",
+          "en": "Storm alerts trigger stand-downs, <mark>which automatically extend</mark> the completion date.",
+          "note": "which 在此可指涉前面的名詞或整件事。"
+        },
+        {
+          "label": "形式 2",
+          "title": "逗號 + when（補充特定檔期／季節）",
+          "punct": "[時間], when + S + V",
+          "how": "交代某個已知時段（weekend / autumn）會發生什麼額外狀況。",
+          "en": "Avoid postponing work until autumn, <mark>when mobilization costs</mark> climb sharply.",
+          "note": "when 後方必須是完整子句（含主詞與動詞）。"
+        }
+      ],
+      "contrast": {
+        "title": "which vs when vs that 選詞速查",
+        "colA": "關係詞",
+        "colB": "先行詞角色與逗號限制",
+        "rows": [
+          { "item": ", which", "a": "物 / 整件事", "b": "非限定補充，有逗號時禁用 that" },
+          { "item": ", when", "a": "時間名詞 / 檔期", "b": "相當於 in/on which，後方須接完整子句" },
+          { "item": "that", "a": "人 / 物", "b": "僅限「限定修飾」（無逗號），不可放逗號後" }
+        ],
+        "pairs": [
+          { "label": "補整件事", "badge": "which", "badgeTone": "good", "en": "The tunnel closed early, which rerouted buses.", "note": "which 補充前面「封閉隧道」整件事。" },
+          { "label": "補時間檔期", "badge": "when", "badgeTone": "good", "en": "We avoid July, when typhoon alerts peak.", "note": "先行詞是時間 July，接完整子句。" }
+        ]
+      },
       "extraExamples": [
         {
           "scene": "日常",
@@ -182,8 +336,42 @@
           "wrong": "Passengers should use Exit A, that features a temporary ramp.",
           "right": "Passengers should use Exit A, which features a temporary ramp.",
           "blindspot": "非限定關係子句（有逗號隔開）嚴禁使用 that，指物須換成 which。"
+        },
+        {
+          "tag": "時間先行詞誤用 which",
+          "ref": "逗號 + when",
+          "wrong": "Avoid scheduling tests in July, which train traffic peaks.",
+          "right": "Avoid scheduling tests in July, when train traffic peaks.",
+          "blindspot": "後方 train traffic peaks 已是完整子句，時間名詞 July 後面須用關係副詞 when（或 in which）。"
         }
       ],
+      "detailChecks": [
+        {
+          "ref": "去贅詞｜when 子句不可留 then",
+          "explain": "關係副詞 when 已包含「在那個時候」，子句內不可再重複寫 then。",
+          "wrong": "Avoid autumn, when mobilization costs climb sharply then.",
+          "right": "Avoid autumn, when mobilization costs climb sharply.",
+          "note": "刪去多餘的 then。"
+        },
+        {
+          "ref": "主謂一致｜which 指涉對象決定單複數",
+          "explain": "which 代替單數名詞或「整件事」時，動詞須用單數；代替複數名詞（如 stand-downs）時才用複數動詞。",
+          "wrong": "The gate failed twice, which force a manual check.",
+          "right": "The gate failed twice, which forces a manual check.",
+          "note": "此處 which 指涉「閘門兩度失效這件事」，動詞用單數 forces。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "合約條款先切逗號",
+        "readingDesc": "看到 , which / , when 時先把它當括號補充資訊，確認主句權利義務後再讀條件。",
+        "readingEn": "Use Exit A<span class=\"g-dim\">, which features a temporary ramp</span>, during Phase 1.",
+        "speakingTitle": "口說自然加碼補充",
+        "speakingDesc": "說完時間或方案後順手補一句 , when costs are lower，聽起來更有條理。",
+        "formalLabel": "書面",
+        "formalEn": "Phase 2 starts in autumn, when demand stabilizes.",
+        "casualLabel": "口語",
+        "casualEn": "Let's wait till fall, when things calm down."
+      },
       "compareWith": "Document 1（Exit A, which features...）、Document 2（stand-downs, which automatically extend...）、Document 3（festival weekend, when trains run...）。"
     }
   ],
@@ -207,8 +395,8 @@
             {
               "word": "partition",
               "diff_zh": "bulkhead 是工程與船舶中用來擋水防火的厚重密封隔牆；partition 則是一般室內用來區隔空間的輕隔間。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Install a watertight partition to block floodwater from the substation.",
+              "right_en": "Install a watertight bulkhead to block floodwater from the substation."
             }
           ]
         },
@@ -228,8 +416,8 @@
             {
               "word": "leak",
               "diff_zh": "leak 指液體或氣體從破口進出（例如 The roof is leaking）；intrusion 則強調外部水氣或異物『侵入』受保護的空間或設備。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "One water leak into the control room could short out three stations.",
+              "right_en": "One water intrusion into the control room could disable three stations."
             }
           ]
         },
@@ -249,8 +437,8 @@
             {
               "word": "temporary",
               "diff_zh": "auxiliary 指功能上的『輔助／備援』系統（常長期存在）；temporary 指時間上『暫時的、過渡性的』設施。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "The temporary power unit permanently backs up the main drainage pumps.",
+              "right_en": "The auxiliary power unit backs up the main drainage pumps."
             }
           ]
         },
@@ -270,8 +458,8 @@
             {
               "word": "transportation",
               "diff_zh": "mobilization 專指調集人員、設備與資源進場開工的整體啟動；transportation 僅指單純運送人或貨物。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Delaying Phase 1 will raise site transportation costs by twenty percent.",
+              "right_en": "Delaying Phase 1 will raise mobilization costs by twenty percent."
             }
           ]
         }
@@ -304,8 +492,8 @@
             {
               "word": "conflicts",
               "diff_zh": "silos 指部門間資訊封閉、不交流（未必吵架）；conflicts 則是明確的意見衝突或對立。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Separate Slack channels deepened departmental conflicts even though teams stayed polite.",
+              "right_en": "Separate Slack channels deepened departmental silos even though teams stayed polite."
             }
           ]
         },
@@ -325,8 +513,8 @@
             {
               "word": "freedom",
               "diff_zh": "autonomy 偏職場或制度賦予的專業自主權；freedom 則是更廣泛的自由概念。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Managers should protect team freedom over how they schedule deep work.",
+              "right_en": "Managers should protect team autonomy over how they schedule deep work."
             }
           ]
         }
