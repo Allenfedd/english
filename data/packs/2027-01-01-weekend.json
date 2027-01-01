@@ -150,7 +150,7 @@
                 {
                   "id": "L1Q4",
                   "type": "mcq",
-                  "prompt": "Why do digital chat tools often fail to solve cross-department friction?",
+                  "prompt": "Why do digital chat tools often fail to ease cross-department friction?",
                   "options": [
                     "They delete all project files every twenty-four hours.",
                     "Employees tend to stay inside their own team channels, reinforcing silos.",
@@ -289,7 +289,7 @@
       "weekReviewWords": [],
       "passages": [
         {
-          "label": "Document 1: Transit Operations Notice (Posted January 2, 2027)",
+          "label": "Document 1: Transit Operations Notice (Posted January 1, 2027)",
           "paragraphs": [
             "Beginning Monday, January 11, MetroGrid Transit will suspend late-night service at Harborline Station between 11:30 PM and 4:30 AM for eight weeks to complete flood-resilience upgrades. Crews will raise three street-level ventilation shafts to 60 centimeters above the revised 200-year flood mark and install automated steel barriers at both south concourse entrances. These improvements follow heavy coastal storms last summer that briefly forced manual sandbagging along the lower fare hall and highlighted how vulnerable older drainage inlets can be during high tide.",
             "During overnight work windows, shuttle buses will run every twelve minutes between Harborline, Central Pier, and Market Square, departing from clearly marked blue bays outside each plaza. Daytime trains will operate on normal schedules, though Exit B will remain closed to pedestrians while concrete curing takes place and heavy lifting frames stay staged on the sidewalk. Passengers needing step-free access should use Exit A, which features a temporary ramp, widened turnstiles, and bilingual directional signage, with station ambassadors on duty during morning and evening peak hours."
@@ -305,8 +305,8 @@
         {
           "label": "Document 3: Internal Email Thread — Dispatch & Facilities",
           "paragraphs": [
-            "From: Owen Patel (Operations Dispatch) | To: Maya Chen | Sent: January 5, 2027, 8:40 AM. Caught your memo before the press briefing—glad I did. Pushing Phase 1 out by ten working days overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM and nightly ridership usually doubles along the waterfront loop. Any chance the bulkhead work starts on January 25 instead, right after the vendor delivers the waterproof seals? Holding off two weeks would keep our downtown timetable intact for visitors.",
-            "From: Maya Chen | To: Owen Patel | Sent: January 5, 2027, 9:15 AM. Fair call on the festival crowd—we definitely don't want shuttles choking the riverfront or riders queuing in the cold. Problem is, the seals are already cleared to arrive on January 18, and our pouring crew is only booked through late March before moving to the Northbridge rail depot. Better to lock the bulkhead into Phase 1 now, keep Exit A fully staffed on festival nights, and run express bypass trains through Harborline if the schedule slips past week eight."
+            "From: Owen Patel (Operations Dispatch) | To: Maya Chen | Sent: January 5, 2027, 8:40 AM. Caught your memo before the press briefing—glad I did. Pushing Phase 1 out by ten working days overlaps with the Harbor Jazz Festival opening weekend, when trains run until 1:00 AM and nightly ridership usually doubles along the waterfront loop. Any chance we hold the bulkhead work until after the festival? Separating the two phases would keep our downtown timetable intact for visitors.",
+            "From: Maya Chen | To: Owen Patel | Sent: January 5, 2027, 9:15 AM. Fair call on the festival crowd—we definitely don't want shuttles choking the riverfront or riders queuing in the cold. Problem is, the seals are already cleared to arrive on January 18, and our pouring crew is only booked through late March before moving to the Northbridge rail depot. Better to lock the bulkhead into Phase 1 now, keep Exit A fully staffed on festival nights, and run express bypass trains through Harborline if the schedule slips past week ten."
           ]
         }
       ],
@@ -472,7 +472,7 @@
         {
           "id": "Q5",
           "type": "multi_passage",
-          "prompt": "Why does Owen Patel ask whether the bulkhead work can wait until January 25?",
+          "prompt": "Why does Owen Patel ask whether the bulkhead work can wait until after the festival?",
           "options": [
             "Waterproof seals are delayed until February 15.",
             "The city cancels all bus routes during January.",
@@ -518,7 +518,7 @@
         {
           "id": "Q6",
           "type": "mcq",
-          "prompt": "Why does Maya decline to push the bulkhead start date to January 25?",
+          "prompt": "What prevents Maya from postponing the bulkhead installation?",
           "options": [
             "Exit A is closed permanently until autumn.",
             "No express bypass trains exist on the network.",

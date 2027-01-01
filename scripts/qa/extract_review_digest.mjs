@@ -56,7 +56,7 @@ export function extractReviewDigest(data) {
         ? {
             documents: r.documents.map(d => ({
               label: d.label || '',
-              text: (d.paragraphs || []).map(p => (p.sentences || []).map(s => Array.isArray(s.chunks) ? s.chunks.join(' ') : (s.en || '')).join(' ')).join(' ')
+              text: (d.paragraphs || []).map(p => (p.sentences || []).map(s => Array.isArray(s.chunks) ? s.chunks.join(' ') : (s.en || '')).join(' ')).join('\n\n')
             }))
           }
         : {

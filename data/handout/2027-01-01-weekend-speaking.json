@@ -109,7 +109,7 @@
           "phonetic": "alternating /ˈɔːltərneɪtɪŋ/ ｜ fragmented /fræɡˈmentɪd/",
           "zh": "學者稱這種負擔為「協作稅」：排班不同步讓主管不放心只看文字，改排即時進度會，導致一般知識工作者每年損失逾一百小時在零碎會議裡。",
           "tutorPoint": "本段直接藏有 L1Q1（tax）與 L1Q2（hundred hours）兩題填空答案。",
-          "avoid": "✗ Managers confirm everyone works same timeline.（缺了介係詞片語 on the；確認「是否」可用 whether，但 confirm 後也可直接接 that 子句） → ✓ Managers confirm whether everyone is working from the same timeline.",
+          "avoid": "✗ Managers confirm everyone works same timeline.（缺了介係詞與冠詞 from the，亦可寫 on the；確認「是否」可用 whether，但 confirm 後也可直接接 that 子句） → ✓ Managers confirm whether everyone is working from the same timeline.",
           "toneNote": "唸到專有名詞 **COLLABORATION TAX** 與數字 **ONE HUNDRED** 時稍微放慢加重。"
         },
         {
@@ -399,7 +399,7 @@
       },
       {
         "source": "週末長獨白",
-        "q": "Why do digital chat tools often fail to solve cross-department friction?",
+        "q": "Why do digital chat tools often fail to ease cross-department friction?",
         "options": [
           "They delete all project files every twenty-four hours.",
           "Employees tend to stay inside their own team channels, reinforcing silos.",

@@ -348,7 +348,7 @@
       "structureFormula": "Doc 1 營運公告（基準工期） → Doc 2 工程風險與追加預算 → Doc 3 音樂節衝突與排程取捨",
       "documents": [
         {
-          "label": "Document 1: Transit Operations Notice (Posted January 2, 2027)",
+          "label": "Document 1: Transit Operations Notice (Posted January 1, 2027)",
           "paragraphs": [
             {
               "p_id": "d1p1",
@@ -398,21 +398,21 @@
           "paragraphs": [
             {
               "p_id": "d3p1",
-              "zh": "寄件人：調度主管 Owen Patel｜收件人：Maya Chen｜2027 年 1 月 5 日上午 8:40。記者會前看到你的備忘錄了——還好有看到。第一期若順延 10 個工作天，剛好會撞上港灣爵士音樂節開幕週末，屆時列車會延長營運到凌晨一點，而且河濱環線的夜間運量通常會翻倍。隔艙工程有沒有可能改到 1 月 25 日（廠商送達防水密封件之後）再動工？延後兩週能保住市中心遊客的時刻表。",
+              "zh": "寄件人：調度主管 Owen Patel｜收件人：Maya Chen｜2027 年 1 月 5 日上午 8:40。記者會前看到你的備忘錄了——還好有看到。第一期若順延 10 個工作天，剛好會撞上港灣爵士音樂節開幕週末，屆時列車會營運到凌晨一點，而且河濱環線的夜間運量通常會翻倍。隔艙工程有沒有可能先留到音樂節結束後再動工？把兩階段分開做能保住市中心遊客的時刻表。",
               "sentences": [
                 { "chunks": ["Caught your memo before the press briefing—", "glad I did."], "core_idx": [0] },
                 { "chunks": ["Pushing Phase 1 out by ten working days", "overlaps with the Harbor Jazz Festival opening weekend,", "when trains run until 1:00 AM", "and nightly ridership usually doubles along the waterfront loop."], "core_idx": [0, 1] },
-                { "chunks": ["Any chance the bulkhead work starts on January 25 instead,", "right after the vendor delivers the waterproof seals?"], "core_idx": [0] },
-                { "chunks": ["Holding off two weeks", "would keep our downtown timetable intact for visitors."], "core_idx": [0, 1] }
+                { "chunks": ["Any chance we hold the bulkhead work", "until after the festival?"], "core_idx": [0] },
+                { "chunks": ["Separating the two phases", "would keep our downtown timetable intact for visitors."], "core_idx": [0, 1] }
               ]
             },
             {
               "p_id": "d3p2",
-              "zh": "寄件人：Maya Chen｜收件人：Owen Patel｜2027 年 1 月 5 日上午 9:15。音樂節人潮你顧慮得沒錯——我們肯定不希望接駁車把河濱路段塞爆，也不想讓乘客在寒風裡排隊。問題是，密封件早就排定 1 月 18 日到貨，而我們的灌漿班組只排到三月底，之後要調去 Northbridge 鐵路機廠。還是現在就把隔艙鎖定進第一期，音樂節當晚讓 A 出口人力全開，若進度超過八週就加開 Harborline 過站不停列車比較穩妥。",
+              "zh": "寄件人：Maya Chen｜收件人：Owen Patel｜2027 年 1 月 5 日上午 9:15。音樂節人潮你顧慮得沒錯——我們肯定不希望接駁車把河濱路段塞爆，也不想讓乘客在寒風裡排隊。問題是，密封件早就排定 1 月 18 日到貨，而我們的灌漿班組只排到三月底，之後要調去 Northbridge 鐵路機廠。還是現在就把隔艙鎖定進第一期，音樂節當晚讓 A 出口人力全開，若進度超過第十週就加開 Harborline 過站不停列車比較穩妥。",
               "sentences": [
                 { "chunks": ["Fair call on the festival crowd—", "we definitely don't want shuttles choking the riverfront", "or riders queuing in the cold."], "core_idx": [1] },
                 { "chunks": ["Problem is, the seals are already cleared to arrive on January 18,", "and our pouring crew is only booked through late March", "before moving to the Northbridge rail depot."], "core_idx": [1] },
-                { "chunks": ["Better to lock the bulkhead into Phase 1 now,", "keep Exit A fully staffed on festival nights,", "and run express bypass trains through Harborline if the schedule slips past week eight."], "core_idx": [0] }
+                { "chunks": ["Better to lock the bulkhead into Phase 1 now,", "keep Exit A fully staffed on festival nights,", "and run express bypass trains through Harborline if the schedule slips past week ten."], "core_idx": [0] }
               ]
             }
           ]
@@ -475,8 +475,8 @@
           ],
           "avoidPair": {
             "tag": "recommend 接不定詞錯誤",
-            "wrong": "We recommend to bundle the bulkhead into Phase 1.",
-            "right": "We recommend bundling the bulkhead into Phase 1.",
+            "wrong": "We recommend to build a watertight bulkhead in Phase 1.",
+            "right": "We recommend building a watertight bulkhead in Phase 1.",
             "note": "recommend 後直接接 V-ing，不可接 to + V。"
           },
           "examples": [
@@ -555,7 +555,7 @@
             "tag": "want 受詞補語錯誤",
             "wrong": "We don't want shuttles choke the riverfront.",
             "right": "We don't want shuttles choking the riverfront.",
-            "note": "want + 受詞後不可直接接原形動詞，須用 V-ing 或 to + V。"
+            "note": "want + 受詞不可直接接原形：to + V 表一般期望動作；V-ing 多強調持續畫面（常見於否定句 don't want...），兩者不可任意互換。"
           },
           "examples": [
             {
@@ -590,7 +590,7 @@
         "starter": "Although delaying work helps [短期好處], keeping the schedule prevents [長期風險].",
         "dailySample": "I'd keep the crew working if delaying costs way more money. Just add more staff and signs for the festival crowd.",
         "examSample": "Although delaying upgrades avoids <mark>short-term congestion</mark>, pushing critical flood-resilience work past crew availability <mark>exposes the network to cascading failure</mark> during extreme weather.",
-        "avoid": "避免直譯 I think the transit operator should not make people angry during the festival.（改用 short-term congestion 與 cascading failure 說明取捨；原句若寫 on festival 為介係詞與冠詞錯誤）"
+        "avoid": "避免直譯 I think the transit operator should not make people angry during the festival.（改用 short-term congestion 與 cascading failure 說明取捨）"
       }
     }
   ],
@@ -682,7 +682,7 @@
             "explain": "跨篇計算：$2.15M - $1.8M = $350,000。"
           },
           {
-            "q": "Why does Owen Patel ask whether the bulkhead work can wait until January 25?",
+            "q": "Why does Owen Patel ask whether the bulkhead work can wait until after the festival?",
             "options": [
               "Waterproof seals are delayed until February 15.",
               "The city cancels all bus routes during January.",
@@ -694,7 +694,7 @@
             "explain": "同義改寫：overlaps with → coincides with。"
           },
           {
-            "q": "Why does Maya decline to push the bulkhead start date to January 25?",
+            "q": "What prevents Maya from postponing the bulkhead installation?",
             "options": [
               "Exit A is closed permanently until autumn.",
               "No express bypass trains exist on the network.",
