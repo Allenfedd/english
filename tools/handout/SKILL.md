@@ -52,7 +52,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - **嚴禁在英文例句內夾雜中文括號註解**（如 `I took a fare (車資)`）；所有中文說明一律獨立放於 `zh`、`note`、`tip`、`blindspot` 等中文欄位，確保 MS Edge 朗讀英文句不卡頓。
 7.  **週末深讀包（`YYYY-MM-DD-weekend.json`）自動識別模式**：
       - 當偵測到原始 JSON 含 `_examLong: true` 或 `longReadings` / `longListenings` 時自動切換為週末深讀模式：
-        - **Turn 1（讀寫）**：支援多文件長篇閱讀（`reading[].documents: [{ label, paragraphs }]`）、`MATCH_HEADING` 段落標題配對、跨篇雙證據題（`evidenceRefs`）與刊頭 `reviewWordsBanner`（取自 `weekReviewWords`）。**`PART 01 grammar` 須收齊 `W_READ` 與 `W_LISTEN` 兩篇的目標文法節點，並補入 1 個原文高頻結構（建議共 2–3 個節點，不可只列單一節點）**。
+        - **Turn 1（讀寫）**：支援多文件長篇閱讀（`reading[].documents: [{ label, paragraphs }]`）、`MATCH_HEADING` 段落標題配對與跨篇雙證據題（`evidenceRefs`）。**`PART 01 grammar` 須收齊 `W_READ` 與 `W_LISTEN` 兩篇的目標文法節點，並補入 1 個原文高頻結構（建議共 2–3 個節點，不可只列單一節點）**。平日與週末共用同一套核心契約，只有輸入形態（短篇 vs. 多文件長篇）分流。
         - **Turn 2（口說）**：支援多組長聽力與 IELTS Section 4 單人長獨白（於該篇 `scripts[]` 設 `isMonologue: true`，不硬套 A/B 角色，逐段保留轉折訊號詞 `signpost` 與 `tutorPoint`）。
 8.  **用語質感與符號分工（耐讀度規範）**：
       - **去 AI 誇飾味**：少用「超道地」「一秒看懂」「瞬間拉升」「極為俐落」等空泛形容詞，改用冷靜具體的家教語氣（例如「語氣比 confirm 柔和」「常見於財經評論」「避免逗號黏連」）。
@@ -70,7 +70,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
   - `date`: 從原始 JSON 抓取（如 `"2026-12-23"`）
   - `target`: `"TOEIC 900+ / IELTS 8.0"`
   - `intro`: 簡述本日定位（支援家教導讀、視讀斷句、遮罩複習與 NotebookLM 週考）
-  - `reviewWordsBanner`（選填，v6.1+）：彙整原始 JSON 各模組 `review_hits`（或週末 `weekReviewWords`）的「今日螺旋複習舊字列」字串陣列
+  - `reviewWordsBanner`（**已退場，新產講義勿再輸出**；模板僅為舊檔向下相容保留）
   - `topWeapons`（**固定輸出**）：3 組「今日 3 大必帶走讀寫武器」`[{ "label", "content", "tip" }]`
   - `dailyRoute`（**固定輸出**）：一句「今日 30 分鐘最低完成線」（避免不同批次講義版型飄移）
   - `strategyFocus`（來源教材含策略卡時必帶，選填）：`{ "cardId", "title", "coreRule", "timeBudgetSec" }`
@@ -85,12 +85,12 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
     - `coreBullets`: 2–4 點子結構區分（選填陣列）。**遇到多搭配節點（如 `G01` 受詞補語、`G03` 完成式、`G26` 同位語）推薦用樹狀層級列清搭配與包含關係**（例如分開講 `受詞補語`〔位置／功能〕與 `分詞補語`〔用分詞 `V-ing / p.p.` 當補語〕時，須明寫兩者關係）；搭配對照例句優先選**天天用、常出現的日常高頻口語句**（不限制單字等級，以讀者一秒有畫面為準），不做無謂加長。
     - `whenToUse`: 具體使用時機
     - `formulas`: 2–3 個並列句型公式字串陣列（避免只寫死一種窄句型）。**三區對齊鐵律**：① `core` 定義須涵蓋 `coreBullets` 全部子類型；② 每條 `coreBullets` 須附完整短句（不可只丟孤立片語）；③ `formulas` 內舉例的動詞與片語須與上方例句一致，不臨時冒出新詞。
-  - **② 常見形式與標點**：`forms` 陣列（建議 2–3 項），每項含 `{ "label": "形式 1", "title", "punct", "how", "nouns"（選填常用搭配名詞陣列）, "en"（用 <mark> 標出重點）, "note" }`
+  - **② 常見形式與標點**（**高價值選填，平日週末同標準**）：`forms` 陣列（有明顯句型變化或標點差異時才填 2–3 項，避免硬湊），每項含 `{ "label": "形式 1", "title", "punct", "how", "nouns"（選填常用搭配名詞陣列）, "en"（用 <mark> 標出重點）, "note" }`
   - **③ 易混對比表**：`contrast` 物件（選填，但凡有容易混淆的結構強烈建議撰寫）：`{ "title", "colA", "colB", "rows": [{ "item", "a", "b" }], "pairs": [{ "label", "badge", "badgeTone": "good" | "warn", "en", "note" }] }`。**表格內維持精簡規則與短詞組（勿塞整句）；需要句子體感的項目，統一在 `pairs` 補 1–2 組（2–4 句短句）並列對照**。
   - **④ 分場景實戰例句**：`extraExamples`（**3 句**，依序 `日常` / `職場` / `學術`），採物件格式 `{ "scene", "plain"（選填：一般人原本會寫的碎短句，純英文）, "en"（升級版，必須用 <mark>...</mark> 標出文法結構）, "zh" }`
   - **⑤ 常見錯句對照**：`wrongRightPairs`（**至少 2 組**，推薦 3 組涵蓋核心陷阱），每組含 `{ "tag"（短錯誤標籤如 "逗號黏連"）, "ref"（如 "形式 1｜..."）, "wrong", "right", "blindspot" }`
-  - **⑥ 寫作細節檢查**：`detailChecks` 陣列（**優先逐形式對齊檢查，但嚴禁重複 ② 已講過的規則；若某形式真的沒有額外隱藏陷阱，就直接省略不硬湊**），每項含 `{ "ref", "explain", "wrong"（選填）, "right"（選填）, "note"（選填） }`
-  - **⑦ 讀說實戰補充（純吸收）**：`usageNotes` 物件：`{ "readingTitle", "readingDesc", "readingEn"（長句可包 <span class="g-dim">...</span> 示範先跳過）, "speakingTitle", "speakingDesc", "formalLabel", "formalEn", "casualLabel", "casualEn" }`
+  - **⑥ 寫作細節檢查**（**選填，平日週末同標準**）：`detailChecks` 陣列（**嚴禁重複 ② 或 ⑤ 已講過的規則；若沒有額外高頻陷阱，直接省略不硬湊**），每項含 `{ "ref", "explain", "wrong"（選填）, "right"（選填）, "note"（選填） }`
+  - **⑦ 讀說實戰補充（純吸收，選填，平日週末同標準）**：`usageNotes` 物件（只在閱讀掃讀或口說轉化有額外價值時填寫）：`{ "readingTitle", "readingDesc", "readingEn"（長句可包 <span class="g-dim">...</span> 示範先跳過）, "speakingTitle", "speakingDesc", "formalLabel", "formalEn", "casualLabel", "casualEn" }`
   - **本篇出處**：`compareWith`（標註今日精讀／精聽／短劇實例句；新版模板已改標為「本篇出處：」，不再冒充「易混對比」）
   - *（舊版向下相容保留欄位：`logic`、`whyNeed`、`whyImportant`、`blind`、`mnemonic` 可視需要留存或省略）*
 
@@ -109,7 +109,7 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
 
   - `id`, `title`, `meta`（4 行陣列）, `structureFormula`（不得照抄摘要）
   - `paragraphs`（平日短精讀）或 `documents`（週末多文件長篇 `[{ label, paragraphs: [...] }]`）：每段必填 `p_id`, `zh`（**逐句完整自然繁體中譯**；週末長篇 App 端僅存 1 句 `paragraphGistsZh`，講義生成端必須補齊完整自然繁中譯文）, `sentences`（完整保留原始 `chunks` 與 `core_idx`；週末長篇亦須切分 `sentences: [{ chunks: [...], core_idx: [...] }]` 以恢復「視讀斷句」開關，預設關閉）
-  - `blockerGloss`（週末長篇選填／建議 8–12 詞，只認不背・預設關閉）：陣列 `[{ "p": "p2", "word": "mediated", "pos": "v.", "cefr": "C1", "zh": "中介、促成連結", "why": "卡句：核心統計因果動詞" }]`。篩選兩原則：① 排除 A1–B1，鎖定 B2+/C1 學術／商務評論字；② **卡句測試**（決定該句邏輯、因果、態度翻轉的樞紐詞或易誤判熟詞僻義）。**去重規則**：已收錄於 `PART 02` 單字卡或 `reviewWordsBanner` 的字不重複放入 `blockerGloss`。
+  - `blockerGloss`（週末長篇選填／建議 8–12 詞，只認不背・預設關閉）：陣列 `[{ "p": "p2", "word": "mediated", "pos": "v.", "cefr": "C1", "zh": "中介、促成連結", "why": "卡句：核心統計因果動詞" }]`。篩選兩原則：① 排除 A1–B1，鎖定 B2+/C1 學術／商務評論字；② **卡句測試**（決定該句邏輯、因果、態度翻轉的樞紐詞或易誤判熟詞僻義）。**去重規則**：已收錄於 `PART 02` 單字卡的字不重複放入 `blockerGloss`。
   - `microXray`（週末長篇選填／建議 2–3 句，置於重型 X-Ray 正下方、直接展開無收合按鈕）：專門拆解「未進重型 `xray`、但最容易讀卡住」的長難句（嚴格排除 `xray` 已選句）。選句訊號：句長 > 30 字、雙破折號（—…—）或冒號插入、先行詞與關代分離、句首修飾語 > 15–20 字、省略關代、考題直接證據句。結構：`[{ "p_id": "p2", "tag": "破折號定義 ＋ Q1 證據句", "sentence": "原文完整長句", "trunk": "<b>核心主幹</b>", "layers": [{ "step": "Step 1｜...", "en": "...", "note": "..." }], "tutorNote": "💡 家教帶讀心法：...", "zh": "完整自然白話翻譯" }]`。
     - **輕量文法連結規範**：不新增獨立文法說明欄位、公式或例句，也不重寫 `PART 01` 規則；僅透過 ① `tag`（用 `＋` 串接簡短結構名稱與考點用途，只寫名詞短標籤）與 ② `tutorNote`（若踩到當日 `PART 01` 已教節點，僅順手加短括號如 `（同 G18 分詞結構）`，重點仍放在眼睛掃描技巧）。
   - **明確排除**：閱讀講義**不要加入**「段落與數據路標（`signpost` / `signpost-card`）」。
@@ -118,13 +118,13 @@ description: 當我上傳 APP 匯出的每日教材 JSON（dt_english_os_v6，�
       - `p_id`（選填建議）：對應段落代號（如 `"p1"` / `"p2"`），方便模板於該段正下方掛載或錨點跳轉至長難句解析
       - `trunk`: 主幹須保留關鍵受詞／對象（如 `gives people a break` 不可省略 `people`），確保句意完整通順
       - `blocks`: 意群區塊陣列，推薦使用角色標籤物件 `[{ "role": "主詞" | "動詞＋受詞" | "同位語" | "時間" | "後位修飾" | ..., "text": "...", "tone": "core" | "hl" | "muted" }]`（向下相容純字串陣列）。**巢狀結構防誤標鐵律**：當單一區塊「大結構包小結構」時，`role` 一律以外層**起手字詞**的真實語法角色命名，不可拿內層考點標籤蓋掉外層（例如 `racing to keep ... running` 須標為 `後位修飾｜內含 keep+O+OC`，不可整塊籠統標成 `分詞補語`），且**嚴禁在英文 `text` 內夾雜中文註解**（確保 MS Edge 朗讀順暢）
-      - `steps`: 升級對照**固定寫成 3 步**（`Step 1｜基礎句：...` → `Step 2｜進階句：...` → `Step 3｜高階完整版：...`），且 Step 2 與 Step 3 **必須用 `<mark>...</mark>` 反白該步新加或改寫的重點**
-      - `stepNotes`: **對應 3 步的改動明細陣列**（顯示在每一步正下方灰色副字），逐一寫明該步與前一步相比改了什麼結構、搭配或畫面感
+      - `steps`: **保留組數、瘦身單卡重複**——每篇至少挑 **1 組最值得學寫作的簽名句**寫完整 3 步升級對照（`Step 1｜基礎句：...` → `Step 2｜進階句：...` → `Step 3｜高階完整版：...`，且 Step 2 與 Step 3 **必須用 `<mark>...</mark>` 反白該步新加或改寫的重點**）；其餘 `xray` 卡可省略 `steps`/`stepNotes`，改以 `trunk` + `formula` + `blocks` + `avoidPair` + `examples` 快速掃讀，避免每張卡重複抄同一句。
+      - `stepNotes`: 有填 `steps` 時必填的對應改動明細陣列（顯示在每一步正下方灰色副字），逐一寫明該步與前一步相比改了什麼結構、搭配或畫面感
       - `upgradeSteps`: **選填**（若已由 `stepNotes` 寫清楚改動，精修版卡片可省略或只留 1–2 句不同角度的濃縮；舊版模板與既有驗收仍支援）
       - `wordOrderRestore`（選填，v6.1+ 有則必保留）：取自 `sentence_evolution.word_order_restore_zh` 的中英倒裝語序還原提示（精修版整合顯示於「① 視讀拆解」底部）
       - `logic`: **選填**（精修版卡片不再重複渲染 `stepNotes` 已講過的概念）
       - `avoidPair`: **推薦新版紅綠對照** `{ "tag": "逗號黏連" | ..., "wrong": "...", "right": "...", "note": "簡短結構提醒" }`（取代大段純文字 `avoid`；舊 JSON 仍向下相容 `avoid` / `blind`）
-      - `examples`: **2 句「延伸仿寫」**（1 句原文仿寫＋1 句跨場景日常／職場／學術補充），採物件格式 `{ "tag": "原文仿寫" | "補充｜職場/學術/日常", "en": "...（**只反白 <mark>核心骨架</mark>，嚴禁反白整句**）...", "zh": "自然繁中譯文", "tip"（選填，避免萬用罐頭句） }`
+      - `examples`: **1–2 句「延伸仿寫」**（至少 1 句高遷移仿寫，推薦日常或職場情境；避免為湊 2 句而套同模板），採物件格式 `{ "tag": "原文仿寫" | "補充｜職場/學術/日常", "en": "...（**只反白 <mark>核心骨架</mark>，嚴禁反白整句**）...", "zh": "自然繁中譯文", "tip"（選填，避免萬用罐頭句） }`
   - `recallDrills`（選填，v6.1+ 平日包有則必保留）：直接吸收 R2 `recall_drills` 3 題主動回想自測 `[{ prompt_zh, scaffold_en, answer_en, key_chunks }]`
   - `paraphrases`: 同義替換對照表（`source`, `target`, `note`）
   - `upgrades`: 語塊升級表（`plain`, `better`, `note`, `colloc`, `why`）
@@ -406,24 +406,28 @@ def run_rw_gate(
             re.sub(r"\s+", " ", str(x.get("sentence", "")).strip().lower())
             for x in r.get("xray", []) if isinstance(x, dict) and x.get("sentence")
         }
+        steps_count = 0
         for xi, x in enumerate(r.get("xray", []), 1):
             steps = x.get("steps", [])
-            if len(steps) != 3:
-                errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 的 steps 必須為 3 步")
-            else:
-                if "<mark>" not in steps[1] or "<mark>" not in steps[2]:
+            if steps:
+                steps_count += 1
+                if len(steps) != 3:
+                    errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 的 steps 若填寫必須為 3 步")
+                elif "<mark>" not in steps[1] or "<mark>" not in steps[2]:
                     errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 的 Step 2/3 缺少 <mark> 差異反白")
-            if len(x.get("stepNotes", [])) < 2:
-                errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 缺少 stepNotes")
+                if len(x.get("stepNotes", [])) < 2:
+                    errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 有填 steps 時缺少 stepNotes")
             has_role_blocks = any(isinstance(b, dict) and b.get("role") for b in x.get("blocks", []))
             if not has_role_blocks and not x.get("upgradeSteps"):
                 errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 缺少 upgradeSteps（升級思路總結）")
             exs = x.get("examples", [])
-            if len(exs) < 2:
-                errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句少於 2 句")
+            if len(exs) < 1:
+                errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句少於 1 句")
             for ei, ex in enumerate(exs, 1):
                 if not isinstance(ex, dict) or not ex.get("en") or not ex.get("zh") or "<mark>" not in ex.get("en", ""):
                     errors.append(f"精讀 {r.get('id')} X-Ray #{xi} 延伸例句 #{ei} 缺 en(<mark>)/zh")
+        if r.get("xray") and steps_count < 1:
+            errors.append(f"精讀 {r.get('id')} 至少須有 1 組 X-Ray 提供完整 3 步 steps 升級對照")
 
         if is_weekend_rw:
             all_paras = []

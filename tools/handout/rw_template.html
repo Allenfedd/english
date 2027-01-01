@@ -768,12 +768,15 @@ const grammarHtml = map(D.grammar, (g, gi) => {
   })}</ul>` : '';
 
   if (isV2) {
+    const SEC_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦'];
+    let secIdx = 0;
+    const nextSec = () => SEC_NUMS[secIdx++] || '';
     const formulaChips = Array.isArray(g.formulas) && g.formulas.length
       ? map(g.formulas, f => `<code class="g-formula-chip" lang="en">${f}</code>`)
       : (g.formula ? `<code class="g-formula-chip" lang="en">${g.formula}</code>` : '');
 
     const coreHtml = (g.core || g.whenToUse || formulaChips) ? `<div class="g-core-box">
-      <div class="g-core-head">① 一句話抓核心</div>
+      <div class="g-core-head">${nextSec()} 一句話抓核心</div>
       ${g.core ? `<div>${g.core}</div>` : ''}
       ${Array.isArray(g.coreBullets) && g.coreBullets.length ? `<ul class="g-core-bullets">${map(g.coreBullets, b => `<li>${b}</li>`)}</ul>` : ''}
       ${(g.whenToUse || formulaChips) ? `<div class="g-core-meta">
@@ -782,7 +785,7 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       </div>` : ''}
     </div>` : '';
 
-    const formsHtml = Array.isArray(g.forms) && g.forms.length ? `<div class="g-sec-lbl">② 常見形式與標點</div>
+    const formsHtml = Array.isArray(g.forms) && g.forms.length ? `<div class="g-sec-lbl">${nextSec()} 常見形式與標點</div>
       <div class="g-forms">${map(g.forms, fm => `<div class="g-form-item">
         <div class="g-form-top">
           ${fm.label ? `<span class="g-form-pill">${fm.label}</span>` : ''}
@@ -795,7 +798,7 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       </div>`)}</div>` : '';
 
     const c = g.contrast;
-    const contrastHtml = (c && Array.isArray(c.rows) && c.rows.length) ? `<div class="g-sec-lbl">③ 易混對比：${c.title || ''}</div>
+    const contrastHtml = (c && Array.isArray(c.rows) && c.rows.length) ? `<div class="g-sec-lbl">${nextSec()} 易混對比：${c.title || ''}</div>
       <div class="g-contrast-wrap"><table class="g-contrast-tbl">
         <thead><tr><th class="item-col">比較項目</th><th class="col-a">${c.colA || '用法 A'}</th><th>${c.colB || '用法 B'}</th></tr></thead>
         <tbody>${map(c.rows, r => `<tr><td class="item-col">${r.item || ''}</td><td>${r.a || ''}</td><td>${r.b || ''}</td></tr>`)}</tbody>
@@ -806,7 +809,10 @@ const grammarHtml = map(D.grammar, (g, gi) => {
         ${cp.note ? `<div class="g-cp-note">${cp.note}</div>` : ''}
       </div>`)}</div>` : ''}` : '';
 
-    const detailHtml = Array.isArray(g.detailChecks) && g.detailChecks.length ? `<div class="g-sec-lbl">⑥ 寫作細節檢查</div>
+    const extrasSecHtml = hasExtras ? `<div class="g-sec-lbl">${nextSec()} 分場景實戰例句（一般寫法 → 升級用法）</div>${examplesHtml}` : '';
+    const xoSecHtml = xoRows ? `<div class="g-sec-lbl">${nextSec()} 常見錯句對照（✗ 錯寫 → ✓ 正解）</div><div class="xo-bar">${xoRows}</div>` : '';
+
+    const detailHtml = Array.isArray(g.detailChecks) && g.detailChecks.length ? `<div class="g-sec-lbl">${nextSec()} 寫作細節檢查</div>
       <div class="g-detail-box">${map(g.detailChecks, dc => {
         const refParts = String(dc.ref || '').split('｜');
         const refHead = refParts.length > 1
@@ -820,7 +826,7 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       })}</div>` : '';
 
     const u = g.usageNotes;
-    const usageHtml = (u && (u.readingTitle || u.speakingTitle)) ? `<div class="g-sec-lbl">⑦ 讀說實戰補充（閱讀怎麼掃 × 口說怎麼講）</div>
+    const usageHtml = (u && (u.readingTitle || u.speakingTitle)) ? `<div class="g-sec-lbl">${nextSec()} 讀說實戰補充（閱讀怎麼掃 × 口說怎麼講）</div>
       <div class="g-usage-box">
         ${u.readingTitle ? `<div class="g-usage-item">
           <div class="g-usage-title">${u.readingTitle}</div>
@@ -842,8 +848,8 @@ const grammarHtml = map(D.grammar, (g, gi) => {
       ${coreHtml}
       ${formsHtml}
       ${contrastHtml}
-      ${hasExtras ? `<div class="g-sec-lbl">④ 分場景實戰例句（一般寫法 → 升級用法）</div>${examplesHtml}` : ''}
-      ${xoRows ? `<div class="g-sec-lbl">⑤ 常見錯句對照（✗ 錯寫 → ✓ 正解）</div><div class="xo-bar">${xoRows}</div>` : ''}
+      ${extrasSecHtml}
+      ${xoSecHtml}
       ${detailHtml}
       ${usageHtml}
       ${g.compareWith ? `<div class="g-src-callout"><b class="lbl">本篇出處：</b>${g.compareWith}</div>` : ''}
