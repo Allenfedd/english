@@ -1,0 +1,518 @@
+{
+  "title": "英文口說講義",
+  "date": "2027-01-01",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "今日 1v1 口說實戰：完整收錄班加羅爾上線翻車微短劇、倫敦餐廳環保餐盒失溫攻防與愛丁堡博物館古地圖烏龍，鎖定 G20 委婉止血、G12 對比條款與 G23 口語補充句型，並附上重音與連音訓練。",
+  "reviewHits": ["recurring", "stewardship", "alienate"],
+  "topWeapons": [
+    {
+      "label": "委婉叫停 (G20)",
+      "content": "It <mark>might be worth</mark> pausing here before another patch.",
+      "tip": "勸同事或廠商停損時不直接下命令，用 might be worth + V-ing 溫和踩煞車。"
+    },
+    {
+      "label": "聽進觀點 (en-GB)",
+      "content": "I <mark>take your point on board</mark>—I'd be annoyed too.",
+      "tip": "先接住對方情緒再講規則矛盾，避免一開口就硬碰硬。"
+    },
+    {
+      "label": "扛責俐落",
+      "content": "<mark>That's on me</mark>—it never crossed my desk in time.",
+      "tip": "職場搞砸時一句 That's on me 比長篇道歉更乾脆可信。"
+    }
+  ],
+  "dailyRoute": "今日 30 分鐘最低完成線：跟讀 D1 微短劇 3 遍 → 熟練 3 組萬用口說骨架 → 刷完 5 題 3 秒中翻英暖身。",
+  "patternLab": [
+    {
+      "tag": "委婉止血",
+      "name": "溫和提議先踩煞車",
+      "whenToUse": "對方已經熬夜硬撐、不肯承認失算，你想叫他先停下來檢查時。",
+      "formula": "It might be worth + V-ing + before + ...",
+      "logic": "先用 appreciate 肯定對方投入，再把硬命令「Stop now!」軟化成「或許值得先…」，既守住專業底線又給足台階。",
+      "avoid": "✗ It might be worth to pause now.（worth 後面必須接 V-ing，不可接 to V） → ✓ It might be worth pausing now.",
+      "soundTip": "worth 與 pausing 順接，重音放在 **WORTH** 與 **PAUSING**。",
+      "drills": [
+        { "scene": "日常", "en": "It <mark>might be worth checking</mark> the opening hours before we head over.", "zh": "出發前或許值得先確認一下營業時間。" },
+        { "scene": "職場", "en": "It <mark>might be worth pausing</mark> the ad spend until the checkout bug is fixed.", "zh": "結帳問題修好之前，或許值得先暫停廣告投放。" },
+        { "scene": "考試", "en": "It <mark>might be worth reviewing</mark> the fine print before signing any annual tier.", "zh": "簽訂任何年約方案前，或許值得先看清楚細則。" }
+      ]
+    },
+    {
+      "tag": "條款矛盾",
+      "name": "點出兩條規則互相打架",
+      "whenToUse": "客戶或主管給的兩個目標彼此衝突，想把僵局講明白時。",
+      "formula": "Here's the catch: A requires..., whereas B enforces...",
+      "logic": "先用 Here's the catch 抓住對方注意力，再用 whereas 左右並排兩條矛盾規定，語氣冷靜理性，不顯得在抱怨。",
+      "avoid": "✗ Despite one rule wants green boxes, another wants heat.（despite 後面不能接子句） → ✓ Whereas one rule requires green boxes, another mandates sixty degrees.",
+      "soundTip": "catch 尾音停頓半拍再進重點，重音落在 **CATCH** 與 **WHEREAS**。",
+      "drills": [
+        { "scene": "日常", "en": "<mark>Here's the catch</mark>: the express lane saves time, <mark>whereas</mark> the machine rejects cash.", "zh": "卡點在這：快速通道比較省時，但那台機器不收現金。" },
+        { "scene": "職場", "en": "<mark>Here's the catch</mark>: clients ask for faster replies, <mark>whereas</mark> legal wants two reviews.", "zh": "卡點在這：客戶要回得快，但法務要求審兩輪。" },
+        { "scene": "考試", "en": "<mark>Here's the catch</mark>: plastic cuts waste, <mark>whereas</mark> vented lids lose heat faster.", "zh": "卡點在這：減塑能降垃圾，但透氣蓋散熱比較快。" }
+      ]
+    },
+    {
+      "tag": "扛責善後",
+      "name": "俐落認錯＋交代卡關流程",
+      "whenToUse": "漏看通知或信件導致團隊白忙一場，需要快速認賠不拖泥帶水時。",
+      "formula": "That's on me—[文件/訊息] never crossed my desk in time.",
+      "logic": "母語者職場不愛堆疊華麗道歉，直接用 That's on me 把責任接過來，再用 crossed my desk 具體交代為什麼沒看到。",
+      "avoid": "✗ That's my fault to miss the memo.（中式硬接不定詞不自然） → ✓ That's on me—the memo never crossed my desk in time.",
+      "soundTip": "crossed 尾音 t 在 m 前幾乎吞掉，唸成 /krɒs-maɪ-desk/。",
+      "drills": [
+        { "scene": "日常", "en": "<mark>That's on me</mark>—your reminder text got buried in a noisy group chat.", "zh": "這算我的——你的提醒訊息被洗在吵雜的群組裡了。" },
+        { "scene": "職場", "en": "<mark>That's on me</mark>—the invoice <mark>never crossed my desk</mark> before the Friday cutoff.", "zh": "這算我的——那張請款單在週五截止前沒送到我手上。" },
+        { "scene": "考試", "en": "<mark>That's on me</mark>—I assumed the archive check <mark>had already cleared</mark> printing.", "zh": "這算我的——我誤以為檔案審查早就核准印刷了。" }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "kind": "微短劇對戲",
+      "shortTitle": "Bengaluru 上線翻車",
+      "title": "Green in Staging, Crawl in Live: Three Days on One Forgotten Switch",
+      "setting": "班加羅爾跨國上線熱線，印度科技顧問死撐第四版補丁，英國甲方委婉踩煞車後揭曉烏龍真相。",
+      "roleA": "Clara（🇮🇳 印度・常飛科技業顧問）",
+      "roleB": "Phoebe（🇬🇧 英國・甲方窗口）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Clara",
+          "en": "Clara here—we pushed a fourth hotfix on priority, so please hold off on <mark>cancelling</mark> the rollout. After three sleepless nights, starting over feels impossible.",
+          "phonetic": "on priority /ɒn praɪˈɒrɪti/ ｜ hold off on /hoʊld ɒf ɒn/",
+          "zh": "我是 Clara——我們緊急推了第四個修補程式，拜託先暫緩取消這次上線。大家連熬三天，現在全部重來根本不可能。",
+          "tutorPoint": "on priority 為印度職場英語習慣（英美標準用法建議說 as a priority 或 urgently）；hold off on + V-ing 表「暫緩某項決定」。",
+          "avoid": "≈ Please wait to cancel the launch.（可表「先別取消」，但不如 hold off on cancelling 道地精準） → ✓ Please hold off on cancelling the rollout.",
+          "toneNote": "急促死撐感，重音放在 **FOURTH** 與 **IMPOSSIBLE**。"
+        },
+        {
+          "role": "B",
+          "speaker": "Phoebe",
+          "en": "I appreciate the effort, though it <mark>might be worth pausing</mark> here. Checkout <mark>latency</mark> has jumped to eight seconds, and patching live looks like a <mark>bit of a faff</mark> while users drop off.",
+          "phonetic": "bit of a faff /bɪt əv ə fæf/",
+          "zh": "我知道你們很拚，但現在或許該先停一下。結帳延遲已經衝到八秒了，邊上線邊硬補實在太折騰人，用戶都在流失。",
+          "tutorPoint": "英式口語 a bit of a faff 形容「徒勞又繁瑣的折騰」，比罵人 wasting time 委婉卻一樣有力（屬英式口語）。",
+          "avoid": "✗ It might be worth to pause here.（worth 後面不可接不定詞 to pause） → ✓ It might be worth pausing here.",
+          "toneNote": "溫和但堅定煞車，重讀 **MIGHT**、**EIGHT** 與 **FAFF**。"
+        },
+        {
+          "role": "A",
+          "speaker": "Clara",
+          "en": "That <mark>recurring</mark> timeout only hit production, never staging! Give me one more hour to rebuild the indexes and we'll have it sorted at the earliest.",
+          "phonetic": "recurring /rɪˈkɜːrɪŋ/ ｜ sorted /ˈsɔːtɪd/",
+          "zh": "那個反覆出現的逾時只有正式環境會炸，測試環境完全沒事！再給我一小時重建索引，我們會盡快搞定。",
+          "tutorPoint": "at the earliest 單獨指「盡快」屬印度商務英語用法（標準英美英語須接時間點如 by Friday at the earliest，表「盡快」應說 as soon as possible）；sorted 則是英式口語「搞定」。",
+          "avoid": "✗ That repeat again timeout hit live.（中式名詞修飾錯誤，應用形容詞 recurring） → ✓ That recurring timeout only hit production.",
+          "toneNote": "不甘心想再賭一把，重音壓在 **ONLY** 與 **ONE** more hour。"
+        },
+        {
+          "role": "B",
+          "speaker": "Phoebe",
+          "en": "Fair point, yet a quiet <mark>rollback</mark> would probably protect tonight's traffic better. Wait—does the debug routing flag from Tuesday's load test <mark>ring a bell</mark>?",
+          "phonetic": "ring a bell /rɪŋ ə bel/",
+          "zh": "有道理，不過先悄悄回滾應該更能保住今晚的流量。等等——週二壓力測試留下的那個除錯路由開關，聽起來耳熟嗎？",
+          "tutorPoint": "用 would probably protect 展現 G20 委婉建議，再用 ring a bell 自然點出「你有沒有印象」（通用／英式高頻）。",
+          "avoid": "≈ A rollback is safer, so do it right now.（文法正確，但直接命令容易讓熬夜顧問反彈） → ✓ A quiet rollback would probably protect tonight's traffic better.",
+          "toneNote": "前半平穩重讀 **PROBABLY**，念到 **WAIT** 頓半拍再拉高 **RING A BELL**。"
+        },
+        {
+          "role": "A",
+          "speaker": "Clara",
+          "en": "We turned that off on Wednesday! Wait... no, the deploy template overwrote the config. Every live order has been routed to our single-core test box for seventy-two hours.",
+          "phonetic": "overwrote /ˌəʊvəˈrəʊt/ ｜ single-core /ˌsɪŋɡl ˈkɔː/",
+          "zh": "我們週三就關掉了啊！等等……不對，部署範本把設定檔蓋回去了。整整七十二小時，所有正式訂單都被導去那台單核測試主機。",
+          "tutorPoint": "has been routed 為現在完成被動式（同今日讀寫 G03），精準交代「一路持續到現在這七十二小時」。",
+          "avoid": "✗ Every live order is routed to our test box for seventy-two hours.（單純對比時態：持續三天到現在須用完成被動式 has been routed，而非現在簡單式） → ✓ Every live order has been routed to our test box for seventy-two hours.",
+          "toneNote": "先自信反駁重讀 **OFF**，頓一下轉驚愕拉長 **SEVENTY-TWO**。"
+        },
+        {
+          "role": "B",
+          "speaker": "Phoebe",
+          "en": "Well, that <mark>seems to explain</mark> our mystery—we've been blaming the database while one forgotten debug switch quietly ran the whole show. Let's flip it off before anyone orders another patch.",
+          "phonetic": "seems to /siːmz tə/ ｜ flip it off /flɪp ɪt ɒf/",
+          "zh": "好吧，這似乎就解釋了一切謎團——我們怪了資料庫三天，結果是一顆忘記關的除錯開關默默撐了全場。在誰又想推補丁之前，先把它關了吧。",
+          "tutorPoint": "seems to explain（G20 委婉收束）搭配 ran the whole show，用冷幽默化解熬夜三天的尷尬。",
+          "avoid": "≈ We finally know why it broke.（文法與語意皆正確，只是太直白平淡，少了英式自嘲畫面感） → ✓ That seems to explain our mystery.",
+          "toneNote": "英式乾冷笑意，重音落在 **SEEMS** 與 **ONE** forgotten switch，尾句 **FLIP IT OFF** 放慢。"
+        }
+      ],
+      "bonusLine": {
+        "speaker": "Clara",
+        "en": "At least that poor test box deserves a promotion—nobody writes three sleepless nights about a single forgotten toggle, right?",
+        "phonetic": "forgotten toggle /fəˈɡɒtn ˈtɒɡl/",
+        "zh": "至少那台可憐的測試機該升職了——沒有人會為了單一顆忘記關的開關連熬三個晚上吧，對不對？",
+        "tutorPoint": "結尾用輕鬆自嘲收住荒謬反轉，練習用 toggle 指「開關切換器」。"
+      }
+    },
+    {
+      "kind": "精聽對戲 1",
+      "shortTitle": "London 環保餐盒",
+      "title": "Sixty Degrees at the Pass: Compostable Boxes and Platform Rules",
+      "setting": "倫敦餐廳後廚卸貨口，英國主廚與澳洲外送員卡在「棄塑規定 vs 60°C 食安門檻」的死結。",
+      "roleA": "Declan（🇬🇧 英國・餐廳主廚）",
+      "roleB": "Freya（🇦🇺 澳洲・外送快遞員）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Declan",
+          "en": "Freya, give me a hand with this quick check before you bag Order 418. We switched to <mark>compostable</mark> fibre boxes this week for our environmental stewardship goal, and I clocked the roast beef at sixty-four degrees out of the oven. <mark>Whereas</mark> our old plastic tubs trapped steam, these plant lids vent moisture so the roast stays crisp.",
+          "phonetic": "fibre /ˈfaɪbə/ ｜ whereas /weərˈæz/",
+          "zh": "Freya，裝 418 號單之前先跟我對一下溫度。我們這週為了環保責任換成可堆肥纖維餐盒，烤牛肉剛出爐有六十四度。舊塑膠盒會悶住蒸氣，但植物纖維蓋會透氣讓烤肉外皮保持酥脆。",
+          "tutorPoint": "clocked 在餐飲與工程現場表「測得數值」；whereas 並排對比舊塑膠與新纖維蓋（同今日讀寫 G12）。",
+          "avoid": "✗ Despite plastic tubs trapped steam, plant lids vent moisture.（despite 不能直接接子句） → ✓ Whereas plastic tubs trapped steam, plant lids vent moisture.",
+          "toneNote": "語速平穩想拉夥伴合作，重音放在 **SIXTY-FOUR** 與 **CRISP**。"
+        },
+        {
+          "role": "B",
+          "speaker": "Freya",
+          "en": "No drama on the packaging idea, Declan, though my probe just read fifty-six at the kerb door. I'm <mark>flat out</mark> tonight with three back-to-back drops, and the app contract says anything logged under sixty triggers a refund penalty straight against the rider. While your kitchen looks great going green, I <mark>cop the hit</mark> if that box cools off in the rain.",
+          "phonetic": "flat out /flæ-taʊt/ ｜ kerb /kɜːb/",
+          "zh": "包裝理念我沒意見，Declan，但我的探針剛在後門測出來只有五十六度。我今晚連跑三單已經忙翻了，平台合約寫死低於六十度退款罰金直接算在騎士頭上。你們做環保很好看，但涼掉挨罰的卻是我。",
+          "tutorPoint": "澳洲口音 flat out（忙翻了）與 cop the hit（硬吞損失／背黑鍋）非常直爽俐落（屬澳洲口語用法）。",
+          "avoid": "✗ The app fines the restaurant if an order is under sixty.（罰責歸屬錯誤，原文寫明扣在 rider 身上） → ✓ The penalty goes straight against the rider.",
+          "toneNote": "直爽不繞彎，重音落在 **FIFTY-SIX**、**RIDER** 與 **COP** the hit。"
+        },
+        {
+          "role": "A",
+          "speaker": "Declan",
+          "en": "I <mark>take your point on board</mark>—I'd be annoyed too. Here's the catch though: the platform's own sustainability badge requires us to drop plastic completely by March, whereas their food-safety clause still enforces the exact same sixty-degree seal rule written for insulated foam. If I wrap the box in foil, the steam wrecks the crust and we get one-star reviews anyway.",
+          "phonetic": "take your point on board /teɪk jə pɔɪnt ɒn bɔːd/",
+          "zh": "我聽進去你說的，換作我也會火大。但卡就卡在這：平台自己的永續徽章逼我們三月前淘汰塑膠，可它的食安條款卻死守過去替保麗龍寫的六十度密封標準。硬包錫箔紙，水氣又會把外皮弄爛，一樣吃一星負評。",
+          "tutorPoint": "take your point on board 是英式職場高頻「緩和降溫句」，先安撫情緒再丟出 Here's the catch though 點破矛盾。",
+          "avoid": "✗ I accept your anger about the badge.（生硬中譯，母語者會說 I take your point on board） → ✓ I take your point on board—I'd be annoyed too.",
+          "toneNote": "誠懇共感，在 **CATCH** 處稍微停頓再重讀 **MARCH** 與 **FOIL**。"
+        },
+        {
+          "role": "B",
+          "speaker": "Freya",
+          "en": "I reckon we're both stuck inside their fine print. I can't scan an order marked under sixty without losing half my evening's pay, while you can't send out soggy food or risk losing that green badge. Either the app rewrites that rule or both of us keep taking the blame—and neither of us can fix that from this loading bay.",
+          "phonetic": "reckon /ˈrekən/ ｜ loading bay /ˈləʊdɪŋ beɪ/",
+          "zh": "我覺得我們倆都被卡在條款小字裡了。我刷了低於六十度的單就賠掉半晚收入；你也不能出軟爛餐點或丟掉環保徽章。除非平台重寫規定，不然我們倆就得繼續背黑鍋——而且這在卸貨區根本無解。",
+          "tutorPoint": "I reckon 是英澳超常用「我覺得」；taking the blame 與 cop the hit 都是自然道地的「背黑鍋／硬吞損失」。",
+          "avoid": "✗ Either the app rewrite the rule or we take the blame.（單數主詞 app 後動詞須加 s：rewrites） → ✓ Either the app rewrites that rule or both of us keep taking the blame.",
+          "toneNote": "無奈收在僵局，重音放在 **BOTH** 與 **NEITHER** of us。"
+        }
+      ]
+    },
+    {
+      "kind": "精聽對戲 2",
+      "shortTitle": "Edinburgh 古地圖烏龍",
+      "title": "Titanium on Parchment: An Edinburgh Exhibition Pulled Before Opening",
+      "setting": "愛丁堡社區博物館特展前夕，英國策展人急忙攔下已經發了兩千張傳單的愛爾蘭企劃。",
+      "roleA": "Sam（🇬🇧 英國・博物館策展人）",
+      "roleB": "Nolan（🇮🇪 愛爾蘭・社區活動企劃）",
+      "lines": [
+        {
+          "role": "A",
+          "speaker": "Sam",
+          "en": "Nolan, stop taping those flyers to the library door. The harbour chart that we featured on the front cover isn't eighteenth-century at all. Lab tests came back this morning showing titanium white <mark>pigment</mark>, <mark>which wasn't widely available</mark> until the 1920s.",
+          "phonetic": "titanium /taɪˈteɪniəm/ ｜ harbour /ˈhɑːbə/",
+          "zh": "Nolan，別再貼傳單了。封面上那張港口古地圖根本不是十八世紀的。今早化驗回來驗出二氧化鈦白顏料，那東西要到 1920 年代才普及。",
+          "tutorPoint": "逗號後的 non-defining , which... 補出決定性的年代破綻（同今日讀寫 G23，逗號後嚴禁改用 that）。",
+          "avoid": "✗ Titanium white pigment, that wasn't widely available until the 1920s.（非限定逗號後禁用 that） → ✓ Titanium white pigment, which wasn't widely available until the 1920s.",
+          "toneNote": "直接急促攔人，重讀 **STOP** 與 **NINETEEN-TWENTIES**。"
+        },
+        {
+          "role": "B",
+          "speaker": "Nolan",
+          "en": "Are you serious? I spent half the morning distributing two thousand leaflets around Leith! Remind me why the archive report, <mark>whose attachment sat in your inbox</mark> all Tuesday, didn't stop the print run before the shop charged us?",
+          "phonetic": "whose attachment /huːz əˈtætʃmənt/ ｜ print run /prɪnt rʌn/",
+          "zh": "你是認真的嗎？我整個早上在 Leith 附近發掉兩千張傳單欸！週二就躺在你信箱裡的報告附件，怎麼沒在印刷廠扣款前擋下來？",
+          "tutorPoint": "whose 代替「它的（報告的）附件」，一句話犀利交代責任歸屬；print run 指「整批印刷」。",
+          "avoid": "✗ The archive report, which attachment sat in your inbox.（which 無法表達所有格，應用 whose） → ✓ The archive report, whose attachment sat in your inbox.",
+          "toneNote": "驚訝加無奈追問，重音落在 **SERIOUS**、**TWO THOUSAND** 與 **WHOSE**。"
+        },
+        {
+          "role": "A",
+          "speaker": "Sam",
+          "en": "<mark>That's on me</mark>—the lab clerk filed the report under a shelf code I didn't recognise, so it never crossed my desk in time. It reminds me of Yale's famous Vinland Map fiasco, where modern ink fooled historians for decades. We have to pull the chart and <mark>eat the printing bill</mark>.",
+          "phonetic": "crossed my desk /krɒs maɪ desk/ ｜ fiasco /fiˈæskəʊ/",
+          "zh": "這是我的疏失——化驗員用我不認得的架號歸檔，報告沒及時送到我桌上。這讓我想到耶魯著名的文蘭地圖烏龍，現代墨水騙倒歷史學家幾十年。我們只能撤展，自己吸收印刷費。",
+          "tutorPoint": "用真實歷史「耶魯文蘭地圖」類比館內烏龍，既自然又不混淆城市；eat the printing bill 為口語「自行認賠印刷費」。",
+          "avoid": "✗ I didn't receive the file in my desk.（介係詞與搭配不自然，職場常用 crossed my desk） → ✓ It never crossed my desk in time.",
+          "toneNote": "坦率扛責不推託，重讀 **ON ME** 與 **EAT** the printing bill。"
+        },
+        {
+          "role": "B",
+          "speaker": "Nolan",
+          "en": "Brilliant—my community launch just turned into an archaeology apology tour. Worst part is telling the donor's grandson, <mark>whom I promised</mark> a ribbon-cutting photo next week, without making him feel we're trying to <mark>alienate</mark> the whole neighbourhood. Guess we <mark>sort it out</mark> over a very stiff tea.",
+          "phonetic": "sort it out /sɔː-tɪ-taʊt/ ｜ alienate /ˈeɪliəneɪt/",
+          "zh": "太棒了——我的社區開幕變考古道歉巡迴。最難的是告訴捐贈者的孫子，我答應下週拍剪綵照，又不能讓他覺得我們要疏遠社區。看來得喝杯濃茶收拾這攤子了。",
+          "tutorPoint": "Brilliant 這裡是英愛式反諷（「太棒了＝糟透了」）；whom I promised 帶微鄭重幽默，sort it out 為愛爾蘭與英國高頻「善後」。",
+          "avoid": "✗ We will short out this problem.（常見拼寫／聽力混淆，處理善後是 sort out 而非 short out） → ✓ Guess we sort it out over a very stiff tea.",
+          "toneNote": "反諷自嘲收尾，重音放在 **BRILLIANT**（拉長降調）與 **APOLOGY**。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "Stop patching the live site right now.",
+      "better": "It <mark>might be worth pausing</mark> here while users drop off.",
+      "phonetic": "might be worth /maɪt bi wɜːθ/",
+      "register": "職場委婉",
+      "note": "比直接命令更易讓熬夜團隊接受止血建議。",
+      "pitfall": "✗ It might be worth to pause. → ✓ It might be worth pausing.（worth 後接 V-ing）"
+    },
+    {
+      "plain": "Do you remember that Tuesday setting?",
+      "better": "Does that Tuesday flag <mark>ring a bell</mark>?",
+      "phonetic": "ring a bell /rɪŋ ə bel/",
+      "register": "自然口語",
+      "note": "用來輕巧喚起對方印象，語氣比 Do you remember 更輕鬆。",
+      "pitfall": "✗ Does it hit a bell? → ✓ Does it ring a bell?（固定動詞 ring）"
+    },
+    {
+      "plain": "I am super busy tonight.",
+      "better": "I'm <mark>flat out</mark> tonight with three back-to-back drops.",
+      "phonetic": "flat out /flæ-taʊt/",
+      "register": "澳洲／英式口語",
+      "note": "表達忙到翻掉的生動說法，適合職場私下溝通。",
+      "pitfall": "✗ I'm flat out of energy.（語意變成「完全沒體力」而非忙翻了） → ✓ I'm flat out tonight."
+    },
+    {
+      "plain": "I have to pay for the mistake.",
+      "better": "I <mark>cop the hit</mark> if that box cools off.",
+      "phonetic": "cop the hit /kɒp ðə hɪt/",
+      "register": "澳洲口語",
+      "note": "指不得不硬吞損失或罰金，直爽有力。",
+      "pitfall": "✗ I eat the punch. → ✓ I cop the hit / take the loss."
+    },
+    {
+      "plain": "I understand your complaint.",
+      "better": "I <mark>take your point on board</mark>.",
+      "phonetic": "on board /ɒn bɔːd/",
+      "register": "英式職場",
+      "note": "展現「真的聽進去並會納入考量」，有效緩和衝突。",
+      "pitfall": "✗ I take your point on the table. → ✓ I take your point on board."
+    },
+    {
+      "plain": "We must pay for the wasted flyers.",
+      "better": "We have to <mark>eat the printing bill</mark>.",
+      "phonetic": "eat the bill /iːt ðə bɪl/",
+      "register": "口語自嘲",
+      "note": "用來表達自行吸收意外成本，比 absorb the cost 更口語。",
+      "pitfall": "✗ We swallow the paper fee. → ✓ We eat the printing bill."
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "職場改編｜勸團隊先回滾再查真相",
+      "context": "團隊連修三版仍越補越慢",
+      "timeLimit": "60 秒",
+      "scenario": "你是專案窗口，線上結帳已卡頓 8 秒，同事還想推第 4 個補丁。",
+      "mustUse": ["might be worth pausing", "quiet rollback", "ring a bell"],
+      "ideaPrompts": [
+        { "step": "① 肯定努力", "cue": "先肯定團隊熬夜投入" },
+        { "step": "② 點出風險", "cue": "說明延遲 8 秒正在流失用戶" },
+        { "step": "③ 提出退路", "cue": "提議先回滾並檢查舊設定開關" }
+      ],
+      "connectors": ["I appreciate the effort, though", "While we keep testing,", "Before we push another fix,"],
+      "buyTimeLine": "Let me zoom out for one second so we don't burn another night.",
+      "steps": [
+        "Step 1｜核心立場：I think we should pause and roll back before pushing another hotfix.",
+        "Step 2｜加上理由與細節：I appreciate the effort, though <mark>it might be worth pausing</mark> here. Checkout latency has hit eight seconds, so a <mark>quiet rollback</mark> would protect tonight's traffic.",
+        "Step 3｜考試高分完整版：I appreciate the sleepless nights you've put in, though <mark>it might be worth pausing</mark> live patches for now. While we investigate the recurring timeout, a <mark>quiet rollback</mark> would probably safeguard peak-hour orders—and could you check whether Tuesday's debug flag <mark>rings a bell</mark>?"
+      ],
+      "stepNotes": [
+        "直白說出先回滾的立場。",
+        "用 might be worth + V-ing 與數據八秒建立說服力。",
+        "加入 While 對比與 ring a bell 委婉收尾，自然呈現 60 秒節奏。"
+      ],
+      "upgradeSteps": [
+        "① 先接住對方情緒再踩煞車。",
+        "② 拿具體指標（八秒延遲）代替空泛擔心。"
+      ]
+    },
+    {
+      "title": "IELTS／TOEIC 延伸｜解釋兩套規則的衝突",
+      "context": "環保與食安標準互相抵觸",
+      "timeLimit": "60 秒",
+      "scenario": "請用自己的話說明「環保包材」為何有時反而造成配送糾紛。",
+      "mustUse": ["whereas", "environmental stewardship", "fine print"],
+      "ideaPrompts": [
+        { "step": "① 說出善意", "cue": "餐廳換無塑盒是為了減塑" },
+        { "step": "② 點出矛盾", "cue": "透氣散熱卻觸犯 60°C 罰款條款" },
+        { "step": "③ 僵局收束", "cue": "需要平台重寫規則才解得開" }
+      ],
+      "connectors": ["On the one hand,", "Here's the catch though:", "Until that clause changes,"],
+      "buyTimeLine": "That's a classic trade-off between two well-meaning rules.",
+      "steps": [
+        "Step 1｜核心立場：Green food boxes help cut plastic, but they let hot food cool down faster.",
+        "Step 2｜加上理由與細節：Switching to fibre boxes supports <mark>environmental stewardship</mark>, <mark>whereas</mark> older app rules still demand sixty degrees at the door.",
+        "Step 3｜考試高分完整版：On the one hand, plant-based boxes advance <mark>environmental stewardship</mark> by letting steam escape; <mark>whereas</mark> delivery platforms' legacy <mark>fine print</mark> still penalises riders when temperatures dip below sixty degrees. Until platforms align those clauses, both kitchens and couriers stay trapped in the middle."
+      ],
+      "stepNotes": [
+        "基本因果句。",
+        "導入 whereas 與核心名詞 environmental stewardship。",
+        "加入 legacy fine print 與 align those clauses，語域升至高分論述。"
+      ],
+      "upgradeSteps": [
+        "① 用 On the one hand / whereas 對齊兩難。",
+        "② 結尾拉回制度面而非指責單一方。"
+      ]
+    }
+  ],
+  "followUpDrills": [
+    {
+      "context": "被要求再給一小時",
+      "pushback_en": "Just give me one more hour—we're so close to fixing the database!",
+      "pushback_zh": "再給我一小時就好——我們快修好資料庫了！",
+      "safeReply": "Let's pause first and roll back while we keep investigating.",
+      "upgradeReply": "I hear how close you feel, though <mark>it might be worth rolling back</mark> now so live users aren't stuck on eight-second pages. Once traffic is safe, we can take all the time we need.",
+      "coachTip": "先共感對方「快修好了」的感覺，再把回滾定位成保護用戶的緩衝。"
+    },
+    {
+      "context": "被質疑責任歸屬",
+      "pushback_en": "Why didn't your kitchen wrap the paper box in foil?",
+      "pushback_zh": "你們廚房幹嘛不把紙盒包一層錫箔紙？",
+      "safeReply": "Foil traps steam and makes the food soggy.",
+      "upgradeReply": "I <mark>take your point on board</mark>, yet wrapping vented boxes in foil <mark>traps steam and wrecks the crust</mark>. That just swaps one refund complaint for another.",
+      "coachTip": "點出替代做法會衍生新問題（一星軟爛負評），證明不是懶得做。"
+    },
+    {
+      "context": "被問為何沒早說",
+      "pushback_en": "How did nobody notice that lab report before printing two thousand flyers?",
+      "pushback_zh": "怎麼可能印兩千張傳單前沒人發現那份化驗報告？",
+      "safeReply": "That's on me—I missed the misfiled folder.",
+      "upgradeReply": "<mark>That's on me</mark>—it was filed under a shelf code I didn't recognise, so it <mark>never crossed my desk</mark> in time. We're pulling the chart and eating the print bill.",
+      "coachTip": "直接扛責＋說明系統漏洞＋立刻講處理動作，絕不推卸。"
+    }
+  ],
+  "registerShifts": [
+    {
+      "intent": "委婉叫對方先停下來",
+      "casual": "Hold on—maybe pause before we break it worse.",
+      "workplace": "It might be worth pausing here to protect live traffic.",
+      "exam": "Halting live patches temporarily would likely minimise further disruption.",
+      "note": "越正式越少用動詞原形祈使句，改以動名詞主詞或 It might be worth 起手。"
+    },
+    {
+      "intent": "說自己不得不吸收損失",
+      "casual": "Looks like we just have to eat the bill.",
+      "workplace": "We'll absorb the printing cost on our end this time.",
+      "exam": "The organisers were forced to bear the financial loss directly.",
+      "note": "口語用 eat / cop，職場用 absorb，考試論述用 bear the loss。"
+    },
+    {
+      "intent": "表自己聽懂對方考量",
+      "casual": "Yeah, fair call—I get why you're annoyed.",
+      "workplace": "I take your point on board; that clause puts you in a tough spot.",
+      "exam": "While the sustainability goal is valid, its operational cost remains unresolved.",
+      "note": "英澳職場常用 fair call / take your point on board 拉近距離。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      { "zh": "在推另一個補丁之前，現在或許值得先暫停一下。", "en": "It <mark>might be worth pausing</mark> here before pushing another patch.", "hint": "用 G20 委婉建議句型" },
+      { "zh": "這個舊設定聽起來耳熟嗎？", "en": "Does that old setting <mark>ring a bell</mark>?", "hint": "別用 hit a bell" },
+      { "zh": "我聽進去你的觀點了，換作我也會火大。", "en": "I <mark>take your point on board</mark>—I'd be annoyed too.", "hint": "英式職場緩和語" },
+      { "zh": "我今晚連跑三單已經忙翻了。", "en": "I'm <mark>flat out</mark> tonight with three back-to-back drops.", "hint": "澳洲／英式高頻口語" },
+      { "zh": "這算我的——那份報告從沒送到我手上。", "en": "<mark>That's on me</mark>—the report <mark>never crossed my desk</mark>.", "hint": "俐落扛責＋流程說明" }
+    ],
+    "shadowingChecklist": [
+      "盲聽抓重音：不看稿聽出 **MIGHT**、**EIGHT**、**FAFF**、**CATCH** 等核心重音。",
+      "連音順口練：連續唸順 flat out (/flæ-taʊt/) 與 sort it out (/sɔː-tɪ-taʊt/)。",
+      "遮罩扮演 B 角：關掉中譯扮演 Phoebe / Freya / Nolan 接住對方情緒再丟重點。",
+      "換詞自由套：用 might be worth + V-ing 與 That's on me 各造 1 句你自己的職場經驗。"
+    ],
+    "qaBank": [
+      {
+        "question": "What should a team do first when a live software update slows everything down?",
+        "angle": "先止血保護用戶 → 再離線查原因",
+        "starter": "When live traffic starts slowing down, I think teams should [優先動作] before [後續動作].",
+        "dailySample": "Just roll it back first! Fix the bug calmly after everyone stops losing orders.",
+        "examSample": "In high-traffic incidents, triggering a quiet <mark>rollback</mark> would probably <mark>minimise user disruption</mark> far more effectively than pushing repeated hotfixes under pressure.",
+        "avoid": "避免直譯 We should back the version to yesterday.（應用 roll back）"
+      },
+      {
+        "question": "Should delivery apps punish riders if eco-friendly packaging cools food down?",
+        "angle": "區分責任歸屬 → 呼籲更新舊條款",
+        "starter": "It hardly seems fair to penalise [哪一方] when the real issue is [系統矛盾].",
+        "dailySample": "No way—riders shouldn't pay for rules that fight each other.",
+        "examSample": "Penalising couriers for vented <mark>compostable</mark> lids appears deeply unfair, <mark>whereas</mark> updating legacy temperature clauses would align environmental goals with fair working conditions.",
+        "avoid": "避免混用 despite + 子句（記得用 whereas）"
+      },
+      {
+        "question": "How do you deliver bad news politely when a project has to be cancelled?",
+        "angle": "先扛責透明 → 再提善後做法",
+        "starter": "The best approach is to start with [直接態度] and immediately explain [補救步驟].",
+        "dailySample": "Own the mistake right away, say sorry clearly, and don't bury the bad news.",
+        "examSample": "Being upfront—acknowledging responsibility without shifting blame—<mark>seems to preserve trust</mark> even when organisers must <mark>eat the cost</mark> and cancel an event.",
+        "avoid": "避免把責任全推給下屬或系統（用 That's on me 起手最加分）"
+      },
+      {
+        "question": "Have you ever kept trying to fix something instead of starting over?",
+        "angle": "簡短故事 → 沉沒成本反思",
+        "starter": "Once I spent hours tweaking [某件事], only to realise [真正的小原因].",
+        "dailySample": "Yes, I spent an hour fixing Wi-Fi before noticing the switch on the wall was off.",
+        "examSample": "I once spent an entire evening troubleshooting a slow spreadsheet, which turned out to have a single broken filter—a useful reminder that pausing early <mark>can save far more time</mark>.",
+        "avoid": "避免把過去敘事的 Turned out 硬標成錯誤（口語可用）"
+      }
+    ],
+    "listeningQuiz": [
+      {
+        "source": "精聽 L1",
+        "q": "Why did Declan switch to compostable fibre containers?",
+        "options": [
+          "To support an environmental goal and reduce plastic use.",
+          "To keep meals above sixty-five degrees during rainy weather.",
+          "To eliminate the need for insulated rider bags."
+        ],
+        "answer": "To support an environmental goal and reduce plastic use.",
+        "evidence": "for our environmental stewardship goal... vent moisture so the roast stays crisp.",
+        "explain": "換無塑盒主要是為了環保責任與減塑，透氣保脆是附加好處。"
+      },
+      {
+        "source": "精聽 L1",
+        "q": "Who initially faces a refund penalty if the delivery probe logs under sixty degrees?",
+        "options": ["The packaging supplier.", "The delivery rider.", "The restaurant landlord."],
+        "answer": "The delivery rider.",
+        "evidence": "triggers a refund penalty straight against the rider.",
+        "explain": "歸屬考點：罰款直接算在 rider 頭上。"
+      },
+      {
+        "source": "精聽 L1",
+        "q": "What do Declan and Freya conclude about the conflict?",
+        "options": [
+          "Wrapping the boxes in foil will resolve every complaint.",
+          "They will immediately cancel the March plastic deadline.",
+          "Neither of them can fix the contradictory app rules from the loading bay."
+        ],
+        "answer": "Neither of them can fix the contradictory app rules from the loading bay.",
+        "evidence": "neither of us can fix that from this loading bay.",
+        "explain": "兩人卡在平台兩條矛盾條款中，當下在卸貨區無解。"
+      },
+      {
+        "source": "精聽 L2",
+        "q": "Why can the harbour chart not be displayed as an eighteenth-century artifact?",
+        "options": [
+          "Its frame was damaged during delivery to Leith.",
+          "It contains a modern pigment unavailable before the 1920s.",
+          "The donor withdrew permission right before printing."
+        ],
+        "answer": "It contains a modern pigment unavailable before the 1920s.",
+        "evidence": "titanium white pigment, which wasn't widely available until the 1920s.",
+        "explain": "化驗顯示含 1920 年代才普及的現代二氧化鈦白顏料。"
+      },
+      {
+        "source": "精聽 L2",
+        "q": "Why did Sam fail to stop the print run in time?",
+        "options": [
+          "She was away on leave when the lab emailed.",
+          "The report was filed under a shelf code she did not recognise.",
+          "Nolan ignored her warning and ordered extra flyers."
+        ],
+        "answer": "The report was filed under a shelf code she did not recognise.",
+        "evidence": "filed the report under a shelf code I didn't recognise",
+        "explain": "檔案用 Sam 不認識的架號歸檔，因此沒有及時看到。"
+      }
+    ],
+    "ieltsNotes": [
+      "B1: Lab results detected modern titanium pigment in the chart's ink.",
+      "B2: Nolan distributed two thousand leaflets around Leith before hearing the news.",
+      "B3: Sam missed the memo because it was filed under an unfamiliar shelf code.",
+      "B4: They want to break the news gently so they do not alienate local residents."
+    ]
+  }
+}

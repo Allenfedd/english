@@ -1,0 +1,1084 @@
+{
+  "title": "英文讀寫講義",
+  "date": "2027-01-01",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "今日主軸：從「無現金旅遊的小費悖論」與「英國 DMCCA 反訂閱陷阱新規（2027/1/1 生效）」兩篇核心精讀出發，系統化演練 G03 完成式時間軸、G12 對比連接詞、G20 委婉語氣與 G23 進階關係詞。全卷支援視讀斷句、MS Edge 導讀與 Workbench v4 三欄學習。",
+  "reviewWordsBanner": ["cutoff", "linger", "deplete", "transparent", "stewardship", "alienate", "recurring"],
+  "topWeapons": [
+    {
+      "label": "委婉分寸 (G20)",
+      "content": "A traveller carrying zero cash <mark>can appear ungrateful</mark>.",
+      "tip": "評論與職場建議避免武斷說 definitely is；用 can appear / seems to / would probably 留三分餘地。"
+    },
+    {
+      "label": "時間錨點 (G03)",
+      "content": "By the time the rule took effect, firms <mark>had relied on</mark> fine print.",
+      "tip": "相對於過去錨點更早的動作退一階用 had + p.p.；影響持續至今的現況用 have/has + p.p.。"
+    },
+    {
+      "label": "對比結構 (G12)",
+      "content": "<mark>Whereas</mark> plastic tubs trapped steam, fibre lids vent moisture.",
+      "tip": "接完整子句用 while / whereas；接名詞片語才用 despite / during。"
+    }
+  ],
+  "dailyRoute": "今日 30 分鐘最低完成線：精讀 R1＋R2 各 1 遍 → 細看 4 個文法節點錯句對照 → 完成 6 題單字填空與 5 題閱讀理解。",
+  "strategyFocus": {
+    "cardId": "I-R-01",
+    "title": "TFNG 判斷邊界（TRUE / FALSE / NOT GIVEN）",
+    "coreRule": "只有原文明確說出且完全一致才選 TRUE；與原文直接矛盾才選 FALSE；原文只提相近話題卻沒給出斷言（例如獲利是否全面上升）一律選 NOT GIVEN。",
+    "timeBudgetSec": 90
+  },
+  "grammar": [
+    {
+      "code": "G03",
+      "name": "完成式時間軸 (have / had + p.p.)",
+      "tier": "★必學",
+      "level": "Lv.1 · 基礎時態骨幹",
+      "formula": "S + had + p.p.（過去錨點前）｜ S + have/has + p.p.（連結至今）",
+      "core": "完成式不是單純講「做完了」，而是標記「兩個時間點之間的先後或連結」：相對於過去某個時間點更早的常態用 had + p.p.，影響持續到現在的結果用 have/has + p.p.。",
+      "coreBullets": [
+        "過去完成式（had + p.p.）：先發生在另一個過去事件之前。例：By the time the rule took effect, firms had relied on fine print for years.",
+        "現在完成式（have/has + p.p.）：從過去一路累積並影響至今。例：Regulators have drawn a firm legal boundary."
+      ],
+      "whenToUse": "交代政策轉折前的舊常態、比較事件先後順序，或強調某項行動對當下的持續影響時。",
+      "formulas": [
+        "By 2026, S + had + p.p. for over a decade（須搭配過去時間錨點）",
+        "S + have / has + p.p.（結果持續至今）",
+        "By the time + S + V-ed, S + had + p.p."
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "轉折前的舊背景（過去完成式）",
+          "punct": "For + 時間段, S + had + p.p.",
+          "how": "先把舊時代的慣性推回更早的時間軸，方便後文用 has shifted 製造逆轉。",
+          "en": "For over a decade, digital firms <mark>had quietly mastered</mark> frictionless sign-ups.",
+          "note": "常見於 IELTS 評論與新聞背景段。"
+        },
+        {
+          "label": "形式 2",
+          "title": "持續影響至今（現在完成式）",
+          "punct": "S + have / has (not) + p.p.",
+          "how": "表達截至目前已經完成（或仍未完成）的狀態，後文常接現在式結論。",
+          "en": "Firms that <mark>have not redesigned</mark> their exit flows can no longer rely on fine print.",
+          "note": "主要動詞是現在式 can，限定子句自然對齊 have not redesigned。"
+        }
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "When I reached the station, the last bus left.",
+          "en": "When I reached the station, the last bus <mark>had already left</mark>.",
+          "zh": "我到車站時，末班公車已經開走了。"
+        },
+        {
+          "scene": "職場",
+          "plain": "Many clients still did not update their password policy.",
+          "en": "Several clients <mark>have not updated</mark> their password rules since last spring.",
+          "zh": "有好幾家客戶從去年春天到現在都還沒更新密碼規則。"
+        },
+        {
+          "scene": "學術",
+          "plain": "By 2027, regulators wrote clearer exit rules.",
+          "en": "By January 2027, regulators <mark>had drafted</mark> clearer cancellation mandates.",
+          "zh": "到了 2027 年 1 月，監管機關早已擬定更明確的退訂規定。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "缺過去完成",
+          "ref": "形式 1",
+          "wrong": "By the time the 2027 law took effect, many firms relied on buried fine print for ten years.",
+          "right": "By the time the 2027 law took effect, many firms had relied on buried fine print for ten years.",
+          "blindspot": "句首已用 By the time + 過去式 took effect 鎖定過去錨點，持續十年的背景須退一階用 had relied，才看得出時間先後。"
+        },
+        {
+          "tag": "動詞變化錯",
+          "ref": "形式 2",
+          "wrong": "Companies that did not redesigning their exit flows face new fines.",
+          "right": "Companies that have not redesigned their exit flows face new fines.",
+          "blindspot": "did not 後面只能接原形動詞，且此處強調「截至目前仍未改好」的現況，改用現在完成式 have not redesigned 最貼切。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "By the time 配對",
+          "explain": "看到 By the time + 過去式，主句優先檢查是否需要 had + p.p.；不要只憑中文「已經」就硬寫 has。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "長文先抓時間翻轉點",
+        "readingDesc": "看到段落從 had + p.p. 切換到 has + p.p.，通常代表作者從「過去背景」進入「現今現況或轉折」。",
+        "readingEn": "Until recently, firms <span class=\"g-dim\">had treated dense terms as a shield</span>; that balance has shifted sharply.",
+        "speakingTitle": "口說自然縮讀",
+        "speakingDesc": "口語中 had / have 常縮讀成 'd / 've，聽力時要留意後面的過去分詞。",
+        "formalLabel": "書面",
+        "formalEn": "Regulators have pursued high-profile settlements.",
+        "casualLabel": "口語",
+        "casualEn": "I've cancelled that plan twice already."
+      },
+      "compareWith": "R2 句 1（had quietly mastered）、句 10（have pursued / has advanced）、句 12（have not redesigned）。"
+    },
+    {
+      "code": "G12",
+      "name": "讓步與對比結構 (While / Whereas)",
+      "tier": "★必學",
+      "level": "Lv.2 · 邏輯銜接核心",
+      "formula": "While / Whereas + S + V, S + V",
+      "core": "While 與 whereas 用來把兩個完整子句並排做對比或讓步，後方必須有主詞與動詞；介係詞 despite 後可接名詞或 V-ing，而 during 後只能接名詞（不可接 V-ing）。",
+      "coreBullets": [
+        "對比並排（whereas）：兩件事相反、沒有因果先後。例：Whereas plastic tubs trapped steam, fibre lids vent moisture.",
+        "讓步轉折（while）：承認前半事實，但把重點放在後半。例：While the packaging is green, the meal cools down faster."
+      ],
+      "whenToUse": "比較兩種方案、點出政策矛盾，或先肯定對方立場再提出現實限制時。",
+      "formulas": [
+        "Whereas + S1 + V1, S2 + V2",
+        "While + S1 + V1, S2 + V2",
+        "Despite + N / V-ing, S + V（名詞用介係詞）"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "子句對比（While / Whereas）",
+          "punct": "S1 + V1, whereas S2 + V2",
+          "how": "兩邊各自具備完整主詞與動詞，常見於商務協調與評論比較。",
+          "en": "The green badge requires zero plastic, <mark>whereas</mark> the safety clause still mandates a sealed rule.",
+          "note": "whereas 前通常加逗號。"
+        },
+        {
+          "label": "形式 2",
+          "title": "介係詞讓步（Despite）",
+          "punct": "Despite + N / V-ing, S + V",
+          "how": "只能接名詞片語或動名詞，不可直接塞進完整子句。",
+          "en": "<mark>Despite the clear warning</mark>, the courier still had to log the drop.",
+          "note": "與 while/whereas 的詞性邊界是多益常見考點。"
+        }
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "My sister likes mornings. I work better late.",
+          "en": "<mark>Whereas</mark> my sister loves early mornings, I focus far better at night.",
+          "zh": "我姊喜歡早起，我反而在晚上比較專注。"
+        },
+        {
+          "scene": "職場",
+          "plain": "The box looks nice, but the seal broke.",
+          "en": "<mark>While</mark> the new box looks tidy, its vented lid leaks heat in the rain.",
+          "zh": "新餐盒雖然好看，但它的透氣蓋在雨天容易散熱。"
+        },
+        {
+          "scene": "學術",
+          "plain": "US agencies issued fines. Australia drafted laws.",
+          "en": "US regulators have pursued fines, <mark>whereas</mark> Australia has drafted checkout rules.",
+          "zh": "美國監管機關追究罰款，澳洲則擬定了結帳規範。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "介係詞誤當連接詞",
+          "ref": "形式 1 vs 2",
+          "wrong": "Despite the compostable lid vents steam well, the box cools down quickly.",
+          "right": "While the compostable lid vents steam well, the box cools down quickly.",
+          "blindspot": "受中文「儘管」影響常把 despite 直接接完整子句；記得後面有動詞 vents 就要用連接詞 while 或 although。"
+        },
+        {
+          "tag": "During 誤接子句",
+          "ref": "形式 2",
+          "wrong": "During the driver waited outside, the roast lost four degrees.",
+          "right": "While the driver waited outside, the roast lost four degrees.",
+          "blindspot": "during 是介係詞，後面只能接名詞（during the wait）；要接完整子句（the driver waited）必須改用 while。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "掃描空格後動詞",
+          "explain": "做多益 Part 5 時先看空格後面有沒有主要動詞：有動詞選 while / whereas；只有名詞片語選 despite / during / because of。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "用對比詞預測考題",
+        "readingDesc": "在聽力與閱讀中，whereas 後方常常藏著與前段相反的限制條件，是常見誘答來源。",
+        "readingEn": "Whereas plastic tubs trapped steam, <span class=\"g-dim\">plant lids vent moisture</span>.",
+        "speakingTitle": "口說自然委婉",
+        "speakingDesc": "開會不同意對方時，用 While I hear your point, ... 起手比直接說 But 柔和得多。",
+        "formalLabel": "書面",
+        "formalEn": "Whereas annual fees rose, retention dropped.",
+        "casualLabel": "口語",
+        "casualEn": "While that sounds neat, it takes twice as long."
+      },
+      "compareWith": "L1 s1（Whereas our old plastic tubs...）、s3（whereas their food-safety clause...）。"
+    },
+    {
+      "code": "G20",
+      "name": "學術與職場委婉語氣 (Hedging)",
+      "tier": "★必學",
+      "level": "Lv.3 · 高階語域分寸",
+      "formula": "may / can / would probably / seem to / tend to + V",
+      "core": "委婉語氣透過情態助動詞與軟化動詞調節斷言強度，避免把尚未完全證實或牽涉文化差異的觀察講得太武斷。",
+      "coreBullets": [
+        "弱化動詞（appear / seem / tend to）：把「就是這樣」改為「往往／看來如此」。例：This convenience tends to trigger an awkward snag.",
+        "職場建議軟化（might be worth / would probably）：尊重對方決定權。例：A quiet rollback would probably protect tonight's traffic better."
+      ],
+      "whenToUse": "評論文化差異、提出非強制性職場建議、或分析尚未完全定案的風險時。",
+      "formulas": [
+        "S + tends to / seems to + V（或 be + adj.）",
+        "S + can appear + adj.",
+        "It might be worth + V-ing",
+        "S + would probably + V"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "現象觀察軟化（tend to / can appear）",
+          "punct": "S + tend to / can appear + C",
+          "how": "取代絕對化的 always / definitely，展現客觀分析視野。",
+          "en": "A traveller carrying zero cash <mark>can appear ungrateful</mark>.",
+          "note": "IELTS 寫作與評論避免以偏概全的關鍵手法。"
+        },
+        {
+          "label": "形式 2",
+          "title": "職場提案降溫（might be worth / would probably）",
+          "punct": "It might be worth + V-ing",
+          "how": "把命令句 Stop right now 轉為合作式提醒，保留對方台階。",
+          "en": "It <mark>might be worth pausing</mark> here before pushing another patch.",
+          "note": "注意 worth 後面固定接 V-ing，不接 to V。"
+        }
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "That new cafe is noisy in the afternoon.",
+          "en": "That new cafe <mark>tends to get</mark> fairly loud after two o'clock.",
+          "zh": "那間新咖啡店兩點後往往會變得滿吵的。"
+        },
+        {
+          "scene": "職場",
+          "plain": "Do a rollback now because it is safer.",
+          "en": "A quiet rollback <mark>would probably protect</mark> peak traffic better than a live patch.",
+          "zh": "悄悄回滾應該會比線上硬補更能保住尖峰流量。"
+        },
+        {
+          "scene": "學術",
+          "plain": "Cashless habits stress tourists every time.",
+          "en": "Keeping small notes <mark>seems to reduce</mark> most last-minute tipping stress.",
+          "zh": "留幾張小鈔似乎能減輕多數臨時的小費壓力。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "appear 詞性錯誤",
+          "ref": "形式 1",
+          "wrong": "A traveller carrying zero cash can appear ungratefully to hotel staff.",
+          "right": "A traveller carrying zero cash can appear ungrateful to hotel staff.",
+          "blindspot": "appear 作連綴動詞時後面要接形容詞補語（ungrateful），不可誤用副詞 ungratefully。若想比較語氣：≈ is ungrateful（太武斷）→ ✓ can appear ungrateful（客觀委婉）。"
+        },
+        {
+          "tag": "worth 句型錯誤",
+          "ref": "形式 2",
+          "wrong": "It might be worth to pause the rollout for an hour.",
+          "right": "It might be worth pausing the rollout for an hour.",
+          "blindspot": "英文固定搭配為 be worth + V-ing，不可誤套不定詞 to pause。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "不要疊加過多軟化詞",
+          "explain": "一句放 1 個委婉標記即可（例如 seems to reduce），避免連用 maybe it might possibly seem 顯得毫無立場。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "辨識作者的保留態度",
+        "readingDesc": "考題若將原文的 may / tend to 偷換成 always / every，通常是 TFNG 裡典型的極端詞陷阱（FALSE）。",
+        "readingEn": "Porters and local guides <span class=\"g-dim\">may still prefer modest cash notes</span>.",
+        "speakingTitle": "職場拒絕不傷和氣",
+        "speakingDesc": "先肯定對方努力（I appreciate the effort），再接 It might be worth... 轉折提議。",
+        "formalLabel": "書面",
+        "formalEn": "This adjustment appears to limit disruption.",
+        "casualLabel": "口語",
+        "casualEn": "It might be worth checking that switch first."
+      },
+      "compareWith": "R1 句 5（can appear ungrateful）、句 11（seems to reduce）；D1 turn 2（might be worth pausing）、turn 4（would probably protect）。"
+    },
+    {
+      "code": "G23",
+      "name": "進階關係詞與長句銜接 (which / whose / whom)",
+      "tier": "☆加分",
+      "level": "Lv.3 · 長難句縫合器",
+      "formula": "N, which + V ｜ N, whose + N + V ｜ N, whom + S + V",
+      "core": "進階關係代名詞把兩句零碎資訊縫合成同一句：非限定 , which... 用逗號補充背景，whose 表「…的」並直接接名詞，whom 用於正式或帶幽默鄭重感的受格。",
+      "coreBullets": [
+        "非限定補充（, which）：修飾已知特定名詞，逗號後禁放 that。例：Titanium white pigment, which wasn't widely available until the 1920s.",
+        "所有格連接（whose + N）：取代 his / its / their，避免句構斷裂。例：The archive report, whose attachment sat in your inbox all Tuesday."
+      ],
+      "whenToUse": "補充歷史年代、背景破綻，或把「它的某個部分…」壓縮進同一個句子裡。",
+      "formulas": [
+        "N, which + V（逗號後禁 that）",
+        "N, whose + N + V",
+        "N, whom + S + V"
+      ],
+      "forms": [
+        {
+          "label": "形式 1",
+          "title": "非限定補充（, which）",
+          "punct": "先行詞, which + V",
+          "how": "補充額外年代或背景說明，拿掉不影響主句指涉對象。",
+          "en": "Lab tests found titanium white pigment, <mark>which wasn't widely available</mark> until the 1920s.",
+          "note": "英文規則：逗號後面一律用 which，嚴禁寫 that。"
+        },
+        {
+          "label": "形式 2",
+          "title": "所有格關係詞（whose）",
+          "punct": "先行詞, whose + 名詞 + V",
+          "how": "不論先行詞是人還是物，表達「它的／他的」皆可用 whose。",
+          "en": "The archive report, <mark>whose attachment sat in your inbox</mark>, missed the print deadline.",
+          "note": "直覺對應中文「那份報告的資料夾」。"
+        }
+      ],
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "We booked a quiet hotel. Its pool closed early.",
+          "en": "We booked a quiet hotel, <mark>whose rooftop pool</mark> closed at seven.",
+          "zh": "我們訂了一間安靜的飯店，只是它的頂樓泳池七點就關了。"
+        },
+        {
+          "scene": "職場",
+          "plain": "The memo hit my spam folder. That slowed approval.",
+          "en": "The vendor memo went to spam, <mark>which delayed</mark> our approval by two days.",
+          "zh": "廠商備忘錄掉進垃圾信匣，這讓我們的簽核延後了兩天。"
+        },
+        {
+          "scene": "學術",
+          "plain": "The bill targets drip pricing. It often tricks buyers.",
+          "en": "The bill targets drip pricing, <mark>which reveals</mark> mandatory fees only at checkout.",
+          "zh": "該法案鎖定滴漏式定價，也就是到結帳最後才顯示強制費用的做法。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "逗號後誤用 that",
+          "ref": "形式 1",
+          "wrong": "The lab found titanium pigment, that was not widely available until the 1920s.",
+          "right": "The lab found titanium pigment, which was not widely available until the 1920s.",
+          "blindspot": "非限定關係子句（有逗號隔開）絕對禁止使用 that，必須換成 which。"
+        },
+        {
+          "tag": "whose 誤選 which",
+          "ref": "形式 2",
+          "wrong": "The archive report, which attachment sat in Sam's inbox, missed the deadline.",
+          "right": "The archive report, whose attachment sat in Sam's inbox, missed the deadline.",
+          "blindspot": "attachment 是「報告的附件」（所有格關係），which 無法表達所有格，須改用 whose。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "確認 whom 使用語域",
+          "explain": "日常口語幾乎都用 who 或省略；只有在正式書寫、介係詞後（to whom）或刻意帶點反差幽默時才用 whom。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "用逗號切割長句",
+        "readingDesc": "看到 , which / , whose 時先畫一條視覺斜線，主幹讀完再把補充資訊貼回去。",
+        "readingEn": "Travellers <span class=\"g-dim\">who used to queue at booths</span> now breeze through metros.",
+        "speakingTitle": "口說自然加碼補充",
+        "speakingDesc": "說完主要事實後加個 , which... 順手交代後果（例如 which made everyone laugh），句流自然連貫。",
+        "formalLabel": "書面",
+        "formalEn": "The donor, whom we contacted yesterday, agreed.",
+        "casualLabel": "口語",
+        "casualEn": "The report got misfiled, which ruined the launch."
+      },
+      "compareWith": "L2 s1（, which wasn't manufactured...）、s2（, whose attachment sat...）、s4（, whom I promised...）。"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "DAILY｜日常口語高頻",
+      "words": [
+        {
+          "word": "gratuity",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 R1 精讀主題",
+          "zh": "小費、服務賞金",
+          "def": "正式帳單或飯店場合中用來指稱給服務人員的金錢小費。",
+          "colloc": "a mandatory gratuity / leave a modest gratuity",
+          "syn": "tip",
+          "family": "gratuitous (adj. 無緣無故的)；gratitude (n. 感激之情)",
+          "ex": "A mandatory <mark>gratuity</mark> was already included on the printed restaurant bill.",
+          "exZh": "印出來的餐廳帳單上早已內含強制服務小費。",
+          "confusables": [
+            {
+              "word": "gratitude",
+              "diff_zh": "gratuity 指給服務人員的金錢小費；gratitude 則是抽象的「感激之情」，不可付帳或列在收據上。",
+              "wrong_en": "The receipt listed a 12 percent gratitude.",
+              "right_en": "The receipt listed a 12 percent gratuity."
+            }
+          ]
+        },
+        {
+          "word": "compostable",
+          "tier": "★必學",
+          "meta": "adj. · B2 · 通用",
+          "sourceTag": "🎧 L1 精聽",
+          "zh": "可堆肥分解的",
+          "def": "能在堆肥條件下自然分解成有機土壤的材質特性。",
+          "colloc": "compostable fibre boxes / compostable lids",
+          "syn": "",
+          "family": "compost (n./v. 堆肥)；composting (n. 堆肥處理)",
+          "ex": "The kitchen switched to <mark>compostable</mark> fibre boxes to cut single-use plastic.",
+          "exZh": "廚房改用可堆肥纖維餐盒以減少一次性塑膠。",
+          "confusables": [
+            {
+              "word": "recyclable",
+              "diff_zh": "compostable 指可在堆肥中分解成有機土；recyclable 指可回收再製成原料，沾油餐盒多半不能回收。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "✗ The waiter refused my gratitude. → ✓ The waiter refused my gratuity.（感謝之情不能塞進收據，金錢小費才用 gratuity）",
+        "✗ Take MRT with no cash. → ✓ Take the MRT with no cash.（MRT 縮寫前須加定冠詞 the）"
+      ],
+      "nuances": [
+        "≈ tip（口語日常小費） vs gratuity（帳單／旅遊／正式服務費場合）",
+        "≈ compostable（可進堆肥分解，如植物纖維餐盒） vs recyclable（乾淨可回收再製，如鋁罐）"
+      ]
+    },
+    {
+      "track": "TOEIC｜職場商務核心",
+      "words": [
+        {
+          "word": "latency",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "🎭 D1 短劇",
+          "zh": "延遲時間（系統回應變慢）",
+          "def": "請求送出到系統開始回應之間的延遲時間，常見於電商與雲端除錯。",
+          "colloc": "checkout latency / spike in latency",
+          "syn": "delay",
+          "family": "latent (adj. 潛在的)；low-latency (adj. 低延遲的)",
+          "ex": "Checkout <mark>latency</mark> spiked to eight seconds after traffic hit the test box.",
+          "exZh": "流量誤導到測試機後，結帳系統延遲飆升到八秒。",
+          "confusables": [
+            {
+              "word": "downtime",
+              "diff_zh": "latency 指系統還活著但回應變慢；downtime 則是服務完全停擺斷線，兩者為不同指標。",
+              "wrong_en": "Checkout downtime jumped to eight seconds per request.",
+              "right_en": "Checkout latency jumped to eight seconds per request."
+            }
+          ]
+        },
+        {
+          "word": "rollback",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "🎭 D1 短劇",
+          "zh": "版本回滾（退回穩定版）",
+          "def": "上線異常時將軟體或設定檔退回上一個已驗證穩定版本的動作。",
+          "colloc": "a quiet rollback / trigger an automated rollback",
+          "syn": "",
+          "family": "roll back (phr. v. 退回／撤銷)；rollout (n. 新版上線發布)",
+          "ex": "A quiet <mark>rollback</mark> would probably protect tonight's traffic better than another hotfix.",
+          "exZh": "悄悄退回穩定版本應該比再硬補一次更能保住今晚流量。",
+          "confusables": [
+            {
+              "word": "reboot",
+              "diff_zh": "rollback 是把軟體或設定退回舊穩定版；reboot 只是重開機，設定寫錯時光重開機沒有用。",
+              "wrong_en": "Engineers ran a quick reboot to restore the old schema.",
+              "right_en": "Engineers ran a quick rollback to restore the old schema."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "✗ Our checkout had 8-second downtime per tap. → ✓ Our checkout had 8-second latency per tap.（有回應只是慢，用 latency）",
+        "✗ Let's reboot the bad config back to Wednesday. → ✓ Let's roll back the bad config to Wednesday.（退版本用 roll back，不是重開機）"
+      ],
+      "nuances": [
+        "≈ latency（單次請求反應慢） vs downtime（整站停擺不可用）",
+        "≈ rollback（撤回並退回穩定版本） vs rollout（正式逐步上線發布）"
+      ]
+    },
+    {
+      "track": "IELTS｜學術寫作加分",
+      "words": [
+        {
+          "word": "asymmetry",
+          "tier": "★必學",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "📖 R2 精讀",
+          "zh": "不對稱、結構性落差",
+          "def": "兩端資訊、門檻或權力刻意不對等的現象，常見於經濟學與消費者權益論述。",
+          "colloc": "deliberate asymmetry / information asymmetry",
+          "syn": "imbalance",
+          "family": "asymmetric (adj. 不對稱的)；symmetry (n. 對稱)",
+          "ex": "Regulators targeted the deliberate <mark>asymmetry</mark> between easy sign-ups and exhausting exits.",
+          "exZh": "監管機關鎖定「註冊容易、退訂費力」的刻意不對稱設計。",
+          "confusables": [
+            {
+              "word": "inequality",
+              "diff_zh": "asymmetry 指流程或資訊結構的不對等；inequality 多用於社會所得、權利或機會的不平等。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "pigment",
+          "tier": "☆加分",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "🎧 L2 精聽",
+          "zh": "顏料、色素",
+          "def": "不溶於水、附著於表面的微粒著色物質，用於墨水、油畫與文物檢測。",
+          "colloc": "titanium white pigment / modern pigment",
+          "syn": "",
+          "family": "pigmented (adj. 著色的)；pigmentation (n. 色素沉著)",
+          "ex": "Conservators detected modern titanium white <mark>pigment</mark> in the harbour chart's ink.",
+          "exZh": "修復師在這張港口古地圖的墨水中驗出近代二氧化鈦白顏料。",
+          "confusables": [
+            {
+              "word": "dye",
+              "diff_zh": "pigment 是附著在表面的微粒顏料（繪畫、墨水）；dye 是可溶解滲入纖維的染料（布料染色）。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "✗ That cancellation menu creates income inequality. → ✓ That cancellation menu creates deliberate asymmetry.（流程門檻不對等用 asymmetry）",
+        "✗ Chemists found titanium white dye inside the map ink. → ✓ Chemists found titanium white pigment inside the map ink.（墨水／繪畫著色粒子多用 pigment）"
+      ],
+      "nuances": [
+        "≈ asymmetry（資訊／流程不對等） vs inequality（所得／權益不平等）",
+        "≈ pigment（表面微粒顏料，如油畫、墨水） vs dye（溶解滲透染料，如織布）"
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "R1",
+      "title": "Empty Pockets, Awkward Goodbyes: The Cashless Tipping Paradox",
+      "meta": ["DAILY · B1 · 文化衝擊", "張力：好心優化反而搞砸 → 止血折衷", "核心文法：G20 委婉語氣 (Hedging)", "複習舊字：cutoff · linger"],
+      "structureFormula": "無現金便利現況 → 面對面給小費的尷尬 → 跨國相反潛規則 → 護照夾小鈔的折衷止血",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "這幾年下來，感應刷卡跟手機錢包早就讓出國旅遊變得幾乎不用帶零錢。以前還得在機場排隊換匯的旅客，現在搭地鐵、買麵包、逛博物館幾乎一張鈔票都不用摸。但這種毫無阻力的方便，往往會在你真心想向某人表達小謝意的那一刻，突然觸發一個尷尬的卡點。",
+          "sentences": [
+            { "chunks": ["Over the past few years,", "tap-to-pay cards and mobile wallets", "have quietly turned international travel", "into a nearly coin-free habit."], "core_idx": [1, 2] },
+            { "chunks": ["Travellers who used to queue at airport exchange booths", "now breeze through metros, bakeries, and museums", "without touching a single banknote."], "core_idx": [0, 1] },
+            { "chunks": ["Yet this frictionless convenience", "tends to trigger an awkward snag", "the moment someone genuinely deserves a small thank-you."], "core_idx": [0, 1] }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "到了飯店門口或導覽集合點，行李員與在地導遊多半還是偏好幾張小額現鈔，而不是一句「我晚點上網留好評」。身上完全沒帶當地現金的旅客可能會顯得不知感恩，即使那份猶豫純粹源自實務不便而非缺乏善意。",
+          "sentences": [
+            { "chunks": ["At hotel doorways and guided-walk meeting points,", "porters and local guides", "may still prefer modest cash notes", "rather than a vague promise of a future online review."], "core_idx": [1, 2] },
+            { "chunks": ["A traveller carrying zero local currency", "can appear ungrateful,", "even when the hesitation stems purely from logistics", "and not a lack of goodwill."], "core_idx": [0, 1] }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "當旅程跨越習俗相反的國界、遇上訂房網頁很少提醒的潛規則時，混淆只會更深。在一些歐洲大城，帳單明明已經含服務費，刷卡機印收據前卻還是會停在建議小費的畫面，讓客人不確定要不要再多留零錢。反觀在日本或台灣，把零錢留在桌上反而會讓店員困惑，甚至追出門歸還他們以為你遺落的錢。同時，仰賴結束後小費的私人導覽員很少在擁擠廣場帶刷卡機，只剩禮貌握手難免覺得草率。",
+          "sentences": [
+            { "chunks": ["The confusion deepens", "when trips cross borders", "with opposite customs", "and travellers face unspoken local habits", "that rarely appear on booking pages."], "core_idx": [0] },
+            { "chunks": ["In several European capitals,", "a service charge already sits on restaurant bills,", "yet payment screens sometimes linger on a suggested tip percentage", "before the receipt prints,", "leaving diners unsure whether extra coins are expected."], "core_idx": [1, 2] },
+            { "chunks": ["By contrast,", "in Japan and Taiwan,", "leaving extra coins on a cafe table", "can baffle staff,", "who often hurry after departing guests", "to return what looks like forgotten change."], "core_idx": [2, 3] },
+            { "chunks": ["Meanwhile,", "private walking guides who depend on end-of-tour tips", "rarely carry card readers in crowded squares,", "so a polite handshake can accidentally feel abrupt."], "core_idx": [1, 2] }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "既然純刷卡拿掉了口袋零錢的安全網，多數旅遊顧問現在建議溫和折衷，而不是一套通用鐵律。海外提款機對外國卡仍有每日交易截止限制，因此在護照套裡夾幾張小鈔似乎能減輕多數臨時壓力，又不會把大筆錢鎖在用不到的外幣裡。這套做法說不上完美，但在熱鬧的飯店門口，備點小鈔總比兩手空空一直說抱歉好。",
+          "sentences": [
+            { "chunks": ["Because card-only habits remove the safety net of pocket change,", "most travel planners now suggest a modest compromise", "rather than a neat, universal rule."], "core_idx": [1] },
+            { "chunks": ["Foreign-card transfers still observe a daily cutoff,", "so keeping a few small notes tucked inside a passport sleeve", "seems to reduce most last-minute stress", "without locking huge sums in unused currency."], "core_idx": [1, 2] },
+            { "chunks": ["It is hardly an elegant system,", "yet a small backup stash", "generally beats apologising empty-handed", "at a busy hotel kerb."], "core_idx": [1, 2] }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "p_id": "p2",
+          "sentence": "A traveller carrying zero local currency can appear ungrateful, even when the hesitation stems purely from logistics and not a lack of goodwill.",
+          "formula": "S [V-ing 後位修飾] + can appear + adj., even when + S + V",
+          "trunk": "<b>A traveller can appear ungrateful</b>",
+          "blocks": [
+            { "role": "主詞＋後位修飾", "text": "A traveller carrying zero local currency", "tone": "core" },
+            { "role": "委婉動詞＋補語", "text": "can appear ungrateful,", "tone": "hl" },
+            { "role": "讓步子句", "text": "even when the hesitation stems purely from logistics and not a lack of goodwill.", "tone": "muted" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：A traveller without cash can look rude. The hesitation is only about logistics, not goodwill.",
+            "Step 2｜進階句：A traveller <mark>carrying no local cash</mark> can appear ungrateful, <mark>even though the pause only comes from</mark> logistics.",
+            "Step 3｜高階完整版：A traveller carrying zero local currency <mark>can appear ungrateful</mark>, even when the hesitation <mark>stems purely from logistics</mark> and not a lack of goodwill."
+          ],
+          "stepNotes": [
+            "兩句分開交代「沒帶錢看起來沒禮貌」與「其實只是不便」。",
+            "把 without cash 換成現在分詞 carrying，再用 even though 縫成單句。",
+            "用 can appear（G20 委婉）取代武斷判斷，搭配 stems purely from 精準解釋根源。"
+          ],
+          "wordOrderRestore": "主幹「旅客可能顯得不知感恩」放最前面，後面再補「即使猶豫只是實務不便」。",
+          "avoidPair": {
+            "tag": "連綴動詞詞性錯",
+            "wrong": "A traveller with no cash can appear ungratefully to staff.",
+            "right": "A traveller with no cash can appear ungrateful to staff.",
+            "note": "appear 後接形容詞 ungrateful；語氣對比：≈ is ungrateful（武斷）→ ✓ can appear ungrateful（委婉）。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Skipping a short reply <mark>can seem cold</mark>, even when the delay <mark>stems purely from</mark> a long flight.",
+              "zh": "沒回簡短訊息可能會顯得冷漠，即使延遲純粹只是在搭長途飛機。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "A junior analyst sharing raw figures <mark>can appear defensive</mark>, even when the caution <mark>stems from</mark> missing data.",
+              "zh": "資淺分析師報告原始數據時可能會顯得很有防備心，即使那份謹慎只是因為缺資料。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence": "By contrast, in Japan and Taiwan, leaving extra coins on a cafe table can baffle staff, who often hurry after departing guests to return what looks like forgotten change.",
+          "formula": "By contrast, V-ing + can baffle + O, who + V",
+          "trunk": "<b>leaving extra coins can baffle staff</b>",
+          "blocks": [
+            { "role": "對比轉折＋地點", "text": "By contrast, in Japan and Taiwan,", "tone": "muted" },
+            { "role": "動名詞主詞", "text": "leaving extra coins on a cafe table", "tone": "core" },
+            { "role": "動詞＋受詞", "text": "can baffle staff,", "tone": "hl" },
+            { "role": "非限定補充 (G23)", "text": "who often hurry after departing guests to return what looks like forgotten change.", "tone": "muted" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：In Japan and Taiwan, you leave extra coins on a table. That confuses staff, so they chase guests.",
+            "Step 2｜進階句：In Japan and Taiwan, <mark>leaving extra coins</mark> on a table confuses staff <mark>and makes them run after</mark> guests.",
+            "Step 3｜高階完整版：By contrast, in Japan and Taiwan, leaving extra coins on a cafe table <mark>can baffle staff, who often hurry</mark> after departing guests to return <mark>what looks like forgotten change</mark>."
+          ],
+          "stepNotes": [
+            "碎短句描述事件因果。",
+            "將動作名詞化為動名詞主詞 leaving extra coins。",
+            "加入 can baffle 與非限定 who 子句，句子節奏流暢且更有畫面。"
+          ],
+          "avoidPair": {
+            "tag": "逗號後誤用 that",
+            "wrong": "Leaving coins can baffle staff, that hurry after guests.",
+            "right": "Leaving coins can baffle staff, who often hurry after guests.",
+            "note": "逗號後的非限定子句指人用 who，禁用 that。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Arriving twenty minutes early</mark> can overwhelm hosts, <mark>who may still be</mark> setting up the room.",
+              "zh": "提早二十分鐘抵達可能會讓主人手忙腳亂，他們說不定還在佈置場地。"
+            },
+            {
+              "tag": "補充｜日常",
+              "en": "<mark>Talking loudly on a quiet train</mark> can irritate commuters, <mark>who treat</mark> the ride as rest time.",
+              "zh": "在安靜的電車上大聲聊天可能會惹惱通勤族，他們把搭車當成休息時間。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence": "Foreign-card transfers still observe a daily cutoff, so keeping a few small notes tucked inside a passport sleeve seems to reduce most last-minute stress without locking huge sums in unused currency.",
+          "formula": "S + V, so + V-ing + seems to + V + without + V-ing",
+          "trunk": "<b>keeping small notes seems to reduce stress</b>",
+          "blocks": [
+            { "role": "原因子句", "text": "Foreign-card transfers still observe a daily cutoff,", "tone": "muted" },
+            { "role": "動名詞建議主詞", "text": "so keeping a few small notes tucked inside a passport sleeve", "tone": "core" },
+            { "role": "委婉結果 (G20)", "text": "seems to reduce most last-minute stress", "tone": "hl" },
+            { "role": "附加優點", "text": "without locking huge sums in unused currency.", "tone": "muted" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Foreign cards have a daily withdrawal cutoff. Keep some small notes to lower stress.",
+            "Step 2｜進階句：Because foreign cards face a daily cutoff, <mark>keeping a few small notes lowers</mark> most stress.",
+            "Step 3｜高階完整版：Foreign-card transfers still observe a daily cutoff, so keeping a few small notes tucked inside a passport sleeve <mark>seems to reduce</mark> most last-minute stress <mark>without locking huge sums</mark> in unused currency."
+          ],
+          "stepNotes": [
+            "祈使句 Keep... 較像口頭叮嚀。",
+            "改為動名詞主詞 keeping... 更中性客觀。",
+            "補上 tucked inside a passport sleeve 畫面細節與 without locking... 權衡好處。"
+          ],
+          "avoidPair": {
+            "tag": "介係詞後錯用原形",
+            "wrong": "It cuts stress without lock huge sums in unused currency.",
+            "right": "It reduces stress without locking huge sums in unused currency.",
+            "note": "介係詞 without 後面必須接 V-ing。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Keeping a spare charger</mark> in your bag <mark>seems to cut</mark> morning panic without adding much weight.",
+              "zh": "在通勤包留一顆備用充電器，似乎能減輕早上的焦慮，又不會增加多少重量。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>Sending a short agenda</mark> before the call <mark>seems to save</mark> ten minutes without forcing extra prep.",
+              "zh": "開會前寄出簡短議程，似乎能省下十分鐘，又不會增加大家額外的準備壓力。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "prompt_zh": "身上完全沒帶當地現金的旅客，很容易讓人覺得小氣，但其實只是真的沒辦法掏錢，並非不想感謝對方。",
+          "scaffold_en": "A traveller carrying ___ ___ can appear ungrateful, even when the hesitation ___ ___ ___ logistics and not a lack of goodwill.",
+          "answer_en": "A traveller carrying zero local currency can appear ungrateful, even when the hesitation stems purely from logistics and not a lack of goodwill.",
+          "key_chunks": ["zero local currency", "stems purely from"]
+        },
+        {
+          "prompt_zh": "反觀在日本或台灣，把零錢留在桌上反而會讓店員一頭霧水，甚至追出門把你遺落的錢還給你。",
+          "scaffold_en": "By contrast, in Japan and Taiwan, ___ ___ ___ on a cafe table can ___ ___, who often hurry after departing guests to return what looks like forgotten change.",
+          "answer_en": "By contrast, in Japan and Taiwan, leaving extra coins on a cafe table can baffle staff, who often hurry after departing guests to return what looks like forgotten change.",
+          "key_chunks": ["leaving extra coins", "baffle staff"]
+        },
+        {
+          "prompt_zh": "海外提款偶爾還會遇到每日交易截止限制，因此在護照套夾幾張小額現鈔，既能化解臨時尷尬，也不至於換太多外幣用不完。",
+          "scaffold_en": null,
+          "answer_en": "Foreign-card transfers still observe a daily cutoff, so keeping a few small notes tucked inside a passport sleeve seems to reduce most last-minute stress without locking huge sums in unused currency.",
+          "key_chunks": ["a daily cutoff", "seems to reduce"]
+        }
+      ],
+      "paraphrases": [
+        { "source": "frictionless convenience", "target": "easy, smooth travel", "note": "把「無阻力」具體化為順暢不卡關。" },
+        { "source": "awkward snag", "target": "awkward problem", "note": "snag 帶有突然勾住的小疙瘩畫面感。" }
+      ],
+      "upgrades": [
+        { "plain": "comes just from", "better": "stems purely from", "note": "學術與評論中解釋根源的俐落搭配。", "colloc": "stem from", "why": "避開萬用的 because of。" },
+        { "plain": "confuse workers", "better": "baffle staff", "note": "強調「一頭霧水、完全搞不懂」。", "colloc": "baffle staff", "why": "精準傳達不收小費地區店員的驚訝。" }
+      ],
+      "writingTask": {
+        "mission": "寫 1–2 句給即將出國朋友的折衷建議，自然融入 1 個委婉語氣（G20）。",
+        "b1": "Card payments are very easy abroad, so you can pay fast. Still, keeping a little cash is a good backup for tips.",
+        "c1": "While tap-to-pay cards offer <mark>frictionless convenience</mark>, carrying a modest <mark>backup stash</mark> <mark>seems to prevent</mark> awkward tipping moments without leaving unused coins behind.",
+        "upgradeTip": "將兩句平淡的 is very easy / is a good backup 透過 While 合併，再改用 seems to prevent 呈現 G20 委婉分寸。"
+      },
+      "prompt": {
+        "question": "Do you still carry local cash when travelling abroad, or do you rely entirely on cards?",
+        "starter": "Whenever I travel to [某個國家或城市], I usually keep [一小筆備用金額] because [怕遇到的尷尬場面].",
+        "dailySample": "I mostly tap my phone abroad, so I barely carry coins anymore. Still, I keep a few small notes in my wallet just in case.",
+        "examSample": "Although tap-to-pay systems provide <mark>frictionless convenience</mark>, going completely cashless can create an <mark>awkward snag</mark> during face-to-face travel moments. Keeping modest cash notes therefore seems to balance speed with local courtesy.",
+        "avoid": "避免直譯 I feel very shy with zero tip money.（改說 It can feel awkward when you have zero cash on hand.）"
+      }
+    },
+    {
+      "id": "R2",
+      "title": "Out of the Labyrinth: How New Rules Are Ending Subscription Traps",
+      "meta": ["IELTS · B2+ · 金錢心理", "張力：權力與預期反轉 → 明確劃清界線", "核心文法：G03 完成式時間軸", "複習舊字：deplete · transparent"],
+      "structureFormula": "十多年退訂不對稱 → 企業小字護身符 → 2027/1/1 英國 DMCCA 與美澳翻盤 → 不改就退場",
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "zh": "十多年來，許多數位業者早已把「一鍵輕鬆入坑、退訂難如登天」玩到極致。註冊只要點一下，可是一旦試用期結束，想退訂卻得闖過層層隱藏選單、鬼打牆的客服機器人，甚至只能趁平日打電話。心理學家指出，這種刻意製造的不對稱是在利用人類的惰性：一旦小額月費開始悄悄侵蝕預算，疲累的訂戶往往會一拖再拖，繼續替根本沒在用的服務買單。",
+          "sentences": [
+            { "chunks": ["For over a decade,", "digital businesses had quietly mastered", "the art of frictionless sign-ups", "paired with exhausting exits."], "core_idx": [1] },
+            { "chunks": ["A customer could activate a streaming tier or software plan", "with a single tap,", "yet by the time the promotional trial ended,", "cancelling often required navigating buried menus,", "chatbot loops, or weekday-only phone lines."], "core_idx": [0, 3] },
+            { "chunks": ["Psychologists note that this deliberate asymmetry", "exploits inertia:", "once minor charges start to deplete a household budget quietly,", "tired subscribers postpone the hassle", "and keep paying for tools they barely open."], "core_idx": [0, 1] }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "zh": "直到不久前，業者一直把密密麻麻的小字當成擋客訴的護身符；只要條款理論上看得到，監管單位就很難舉證那是刻意誤導。他們把年約月繳提前解約金藏在角落，賭的就是沒幾個人會越過醒目的月費往下讀細則，或算出年中解約要賠多少。部分平台的內部測試甚至還算過：多加幾道點擊關卡，就能逼多少不耐煩的訂戶直接放棄退訂、乖乖再續一年。",
+          "sentences": [
+            { "chunks": ["Until recently,", "firms had treated dense terms and conditions", "as a dependable shield", "against complaints,", "and consumer watchdogs often struggled", "to prove deliberate deception", "when small print was technically visible."], "core_idx": [1, 4] },
+            { "chunks": ["Firms buried clauses disclosing steep early-termination fees", "for annual contracts billed monthly,", "assuming few buyers would read past the headline price", "or calculate the real cost of leaving mid-year."], "core_idx": [0, 1] },
+            { "chunks": ["Internal reviews at several platforms", "had even tracked how many extra clicks", "persuaded frustrated users to give up", "and accept another year of automatic billing."], "core_idx": [0, 1] }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "zh": "然而，隨著法院跟國會都受夠了業者鑽漏洞的說法，這股權力傾斜如今已經徹底逆轉。在英國，政府加速推動《數位市場、競爭與消費者法案》執法，讓嚴格的反訂閱陷阱新規在 2027 年 1 月 1 日針對新簽訂閱合約正式生效。往後試用轉付費前，業者必須事先亮出關鍵費用並發送續訂提醒；在免費／優惠期結束或十二個月以上合約自動續約後，也須提供十四天冷靜期。其他國家也同步出手：美國監管機構針對隱藏解約罰金祭出重罰和解，澳洲則推進立法管制結帳最後一刻才冒出來的附加費。",
+          "sentences": [
+            { "chunks": ["That balance of power,", "however,", "has shifted sharply", "as courts and parliaments alike", "have lost patience with loophole arguments."], "core_idx": [0, 2] },
+            { "chunks": ["In the United Kingdom,", "the government accelerated enforcement", "under the Digital Markets, Competition and Consumers Act,", "bringing strict anti-trap rules into force for new subscription contracts on 1 January 2027."], "core_idx": [1] },
+            { "chunks": ["Before any trial rolls into a paid term,", "providers must now display key costs upfront", "and send automated renewal reminders."], "core_idx": [1, 2] },
+            { "chunks": ["They must also grant a fourteen-day cooling-off window", "after a free or discounted trial ends", "or when a contract of twelve months or more auto-renews."], "core_idx": [0] },
+            { "chunks": ["Parallel actions elsewhere echo the same reversal:", "US regulators have pursued high-profile settlements", "over hidden cancellation penalties,", "while Australia has advanced legislation", "targeting drip pricing and add-on fees", "revealed only at final checkout."], "core_idx": [1, 3] }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "zh": "最關鍵的是，這波改革替「正常行銷」與「操控式設計」畫出了清楚紅線，把「這只是正常留客手段」的舊藉口徹底封死。任何還沒把註冊與退訂流程改得一樣透明的企業，往後再也拿不出「條款有寫」當擋箭牌，也不能靠制式機器人拖延退款。就算短期營收受衝擊，監管單位的立場也很強硬：怎麼點一下進來，就得怎麼輕鬆退出；不肯照規矩玩的業者，只能自行退出英國市場。",
+          "sentences": [
+            { "chunks": ["Crucially,", "these reforms have drawn a firm legal boundary", "between persuasive marketing and manipulative design,", "removing the old excuse", "that complex interfaces were merely normal retention strategy."], "core_idx": [1] },
+            { "chunks": ["Businesses that have not redesigned", "their onboarding and offboarding journeys", "to be equally transparent", "can no longer rely on the fine-print defence", "or delay refunds through scripted support chats."], "core_idx": [0, 3] },
+            { "chunks": ["Even where short-term revenue dips,", "regulators have signalled a clear stance:", "if joining took one click,", "leaving must be just as straightforward,", "and companies unwilling to accept that rule", "will have to walk away from the British market."], "core_idx": [1, 3] }
+          ]
+        }
+      ],
+      "xray": [
+        {
+          "p_id": "p1",
+          "sentence": "For over a decade, digital businesses had quietly mastered the art of frictionless sign-ups paired with exhausting exits.",
+          "formula": "For + 時間段, S + had + p.p. + O [paired with ...]",
+          "trunk": "<b>digital businesses had mastered the art of frictionless sign-ups</b>",
+          "blocks": [
+            { "role": "時間錨點", "text": "For over a decade,", "tone": "muted" },
+            { "role": "主詞＋過去完成式 (G03)", "text": "digital businesses had quietly mastered", "tone": "core" },
+            { "role": "受詞＋過去分詞對比", "text": "the art of frictionless sign-ups paired with exhausting exits.", "tone": "hl" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Digital companies made sign-ups easy for ten years. They also made cancelling very hard.",
+            "Step 2｜進階句：For over a decade, digital firms <mark>had made sign-ups easy</mark> while keeping cancellation exhausting.",
+            "Step 3｜高階完整版：For over a decade, digital businesses <mark>had quietly mastered</mark> the art of frictionless sign-ups <mark>paired with exhausting exits</mark>."
+          ],
+          "stepNotes": [
+            "拆成兩句平鋪直敘，沒有時間軸對比。",
+            "加入 had + p.p. 定錨於新規翻轉前，並以 while 合併。",
+            "用 mastered the art of... paired with... 凝鍊出強烈反諷對比。"
+          ],
+          "wordOrderRestore": "時間詞放句首定錨，主幹點出「掌握了輕鬆入坑的技巧」，尾巴用 paired with 拋出反差。",
+          "avoidPair": {
+            "tag": "時態未退階",
+            "wrong": "Before the 2027 ban, firms master exhausting exits for ten years.",
+            "right": "Before the 2027 ban, firms had mastered exhausting exits for ten years.",
+            "note": "過去時間錨點前持續十年的狀態須用過去完成式。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "For nearly a decade, budget airlines <mark>had mastered the art of</mark> low headline fares <mark>paired with</mark> steep baggage fees.",
+              "zh": "將近十年來，廉價航空早已熟練主打超低票面價，再搭配高額行李費。"
+            },
+            {
+              "tag": "補充｜商務",
+              "en": "Before the audit, the vendor <mark>had quietly relied on</mark> verbal promises <mark>paired with</mark> vague service clauses.",
+              "zh": "在稽核之前，這家廠商一直仰賴口頭承諾搭配含糊的服務條款。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence": "Parallel actions elsewhere echo the same reversal: US regulators have pursued high-profile settlements over hidden cancellation penalties, while Australia has advanced legislation targeting drip pricing and add-on fees revealed only at final checkout.",
+          "formula": "Summary: S + have + p.p., while + S + has + p.p.",
+          "trunk": "<b>Parallel actions echo the same reversal</b>",
+          "blocks": [
+            { "role": "冒號總起", "text": "Parallel actions elsewhere echo the same reversal:", "tone": "core" },
+            { "role": "美方行動 (G03)", "text": "US regulators have pursued high-profile settlements over hidden cancellation penalties,", "tone": "hl" },
+            { "role": "對比澳洲行動 (G12)", "text": "while Australia has advanced legislation targeting drip pricing and add-on fees revealed only at final checkout.", "tone": "muted" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：US regulators fined companies for cancellation fees. Australia is making laws about checkout fees.",
+            "Step 2｜進階句：Elsewhere, US regulators <mark>have targeted cancellation penalties</mark> while Australia <mark>has proposed rules</mark> on checkout fees.",
+            "Step 3｜高階完整版：Parallel actions elsewhere echo the same reversal: US regulators <mark>have pursued high-profile settlements</mark> over hidden cancellation penalties, while Australia <mark>has advanced legislation targeting drip pricing</mark> and add-on fees revealed only at final checkout."
+          ],
+          "stepNotes": [
+            "單純條列兩國動作，缺乏邏輯紐帶。",
+            "改用現在完成式與 while 左右對稱。",
+            "加上冒號總起句與 revealed only at final checkout 精準定義滴漏定價。"
+          ],
+          "avoidPair": {
+            "tag": "主詞動詞不一致",
+            "wrong": "US regulators has pursued high-profile settlements.",
+            "right": "US regulators have pursued high-profile settlements.",
+            "note": "regulators 為複數主詞，須搭配 have。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Regional transit boards <mark>have echoed the same shift</mark>: Tokyo <mark>has tightened</mark> luggage rules, while Paris <mark>has capped</mark> surge fares.",
+              "zh": "各地交通單位也呼應了相同轉向：東京收緊行李規定，巴黎則限制尖峰加價。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "Both branches <mark>have updated</mark> their intake forms: London <mark>has removed</mark> paper slips, while Dublin <mark>has added</mark> QR check-in.",
+              "zh": "兩家分部都更新了報到流程：倫敦取消紙本單，都柏林則新增 QR 報到。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence": "Businesses that have not redesigned their onboarding and offboarding journeys to be equally transparent can no longer rely on the fine-print defence or delay refunds through scripted support chats.",
+          "formula": "S [that + have not + p.p.] + can no longer + V",
+          "trunk": "<b>Businesses can no longer rely on the fine-print defence</b>",
+          "blocks": [
+            { "role": "主詞＋限定子句 (G03)", "text": "Businesses that have not redesigned their onboarding and offboarding journeys to be equally transparent", "tone": "core" },
+            { "role": "核心否定", "text": "can no longer rely on the fine-print defence", "tone": "hl" },
+            { "role": "並列禁止", "text": "or delay refunds through scripted support chats.", "tone": "muted" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：Some firms have not changed their sign-up and exit flows. They cannot use fine print to defend themselves.",
+            "Step 2｜進階句：Firms <mark>that have not redesigned those flows</mark> can no longer use fine print as a legal excuse.",
+            "Step 3｜高階完整版：Businesses that have not redesigned their onboarding and offboarding journeys <mark>to be equally transparent</mark> can no longer rely on <mark>the fine-print defence</mark> or delay refunds through scripted support chats."
+          ],
+          "stepNotes": [
+            "兩句分寫導致主詞重複。",
+            "用關係代名詞 that 鎖定未整改企業群體。",
+            "補上 equally transparent 標準與並列禁止行為。"
+          ],
+          "avoidPair": {
+            "tag": "句首缺大寫／動詞錯",
+            "wrong": "businesses that have not redesign their flows face fines.",
+            "right": "Businesses that have not redesigned their flows face fines.",
+            "note": "示範句須大寫開頭；且 have not 後須接過去分詞 redesigned。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Suppliers <mark>that have not updated</mark> their cold-chain logs <mark>can no longer rely on</mark> blanket courier waivers.",
+              "zh": "還沒更新冷鏈紀錄的供應商，再也不能仰賴籠統的外送免責條款。"
+            },
+            {
+              "tag": "補充｜政策",
+              "en": "Platforms <mark>that have not simplified</mark> account deletion <mark>can no longer</mark> blame user inertia.",
+              "zh": "還沒簡化刪帳流程的平台，再也不能把責任推給用戶惰性。"
+            }
+          ]
+        }
+      ],
+      "recallDrills": [
+        {
+          "prompt_zh": "十多年來，許多數位業者早已把輕鬆註冊搭配令人精疲力竭的退訂流程玩到極致。",
+          "scaffold_en": "For over a decade, digital businesses ___ ___ ___ the art of ___ ___ paired with exhausting exits.",
+          "answer_en": "For over a decade, digital businesses had quietly mastered the art of frictionless sign-ups paired with exhausting exits.",
+          "key_chunks": ["had quietly mastered", "frictionless sign-ups"]
+        },
+        {
+          "prompt_zh": "任何還沒把註冊與退訂流程改得一樣透明的企業，再也無法仰賴條款小字當擋箭牌，也不能靠制式機器人拖延退款。",
+          "scaffold_en": "Businesses that ___ ___ ___ their onboarding and offboarding journeys to be equally transparent can no longer rely on the ___ ___ or delay refunds through scripted support chats.",
+          "answer_en": "Businesses that have not redesigned their onboarding and offboarding journeys to be equally transparent can no longer rely on the fine-print defence or delay refunds through scripted support chats.",
+          "key_chunks": ["have not redesigned", "fine-print defence"]
+        },
+        {
+          "prompt_zh": "其他地區的平行行動也呼應同樣的反轉：美國監管機構追究隱藏解約罰金和解案，澳洲則推進針對結帳最後才出現附加費的立法。",
+          "scaffold_en": null,
+          "answer_en": "Parallel actions elsewhere echo the same reversal: US regulators have pursued high-profile settlements over hidden cancellation penalties, while Australia has advanced legislation targeting drip pricing and add-on fees revealed only at final checkout.",
+          "key_chunks": ["have pursued high-profile settlements", "has advanced legislation"]
+        }
+      ],
+      "paraphrases": [
+        { "source": "deliberate asymmetry", "target": "unfair gap", "note": "強調註冊快與退訂難是故意設計的門檻落差。" },
+        { "source": "cooling-off window", "target": "time to change your mind", "note": "法規中的十四天冷靜期固定用法。" }
+      ],
+      "upgrades": [
+        { "plain": "uses people's laziness", "better": "exploits inertia", "note": "客觀中性，適合行為經濟與政策寫作。", "colloc": "exploit inertia", "why": "避開情緒化批評 laziness。" },
+        { "plain": "safe excuse", "better": "dependable shield", "note": "具象比喻企業防禦客訴的心態。", "colloc": "dependable shield", "why": "提升閱讀層次與畫面感。" }
+      ],
+      "writingTask": {
+        "mission": "寫 2 句支持透明退訂新規的論述，需對比「過去常態（had + p.p.）」與「如今轉向（have + p.p.）」。",
+        "b1": "Many companies made cancelling hard for years. Now new laws make them show fees clearly and let people leave easily.",
+        "c1": "For years, digital firms <mark>had treated</mark> dense small print as a <mark>dependable shield</mark> against complaints. Today, strict rules <mark>have drawn a firm boundary</mark>, granting users a <mark>cooling-off window</mark> when trials renew.",
+        "upgradeTip": "透過 had treated 與 have drawn 建立明確時間軸反轉（G03），立刻符合 IELTS 7.5+ 的連貫性與精準度。"
+      },
+      "prompt": {
+        "question": "Should governments force digital subscriptions to offer one-click cancellation, or should consumers simply read the fine print?",
+        "starter": "While consumers should definitely check [付款條件或續訂日], platforms that use [哪種阻礙退訂的設計] should still [承擔什麼責任].",
+        "dailySample": "I forgot to cancel a free trial once because it needed a phone call. One-click exits should just be the baseline.",
+        "examSample": "Although buyers should read terms carefully, <mark>deliberate asymmetry</mark> exploits inertia and quietly drains household budgets. Regulators have therefore been right to enforce transparent exit flows, including a <mark>cooling-off window</mark> rather than letting the fine-print defence stand.",
+        "avoid": "避免情緒化直譯 I think companies are so mean that they hide the cancel button.（雖文法正確但過於主觀，改用客觀機制描述 deliberate asymmetry）"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "By the time the 2027 law took effect, many firms ___ on buried fine print for ten years.",
+        "options": ["relied", "had relied", "have relied", "rely"],
+        "answer": "had relied",
+        "explain": "句首有 By the time + 過去式 took effect 過去時間錨點，更早且持續十年的背景須用過去完成式 had relied。"
+      },
+      {
+        "q": "Companies that ___ their exit flows to be equally transparent can no longer cite fine print.",
+        "options": ["had not redesigned", "have not redesigned", "not redesigning", "are not redesigning"],
+        "answer": "have not redesigned",
+        "explain": "後文主要動詞是現在式 can no longer cite，前面表達「截至目前仍未整改」的現況結果用 have not redesigned。"
+      },
+      {
+        "q": "The kitchen targets zero plastic by March, ___ the food-safety clause still mandates a sealed sixty-degree drop-off.",
+        "options": ["during", "because of", "whereas", "despite"],
+        "answer": "whereas",
+        "explain": "空格後是完整子句且與前句對立，須選連接詞 whereas（during / because of / despite 只能接名詞）。"
+      },
+      {
+        "q": "Switching back to a stable release ___ protect peak-hour orders better than rushing another hotfix.",
+        "options": ["will definitely", "would probably", "must", "will always"],
+        "answer": "would probably",
+        "explain": "職場非強制性建議用 would probably + 原形動詞，語氣客觀又留餘地；其他選項文法雖合法但語氣過於武斷。"
+      },
+      {
+        "q": "The archive report, ___ attachment sat in Sam's inbox all week, arrived too late to halt printing.",
+        "options": ["which", "whose", "whom", "that"],
+        "answer": "whose",
+        "explain": "空格後直接接名詞 attachment，表「報告的附件」，必須使用所有格關係詞 whose。"
+      },
+      {
+        "q": "It might be worth ___ a quiet rollback before midnight so peak traffic stays smooth.",
+        "options": ["pause", "pausing", "to pause", "paused"],
+        "answer": "pausing",
+        "explain": "G20 委婉建議句型 be worth 後面固定接動名詞 V-ing（pausing），不可接原形或不定詞。"
+      }
+    ],
+    "vocabCloze": [
+      { "sentence": "A mandatory _____ was already printed on the restaurant bill.", "answer": "gratuity", "hint": "正式帳單小費（n.）" },
+      { "sentence": "Regulators challenged the deliberate _____ between one-click sign-ups and phone-only exits.", "answer": "asymmetry", "hint": "不對稱設計（n.）" },
+      { "sentence": "London chefs switched to _____ fibre boxes to eliminate single-use plastic.", "answer": "compostable", "hint": "可堆肥分解的（adj.）" },
+      { "sentence": "Chemists spotted modern titanium white _____ inside the harbour map's ink.", "answer": "pigment", "hint": "微粒顏料（n.）" },
+      { "sentence": "Checkout _____ spiked to eight seconds after live orders hit the test machine.", "answer": "latency", "hint": "系統回應延遲（n.）" },
+      { "sentence": "The client suggested a quiet _____ instead of pushing a fourth risky hotfix.", "answer": "rollback", "hint": "退回穩定版本（n.）" }
+    ],
+    "reading": [
+      {
+        "title": "R1 · Empty Pockets, Awkward Goodbyes",
+        "items": [
+          {
+            "q": "Why does the article describe cashless travel as triggering an 'awkward snag'?",
+            "options": [
+              "Hotels no longer accept contactless bank cards for room deposits.",
+              "Travellers without small notes struggle when tipping people who rely on cash.",
+              "Airport exchange booths charge higher fees than city cafes."
+            ],
+            "answer": "Travellers without small notes struggle when tipping people who rely on cash.",
+            "evidence": "A traveller carrying zero local currency can appear ungrateful, even when the hesitation stems purely from logistics",
+            "explain": "問題不在飯店拒刷卡，而在面對面需要小額現金小費時拿不出錢的尷尬。"
+          },
+          {
+            "q": "What happens in Japan and Taiwan if a guest leaves spare coins on a cafe table?",
+            "options": [
+              "Staff assume it is a service charge required by the bill.",
+              "Staff add it automatically to the next customer's digital receipt.",
+              "Staff may treat it as forgotten money and try to return it."
+            ],
+            "answer": "Staff may treat it as forgotten money and try to return it.",
+            "evidence": "to return what looks like forgotten change.",
+            "explain": "日本與台灣無給小費習慣，店員常把留在桌上的硬幣當成客人遺落的零錢。"
+          }
+        ]
+      },
+      {
+        "title": "R2 · Out of the Labyrinth",
+        "items": [
+          {
+            "q": "Why do subscribers often keep paying for unused digital tools?",
+            "options": [
+              "They are legally barred from cancelling before a two-year term ends.",
+              "Complex exit steps exploit human inertia so people keep putting off cancellation.",
+              "Automated renewal reminders encourage customers to stay loyal."
+            ],
+            "answer": "Complex exit steps exploit human inertia so people keep putting off cancellation.",
+            "evidence": "tired subscribers postpone the hassle and keep paying for tools they barely open.",
+            "explain": "刻意拉高的退訂門檻利用人類惰性，讓疲憊訂戶不斷拖延。"
+          },
+          {
+            "q": "TRUE / FALSE / NOT GIVEN: Under the UK rules effective 1 January 2027, new contracts must include a fourteen-day cooling-off window after a free trial ends or a 12-month+ plan auto-renews.",
+            "options": ["TRUE", "FALSE", "NOT GIVEN"],
+            "answer": "TRUE",
+            "evidence": "grant a fourteen-day cooling-off window after a free or discounted trial ends or when a contract of twelve months or more auto-renews.",
+            "explain": "原文 p3 明確說明冷靜期適用於免費／優惠期結束或 12 個月以上合約自動續約後。"
+          },
+          {
+            "q": "TRUE / FALSE / NOT GIVEN: All British digital subscription firms reported higher profits in the first quarter after the DMCCA reforms passed.",
+            "options": ["TRUE", "FALSE", "NOT GIVEN"],
+            "answer": "NOT GIVEN",
+            "evidence": "Even where short-term revenue dips, regulators have signalled a clear stance",
+            "explain": "原文並未統計「所有英國企業在首季獲利上升」，屬典型 NOT GIVEN。"
+          }
+        ]
+      }
+    ]
+  }
+}

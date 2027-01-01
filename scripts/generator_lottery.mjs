@@ -547,7 +547,9 @@ function main() {
     const listenRoll = Math.random();
     const listenType = listenRoll < 0.34 ? 'ielts_monologue' : (listenRoll < 0.67 ? 'ielts_long' : 'toeic_sets');
     const weekendNews = Math.random() < 0.35;
-    const weekReviewWords = buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
+    // Disabled mandatory weekend spiral review word injection so long passages/lectures stay natural;
+    // vocabulary review is handled by DTChunkSRS & vocab cards instead.
+    const weekReviewWords = [];
     const wrSlot = drawSlot('reading', 'R2_IELTS', { manualTopic: customTopic });
     const wlSlot = drawSlot('listening', 'L1_TOEIC', { manualTopic: customTopic });
     const wlPersona = pickCombinatorialPersona('workplace', usedPersonas, customTopic ? '' : wlSlot.topicCategory);
@@ -625,9 +627,9 @@ function main() {
   const adLvl = activeUnit?.l1Level && activeUnit?.l2Level && activeUnit?.d1Level
     ? { l1: activeUnit.l1Level, l2: activeUnit.l2Level, d1: activeUnit.d1Level }
     : getAudioDramaLevelsForUnit(difficultyTier, activeUnit?.unitIdx ?? 0);
-  const reviewWords = (activeUnit?.recycleWords && activeUnit.recycleWords.length)
-    ? activeUnit.recycleWords
-    : buildReviewWords(Array.from(normKeySet), ledger.dueChunks || [], 7);
+  // Disabled mandatory daily spiral review word injection so passages/dialogues stay 100% natural;
+  // vocabulary review is handled by DTChunkSRS & vocab cards instead.
+  const reviewWords = [];
 
   const seed = {
     mode: 'daily', date: today, difficultyTier,
@@ -870,14 +872,14 @@ function buildPromptMarkdown(seed) {
   6. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
 
   const tabooLines = (Array.isArray(seed.recentTabooHooks) && seed.recentTabooHooks.length)
-    ? seed.recentTabooHooks.map(t => `- ${t.date} | ${t.mod} | ${t.category} | ${t.label}`).join('\n')
+    ? seed.recentTabooHooks.map(t => `- ${t.date} | ${t.mod} | ${t.category} | ${String(t.label || '').replace(/\s+/g, ' ').trim().slice(0, 28)}`).join('\n')
     : '- (none yet)';
   const anchorLines = SHARPNESS_ANCHORS.map(a => `- **${a.mode}**: ${a.text}`).join('\n');
   const briefSummaryLines = [
     ...seed.reading.map(r => `- **${r.slot} (${r.track})**：${r.brief}`),
     ...seed.listening.map(l => `- **${l.slot} (${l.track})**：${l.brief}`),
     `- **${d.slot} (微短劇)**：${d.brief}`,
-    `\n### DO NOT REUSE (Last 21 Days Taboo List)\n${tabooLines}`,
+    `\n### DO NOT REUSE (Fiction: 21d | Real News Follow-up: 10d unless new angle/data)\n${tabooLines}`,
     `\n### SHARPNESS_ANCHORS (ALL EXAMPLES & HOOK PARENTHETICALS ARE TREATED AS ALREADY USED — CALIBRATION ONLY, DO NOT COPY OR RESKIN)\n${anchorLines}`
   ].join('\n');
 

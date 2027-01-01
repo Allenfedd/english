@@ -1,0 +1,912 @@
+{
+  "mode": "daily",
+  "date": "2027-01-01",
+  "difficultyTier": 1,
+  "reviewWords": [
+    "recurring",
+    "cutoff",
+    "linger",
+    "deplete",
+    "transparent",
+    "stewardship",
+    "alienate"
+  ],
+  "wordRegisters": {
+    "recurring": "口語",
+    "cutoff": "通用",
+    "linger": "通用",
+    "deplete": "正式",
+    "transparent": "正式",
+    "stewardship": "正式",
+    "alienate": "正式"
+  },
+  "targetErrors": [],
+  "inputThemes": [],
+  "recentTabooHooks": [
+    {
+      "date": "2026-12-31",
+      "mod": "reading",
+      "category": "social_dilemma",
+      "label": "2026 年底企業全力衝刺 Agentic AI 自動下單，但調查顯示只有約 15% 消費者願意把直接刷卡權交"
+    },
+    {
+      "date": "2026-12-31",
+      "mod": "reading",
+      "category": "science_curiosity",
+      "label": "美國 CREST-H 臨床試驗推翻多年醫學直覺：替嚴重阻塞的頸動脈做手術疏通血流，認知分數卻沒有比單靠藥物更好"
+    },
+    {
+      "date": "2026-12-31",
+      "mod": "listening",
+      "category": "everyday_social",
+      "label": "班加羅爾一個追求「隱形智慧家電」的家，爸媽為了極簡美感把開關全藏起來，青少年回家想插個充電器卻像玩密室逃脫，最"
+    },
+    {
+      "date": "2026-12-31",
+      "mod": "listening",
+      "category": "travel_crisis",
+      "label": "波士頓跨年旅遊現場，顧問照 AI 排的「省時神行程」訂了晚餐與接駁，卻撞見隱藏的 85 美元未報到罰金與提前截"
+    },
+    {
+      "date": "2026-12-31",
+      "mod": "drama",
+      "category": "body_fitness",
+      "label": "曼徹斯特高中長跑社賽前，社員為了照表防抽筋狂灌水，新教練卻改推「渴了再喝」，學長姐夾在隊友與規定之間兩邊不是人"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "reading",
+      "category": "digital_media",
+      "label": "2026 年底 AI 算力熱潮出現兩極化：記憶體廠 Micron 訂單飆升，但 Oracle 的鉅額資料中心支"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "reading",
+      "category": "architecture_urban",
+      "label": "考古團隊在埃及丹德拉教區出土橫跨古埃及、希臘與羅馬時期的泥磚建築群，改寫外界對當地只重視神廟祭儀的印象。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "reading",
+      "category": "real_blunder",
+      "label": "一座番茄溫室把手動通風換成自動溫控，卻因感測器讀到陰影平均溫度而整季開錯天窗；團隊砸下更多預算硬撐，不願承認應"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "reading",
+      "category": "history_story",
+      "label": "一場暴風雨沖斷鐵路支線，讓一疊蓋著提前郵戳的拍賣帳本比原信早兩週出現，害港鎮文書誤判成交價、當場賤賣整批羊毛。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "listening",
+      "category": "general",
+      "label": "英籍旅客仿效「貨架探索」逛奧斯汀街角老店，打烊前八分鐘搶買當地麵包與雜貨，卻意外把老闆私藏的晚餐麵包掃回家。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "listening",
+      "category": "commute_transit",
+      "label": "布里斯本舊鐵道改造成健康城市線性公園，大學生卻鑽規則漏洞把伸展架塞進救護通道，導致開幕活動直接被退件罰款。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "listening",
+      "category": "culture_shock",
+      "label": "打烊前九分鐘，英籍客人在奧斯汀拒按修理小費平板，趕著結帳卻陰錯陽差把小費刷進前一筆牛仔靴保養單裡。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "listening",
+      "category": "architecture_urban",
+      "label": "大學生抓著人行道規定字面漏洞把活動長凳鎖在巷弄欄杆，結果卡住書店消防捲門、壓壞展示木牌，最後吞下兩百澳幣罰單。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "drama",
+      "category": "general",
+      "label": "租客拿先買後付拆四期搶買高價家電，打算賣舊機補差價，結果算盤打錯、當場被鑑定師退件並劃清界線。"
+    },
+    {
+      "date": "2026-12-30",
+      "mod": "drama",
+      "category": "money_psychology",
+      "label": "租客貪小便宜搶下標價四百二砍到一百八的黃銅舊燈，回家還拿小蘇打刷亮想賺差價，結果毀掉古董價值、當場被鑑定師退件"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "reading",
+      "category": "digital_media",
+      "label": "愈來愈多旅遊編輯不再只推銷隱藏秘境，反而開始在文章裡提醒旅人留意過度旅遊與脆弱生態，自己卻夾在贊助商與保育之間"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "reading",
+      "category": "nature_ecology",
+      "label": "美國國會通過更嚴格的 AI 晶片出口管制法案並即將生效，表面上守住了技術門檻，卻讓全球企業、晶片廠與研究團隊陷"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "reading",
+      "category": "science_curiosity",
+      "label": "許多乘客在地面從不買番茄汁，一上飛機卻偏偏點它；機艙低頻噪音與乾燥空氣會壓低甜鹹敏感度，反而放大鮮味。"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "reading",
+      "category": "body_fitness",
+      "label": "高溫長跑後半段，血液被抽去散熱與供肌，跑者得在繼續吞膠引發胃絞痛，或停補保腸胃卻掉速之間二選一。"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "listening",
+      "category": "culture_shock",
+      "label": "布里斯托老咖啡館外帶可頌看似只要兩秒，Sora 趕時間搶著先點餐，卻接連踩中低消刷卡與「空位不能先佔」的當地潛"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "listening",
+      "category": "everyday_social",
+      "label": "愛丁堡伴侶為朋友順手代訂雲端實驗室用的 AI 加速卡，Liam 原本輕鬆開玩笑說不會有事，直到 Priya 拿"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "listening",
+      "category": "travel_crisis",
+      "label": "顧問為求準時主動走奧克蘭機場申報通道，反因鞋底須拆檢耽擱；正要放行時，檢疫犬竟從她借來的外套聞出同事遺留的橘子"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "listening",
+      "category": "backstage_craft",
+      "label": "芝加哥餐廳晚餐開餐前，冷鏈供應商好心改用真空封袋運送干貝想保水，反讓表面出水煎不出焦殼，主廚當場全數退貨並考慮"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "drama",
+      "category": "money_psychology",
+      "label": "美國收緊 AI 晶片出口管制後，布魯克林一名客戶衝進拍賣室想趁熱賣掉手上的舊伺服器卡，被老練鑑定師點破「缺來源"
+    },
+    {
+      "date": "2026-12-29",
+      "mod": "drama",
+      "category": "social_dilemma",
+      "label": "倫敦老街草地擬改建無障礙步道，退休父親夾在輪椅家庭與老友之間想微調空間配置折衷，女兒直言兩邊都不領情。"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "reading",
+      "category": "real_blunder",
+      "label": "北歐漁港砸八百萬歐元建自動氨氣冷庫卻連月結霜，工程團隊怕承認失算連改三輪加熱閥把冷庫烤成溫室，最後發現真兇竟是"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "reading",
+      "category": "culture_shock",
+      "label": "慕尼黑週日下午四點，新搬來的住戶抱著三個空橄欖油瓶到街角回收桶，二樓鄰居敲錶搖頭勸退，他低頭才看到市規把玻璃落"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "reading",
+      "category": "office_project",
+      "label": "The Psychology of One Small Tweak: Why Clients Expect E"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "reading",
+      "category": "commute_transit",
+      "label": "Between Stations and Piers: The Quiet Habits That Shape"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "listening",
+      "category": "history_story",
+      "label": "雪梨策展人把一台號稱 1920 年代的黃銅測深儀排成特展頭牌，請南非籍品管工程師幫忙看防鏽，卻被對方一眼抓出 "
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "listening",
+      "category": "architecture_urban",
+      "label": "墨爾本暴雨警報剩十五分鐘，後巷共用滯洪箱鐵蓋被新鋪透水磚卡死，老鄰居催促硬撬卡榫，屋主卻顧忌新磚面一再拖延，最"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "listening",
+      "category": "community_etiquette",
+      "label": "Mat Space and Five-Minute Chats: Unwritten Rules at the"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Ten Minutes Before the Stand-Up: Rail Schedules and Mis"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "drama",
+      "category": "money_psychology",
+      "label": "威靈頓理髮廳結帳時，退休長輩拿去年預付的十次剪髮卡折抵，才被告知系統故障且附加頭皮洗護另收二十五紐幣加價，只能"
+    },
+    {
+      "date": "2026-12-28",
+      "mod": "drama",
+      "category": "billing_subscription",
+      "label": "The Bundle Trap: Unpacking Community Subscriptions in J"
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "reading",
+      "category": "commute_transit",
+      "label": "Japan Year-End Blizzard Disruption: Airline Cancellatio"
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "reading",
+      "category": "office_project",
+      "label": "Cheaper Models, Cautious Firms: The Paradox Behind Slow"
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "reading",
+      "category": "community_etiquette",
+      "label": "Slow Aisles, Full Baskets: The Quiet Trade-Off of Weeke"
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "listening",
+      "category": "commute_transit",
+      "label": "Winter Gridlock in Japan: Aviation Recovery and Hub Tra"
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "listening",
+      "category": "general",
+      "label": "Aisle Five Triage in Brisbane: Dinner Deals Before the "
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Last-Minute Pivot in Portland: Triage Before Tomorrow's"
+    },
+    {
+      "date": "2026-12-27",
+      "mod": "drama",
+      "category": "community_etiquette",
+      "label": "The December Power Bill: Space Heaters and Split Surcha"
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "reading",
+      "category": "office_project",
+      "label": "Out of Sync: Why Cross-Time-Zone Meetings Exhaust Hybri"
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "reading",
+      "category": "general",
+      "label": "The Seniorised Entry Level: What 2026 Revealed About AI"
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "reading",
+      "category": "culture_shock",
+      "label": "Tap to Tip: How Contactless Readers Are Quietly Reshapi"
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "listening",
+      "category": "general",
+      "label": "From Messy Tabs to Clear Handoffs: Rethinking Team Note"
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "listening",
+      "category": "everyday_social",
+      "label": "Slow Coffee, Fast Podcasts: Trading Weekend Picks Near "
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Before the Six O'Clock Cutoff: Negotiating Pay and Scop"
+    },
+    {
+      "date": "2026-12-26",
+      "mod": "drama",
+      "category": "general",
+      "label": "Fifty Minutes to the Ferry: Salvaging Saturday in Auckl"
+    },
+    {
+      "date": "2026-12-25",
+      "mod": "reading",
+      "category": "general",
+      "label": "Beyond the Welcome Email: How Day-One Tool Access and T"
+    },
+    {
+      "date": "2026-12-25",
+      "mod": "reading",
+      "category": "digital_media",
+      "label": "The Fifteen-Second Blur: How Short-Video Feeds Quietly "
+    },
+    {
+      "date": "2026-12-25",
+      "mod": "listening",
+      "category": "community_etiquette",
+      "label": "Flat Whites and Shortcut Paths: Scouting Ponsonby's New"
+    },
+    {
+      "date": "2026-12-25",
+      "mod": "listening",
+      "category": "billing_subscription",
+      "label": "Cutover Crisis on Wacker Drive: Patching the Billing Mi"
+    },
+    {
+      "date": "2026-12-25",
+      "mod": "drama",
+      "category": "general",
+      "label": "Blue Ticks at Ten Past Nine: Read Receipts and Closing "
+    },
+    {
+      "date": "2026-12-24",
+      "mod": "reading",
+      "category": "office_project",
+      "label": "Holding the Line Politely: Managing Unfunded Scope Cree"
+    },
+    {
+      "date": "2026-12-24",
+      "mod": "reading",
+      "category": "commute_transit",
+      "label": "New Timetables, Fewer Familiar Faces: How City Commuter"
+    },
+    {
+      "date": "2026-12-24",
+      "mod": "listening",
+      "category": "community_etiquette",
+      "label": "Haggling Over a Cracked Dumbbell Clip in Johannesburg"
+    },
+    {
+      "date": "2026-12-24",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Rehearsing the Annual Appraisal in Manchester"
+    },
+    {
+      "date": "2026-12-24",
+      "mod": "drama",
+      "category": "office_project",
+      "label": "Ten Minutes to the Appraisal in Wellington"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "reading",
+      "category": "office_project",
+      "label": "The Eve of the Pivot: Coordinating Cross-Department Bri"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "reading",
+      "category": "general",
+      "label": "No Laptops After 11 AM: The Quiet Renegotiation Over Ca"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "reading",
+      "category": "general",
+      "label": "Shared Notes, Faster Teams: How Lightweight Documentati"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "reading",
+      "category": "community_etiquette",
+      "label": "Saturday Tomatoes and Quiet Corners: Why Local Markets "
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "listening",
+      "category": "community_etiquette",
+      "label": "Yoga Mats and Unspoken Rules in Galway"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Before the Team Huddle: Travel Rosters and the Spare Pr"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "listening",
+      "category": "community_etiquette",
+      "label": "Cold Radiators and Split Bills in London"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "listening",
+      "category": "general",
+      "label": "Juggling Time Zones Without Losing Friday in Bristol"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "drama",
+      "category": "everyday_social",
+      "label": "Equal Splits and Vet Receipts in Sydney"
+    },
+    {
+      "date": "2026-12-23",
+      "mod": "drama",
+      "category": "social_dilemma",
+      "label": "Tourist Tax and the Morning Swim Queue in Austin"
+    },
+    {
+      "date": "2026-12-22",
+      "mod": "reading",
+      "category": "office_project",
+      "label": "Beyond the Annual Review: Negotiating Pay and Scope Wit"
+    },
+    {
+      "date": "2026-12-22",
+      "mod": "reading",
+      "category": "culture_shock",
+      "label": "No Coins Left: How Street Performers Adapted to a Tap-t"
+    },
+    {
+      "date": "2026-12-22",
+      "mod": "listening",
+      "category": "everyday_social",
+      "label": "Flaked Out Again: A Cape Town Backup Braai"
+    },
+    {
+      "date": "2026-12-22",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Sorting Out the Vendor Slip Before Launch in Brooklyn"
+    },
+    {
+      "date": "2026-12-22",
+      "mod": "drama",
+      "category": "general",
+      "label": "Two Dashboards, One Missing Tuesday in Boston"
+    },
+    {
+      "date": "2026-12-21",
+      "mod": "reading",
+      "category": "general",
+      "label": "Beyond the Welcome Handbook: Account Setup and Team Lun"
+    },
+    {
+      "date": "2026-12-21",
+      "mod": "reading",
+      "category": "general",
+      "label": "Seen at 2:14 PM: Why Punctuality and Read Receipts Spli"
+    },
+    {
+      "date": "2026-12-21",
+      "mod": "listening",
+      "category": "everyday_social",
+      "label": "Cold Brew, Podcasts, and One Overhyped Tote Bag in Mumb"
+    },
+    {
+      "date": "2026-12-21",
+      "mod": "listening",
+      "category": "office_project",
+      "label": "Extra Churn Reports Before Friday in Brisbane"
+    },
+    {
+      "date": "2026-12-21",
+      "mod": "drama",
+      "category": "community_etiquette",
+      "label": "Midnight Scales and the Apartment Chat in Bengaluru"
+    },
+    {
+      "date": "2026-12-20",
+      "mod": "drama",
+      "category": "billing_subscription",
+      "label": "Forgotten Plans and Morning Swims in Auckland"
+    },
+    {
+      "date": "2026-12-20",
+      "mod": "drama",
+      "category": "general",
+      "label": "Flaked Out on Saturday: A Quick Portland Backup Plan"
+    },
+    {
+      "date": "2026-12-20",
+      "mod": "drama",
+      "category": "general",
+      "label": "Time Zones, Tea & One Dodgy Invite"
+    }
+  ],
+  "plannedUnit": {
+    "unitId": "u_20261229_3",
+    "queueRemaining": 2,
+    "recycleWords": [
+      "recurring",
+      "cutoff",
+      "linger",
+      "deplete",
+      "transparent",
+      "stewardship",
+      "alienate"
+    ]
+  },
+  "reading": [
+    {
+      "slot": "R1",
+      "track": "DAILY",
+      "level": "B1",
+      "domain": "culture",
+      "useNews": false,
+      "newsOutletPref": "",
+      "topicCategory": "culture_shock",
+      "categoryLabelZh": "跨文化衝擊與地方潛規則",
+      "hookDirectionZh": "聚焦「照母國常識做卻當場社死或踩雷」的具體規則反差（如結帳小費平板壓力、餐桌規矩、公共場所沉默規範、時間觀誤讀）。",
+      "bannedClichesZh": [
+        "異國咖啡廳閒聊天氣",
+        "籠統讚美多元文化"
+      ],
+      "tensionEngine": "unintended_backfire",
+      "tensionLabelZh": "好心／優化反而搞砸",
+      "tensionRuleZh": "原本為了省錢、提高效率、保護某物或討好用戶的善意設計，卻觸發意料之外的負面連鎖效應。",
+      "endingVariant": "partial_damage_control",
+      "endingLabelZh": "止血而非雙贏",
+      "endingRuleZh": "承認完美方案不存在，改呈現實務上「如何在兩個都不理想的結果中選較不痛的那個」來止血。",
+      "topicAngle": "跨文化衝擊與地方潛規則（由 AI 動態生成具體鉤子）",
+      "targetGrammar": {
+        "id": "G20",
+        "title": "學術與職場委婉語氣 (Hedging)",
+        "level": "Lv.3"
+      },
+      "avoidTitles": [
+        "Hands Off the Card: The Automation Trust Gap",
+        "Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+        "Winners and Questions: The Growing Split Inside AI Infrastructure",
+        "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+        "When a Smart Thermostat Kept a Greenhouse Chilled All Winter"
+      ],
+      "brief": "[跨文化衝擊與地方潛規則] 跨文化衝擊與地方潛規則（好心／優化反而搞砸 · 止血而非雙贏 · G20 · B1）"
+    },
+    {
+      "slot": "R2",
+      "track": "IELTS",
+      "level": "B2+",
+      "domain": "culture",
+      "useNews": false,
+      "newsOutletPref": "",
+      "topicCategory": "money_psychology",
+      "categoryLabelZh": "金錢心理、定價陷阱與風險盲區",
+      "hookDirectionZh": "剖析具體消費或風險行為背後的心理偏誤（價格錨點、湊免運進度條、沉沒成本不肯停損、二手來源鑑定、保固耗損文字遊戲、交易程式失控）。",
+      "bannedClichesZh": [
+        "存錢很重要的理財雞湯",
+        "重複舊的心理帳戶專案預算範例"
+      ],
+      "tensionEngine": "status_reversal",
+      "tensionLabelZh": "權力／身分／預期反轉",
+      "tensionRuleZh": "開場佔盡優勢或看似理直氣壯的一方，在中後段因一個具體證據或內行細節被逆轉，局勢翻盤。",
+      "endingVariant": "firm_boundary",
+      "endingLabelZh": "明確劃清界線／各自退場",
+      "endingRuleZh": "紀錄一方在評估代價後果斷止損或拒絕妥協，即使關係因此降溫也維持原則。",
+      "topicAngle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
+      "targetGrammar": {
+        "id": "G03",
+        "title": "完成式時間軸 (have/had + p.p.)",
+        "level": "Lv.1"
+      },
+      "avoidTitles": [
+        "Hands Off the Card: The Automation Trust Gap",
+        "Unblocking the Pipe, Missing the Cause: The CREST-H Rethink",
+        "Winners and Questions: The Growing Split Inside AI Infrastructure",
+        "Mudbrick Rooms Beneath Dendera: A Forgotten Everyday Quarter",
+        "When a Smart Thermostat Kept a Greenhouse Chilled All Winter"
+      ],
+      "brief": "[金錢心理、定價陷阱與風險盲區] 金錢心理、定價陷阱與風險盲區（權力／身分／預期反轉 · 明確劃清界線／各自退場 · G03 · B2+）"
+    }
+  ],
+  "listening": [
+    {
+      "slot": "L1",
+      "track": "TOEIC",
+      "level": "B1",
+      "domain": "workplace",
+      "topicCategory": "backstage_craft",
+      "categoryLabelZh": "幕後職人、技術故障與非白領現場",
+      "hookDirectionZh": "徹底跳脫白領辦公室！設定在餐廳後廚、博物館庫房、劇院後台、維修站、拍賣／二手古物店、物流倉儲、獸醫診間等真實作業現場，帶有硬體故障或專業攻防。",
+      "bannedClichesZh": [
+        "把背景換成辦公室開會",
+        "寫成毫無專業細節的泛泛抱怨"
+      ],
+      "tensionEngine": "rule_loophole",
+      "tensionLabelZh": "規則漏洞／文字遊戲",
+      "tensionRuleZh": "衝突圍繞一條字面寫得很清楚、實際執行卻荒謬或卡死的條款／定義（保固除外條款、尺寸標準、退換資格、合約附註）。",
+      "endingVariant": "unresolved_dilemma",
+      "endingLabelZh": "無標準答案的兩難",
+      "endingRuleZh": "雙方各自講完最有力的理由後仍無法說服彼此，對話收在僵持或「這題真的無解」的沉默張力裡。",
+      "topicAngle": "幕後職人、技術故障與非白領現場（由 AI 動態生成具體鉤子）",
+      "accentPair": {
+        "id": "gb_au",
+        "locales": [
+          "en-GB",
+          "en-AU"
+        ],
+        "label": "🇬🇧 英國 × 🇦🇺 澳洲",
+        "examSafe": true,
+        "slangHints": "British (knackered, dodgy, sort out, cheeky) vs Australian (no worries, flat out, reckon, heaps)"
+      },
+      "settingCity": "London",
+      "speakers": [
+        "Declan",
+        "Freya"
+      ],
+      "persona": "餐廳主廚（34–46歲）（傾向緩和氣氛） vs. 外送／快遞員（22–45歲）（實事求是直說）",
+      "cultureCues": [
+        "",
+        "溝通偏好：講話直爽不拘小節、不愛過度客套"
+      ],
+      "positiveIdiomCandidates": [
+        "pop over (en-GB)",
+        "flat out (en-AU)",
+        "take it on board (en-GB)",
+        "give it a crack (en-AU)"
+      ],
+      "targetGrammar": {
+        "id": "G12",
+        "title": "讓步與對比結構 (While / Whereas)",
+        "level": "Lv.2"
+      },
+      "avoidTitles": [
+        "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
+        "Hidden Fees in Boston: When an AI Itinerary Hits Reality",
+        "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
+        "The Wellness Rail Park in Brisbane: Blocked by a Rule Loophole",
+        "Tipping the Wrong Boots in Austin: Nine Minutes to Closing"
+      ],
+      "brief": "[幕後職人、技術故障與非白領現場] 🇬🇧 英國 × 🇦🇺 澳洲（London） ｜ 餐廳主廚（34–46歲）（傾向緩和氣氛） vs. 外送／快遞員（22–45歲）（實事求是直說） ｜ 規則漏洞／文字遊戲 → 無標準答案的兩難（B1）"
+    },
+    {
+      "slot": "L2",
+      "track": "CASUAL",
+      "level": "B2",
+      "domain": "workplace",
+      "topicCategory": "history_story",
+      "categoryLabelZh": "冷門歷史事件、誤判與時代趣聞",
+      "hookDirectionZh": "鎖定單一具體歷史插曲、地圖陷阱、制度烏龍、發明意外或荒謬誤判，講清楚當時資訊落差與後續連鎖反應。",
+      "bannedClichesZh": [
+        "泛談歷史很重要",
+        "沒有具體人物或事件年代的教科書總述"
+      ],
+      "tensionEngine": "info_asymmetry",
+      "tensionLabelZh": "資訊不對稱",
+      "tensionRuleZh": "關鍵事實只有一方知道（或直到後段才揭露），導致前期雙方基於不同前提做判斷或誤判彼此動機。",
+      "endingVariant": "botched_lesson",
+      "endingLabelZh": "徹底搞砸的真實教訓",
+      "endingRuleZh": "沒有神奇補救！對話結束時問題確實沒救回來，留下真實代價、尷尬或硬著頭皮接受損失的苦笑。",
+      "topicAngle": "冷門歷史事件、誤判與時代趣聞（由 AI 動態生成具體鉤子）",
+      "accentPair": {
+        "id": "ie_gb",
+        "locales": [
+          "en-GB",
+          "en-IE"
+        ],
+        "label": "🇬🇧 英國 × 🇮🇪 愛爾蘭",
+        "examSafe": false,
+        "slangHints": "Irish (grand, craic, fierce) vs British (chuffed, dodgy, sort out)"
+      },
+      "settingCity": "Edinburgh",
+      "speakers": [
+        "Sam",
+        "Nolan"
+      ],
+      "persona": "博物館策展人（36–48歲）（講話直接不繞彎） vs. 社區活動年輕企劃（24–32歲）（比較禮貌委婉）",
+      "cultureCues": [
+        "",
+        "溝通偏好：善用輕鬆自嘲或簡短故事緩和尷尬氣氛"
+      ],
+      "positiveIdiomCandidates": [
+        "pop down (en-IE)",
+        "sort it out (en-IE)",
+        "keep tabs on (en-IE)",
+        "dead right (en-IE)"
+      ],
+      "targetGrammar": {
+        "id": "G23",
+        "title": "進階關係詞與長句銜接",
+        "level": "Lv.3"
+      },
+      "avoidTitles": [
+        "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
+        "Hidden Fees in Boston: When an AI Itinerary Hits Reality",
+        "Shelf Discovery at 5:52 PM: Grabbing the Wrong Sourdough in Austin",
+        "The Wellness Rail Park in Brisbane: Blocked by a Rule Loophole",
+        "Tipping the Wrong Boots in Austin: Nine Minutes to Closing"
+      ],
+      "brief": "[冷門歷史事件、誤判與時代趣聞] 🇬🇧 英國 × 🇮🇪 愛爾蘭（Edinburgh） ｜ 博物館策展人（36–48歲）（講話直接不繞彎） vs. 社區活動年輕企劃（24–32歲）（比較禮貌委婉） ｜ 資訊不對稱 → 徹底搞砸的真實教訓（B2）"
+    }
+  ],
+  "drama": {
+    "slot": "D1",
+    "track": "實境／高張力微短劇",
+    "level": "B1",
+    "domain": "workplace",
+    "topicCategory": "real_blunder",
+    "categoryLabelZh": "真實商業、工程或營運翻車案例",
+    "hookDirectionZh": "以一個真實或高度寫實的失誤為核心（單位換算失誤、自動化規則失控、標錯價格、供應鏈連鎖停擺、安全檢查被忽略），強調原因鏈與真實損失。",
+    "bannedClichesZh": [
+      "無事發生的流程檢討",
+      "最後奇蹟補救零損失"
+    ],
+    "tensionEngine": "sunk_cost_escalation",
+    "tensionLabelZh": "沉沒成本越陷越深",
+    "tensionRuleZh": "主角或團隊因為已經投入太多時間、金錢或面子，明知繼續撐下去會更慘，卻仍難以立刻停損。",
+    "endingVariant": "absurd_twist",
+    "endingLabelZh": "帶點荒謬感的烏龍反轉",
+    "endingRuleZh": "在結尾拋出荒謬但合乎前文伏筆的冷反轉（例如查了半天才發現搞錯根本對象或規則自打臉）。",
+    "topicAngle": "真實商業、工程或營運翻車案例（由 AI 動態生成具體鉤子）",
+    "accentPair": {
+      "id": "in_gb",
+      "locales": [
+        "en-IN",
+        "en-GB"
+      ],
+      "label": "🇮🇳 印度 × 🇬🇧 英國",
+      "examSafe": false,
+      "slangHints": "Indian (on priority, take a call, at the earliest) vs British (sort out, keep me posted)"
+    },
+    "settingCity": "Bengaluru",
+    "speakers": [
+      "Clara",
+      "Phoebe"
+    ],
+    "persona": "常飛科技業顧問（33–42歲）（講話直接不繞彎） vs. 甲方窗口（30–45歲）（比較禮貌委婉）",
+    "cultureCues": [
+      "",
+      ""
+    ],
+    "positiveIdiomCandidates": [
+      "sorted (en-GB)",
+      "straightforward (en-GB)",
+      "ring a bell (en-GB)",
+      "bit of a faff (en-GB)"
+    ],
+    "targetGrammar": {
+      "id": "G20",
+      "title": "學術與職場委婉語氣 (Hedging)",
+      "level": "Lv.3"
+    },
+    "avoidTitles": [
+      "Two Bottles, One Track: Hydration Rules in Manchester",
+      "Four Easy Splits in Portland: The Pay-Later Trap",
+      "Scrubbed Clean in Portland: The Lamp That Lost Its Value",
+      "Export Hype in Brooklyn: Appraising Two Legacy Server Boards",
+      "Quiet Lawn or Step-Free Path: Caught Between Two Neighbours in London"
+    ],
+    "brief": "[真實商業、工程或營運翻車案例] 🇮🇳 印度 × 🇬🇧 英國（Bengaluru） ｜ 常飛科技業顧問（33–42歲）（講話直接不繞彎） vs. 甲方窗口（30–45歲）（比較禮貌委婉） ｜ 沉沒成本越陷越深 → 帶點荒謬感的烏龍反轉（B1）"
+  },
+  "strategyWeek": {
+    "card_id": "I-R-01",
+    "q_type": "TFNG",
+    "weak_traps": []
+  },
+  "strategyFlashDay": false,
+  "blockedNormKeysCount": 198,
+  "blockedNormKeysSample": [
+    "receipt",
+    "etiquette",
+    "renegotiate",
+    "courtesy",
+    "align",
+    "unwritten",
+    "commuter",
+    "timetable",
+    "fare",
+    "amend",
+    "flaw",
+    "haggle",
+    "appraisal",
+    "workload",
+    "scope creep",
+    "concession",
+    "transparent",
+    "stipulate",
+    "fatigue",
+    "algorithm",
+    "fragment",
+    "scroll",
+    "onboarding",
+    "permission",
+    "sidelines",
+    "outage",
+    "patch",
+    "shortcut",
+    "acknowledge",
+    "understatement",
+    "preset",
+    "fleeting",
+    "displace",
+    "agile",
+    "cohort",
+    "hollow out",
+    "push back",
+    "cutoff",
+    "payroll",
+    "bail out",
+    "itinerary",
+    "refundable",
+    "linger",
+    "stall",
+    "savor",
+    "hesitant",
+    "skepticism",
+    "vulnerable",
+    "comprehensive",
+    "triage",
+    "revamp",
+    "bargain",
+    "surcharge",
+    "itemized",
+    "unwind",
+    "drift",
+    "anchor",
+    "tweak",
+    "buffer",
+    "bundle",
+    "perk",
+    "clutter",
+    "tactful",
+    "waive",
+    "embark",
+    "entice",
+    "ordinance",
+    "enforce",
+    "backfire",
+    "retrofit",
+    "seep",
+    "latch",
+    "corrode",
+    "inscribe",
+    "authentic",
+    "upfront",
+    "markup",
+    "hasty",
+    "nausea",
+    "cramp",
+    "dilute",
+    "deplete",
+    "mask",
+    "bland",
+    "subtle",
+    "soggy",
+    "declare",
+    "detour",
+    "accessible",
+    "feasible",
+    "alienate",
+    "restrict",
+    "supply chain",
+    "bottleneck",
+    "enforcement",
+    "overtourism",
+    "ecosystem",
+    "stewardship",
+    "caution",
+    "appraise",
+    "provenance",
+    "premium",
+    "workaround",
+    "blunder",
+    "battered",
+    "patina",
+    "resale",
+    "varnish",
+    "rogue",
+    "sprawling",
+    "scrutiny",
+    "outlay",
+    "instalment",
+    "overdraft",
+    "backfill",
+    "reopen",
+    "absorb",
+    "delegation",
+    "quota",
+    "slosh"
+  ]
+}

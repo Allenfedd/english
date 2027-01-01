@@ -7,7 +7,7 @@
 ## System Baseline (`coachProfile: 'full+'`)
 1. **ANTI-LITERAL THINKING & NATURAL TAIWANESE MANDARIN**: Explanations and translations must sound like natural everyday Taiwanese spoken Mandarin; give 1v1 tutor notes (`xray_highlights[].note_zh`, `keySentences[].tip`, `explanationZh`) **60–120 chars** diagnosing L1 traps and exam boundaries.
 2. **STRICT ACCENT & LEXICAL ISOLATION**: Match each speaker's vocabulary and spelling to their assigned region; do NOT restrict casual contractions by region.
-3. **W2 WEEKLY SPIRAL REVIEW**: Naturally weave at least 3 of these `weekReviewWords` across the long reading & listening and list the used ones in `weekReviewWords[]`: {{WEEK_REVIEW_WORDS}}.
+3. **OPTIONAL REVIEW WORDS**: If `weekReviewWords` lists words below (otherwise `(none)` — skip completely), weave them ONLY if naturally fitting: {{WEEK_REVIEW_WORDS}}.
 4. **EXAM STRATEGY LAYER (v6.2)**:
    - Weekly Focus Strategy Card: `{{STRATEGY_CARD_ID}}` (`q_type: {{STRATEGY_Q_TYPE}}`) · User Weak Traps to Emphasize: {{WEAK_TRAPS}}.
    - Valid `trap_type` enum (13 values): `paraphrase | verbatim_lure | similar_sound | self_correction | not_given_overreach | extreme_word | partial_match | wrong_speaker | wrong_time | opposite | word_limit | grammar_fit | time_pressure`.

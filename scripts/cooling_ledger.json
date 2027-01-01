@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-31T08:39:19.970Z",
+  "lastUpdated": "2027-01-01T06:27:33.437Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -199,10 +199,40 @@
     "absorb",
     "delegation",
     "quota",
-    "slosh"
+    "slosh",
+    "gratuity",
+    "asymmetry",
+    "compostable",
+    "pigment",
+    "latency",
+    "rollback"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Out of the Labyrinth: How New Rules Are Ending Subscription Traps",
+        "topic_angle": "金錢心理、定價陷阱與風險盲區（由 AI 動態生成具體鉤子）",
+        "topic_category": "money_psychology",
+        "ending_variant": "firm_boundary",
+        "tension_engine": "status_reversal",
+        "topic_hook": "過去許多企業把年約月繳與自動續訂的解約條款藏在小字與電話客服關卡裡；就在 2027 年 1 月 1 日，英國 DMCCA 反訂閱陷阱新規加速生效，迫使業者與消費者重新劃清合約界線。",
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G03"
+        ]
+      },
+      {
+        "topic": "Empty Pockets, Awkward Goodbyes: The Cashless Tipping Paradox",
+        "topic_angle": "跨文化衝擊與地方潛規則（由 AI 動態生成具體鉤子）",
+        "topic_category": "culture_shock",
+        "ending_variant": "partial_damage_control",
+        "tension_engine": "unintended_backfire",
+        "topic_hook": "無現金旅遊讓買車票與咖啡快到只要兩秒，但許多旅客一抵達飯店或跟團現場，卻因身上連一張零鈔都沒有，在該不該給行李員與導遊小費時當場卡住。",
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G20"
+        ]
+      },
       {
         "topic": "Hands Off the Card: The Automation Trust Gap",
         "topic_angle": "無標準答案的社會／倫理兩難（由 AI 動態生成具體鉤子）",
@@ -509,6 +539,58 @@
       }
     ],
     "listening": [
+      {
+        "topic": "Titanium on Parchment: An Edinburgh Exhibition Pulled Before Opening",
+        "topic_angle": "冷門歷史事件、誤判與時代趣聞（由 AI 動態生成具體鉤子）",
+        "topic_category": "history_story",
+        "ending_variant": "botched_lesson",
+        "tension_engine": "info_asymmetry",
+        "topic_hook": "愛丁堡社區特展的海報和折頁全印好了，策展人 Sam 才在交接時揭露：檔案室早收到化驗備忘錄，證實主打的「18 世紀航海古地圖」墨水裡含現代二氧化鈦——宣傳全得報廢，連帶還怕傷到社區捐贈者的感情。",
+        "accent_pair": "ie_gb",
+        "setting_city": "Edinburgh",
+        "persona_dynamic": "博物館策展人（36–48歲）（講話直接不繞彎） vs. 社區活動年輕企劃（24–32歲）（比較禮貌委婉）",
+        "vibe": "",
+        "characters": [
+          "Sam",
+          "Nolan"
+        ],
+        "regional_idioms": [
+          "pop down (en-IE)",
+          "sort it out (en-IE)",
+          "keep tabs on (en-IE)",
+          "dead right (en-IE)"
+        ],
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G23"
+        ]
+      },
+      {
+        "topic": "Sixty Degrees at the Pass: Compostable Boxes and Platform Rules",
+        "topic_angle": "幕後職人、技術故障與非白領現場（由 AI 動態生成具體鉤子）",
+        "topic_category": "backstage_craft",
+        "ending_variant": "unresolved_dilemma",
+        "tension_engine": "rule_loophole",
+        "topic_hook": "倫敦餐廳主廚剛把熱食裝進新版無塑環保餐盒，澳洲外送員一測溫發現已經掉到 56°C——平台條款硬寫交件低於 60°C 就扣款，但透氣紙盒根本留不住熱，兩人各自有理卻卡死在後廚門口。",
+        "accent_pair": "gb_au",
+        "setting_city": "London",
+        "persona_dynamic": "餐廳主廚（34–46歲）（傾向緩和氣氛） vs. 外送／快遞員（22–45歲）（實事求是直說）",
+        "vibe": "",
+        "characters": [
+          "Declan",
+          "Freya"
+        ],
+        "regional_idioms": [
+          "pop over (en-GB)",
+          "flat out (en-AU)",
+          "take it on board (en-GB)",
+          "give it a crack (en-AU)"
+        ],
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G12"
+        ]
+      },
       {
         "topic": "Hidden Switches in Bengaluru: Living Inside a Quiet-Tech Home",
         "topic_angle": "人際摩擦、友情界線與家庭互動（由 AI 動態生成具體鉤子）",
@@ -1247,6 +1329,29 @@
     ],
     "drama": [
       {
+        "topic": "Green in Staging, Crawl in Live: Three Days on One Forgotten Switch",
+        "topic_angle": "真實商業、工程或營運翻車案例（由 AI 動態生成具體鉤子）",
+        "topic_category": "real_blunder",
+        "ending_variant": "absurd_twist",
+        "tension_engine": "sunk_cost_escalation",
+        "topic_hook": "班加羅爾顧問團隊上線新版資料庫遷移，測試環境全綠燈，正式環境卻慢了十倍；硬打了三天補丁不敢回滾，最後英國甲方發現竟是有人忘了關「單核除錯測試路由」。",
+        "accent_pair": "in_gb",
+        "setting_city": "Bengaluru",
+        "persona_dynamic": "常飛科技業顧問（33–42歲）（講話直接不繞彎） vs. 甲方窗口（30–45歲）（比較禮貌委婉）",
+        "vibe": "",
+        "characters": [],
+        "regional_idioms": [
+          "sorted (en-GB)",
+          "straightforward (en-GB)",
+          "ring a bell (en-GB)",
+          "bit of a faff (en-GB)"
+        ],
+        "savedAt": "2027-01-01",
+        "grammar_ids": [
+          "G20"
+        ]
+      },
+      {
         "topic": "Two Bottles, One Track: Hydration Rules in Manchester",
         "topic_angle": "身體機制、耐力運動與飲食生理（由 AI 動態生成具體鉤子）",
         "topic_category": "body_fitness",
@@ -1642,34 +1747,6 @@
   "grammarStats": {},
   "plannedQueue": [
     {
-      "unitId": "u_20261229_3",
-      "unitIdx": 2,
-      "r1Level": "B1",
-      "r2Level": "B2+",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B1",
-      "grammarIds": [
-        "G20",
-        "G03",
-        "G12",
-        "G23"
-      ],
-      "dramaDomain": "workplace",
-      "l1AccentId": "gb_au",
-      "l2AccentId": "ie_gb",
-      "dramaAccentId": "in_gb",
-      "recycleWords": [
-        "subtle",
-        "preset",
-        "scope creep",
-        "stall",
-        "pivotal",
-        "clutter",
-        "leverage"
-      ]
-    },
-    {
       "unitId": "u_20261229_4",
       "unitIdx": 3,
       "r1Level": "B2",
@@ -1877,6 +1954,11 @@
     "outlay": "正式",
     "instalment": "通用",
     "overdraft": "通用",
-    "backfill": "正式"
+    "backfill": "正式",
+    "reopen": "通用",
+    "absorb": "通用",
+    "delegation": "正式",
+    "quota": "通用",
+    "slosh": "口語"
   }
 }

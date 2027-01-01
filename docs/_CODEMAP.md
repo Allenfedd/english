@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 34 檔、33,891 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 34 檔、33,926 行）
 
 ## 檔案總覽
 
@@ -35,10 +35,10 @@
 | `js/voice.js` | 2095 | 禁整檔讀（先 rg/查區間） | `DTVoice` | 35 |
 | `js/weekend.js` | 321 | 可整檔讀 | `DTWeekend` | 12 |
 | `js/writing_coach.js` | 754 | 可整檔讀 | `DTWriting` | 19 |
-| `scripts/extract_handout_json.mjs` | 226 | 可整檔讀 | — | 9 |
+| `scripts/extract_handout_json.mjs` | 259 | 可整檔讀 | — | 9 |
 | `scripts/gen_codemap.mjs` | 542 | 可整檔讀 | — | 7 |
 | `scripts/gen_contract_audit.mjs` | 526 | 可整檔讀 | — | 4 |
-| `scripts/generator_lottery.mjs` | 1010 | 建議分段讀 | — | 1 |
+| `scripts/generator_lottery.mjs` | 1012 | 建議分段讀 | — | 1 |
 | `scripts/pack.mjs` | 113 | 可整檔讀 | — | 0 |
 | `scripts/validate_and_pack.mjs` | 1757 | 禁整檔讀（先 rg/查區間） | — | 20 |
 
@@ -170,9 +170,9 @@
 - **Exports**: `OFFICIAL_RUBRIC_SPEC`, `RUBRIC_CORE`, `TASK_DIM_SPECS`, `resolveTaskType`, `matchQuoteInEssay`, `verifyAntiHallucination`, `getMovingAverage8`, `loadPrompts`, `selectTier`, `selectPrompt`, `setBoundGrammar`, `setDraft`, `toggleTimer`, `submitEssay`, `addUpgradedChunkToSRS`, `runCalibration`, `open`, `close`, `render`
 - **Functions**: resolveTaskType:L68-L74(7L) · normForSubstr:L86-L95(10L) · levenshtein:L97-L114(18L) · matchQuoteInEssay:L116-L172(57L) · reconcileBandRange:L174-L198(25L) · verifyAntiHallucination:L200-L244(45L) · getMovingAverage8:L246-L252(7L) · loadPrompts:L254-L265(12L) · getSelectedTierAndPrompt:L267-L272(6L) · selectTier:L274-L282(9L) · selectPrompt:L284-L288(5L) · setBoundGrammar:L290-L292(3L) · setDraft:L294-L298(5L) · countWords:L300-L302(3L) · toggleTimer:L304-L317(14L) · stopTimer:L319-L322(4L) · formatSec:L324-L328(5L) · gradeEssayWithAI:L330-L388(59L) · submitEssay:L390-L459(70L) · addUpgradedChunkToSRS:L461-L477(17L) · runCalibration:L479-L520(42L) · open:L522-L533(12L) · close:L535-L539(5L) · render:L541-L730(190L)[LARGE]
 
-### `scripts/extract_handout_json.mjs` (226 lines)
+### `scripts/extract_handout_json.mjs` (259 lines)
 - **Exports**: `id`, `date`, `seq`, `kind`, `isWeekend`, `label`, `title`, `file`, `legacyHtml`
-- **Functions**: extractEmbeddedJson:L9-L19(11L) · inferMeta:L21-L46(26L) · validateRwSchema:L48-L107(60L) · validateSpeakingSchema:L109-L158(50L) · main:L160-L223(64L)
+- **Functions**: extractEmbeddedJson:L11-L21(11L) · inferMeta:L23-L48(26L) · validateRwSchema:L50-L109(60L) · validateSpeakingSchema:L111-L160(50L) · main:L162-L256(95L)
 
 ### `scripts/gen_codemap.mjs` (542 lines)
 - **Exports**: `rel`, `lineCount`, `moduleGlobal`, `funcs`, `exportsList`, `factoryRegs`, `factoryCalls`
@@ -182,9 +182,9 @@
 - **Exports**: `rel`, `lines`, `kb`, `raw`
 - **Functions**: readLines:L167-L171(5L) · fileStats:L173-L180(8L) · findFirstLine:L182-L191(10L) · findEnclosingFunction:L193-L200(8L) · extractConfigSummary:L202-L208(7L) · scanStorageKeys:L210-L227(18L) · scanRuntimeAiCalls:L229-L256(28L) · scanGeneratorPromptSections:L258-L282(25L) · scanPackDrifts:L284-L320(37L) · scanTests:L322-L345(24L) · inferHandoutPattern:L353-L358(6L) · main:L360-L523(164L)[LARGE]
 
-### `scripts/generator_lottery.mjs` (1010 lines)
+### `scripts/generator_lottery.mjs` (1012 lines)
 - **Exports**: `buildPromptMarkdown`
-- **Functions**: SHARED_MATRIX:L14-L19(6L) · LEVEL_PROFILES:L21-L30(10L) · normalizeKey:L32-L37(6L) · getCultureCue:L92-L96(5L) · resolveAccentAndCity:L98-L114(17L) · pickCombinatorialPersona:L116-L148(33L) · pickRandom:L150-L157(8L) · readJsonSafe:L159-L166(8L) · getWaveLevelsForUnit:L189-L193(5L) · getWeekendLevelsForTier:L195-L200(6L) · getAudioDramaLevelsForUnit:L202-L208(7L) · assignReviewWordsByRegister:L210-L210(1L) · ingestStatePayloadIntoLedger:L252-L300(49L) · decideStrategyFlashDay:L302-L319(18L) · ingestBackupIntoLedger:L321-L349(29L) · main:L351-L714(364L)[LARGE] · renderTemplate:L717-L728(12L) · buildPromptMarkdown:L730-L924(195L)[LARGE] · buildWeekendPromptMarkdown:L926-L1002(77L)
+- **Functions**: SHARED_MATRIX:L14-L19(6L) · LEVEL_PROFILES:L21-L30(10L) · normalizeKey:L32-L37(6L) · getCultureCue:L92-L96(5L) · resolveAccentAndCity:L98-L114(17L) · pickCombinatorialPersona:L116-L148(33L) · pickRandom:L150-L157(8L) · readJsonSafe:L159-L166(8L) · getWaveLevelsForUnit:L189-L193(5L) · getWeekendLevelsForTier:L195-L200(6L) · getAudioDramaLevelsForUnit:L202-L208(7L) · assignReviewWordsByRegister:L210-L210(1L) · ingestStatePayloadIntoLedger:L252-L300(49L) · decideStrategyFlashDay:L302-L319(18L) · ingestBackupIntoLedger:L321-L349(29L) · main:L351-L716(366L)[LARGE] · renderTemplate:L719-L730(12L) · buildPromptMarkdown:L732-L926(195L)[LARGE] · buildWeekendPromptMarkdown:L928-L1004(77L)
 
 ### `scripts/pack.mjs` (113 lines)
 - **Functions**: cleanTempFiles:L44-L50(7L)

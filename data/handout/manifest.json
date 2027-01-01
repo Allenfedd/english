@@ -1,8 +1,30 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T06:16:30.832Z",
-  "count": 18,
+  "updatedAt": "2027-01-01T06:44:01.485Z",
+  "count": 20,
   "items": [
+    {
+      "id": "2027-01-01-reading-writing",
+      "date": "2027-01-01",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫講義",
+      "file": "2027-01-01-reading-writing.json",
+      "legacyHtml": null
+    },
+    {
+      "id": "2027-01-01-speaking",
+      "date": "2027-01-01",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說講義",
+      "file": "2027-01-01-speaking.json",
+      "legacyHtml": null
+    },
     {
       "id": "2026-12-31-reading-writing",
       "date": "2026-12-31",
