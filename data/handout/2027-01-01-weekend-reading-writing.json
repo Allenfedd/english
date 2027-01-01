@@ -33,9 +33,9 @@
       "code": "G24",
       "name": "口語自然省略與話語標記",
       "tier": "★必學",
-      "level": "Lv.2 · 職場溝通語感",
+      "level": "Lv.2 · 日常高頻",
       "formula": "[I] + V-ed ... — glad I did ｜ Fair call on ...",
-      "core": "在熟悉的同事 Email 或口語協作中，母語者會自然省略<strong>句首主詞（I）與重複動詞</strong>，並搭配 <code>Fair call / Problem is</code> 等<strong>簡短話語標記</strong>加速切換重點。",
+      "core": "熟人同事間的 Email 或口語，常會省掉<strong>句首主詞（I）與重複動詞</strong>，並用 <code>Fair call / Problem is</code> 等<strong>短話語標記</strong>直接切重點。",
       "coreBullets": [
         "<b>└ 句首主詞省略</b>：<code>[I] + V-ed ...</code> → <i>Saw your note—thanks for the heads-up.</i>",
         "<b>└ 代動詞呼應</b>：<code>— glad I did / hope you can</code> → <i>Caught the early train—glad I did.</i>",
@@ -88,15 +88,15 @@
         },
         {
           "scene": "職場",
-          "plain": "You make a good point about the deadline. The problem is that shipping takes longer.",
-          "en": "<mark>Fair call</mark> on the deadline—<mark>problem is</mark>, customs takes an extra day.",
-          "zh": "你提醒截止日很對——問題是海關會多卡一天。"
+          "plain": "I saw your note before the meeting, and I am glad I saw it.",
+          "en": "<mark>Saw your note</mark> before the meeting—<mark>glad I did</mark>.",
+          "zh": "開會前看到你留言了——還好有看到。"
         },
         {
           "scene": "正式對比",
           "plain": "We must keep full subjects in official notices.",
-          "en": "The transit agency <mark>has confirmed</mark> that late-night trains will suspend service.",
-          "zh": "捷運局已確認夜間列車將暫停營運。（正式對外公告不可省略主詞）"
+          "en": "I <mark>reviewed your note</mark> before the meeting and adjusted the schedule accordingly.",
+          "zh": "我已在開會前檢視你的留言，並相應調整了時程。（正式公告或公文不可省略主詞）"
         }
       ],
       "wrongRightPairs": [
@@ -155,13 +155,13 @@
       "code": "G06",
       "name": "名詞子句 (that / what / whether)",
       "tier": "★必學",
-      "level": "Lv.2 · 學術與報告骨幹",
+      "level": "Lv.2 · 日常高頻",
       "formula": "What + S + V + is/was ... ｜ S + V + whether/that + S + V",
-      "core": "名詞子句能把一整句判斷或疑問打包成<strong>「單數名詞」</strong>，放在主詞、受詞或補語位置，讓報告與演講邏輯<strong>高度集中</strong>。",
+      "core": "把「一件事／一個問題」整句打包當<strong>單數名詞</strong>用——你早就在講 <em>What I mean is...</em> 跟 <em>That's what he said</em>。",
       "coreBullets": [
-        "<b>└ what 子句（主詞焦點）</b>：<code>What + S + V + is/was ...</code> → <i>What helped most was the clear timeline.</i>",
-        "<b>└ whether 子句（表達是否）</b>：<code>... whether + S + V</code> → <i>We need to confirm whether the gate is sealed.</i>",
-        "<b>└ that 子句（陳述事實）</b>：<code>S + confirm / note + that + S + V</code> → <i>The memo notes that crews arrive Monday.</i>"
+        "<b>└ what 子句（講重點）</b>：<code>What + S + V + is/was ...</code> → <i>What bugs me is the wait.</i>",
+        "<b>└ whether 子句（是否）</b>：<code>... whether + S + V</code> → <i>I'm not sure whether he's coming.</i>",
+        "<b>└ that 子句（一件事）</b>：<code>S + V + that + S + V</code> → <i>I heard that they're closing early.</i>"
       ],
       "whenToUse": "講座點出反直覺發現、報告陳述確認事實，或提出兩難問題時。",
       "formulas": [
@@ -204,21 +204,21 @@
       "extraExamples": [
         {
           "scene": "日常",
-          "plain": "The main surprise was the short wait time.",
-          "en": "<mark>What surprised me most was</mark> how quickly the line moved.",
-          "zh": "最讓我驚訝的是排隊前進得有多快。"
+          "plain": "The wait time worries me.",
+          "en": "<mark>What worries me is</mark> how long the wait will be.",
+          "zh": "我擔心的是要等多久。"
         },
         {
           "scene": "職場",
-          "plain": "Please confirm if everyone received the schedule.",
-          "en": "Managers should confirm <mark>whether everyone is working</mark> from the same timeline.",
-          "zh": "主管應確認大家是否都在同一份時程上工作。"
+          "plain": "The long approval process slowed us down.",
+          "en": "<mark>What slowed us down was</mark> how long the approval took.",
+          "zh": "拖慢我們的是審核花了多久。"
         },
         {
           "scene": "學術",
-          "plain": "The main question is about autonomy and burnout.",
-          "en": "The crucial question is <mark>whether organizations can preserve</mark> autonomy without burnout.",
-          "zh": "關鍵問題在於組織能否保住自主性而不致過勞。"
+          "plain": "The policy impact on smaller firms is still unclear.",
+          "en": "<mark>What remains unclear is</mark> how the policy affects smaller firms.",
+          "zh": "目前仍不清楚的是，這項政策會如何影響小型企業。"
         }
       ],
       "wrongRightPairs": [
@@ -277,13 +277,13 @@
       "code": "G23",
       "name": "進階關係詞與長句銜接 (which / when)",
       "tier": "☆加分",
-      "level": "Lv.3 · 長難句縫合器",
+      "level": "Lv.3 · 偏書面",
       "formula": "N, which + V ｜ [時間], when + S + V",
-      "core": "非限定關係子句透過逗號補充<strong>已知特定名詞或時間點</strong>的額外資訊，拿掉<strong>不影響主句指涉對象</strong>，常見於合約條款與工程備忘錄。",
+      "core": "閱讀看到逗號後的 <code>which / when</code>，先當成<strong>「順便補一句背景說明」</strong>，主句照讀不卡；正式寫作用來補設施特色、後果或檔期，逗號後不可用 <code>that</code>。",
       "coreBullets": [
-        "<b>└ 非限定補物／事</b>：<code>N, which + V</code> → <i>Exit A, which features a ramp, stays open.</i>（逗號後禁 that）",
-        "<b>└ 非限定補時間</b>：<code>[時間], when + S + V</code> → <i>Avoid autumn, when shipping fees climb.</i>",
-        "<b>└ 補充整句後果</b>：<code>S + V, which + V</code> → <i>Alerts trigger delays, which extend the deadline.</i>"
+        "<b>└ 非限定補物（偏書面）</b>：<code>N, which + V</code> → <i>Exit A, which features a ramp, stays open.</i>（閱讀時可先跳過：Exit A stays open.）",
+        "<b>└ 非限定補時間（偏書面）</b>：<code>[時間], when + S + V</code> → <i>Avoid autumn, when shipping fees climb.</i>",
+        "<b>└ 補整句後果（寫作模板）</b>：<code>S + V, which + V</code> → <i>Alerts trigger delays, which extend the deadline.</i>"
       ],
       "whenToUse": "補充設施功能、合約免責後果，或解釋特定時間點的額外成本時。",
       "formulas": [

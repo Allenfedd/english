@@ -32,9 +32,9 @@
       "code": "G03",
       "name": "完成式時間軸 (have / had + p.p.)",
       "tier": "★必學",
-      "level": "Lv.1 · 基礎時態骨幹",
+      "level": "Lv.1 · 日常高頻",
       "formula": "S + had + p.p.（過去錨點前）｜ S + have/has + p.p.（連結至今）",
-      "core": "完成式用來標記<strong>「兩個時間點之間的先後或連結」</strong>——關鍵不是動作本身，而是它相對於另一個錨點<strong>已經完成或持續到現在</strong>。",
+      "core": "完成式用來標記<strong>「兩個時間點之間的先後或連結」</strong>——日常天天講 <em>I've already eaten</em>、<em>The bus had already left</em>，關鍵是相對於錨點已經完成或持續到現在。",
       "coreBullets": [
         "<b>└ 現在完成式（連到現在）</b>：<code>have / has + p.p.</code> → <i>I've already sent the email.</i> / <i>She's lived here since 2021.</i>",
         "<b>└ 過去完成式（過去的過去）</b>：<code>had + p.p.</code> → <i>By the time I got home, the battery had died.</i> / <i>The train had already left when we arrived.</i>",
@@ -82,20 +82,20 @@
       "extraExamples": [
         {
           "scene": "日常",
-          "plain": "When I reached the station, the last bus left.",
-          "en": "When I reached the station, the last bus <mark>had already left</mark>.",
-          "zh": "我到車站時，末班公車已經開走了。"
+          "plain": "When I checked my phone, she left already.",
+          "en": "By the time I checked my phone, she <mark>had already left</mark>.",
+          "zh": "我看手機的時候，她已經離開了。"
         },
         {
           "scene": "職場",
-          "plain": "Many clients still did not update their password policy.",
-          "en": "Several clients <mark>have not updated</mark> their password rules since last spring.",
-          "zh": "有好幾家客戶從去年春天到現在都還沒更新密碼規則。"
+          "plain": "When the client called, we sent the updated quote already.",
+          "en": "By the time the client called, we <mark>had already sent</mark> the updated quote.",
+          "zh": "客戶打來時，我們已經寄出更新後的報價單了。"
         },
         {
           "scene": "學術",
           "plain": "By 2027, regulators wrote clearer exit rules.",
-          "en": "By January 2027, regulators <mark>had drafted</mark> clearer cancellation mandates.",
+          "en": "By January 2027, regulators <mark>had already drafted</mark> clearer cancellation mandates.",
           "zh": "到了 2027 年 1 月，監管機關早已擬定更明確的退訂規定。"
         }
       ],
@@ -155,13 +155,13 @@
       "code": "G12",
       "name": "讓步與對比結構 (While / Whereas)",
       "tier": "★必學",
-      "level": "Lv.2 · 邏輯銜接核心",
+      "level": "Lv.2 · 口語⇄書面",
       "formula": "While / Whereas + S + V, S + V",
-      "core": "While 與 whereas 用來把兩個完整子句並排做對比或讓步，後方必須有主詞與動詞；介係詞 despite 後可接名詞或 V-ing，而 during 後只能接名詞（不可接 V-ing）。",
+      "core": "口語常用 <code>but / though</code> 把兩件事並排比較；書面則常換成 <code>While / Whereas + S + V</code>，或用介係詞 <code>Despite + N / V-ing</code> 壓縮（<code>during</code> 後只能接名詞）。",
       "coreBullets": [
-        "<b>└ 對比並排</b>：<code>Whereas + S1 + V1, S2 + V2</code> → <i>I love mornings, whereas my brother works best at night.</i>",
-        "<b>└ 讓步轉折</b>：<code>While / Although + S1 + V1, S2 + V2</code> → <i>While the bag is light, it isn't waterproof.</i>",
-        "<b>└ 介係詞讓步</b>：<code>Despite + N / V-ing, S + V</code> → <i>Despite the rain, the market stayed packed.</i>"
+        "<b>└ 對比並排（偏書面）</b>：<code>Whereas + S1 + V1, S2 + V2</code> → <i>I love mornings, whereas my brother works best at night.</i>",
+        "<b>└ 讓步轉折（口語⇄書面）</b>：<code>While / Although + S1 + V1, S2 + V2</code> → <i>While the bag is light, it isn't waterproof.</i>",
+        "<b>└ 介係詞讓步（口語⇄書面）</b>：<code>Despite + N / V-ing, S + V</code> → <i>Despite the rain, the market stayed packed.</i>"
       ],
       "whenToUse": "比較兩種方案、點出政策矛盾，或先肯定對方立場再提出現實限制時。",
       "formulas": [
@@ -278,9 +278,9 @@
       "code": "G20",
       "name": "學術與職場委婉語氣 (Hedging)",
       "tier": "★必學",
-      "level": "Lv.3 · 高階語域分寸",
+      "level": "Lv.3 · 口語⇄書面",
       "formula": "may / can / would probably / seem to / tend to + V",
-      "core": "委婉語氣透過情態助動詞與軟化動詞調節斷言強度，避免把尚未完全證實或牽涉文化差異的觀察講得太武斷。",
+      "core": "不想把話說死時，口語會講 <em>probably / tends to</em>；職場與學術則常換成 <code>may / might / seem to / It might be worth + V-ing</code>，留出討論空間。",
       "coreBullets": [
         "<b>└ 弱化動詞</b>：<code>appear / seem / tend to</code> → <i>The shop tends to get crowded after six.</i>",
         "<b>└ 情態助動詞</b>：<code>may / might / would probably</code> → <i>A short break would probably help you focus.</i>",
@@ -402,13 +402,13 @@
       "code": "G23",
       "name": "進階關係詞與長句銜接 (which / whose / whom)",
       "tier": "☆加分",
-      "level": "Lv.3 · 長難句縫合器",
+      "level": "Lv.3 · 偏書面",
       "formula": "N, which + V ｜ N, whose + N + V ｜ N, whom + S + V",
-      "core": "進階關係代名詞把兩句零碎資訊縫合成同一句：非限定 , which... 用逗號補充背景，whose 表「…的」並直接接名詞，whom 用於正式或帶幽默鄭重感的受格。",
+      "core": "閱讀看到逗號後的 <code>which / whose / whom</code>，先當成<strong>「順便補一句背景說明」</strong>，主句照讀不卡；<code>whose / whom</code> 偏正式書面（日常幾乎直接拆兩句或改用 <code>who</code>）。",
       "coreBullets": [
-        "<b>└ 非限定補充</b>：<code>, which + V</code> → <i>He missed the bus, which made him late.</i>（逗號後禁 that）",
-        "<b>└ 所有格連接</b>：<code>whose + N + V</code> → <i>We visited a cafe whose coffee tasted amazing.</i>",
-        "<b>└ 正式受格</b>：<code>prep + whom / , whom + S + V</code> → <i>The client to whom I wrote replied quickly.</i>"
+        "<b>└ 非限定補充（口語⇄書面）</b>：<code>, which + V</code> → <i>He missed the bus, which made him late.</i>（逗號後禁 that）",
+        "<b>└ 所有格連接（偏書面）</b>：<code>whose + N + V</code> → <i>We visited a cafe whose coffee tasted amazing.</i>",
+        "<b>└ 正式受格（偏書面）</b>：<code>prep + whom / , whom + S + V</code> → <i>The client to whom I wrote replied quickly.</i>（口語直接講：The client I wrote to）"
       ],
       "whenToUse": "補充歷史年代、背景破綻，或把「它的某個部分…」壓縮進同一個句子裡。",
       "formulas": [

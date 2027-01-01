@@ -1781,7 +1781,7 @@
     "hist_grammar_drills_pack_2027-01-01": [
       {
         "grammar_id": "G20",
-        "logic_zh": "高階英文評論與職場溝通避免把話說死，常用情態助動詞（might/could/would）、動詞（seem/appear/tend to）與頻率副詞（largely/generally）調節斷言強度，顯得客觀專業又留餘地。",
+        "logic_zh": "不想把話說死時，口語常講 probably / tends to；職場與學術則換成情態助動詞（might / could / would）、動詞（seem / appear / tend to）與副詞（largely / generally）調節斷言強度，客觀又留餘地。（口語⇄書面）",
         "mnemonic_zh": "不把話說死，留三分客觀",
         "linked_refs": [
           {
@@ -1819,7 +1819,7 @@
       },
       {
         "grammar_id": "G03",
-        "logic_zh": "完成式不是單純表示『過去發生過』，而是用來標記兩個時間錨點的先後連結：相對於過去某個時間點更早的常態或動作須退一階用 had + p.p.，持續或影響至今的現況則用 have/has + p.p.。",
+        "logic_zh": "完成式日常天天講（如 I've already eaten / The bus had already left），用來標記兩個時間錨點的先後連結：相對於過去某個時間點更早的動作須退一階用 had + p.p.，持續或影響至今則用 have/has + p.p.。（日常高頻）",
         "mnemonic_zh": "過去的過去用 had，連結現在用 have",
         "linked_refs": [
           {
@@ -1857,7 +1857,7 @@
       },
       {
         "grammar_id": "G12",
-        "logic_zh": "While 與 Whereas 用來把兩個完整子句並排做強烈對比或讓步，後方必須接 S + V；台灣學習者最常誤把介係詞 despite / during 當成 while 直接塞進完整句子，造成句法硬傷。",
+        "logic_zh": "口語常用 but / though 並排比較，書面則換成 While / Whereas + S + V；台灣學習者最常誤把介係詞 despite / during 當成 while 直接塞進完整句子。（口語⇄書面）",
         "mnemonic_zh": "子句對比 whereas，名詞 despite",
         "linked_refs": [
           {
@@ -1895,7 +1895,7 @@
       },
       {
         "grammar_id": "G23",
-        "logic_zh": "進階關係詞（which / whose / whom）能將零碎短句縫合成資訊密度高且條理清楚的長句：非限定 , which... 用來補充背景資訊或年代破綻，whose 代替所有格避免重複，讓聽說讀寫擺脫幼稚短句。",
+        "logic_zh": "閱讀看到逗號後的 which / whose / whom，先當成「順便補一句背景說明」抓主幹；正式寫作用來把短句縫合成長句（whose / whom 偏書面，日常多拆兩句或改用 who）。（偏書面）",
         "mnemonic_zh": "逗號 which 補背景，whose 接所有格",
         "linked_refs": [
           {
