@@ -113,6 +113,13 @@
           "wrong": "Read the safety update last night—glad I was.",
           "right": "Read the safety update last night—glad I did.",
           "blindspot": "前句核心動詞是一般動詞 read（過去式），後面須用代動詞 did 呼應，不可誤用 be 動詞 was。"
+        },
+        {
+          "tag": "Fair call 介係詞錯",
+          "ref": "話語標記搭配",
+          "wrong": "Fair call about the weekend crowd—we need extra buses.",
+          "right": "Fair call on the weekend crowd—we need extra buses.",
+          "blindspot": "英文固定搭配為 Fair call on + 名詞（針對某項提醒表示認同），不可誤用 about。"
         }
       ],
       "detailChecks": [
@@ -228,6 +235,13 @@
           "wrong": "The crucial question is organizations can preserve autonomy.",
           "right": "The crucial question is whether organizations can preserve autonomy.",
           "blindspot": "is 後面要接完整疑問子句時，必須補上 whether（不可直接把兩個子句黏在一起）。"
+        },
+        {
+          "tag": "名詞子句語序錯誤",
+          "ref": "間接問句",
+          "wrong": "Engineers need to confirm whether is the valve sealed.",
+          "right": "Engineers need to confirm whether the valve is sealed.",
+          "blindspot": "whether 引導名詞子句屬於「直述語序（主詞＋動詞）」，不可像直接問句一樣把 be 動詞倒裝到主詞前。"
         }
       ],
       "detailChecks": [
@@ -343,6 +357,13 @@
           "wrong": "Avoid scheduling tests in July, which train traffic peaks.",
           "right": "Avoid scheduling tests in July, when train traffic peaks.",
           "blindspot": "後方 train traffic peaks 已是完整子句，時間名詞 July 後面須用關係副詞 when（或 in which）。"
+        },
+        {
+          "tag": "which 前缺逗號",
+          "ref": "補充整句後果",
+          "wrong": "The tunnel closed early which forced buses to detour.",
+          "right": "The tunnel closed early, which forced buses to detour.",
+          "blindspot": "when / which 若用來補充「前面整件事造成的後果」，前方必須加上逗號隔開。"
         }
       ],
       "detailChecks": [

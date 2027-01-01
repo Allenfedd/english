@@ -113,6 +113,13 @@
           "wrong": "Companies that did not redesigning their exit flows face new fines.",
           "right": "Companies that have not redesigned their exit flows face new fines.",
           "blindspot": "did not 後面只能接原形動詞，且此處強調「截至目前仍未改好」的現況，改用現在完成式 have not redesigned 最貼切。"
+        },
+        {
+          "tag": "have + 過去式誤寫",
+          "ref": "分詞形檢查",
+          "wrong": "Regulators have drew a firm legal boundary on dark patterns.",
+          "right": "Regulators have drawn a firm legal boundary on dark patterns.",
+          "blindspot": "have / has / had 後面一定要接過去分詞（p.p.）drawn，不可誤填過去式 drew。"
         }
       ],
       "detailChecks": [
@@ -229,6 +236,13 @@
           "wrong": "During the driver waited outside, the roast lost four degrees.",
           "right": "While the driver waited outside, the roast lost four degrees.",
           "blindspot": "during 是介係詞，後面只能接名詞（during the wait）；要接完整子句（the driver waited）必須改用 while。"
+        },
+        {
+          "tag": "despite 多加 of",
+          "ref": "介係詞搭配",
+          "wrong": "Despite of the clear warning, the courier dropped the parcel outside.",
+          "right": "Despite the clear warning, the courier dropped the parcel outside.",
+          "blindspot": "despite 本身已含「儘管」之意，不可多加 of；要寫 of 就必須改成 in spite of。"
         }
       ],
       "detailChecks": [
@@ -346,6 +360,13 @@
           "wrong": "It might be worth to pause the rollout for an hour.",
           "right": "It might be worth pausing the rollout for an hour.",
           "blindspot": "英文固定搭配為 be worth + V-ing，不可誤套不定詞 to pause。"
+        },
+        {
+          "tag": "tend 後漏 to",
+          "ref": "形式 1",
+          "wrong": "Frequent alerts tend triggering user fatigue during peak hours.",
+          "right": "Frequent alerts tend to trigger user fatigue during peak hours.",
+          "blindspot": "tend 表示「往往會…」時後面固定接不定詞 to + 原形動詞（tend to trigger），不可直接接 V-ing。"
         }
       ],
       "detailChecks": [
@@ -462,6 +483,13 @@
           "wrong": "The archive report, which attachment sat in Sam's inbox, missed the deadline.",
           "right": "The archive report, whose attachment sat in Sam's inbox, missed the deadline.",
           "blindspot": "attachment 是「報告的附件」（所有格關係），which 無法表達所有格，須改用 whose。"
+        },
+        {
+          "tag": "非限定關代誤省",
+          "ref": "形式 1",
+          "wrong": "The new policy, took effect in January, restricts hidden fees.",
+          "right": "The new policy, which took effect in January, restricts hidden fees.",
+          "blindspot": "非限定關係子句（有逗號隔開）中的關係代名詞絕對不能省略，必須保留 which。"
         }
       ],
       "detailChecks": [
@@ -535,8 +563,8 @@
             {
               "word": "recyclable",
               "diff_zh": "compostable 指可在堆肥中分解成有機土；recyclable 指可回收再製成原料，沾油餐盒多半不能回收。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Greasy food cartons are easily recyclable in backyard soil.",
+              "right_en": "Uncoated fibre cartons are compostable in commercial facilities."
             }
           ]
         }
@@ -624,8 +652,8 @@
             {
               "word": "inequality",
               "diff_zh": "asymmetry 指流程或資訊結構的不對等；inequality 多用於社會所得、權利或機會的不平等。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Hidden checkout fees create a sharp information inequality between firms and buyers.",
+              "right_en": "Hidden checkout fees create a sharp information asymmetry between firms and buyers."
             }
           ]
         },
@@ -645,8 +673,8 @@
             {
               "word": "dye",
               "diff_zh": "pigment 是附著在表面的微粒顏料（繪畫、墨水）；dye 是可溶解滲入纖維的染料（布料染色）。",
-              "wrong_en": "",
-              "right_en": ""
+              "wrong_en": "Lab tests detected titanium white dye on the forged canvas.",
+              "right_en": "Lab tests detected titanium white pigment on the forged canvas."
             }
           ]
         }
