@@ -45,6 +45,67 @@ function inferMeta(baseName, data) {
   };
 }
 
+function validateRwSchema(baseName, data) {
+  const issues = [];
+  const vocab = data?.vocab;
+  if (Array.isArray(vocab)) {
+    vocab.forEach((grp, ti) => {
+      if (Array.isArray(grp?.words)) {
+        grp.words.forEach((w, wi) => {
+          const miss = ['word', 'meta', 'sourceTag', 'family', 'ex', 'exZh'].filter(k => !w?.[k]);
+          if (miss.length) {
+            issues.push(`vocab[${ti}].words[${wi}] (${w?.word || w?.w || '?'}) 缺少 ${miss.join('/')}`);
+          } else if (!String(w.ex).includes('<mark>')) {
+            issues.push(`vocab[${ti}].words[${wi}] (${w.word}) ex 缺少 <mark>`);
+          }
+        });
+      }
+      if (Array.isArray(grp?.pitfalls)) {
+        grp.pitfalls.forEach((p, pi) => {
+          if (typeof p !== 'string') {
+            issues.push(`vocab[${ti}].pitfalls[${pi}] 須為字串（物件會顯示 [object Object]）`);
+          }
+        });
+      }
+      if (Array.isArray(grp?.nuances)) {
+        grp.nuances.forEach((n, ni) => {
+          if (typeof n !== 'string') {
+            issues.push(`vocab[${ti}].nuances[${ni}] 須為字串（物件會顯示 [object Object]）`);
+          }
+        });
+      }
+    });
+  }
+  const reading = data?.reading;
+  if (Array.isArray(reading)) {
+    reading.forEach((r, ri) => {
+      if (r?.prompt !== undefined && r?.prompt !== null) {
+        if (typeof r.prompt !== 'object' || Array.isArray(r.prompt)) {
+          issues.push(`reading[${ri}].prompt 須為物件 { question, starter, dailySample, examSample, avoid }`);
+        } else if (!r.prompt.question || !r.prompt.dailySample || !r.prompt.examSample) {
+          issues.push(`reading[${ri}].prompt 缺少 question/dailySample/examSample`);
+        }
+      }
+    });
+  }
+  const grammar = data?.grammar;
+  if (Array.isArray(grammar)) {
+    grammar.forEach((g, gi) => {
+      if (Array.isArray(g?.extraExamples)) {
+        g.extraExamples.forEach((ex, ei) => {
+          if (!ex || typeof ex !== 'object' || !ex.en || !ex.zh || !String(ex.en).includes('<mark>')) {
+            issues.push(`grammar[${gi}] (${g?.code || '?'}) extraExamples[${ei}] 須為物件含 en(<mark>)/zh`);
+          }
+        });
+      }
+    });
+  }
+  if (issues.length) {
+    console.warn(`[SCHEMA WARN] ${baseName}.json:\n  - ${issues.join('\n  - ')}`);
+  }
+  return issues;
+}
+
 function validateSpeakingSchema(baseName, data) {
   const issues = [];
   const rules = data?.pronunciationLab?.rules;
@@ -107,9 +168,13 @@ function main() {
     .filter(f => f.endsWith('.html') && f !== 'index.html')
     .sort();
 
+  const forceExtract = process.argv.includes('--force');
   for (const file of htmlFiles) {
     const baseName = file.replace(/\.html$/i, '');
     const jsonPath = path.join(HANDOUT_DIR, `${baseName}.json`);
+    if (fs.existsSync(jsonPath) && !forceExtract) {
+      continue;
+    }
     const htmlText = fs.readFileSync(path.join(HANDOUT_DIR, file), 'utf8');
     const data = extractEmbeddedJson(htmlText, file);
     if (!data) {
@@ -134,6 +199,8 @@ function main() {
     const meta = inferMeta(baseName, data);
     if (meta.kind === 'speaking') {
       schemaIssueCount += validateSpeakingSchema(baseName, data).length;
+    } else if (meta.kind === 'rw') {
+      schemaIssueCount += validateRwSchema(baseName, data).length;
     }
     items.push(meta);
   }

@@ -37,13 +37,13 @@
 | `js/voice.js` | 2095 | 87.7 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
 | `js/weekend.js` | 321 | 18.1 KB | 週末深讀/長篇精聽入口與狀態整合 |
 | `js/writing_coach.js` | 754 | 38.1 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
-| `scripts/extract_handout_json.mjs` | 159 | 5.7 KB | — |
+| `scripts/extract_handout_json.mjs` | 226 | 8.1 KB | — |
 | `scripts/gen_codemap.mjs` | 542 | 15.5 KB | 自動產生 docs/_CODEMAP.md 函式起訖行號與工廠依賴表 |
 | `scripts/gen_contract_audit.mjs` | 526 | 24.2 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
 | `scripts/generator_lottery.mjs` | 1010 | 57.8 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
 | `scripts/pack.mjs` | 113 | 4.6 KB | 打包輔助入口 |
 | `scripts/validate_and_pack.mjs` | 1728 | 82.8 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
-| `tools/handout/SKILL.md` | 717 | 64.5 KB | 英文講義家教生成技能與防幻覺規範 |
+| `tools/handout/SKILL.md` | 736 | 66.8 KB | 英文講義家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
 

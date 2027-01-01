@@ -280,26 +280,12 @@
         }
       ],
       "pitfalls": [
-        {
-          "wrong": "The bill bans exports for firms without licences.",
-          "right": "The bill restricts exports to firms with special licences.",
-          "tip": "只是加設許可門檻而非全面禁止時，用 restrict 才精準，ban 語氣太硬。"
-        },
-        {
-          "wrong": "Let me find a small cheat to bypass the frozen reader.",
-          "right": "Let me find a quick workaround while the reader is down.",
-          "tip": "cheat 帶有作弊負面感；職場或日常講合法的臨時變通解法一律用 workaround。"
-        }
+        "✗ The bill bans exports for firms without licences. → ✓ The bill restricts exports to firms with special licences.（只是加設許可門檻而非全面禁止時，用 restrict 才精準，ban 語氣太硬。）",
+        "✗ Let me find a small cheat to bypass the frozen reader. → ✓ Let me find a quick workaround while the reader is down.（cheat 帶有作弊負面感；職場或日常講合法的臨時變通解法一律用 workaround。）"
       ],
       "nuances": [
-        {
-          "pair": "restrict vs. ban",
-          "diff": "restrict＝設限、限量、縮小資格（還有空間）；ban＝一刀切全面禁止。"
-        },
-        {
-          "pair": "premium vs. fine",
-          "diff": "premium＝為稀有／方便／高品質多付的溢價；fine＝違規被罰的罰款。"
-        }
+        "restrict vs. ban（restrict＝設限、限量、縮小資格（還有空間）；ban＝一刀切全面禁止。）",
+        "premium vs. fine（premium＝為稀有／方便／高品質多付的溢價；fine＝違規被罰的罰款。）"
       ]
     },
     {
@@ -388,26 +374,12 @@
         }
       ],
       "pitfalls": [
-        {
-          "wrong": "We need to talk about the global supply line.",
-          "right": "We need to address risks in the global supply chain.",
-          "tip": "談電子與製造業分工固定用 supply chain；supply line 多指軍用補給線或實體管線。"
-        },
-        {
-          "wrong": "Can you appraise how many minutes the bus will take?",
-          "right": "Can you estimate how many minutes the bus will take?",
-          "tip": "粗估時間或車資用 estimate；正式請內行判斷價值才用 appraise。"
-        }
+        "✗ We need to talk about the global supply line. → ✓ We need to address risks in the global supply chain.（談電子與製造業分工固定用 supply chain；supply line 多指軍用補給線或實體管線。）",
+        "✗ Can you appraise how many minutes the bus will take? → ✓ Can you estimate how many minutes the bus will take?（粗估時間或車資用 estimate；正式請內行判斷價值才用 appraise。）"
       ],
       "nuances": [
-        {
-          "pair": "bottleneck vs. gridlock",
-          "diff": "bottleneck＝某一個環節變窄卡住、整體變慢；gridlock＝徹底停擺、動彈不得。"
-        },
-        {
-          "pair": "appraise vs. estimate",
-          "diff": "appraise＝專業鑑定價值或表現（較正式）；estimate＝日常推算時間、數量或費用。"
-        }
+        "bottleneck vs. gridlock（bottleneck＝某一個環節變窄卡住、整體變慢；gridlock＝徹底停擺、動彈不得。）",
+        "appraise vs. estimate（appraise＝專業鑑定價值或表現（較正式）；estimate＝日常推算時間、數量或費用。）"
       ]
     },
     {
@@ -496,26 +468,12 @@
         }
       ],
       "pitfalls": [
-        {
-          "wrong": "Polar bears lost their icy ecosystem last summer.",
-          "right": "Polar bears lost their icy habitat last summer.",
-          "tip": "指某一種動物居住的特定棲息環境時，用 habitat 比 ecosystem 更貼切。"
-        },
-        {
-          "wrong": "Too much tourism hype hurts local living very badly.",
-          "right": "Unchecked overtourism puts heavy strain on local residents.",
-          "tip": "雅思寫作直接用 overtourism + put strain on，一句就能取代鬆散的口語敘述。"
-        }
+        "✗ Polar bears lost their icy ecosystem last summer. → ✓ Polar bears lost their icy habitat last summer.（指某一種動物居住的特定棲息環境時，用 habitat 比 ecosystem 更貼切。）",
+        "✗ Too much tourism hype hurts local living very badly. → ✓ Unchecked overtourism puts heavy strain on local residents.（雅思寫作直接用 overtourism + put strain on，一句就能取代鬆散的口語敘述。）"
       ],
       "nuances": [
-        {
-          "pair": "overtourism vs. mass tourism",
-          "diff": "mass tourism＝中性指大眾觀光產業；overtourism＝明確批評人潮已超出承載負荷。"
-        },
-        {
-          "pair": "stewardship vs. protection",
-          "diff": "protection＝保護免受傷害；stewardship＝更強調長期的管理、責任與永續傳承。"
-        }
+        "overtourism vs. mass tourism（mass tourism＝中性指大眾觀光產業；overtourism＝明確批評人潮已超出承載負荷。）",
+        "stewardship vs. protection（protection＝保護免受傷害；stewardship＝更強調長期的管理、責任與永續傳承。）"
       ]
     }
   ],

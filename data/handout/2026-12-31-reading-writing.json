@@ -542,90 +542,134 @@
   ],
   "vocab": [
     {
-      "track": "DAILY / IELTS / DRAMA｜今日新增 5 詞",
+      "track": "DAILY｜日常口語與生活高頻",
       "words": [
         {
-          "w": "reopen",
-          "pos": "v.",
-          "cefr": "B1",
-          "register": "通用",
-          "zh": "重新開啟、重新疏通",
-          "colloc": "reopen a blocked artery / reopen a store / reopen talks",
-          "en": "Doctors used to assume that <mark>reopening</mark> a blocked artery would sharpen memory.",
-          "exZh": "醫生過去以為重新打通阻塞的動脈能讓記憶變清晰。",
-          "tip": "對象必須是「原本就開著／暢通、後來關閉或塞住」的東西。"
-        },
-        {
-          "w": "absorb",
-          "pos": "v.",
-          "cefr": "B2",
-          "register": "通用",
-          "zh": "吸收（液體、成本或損失）",
-          "colloc": "absorb the loss / absorb higher costs / absorb information",
-          "en": "No automated checkout bot wants to <mark>absorb the loss</mark> when a booking goes wrong.",
-          "exZh": "當訂位出錯時，沒有自動結帳機器人願意自行吸收損失。",
-          "tip": "商業評論裡「自己吞下虧損」固定用 absorb the loss。"
-        },
-        {
-          "w": "delegation",
-          "pos": "n.",
-          "cefr": "B2",
-          "register": "正式",
-          "zh": "授權、委派（也可指代表團）",
-          "colloc": "blind delegation / clear delegation of duties",
-          "en": "Shoppers are treating hesitation as a healthy brake on <mark>blind delegation</mark>.",
-          "exZh": "消費者把猶豫視為對盲目授權的一道健康煞車。",
-          "tip": "指把決策或執行權移交出去，語氣比 letting others do it 正式精準。"
-        },
-        {
-          "w": "quota",
-          "pos": "n.",
-          "cefr": "B2",
-          "register": "通用",
+          "word": "quota",
+          "tier": "★必學",
+          "meta": "n. · B2 · 通用",
+          "sourceTag": "🎧 精聽",
           "zh": "定額、配額",
+          "def": "a fixed minimum or maximum amount of something that is allowed or expected",
           "colloc": "a strict quota / meet a daily quota / sales quota",
-          "en": "My old PE teacher swore by a strict drinking <mark>quota</mark> during long runs.",
+          "syn": "allowance, target, allocation",
+          "family": "quota system (n.) 配額制度 / sales quota (n.) 業績目標 / fill a quota (phr.) 達到配額",
+          "ex": "My old PE teacher swore by a strict drinking <mark>quota</mark> during long runs.",
           "exZh": "我以前的體育老師很信長跑時要嚴格照喝水定額。",
-          "tip": "依語境可指必須達到的「目標量」（sales quota），也常指「核定上限／限額」（import / API quota）；limit 則是較泛用的上限。"
+          "confusables": [
+            {
+              "word": "limit",
+              "diff_zh": "quota 依語境可指目標量（sales quota）或核定上限（import/API quota）；limit 是較泛用的上限。",
+              "wrong_en": "The company ignored the daily limit of five new orders to reach its minimum.",
+              "right_en": "The sales team hit its monthly quota of five new accounts."
+            }
+          ]
         },
         {
-          "w": "slosh",
-          "pos": "v.",
-          "cefr": "B2",
-          "register": "口語",
+          "word": "slosh",
+          "tier": "☆加分",
+          "meta": "v. · B2 · 口語",
+          "sourceTag": "🎭 短劇",
           "zh": "（液體在容器或胃裡）晃動拍打",
+          "def": "to move around inside a container or body with a splashing sound",
           "colloc": "slosh inside your stomach / water sloshing around",
-          "en": "If you drink too fast before a race, water starts to <mark>slosh</mark> in your stomach.",
+          "syn": "swish, splash, slosh around",
+          "family": "sloshing (adj.) 晃蕩的 / slosh around (phr. v.) 在裡面晃來晃去",
+          "ex": "If you drink too fast before a race, water starts to <mark>slosh</mark> in your stomach.",
           "exZh": "如果賽前喝太快，水會開始在胃裡晃來晃去。",
-          "tip": "形容水還沒灑出來、只是在裡面晃蕩有聲音的生動動詞。"
+          "confusables": [
+            {
+              "word": "spill",
+              "diff_zh": "slosh 是液體在容器裡晃動；spill 是灑到外面。形容喝太漲要用 slosh。",
+              "wrong_en": "Water started to spill inside my stomach during the jog.",
+              "right_en": "Water started to slosh inside my stomach during the jog."
+            }
+          ]
         }
       ],
       "pitfalls": [
-        {
-          "wrong": "Surgeons unlocked the blocked neck artery.",
-          "right": "Surgeons reopened the blocked neck artery.",
-          "note": "unlock 用於解開實體或數位鎖；疏通血管或重開通道要用 reopen。"
-        },
-        {
-          "wrong": "The airline refused to absorb the money back to my card.",
-          "right": "The airline refused to refund the money to my card.",
-          "note": "absorb the loss 是自己承受虧損；把錢退回顧客帳戶要用 refund。"
-        },
-        {
-          "wrong": "Water started to spill inside my stomach during the jog.",
-          "right": "Water started to slosh inside my stomach during the jog.",
-          "note": "spill 是灑到外面；在胃裡或杯子裡面晃蕩要用 slosh。"
-        }
+        "✗ Water started to spill inside my stomach during the jog. → ✓ Water started to slosh inside my stomach during the jog.（spill 是灑到外面；在胃裡或杯子裡面晃蕩要用 slosh）",
+        "✗ The sales team reached its daily limit of five new accounts. → ✓ The sales team hit its monthly quota of five new accounts.（有必須達成的目標量意味時用 quota，limit 只表示上限）"
       ],
       "nuances": [
+        "quota vs. limit（quota 依語境可指必須達到的目標量，如 sales quota，也常指核定上限，如進口／API 配額；limit 則是較泛用的不可超過上限或邊界。）",
+        "slosh vs. spill（slosh 指液體還沒灑出來、只是在容器或胃裡晃蕩拍打；spill 指已經灑到外面。）"
+      ]
+    },
+    {
+      "track": "IELTS｜醫學評論與商務分析",
+      "words": [
         {
-          "pair": "delegation vs permission",
-          "diff": "delegation 是把「做事或做決策的權力」移交出去；permission 只是「允許你做某件事」，權責轉移程度不同。"
+          "word": "reopen",
+          "tier": "★必學",
+          "meta": "v. · B1 · 通用",
+          "sourceTag": "📖 精讀 1",
+          "zh": "重新開啟、重新疏通",
+          "def": "to open again after being closed or blocked",
+          "colloc": "reopen a blocked artery / reopen a store / reopen talks",
+          "syn": "unblock, restore, resume",
+          "family": "reopening (n.) 重新開放／復航 / open (v./adj.) 打開／開放的",
+          "ex": "Doctors used to assume that <mark>reopening</mark> a blocked artery would sharpen memory.",
+          "exZh": "醫生過去以為重新打通阻塞的動脈能讓記憶變清晰。",
+          "confusables": [
+            {
+              "word": "unlock",
+              "diff_zh": "reopen 指把原本就開放或暢通、後來關閉或阻塞的空間／血管重新打開；unlock 則指解開實體或數位的鎖。兩者對象完全不同。",
+              "wrong_en": "Surgeons unlocked the blocked neck artery.",
+              "right_en": "Surgeons reopened the blocked neck artery."
+            }
+          ]
         },
         {
-          "pair": "quota vs limit",
-          "diff": "quota 依語境可指必須達到的目標量（如 sales quota），也常指核定上限（如進口／簽證／API 配額）；limit 則是較泛用的「不可超過的上限或邊界」。"
+          "word": "absorb",
+          "tier": "★必學",
+          "meta": "v. · B2 · 通用",
+          "sourceTag": "📖 精讀 2",
+          "zh": "吸收（液體、成本或損失）",
+          "def": "to take in a liquid, information, or bear a cost or loss",
+          "colloc": "absorb the loss / absorb higher costs / absorb information",
+          "syn": "bear, cover, soak up",
+          "family": "absorption (n.) 吸收 / absorbent (adj.) 吸水的 / absorbing (adj.) 引人入勝的",
+          "ex": "No automated checkout bot wants to <mark>absorb the loss</mark> when a booking goes wrong.",
+          "exZh": "當訂位出錯時，沒有自動結帳機器人願意自行吸收損失。",
+          "confusables": [
+            {
+              "word": "refund",
+              "diff_zh": "absorb the loss 表自己承受虧損；refund 則是把對方付的錢退回，語意方向相反。",
+              "wrong_en": "The airline refused to absorb the money back to my card.",
+              "right_en": "The airline refused to refund the money to my card."
+            }
+          ]
+        },
+        {
+          "word": "delegation",
+          "tier": "★必學",
+          "meta": "n. · B2 · 正式",
+          "sourceTag": "📖 精讀 2",
+          "zh": "授權、委派（也可指代表團）",
+          "def": "the act of giving someone else responsibility or authority to act on your behalf",
+          "colloc": "blind delegation / clear delegation of duties",
+          "syn": "assignment, handover, authorization",
+          "family": "delegate (v.) 授權／委派 / delegate (n.) 代表",
+          "ex": "Shoppers are treating hesitation as a healthy brake on <mark>blind delegation</mark>.",
+          "exZh": "消費者把猶豫視為對盲目授權的一道健康煞車。",
+          "confusables": [
+            {
+              "word": "permission",
+              "diff_zh": "delegation 指把任務或決策權力交給對方；permission 只是允許對方做某事，權責不同。",
+              "wrong_en": "She asked her manager for delegation to leave at three o'clock.",
+              "right_en": "She asked her manager for permission to leave at three o'clock."
+            }
+          ]
         }
+      ],
+      "pitfalls": [
+        "✗ Surgeons unlocked the blocked neck artery. → ✓ Surgeons reopened the blocked neck artery.（unlock 用於解開實體或數位鎖；疏通血管或重開通道要用 reopen）",
+        "✗ The airline refused to absorb the money back to my card. → ✓ The airline refused to refund the money to my card.（absorb the loss 是自己承受虧損；把錢退回顧客帳戶要用 refund）"
+      ],
+      "nuances": [
+        "delegation vs. permission（delegation 是把「做事或做決策的權力」移交出去；permission 只是「允許你做某件事」，權責轉移程度不同。）",
+        "absorb vs. refund（absorb the loss 是自己吞下虧損；refund 是把對方付的錢退還回去，資金方向相反。）"
       ]
     }
   ],
@@ -1017,7 +1061,13 @@
         "c1": "I replaced my router, an expensive guess that solved nothing, only to discover my old laptop was the real bottleneck. The fact that it kept dropping Wi-Fi had nothing to do with the router.",
         "upgradeTip": "用逗號貼上同位語 an expensive guess that solved nothing，再用 only to discover 帶出反轉與 The fact that... 收束真正原因。"
       },
-      "prompt": "Have you ever fixed the most obvious problem only to realise it was not the real cause? Share a quick example in 2–3 sentences."
+      "prompt": {
+        "question": "Have you ever fixed the most obvious problem only to realise it was not the real cause? Share a quick example in 2–3 sentences.",
+        "starter": "I once replaced..., assuming that..., only to discover...",
+        "dailySample": "I once bought a new router because my calls kept freezing at home. Later I realised my old laptop was actually the problem, not the Wi-Fi signal.",
+        "examSample": "I replaced my home router, <mark>an expensive fix that solved nothing</mark>, only to discover that my outdated laptop was the real bottleneck. <mark>The fact that</mark> my internet speed looked fast on tests never guaranteed smooth video calls.",
+        "avoid": "✗ I changed my router, it was an expensive guess. → ✓ I changed my router, an expensive guess.（避免逗號黏連）"
+      }
     },
     {
       "id": "R2",
@@ -1449,7 +1499,13 @@
         "c1": "Little do companies realise that shoppers hesitate on purpose; not only does blind delegation erase trust, but it also leaves buyers absorbing costly mistakes.",
         "upgradeTip": "用 Little do... 開場製造數據反差，再用 Not only does..., but it also... 串起雙重風險。"
       },
-      "prompt": "Would you let an AI agent pay for flights or groceries automatically? Explain your boundary in 2–3 sentences."
+      "prompt": {
+        "question": "Would you let an AI agent pay for flights or groceries automatically? Explain your boundary in 2–3 sentences.",
+        "starter": "I would draw the line at..., because...",
+        "dailySample": "I would let an AI compare prices for me, but I still want to click the pay button myself. If it books the wrong flight, I am the one who has to deal with the mess.",
+        "examSample": "While I welcome AI for price comparison, <mark>little do most firms appreciate</mark> how cautious buyers remain at checkout. <mark>Not only does</mark> automatic payment remove a crucial safety check, <mark>but it also</mark> leaves the customer absorbing any costly mistake.",
+        "avoid": "✗ Little most firms appreciate how cautious buyers are. → ✓ Little do most firms appreciate how cautious buyers are.（否定副詞放句首須倒裝）"
+      }
     }
   ],
   "appendix": {
@@ -1575,7 +1631,8 @@
               "Most patients recovered full memory within weeks after surgery."
             ],
             "answer": "For asymptomatic patients, restoring blood flow did not translate into better thinking scores than intensive medication alone.",
-            "explain": "證據句：The fact that revascularisation restored strong blood flow did not translate into better thinking scores than intensive medication alone.（結論僅限認知，不否定防中風作用。）"
+            "explain": "結論僅限認知，不否定防中風作用。",
+            "evidence": "The fact that revascularisation restored strong blood flow did not translate into better thinking scores than intensive medication alone."
           },
           {
             "q": "Why does the author compare the brain to a road system?",
@@ -1586,7 +1643,8 @@
               "To argue that medication only clears large arteries."
             ],
             "answer": "To show why main-artery surgery fails when smaller vessels are already damaged.",
-            "explain": "證據句：Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen."
+            "explain": "可由原文證據句直接推得。",
+            "evidence": "Opening the main road helps little when the side streets inside the brain already struggle to deliver oxygen."
           },
           {
             "q": "What tone does the author convey in the concluding takeaway of the passage?",
@@ -1623,7 +1681,8 @@
               "Shoppers stop comparing prices online."
             ],
             "answer": "Risk stays lower, but the seamless experience disappears.",
-            "explain": "證據句：Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell."
+            "explain": "可由原文證據句直接推得。",
+            "evidence": "Forcing human confirmation at every step keeps risk lower, yet it quietly kills the seamless experience firms promised to sell."
           },
           {
             "q": "How do privacy advocates interpret consumer hesitation?",
@@ -1634,7 +1693,8 @@
               "As evidence that chatbots need faster checkout buttons."
             ],
             "answer": "As a deliberate, healthy brake on blind delegation.",
-            "explain": "證據句：Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology."
+            "explain": "可由原文證據句直接推得。",
+            "evidence": "Privacy advocates insist that this hesitation is intentional, a healthy brake on blind delegation rather than stubborn resistance to new technology."
           }
         ]
       }
