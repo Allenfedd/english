@@ -22,6 +22,12 @@
     }
   ],
   "dailyRoute": "週末 35 分鐘聽說線：盲聽 s1–s7 抓 signpost 轉折 → 完成 6 題聽力測驗 → 精讀 3 組口說骨架與 1 分鐘長獨白展開練習。",
+  "strategyFocus": {
+    "cardId": "T-P7-01",
+    "title": "同義替換定位（Paraphrase Matching）",
+    "coreRule": "IELTS S4 選擇題常將原話名詞／動詞同義替換（tiny cluster → small group、harden silos → reinforce silos）；聽時先鎖定位詞，再抓轉折後核心結論。",
+    "timeBudgetSec": 450
+  },
   "patternLab": [
     {
       "tag": "強調核心發現",

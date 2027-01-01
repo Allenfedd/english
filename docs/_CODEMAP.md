@@ -1,7 +1,7 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 34 檔、33,926 行）
+> 掃描範圍：`js/*.js`、`scripts/*.mjs`（共 34 檔、33,968 行）
 
 ## 檔案總覽
 
@@ -35,7 +35,7 @@
 | `js/voice.js` | 2095 | 禁整檔讀（先 rg/查區間） | `DTVoice` | 35 |
 | `js/weekend.js` | 321 | 可整檔讀 | `DTWeekend` | 12 |
 | `js/writing_coach.js` | 754 | 可整檔讀 | `DTWriting` | 19 |
-| `scripts/extract_handout_json.mjs` | 259 | 可整檔讀 | — | 9 |
+| `scripts/extract_handout_json.mjs` | 301 | 可整檔讀 | — | 9 |
 | `scripts/gen_codemap.mjs` | 542 | 可整檔讀 | — | 7 |
 | `scripts/gen_contract_audit.mjs` | 526 | 可整檔讀 | — | 4 |
 | `scripts/generator_lottery.mjs` | 1012 | 建議分段讀 | — | 1 |
@@ -170,9 +170,9 @@
 - **Exports**: `OFFICIAL_RUBRIC_SPEC`, `RUBRIC_CORE`, `TASK_DIM_SPECS`, `resolveTaskType`, `matchQuoteInEssay`, `verifyAntiHallucination`, `getMovingAverage8`, `loadPrompts`, `selectTier`, `selectPrompt`, `setBoundGrammar`, `setDraft`, `toggleTimer`, `submitEssay`, `addUpgradedChunkToSRS`, `runCalibration`, `open`, `close`, `render`
 - **Functions**: resolveTaskType:L68-L74(7L) · normForSubstr:L86-L95(10L) · levenshtein:L97-L114(18L) · matchQuoteInEssay:L116-L172(57L) · reconcileBandRange:L174-L198(25L) · verifyAntiHallucination:L200-L244(45L) · getMovingAverage8:L246-L252(7L) · loadPrompts:L254-L265(12L) · getSelectedTierAndPrompt:L267-L272(6L) · selectTier:L274-L282(9L) · selectPrompt:L284-L288(5L) · setBoundGrammar:L290-L292(3L) · setDraft:L294-L298(5L) · countWords:L300-L302(3L) · toggleTimer:L304-L317(14L) · stopTimer:L319-L322(4L) · formatSec:L324-L328(5L) · gradeEssayWithAI:L330-L388(59L) · submitEssay:L390-L459(70L) · addUpgradedChunkToSRS:L461-L477(17L) · runCalibration:L479-L520(42L) · open:L522-L533(12L) · close:L535-L539(5L) · render:L541-L730(190L)[LARGE]
 
-### `scripts/extract_handout_json.mjs` (259 lines)
+### `scripts/extract_handout_json.mjs` (301 lines)
 - **Exports**: `id`, `date`, `seq`, `kind`, `isWeekend`, `label`, `title`, `file`, `legacyHtml`
-- **Functions**: extractEmbeddedJson:L11-L21(11L) · inferMeta:L23-L48(26L) · validateRwSchema:L50-L109(60L) · validateSpeakingSchema:L111-L160(50L) · main:L162-L256(95L)
+- **Functions**: extractEmbeddedJson:L11-L21(11L) · inferMeta:L23-L48(26L) · validateRwSchema:L50-L113(64L) · validateSpeakingSchema:L115-L164(50L) · main:L166-L298(133L)
 
 ### `scripts/gen_codemap.mjs` (542 lines)
 - **Exports**: `rel`, `lineCount`, `moduleGlobal`, `funcs`, `exportsList`, `factoryRegs`, `factoryCalls`

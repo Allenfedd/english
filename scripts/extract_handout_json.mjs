@@ -233,6 +233,39 @@ function main() {
       } else {
         console.log(`[QA OK] ${tgt.file}: 0 issues`);
       }
+
+      // Source-pack ↔ handout completeness reconciliation
+      const compWarns = [];
+      const packName = tgt.isWeekend ? `${tgt.date}-weekend.json` : `${tgt.date}.json`;
+      const packFile = path.join(ROOT, 'data', 'packs', packName);
+      if (fs.existsSync(packFile)) {
+        const packData = JSON.parse(fs.readFileSync(packFile, 'utf8'));
+        if (tgt.kind === 'rw') {
+          const vocabCnt = (qaData.vocab || []).reduce((a, g) => a + (g?.words?.length || 0), 0);
+          if (vocabCnt < 5) compWarns.push(`單字數偏少 (${vocabCnt} < 5)`);
+          const xrayCnt = (qaData.reading || []).reduce((a, r) => a + (r?.xray?.length || 0), 0);
+          const minXray = tgt.isWeekend ? 3 : 2;
+          if (xrayCnt < minXray) compWarns.push(`重型 X-Ray 句數偏少 (${xrayCnt} < ${minXray})`);
+          const blobQs = Object.entries(packData._idbBlobs || {})
+            .filter(([k]) => k.includes('hist_reading'))
+            .reduce((a, [, v]) => a + (v?.questions?.length || 0), 0);
+          const histQs = (packData.recentHistory?.reading || []).reduce((a, r) => a + (r?.data?.questions?.length || 0), 0);
+          const packRQs = blobQs || histQs;
+          const handoutRQs = (qaData.appendix?.reading || []).reduce((a, r) => a + (r?.items?.length || 0), 0);
+          if (packRQs > 0 && handoutRQs < packRQs) compWarns.push(`附錄閱讀題漏收 (${handoutRQs}/${packRQs})`);
+        } else if (tgt.kind === 'speaking') {
+          const packLQs = (packData.recentHistory?.listening || []).reduce((a, l) => {
+            const d = l?.data || {};
+            if (Array.isArray(d.sets)) return a + d.sets.reduce((s, st) => s + (st?.questions?.length || 0), 0);
+            return a + (d.toeic_questions?.length || 0);
+          }, 0);
+          const handoutLQs = (qaData.appendix?.listeningQuiz || []).length;
+          if (packLQs > 0 && handoutLQs < packLQs) compWarns.push(`附錄聽力題漏收 (${handoutLQs}/${packLQs})`);
+        }
+      }
+      if (compWarns.length) {
+        console.warn(`[COMPLETENESS WARN] ${tgt.file}: ${compWarns.join(' | ')}`);
+      }
     } catch {}
   }
 

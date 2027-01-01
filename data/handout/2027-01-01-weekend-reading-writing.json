@@ -232,6 +232,48 @@
               "right_en": ""
             }
           ]
+        },
+        {
+          "word": "auxiliary",
+          "tier": "★必學",
+          "meta": "adj. · C1 · 正式",
+          "sourceTag": "📖 Doc 2",
+          "zh": "備用的、輔助的",
+          "def": "在主系統之外提供備援或輔助支援的設備與電力。",
+          "colloc": "auxiliary substation / auxiliary power",
+          "syn": "",
+          "family": "auxiliaries (n. 輔助人員／設備)",
+          "ex": "The <mark>auxiliary</mark> substation powering both drainage pumps and exhaust fans sits two meters below the slab.",
+          "exZh": "同時供應排水泵與排風機電力的備用變電站位於月台版下方兩公尺處。",
+          "confusables": [
+            {
+              "word": "temporary",
+              "diff_zh": "auxiliary 指功能上的『輔助／備援』系統（常長期存在）；temporary 指時間上『暫時的、過渡性的』設施。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "mobilization",
+          "tier": "☆加分",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "📖 Doc 2",
+          "zh": "動員、進場整備成本",
+          "def": "大型工程或專案將人力、機具調度進場的啟動與組織過程。",
+          "colloc": "mobilization costs / rapid mobilization",
+          "syn": "",
+          "family": "mobilize (v. 動員／調集)",
+          "ex": "Postponing the work until autumn would push <mark>mobilization</mark> costs up by nearly twenty percent.",
+          "exZh": "把工程延到秋天會讓機具人力進場的動員成本增加近兩成。",
+          "confusables": [
+            {
+              "word": "transportation",
+              "diff_zh": "mobilization 專指調集人員、設備與資源進場開工的整體啟動；transportation 僅指單純運送人或貨物。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
         }
       ],
       "pitfalls": [
@@ -241,6 +283,59 @@
       "nuances": [
         "≈ leak（液體或氣體從破口進出） vs intrusion（外部水氣侵入受保護空間）",
         "≈ booked through late March（檔期排滿至三月底） vs reserved through late March（已預留至三月底）"
+      ]
+    },
+    {
+      "track": "IELTS｜組織行為與混合辦公",
+      "words": [
+        {
+          "word": "silos",
+          "tier": "★必學",
+          "meta": "n. · C1 · 正式",
+          "sourceTag": "🎧 W_LISTEN",
+          "zh": "部門穀倉、各自為政的團隊",
+          "def": "組織內部彼此資訊不通、各守地盤的封閉單位。",
+          "colloc": "break down silos / harden existing silos",
+          "syn": "",
+          "family": "siloed (adj. 各自為政的)",
+          "ex": "Digital channels frequently harden existing <mark>silos</mark> rather than breaking them down.",
+          "exZh": "數位頻道反而常加深既有的部門穀倉，而非打破隔閡。",
+          "confusables": [
+            {
+              "word": "conflicts",
+              "diff_zh": "silos 指部門間資訊封閉、不交流（未必吵架）；conflicts 則是明確的意見衝突或對立。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        },
+        {
+          "word": "autonomy",
+          "tier": "★必學",
+          "meta": "n. · B2+ · 正式",
+          "sourceTag": "🎧 W_LISTEN",
+          "zh": "自主性、自我決定權",
+          "def": "個人或團隊自行安排工作節奏與決策的彈性空間。",
+          "colloc": "preserve autonomy / grant teams autonomy",
+          "syn": "independence",
+          "family": "autonomous (adj. 自主的)",
+          "ex": "The crucial question is whether organizations can preserve <mark>autonomy</mark> without exhausting key staff.",
+          "exZh": "關鍵問題在於組織能否在不累垮核心員工的前提下保住自主性。",
+          "confusables": [
+            {
+              "word": "freedom",
+              "diff_zh": "autonomy 偏職場或制度賦予的專業自主權；freedom 則是更廣泛的自由概念。",
+              "wrong_en": "",
+              "right_en": ""
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "✗ Digital tools solve silos quickly. → ✓ Digital tools help break down silos.（搭配動詞固定用 break down / eliminate）"
+      ],
+      "nuances": [
+        "≈ autonomy（專業與決策上的自主權） vs freedom（泛指各類自由）"
       ]
     }
   ],
@@ -396,6 +491,84 @@
               "zh": "管理層建議現在就更換舊幫浦，而不是冒著夏天再度停擺的風險。"
             }
           ]
+        },
+        {
+          "p_id": "d2p1",
+          "sentence": "The auxiliary substation powering both the drainage pumps and tunnel exhaust fans sits two meters below the platform slab, meaning a single water intrusion there would disable extraction equipment across three adjacent stations.",
+          "formula": "S [V-ing 後位修飾] + sits ..., meaning + S + would + V",
+          "trunk": "<b>The auxiliary substation sits two meters below the slab</b>",
+          "blocks": [
+            { "role": "主詞＋分詞後位修飾", "text": "The auxiliary substation powering both the drainage pumps and tunnel exhaust fans", "tone": "core" },
+            { "role": "位置動詞＋距離", "text": "sits two meters below the platform slab,", "tone": "hl" },
+            { "role": "分詞結果補充", "text": "meaning a single water intrusion there would disable extraction equipment across three adjacent stations.", "tone": "muted" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：The backup substation powers the pumps and fans. It is two meters below the platform. If water gets in, three stations fail.",
+            "Step 2｜進階句：The auxiliary substation <mark>powering the pumps and fans</mark> sits below the slab, <mark>so water intrusion would disable</mark> three stations.",
+            "Step 3｜高階完整版：The auxiliary substation <mark>powering both the drainage pumps and tunnel exhaust fans</mark> sits two meters below the platform slab, <mark>meaning a single water intrusion there would disable</mark> extraction equipment across three adjacent stations."
+          ],
+          "stepNotes": [
+            "拆成三句碎短句，重點分散。",
+            "用現在分詞 powering 收束設備功能。",
+            "逗號後接 meaning... 帶出連鎖風險推論。"
+          ],
+          "avoidPair": {
+            "tag": "逗號黏連",
+            "wrong": "The substation sits below the slab, a single water intrusion would disable three stations.",
+            "right": "The substation sits below the slab, meaning a single water intrusion would disable three stations.",
+            "note": "不可只用逗號接兩句完整句子，改用 meaning 轉為分詞構句。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "The main server <mark>powering both billing and checkout</mark> sits in one rack, <mark>meaning a single fault would pause</mark> all orders.",
+              "zh": "同時支援帳務與結帳的主伺服器位於同一個機櫃，代表單一故障就會暫停全部訂單。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "The coordinator <mark>managing both vendor quotes and permits</mark> leaves Friday, <mark>meaning any delay would stall</mark> opening week.",
+              "zh": "同時負責廠商報價與許可證的協調人週五離職，代表任何延誤都會卡住開幕週。"
+            }
+          ]
+        },
+        {
+          "p_id": "d3p2",
+          "sentence": "Fair call on the festival crowd—we definitely don't want shuttles choking the riverfront or riders queuing in the cold.",
+          "formula": "Fair call on + N — S + don't want + O + V-ing",
+          "trunk": "<b>we don't want shuttles choking the riverfront</b>",
+          "blocks": [
+            { "role": "話語標記 (G24)", "text": "Fair call on the festival crowd—", "tone": "muted" },
+            { "role": "否定主幹", "text": "we definitely don't want shuttles choking the riverfront", "tone": "core" },
+            { "role": "並列分詞畫面", "text": "or riders queuing in the cold.", "tone": "hl" }
+          ],
+          "steps": [
+            "Step 1｜基礎句：You are right about the festival crowd. We do not want buses to block the road.",
+            "Step 2｜進階句：Fair call on the festival crowd—we don't want <mark>shuttles blocking the riverfront</mark>.",
+            "Step 3｜高階完整版：Fair call on the festival crowd—we definitely don't want <mark>shuttles choking the riverfront</mark> <mark>or riders queuing in the cold</mark>."
+          ],
+          "stepNotes": [
+            "平淡承認對方論點。",
+            "換成職場俐落標記 Fair call on...。",
+            "用 choking 與 queuing 並列呈現塞車與排隊的具體畫面。"
+          ],
+          "avoidPair": {
+            "tag": "want 受詞補語錯誤",
+            "wrong": "We don't want shuttles choke the riverfront.",
+            "right": "We don't want shuttles choking the riverfront.",
+            "note": "want + 受詞後不可直接接原形動詞，須用 V-ing 或 to + V。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "<mark>Fair call on</mark> the morning rush—we don't want couriers <mark>blocking the lobby</mark> or guests waiting outside.",
+              "zh": "早尖峰你顧慮得沒錯——我們不希望外送員塞住大廳或客人在門外久等。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "<mark>Fair call on</mark> the deadline—we don't want reviewers <mark>rushing the audit</mark> or missing red flags.",
+              "zh": "截止日你提醒得沒錯——我們不希望審核員倉促趕完稽核而漏掉警訊。"
+            }
+          ]
         }
       ],
       "paraphrases": [
@@ -450,7 +623,11 @@
     ],
     "vocabCloze": [
       { "sentence": "Engineers installed a watertight _____ around the substation pumps.", "answer": "bulkhead", "hint": "防水密封隔艙（n.）" },
-      { "sentence": "A single water _____ could shut down fans across three neighboring stations.", "answer": "intrusion", "hint": "外部水氣侵入（n.）" }
+      { "sentence": "A single water _____ could shut down fans across three neighboring stations.", "answer": "intrusion", "hint": "外部水氣侵入（n.）" },
+      { "sentence": "The _____ substation powers both drainage pumps and tunnel exhaust fans.", "answer": "auxiliary", "hint": "備用的、輔助的（adj.）" },
+      { "sentence": "Delaying the upgrade until autumn would push _____ costs up by nearly twenty percent.", "answer": "mobilization", "hint": "進場動員整備（n.）" },
+      { "sentence": "Digital chat platforms can harden departmental _____ when teams stop talking across units.", "answer": "silos", "hint": "部門穀倉（n. 複數）" },
+      { "sentence": "Hybrid policies aim to preserve worker _____ without overloading senior staff.", "answer": "autonomy", "hint": "工作自主性（n.）" }
     ],
     "reading": [
       {
@@ -467,6 +644,30 @@
             "answer": "To elevate ventilation openings and fit automated flood barriers.",
             "evidence": "raise three street-level ventilation shafts to 60 centimeters above the revised 200-year flood mark and install automated steel barriers",
             "explain": "同義替換題：raise → elevate，install → fit。"
+          },
+          {
+            "q": "According to Document 1, what should passengers requiring wheelchair access do during daytime hours?",
+            "options": [
+              "Use Exit B before concrete curing finishes.",
+              "Wait for a twelve-minute shuttle bus to Central Pier.",
+              "Enter or leave through Exit A using the temporary ramp.",
+              "Board overnight trains running after 11:30 PM."
+            ],
+            "answer": "Enter or leave through Exit A using the temporary ramp.",
+            "evidence": "Passengers needing step-free access should use Exit A, which features a temporary ramp, widened turnstiles, and bilingual directional signage",
+            "explain": "同義替換：step-free access → wheelchair access；B 出口封閉，接駁巴士僅夜間營運。"
+          },
+          {
+            "q": "What risk does Maya Chen identify in Document 2 if the auxiliary substation floods?",
+            "options": [
+              "Ticket gates at Harborline would charge double fares.",
+              "Drainage and exhaust systems across three nearby stations would fail.",
+              "Shuttle buses would stop operating between Central Pier and Market Square.",
+              "The contractor would owe immediate financial penalties."
+            ],
+            "answer": "Drainage and exhaust systems across three nearby stations would fail.",
+            "evidence": "meaning a single water intrusion there would disable extraction equipment across three adjacent stations.",
+            "explain": "adjacent stations 同義替換為 nearby stations，disable 同義替換為 fail。"
           },
           {
             "q": "By how much would adding the electrical bulkhead increase the Phase 1 budget and overnight closure duration?",
