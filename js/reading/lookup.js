@@ -6,7 +6,6 @@ window.__DTReadingModules.lookup = (ctx) => {
   const C = () => window.DTCore;
   const D = () => window.DTData;
 
-  // Owned 0-Token System TTS Reader state
   let ttsReaderActive = false;
   let ttsReaderPaused = false;
   let ttsReaderIdx = -1;
@@ -14,6 +13,7 @@ window.__DTReadingModules.lookup = (ctx) => {
   let ttsReaderTimer = null;
   let ttsReaderEpoch = 0;
   let ttsReaderVoice = null;
+  let activeReaderUtterance = null; // Retain GC reference so Chrome/Safari fires onend reliably
 
   function stopSystemReader() {
     ttsReaderEpoch += 1;
@@ -22,6 +22,7 @@ window.__DTReadingModules.lookup = (ctx) => {
     ttsReaderPaused = false;
     ttsReaderIdx = -1;
     ttsReaderVoice = null;
+    activeReaderUtterance = null;
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
@@ -31,20 +32,22 @@ window.__DTReadingModules.lookup = (ctx) => {
     return { ttsReaderActive, ttsReaderPaused, ttsReaderIdx, ttsReaderRate };
   }
 
-  function getLookupState() {
-    return { currentLookupItem, currentLookupCtx, isEnhancingLookup };
-  }
-
-  /* ---- 4-Layer Funnel Tap-to-Lookup (Glossary -> dt_word_cache/Pool -> Free Dict -> On-Demand AI) ---- */
+  /* ---- 4-Layer Funnel Tap-to-Lookup (Glossary -> Cache/Pool -> Free Dict -> On-Demand AI) ---- */
   let currentLookupItem = null;
   let currentLookupCtx = '';
   let isEnhancingLookup = false;
+  let lookupReqSeq = 0; // Prevents slow dict/AI replies from overwriting a newer lookup
+
+  function getLookupState() {
+    return { currentLookupItem, currentLookupCtx, isEnhancingLookup };
+  }
 
   async function lookupWord(word, contextSnippet = '') {
     const modal = document.getElementById('modal-lookup');
     const body = document.getElementById('lookup-body');
     if (!modal || !body) return;
     modal.classList.remove('hidden');
+    const reqId = ++lookupReqSeq;
     currentLookupCtx = String(contextSnippet || '');
     isEnhancingLookup = false;
 
@@ -52,7 +55,7 @@ window.__DTReadingModules.lookup = (ctx) => {
     const low = cleanRaw.toLowerCase();
     const lemma = C().lemmatizeWord ? C().lemmatizeWord(cleanRaw) : low;
 
-    // Layer 1: Pre-bundled ctx.getArticle().vocab_glossary (0 extra request)
+    // Layer 1: Pre-bundled vocab_glossary
     const glossary = Array.isArray(ctx.getArticle()?.vocab_glossary) ? ctx.getArticle().vocab_glossary : [];
     const glossHit = glossary.find(g => {
       const gw = String(g.word || '').toLowerCase();
@@ -65,7 +68,7 @@ window.__DTReadingModules.lookup = (ctx) => {
       return;
     }
 
-    // Layer 1b: Pre-bundled key_blockers & sentences[].glosses (0 extra request)
+    // Layer 1b: Pre-bundled key_blockers & sentences[].glosses
     const blockerHit = (Array.isArray(ctx.getArticle()?.key_blockers) ? ctx.getArticle().key_blockers : []).find(b => {
       const bt = String(b.t || b.term || '').toLowerCase();
       return bt === low || (lemma && bt === lemma);
@@ -103,7 +106,7 @@ window.__DTReadingModules.lookup = (ctx) => {
       return;
     }
 
-    // Layer 1c: Character / proper name check (avoid 404 on dictionaryapi.dev)
+    // Layer 1c: Character / proper name check
     const chars = Array.isArray(ctx.getArticle()?.meta_tags?.characters) ? ctx.getArticle().meta_tags.characters : [];
     const isCharName = chars.some(c => String(c || '').toLowerCase().split(/\s+/).includes(low));
     if (isCharName) {
@@ -118,7 +121,7 @@ window.__DTReadingModules.lookup = (ctx) => {
       return;
     }
 
-    // Layer 2: Cross-ctx.getArticle() dt_word_cache (localStorage) & local vocab pool (0 extra request)
+    // Layer 2: Cross-article dt_word_cache & local vocab pool
     const cached = C().getWordCacheItem?.(cleanRaw);
     if (cached) {
       renderLookupBody({ ...cached, sourceLayer: '跨篇快取 (0 額度)' });
@@ -145,7 +148,7 @@ window.__DTReadingModules.lookup = (ctx) => {
       return;
     }
 
-    // Layer 3: Free public dictionary API fallback (0 Gemini Token)
+    // Layer 3: Free public dictionary API fallback
     body.innerHTML = `<div class="py-4 text-center text-xs" style="color:var(--muted);">查詢免費字典「${C().escapeHtml(cleanRaw)}」中...</div>`;
     const tryDict = async (q) => {
       const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`);
@@ -173,14 +176,16 @@ window.__DTReadingModules.lookup = (ctx) => {
 
     try {
       let dictItem = await tryDict(low);
+      if (reqId !== lookupReqSeq) return;
       if (!dictItem && lemma && lemma !== low) dictItem = await tryDict(lemma);
+      if (reqId !== lookupReqSeq) return;
       if (dictItem) {
         renderLookupBody(dictItem);
         return;
       }
     } catch (e) {}
 
-    // Offline / unfound fallback
+    if (reqId !== lookupReqSeq) return;
     renderLookupBody({
       word: cleanRaw,
       lemma: lemma || cleanRaw.toLowerCase(),
@@ -194,29 +199,26 @@ window.__DTReadingModules.lookup = (ctx) => {
     });
   }
 
-  // Layer 4: On-demand lightweight Gemini enhancement (skipGlobalCoach + thinkingBudget: 0 + maxOutputTokens: 100)
   async function enhanceLookupWithAI() {
     if (isEnhancingLookup || !currentLookupItem) return;
     if (!C().getApiKey()) {
       C().showToast('請先在設定中輸入 Gemini API Key');
       return;
     }
+    const reqId = lookupReqSeq;
+    const baseItem = currentLookupItem;
     isEnhancingLookup = true;
-    renderLookupBody(currentLookupItem);
+    renderLookupBody(baseItem);
     try {
-      const targetWord = currentLookupItem.word;
       const res = await C().callGeminiJSON(
-        `Word: ${JSON.stringify(targetWord)}. Context: ${JSON.stringify(currentLookupCtx.slice(0, 140))}. Choose the meaning that fits this exact context. Return JSON ONLY: {"zh_def":"精簡台灣繁中釋義(15字內)","casual_alt":"日常口語平替(依詞性，如 huge / pricey / look into / call off)"}`,
-        {
-          skipGlobalCoach: true,
-          thinkingBudget: 0,
-          maxOutputTokens: 320
-        }
+        `Word: ${JSON.stringify(baseItem.word)}. Context: ${JSON.stringify(currentLookupCtx.slice(0, 140))}. Choose the meaning that fits this exact context. Return JSON ONLY: {"zh_def":"精簡台灣繁中釋義(15字內)","casual_alt":"日常口語平替(依詞性，如 huge / pricey / look into / call off)"}`,
+        { skipGlobalCoach: true, thinkingBudget: 0, maxOutputTokens: 320 }
       );
+      if (reqId !== lookupReqSeq) return;
       const updated = {
-        ...currentLookupItem,
-        zh_def: res?.zh_def || currentLookupItem.zh_def || '',
-        register_contrast: res?.casual_alt ? `日常口語常說 ${res.casual_alt}` : (currentLookupItem.register_contrast || ''),
+        ...baseItem,
+        zh_def: res?.zh_def || baseItem.zh_def || '',
+        register_contrast: res?.casual_alt ? `日常口語常說 ${res.casual_alt}` : (baseItem.register_contrast || ''),
         needsAIEnhance: false,
         isOfflineFallback: false,
         sourceLayer: 'AI 語境補全 (已快取)'
@@ -225,9 +227,10 @@ window.__DTReadingModules.lookup = (ctx) => {
       isEnhancingLookup = false;
       renderLookupBody(updated);
     } catch (e) {
+      if (reqId !== lookupReqSeq) return;
       isEnhancingLookup = false;
       C().showToast('補查失敗：' + (C().mapApiError?.(e)?.title || e.message));
-      renderLookupBody(currentLookupItem);
+      renderLookupBody(baseItem);
     }
   }
 
@@ -261,13 +264,19 @@ window.__DTReadingModules.lookup = (ctx) => {
       : `<div class="space-y-3"><div class="font-en text-xl font-bold">${C().escapeHtml(item.word)}</div>${extraHtml}</div>`;
   }
 
+  function _resolveLookupZh() {
+    const existing = currentLookupItem?.zh_def || currentLookupItem?.zhDef || '';
+    if (existing) return existing;
+    return (document.getElementById('lookup-offline-zh')?.value || '').trim();
+  }
+
   function addLookupUnified() {
     if (!currentLookupItem) return;
     const pos = String(currentLookupItem.pos || '').toLowerCase();
     const isPhrase = pos.includes('idiom') || pos.includes('phr') || pos.includes('chunk') || String(currentLookupItem.word || '').trim().includes(' ');
     if (isPhrase && C().addIdiomVaultItem) {
       saveLookupToIdiomVault();
-      document.getElementById('modal-lookup').classList.add('hidden');
+      document.getElementById('modal-lookup')?.classList.add('hidden');
     } else {
       addLookupToVocab();
     }
@@ -275,11 +284,7 @@ window.__DTReadingModules.lookup = (ctx) => {
 
   function addLookupToVocab() {
     if (!currentLookupItem) return;
-    let finalZhDef = currentLookupItem.zh_def || currentLookupItem.zhDef || '';
-    if (!finalZhDef) {
-      const customNote = (document.getElementById('lookup-offline-zh')?.value || '').trim();
-      finalZhDef = customNote || '（待補釋義）';
-    }
+    const finalZhDef = _resolveLookupZh() || '（待補釋義）';
     const payload = C().normalizeVocabPayload ? C().normalizeVocabPayload({
       ...currentLookupItem,
       zhDef: finalZhDef,
@@ -306,23 +311,24 @@ window.__DTReadingModules.lookup = (ctx) => {
         ? `已加入「${currentLookupItem.word}」到實戰收藏！`
         : (res.merged?.length ? `✨ 已將「${currentLookupItem.word}」標記為實戰收藏（保留原進度）` : '詞庫裡已經有這個字囉')
     );
-    document.getElementById('modal-lookup').classList.add('hidden');
+    document.getElementById('modal-lookup')?.classList.add('hidden');
   }
 
   function saveLookupToIdiomVault() {
     if (!currentLookupItem || !C().addIdiomVaultItem) return;
+    const finalZh = _resolveLookupZh();
     const res = C().addIdiomVaultItem({
       word: currentLookupItem.word,
       lemma: currentLookupItem.lemma,
       pos: currentLookupItem.pos || 'phr.',
       level: currentLookupItem.level || ctx.getArticle()?.level || 'B2',
-      zh_def: currentLookupItem.zh_def || currentLookupItem.zhDef || '',
+      zh_def: finalZh,
       register_contrast: currentLookupItem.register_contrast || '',
       collocation_chunk: currentLookupItem.collocation_chunk || currentLookupItem.collocation || '',
       source: `精讀 · ${ctx.getArticle()?.title || ''}`
     });
     C().showToast(res.added ? `✨ 已將「${currentLookupItem.word}」收藏至口語語塊庫！` : '此語塊已在口語語塊庫中');
-    renderLookupBody(currentLookupItem);
+    renderLookupBody(finalZh ? { ...currentLookupItem, zh_def: finalZh } : currentLookupItem);
   }
 
   function pickEnglishSystemVoice() {
@@ -368,6 +374,7 @@ window.__DTReadingModules.lookup = (ctx) => {
     }
     try { synth.cancel(); } catch (e) {}
     const utter = new SpeechSynthesisUtterance(text);
+    activeReaderUtterance = utter;
     if (!ttsReaderVoice) ttsReaderVoice = pickEnglishSystemVoice();
     if (ttsReaderVoice) {
       utter.voice = ttsReaderVoice;
@@ -405,11 +412,11 @@ window.__DTReadingModules.lookup = (ctx) => {
     ttsReaderPaused = false;
     ttsReaderVoice = pickEnglishSystemVoice();
     const synth = window.speechSynthesis;
-    if (!ttsReaderVoice && 'onvoiceschanged' in synth) {
-      synth.onvoiceschanged = () => {
+    if (!ttsReaderVoice && typeof synth.addEventListener === 'function') {
+      const onVoices = () => {
         if (!ttsReaderVoice) ttsReaderVoice = pickEnglishSystemVoice();
-        synth.onvoiceschanged = null;
       };
+      synth.addEventListener('voiceschanged', onVoices, { once: true });
     }
     speakSentenceAt(0);
   }
@@ -422,6 +429,7 @@ window.__DTReadingModules.lookup = (ctx) => {
     } else {
       ttsReaderPaused = true;
       ttsReaderEpoch += 1;
+      activeReaderUtterance = null;
       if (ttsReaderTimer) { clearTimeout(ttsReaderTimer); ttsReaderTimer = null; }
       try { window.speechSynthesis.cancel(); } catch (e) {}
       ctx.render();

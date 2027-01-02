@@ -336,7 +336,7 @@ test('Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normaliz
       { q_id: 'Q1', question: 'What does Liam ask Chloe to do?', options: ['Cover Friday morning', 'Close on Sunday', 'Order coffee beans', 'Call the manager'], answerIndex: 0, evidence_seg_id: 's1', explain_zh: 'Liam 直接詢問能否代週五早班。' }
     ],
     xray_highlights: [
-      { seg_id: 's1', type: 'signpost', exact_quote: 'Could you cover', tip_zh: '禮貌請求同事代班的道地起手式。' }
+      { seg_id: 's1', type: 'signpost', exact_quote: 'Could you cover', note_zh: '禮貌請求同事代班的道地起手式。' }
     ]
   };
   const listenRecId = C.pushRecentHistory('listening', a2Pack);
@@ -351,7 +351,7 @@ test('Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normaliz
   window.DTListening.toggleSegInsight('s1');
   const stage3Html = getEl('view-listening').innerHTML;
   assert.ok(stage3Html.includes('DTCore.shadowCheckSentence(this,'), 'Expected Stage 3 shadowing button to pass `this` as first argument');
-  assert.ok(stage3Html.includes('禮貌請求同事代班的道地起手式'), 'Expected legacy tip_zh to normalize into note_zh and render');
+  assert.ok(stage3Html.includes('禮貌請求同事代班的道地起手式'), 'Expected canonical note_zh to render in Stage 3 insight');
 
   // 2. Drama static contract checks: togglePausePlayback() in mediaSession & no .slice(0, 2) target-word truncation
   const dramaSrc = fs.readFileSync(path.join(ROOT, 'js/drama.js'), 'utf8');
