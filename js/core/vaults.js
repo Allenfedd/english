@@ -6,7 +6,8 @@ window.__DTCoreModules = window.__DTCoreModules || {};
 window.__DTCoreModules.vaults = (deps) => {
   const {
     getTodayStr, normalizeKey, normalizeVocabPayload, addDays, pickRandom,
-    showToast, incrementSpoken, isValidGrammarId, calcKeywordOverlap, setGrammarNodeBlindspot
+    showToast, incrementSpoken, isValidGrammarId, calcKeywordOverlap, setGrammarNodeBlindspot,
+    addWordsWithDedup, addSentenceFix, escapeRegex
   } = deps;
   const getActiveV = () => window.DTVoice;
 
@@ -312,14 +313,39 @@ window.__DTCoreModules.vaults = (deps) => {
     });
   }
 
-  /* ============================================================================
-     v6.1+ Storage Base (D1 / D2): dt_error_log, dt_chunk_srs, dt_input_log, dt_output_log
-     ============================================================================ */
+  // Unified collection entry point across words, sentence fixes, grammar/idiom vaults, and ChunkSRS
+  function collectToVault(target, payload = {}) {
+    if (!payload || typeof payload !== 'object') return { added: false, reason: 'invalid_payload' };
+    if (target === 'word') return addWordsWithDedup([payload], payload.source || 'manual');
+    if (target === 'sentence') return addSentenceFix(payload);
+    if (target === 'grammar') return addGrammarVaultItem(payload);
+    if (target === 'idiom') return addIdiomVaultItem(payload);
+    if (target === 'chunk_srs') {
+      const srs = window.DTChunkSRS;
+      if (!srs?.addCard) return { added: false, reason: 'srs_unavailable' };
+      const answerEn = String(payload.answer_en || payload.correct_en || payload.chunk || '').trim();
+      const frontZh = String(payload.front_zh || payload.prompt_zh || payload.zh || '').trim() || '重點表達記憶卡';
+      let clozeEn = String(payload.cloze_en || '').trim();
+      if (!clozeEn) {
+        const ctx = String(payload.context_sentence || '').trim();
+        if (ctx && answerEn) {
+          const rx = new RegExp(escapeRegex(answerEn), 'i');
+          clozeEn = rx.test(ctx) ? ctx.replace(rx, '_____') : `${ctx} (_____)`;
+        } else {
+          clozeEn = '_____';
+        }
+      }
+      return srs.addCard({ ...payload, front_zh: frontZh, cloze_en: clozeEn, answer_en: answerEn });
+    }
+    return { added: false, reason: 'unknown_target' };
+  }
+
   return {
     GRAMMAR_VAULT_TAGS, IDIOM_VAULT_TAGS, inferGrammarVaultTag, inferIdiomVaultTag,
     getGrammarVault, hasGrammarVaultItem, addGrammarVaultItem, reviewGrammarVaultItem,
     removeGrammarVaultItem, pickFamiliarGrammarItem,
     getIdiomVault, hasIdiomVaultItem, addIdiomVaultItem, reviewIdiomVaultItem,
-    removeIdiomVaultItem, pickDueIdiomItems, pickFamiliarIdiomItem, shadowCheckSentence
+    removeIdiomVaultItem, pickDueIdiomItems, pickFamiliarIdiomItem, shadowCheckSentence,
+    collectToVault
   };
 };

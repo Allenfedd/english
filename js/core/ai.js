@@ -234,10 +234,11 @@ window.__DTCoreModules.ai = (deps) => {
     return await runWithFallback(false, promptText, false, Date.now() + timeoutMs);
   }
 
-  async function transcribeAudioWithGemini(base64Audio, mimeType = 'audio/mp4') {
+  async function transcribeAudioWithGemini(base64Audio, mimeType = 'audio/mp4', opts = {}) {
     const key = getApiKey();
     if (!key) throw new Error('NO_API_KEY');
     if (!base64Audio) throw new Error('NO_AUDIO');
+    const hint = opts.expectedEn ? ` Expected context (do NOT hallucinate missing words): "${opts.expectedEn}".` : '';
     const resp = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-transcribe-1:generateContent?key=${encodeURIComponent(key)}`,
       {
@@ -247,9 +248,10 @@ window.__DTCoreModules.ai = (deps) => {
           contents: [{
             parts: [
               { inline_data: { mime_type: mimeType, data: base64Audio } },
-              { text: 'Transcribe the spoken English verbatim. Preserve omitted endings (-ed, -s), omitted prepositions, or grammatical slips exactly as pronounced; do NOT auto-correct or hallucinate missing words. Output plain text only.' }
+              { text: `Transcribe the spoken English verbatim.${hint} Preserve omitted endings (-ed, -s), omitted prepositions, or grammatical slips exactly as pronounced; do NOT auto-correct or hallucinate missing words. Output plain text only.` }
             ]
-          }]
+          }],
+          generationConfig: { temperature: 0, maxOutputTokens: 160 }
         })
       }
     );

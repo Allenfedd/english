@@ -37,6 +37,7 @@
     "clearActiveGrammarMission",
     "closeGrammarQuickDrawer",
     "collectCoachPicks",
+    "collectToVault",
     "completeActiveGen",
     "copyGeneratorStateCode",
     "createHistoryController",

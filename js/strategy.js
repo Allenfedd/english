@@ -343,6 +343,7 @@
     };
 
     const idx = store.drillLog.findIndex(d => d.id === entry.id);
+    const prevEntry = idx >= 0 ? store.drillLog[idx] : null;
     if (idx >= 0) store.drillLog[idx] = entry;
     else store.drillLog.unshift(entry);
     store.drillLog = store.drillLog.slice(0, 60);
@@ -375,8 +376,13 @@
     saveStore(store);
 
     if (window.DTCore?.recordErrorLogEntry) {
+      const prevAttrByQ = new Map(
+        (prevEntry?.items || []).map(it => [String(it.q_id || ''), it.attribution || null])
+      );
       entry.items.forEach(it => {
         if (!it.correct && (it.attribution === 'trap' || it.attribution === 'misread')) {
+          const prevAttr = prevAttrByQ.get(String(it.q_id || ''));
+          if (prevAttr === it.attribution) return;
           window.DTCore.recordErrorLogEntry({
             kind: 'strategy',
             trap_type: it.trap_type || (it.attribution === 'misread' ? 'partial_match' : 'paraphrase'),
