@@ -214,9 +214,13 @@ window.__DTSpeakingModules.quest = function createSpeakingQuest(ctx) {
     }
   }
 
+  function nowMs() {
+    return (typeof performance !== 'undefined' && typeof performance.now === 'function') ? performance.now() : Date.now();
+  }
+
   function startStage3Countdown() {
     if (st.s3RingTimer) { clearInterval(st.s3RingTimer); st.s3RingTimer = null; }
-    st.s3AiEndedAt = performance.now();
+    st.s3AiEndedAt = nowMs();
     st.s3RingLeft = 3;
     updateRingBadgeDOM();
     st.s3RingTimer = setInterval(() => {
@@ -354,7 +358,7 @@ window.__DTSpeakingModules.quest = function createSpeakingQuest(ctx) {
       onStart: () => C().showToast('請講出你的回覆...'),
       onSpeechStart: () => {
         if (st.s3AiEndedAt > 0) {
-          const ms = Math.round(performance.now() - st.s3AiEndedAt);
+          const ms = Math.round(nowMs() - st.s3AiEndedAt);
           st.s3LastLatencyMs = ms;
           C().recordLatency?.(ms);
           st.s3AiEndedAt = 0;

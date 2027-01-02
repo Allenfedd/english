@@ -201,7 +201,7 @@ window.__DTCoreModules.stateVocab = function createCoreStateVocab(deps) {
       todaySpokenCount: 0,
       wpmHistory: [],
       speechOverrideCount: 0,
-      todayDone: { date: today, listening: false, reading: false, vocab: false, quiz: false, drama: false },
+      todayDone: { date: today, speaking: false, listening: false, reading: false, vocab: false, quiz: false, drama: false },
       dailyCounts: { date: today, newSaved: 0, reviewed: 0 },
       stageDone: { 1: false, 2: false, 3: false },
       customMission: null,
@@ -318,8 +318,9 @@ window.__DTCoreModules.stateVocab = function createCoreStateVocab(deps) {
       });
       if (state.spokenDate !== today) { state.spokenDate = today; state.todaySpokenCount = 0; }
       if (!state.todayDone || state.todayDone.date !== today) {
-        state.todayDone = { date: today, listening: false, reading: false, vocab: false, quiz: false, drama: false };
+        state.todayDone = { date: today, speaking: false, listening: false, reading: false, vocab: false, quiz: false, drama: false };
       } else {
+        if (typeof state.todayDone.speaking !== 'boolean') state.todayDone.speaking = false;
         if (typeof state.todayDone.quiz !== 'boolean') state.todayDone.quiz = false;
         if (typeof state.todayDone.drama !== 'boolean') state.todayDone.drama = false;
       }
@@ -415,7 +416,7 @@ window.__DTCoreModules.stateVocab = function createCoreStateVocab(deps) {
 
   function markDailyTaskDone(task) {
     const today = getTodayStr();
-    if (!state.todayDone || state.todayDone.date !== today) state.todayDone = { date: today, listening: false, reading: false, vocab: false, quiz: false, drama: false };
+    if (!state.todayDone || state.todayDone.date !== today) state.todayDone = { date: today, speaking: false, listening: false, reading: false, vocab: false, quiz: false, drama: false };
     if (task in state.todayDone) { state.todayDone[task] = true; touchStreakToday(); saveState(); renderGlobalMetrics(); }
   }
 

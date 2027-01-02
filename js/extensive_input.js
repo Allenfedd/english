@@ -16,12 +16,13 @@ window.DTInput = (() => {
       const resp = await fetch('./data/input_sources.json');
       if (resp.ok) {
         const json = await resp.json();
-        sourcesCache = Array.isArray(json?.sources) ? json.sources : [];
-        return sourcesCache;
+        if (Array.isArray(json?.sources)) {
+          sourcesCache = json.sources;
+          return sourcesCache;
+        }
       }
     } catch (e) {}
-    sourcesCache = [];
-    return sourcesCache;
+    return [];
   }
 
   function getDifficultyAdvice(entries) {
@@ -144,6 +145,7 @@ Output STRICT JSON: { "feedback_zh": "..." }`;
     if (ev && ev.preventDefault) ev.preventDefault();
     const srcSel = document.getElementById('inp-source');
     const customUrl = document.getElementById('inp-url')?.value?.trim() || '';
+    const customType = document.getElementById('inp-custom-type')?.value || 'listening';
     const minutes = Math.max(1, Number(document.getElementById('inp-minutes')?.value || 10));
     const felt = document.getElementById('inp-felt')?.value || 'just_right';
     const summaryEn = document.getElementById('inp-summary')?.value?.trim() || '';
@@ -175,7 +177,7 @@ Output STRICT JSON: { "feedback_zh": "..." }`;
       source_id: srcObj?.id || 'custom',
       source_name: srcObj?.name || (customUrl ? '自訂連結' : '泛聽泛讀'),
       url: customUrl || srcObj?.url || '',
-      type: srcObj?.type || 'listening',
+      type: srcObj?.type || (customType === 'reading' ? 'reading' : 'listening'),
       accent: srcObj?.accent || 'mixed',
       level: srcObj?.level || 'B2',
       minutes,
@@ -273,7 +275,13 @@ Output STRICT JSON: { "feedback_zh": "..." }`;
             </label>
             <label class="space-y-1">
               <span style="color:var(--muted);">自貼連結（選填，不抓原文全文）</span>
-              <input id="inp-url" type="url" placeholder="https://..." class="w-full rounded-xl px-3 py-2 outline-none" style="background:var(--elevated);color:var(--fg);" />
+              <div class="flex gap-1.5">
+                <input id="inp-url" type="url" placeholder="https://..." class="flex-1 min-w-0 rounded-xl px-3 py-2 outline-none" style="background:var(--elevated);color:var(--fg);" />
+                <select id="inp-custom-type" aria-label="自訂來源類型" class="rounded-xl px-2.5 py-2 outline-none shrink-0" style="background:var(--elevated);color:var(--fg);">
+                  <option value="listening">🎧 聽</option>
+                  <option value="reading">📖 讀</option>
+                </select>
+              </div>
             </label>
           </div>
 

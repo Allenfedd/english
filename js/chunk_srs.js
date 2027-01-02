@@ -427,12 +427,15 @@ window.DTChunkSRS = (() => {
     if (window.DTVocab?.render) window.DTVocab.render();
   }
 
+  let isCheckingPattern = false;
+
   async function checkPatternWithAI() {
-    if (!lastResult?.card || !lastResult.input) return;
+    if (isCheckingPattern || !lastResult?.card || !lastResult.input) return;
     if (!C().getApiKey?.()) {
       C().showToast?.('請先於設定填入 Gemini API Key');
       return;
     }
+    isCheckingPattern = true;
     try {
       const prompt = `Check if this Taiwanese learner's sentence accurately uses the pattern "${lastResult.card.formula}". Reply in 50–110 Traditional Chinese chars (Taiwan 1v1 tutor tone). ZERO generic praise; either diagnose the Chinglish/grammar slip ("「原片段」改為「正確說法」：點出盲點") or confirm ("✓ 句型到位！母語者更順的延伸說法：...").
 Sentence: "${lastResult.input}"
@@ -445,11 +448,29 @@ Output JSON: { "feedback_zh": "..." }`;
         maxOutputTokens: 512
       });
       C().recordAiCall?.('general');
-      lastResult.aiFeedback = String(res?.feedback_zh || '').trim().slice(0, 140) || '✓ 檢查完成';
+      if (lastResult) {
+        lastResult.aiFeedback = String(res?.feedback_zh || '').trim().slice(0, 140) || '✓ 檢查完成';
+      }
       if (window.DTVocab?.render) window.DTVocab.render();
     } catch (e) {
       C().showToast?.('AI 句型快檢失敗，請稍後再試');
+    } finally {
+      isCheckingPattern = false;
     }
+  }
+
+  function rollbackLeechErrorLog(cardId) {
+    if (!cardId || !C()?.getErrorLog || !C()?.saveErrorLog) return;
+    const log = C().getErrorLog();
+    const entries = Array.isArray(log?.entries) ? log.entries : [];
+    const idx = entries.findIndex(e => e?.origin?.module === 'chunk_srs_leech' && e?.origin?.ref === cardId);
+    if (idx < 0) return;
+    const target = entries[idx];
+    const nextCount = Number(target.miss_count || 1) - 1;
+    if (nextCount <= 0) entries.splice(idx, 1);
+    else target.miss_count = nextCount;
+    log.entries = entries;
+    C().saveErrorLog(log);
   }
 
   function overrideLastGrade(newGrade) {
@@ -457,13 +478,16 @@ Output JSON: { "feedback_zh": "..." }`;
     const store = C().getChunkSrsStore();
     const card = store.cards.find(c => c.id === lastResult.card.id);
     if (!card) return;
-    // Restore exact pre-review schedule snapshot before re-applying new grade
+    const wasLeech = Boolean(lastResult.becameLeech);
     if (lastResult.prevSched) {
       card.sched = JSON.parse(JSON.stringify(lastResult.prevSched));
     }
     if (Array.isArray(card.history) && card.history.length) card.history.pop();
     const res = applySm2Schedule(card, newGrade, { elapsedMs: lastResult.elapsedMs });
     C().saveChunkSrsStore(store);
+    if (wasLeech && !res.becameLeech && Number(newGrade) >= 2) {
+      rollbackLeechErrorLog(card.id);
+    }
     lastResult.grade = newGrade;
     lastResult.card = res.card;
     lastResult.becameLeech = res.becameLeech;

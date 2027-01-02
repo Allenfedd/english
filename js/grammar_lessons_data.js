@@ -188,7 +188,7 @@ window.DTGrammarLessons = {
     }
   };
 
-  const SURGERY_BANK = {
+  window.DTGrammarSurgeryBank = {
     spot: [
       {
         tag: '#轉折連接',
