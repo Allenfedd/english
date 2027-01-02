@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T05:51:39.061Z",
+  "updatedAt": "2027-01-02T06:20:00.456Z",
   "count": 22,
   "items": [
     {
@@ -141,7 +141,7 @@
       "seq": 2,
       "kind": "speaking",
       "isWeekend": false,
-      "label": "口說講義（第 2 包） #1",
+      "label": "口說講義（第 2 包）",
       "title": "英文口說教練講義（v2 家教精講版）",
       "file": "2026-12-28-2-speaking-1.json",
       "legacyHtml": null

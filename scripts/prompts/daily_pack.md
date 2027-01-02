@@ -1,6 +1,8 @@
 # Daily Pack Generation Prompts ({{DATE}})
 
 > Full Schema & Field Reference: `docs/04_DAILY_GENERATOR_SPEC.md`
+> Grammar Canon SSOT (30 nodes `G01–G27` + `M01–M03`): `data/grammar_canon.json`
+> Post-Generation Verification: `node scripts/validate_and_pack.mjs` → `node scripts/qa/linguistic_gate.mjs scripts/raw_pack.json --type pack` (optional blind check: `node scripts/qa/extract_blind_exam.mjs`)
 > **Output JSON Top-Level Contract (EXACT 5 keys)**:
 > `{ "readings": [R1, R2], "listenings": [L1, L2], "dramas": [D1], "grammar_drills": [...], "words": [...] }`
 

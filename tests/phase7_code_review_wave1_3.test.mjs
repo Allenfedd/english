@@ -400,7 +400,7 @@ test('Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normaliz
   assert.ok(readStage3Html.includes('DTReading.submitXrayImitation(0)'), 'Expected X-Ray dissection card to wire DTReading.submitXrayImitation(0)');
 });
 
-test('Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate', () => {
+test('Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate', async () => {
   // 1. validateListening catches array speakers & missing note_zh (tip_zh misuse)
   const badListen = {
     title: 'Office Printer Issue',
@@ -509,36 +509,25 @@ test('Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 con
   checkWordDedupShrinkage(tenWords, ['vocab_0', 'vocab_1', 'vocab_2', 'vocab_3', 'vocab_4', 'vocab_5'], shrinkErrs, shrinkWarns, false);
   assert.equal(shrinkErrs.length, 1);
 
-  // 5. SKILL.md Python gate catches Chinese inside `trunk` and validates multi-line monologue signpost >= 2 & shadowingChecklist >= 4
-  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout', 'SKILL.md'), 'utf8');
-  const pyMatch = skillMd.match(/```\s*python\n([\s\S]*?)```/);
-  assert.ok(pyMatch, 'Python gate code block not found in SKILL.md');
-  const pyCheck = `
-${pyMatch[1]}
+  // 5. Unified linguistic_gate catches Chinese inside `trunk` and validates multi-line monologue signpost >= 2 & shadowingChecklist >= 4
+  const { runLinguisticGate } = await import('../scripts/qa/linguistic_gate.mjs');
+  const purityRes = runLinguisticGate({ xray: [{ sentence: 'Clean English sentence.', trunk: '<b>主詞 saves money</b>' }] }, { type: 'rw' });
+  assert.ok(purityRes.hardFails.some(e => e.path.includes('trunk') && e.rule === 'EDGE_TTS_CJK_IN_EN'), `Expected Chinese leak in trunk to be caught, got: ${JSON.stringify(purityRes.hardFails)}`);
 
-purity_errs = run_common_gate("<!doctype html>__JSON_DATA__</html>", {"xray": [{"sentence": "Clean English sentence.", "trunk": "<b>主詞 saves money</b>"}]}, "<!doctype html>{}</html>")
-assert any("trunk" in e for e in purity_errs), f"Expected Chinese leak in trunk to be caught, got: {purity_errs}"
-
-spk_bad_checklist = {
-  "scripts": [{
-    "isMonologue": True,
-    "lines": [
-      {"speaker": "Host", "en": "First, let us unpack the new transit budget.", "zh": "首先來看預算。", "tutorPoint": "家教點評1", "signpost": "First, let us"},
-      {"speaker": "Host", "en": "Ridership climbed twelve percent in suburban zones.", "zh": "郊區運量上升。", "tutorPoint": "家教點評2"},
-      {"speaker": "Host", "en": "However, maintenance costs outpaced ticket revenue.", "zh": "然而維修成本超支。", "tutorPoint": "家教點評3", "signpost": "However,"}
-    ]
-  }],
-  "appendix": {
-    "shadowingChecklist": ["一", "二", "三"]
-  }
-}
-spk_errs = run_speaking_gate(spk_bad_checklist, 1)
-assert not any("signpost" in e for e in spk_errs), f"Expected 2 signposts across 3-line monologue to pass, got: {spk_errs}"
-assert any("shadowingChecklist" in e for e in spk_errs), f"Expected <4 shadowingChecklist items to fail, got: {spk_errs}"
-print("SKILL_GATE_WAVE2_OK")
-`;
-  const pyOut = execFileSync('python3', ['-c', pyCheck], { encoding: 'utf8' });
-  assert.match(pyOut, /SKILL_GATE_WAVE2_OK/);
+  const spkBadChecklist = {
+    scripts: [{
+      isMonologue: true,
+      lines: [
+        { speaker: 'Host', en: 'First, let us unpack the new transit budget.', zh: '首先來看預算。', tutorPoint: '家教點評1', signpost: 'First, let us' },
+        { speaker: 'Host', en: 'Ridership climbed twelve percent in suburban zones.', zh: '郊區運量上升。', tutorPoint: '家教點評2' },
+        { speaker: 'Host', en: 'However, maintenance costs outpaced ticket revenue.', zh: '然而維修成本超支。', tutorPoint: '家教點評3', signpost: 'However,' }
+      ]
+    }],
+    appendix: { shadowingChecklist: ['一', '二', '三'] }
+  };
+  const spkRes = runLinguisticGate(spkBadChecklist, { type: 'speaking' });
+  assert.ok(!spkRes.hardFails.some(e => e.rule === 'SCHEMA_MONOLOGUE_SIGNPOST'), `Expected 2 signposts across 3-line monologue to pass, got: ${JSON.stringify(spkRes.hardFails)}`);
+  assert.ok(spkRes.hardFails.some(e => e.rule === 'SCHEMA_SHADOWING_CHECKLIST'), `Expected <4 shadowingChecklist items to fail, got: ${JSON.stringify(spkRes.hardFails)}`);
 });
 
 test('Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors', () => {

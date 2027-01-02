@@ -1,0 +1,124 @@
+/* ============================================================================
+   Shared Handout Shell Styles (Warm Matte Dark / Light Tokens & Base Rules)
+   Loaded by both tools/handout/rw_template.html and speaking_template.html.
+   ============================================================================ */
+:root {
+  --desk: #0e0e0c;
+  --bg: #161614;
+  --surface: #1d1c19;
+  --surface-2: #24231f;
+  --surface-3: #191815;
+  --dot: rgba(232, 228, 220, 0.045);
+  --ink: #e8e4dc;
+  --muted: #a6a095;
+  --subtle: #7c776d;
+  --line: rgba(255, 255, 255, 0.09);
+  --border: var(--line);
+  --accent: #df7b4d;
+  --accent-soft: rgba(223, 123, 77, 0.14);
+  --accent-line: rgba(223, 123, 77, 0.45);
+  --blue: #89b0e8;
+  --blue-bg: rgba(137, 176, 232, 0.11);
+  --blue-line: rgba(137, 176, 232, 0.38);
+  --green: #6fbf96;
+  --green-bg: rgba(111, 191, 150, 0.12);
+  --amber: #e6be6c;
+  --amber-bg: rgba(230, 190, 108, 0.16);
+  --amber-line: rgba(230, 190, 108, 0.45);
+  --gold: var(--amber);
+  --violet: #b39ddb;
+  --violet-bg: rgba(179, 157, 219, 0.13);
+  --violet-soft: var(--violet-bg);
+  --violet-line: rgba(179, 157, 219, 0.36);
+  --red: #de8a82;
+  --red-bg: rgba(222, 138, 130, 0.12);
+  --red-line: rgba(222, 138, 130, 0.32);
+  --code-bg: #24231f;
+  --code-ink: #e6be6c;
+  --daily: #6fbf96;
+  --daily-bg: rgba(111, 191, 150, 0.13);
+  --toeic: #89b0e8;
+  --toeic-bg: rgba(137, 176, 232, 0.13);
+  --ielts: #b39ddb;
+  --ielts-bg: rgba(179, 157, 219, 0.14);
+  /* Speaking semantic aliases */
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --cyan: var(--blue);
+  --cyan-bg: var(--blue-bg);
+  --cyan-line: var(--blue-line);
+  --cyan-soft: var(--blue-bg);
+  --amber-soft: var(--amber-bg);
+  --rose: var(--red);
+  --rose-soft: var(--red-bg);
+  --rose-line: var(--red-line);
+  --emerald: var(--green);
+  --emerald-soft: var(--green-bg);
+  --emerald-line: rgba(111, 191, 150, 0.35);
+  --radius: 8px;
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', 'Georgia', serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-scale: 1;
+}
+
+html[data-theme="light"] {
+  --desk: #e9e6df;
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --surface-2: #f1eee7;
+  --surface-3: #f5f2ec;
+  --dot: rgba(31, 29, 24, 0.06);
+  --ink: #22201b;
+  --muted: #58544b;
+  --subtle: #787368;
+  --line: rgba(34, 32, 27, 0.12);
+  --border: var(--line);
+  --accent: #c45728;
+  --accent-soft: rgba(196, 87, 40, 0.09);
+  --accent-line: rgba(196, 87, 40, 0.38);
+  --blue: #1e559e;
+  --blue-bg: #edf2f9;
+  --blue-line: #b8cce6;
+  --green: #1f7349;
+  --green-bg: #e7f4ed;
+  --amber: #8c5c00;
+  --amber-bg: rgba(235, 195, 92, 0.32);
+  --amber-line: #d4a73d;
+  --gold: var(--amber);
+  --violet: #5d3fa0;
+  --violet-bg: #f0ebfb;
+  --violet-soft: #f0ebfb;
+  --violet-line: #cfc0ee;
+  --red: #b03a32;
+  --red-bg: #fbeae8;
+  --red-line: #e7bcb8;
+  --code-bg: #efeae0;
+  --code-ink: #8c5c00;
+  --daily: #1f7349;
+  --daily-bg: #e7f4ed;
+  --toeic: #1e559e;
+  --toeic-bg: #edf2f9;
+  --ielts: #5d3fa0;
+  --ielts-bg: #f0ebfb;
+  --emerald-line: #a7dec0;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+.top-accent { height: 3px; background: linear-gradient(90deg, var(--accent), #f0a06b 45%, var(--blue)); }
+mark, .hl-w {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-bottom: 1.5px solid var(--amber-line);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+code {
+  font: 600 .83em/1.4 var(--mono);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+}

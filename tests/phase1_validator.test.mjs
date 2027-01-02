@@ -142,196 +142,140 @@ test('Legacy packs in data/packs/ remain valid JSON and 2026-12-24 has patched 6
   assert.ok(Array.isArray(byKey.get('fare')?.confusables) && byKey.get('fare').confusables.length >= 1);
 });
 
-test('handout Python gates (common, rw, multi-script speaking, Edge scan_en) and template injection pass', () => {
-  const skillMd = fs.readFileSync(path.join(ROOT, 'tools', 'handout', 'SKILL.md'), 'utf8');
-  const pyMatch = skillMd.match(/```\s*python\n([\s\S]*?)```/);
-  assert.ok(pyMatch, 'Python gate code block not found in SKILL.md');
+test('handout unified linguistic_gate (common, rw, multi-script speaking, Edge TTS CJK, weekend blockers) and offline bundle pass', async () => {
+  const { runLinguisticGate } = await import('../scripts/qa/linguistic_gate.mjs');
+  const { bundleHandoutHtml } = await import('../scripts/bundle_handout_offline.mjs');
 
-  const script = `
-${pyMatch[1]}
+  const rwTpl = fs.readFileSync(path.join(ROOT, 'tools', 'handout', 'rw_template.html'), 'utf8');
+  const spkTpl = fs.readFileSync(path.join(ROOT, 'tools', 'handout', 'speaking_template.html'), 'utf8');
 
-rw_tpl = open("${path.join(ROOT, 'tools', 'handout', 'rw_template.html')}", encoding="utf-8").read()
-spk_tpl = open("${path.join(ROOT, 'tools', 'handout', 'speaking_template.html')}", encoding="utf-8").read()
-
-rw_payload = {
-  "title": "英語實戰｜讀寫教練講義",
-  "date": "2026-12-25",
-  "reviewWordsBanner": ["fare", "flaw"],
-  "grammar": [{
-    "code": "G11", "name": "介係詞 vs 連接詞", "tier": "★必學", "level": "Lv.2",
-    "formula": "Despite + NP / Although + S + V",
-    "extraExamples": [
-      {"scene": "日常", "en": "<mark>Despite the rain</mark>, we walked home.", "zh": "儘管下雨我們還是走回家。"},
-      {"scene": "職場", "en": "<mark>Although costs rose</mark>, margins stayed steady.", "zh": "儘管成本上升利潤仍穩。"},
-      {"scene": "學術", "en": "<mark>Despite limited data</mark>, the trend is clear.", "zh": "儘管資料有限趨勢仍清楚。"}
-    ],
-    "wrongRightPairs": [
-      {"wrong": "Despite it rained, we went out.", "right": "Although it rained, we went out.", "blindspot": "後接子句用 although"},
-      {"wrong": "Because of it was late, we left.", "right": "Because it was late, we left.", "blindspot": "because of 只能接名詞"}
-    ]
-  }],
-  "vocab": [{
-    "track": "TOEIC｜職場商務核心",
-    "words": [{
-      "word": "fare", "tier": "★必學", "meta": "n. · B1 · 通用", "sourceTag": "📖 精讀 1",
-      "zh": "車資", "family": "bus fare / airfare",
-      "upgradeFrom": "ticket money",
-      "confusables": [{"word": "fee", "diff_zh": "fare 指交通車資", "wrong_en": "bus fee", "right_en": "bus fare"}],
-      "ex": "The <mark>fare</mark> rose last month.", "exZh": "車資上個月漲了。"
-    }],
-    "pitfalls": ["✗ bus fee → ✓ bus fare", "✗ take a fare → ✓ pay a fare"],
-    "nuances": ["fare vs fee", "fare vs toll"]
-  }],
-  "reading": [{
-    "id": "R1", "title": "Transit Reform", "meta": ["B2"],
-    "paragraphs": [{"p_id": "p1", "zh": "段落中譯", "sentences": [{"chunks": ["The fare rose."], "core_idx": [0]}]}],
-    "xray": [{
-      "sentence": "Despite rising fares, ridership stayed steady.",
-      "steps": ["Step 1｜基礎句：Fares rose, but ridership stayed steady.", "Step 2｜進階句：<mark>Although fares rose</mark>, ridership stayed steady.", "Step 3｜高階完整版：<mark>Despite rising fares</mark>, ridership stayed steady."],
-      "stepNotes": ["基礎對比", "改用讓步子句", "濃縮為介係詞片語"],
-      "upgradeSteps": ["① 讓步濃縮", "② 名詞化"],
-      "wordOrderRestore": "中文先講雖然票價漲，英文直接 Despite 開頭",
-      "examples": [
-        {"tag": "原文仿寫", "en": "<mark>Despite higher rent</mark>, the shop stayed open.", "zh": "儘管租金變高店仍開著。", "tip": "套用 Despite + NP"},
-        {"tag": "補充｜職場", "en": "<mark>Despite tight deadlines</mark>, the team delivered.", "zh": "儘管期限緊湊團隊仍交付。", "tip": "職場常用"}
+  const rwPayload = {
+    title: '英語實戰｜讀寫教練講義',
+    date: '2026-12-25',
+    grammar: [{
+      code: 'G11', name: '介係詞 vs 連接詞', tier: '★必學', level: 'Lv.2',
+      formula: 'Despite + NP / Although + S + V',
+      extraExamples: [
+        { scene: '日常', en: '<mark>Despite the rain</mark>, we walked home.', zh: '儘管下雨我們還是走回家。' },
+        { scene: '職場', en: '<mark>Although costs rose</mark>, margins stayed steady.', zh: '儘管成本上升利潤仍穩。' },
+        { scene: '學術', en: '<mark>Despite limited data</mark>, the trend is clear.', zh: '儘管資料有限趨勢仍清楚。' }
+      ],
+      wrongRightPairs: [
+        { wrong: 'Despite it rained, we went out.', right: 'Although it rained, we went out.', blindspot: '後接子句用 although' },
+        { wrong: 'Because of it was late, we left.', right: 'Because it was late, we left.', blindspot: 'because of 只能接名詞' }
       ]
     }],
-    "recallDrills": [{"prompt_zh": "儘管車資上漲，載客量仍穩定。", "scaffold_en": "___ rising fares, ridership ___.", "answer_en": "Despite rising fares, ridership stayed steady.", "key_chunks": ["Despite rising fares", "stayed steady"]}],
-    "writingTask": {"mission": "1-2句", "b1": "Fares rose, but people still ride.", "c1": "Despite rising fares, commuters still rely on transit.", "upgradeTip": "用 Despite 濃縮"},
-    "prompt": {"question": "Should transit be free?", "starter": "Honestly, I think [立場].", "dailySample": "Free buses sound nice, but taxes would go up.", "examSample": "While zero-fare transit <mark>eases household costs</mark>, reliability matters more."},
-    "furtherInput": {"source_id": "npr_planet_money", "search_keywords": "transit fares", "why_zh": "延伸聽交通經濟"}
-  }],
-  "appendix": {
-    "grammar": [{"q": "___ the rain, we left.", "options": ["Despite", "Although"], "answer": "Despite", "explain": "後接名詞"}],
-    "vocabCloze": [{"sentence": "The bus _____ rose.", "answer": "fare", "hint": "車資"}],
-    "reading": [{"title": "Transit Reform", "items": [{"q": "What stayed steady?", "options": ["A", "B"], "answer": "A", "evidence": "ridership stayed steady", "explain": "原文直述"}]}]
-  }
-}
+    vocab: [{
+      track: 'TOEIC｜職場商務核心',
+      words: [{
+        word: 'fare', tier: '★必學', meta: 'n. · B1 · 通用', sourceTag: '📖 精讀 1',
+        zh: '車資', family: 'bus fare / airfare', upgradeFrom: 'ticket money',
+        confusables: [{ word: 'fee', diff_zh: 'fare 指交通車資', wrong_en: 'bus fee', right_en: 'bus fare' }],
+        ex: 'The <mark>fare</mark> rose last month.', exZh: '車資上個月漲了。'
+      }]
+    }],
+    reading: [{
+      id: 'R1', title: 'Transit Reform', meta: ['B2'],
+      paragraphs: [{ p_id: 'p1', zh: '段落中譯', sentences: [{ chunks: ['The fare rose.'], core_idx: [0] }] }],
+      xray: [{
+        sentence: 'Despite rising fares, ridership stayed steady.',
+        steps: ['Step 1｜基礎句：Fares rose, but ridership stayed steady.', 'Step 2｜進階句：<mark>Although fares rose</mark>, ridership stayed steady.', 'Step 3｜高階完整版：<mark>Despite rising fares</mark>, ridership stayed steady.'],
+        stepNotes: ['基礎對比', '改用讓步子句', '濃縮為介係詞片語'],
+        examples: [
+          { tag: '原文仿寫', en: '<mark>Despite higher rent</mark>, the shop stayed open.', zh: '儘管租金變高店仍開著。' }
+        ]
+      }],
+      recallDrills: [{ prompt_zh: '儘管車資上漲，載客量仍穩定。', scaffold_en: '___ rising fares, ridership ___.', answer_en: 'Despite rising fares, ridership stayed steady.', key_chunks: ['Despite rising fares', 'stayed steady'] }],
+      writingTask: { mission: '1-2句', b1: 'Fares rose, but people still ride.', c1: 'Despite rising fares, commuters still rely on transit.', upgradeTip: '用 Despite 濃縮' },
+      prompt: { question: 'Should transit be free?', starter: 'Honestly, I think [立場].', dailySample: 'Free buses sound nice, but taxes would go up.', examSample: 'While zero-fare transit <mark>eases household costs</mark>, reliability matters more.' }
+    }],
+    appendix: {
+      grammar: [{ q: '___ the rain, we left.', options: ['Despite', 'Although'], answer: 'Despite', explain: '後接名詞' }],
+      vocabCloze: [{ sentence: 'The bus _____ rose.', answer: 'fare', hint: '車資' }],
+      reading: [{ title: 'Transit Reform', items: [{ q: 'What stayed steady?', options: ['A', 'B'], answer: 'A', evidence: 'ridership stayed steady', explain: '原文直述' }] }]
+    }
+  };
 
-rw_out = rw_tpl.replace("__JSON_DATA__", json.dumps(rw_payload, ensure_ascii=False, indent=2))
-assert run_common_gate(rw_tpl, rw_payload, rw_out) == [], f"RW common gate failed: {run_common_gate(rw_tpl, rw_payload, rw_out)}"
-assert run_rw_gate(rw_payload, 1, 1, 1, 1, 1, 0) == [], f"RW gate failed: {run_rw_gate(rw_payload, 1, 1, 1, 1, 1, 0)}"
+  const rwRes = runLinguisticGate(rwPayload, { type: 'rw' });
+  assert.equal(rwRes.hardFails.length, 0, `RW gate failed: ${JSON.stringify(rwRes.hardFails)}`);
 
-# Verify Edge TTS scan_en catches Chinese inside English-only field
-bad_rw = json.loads(json.dumps(rw_payload))
-bad_rw["vocab"][0]["words"][0]["ex"] = "The <mark>fare</mark> (車資) rose."
-bad_errs = run_common_gate(rw_tpl, bad_rw, rw_out)
-assert any("Edge" in e for e in bad_errs), f"Expected Edge scan_en error, got {bad_errs}"
+  // Edge TTS CJK guard catches Chinese inside English-only field
+  const badRw = JSON.parse(JSON.stringify(rwPayload));
+  badRw.vocab[0].words[0].ex = 'The <mark>fare</mark> (車資) rose.';
+  const badRwRes = runLinguisticGate(badRw, { type: 'rw' });
+  assert.ok(badRwRes.hardFails.some(e => e.rule === 'EDGE_TTS_CJK_IN_EN'), `Expected EDGE_TTS_CJK_IN_EN, got ${JSON.stringify(badRwRes.hardFails)}`);
 
-spk_payload = {
-  "title": "英語實戰｜口說教練講義",
-  "date": "2026-12-25",
-  "dailyRoute": "PART 01 跟讀微短劇 3 遍 → PART 02 熟練骨架 1 組 → 附錄 3 秒中翻英暖身。",
-  "reviewHits": ["fare", "push back on"],
-  "topWeapons": [
-    {"label": "萬用骨架", "content": "<mark>To be fair</mark>, it takes time.", "tip": "緩衝語氣"},
-    {"label": "避坑替換", "content": "<mark>pay the fare</mark>", "tip": "別說 fee"},
-    {"label": "手感連音", "content": "<mark>got a sec</mark>", "tip": "快速切入"}
-  ],
-  "patternLab": [
-    {"name": f"Pattern {i}", "formula": "To be fair, S + V", "drills": [
-      {"scene": "日常", "en": "<mark>To be fair</mark>, the train was packed.", "zh": "說真的車很擠。"},
-      {"scene": "職場", "en": "<mark>To be fair</mark>, the deadline was tight.", "zh": "說真的期限很緊。"},
-      {"scene": "考試", "en": "<mark>To be fair</mark>, costs have risen.", "zh": "說真的成本上升了。"}
-    ]} for i in range(1, 4)
-  ],
-  "scripts": [
-    {"title": "Drama", "lines": [{"role": "A", "speaker": "Mia", "en": "Got a sec?", "zh": "有空嗎？", "phonetic": "/gɑt ə sɛk/", "tutorPoint": "連音"}]},
-    {"title": "IELTS Sec4 Monologue", "isMonologue": True, "lines": [{"en": "First, let us examine transit.", "zh": "首先檢視交通。", "tutorPoint": "轉折訊號", "signpost": "First"}]}
-  ],
-  "speakingUpgrades": [{"plain": f"plain {i}", "better": f"<mark>better {i}</mark>"} for i in range(1, 6)],
-  "adaptationCards": [
-    {
-      "title": f"Card {i}",
-      "mustUse": ["a", "b", "c"],
-      "steps": ["Step 1：I agree.", "Step 2：<mark>To be fair</mark>, it helps.", "Step 3：<mark>Ultimately</mark>, it scales."],
-      "stepNotes": ["立場", "補理由", "高分收尾"],
-      "upgradeSteps": ["① 先給立場", "② 補例子"]
-    } for i in range(1, 3)
-  ],
-  "pronunciationLab": {"rules": [{"name": f"Rule {i}", "explanation": "弱讀連音說明", "example": "Got <mark>a</mark> sec?"} for i in range(1, 4)]},
-  "accentRadar": [{"expression": f"item {i}", "accents": [{"code": "US", "label": "美式", "note": "捲舌"}, {"code": "UK", "label": "英式", "note": "非捲舌"}]} for i in range(1, 4)],
-  "appendix": {
-    "quickDrills": [{"zh": f"題{i}", "en": f"<mark>Answer {i}</mark>"} for i in range(1, 6)],
-    "shadowingChecklist": ["1", "2", "3", "4"],
-    "qaBank": [{"question": f"Q{i}?", "dailySample": "I think so.", "examSample": "While <mark>costs vary</mark>, reliability wins."} for i in range(1, 5)]
-  }
-}
-
-spk_out = spk_tpl.replace("__JSON_DATA__", json.dumps(spk_payload, ensure_ascii=False, indent=2))
-assert run_common_gate(spk_tpl, spk_payload, spk_out) == [], f"SPK common gate failed: {run_common_gate(spk_tpl, spk_payload, spk_out)}"
-assert run_speaking_gate(spk_payload, 2) == [], f"Speaking gate failed: {run_speaking_gate(spk_payload, 2)}"
-assert 'id="edgeBtn"' in rw_out and 'lang="en"' in rw_out and 'recall-box' in rw_out
-assert 'id="btn-edge"' in spk_out and 'toggleEdgeMode' in spk_out and 'signpost-pill' in spk_out
-
-# Weekend long reading & monologue positive + negative gate checks
-wk_rw = json.loads(json.dumps(rw_payload))
-wk_rw["isWeekend"] = True
-wk_rw["reading"][0]["_examLong"] = True
-wk_rw["reading"][0].pop("paragraphs", None)
-wk_rw["reading"][0]["documents"] = [{
-  "label": "Article",
-  "paragraphs": [{
-    "p_id": "p1",
-    "zh": "儘管票價不斷上漲，通勤族的搭乘人數依然維持穩定，顯示公共運輸服務的可靠性比票價本身更受重視。",
-    "sentences": [{"chunks": ["Despite rising fares,", "ridership stayed steady."], "core_idx": [1]}]
-  }]
-}]
-wk_rw["reading"][0]["blockerGloss"] = [
-  {"p": "p1", "word": w, "pos": "adj.", "cefr": "C1", "zh": "詞義", "why": "卡句測試"}
-  for w in ["empirical", "asymmetry", "mediated", "cushioned", "linger", "abruptly"]
-]
-wk_rw["reading"][0]["microXray"] = [
-  {
-    "p_id": "p1",
-    "tag": "破折號定義 ＋ Q1 證據句",
-    "sentence": f"Long academic sentence {i} with embedded definition — clarifying the term — that drives the conclusion.",
-    "trunk": "<b>Sentence drives conclusion</b>",
-    "layers": [
-      {"step": "Step 1｜先跳過破折號", "en": "<b>Sentence</b> drives conclusion.", "note": "先抓主幹"},
-      {"step": "Step 2｜回補破折號", "en": "— clarifying the term —", "note": "補充定義"}
+  const spkPayload = {
+    title: '英語實戰｜口說教練講義',
+    date: '2026-12-25',
+    dailyRoute: 'PART 01 跟讀微短劇 3 遍 → PART 02 熟練骨架 1 組 → 附錄 3 秒中翻英暖身。',
+    topWeapons: [
+      { label: '萬用骨架', content: '<mark>To be fair</mark>, it takes time.', tip: '緩衝語氣' },
+      { label: '避坑替換', content: '<mark>pay the fare</mark>', tip: '別說 fee' },
+      { label: '手感連音', content: '<mark>got a sec</mark>', tip: '快速切入' }
     ],
-    "tutorNote": "💡 家教帶讀心法：先跳過破折號抓主詞動詞（同 G18 分詞結構）。",
-    "zh": "這是用來測試輕量純拆骨的完整自然白話翻譯。"
-  } for i in (1, 2)
-]
-wk_rw_out = rw_tpl.replace("__JSON_DATA__", json.dumps(wk_rw, ensure_ascii=False, indent=2))
-assert run_common_gate(rw_tpl, wk_rw, wk_rw_out) == [], f"Weekend RW common gate failed: {run_common_gate(rw_tpl, wk_rw, wk_rw_out)}"
-assert run_rw_gate(wk_rw, 1, 1, 1, 1, 1, 0) == [], f"Weekend RW gate failed: {run_rw_gate(wk_rw, 1, 1, 1, 1, 1, 0)}"
-assert "hasSightChunks" in rw_tpl and "micro-xray-wrap" in rw_tpl and "blocker-panel" in rw_tpl and "signpost-card" not in rw_tpl
+    patternLab: [1, 2, 3].map(i => ({
+      name: `Pattern ${i}`, formula: 'To be fair, S + V',
+      drills: [
+        { scene: '日常', en: '<mark>To be fair</mark>, the train was packed.', zh: '說真的車很擠。' },
+        { scene: '職場', en: '<mark>To be fair</mark>, the deadline was tight.', zh: '說真的期限很緊。' },
+        { scene: '考試', en: '<mark>To be fair</mark>, costs have risen.', zh: '說真的成本上升了。' }
+      ]
+    })),
+    scripts: [
+      { title: 'Drama', lines: [{ role: 'A', speaker: 'Mia', en: 'Got a sec?', zh: '有空嗎？', phonetic: '/gɑt ə sɛk/', tutorPoint: '連音' }] },
+      { title: 'IELTS Sec4 Monologue', isMonologue: true, lines: [{ en: 'First, let us examine transit.', zh: '首先檢視交通。', tutorPoint: '轉折訊號', signpost: 'First' }] }
+    ],
+    speakingUpgrades: [1, 2, 3, 4, 5].map(i => ({ plain: `plain ${i}`, better: `<mark>better ${i}</mark>` })),
+    adaptationCards: [1, 2].map(i => ({
+      title: `Card ${i}`, mustUse: ['a', 'b', 'c'],
+      steps: ['Step 1：I agree.', 'Step 2：<mark>To be fair</mark>, it helps.', 'Step 3：<mark>Ultimately</mark>, it scales.'],
+      stepNotes: ['立場', '補理由', '高分收尾'], upgradeSteps: ['① 先給立場', '② 補例子']
+    })),
+    pronunciationLab: { rules: [1, 2, 3].map(i => ({ name: `Rule ${i}`, explanation: '弱讀連音說明', example: 'Got <mark>a</mark> sec?' })) },
+    accentRadar: [1, 2, 3].map(i => ({ expression: `item ${i}`, accents: [{ code: 'US', label: '美式', note: '捲舌' }, { code: 'UK', label: '英式', note: '非捲舌' }] })),
+    appendix: {
+      quickDrills: [1, 2, 3, 4, 5].map(i => ({ zh: `題${i}`, en: `<mark>Answer ${i}</mark>` })),
+      shadowingChecklist: ['1', '2', '3', '4'],
+      qaBank: [1, 2, 3, 4].map(i => ({ question: `Q${i}?`, dailySample: 'I think so.', examSample: 'While <mark>costs vary</mark>, reliability wins.' }))
+    }
+  };
 
-# Negative: blockerGloss duplicates PART 02 vocab
-bad_dup_bg = json.loads(json.dumps(wk_rw))
-bad_dup_bg["reading"][0]["blockerGloss"][0]["word"] = "fare"
-assert any("重複" in e for e in run_rw_gate(bad_dup_bg, 1, 1, 1, 1, 1, 0)), "Expected duplicate blockerGloss error"
+  const spkRes = runLinguisticGate(spkPayload, { type: 'speaking' });
+  assert.equal(spkRes.hardFails.length, 0, `Speaking gate failed: ${JSON.stringify(spkRes.hardFails)}`);
 
-# Negative: microXray duplicates heavy xray sentence
-bad_dup_mx = json.loads(json.dumps(wk_rw))
-bad_dup_mx["reading"][0]["microXray"][0]["sentence"] = bad_dup_mx["reading"][0]["xray"][0]["sentence"]
-assert any("重複" in e for e in run_rw_gate(bad_dup_mx, 1, 1, 1, 1, 1, 0)), "Expected duplicate microXray error"
+  assert.ok(rwTpl.includes('id="edgeBtn"') && rwTpl.includes('lang="en"') && rwTpl.includes('recall-box'));
+  assert.ok(spkTpl.includes('id="btn-edge"') && spkTpl.includes('toggleEdgeMode') && spkTpl.includes('signpost-pill'));
+  assert.ok(rwTpl.includes('hasSightChunks') && rwTpl.includes('micro-xray-wrap') && rwTpl.includes('blocker-panel') && !rwTpl.includes('signpost-card'));
+  assert.ok(spkTpl.includes('highlightBlockers') && spkTpl.includes('toggleSpkBlockers') && spkTpl.includes('trap-alert-box'));
 
-# Weekend monologue positive + negative gate checks
-wk_spk = json.loads(json.dumps(spk_payload))
-wk_spk["scripts"][1]["blockerGloss"] = [
-  {"seg": "s1", "word": w, "pos": "v.", "cefr": "C1", "zh": "詞義", "why": "卡句"}
-  for w in ["derailed", "blunt", "deferred", "pop over", "clerical", "circulate"]
-]
-wk_spk["scripts"][1]["lines"][0]["trapAlert"] = "🚨 自我修正陷阱：講者先提舊方案再改口。"
-wk_spk_out = spk_tpl.replace("__JSON_DATA__", json.dumps(wk_spk, ensure_ascii=False, indent=2))
-assert run_common_gate(spk_tpl, wk_spk, wk_spk_out) == [], f"Weekend SPK common gate failed: {run_common_gate(spk_tpl, wk_spk, wk_spk_out)}"
-assert run_speaking_gate(wk_spk, 2) == [], f"Weekend SPK gate failed: {run_speaking_gate(wk_spk, 2)}"
-assert "highlightBlockers" in spk_tpl and "toggleSpkBlockers" in spk_tpl and "trap-alert-box" in spk_tpl
+  // Weekend negative tests: blockerGloss duplicates PART 02 vocab & microXray duplicates heavy xray
+  const wkRw = JSON.parse(JSON.stringify(rwPayload));
+  wkRw.isWeekend = true;
+  wkRw.reading[0].blockerGloss = [{ p: 'p1', word: 'fare', pos: 'n.', cefr: 'B1', zh: '車資', why: 'dup' }];
+  wkRw.reading[0].microXray = [{ p_id: 'p1', tag: 'dup', sentence: wkRw.reading[0].xray[0].sentence, trunk: '<b>x</b>', tutorNote: 'y', zh: 'z' }];
+  const wkBad = runLinguisticGate(wkRw, { type: 'rw', isWeekend: true });
+  assert.ok(wkBad.hardFails.some(e => e.rule === 'BLOCKER_DUP_VOCAB'), 'Expected BLOCKER_DUP_VOCAB');
+  assert.ok(wkBad.hardFails.some(e => e.rule === 'MICRO_XRAY_DUP_HEAVY'), 'Expected MICRO_XRAY_DUP_HEAVY');
 
-print("PYTHON_GATE_OK")
-`;
-  const out = execFileSync('python3', ['-c', script], { encoding: 'utf8' });
-  assert.match(out, /PYTHON_GATE_OK/);
+  // Offline HTML bundler smoke test
+  const tmpJson = path.join('/tmp', 'test_bundle_rw.json');
+  fs.writeFileSync(tmpJson, JSON.stringify(rwPayload), 'utf8');
+  const bundled = bundleHandoutHtml(tmpJson);
+  fs.unlinkSync(tmpJson);
+  assert.ok(bundled.includes('window.HandoutShell') && !bundled.includes('__JSON_DATA__') && bundled.includes('Transit Reform'));
 });
 
-test('6. handout template scripts pass syntax check and highlightBlockers preserves HTML tags', () => {
+test('6. handout template scripts pass syntax check and HandoutShell.highlightBlockers preserves HTML tags', async () => {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const shell = require(path.join(ROOT, 'tools', 'handout', 'handout_shell.js'));
+
+  execFileSync('node', ['--check', path.join(ROOT, 'tools', 'handout', 'handout_shell.js')], { encoding: 'utf8' });
+
   const extractJs = html => {
     const blocks = [];
-    const re = /<script(?![^>]*type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+    const re = /<script(?![^>]*type=["']application\/json["'])(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi;
     let m;
     while ((m = re.exec(html)) !== null) blocks.push(m[1]);
     return blocks;
@@ -346,13 +290,9 @@ test('6. handout template scripts pass syntax check and highlightBlockers preser
     execFileSync('node', ['--check', tmp], { encoding: 'utf8' });
     fs.unlinkSync(tmp);
   }
-  // Unit-check highlightBlockers does not corrupt <mark> tag or attributes
-  const escFn = str => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const fnMatch = spHtml.match(/function highlightBlockers\([\s\S]*?\n    \}/);
-  assert.ok(fnMatch, 'highlightBlockers function not found in speaking_template.html');
-  const highlightBlockers = new Function('esc', `return (${fnMatch[0]});`)(escFn);
+
   const input = 'The <mark data-word="derailed">plan</mark> was derailed by a blunt note.';
-  const output = highlightBlockers(input, [
+  const output = shell.highlightBlockers(input, [
     { word: 'derailed', zh: '使脫軌', cefr: 'C1' },
     { word: 'blunt', zh: '直率的', cefr: 'B2' }
   ]);
@@ -360,3 +300,4 @@ test('6. handout template scripts pass syntax check and highlightBlockers preser
   assert.ok(output.includes('<mark class="bg-hl" title="使脫軌（C1）">derailed</mark>'), `Missing blocker mark for derailed: ${output}`);
   assert.ok(output.includes('<mark class="bg-hl" title="直率的（B2）">blunt</mark>'), `Missing blocker mark for blunt: ${output}`);
 });
+

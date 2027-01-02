@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { auditHandoutData } from './qa/handout_qa.mjs';
+import { runLinguisticGate } from './qa/linguistic_gate.mjs';
 import { buildReviewBundle } from './qa/extract_review_digest.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HANDOUT_DIR = path.join(ROOT, 'data', 'handout');
+const PACKS_DIR = path.join(ROOT, 'data', 'packs');
 const MANIFEST_PATH = path.join(HANDOUT_DIR, 'manifest.json');
 
 function extractEmbeddedJson(htmlText, fileName) {
@@ -26,14 +27,11 @@ function inferMeta(baseName, data) {
   const dateMatch = baseName.match(/^(\d{4}-\d{2}-\d{2})/);
   const date = data?.date || (dateMatch ? dateMatch[1] : '');
   const seqMatch = baseName.match(/^\d{4}-\d{2}-\d{2}-(\d+)-/);
-  const seq = seqMatch ? Number(seqMatch[1]) : 1;
   const tailMatch = baseName.match(/-(\d+)$/);
-  const part = tailMatch ? Number(tailMatch[1]) : null;
+  const seq = seqMatch ? Number(seqMatch[1]) : (tailMatch ? Number(tailMatch[1]) : 1);
   const kindLabel = kind === 'rw' ? '讀寫講義' : '口說講義';
   let label = isWeekend ? `週末${kindLabel}` : kindLabel;
   if (seq > 1) label += `（第 ${seq} 包）`;
-  if (part !== null && !seqMatch) label += ` #${part}`;
-  else if (part !== null && seqMatch) label += ` #${part}`;
   return {
     id: baseName,
     date,
@@ -47,120 +45,30 @@ function inferMeta(baseName, data) {
   };
 }
 
-function validateRwSchema(baseName, data) {
-  const issues = [];
-  const vocab = data?.vocab;
-  if (Array.isArray(vocab)) {
-    vocab.forEach((grp, ti) => {
-      if (Array.isArray(grp?.words)) {
-        grp.words.forEach((w, wi) => {
-          const miss = ['word', 'meta', 'sourceTag', 'family', 'ex', 'exZh'].filter(k => !w?.[k]);
-          if (miss.length) {
-            issues.push(`vocab[${ti}].words[${wi}] (${w?.word || w?.w || '?'}) 缺少 ${miss.join('/')}`);
-          } else if (!String(w.ex).includes('<mark>')) {
-            issues.push(`vocab[${ti}].words[${wi}] (${w.word}) ex 缺少 <mark>`);
-          }
-        });
-      }
-      if (Array.isArray(grp?.pitfalls)) {
-        grp.pitfalls.forEach((p, pi) => {
-          if (typeof p !== 'string') {
-            issues.push(`vocab[${ti}].pitfalls[${pi}] 須為字串（物件會顯示 [object Object]）`);
-          }
-        });
-      }
-      if (Array.isArray(grp?.nuances)) {
-        grp.nuances.forEach((n, ni) => {
-          if (typeof n !== 'string') {
-            issues.push(`vocab[${ti}].nuances[${ni}] 須為字串（物件會顯示 [object Object]）`);
-          }
-        });
-      }
-    });
+function resolvePackFile(meta) {
+  const candidates = [];
+  if (meta.isWeekend) {
+    if (meta.seq > 1) candidates.push(`${meta.date}-weekend-${meta.seq}.json`);
+    candidates.push(`${meta.date}-weekend.json`);
+  } else {
+    if (meta.seq > 1) candidates.push(`${meta.date}-${meta.seq}.json`);
+    candidates.push(`${meta.date}.json`);
   }
-  const reading = data?.reading;
-  if (Array.isArray(reading)) {
-    reading.forEach((r, ri) => {
-      if (r?.prompt !== undefined && r?.prompt !== null) {
-        if (typeof r.prompt !== 'object' || Array.isArray(r.prompt)) {
-          issues.push(`reading[${ri}].prompt 須為物件 { question, starter, dailySample, examSample, avoid }`);
-        } else if (!r.prompt.question || !r.prompt.dailySample || !r.prompt.examSample) {
-          issues.push(`reading[${ri}].prompt 缺少 question/dailySample/examSample`);
-        }
-      }
-    });
+  for (const name of candidates) {
+    const full = path.join(PACKS_DIR, name);
+    if (fs.existsSync(full)) return full;
   }
-  const grammar = data?.grammar;
-  if (Array.isArray(grammar)) {
-    const isWk = /weekend/i.test(baseName) || Boolean(data?.isWeekend);
-    if (isWk && grammar.length < 2) {
-      issues.push(`週末讀寫講義 grammar 僅有 ${grammar.length} 個節點（建議至少收齊 W_READ + W_LISTEN 目標文法共 2–3 個）`);
-    }
-    grammar.forEach((g, gi) => {
-      if (Array.isArray(g?.extraExamples)) {
-        g.extraExamples.forEach((ex, ei) => {
-          if (!ex || typeof ex !== 'object' || !ex.en || !ex.zh || !String(ex.en).includes('<mark>')) {
-            issues.push(`grammar[${gi}] (${g?.code || '?'}) extraExamples[${ei}] 須為物件含 en(<mark>)/zh`);
-          }
-        });
-      }
-    });
-  }
-  if (issues.length) {
-    console.warn(`[SCHEMA WARN] ${baseName}.json:\n  - ${issues.join('\n  - ')}`);
-  }
-  return issues;
+  return null;
 }
 
-function validateSpeakingSchema(baseName, data) {
-  const issues = [];
-  const rules = data?.pronunciationLab?.rules;
-  if (Array.isArray(rules)) {
-    rules.forEach((r, i) => {
-      if (!r || !r.name || !r.explanation || !r.example) {
-        issues.push(`pronunciationLab.rules[${i}] 缺少 name/explanation/example（易變空白）`);
-      }
-    });
-  }
-  const radar = data?.accentRadar;
-  if (Array.isArray(radar)) {
-    radar.forEach((item, i) => {
-      const hasArr = Array.isArray(item?.accents) && item.accents.length > 0;
-      const hasFlat = ['us', 'uk', 'au', 'nz', 'ie'].some(k => Boolean(item?.[k]));
-      if (!hasArr && !hasFlat) {
-        issues.push(`accentRadar[${i}] 的 accents 須為陣列 [{ code, label, note }] 或頂層 us/uk/au/nz/ie`);
-      }
-    });
-  }
-  const app = data?.appendix || {};
-  if (Array.isArray(app.quickDrills)) {
-    app.quickDrills.forEach((q, i) => {
-      if (!q || typeof q !== 'object' || !q.zh || !q.en) {
-        issues.push(`appendix.quickDrills[${i}] 須為物件 { zh, en, hint? }`);
-      }
-    });
-  }
-  if (Array.isArray(app.rapidReplies)) {
-    app.rapidReplies.forEach((r, i) => {
-      if (!r || typeof r !== 'object' || !r.prompt_en || !r.reply_en) {
-        issues.push(`appendix.rapidReplies[${i}] 缺少 prompt_en 或 reply_en`);
-      }
-    });
-  }
-  if (Array.isArray(app.qaBank)) {
-    app.qaBank.forEach((q, i) => {
-      if (!q || typeof q !== 'object' || !q.question || !q.dailySample || !q.examSample) {
-        issues.push(`appendix.qaBank[${i}] 缺少 question/dailySample/examSample`);
-      }
-    });
-  }
-  if (app.ieltsNotes && !Array.isArray(app.ieltsNotes) && typeof app.ieltsNotes !== 'string') {
-    issues.push('appendix.ieltsNotes 須為字串陣列（物件會被 JSON.stringify 印出）');
-  }
-  if (issues.length) {
-    console.warn(`[SCHEMA WARN] ${baseName}.json:\n  - ${issues.join('\n  - ')}`);
-  }
-  return issues;
+function selectIncrementalTargets(items, scanAll) {
+  if (scanAll) return items;
+  // O(1) incremental scan: recent 3 unique dates (or at least 2 most recently modified files)
+  const uniqueDates = [...new Set(items.map(i => i.date).filter(Boolean))].sort().reverse().slice(0, 3);
+  const dateSet = new Set(uniqueDates);
+  const byDate = items.filter(i => dateSet.has(i.date));
+  if (byDate.length >= 2) return byDate;
+  return items.slice(0, 2);
 }
 
 function main() {
@@ -175,12 +83,11 @@ function main() {
     .sort();
 
   const forceExtract = process.argv.includes('--force');
+  const scanAll = process.argv.includes('--all');
   for (const file of htmlFiles) {
     const baseName = file.replace(/\.html$/i, '');
     const jsonPath = path.join(HANDOUT_DIR, `${baseName}.json`);
-    if (fs.existsSync(jsonPath) && !forceExtract) {
-      continue;
-    }
+    if (fs.existsSync(jsonPath) && !forceExtract) continue;
     const htmlText = fs.readFileSync(path.join(HANDOUT_DIR, file), 'utf8');
     const data = extractEmbeddedJson(htmlText, file);
     if (!data) {
@@ -191,93 +98,16 @@ function main() {
     extractedCount++;
   }
 
-  // Build manifest from ALL .json files (except manifest.json) so newly generated pure JSON handouts are auto-indexed too
   const jsonFiles = fs.readdirSync(HANDOUT_DIR)
     .filter(f => f.endsWith('.json') && f !== 'manifest.json')
     .sort()
     .reverse();
 
   const items = [];
-  let schemaIssueCount = 0;
   for (const jf of jsonFiles) {
     const baseName = jf.replace(/\.json$/i, '');
     const data = JSON.parse(fs.readFileSync(path.join(HANDOUT_DIR, jf), 'utf8'));
-    const meta = inferMeta(baseName, data);
-    if (meta.kind === 'speaking') {
-      schemaIssueCount += validateSpeakingSchema(baseName, data).length;
-    } else if (meta.kind === 'rw') {
-      schemaIssueCount += validateRwSchema(baseName, data).length;
-    }
-    items.push(meta);
-  }
-
-  // Run deterministic QA + local plugins (harper-cli + nltk WordNet if installed) on the 2 most recently modified handouts
-  const sortedForQa = [...items].sort((a, b) => {
-    const mtimeA = fs.statSync(path.join(HANDOUT_DIR, a.file)).mtimeMs;
-    const mtimeB = fs.statSync(path.join(HANDOUT_DIR, b.file)).mtimeMs;
-    if (mtimeB !== mtimeA) return mtimeB - mtimeA;
-    return a.date !== b.date ? b.date.localeCompare(a.date) : b.id.localeCompare(a.id);
-  });
-  const latestTargets = sortedForQa.slice(0, 2);
-  let qaIssueCount = 0;
-  for (const tgt of latestTargets) {
-    try {
-      const qaData = JSON.parse(fs.readFileSync(path.join(HANDOUT_DIR, tgt.file), 'utf8'));
-      const rep = auditHandoutData(qaData, { withPlugins: true });
-      if (rep.summary.totalIssues > 0) {
-        qaIssueCount += rep.summary.totalIssues;
-        console.warn(`[QA REPORT] ${tgt.file}: ${rep.summary.errors} error(s), ${rep.summary.warnings} warning(s)`);
-        for (const iss of rep.issues.slice(0, 8)) {
-          console.warn(`  - [${iss.rule}] ${iss.path}: ${iss.message}`);
-        }
-      } else {
-        console.log(`[QA OK] ${tgt.file}: 0 issues`);
-      }
-
-      // Source-pack ↔ handout completeness reconciliation
-      const compWarns = [];
-      const packName = tgt.isWeekend ? `${tgt.date}-weekend.json` : `${tgt.date}.json`;
-      const packFile = path.join(ROOT, 'data', 'packs', packName);
-      if (fs.existsSync(packFile)) {
-        const packData = JSON.parse(fs.readFileSync(packFile, 'utf8'));
-        if (tgt.kind === 'rw') {
-          const vocabCnt = (qaData.vocab || []).reduce((a, g) => a + (g?.words?.length || 0), 0);
-          if (vocabCnt < 5) compWarns.push(`單字數偏少 (${vocabCnt} < 5)`);
-          const xrayCnt = (qaData.reading || []).reduce((a, r) => a + (r?.xray?.length || 0), 0);
-          const minXray = tgt.isWeekend ? 3 : 2;
-          if (xrayCnt < minXray) compWarns.push(`重型 X-Ray 句數偏少 (${xrayCnt} < ${minXray})`);
-          const blobQs = Object.entries(packData._idbBlobs || {})
-            .filter(([k]) => k.includes('hist_reading'))
-            .reduce((a, [, v]) => a + (v?.questions?.length || 0), 0);
-          const histQs = (packData.recentHistory?.reading || []).reduce((a, r) => a + (r?.data?.questions?.length || 0), 0);
-          const packRQs = blobQs || histQs;
-          const handoutRQs = (qaData.appendix?.reading || []).reduce((a, r) => a + (r?.items?.length || 0), 0);
-          if (packRQs > 0 && handoutRQs < packRQs) compWarns.push(`附錄閱讀題漏收 (${handoutRQs}/${packRQs})`);
-        } else if (tgt.kind === 'speaking') {
-          const packLQs = (packData.recentHistory?.listening || []).reduce((a, l) => {
-            const d = l?.data || {};
-            if (Array.isArray(d.sets)) return a + d.sets.reduce((s, st) => s + (st?.questions?.length || 0), 0);
-            return a + (d.toeic_questions?.length || 0);
-          }, 0);
-          const handoutLQs = (qaData.appendix?.listeningQuiz || []).length;
-          if (packLQs > 0 && handoutLQs < packLQs) compWarns.push(`附錄聽力題漏收 (${handoutLQs}/${packLQs})`);
-        }
-      }
-      if (compWarns.length) {
-        console.warn(`[COMPLETENESS WARN] ${tgt.file}: ${compWarns.join(' | ')}`);
-      }
-    } catch {}
-  }
-
-  // Auto-generate one-paste cross-model review packet (evals/review_latest.md)
-  if (latestTargets.length > 0) {
-    try {
-      const reviewOut = path.join(ROOT, 'evals', 'review_latest.md');
-      fs.mkdirSync(path.dirname(reviewOut), { recursive: true });
-      const md = buildReviewBundle(latestTargets.map(t => path.join(HANDOUT_DIR, t.file)));
-      fs.writeFileSync(reviewOut, md, 'utf8');
-      console.log(`[REVIEW PACKET] Ready to paste -> ${reviewOut}`);
-    } catch {}
+    items.push(inferMeta(baseName, data));
   }
 
   // Sort newest date first, then rw before speaking, then filename
@@ -287,6 +117,57 @@ function main() {
     return a.id.localeCompare(b.id);
   });
 
+  // Incremental QA gate on recent 3 dates (or --all) via unified linguistic_gate.mjs
+  const qaTargets = selectIncrementalTargets(items, scanAll);
+  const latestModified = [...items].sort((a, b) => {
+    const mA = fs.statSync(path.join(HANDOUT_DIR, a.file)).mtimeMs;
+    const mB = fs.statSync(path.join(HANDOUT_DIR, b.file)).mtimeMs;
+    return mB !== mA ? mB - mA : b.id.localeCompare(a.id);
+  }).slice(0, 2);
+
+  let totalHardFails = 0;
+  let totalWarns = 0;
+  for (const tgt of qaTargets) {
+    const absPath = path.join(HANDOUT_DIR, tgt.file);
+    try {
+      const qaData = JSON.parse(fs.readFileSync(absPath, 'utf8'));
+      const packPath = resolvePackFile(tgt);
+      const packData = packPath ? JSON.parse(fs.readFileSync(packPath, 'utf8')) : null;
+      const rep = runLinguisticGate(qaData, {
+        filePath: absPath,
+        type: tgt.kind,
+        isWeekend: tgt.isWeekend,
+        packData,
+        withPlugins: latestModified.some(m => m.id === tgt.id)
+      });
+      totalHardFails += rep.hardFails.length;
+      totalWarns += rep.warnings.length;
+      if (rep.summary.totalIssues > 0) {
+        console.warn(`[QA REPORT] ${tgt.file}: ${rep.summary.errors} hard fail(s), ${rep.summary.warnings} warning(s)`);
+        for (const iss of rep.issues.slice(0, 8)) {
+          console.warn(`  - [${iss.severity === 'error' ? 'HARD:' : 'WARN:'}${iss.rule}] ${iss.path}: ${iss.message}`);
+        }
+      } else {
+        console.log(`[QA OK] ${tgt.file}: 0 issues`);
+      }
+    } catch (err) {
+      console.error(`[QA ERROR] ${tgt.file}: ${err.message}`);
+    }
+  }
+
+  // Auto-generate one-paste cross-model review packet (evals/review_latest.md)
+  if (latestModified.length > 0) {
+    try {
+      const reviewOut = path.join(ROOT, 'evals', 'review_latest.md');
+      fs.mkdirSync(path.dirname(reviewOut), { recursive: true });
+      const md = buildReviewBundle(latestModified.map(t => path.join(HANDOUT_DIR, t.file)));
+      fs.writeFileSync(reviewOut, md, 'utf8');
+      console.log(`[REVIEW PACKET] Ready to paste -> ${reviewOut}`);
+    } catch (err) {
+      console.warn(`[REVIEW PACKET WARN] Could not write evals/review_latest.md: ${err.message}`);
+    }
+  }
+
   const manifest = {
     version: 1,
     updatedAt: new Date().toISOString(),
@@ -294,7 +175,7 @@ function main() {
     items
   };
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  console.log(`Extracted ${extractedCount} JSON file(s). Indexed ${items.length} handout(s) -> ${MANIFEST_PATH}${schemaIssueCount ? ` (${schemaIssueCount} schema warning(s))` : ''}`);
+  console.log(`Extracted ${extractedCount} JSON file(s). Indexed ${items.length} handout(s) -> ${MANIFEST_PATH} (QA scanned ${qaTargets.length}: ${totalHardFails} hard, ${totalWarns} warn)`);
 }
 
 main();

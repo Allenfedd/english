@@ -1,22 +1,30 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import {
+  SHARED_MATRIX,
+  parseUtcDateMs,
+  inferTopicCategory,
+  getAllowedEndingsForTension,
+  getAllowedEndingsForConflict,
+  buildCooledCategories,
+  buildRecentTabooHooks,
+  pickWeighted,
+  pickDailyTopicSlot,
+  collectSlidingAvoidWords
+} from './lib/lottery_matrix.mjs';
+import {
+  buildPromptMarkdown as _buildPromptMarkdown,
+  buildWeekendPromptMarkdown
+} from './lib/prompt_renderer.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LEDGER_PATH = path.join(ROOT, 'scripts', 'cooling_ledger.json');
-const MANIFEST_PATH = path.join(ROOT, 'data', 'manifest.json');
 const PACKS_DIR = path.join(ROOT, 'data', 'packs');
+const GRAMMAR_CANON_PATH = path.join(ROOT, 'data', 'grammar_canon.json');
 const SEED_OUT_PATH = path.join(ROOT, 'scripts', 'today_seed.json');
 const PROMPT_OUT_PATH = path.join(ROOT, 'scripts', 'today_prompt.md');
-
-const SHARED_MATRIX = (() => {
-  const code = fs.readFileSync(path.join(ROOT, 'js', 'shared_matrix.js'), 'utf8');
-  const sandbox = { module: { exports: {} }, exports: {} };
-  vm.runInNewContext(code, sandbox);
-  return sandbox.DT_SHARED_MATRIX || sandbox.module.exports || {};
-})();
 
 export const LEVEL_PROFILES = (() => {
   try {
@@ -36,42 +44,15 @@ export function normalizeKey(str) {
     .replace(/\s+/g, ' ');
 }
 
-const SYNTAX_GRAMMAR_NODES = [
-  { id: 'G01', title: '五大基本骨架與受詞補語', level: 'Lv.1' },
-  { id: 'G02', title: '基礎時態與進行式畫面感', level: 'Lv.1' },
-  { id: 'G03', title: '完成式時間軸 (have/had + p.p.)', level: 'Lv.1' },
-  { id: 'G04', title: '主動 vs. 被動語態與焦點轉換', level: 'Lv.1' },
-  { id: 'G05', title: '基本關係子句 (who / which / that)', level: 'Lv.1' },
-  { id: 'G06', title: '名詞子句 (that / what / whether)', level: 'Lv.1' },
-  { id: 'G07', title: '不定詞 (to V) vs. 動名詞 (V-ing)', level: 'Lv.1' },
-  { id: 'G08', title: '情態助動詞與語氣分寸', level: 'Lv.1' },
-  { id: 'G09', title: '詞性位置秒判（名／動／形／副）', level: 'Lv.2' },
-  { id: 'G10', title: '長修飾語下的主詞動詞一致', level: 'Lv.2' },
-  { id: 'G11', title: '介係詞 vs. 連接詞陷阱', level: 'Lv.2' },
-  { id: 'G12', title: '讓步與對比結構 (While / Whereas)', level: 'Lv.2' },
-  { id: 'G13', title: '條件句與要求／建議假設語氣', level: 'Lv.2' },
-  { id: 'G14', title: '比較級、倍數與程度修飾', level: 'Lv.2' },
-  { id: 'G15', title: '分詞形容詞與使役動詞', level: 'Lv.2' },
-  { id: 'G16', title: '平行結構與對等連接詞', level: 'Lv.2' },
-  { id: 'G17', title: '動名詞片語當主詞與名詞化', level: 'Lv.3' },
-  { id: 'G18', title: '分詞構句、獨立結構與 with 附帶狀況', level: 'Lv.3' },
-  { id: 'G19', title: '非真實假設與遺憾語氣', level: 'Lv.3' },
-  { id: 'G20', title: '學術與職場委婉語氣 (Hedging)', level: 'Lv.3' },
-  { id: 'G21', title: '強調句與修辭焦點', level: 'Lv.3' },
-  { id: 'G22', title: '否定副詞與強調倒裝', level: 'Lv.3' },
-  { id: 'G23', title: '進階關係詞與長句銜接', level: 'Lv.3' },
-  { id: 'G24', title: '口語自然省略與話語標記', level: 'Lv.3' },
-  { id: 'G25', title: '間接引語與時態一致', level: 'Lv.2' },
-  { id: 'G26', title: '同位語與同位語子句', level: 'Lv.3' },
-  { id: 'G27', title: '插入語與語氣限定', level: 'Lv.3' }
-];
-const MICRO_TRAP_NODES = [
-  { id: 'M01', title: '冠詞與名詞可數性', level: 'Micro' },
-  { id: 'M02', title: '代名詞指代與一致性', level: 'Micro' },
-  { id: 'M03', title: '介係詞語意與固定搭配', level: 'Micro' }
-];
-const GRAMMAR_NODES = SYNTAX_GRAMMAR_NODES; // 例行句型輪抽只抽 G01–G27
-const ALL_GRAMMAR_NODES = [...SYNTAX_GRAMMAR_NODES, ...MICRO_TRAP_NODES];
+const ALL_GRAMMAR_NODES = (() => {
+  const canon = JSON.parse(fs.readFileSync(GRAMMAR_CANON_PATH, 'utf8'));
+  return (canon.nodes || []).map(n => ({
+    id: n.id,
+    title: n.title,
+    level: n.track === 'micro' ? 'Micro' : `Lv.${n.level}`
+  }));
+})();
+const GRAMMAR_NODES = ALL_GRAMMAR_NODES.filter(n => n.id.startsWith('G'));
 
 const ACCENT_PAIRS = SHARED_MATRIX.ACCENT_CULTURE_PAIRS || [];
 const REGIONAL_IDIOM_POOLS = SHARED_MATRIX.REGIONAL_EXPR_BANK || {};
@@ -81,16 +62,16 @@ const NAME_POOL = SHARED_MATRIX.NAME_POOL || [];
 const TEMPERAMENT_PAIRS = SHARED_MATRIX.TEMPERAMENT_PAIRS || [];
 const PERSONA_ARCHETYPES = SHARED_MATRIX.PERSONA_ARCHETYPES || {};
 const SCENARIO_FRAMES = SHARED_MATRIX.SCENARIO_FRAMES || [];
-const TOPIC_CATEGORIES = SHARED_MATRIX.TOPIC_CATEGORIES || {};
 const MODULE_CATEGORY_POOLS = SHARED_MATRIX.MODULE_CATEGORY_POOLS || {};
-const SHARPNESS_ANCHORS = SHARED_MATRIX.SHARPNESS_ANCHORS || [];
-export const {
+
+export {
   parseUtcDateMs, inferTopicCategory, getAllowedEndingsForTension, getAllowedEndingsForConflict,
-  buildCooledCategories, buildRecentTabooHooks, pickWeighted, pickDailyTopicSlot
-} = SHARED_MATRIX;
+  buildCooledCategories, buildRecentTabooHooks, pickWeighted, pickDailyTopicSlot,
+  collectSlidingAvoidWords, buildWeekendPromptMarkdown
+};
 
 function getCultureCue(locale) {
-  if (Math.random() > 0.35) return ''; // ~35% subtle cue, ~65% let persona lead naturally
+  if (Math.random() > 0.35) return '';
   const pool = CULTURE_HABITS[locale] || CULTURE_HABITS['en-US'] || [];
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : '';
 }
@@ -166,24 +147,9 @@ function readJsonSafe(filePath, fallback) {
 }
 
 export const WAVE_MATRIX = {
-  1: [
-    { r1: 'B1', r2: 'B2' },
-    { r1: 'B1', r2: 'B2' },
-    { r1: 'B1', r2: 'B2+' },
-    { r1: 'B2', r2: 'B2' }
-  ],
-  2: [
-    { r1: 'B1', r2: 'B2' },
-    { r1: 'B2', r2: 'C1' },
-    { r1: 'B1', r2: 'B2+' },
-    { r1: 'B2', r2: 'C1' }
-  ],
-  3: [
-    { r1: 'B2', r2: 'B2+' },
-    { r1: 'B2', r2: 'C1' },
-    { r1: 'B2', r2: 'B2+' },
-    { r1: 'B2+', r2: 'C1' }
-  ]
+  1: [{ r1: 'B1', r2: 'B2' }, { r1: 'B1', r2: 'B2' }, { r1: 'B1', r2: 'B2+' }, { r1: 'B2', r2: 'B2' }],
+  2: [{ r1: 'B1', r2: 'B2' }, { r1: 'B2', r2: 'C1' }, { r1: 'B1', r2: 'B2+' }, { r1: 'B2', r2: 'C1' }],
+  3: [{ r1: 'B2', r2: 'B2+' }, { r1: 'B2', r2: 'C1' }, { r1: 'B2', r2: 'B2+' }, { r1: 'B2+', r2: 'C1' }]
 };
 
 export function getWaveLevelsForUnit(tier = 1, unitIdx = 0) {
@@ -223,13 +189,7 @@ export function assignReviewWordsByRegister(reviewWords = [], wordRegisters = {}
       }
       return Array.from(new Set(out));
     };
-    return {
-      R1: pickSeq(0, 2),
-      R2: pickSeq(2, 2),
-      L1: pickSeq(4, 1),
-      L2: pickSeq(5, 1),
-      D1: pickSeq(6, 1)
-    };
+    return { R1: pickSeq(0, 2), R2: pickSeq(2, 2), L1: pickSeq(4, 1), L2: pickSeq(5, 1), D1: pickSeq(6, 1) };
   }
 
   const caps = { R1: 2, R2: 2, L1: 1, L2: 1, D1: 1 };
@@ -242,9 +202,7 @@ export function assignReviewWordsByRegister(reviewWords = [], wordRegisters = {}
     const reg = regMap[normalizeKey(w)] || '通用';
     const order = routeOrder[reg] || routeOrder['通用'];
     const targetSlot = order.find(sl => slotRw[sl].length < caps[sl]);
-    if (targetSlot && !slotRw[targetSlot].includes(w)) {
-      slotRw[targetSlot].push(w);
-    }
+    if (targetSlot && !slotRw[targetSlot].includes(w)) slotRw[targetSlot].push(w);
   }
   return slotRw;
 }
@@ -253,8 +211,7 @@ export function ingestStatePayloadIntoLedger(ledger, payload) {
   if (!payload || typeof payload !== 'object') return false;
   const keySet = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
   if (!ledger.wordRegisters || typeof ledger.wordRegisters !== 'object') ledger.wordRegisters = {};
-  const extraKeys = Array.isArray(payload.extraNormKeys) ? payload.extraNormKeys : [];
-  extraKeys.forEach(raw => {
+  (Array.isArray(payload.extraNormKeys) ? payload.extraNormKeys : []).forEach(raw => {
     const k = normalizeKey(raw);
     if (k) keySet.add(k);
   });
@@ -263,31 +220,17 @@ export function ingestStatePayloadIntoLedger(ledger, payload) {
       const k = normalizeKey(w?.normKey || w?.word || '');
       if (k) {
         keySet.add(k);
-        if (w?.register && ['口語', '通用', '正式'].includes(w.register)) {
-          ledger.wordRegisters[k] = w.register;
-        }
+        if (w?.register && ['口語', '通用', '正式'].includes(w.register)) ledger.wordRegisters[k] = w.register;
       }
     });
   }
   ledger.normKeys = Array.from(keySet);
-  if (payload.grammarMapState && typeof payload.grammarMapState === 'object') {
-    ledger.grammarMapState = payload.grammarMapState;
-  }
-  if (payload.grammarStats && typeof payload.grammarStats === 'object') {
-    ledger.grammarStats = payload.grammarStats;
-  }
-  if (Array.isArray(payload.targetErrors)) {
-    ledger.targetErrors = payload.targetErrors.slice(0, 6);
-  }
-  if (Array.isArray(payload.dueChunks)) {
-    ledger.dueChunks = payload.dueChunks.slice(0, 8);
-  }
-  if (Array.isArray(payload.inputThemes)) {
-    ledger.inputThemes = payload.inputThemes.slice(0, 3);
-  }
-  if ([1, 2, 3].includes(Number(payload.difficultyTier))) {
-    ledger.difficultyTier = Number(payload.difficultyTier);
-  }
+  if (payload.grammarMapState && typeof payload.grammarMapState === 'object') ledger.grammarMapState = payload.grammarMapState;
+  if (payload.grammarStats && typeof payload.grammarStats === 'object') ledger.grammarStats = payload.grammarStats;
+  if (Array.isArray(payload.targetErrors)) ledger.targetErrors = payload.targetErrors.slice(0, 6);
+  if (Array.isArray(payload.dueChunks)) ledger.dueChunks = payload.dueChunks.slice(0, 8);
+  if (Array.isArray(payload.inputThemes)) ledger.inputThemes = payload.inputThemes.slice(0, 3);
+  if ([1, 2, 3].includes(Number(payload.difficultyTier))) ledger.difficultyTier = Number(payload.difficultyTier);
   if (payload.strategyWeek && typeof payload.strategyWeek === 'object' && payload.strategyWeek.card_id) {
     ledger.strategyWeek = {
       card_id: String(payload.strategyWeek.card_id).trim(),
@@ -311,11 +254,7 @@ export function decideStrategyFlashDay(ledger, todayStr) {
   });
   if (recent7.includes(todayStr)) return true;
   if (recent7.length >= 2) return false;
-  const tooClose = recent7.some(d => {
-    const ms = Date.parse(`${String(d).slice(0, 10)}T12:00:00Z`);
-    return Math.abs(Math.floor((todayMs - ms) / 86400000)) < 2;
-  });
-  return !tooClose;
+  return !recent7.some(d => Math.abs(Math.floor((todayMs - Date.parse(`${String(d).slice(0, 10)}T12:00:00Z`)) / 86400000)) < 2);
 }
 
 export function ingestBackupIntoLedger(ledger, backupPath) {
@@ -346,6 +285,10 @@ export function ingestBackupIntoLedger(ledger, backupPath) {
       ledger.recentHistory[mod] = merged.slice(0, 60);
     });
   }
+}
+
+export function buildPromptMarkdown(seed) {
+  return _buildPromptMarkdown(seed, { LEVEL_PROFILES, assignReviewWordsByRegister });
 }
 
 function main() {
@@ -380,7 +323,6 @@ function main() {
     }
   }
 
-  // Also scan existing data/packs/*.json for absolute normKey dedup & register map
   const normKeySet = new Set((ledger.normKeys || []).map(normalizeKey).filter(Boolean));
   const wordRegisterMap = { ...(ledger.wordRegisters || {}) };
   if (fs.existsSync(PACKS_DIR)) {
@@ -392,16 +334,13 @@ function main() {
         const k = normalizeKey(w?.normKey || w?.word || '');
         if (k) {
           normKeySet.add(k);
-          if (w?.register && ['口語', '通用', '正式'].includes(w.register)) {
-            wordRegisterMap[k] = w.register;
-          }
+          if (w?.register && ['口語', '通用', '正式'].includes(w.register)) wordRegisterMap[k] = w.register;
         }
       });
     }
   }
   ledger.wordRegisters = wordRegisterMap;
 
-  // Grammar priority & rolling 4-unit plannedQueue
   const mapState = ledger.grammarMapState || {};
   const blindNodes = GRAMMAR_NODES.filter(n => mapState[n.id]?.blindspot);
   const unseenNodes = GRAMMAR_NODES.filter(n => !mapState[n.id] || mapState[n.id].status === 'unseen');
@@ -423,24 +362,8 @@ function main() {
   const pairSlot = (customTopic && (pairRaw === 'L1' || pairRaw === 'L2')) ? pairRaw : '';
   const today = new Date().toISOString().slice(0, 10);
 
-  const buildReviewWords = (pool, dueChunks, count = 7) => {
-    const out = [];
-    const seen = new Set();
-    for (const c of (dueChunks || [])) {
-      const k = normalizeKey(c);
-      if (k && !seen.has(k)) { seen.add(k); out.push(c); }
-      if (out.length >= Math.min(4, count)) break;
-    }
-    const candidates = pool.filter(w => !seen.has(w));
-    for (const w of pickRandom(candidates, Math.max(0, count - out.length))) {
-      out.push(w);
-    }
-    return out.slice(0, count);
-  };
-
   if (!Array.isArray(ledger.plannedQueue)) ledger.plannedQueue = [];
   if (!isWeekend) {
-    const recentWords = Array.from(normKeySet);
     if (ledger.plannedQueue.length === 0) {
       const domainsCycle = pickRandom(['slang', 'workplace', 'culture'], 3);
       for (let q = 0; q < 4; q++) {
@@ -454,30 +377,21 @@ function main() {
         ledger.plannedQueue.push({
           unitId: `u_${today.replace(/-/g, '')}_${q + 1}`,
           unitIdx: q,
-          r1Level: wave.r1,
-          r2Level: wave.r2,
-          l1Level: adLv.l1,
-          l2Level: adLv.l2,
-          d1Level: adLv.d1,
+          r1Level: wave.r1, r2Level: wave.r2,
+          l1Level: adLv.l1, l2Level: adLv.l2, d1Level: adLv.d1,
           grammarIds: qGrammar,
           dramaDomain: domainsCycle[q % domainsCycle.length],
-          l1AccentId: l1a.id,
-          l2AccentId: l2a.id,
-          dramaAccentId: da.id,
-          recycleWords: buildReviewWords(recentWords, ledger.dueChunks || [], 7)
+          l1AccentId: l1a.id, l2AccentId: l2a.id, dramaAccentId: da.id
         });
       }
     }
-    // Blindspot & targetErrors priority jump-the-line + dynamic dueChunks refresh on front unit
     const currentUnit = ledger.plannedQueue[0];
     if (currentUnit) {
       const errGids = (ledger.targetErrors || []).map(e => e.grammar_id).filter(Boolean);
       const blindIds = blindNodes.map(n => n.id);
       if (errGids.length || blindIds.length) {
-        const merged = Array.from(new Set([...errGids, ...blindIds, ...(currentUnit.grammarIds || [])]));
-        currentUnit.grammarIds = merged.slice(0, 4);
+        currentUnit.grammarIds = Array.from(new Set([...errGids, ...blindIds, ...(currentUnit.grammarIds || [])])).slice(0, 4);
       }
-      currentUnit.recycleWords = buildReviewWords(recentWords, ledger.dueChunks || [], 7);
     }
     ledger.lastUpdated = new Date().toISOString();
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
@@ -497,8 +411,7 @@ function main() {
   const recentIdioms = new Set();
   const recentTitles = { reading: [], listening: [], drama: [] };
   ['reading', 'listening', 'drama'].forEach(mod => {
-    const list = (ledger.recentHistory?.[mod] || []).slice(0, 8);
-    list.forEach(item => {
+    (ledger.recentHistory?.[mod] || []).slice(0, 8).forEach(item => {
       if (item?.topic) recentTitles[mod].push(item.topic);
       if (item?.persona_dynamic) recentPersonas.add(item.persona_dynamic);
       if (item?.setting_city) recentCities.add(item.setting_city);
@@ -508,9 +421,7 @@ function main() {
   });
 
   const freshNames = NAME_POOL.filter(n => !recentAllChars.has(n));
-  const namePoolToUse = freshNames.length >= 8 ? freshNames : NAME_POOL;
-  const names = pickRandom(namePoolToUse, 8);
-
+  const names = pickRandom(freshNames.length >= 8 ? freshNames : NAME_POOL, 8);
   const dramaDomain = (activeUnit && activeUnit.dramaDomain) || pickRandom(['slang', 'workplace', 'culture'], 1)[0];
   const usedPersonas = new Set(recentPersonas);
 
@@ -522,11 +433,7 @@ function main() {
   const getIdiomsForLocales = (locales) => {
     const pool = Array.from(new Set(locales)).flatMap(loc => (REGIONAL_IDIOM_POOLS[loc] || []).map(expr => ({ raw: expr, label: `${expr} (${loc})` })));
     const fresh = pool.filter(item => !recentIdioms.has(item.raw));
-    const usePool = fresh.length >= 4 ? fresh : pool;
-    return pickRandom(usePool, 4).map(x => {
-      recentIdioms.add(x.raw);
-      return x.label;
-    });
+    return pickRandom(fresh.length >= 4 ? fresh : pool, 4).map(x => { recentIdioms.add(x.raw); return x.label; });
   };
 
   const usedCategoriesToday = new Set();
@@ -547,19 +454,14 @@ function main() {
     const listenRoll = Math.random();
     const listenType = listenRoll < 0.34 ? 'ielts_monologue' : (listenRoll < 0.67 ? 'ielts_long' : 'toeic_sets');
     const weekendNews = Math.random() < 0.35;
-    // Disabled mandatory weekend spiral review word injection so long passages/lectures stay natural;
-    // vocabulary review is handled by DTChunkSRS & vocab cards instead.
-    const weekReviewWords = [];
     const wrSlot = drawSlot('reading', 'R2_IELTS', { manualTopic: customTopic });
     const wlSlot = drawSlot('listening', 'L1_TOEIC', { manualTopic: customTopic });
     const wlPersona = pickCombinatorialPersona('workplace', usedPersonas, customTopic ? '' : wlSlot.topicCategory);
     const wlResolved = resolveAccentAndCity(listen1BaseAccent, wlPersona.sameRegion, recentCities);
     const weekendSeed = {
-      mode: 'weekend',
-      date: today,
-      difficultyTier,
+      mode: 'weekend', date: today, difficultyTier,
       ...(customTopic ? { customTopic } : {}),
-      weekReviewWords,
+      weekReviewWords: [],
       targetErrors: (ledger.targetErrors || []).slice(0, 4),
       strategyWeek: ledger.strategyWeek || {
         card_id: readType === 'ielts_long' ? 'I-R-01' : 'T-P7-01',
@@ -590,16 +492,13 @@ function main() {
     fs.writeFileSync(PROMPT_OUT_PATH, buildWeekendPromptMarkdown(weekendSeed));
     console.log(`Generated WEEKEND seed for ${today} (Tier ${difficultyTier}) -> ${SEED_OUT_PATH}`);
     console.log(`Generated WEEKEND prompt -> ${PROMPT_OUT_PATH}`);
-    console.log(`Weekend Reading: ${readType} (${wkLevels.reading}) | Weekend Listening: ${listenType} (${wkLevels.listening})`);
     return;
   }
 
-  // Random news lottery: ~30% chance one reading slot uses recent 7-14 day real-world news
   const newsRoll = Math.random();
   const r1UseNews = customTopic ? false : newsRoll < 0.15;
   const r2UseNews = customTopic2 ? false : (newsRoll >= 0.15 && newsRoll < 0.30);
 
-  // Draw categories FIRST, then match category-compatible personas and accents
   const r1S = drawSlot('reading', 'R1_DAILY', { manualTopic: customTopic });
   const r2S = drawSlot('reading', 'R2_IELTS', { manualTopic: customTopic2 });
   const l1S = drawSlot('listening', 'L1_TOEIC', { manualTopic: pairSlot === 'L1' ? customTopic : '' });
@@ -627,21 +526,20 @@ function main() {
   const adLvl = activeUnit?.l1Level && activeUnit?.l2Level && activeUnit?.d1Level
     ? { l1: activeUnit.l1Level, l2: activeUnit.l2Level, d1: activeUnit.d1Level }
     : getAudioDramaLevelsForUnit(difficultyTier, activeUnit?.unitIdx ?? 0);
-  // Disabled mandatory daily spiral review word injection so passages/dialogues stay 100% natural;
-  // vocabulary review is handled by DTChunkSRS & vocab cards instead.
-  const reviewWords = [];
+
+  const slidingAvoidWords = collectSlidingAvoidWords(PACKS_DIR, today, Array.from(normKeySet), normalizeKey, { windowDays: 21, maxWords: 100 });
 
   const seed = {
     mode: 'daily', date: today, difficultyTier,
     ...(customTopic ? { customTopic } : {}),
     ...(customTopic2 ? { customTopic2 } : {}),
     ...(pairSlot ? { pairSlot } : {}),
-    reviewWords,
-    wordRegisters: reviewWords.reduce((acc, w) => { const k = normalizeKey(w); if (k && wordRegisterMap[k]) acc[k] = wordRegisterMap[k]; return acc; }, {}),
+    reviewWords: [],
+    wordRegisters: {},
     targetErrors: (ledger.targetErrors || []).slice(0, 4),
     inputThemes: (ledger.inputThemes || []).slice(0, 3),
     recentTabooHooks,
-    plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length, recycleWords: reviewWords } : null,
+    plannedUnit: activeUnit ? { unitId: activeUnit.unitId, queueRemaining: ledger.plannedQueue.length } : null,
     reading: [
       {
         slot: 'R1', track: 'DAILY', level: waveLvl.r1, domain: 'culture',
@@ -698,7 +596,7 @@ function main() {
     strategyWeek: ledger.strategyWeek || { card_id: 'I-R-01', q_type: 'TFNG', weak_traps: [] },
     strategyFlashDay: decideStrategyFlashDay(ledger, today),
     blockedNormKeysCount: normKeySet.size,
-    blockedNormKeysSample: Array.from(normKeySet).slice(-120)
+    blockedNormKeysSample: slidingAvoidWords
   };
 
   if (seed.strategyFlashDay) {
@@ -706,304 +604,12 @@ function main() {
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2));
   }
   fs.writeFileSync(SEED_OUT_PATH, JSON.stringify(seed, null, 2));
-  const promptMd = buildPromptMarkdown(seed);
-  fs.writeFileSync(PROMPT_OUT_PATH, promptMd);
+  fs.writeFileSync(PROMPT_OUT_PATH, buildPromptMarkdown(seed));
   console.log(`Generated seed for ${today} -> ${SEED_OUT_PATH}`);
   console.log(`Generated prompt -> ${PROMPT_OUT_PATH}`);
-  console.log(`Blocked normKeys in ledger: ${normKeySet.size}`);
+  console.log(`Blocked normKeys in ledger: ${normKeySet.size} (21d sliding AVOID_WORDS: ${slidingAvoidWords.length})`);
   console.log(`Grammar targets: ${pickedGrammar.map(g => `${g.id}(${g.title})`).join(', ')}`);
-  console.log(`Drama brief: ${seed.drama.brief}`);
 }
-
-
-function renderTemplate(templateName, vars) {
-  const tplPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'prompts', templateName);
-  let out = fs.readFileSync(tplPath, 'utf8');
-  for (const [k, v] of Object.entries(vars)) {
-    out = out.replaceAll(`{{${k}}}`, () => String(v ?? ''));
-  }
-  const leftover = out.match(/\{\{[A-Z0-9_]+\}\}/g);
-  if (leftover) {
-    throw new Error(`Unresolved template placeholder(s) in ${templateName}: ${leftover.join(', ')}`);
-  }
-  return out;
-}
-
-function buildPromptMarkdown(seed) {
-  const avoidWords = seed.blockedNormKeysSample.length
-    ? seed.blockedNormKeysSample.join(', ')
-    : '(none yet)';
-
-  const FALLBACK_LEVEL_PROFILES = {
-    'A2+': { wordRange: [120, 180], sentenceWordsTarget: [8, 13], register: 'everyday_clear', maxHighValuePhrasalVerbs: 1, allowRegionalSlang: false },
-    B1: { wordRange: [260, 350], sentenceWordsTarget: [12, 18], register: 'general_workplace', maxHighValuePhrasalVerbs: 3, allowRegionalSlang: true },
-    B2: { wordRange: [350, 480], sentenceWordsTarget: [15, 24], register: 'editorial_workplace', maxHighValuePhrasalVerbs: 4, allowRegionalSlang: true },
-    'B2+': { wordRange: [350, 480], sentenceWordsTarget: [16, 25], register: 'editorial_workplace', maxHighValuePhrasalVerbs: 5, allowRegionalSlang: true },
-    C1: { wordRange: [450, 600], sentenceWordsTarget: [17, 26], register: 'academic_nuanced', maxHighValuePhrasalVerbs: 5, allowRegionalSlang: true },
-    C1_PRO: { wordRange: [450, 600], sentenceWordsTarget: [18, 28], register: 'ielts_high_band', maxHighValuePhrasalVerbs: 6, allowRegionalSlang: true }
-  };
-  const resolveLevelSpec = (lvl) => LEVEL_PROFILES[lvl] || FALLBACK_LEVEL_PROFILES[lvl] || FALLBACK_LEVEL_PROFILES.B2;
-
-  // Register-aware pre-assignment of reviewWords across slots: R1(2), R2(2), L1(1), L2(1), D1(1)
-  const rw = Array.isArray(seed.reviewWords) ? seed.reviewWords.filter(Boolean) : [];
-  const slotRw = assignReviewWordsByRegister(rw, seed.wordRegisters || {});
-
-  const readingStyleMap = {
-    DAILY: 'Style: crisp magazine-style feature essay spanning science, history, ecology, urban design, physiology, or cultural paradoxes. Questions: 2-3 engaging comprehension MC questions testing main idea and nuance.',
-    IELTS: 'Style: IELTS Academic/General reading passage with clear argumentative structure. Questions: 3 questions including at least 1 TFNG (TRUE/FALSE/NOT GIVEN) and paraphrase traps.',
-    TOEIC: 'Style: realistic international business memo/announcement/report. Questions: 3 TOEIC Part 7 MC questions testing inference and paraphrase.'
-  };
-
-  const resolveConflictLine = (item) => {
-    if (item?.customTopic || item?.topicCategory === 'custom') return '';
-    const cm = (item?.topicCategory && TOPIC_CATEGORIES[item.topicCategory]) ? TOPIC_CATEGORIES[item.topicCategory] : null;
-    const cat = item?.topicCategory ? `\n- Category: [${item.topicCategory}] ${item.categoryLabelZh || cm?.labelZh || item.topicCategory}` : '';
-    const hDir = (item?.hookDirectionZh || cm?.hookDirectionZh) ? `\n- Hook Direction (括號內例子均視為已用過，僅校準具體度，嚴禁模仿或換皮): ${item.hookDirectionZh || cm.hookDirectionZh}${(item?.bannedClichesZh || cm?.bannedClichesZh || []).length ? ` (Avoid clichés: ${(item.bannedClichesZh || cm.bannedClichesZh).join('、')})` : ''}` : '';
-    const tEng = item?.tensionEngine ? `\n- Tension Engine: [${item.tensionEngine}] ${item.tensionLabelZh || ''} — ${item.tensionRuleZh || ''}` : '';
-    const ev = item?.endingVariant ? `\n- Ending / Resolution Variant: [${item.endingVariant}] ${item.endingLabelZh || ''} — ${item.endingRuleZh || ''}` : '';
-    return `${cat}${hDir}${tEng}${ev}`;
-  };
-
-  const neutralizeRegister = (reg) => {
-    if (reg === 'general_workplace') return 'general_natural';
-    if (reg === 'editorial_workplace') return 'editorial_nonfiction';
-    return reg || 'editorial_nonfiction';
-  };
-
-  const readingPrompts = seed.reading.map((r, idx) => {
-    const lSpec = resolveLevelSpec(r.level);
-    const wordRange = Array.isArray(lSpec.wordRange) ? `${lSpec.wordRange[0]}-${lSpec.wordRange[1]}` : '350-480';
-    const sentRange = Array.isArray(lSpec.sentenceWordsTarget) ? `${lSpec.sentenceWordsTarget[0]}-${lSpec.sentenceWordsTarget[1]}` : '15-24';
-    const styleRule = readingStyleMap[r.track] || readingStyleMap.DAILY;
-    const conflictLine = resolveConflictLine(r);
-    const profileLine = `\n- CEFR Profile (from config.js): avg sentence length ~${sentRange} words · register \`${neutralizeRegister(lSpec.register)}\` · max phrasal verbs ${lSpec.maxHighValuePhrasalVerbs ?? 4}`;
-    const focusBlock = r.customTopic
-      ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${r.customTopic}". Do NOT invent unrelated cities or café dramas.`
-      : '';
-    const newsBlock = r.useNews
-      ? `\n- **NEWS MODE: ON** (Search recent real-world English news from the last 7-14 days; prefer ${r.newsOutletPref}; ground the passage in 5-7 verified facts with date, outlet, and concrete numbers—never invent dates/events).`
-      : '';
-    const assignedRw = slotRw[idx === 0 ? 'R1' : 'R2'] || [];
-    const rwLine = assignedRw.length
-      ? `\n- **Required Spiral Review Words (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
-      : '';
-    return `### ${r.slot} (${r.track} · ${r.level} · **${wordRange} words**)
-- Topic / Angle: ${r.topicAngle}${conflictLine}${focusBlock}${profileLine}
-- Target Grammar Node: ${r.targetGrammar.id} (${r.targetGrammar.title})
-- Avoid Overlapping Recent Titles: ${r.avoidTitles.length ? r.avoidTitles.join(' | ') : '(none)'}${newsBlock}${rwLine}
-- Instruction:
-  Generate a ${r.track} reading passage (${r.level} level, STRICTLY **${wordRange} words**, 3-4 paragraphs).
-  ${styleRule}
-  ${r.useNews ? 'Base the passage on verified recent news facts (last 7-14 days) retrieved via web search.' : `Ground the angle in "${r.topicAngle}"`} and naturally illustrate [${r.targetGrammar.id}] ${r.targetGrammar.title}.`;
-  }).join('\n\n');
-
-  const listeningFormatMap = {
-    TOEIC: 'Format: TOEIC Part 3 dialogue (4 segments, ~60-80 words each) with 3 challenging MC questions testing paraphrase & trap reversal (wrong options must reference details mentioned in the audio that were corrected or rejected).',
-    IELTS: 'Format: IELTS Section 3 academic discussion (5 segments, ~65-90 words each) with bullet-note completion (4 blanks, 1-word answers, with classic IELTS distractor/self-correction traps).',
-    CASUAL: 'Format: Authentic native speaker spoken dialogue (4 natural segments, ~45-55 words each, with 4-5 dictation blanks; let topic_hook, city, and personas decide the physical setting). Put key spoken phrasal verbs / linked chunks into ielts_notes.bullets blanks, linking/idiom/nuance tips in xray_highlights ("trap" for reductions, "signpost" for transitions, "paraphrase" for idioms), and 2-3 MC questions in "toeic_questions" (0-based "answerIndex").'
-  };
-
-  const listeningPrompts = seed.listening.map((l, idx) => {
-    const formatRule = listeningFormatMap[l.track] || listeningFormatMap.CASUAL;
-    const conflictLine = resolveConflictLine(l);
-    const cueParts = [
-      l.cultureCues?.[0] ? `${l.speakers[0]} (${l.cultureCues[0]})` : '',
-      l.cultureCues?.[1] ? `${l.speakers[1]} (${l.cultureCues[1]})` : ''
-    ].filter(Boolean);
-    const cueLine = cueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${cueParts.join(' | ')}` : '';
-    const vibeLine = l.vibe ? `\n- Vibe: ${l.vibe}` : '';
-    const rhythmLine = (Array.isArray(l.rhythmPlan) && l.rhythmPlan.length) ? `\n- Conversational Move Blueprint: ${l.rhythmPlan.join(' | ')}` : '';
-    const assignedRw = slotRw[idx === 0 ? 'L1' : 'L2'] || [];
-    const rwLine = assignedRw.length
-      ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${assignedRw.join(', ')}`
-      : '';
-    const focusBlock = l.customTopic
-      ? `\n- **STRICT TOPIC FOCUS (主線延伸)**: Adapt the real-world event "${l.customTopic}" into an on-the-ground spoken scene (e.g., travel counter, customer service, workplace response, or reaction to the event). Keep the assigned speakers, accents, tension engine, and ending variant.`
-      : '';
-    return `### ${l.slot} (${l.track} · ${l.level})
-- Speakers & Accents: ${l.speakers[0]} (${l.accentPair.locales[0]}) & ${l.speakers[1]} (${l.accentPair.locales[1]})
-- Setting / City: ${l.settingCity} (ground everyday details in this city naturally)
-- Persona Dynamic: ${l.persona}${cueLine}${vibeLine}
-- Topic / Angle: ${l.topicAngle}${conflictLine}${focusBlock}
-- Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${l.positiveIdiomCandidates.join(' | ')}
-- Target Grammar Node: ${l.targetGrammar.id} (${l.targetGrammar.title})${rhythmLine}
-- Avoid Overlapping Recent Titles: ${l.avoidTitles.length ? l.avoidTitles.join(' | ') : '(none)'}${rwLine}
-- Instruction:
-  Generate a realistic ${l.track} listening dialogue (${l.level} level) between ${l.speakers[0]} and ${l.speakers[1]}.
-  ${formatRule}
-  Ground in "${l.topicAngle}" (${l.persona}) and naturally weave in [${l.targetGrammar.id}] ${l.targetGrammar.title}.`;
-  }).join('\n\n');
-
-  const d = seed.drama;
-  const dramaSpec = (d.level === 'B2' || d.level === 'B2+' || d.level === 'C1')
-    ? { turns: '8', wordsRange: '130-170' }
-    : { turns: '6', wordsRange: '80-110' };
-  const dramaConflictLine = resolveConflictLine(d);
-  const dramaCueParts = [
-    d.cultureCues?.[0] ? `${d.speakers[0]} (${d.cultureCues[0]})` : '',
-    d.cultureCues?.[1] ? `${d.speakers[1]} (${d.cultureCues[1]})` : ''
-  ].filter(Boolean);
-  const dramaCueLine = dramaCueParts.length ? `\n- Subtle Communication Style (optional, avoid national stereotypes): ${dramaCueParts.join(' | ')}` : '';
-  const dramaVibeLine = d.vibe ? `\n- Vibe: ${d.vibe}` : '';
-  const dramaRhythmLine = (Array.isArray(d.rhythmPlan) && d.rhythmPlan.length) ? `\n- Conversational Move Blueprint: ${d.rhythmPlan.join(' | ')}` : '';
-  const dramaRwLine = slotRw.D1.length
-    ? `\n- **Required Spiral Review Word (weave naturally & list in \`review_hits[]\`)**: ${slotRw.D1.join(', ')}`
-    : '';
-  const dramaFocusBlock = d.customTopic
-    ? `\n- **STRICT TOPIC FOCUS (主線口說延伸)**: Stage a practical real-life / travel conversation directly inspired by "${d.customTopic}" so the learner can speak about or handle it aloud. Keep the assigned speakers, accents, tension engine, and ending variant. Set \`"_isExtension": true\`, \`"_extEp": 1\`, \`"_sourceTitle": "<R1.title>"\` (auto-attached by validator if omitted), and optionally include top-level \`speakingExtensions: [S_ext]\` (3-stage speaking mission linked to R1).`
-    : '';
-  const dramaPrompt = `### ${d.slot} (${d.track} · ${d.level})
-- Speakers & Accents: Role A = ${d.speakers[0]} (${d.accentPair.locales[0]}), Role B = ${d.speakers[1]} (${d.accentPair.locales[1]})
-- Setting / City: ${d.settingCity} (ground everyday details in this city naturally)
-- Persona Dynamic: ${d.persona}${dramaCueLine}${dramaVibeLine}
-- Topic / Angle: ${d.topicAngle}${dramaConflictLine}${dramaFocusBlock}
-- Positive Regional Idiom Candidates (pick 1-2 if natural, optional): ${d.positiveIdiomCandidates.join(' | ')}
-- Target Grammar Node: ${d.targetGrammar.id} (${d.targetGrammar.title})${dramaRhythmLine}
-- Avoid Overlapping Recent Titles: ${d.avoidTitles.length ? d.avoidTitles.join(' | ') : '(none)'}${dramaRwLine}
-- Instruction:
-  Write a lively, ultra-natural English micro-drama dialogue (${d.level} level, exactly ${dramaSpec.turns} dialogue turns alternating A, B, A, B..., total ~${dramaSpec.wordsRange} English words).
-  Ground the scene in "${d.topicAngle}" (${d.persona}). Pick 3 practical B1–B2 target_words (outside the excluded normKeys below) and concentrate them in Speaker B (${d.speakers[1]}), who MUST also naturally use [${d.targetGrammar.id}] ${d.targetGrammar.title} at least twice.
-  DRAMA RULES:
-  1. Fill "_scene_card" FIRST; place "episode_summary" (under 90 Chinese chars) AFTER "dialogue".
-  2. Open straight into concrete action/detail, escalate via the Tension Engine, and close strictly per the Ending / Resolution Variant; avoid repeating the same discourse-marker opener across turns (max 1 turn).
-  3. Pick 1 core spoken reaction from Role B as "core_idiom" AND 1-2 verbatim colloquialisms in "bonus_idioms" (exact casing from "dialogue[].en").
-  4. Role A lines: fill "emotion_zh" only, set "acting_cue_zh": "" and "l2_anti_literal_hint": "". Role B lines: fill concrete "acting_cue_zh" (emotion, pace, stressed words) and "l2_anti_literal_hint".
-  5. Include "bonus_improv_line" spoken by Speaker A at the end.
-  6. Omit "used_target_words", "used_target_idioms", "has_target_grammar", and "meta_tags".`;
-
-  const tabooLines = (Array.isArray(seed.recentTabooHooks) && seed.recentTabooHooks.length)
-    ? seed.recentTabooHooks.map(t => `- ${t.date} | ${t.mod} | ${t.category} | ${String(t.label || '').replace(/\s+/g, ' ').trim().slice(0, 28)}`).join('\n')
-    : '- (none yet)';
-  const anchorLines = SHARPNESS_ANCHORS.map(a => `- **${a.mode}**: ${a.text}`).join('\n');
-  const briefSummaryLines = [
-    ...seed.reading.map(r => `- **${r.slot} (${r.track})**：${r.brief}`),
-    ...seed.listening.map(l => `- **${l.slot} (${l.track})**：${l.brief}`),
-    `- **${d.slot} (微短劇)**：${d.brief}`,
-    `\n### DO NOT REUSE (Fiction: 21d | Real News Follow-up: 10d unless new angle/data)\n${tabooLines}`,
-    `\n### SHARPNESS_ANCHORS (ALL EXAMPLES & HOOK PARENTHETICALS ARE TREATED AS ALREADY USED — CALIBRATION ONLY, DO NOT COPY OR RESKIN)\n${anchorLines}`
-  ].join('\n');
-
-  const targetErrs = Array.isArray(seed.targetErrors) ? seed.targetErrors : [];
-  const minErrCoverage = Math.min(targetErrs.length, 3);
-  const targetErrBlock = targetErrs.length
-    ? `- **R4/D3 Target Errors (MANDATORY: cover at least ${minErrCoverage} distinct \`e_id\`s across \`grammar_drills\` + \`recall_drills\` using \`"source": "error_log"\` + \`"e_ref": "<e_id>"\`)**:
-  - **Root-Cause Transfer Rule**: Diagnose the Taiwanese L1 Mandarin interference behind each error (e.g. missing passive, tense mismatch, preposition calque, word-order transfer) and test the SAME underlying rule in a **100% NEW topic, subject, and verb context** (keep content-word overlap with original \`wrong_en\` <= 50%). NEVER copy \`wrong_en\` verbatim or only swap the subject pronoun!
-${targetErrs.map(e => `  - \`${e.e_id}\` (${e.grammar_id || e.kind}): learner wrote "${e.wrong_en}" -> should be "${e.correct_en}"`).join('\n')}`
-    : '';
-
-  const inputThemeBlock = Array.isArray(seed.inputThemes) && seed.inputThemes.length
-    ? `- **B5 Extensive Input Themes**: Echo at least 1 theme (${seed.inputThemes.join(', ')}) in one reading and include optional \`input_suggestion: { source_id, search_keywords, why_zh }\`.`
-    : '';
-
-  const strategyFlashBlock = seed.strategyFlashDay ? `
----
-
-## 6. Weekday Strategy Flash (\`readings[0].strategy_flash\` · 3 Mini Questions)
-- Today is a **Strategy Flash Day** (2x/week). Attach \`strategy_flash\` directly inside \`readings[0]\` (derive all 3 questions from \`readings[0]\`'s existing passage — do NOT write a separate passage):
-  \`\`\`json
-  "strategy_flash": {
-    "strategy_card_id": "${seed.strategyWeek?.card_id || 'I-R-01'}",
-    "items": [
-      { "q_id": "F1", "stem": "...", "options": ["...", "...", "..."], "answerIndex": 0, "trap_type": "paraphrase", "explain_zh": "台灣口語破題解析（50–90字）" }
-    ]
-  }
-  \`\`\`
-- Exactly **3 items** (\`F1\`–\`F3\`), each \`trap_type\` from the 13 valid enums (\`paraphrase | verbatim_lure | not_given_overreach | extreme_word | partial_match | wrong_time | opposite | grammar_fit ...\`), and \`explain_zh\` **40–90 chars**.
-` : '';
-
-  return renderTemplate('daily_pack.md', {
-    DATE: seed.date,
-    BRIEF_SUMMARY_LINES: briefSummaryLines,
-    INPUT_THEME_LINE: inputThemeBlock ? `7. ${inputThemeBlock}` : '',
-    READING_PROMPTS: readingPrompts,
-    LISTENING_PROMPTS: listeningPrompts,
-    DRAMA_PROMPT: dramaPrompt,
-    TARGET_ERRORS_BLOCK: targetErrBlock,
-    REVIEW_WORDS: rw.length ? rw.join(', ') : 'none',
-    AVOID_WORDS: avoidWords,
-    STRATEGY_FLASH_BLOCK: strategyFlashBlock
-  });
-}
-
-export function buildWeekendPromptMarkdown(seed) {
-  const lr = seed.longReading;
-  const ll = seed.longListening;
-  const readSpec = lr.examType === 'toeic_multi'
-    ? '3 linked workplace documents totaling 500-750 words, with 6-8 MCQs including >= 1 cross-document `type: "multi_passage"` question with BOTH `evidenceQuote` AND `evidenceRefs: [{ "passageIndex": 0, "quote": "..." }, { "passageIndex": 1, "quote": "..." }]` (length >= 2).'
-    : '1 full academic/editorial passage (650-900 words across 5 paragraphs), with 6-8 questions including >= 1 `type: "match_heading"` (put the heading list in BOTH `options` and `headingPool`, plus `targetParagraphIdx` and 0-based `answerIndex`) and >= 1 `type: "tfng"` (with `options: ["TRUE", "FALSE", "NOT GIVEN"]`).';
-  const listenSpec = ll.examType === 'toeic_sets'
-    ? '3 full TOEIC Part 3/4 sets in `sets[]` (total 330-650 words, 3 MCQs per set with distractor/reversal traps).'
-    : (ll.examType === 'ielts_monologue'
-      ? '1 single-speaker IELTS Section 4 academic monologue/briefing (450-600 words across 6-8 segments) wrapped inside `sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [...], "segments": [...], "questions": [...] }]`, with 6-8 questions mixing `type: "blank"` (`answerText` + `acceptedVariants[]`) and `type: "mcq"`.'
-      : '1 full IELTS Section 3 multi-speaker academic discussion (6-10 segments, 400-600 words total) wrapped inside `sets: [{ "setIndex": 1, "contextLabel": "...", "speakers": [...], "segments": [...], "questions": [...] }]`, with 6-8 questions mixing `type: "blank"` (`answerText` + `acceptedVariants[]`) and `type: "mcq"`.');
-
-  const sw = seed.strategyWeek || { card_id: lr.examType === 'ielts_long' ? 'I-R-01' : 'T-P7-01', q_type: lr.examType === 'ielts_long' ? 'TFNG' : 'paraphrase', weak_traps: [] };
-  const weakTrapsStr = Array.isArray(sw.weak_traps) && sw.weak_traps.length ? sw.weak_traps.join(', ') : '(balanced mix)';
-  const wkErrs = Array.isArray(seed.targetErrors) ? seed.targetErrors : [];
-  const wkErrBlock = wkErrs.length
-    ? `\n5. **W4 WEEKLY ERROR TRANSFER (Root-Cause Migration)**:
-   - Weave the underlying grammatical structures of these recent learner errors naturally into \`keySentences\` (in a **100% NEW topic and vocabulary context**—never copy \`wrong_en\`) and explain the L1 pitfall inside \`keySentences[].tip\`:
-${wkErrs.map(e => `   - \`${e.e_id}\` (${e.grammar_id || e.kind}): "${e.wrong_en}" -> "${e.correct_en}"`).join('\n')}`
-    : '';
-  const lrConflictLine = '';
-  const llConflictLine = '';
-  const lrFocusLine = lr.customTopic
-    ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${lr.customTopic}". Do NOT invent unrelated cities or café dramas.`
-    : '';
-  const llFocusLine = ll.customTopic
-    ? `\n- **STRICT TOPIC FOCUS**: Ground this slot strictly in real-world facts and trade-offs of "${ll.customTopic}". Do NOT invent unrelated cities or café dramas.`
-    : '';
-
-  const customExtBlock = seed.customTopic ? `
----
-
-## 3. Custom-Topic Extensions (OPTIONAL · Recommended for \`--topic\` packs)
-Because this weekend pack uses a custom real-world topic ("${seed.customTopic}"), you may ALSO include:
-- \`dramas: [D_ext]\` — 1 grounded **10-turn 5-beat A/B extension micro-drama (B1: 8 turns, A2+: 6 turns)** linked to \`longReadings[0].title\` (\`_isExtension: true\`, \`_extEp: 1\`, \`_sourceTitle\`, \`_sourceLabel: "延伸微短劇 · <readingTitle>"\`, with \`_scene_card\`, \`dialogue\` featuring \`beat_zh\` ≤ 6 chars following 亮出底線 → 條件拉鋸 → 條款確認 → 鎖定條件 → 務實收尾, \`episode_summary\`, \`core_idiom\`, \`bonus_idioms\`, \`bonus_improv_line\`). Max 1 core negotiation phrase per Role B turn.
-- \`speakingExtensions: [S_ext]\` — 1 grounded **3-stage extension speaking mission** (\`_isExtension: true\`, \`_splitChunks: true\`, \`_sourceTitle\`, \`_sourceLabel: "延伸口說 · <readingTitle>"\`, \`brief\`, \`chunks\` ordered as **3 core + 2 bonus**, \`speaker\`, \`s1\`, \`s2\`, \`s3\`).` : '';
-
-  return renderTemplate('weekend_pack.md', {
-    DATE: seed.date,
-    DIFFICULTY_TIER: seed.difficultyTier || 1,
-    WEEK_REVIEW_WORDS: Array.isArray(seed.weekReviewWords) && seed.weekReviewWords.length ? seed.weekReviewWords.join(', ') : '(none)',
-    STRATEGY_CARD_ID: sw.card_id,
-    STRATEGY_Q_TYPE: sw.q_type,
-    WEAK_TRAPS: weakTrapsStr,
-    WK_ERR_BLOCK: wkErrBlock,
-    LR_SLOT: lr.slot,
-    LR_EXAM_TYPE: lr.examType,
-    LR_LEVEL: lr.level,
-    LR_TOPIC_ANGLE: lr.topicAngle,
-    LR_CONFLICT_LINE: lrConflictLine,
-    LR_FOCUS_LINE: lrFocusLine,
-    LR_GRAMMAR_ID: lr.targetGrammar.id,
-    LR_GRAMMAR_TITLE: lr.targetGrammar.title,
-    LR_TIME_LIMIT: lr.time_limit_min || 20,
-    LR_AVOID_TITLES: lr.avoidTitles.length ? lr.avoidTitles.join(' | ') : '(none)',
-    LR_NEWS_LINE: lr.useNews ? '\n- **NEWS MODE: ON** (Ground in verified recent news facts from the last 7-14 days via web search).' : '',
-    LR_MODE_LABEL: lr.examType === 'toeic_multi' ? 'TOEIC multi-passage' : 'IELTS long',
-    READ_SPEC: readSpec,
-    LL_SLOT: ll.slot,
-    LL_EXAM_TYPE: ll.examType,
-    LL_LEVEL: ll.level,
-    LL_SPEAKERS: ll.speakers.join(', '),
-    LL_ACCENTS: ll.accentPair.locales.join(', '),
-    LL_CITY_LINE: ll.settingCity ? `\n- Setting / City: ${ll.settingCity}` : '',
-    LL_PERSONA_LINE: ll.persona ? `\n- Persona Dynamic: ${ll.persona}` : '',
-    LL_VIBE_LINE: ll.vibe ? `\n- Vibe: ${ll.vibe}` : '',
-    LL_TOPIC_ANGLE: ll.topicAngle,
-    LL_CONFLICT_LINE: llConflictLine,
-    LL_FOCUS_LINE: llFocusLine,
-    LL_IDIOMS_LINE: ll.positiveIdiomCandidates?.length ? `\n- Positive Regional Idiom Candidates: ${ll.positiveIdiomCandidates.join(' | ')}` : '',
-    LL_GRAMMAR_ID: ll.targetGrammar.id,
-    LL_GRAMMAR_TITLE: ll.targetGrammar.title,
-    LL_AVOID_TITLES: ll.avoidTitles.length ? ll.avoidTitles.join(' | ') : '(none)',
-    LISTEN_SPEC: listenSpec,
-    CUSTOM_EXT_BLOCK: customExtBlock
-  });
-}
-
-export { buildPromptMarkdown };
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (isDirectRun) {

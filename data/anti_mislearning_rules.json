@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "description": "Shared deterministic anti-mislearning rules consumed by both scripts/qa/linguistic_gate.mjs and frontend js/shared_linguistic_guard.js.",
+  "hardErrors": [
+    {
+      "id": "DOUBLE_FUNC_WORD",
+      "scope": "en_clean",
+      "pattern": "\\b(to|the|a|an|in|on|at|for|with|of|by|from|into|onto)\\s+\\1\\b",
+      "flags": "i",
+      "message": "連續重複功能詞（如 to to / the the / in in）"
+    },
+    {
+      "id": "INVALID_DESPITE_OF",
+      "scope": "en_clean",
+      "pattern": "\\bdespite\\s+of\\b",
+      "flags": "i",
+      "message": "硬性語法錯：despite 不可接 of（應為 despite + N 或 in spite of + N）"
+    },
+    {
+      "id": "INTRANSITIVE_PASSIVE",
+      "scope": "en_clean",
+      "pattern": "\\b(?:was|were|is|are|been|be)\\s+(?:happened|occurred|arrived|disappeared|consisted\\s+of)\\b",
+      "flags": "i",
+      "message": "不及物動詞誤用被動語態（happen/occur/arrive/disappear/consist of 無被動）"
+    },
+    {
+      "id": "TRANSITIVE_EXTRA_PREP",
+      "scope": "en_clean",
+      "pattern": "\\b(?:discuss(?:es|ed|ing)?\\s+about|emphasiz(?:e|es|ed|ing)\\s+on|emphasisi?ng\\s+on|marr(?:y|ies|ied)\\s+with)\\b",
+      "flags": "i",
+      "message": "及物動詞贅加介係詞（discuss/emphasize/marry 直接接受詞）"
+    },
+    {
+      "id": "UNCOUNTABLE_PLURAL_OR_A",
+      "scope": "en_clean",
+      "pattern": "\\b(?:an?\\s+(?:advice|information|equipment|furniture|luggage|homework)|informations|advices|equipments|furnitures|luggages)\\b",
+      "flags": "i",
+      "message": "高頻不可數名詞誤加 a/an 或複數 -s"
+    },
+    {
+      "id": "MODAL_PLUS_TO",
+      "scope": "en_clean",
+      "pattern": "\\b(?:must|should|might|could|would)\\s+to\\s+[a-z]{2,}\\b",
+      "flags": "i",
+      "message": "情態助動詞後不可接 to（must/should/might/could/would + 原形動詞）"
+    },
+    {
+      "id": "VERY_COMPARATIVE",
+      "scope": "en_clean",
+      "pattern": "\\bvery\\s+(?:better|worse|faster|slower|higher|lower|cheaper|easier|harder|more\\s+[a-z]{3,})\\b",
+      "flags": "i",
+      "message": "不可用 very 修飾比較級（應改用 much / far / considerably / significantly）"
+    },
+    {
+      "id": "COMMA_SPLICE",
+      "scope": "en_clean",
+      "pattern": ",\\s+(?:still|however|therefore|moreover|furthermore|nevertheless|otherwise)\\s+(?:I|you|he|she|it|we|they|everyone|nobody|somebody|people|there|this|that)\\b",
+      "flags": "i",
+      "message": "疑似逗號黏連（Comma Splice）：連接副詞前須用分號或句號"
+    },
+    {
+      "id": "PROMPT_META_LEAK",
+      "scope": "all_text",
+      "pattern": "(?:避免把過去敘事的|不可把口語省略硬標|HARD_FAIL|STRICT\\s+SCHEMA|SYSTEM\\s+PROMPT|DO\\s+NOT\\s+REUSE|SHARPNESS_ANCHORS|ANTI-MISLEARNING\\s+GATE)",
+      "flags": "i",
+      "message": "偵測到內部 Prompt／規則指令外洩至學習者內容"
+    },
+    {
+      "id": "BANNED_TERM_HUOBAN",
+      "scope": "zh_text",
+      "pattern": "夥伴",
+      "flags": "",
+      "message": "偵測到禁用語詞「夥伴」（請依情境改用同事、朋友、隊友、合作對象或具體稱呼）"
+    },
+    {
+      "id": "LEFTOVER_BLANK_IN_ANSWER",
+      "scope": "en_filled",
+      "pattern": "_{3,}|\\[\\s*blank\\s*\\]",
+      "flags": "i",
+      "message": "填空代回後仍殘留底線或 [blank] 佔位符"
+    }
+  ],
+  "warnings": [
+    {
+      "id": "SUSPECT_COLLOCATION",
+      "scope": "en_clean",
+      "pattern": "\\bsign(?:s|ed|ing)?\\s+(?:a\\s+)?(?:written\\s+)?rule\\b",
+      "flags": "i",
+      "message": "不自然搭配：英文「遵守／制定規定」用 follow / set a rule，少用 sign a rule"
+    },
+    {
+      "id": "SUSPECT_COLLOCATION",
+      "scope": "en_clean",
+      "pattern": "\\btake\\s+MRT\\b",
+      "flags": "",
+      "message": "漏冠詞提醒：英文應為 \"take the MRT\"（MRT 縮寫前須加 the）"
+    },
+    {
+      "id": "SUSPECT_COLLOCATION",
+      "scope": "en_clean",
+      "pattern": "\\bshadowed\\s+regional\\s+offices\\b",
+      "flags": "i",
+      "message": "搭配錯配：shadow 職場見習通常接人或職位（shadow a senior engineer），不接 offices"
+    },
+    {
+      "id": "SUSPECT_COLLOCATION",
+      "scope": "en_clean",
+      "pattern": "\\bworking\\s+cables\\s+had\\s+been\\s+confirmed\\b",
+      "flags": "i",
+      "message": "搭配生硬：線材檢測通常用 tested / verified，而非 confirmed"
+    },
+    {
+      "id": "AI_CLICHE_HYPE",
+      "scope": "zh_text",
+      "pattern": "(?:考試最愛考|高分必備|出現頻率最高|超道地|一秒看懂|瞬間拉升|極為俐落)",
+      "flags": "",
+      "message": "偵測到誇飾話術，請改用中性具體說明"
+    }
+  ],
+  "articleAnExceptions": {
+    "useAnBeforeConsonant": [
+      "hour", "hours", "hourly", "honest", "honestly", "honesty", "honor", "honour",
+      "honorable", "honourable", "honorary", "heir", "heiress", "herb", "herbal",
+      "mba", "mp3", "mri", "mrt", "ngo", "hr", "it", "fbi", "fda", "fyi", "lcd",
+      "led", "llc", "lpr", "nda", "nfl", "npr", "rsvp", "sba", "sla", "sms", "sql",
+      "ssh", "suv", "x-ray", "xray"
+    ],
+    "useABeforeVowel": [
+      "user", "users", "useful", "useless", "usual", "usually", "utility", "utilities",
+      "unit", "units", "unique", "union", "unions", "university", "universities",
+      "universal", "uniform", "uniforms", "united", "usage", "europe", "european",
+      "euro", "euros", "one", "once", "one-way", "one-time", "one-off", "ubiquitous",
+      "uk", "us", "usa", "url", "usb", "ux", "ui"
+    ]
+  }
+}

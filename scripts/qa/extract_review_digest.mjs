@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * 審稿摘要壓縮器 & 異模型一鍵審稿包產生器
+ * 支援 Handout JSON（RW / Speaking）與 Pack JSON（raw_pack.json / data/packs/*.json）。
  * 用法：
- *   node scripts/qa/extract_review_digest.mjs <handout.json> [--out <path>]
+ *   node scripts/qa/extract_review_digest.mjs <file.json...> [--bundle] [--out <path>]
  *   node scripts/qa/extract_review_digest.mjs --latest [--out evals/review_latest.md]
  */
 import fs from 'node:fs';
@@ -20,7 +21,57 @@ function stripHtml(s) {
   return String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+function buildSynonymDropIn(exampleRaw, synRaw) {
+  const ex = String(exampleRaw || '');
+  const synFirst = String(synRaw || '').split(/[,;/／、]/)[0].trim().replace(/\([^)]*\)/g, '').trim();
+  if (!synFirst || !/<mark>[^<]+<\/mark>/i.test(ex)) return undefined;
+  return stripHtml(ex.replace(/<mark>[^<]+<\/mark>/i, `[${synFirst}]`));
+}
+
+function extractPackDigest(data) {
+  const digest = {
+    meta: { kind: 'pack', date: data?.date || data?._packDate || '', title: data?.title || 'Daily/Weekend Pack' }
+  };
+  const articles = data?.reading?.articles || (data?.recentHistory?.reading || []).map(r => r?.data || r);
+  if (articles.length) {
+    digest.reading = articles.map(a => ({
+      title: a?.title || '',
+      text: (a?.paragraphs || (a?.documents || []).flatMap(d => d?.paragraphs || [])).map(p => typeof p === 'string' ? p : (p?.en || '')).join('\n'),
+      xray: (a?.xray_highlights || []).map(x => ({ en: stripHtml(x?.en || x?.sentence), note_zh: x?.note_zh }))
+    }));
+  }
+  const listenItems = data?.listening?.items || (data?.recentHistory?.listening || []).map(l => l?.data || l);
+  if (listenItems.length) {
+    digest.listening = listenItems.map(l => ({
+      title: l?.title || '',
+      lines: (l?.dialogue || l?.transcript || (l?.sets || []).flatMap(s => s?.dialogue || [])).map(ln => `${ln?.speaker || ''}: ${stripHtml(ln?.en || ln?.text)}`)
+    }));
+  }
+  const words = data?.words || [];
+  if (words.length) {
+    digest.vocab = words.map(w => ({
+      word: w.word,
+      pos: w.pos,
+      zh: w.zh,
+      syn: w.syn,
+      synDropIn: buildSynonymDropIn(w.example || w.ex, w.syn),
+      confusables: w.confusables || undefined
+    }));
+  }
+  if (Array.isArray(data?.grammar_drills) && data.grammar_drills.length) {
+    digest.grammarDrills = data.grammar_drills.map(gd => ({
+      code: gd.code || gd.node_id,
+      items: (gd.items || []).map(it => ({ q: it.q, options: it.options || it.opts, answer: it.answer || it.ans }))
+    }));
+  }
+  return digest;
+}
+
 export function extractReviewDigest(data) {
+  if (data?._backupFormat || data?.recentHistory || data?.grammar_drills) {
+    return extractPackDigest(data);
+  }
+
   const digest = {
     meta: { title: data?.title || '', date: data?.date || '' }
   };
@@ -44,6 +95,7 @@ export function extractReviewDigest(data) {
       word: w.word,
       meta: w.meta,
       syn: w.syn,
+      synDropIn: buildSynonymDropIn(w.ex, w.syn),
       colloc: w.colloc,
       upgradeFrom: w.upgradeFrom || undefined,
       confusables: w.confusables || undefined
@@ -145,7 +197,7 @@ if (isDirectRun) {
 
   const targetFiles = useLatest ? findLatestHandoutFiles(2) : fileArgs;
   if (!targetFiles.length) {
-    console.error('用法：node scripts/qa/extract_review_digest.mjs <handout.json...> [--bundle] [--out <path>] 或 --latest');
+    console.error('用法：node scripts/qa/extract_review_digest.mjs <file.json...> [--bundle] [--out <path>] 或 --latest');
     process.exit(1);
   }
 

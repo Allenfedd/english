@@ -30,19 +30,23 @@
 | `js/reading_exam_long.js` | 776 | 39.9 KB | DTReading 子模組：週末長篇閱讀（倒數、多篇/match_heading/TFNG 與詳解 UI） |
 | `js/reading_lookup.js` | 457 | 17.9 KB | DTReading 子模組：4 層點字查詞、AI 補全與 0-Token 系統朗讀器 |
 | `js/reading_render.js` | 1360 | 98.9 KB | DTReading 子模組：Landing、Pre-Read、Stage 1–3 與 X-Ray HTML 樣板 |
-| `js/shared_matrix.js` | 858 | 58.3 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
+| `js/shared_linguistic_guard.js` | 152 | 8.3 KB | — |
+| `js/shared_matrix.js` | 573 | 45.6 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
+| `js/shared_text.js` | 184 | 6.5 KB | — |
 | `js/speaking.js` | 2212 | 115.4 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 984 | 41.4 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
 | `js/vocab.js` | 1936 | 100.3 KB | 單字庫與複習 UI（state.words、詞彙統計） |
 | `js/voice.js` | 2083 | 85.3 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
 | `js/weekend.js` | 321 | 17.8 KB | 週末深讀/長篇精聽入口與狀態整合 |
 | `js/writing_coach.js` | 755 | 37.4 KB | 寫作批改教練（IELTS 5–8.5 Rubric、防幻覺校驗） |
-| `scripts/extract_handout_json.mjs` | 301 | 12.2 KB | — |
+| `scripts/build_handout_skeleton.mjs` | 378 | 13.4 KB | — |
+| `scripts/bundle_handout_offline.mjs` | 68 | 3.0 KB | — |
+| `scripts/extract_handout_json.mjs` | 182 | 6.8 KB | — |
 | `scripts/gen_codemap.mjs` | 574 | 16.1 KB | 自動產生 docs/_CODEMAP.md 函式起訖行號與工廠依賴表 |
 | `scripts/gen_contract_audit.mjs` | 526 | 23.7 KB | 自動產生 docs/_CONTRACTS.md 活規格、四方契約與測試反查表 |
-| `scripts/generator_lottery.mjs` | 1012 | 57.0 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
-| `scripts/validate_and_pack.mjs` | 1758 | 83.3 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
-| `tools/handout/SKILL.md` | 769 | 71.4 KB | 英文講義家教生成技能與防幻覺規範 |
+| `scripts/generator_lottery.mjs` | 618 | 31.0 KB | 每日／週末產包冷卻抽籤與模板渲染引擎（Prompt 外置於 scripts/prompts/*.md） |
+| `scripts/validate_and_pack.mjs` | 199 | 7.5 KB | 產包校驗器（R1–R10、W2/W5、ielts_notes）與打包寫入 |
+| `tools/handout/SKILL.md` | 93 | 10.2 KB | 英文講義家教生成技能與防幻覺規範 |
 
 ## 2. 功能設定、難度檔與儲存鍵
 
@@ -97,10 +101,10 @@
 
 | 區塊 | 位置 |
 |---|---|
-| Reading 規格 / R2 / R5 | `scripts/prompts/daily_pack.md:L82` |
-| Listening 共用規則與 EXACT FIELD NAMES | `scripts/prompts/daily_pack.md:L109` |
-| Micro-Drama 規格 | `scripts/prompts/daily_pack.md:L132` |
-| Grammar Drills 規格 (R3) | `scripts/prompts/daily_pack.md:L137` |
+| Reading 規格 / R2 / R5 | `scripts/prompts/daily_pack.md:L84` |
+| Listening 共用規則與 EXACT FIELD NAMES | `scripts/prompts/daily_pack.md:L111` |
+| Micro-Drama 規格 | `scripts/prompts/daily_pack.md:L134` |
+| Grammar Drills 規格 (R3) | `scripts/prompts/daily_pack.md:L139` |
 | 週末產包 Prompt (W2/W5) | `scripts/prompts/weekend_pack.md:L1` |
 | 英文講義（RW / Speaking 雙模板） | `tools/handout/SKILL.md:L1` |
 
@@ -137,26 +141,47 @@
 
 | 模組 | 關鍵欄位 | Producer (Prompt) | Validator | Web UI | Handout v2 | 備註 |
 |---|---|---|---|---|---|---|
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L121 | ✓ validate_and_pack.mjs:L586 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
-| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L66 | ✓ validate_and_pack.mjs:L594 | ✓ listening_render.js:L292 | ✓ rw_template.html:L450 | 填空題物件陣列（禁用純字串） |
-| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L119 | ✓ validate_and_pack.mjs:L1674 | ✓ listening.js:L568 | — | 物件鍵 A/B（週末才是陣列） |
-| Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L571 | ✓ listening.js:L220 | ✓ SKILL.md:L184 | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
-| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L49 | ✓ validate_and_pack.mjs:L606 | ✓ listening_render.js:L969 | ✓ SKILL.md:L184 | 連音提示（搭配 sound_hint） |
-| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L87 | ✓ validate_and_pack.mjs:L214 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
-| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L39 | ✓ validate_and_pack.mjs:L1152 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
-| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L73 | ✓ validate_and_pack.mjs:L412 | ✓ reading.js:L412 | ✓ SKILL.md:L136 | 主動回想練習（3 題/篇） |
-| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L96 | ✓ validate_and_pack.mjs:L278 | ✓ reading.js:L413 | — | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L15 | ✓ validate_and_pack.mjs:L647 | ✓ drama.js:L532 | ✓ SKILL.md:L184 | Role B 必填情緒提示與反直譯提示 |
-| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L5 | ✓ validate_and_pack.mjs:L463 | ✓ grammar.js:L52 | ✓ SKILL.md:L88 | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
-| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✓ generator_lottery.mjs:L962 | ✓ SKILL.md:L194 | ✓ SKILL.md:L194 | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
-| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✓ validate_and_pack.mjs:L1290 | ✓ drama.js:L2193 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
-| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L684 | ✓ validate_and_pack.mjs:L1312 | ✓ SKILL.md:L195 | ✓ SKILL.md:L194 | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.topic_heading` | ✓ daily_pack.md:L123 | ✗ 未驗證 | ✓ listening_render.js:L287 | — | 非 TOEIC 軌標題 |
+| Listening（平日 CASUAL/IELTS） | `ielts_notes.bullets[].prefix / suffix / blank_answer` | ✓ daily_pack.md:L68 | ✗ 未驗證 | ✓ listening_render.js:L292 | ✓ rw_template.html:L128 | 填空題物件陣列（禁用純字串） |
+| Listening（平日） | `speakers.{A,B}` | ✓ daily_pack.md:L121 | ✗ 未驗證 | ✓ listening.js:L568 | — | 物件鍵 A/B（週末才是陣列） |
+| Listening（平日） | `xray_highlights[].note_zh` | ✓ daily_pack.md:L17 | ✗ 未驗證 | ✓ listening.js:L220 | — | 平日讀 note_zh；週末 Prompt 寫 tip_zh |
+| Listening（平日） | `connected_speech[].tip_zh` | ✓ daily_pack.md:L51 | ✗ 未驗證 | ✓ listening_render.js:L969 | — | 連音提示（搭配 sound_hint） |
+| Listening（平日 TOEIC） | `toeic_questions[].answerIndex` | ✓ daily_pack.md:L89 | ✓ validate_and_pack.mjs:L155 | ✓ listening.js:L171 | — | 0-based 選擇題索引 |
+| Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L39 | ✓ validate_and_pack.mjs:L93 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
+| Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L75 | ✗ 未驗證 | ✓ reading.js:L412 | — | 主動回想練習（3 題/篇） |
+| Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L98 | ✗ 未驗證 | ✓ reading.js:L413 | — | 讀後轉說鷹架與雙軌範文 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L17 | ✗ 未驗證 | ✓ drama.js:L532 | — | Role B 必填情緒提示與反直譯提示 |
+| Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L7 | ✓ validate_and_pack.mjs:L26 | ✓ grammar.js:L52 | — | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
+| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✗ 未驗證 | ✗ 未找到 | — | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
+| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✗ 未驗證 | ✓ drama.js:L2193 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
+| Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L684 | ✗ 未驗證 | ✗ 未找到 | — | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
 
-✓ 目前無偵測到契約偏移或資料包欄位錯誤。
+共偵測到 **11** 項偏移／缺口：
+
+- [Contract Gap] Listening（平日 CASUAL/IELTS） `ielts_notes.topic_heading`: Producer=✓ daily_pack.md:L123, Validator=✗ 未驗證, WebUI=✓ listening_render.js:L287
+- [Contract Gap] Listening（平日 CASUAL/IELTS） `ielts_notes.bullets[].prefix / suffix / blank_answer`: Producer=✓ daily_pack.md:L68, Validator=✗ 未驗證, WebUI=✓ listening_render.js:L292
+- [Contract Gap] Listening（平日） `speakers.{A,B}`: Producer=✓ daily_pack.md:L121, Validator=✗ 未驗證, WebUI=✓ listening.js:L568
+- [Contract Gap] Listening（平日） `xray_highlights[].note_zh`: Producer=✓ daily_pack.md:L17, Validator=✗ 未驗證, WebUI=✓ listening.js:L220
+- [Contract Gap] Listening（平日） `connected_speech[].tip_zh`: Producer=✓ daily_pack.md:L51, Validator=✗ 未驗證, WebUI=✓ listening_render.js:L969
+- [Contract Gap] Reading（平日） `recall_drills[] (R2)`: Producer=✓ daily_pack.md:L75, Validator=✗ 未驗證, WebUI=✓ reading.js:L412
+- [Contract Gap] Reading（平日） `read_to_speak_starter / models (R5)`: Producer=✓ daily_pack.md:L98, Validator=✗ 未驗證, WebUI=✓ reading.js:L413
+- [Contract Gap] Drama（平日） `dialogue[].acting_cue_zh / l2_anti_literal_hint`: Producer=✓ daily_pack.md:L17, Validator=✗ 未驗證, WebUI=✓ drama.js:L532
+- [Contract Gap] Drama（延伸） `dialogue[].beat_zh`: Producer=✓ drama.js:L490, Validator=✗ 未驗證, WebUI=✗ 未找到
+- [Contract Gap] Drama（延伸續拍） `_extEp / _extHistory / _extBrief`: Producer=✓ drama.js:L675, Validator=✗ 未驗證, WebUI=✓ drama.js:L2193
+- [Contract Gap] Speaking（延伸） `_isExtension / _splitChunks`: Producer=✓ speaking.js:L684, Validator=✗ 未驗證, WebUI=✗ 未找到
 
 ## 6. 自動化測試與驗證入口
+
+### `tests/anti_mislearning_pipeline.test.mjs` (151 lines)
+- 1. grammar_canon.json covers all 30 nodes (G01-G27 + M01-M03) with aligned formulas/bullets, valid quizzes, and zero banned terms (L16)
+- 2. linguistic_gate HARD_FAIL catches drop-in a/an, double function word, unbalanced HTML, identical wrong/right, prompt leak, and banned 夥伴 (L31)
+- 3. linguistic_gate WARN isolates per-speaker dialect sandbox and catches 2027-01-01 dedup & duration mismatch without blocking HARD_FAIL (L66)
+- 4. build_handout_skeleton.mjs deterministically pre-assembles RW + Speaking skeletons from real pack and grammar_canon.json (L94)
+- 5. extract_blind_exam strips answers/explanations and compareBlindAnswers flags mismatches (L107)
+- 6. Scaling guards: 21d sliding AVOID_WORDS caps at <=100 and category-filtered taboo hooks prune unrelated categories (L126)
+- 7. SKILL.md is slimmed < 22 KB and extract_review_digest handles pack JSON + synDropIn (L140)
 
 ### `tests/handout_qa.test.mjs` (81 lines)
 - Case #5: detects Comma Splice and unnatural  (L5)
@@ -180,14 +205,14 @@
 - P0-14: restoreBackupPayload rolls back & wraps localStorage quota errors safely (L227)
 - P0-15: dt_chunk_srs >2000 overflow cards survive save, hydrate/read-back, and backup export (L254)
 
-### `tests/phase1_validator.test.mjs` (363 lines)
+### `tests/phase1_validator.test.mjs` (304 lines)
 - R10: rejects short reading (215 words for B1) and accepts 280 words (L78)
 - R1: rejects missing or duplicate mid_version in sentence_evolution (L92)
 - R5: rejects ellipsis in starter and unmatched used_collocations (L106)
 - R7: validates register three-way enum and confusables structure (L116)
 - Legacy packs in data/packs/ remain valid JSON and 2026-12-24 has patched 6 words (L129)
-- handout Python gates (common, rw, multi-script speaking, Edge scan_en) and template injection pass (L145)
-- 6. handout template scripts pass syntax check and highlightBlockers preserves HTML tags (L331)
+- handout unified linguistic_gate (common, rw, multi-script speaking, Edge TTS CJK, weekend blockers) and offline bundle pass (L145)
+- 6. handout template scripts pass syntax check and HandoutShell.highlightBlockers preserves HTML tags (L269)
 
 ### `tests/phase2_srs_and_merge.test.mjs` (190 lines)
 - DTChunkSRS: CK-<slug> dedup and Levenshtein auto-grading (L60)
@@ -213,12 +238,12 @@
 - 5. validate_and_pack.mjs validates trap_type, distractor_rationale, paraphrase_pair, NG reason, and strategy_flash (L238)
 - 6. tools/handout templates preserve __JSON_DATA__ placeholder and support v6.2 strategy fields (L282)
 
-### `tests/phase7_code_review_wave1_3.test.mjs` (619 lines)
+### `tests/phase7_code_review_wave1_3.test.mjs` (608 lines)
 - Wave 1 (core.js): incrementSpoken/recordWPM/avgWpm, SRS_INTERVALS vault review, G25-G27/M01-M03, callGeminiJSON temperature (L135)
 - Wave 1 & 3 (writing_coach.js): 40m_essay render fix, paragraph_notes, boundGrammar check, band clamp, calibration taskType (L196)
 - Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normalization, Stage 3 shadowCheckSentence(this), drama fixes, X-Ray imitation UI (L319)
 - Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L403)
-- Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L544)
+- Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L533)
 
 ### `tests/refactor_export_guard.test.mjs` (204 lines)
 - Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L12)
@@ -253,5 +278,7 @@
 | `js/grammar.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/listening.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/reading.js` | `refactor_export_guard.test.mjs` | 7 |
+| `scripts/build_handout_skeleton.mjs` | `anti_mislearning_pipeline.test.mjs` | 7 |
+| `scripts/bundle_handout_offline.mjs` | `phase1_validator.test.mjs` | 7 |
 | `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs`, `topic_dehomogenization.test.mjs` | 37 |
 | `scripts/validate_and_pack.mjs` | `p0_data_safety.test.mjs`, `phase1_validator.test.mjs`, `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs` | 39 |

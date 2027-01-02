@@ -1,0 +1,2193 @@
+{
+  "schemaVersion": 1,
+  "description": "Single Source of Truth for all 30 English grammar nodes (G01-G27 + M01-M03). Uses standard linguistic terminology, aligned formulas/coreBullets, contrast matrices, and valid exception whitelists.",
+  "registerTiers": [
+    "日常高頻",
+    "口語⇄書面",
+    "偏書面"
+  ],
+  "nodes": [
+    {
+      "id": "G01",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "五大基本骨架與受詞補語",
+      "linguistics_term_en": "Basic Clause Patterns & Object Complements (SVOC)",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "基礎核心"
+      ],
+      "isToeic": false,
+      "isIelts": false,
+      "vaultTag": "#強調與平行結構",
+      "formula": "S + V + O + OC (adj. / V-ing / p.p. / to V)",
+      "logicZh": "英文單句只有一個限定動詞。想表達「讓某人／某物處於某種狀態」，用 leave / keep / find / make + 受詞 + 形容詞或分詞當受詞補語，避免連用兩個限定動詞。",
+      "wrongEn": "The noise made me cannot focus.",
+      "rightEn": "The noise left me unable to focus.",
+      "trapNoteZh": "避免中式連用兩個限定動詞（make me cannot）；leave / keep / find 後常接 adj. 或 V-ing 描述持續狀態。",
+      "core": "英文單句只能有一個限定動詞（finite verb）。想表達「讓某人／某物進入或維持某狀態」，直接用 <strong>SVOC（主詞＋動詞＋受詞＋受詞補語）</strong>，把形容詞或分詞放受詞後方即可。",
+      "formulas": [
+        "leave / keep / find + O + adj.（維持或發現某種狀態）",
+        "keep / leave + O + V-ing / p.p.（讓受詞持續主動進行或處於被動結果）"
+      ],
+      "coreBullets": [
+        "<strong>狀態補語（adj.）</strong>：<code>find / keep / leave + O + adj.</code>，如 <em>I found the instructions surprisingly clear.</em>",
+        "<strong>分詞補語（V-ing / p.p.）</strong>：受詞主動進行用 <code>V-ing</code>，被動狀態用 <code>p.p.</code>，如 <em>Don't leave the engine running. / Keep the door locked.</em>"
+      ],
+      "contrast": {
+        "title": "leave / keep / find 受詞補語對照",
+        "headers": [
+          "動詞",
+          "常見補語搭配與語意",
+          "日常自然例句"
+        ],
+        "rows": [
+          {
+            "item": "leave + O + adj./p.p.",
+            "a": "造成某狀態並留下結果（常見負面或後續影響）",
+            "b": "The power cut left the whole floor dark."
+          },
+          {
+            "item": "keep + O + adj./V-ing",
+            "a": "刻意維持某狀態或動作持續",
+            "b": "Please keep the hallway clear."
+          },
+          {
+            "item": "find + O + adj.",
+            "a": "親身體驗後覺得某物具有某特質",
+            "b": "We found the booking flow easy to follow."
+          }
+        ]
+      },
+      "whenToUse": "口說與寫作描述因果狀態時優先用 SVOC 取代冗長的 that 子句（例如用 left me exhausted 取代 made me feel that I was very tired）。",
+      "trap_archetypes": [
+        "在 make / let 後誤加情態助動詞（如 made me cannot / made him couldn't）",
+        "將受詞補語誤寫成副詞（如 keep the desk cleanly 應為 clean）"
+      ],
+      "valid_exceptions": [
+        "make + O + bare infinitive（如 make him laugh）屬使役原形補語，合法且高頻",
+        "consider / deem + O + (to be) + adj./N 可省略 to be"
+      ],
+      "quiz": {
+        "q": "We found the new onboarding manual surprisingly _____.",
+        "opts": [
+          "help",
+          "helpful",
+          "helpfully",
+          "helped"
+        ],
+        "ans": "helpful",
+        "tip": "find + O + OC（形容詞），描述手冊的狀態用 helpful。"
+      }
+    },
+    {
+      "id": "G02",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "基礎時態與進行式畫面感",
+      "linguistics_term_en": "Simple vs. Progressive Aspect & Stative Verbs",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "基礎核心"
+      ],
+      "isToeic": false,
+      "isIelts": false,
+      "vaultTag": "#時態與完成式時間軸",
+      "formula": "常態事實 V / V-s ｜ 當下畫面 be + V-ing",
+      "logicZh": "現在簡單式表達長期事實、規律與時刻表；進行式呈現此刻正在進行或暫時性的動態畫面。表認知、擁有、歸屬的狀態動詞通常不用進行式。",
+      "wrongEn": "I am knowing the answer to this question.",
+      "rightEn": "I know the answer to this question.",
+      "trapNoteZh": "狀態動詞（know, belong, understand, consist）原則不用進行式；部分動詞（think, have, see）改表動態行為時才可用進行式。",
+      "core": "簡單式表達「常態事實與穩定狀態」，進行式表達「此刻展開中或暫時性的動態過程」。分辨動詞屬狀態還是動作，能避開中式「正在知道／正在擁有」誤譯。",
+      "formulas": [
+        "S + V / V-s（長期事實、習慣、狀態動詞）",
+        "S + be + V-ing（此刻進行中或近期暫時安排）"
+      ],
+      "coreBullets": [
+        "<strong>常態與狀態動詞</strong>：表認知／擁有／構成（<code>know, belong, consist of</code>）用簡單式，如 <em>This notebook belongs to Maya.</em>",
+        "<strong>進行式動態鏡頭</strong>：描述正在發生或暫時狀態，如 <em>I'm staying near the station this week.</em>"
+      ],
+      "contrast": {
+        "title": "think / have / work 狀態與動作對照",
+        "headers": [
+          "動詞類型",
+          "simple（常態／狀態）",
+          "progressive（動態／暫時）"
+        ],
+        "rows": [
+          {
+            "item": "think",
+            "a": "I think it's fair.（認為，表意見）",
+            "b": "I'm thinking about switching teams.（正在考慮）"
+          },
+          {
+            "item": "have",
+            "a": "She has two bikes.（擁有，不用進行式）",
+            "b": "We're having lunch now.（正在用餐，表動作）"
+          },
+          {
+            "item": "work",
+            "a": "He works in logistics.（固定職業）",
+            "b": "He's working from Kyoto this month.（暫時安排）"
+          }
+        ]
+      },
+      "whenToUse": "描述個人習慣與客觀事實用簡單式；想凸顯「這陣子暫時如此」或「正在處理中」時切換進行式。",
+      "trap_archetypes": [
+        "將純狀態動詞寫成進行式（am knowing / is belonging / is consisting of）",
+        "描述目前暫時居住或專案狀態時誤用現在簡單式而缺少暫時語感"
+      ],
+      "valid_exceptions": [
+        "口語偶見 be loving / be wanting 表強烈當下感受或委婉語氣（如 I'm loving this weather），不可誤判為絕對語法錯誤，但在正式考題仍以簡單式為準",
+        "時刻表與固定班次可用現在簡單式表未來（The train leaves at 8:15.）"
+      ],
+      "quiz": {
+        "q": "This heritage building _____ to the city council since 1985.",
+        "opts": [
+          "is belonging",
+          "belongs",
+          "has belonged",
+          "was belong"
+        ],
+        "ans": "has belonged",
+        "tip": "belong 為狀態動詞不用進行式，且搭配 since 1985 需用完成式 has belonged。"
+      }
+    },
+    {
+      "id": "G03",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "完成式時間軸 (have/had + p.p.)",
+      "linguistics_term_en": "Present Perfect vs. Past Simple & Past Perfect",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#時態與完成式時間軸",
+      "formula": "have/has + p.p.（過去延續或影響至今） ｜ had + p.p.（過去某點之前已完成）",
+      "logicZh": "現在完成式連結「過去到現在的結果或累積」；過去簡單式鎖定「已結束的明確過去時間點」；過去完成式則標記兩個過去事件中「較早發生的那一件」。",
+      "wrongEn": "Remote work became the norm since 2020.",
+      "rightEn": "Remote work has become the norm since 2020.",
+      "trapNoteZh": "看到 over the past decade / since + 過去時間點優先用現在完成式；遇到明確過去時間點（yesterday / in 2021）則不可用現在完成式。",
+      "core": "完成式的核心是<strong>時間參照點</strong>：<code>have/has + p.p.</code> 以「現在」為終點看累積影響；<code>had + p.p.</code> 以「過去某刻」為參照點交代更早完成的動作。",
+      "formulas": [
+        "S + have/has + p.p.（自過去累積至今，或對現在造成結果）",
+        "S + had + p.p. + before / by the time + 過去式（過去的過去）",
+        "S + V-ed + 明確過去時間點（已切斷與現在的連結）"
+      ],
+      "coreBullets": [
+        "<strong>現在完成式（have/has + p.p.）</strong>：搭配 <code>since / so far / over the past...</code>，如 <em>Fares have risen twice since June.</em>",
+        "<strong>過去完成式（had + p.p.）</strong>：標明早於另一過去動作，如 <em>By the time we arrived, the counter had closed.</em>",
+        "<strong>過去簡單式（V-ed）</strong>：帶明確過去時間點（<code>yesterday / in 2023 / last week</code>），如 <em>The office moved in 2023.</em>"
+      ],
+      "contrast": {
+        "title": "have / has vs. had vs. V-ed 時間軸對照",
+        "headers": [
+          "時態結構",
+          "時間參照與訊號詞",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "have / has + p.p.",
+            "a": "涵蓋至今（since, for, over the past decade, yet）",
+            "b": "She has led the clinic for six years."
+          },
+          {
+            "item": "had + p.p.",
+            "a": "早於過去參照點（by the time + V-ed, already before）",
+            "b": "He had sent the invoice before the system crashed."
+          },
+          {
+            "item": "V-ed（過去簡單式）",
+            "a": "已結束的特定過去時間（yesterday, in 2022, ago）",
+            "b": "We launched the pilot in 2022."
+          }
+        ]
+      },
+      "whenToUse": "報告趨勢演變或尚未結束的期間用現在完成式；敘述明確過去事件或依時間順序講故事用過去簡單式；倒敘插播更早完成的事用過去完成式。",
+      "trap_archetypes": [
+        "現在完成式誤搭明確過去時間副詞（如 I have visited Tokyo last year）",
+        "by the time + 過去式主句漏用 had + p.p."
+      ],
+      "valid_exceptions": [
+        "若兩個過去動作由 before / after 明確標示先後且無歧義，日常英文常用雙過去簡單式（He left before I arrived.），不可將其硬判為錯誤",
+        "美式口語常以過去簡單式搭配 already / just / yet（Did you eat yet?），屬合法語域差異"
+      ],
+      "quiz": {
+        "q": "By the time the CEO arrived, the board _____ the merger terms.",
+        "opts": [
+          "approves",
+          "had already approved",
+          "has already approved",
+          "will approve"
+        ],
+        "ans": "had already approved",
+        "tip": "arrived 為過去時間點，在這之前已發生的動作須用過去完成式 had already approved。"
+      }
+    },
+    {
+      "id": "G04",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "主動 vs. 被動語態與焦點轉換",
+      "linguistics_term_en": "Active vs. Passive Voice & Ergative/Intransitive Verbs",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#語氣與情態分寸",
+      "formula": "S(受影響者) + be + p.p. (by 執行者)",
+      "logicZh": "主詞決定資訊焦點：當執行者不重要、顯而易見或需要客觀報導結果時，把受影響者移到主詞位並改用被動。不及物動詞沒有受詞，絕不可寫成被動。",
+      "wrongEn": "A power outage was happened during the live stream.",
+      "rightEn": "A power outage occurred during the live stream.",
+      "trapNoteZh": "不及物動詞（happen, occur, arrive, disappear, consist of, belong to）無受詞，不可寫成被動語態。",
+      "core": "被動語態用來將焦點從「誰做的」轉移到「結果或受影響對象」。但僅有<strong>及物動詞</strong>能轉被動；不及物動詞天生沒有受詞，加 be + p.p. 必錯。",
+      "formulas": [
+        "S(受影響者) + be + p.p.（一般客觀敘述與流程說明）",
+        "S + modal + be + p.p. ｜ S + have/has + been + p.p.（情態或完成被動）",
+        "不及物動詞（happen / occur / arrive / consist of）無受詞，一律主動禁被動"
+      ],
+      "coreBullets": [
+        "<strong>焦點轉移被動</strong>：執行者不明或非重點時用 <code>be + p.p.</code>，如 <em>All applications are reviewed within five days.</em>",
+        "<strong>情態與完成被動</strong>：情態接 <code>be + p.p.</code>，完成式接 <code>been + p.p.</code>，如 <em>The schedule has been updated and must be confirmed by noon.</em>",
+        "<strong>不及物動詞禁被動</strong>：<code>happen, occur, rise, arrive, consist of</code> 一律主動，如 <em>A brief delay occurred at gate four.</em>"
+      ],
+      "contrast": {
+        "title": "transitive passive vs. intransitive active 對照",
+        "headers": [
+          "動詞類型",
+          "結構規則",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "transitive passive（及物可被動）",
+            "a": "schedule, approve, cancel, issue 等可寫 be + p.p.",
+            "b": "The shipment was delayed by fog."
+          },
+          {
+            "item": "intransitive active（不及物僅主動）",
+            "a": "happen, occur, arrive, emerge, consist of 絕不加 be + p.p.",
+            "b": "Several issues emerged during testing."
+          }
+        ]
+      },
+      "whenToUse": "商務通知、學術流程圖（IELTS Task 1 Process）與客觀報告多用被動；強調責任歸屬與口語對話則優先用主動。",
+      "trap_archetypes": [
+        "將 happen / occur / take place / belong to / consist of 誤寫為被動（was happened / is consisted of）",
+        "漏寫 be 動詞或誤用過去式取代過去分詞"
+      ],
+      "valid_exceptions": [
+        "作格動詞（ergative verbs，如 open, close, sell, break, increase）可主動表狀態變化（The shop opens at nine. / Prices increased sharply.），不強迫改被動",
+        "be located / be situated / be composed of 為固定被動／形容詞化結構，屬合法用法"
+      ],
+      "quiz": {
+        "q": "Unexpected server downtime _____ right after the midnight update.",
+        "opts": [
+          "was occurred",
+          "occurred",
+          "has been occurred",
+          "occurring"
+        ],
+        "ans": "occurred",
+        "tip": "occur 為不及物動詞，沒有被動語態，故選主動 occurred。"
+      }
+    },
+    {
+      "id": "G05",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "基本關係子句 (who / which / that)",
+      "linguistics_term_en": "Restrictive vs. Non-Restrictive Relative Clauses",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#分詞與名詞化精簡",
+      "formula": "N + who/which/that + 子句（限定） ｜ N, who/which + 補充說明（非限定）",
+      "logicZh": "沒逗號的限定關係子句用來縮小先行詞範圍；有逗號的非限定關係子句用來補充額外背景，此時絕不可用 that，也不能省略關代。",
+      "wrongEn": "My manager, that works in Tokyo, will visit tomorrow.",
+      "rightEn": "My manager, who works in Tokyo, will visit tomorrow.",
+      "trapNoteZh": "逗號後的非限定關係子句不可用 that，人用 who、物用 which，且不可省略受格關代。",
+      "core": "關係子句緊跟在名詞後方提供修飾。<strong>有無逗號</strong>決定語意與選字：無逗號縮小範圍（可用 that）；有逗號僅作補充（禁 that，且不可省略關代）。",
+      "formulas": [
+        "N + who / which / that + 子句（限定修飾，受格可省略）",
+        "N, who / which + 補充子句（非限定修飾，禁 that、禁省略）",
+        "完整句, which + 單數動詞（which 回指前面整件事）"
+      ],
+      "coreBullets": [
+        "<strong>限定關係子句</strong>：必要識別資訊，不加逗號，如 <em>The policy that takes effect Monday caps overtime.</em>",
+        "<strong>非限定關係子句</strong>：專有名詞或已明確對象後加逗號，禁 <code>that</code>，如 <em>Our Taipei branch, which opened in 2019, handles APAC support.</em>",
+        "<strong>整句回指（, which）</strong>：用逗號加 <code>which</code> 評述前句整件事，接單數動詞，如 <em>The flight was rerouted, which delayed the meeting.</em>"
+      ],
+      "contrast": {
+        "title": "who / which vs. that 限定與非限定對照",
+        "headers": [
+          "關係詞",
+          "逗號與使用條件",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "that（限定專用）",
+            "a": "無逗號時可指人或物；不可放逗號或介係詞後",
+            "b": "The report that you shared saved us an hour."
+          },
+          {
+            "item": "who / which（通用）",
+            "a": "限定與非限定皆可用；逗號後必選 who 或 which",
+            "b": "Lena, who leads QA, flagged the billing bug."
+          }
+        ]
+      },
+      "whenToUse": "合併兩個短句避免重複主詞，或用逗號加 which 對前句現象下結論。",
+      "trap_archetypes": [
+        "在逗號後使用 that（, that ...）",
+        "關係子句內多寫重複受詞代名詞（the report which I read it yesterday）"
+      ],
+      "valid_exceptions": [
+        "限定關係子句中關代作受詞時，省略關代（The book I bought yesterday）完全自然",
+        "whose 可同時用於人與物（a policy whose impact remains unclear）"
+      ],
+      "quiz": {
+        "q": "The quarterly audit, _____ took three weeks to complete, revealed no discrepancies.",
+        "opts": [
+          "that",
+          "what",
+          "which",
+          "who"
+        ],
+        "ans": "which",
+        "tip": "逗號後非限定修飾事物 audit，不可用 that 或 what，應選 which。"
+      }
+    },
+    {
+      "id": "G06",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "名詞子句 (that / what / whether)",
+      "linguistics_term_en": "Nominal Clauses (that / what / whether)",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益"
+      ],
+      "isToeic": true,
+      "isIelts": false,
+      "vaultTag": "#分詞與名詞化精簡",
+      "formula": "that + [完整句] ｜ what + [缺主詞或受詞] ｜ whether + [完整句表是否]",
+      "logicZh": "名詞子句將整件事打包成單數主詞或受詞。that 後面必須句子完整；what 自帶先行詞（= the thing that），後面必缺主詞或受詞；whether 表「是否」，可放句首與介係詞後。",
+      "wrongEn": "That matters most is how quickly we adapt.",
+      "rightEn": "What matters most is how quickly we adapt.",
+      "trapNoteZh": "空格前無名詞且後方缺主詞／受詞選 what；後方完整且陳述事實選 that；表「是否」在句首或介係詞後一律用 whether（不用 if）。",
+      "core": "判斷 <code>that / what / whether</code> 只看兩點：<strong>子句結構是否完整</strong>與<strong>語意是否帶疑問「是否」</strong>。",
+      "formulas": [
+        "that + 完整子句（陳述已知事實，作受詞時可省略）",
+        "what + 缺主詞／受詞的子句（= the thing that，不可省略）",
+        "whether (+ S + V / to V)（表「是否」，句首／介係詞後必用 whether）"
+      ],
+      "coreBullets": [
+        "<strong>that 名詞子句</strong>：後方主詞受詞齊全，如 <em>That the vendor missed two deadlines worried the client.</em>",
+        "<strong>what 融合關係子句</strong>：自帶「…的事物」，後方缺主詞或受詞，如 <em>What surprised us was the low turnout.</em>",
+        "<strong>whether 表是否</strong>：放句首、介係詞後或直接接 <code>or not</code> 時用 <code>whether</code>，如 <em>It depends on whether the permit clears.</em>"
+      ],
+      "contrast": {
+        "title": "that vs. what vs. whether 判斷對照",
+        "headers": [
+          "引導詞",
+          "後方子句結構與功能",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "that",
+            "a": "後方句子完整，單純引導陳述事實",
+            "b": "She confirmed that the invoice had cleared."
+          },
+          {
+            "item": "what",
+            "a": "後方缺主詞／受詞／補語，譯為「所…的事」",
+            "b": "What she proposed cut review time in half."
+          },
+          {
+            "item": "whether",
+            "a": "後方句子完整，表「是否」（句首／介詞後不可用 if）",
+            "b": "Whether we expand hinges on Q3 demand."
+          }
+        ]
+      },
+      "whenToUse": "當想把整段觀點、疑問或行動結果當成主詞、受詞或介係詞受詞時使用。",
+      "trap_archetypes": [
+        "缺主詞或受詞的句首子句誤用 That（That I need is rest）",
+        "在句首或介係詞後誤用 if 代替 whether（depends on if... 在正式寫作扣分）"
+      ],
+      "valid_exceptions": [
+        "動詞受詞位置（如 I don't know if/whether she's coming）在日常口語中 if 與 whether 皆自然",
+        "that 引導動詞受詞子句時常省略（I think we're ready.）"
+      ],
+      "quiz": {
+        "q": "_____ the client requested during the call has been added to the contract.",
+        "opts": [
+          "That",
+          "What",
+          "Which",
+          "Whether"
+        ],
+        "ans": "What",
+        "tip": "requested 後面缺少受詞，且句首無先行詞，應選自帶先行詞的 What。"
+      }
+    },
+    {
+      "id": "G07",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "不定詞 (to V) vs. 動名詞 (V-ing)",
+      "linguistics_term_en": "Infinitive vs. Gerund Complementation",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "🎯 多益"
+      ],
+      "isToeic": true,
+      "isIelts": false,
+      "vaultTag": "#分詞與名詞化精簡",
+      "formula": "V + to V（未來意圖／目的） ｜ V + V-ing（抽象活動／已發生經驗）",
+      "logicZh": "to V 指向尚未發生的計畫、決定與目的；V-ing 把動作視為既成經驗或抽離出來的活動概念，多益高頻搭配 avoid / consider / suggest / postpone / look forward to。",
+      "wrongEn": "We should avoid to make hasty promises to clients.",
+      "rightEn": "We should avoid making hasty promises to clients.",
+      "trapNoteZh": "高頻接 V-ing：avoid, consider, suggest, postpone, admit, appreciate, risk；remember / stop / regret 接 to V 與 V-ing 語意不同。",
+      "core": "動詞後要接另一個動作時，必須配合該動詞的搭配慣性選擇 <code>to V</code>（朝向未來目標）或 <code>V-ing</code>（動作本身或既成事實）。",
+      "formulas": [
+        "avoid / consider / suggest / postpone / appreciate + V-ing",
+        "decide / plan / agree / promise / afford / fail + to V",
+        "remember / forget / stop / regret + to V（未做） vs. V-ing（已做）"
+      ],
+      "coreBullets": [
+        "<strong>固定接 V-ing 動詞</strong>：多屬考量、避免、承認或享受，如 <em>They postponed launching the loyalty tier.</em>",
+        "<strong>固定接 to V 動詞</strong>：多屬決定、承諾、意圖或能力，如 <em>The supplier agreed to waive the rush fee.</em>",
+        "<strong>兩者皆可但語意分歧</strong>：<code>stop to V</code>（停下來去做）vs. <code>stop V-ing</code>（停止正在做的事），如 <em>Stop checking your inbox every minute.</em>"
+      ],
+      "contrast": {
+        "title": "remember / stop / regret 語意分歧對照",
+        "headers": [
+          "動詞",
+          "接 to V（未發生／目的）",
+          "接 V-ing（已發生／進行中）"
+        ],
+        "rows": [
+          {
+            "item": "remember",
+            "a": "Remember to lock the gate.（記得要去鎖）",
+            "b": "I remember locking the gate.（記得鎖過了）"
+          },
+          {
+            "item": "stop",
+            "a": "We stopped to grab coffee.（停下來去買）",
+            "b": "We stopped buying single-use cups.（不再買）"
+          },
+          {
+            "item": "regret",
+            "a": "We regret to inform you...（遺憾將告知）",
+            "b": "I regret skipping that workshop.（後悔跳過）"
+          }
+        ]
+      },
+      "whenToUse": "寫商務郵件與日常規劃時，先確認前面主要動詞（或介係詞 to）的搭配類別再下筆。",
+      "trap_archetypes": [
+        "suggest / avoid / consider 後誤接 to V（suggest to hold a meeting）",
+        "將介係詞 to（look forward to / be used to）誤當成不定詞而接原形動詞"
+      ],
+      "valid_exceptions": [
+        "begin / start / continue / prefer 接 to V 或 V-ing 多數情況語意幾乎相同",
+        "try to V 表「努力設法做到」，try V-ing 表「試試看某種方法」，兩者皆合法且視語境選用"
+      ],
+      "quiz": {
+        "q": "The committee is considering _____ the submission deadline by one week.",
+        "opts": [
+          "extend",
+          "to extend",
+          "extending",
+          "extended"
+        ],
+        "ans": "extending",
+        "tip": "consider 後方習慣接動名詞 V-ing 作受詞，故選 extending。"
+      }
+    },
+    {
+      "id": "G08",
+      "track": "core",
+      "level": 1,
+      "levelLabel": "Lv.1 總文法",
+      "title": "情態助動詞與語氣分寸",
+      "linguistics_term_en": "Modal Auxiliaries & Pragmatic Politeness / Epistemic Modality",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "🏆 雅思",
+        "口說必備"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#語氣與情態分寸",
+      "formula": "could / might / would / should + 原形動詞 ｜ modal + have + p.p.（對過去推測或檢討）",
+      "logicZh": "英文的專業與禮貌靠「語氣距離」：could / might / would 軟化請求與建議；modal + have + p.p. 則用來推論過去原因或溫和指出當時本可改善之處。",
+      "wrongEn": "The train must delay yesterday because of the storm.",
+      "rightEn": "The train must have been delayed yesterday because of the storm.",
+      "trapNoteZh": "對過去事實推測必用 modal + have (+ been) + p.p.，不可用 must + 原形；職場溝通也宜用 could / might want to 軟化命令語氣。",
+      "core": "情態助動詞不只表達能力與義務，更是<strong>語氣調節器</strong>：降低壓迫感、表達把握度（推測），以及在 <code>modal + have + p.p.</code> 中回顧過去。",
+      "formulas": [
+        "Could / Would you... / We might want to + V（職場禮貌請求與委婉建議）",
+        "must / might / can't + have + p.p.（對過去事實的強弱推測）"
+      ],
+      "coreBullets": [
+        "<strong>委婉請求與建議</strong>：用 <code>might want to / could</code> 取代命令句，如 <em>We might want to trim the slide deck before Friday.</em>",
+        "<strong>過去推測與檢討</strong>：<code>must have p.p.</code>（當時一定）、<code>might have p.p.</code>（當時可能）、<code>should have p.p.</code>（本該做卻沒做），如 <em>The filter must have clogged overnight.</em>"
+      ],
+      "contrast": {
+        "title": "must / might / should 語氣強弱對照",
+        "headers": [
+          "情態詞",
+          "語氣定位",
+          "自然例句"
+        ],
+        "rows": [
+          {
+            "item": "must / have to",
+            "a": "強制規範或極高把握度推論",
+            "b": "All guests must check in at reception."
+          },
+          {
+            "item": "should / ought to",
+            "a": "明確建議或合理預期",
+            "b": "The courier should arrive before noon."
+          },
+          {
+            "item": "might / could",
+            "a": "保留空間的禮貌建議或低度推測",
+            "b": "A shorter onboarding video could help new users."
+          }
+        ]
+      },
+      "whenToUse": "職場溝通、提出異議與 IELTS 口說／寫作中，調整立場強弱與展現交際分寸。",
+      "trap_archetypes": [
+        "情態助動詞後多加 to（must to check / might to delay）或加第三人稱 -s",
+        "對過去推測誤用 must + V 原形（The train must delay yesterday 應為 must have been delayed）"
+      ],
+      "valid_exceptions": [
+        "have to / ought to / be able to 屬半情態結構，本來就包含 to",
+        "can't have p.p. 在英美口語皆用於「當時不可能」，couldn't have p.p. 亦合法"
+      ],
+      "quiz": {
+        "q": "Given the tight budget, we _____ want to scale back the initial rollout.",
+        "opts": [
+          "must",
+          "might",
+          "ought",
+          "have"
+        ],
+        "ans": "might",
+        "tip": "提出委婉、保留彈性的專業建議時，用 might want to 最自然得體。"
+      }
+    },
+    {
+      "id": "G09",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "詞性位置秒判（名／動／形／副）",
+      "linguistics_term_en": "Word-Class Distribution & Copular Verb Complements",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益必考"
+      ],
+      "isToeic": true,
+      "isIelts": false,
+      "vaultTag": "#強調與平行結構",
+      "formula": "限定詞 + [adv.] + [adj.] + N ｜ 連綴動詞 + adj.",
+      "logicZh": "先看空格前後 2 個字的結構位置：名詞前放形容詞，修飾動詞／形容詞／副詞放副詞；連綴動詞（remain, seem, become, stay）後直接接形容詞作主詞補語。",
+      "wrongEn": "The new workflow remains stably after the update.",
+      "rightEn": "The new workflow remains stable after the update.",
+      "trapNoteZh": "連綴動詞後接形容詞而非 -ly 副詞；但若後方已有形容詞（remain ___ high），則需副詞修飾該形容詞。",
+      "core": "詞性題的核心不是背中文意思，而是<strong>看懂空格在片語中的功能位</strong>：誰修飾名詞、誰修飾形容詞／動詞、以及連綴動詞後方補語規則。",
+      "formulas": [
+        "a / the / possessive + (adv.) + adj. + N（名詞片語內部修飾序）",
+        "linking verb (remain / become / seem / appear) + adj.（主詞補語）"
+      ],
+      "coreBullets": [
+        "<strong>修飾鏈順序</strong>：<code>副詞 → 形容詞 → 名詞</code>，如 <em>a remarkably efficient routing system</em>。",
+        "<strong>連綴動詞補語</strong>：<code>remain / stay / appear / sound + adj.</code>，如 <em>Revenue stayed flat despite higher foot traffic.</em>"
+      ],
+      "contrast": {
+        "title": "adj. vs. adv. 位置判斷對照",
+        "headers": [
+          "結構位置",
+          "應選詞性",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "連綴動詞 + ___（無後續形容詞）",
+            "a": "adj.（描述主詞狀態）",
+            "b": "The platform remained stable under load."
+          },
+          {
+            "item": "連綴動詞 + ___ + adj.",
+            "a": "adv.（修飾後方的形容詞）",
+            "b": "Demand remained remarkably strong in Q4."
+          },
+          {
+            "item": "名詞 + 名詞（複合名詞）",
+            "a": "名詞作前置修飾（如 safety regulations）",
+            "b": "Staff reviewed the updated safety guidelines."
+          }
+        ]
+      },
+      "whenToUse": "多益 Part 5 詞性變體題（-tion / -ive / -ly）與寫作潤稿時快速檢查修飾關係。",
+      "trap_archetypes": [
+        "把 friendly / costly / timely / likely 等 -ly 結尾形容詞誤當成副詞",
+        "在 remain / become / feel 後誤填副詞"
+      ],
+      "valid_exceptions": [
+        "部分 -ly 字本身是形容詞（friendly, costly, timely, elderly），不可在前面誤以為它已經是副詞而去修飾動詞",
+        "複合名詞（customer service, budget approval）中第一個名詞直接修飾第二個名詞，屬標準名詞片語"
+      ],
+      "quiz": {
+        "q": "Customer retention rates remained _____ high despite the price adjustment.",
+        "opts": [
+          "remark",
+          "remarkable",
+          "remarkably",
+          "remarked"
+        ],
+        "ans": "remarkably",
+        "tip": "空格修飾後方的形容詞 high，修飾形容詞需用副詞 remarkably。"
+      }
+    },
+    {
+      "id": "G10",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "長修飾語下的主詞動詞一致",
+      "linguistics_term_en": "Subject-Verb Agreement Across Intervening Modifiers",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益高頻"
+      ],
+      "isToeic": true,
+      "isIelts": false,
+      "vaultTag": "#強調與平行結構",
+      "formula": "真主詞 + [介係詞片語 / 關係子句 / 插入語] + 對應單複數動詞",
+      "logicZh": "主詞後方常插入 of / in / along with 等修飾語干擾判斷。先括號刪掉修飾語鎖定真主詞，再依單複數決定動詞。",
+      "wrongEn": "The number of remote applicants have surged this year.",
+      "rightEn": "The number of remote applicants has surged this year.",
+      "trapNoteZh": "the number of + 複數名詞接單數動詞；a number of + 複數名詞接複數動詞；along with / as well as 不改變前方真主詞單複數。",
+      "core": "主詞動詞一致的難點不在規則，而在<strong>不被主詞與動詞之間的長修飾語帶偏</strong>。跳過介詞片語和插入語，回頭抓核心名詞。",
+      "formulas": [
+        "真主詞 + [of / in / with / along with ...] + V（動詞只看真主詞）",
+        "The number of + 複數N + 單數V ｜ A number of + 複數N + 複數V",
+        "Each / Every one / Neither / One + of + 複數N + 單數V（Every + 單數N + 單數V）"
+      ],
+      "coreBullets": [
+        "<strong>忽略介詞與伴隨片語</strong>：<code>along with / together with / as well as</code> 不構成複數主詞，如 <em>The director, along with two analysts, is attending.</em>",
+        "<strong>數量片語辨析</strong>：<code>the number of</code> 主詞是 number（單數）；<code>a number of</code> 意為「許多」（複數），如 <em>A number of shops have extended hours.</em>",
+        "<strong>不定代名詞恆單數</strong>：<code>each / every / everyone / one of the...</code> 搭配單數動詞，如 <em>Each of the rooms comes with a desk.</em>"
+      ],
+      "contrast": {
+        "title": "the number of vs. a number of vs. each 對照",
+        "headers": [
+          "主詞結構",
+          "動詞單複數",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "The number of + 複數N",
+            "a": "單數動詞（焦點是數目本身）",
+            "b": "The number of electric taxis has doubled."
+          },
+          {
+            "item": "A number of + 複數N",
+            "a": "複數動詞（等於 many）",
+            "b": "A number of commuters prefer monthly passes."
+          },
+          {
+            "item": "One / Each of + 複數N",
+            "a": "單數動詞（主詞為 one / each）",
+            "b": "One of the sensors needs recalibration."
+          }
+        ]
+      },
+      "whenToUse": "寫長主詞句、圖表描述與解多益長主詞空格題時，先劃掉修飾語再核對動詞。",
+      "trap_archetypes": [
+        "被緊鄰動詞的複數名詞吸引而誤選複數動詞（proximity error）",
+        "將 along with / as well as 誤當成 and 處理"
+      ],
+      "valid_exceptions": [
+        "分數／百分比／most / some / all + of + N 的動詞單複數依 of 後面的名詞決定（Half of the cake is gone. / Half of the tickets are sold.）",
+        "英式英文中集合名詞（the team / the staff / government）常接複數動詞，屬合法變體"
+      ],
+      "quiz": {
+        "q": "A growing number of commuters _____ switching to electric scooters.",
+        "opts": [
+          "is",
+          "are",
+          "has",
+          "was"
+        ],
+        "ans": "are",
+        "tip": "a number of 意為「許多」，主詞為複數 commuters，故動詞選複數 are。"
+      }
+    },
+    {
+      "id": "G11",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "介係詞 vs. 連接詞陷阱",
+      "linguistics_term_en": "Prepositions vs. Subordinating Conjunctions",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益必考"
+      ],
+      "isToeic": true,
+      "isIelts": false,
+      "vaultTag": "#轉折與對比",
+      "formula": "Although / While / Because + [S + V] ｜ Despite / Because of + [N / V-ing] ｜ During + [N]",
+      "logicZh": "中文常翻成相同詞彙，但英文嚴格區分「連接詞接完整子句（S + V）」與「介係詞接名詞片語或 V-ing」。只要掃描空格後有沒有限定動詞即可秒判。",
+      "wrongEn": "Despite the budget was cut, the team delivered.",
+      "rightEn": "Despite the budget cut, the team delivered.",
+      "trapNoteZh": "高頻對照：despite / in spite of vs. although；during vs. while；due to / because of vs. because / since。",
+      "core": "別靠中文翻譯選連接詞或介係詞！唯一標準是檢查空格後方接的是<strong>完整子句（S + V）</strong>還是<strong>名詞片語／動名詞（N / V-ing）</strong>。",
+      "formulas": [
+        "Although / Even though / Because / While + S + V（從屬連接詞）",
+        "Despite / In spite of / Because of / Due to + N / V-ing ｜ During + N（介係詞）"
+      ],
+      "coreBullets": [
+        "<strong>從屬連接詞（接 S + V）</strong>：後方必須有主詞與限定動詞，如 <em>Although the venue was small, attendance stayed high.</em>",
+        "<strong>介係詞（接 N / V-ing）</strong>：後方只能是名詞片語或動名詞，絕不加 of 到 despite 後，如 <em>Despite rising fuel costs, ticket prices held steady.</em>"
+      ],
+      "contrast": {
+        "title": "although / despite 與 because / because of 與 while / during 對照",
+        "headers": [
+          "語意功能",
+          "連接詞（+ S + V）",
+          "介係詞（+ N / V-ing）"
+        ],
+        "rows": [
+          {
+            "item": "讓步（although / despite）",
+            "a": "although / even though / though",
+            "b": "despite / in spite of"
+          },
+          {
+            "item": "原因（because / because of）",
+            "a": "because / since / as",
+            "b": "because of / due to / owing to"
+          },
+          {
+            "item": "期間（while / during）",
+            "a": "while (+ S + V 或 V-ing)",
+            "b": "during (+ 名詞)"
+          }
+        ]
+      },
+      "whenToUse": "解多益 Part 5 連接詞題與將寫作短句壓縮為精簡名詞片語時使用。",
+      "trap_archetypes": [
+        "寫出不存在的 despite of（應為 despite 或 in spite of）",
+        "在 despite / during / because of 後直接接完整子句"
+      ],
+      "valid_exceptions": [
+        "while / although / once 在前後主詞相同時可縮減為分詞或形容詞片語（While waiting for the train... / Although tired, she finished.），屬合法省略",
+        "despite the fact that + S + V 因 the fact 是名詞片語，故文法正確（但寫作上通常改用 although 更精簡）"
+      ],
+      "quiz": {
+        "q": "_____ several minor delays, the construction wrapped up ahead of schedule.",
+        "opts": [
+          "Although",
+          "Even though",
+          "Despite",
+          "Whereas"
+        ],
+        "ans": "Despite",
+        "tip": "空格後方為名詞片語 several minor delays（無動詞），須選介係詞 Despite。"
+      }
+    },
+    {
+      "id": "G12",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "讓步與對比結構 (While / Whereas)",
+      "linguistics_term_en": "Concessive & Contrastive Clauses (While / Whereas)",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#轉折與對比",
+      "formula": "While / Whereas + 子句 A, 子句 B（絕不重複加 but）",
+      "logicZh": "用 While / Whereas 在單句內建立兩面張力或數據對照，比重複使用 but 更有層次。英文單句只能有一個連接詞，嚴禁 Although/While ..., but ... 連用。",
+      "wrongEn": "Although the interface looks sleek, but it crashes often.",
+      "rightEn": "While the interface looks sleek, it crashes under heavy load.",
+      "trapNoteZh": "英文連接兩個子句只需一個連接詞；however 是連接副詞，不能只用逗號連接兩句（會構成 Comma Splice）。",
+      "core": "<code>While</code>（讓步兼對比）與 <code>Whereas</code>（純對比反差）能把兩面論點收進同一句。謹記<strong>不與 but 連用</strong>，並與副詞 <code>however</code> 的標點用法區分。",
+      "formulas": [
+        "While + 子句 A, 子句 B（承認 A 的優點／事實，轉折帶出 B）",
+        "子句 A, whereas + 子句 B（並列呈現兩組對象或數據的明顯對比）"
+      ],
+      "coreBullets": [
+        "<strong>句首讓步（While）</strong>：先肯定一方再提出保留，絕不加 <code>but</code>，如 <em>While the pass saves money, it excludes express trains.</em>",
+        "<strong>中置反差（whereas）</strong>：兩邊主詞或現象形成對比，如 <em>Urban ridership grew 12%, whereas rural routes declined.</em>"
+      ],
+      "contrast": {
+        "title": "while / whereas vs. however 標點與功能對照",
+        "headers": [
+          "字詞",
+          "詞性與標點要求",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "while / whereas",
+            "a": "從屬連接詞：可直接用逗號連接兩個完整子句",
+            "b": "While costs fell, delivery times lengthened."
+          },
+          {
+            "item": "however",
+            "a": "連接副詞：前須句號或分號，不可只用逗號串兩句",
+            "b": "Costs fell; however, delivery times lengthened."
+          }
+        ]
+      },
+      "whenToUse": "IELTS Task 1 數據對比、Task 2 讓步段首句，以及商務會議先肯定再提建議的開場。",
+      "trap_archetypes": [
+        "受中文「雖然…但是…」影響寫出 Although / While ..., but ...",
+        "將 however 當成連接詞直接寫成「子句 A, however 子句 B」（Comma Splice）"
+      ],
+      "valid_exceptions": [
+        "However + adj./adv. + S + V（意為「無論多麼…」，如 However busy he is, he replies.）屬讓步連接詞，此時可單句連接兩子句"
+      ],
+      "quiz": {
+        "q": "Eastern branches saw flat sales, _____ western outlets posted a 20% gain.",
+        "opts": [
+          "despite",
+          "whereas",
+          "however",
+          "during"
+        ],
+        "ans": "whereas",
+        "tip": "前後皆為完整子句且中間僅有逗號，須用對比連接詞 whereas（however 無法單獨連接兩子句）。"
+      }
+    },
+    {
+      "id": "G13",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "條件句與要求／建議假設語氣",
+      "linguistics_term_en": "Inverted Conditionals (Should) & Mandative Subjunctive",
+      "register_tier": "偏書面",
+      "examTags": [
+        "🎯 多益必考",
+        "🏆 雅思 7.0+"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#因果與條件假設",
+      "formula": "Should S + V... ｜ suggest / require / essential + that S + (not) V原形 / be p.p.",
+      "logicZh": "商務通知常省略 If 將 should 提前倒裝表「萬一…」；在要求／建議／必要性觸發詞後的 that 子句，強制假設語氣使用動詞原形（否定直接用 not + V原形），不受主詞單複數或時態影響。",
+      "wrongEn": "HR requires that every intern to submit a weekly log.",
+      "rightEn": "HR requires that every intern submit a weekly log.",
+      "trapNoteZh": "強制假設語氣否定直接用 not + 原形（禁加 doesn't / didn't）；被動用 (not) be + p.p.。",
+      "core": "正式商務與政策語境有兩大高分句構：<strong>Should 倒裝條件句</strong>（表委婉假設「萬一」）與<strong>要求建議原形假設（Mandative Subjunctive）</strong>。",
+      "formulas": [
+        "Should + S + V原形..., 主句（= If S should V...，正式商務條件）",
+        "suggest / insist / require / essential / imperative + that S + (not) V原形 / be p.p."
+      ],
+      "coreBullets": [
+        "<strong>Should 條件倒裝</strong>：多見於公告與客服信，如 <em>Should you need a receipt, reply to this email.</em>",
+        "<strong>原形假設語氣（主動／否定／被動）</strong>：主詞單數也不加 <code>-s</code>，如 <em>It is imperative that all data be encrypted and that staff not share passwords.</em>"
+      ],
+      "contrast": {
+        "title": "should / suggest / require 假設語氣對照",
+        "headers": [
+          "結構",
+          "動詞形態規則",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "Should + S + V...",
+            "a": "省略 If 倒裝，後方接原形動詞",
+            "b": "Should any item arrive damaged, contact support."
+          },
+          {
+            "item": "suggest / require + that S + V",
+            "a": "美式正式用原形 V / be p.p.；否定用 not + V",
+            "b": "The board recommended that the fee not be raised."
+          }
+        ]
+      },
+      "whenToUse": "商務政策公告、正式書信結尾以及 IELTS 建議型結論段。",
+      "trap_archetypes": [
+        "要求／建議子句的否定誤加 doesn't / didn't（insisted that he doesn't leave）",
+        "Should 條件倒裝同時保留 If（If should you need...）"
+      ],
+      "valid_exceptions": [
+        "英式英文中 that 子句常用 should + V 原形（recommended that the fee should be frozen），屬合法變體；在多益／美式正式語境則以原形動詞為主",
+        "insist / suggest 若表示「堅持某事實／暗示某現象」（非要求建議），子句須依真實時態變化（The data suggest that demand is recovering.）"
+      ],
+      "quiz": {
+        "q": "_____ any item arrive damaged, please contact our support desk.",
+        "opts": [
+          "If",
+          "Should",
+          "Were",
+          "Had"
+        ],
+        "ans": "Should",
+        "tip": "主詞 any item 為單數卻搭配原形動詞 arrive，不可用 If（須用 arrives），須選省略 if 倒裝的 Should。"
+      }
+    },
+    {
+      "id": "G14",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "比較級、倍數與程度修飾",
+      "linguistics_term_en": "Comparatives, Degree Modifiers & Correlative Comparatives",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#強調與平行結構",
+      "formula": "much / far / significantly + 比較級 ｜ The + 比較級..., the + 比較級...",
+      "logicZh": "修飾比較級不可用 very / so / too，須改用 much / far / considerably / significantly；表達「越…越…」用雙重比較級對稱。",
+      "wrongEn": "This workflow is very faster than the old one.",
+      "rightEn": "This workflow is significantly faster than the old one.",
+      "trapNoteZh": "very 只修飾原級（very fast）；修飾比較級用 much / far / even / slightly / considerably；比較對象須類別對等（that of / those of）。",
+      "core": "比較結構要同時顧好<strong>程度副詞搭配</strong>、<strong>比較對象對等</strong>與<strong>雙重比較級節奏</strong>，才能寫出精準有力的數據與觀點比較。",
+      "formulas": [
+        "much / far / considerably / slightly + 比較級 + than",
+        "twice / three times + as + 原級 + as（倍數比較）",
+        "The + 比較級..., the + 比較級...（越…越…連動關係）"
+      ],
+      "coreBullets": [
+        "<strong>比較級程度副詞</strong>：禁 <code>very</code>，改用 <code>far / much / significantly / slightly</code>，如 <em>The rail link is far more reliable than the shuttle.</em>",
+        "<strong>倍數比較（as...as）</strong>：倍數放最前，如 <em>The new battery lasts twice as long as the previous model.</em>",
+        "<strong>雙重比較級</strong>：前後對稱呈現正負連動，如 <em>The earlier we flag a bottleneck, the cheaper it is to fix.</em>"
+      ],
+      "contrast": {
+        "title": "very vs. much / considerably 修飾對象對照",
+        "headers": [
+          "程度副詞",
+          "正確搭配對象",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "very / quite / extremely",
+            "a": "只修飾原級形容詞／副詞",
+            "b": "The revised draft is very clear."
+          },
+          {
+            "item": "much / far / considerably",
+            "a": "修飾比較級（-er / more ...）",
+            "b": "The revised draft is considerably clearer."
+          }
+        ]
+      },
+      "whenToUse": "IELTS Task 1 數據差距描述、產品評測比較與職場方案權衡。",
+      "trap_archetypes": [
+        "用 very / too 修飾比較級（very better / very more convenient）",
+        "比較對象不對等（Taipei's rent is lower than Tokyo 應補 that of Tokyo）"
+      ],
+      "valid_exceptions": [
+        "a bit / a little / way（口語）皆可合法修飾比較級（way faster / a bit more expensive）"
+      ],
+      "quiz": {
+        "q": "The revised proposal is _____ more cost-effective than our initial draft.",
+        "opts": [
+          "very",
+          "so",
+          "considerably",
+          "too"
+        ],
+        "ans": "considerably",
+        "tip": "修飾比較級 more cost-effective 需用程度副詞 considerably，不可用 very/so/too。"
+      }
+    },
+    {
+      "id": "G15",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "分詞形容詞與使役動詞",
+      "linguistics_term_en": "Participial Adjectives & Causative Constructions (make/have/get)",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "🎯 多益高頻"
+      ],
+      "isToeic": true,
+      "isIelts": false,
+      "vaultTag": "#因果與條件假設",
+      "formula": "V-ing（令人…） vs. V-ed（感到…） ｜ make / have + O + V ｜ get + O + to V ｜ have / get + O + p.p.",
+      "logicZh": "分詞形容詞看「發出影響（V-ing）」還是「接受感受（V-ed）」；使役動詞則先判斷受詞與動作為主動還是被動：主動時 make/have 接原形、get 接 to V；被動一律接 p.p.。",
+      "wrongEn": "I need to get my laptop repair before the trip.",
+      "rightEn": "I need to get my laptop repaired before the trip.",
+      "trapNoteZh": "受詞是被處理的物體（laptop / contract / tooth）時，have / get 後一律用 p.p.；主動找人做時 have + 人 + V原形，get + 人 + to V。",
+      "core": "分詞與使役動詞共用同一把尺：<strong>判斷名詞與動作之間的「主動 vs. 被動」關係</strong>，而不是死背「人用 ed、物用 ing」。",
+      "formulas": [
+        "V-ing（主動產生效果） vs. V-ed（被動受到影響）",
+        "make / have + 人 + V原形 ｜ get + 人 + to V（主動執行）",
+        "have / get + 物 + p.p.（委託處理／被動完成）"
+      ],
+      "coreBullets": [
+        "<strong>分詞形容詞主被動</strong>：令人困惑的規定用 <code>confusing</code>，感到困惑的旅客用 <code>confused</code>，如 <em>The signage left first-time riders confused.</em>",
+        "<strong>使役主動（make/have vs. get）</strong>：<code>have</code> 接原形、<code>get</code> 接 <code>to V</code>，如 <em>Have the technician check the fuse. / Get them to sign the receipt.</em>",
+        "<strong>使役被動（p.p.）</strong>：東西「被修／被審」，一律用過去分詞，如 <em>We had the contract reviewed by legal.</em>"
+      ],
+      "contrast": {
+        "title": "make / have / get 使役主動與被動對照",
+        "headers": [
+          "使役動詞",
+          "受詞主動做",
+          "受詞被處理（p.p.）"
+        ],
+        "rows": [
+          {
+            "item": "make",
+            "a": "make + O + V原形（強制／促使）",
+            "b": "make oneself understood / heard（固定 p.p.）"
+          },
+          {
+            "item": "have",
+            "a": "have + O + V原形（交辦委託）",
+            "b": "have + 物 + p.p.（請人處理）"
+          },
+          {
+            "item": "get",
+            "a": "get + O + to V（說服／設法讓）",
+            "b": "get + 物 + p.p.（辦妥／送修，口語常用）"
+          }
+        ]
+      },
+      "whenToUse": "描述外包委託、維修保養、情緒反應與多益 Part 5 語態空格題。",
+      "trap_archetypes": [
+        "物體作受詞時誤用原形動詞（get my laptop repair）",
+        "誤寫 get someone do（漏掉 to）或 have someone to do（多加 to）"
+      ],
+      "valid_exceptions": [
+        "人也可以是令人感到某情緒的來源（an inspiring mentor / a boring speaker），不可機械套用「人一定用 -ed」",
+        "make 轉被動語態時須還原 to（Staff were made to wear badges.）"
+      ],
+      "quiz": {
+        "q": "We should have the legal team _____ the NDA before signing.",
+        "opts": [
+          "review",
+          "to review",
+          "reviewed",
+          "reviews"
+        ],
+        "ans": "review",
+        "tip": "the legal team 主動審閱文件，且使役動詞 have + 人 + 原形動詞，故選 review。"
+      }
+    },
+    {
+      "id": "G16",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "平行結構與對等連接詞",
+      "linguistics_term_en": "Parallelism & Correlative Conjunctions",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#強調與平行結構",
+      "formula": "A, B, and C ｜ not only A but also B ｜ A rather than B（詞性與語法結構對稱）",
+      "logicZh": "對等與相關連接詞兩端必須維持相同的詞性或句法層級（名對名、V-ing 對 V-ing、子句對子句），句子節奏才會俐落不跛腳。",
+      "wrongEn": "The app focuses on speed, security, and to save battery.",
+      "rightEn": "The app focuses on speed, security, and battery efficiency.",
+      "trapNoteZh": "看到 and / or / rather than / not only... but also，立刻回頭核對前後詞性、不定詞或動名詞是否對稱；neither A nor B 動詞採就近原則。",
+      "core": "平行結構讓列舉與對比一目了然：只要連接詞兩側功能平等，<strong>詞性、動詞形態與片語架構</strong>就必須對齊。",
+      "formulas": [
+        "both A and B / either A or B / neither A nor B（成對連接詞）",
+        "not only A but (also) B ｜ A rather than B（強調與取捨平行）"
+      ],
+      "coreBullets": [
+        "<strong>成對連接詞與動詞一致</strong>：<code>both A and B</code> 接複數；<code>either A or B / neither A nor B</code> 動詞依靠近動詞的 B 決定，如 <em>Neither the manager nor the interns were notified.</em>",
+        "<strong>列舉與 rather than 詞性對稱</strong>：前後結構須對齊，如 <em>We chose to repair the unit rather than replace it.</em>"
+      ],
+      "contrast": {
+        "title": "not only / neither / rather than 平行結構對照",
+        "headers": [
+          "結構",
+          "對稱與主詞一致規則",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "not only A but also B",
+            "a": "A、B 同詞性；動詞依 B 決定（放句首時前句須倒裝）",
+            "b": "The plan cuts not only wait times but also operating costs."
+          },
+          {
+            "item": "neither A nor B",
+            "a": "前後對稱；動詞依最接近的 B 決定單複數",
+            "b": "Neither the cable nor the adapters are missing."
+          },
+          {
+            "item": "A rather than B",
+            "a": "A、B 詞性對齊（to V 後常省略第二個 to）",
+            "b": "She focused on clarity rather than length."
+          }
+        ]
+      },
+      "whenToUse": "列舉三個論點、比較方案取捨、以及 IELTS Task 2 主旨句（thesis statement）鋪陳結構。",
+      "trap_archetypes": [
+        "列舉混用不同詞性（fast, reliable, and saves energy）",
+        "誤配成對連接詞（both A or B / neither A or B）"
+      ],
+      "valid_exceptions": [
+        "to V1 and (to) V2 以及 to V1 rather than (to) V2 可自然省略第二個 to，屬標準平行省略"
+      ],
+      "quiz": {
+        "q": "The workshop aims to build speaking confidence rather than _____ isolated grammar rules.",
+        "opts": [
+          "drill",
+          "drills",
+          "drilled",
+          "to drilling"
+        ],
+        "ans": "drill",
+        "tip": "rather than 連接前後對稱動詞，前方為 to build（不定詞），後方對稱省略 to 用原形 drill。"
+      }
+    },
+    {
+      "id": "G17",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "動名詞片語當主詞與名詞化",
+      "linguistics_term_en": "Gerund Subjects & Academic Nominalization",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🏆 雅思 7.0+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#分詞與名詞化精簡",
+      "formula": "[V-ing + O] + 單數動詞 ｜ The + 抽象名詞 + of + N + V",
+      "logicZh": "把冗長的「If you... / People who...」壓縮成動名詞片語或抽象名詞化主詞，能瞬間拉高論述密度與書面專業度，注意單一動名詞片語作主詞恆接單數動詞。",
+      "wrongEn": "Haul half your living room on a trip drains your energy.",
+      "rightEn": "Hauling half your living room on a trip drains your energy.",
+      "trapNoteZh": "單一動名詞片語作主詞接單數動詞（即使片語內含複數名詞）；抽象名詞化避免過度堆疊以免失去動感。",
+      "core": "動名詞主詞與名詞化能把「人稱敘事」升級為<strong>概念導向的精煉句</strong>，是雅思寫作與職場簡報拉開層次的核心手法。",
+      "formulas": [
+        "V-ing + O + 單數動詞（把整個動作包裝成主詞）",
+        "The + 名詞化核心 + of + N + 精準動詞（書面因果濃縮）"
+      ],
+      "coreBullets": [
+        "<strong>動名詞片語作主詞</strong>：整串動作視為一件事，接單數動詞，如 <em>Standardizing invoice formats saves hours each month.</em>",
+        "<strong>名詞化濃縮主詞</strong>：將動詞／形容詞轉抽象名詞搭配強動詞，如 <em>The rapid expansion of night buses eased weekend congestion.</em>"
+      ],
+      "contrast": {
+        "title": "gerund subject vs. nominalization 語域對照",
+        "headers": [
+          "句構",
+          "適用語域與特色",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "gerund subject（V-ing 主詞）",
+            "a": "口語與書面皆自然，保留動作畫面感",
+            "b": "Cutting meeting length improves team focus."
+          },
+          {
+            "item": "nominalization（抽象名詞化）",
+            "a": "偏書面報告與議論文，適合串接因果動詞",
+            "b": "The reduction in wait times boosted rider satisfaction."
+          }
+        ]
+      },
+      "whenToUse": "IELTS Task 2 論點主題句、職場摘要報告，取代重複的 If people... / When companies...。",
+      "trap_archetypes": [
+        "受動名詞片語內的複數受詞干擾而誤用複數動詞（Managing multiple deadlines are hard）",
+        "直接用原形動詞放句首當主詞（Expand transit subsidies encourages...）"
+      ],
+      "valid_exceptions": [
+        "兩個獨立動名詞主詞以 and 連接且指兩件不同活動時接複數動詞（Reading widely and writing daily build fluency.）"
+      ],
+      "quiz": {
+        "q": "_____ public transit subsidies often encourages commuters to leave cars at home.",
+        "opts": [
+          "Expand",
+          "Expanding",
+          "Expanded",
+          "To expanding"
+        ],
+        "ans": "Expanding",
+        "tip": "句子需要名詞化的主詞片語，用動名詞 Expanding 當主詞接單數動詞 encourages。"
+      }
+    },
+    {
+      "id": "G18",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "分詞構句、獨立結構與 with 附帶狀況",
+      "linguistics_term_en": "Participle Clauses, Absolute Constructions & With-Clauses",
+      "register_tier": "偏書面",
+      "examTags": [
+        "🏆 雅思 7.0+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#分詞與名詞化精簡",
+      "formula": "V-ing / p.p., S + V ｜ S1 + V-ing/p.p., S2 + V2 ｜ With + O + V-ing / p.p. / adj.",
+      "logicZh": "前後主詞相同時省略連接詞與主詞留下 V-ing（主動）或 p.p.（被動）；前後主詞不同時，必須保留各自 S1 成為獨立分詞構句，或用 With + O + 分詞／形容詞交代背景狀況。",
+      "wrongEn": "With inflation remained high, households cut spending.",
+      "rightEn": "With inflation remaining stubbornly high, households cut discretionary spending.",
+      "trapNoteZh": "句首分詞構句必須確認主句主詞就是執行者（避免懸垂分詞）；With 後面只能接分詞、形容詞或介片，不可接限定動詞。",
+      "core": "分詞構句能省去重複的主詞與連接詞讓句子更緊湊；一旦前後主詞不同，就改用<strong>獨立分詞構句</strong>或<strong>With 附帶狀況</strong>守住主詞一致性。",
+      "formulas": [
+        "V-ing / p.p., S + V（前後同主詞；主動用 V-ing，被動用 p.p.）",
+        "S1 + V-ing / p.p., S2 + V2（異主詞獨立分詞構句）",
+        "With + O + V-ing / p.p. / adj. / 介片（附帶大環境或同步狀況）"
+      ],
+      "coreBullets": [
+        "<strong>同主詞分詞構句</strong>：確認主句主詞與分詞主被動關係，如 <em>Faced with tighter margins, cafes shortened weekday hours.</em>",
+        "<strong>異主詞獨立結構</strong>：保留不同主詞 S1，如 <em>Weather permitting, the outdoor market opens at ten.</em>",
+        "<strong>With 附帶狀況</strong>：用分詞或形容詞而非限定動詞，如 <em>With vacancy rates climbing, landlords offered one month free.</em>"
+      ],
+      "contrast": {
+        "title": "V-ing / p.p. vs. With + O 分詞構句對照",
+        "headers": [
+          "構句類型",
+          "主詞條件與補語形態",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "V-ing / p.p., S + V",
+            "a": "前後主詞必須相同（避免懸垂分詞）",
+            "b": "Built in 1930, the hall still hosts concerts."
+          },
+          {
+            "item": "With + O + V-ing/p.p./adj.",
+            "a": "可引進新主體作背景，不可接限定動詞",
+            "b": "With the bridge closed, buses took the river route."
+          }
+        ]
+      },
+      "whenToUse": "新聞寫作、敘事開頭交代背景原因，以及 IELTS 寫作展現複合句變化。",
+      "trap_archetypes": [
+        "懸垂分詞（Walking to the station, the rain started. — 雨不會走路）",
+        "在 With + O 後誤接過去式限定動詞（With prices rose... 應為 With prices rising...）"
+      ],
+      "valid_exceptions": [
+        "固定慣用片語如 Generally speaking / Judging from / Considering that / Strictly speaking 已固化為話語修飾語，不視為懸垂分詞"
+      ],
+      "quiz": {
+        "q": "_____ in downtown Taipei, the coworking space attracts freelancers from across Asia.",
+        "opts": [
+          "Locating",
+          "Located",
+          "To locate",
+          "Locate"
+        ],
+        "ans": "Located",
+        "tip": "主詞 the coworking space 與 locate 為被動關係（座落於），故用過去分詞 Located。"
+      }
+    },
+    {
+      "id": "G19",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "非真實假設與遺憾語氣",
+      "linguistics_term_en": "Counterfactual Conditionals (2nd/3rd/Mixed) & Wish Clauses",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🏆 雅思 7.0+",
+        "口說高分"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#因果與條件假設",
+      "formula": "If S + had + p.p., S + would have + p.p. ｜ I wish S + V-ed / had + p.p.",
+      "logicZh": "假設語氣透過「時態往過去退一格」標示非真實性：與現在相反退到過去式（be 動詞正式用 were）；與過去相反退到過去完成式（had + p.p.），對過去遺憾也同樣退到 had + p.p.。",
+      "wrongEn": "I wish I listened to your advice last month.",
+      "rightEn": "I wish I had listened to your advice last month.",
+      "trapNoteZh": "對過去的遺憾（wish / if only / 3rd conditional）必用 had + p.p.；混合假設可組合「過去條件（had + p.p.）＋現在結果（would + V原形）」。",
+      "core": "英文假設語氣沒有專門詞尾，靠<strong>時態退一格</strong>向對方宣告「這跟事實相反」。先鎖定假想的是現在還是過去，再決定退到 <code>V-ed</code> 或 <code>had + p.p.</code>。",
+      "formulas": [
+        "If S + V-ed / were, S + would/could + V原形（與現在事實相反）",
+        "If S + had + p.p., S + would/could have + p.p.（與過去事實相反；可倒裝 Had S + p.p.）",
+        "I wish / If only + S + V-ed（現在願望） / had + p.p.（過去遺憾）"
+      ],
+      "coreBullets": [
+        "<strong>與現在相反（2nd Conditional）</strong>：條件退過去式，結果用 <code>would/could + V</code>，如 <em>If the route ran later, more shift workers would take it.</em>",
+        "<strong>與過去相反（3rd Conditional）</strong>：條件退 <code>had + p.p.</code>，結果用 <code>would have + p.p.</code>，如 <em>Had we tested the mic earlier, we would have caught the echo.</em>",
+        "<strong>遺憾語氣（wish / if only）</strong>：對過去沒發生的事用 <code>had + p.p.</code>，如 <em>I wish I'd booked the morning slot.</em>"
+      ],
+      "contrast": {
+        "title": "wish / if 與現在相反 vs. 與過去相反對照",
+        "headers": [
+          "假設時間",
+          "if / wish 子句時態",
+          "主句結果時態"
+        ],
+        "rows": [
+          {
+            "item": "與現在相反",
+            "a": "V-ed / were（If I knew / I wish I knew）",
+            "b": "would / could + V原形"
+          },
+          {
+            "item": "與過去相反",
+            "a": "had + p.p.（If I had known / I wish I'd known）",
+            "b": "would / could have + p.p."
+          },
+          {
+            "item": "混合假設（過去因→現在果）",
+            "a": "had + p.p.（If she had accepted the transfer）",
+            "b": "would + V原形 + now（she would live in Osaka now）"
+          }
+        ]
+      },
+      "whenToUse": "口說分享遺憾與反思（IELTS Speaking Part 2/3）、覆盤專案失誤，以及論說文假設政策後果。",
+      "trap_archetypes": [
+        "在 if 條件子句內誤放 would（If I would have known...）",
+        "對過去遺憾只用過去簡單式（I wish I checked earlier）"
+      ],
+      "valid_exceptions": [
+        "口語與非正式情境中 If I was...（取代 If I were...）十分普遍，但在正式寫作與考題仍建議使用 were",
+        "If you would like / If you would wait 中的 would 表「願意／禮貌請求」，不屬條件誤用"
+      ],
+      "quiz": {
+        "q": "If the team _____ the backup earlier, we wouldn't have lost the client logs.",
+        "opts": [
+          "tested",
+          "had tested",
+          "has tested",
+          "would test"
+        ],
+        "ans": "had tested",
+        "tip": "與過去事實相反的第三類條件句（結果句為 wouldn't have lost），條件子句須用 had tested。"
+      }
+    },
+    {
+      "id": "G20",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "學術與職場委婉語氣 (Hedging)",
+      "linguistics_term_en": "Academic & Workplace Hedging Devices",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🏆 雅思 7.0+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#語氣與情態分寸",
+      "formula": "tend to / be likely to / appear to / arguably / to some extent",
+      "logicZh": "成熟的議論文與職場提案避免「always / never / proves / everyone」這類絕對化斷言。透過 Hedging 精準標示機率與範圍，能讓論點經得起反駁。",
+      "wrongEn": "Social media definitely destroys everyone's attention span.",
+      "rightEn": "Heavy social media use tends to erode attention spans to some extent.",
+      "trapNoteZh": "適度使用 1 個 hedging 詞即可，避免過度疊加（might possibly tend to perhaps）導致語氣懦弱冗長。",
+      "core": "Hedging 的價值不是沒自信，而是<strong>精準界定論述邊界</strong>：把武斷全稱改為趨勢、機率或條件範圍。",
+      "formulas": [
+        "動詞避險：tend to / appear to / seem to / suggest that",
+        "副詞與限定片語：arguably / largely / to some extent / in many cases"
+      ],
+      "coreBullets": [
+        "<strong>動詞型 Hedging</strong>：用 <code>tend to / suggest / be likely to</code> 取代 <code>always / prove</code>，如 <em>Long commutes tend to lower job satisfaction.</em>",
+        "<strong>範圍與程度限定</strong>：用 <code>to some extent / largely / in many cases</code> 替代 <code>completely / everyone</code>，如 <em>The rebate helped lower-income renters to some extent.</em>"
+      ],
+      "contrast": {
+        "title": "武斷斷言 vs. 精準避險語氣升級對照",
+        "headers": [
+          "表達層級",
+          "武斷寫法（overstatement）",
+          "精準避險寫法（hedging）"
+        ],
+        "rows": [
+          {
+            "item": "頻率與比例",
+            "a": "Everyone prefers remote work.",
+            "b": "Many office workers tend to prefer hybrid schedules."
+          },
+          {
+            "item": "因果推論",
+            "a": "This proves the policy failed.",
+            "b": "Early figures suggest the policy fell short of its goal."
+          }
+        ]
+      },
+      "whenToUse": "IELTS Task 2 立場論述、數據解讀，以及職場向上彙報風險評估。",
+      "trap_archetypes": [
+        "單句堆疊三個以上避險詞（could possibly seem to arguably suggest）",
+        "把 tend to 誤寫成 tend + V-ing 或漏掉 to"
+      ],
+      "valid_exceptions": [
+        "陳述確鑿法律規範、安全要求或既成數據事實時不應濫用 hedging（如 Water boils at 100°C.）"
+      ],
+      "quiz": {
+        "q": "Urban greenery _____ improve mental well-being, though some studies find no measurable effect.",
+        "opts": [
+          "must always",
+          "tends to",
+          "forces to",
+          "never fails to"
+        ],
+        "ans": "tends to",
+        "tip": "後方有 though some studies find no measurable effect 保留彈性，前方用 tends to 表「往往傾向於…」最精準。"
+      }
+    },
+    {
+      "id": "G21",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "強調句與修辭焦點",
+      "linguistics_term_en": "It-Cleft & Wh-Cleft (Pseudo-Cleft) Sentences",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🏆 雅思 7.0+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#強調與平行結構",
+      "formula": "It is/was [焦點] that/who... ｜ What [S + V] is/was...",
+      "logicZh": "把最想澄清、反駁或凸顯的核心放入 It-cleft 或 Wh-cleft 焦點槽，像打聚光燈般引導讀者注意力。",
+      "wrongEn": "It was a lack of trust what sank the deal.",
+      "rightEn": "It was a lack of trust, rather than price, that sank the deal.",
+      "trapNoteZh": "It is / was + 焦點 + that ...：即使強調時間或地點，連接詞仍用 that（而非 when / where）；What 引導的名詞子句當主詞接單數動詞 is/was。",
+      "core": "分裂強調句把單句切成「鋪墊＋焦點」兩半：<code>It is/was... that</code> 適合反駁澄清；<code>What... is</code> 適合口說與寫作聚焦核心痛點。",
+      "formulas": [
+        "It is / was + [被強調成分] + that / who + 剩餘子句（It-cleft）",
+        "What + [主詞動作] + is / was + [焦點內容]（Wh-cleft）"
+      ],
+      "coreBullets": [
+        "<strong>It 分裂句（對比澄清）</strong>：刪掉 <code>It is/was... that</code> 仍能還原完整句，如 <em>It was the hidden service fee that frustrated diners.</em>",
+        "<strong>What 分裂句（聚焦核心）</strong>：先吊胃口再點出重點，如 <em>What stands out most is how quietly the train runs.</em>"
+      ],
+      "contrast": {
+        "title": "It-cleft vs. Wh-cleft 強調焦點對照",
+        "headers": [
+          "強調句型",
+          "修辭效果",
+          "自然例句"
+        ],
+        "rows": [
+          {
+            "item": "It-cleft (It is/was... that)",
+            "a": "鎖定單一原因並排除誤解（常搭 rather than / not）",
+            "b": "It was poor timing, not cost, that stalled the launch."
+          },
+          {
+            "item": "Wh-cleft (What... is)",
+            "a": "口說與寫作點題，引出最關鍵的結論或需求",
+            "b": "What commuters need is reliable last-mile transit."
+          }
+        ]
+      },
+      "whenToUse": "反駁迷思、凸顯核心癥結，或在口說回答中自然爭取組織時間並強調重點。",
+      "trap_archetypes": [
+        "It was in 2020 when...（強調時間狀語應使用 that 而非 when）",
+        "What-cleft 主詞子句接錯複數動詞（What we need are a clear plan）"
+      ],
+      "valid_exceptions": [
+        "當 What-cleft 補語為明確複數名詞時（What we need are faster approvals），現代英語接受 is 與 are 並存，考題標準仍以單數 is 最穩妥"
+      ],
+      "quiz": {
+        "q": "What most first-time founders underestimate _____ the cost of customer acquisition.",
+        "opts": [
+          "are",
+          "is",
+          "were",
+          "being"
+        ],
+        "ans": "is",
+        "tip": "What 引導的名詞子句當主詞時，視為單數概念，動詞用 is。"
+      }
+    },
+    {
+      "id": "G22",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "否定副詞與強調倒裝",
+      "linguistics_term_en": "Negative & Restrictive Adverbial Subject-Auxiliary Inversion",
+      "register_tier": "偏書面",
+      "examTags": [
+        "🏆 雅思 7.5+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#強調與平行結構",
+      "formula": "Not only / Rarely / Seldom + 助動詞 + S + V ｜ Only after + [N/子句] + 助動詞 + S + V",
+      "logicZh": "把否定或限制性副詞搬到句首強調時，緊跟其後的主句必須將助動詞（do/does/did/have/can/should）提到主詞前形成倒裝；若原句是一般動詞須補 do/does/did，後方主動詞還原。",
+      "wrongEn": "Rarely we see such a decisive shift in consumer habits.",
+      "rightEn": "Rarely do we see such a decisive shift in consumer habits.",
+      "trapNoteZh": "Only + 副詞子句置句首時，倒裝發生在「後面的主句」而非副詞子句本身；Not only 置句首只需倒裝前句。",
+      "core": "否定／限制副詞置句首倒裝像把語氣加重三成。關鍵只有一步：<strong>把主句當成一般問句把助動詞拉到主詞前</strong>。",
+      "formulas": [
+        "Rarely / Seldom / Never / Under no circumstances + 助動詞 + S + V",
+        "Not only + 助動詞 + S + V, but S also + V（前倒後不倒）",
+        "Only after / Only when + [正常語序子句], 助動詞 + S + V（主句才倒裝）"
+      ],
+      "coreBullets": [
+        "<strong>否定副詞倒裝</strong>：一般動詞補 <code>do/does/did</code>，情態或完成式直接提前，如 <em>Seldom has the city approved a zoning change so quickly.</em>",
+        "<strong>Not only 句首倒裝</strong>：只倒裝前半句，後半句維持正常語序，如 <em>Not only did the app cut queues, but it also reduced paper waste.</em>",
+        "<strong>Only 延遲倒裝</strong>：條件子句語序正常，後面的主句才倒裝，如 <em>Only after the audit ended did the discrepancy surface.</em>"
+      ],
+      "contrast": {
+        "title": "Not only / Rarely vs. Only after 倒裝位置對照",
+        "headers": [
+          "句首觸發語",
+          "倒裝發生的位置",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "Rarely / Never / Under no circumstances",
+            "a": "緊接在副詞後的該子句立刻倒裝",
+            "b": "Under no circumstances should keys be left unattended."
+          },
+          {
+            "item": "Not only..., but also...",
+            "a": "僅 Not only 分句倒裝，but also 維持正常語序",
+            "b": "Not only does it save power, but it also runs more quietly."
+          },
+          {
+            "item": "Only after / Only when + 子句",
+            "a": "前面從屬子句不倒裝，後面主句才倒裝",
+            "b": "Only when tickets sold out did they add a second train."
+          }
+        ]
+      },
+      "whenToUse": "長文寫作（IELTS Task 2）每篇精準放 1 句製造高潮重點即可，過度使用反顯矯揉造作。",
+      "trap_archetypes": [
+        "否定副詞置句首後忘記補助動詞（Rarely we see...）",
+        "補了 did 卻忘記把後方動詞還原（Not only did it saved...）",
+        "在 Only after 緊接的從屬子句就搶先倒裝"
+      ],
+      "valid_exceptions": [
+        "Not only 僅修飾主詞（Not only the manager but also the staff agreed）時不發生倒裝",
+        "Only + 主詞（Only two candidates passed）不發生倒裝"
+      ],
+      "quiz": {
+        "q": "Under no circumstances _____ confidential client data be shared externally.",
+        "opts": [
+          "should",
+          "must to",
+          "does",
+          "are"
+        ],
+        "ans": "should",
+        "tip": "否定片語 Under no circumstances 置句首須倒裝，搭配被動原形 be shared 選情態助動詞 should。"
+      }
+    },
+    {
+      "id": "G23",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "進階關係詞與長句銜接",
+      "linguistics_term_en": "Preposition + Relative Pronoun & Quantifier + of which/whom",
+      "register_tier": "偏書面",
+      "examTags": [
+        "🏆 雅思 7.5+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#轉折與對比",
+      "formula": "whereby / in which + 完整句 ｜ 數量詞 + of which / of whom",
+      "logicZh": "用介係詞＋關代（in which / whereby）或「數量詞＋of which/whom」合法銜接兩句，根治中式英文最常見的逗號黏連（Comma Splice）。",
+      "wrongEn": "The city built 12 parks, most of them are near schools.",
+      "rightEn": "The city built 12 parks, most of which are near schools.",
+      "trapNoteZh": "逗號後不可直接接 most of them are...（無連接詞兩句相撞）；改為 most of which / of whom，或補 and 成為 and most of them are...。",
+      "core": "想在一句裡補充「其中的大多數／運作機制」，必須用<strong>關係詞</strong>架橋，才能用逗號合法連接兩個子句。",
+      "formulas": [
+        "制度／流程名詞, whereby / in which + 完整子句（藉此機制）",
+        "主句, most / half / several + of which（物）/ of whom（人）+ V"
+      ],
+      "coreBullets": [
+        "<strong>whereby / in which 銜接機制</strong>：<code>whereby</code> 相當於 <code>by which</code>，專接完整句說明制度如何運作，如 <em>They set up a voucher scheme whereby residents earn transit credits.</em>",
+        "<strong>數量詞 + of which / of whom</strong>：取代逗號後的 <code>of them</code> 避免 Comma Splice，如 <em>We interviewed 20 nurses, half of whom worked night shifts.</em>"
+      ],
+      "contrast": {
+        "title": "of which / of whom vs. of them 合法標點對照",
+        "headers": [
+          "寫法",
+          "標點與連接條件",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": ", most of which / whom",
+            "a": "關代自帶連接功能，逗號直接銜接",
+            "b": "The studio tested six mics, two of which failed."
+          },
+          {
+            "item": ", and most of them / ; most of them",
+            "a": "them 不是連接詞，必須加對等連接詞或分號",
+            "b": "The studio tested six mics, and two of them failed."
+          }
+        ]
+      },
+      "whenToUse": "IELTS Task 1/2 描述政策機制與子集合統計數據，徹底消滅逗號黏連。",
+      "trap_archetypes": [
+        "寫出逗號黏連（, most of them are...）",
+        "在 whereby / in which 後方漏寫主詞或受詞（它後面必須是完整句）",
+        "誤寫 in that / of that（介係詞後不可接關係代名詞 that）"
+      ],
+      "valid_exceptions": [
+        "若使用分詞結構而非限定動詞（The city built 12 parks, most of them located near schools.），此屬獨立分詞構句（G18），文法合法"
+      ],
+      "quiz": {
+        "q": "The company runs a mentorship program, _____ new hires shadow senior leads.",
+        "opts": [
+          "whereby",
+          "which",
+          "that",
+          "whom"
+        ],
+        "ans": "whereby",
+        "tip": "表「藉此機制／系統…」連接完整子句說明制度運作方式，選關係副詞 whereby（= by which）。"
+      }
+    },
+    {
+      "id": "G24",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思口說",
+      "title": "口語自然省略與話語標記",
+      "linguistics_term_en": "Conversational Ellipsis & Pragmatic Discourse Markers",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "🏆 雅思口說",
+        "母語語感"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#語氣與情態分寸",
+      "formula": "Mind you, ... / Come to think of it, ... / Sounds good. / Turned out...",
+      "logicZh": "真實母語口說常省略句首顯而易見的主詞或助動詞（situational ellipsis），並用話語標記自然轉折、補充或爭取思考時間。",
+      "wrongEn": "Although I do not mind staying longer, I suddenly think that it is getting late.",
+      "rightEn": "Not that I mind staying longer—come to think of it, though, it's getting pretty late.",
+      "trapNoteZh": "口語省略（Turned out... / Sounds great. / Heading out now?）在日常對話完全自然，但不宜帶進正式學術寫作。",
+      "core": "口語自然度來自兩大引擎：<strong>情境省略（省掉句首 It / Are you / I）</strong>與<strong>話語標記（串起想法轉彎）</strong>，幫你邊講邊想卻不冷場。",
+      "formulas": [
+        "句首情境省略：(It) Turned out... / (That) Makes sense. / (Are you) Ready?",
+        "話語標記轉折：Mind you, ... / Come to think of it, ... / Fair enough, ..."
+      ],
+      "coreBullets": [
+        "<strong>情境省略（Situational Ellipsis）</strong>：口語省去已知主詞／助動詞，如 <em>Turned out the branch closed early. / Sounds like a plan.</em>",
+        "<strong>話語標記（Discourse Markers）</strong>：自然插播補充或修正觀點，如 <em>The hotel was tiny. Mind you, the location beat everything else.</em>"
+      ],
+      "contrast": {
+        "title": "Mind you / Turned out 口語與書面語域對照",
+        "headers": [
+          "表達情境",
+          "口語自然說法（ellipsis / markers）",
+          "正式書面對應（written）"
+        ],
+        "rows": [
+          {
+            "item": "補充轉折",
+            "a": "Mind you, the warranty still covers labor.",
+            "b": "However, the warranty still covers labor."
+          },
+          {
+            "item": "敘事結果",
+            "a": "Turned out the gate had changed.",
+            "b": "It turned out that the departure gate had changed."
+          }
+        ]
+      },
+      "whenToUse": "日常閒聊、Podcast 式對談與 IELTS Speaking（Part 1–3）拉高互動自然度；正式書寫則還原完整主詞與連接詞。",
+      "trap_archetypes": [
+        "把口語無主詞句誤帶入 IELTS Writing Task 2",
+        "在口語中濫用書面連接詞（furthermore / whereby / nevertheless）顯得像唸稿"
+      ],
+      "valid_exceptions": [
+        "口語敘事開頭的 Turned out... / Turns out... / Guess what / Sounds good / Wish I could 皆屬道地母語情境省略，絕對不可標示為文法錯誤"
+      ],
+      "quiz": {
+        "q": "The cafe was pricey. _____, the espresso was worth every cent.",
+        "opts": [
+          "Mind you",
+          "Whereby",
+          "Despite",
+          "In order that"
+        ],
+        "ans": "Mind you",
+        "tip": "口語中用來補充「不過說真的／話雖如此」的轉折話語標記，選 Mind you 最道地。"
+      }
+    },
+    {
+      "id": "G25",
+      "track": "core",
+      "level": 2,
+      "levelLabel": "Lv.2 多益專攻",
+      "title": "間接引語與時態一致",
+      "linguistics_term_en": "Reported Speech & Backshift Exceptions",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "🎯 多益",
+        "🏆 雅思"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#時態與完成式時間軸",
+      "formula": "S + said/stated (過去式) + that + 子句退一格（普遍真理／現況／現在式引述例外）",
+      "logicZh": "轉述他人過去說法時，原則上從屬子句時態往過去退一格（V→V-ed、V-ed/have p.p.→had p.p.、will→would）。遇到普遍真理、至今成立的現況或以現在式引述研究時不須退格。",
+      "wrongEn": "In 2019, the CEO stated that the firm will open a Berlin office in 2020.",
+      "rightEn": "In 2019, the CEO stated that the firm would open a Berlin office in 2020.",
+      "trapNoteZh": "三大不退格例外：客觀真理、至今仍成立的現況、以及主句為現在式／現在完成式引述（Studies show that...）。",
+      "core": "轉述句先看<strong>引述動詞時態</strong>與<strong>內容是否至今仍真</strong>：過去引述過去事件須退格對齊時間線；普遍真理與現況可維持現在式。",
+      "formulas": [
+        "S + said / reported + that + 時態退一格（will → would, V-ed/have p.p. → had p.p.）",
+        "不退格例外：客觀真理 / 至今成立現況 / 現在式引述（shows / suggests）"
+      ],
+      "coreBullets": [
+        "<strong>標準時態退格</strong>：確保引述內的未來與更早過去對齊，如 <em>She noted that the route would reopen after repairs.</em>",
+        "<strong>不退格例外</strong>：科學事實或依然成立的現況保現在式，如 <em>The study confirmed that chronic stress impairs memory.</em>"
+      ],
+      "contrast": {
+        "title": "backshift vs. exception 時態一致對照",
+        "headers": [
+          "轉述內容",
+          "時態處理（backshift / exception）",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "當時的計畫或承諾（backshift）",
+            "a": "will → would；can → could",
+            "b": "The vendor promised it would ship by Friday."
+          },
+          {
+            "item": "客觀科學真理（exception）",
+            "a": "維持現在簡單式，不退格",
+            "b": "The doctor explained that sleep supports immune repair."
+          }
+        ]
+      },
+      "whenToUse": "會議紀要轉述、新聞報導引述與 IELTS 閱讀／寫作引用研究發現。",
+      "trap_archetypes": [
+        "過去引述句中混用過去與未退格的 will（stated that it will launch）",
+        "間接問句忘記改回直述語序（asked me where is the gate 應為 where the gate was）"
+      ],
+      "valid_exceptions": [
+        "當被轉述的未來計畫在「說話當下仍未發生且持續有效」時，新聞與口語常保留 will / is（She said the train leaves at six.），屬合法語用選擇"
+      ],
+      "quiz": {
+        "q": "In her 2021 memo, the director promised that the team _____ the upgrade by June 2022.",
+        "opts": [
+          "will complete",
+          "would complete",
+          "completes",
+          "has completed"
+        ],
+        "ans": "would complete",
+        "tip": "引述動詞 promised 與截止時間 June 2022 均已過去，計畫內容須時態退格（will → would），選 would complete。"
+      }
+    },
+    {
+      "id": "G26",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "同位語與同位語子句",
+      "linguistics_term_en": "Appositives & Appositive That-Clauses",
+      "register_tier": "偏書面",
+      "examTags": [
+        "🏆 雅思 7.5+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#分詞與名詞化精簡",
+      "formula": "N, 同位語名詞片語, + V ｜ 抽象名詞 (fact / belief / evidence / concern) + that + 完整句",
+      "logicZh": "同位語名詞直接並置在名詞旁省掉 who/which is；同位語子句則用 that 連接結構完整的句子來說明抽象名詞的具體內容，絕不可把 that 換成 which。",
+      "wrongEn": "There is mounting evidence which early intervention improves outcomes.",
+      "rightEn": "There is mounting evidence that early intervention improves outcomes.",
+      "trapNoteZh": "抽象名詞後的同位語子句連接詞必用 that（不可用 which），後方句子必須主詞受詞完整，且不可省略 that。",
+      "core": "分辨<strong>同位語子句</strong>與<strong>關係子句</strong>只看一招：<code>that</code> 後面句子是否已經完全自足（不缺主詞也不缺受詞）。完整即為同位語子句，必選 <code>that</code>。",
+      "formulas": [
+        "N, [名詞同位語片語], + V（精簡補充身分或背景，動詞仍看原主詞 N）",
+        "fact / belief / evidence / concern / notion + that + [完整句]"
+      ],
+      "coreBullets": [
+        "<strong>名詞片語同位語</strong>：省去 <code>who/which is</code> 拉高資訊密度，如 <em>Taipei, a densely built basin city, relies heavily on rail transit.</em>",
+        "<strong>同位語 that 子句</strong>：解釋抽象名詞內容，禁改 <code>which</code>，如 <em>The concern that automation might displace entry-level roles is growing.</em>"
+      ],
+      "contrast": {
+        "title": "appositive that vs. relative which 對照",
+        "headers": [
+          "子句類型",
+          "後方句子結構與選字",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "appositive（同位語子句）",
+            "a": "後方完整句，解釋名詞內容；必用 that，禁 which",
+            "b": "The claim that the bridge is unsafe proved false."
+          },
+          {
+            "item": "relative（關係子句）",
+            "a": "後方缺主詞或受詞，修飾名詞；可用 that 或 which",
+            "b": "The claim which the report cited proved false."
+          }
+        ]
+      },
+      "whenToUse": "新聞導言介紹人物機構、IELTS 論說文評析某種觀念（the notion that... / growing evidence that...）。",
+      "trap_archetypes": [
+        "在 evidence / belief / fact 後誤用 which 引導完整子句",
+        "寫出雙逗號同位語後卻漏寫主句動詞（變成無動詞殘句）"
+      ],
+      "valid_exceptions": [
+        "破折號（— appositive —）可取代雙逗號突顯同位語，特別適合內部已含逗號的片語"
+      ],
+      "quiz": {
+        "q": "The belief _____ remote work always lowers output has been challenged by recent data.",
+        "opts": [
+          "which",
+          "that",
+          "what",
+          "whose"
+        ],
+        "ans": "that",
+        "tip": "belief 後接完整子句 remote work always lowers output，為同位語子句，必選 that。"
+      }
+    },
+    {
+      "id": "G27",
+      "track": "core",
+      "level": 3,
+      "levelLabel": "Lv.3 雅思高分",
+      "title": "插入語與語氣限定",
+      "linguistics_term_en": "Parenthetical Modifiers & Interrupter Clauses",
+      "register_tier": "偏書面",
+      "examTags": [
+        "🏆 雅思 7.5+"
+      ],
+      "isToeic": false,
+      "isIelts": true,
+      "vaultTag": "#語氣與情態分寸",
+      "formula": "S, while well-intentioned / to a large extent / difficult if not impossible, + V",
+      "logicZh": "把讓步評論、程度限定或遞進語氣安插在主詞與動詞之間，以成對逗號或破折號隔離，既能精準控管論點分寸，也能避免多寫重複主詞代名詞。",
+      "wrongEn": "This policy although well-intentioned it fails to solve the root cause.",
+      "rightEn": "This policy, while well-intentioned, fails to address the root cause.",
+      "trapNoteZh": "插入語必須成對加逗號（或成對破折號），且插入語結束後直接接動詞，不可重複補 it / they。",
+      "core": "插入語像在主幹句裡放一顆<strong>分寸鏡頭</strong>：不另開新句就補上讓步或範圍限定。結構守則只有兩條：<strong>成對隔離</strong>、<strong>不重複主詞</strong>。",
+      "formulas": [
+        "S, while / though + adj./p.p., + V（中置讓步插入語）",
+        "S, to a large extent / in practical terms / adj., if not + 強形容詞, + V（程度與遞進限定）"
+      ],
+      "coreBullets": [
+        "<strong>成對逗號隔離讓步</strong>：跳過插入語後主詞直接接動詞，如 <em>The subsidy, though modest, eased utility bills for seniors.</em>",
+        "<strong>程度與遞進限定</strong>：用 <code>to a large extent / adj., if not + 進階詞</code> 展現精準修辭，如 <em>The timeline, ambitious if not unrealistic, leaves little margin for error.</em>"
+      ],
+      "contrast": {
+        "title": "parenthetical comma pair vs. repeated pronoun 對照",
+        "headers": [
+          "寫法類型",
+          "結構與標點檢查",
+          "例句"
+        ],
+        "rows": [
+          {
+            "item": "parenthetical comma pair（正確成對逗號插入）",
+            "a": "雙逗號隔離，後方直接接主句動詞",
+            "b": "The proposal, in practical terms, saves three hours."
+          },
+          {
+            "item": "repeated pronoun（常見錯誤）",
+            "a": "漏逗號且多補代名詞 it 導致雙主詞",
+            "b": "✗ The proposal in practical terms it saves three hours."
+          }
+        ]
+      },
+      "whenToUse": "評論政策、平衡兩面觀點與 IELTS Writing Task 2 主體段核心句。",
+      "trap_archetypes": [
+        "只寫前逗號或只寫後逗號，切斷主詞與動詞",
+        "插入語結束後多補重複代名詞（This rule, though strict, it helps...）"
+      ],
+      "valid_exceptions": [
+        "成對破折號（— ... —）或括號亦屬合法的插入語隔離標點"
+      ],
+      "quiz": {
+        "q": "AI tools, _____ a large extent, augment rather than replace human judgment.",
+        "opts": [
+          "in",
+          "to",
+          "on",
+          "at"
+        ],
+        "ans": "to",
+        "tip": "固定插入程度片語為 to a large extent（在很大程度上）。"
+      }
+    },
+    {
+      "id": "M01",
+      "track": "micro",
+      "level": 0,
+      "levelLabel": "防扣分地雷",
+      "title": "冠詞與名詞可數性",
+      "linguistics_term_en": "Articles (a/an/the/zero) & Noun Countability",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "防扣分地雷"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#強調與平行結構",
+      "badge": "防扣分 M01",
+      "formula": "a/an（首次泛指單數）｜ the（已知／明確限定）｜ 零冠詞（複數／不可數泛指）",
+      "logicZh": "單數可數名詞在英文裡絕不「裸奔」（必帶冠詞、所有格或指示詞）；不可數名詞（information, advice, equipment, feedback, research）則絕不加 a/an 或 -s。",
+      "wrongEn": "She gave me a very useful advice about equipments.",
+      "rightEn": "She gave me very useful advice about the equipment.",
+      "trapNoteZh": "高頻不可數：equipment, information, advice, feedback, research, evidence, progress, furniture, luggage, software；計量須用 a piece of / an item of。",
+      "core": "冠詞與可數性是中文母語者最高頻的隱形扣分點：記住<strong>單數可數不可裸奔</strong>與<strong>不可數禁加 a/an 或 -s</strong>兩條底線。",
+      "formulas": [
+        "單數可數名詞：必加 a / an / the / my / this（例：take the MRT, file a report）",
+        "不可數名詞：零冠詞泛指，計量加 a piece of / an item of（禁 a/an 與 -s）"
+      ],
+      "coreBullets": [
+        "<strong>單數可數不裸奔</strong>：縮寫交通系統與可數物件須補冠詞，如 <em>I take the MRT and carry a reusable mug.</em>",
+        "<strong>不可數名詞禁加 -s / a</strong>：<code>advice, feedback, equipment, information, research</code> 改用 <code>some / much / a piece of</code>，如 <em>We gathered helpful feedback from passengers.</em>"
+      ],
+      "contrast": {
+        "title": "countable vs. uncountable 冠詞與數量詞對照",
+        "headers": [
+          "名詞類型",
+          "冠詞與數量詞搭配",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "countable（單數可數）",
+            "a": "必帶 a/an/the/限定詞；複數可搭 many / a few",
+            "b": "She booked a window seat near the exit."
+          },
+          {
+            "item": "uncountable（不可數）",
+            "a": "禁 a/an 與 -s；搭 much / a little / a piece of",
+            "b": "Little progress was made before the equipment arrived."
+          }
+        ]
+      },
+      "whenToUse": "所有英文口說與寫作的完稿檢查清單第一項。",
+      "traps": [
+        "超高頻不可數（禁加 a/an 或 -s）：equipment, information, advice, feedback, research, evidence, progress, furniture, luggage, homework, software",
+        "集合名詞 staff 不加 -s（英式常搭複數動詞 The staff are...，美式常搭單數動詞 The staff is...）；單一員工用 a staff member",
+        "同字不同意：experience（經驗／一次經歷）、paper（紙張／論文）、work（工作／作品）",
+        "數量詞：a number of + 複數動詞 vs. the number of + 單數動詞；few/little（幾乎沒有）vs. a few/a little（有一些）"
+      ],
+      "trap_archetypes": [
+        "不可數名詞誤加 -s 或 a（informations / an advice / equipments / researches）",
+        "漏掉固定冠詞（take MRT 應為 take the MRT）"
+      ],
+      "valid_exceptions": [
+        "可數／不可數雙重詞依語境合法變化：a memorable experience（一次經歷）、two research papers（兩篇論文）、two coffees（兩杯咖啡，點餐口語）",
+        "固定交通介詞片語 by bus / by train / by MRT 不加冠詞，但 take the MRT / take a bus 須加冠詞"
+      ],
+      "quiz": {
+        "q": "The lab replaced all of its outdated _____ before the annual inspection.",
+        "opts": [
+          "equipments",
+          "an equipment",
+          "equipment",
+          "many equipment"
+        ],
+        "ans": "equipment",
+        "tip": "equipment 為不可數名詞，不加 a/an 或 -s，也不接 many。"
+      }
+    },
+    {
+      "id": "M02",
+      "track": "micro",
+      "level": 0,
+      "levelLabel": "防扣分地雷",
+      "title": "代名詞指代與一致性",
+      "linguistics_term_en": "Pronoun Reference Clarity & Demonstrative Substitution",
+      "register_tier": "口語⇄書面",
+      "examTags": [
+        "防扣分地雷"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#強調與平行結構",
+      "badge": "防扣分 M02",
+      "formula": "This + 摘要名詞 ｜ one/ones（泛指可數）vs. that/those（特指比較）",
+      "logicZh": "代名詞必須讓讀者一眼看出回指誰：避免孤立的 This / It 回指整段複雜概念（改用 This shift / This gap）；比較句中替代特指名詞單數或不可數用 that、複數用 those。",
+      "wrongEn": "The air quality in Hualien is better than Taipei.",
+      "rightEn": "The air quality in Hualien is better than that in Taipei.",
+      "trapNoteZh": "比較對象須同類並以 that / those 替代前面名詞；區分 another / the other / others / the others。",
+      "core": "清楚的代名詞指代能避免「看不懂 it 指誰」與「拿空氣跟城市比」的邏輯失誤。寫作多用 <strong>This + 摘要名詞</strong> 與 <strong>that / those</strong> 替代比較。",
+      "formulas": [
+        "This / These + 抽象摘要名詞（精準回指前句整件事）",
+        "比較替代：that (of / in)（單數或不可數）｜ those (of / in)（複數）"
+      ],
+      "coreBullets": [
+        "<strong>This + 摘要名詞（Shell Noun）</strong>：用 <code>This trend / This bottleneck</code> 取代孤立的 <code>This</code>，如 <em>This widening gap calls for targeted training.</em>",
+        "<strong>比較句 that / those 替代</strong>：避免同詞重複又保持比較對等，如 <em>Peak fares here are lower than those in London.</em>"
+      ],
+      "contrast": {
+        "title": "one / ones vs. that / those 替代對照",
+        "headers": [
+          "替代代名詞",
+          "適用名詞與語境",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "one / ones",
+            "a": "泛指可數名詞（前常有 a / the / adj.）",
+            "b": "My charger broke, so I bought a faster one."
+          },
+          {
+            "item": "that / those",
+            "a": "特指名詞，後常接 of / in（that 亦可用於不可數）",
+            "b": "The battery life of Model B beats that of Model A."
+          }
+        ]
+      },
+      "whenToUse": "IELTS Task 1/2 數據比較、段落銜接與修正模糊的 it / they 指代。",
+      "traps": [
+        "避免孤立 This / It 回指整句複雜概念，改用 This widening gap / This trend 鎖定焦點",
+        "比較句替代：泛指可數用 one/ones；特指名詞（常接 of / in）單數或不可數用 that，複數用 those",
+        "四分法：another（無範圍再一個）、the other（兩者中另一個）、others（無範圍其他一些）、the others（限定範圍剩下全部）"
+      ],
+      "trap_archetypes": [
+        "比較句漏掉 that of / those of 造成不同類相比",
+        "把不可數名詞用 one 替代（應使用 that）"
+      ],
+      "valid_exceptions": [
+        "單數 they / them / their 指代性別不明單數主詞（Someone left their umbrella）在現代英美英語與檢定均完全合法"
+      ],
+      "quiz": {
+        "q": "Average transit speeds in the northern corridor exceed _____ in the older district.",
+        "opts": [
+          "that",
+          "those",
+          "ones",
+          "them"
+        ],
+        "ans": "those",
+        "tip": "替代前方特指複數名詞 speeds 且後方接 in the older district，應選 those。"
+      }
+    },
+    {
+      "id": "M03",
+      "track": "micro",
+      "level": 0,
+      "levelLabel": "防扣分地雷",
+      "title": "介係詞語意與固定搭配",
+      "linguistics_term_en": "Prepositional Semantics, Transitive Verbs & Preposition to + V-ing",
+      "register_tier": "日常高頻",
+      "examTags": [
+        "防扣分地雷"
+      ],
+      "isToeic": true,
+      "isIelts": true,
+      "vaultTag": "#轉折與對比",
+      "badge": "防扣分 M03",
+      "formula": "by（截止完成）vs. until（持續到）｜ 及物動詞直接接受詞 ｜ 介係詞 to + V-ing",
+      "logicZh": "介係詞三大高頻地雷：時間界線（by vs. until）、受中文影響在及物動詞後多加介係詞（discuss about / marry with），以及把介係詞 to 誤當不定詞（look forward to / contribute to 後須接 V-ing）。",
+      "wrongEn": "We need to discuss about the budget until Friday.",
+      "rightEn": "We need to discuss the budget by Friday.",
+      "trapNoteZh": "禁多加介係詞：discuss, emphasize, approach, reach, address, marry；介係詞 to + V-ing：contribute to, lead to, object to, be dedicated to, look forward to。",
+      "core": "介係詞最容易被中文語感牽著走。先抓住三條防線：<strong>by/until 時間邊界</strong>、<strong>及物動詞不亂加介詞</strong>、<strong>介詞 to 後接名詞或 V-ing</strong>。",
+      "formulas": [
+        "by + 時間點（在此之前完成）｜ until + 時間點（動作持續到該點）",
+        "discuss / emphasize / approach / address / reach + 直接受詞（禁多加介詞）",
+        "contribute to / lead to / object to / look forward to + N / V-ing"
+      ],
+      "coreBullets": [
+        "<strong>時間邊界（by vs. until）</strong>：截止任務用 <code>by</code>，持續狀態用 <code>until</code>，如 <em>Submit receipts by 5 p.m.; the office stays open until 6.</em>",
+        "<strong>及物動詞禁贅介詞</strong>：<code>discuss / emphasize / address / reach</code> 直接接受詞，如 <em>Let's address the staffing gap first.</em>",
+        "<strong>介係詞 to + V-ing</strong>：看到 <code>contribute to / lead to / be used to / look forward to</code>，後方動作一律用 <code>V-ing</code>，如 <em>Clear labels contribute to reducing sorting errors.</em>"
+      ],
+      "contrast": {
+        "title": "by vs. until 與 result in vs. result from 對照",
+        "headers": [
+          "易混配對",
+          "語意與方向",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": "by vs. until",
+            "a": "by＝最晚在某點前完成；until＝一直持續到某點",
+            "b": "Finish the draft by noon; wait here until I call."
+          },
+          {
+            "item": "result in vs. result from",
+            "a": "result in＝導致結果；result from＝起因於來源",
+            "b": "Heavy rain resulted in delays. / Delays resulted from heavy rain."
+          }
+        ]
+      },
+      "whenToUse": "職場郵件約時間、分析因果方向與多益 Part 5 介係詞固定搭配。",
+      "traps": [
+        "及物動詞直接接受詞，禁多加介係詞：discuss (about)、emphasize (on)、approach (to)、reach (to)、address (to)、marry (with)",
+        "因果方向勿顛倒：result in（導致結果）vs. result from（起因於）",
+        "介係詞 to 後接 V-ing / N：be dedicated to、contribute to、object to、be accustomed to、lead to、look forward to",
+        "職場學術高頻：comply with、attribute A to B、cope with、differ from"
+      ],
+      "trap_archetypes": [
+        "及物動詞贅加介係詞（discuss about / emphasize on / marry with）",
+        "因果介詞顛倒（result from 誤用來接後果）",
+        "look forward to / contribute to 後誤接原形動詞"
+      ],
+      "valid_exceptions": [
+        "名詞形態 discussion about / emphasis on / approach to 皆需介係詞，切勿與動詞形態混淆",
+        "be married to（形容詞表已婚狀態）合法，勿與及物動詞 marry someone 混淆",
+        "reach for（伸手去拿）與 reach（抵達／聯絡上）語意不同，各有其用法",
+        "address + 文件／意見 + to + 對象（向某人寄出／提出）合法，但表「處理問題」時 address the issue 不可加 to"
+      ],
+      "quiz": {
+        "q": "The updated onboarding checklist has contributed to _____ early-stage errors.",
+        "opts": [
+          "reduce",
+          "reducing",
+          "reduced",
+          "to reduce"
+        ],
+        "ans": "reducing",
+        "tip": "contribute to 中的 to 是介係詞，後方接名詞或動名詞 reducing。"
+      }
+    }
+  ]
+}
