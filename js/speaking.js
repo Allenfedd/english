@@ -2324,6 +2324,7 @@ Return ONLY pure JSON:
     restartStage3,
     playStage3FullReplay,
     openCustomModal,
+    openCustomFromReading,
     fillCustomPreset,
     generateCustomScenario,
     cancelCustomScenario,

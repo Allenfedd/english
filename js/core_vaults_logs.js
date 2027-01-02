@@ -430,6 +430,21 @@ window.__DTCoreModules.vaultsLogs = (deps) => {
     return entry;
   }
 
+  let _chunkSrsOverflowCache = null;
+
+  function _dedupChunkCards(head, overflow) {
+    const out = [];
+    const seen = new Set();
+    for (const c of [...(Array.isArray(head) ? head : []), ...(Array.isArray(overflow) ? overflow : [])]) {
+      if (!c || typeof c !== 'object') continue;
+      const k = String(c.id || `${c.cloze_en || ''}::${c.answer_en || ''}`).trim();
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      out.push(c);
+    }
+    return out;
+  }
+
   function getChunkSrsStore() {
     const data = safeReadJson(CHUNK_SRS_KEY, {
       schemaVersion: 1,
@@ -440,7 +455,32 @@ window.__DTCoreModules.vaultsLogs = (deps) => {
       data.settings = { new_per_day: 8, max_reviews_per_day: 30 };
     }
     if (!Array.isArray(data.cards)) data.cards = [];
-    return { schemaVersion: 1, settings: data.settings, cards: data.cards, offloaded: Boolean(data.offloaded) };
+    const offloaded = Boolean(data.offloaded);
+    const cards = (offloaded && Array.isArray(_chunkSrsOverflowCache) && _chunkSrsOverflowCache.length)
+      ? _dedupChunkCards(data.cards, _chunkSrsOverflowCache)
+      : data.cards;
+    return { schemaVersion: 1, settings: data.settings, cards, offloaded };
+  }
+
+  async function loadFullChunkSrsStore() {
+    const base = getChunkSrsStore();
+    if (!base.offloaded) return base;
+    let overflow = _chunkSrsOverflowCache;
+    if (!Array.isArray(overflow)) {
+      try {
+        const blob = await storageAdapter.getBlob('dt_chunk_srs_overflow');
+        overflow = Array.isArray(blob) ? blob : [];
+        _chunkSrsOverflowCache = overflow;
+      } catch (e) {
+        overflow = [];
+      }
+    }
+    return {
+      schemaVersion: 1,
+      settings: base.settings,
+      cards: _dedupChunkCards(base.cards, overflow),
+      offloaded: base.offloaded
+    };
   }
 
   function saveChunkSrsStore(store) {
@@ -449,9 +489,12 @@ window.__DTCoreModules.vaultsLogs = (deps) => {
     if (cards.length > 2000) {
       const head = cards.slice(0, 2000);
       const overflow = cards.slice(2000);
+      _chunkSrsOverflowCache = overflow;
       try { storageAdapter.setBlob('dt_chunk_srs_overflow', overflow); } catch (e) {}
       return safeWriteJson(CHUNK_SRS_KEY, { schemaVersion: 1, settings, cards: head, offloaded: true });
     }
+    _chunkSrsOverflowCache = [];
+    try { storageAdapter.deleteBlob?.('dt_chunk_srs_overflow'); } catch (e) {}
     return safeWriteJson(CHUNK_SRS_KEY, { schemaVersion: 1, settings, cards, offloaded: false });
   }
 
@@ -691,6 +734,7 @@ window.__DTCoreModules.vaultsLogs = (deps) => {
     recordErrorLogEntry,
     recordErrorLogHit,
     getChunkSrsStore,
+    loadFullChunkSrsStore,
     saveChunkSrsStore,
     getInputLog,
     saveInputLog,

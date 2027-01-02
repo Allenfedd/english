@@ -199,6 +199,9 @@ window.__DTCoreModules.ai = (deps) => {
   }
 
   async function callGeminiJSON(promptText, opts = {}) {
+    if (typeof promptText !== 'string' || !promptText.trim()) {
+      throw new TypeError('callGeminiJSON expects a non-empty string promptText as the first argument');
+    }
     const key = getApiKey();
     if (!key) throw new Error('NO_API_KEY');
     const primaryModel = getSelectedModel();

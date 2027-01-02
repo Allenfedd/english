@@ -250,7 +250,7 @@ window.DTCore = (() => {
     } catch (e) {}
 
     const base = buildInitialState();
-    if (parsed && Array.isArray(parsed.words) && parsed.words.length > 0) {
+    if (parsed && Array.isArray(parsed.words)) {
       state = Object.assign(base, parsed);
       const dailySeedKeys = new Set([
         ...((window.DTData?.INITIAL_TODAY_WORDS || []).map(x => normalizeKey(x.word))),
@@ -992,7 +992,15 @@ window.DTCore = (() => {
         totalBytes += (k.length + v.length) * 2; // UTF-16 approx
       }
     } catch (e) {}
-    const lookupCount = Object.keys(s.lookupCache || {}).length;
+    let wordCacheCount = 0;
+    try {
+      const rawWc = localStorage.getItem('dt_word_cache');
+      if (rawWc) {
+        const parsedWc = JSON.parse(rawWc);
+        if (parsedWc && typeof parsedWc === 'object') wordCacheCount = Object.keys(parsedWc).length;
+      }
+    } catch (e) {}
+    const lookupCount = wordCacheCount + Object.keys(s.lookupCache || {}).length;
     const archivedWords = s.words.filter(w => w.type !== 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered').length;
     const archivedFixes = s.words.filter(w => w.type === 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered').length;
     return {
@@ -1008,7 +1016,16 @@ window.DTCore = (() => {
 
   function cleanupLegacyAndCache() {
     const s = getState();
-    const clearedLookup = Object.keys(s.lookupCache || {}).length;
+    let clearedWordCache = 0;
+    try {
+      const rawWc = localStorage.getItem('dt_word_cache');
+      if (rawWc) {
+        const parsedWc = JSON.parse(rawWc);
+        if (parsedWc && typeof parsedWc === 'object') clearedWordCache = Object.keys(parsedWc).length;
+      }
+      localStorage.removeItem('dt_word_cache');
+    } catch (e) {}
+    const clearedLookup = clearedWordCache + Object.keys(s.lookupCache || {}).length;
     s.lookupCache = {};
     saveState();
     return { clearedLookup, clearedLegacy: 0 };
@@ -1016,10 +1033,10 @@ window.DTCore = (() => {
 
   function pruneArchivedWords() {
     const s = getState();
-    const toPrune = s.words.filter(w => w.type !== 'sentence_fix' && w.status === 'archived');
+    const toPrune = s.words.filter(w => w.type !== 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered');
     if (!toPrune.length) return 0;
     s.baseVocab = Math.min(8000, (s.baseVocab || 0) + toPrune.length);
-    s.words = s.words.filter(w => !(w.type !== 'sentence_fix' && w.status === 'archived'));
+    s.words = s.words.filter(w => !(w.type !== 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered'));
     saveState();
     renderGlobalMetrics();
     return toPrune.length;
@@ -1028,7 +1045,7 @@ window.DTCore = (() => {
   function pruneArchivedFixes() {
     const s = getState();
     const before = s.words.length;
-    s.words = s.words.filter(w => !(w.type === 'sentence_fix' && w.status === 'archived'));
+    s.words = s.words.filter(w => !(w.type === 'sentence_fix' && normalizeWordStatus(w.status) === 'mastered'));
     const removed = before - s.words.length;
     if (removed > 0) saveState();
     return removed;
@@ -1083,8 +1100,9 @@ window.DTCore = (() => {
     if (!s.recentHistory) s.recentHistory = { listening: [], reading: [], speaking: [], drama: [] };
     const list = s.recentHistory[kind] || [];
     const titleKey = String(data.title || data.episode_title || '').trim();
-    const existing = list.find(x => String(x.data?.title || x.data?.episode_title || '').trim() === titleKey);
-    const rest = list.filter(x => String(x.data?.title || x.data?.episode_title || '').trim() !== titleKey);
+    const getEntryTitle = (x) => String(x?.title || x?.data?.title || x?.data?.episode_title || '').trim();
+    const existing = titleKey ? list.find(x => getEntryTitle(x) === titleKey) : null;
+    const rest = titleKey ? list.filter(x => getEntryTitle(x) !== titleKey) : list.slice();
     const defaultTitle = kind === 'listening' ? '精聽練習' : (kind === 'reading' ? '精讀文章' : (kind === 'drama' ? '單字微短劇' : '口說情境'));
     const clonedData = JSON.parse(JSON.stringify(data));
     const recId = existing?.id || (kind + '_' + Date.now());
@@ -1178,7 +1196,7 @@ window.DTCore = (() => {
     const def = {
       weekId: curWeek,
       startedAt: null,
-      steps: { review: false, longListening: false, longReading: false, backup: false },
+      steps: { review: false, longListening: false, longReading: false, writing: false, backup: false },
       completedMinutes: null
     };
     const s = getState();
@@ -1237,7 +1255,7 @@ window.DTCore = (() => {
     const wk = {
       weekId: getIsoWeekId(),
       startedAt: null,
-      steps: { review: false, longListening: false, longReading: false, backup: false },
+      steps: { review: false, longListening: false, longReading: false, writing: false, backup: false },
       completedMinutes: null
     };
     saveWeekendState(wk);
@@ -1713,6 +1731,7 @@ window.DTCore = (() => {
     getErrorLog: (...a) => _vaults.getErrorLog(...a),
     saveErrorLog: (...a) => _vaults.saveErrorLog(...a),
     getChunkSrsStore: (...a) => _vaults.getChunkSrsStore(...a),
+    loadFullChunkSrsStore: (...a) => _vaults.loadFullChunkSrsStore(...a),
     saveChunkSrsStore: (...a) => _vaults.saveChunkSrsStore(...a),
     getInputLog: (...a) => _vaults.getInputLog(...a),
     saveInputLog: (...a) => _vaults.saveInputLog(...a),
@@ -1773,7 +1792,7 @@ window.DTCore = (() => {
     shadowCheckSentence,
     safeReadJson, safeWriteJson,
     getErrorLog, saveErrorLog, recordErrorLogEntry, recordErrorLogHit,
-    getChunkSrsStore, saveChunkSrsStore,
+    getChunkSrsStore, loadFullChunkSrsStore, saveChunkSrsStore,
     getInputLog, saveInputLog, addInputLogEntry,
     getOutputLog, saveOutputLog, addOutputLogEntry,
     mergeErrorLogData, mergeChunkSrsData, mergeByIdLog,
@@ -1935,6 +1954,7 @@ window.DTCore = (() => {
     recordErrorLogEntry,
     recordErrorLogHit,
     getChunkSrsStore,
+    loadFullChunkSrsStore,
     saveChunkSrsStore,
     getInputLog,
     saveInputLog,

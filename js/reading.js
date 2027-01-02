@@ -298,7 +298,7 @@ window.DTReading = (() => {
   }
 
 
-  function loadArticle(data, dailyMode = false, skipHistory = false) {
+  function loadArticle(data, dailyMode = false, skipHistory = false, existingRecId = null) {
     stopReadTimer();
     if (data && !data._examLong && Array.isArray(data.passages) && (data.examType === 'toeic_multi' || data.examType === 'ielts_long')) {
       data._examLong = true;
@@ -308,7 +308,7 @@ window.DTReading = (() => {
       if (!data._sentenceNotes) data._sentenceNotes = {};
     }
     const upgraded = data?._examLong ? data : normalizeCompactArticle(upgradeLegacyArticleIfNeeded(data));
-    const _pushedRecId = !skipHistory ? C().pushRecentHistory('reading', upgraded) : null;
+    const _pushedRecId = !skipHistory ? C().pushRecentHistory('reading', upgraded) : existingRecId;
     if (Array.isArray(upgraded?.vocab_glossary)) C().cacheVocabGlossary?.(upgraded.vocab_glossary);
     article = upgraded;
     _examLong.initForArticle(_pushedRecId);
@@ -1089,8 +1089,7 @@ Return ONLY pure JSON:
       return;
     }
     const isDaily = rawData.track === 'DAILY';
-    _examLong.setExamLongRecId(id);
-    loadArticle(JSON.parse(JSON.stringify(rawData)), isDaily, true);
+    loadArticle(JSON.parse(JSON.stringify(rawData)), isDaily, true, id);
     C().showToast(`🕒 已載入重溫：${rec.title}`);
   }
 

@@ -101,10 +101,9 @@ window.DTVocab = (() => {
         'Return strict JSON with keys:',
         '{ "scene_zh": "10-20字台灣繁中場景", "lines": [{ "speaker": "A", "en": "...", "zh": "自然台灣繁中" }, { "speaker": "B", "en": "...", "zh": "自然台灣繁中" }], "tip_zh": "一句台灣繁中點出搭配記憶鉤子" }'
       ].join('\n');
-      const data = await C().callGeminiJSON({
-        prompt,
+      const data = await C().callGeminiJSON(prompt, {
         temperature: 0.85,
-        systemInstruction: 'You are an expert Taiwanese bilingual English coach. Output strictly valid JSON only.'
+        coachProfile: 'feedback'
       });
       if (!data || !Array.isArray(data.lines) || !data.lines.length) {
         throw new Error('回傳格式不完整，請再試一次。');

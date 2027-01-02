@@ -236,7 +236,7 @@ window.DTListening = (() => {
     return data;
   }
 
-  function loadPack(data, skipHistory = false) {
+  function loadPack(data, skipHistory = false, existingRecId = null) {
     V().unlockAudio?.();
     clearAllTimers();
     _examLong.stopPlayback();
@@ -245,7 +245,7 @@ window.DTListening = (() => {
     }
     if (data?._examLong) {
       _examLong.assignExamLongVoices(data);
-      const _pushedRecId = !skipHistory ? C().pushRecentHistory('listening', data) : null;
+      const _pushedRecId = !skipHistory ? C().pushRecentHistory('listening', data) : existingRecId;
       pack = data;
       stage = 1;
       userAnswers = {};
@@ -955,8 +955,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
       C().showToast('無法讀取此紀錄內容（可能已被清理）');
       return;
     }
-    _examLong.setExamLongRecId(id);
-    loadPack(JSON.parse(JSON.stringify(rawData)), true);
+    loadPack(JSON.parse(JSON.stringify(rawData)), true, id);
     C().showToast(`🕒 已載入重溫：${rec.title}`);
   }
 
@@ -1302,6 +1301,7 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     getUseGeminiAudio: () => useGeminiAudio,
     setUseGeminiAudio: (v) => { useGeminiAudio = Boolean(v); },
     getIsGeminiCached: () => isGeminiCached,
+    setIsGeminiCached: (v) => { isGeminiCached = Boolean(v); },
     setStage: (v) => { stage = v; },
     setSetupMode: (v) => { setupMode = v; },
     setStage3SubTab: (v) => { stage3SubTab = v; },

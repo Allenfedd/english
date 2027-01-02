@@ -108,6 +108,7 @@
     "isTtsModuleAllowed",
     "isValidGrammarId",
     "lemmatizeWord",
+    "loadFullChunkSrsStore",
     "loadRecentHistoryData",
     "loadState",
     "mapApiError",

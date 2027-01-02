@@ -6,33 +6,40 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT_PATH = path.join(ROOT, 'docs', '_CODEMAP.md');
 
-const TARGET_DIRS = ['js', 'scripts'];
+const TARGET_DIRS = ['js', 'scripts', 'tools/handout'];
 const EXTS = new Set(['.js', '.mjs']);
+
+function walkDir(dirAbs, relPrefix, out) {
+  for (const ent of fs.readdirSync(dirAbs, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (ent.name.startsWith('.')) continue;
+    const abs = path.join(dirAbs, ent.name);
+    const rel = `${relPrefix}/${ent.name}`;
+    if (ent.isDirectory()) {
+      walkDir(abs, rel, out);
+    } else if (EXTS.has(path.extname(ent.name))) {
+      out.push({ rel, abs });
+    }
+  }
+}
 
 function collectFiles() {
   const files = [];
   for (const dir of TARGET_DIRS) {
     const full = path.join(ROOT, dir);
     if (!fs.existsSync(full)) continue;
-    for (const name of fs.readdirSync(full).sort()) {
-      const ext = path.extname(name);
-      if (!EXTS.has(ext)) continue;
-      files.push({ rel: `${dir}/${name}`, abs: path.join(full, name) });
-    }
+    walkDir(full, dir, files);
   }
   return files;
 }
 
-/**
- * Find the matching closing brace line (1-indexed) for the opening `{` on or after startLineIdx.
- * Skips single/double quotes, template literals (including nested ${...}), line/block comments,
- * and common regex literals so `{` / `}` inside strings or patterns do not corrupt counts.
- */
+// Advance past parameter list (...) before searching for body '{' so default args like `opts = {}` don't false-close as 1L.
 function findClosingBraceLine(raw, lineStarts, startLineIdx) {
   let pos = lineStarts[startLineIdx];
   const len = raw.length;
-  // Advance to the first '{' on or after startLineIdx (handles multi-line parameter lists).
+  let seenParamClose = false;
+  let parenDepth = 0;
   let openIdx = -1;
+
   while (pos < len) {
     const ch = raw[pos];
     if (ch === '/' && raw[pos + 1] === '/') {
@@ -51,6 +58,16 @@ function findClosingBraceLine(raw, lineStarts, startLineIdx) {
     }
     if (ch === '`') {
       pos = skipTemplate(raw, pos);
+      continue;
+    }
+    if (!seenParamClose) {
+      if (ch === '(') {
+        parenDepth++;
+      } else if (ch === ')' && parenDepth > 0) {
+        parenDepth--;
+        if (parenDepth === 0) seenParamClose = true;
+      }
+      pos++;
       continue;
     }
     if (ch === '{') {
@@ -387,13 +404,27 @@ function scanFactoryRegistrations(rel, raw) {
 }
 
 function scanFactoryCalls(rel, raw) {
+  if (rel === 'scripts/gen_codemap.mjs') return [];
   const calls = [];
-  const callRe = /(?:window\.)?(__DT[A-Za-z0-9_]*Modules)(?:\?\.)?\.([A-Za-z0-9_$]+)\s*\(\s*\{/g;
+  const aliasMap = new Map();
+  for (const am of raw.matchAll(/const\s+([A-Za-z_$][\w$]*)\s*=\s*window\.(__DT[A-Za-z0-9_]*Modules)\b/g)) {
+    aliasMap.set(am[1], am[2]);
+  }
+  const targets = [...aliasMap.keys(), '(?:window\\.)?__DT[A-Za-z0-9_]*Modules'];
+  const callRe = new RegExp(`\\b(${targets.join('|')})(?:\\?\\.|\\.)([A-Za-z0-9_$]+)(?:\\?\\.)?\\s*\\(\\s*(\\{|[A-Za-z_$][\\w$]*)`, 'g');
   let m;
   while ((m = callRe.exec(raw)) !== null) {
-    const key = `${m[1]}.${m[2]}`;
-    const bracePos = raw.indexOf('{', m.index + m[0].length - 1);
-    const deps = bracePos !== -1 ? extractReturnKeys(raw, bracePos) : [];
+    const rawNs = m[1].replace(/^window\./, '');
+    const ns = aliasMap.get(rawNs) || rawNs;
+    const key = `${ns}.${m[2]}`;
+    const argHead = m[3];
+    let deps = [];
+    if (argHead === '{') {
+      const bracePos = raw.indexOf('{', m.index + m[0].length - 1);
+      deps = bracePos !== -1 ? extractReturnKeys(raw, bracePos) : [];
+    } else {
+      deps = [argHead];
+    }
     calls.push({ rel, key, deps });
   }
   return calls;
@@ -407,50 +438,56 @@ function scanFile(rel, abs) {
   const fnRe = /^(?:\s{2,4}|\s*export\s+)(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/;
   const topFnRe = /^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/;
   const arrowRe = /^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>\s*\{/;
-  const winAssignRe = /^window\.([A-Za-z_$][\w$]*)\s*=/;
+  const winAssignRe = /^\s*window\.([A-Za-z_$][\w$]*)\s*=/;
 
   let moduleGlobal = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!moduleGlobal) {
       const wm = line.match(winAssignRe);
-      if (wm) moduleGlobal = wm[1];
+      if (wm && !wm[1].startsWith('__DT')) moduleGlobal = wm[1];
     }
     const m = line.match(topFnRe) || line.match(fnRe) || line.match(arrowRe);
     if (m) {
       const start = i + 1;
       const end = findClosingBraceLine(raw, lineStarts, i);
       const len = Math.max(1, end - start + 1);
-      const flag = len > 150 ? '[LARGE]' : '';
-      funcs.push(`${m[1]}:L${start}-L${end}(${len}L)${flag}`);
+      funcs.push({ name: m[1], start, end, len });
     }
   }
 
-  // Extract exported symbols from ESM `export { ... }` or final IIFE `return { ... }`
-  const exportsList = [];
-  const esmMatches = raw.matchAll(/export\s*\{([\s\S]*?)\}/g);
-  for (const em of esmMatches) {
+  // Extract exported symbols from ESM exports or top-level IIFE return/assignment
+  const exportsSet = new Set();
+  for (const em of raw.matchAll(/export\s*\{([\s\S]*?)\}/g)) {
     em[1].split(',').forEach(part => {
       const clean = part.trim().split(/\s+as\s+/)[0].trim();
-      if (/^[A-Za-z_$][\w$]*$/.test(clean)) exportsList.push(clean);
+      if (/^[A-Za-z_$][\w$]*$/.test(clean)) exportsSet.add(clean);
     });
   }
-  if (!exportsList.length) {
-    const retIdx = raw.lastIndexOf('  return {');
-    if (retIdx !== -1) {
-      exportsList.push(...extractReturnKeys(raw, retIdx));
+  for (const dm of raw.matchAll(/^export\s+(?:async\s+)?(?:function|const|let|var|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+    exportsSet.add(dm[1]);
+  }
+  if (!exportsSet.size && !rel.endsWith('.mjs')) {
+    const iifeEnd = raw.lastIndexOf('})();');
+    const searchEnd = iifeEnd !== -1 ? iifeEnd : raw.length;
+    const retIdx = raw.lastIndexOf('  return {', searchEnd);
+    if (retIdx !== -1 && (searchEnd - retIdx) < 12000) {
+      extractReturnKeys(raw, retIdx).forEach(k => exportsSet.add(k));
     }
   }
 
   const factoryRegs = scanFactoryRegistrations(rel, raw);
   const factoryCalls = scanFactoryCalls(rel, raw);
+  if (!moduleGlobal && factoryRegs.length) {
+    moduleGlobal = factoryRegs[0].key.split('.')[0];
+  }
 
   return {
     rel,
     lineCount: lines.length,
     moduleGlobal,
     funcs,
-    exportsList,
+    exportsList: [...exportsSet],
     factoryRegs,
     factoryCalls
   };
@@ -490,11 +527,11 @@ function main() {
   out.push('# Code Map（自動產生，勿手改）');
   out.push('');
   out.push('> 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。');
-  out.push(`> 掃描範圍：\`js/*.js\`、\`scripts/*.mjs\`（共 ${entries.length} 檔、${totalLines.toLocaleString()} 行）`);
+  out.push(`> 掃描範圍：\`js/**/*.js\`、\`scripts/**/*.mjs\`、\`tools/handout/*.js\`（共 ${entries.length} 檔、${totalLines.toLocaleString()} 行）`);
   out.push('');
   out.push('## 檔案總覽');
   out.push('');
-  out.push('| 檔案 | 行數 | 讀取策略 | 全域物件 | 匯出 API 數 |');
+  out.push('| 檔案 | 行數 | 讀取策略 | 全域物件 | API 數 |');
   out.push('|---|---:|---|---|---:|');
   for (const e of entries) {
     out.push(`| \`${e.rel}\` | ${e.lineCount} | ${readStrategy(e.lineCount)} | ${e.moduleGlobal ? `\`${e.moduleGlobal}\`` : '—'} | ${e.exportsList.length} |`);
@@ -506,35 +543,30 @@ function main() {
   if (factoryMap.size === 0) {
     out.push('> 目前尚未註冊任何 `window.__DT*Modules.*` 工廠模組。');
   } else {
-    out.push('| 子模組檔案 | 註冊鍵名 | 主檔傳入 deps | 回傳匯出 API |');
-    out.push('|---|---|---|---|');
+    out.push('| 子模組檔案 | 註冊鍵名 | 傳入 deps | 匯出 API 數 |');
+    out.push('|---|---|---|---:|');
     for (const info of [...factoryMap.values()].sort((a, b) => a.key.localeCompare(b.key))) {
-      const depsStr = info.deps.length ? info.deps.map(d => `\`${d}\``).join(', ') : '—';
-      const expStr = info.exportsList.length
-        ? `${info.exportsList.slice(0, 12).map(x => `\`${x}\``).join(', ')}${info.exportsList.length > 12 ? ` (+${info.exportsList.length - 12})` : ''}`
+      const depsStr = info.deps.length
+        ? `${info.deps.slice(0, 6).map(d => `\`${d}\``).join(', ')}${info.deps.length > 6 ? ` (+${info.deps.length - 6})` : ''}`
         : '—';
-      out.push(`| \`${info.file}\` | \`${info.key}\` | ${depsStr} | ${expStr} |`);
+      out.push(`| \`${info.file}\` | \`${info.key}\` | ${depsStr} | ${info.exportsList.length} |`);
     }
   }
   out.push('');
 
-  out.push('## 函式行號索引');
-  out.push('');
-  out.push('> 格式：`name:Lstart-Lend(NL)`；單一函式超過 150 行自動標記 `[LARGE]`，修改前請先 `rg` 定位子區段再分段讀。');
+  out.push('## 函式行號索引（`>=12L` 或小檔全列；`[LARGE]` 表 >150L）');
   out.push('');
   for (const e of entries) {
-    out.push(`### \`${e.rel}\` (${e.lineCount} lines)`);
-    if (e.exportsList.length) {
-      out.push(`- **Exports**: ${e.exportsList.map(x => `\`${x}\``).join(', ')}`);
-    }
-    if (e.funcs.length) {
-      out.push(`- **Functions**: ${e.funcs.join(' · ')}`);
-    }
-    out.push('');
+    const shown = e.funcs.length <= 10 ? e.funcs : e.funcs.filter(f => f.len >= 12);
+    if (!shown.length) continue;
+    const fmt = shown.map(f => `${f.name}:${f.start}-${f.end}${f.len > 150 ? '[LARGE]' : ''}`).join(' · ');
+    out.push(`- **\`${e.rel}\`** (${e.lineCount}L): ${fmt}`);
   }
+  out.push('');
 
-  fs.writeFileSync(OUT_PATH, out.join('\n'), 'utf8');
-  const bytes = Buffer.byteLength(out.join('\n'), 'utf8');
+  const content = out.join('\n');
+  fs.writeFileSync(OUT_PATH, content, 'utf8');
+  const bytes = Buffer.byteLength(content, 'utf8');
   console.log(`Generated ${path.relative(ROOT, OUT_PATH)} (${entries.length} files, ${factoryMap.size} factories, ${(bytes / 1024).toFixed(1)} KB)`);
 }
 

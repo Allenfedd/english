@@ -1281,8 +1281,9 @@
         if (C().resetAllLearningData) {
           await C().resetAllLearningData();
         } else {
-          ['dual_track_english_os_v6', 'dt_loaded_packs']
-            .forEach(k => localStorage.removeItem(k));
+          ['dual_track_english_os_v6', 'dt_loaded_packs'].forEach(k => {
+            try { localStorage.removeItem(k); } catch (e) {}
+          });
         }
         location.reload();
       }

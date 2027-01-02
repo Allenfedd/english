@@ -1123,7 +1123,8 @@ function checkWordDedupShrinkage(rawWords, existingNormKeys, errors, warnings, o
   if (dropped.length > 0 && survived < 8) {
     warnings.push(`⚠️ 單字去重縮水警告：原始 ${rawWords.length} 字剔除歷史重複詞（${dropped.join(', ')}）後僅剩 ${survived} 字（建議補滿 10–15 字）`);
   }
-  if (!legacyPack && (rawWords || []).length > 0 && survived < 5) {
+  // Only treat < 5 surviving words as dedup shrinkage when duplicates were actually dropped (intentional 3-5 focal words are valid)
+  if (!legacyPack && dropped.length > 0 && survived < 5) {
     errors.push(`Words: after cooling_ledger dedup only ${survived} unique new words remain (dropped duplicates: ${dropped.join(', ')}); replace duplicates so at least 8 unique words remain`);
   }
   return { survived, dropped };

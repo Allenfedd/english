@@ -319,7 +319,7 @@ window.__DTListeningModules.examLong = (ctx) => {
           },
           onReady: () => {
             if (seq !== examLongPlaySeq) return;
-            ctx.getIsGeminiCached() = true;
+            ctx.setIsGeminiCached(true);
             const el = document.getElementById('exam-long-status');
             if (el) el.textContent = `播放中：✨ ${curSet.contextLabel || `Set ${sIdx + 1}`}`;
             prefetchBlock(sIdx, bIdx + 1);

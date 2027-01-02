@@ -45,6 +45,7 @@ window.__DTCoreModules.sync = (deps) => {
     getErrorLog,
     saveErrorLog,
     getChunkSrsStore,
+    loadFullChunkSrsStore,
     saveChunkSrsStore,
     getInputLog,
     saveInputLog,
@@ -117,6 +118,14 @@ window.__DTCoreModules.sync = (deps) => {
         if (val !== null) idbBlobs[rec.idbKey] = val;
       }
     }
+    const drillIndex = Array.isArray(stateCopy.grammarDrillsIndex) ? stateCopy.grammarDrillsIndex : [];
+    for (const drillRec of drillIndex) {
+      if (drillRec?.idbKey && !idbBlobs[drillRec.idbKey]) {
+        const val = await storageAdapter.getBlob(drillRec.idbKey);
+        if (val !== null) idbBlobs[drillRec.idbKey] = val;
+      }
+    }
+    const fullChunkSrs = loadFullChunkSrsStore ? await loadFullChunkSrsStore() : getChunkSrsStore();
     return {
       _backupFormat: 'dt_english_os_v6',
       _exportedAt: nowIso,
@@ -127,7 +136,7 @@ window.__DTCoreModules.sync = (deps) => {
         dt_grammar_map_state: readJsonKey(GRAMMAR_MAP_STATE_KEY, {}),
         dt_gen_history: readJsonKey(GEN_HISTORY_KEY, {}),
         dt_error_log: getErrorLog(),
-        dt_chunk_srs: getChunkSrsStore(),
+        dt_chunk_srs: fullChunkSrs,
         dt_input_log: getInputLog(),
         dt_output_log: getOutputLog(),
         dt_exam_strategy_v1: window.DTStrategy?.getStore ? window.DTStrategy.getStore() : null
@@ -142,6 +151,23 @@ window.__DTCoreModules.sync = (deps) => {
     }
     const prevRestore = getIsRestoringFromSync();
     setIsRestoringFromSync(true);
+    const snapshotKeys = [
+      STORAGE_KEY, IDIOM_VAULT_KEY, GRAMMAR_VAULT_KEY, GRAMMAR_MAP_STATE_KEY,
+      GEN_HISTORY_KEY, ERROR_LOG_KEY, CHUNK_SRS_KEY, INPUT_LOG_KEY, OUTPUT_LOG_KEY,
+      'dt_exam_strategy_v1'
+    ];
+    const snapshot = new Map();
+    for (const k of snapshotKeys) {
+      try { snapshot.set(k, localStorage.getItem(k)); } catch (e) { snapshot.set(k, null); }
+    }
+    const rollback = () => {
+      for (const [k, prevVal] of snapshot.entries()) {
+        try {
+          if (prevVal === null || prevVal === undefined) localStorage.removeItem(k);
+          else localStorage.setItem(k, prevVal);
+        } catch (e) {}
+      }
+    };
     try {
       const clone = JSON.parse(JSON.stringify(parsed));
       const vaults = clone._vaults && typeof clone._vaults === 'object' ? clone._vaults : null;
@@ -157,35 +183,41 @@ window.__DTCoreModules.sync = (deps) => {
       if (!clone.weekendState && vaults?.dt_weekend_state_v1 && typeof vaults.dt_weekend_state_v1 === 'object') {
         clone.weekendState = vaults.dt_weekend_state_v1;
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
-      if (vaults) {
-        if (Array.isArray(vaults.dt_idiom_vault)) {
-          localStorage.setItem(IDIOM_VAULT_KEY, JSON.stringify(vaults.dt_idiom_vault));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+        if (vaults) {
+          if (Array.isArray(vaults.dt_idiom_vault)) {
+            localStorage.setItem(IDIOM_VAULT_KEY, JSON.stringify(vaults.dt_idiom_vault));
+          }
+          if (Array.isArray(vaults.dt_grammar_vault)) {
+            localStorage.setItem(GRAMMAR_VAULT_KEY, JSON.stringify(vaults.dt_grammar_vault));
+          }
+          if (vaults.dt_grammar_map_state && typeof vaults.dt_grammar_map_state === 'object' && !Array.isArray(vaults.dt_grammar_map_state)) {
+            localStorage.setItem(GRAMMAR_MAP_STATE_KEY, JSON.stringify(vaults.dt_grammar_map_state));
+          }
+          if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
+            localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
+          }
+          if (vaults.dt_error_log && typeof vaults.dt_error_log === 'object') {
+            if (saveErrorLog(vaults.dt_error_log) === false) throw new Error('QuotaExceededError');
+          }
+          if (vaults.dt_chunk_srs && typeof vaults.dt_chunk_srs === 'object') {
+            if (saveChunkSrsStore(vaults.dt_chunk_srs) === false) throw new Error('QuotaExceededError');
+          }
+          if (vaults.dt_input_log && typeof vaults.dt_input_log === 'object') {
+            if (saveInputLog(vaults.dt_input_log) === false) throw new Error('QuotaExceededError');
+          }
+          if (vaults.dt_output_log && typeof vaults.dt_output_log === 'object') {
+            if (saveOutputLog(vaults.dt_output_log) === false) throw new Error('QuotaExceededError');
+          }
+          if (vaults.dt_exam_strategy_v1 && typeof vaults.dt_exam_strategy_v1 === 'object' && window.DTStrategy?.saveStore) {
+            window.DTStrategy.saveStore(vaults.dt_exam_strategy_v1);
+          }
         }
-        if (Array.isArray(vaults.dt_grammar_vault)) {
-          localStorage.setItem(GRAMMAR_VAULT_KEY, JSON.stringify(vaults.dt_grammar_vault));
-        }
-        if (vaults.dt_grammar_map_state && typeof vaults.dt_grammar_map_state === 'object' && !Array.isArray(vaults.dt_grammar_map_state)) {
-          localStorage.setItem(GRAMMAR_MAP_STATE_KEY, JSON.stringify(vaults.dt_grammar_map_state));
-        }
-        if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
-          localStorage.setItem(GEN_HISTORY_KEY, JSON.stringify(vaults.dt_gen_history));
-        }
-        if (vaults.dt_error_log && typeof vaults.dt_error_log === 'object') {
-          saveErrorLog(vaults.dt_error_log);
-        }
-        if (vaults.dt_chunk_srs && typeof vaults.dt_chunk_srs === 'object') {
-          saveChunkSrsStore(vaults.dt_chunk_srs);
-        }
-        if (vaults.dt_input_log && typeof vaults.dt_input_log === 'object') {
-          saveInputLog(vaults.dt_input_log);
-        }
-        if (vaults.dt_output_log && typeof vaults.dt_output_log === 'object') {
-          saveOutputLog(vaults.dt_output_log);
-        }
-        if (vaults.dt_exam_strategy_v1 && typeof vaults.dt_exam_strategy_v1 === 'object' && window.DTStrategy?.saveStore) {
-          window.DTStrategy.saveStore(vaults.dt_exam_strategy_v1);
-        }
+      } catch (err) {
+        rollback();
+        const isQuota = err?.name === 'QuotaExceededError' || /quota/i.test(String(err?.message || ''));
+        throw new Error(isQuota ? '還原失敗：瀏覽器儲存空間不足，已自動回滾原本進度。' : `還原失敗（已回滾）：${err?.message || err}`);
       }
       if (idbBlobs) {
         const tasks = Object.keys(idbBlobs).map(k => (idbBlobs[k] != null ? storageAdapter.setBlob(k, idbBlobs[k]) : Promise.resolve()));
@@ -201,7 +233,11 @@ window.__DTCoreModules.sync = (deps) => {
       throw new Error('備份檔格式不正確');
     }
     const s = getState();
-    const added = { words: 0, reading: 0, listening: 0, drama: 0, speaking: 0, blobs: 0, customMission: 0, errorLog: 0, chunkSrs: 0, inputLog: 0, outputLog: 0 };
+    const added = {
+      words: 0, reading: 0, listening: 0, drama: 0, speaking: 0,
+      blobs: 0, customMission: 0, errorLog: 0, chunkSrs: 0, inputLog: 0, outputLog: 0,
+      strategy: 0, grammarVault: 0, idiomVault: 0, grammarMap: 0, genHistory: 0
+    };
 
     // 1. Merge words (dedup by normKey or lowercased word; preserve existing progress)
     if (Array.isArray(parsed.words)) {
@@ -300,16 +336,112 @@ window.__DTCoreModules.sync = (deps) => {
       s.grammarDrillsIndex = s.grammarDrillsIndex.slice(0, 30);
     }
 
-    // 6. Merge v6.1+ 4 new vault keys (dedup-only, never overwrite progress)
+    // 6. Merge all vault keys (dedup-only, never downgrade progress)
+    const readJsonVault = (k, fb) => {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fb;
+      } catch (e) { return fb; }
+    };
+    const writeJsonVault = (k, val) => {
+      try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+    };
     const vaults = parsed._vaults && typeof parsed._vaults === 'object' ? parsed._vaults : null;
     if (vaults) {
+      if (Array.isArray(vaults.dt_grammar_vault) && vaults.dt_grammar_vault.length) {
+        const cur = readJsonVault(GRAMMAR_VAULT_KEY, []);
+        const list = Array.isArray(cur) ? cur : [];
+        const keyOf = (it) => String(it?.id || `${it?.formula || it?.pattern || ''}::${it?.original_sentence || it?.example_en || ''}`).toLowerCase().trim();
+        const seen = new Set(list.map(keyOf).filter(Boolean));
+        for (const it of vaults.dt_grammar_vault) {
+          if (!it || typeof it !== 'object') continue;
+          const k = keyOf(it);
+          if (!k || seen.has(k)) continue;
+          list.unshift(JSON.parse(JSON.stringify(it)));
+          seen.add(k);
+          added.grammarVault++;
+        }
+        writeJsonVault(GRAMMAR_VAULT_KEY, list);
+      }
+      if (Array.isArray(vaults.dt_idiom_vault) && vaults.dt_idiom_vault.length) {
+        const cur = readJsonVault(IDIOM_VAULT_KEY, []);
+        const list = Array.isArray(cur) ? cur : [];
+        const keyOf = (it) => String(it?.id || it?.phrase || it?.expr || '').toLowerCase().trim();
+        const seen = new Set(list.map(keyOf).filter(Boolean));
+        for (const it of vaults.dt_idiom_vault) {
+          if (!it || typeof it !== 'object') continue;
+          const k = keyOf(it);
+          if (!k || seen.has(k)) continue;
+          list.unshift(JSON.parse(JSON.stringify(it)));
+          seen.add(k);
+          added.idiomVault++;
+        }
+        writeJsonVault(IDIOM_VAULT_KEY, list);
+      }
+      if (vaults.dt_grammar_map_state && typeof vaults.dt_grammar_map_state === 'object' && !Array.isArray(vaults.dt_grammar_map_state)) {
+        const curRaw = readJsonVault(GRAMMAR_MAP_STATE_KEY, {});
+        const map = (curRaw && typeof curRaw === 'object' && !Array.isArray(curRaw)) ? curRaw : {};
+        const rank = { unseen: 0, concept: 1, input: 2, output: 3 };
+        for (const [nodeId, inc] of Object.entries(vaults.dt_grammar_map_state)) {
+          if (!inc || typeof inc !== 'object') continue;
+          const prev = map[nodeId];
+          if (!prev || typeof prev !== 'object') {
+            map[nodeId] = JSON.parse(JSON.stringify(inc));
+            added.grammarMap++;
+            continue;
+          }
+          const prevRank = rank[prev.status] ?? 0;
+          const incRank = rank[inc.status] ?? 0;
+          const nextStatus = incRank > prevRank ? inc.status : prev.status;
+          const nextInput = Math.max(Number(prev.inputCount || 0), Number(inc.inputCount || 0));
+          const nextOutput = Math.max(Number(prev.outputCount || 0), Number(inc.outputCount || 0));
+          const prevLast = String(prev.lastPracticed || '');
+          const incLast = String(inc.lastPracticed || '');
+          const nextLast = incLast > prevLast ? incLast : prevLast;
+          const nextBlindspot = incLast > prevLast ? Boolean(inc.blindspot) : Boolean(prev.blindspot);
+          if (nextStatus !== prev.status || nextInput !== prev.inputCount || nextOutput !== prev.outputCount || nextLast !== prevLast) {
+            added.grammarMap++;
+          }
+          map[nodeId] = {
+            ...prev,
+            status: nextStatus,
+            inputCount: nextInput,
+            outputCount: nextOutput,
+            lastPracticed: nextLast || null,
+            blindspot: nextBlindspot
+          };
+        }
+        writeJsonVault(GRAMMAR_MAP_STATE_KEY, map);
+      }
+      if (vaults.dt_gen_history && typeof vaults.dt_gen_history === 'object' && !Array.isArray(vaults.dt_gen_history)) {
+        const curRaw = readJsonVault(GEN_HISTORY_KEY, {});
+        const hist = (curRaw && typeof curRaw === 'object' && !Array.isArray(curRaw)) ? curRaw : {};
+        for (const [mod, incList] of Object.entries(vaults.dt_gen_history)) {
+          if (!Array.isArray(incList) || !incList.length) continue;
+          const list = Array.isArray(hist[mod]) ? hist[mod] : [];
+          const keyOf = (it) => `${String(it?.topic || '').toLowerCase().trim()}::${it?.ts || it?.date || ''}`;
+          const seen = new Set(list.map(keyOf));
+          for (const it of incList) {
+            if (!it || typeof it !== 'object') continue;
+            const k = keyOf(it);
+            if (seen.has(k)) continue;
+            list.push(JSON.parse(JSON.stringify(it)));
+            seen.add(k);
+            added.genHistory++;
+          }
+          list.sort((a, b) => Number(b?.ts || 0) - Number(a?.ts || 0));
+          hist[mod] = list.slice(0, 60);
+        }
+        writeJsonVault(GEN_HISTORY_KEY, hist);
+      }
       if (vaults.dt_error_log) {
         const res = mergeErrorLogData(getErrorLog(), vaults.dt_error_log);
         saveErrorLog(res.data);
         added.errorLog = res.added;
       }
       if (vaults.dt_chunk_srs) {
-        const res = mergeChunkSrsData(getChunkSrsStore(), vaults.dt_chunk_srs, false);
+        const localFullSrs = loadFullChunkSrsStore ? await loadFullChunkSrsStore() : getChunkSrsStore();
+        const res = mergeChunkSrsData(localFullSrs, vaults.dt_chunk_srs, false);
         saveChunkSrsStore(res.data);
         added.chunkSrs = res.added;
       }

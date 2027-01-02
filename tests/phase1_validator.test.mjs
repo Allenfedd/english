@@ -221,6 +221,7 @@ assert any("Edge" in e for e in bad_errs), f"Expected Edge scan_en error, got {b
 spk_payload = {
   "title": "英語實戰｜口說教練講義",
   "date": "2026-12-25",
+  "dailyRoute": "PART 01 跟讀微短劇 3 遍 → PART 02 熟練骨架 1 組 → 附錄 3 秒中翻英暖身。",
   "reviewHits": ["fare", "push back on"],
   "topWeapons": [
     {"label": "萬用骨架", "content": "<mark>To be fair</mark>, it takes time.", "tip": "緩衝語氣"},
@@ -248,8 +249,8 @@ spk_payload = {
       "upgradeSteps": ["① 先給立場", "② 補例子"]
     } for i in range(1, 3)
   ],
-  "pronunciationLab": {"rules": [{"name": f"Rule {i}", "example": "Got <mark>a</mark> sec?"} for i in range(1, 4)]},
-  "accentRadar": [{"expression": f"item {i}"} for i in range(1, 4)],
+  "pronunciationLab": {"rules": [{"name": f"Rule {i}", "explanation": "弱讀連音說明", "example": "Got <mark>a</mark> sec?"} for i in range(1, 4)]},
+  "accentRadar": [{"expression": f"item {i}", "accents": [{"code": "US", "label": "美式", "note": "捲舌"}, {"code": "UK", "label": "英式", "note": "非捲舌"}]} for i in range(1, 4)],
   "appendix": {
     "quickDrills": [{"zh": f"題{i}", "en": f"<mark>Answer {i}</mark>"} for i in range(1, 6)],
     "shadowingChecklist": ["1", "2", "3", "4"],

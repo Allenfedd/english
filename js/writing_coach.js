@@ -449,6 +449,7 @@ Output STRICT JSON matching this schema:
         }
       });
 
+      C().markWeekendStep?.('writing', true);
       C().showToast?.('寫作批改完成！已寫入產出紀錄與錯誤日誌');
     } catch (e) {
       C().showToast?.(`寫作批改失敗：${e?.message || '請稍後再試'}`);

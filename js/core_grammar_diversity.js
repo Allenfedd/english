@@ -567,7 +567,7 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
       const node = getGrammarNode(id);
       if (!node) return '';
       const st = mapState[id] || { status: 'unseen', blindspot: false };
-      const examTag = node.examTags[0] || '';
+      const examTag = Array.isArray(node.examTags) ? (node.examTags[0] || '') : (node.badge || '');
       const isBlind = Boolean(st.blindspot);
       const pillStyle = isBlind
         ? 'background:rgba(248,113,113,0.14);color:var(--error);border:1px solid rgba(248,113,113,0.35);'
@@ -584,7 +584,8 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
   function openGrammarQuickDrawer(nodeId) {
     const node = getGrammarNode(nodeId);
     if (!node) return;
-    markGrammarNodeConcept(node.id);
+    const isMicro = node.track === 'micro' || !Array.isArray(node.examTags);
+    if (!isMicro) markGrammarNodeConcept(node.id);
     const st = getGrammarNodeState(node.id);
     const statusLabels = {
       unseen: { text: '未解鎖', pct: 10, color: 'var(--muted)' },
@@ -593,6 +594,40 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
       output: { text: `輸出內化 (${st.outputCount}次)`, pct: 100, color: 'var(--success)' }
     };
     const meta = statusLabels[st.status] || statusLabels.concept;
+    const tags = Array.isArray(node.examTags) ? node.examTags : (node.badge ? [node.badge] : []);
+    const levelText = node.levelLabel || '微觀防扣分';
+    const bodyBlocks = isMicro
+      ? `
+          <div class="rounded-xl p-3.5 space-y-2 text-xs leading-relaxed" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="font-semibold" style="color:var(--accent-hover);">🛡️ 核心規則公式</div>
+            <div class="font-en text-[12px] font-semibold" style="color:var(--fg);">${escapeHtml(node.formula || '')}</div>
+          </div>
+          <div class="rounded-xl p-3.5 space-y-2 text-xs leading-relaxed" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="font-semibold" style="color:var(--warning);">⚠️ 高頻扣分地雷清單</div>
+            <ul class="space-y-1.5 list-disc pl-4 font-zh" style="color:var(--fg-soft);">
+              ${(Array.isArray(node.traps) ? node.traps : []).map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+            </ul>
+          </div>`
+      : `
+          <div class="rounded-xl p-3 space-y-1.5" style="background:var(--elevated);border:1px solid var(--border);">
+            <div class="flex items-center justify-between text-[11px]">
+              <span style="color:var(--muted);">4 階熟練度</span>
+              <span class="font-semibold" style="color:${meta.color};">${meta.text}</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08);">
+              <div class="h-full rounded-full transition-all" style="width:${meta.pct}%;background:${meta.color};"></div>
+            </div>
+          </div>
+          <div class="rounded-xl p-3.5 space-y-2 text-xs leading-relaxed" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="font-semibold" style="color:var(--accent-hover);">💡 核心母語邏輯</div>
+            <div class="font-zh" style="color:var(--fg-soft);">${escapeHtml(node.logicZh || '')}</div>
+            <div class="pt-1 font-en text-[12px] font-semibold" style="color:var(--fg);">${escapeHtml(node.formula || '')}</div>
+          </div>
+          <div class="rounded-xl p-3.5 space-y-2 text-xs" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="font-en" style="color:var(--error);">❌ ${escapeHtml(node.wrongEn || '')}</div>
+            <div class="font-en font-medium" style="color:var(--success);">✅ ${escapeHtml(node.rightEn || '')}</div>
+            <div class="pt-1 font-zh text-[11.5px] leading-relaxed" style="color:var(--warning);">🛡️ ${escapeHtml(node.trapNoteZh || '')}</div>
+          </div>`;
 
     closeGrammarQuickDrawer();
     const wrap = document.createElement('div');
@@ -607,36 +642,15 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
-                <span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-soft);color:var(--accent-hover);">${escapeHtml(node.id)} · ${escapeHtml(node.levelLabel)}</span>
-                ${node.examTags.map(t => `<span class="px-2 py-0.5 rounded-full" style="background:var(--elevated);color:var(--fg-soft);">${escapeHtml(t)}</span>`).join('')}
+                <span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-soft);color:var(--accent-hover);">${escapeHtml(node.id)} · ${escapeHtml(levelText)}</span>
+                ${tags.map(t => `<span class="px-2 py-0.5 rounded-full" style="background:var(--elevated);color:var(--fg-soft);">${escapeHtml(t)}</span>`).join('')}
                 ${st.blindspot ? `<span class="px-2 py-0.5 rounded-full font-semibold" style="background:rgba(248,113,113,0.16);color:var(--error);">🔥 實戰盲區</span>` : ''}
               </div>
               <h3 class="text-base font-bold font-zh" style="color:var(--fg);">${escapeHtml(node.title)}</h3>
             </div>
             <button type="button" onclick="DTCore.closeGrammarQuickDrawer()" class="btn-press w-8 h-8 rounded-xl text-sm shrink-0" style="background:var(--elevated);color:var(--muted);">✕</button>
           </div>
-
-          <div class="rounded-xl p-3 space-y-1.5" style="background:var(--elevated);border:1px solid var(--border);">
-            <div class="flex items-center justify-between text-[11px]">
-              <span style="color:var(--muted);">4 階熟練度</span>
-              <span class="font-semibold" style="color:${meta.color};">${meta.text}</span>
-            </div>
-            <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08);">
-              <div class="h-full rounded-full transition-all" style="width:${meta.pct}%;background:${meta.color};"></div>
-            </div>
-          </div>
-
-          <div class="rounded-xl p-3.5 space-y-2 text-xs leading-relaxed" style="background:var(--bg);border:1px solid var(--border);">
-            <div class="font-semibold" style="color:var(--accent-hover);">💡 核心母語邏輯</div>
-            <div class="font-zh" style="color:var(--fg-soft);">${escapeHtml(node.logicZh)}</div>
-            <div class="pt-1 font-en text-[12px] font-semibold" style="color:var(--fg);">${escapeHtml(node.formula)}</div>
-          </div>
-
-          <div class="rounded-xl p-3.5 space-y-2 text-xs" style="background:var(--bg);border:1px solid var(--border);">
-            <div class="font-en" style="color:var(--error);">❌ ${escapeHtml(node.wrongEn)}</div>
-            <div class="font-en font-medium" style="color:var(--success);">✅ ${escapeHtml(node.rightEn)}</div>
-            <div class="pt-1 font-zh text-[11.5px] leading-relaxed" style="color:var(--warning);">🛡️ ${escapeHtml(node.trapNoteZh)}</div>
-          </div>
+          ${bodyBlocks}
         </div>
 
         <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color:var(--border);">
@@ -911,7 +925,7 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
 
     let wordCount = 0;
     if (wordCandidates.length) {
-      const wRes = addWordsWithDedup(wordCandidates, state.dayNumber, { source: pickSource });
+      const wRes = addWordsWithDedup(wordCandidates, getState().dayNumber, { source: pickSource });
       wordCount = wRes.added.length + (wRes.merged?.length || 0);
     }
 

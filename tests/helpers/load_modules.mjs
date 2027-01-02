@@ -96,6 +96,7 @@ export function createBrowserContext(overrides = {}) {
     fetch: async () => ({ ok: false, status: 500, json: async () => ({}), text: async () => '' }),
     alert() {},
     confirm: () => true,
+    scrollTo() {},
     requestAnimationFrame: (fn) => setTimeout(fn, 0),
     ...overrides
   };
@@ -138,7 +139,7 @@ export function loadAllModules(ctx = createBrowserContext(), filterFn = null) {
 
 /**
  * Resolve every script required for the given facade base names (e.g. ['core', 'reading']),
- * automatically including any `js/<name>_*.js` factory sub-modules in index.html order.
+ * automatically including any `js/<name>_*.js` or `js/<name>/*.js` sub-modules in index.html order.
  */
 export function resolveScriptsForModules(baseNames) {
   const order = getIndexScriptOrder();
@@ -147,10 +148,13 @@ export function resolveScriptsForModules(baseNames) {
     const name = raw.replace(/^js\//, '').replace(/\.js$/, '');
     allowed.add(`js/${name}.js`);
     for (const rel of order) {
-      if (rel.startsWith(`js/${name}_`) && rel.endsWith('.js')) {
+      if ((rel.startsWith(`js/${name}_`) || rel.startsWith(`js/${name}/`)) && rel.endsWith('.js')) {
         allowed.add(rel);
       }
       if ((name === 'reading' || name === 'listening') && rel === 'js/exam_long_shared.js') {
+        allowed.add(rel);
+      }
+      if (name === 'core' && (rel === 'js/shared_text.js' || rel === 'js/shared_linguistic_guard.js')) {
         allowed.add(rel);
       }
     }
