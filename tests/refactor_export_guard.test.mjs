@@ -38,9 +38,16 @@ test('Topology guard: sub-modules in index.html load strictly before their host 
   };
 
   for (const rel of order) {
-    if (/^js\/core_.+\.js$/.test(rel)) assertBefore(rel, 'js/core.js');
-    if (/^js\/reading_.+\.js$/.test(rel)) assertBefore(rel, 'js/reading.js');
-    if (/^js\/listening_.+\.js$/.test(rel)) assertBefore(rel, 'js/listening.js');
+    if (/^js\/core[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/core.js');
+    if (/^js\/voice[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/voice.js');
+    if (/^js\/reading[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/reading.js');
+    if (/^js\/listening[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/listening.js');
+    if (/^js\/drama[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/drama.js');
+    if (/^js\/speaking[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/speaking.js');
+    if (/^js\/vocab[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/vocab.js');
+    if (/^js\/grammar[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/grammar.js');
+    if (/^js\/strategy[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/strategy.js');
+    if (rel === 'js/handout_reader.js') assertBefore(rel, 'js/app.js');
     if (rel === 'js/exam_long_shared.js') {
       assertBefore(rel, 'js/reading.js');
       assertBefore(rel, 'js/listening.js');
@@ -51,38 +58,31 @@ test('Topology guard: sub-modules in index.html load strictly before their host 
   }
 });
 
-test('Architecture guard: core.js has zero duplicate export keys and no large HTML templates', () => {
+test('Architecture guard: core.js is a thin UI-free facade with clean composition', () => {
   const src = fs.readFileSync(path.join(ROOT, 'js/core.js'), 'utf8');
-  const retIdx = src.lastIndexOf('  return {');
-  assert.ok(retIdx !== -1, 'core.js return block not found');
-  const tail = src.slice(retIdx);
-  const body = tail.slice('  return {'.length, tail.indexOf('};'));
-  const keys = body
-    .split(',')
-    .map(p => p.replace(/\/\/.*$/gm, '').trim().split(':')[0].trim())
-    .filter(k => /^[A-Za-z_$][\w$]*$/.test(k));
-  const seen = new Set();
-  const dups = [];
-  for (const k of keys) {
-    if (seen.has(k)) dups.push(k);
-    seen.add(k);
-  }
-  assert.deepEqual(dups, [], `Duplicate export keys in js/core.js: ${dups.join(', ')}`);
-
+  const lineCount = src.split(/\r?\n/).length;
+  assert.ok(lineCount <= 250, `js/core.js facade should stay <= 250 lines (got ${lineCount})`);
   const divMatches = src.match(/<div class="/g) || [];
   assert.ok(
-    divMatches.length <= 3,
+    divMatches.length === 0,
     `js/core.js should stay UI-free (found ${divMatches.length} "<div class=" occurrences)`
   );
+  // Ensure every js/core/*.js submodule stays under 700 lines
+  for (const f of fs.readdirSync(path.join(ROOT, 'js/core')).filter(x => x.endsWith('.js'))) {
+    const lines = fs.readFileSync(path.join(ROOT, 'js/core', f), 'utf8').split(/\r?\n/).length;
+    assert.ok(lines <= 700, `js/core/${f} exceeded 700-line ceiling (${lines}L)`);
+  }
 });
 
 test('Size budget guard: refactored host modules remain within line ceilings', () => {
   const budgets = {
-    'js/core.js': 2050,
+    'js/core.js': 250,
+    'js/app.js': 450,
+    'js/handout_reader.js': 220,
     'js/reading.js': 1850,
     'js/listening.js': 1500,
     'js/grammar.js': 1900,
-    'scripts/generator_lottery.mjs': 1100
+    'scripts/generator_lottery.mjs': 700
   };
   for (const [rel, maxLines] of Object.entries(budgets)) {
     const count = fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).length;
@@ -122,12 +122,8 @@ test('Prompt template guard: daily & weekend prompts render with zero unresolved
   assert.equal(/\{\{[A-Z0-9_]+\}\}/.test(wkOut), false, 'weekend prompt contains unresolved {{...}}');
 });
 
-test('Boot smoke guard: index.html inline script initializes DTApp cleanly without errors', async () => {
-  const vm = await import('node:vm');
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const inlineMatch = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/i);
-  assert.ok(inlineMatch, 'index.html inline script block should exist');
-  const { ctx } = loadAllModules();
+test('Boot smoke guard: external js/app.js + js/handout_reader.js initialize DTApp cleanly without errors', async () => {
+  const { createBrowserContext } = await import('./helpers/load_modules.mjs');
   const noopEl = () => ({
     innerHTML: '', textContent: '', value: '', style: {}, dataset: {},
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
@@ -135,15 +131,17 @@ test('Boot smoke guard: index.html inline script initializes DTApp cleanly witho
     appendChild() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [],
     focus() {}, scrollIntoView() {}
   });
+  const ctx = createBrowserContext();
   ctx.document.getElementById = () => noopEl();
   ctx.document.querySelector = () => noopEl();
   ctx.document.readyState = 'complete';
-  ctx.scrollTo = () => {};
-  vm.runInContext(inlineMatch[1], ctx, { filename: 'index.html:inline' });
+  loadAllModules(ctx);
   assert.equal(typeof ctx.DTApp?.switchTab, 'function', 'DTApp.switchTab must be initialized');
+  assert.equal(typeof ctx.DTHandoutReader?.openHandouts, 'function', 'DTHandoutReader must be initialized');
   assert.doesNotThrow(() => ctx.DTApp.switchTab('reading'), 'switchTab(reading) should not throw');
   assert.doesNotThrow(() => ctx.DTApp.switchTab('listening'), 'switchTab(listening) should not throw');
   assert.doesNotThrow(() => ctx.DTApp.switchTab('today'), 'switchTab(today) should not throw');
+  assert.doesNotThrow(() => ctx.DTApp.openDrawer(), 'openDrawer should not throw');
 });
 
 test('Runtime facade guard: syncWithGist & ExamLong reading/listening render without ReferenceError', async () => {

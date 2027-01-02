@@ -9,20 +9,17 @@
 
 | 檔案 | 行數 | 大小 | 職責說明 |
 |---|---:|---:|---|
+| `js/app.js` | 412 | 19.1 KB | — |
 | `js/chunk_srs.js` | 624 | 26.5 KB | 語塊 SRS 間隔重複引擎（SM-2、Leech 暫停、每日配額） |
 | `js/config.js` | 163 | 4.6 KB | 集中設定檔（CEFR 難度檔、鷹架檔、模組開關、API 調校與配額） |
-| `js/core.js` | 2020 | 75.3 KB | 核心門面（狀態 CRUD、IDB offload、歷史/週末/指標、工廠組裝與 206 匯出鍵） |
-| `js/core_ai.js` | 801 | 37.7 KB | DTCore 子模組：Gemini API、word cache、錯誤橫幅、ActiveGen 與 Decision2 |
-| `js/core_grammar_diversity.js` | 1388 | 81.6 KB | DTCore 子模組：G01–G27/M01–M03 文法地圖、Coach Picks 與多樣性控制 |
-| `js/core_sync.js` | 1021 | 41.1 KB | DTCore 子模組：備份/還原/合併、靜態教材同步、Gist 同步與 compact state |
-| `js/core_ui.js` | 221 | 12.9 KB | DTCore 子模組：圖示、字體縮放、Toast、單字/句型卡與頂部指標渲染 |
-| `js/core_vaults_logs.js` | 756 | 27.3 KB | DTCore 子模組：雙 Vault、零成本跟讀、error/input/output log 與 AI 配額 |
+| `js/core.js` | 189 | 9.6 KB | 核心門面（狀態 CRUD、IDB offload、歷史/週末/指標、工廠組裝與 206 匯出鍵） |
 | `js/data.js` | 647 | 53.8 KB | 靜態種子資料與文法節點定義（G01–G24） |
-| `js/drama.js` | 2340 | 112.8 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
+| `js/drama.js` | 2342 | 112.9 KB | 情境微劇模組（角色扮演、L2 反直譯提示、成語獎勵） |
 | `js/exam_long_shared.js` | 39 | 1.2 KB | 週末長篇共用輔助（reading/listening 共用 breakdown 與捲動定位） |
 | `js/extensive_input.js` | 434 | 19.6 KB | 泛讀/泛聽額外輸入推薦 |
 | `js/grammar.js` | 1475 | 73.1 KB | 文法地圖與練習引擎（G01–G24、錯誤日誌、grammar_drills） |
 | `js/grammar_lessons_data.js` | 297 | 19.5 KB | DTGrammar 靜態教案資料（LESSONS 規則、TOEIC/IELTS 升級範例） |
+| `js/handout_reader.js` | 191 | 8.5 KB | — |
 | `js/listening.js` | 1410 | 54.2 KB | 精聽門面（狀態機、正規化、AI 產文、判分 isNoteAnswerCorrect 與 72 匯出鍵） |
 | `js/listening_exam_long.js` | 1011 | 46.7 KB | DTListening 子模組：週末長篇精聽（多段播放、ielts_monologue 與詳解 UI） |
 | `js/listening_render.js` | 1079 | 77.2 KB | DTListening 子模組：Stage 1–3、題組、TTS 橫幅與重播按鈕 HTML 樣板 |
@@ -33,7 +30,7 @@
 | `js/shared_linguistic_guard.js` | 152 | 8.3 KB | — |
 | `js/shared_matrix.js` | 573 | 45.6 KB | 單一事實來源（口音區域鎖、主題/衝突/角色矩陣） |
 | `js/shared_text.js` | 184 | 6.5 KB | — |
-| `js/speaking.js` | 2212 | 115.4 KB | 口說模組（自由對練、customMission、語音輸入整合） |
+| `js/speaking.js` | 2214 | 115.5 KB | 口說模組（自由對練、customMission、語音輸入整合） |
 | `js/strategy.js` | 984 | 41.4 KB | v6.2 考試策略層（20 張策略卡、計時訓練、快閃） |
 | `js/vocab.js` | 1936 | 100.3 KB | 單字庫與複習 UI（state.words、詞彙統計） |
 | `js/voice.js` | 2083 | 85.3 KB | 語音合成與配音選角（系統 TTS + Gemini TTS 快取） |
@@ -76,22 +73,6 @@
 
 | 常數名 | 實際鍵名 | 位置 |
 |---|---|---|
-| `STORAGE_KEY` | `dual_track_english_os_v6` | `js/core.js:L5` |
-| `API_KEY_STORAGE` | `dual_track_gemini_api_key` | `js/core.js:L6` |
-| `LOADED_PACKS_KEY` | `dt_loaded_packs` | `js/core.js:L8` |
-| `GIST_ID_KEY` | `dt_gist_sync_id` | `js/core.js:L9` |
-| `GIST_TOKEN_KEY` | `dt_gist_sync_token` | `js/core.js:L10` |
-| `GIST_LAST_SYNC_KEY` | `dt_gist_last_sync` | `js/core.js:L11` |
-| `ERROR_LOG_KEY` | `dt_error_log` | `js/core.js:L13` |
-| `CHUNK_SRS_KEY` | `dt_chunk_srs` | `js/core.js:L14` |
-| `INPUT_LOG_KEY` | `dt_input_log` | `js/core.js:L15` |
-| `OUTPUT_LOG_KEY` | `dt_output_log` | `js/core.js:L16` |
-| `DATA_LS_FALLBACK_PREFIX` | `dt_blob_fb_` | `js/core.js:L340` |
-| `WORD_CACHE_KEY` | `dt_word_cache` | `js/core_ai.js:L97` |
-| `GRAMMAR_MAP_STATE_KEY` | `dt_grammar_map_state` | `js/core_grammar_diversity.js:L40` |
-| `GEN_HISTORY_KEY` | `dt_gen_history` | `js/core_grammar_diversity.js:L946` |
-| `GRAMMAR_VAULT_KEY` | `dt_grammar_vault` | `js/core_vaults_logs.js:L33` |
-| `IDIOM_VAULT_KEY` | `dt_idiom_vault` | `js/core_vaults_logs.js:L34` |
 | `SCAFFOLD_PREF_KEY` | `dt_reading_scaffold_mode_v1` | `js/reading.js:L14` |
 | `STORE_KEY` | `dt_exam_strategy_v1` | `js/strategy.js:L7` |
 
@@ -108,13 +89,14 @@
 | 週末產包 Prompt (W2/W5) | `scripts/prompts/weekend_pack.md:L1` |
 | 英文講義（RW / Speaking 雙模板） | `tools/handout/SKILL.md:L1` |
 
-### 3.2 前端即時 AI 呼叫（共 24 處）
+### 3.2 前端即時 AI 呼叫（共 25 處）
 
 | 位置 | API | 所屬函式 | 參數設定 |
 |---|---|---|---|
+| `js/app.js:L159` | `callGeminiJSON` | `testGeminiConnection (L154)` | thinking:low |
 | `js/chunk_srs.js:L440` | `callGeminiJSON` | `checkPatternWithAI (L430)` | profile:min, maxTok:512 |
-| `js/drama.js:L605` | `callGeminiJSON` | `generateEpisode (L389)` | thinking:medium, maxTok:12288 |
-| `js/drama.js:L1287` | `callGeminiJSON` | `evaluateL3Improv (L1266)` | thinking:low, profile:feedback |
+| `js/drama.js:L607` | `callGeminiJSON` | `generateEpisode (L391)` | thinking:medium, maxTok:12288 |
+| `js/drama.js:L1289` | `callGeminiJSON` | `evaluateL3Improv (L1268)` | thinking:low, profile:feedback |
 | `js/extensive_input.js:L132` | `callGeminiJSON` | `checkSummaryWithAI (L116)` | profile:min, maxTok:512 |
 | `js/grammar.js:L367` | `callGeminiJSON` | `generateAINodeRefresh (L337)` | thinking:low, profile:min |
 | `js/grammar.js:L479` | `callGeminiJSON` | `generateAIDrill (L445)` | thinking:low, profile:feedback |
@@ -150,10 +132,10 @@
 | Listening（週末） | `sets[].speakers[] / questions[]` | ✓ weekend_pack.md:L39 | ✓ validate_and_pack.mjs:L93 | ✓ listening_exam_long.js:L69 | — | 長篇精聽獨立 schema（陣列型 speakers） |
 | Reading（平日） | `recall_drills[] (R2)` | ✓ daily_pack.md:L75 | ✗ 未驗證 | ✓ reading.js:L412 | — | 主動回想練習（3 題/篇） |
 | Reading（平日） | `read_to_speak_starter / models (R5)` | ✓ daily_pack.md:L98 | ✗ 未驗證 | ✓ reading.js:L413 | — | 讀後轉說鷹架與雙軌範文 |
-| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L17 | ✗ 未驗證 | ✓ drama.js:L532 | — | Role B 必填情緒提示與反直譯提示 |
+| Drama（平日） | `dialogue[].acting_cue_zh / l2_anti_literal_hint` | ✓ daily_pack.md:L17 | ✗ 未驗證 | ✓ drama.js:L534 | — | Role B 必填情緒提示與反直譯提示 |
 | Grammar（跨模組） | `grammar_drills[] (R3)` | ✓ daily_pack.md:L7 | ✓ validate_and_pack.mjs:L26 | ✓ grammar.js:L52 | — | 打包後寫入 grammarDrillsIndex；需 100% 覆蓋當日 grammar_ids 聯集 |
-| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L490 | ✗ 未驗證 | ✗ 未找到 | — | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
-| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L675 | ✗ 未驗證 | ✓ drama.js:L2193 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
+| Drama（延伸） | `dialogue[].beat_zh` | ✓ drama.js:L492 | ✗ 未驗證 | ✗ 未找到 | — | 10 輪 5-Beat 談判路標（B1:8 / A2+:6）；播演 UI 標籤並映射講義 signpost |
+| Drama（延伸續拍） | `_extEp / _extHistory / _extBrief` | ✓ drama.js:L677 | ✗ 未驗證 | ✓ drama.js:L2195 | — | 獨立於 state.sitcomHistory；匯出 JSON 自帶近 3 集摘要與原始事件脈絡 |
 | Speaking（延伸） | `_isExtension / _splitChunks` | ✓ speaking.js:L684 | ✗ 未驗證 | ✗ 未找到 | — | chunks[0..2] 主攻 + chunks[3..4] 加分；與頂層 customMission 隔離 |
 
 ## 5. 自動化契約偏移與資料風險報告（Drift Report）
@@ -167,9 +149,9 @@
 - [Contract Gap] Listening（平日） `connected_speech[].tip_zh`: Producer=✓ daily_pack.md:L51, Validator=✗ 未驗證, WebUI=✓ listening_render.js:L969
 - [Contract Gap] Reading（平日） `recall_drills[] (R2)`: Producer=✓ daily_pack.md:L75, Validator=✗ 未驗證, WebUI=✓ reading.js:L412
 - [Contract Gap] Reading（平日） `read_to_speak_starter / models (R5)`: Producer=✓ daily_pack.md:L98, Validator=✗ 未驗證, WebUI=✓ reading.js:L413
-- [Contract Gap] Drama（平日） `dialogue[].acting_cue_zh / l2_anti_literal_hint`: Producer=✓ daily_pack.md:L17, Validator=✗ 未驗證, WebUI=✓ drama.js:L532
-- [Contract Gap] Drama（延伸） `dialogue[].beat_zh`: Producer=✓ drama.js:L490, Validator=✗ 未驗證, WebUI=✗ 未找到
-- [Contract Gap] Drama（延伸續拍） `_extEp / _extHistory / _extBrief`: Producer=✓ drama.js:L675, Validator=✗ 未驗證, WebUI=✓ drama.js:L2193
+- [Contract Gap] Drama（平日） `dialogue[].acting_cue_zh / l2_anti_literal_hint`: Producer=✓ daily_pack.md:L17, Validator=✗ 未驗證, WebUI=✓ drama.js:L534
+- [Contract Gap] Drama（延伸） `dialogue[].beat_zh`: Producer=✓ drama.js:L492, Validator=✗ 未驗證, WebUI=✗ 未找到
+- [Contract Gap] Drama（延伸續拍） `_extEp / _extHistory / _extBrief`: Producer=✓ drama.js:L677, Validator=✗ 未驗證, WebUI=✓ drama.js:L2195
 - [Contract Gap] Speaking（延伸） `_isExtension / _splitChunks`: Producer=✓ speaking.js:L684, Validator=✗ 未驗證, WebUI=✗ 未找到
 
 ## 6. 自動化測試與驗證入口
@@ -245,14 +227,23 @@
 - Wave 2 (validate_and_pack.mjs & SKILL.md): listening schema checks, R4 content overlap guard, word dedup shrinkage, SKILL.md EN_ONLY_KEYS & speaking gate (L403)
 - Wave 3 (core.js & generator_lottery.mjs): resolveGrammarIdFromTagOrText, dynamic L1/L2/D1 scaling, register-aware reviewWords, 1v1 Few-shots & weekend targetErrors (L533)
 
-### `tests/refactor_export_guard.test.mjs` (204 lines)
+### `tests/refactor_export_guard.test.mjs` (202 lines)
 - Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots (L12)
 - Topology guard: sub-modules in index.html load strictly before their host facade (L29)
-- Architecture guard: core.js has zero duplicate export keys and no large HTML templates (L54)
-- Size budget guard: refactored host modules remain within line ceilings (L79)
+- Architecture guard: core.js is a thin UI-free facade with clean composition (L61)
+- Size budget guard: refactored host modules remain within line ceilings (L77)
 - Prompt template guard: daily & weekend prompts render with zero unresolved placeholders (L93)
-- Boot smoke guard: index.html inline script initializes DTApp cleanly without errors (L125)
-- Runtime facade guard: syncWithGist & ExamLong reading/listening render without ReferenceError (L149)
+- Boot smoke guard: external js/app.js + js/handout_reader.js initialize DTApp cleanly without errors (L125)
+- Runtime facade guard: syncWithGist & ExamLong reading/listening render without ReferenceError (L147)
+
+### `tests/storage_registry_sync.test.mjs` (182 lines)
+- 1. STORAGE_REGISTRY covers all 22 localStorage keys + 2 IDB DBs and drives resetAllLearningData without wiping credentials (L5)
+- 2. V6->V7 boot migration offloads inline listening/drama/speaking payloads to IDB without losing progress (L29)
+- 3. Lightweight personal backup omits heavy _idbBlobs while full archive includes them (L55)
+- 4. syncStaticPacks enforces 21-day sliding auto-sync window and fetchPackOnDemand lazy-loads older packs (L71)
+- 5. syncWithGist aborts instead of clobbering remote data when Gist is truncated or JSON is corrupted (L108)
+- 6. callGeminiJSON centrally records AI quota and parses top-level JSON array responses (L135)
+- 7. DTApp syncDrawerUI populates compact AI quota summary row (L156)
 
 ### `tests/topic_dehomogenization.test.mjs` (300 lines)
 - 1. SSOT integrity: 17 categories, 5 pools, 11 tensions (incl. no_tension), 7 endings, 4 anchors, legacy TOPIC_DOMAINS (L41)
@@ -271,13 +262,19 @@
 
 | 原始碼檔案 | 對應測試檔 | 關鍵測試案例數 |
 |---|---|---:|
+| `js/app.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/core.js` | `refactor_export_guard.test.mjs` | 7 |
-| `js/drama.js` | `phase7_code_review_wave1_3.test.mjs` | 5 |
+| `js/drama.js` | `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs` | 12 |
 | `js/exam_long_shared.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/grammar_lessons_data.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/grammar.js` | `refactor_export_guard.test.mjs` | 7 |
+| `js/handout_reader.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/listening.js` | `refactor_export_guard.test.mjs` | 7 |
 | `js/reading.js` | `refactor_export_guard.test.mjs` | 7 |
+| `js/speaking.js` | `refactor_export_guard.test.mjs` | 7 |
+| `js/strategy.js` | `refactor_export_guard.test.mjs` | 7 |
+| `js/vocab.js` | `refactor_export_guard.test.mjs` | 7 |
+| `js/voice.js` | `refactor_export_guard.test.mjs` | 7 |
 | `scripts/build_handout_skeleton.mjs` | `anti_mislearning_pipeline.test.mjs` | 7 |
 | `scripts/bundle_handout_offline.mjs` | `phase1_validator.test.mjs` | 7 |
 | `scripts/generator_lottery.mjs` | `phase3_4_5_full_loop.test.mjs`, `phase6_strategy_layer.test.mjs`, `phase7_code_review_wave1_3.test.mjs`, `refactor_export_guard.test.mjs`, `topic_dehomogenization.test.mjs` | 37 |

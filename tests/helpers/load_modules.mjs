@@ -85,6 +85,7 @@ export function createBrowserContext(overrides = {}) {
     decodeURIComponent,
     URL,
     Blob,
+    AbortController,
     TextEncoder,
     TextDecoder,
     localStorage,

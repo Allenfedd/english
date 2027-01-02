@@ -1,26 +1,37 @@
 # Code Map（自動產生，勿手改）
 
 > 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。
-> 掃描範圍：`js/**/*.js`、`scripts/**/*.mjs`、`tools/handout/*.js`（共 52 檔、35,756 行）
+> 掃描範圍：`js/**/*.js`、`scripts/**/*.mjs`、`tools/handout/*.js`（共 63 檔、35,884 行）
 
 ## 檔案總覽
 
 | 檔案 | 行數 | 讀取策略 | 全域物件 | API 數 |
 |---|---:|---|---|---:|
+| `js/app.js` | 412 | 可整檔讀 | `DTApp` | 21 |
 | `js/chunk_srs.js` | 624 | 可整檔讀 | `DTChunkSRS` | 19 |
 | `js/config.js` | 163 | 可整檔讀 | `DTConfig` | 4 |
-| `js/core_ai.js` | 801 | 建議分段讀 | `__DTCoreModules` | 31 |
-| `js/core_grammar_diversity.js` | 1388 | 建議分段讀 | `__DTCoreModules` | 40 |
-| `js/core_sync.js` | 1021 | 建議分段讀 | `__DTCoreModules` | 14 |
-| `js/core_ui.js` | 221 | 可整檔讀 | `_dtToast` | 8 |
-| `js/core_vaults_logs.js` | 756 | 可整檔讀 | `__DTCoreModules` | 42 |
-| `js/core.js` | 2020 | 禁整檔讀（先 rg/查區間） | `DTCore` | 202 |
+| `js/core/ai_helpers.js` | 359 | 可整檔讀 | `__DTCoreModules` | 29 |
+| `js/core/ai.js` | 276 | 可整檔讀 | `__DTCoreModules` | 3 |
+| `js/core/coach_picks.js` | 295 | 可整檔讀 | `__DTCoreModules` | 5 |
+| `js/core/diversity.js` | 417 | 可整檔讀 | `__DTCoreModules` | 13 |
+| `js/core/grammar_map.js` | 645 | 可整檔讀 | `__DTCoreModules` | 22 |
+| `js/core/history_weekend.js` | 404 | 可整檔讀 | `__DTCoreModules` | 21 |
+| `js/core/logs_quota.js` | 398 | 可整檔讀 | `__DTCoreModules` | 24 |
+| `js/core/metrics_utils.js` | 478 | 可整檔讀 | `__DTCoreModules` | 34 |
+| `js/core/state_vocab.js` | 546 | 可整檔讀 | `__DTCoreModules` | 39 |
+| `js/core/storage_registry.js` | 320 | 可整檔讀 | `__DTCoreModules` | 34 |
+| `js/core/sync_backup.js` | 579 | 可整檔讀 | `__DTCoreModules` | 9 |
+| `js/core/sync_packs.js` | 275 | 可整檔讀 | `__DTCoreModules` | 8 |
+| `js/core/ui_components.js` | 221 | 可整檔讀 | `_dtToast` | 8 |
+| `js/core/vaults.js` | 326 | 可整檔讀 | `__DTCoreModules` | 18 |
+| `js/core.js` | 189 | 可整檔讀 | `DTCore` | 0 |
 | `js/data.js` | 647 | 可整檔讀 | `DTData` | 6 |
-| `js/drama.js` | 2340 | 禁整檔讀（先 rg/查區間） | `DTDrama` | 46 |
+| `js/drama.js` | 2342 | 禁整檔讀（先 rg/查區間） | `DTDrama` | 46 |
 | `js/exam_long_shared.js` | 39 | 可整檔讀 | `DTExamLongShared` | 2 |
 | `js/extensive_input.js` | 434 | 可整檔讀 | `DTInput` | 9 |
 | `js/grammar_lessons_data.js` | 297 | 可整檔讀 | `DTGrammarLessons` | 0 |
 | `js/grammar.js` | 1475 | 建議分段讀 | `DTGrammar` | 36 |
+| `js/handout_reader.js` | 191 | 可整檔讀 | `DTHandoutReader` | 6 |
 | `js/listening_exam_long.js` | 1011 | 建議分段讀 | `__DTListeningModules` | 26 |
 | `js/listening_render.js` | 1079 | 建議分段讀 | `__DTListeningModules` | 10 |
 | `js/listening.js` | 1410 | 建議分段讀 | `DTListening` | 70 |
@@ -31,7 +42,7 @@
 | `js/shared_linguistic_guard.js` | 152 | 可整檔讀 | — | 3 |
 | `js/shared_matrix.js` | 573 | 可整檔讀 | — | 0 |
 | `js/shared_text.js` | 184 | 可整檔讀 | — | 0 |
-| `js/speaking.js` | 2212 | 禁整檔讀（先 rg/查區間） | `DTSpeaking` | 54 |
+| `js/speaking.js` | 2214 | 禁整檔讀（先 rg/查區間） | `DTSpeaking` | 54 |
 | `js/strategy.js` | 984 | 建議分段讀 | `DTStrategy` | 0 |
 | `js/vocab.js` | 1936 | 禁整檔讀（先 rg/查區間） | `DTVocab` | 56 |
 | `js/voice.js` | 2083 | 禁整檔讀（先 rg/查區間） | `DTVoice` | 34 |
@@ -64,11 +75,20 @@
 
 | 子模組檔案 | 註冊鍵名 | 傳入 deps | 匯出 API 數 |
 |---|---|---|---:|
-| `js/core_ai.js` | `__DTCoreModules.ai` | `_coreDeps` | 31 |
-| `js/core_grammar_diversity.js` | `__DTCoreModules.grammarDiversity` | `_coreDeps` | 40 |
-| `js/core_sync.js` | `__DTCoreModules.sync` | `_coreDeps` | 14 |
-| `js/core_ui.js` | `__DTCoreModules.ui` | `_coreDeps` | 8 |
-| `js/core_vaults_logs.js` | `__DTCoreModules.vaultsLogs` | `_coreDeps` | 42 |
+| `js/core/ai.js` | `__DTCoreModules.ai` | `_deps` | 3 |
+| `js/core/ai_helpers.js` | `__DTCoreModules.aiHelpers` | `_deps` | 29 |
+| `js/core/coach_picks.js` | `__DTCoreModules.coachPicks` | `_deps` | 5 |
+| `js/core/diversity.js` | `__DTCoreModules.diversity` | `_deps` | 13 |
+| `js/core/grammar_map.js` | `__DTCoreModules.grammarMap` | `_deps` | 22 |
+| `js/core/history_weekend.js` | `__DTCoreModules.historyWeekend` | `_deps` | 21 |
+| `js/core/logs_quota.js` | `__DTCoreModules.logsQuota` | `_deps` | 24 |
+| `js/core/metrics_utils.js` | `__DTCoreModules.metricsUtils` | `_deps` | 34 |
+| `js/core/state_vocab.js` | `__DTCoreModules.stateVocab` | `_deps` | 39 |
+| `js/core/storage_registry.js` | `__DTCoreModules.storage` | — | 34 |
+| `js/core/sync_backup.js` | `__DTCoreModules.syncBackup` | `_deps` | 9 |
+| `js/core/sync_packs.js` | `__DTCoreModules.syncPacks` | `_deps` | 8 |
+| `js/core/ui_components.js` | `__DTCoreModules.ui` | `_deps` | 8 |
+| `js/core/vaults.js` | `__DTCoreModules.vaults` | `_deps` | 18 |
 | `js/listening_exam_long.js` | `__DTListeningModules.examLong` | `_ctx` | 26 |
 | `js/listening_render.js` | `__DTListeningModules.render` | `_ctx` | 10 |
 | `js/reading_exam_long.js` | `__DTReadingModules.examLong` | `_ctx` | 24 |
@@ -77,18 +97,28 @@
 
 ## 函式行號索引（`>=12L` 或小檔全列；`[LARGE]` 表 >150L）
 
+- **`js/app.js`** (412L): switchTab:20-50 · syncDrawerUI:52-115 · saveApiKeyFromDrawer:140-152 · testGeminiConnection:154-167 · testTranscribe1:170-216 · importBackupJson:234-274 · exportBackupJson:276-311 · handleGlobalEscape:354-373
 - **`js/chunk_srs.js`** (624L): levenshtein:54-71 · gradeTypingAnswer:82-98 · applySm2Schedule:106-204 · addCard:206-248 · getDueQueue:250-292 · importFromVaults:315-370 · gradePatternAnswer:383-397 · submitCurrentAnswer:399-428 · checkPatternWithAI:430-453 · overrideLastGrade:455-472 · renderTab:486-600
 - **`js/config.js`** (163L): get:133-144 · getLevelProfile:146-149 · getScaffoldProfile:151-154
-- **`js/core_ai.js`** (801L): lemmatizeWord:100-123 · normalizeVocabItem:148-163 · setWordCacheItem:173-184 · cacheVocabGlossary:186-198 · callGeminiJSON:200-424[LARGE] · formatRetryInDuration:426-444 · mapApiError:446-496 · renderApiErrorBanner:498-552 · getWaitingStageText:554-569 · startActiveGen:594-617 · dismissActiveGen:636-648 · openActiveGenResult:650-672 · renderGlobalGenBar:680-728 · transcribeAudioWithGemini:730-759
-- **`js/core_grammar_diversity.js`** (1388L): normalizeGrammarIds:373-385 · resolveGrammarIdFromTagOrText:403-426 · recordGrammarNodeOutput:480-491 · setActiveGrammarMission:520-535 · renderGrammarMissionBar:544-559 · renderGrammarNodeBadges:561-576 · openGrammarQuickDrawer:583-662 · _filterAndWeightCoachPicks:682-747 · renderCoachPicksBox:749-761 · _getTodayCollectedWordCount:765-778 · _buildCoachPicksInnerHtml:780-852 · collectCoachPicks:865-941 · recordGenHistory:964-988 · renderDiversityControls:1036-1085 · buildDiversityDirective:1087-1321[LARGE]
-- **`js/core_sync.js`** (1021L): buildBackupPayload:80-146 · restoreBackupPayload:148-229 · mergeBackupPayload:231-467[LARGE] · syncStaticPacks:486-528 · resetAllLearningData:530-556 · buildSyncStateSnapshot:578-618 · buildCompactGeneratorState:620-746 · mergeSyncStateSnapshot:768-926[LARGE] · syncWithGist:928-1001
-- **`js/core_ui.js`** (221L): renderVocabCard:24-72 · renderGrammarPatternCard:74-123 · icon:126-151 · getFontScale:154-156 · setFontScale:158-170 · hideToast:172-176 · showToast:178-185 · renderGlobalMetrics:187-208
-- **`js/core_vaults_logs.js`** (756L): inferGrammarVaultTag:53-64 · addGrammarVaultItem:112-151 · reviewGrammarVaultItem:153-168 · addIdiomVaultItem:193-224 · reviewIdiomVaultItem:226-241 · shadowCheckSentence:262-332 · recordErrorLogEntry:364-408 · recordErrorLogHit:410-431 · _dedupChunkCards:435-446 · getChunkSrsStore:448-463 · loadFullChunkSrsStore:465-484 · saveChunkSrsStore:486-499 · addInputLogEntry:512-533 · mergeErrorLogData:558-591 · mergeChunkSrsData:593-638 · mergeByIdLog:640-653 · getAiQuotaStats:655-674
-- **`js/core.js`** (2020L): normalizeVocabPayload:53-90 · makeWordRecord:92-122 · inferGrammarTag:142-153 · makeSentenceFixRecord:155-177 · buildInitialState:187-239 · loadState:244-320 · reloadStateFromStorage:322-335 · openDataDB:345-364 · offloadHeavyHistoryToIDB:470-487 · stampChangedWordStatuses:493-508 · scheduleGistPush:524-536 · saveState:538-556 · calcStreak:569-600 · getGrammarWeaknessStats:620-631 · markDailyTaskDone:633-644 · addSentenceFix:679-696 · addWordsWithDedup:698-751 · markItemStatus:753-782 · ensureLearningMetrics:792-803 · getLearningDashboardStats:852-870 · extractChineseGaps:872-891 · getDueBreakdown:920-937 · calcKeywordOverlap:960-972 · getStorageStats:975-1005 · cleanupLegacyAndCache:1007-1022 · pushRecentHistory:1087-1126 · togglePinRecentHistory:1128-1139 · getWeekendState:1184-1206 · markWeekendStep:1224-1242 · resetWeekendState:1244-1259 · getWeeklyReportStats:1261-1289 · saveIdbHistoryPatch:1291-1304 · shouldRemindBackup:1306-1317 · pickBalancedTrack:1330-1347 · buildPersonalizationBlock:1349-1421 · recordTtsUsage:1441-1456 · getGrammarMasteryStats:1488-1517 · resolveQuestionAnswerIndex:1520-1531 · fuzzyFindSentenceIndex:1533-1554 · normalizeHighlights:1556-1608 · buildClozeFromWords:1615-1627
-- **`js/drama.js`** (2340L): getVocabPool:82-97 · pickTargetWords:99-129 · rerollTargetWords:131-142 · swapTargetWord:144-163 · checkDramaAudioCache:194-210 · closeModal:224-237 · generateFromExternal:248-287 · setDramaMode:289-300 · loadRecent:342-358 · cancelGeneration:372-387 · generateEpisode:389-732[LARGE] · highlightBroadcastLine:743-767 · dramaVoiceOpts:769-800 · buildDramaMultiSpec:802-820 · cancelTtsUpgrade:827-839 · upgradeToGeminiAudio:841-898 · playSinglePass:900-972 · playCommute3Rounds:974-1116 · speakLine:1118-1129 · resetActingState:1132-1146 · setActingTier:1148-1163 · playCurrentRoleATurn:1176-1224 · replayLastRoleA:1226-1238 · recordHitWords:1245-1264 · evaluateL3Improv:1266-1317 · handleRoleBSubmission:1319-1368 · startRoleBMic:1370-1405 · saveL3RewriteToSRS:1475-1491 · saveCoreIdiomToVault:1498-1519 · highlightWordsInText:1535-1559 · render:1561-1876[LARGE] · renderDramaUpgradeBtn:1878-1903 · renderBroadcastView:1905-2013 · renderActingView:2015-2180[LARGE] · renderSequelComposerCard:2182-2205 · continueExtensionEpisode:2228-2258 · flipPerspectiveReplay:2260-2289
+- **`js/core/ai_helpers.js`** (359L): lemmatizeWord:78-95 · normalizeVocabItem:116-130 · setWordCacheItem:139-150 · cacheVocabGlossary:152-164 · formatRetryInDuration:166-178 · mapApiError:180-198 · renderApiErrorBanner:200-234 · startActiveGen:252-263 · renderGlobalGenBar:304-320 · runManagedAiTask:326-345
+- **`js/core/ai.js`** (276L): extractJsonBlock:20-31 · parseGeminiJsonText:33-58 · callGeminiJSON:60-235[LARGE] · transcribeAudioWithGemini:237-267 · renderFallbackBadge:269-272
+- **`js/core/coach_picks.js`** (295L): _normalizePickTarget:20-27 · _filterAndWeightCoachPicks:29-94 · renderCoachPicksBox:96-108 · _getTodayCollectedWordCount:112-125 · _buildCoachPicksInnerHtml:127-199 · toggleCoachPick:201-210 · collectCoachPicks:212-288
+- **`js/core/diversity.js`** (417L): recordGenHistory:29-53 · renderDiversityControls:101-150 · buildDiversityDirective:152-386[LARGE]
+- **`js/core/grammar_map.js`** (645L): normalizeGrammarIds:343-355 · resolveGrammarIdFromTagOrText:373-396 · recordGrammarNodeOutput:450-461 · setActiveGrammarMission:490-505 · renderGrammarMissionBar:514-529 · renderGrammarNodeBadges:531-546 · openGrammarQuickDrawer:553-632
+- **`js/core/history_weekend.js`** (404L): pushRecentHistory:64-105 · saveIdbHistoryPatch:146-158 · createHistoryController:175-216 · getWeeklyReportStats:277-299 · pickBalancedTrack:322-335 · buildPersonalizationBlock:337-378
+- **`js/core/logs_quota.js`** (398L): recordErrorLogEntry:40-84 · recordErrorLogHit:86-107 · _dedupChunkCards:111-122 · getChunkSrsStore:124-139 · loadFullChunkSrsStore:141-160 · saveChunkSrsStore:162-175 · addInputLogEntry:188-209 · mergeErrorLogData:234-267 · mergeChunkSrsData:269-314 · mergeByIdLog:316-329 · getAiQuotaStats:331-350
+- **`js/core/metrics_utils.js`** (478L): ensureLearningMetrics:15-26 · getLearningDashboardStats:75-93 · extractChineseGaps:95-114 · getDueBreakdown:143-160 · calcKeywordOverlap:183-195 · getStorageStats:198-228 · cleanupLegacyAndCache:230-245 · recordTtsUsage:277-292 · getGrammarMasteryStats:324-353 · resolveQuestionAnswerIndex:356-367 · fuzzyFindSentenceIndex:369-390 · normalizeHighlights:392-444 · buildClozeFromWords:451-463
+- **`js/core/state_vocab.js`** (546L): inferGrammarTag:84-95 · normalizeVocabPayload:97-128 · makeWordRecord:130-158 · makeSentenceFixRecord:160-181 · buildInitialState:190-234 · stampChangedWordStatuses:236-249 · saveState:270-288 · loadState:290-350 · calcStreak:371-392 · addSentenceFix:443-457 · addWordsWithDedup:459-499 · markItemStatus:501-525
+- **`js/core/storage_registry.js`** (320L): lsGet:64-69 · lsSet:71-76 · lsRemove:78-83 · lsGetJson:85-92 · lsSetJson:94-99 · openDataDB:108-140 · isQuotaExceeded:237-246 · offloadHeavyHistoryToIDB:253-270 · migrateLocalStateV6ToV7:272-281
+- **`js/core/sync_backup.js`** (579L): buildBackupPayload:35-97 · restoreBackupPayload:99-162 · mergeBackupPayload:164-345[LARGE] · resetAllLearningData:347-353 · getGistConfig:356-364 · saveGistConfig:366-371 · buildSyncStateSnapshot:373-403 · mergeSyncStateSnapshot:405-510 · syncWithGist:512-572
+- **`js/core/sync_packs.js`** (275L): getLoadedPackIds:25-31 · saveLoadedPackIds:33-35 · listAvailableStaticPacks:37-48 · fetchPackOnDemand:50-70 · syncStaticPacks:79-137 · buildCompactGeneratorState:139-242 · setDifficultyTier:244-250 · copyGeneratorStateCode:252-262
+- **`js/core/ui_components.js`** (221L): renderVocabCard:24-72 · renderGrammarPatternCard:74-123 · icon:126-151 · getFontScale:154-156 · setFontScale:158-170 · hideToast:172-176 · showToast:178-185 · renderGlobalMetrics:187-208
+- **`js/core/vaults.js`** (326L): inferGrammarVaultTag:34-45 · addGrammarVaultItem:93-132 · reviewGrammarVaultItem:134-149 · addIdiomVaultItem:174-205 · reviewIdiomVaultItem:207-222 · shadowCheckSentence:243-313
+- **`js/drama.js`** (2342L): getVocabPool:82-97 · pickTargetWords:99-129 · rerollTargetWords:131-142 · swapTargetWord:144-163 · checkDramaAudioCache:194-210 · closeModal:224-237 · generateFromExternal:248-287 · setDramaMode:289-300 · loadRecent:342-360 · cancelGeneration:374-389 · generateEpisode:391-734[LARGE] · highlightBroadcastLine:745-769 · dramaVoiceOpts:771-802 · buildDramaMultiSpec:804-822 · cancelTtsUpgrade:829-841 · upgradeToGeminiAudio:843-900 · playSinglePass:902-974 · playCommute3Rounds:976-1118 · speakLine:1120-1131 · resetActingState:1134-1148 · setActingTier:1150-1165 · playCurrentRoleATurn:1178-1226 · replayLastRoleA:1228-1240 · recordHitWords:1247-1266 · evaluateL3Improv:1268-1319 · handleRoleBSubmission:1321-1370 · startRoleBMic:1372-1407 · saveL3RewriteToSRS:1477-1493 · saveCoreIdiomToVault:1500-1521 · highlightWordsInText:1537-1561 · render:1563-1878[LARGE] · renderDramaUpgradeBtn:1880-1905 · renderBroadcastView:1907-2015 · renderActingView:2017-2182[LARGE] · renderSequelComposerCard:2184-2207 · continueExtensionEpisode:2230-2260 · flipPerspectiveReplay:2262-2291
 - **`js/exam_long_shared.js`** (39L): formatBreakdownToNote:7-25 · scrollToNoteElement:27-32
 - **`js/extensive_input.js`** (434L): loadSources:13-25 · getDifficultyAdvice:27-47 · getStats:49-114 · checkSummaryWithAI:116-141 · submitQuickLog:143-211 · setSubTab:213-216 · setFilters:218-222 · open:224-230 · close:232-235 · render:237-420[LARGE]
 - **`js/grammar.js`** (1475L): renderDailyPackDrillsSection:60-125 · recordDailyDrillOutcome:127-150 · submitDailyDrillText:162-176 · open:184-216 · close:218-232 · getTodayFocusWordsHint:249-265 · getNodeEnrichment:289-319 · getHomePreview:321-335 · generateAINodeRefresh:337-380 · buildOfflineDrillPool:395-415 · startDrill:417-443 · generateAIDrill:445-506 · startQuestionTimer:510-524 · pickDrillAnswer:533-550 · saveDrillToSRS:561-583 · getSurgeryList:610-629 · micSurgeryInput:643-666 · submitSurgery:668-768 · saveSurgeryToSRS:770-794 · generateAISurgery:796-844 · render:846-1369[LARGE] · launchMissionToModule:1391-1419 · sendWeaknessToDrama:1423-1434
+- **`js/handout_reader.js`** (191L): openHandouts:26-47 · renderHandoutList:59-89 · renderHandoutSidebar:91-114 · openHandoutItem:116-142 · showHandoutList:144-159
 - **`js/listening_exam_long.js`** (1011L): initForPack:27-44 · assignExamLongVoices:63-106 · buildExamLongSetBlocks:108-166 · getExamLongSpeakOpts:173-190 · startExamLongPlay:193-366[LARGE] · buildListeningDrillPayload:388-420 · setExamLongAttribution:422-442 · submitExamLongQuiz:450-462 · playExamLongSegment:464-500 · saveExamLongLineToVocab:530-548 · explainExamLongSentence:550-660 · renderExamLong:668-975[LARGE]
 - **`js/listening_render.js`** (1079L): render:9-246[LARGE] · renderClickableStem:248-258 · renderQuestionsBlock:261-304 · getRemainingTtsCount:306-308 · renderUpgradeAudioBtn:310-340 · renderTtsErrorBanner:342-350 · renderStage1PreRead:352-416 · renderStage2OneTake:418-474 · renderStage3Xray:476-1041[LARGE] · updateReplaySegmentUI:1043-1064
 - **`js/listening.js`** (1410L): buildDialogueSpec:81-108 · assignSmartCasting:120-156 · normalizeListeningPack:177-237 · loadPack:239-308 · cancelGeneration:315-328 · generateExamListening:330-557[LARGE] · startStage2Playback:559-658 · cancelTtsUpgrade:660-672 · upgradeToGeminiAudio:674-726 · togglePauseStage2:728-747 · submitStage2:749-761 · replaySegment:783-834 · saveSegmentToSRS:836-881 · saveRealLifeToSRS:892-922 · saveAllTeacherPicks:924-935 · loadRecent:937-948 · markSegUnderstood:1025-1036 · revealSegment:1038-1053 · saveSegVocabToIdiomVault:1105-1116 · savePatternToGrammarVault:1118-1133 · parseSmartCloze:1135-1181 · checkSmartCloze:1188-1214 · checkDictation:1221-1248 · gradeLongBlankAnswer:1265-1278
@@ -99,7 +129,7 @@
 - **`js/shared_linguistic_guard.js`** (152L): setRules:33-41 · stripHtml:43-45 · checkArticleAgreement:47-75 · scanText:77-108 · inspectAiPayload:110-139
 - **`js/shared_matrix.js`** (573L): parseUtcDateMs:554-563
 - **`js/shared_text.js`** (184L): levenshtein:65-85 · buildWordInflectionVariants:102-130 · buildClozeFromWords:149-161
-- **`js/speaking.js`** (2212L): getS3LearnedTargets:53-71 · getActiveMission:77-104 · pickStage3Starters:131-153 · resetStage3:155-170 · render:195-759[LARGE] · renderStageInner:761-1056[LARGE] · renderSettlementCard:1058-1147 · micShadowStage1:1150-1167 · s2Add:1177-1192 · s2HintNext:1207-1230 · s2ApplyAnswer:1231-1245 · updateRingBadgeDOM:1247-1259 · startStage3Countdown:1261-1276 · speakStage3Line:1278-1291 · playStage3FullReplay:1293-1345 · requestStarterChunks:1362-1382 · micStage3Input:1391-1409 · sendStage3:1411-1499 · savePendingFixToSRS:1511-1533 · runRespeakMic:1535-1551 · checkRespeakTyped:1553-1565 · finalizeStage3:1580-1602 · saveSelectedSettlementFixes:1604-1616 · _renderCustomPrefillInfo:1624-1640 · openCustomModal:1642-1668 · generateCustomScenario:1697-1855[LARGE] · renderDrillPanel:1927-1987 · openDrill:1989-2003 · micRapidAnswer:2013-2027 · toggleFluencyTimer:2037-2058 · switchDayMode:2091-2102 · saveTeacherPick:2104-2123 · loadRecent:2125-2141
+- **`js/speaking.js`** (2214L): getS3LearnedTargets:53-71 · getActiveMission:77-104 · pickStage3Starters:131-153 · resetStage3:155-170 · render:195-759[LARGE] · renderStageInner:761-1056[LARGE] · renderSettlementCard:1058-1147 · micShadowStage1:1150-1167 · s2Add:1177-1192 · s2HintNext:1207-1230 · s2ApplyAnswer:1231-1245 · updateRingBadgeDOM:1247-1259 · startStage3Countdown:1261-1276 · speakStage3Line:1278-1291 · playStage3FullReplay:1293-1345 · requestStarterChunks:1362-1382 · micStage3Input:1391-1409 · sendStage3:1411-1499 · savePendingFixToSRS:1511-1533 · runRespeakMic:1535-1551 · checkRespeakTyped:1553-1565 · finalizeStage3:1580-1602 · saveSelectedSettlementFixes:1604-1616 · _renderCustomPrefillInfo:1624-1640 · openCustomModal:1642-1668 · generateCustomScenario:1697-1855[LARGE] · renderDrillPanel:1927-1987 · openDrill:1989-2003 · micRapidAnswer:2013-2027 · toggleFluencyTimer:2037-2058 · switchDayMode:2091-2102 · saveTeacherPick:2104-2123 · loadRecent:2125-2143
 - **`js/strategy.js`** (984L): sanitizeStore:87-103 · loadAssets:150-165 · getOrderedIds:184-203 · pickWeeklyCard:205-253 · buildRuleSummary:266-302 · recordDrillSession:304-394 · getDashboardStats:396-483 · getWeeklyStateCodeFragment:485-496 · buildSyncSnapshot:498-528 · mergeStore:530-573 · open:578-591 · renderCardTab:648-810[LARGE] · renderStatsTab:812-921 · render:923-943
 - **`js/vocab.js`** (1936L): ensureTripletWords:52-73 · generateTripletDialogue:82-118 · renderTripletCard:120-160 · getSourceCounts:200-218 · getFilteredItems:220-255 · markStatus:337-356 · swipeAction:373-395 · buildDedupPreview:427-449 · confirmRestockPreview:451-465 · copyAllNormKeys:477-488 · restockFromGemini:506-578 · importManualJson:580-593 · openSprint5Modal:596-626 · savePart5ToSRS:661-683 · sprintSpeakWordBonus:685-712 · sprintCheckTypedFix:714-730 · answerSprint:732-747 · renderSprint5:749-928[LARGE] · openQuizModal:931-948 · pickQuizOption:962-977 · submitQuizSpell:979-997 · renderQuiz:1009-1093 · renderCard:1096-1243 · renderSwipeDeck:1245-1304 · render:1306-1766[LARGE] · speakSentenceFix:1802-1814 · startSourceReview:1836-1858
 - **`js/voice.js`** (2083L): openAudioDB:29-46 · idbGetAudio:48-65 · idbPutAudio:67-82 · resumeOrRecreateAudioContext:107-122 · scoreVoice:124-137 · routeVoiceName:314-333 · sanitizePersona:335-358 · rollSequentialPersona:360-446 · unlockIOSAudio:449-463 · normalizeLocale:481-494 · pickVoiceForAccent:496-551 · stopActiveAudio:558-586 · stopAll:588-600 · pauseCurrent:602-622 · resumeCurrent:624-650 · splitSpeakChunks:660-677 · ensureWavArrayBuffer:688-716 · synthesizeGeminiTTS:771-927[LARGE] · synthesizeMultiSpeakerTTS:938-1151[LARGE] · playWavEntry:1153-1247 · speakWebSpeech:1249-1344 · speak:1346-1380 · playQueue:1386-1486 · runNext:1415-1464 · startMic:1495-1528 · _blobToBase64:1536-1547 · transcribeWithGemini:1549-1577 · startGeminiMic:1590-1640 · diffTranscript:1642-1677 · playMultiSpeakerDialogue:1704-1798 · findNearestSilenceSec:1800-1827 · findNearestSilenceWavSec:1829-1861 · sliceWavBuffer:1863-1885 · playMultiSpeakerSegment:1887-1985 · playCachedSegment:1987-2044

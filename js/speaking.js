@@ -2122,11 +2122,13 @@ Return ONLY pure JSON:
     render();
   }
 
-  function loadRecent(id) {
+  async function loadRecent(id) {
     const rec = C().getRecentHistory('speaking').find(x => x.id === id);
-    if (!rec || !rec.data) return;
+    if (!rec) return;
+    const rawData = C().loadRecentHistoryData ? await C().loadRecentHistoryData('speaking', id) : rec.data;
+    if (!rawData) return;
     const s = C().getState();
-    s.customMission = JSON.parse(JSON.stringify(rec.data));
+    s.customMission = JSON.parse(JSON.stringify(rawData));
     s.stageDone = { 1: false, 2: false, 3: false };
     activeChunkPreview = null;
     C().saveState();

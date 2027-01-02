@@ -339,11 +339,13 @@ window.DTDrama = (() => {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function loadRecent(id) {
+  async function loadRecent(id) {
     const rec = C().getRecentHistory('drama').find(x => x.id === id);
-    if (!rec || !rec.data) return;
+    if (!rec) return;
+    const rawData = C().loadRecentHistoryData ? await C().loadRecentHistoryData('drama', id) : rec.data;
+    if (!rawData) return;
     stopPlayback();
-    episode = JSON.parse(JSON.stringify(rec.data));
+    episode = JSON.parse(JSON.stringify(rawData));
     episode._isPreset = false;
     dramaMode = episode.mode === 'sitcom' ? 'sitcom' : 'single';
     episodeByMode[dramaMode] = episode;
