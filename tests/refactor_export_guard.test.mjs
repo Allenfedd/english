@@ -5,11 +5,25 @@ import path from 'node:path';
 import { ROOT, getIndexScriptOrder, loadAllModules } from './helpers/load_modules.mjs';
 import { buildPromptMarkdown, buildWeekendPromptMarkdown } from '../scripts/generator_lottery.mjs';
 
+import { syncHtmlAssets } from '../scripts/sync_asset_versions.mjs';
+
 const SNAPSHOT = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'export_snapshot.json'), 'utf8')
 );
 
-test('Export guard: DTCore / DTReading / DTListening / DTGrammar match locked snapshots', () => {
+function walkFiles(dirRel, extSet, out = []) {
+  const absDir = path.join(ROOT, dirRel);
+  if (!fs.existsSync(absDir)) return out;
+  for (const ent of fs.readdirSync(absDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (ent.name.startsWith('.') || ent.name === 'node_modules') continue;
+    const rel = `${dirRel}/${ent.name}`;
+    if (ent.isDirectory()) walkFiles(rel, extSet, out);
+    else if (extSet.has(path.extname(ent.name))) out.push(rel);
+  }
+  return out;
+}
+
+test('Export guard: all 9 core/feature modules match locked snapshots', () => {
   const { ctx } = loadAllModules();
   for (const [globalName, expectedKeys] of Object.entries(SNAPSHOT)) {
     const mod = ctx[globalName];
@@ -47,6 +61,7 @@ test('Topology guard: sub-modules in index.html load strictly before their host 
     if (/^js\/vocab[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/vocab.js');
     if (/^js\/grammar[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/grammar.js');
     if (/^js\/strategy[/_].+\.js$/.test(rel)) assertBefore(rel, 'js/strategy.js');
+    if (rel === 'js/writing_coach_render.js') assertBefore(rel, 'js/writing_coach.js');
     if (rel === 'js/handout_reader.js') assertBefore(rel, 'js/app.js');
     if (rel === 'js/exam_long_shared.js') {
       assertBefore(rel, 'js/reading.js');
@@ -67,28 +82,74 @@ test('Architecture guard: core.js is a thin UI-free facade with clean compositio
     divMatches.length === 0,
     `js/core.js should stay UI-free (found ${divMatches.length} "<div class=" occurrences)`
   );
-  // Ensure every js/core/*.js submodule stays under 700 lines
-  for (const f of fs.readdirSync(path.join(ROOT, 'js/core')).filter(x => x.endsWith('.js'))) {
-    const lines = fs.readFileSync(path.join(ROOT, 'js/core', f), 'utf8').split(/\r?\n/).length;
-    assert.ok(lines <= 700, `js/core/${f} exceeded 700-line ceiling (${lines}L)`);
+});
+
+test('Size budget guard: EVERY js/**/*.js and scripts/**/*.mjs stays <= 700 lines', () => {
+  const allCode = [
+    ...walkFiles('js', new Set(['.js'])),
+    ...walkFiles('scripts', new Set(['.mjs']))
+  ];
+  assert.ok(allCode.length >= 60, `Expected >= 60 code files, scanned ${allCode.length}`);
+  const violations = [];
+  for (const rel of allCode) {
+    const count = fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).length;
+    if (count > 700) violations.push(`${rel} (${count}L > 700L)`);
+  }
+  assert.deepEqual(violations, [], `Files exceeding 700-line ceiling:\n${violations.join('\n')}`);
+
+  const thinBudgets = {
+    'js/core.js': 250,
+    'js/app.js': 450,
+    'js/handout_reader.js': 220
+  };
+  for (const [rel, maxLines] of Object.entries(thinBudgets)) {
+    const count = fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).length;
+    assert.ok(count <= maxLines, `${rel} exceeded thin facade budget: ${count} > ${maxLines} lines`);
   }
 });
 
-test('Size budget guard: refactored host modules remain within line ceilings', () => {
-  const budgets = {
-    'js/core.js': 250,
-    'js/app.js': 450,
-    'js/handout_reader.js': 220,
-    'js/reading.js': 1850,
-    'js/listening.js': 1500,
-    'js/grammar.js': 1900,
-    'scripts/generator_lottery.mjs': 700
-  };
-  for (const [rel, maxLines] of Object.entries(budgets)) {
-    const count = fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).length;
-    assert.ok(count <= maxLines, `${rel} exceeded size budget: ${count} > ${maxLines} lines`);
+test('CI guard: docs/_CODEMAP.md < 22 KB, HTML asset ?v= hashes fresh, and engineering invariants hold', async () => {
+  const codemapBytes = fs.statSync(path.join(ROOT, 'docs', '_CODEMAP.md')).size;
+  assert.ok(codemapBytes < 22 * 1024, `docs/_CODEMAP.md must stay < 22 KB (got ${codemapBytes} bytes)`);
+
+  const { stale, missing } = syncHtmlAssets({ checkOnly: true });
+  assert.deepEqual(missing, [], `Missing local HTML assets: ${missing.join('; ')}`);
+  assert.deepEqual(stale, [], `Stale ?v= hashes (run node scripts/sync_asset_versions.mjs): ${stale.join('; ')}`);
+
+  // Invariant 2: Never override .hidden { display: none !important; }
+  for (const rel of ['css/app.css', 'index.html']) {
+    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.equal(/\.hidden\s*\{[^}]*display\s*:\s*none\s*!important/i.test(txt), false, `${rel} must not override .hidden with !important`);
+  }
+
+  // STORAGE_REGISTRY completeness: every literal localStorage key in js/ must be declared
+  const { ctx } = loadAllModules();
+  const regKeys = new Set((ctx.DTCore?.STORAGE_REGISTRY?.localStorage || []).map(x => x.key));
+  assert.ok(regKeys.size >= 22, `STORAGE_REGISTRY should declare >= 22 keys (got ${regKeys.size})`);
+  const unregistered = [];
+  const literalRe = /localStorage\.(?:get|set|remove)Item\(\s*['"]([^'"]+)['"]/g;
+  for (const rel of walkFiles('js', new Set(['.js']))) {
+    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    let m;
+    while ((m = literalRe.exec(txt)) !== null) {
+      if (!regKeys.has(m[1])) unregistered.push(`${rel}: ${m[1]}`);
+    }
+  }
+  assert.deepEqual(unregistered, [], `Unregistered literal localStorage keys: ${unregistered.join(', ')}`);
+
+  // Offline handout bundler must inline local CSS/JS even when templates carry ?v=<hash>
+  const { bundleHandoutHtml } = await import('../scripts/bundle_handout_offline.mjs');
+  const handoutDir = path.join(ROOT, 'data', 'handout');
+  const sampleRw = fs.readdirSync(handoutDir).find(f => f.endsWith('-reading-writing.json'));
+  const sampleSp = fs.readdirSync(handoutDir).find(f => f.endsWith('-speaking.json'));
+  for (const sample of [sampleRw, sampleSp].filter(Boolean)) {
+    const html = bundleHandoutHtml(path.join(handoutDir, sample));
+    assert.equal(/<link[^>]+href=["'][^"']*handout_shell\.css/i.test(html), false, `${sample}: handout_shell.css should be inlined`);
+    assert.equal(/<script[^>]+src=["'][^"']*handout_shell\.js/i.test(html), false, `${sample}: handout_shell.js should be inlined`);
+    assert.ok(html.includes('<style>') && html.includes('</style>'), `${sample}: inlined CSS missing`);
   }
 });
+
 
 test('Prompt template guard: daily & weekend prompts render with zero unresolved placeholders', () => {
   const dailyOut = buildPromptMarkdown({

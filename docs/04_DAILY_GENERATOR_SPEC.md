@@ -196,7 +196,7 @@
       ]
     }
   ],
-  "xray_highlights": [{ "seg_id": "s1", "type": "signpost | trap", "exact_quote": "逐字摘錄", "tip_zh": "" }],
+  "xray_highlights": [{ "seg_id": "s1", "type": "signpost | trap", "exact_quote": "逐字摘錄", "note_zh": "" }],
   "keySentences": [{ "sentence": "逐字原句", "zh": "", "tip": "" }]
 }
 ```
@@ -227,9 +227,22 @@
 
 ---
 
-## 5. 一鍵操作指令（`scripts/pack.mjs`）
-```bash
-node scripts/pack.mjs 今日學習 [--import-state '<JSON或檔案>'] [--tier 1|2|3]
-node scripts/pack.mjs 週末學習 [--import-state '<JSON或檔案>'] [--tier 1|2|3]
-```
-- 第一次執行產出 `scripts/today_prompt.md`；將 AI 回傳 JSON 存為 `scripts/raw_pack.json` 後再執行一次即自動校驗、打包並清理暫存。
+## 5. 標準產包與講義管線指令（v7.0，已淘汰 `scripts/pack.mjs`）
+
+1. **抽籤與產生 Prompt**（內建 21 天滑動 `AVOID_WORDS` 上限 100 詞、同 Category 禁忌清單過濾與 `data/grammar_canon.json` 規則注入）：
+   ```bash
+   node scripts/generator_lottery.mjs [--weekend] [--topic "主題"] [--tier 1|2|3] [--import-state '<JSON或檔案>']
+   ```
+   產出 `scripts/today_prompt.md`（若需聯網選題，此時暫停提供 15–20+ 候選主題與推薦搭配）。
+2. **校驗與打包**（含 R1–R10 / W2–W5、代回實測、`scripts/qa/linguistic_gate.mjs` `HARD_FAIL` 阻斷／`WARN` 提醒）：
+   ```bash
+   node scripts/validate_and_pack.mjs [--weekend]
+   ```
+   將 `scripts/raw_pack.json` 驗證無誤後寫入 `data/packs/` 並更新 `data/manifest.json`。
+3. **講義骨架預組裝與自動 QA**：
+   ```bash
+   node scripts/build_handout_skeleton.mjs --date YYYY-MM-DD
+   # AI 家教依 tools/handout/SKILL.md 填寫語感與解說槽位後寫入 data/handout/*.json
+   node scripts/extract_handout_json.mjs
+   ```
+   （若使用者明確要求離線單檔 HTML，再執行 `node scripts/bundle_handout_offline.mjs`。）

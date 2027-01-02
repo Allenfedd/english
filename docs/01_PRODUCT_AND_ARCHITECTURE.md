@@ -90,69 +90,78 @@
 
 ---
 
-## 4. 系統架構與檔案地圖
+## 4. 系統架構與檔案地圖（v7.0 分層架構，全檔 `<= 700L`）
 
-* **Runtime**：Zero-build 純前端 HTML5 + Tailwind CSS（CDN）+ Vanilla JS（IIFE 掛載於 `window.*`），部署於 GitHub Pages，支援 iOS Safari PWA。
-* **腳本載入順序（`index.html`，順序不可錯亂；詳細函式區間與工廠依賴表見 `docs/_CODEMAP.md`）**：
-  `js/data.js` → `js/config.js` → `js/shared_matrix.js` → `js/core_{ui,ai,vaults_logs,grammar_diversity,sync}.js` → `js/core.js` → `js/strategy.js` → `js/chunk_srs.js` → `js/voice.js` → `js/speaking.js` → `js/exam_long_shared.js` → `js/reading_{exam_long,lookup,render}.js` → `js/reading.js` → `js/listening_{exam_long,render}.js` → `js/listening.js` → `js/drama.js` → `js/vocab.js` → `js/grammar_lessons_data.js` → `js/grammar.js` → `js/extensive_input.js` → `js/writing_coach.js` → `js/weekend.js` → `index.html` 內嵌 `window.DTApp`。
+* **Runtime**：Zero-build 純前端 HTML5 + Tailwind CSS（CDN）+ 外部化 `css/app.css` + Vanilla JS（IIFE 門面＋子模組工廠 `window.__DT*Modules.*`），部署於 GitHub Pages，支援 iOS Safari PWA。
+* **快取版本同步**：所有 HTML 本地 CSS/JS 均以 `node scripts/sync_asset_versions.mjs` 自動寫入 8 碼 SHA-256 `?v=<hash>` 並由 CI 守衛檢查。
+* **腳本載入順序（`index.html`，子模組嚴格先於門面載入；完整清單與函式行號見 `docs/_CODEMAP.md`）**：
+  `js/data.js` → `js/config.js` → `js/shared_matrix.js` → `js/shared_text.js` → `js/shared_linguistic_guard.js` → `js/core/*.js` (14 檔) → `js/core.js` → `js/strategy/render.js` → `js/strategy.js` → `js/chunk_srs.js` → `js/voice/*.js` (4 檔) → `js/voice.js` → `js/speaking/*.js` (4 檔) → `js/speaking.js` → `js/exam_long_shared.js` → `js/reading/*.js` (6 檔) → `js/reading.js` → `js/listening/*.js` (4 檔) → `js/listening.js` → `js/drama/*.js` (4 檔) → `js/drama.js` → `js/vocab/*.js` (3 檔) → `js/vocab.js` → `js/grammar_lessons_data.js` → `js/grammar/*.js` (2 檔) → `js/grammar.js` → `js/extensive_input.js` → `js/writing_coach_render.js` → `js/writing_coach.js` → `js/weekend.js` → `js/handout_reader.js` → `js/app.js`。
 
-| 檔案 | 全域物件 | 核心職責 |
+| 檔案 / 目錄 | 全域物件 | 核心職責 |
 | :--- | :--- | :--- |
-| `index.html` | `DTApp` | App Shell、Dark Lavender CSS、導覽列、設定抽屜（API Key、隱藏分數開關、AI 額度、校準按鈕、匯出/覆蓋/合併）、共用 Modals。 |
+| `index.html` + `css/app.css` + `js/app.js` + `js/handout_reader.js` | `DTApp` / `DTHandoutReader` | App Shell、Dark Lavender 主題樣式、導覽列、設定抽屜（API Key、隱藏分數、AI 額度摘要列、匯出/輕量備份/覆蓋/合併）、共用 Modals、內建講義閱讀器。 |
 | `js/data.js` | `DTData` | 靜態種子資料（`INITIAL_TODAY_WORDS`、`RESERVE_POOL`、`A1_A2_BLOCKLIST`、`SPEAKING_MISSIONS`、`TOEIC_PART5_BANK`）。 |
 | `js/config.js` | `DTConfig` | `LEVEL_PROFILES`（統一字數：`B1 [260,350]`、`B2 [350,480]`、`C1 [450,600]`）、`SCAFFOLD_PROFILES`、`MODULE_REGISTRY`、`API_TUNING`。 |
-| `js/shared_matrix.js` | `DT_SHARED_MATRIX` | 瀏覽器與 Node.js 共用之單一多樣性矩陣（口音配對、`SETTING_CITIES`、51 職人設、23 情境框架、地區慣用語庫、節奏藍圖）。 |
-| `js/core.js` + `js/core_{ui,ai,vaults_logs,grammar_diversity,sync}.js` | `DTCore`（206 唯一鍵） | 狀態持久化、IndexedDB offload、4 新鍵（`dt_error_log`/`dt_chunk_srs`/`dt_input_log`/`dt_output_log`）安全讀寫、備份/合併/Gist 同步、產包狀態碼 `dt_gen_state_v1`、AI 額度與 `callGeminiJSON()`、G01–G27/M01–M03 文法地圖與共用 UI 元件。 |
-| `js/chunk_srs.js` | `DTChunkSRS` | 語塊／句型間隔複習引擎（3 題型、改良版 SM-2 + Ease-Hell 保護、Levenshtein 自動判分、每日 8/30 上限、常忘卡自動暫停寫入錯誤日誌）。 |
-| `js/voice.js` | `DTVoice` | Gemini Native TTS（4 模型備援 + 多角色合成）、IndexedDB 音訊快取、Web Speech API fallback、`transcribeWithGemini`。 |
-| `js/speaking.js` | `DTSpeaking` | 首頁今日任務儀表（含近 7 天四股均衡診斷條與常忘卡快捷）、3 關口說任務、自訂情境生成。 |
-| `js/exam_long_shared.js` | `DTExamLongShared` | 週末長篇閱讀／聽力共用輔助（`formatBreakdownToNote`、`scrollToNoteElement`）。 |
-| `js/reading.js` + `js/reading_{exam_long,lookup,render}.js` | `DTReading`（90 鍵） | 3 階段精讀（3 步長難句拆解＋語序還原、3 題主動回想、防劇透讀後口說雙層示範＋4 項自檢）、4 層點字查詞與 0-Token 朗讀器、週末長篇閱讀。 |
-| `js/listening.js` + `js/listening_{exam_long,render}.js` | `DTListening`（72 鍵） | 多國口音精聽（Stage 3 附 `🎙️ 跟讀`）、週末長篇聽力（含 `ielts_monologue` 單人長獨白與精準 `blank` 判分）。 |
-| `js/drama.js` | `DTDrama` | 微短劇廣播模式與 L1/L2/L3 演戲模式。 |
-| `js/vocab.js` | `DTVocab` | 詞庫中心（第一子分頁整合 `間隔複習`、單字卡支援 `confusables` 與 `upgrade_from`、5 題快測、慣用語庫與文法庫）。 |
-| `js/grammar.js` + `js/grammar_lessons_data.js` | `DTGrammar`（40 鍵） / `DTGrammarLessons` | 27 節點文法總地圖、外置靜態微講義（`LESSONS`）、今日教材連動改錯實戰（`grammar_drills`）、專項刷題、改錯手術台、雷達圖。 |
-| `js/extensive_input.js` | `DTInput` | 泛聽泛讀中心（`data/input_sources.json` 分級來源、30 秒快登、選用輕量摘要檢查、近 10 筆難度自動導航、週/季 25h 儀表板）。 |
-| `js/writing_coach.js` | `DTWriting` | 寫作批改中心（10m PEEL / 20m T1 & Email / 40m T2 三階階梯、`spellcheck="false"`、固定官方 Rubric、前端防幻覺標灰、單段 +1 band 升級、3 篇範文校準）。 |
+| `js/shared_matrix.js` + `js/shared_text.js` + `js/shared_linguistic_guard.js` | `DT_SHARED_MATRIX` / `DTSharedText` / `DTLinguisticGuard` | 前後端共用之多樣性矩陣、純文字詞幹與正規化工具、語言防學錯守衛。 |
+| `js/core.js` + `js/core/*.js`（14 檔） | `DTCore`（210 鍵） | 23 鍵宣告式儲存清冊（`STORAGE_REGISTRY`）、V6→V7 IDB 自動遷移、單字清空防護、21 天滑動教材包同步與舊包按需懶載入、原子還原與完整合併、Gist 同步、Gemini API／配額、30 節點文法地圖、`collectToVault` 與共用 UI 元件。 |
+| `js/chunk_srs.js` | `DTChunkSRS` | 語塊／句型間隔複習引擎（3 題型、改良 SM-2、每日 8/30 上限、常忘卡寫入錯誤日誌與覆寫回滾、防重入鎖）。 |
+| `js/voice.js` + `js/voice/*.js`（4 檔） | `DTVoice`（37 鍵） | 配音選角、Gemini Native TTS（4 模型備援 + 多角色合成 + 配額記帳）、IndexedDB 音訊快取、播放佇列／MediaSession 與多引擎麥克風輸入。 |
+| `js/speaking.js` + `js/speaking/*.js`（4 檔） | `DTSpeaking`（55 鍵） | 首頁儀表（近 7 天四股均衡診斷條、常忘卡快捷）、3 關口說任務（Stage 3 Turn 1 倒數與播放復原）、自訂情境與語塊拆分訓練。 |
+| `js/exam_long_shared.js` | `DTExamLongShared` | 週末長篇閱讀／聽力共用輔助（breakdown 格式化、捲動定位、題型統計與計時輔助）。 |
+| `js/reading.js` + `js/reading/*.js`（6 檔） | `DTReading`（88 鍵） | 3 階段精讀（長難句 3 步拆解、主動回想、讀後口說雙層示範）、4 層點字查詞、週末長篇閱讀。 |
+| `js/listening.js` + `js/listening/*.js`（4 檔） | `DTListening`（70 鍵） | 多國口音精聽（Stage 3 附 `🎙️ 跟讀`）、週末長篇聽力（含 `ielts_monologue` 與精準 `blank` 判分）。 |
+| `js/drama.js` + `js/drama/*.js`（4 檔） | `DTDrama`（46 鍵） | 微短劇 AI 生成、5-Beat 延伸續拍（EP 1→2→3）、通勤 3 輪 Pimsleur 廣播與 L1/L2/L3 演戲計時模式。 |
+| `js/vocab.js` + `js/vocab/*.js`（3 檔） | `DTVocab`（56 鍵） | 詞庫中心（整合間隔複習、三元組、滑卡鍵盤防護、預洗牌 5 題快測、慣用語庫與文法庫）。 |
+| `js/grammar.js` + `js/grammar/*.js`（2 檔）+ `js/grammar_lessons_data.js` | `DTGrammar`（36 鍵） / `DTGrammarLessons` | 30 節點文法總地圖（`G01`–`G27` + `M01`–`M03`）、靜態微講義與 `DTGrammarSurgeryBank`、當日連動 `grammar_drills`、改錯手術台與雷達圖。 |
+| `js/strategy.js` + `js/strategy/render.js` | `DTStrategy`（32 鍵） | v6.2 考試策略層（20 張策略卡、計時訓練、快閃模式與去重錯題寫入）。 |
+| `js/extensive_input.js` | `DTInput` | 泛聽泛讀中心（`data/input_sources.json` 分級來源、自訂來源聽/讀分類、30 秒快登、週/季 25h 儀表板）。 |
+| `js/writing_coach.js` + `js/writing_coach_render.js` | `DTWriting` | 寫作批改中心（10m PEEL / 20m / 40m 三階計時與即時讀秒、官方 Rubric、前端防幻覺標灰、單段 +1 band 升級、3 篇範文校準）。 |
 | `js/weekend.js` | `DTWeekend` | 週末深讀 5 步深度閉環（清倉間隔複習與錯題 → 長篇聽力 → 長篇閱讀 → 每週限時寫作 → 本週週報與備份）。 |
 
 ---
 
-## 5. 資料儲存、備份合併與雲端同步（20 個 `localStorage` 鍵 + 2 個 IndexedDB）
+## 5. 資料儲存、備份合併與雲端同步（23 個 `localStorage` 鍵 + 2 座 IndexedDB）
 
-### 5.1 學習資料（`resetAllLearningData()` 會清空，15 鍵）
+> 唯一事實來源：`js/core/storage_registry.js` 的 `STORAGE_REGISTRY`（受 `tests/refactor_export_guard.test.mjs` CI 守衛驗證，禁止未登記之 `localStorage` 字面鍵）。
+
+### 5.1 學習資料與暫存（`resetAllLearningData()` 清空，17 鍵）
 | Key | 用途 | 所在模組 |
 | --- | --- | --- |
-| `dual_track_english_os_v6` | 主學習狀態 JSON（單字庫、歷史清單、統計、`weekendState`、AI 額度計數） | `js/core.js` |
-| `dt_loaded_packs` | 已自動匯入之靜態教材包 ID 清單 | `js/core.js` |
-| `dt_grammar_vault` | 文法句型收藏庫 | `js/core.js` |
-| `dt_idiom_vault` | 口語語塊收藏庫 | `js/core.js` |
-| `dt_grammar_map_state` | 24 節點文法總地圖進度與 `blindspot` | `js/core.js` |
-| `dt_gen_history` | 精讀／精聽／微短劇生成冷卻歷史 | `js/core.js` |
-| `dt_word_cache` | 點字查字典快取（上限 500 筆） | `js/core.js` |
-| `dt_gist_last_sync` | 上次 Gist 同步時間戳（24h 節流） | `js/core.js` |
-| `dt_recent_speaking_missions` | 口說近期 3 個任務冷卻 | `js/speaking.js` |
-| `dt_s3_recent_starters` | 口說 Stage 3 近期 3 組開場句型冷卻 | `js/speaking.js` |
-| `dt_blob_fb_*` | IndexedDB 不可用時之 `localStorage` fallback | `js/core.js` |
-| **`dt_error_log`** | App 擁有之個人化錯誤日誌（3 連對畢業 + 30 天複驗） | `js/core.js` |
-| **`dt_chunk_srs`** | 語塊／句型間隔複習卡片庫（>2,000 張自動 offload 至 IndexedDB） | `js/core.js` / `js/chunk_srs.js` |
-| **`dt_input_log`** | 泛聽泛讀紀錄（來源、分鐘、難度體感、自寫摘要、語塊） | `js/core.js` / `js/extensive_input.js` |
-| **`dt_output_log`** | 寫作（及未來口說）產出與批改紀錄 | `js/core.js` / `js/writing_coach.js` |
+| `dual_track_english_os_v6` | 主學習狀態 JSON（單字庫、輕量歷史清單、統計、`weekendState`、AI 額度、`_storageSchemaVer: 7`） | `js/core/state_vocab.js` |
+| `dt_loaded_packs` | 已匯入之靜態教材包 ID 清單 | `js/core/sync_packs.js` |
+| `dt_grammar_vault` | 文法句型收藏庫 | `js/core/vaults.js` |
+| `dt_idiom_vault` | 口語語塊收藏庫 | `js/core/vaults.js` |
+| `dt_grammar_map_state` | 30 節點文法總地圖進度與 `blindspot` | `js/core/grammar_map.js` |
+| `dt_gen_history` | 精讀／精聽／微短劇生成冷卻歷史 | `js/core/diversity.js` |
+| `dt_word_cache` | 點字查字典快取（上限 500 筆） | `js/core/ai_helpers.js` |
+| `dt_ai_quota_v1` | AI 呼叫次數與 TTS 額度統計 | `js/core/logs_quota.js` |
+| `dt_gist_last_sync` | 上次 Gist 同步時間戳（24h 節流） | `js/core/sync_backup.js` |
+| `dt_exam_strategy_v1` | 考試策略卡熟練度與陷阱熱力圖紀錄 | `js/strategy.js` |
+| `dt_recent_speaking_missions` | 口說近期任務冷卻 | `js/speaking/quest.js` |
+| `dt_s3_recent_starters` | 口說 Stage 3 近期開場句型冷卻 | `js/speaking/quest.js` |
+| `dt_error_log` | App 擁有之個人化錯誤日誌（3 連對畢業 + 30 天複驗） | `js/core/logs_quota.js` |
+| `dt_chunk_srs` | 語塊／句型間隔複習卡片庫 | `js/core/logs_quota.js` |
+| `dt_chunk_srs_overflow` | 超過 2,000 張卡時之 IDB 溢出索引與雙向讀寫備份鍵 | `js/core/logs_quota.js` |
+| `dt_input_log` | 泛聽泛讀紀錄（來源、分鐘、難度體感、摘要、語塊） | `js/core/logs_quota.js` |
+| `dt_output_log` | 寫作（及未來口說）產出與批改紀錄 | `js/core/logs_quota.js` |
+
+*(註：`dt_blob_fb_*` 為 IndexedDB 不可用時由 `storageAdapter` 管理的臨時降級前綴，重置時同步清空。)*
 
 ### 5.2 憑證與同步設定（重置保留、不納入備份匯出，3 鍵）
 `dual_track_gemini_api_key`、`dt_gist_sync_id`、`dt_gist_sync_token`
 
-### 5.3 偏好設定（重置保留，2 鍵）
-`dual_track_font_scale_v6`、`dt_reading_scaffold_mode_v1`
+### 5.3 偏好設定（重置保留，3 鍵）
+`dual_track_font_scale_v6`、`dt_hide_estimated_score`、`dt_reading_scaffold_mode_v1`
 
-### 5.4 IndexedDB（2 個資料庫）
-- `dt_english_data_v1` (`kv_blobs`)：大篇精讀全文、`hist_grammar_drills_*`、超量 `dt_chunk_srs` offload（重置會清空）。
+### 5.4 IndexedDB（2 座資料庫）
+- `dt_english_data_v1` (`kv_blobs`)：精讀／精聽／微短劇／口說大本文（V6→V7 開機自動離載）、`hist_grammar_drills_*`、超量 `dt_chunk_srs_overflow`、長篇筆記 `exam_note_*`（重置會清空）。
 - `dt_english_audio_cache_v1` (`clips`)：離線 AI TTS 語音 WAV 快取（重置保留）。
 
-### 5.5 備份合併、Gist 同步與產包狀態碼
-* **`mergeBackupPayload()`**：不覆蓋既有統計與設定；`words` 依 `normKey` 去重；`recentHistory` 依 `id` 去重；4 新鍵皆依 `id`（`e_id` / `id`）去重合併，`dt_chunk_srs` 取最後 `history.d` 較新之 `sched`，`dt_error_log` 取 `Math.max(miss_count)` 與 `last_seen` 較新之 `hit_streak`/`status`。
-* **Gist `dt_sync_state_v1`**：同步單字 `status`、`customWords`、`dt_grammar_map_state`、`grammarStats`（依 `correct`/`wrong`/`lastPracticed` 合併）、`dt_gen_history`、`dt_error_log`（僅 `active`）、`dt_input_log`（近 90 天）、`dt_chunk_srs`（僅 `id` + `sched`）；不同步 `dt_output_log`。
-* **輕量產包狀態碼 `dt_gen_state_v1`（硬上限 `< 2.8 KB`）**：含 `grammarMapState`、`grammarStats`、`extraNormKeys`、`targetErrors`（同 `grammar_id` 根因聚類最多 1 條代表錯句，共 3–4 條）、`dueChunks`（未來 3 天到期且 `ease` 最低前 6 條）、`inputThemes`（近 7 天前 3 個主題標籤）、`difficultyTier`（`1|2|3`）。
+### 5.5 備份合併、21 天滑動同步與雲端同步
+* **21 天滑動教材包同步與按需懶載入**：開機僅同步近 21 天內的新包並快取輕量歷史 metadata；超過 21 天之舊包保留於 `data/packs/` 清單中，使用者點開時才按需 `fetch` 載入並寫入 IDB。
+* **輕量備份 / 原子還原 / 完整合併**：支援「輕量個人資料備份」（排除可重建之靜態包內文）；覆蓋還原採交易式快照回滾（寫入異常自動復原，不留半殘狀態）；`mergeBackupPayload()` 完整合併 `words`、`recentHistory`、4 大日誌、`dt_grammar_vault`、`dt_idiom_vault`、`dt_grammar_map_state`、`dt_gen_history`、`dt_chunk_srs_overflow` 與 `hist_grammar_drills_*`。
+* **Gist `dt_sync_state_v1`**：同步單字 `status`、`customWords`、`dt_grammar_map_state`、`grammarStats`、`dt_gen_history`、`dt_error_log`（僅 `active`）、`dt_input_log`（近 90 天）、`dt_chunk_srs`（僅 `id` + `sched`）；不同步 `dt_output_log`。
+* **輕量產包狀態碼 `dt_gen_state_v1`（硬上限 `< 2.8 KB`）**：含 `grammarMapState`、`grammarStats`、`extraNormKeys`、`targetErrors`（同 `grammar_id` 根因聚類最多 1 條代表錯句，共 3–4 條）、`dueChunks`、`inputThemes`、`difficultyTier`（`1|2|3`）。
 
 ---
 
@@ -160,5 +169,5 @@
 
 1. **禁止在頂層 `root.innerHTML` 容器加上 `.fade-in`**：會導致重繪時全螢幕閃黑。
 2. **禁止覆寫 `.hidden { display: none !important; }`**：桌面版頂部導覽列依賴 Tailwind `lg:flex` 覆蓋 `.hidden`。
-3. **所有 `localStorage` 與 `IndexedDB` 讀寫必須包在 `try/catch` 中**：因應 iOS Safari 私密瀏覽與配額限制。
-4. **資料安全底線**：新增功能絕不可破壞或清空既有的 `state.words` 與歷史紀錄結構。
+3. **所有 `localStorage` 與 `IndexedDB` 讀寫必須包在 `try/catch` 中**：因應 iOS Safari 私密瀏覽與配額限制，且新鍵須於 `STORAGE_REGISTRY` 註冊。
+4. **資料安全底線**：新增功能絕不可破壞或清空既有的 `state.words` 與歷史紀錄結構（包含使用者清空單字後重整不應被初始種子覆蓋）。

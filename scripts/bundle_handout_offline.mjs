@@ -24,16 +24,16 @@ export function bundleHandoutHtml(jsonPath, opts = {}) {
   const tplFile = path.join(TPL_DIR, isSpeaking ? 'speaking_template.html' : 'rw_template.html');
   let html = fs.readFileSync(tplFile, 'utf8');
 
-  // Inline local stylesheets (<link rel="stylesheet" href="...">)
-  html = html.replace(/<link\s+rel=["']stylesheet["']\s+href=["']([^"']+\.css)["']\s*\/?>/gi, (m, href) => {
+  // Inline local stylesheets (<link rel="stylesheet" href="...css(?v=...)">)
+  html = html.replace(/<link\s+rel=["']stylesheet["']\s+href=["']([^"'?#]+\.css)(?:\?[^"']*)?["']\s*\/?>/gi, (m, href) => {
     if (/^https?:\/\//i.test(href)) return m;
     const cssPath = path.join(TPL_DIR, href);
     if (!fs.existsSync(cssPath)) return m;
     return `<style>\n${fs.readFileSync(cssPath, 'utf8')}\n</style>`;
   });
 
-  // Inline local scripts (<script src="..."></script>)
-  html = html.replace(/<script\s+src=["']([^"']+\.js)["']\s*><\/script>/gi, (m, src) => {
+  // Inline local scripts (<script src="...js(?v=...)"></script>)
+  html = html.replace(/<script\s+src=["']([^"'?#]+\.js)(?:\?[^"']*)?["']\s*><\/script>/gi, (m, src) => {
     if (/^https?:\/\//i.test(src)) return m;
     const jsPath = path.join(TPL_DIR, src);
     if (!fs.existsSync(jsPath)) return m;

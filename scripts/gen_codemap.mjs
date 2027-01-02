@@ -299,9 +299,9 @@ function offsetToLine(lineStarts, offset) {
 }
 
 function readStrategy(lineCount) {
-  if (lineCount <= 800) return '可整檔讀';
-  if (lineCount <= 1500) return '建議分段讀';
-  return '禁整檔讀（先 rg/查區間）';
+  if (lineCount <= 500) return '整檔';
+  if (lineCount <= 700) return '分段';
+  return '切片(>700L)';
 }
 
 function extractReturnKeys(raw, fromIdx) {
@@ -523,51 +523,65 @@ function main() {
     }
   }
 
-  const out = [];
-  out.push('# Code Map（自動產生，勿手改）');
-  out.push('');
-  out.push('> 由 `node scripts/gen_codemap.mjs` 自動生成，用來讓 AI 模型快速定位函式起訖行號與工廠依賴，避免整檔重讀大檔。');
-  out.push(`> 掃描範圍：\`js/**/*.js\`、\`scripts/**/*.mjs\`、\`tools/handout/*.js\`（共 ${entries.length} 檔、${totalLines.toLocaleString()} 行）`);
-  out.push('');
-  out.push('## 檔案總覽');
-  out.push('');
-  out.push('| 檔案 | 行數 | 讀取策略 | 全域物件 | API 數 |');
-  out.push('|---|---:|---|---|---:|');
+  const MAX_BYTES = 22 * 1024;
+  const header = [];
+  header.push('# Code Map（自動產生，勿手改）');
+  header.push('');
+  header.push('> 由 `node scripts/gen_codemap.mjs` 自動生成，快速定位函式起訖行號與工廠依賴。');
+  header.push(`> 掃描範圍：\`js/**/*.js\`、\`scripts/**/*.mjs\`、\`tools/handout/*.js\`（共 ${entries.length} 檔、${totalLines.toLocaleString()} 行）`);
+  header.push('');
+  header.push('## 檔案總覽');
+  header.push('');
+  header.push('| 檔案 | 行數 | 策略 | 全域物件 | API |');
+  header.push('|---|---:|---|---|---:|');
   for (const e of entries) {
-    out.push(`| \`${e.rel}\` | ${e.lineCount} | ${readStrategy(e.lineCount)} | ${e.moduleGlobal ? `\`${e.moduleGlobal}\`` : '—'} | ${e.exportsList.length} |`);
+    header.push(`| \`${e.rel}\` | ${e.lineCount} | ${readStrategy(e.lineCount)} | ${e.moduleGlobal ? `\`${e.moduleGlobal}\`` : '—'} | ${e.exportsList.length} |`);
   }
-  out.push('');
+  header.push('');
 
-  out.push('## 工廠模組與依賴契約（自動掃描）');
-  out.push('');
+  header.push('## 工廠模組與依賴契約（自動掃描）');
+  header.push('');
   if (factoryMap.size === 0) {
-    out.push('> 目前尚未註冊任何 `window.__DT*Modules.*` 工廠模組。');
+    header.push('> 目前尚未註冊任何 `window.__DT*Modules.*` 工廠模組。');
   } else {
-    out.push('| 子模組檔案 | 註冊鍵名 | 傳入 deps | 匯出 API 數 |');
-    out.push('|---|---|---|---:|');
+    header.push('| 子模組檔案 | 註冊鍵名 | 傳入 deps | API |');
+    header.push('|---|---|---|---:|');
     for (const info of [...factoryMap.values()].sort((a, b) => a.key.localeCompare(b.key))) {
       const depsStr = info.deps.length
-        ? `${info.deps.slice(0, 6).map(d => `\`${d}\``).join(', ')}${info.deps.length > 6 ? ` (+${info.deps.length - 6})` : ''}`
+        ? `${info.deps.slice(0, 4).map(d => `\`${d}\``).join(', ')}${info.deps.length > 4 ? ` (+${info.deps.length - 4})` : ''}`
         : '—';
-      out.push(`| \`${info.file}\` | \`${info.key}\` | ${depsStr} | ${info.exportsList.length} |`);
+      header.push(`| \`${info.file}\` | \`${info.key}\` | ${depsStr} | ${info.exportsList.length} |`);
     }
   }
-  out.push('');
+  header.push('');
 
-  out.push('## 函式行號索引（`>=12L` 或小檔全列；`[LARGE]` 表 >150L）');
-  out.push('');
-  for (const e of entries) {
-    const shown = e.funcs.length <= 10 ? e.funcs : e.funcs.filter(f => f.len >= 12);
-    if (!shown.length) continue;
-    const fmt = shown.map(f => `${f.name}:${f.start}-${f.end}${f.len > 150 ? '[LARGE]' : ''}`).join(' · ');
-    out.push(`- **\`${e.rel}\`** (${e.lineCount}L): ${fmt}`);
+  // Choose the lowest minLen threshold that keeps total _CODEMAP.md strictly under 22 KB
+  const candidates = [20, 25, 30, 40, 50, 65, 80];
+  let content = '';
+  let chosenMinLen = candidates[candidates.length - 1];
+  for (const minLen of candidates) {
+    const out = [...header];
+    out.push(`## 函式行號索引（\`>=${minLen}L\`；\`[LARGE]\` 表 >150L）`);
+    out.push('');
+    for (const e of entries) {
+      const shown = e.funcs.filter(f => f.len >= minLen);
+      if (!shown.length) continue;
+      const fmt = shown.map(f => `${f.name}:${f.start}-${f.end}${f.len > 150 ? '[LARGE]' : ''}`).join(' · ');
+      out.push(`- \`${e.rel}\` (${e.lineCount}L): ${fmt}`);
+    }
+    out.push('');
+    const draft = out.join('\n');
+    content = draft;
+    chosenMinLen = minLen;
+    if (Buffer.byteLength(draft, 'utf8') < MAX_BYTES) break;
   }
-  out.push('');
 
-  const content = out.join('\n');
   fs.writeFileSync(OUT_PATH, content, 'utf8');
   const bytes = Buffer.byteLength(content, 'utf8');
-  console.log(`Generated ${path.relative(ROOT, OUT_PATH)} (${entries.length} files, ${factoryMap.size} factories, ${(bytes / 1024).toFixed(1)} KB)`);
+  console.log(`Generated ${path.relative(ROOT, OUT_PATH)} (${entries.length} files, ${factoryMap.size} factories, minFn=${chosenMinLen}L, ${(bytes / 1024).toFixed(1)} KB)`);
+  if (bytes >= MAX_BYTES) {
+    console.warn(`[WARN] docs/_CODEMAP.md exceeded 22 KB budget (${bytes} bytes)`);
+  }
 }
 
 main();

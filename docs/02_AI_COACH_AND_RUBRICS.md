@@ -4,15 +4,15 @@
 
 ---
 
-## 1. 模型鏈與額度保護（`js/core.js`）
+## 1. 模型鏈與額度保護（`js/core/ai.js`、`js/core/logs_quota.js`、`js/voice/tts_cache.js`）
 
 * **主力文字 / JSON 模型鏈**：`gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`（僅在 HTTP `429` / `503` 自動降級切換，回傳物件標記 `_usedModel` 與 `_isFallbackModel`）。
 * **輕量低成本模型**：泛聽泛讀選用摘要檢查、間隔複習造句檢查優先使用較省額度模型（預設關閉，使用者主動點擊才呼叫）。
-* **TTS 模型鏈**：`gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` → `gemini-3.1-flash-tts-preview` → `gemini-2.5-flash-preview-tts`。
+* **TTS 模型鏈**：`gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` → `gemini-3.1-flash-tts-preview` → `gemini-2.5-flash-preview-tts`（每次呼叫計入 `dt_ai_quota_v1`）。
 * **STT 模型**：`gemini-transcribe-1`。
 * **Pre-Parse `MAX_TOKENS` 保護**：所有 `callGeminiJSON()` 必須先檢查 `finishReason === 'MAX_TOKENS'` 再執行 `JSON.parse()`。
 * **額度控管（D4）**：
-  * 主狀態 `state.aiQuotaStats` 追蹤 `{ month, totalCalls, date, writingCallsToday, dailyWritingLimit }`（`dailyWritingLimit` 預設 `2`，可於設定抽屜檢視與調整）。
+  * 主狀態 `state.aiQuotaStats` 與 `dt_ai_quota_v1` 追蹤本月總呼叫、今日寫作批改次數與 TTS 呼叫（`dailyWritingLimit` 預設 `2`，於設定抽屜精簡摘要列顯示與調整）。
   * 達到當日寫作批改上限時，UI 提示並阻擋誤觸（仍可保留草稿本機存檔）。
 
 ---
@@ -28,7 +28,7 @@
 ## 3. 寫作批改中心 — 官方 IELTS Rubric 與防幻覺硬規則（`js/writing_coach.js`）
 
 ### 3.1 三階寫作階梯（`data/writing_prompts.json`）
-1. **10 分鐘單段精寫（PEEL 論證段，目標 ≥ 90 字）**：低啟動阻力，可選綁定當日文法節點 `G01`–`G24`。
+1. **10 分鐘單段精寫（PEEL 論證段，目標 ≥ 90 字）**：低啟動阻力，可選綁定文法節點 `G01`–`G27`（批改亦歸類微觀地雷 `M01`–`M03`）。
 2. **20 分鐘實務／圖表寫作（目標 ≥ 150 字）**：TOEIC 商務 Email 或 IELTS Task 1（結構化數據表）。
 3. **40 分鐘完整論說文（目標 ≥ 250 字）**：IELTS Task 2（雙邊討論／同意與否／問題解決）。
 

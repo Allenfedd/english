@@ -1,5 +1,5 @@
 /* ============================================================================
-   Core Sub-Module: Declarative 21-Key Storage Registry, IDB Adapter & V6->V7 Migration
+   Core Sub-Module: Declarative 23-Key Storage Registry, IDB Adapter & V6->V7 Migration
    Registers on window.__DTCoreModules.storage
    ============================================================================ */
 window.__DTCoreModules = window.__DTCoreModules || {};
@@ -28,8 +28,9 @@ window.__DTCoreModules.storage = function createCoreStorage() {
   const RECENT_SPK_MISSIONS_KEY = 'dt_recent_speaking_missions';
   const S3_STARTERS_KEY = 'dt_s3_recent_starters';
   const HIDE_EST_SCORE_KEY = 'dt_hide_estimated_score';
+  const SCAFFOLD_PREF_KEY = 'dt_reading_scaffold_mode_v1';
 
-  // Declarative 21-key + 2-IDB storage manifest (single source of truth for backup, merge, reset, audit)
+  // Declarative 23-key + 2-IDB storage manifest (single source of truth for backup, merge, reset, audit)
   const STORAGE_REGISTRY = Object.freeze({
     localStorage: Object.freeze([
       { key: STORAGE_KEY, category: 'state', personal: true, backup: true, clearOnReset: true },
@@ -53,11 +54,12 @@ window.__DTCoreModules.storage = function createCoreStorage() {
       { key: STRATEGY_KEY, category: 'vault', personal: true, backup: true, clearOnReset: true },
       { key: RECENT_SPK_MISSIONS_KEY, category: 'history_meta', personal: true, backup: false, clearOnReset: true },
       { key: S3_STARTERS_KEY, category: 'history_meta', personal: true, backup: false, clearOnReset: true },
-      { key: HIDE_EST_SCORE_KEY, category: 'pref', personal: false, backup: false, clearOnReset: false }
+      { key: HIDE_EST_SCORE_KEY, category: 'pref', personal: false, backup: false, clearOnReset: false },
+      { key: SCAFFOLD_PREF_KEY, category: 'pref', personal: false, backup: false, clearOnReset: false }
     ]),
     idbDatabases: Object.freeze([
       { name: 'dt_english_data_v1', store: 'kv_blobs', prefixes: ['hist_reading_', 'hist_listening_', 'hist_drama_', 'hist_speaking_', 'hist_grammar_drills_', 'dt_chunk_srs_overflow', 'exam_note_'] },
-      { name: 'dt_english_audio_v1', store: 'audio_blobs', prefixes: ['tts_'] }
+      { name: 'dt_english_audio_cache_v1', store: 'clips', prefixes: ['tts_'] }
     ])
   });
 
