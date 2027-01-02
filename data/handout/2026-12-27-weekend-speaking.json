@@ -527,5 +527,25 @@
         "avoid": "別把『重複扣款』直譯成 pay double money；道地商務用語是 duplicate billing。"
       }
     ]
+  },
+  "dailyRoute": {
+    "title": "今日口說節奏（建議 12 分鐘）",
+    "steps": [
+      {
+        "phase": "暖身",
+        "minutes": "2 分鐘",
+        "action": "先朗讀 Top Weapons 與發音重點，建立嘴型記憶"
+      },
+      {
+        "phase": "實戰",
+        "minutes": "6 分鐘",
+        "action": "不看稿用 30 秒骨架開口回答核心情境題"
+      },
+      {
+        "phase": "檢核",
+        "minutes": "4 分鐘",
+        "action": "對照口說升級表與追問快練，再重講一次"
+      }
+    ]
   }
 }

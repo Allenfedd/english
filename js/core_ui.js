@@ -187,14 +187,9 @@ window.__DTCoreModules.ui = (deps) => {
   function renderGlobalMetrics() {
     const s = getState();
     const elStreak = document.getElementById('metric-streak');
-    const elCdLabel = document.getElementById('metric-countdown-label');
-    const elCd = document.getElementById('metric-countdown');
     const elAct = document.getElementById('metric-activity-text');
 
     if (elStreak) elStreak.textContent = calcStreak();
-    const cd = getDaysUntilExam();
-    if (elCdLabel) elCdLabel.textContent = `距 ${cd.label}`;
-    if (elCd) elCd.textContent = cd.days;
 
     const learnedAll = s.words.filter(w => normalizeWordStatus(w.status) === 'mastered').length;
     const totalVocab = Math.min(8000, s.baseVocab + learnedAll);

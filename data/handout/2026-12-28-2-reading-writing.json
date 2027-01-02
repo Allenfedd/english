@@ -3,15 +3,6 @@
   "date": "2026-12-28",
   "target": "TOEIC 900+ / IELTS 8.0",
   "intro": "本日讀寫講義整合 <strong>4 大核心文法節點（G10・G02・G20・G26）</strong>、<strong>12 個高頻單字</strong>與 <strong>2 篇精讀文章（含 6 句長難句拆解與主動回想自測）</strong>。支援視讀斷句、遮罩複習與 MS Edge 淨化導讀。",
-  "reviewWordsBanner": [
-    "stall",
-    "buffer",
-    "credentials",
-    "unwritten",
-    "disengage",
-    "priority",
-    "glitch"
-  ],
   "strategyFocus": {
     "cardId": "I-R-01",
     "title": "TFNG：False 和 Not Given 怎麼分",

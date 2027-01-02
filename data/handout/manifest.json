@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T16:15:03.673Z",
+  "updatedAt": "2027-01-02T05:51:39.061Z",
   "count": 22,
   "items": [
     {
@@ -78,7 +78,7 @@
       "label": "讀寫講義",
       "title": "英文讀寫講義",
       "file": "2026-12-30-reading-writing.json",
-      "legacyHtml": "2026-12-30-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-30-speaking",
@@ -89,7 +89,7 @@
       "label": "口說講義",
       "title": "英文口說講義",
       "file": "2026-12-30-speaking.json",
-      "legacyHtml": "2026-12-30-speaking.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-29-reading-writing",
@@ -100,7 +100,7 @@
       "label": "讀寫講義",
       "title": "英文讀寫教練講義（高階精編版）",
       "file": "2026-12-29-reading-writing.json",
-      "legacyHtml": "2026-12-29-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-29-speaking",
@@ -111,7 +111,7 @@
       "label": "口說講義",
       "title": "英文口說教練講義（家教精講版）",
       "file": "2026-12-29-speaking.json",
-      "legacyHtml": "2026-12-29-speaking.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-28-2-reading-writing",
@@ -122,7 +122,7 @@
       "label": "讀寫講義（第 2 包）",
       "title": "英文讀寫教練講義（高階精編版）",
       "file": "2026-12-28-2-reading-writing.json",
-      "legacyHtml": "2026-12-28-2-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-28-reading-writing",
@@ -133,7 +133,7 @@
       "label": "讀寫講義",
       "title": "英文讀寫教練講義（v2 高階精編版）",
       "file": "2026-12-28-reading-writing.json",
-      "legacyHtml": "2026-12-28-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-28-2-speaking-1",
@@ -144,7 +144,7 @@
       "label": "口說講義（第 2 包） #1",
       "title": "英文口說教練講義（v2 家教精講版）",
       "file": "2026-12-28-2-speaking-1.json",
-      "legacyHtml": "2026-12-28-2-speaking-1.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-28-speaking",
@@ -155,7 +155,7 @@
       "label": "口說講義",
       "title": "英文口說教練講義（v2 家教精講版）",
       "file": "2026-12-28-speaking.json",
-      "legacyHtml": "2026-12-28-speaking.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-27-reading-writing",
@@ -166,7 +166,7 @@
       "label": "讀寫講義",
       "title": "英文讀寫教練講義（v2 高階精編版）",
       "file": "2026-12-27-reading-writing.json",
-      "legacyHtml": "2026-12-27-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-27-weekend-reading-writing",
@@ -177,7 +177,7 @@
       "label": "週末讀寫講義",
       "title": "英文讀寫教練講義（v2 週末長篇精編版）",
       "file": "2026-12-27-weekend-reading-writing.json",
-      "legacyHtml": "2026-12-27-weekend-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-27-speaking",
@@ -188,7 +188,7 @@
       "label": "口說講義",
       "title": "英文口說教練講義（v2 家教精講版）",
       "file": "2026-12-27-speaking.json",
-      "legacyHtml": "2026-12-27-speaking.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-27-weekend-speaking",
@@ -199,7 +199,7 @@
       "label": "週末口說講義",
       "title": "英文口說教練講義（v2 週末長獨白精講版）",
       "file": "2026-12-27-weekend-speaking.json",
-      "legacyHtml": "2026-12-27-weekend-speaking.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-26-reading-writing",
@@ -210,7 +210,7 @@
       "label": "讀寫講義",
       "title": "英文讀寫教練講義（v2 週末深讀精編版）",
       "file": "2026-12-26-reading-writing.json",
-      "legacyHtml": "2026-12-26-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-26-reading-writing-weekend",
@@ -221,7 +221,7 @@
       "label": "週末讀寫講義",
       "title": "英文讀寫教練講義（v2 高階精編版）",
       "file": "2026-12-26-reading-writing-weekend.json",
-      "legacyHtml": "2026-12-26-reading-writing-weekend.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-25-reading-writing",
@@ -232,7 +232,7 @@
       "label": "讀寫講義",
       "title": "英文讀寫教練講義（v2 高階精編版）",
       "file": "2026-12-25-reading-writing.json",
-      "legacyHtml": "2026-12-25-reading-writing.html"
+      "legacyHtml": null
     },
     {
       "id": "2026-12-25-speaking",
@@ -243,7 +243,7 @@
       "label": "口說講義",
       "title": "英文口說教練講義（v2 家教精講版）",
       "file": "2026-12-25-speaking.json",
-      "legacyHtml": "2026-12-25-speaking.html"
+      "legacyHtml": null
     }
   ]
 }

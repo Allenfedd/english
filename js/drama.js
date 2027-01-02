@@ -731,25 +731,6 @@ Return strict JSON ONLY matching this exact schema:
     }
   }
 
-  function hasPreparedToday() {
-    return Boolean(episode) || C().hasTodayHistory('drama');
-  }
-
-  async function prepareForToday(extSignal = null) {
-    if (hasPreparedToday()) return { ok: true, skipped: true };
-    const recent = C().getRecentHistory('drama');
-    const lastWasSitcom = recent[0]?.data?.mode === 'sitcom';
-    const hasSitcom = (C().getState().sitcomHistory?.length || 0) > 0;
-    if (hasSitcom && !lastWasSitcom) {
-      dramaMode = 'sitcom';
-    } else {
-      dramaMode = 'single';
-      const scenes = SCENE_TAGS.map(sc => sc.id);
-      selectedScene = C().pickBalancedTrack('drama', scenes) || SCENE_TAGS[0].id;
-    }
-    return await generateEpisode(extSignal);
-  }
-
   /* ---- Broadcast Mode: Single Play & 3-Round Commute Loop ---- */
   function speakerIndexOf(spkKey) {
     return spkKey === 'B' ? 1 : 0;
@@ -2331,8 +2312,6 @@ Return strict JSON: {"target_word_check":"1-2 sentences","register_check":"1-2 s
     togglePinRecent,
     deleteRecent,
     generateEpisode,
-    hasPreparedToday,
-    prepareForToday,
     cancelGeneration,
     playSinglePass,
     playCommute3Rounds,

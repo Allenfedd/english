@@ -556,18 +556,6 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     }
   }
 
-  function hasPreparedToday() {
-    return Boolean(pack) || C().hasTodayHistory('listening');
-  }
-
-  async function prepareForToday(extSignal = null) {
-    if (hasPreparedToday()) return { ok: true, skipped: true };
-    examTrack = C().pickBalancedTrack('listening', ['TOEIC', 'IELTS', 'CASUAL']) || 'TOEIC';
-    topicPref = 'auto';
-    customKeyword = '';
-    return await generateExamListening(extSignal);
-  }
-
   function startStage2Playback(forceGemini) {
     if (typeof forceGemini === 'boolean') useGeminiAudio = forceGemini;
     clearAllTimers();
@@ -1362,8 +1350,6 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
     togglePracticeMode,
     togglePauseStage2,
     generateExamListening,
-    hasPreparedToday,
-    prepareForToday,
     cancelGeneration,
     scrollToHistory,
     loadRecent,

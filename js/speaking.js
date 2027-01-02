@@ -71,118 +71,6 @@ window.DTSpeaking = (() => {
   }
 
   // One-click daily AI material preparation state
-  let isPreparingToday = false;
-  let prepStepIdx = 0;
-  let prepTotalSteps = 0;
-  let prepCurrentLabel = '';
-  let prepAbortCtrl = null;
-  let prepError = null;
-  let prepElapsedSec = 0;
-  let prepTimer = null;
-
-  function getMissingPrepModules(listenDone, readDone, dramaDone) {
-    const list = [];
-    if (!listenDone && !(window.DTListening?.hasPreparedToday?.())) {
-      list.push({
-        id: 'listening',
-        label: '多口音精聽',
-        run: (sig) => window.DTListening.prepareForToday(sig)
-      });
-    }
-    if (!readDone && !(window.DTReading?.hasPreparedToday?.())) {
-      list.push({
-        id: 'reading',
-        label: '深度精讀',
-        run: (sig) => window.DTReading.prepareForToday(sig)
-      });
-    }
-    if (!dramaDone && !(window.DTDrama?.hasPreparedToday?.())) {
-      list.push({
-        id: 'drama',
-        label: '單字微短劇',
-        run: (sig) => window.DTDrama.prepareForToday(sig)
-      });
-    }
-    return list;
-  }
-
-  function cancelPrepareAllToday() {
-    if (prepTimer) { clearInterval(prepTimer); prepTimer = null; }
-    if (prepAbortCtrl) {
-      prepAbortCtrl.abort();
-      prepAbortCtrl = null;
-    }
-    isPreparingToday = false;
-    prepElapsedSec = 0;
-    render();
-  }
-
-  async function prepareAllToday() {
-    if (isPreparingToday) return;
-    if (!C().getApiKey()) {
-      prepError = new Error('NO_API_KEY');
-      render();
-      return;
-    }
-    const s = C().getState();
-    const today = C().getTodayStr();
-    const modDone = s.dailyModulesDone?.date === today ? (s.dailyModulesDone.modules || {}) : {};
-    const tasks = getMissingPrepModules(Boolean(modDone.listening), Boolean(modDone.reading), Boolean(modDone.drama));
-    if (!tasks.length) {
-      C().showToast('今日學習素材已全部備妥');
-      render();
-      return;
-    }
-
-    prepError = null;
-    isPreparingToday = true;
-    prepTotalSteps = tasks.length;
-    prepStepIdx = 0;
-    prepElapsedSec = 0;
-    prepAbortCtrl = new AbortController();
-    if (prepTimer) clearInterval(prepTimer);
-    prepTimer = setInterval(() => {
-      prepElapsedSec++;
-      const el = document.getElementById('today-prep-elapsed');
-      if (el) el.textContent = `${prepElapsedSec}s`;
-    }, 1000);
-
-    let completedCount = 0;
-    try {
-      for (let i = 0; i < tasks.length; i++) {
-        if (prepAbortCtrl?.signal?.aborted) break;
-        const t = tasks[i];
-        prepStepIdx = i + 1;
-        prepCurrentLabel = t.label;
-        render();
-        const res = await t.run(prepAbortCtrl.signal);
-        if (res?.aborted || prepAbortCtrl?.signal?.aborted) {
-          break;
-        }
-        if (!res?.ok && !res?.skipped) {
-          prepError = res?.error || new Error(`${t.label}生成失敗，請重試`);
-          break;
-        }
-        completedCount++;
-        if (C().getState().activeTab !== 'today') {
-          C().showToast(`背景已備妥：${t.label} (${completedCount}/${tasks.length})`);
-        }
-      }
-    } finally {
-      if (prepTimer) { clearInterval(prepTimer); prepTimer = null; }
-      const wasAborted = prepAbortCtrl?.signal?.aborted;
-      prepAbortCtrl = null;
-      isPreparingToday = false;
-      prepElapsedSec = 0;
-      if (wasAborted) {
-        C().showToast(completedCount > 0 ? `已取消，已完成的前 ${completedCount} 篇已保留` : '已取消一鍵備料');
-      } else if (!prepError && completedCount > 0) {
-        C().showToast(`已備妥今日 ${completedCount} 篇學習素材，點上方清單即可開練`);
-      }
-      render();
-    }
-  }
-
   // Mission helper
 
   let sessionMissionKey = null;
@@ -2213,17 +2101,6 @@ Return ONLY pure JSON:
     render();
   }
 
-  function finishTodayAndAdvance() {
-    window.DTApp.completeDayAndAdvance();
-    activeQuestOpen = false;
-    activeChunkPreview = null;
-    s2Selected = [];
-    s2ShowAnswer = false;
-    s2HintCount = 0;
-    resetStage3();
-    render();
-  }
-
   function saveTeacherPick() {
     const m = getActiveMission();
     if (!m?.s1?.fullEn) return;
@@ -2329,9 +2206,6 @@ Return ONLY pure JSON:
     generateCustomScenario,
     cancelCustomScenario,
     clearCustomMission,
-    switchDayMode,
-    prepareAllToday,
-    cancelPrepareAllToday,
-    finishTodayAndAdvance
+    switchDayMode
   };
 })();

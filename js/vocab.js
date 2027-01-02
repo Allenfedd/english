@@ -288,11 +288,6 @@ window.DTVocab = (() => {
     }
   }
 
-  function togglePracticeMenu() {
-    showPracticeMenu = !showPracticeMenu;
-    render();
-  }
-
   function toggleFilterPanel() {
     showFilterPanel = !showFilterPanel;
     render();

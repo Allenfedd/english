@@ -599,16 +599,6 @@ window.DTCore = (() => {
     return streak;
   }
 
-  function getDaysUntilExam() {
-    const targetStr = state?.targetExamDate || getDefaultExamDate();
-    const today = new Date(getTodayStr() + 'T00:00:00');
-    const target = new Date(targetStr + 'T00:00:00');
-    const diff = Math.ceil((target - today) / 86400000);
-    const parts = targetStr.split('-');
-    const shortLabel = parts.length === 3 ? `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}` : '1/31';
-    return { days: Math.max(0, diff), label: shortLabel, dateStr: targetStr };
-  }
-
   function incrementDailyCount(kind, delta = 1) {
     const today = getTodayStr();
     if (!state.dailyCounts || state.dailyCounts.date !== today) {
@@ -1685,7 +1675,6 @@ window.DTCore = (() => {
     escapeHtml,
     escapeAttr,
     calcStreak,
-    getDaysUntilExam,
     getDailyCounts,
     getDueCounts,
     getAverageWPM,
@@ -1746,7 +1735,6 @@ window.DTCore = (() => {
     hasIdiomVaultItem: (...a) => _vaults.hasIdiomVaultItem(...a),
     addGrammarVaultItem: (...a) => _vaults.addGrammarVaultItem(...a),
     addIdiomVaultItem: (...a) => _vaults.addIdiomVaultItem(...a),
-    scrubCoachPicksInBackground: (...a) => _ai.scrubCoachPicksInBackground(...a),
     getGrammarNodeById: (...a) => _gramDiv.getGrammarNodeById(...a),
     isValidGrammarId: (...a) => _gramDiv.isValidGrammarId(...a),
     normalizeGrammarIds: (...a) => _gramDiv.normalizeGrammarIds(...a),
@@ -1765,7 +1753,7 @@ window.DTCore = (() => {
 
   const {
     safeStorageGet, safeStorageSet, safeStorageRemove,
-    getApiKey, saveApiKey, getSelectedModel, saveSelectedModel,
+    getApiKey, saveApiKey, getSelectedModel,
     getAccentPromptInstruction,
     COACH_MIN_SYSTEM_PROMPT, COACH_FEEDBACK_SYSTEM_PROMPT, GLOBAL_COACH_SYSTEM_PROMPT,
     buildCoachSystemInstruction, lemmatizeWord,
@@ -1773,8 +1761,7 @@ window.DTCore = (() => {
     callGeminiJSON, mapApiError, renderApiErrorBanner, getWaitingStageText,
     activeGen, canStartGen, startActiveGen, completeActiveGen, failActiveGen,
     dismissActiveGen, openActiveGenResult, retryActiveGen, renderGlobalGenBar,
-    callDecision2, scrubCoachPicksInBackground, scrubHighlightsWithDecision2,
-    transcribeAudioWithGemini, classifyGrammarNodesWithDecision2, renderFallbackBadge
+    transcribeAudioWithGemini, renderFallbackBadge
   } = _ai;
 
   const {
@@ -1853,7 +1840,6 @@ window.DTCore = (() => {
     getState,
     touchStreakToday,
     calcStreak,
-    getDaysUntilExam,
     getDailyCounts,
     inferGrammarTag,
     getGrammarWeaknessStats,
@@ -1893,7 +1879,6 @@ window.DTCore = (() => {
     getApiKey,
     saveApiKey,
     getSelectedModel,
-    saveSelectedModel,
     getAccentPromptInstruction,
     buildCoachSystemInstruction,
     lemmatizeWord,
@@ -1927,10 +1912,7 @@ window.DTCore = (() => {
     renderCoachPicksBox,
     toggleCoachPick,
     collectCoachPicks,
-    callDecision2,
-    scrubHighlightsWithDecision2,
     transcribeAudioWithGemini,
-    classifyGrammarNodesWithDecision2,
     DIVERSITY_MATRIX,
     getGenHistory,
     recordGenHistory,

@@ -9,15 +9,6 @@
     "coreRule": "原文有明確相反或順序顛倒選 FALSE；原文未比較或未提及的腦補推論一律選 NOT GIVEN。",
     "timeBudgetSec": 60
   },
-  "reviewWordsBanner": [
-    "pivotal",
-    "radiator",
-    "occupy",
-    "punctual",
-    "busker",
-    "haggle",
-    "compromise"
-  ],
   "grammar": [
     {
       "code": "G01",

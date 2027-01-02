@@ -27,7 +27,6 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
     addGrammarVaultItem,
     addIdiomVaultItem,
     recordAiCall,
-    scrubCoachPicksInBackground,
     renderGlobalMetrics,
     getRecentHistory,
     getApiKey,
@@ -755,13 +754,8 @@ window.__DTCoreModules.grammarDiversity = (deps) => {
     _coachPicksRegistry[boxId] = {
       items,
       sourceLabel: String(context.sourceLabel || '實戰').trim(),
-      doneSummary: null,
-      scrubbed: false
+      doneSummary: null
     };
-
-    if (getApiKey() && items.length >= 3) {
-      setTimeout(() => scrubCoachPicksInBackground(boxId), 40);
-    }
 
     return `<div id="coach-picks-${escapeAttr(boxId)}" class="rounded-2xl p-4 space-y-3" style="background:var(--elevated);border:1px solid var(--border);">${_buildCoachPicksInnerHtml(boxId)}</div>`;
   }

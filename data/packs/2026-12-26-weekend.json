@@ -241,19 +241,19 @@
               "seg_id": "s1",
               "type": "trap",
               "exact_quote": "I assumed our biggest bottleneck was slow software deployment",
-              "tip_zh": "講者先講最初誤判，聽到 but after shadowing 才是真正瓶頸。"
+              "note_zh": "講者先講最初誤判，聽到 but after shadowing 才是真正瓶頸。"
             },
             {
               "seg_id": "s4",
               "type": "trap",
               "exact_quote": "Sorry—let me correct that",
-              "tip_zh": "IELTS Section 4 經典自我修正訊號，立刻劃掉前面的週五／週一方案。"
+              "note_zh": "IELTS Section 4 經典自我修正訊號，立刻劃掉前面的週五／週一方案。"
             },
             {
               "seg_id": "s5",
               "type": "signpost",
               "exact_quote": "Under our revised guideline",
-              "tip_zh": "政策改版轉折詞，後面緊接考題的 24 小時截止規定。"
+              "note_zh": "政策改版轉折詞，後面緊接考題的 24 小時截止規定。"
             }
           ],
           "keySentences": [

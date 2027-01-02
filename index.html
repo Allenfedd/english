@@ -1288,8 +1288,6 @@
         location.reload();
       }
 
-      function renderTtsQuotaPanel() {}
-
       async function clearOfflineAudioCache() {
         await V().clearAudioCache?.();
         C().showToast('已清空本機離線 AI 語音快取');
@@ -1534,7 +1532,6 @@
         saveApiKeyFromDrawer,
         testGeminiConnection,
         testTranscribe1,
-        renderTtsQuotaPanel,
         cleanAllCachesAndArchives,
         clearOfflineAudioCache,
         checkStaticPacksNow,

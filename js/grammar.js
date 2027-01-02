@@ -41,89 +41,6 @@ window.DTGrammar = (() => {
   let surgeryHintShown = false;
   let customSurgeryList = { spot: [], combine: [] };
 
-  const CONTRAST_PAIRS = {
-    '#詞性與語態': {
-      labelA: '主動描述（強調執行者）',
-      enA: 'The team finalized the quarterly budget yesterday.',
-      hlA: 'finalized',
-      zhA: '團隊昨天拍板了季度預算。',
-      labelB: '被動正式（強調結果／商務）',
-      enB: 'The quarterly budget was finalized yesterday.',
-      hlB: 'was finalized',
-      zhB: '季度預算昨天已拍板定案。'
-    },
-    '#轉折連接': {
-      labelA: '接完整子句 (Although + S + V)',
-      enA: 'Although the deadline was tight, we shipped on time.',
-      hlA: 'Although the deadline was tight',
-      zhA: '雖然期限很緊，我們還是準時上線了。',
-      labelB: '接名詞片語 (Despite + N / V-ing)',
-      enB: 'Despite the tight deadline, we shipped on time.',
-      hlB: 'Despite the tight deadline',
-      zhB: '儘管期限很緊，我們還是準時上線了。'
-    },
-    '#時態完成式': {
-      labelA: '過去單純發生 (Past Simple)',
-      enA: 'I worked in Taipei for three years before moving.',
-      hlA: 'worked',
-      zhA: '搬家前我在台北工作了三年（已結束）。',
-      labelB: '持續至今或影響現在 (Present Perfect)',
-      enB: 'I have worked in Taipei for three years.',
-      hlB: 'have worked',
-      zhB: '我在台北工作三年了（現在還在做）。'
-    },
-    '#假設與語氣': {
-      labelA: '與現在事實相反 (Were / V-ed)',
-      enA: 'If I had more time, I would join the workshop.',
-      hlA: 'had',
-      zhA: '如果我現在有更多時間，我就會參加工作坊。',
-      labelB: '與過去事實相反 (Had + V-ed)',
-      enB: 'Had I known earlier, I would have joined.',
-      hlB: 'Had I known',
-      zhB: '早知道的話，當時我就會參加了。'
-    },
-    '#關係子句': {
-      labelA: '限定範圍（不加逗號）',
-      enA: 'The clients who signed early got a 10% discount.',
-      hlA: 'who signed early',
-      zhA: '「有提早簽約的」那些客戶享有九折。',
-      labelB: '補充說明（加逗號，不用 that）',
-      enB: 'Our CEO, who joined in 2020, announced the plan.',
-      hlB: ', who joined in 2020,',
-      zhB: '我們的執行長（2020 年加入）宣布了計畫。'
-    },
-    '#分詞構句': {
-      labelA: '主動進行／原因 (V-ing)',
-      enA: 'Seeing the traffic jam, she took the MRT instead.',
-      hlA: 'Seeing',
-      zhA: '看到塞車後，她改搭捷運。',
-      labelB: '被動狀態／完成 (V-ed)',
-      enB: 'Located near the station, the cafe is always packed.',
-      hlB: 'Located',
-      zhB: '這家咖啡廳位於車站旁，總是客滿。'
-    },
-    '#介係詞與搭配': {
-      labelA: '時間點 (at / on / in)',
-      enA: 'The product launch is scheduled for Friday morning.',
-      hlA: 'for Friday morning',
-      zhA: '產品發表會排定在週五早上。',
-      labelB: '截止期限 (by vs until)',
-      enB: 'Please submit the report by 5 PM today.',
-      hlB: 'by 5 PM',
-      zhB: '請在今天下午五點「前」交出報告。'
-    },
-    '#Chinglish矯正': {
-      labelA: '直譯容易顯得生硬',
-      enA: 'I will go home first, see you tomorrow.',
-      hlA: 'go home first',
-      zhA: '中式直譯「我先回家了」。',
-      labelB: '母語人士自然道地說法',
-      enB: "I'm heading out now—catch you tomorrow!",
-      hlB: "heading out",
-      zhB: '我先閃囉，明天見！'
-    }
-  };
-
   const LESSONS = window.DTGrammarLessons || {};
 
   let dailyPackDrills = [];
@@ -369,19 +286,6 @@ window.DTGrammar = (() => {
     render();
   }
 
-  function getActiveLesson(tag) {
-    const base = LESSONS[tag] || LESSONS['#詞性與語態'];
-    const savedMap = C().getState().grammarCustomLessons || {};
-    const custom = savedMap[tag];
-    const defaultContrast = CONTRAST_PAIRS[tag] || CONTRAST_PAIRS['#詞性與語態'];
-    return {
-      ...base,
-      contrastPair: custom?.contrastPair || defaultContrast,
-      ...(custom || {}),
-      isCustom: Boolean(custom)
-    };
-  }
-
   function getNodeEnrichment(node) {
     if (!node) return {};
     const legacyTagMap = {
@@ -394,7 +298,6 @@ window.DTGrammar = (() => {
     };
     const mappedTag = legacyTagMap[node.vaultTag] || '#詞性與語態';
     const baseLesson = LESSONS[mappedTag] || LESSONS['#詞性與語態'];
-    const baseContrast = CONTRAST_PAIRS[mappedTag] || CONTRAST_PAIRS['#詞性與語態'];
     const customMap = C().getState().grammarNodeCustom || {};
     const custom = customMap[node.id] || null;
     return {
@@ -409,8 +312,7 @@ window.DTGrammar = (() => {
         labelB: '✅ 母語道地 / 高分寫法',
         enB: node.rightEn,
         hlB: '',
-        zhB: node.title,
-        ...(baseContrast && !custom ? {} : {})
+        zhB: node.title
       },
       isCustom: Boolean(custom)
     };
@@ -419,7 +321,7 @@ window.DTGrammar = (() => {
   function getHomePreview() {
     const nodes = C().GRAMMAR_MASTER_NODES || [];
     const mapState = C().getGrammarMapState ? C().getGrammarMapState() : {};
-    const summary = C().getGrammarMapSummary ? C().getGrammarMapSummary() : { total: 24, output: 0, input: 0, concept: 0, unseen: 24, blindspot: 0 };
+    const summary = C().getGrammarMapSummary ? C().getGrammarMapSummary() : { total: 27, output: 0, input: 0, concept: 0, unseen: 27, blindspot: 0 };
     const blindNode = nodes.find(n => mapState[n.id]?.blindspot);
     const unseenNode = nodes.find(n => !mapState[n.id] || mapState[n.id].status === 'unseen');
     const recommendedNode = blindNode || unseenNode || nodes[0] || null;
@@ -442,6 +344,7 @@ window.DTGrammar = (() => {
     }
     aiError = null;
     isGeneratingAI = true;
+    aiLastAction = { fn: 'nodeRefresh', args: [nodeId] };
     aiAbortCtrl = new AbortController();
     render();
     try {
@@ -480,61 +383,6 @@ Return strict JSON ONLY:
     const clean = String(text || '').trim();
     if (!clean) return;
     window.DTVoice?.speak?.(clean, { useGeminiTTS: false, rate: 0.96 });
-  }
-
-  // Legacy alias kept for export contract compatibility; delegates to G01-G27 map node refresh
-  async function generateAILessonRefresh() {
-    return generateAINodeRefresh(selectedNodeId);
-  }
-
-  function resetLessonToDefault() {
-    const s = C().getState();
-    if (s.grammarCustomLessons) {
-      delete s.grammarCustomLessons[selectedTag];
-      C().saveState();
-    }
-    delete lessonQuizState[`${selectedTag}_0`];
-    delete lessonQuizState[`${selectedTag}_1`];
-    render();
-    C().showToast('已恢復內建精選例句');
-  }
-
-  function answerLessonCheck(tag, qIdx, pickedOpt) {
-    const lesson = getActiveLesson(tag);
-    if (!lesson || !lesson.checks[qIdx]) return;
-    const key = `${tag}_${qIdx}`;
-    if (lessonQuizState[key]) return;
-    const chk = lesson.checks[qIdx];
-    const ok = pickedOpt === chk.ans;
-    lessonQuizState[key] = { picked: pickedOpt, correct: ok };
-    C().recordGrammarAttempt(tag, ok);
-    C().markGrammarLessonRead(tag);
-    render();
-  }
-
-  function saveLessonCheckToSRS(tag, qIdx) {
-    const lesson = getActiveLesson(tag);
-    const chk = lesson?.checks?.[qIdx];
-    if (!chk) return;
-    const nat = chk.q.replace('_____', chk.ans);
-    C().addSentenceFix({
-      subtype: 'part5',
-      grammarTag: tag,
-      original: chk.q,
-      natural: nat,
-      tip: chk.tip || '',
-      track: 'TOEIC',
-      level: 'B2',
-      register: '微講義檢核'
-    });
-    window.DTChunkSRS?.addCard({
-      type: 'error_fix',
-      front_zh: chk.tip || `文法考點（${tag}）`,
-      wrong_en: chk.q,
-      answer_en: nat,
-      source: 'grammar_lesson'
-    });
-    C().showToast('📝 已加入間隔複習');
   }
 
   function toggleDrillHint() { drillHintShown = !drillHintShown; render(); }
@@ -1278,160 +1126,6 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
           ${microSectionHtml}
         </div>
       `;
-    } else if (activeTab === 'lessons') {
-      const lesson = getActiveLesson(selectedTag);
-      const realFixes = getRealFixesForTag(selectedTag);
-      contentHtml = `
-        <div class="space-y-4">
-          <div class="flex flex-wrap gap-1.5">
-            ${tags.map(t => `
-              <button onclick="DTGrammar.selectTag('${C().escapeAttr(t)}')" class="btn-press px-2.5 py-1 rounded-full text-[11px] font-medium border"
-                style="${selectedTag === t ? 'background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700;' : 'background:var(--elevated);border-color:var(--border);color:var(--muted);'}">
-                ${C().escapeHtml(t)}
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="v5-elevated p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <h4 class="font-bold text-base" style="color:var(--fg);">${C().escapeHtml(lesson.title)}</h4>
-                ${lesson.register_tone ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium" style="background:var(--accent-soft);color:var(--accent-hover);">${C().escapeHtml(lesson.register_tone)}</span>` : ''}
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${lesson.isCustom ? `
-                  <button onclick="DTGrammar.resetLessonToDefault()" class="btn-press px-2.5 py-1 rounded-lg text-[11px] border"
-                    style="background:var(--card);border-color:var(--border);color:var(--muted);">恢復內建</button>
-                ` : ''}
-                <button id="btn-gr-lesson-ai" onclick="DTGrammar.generateAILessonRefresh()" ${isGeneratingAI ? 'disabled' : ''}
-                  class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 disabled:opacity-50"
-                  style="background:var(--accent-soft);color:var(--accent);">
-                  ${C().icon('sparkles', 'w-3 h-3')}
-                  <span>AI 換新例句</span>
-                </button>
-                <button onclick="DTGrammar.open('drill', '${C().escapeAttr(selectedTag)}')" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-semibold"
-                  style="background:var(--accent);color:var(--accent-fg);">專項刷題 →</button>
-              </div>
-            </div>
-
-            <div class="p-3 rounded-xl font-en text-xs font-semibold" style="background:var(--card);border:1px solid var(--border);color:var(--accent);">
-              公式：${C().escapeHtml(lesson.formula)}
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl space-y-1" style="background:var(--info-bg);">
-                <div class="font-bold" style="color:var(--info);">TOEIC 3 秒秒殺眼</div>
-                <div class="leading-relaxed" style="color:var(--fg-soft);">${C().escapeHtml(lesson.toeicEye)}</div>
-              </div>
-              <div class="p-3 rounded-xl space-y-1" style="background:var(--success-bg);">
-                <div class="font-bold" style="color:var(--success);">IELTS / 口說高分升級</div>
-                <div class="leading-relaxed font-en" style="color:var(--fg-soft);">${C().escapeHtml(lesson.ieltsUpgrade)}</div>
-              </div>
-            </div>
-
-            <div class="p-3 rounded-xl text-xs whitespace-pre-line leading-relaxed space-y-1.5" style="background:var(--error-bg);color:var(--fg-soft);">
-              <div><span class="font-bold" style="color:var(--error);">常見中式英文地雷：</span>\n${C().escapeHtml(lesson.chinglishTrap)}</div>
-              ${lesson.chinglishBlindspot ? `<div class="pt-1.5 border-t border-white/[0.08] text-[11px]" style="color:var(--fg);">💡 <strong style="color:var(--warning);">中式思維盲點解析：</strong>${C().escapeHtml(lesson.chinglishBlindspot)}</div>` : ''}
-            </div>
-
-            ${lesson.contrastPair ? (() => {
-              const cp = lesson.contrastPair;
-              const hl = (sent, sub, bg, fg) => {
-                const esc = C().escapeHtml(sent || '');
-                if (!sub) return esc;
-                const re = new RegExp(`(${C().escapeRegex(sub)})`, 'i');
-                return esc.replace(re, `<mark class="px-1.5 py-0.5 rounded font-semibold" style="background:${bg};color:${fg};">$1</mark>`);
-              };
-              return `
-                <div class="space-y-2 pt-1">
-                  <div class="text-xs font-bold" style="color:var(--fg-soft);">對比記憶：這兩種寫法差在哪</div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div class="p-3 rounded-xl space-y-1 border" style="background:var(--card);border-color:rgba(111,198,255,0.25);">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold" style="color:var(--info);">${C().escapeHtml(cp.labelA)}</span>
-                        <button onclick="DTGrammar.speakExample('${C().escapeAttr(cp.enA)}')" class="px-1.5 py-0.5 rounded" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3 h-3')}</button>
-                      </div>
-                      <div class="font-en font-medium" style="color:var(--fg);">${hl(cp.enA, cp.hlA, 'rgba(111,198,255,0.2)', 'var(--info)')}</div>
-                      <div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(cp.zhA)}</div>
-                    </div>
-                    <div class="p-3 rounded-xl space-y-1 border" style="background:var(--card);border-color:rgba(255,196,107,0.25);">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold" style="color:var(--warning);">${C().escapeHtml(cp.labelB)}</span>
-                        <button onclick="DTGrammar.speakExample('${C().escapeAttr(cp.enB)}')" class="px-1.5 py-0.5 rounded" style="color:var(--accent);" aria-label="朗讀">${C().icon('volume', 'w-3 h-3')}</button>
-                      </div>
-                      <div class="font-en font-medium" style="color:var(--fg);">${hl(cp.enB, cp.hlB, 'rgba(255,196,107,0.22)', 'var(--warning)')}</div>
-                      <div class="font-zh text-[11px]" style="color:var(--muted);">${C().escapeHtml(cp.zhB)}</div>
-                    </div>
-                  </div>
-                </div>
-              `;
-            })() : ''}
-          </div>
-
-          ${realFixes.length ? `
-            <div class="v5-elevated p-3.5 space-y-2 border border-amber-400/20">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold" style="color:var(--warning);">來自你的真實錯句（${realFixes.length} 筆）</span>
-                <span class="text-[11px]" style="color:var(--muted);">從口說／精讀自動歸類</span>
-              </div>
-              <div class="space-y-2">
-                ${realFixes.slice(0, 3).map(fx => `
-                  <div class="p-2.5 rounded-xl text-xs space-y-1.5" style="background:var(--card);">
-                    <div class="font-en line-through opacity-75" style="color:var(--error);">${C().escapeHtml(fx.original)}</div>
-                    <div class="font-en font-medium" style="color:var(--success);">${C().escapeHtml(fx.natural)}</div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                      <button onclick="DTGrammar.speakExample('${C().escapeAttr(fx.natural)}')" class="btn-press px-2 py-0.5 rounded-md text-[11px] inline-flex items-center gap-1" style="background:var(--elevated);color:var(--accent);">
-                        ${C().icon('volume', 'w-3 h-3')}<span>朗讀</span>
-                      </button>
-                      <div class="flex items-center gap-1.5">
-                        <button onclick="DTGrammar.drillFromRealFix('${C().escapeAttr(fx.id)}')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-medium bg-white/[0.06] hover:bg-white/[0.1]" style="color:var(--fg-soft);">
-                          出 3 題類似題
-                        </button>
-                        <button onclick="DTGrammar.practiceFixInSurgery('${C().escapeAttr(fx.id)}')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-semibold" style="background:var(--accent-soft);color:var(--accent-hover);">
-                          送進手術台重寫 →
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="space-y-2.5">
-            <div class="text-xs font-bold" style="color:var(--fg-soft);">看完立刻 2 題微檢核</div>
-            ${(lesson.checks || []).map((chk, idx) => {
-              const st = lessonQuizState[`${selectedTag}_${idx}`];
-              const completedSentence = chk.q.replace('_____', chk.ans);
-              return `
-                <div class="v5-elevated p-3.5 space-y-2 text-xs">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="font-en font-medium text-sm" style="color:var(--fg);">${idx + 1}. ${C().escapeHtml(chk.q)}</div>
-                    ${st ? `<button onclick="DTGrammar.speakExample('${C().escapeAttr(completedSentence)}')" class="shrink-0 px-2 py-1 rounded-lg inline-flex items-center" style="background:var(--card);color:var(--accent);" title="系統語音朗讀" aria-label="朗讀">${C().icon('volume', 'w-3.5 h-3.5')}</button>` : ''}
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5">
-                    ${chk.opts.map(opt => {
-                      let sty = 'background:var(--card);border-color:var(--border);color:var(--fg-soft);';
-                      if (st) {
-                        if (opt === chk.ans) sty = 'background:var(--success-bg);border-color:var(--success);color:var(--success);font-weight:700;';
-                        else if (opt === st.picked) sty = 'background:var(--error-bg);border-color:var(--error);color:var(--error);';
-                      }
-                      return `<button onclick="DTGrammar.answerLessonCheck('${C().escapeAttr(selectedTag)}', ${idx}, '${C().escapeAttr(opt)}')" ${st ? 'disabled' : ''}
-                        class="btn-press px-2.5 py-2 rounded-xl border text-left font-en" style="${sty}">${C().escapeHtml(opt)}</button>`;
-                    }).join('')}
-                  </div>
-                  ${st ? `
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                      <div class="text-[11px] leading-relaxed flex-1 min-w-[180px]" style="color:${st.correct ? 'var(--success)' : 'var(--warning)'};">${st.correct ? '✓ 正確：' : '解析：'}${C().escapeHtml(chk.tip)}</div>
-                      <button onclick="DTGrammar.saveLessonCheckToSRS('${C().escapeAttr(selectedTag)}', ${idx})" class="btn-press px-2 py-1 rounded-lg text-[10.5px] shrink-0" style="background:var(--card);color:var(--accent);">加入間隔複習</button>
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
     } else if (activeTab === 'drill') {
       const done = drillIdx >= drillItems.length;
       const cur = drillItems[drillIdx];
@@ -1756,10 +1450,6 @@ Return JSON: {"tag":"${selectedTag}","s1":"sentence 1","s2":"sentence 2","prompt
     drillFromRealFix,
     micSurgeryInput,
     generateAINodeRefresh,
-    generateAILessonRefresh,
-    resetLessonToDefault,
-    answerLessonCheck,
-    saveLessonCheckToSRS,
     speakExample,
     toggleDrillHint,
     toggleSurgeryHint,

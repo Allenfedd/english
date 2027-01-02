@@ -148,16 +148,12 @@
   }
 
   async function loadAssets() {
-    if (_cardsData && _specsData) return { cards: _cardsData, specs: _specsData };
+    if (_cardsData) return { cards: _cardsData, specs: _specsData };
     if (_loadPromise) return _loadPromise;
     _loadPromise = (async () => {
       try {
-        const [cRes, sRes] = await Promise.all([
-          fetch(CARDS_URL, { cache: 'no-cache' }),
-          fetch(SPECS_URL, { cache: 'no-cache' })
-        ]);
+        const cRes = await fetch(CARDS_URL, { cache: 'no-cache' });
         if (cRes.ok) _cardsData = await cRes.json();
-        if (sRes.ok) _specsData = await sRes.json();
       } catch (e) {
         console.warn('[DTStrategy] Failed to load strategy assets:', e);
       } finally {

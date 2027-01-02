@@ -3,15 +3,6 @@
   "date": "2026-12-27",
   "target": "TOEIC 900+ / IELTS 8.0",
   "intro": "本日讀寫聚焦 <b>4 個核心文法節點（G01 / G18 / G22 / G27）</b>、<b>12 個三軌精選單字</b>與 <b>2 篇精讀視讀拆解</b>（週末慢活專欄 × AI 採用率經濟悖論）。支援 <b>視讀斷句</b>、<b>遮罩主動回想</b> 與 <b>MS Edge 導讀</b>，文末附錄完整收錄 16 題文法題與 6 題閱讀理解題供週考複習。",
-  "reviewWordsBanner": [
-    "backlog",
-    "flaw",
-    "leverage",
-    "unwritten",
-    "logistics",
-    "slot",
-    "receipt"
-  ],
   "grammar": [
     {
       "code": "G01",

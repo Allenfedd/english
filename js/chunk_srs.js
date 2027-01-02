@@ -88,10 +88,6 @@ window.DTChunkSRS = (() => {
     const normTargets = targets.map(normalizeAnswer);
 
     if (normTargets.includes(normUser)) {
-      // Exact case-insensitive match
-      if (rawUser !== rawTarget && rawUser.toLowerCase() === rawTarget.toLowerCase() && /[A-Z]/.test(rawTarget)) {
-        // Case-only difference on proper nouns / start -> grade 2 only if exact case differs meaningfully
-      }
       return elapsedMs < 4000 ? 4 : 3;
     }
 

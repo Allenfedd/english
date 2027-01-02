@@ -9,13 +9,6 @@
     "coreRule": "圈出數量詞與絕對詞；原文能直接反駁選 False，原文沒交代或無法推論才選 Not Given。",
     "timeBudgetSec": 120
   },
-  "reviewWordsBanner": [
-    "cutoff",
-    "diplomatic",
-    "overlook",
-    "displace",
-    "harmless"
-  ],
   "grammar": [
     {
       "code": "G08",

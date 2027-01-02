@@ -3,15 +3,6 @@
   "date": "2026-12-30",
   "target": "TOEIC 900+ / IELTS 8.0",
   "intro": "本日採全聯網真實新聞改編（埃及丹德拉泥磚建築群 × AI 算力基建兩極化），涵蓋 4 條核心文法、6 個實戰單字、2 篇精讀（6 句 3 步 X-Ray 拆解）與完整 NotebookLM 週考題庫。",
-  "reviewWordsBanner": [
-    "overlap",
-    "spontaneous",
-    "tactful",
-    "congested",
-    "concede",
-    "standoff",
-    "ballpark"
-  ],
   "topWeapons": [
     {
       "label": "G26 同位語",
@@ -81,9 +72,21 @@
         "colA": "make / let / have",
         "colB": "cause / force / get",
         "rows": [
-          { "item": "後面動詞型態", "a": "<strong>原形動詞 (V)</strong>，不加 <code>to</code>", "b": "<strong>不定詞 (to + V)</strong>，必須加 <code>to</code>" },
-          { "item": "語氣強度", "a": "口語自然、直接造成結果", "b": "<code>force</code> 較強硬；<code>cause</code> 偏書面因果" },
-          { "item": "常見搭配", "a": "<code>make him wait / let her go</code>", "b": "<code>force them to cut / cause delays to grow</code>" }
+          {
+            "item": "後面動詞型態",
+            "a": "<strong>原形動詞 (V)</strong>，不加 <code>to</code>",
+            "b": "<strong>不定詞 (to + V)</strong>，必須加 <code>to</code>"
+          },
+          {
+            "item": "語氣強度",
+            "a": "口語自然、直接造成結果",
+            "b": "<code>force</code> 較強硬；<code>cause</code> 偏書面因果"
+          },
+          {
+            "item": "常見搭配",
+            "a": "<code>make him wait / let her go</code>",
+            "b": "<code>force them to cut / cause delays to grow</code>"
+          }
         ],
         "pairs": [
           {
@@ -232,9 +235,21 @@
         "colA": "過去完成式 (had + p.p.)",
         "colB": "現在完成式 (have/has + p.p.)",
         "rows": [
-          { "item": "時間錨點", "a": "<strong>過去的某個時刻</strong>（如 <code>arrived / came back</code>）", "b": "<strong>說話的當下（現在）</strong>" },
-          { "item": "使用前提", "a": "通常要有兩個有先後順序的過去事件", "b": "強調經驗、剛完成或持續到現在" },
-          { "item": "常見訊號詞", "a": "<code>by the time + V-ed / before + V-ed</code>", "b": "<code>since / so far / yet / recently</code>" }
+          {
+            "item": "時間錨點",
+            "a": "<strong>過去的某個時刻</strong>（如 <code>arrived / came back</code>）",
+            "b": "<strong>說話的當下（現在）</strong>"
+          },
+          {
+            "item": "使用前提",
+            "a": "通常要有兩個有先後順序的過去事件",
+            "b": "強調經驗、剛完成或持續到現在"
+          },
+          {
+            "item": "常見訊號詞",
+            "a": "<code>by the time + V-ed / before + V-ed</code>",
+            "b": "<code>since / so far / yet / recently</code>"
+          }
         ],
         "pairs": [
           {
@@ -373,7 +388,12 @@
           "title": "話語標記（開場／轉折／讓步）",
           "punct": "放句首時後面加逗號",
           "how": "用固定短語先交代態度，再說真正重點",
-          "nouns": ["Fair enough", "Mind you", "To be honest", "Funny thing is"],
+          "nouns": [
+            "Fair enough",
+            "Mind you",
+            "To be honest",
+            "Funny thing is"
+          ],
           "en": "<mark>Fair enough</mark>, let's test your layout first.",
           "note": "表示「有道理、算你說得對」"
         }
@@ -383,9 +403,21 @@
         "colA": "自然口語（朋友／同事口頭）",
         "colB": "正式書面（信件／報告／作文）",
         "rows": [
-          { "item": "表達結果揭曉", "a": "<code>Turns out we missed the cutoff.</code>", "b": "<code>It turns out that we missed the deadline.</code>" },
-          { "item": "表達必須去做", "a": "<code>Gotta wrap this up now.</code>", "b": "<code>We need to finalize this immediately.</code>" },
-          { "item": "表達讓步認可", "a": "<code>Fair enough, I see your point.</code>", "b": "<code>I acknowledge your concern.</code>" }
+          {
+            "item": "表達結果揭曉",
+            "a": "<code>Turns out we missed the cutoff.</code>",
+            "b": "<code>It turns out that we missed the deadline.</code>"
+          },
+          {
+            "item": "表達必須去做",
+            "a": "<code>Gotta wrap this up now.</code>",
+            "b": "<code>We need to finalize this immediately.</code>"
+          },
+          {
+            "item": "表達讓步認可",
+            "a": "<code>Fair enough, I see your point.</code>",
+            "b": "<code>I acknowledge your concern.</code>"
+          }
         ],
         "pairs": [
           {
@@ -524,7 +556,14 @@
           "title": "同位語子句（整件事當名詞）",
           "punct": "不加逗號",
           "how": "<code>容器名詞 + that + 完整子句</code>",
-          "nouns": ["fact", "news", "claim", "rumor", "concern", "decision"],
+          "nouns": [
+            "fact",
+            "news",
+            "claim",
+            "rumor",
+            "concern",
+            "decision"
+          ],
           "en": "<mark>The fact that the server crashed twice</mark> forced a rollback.",
           "note": "整件事打包成單數主詞，後接動詞 forced"
         }
@@ -534,10 +573,26 @@
         "colA": "同位語子句",
         "colB": "關係子句（形容詞子句）",
         "rows": [
-          { "item": "功能", "a": "說明名詞的<strong>具體內容</strong>（A = B）", "b": "限定前面名詞（是哪一個）" },
-          { "item": "子句完整性", "a": "<strong>完整</strong>（不缺主詞或受詞）", "b": "<strong>不完整</strong>（缺主詞或受詞）" },
-          { "item": "that 能否換 which", "a": "不行（只是連接包裝袋）", "b": "指物時通常可以" },
-          { "item": "常見搭配名詞", "a": "<code>fact, news, claim, rumor, concern, belief, decision</code>", "b": "幾乎所有名詞皆可" }
+          {
+            "item": "功能",
+            "a": "說明名詞的<strong>具體內容</strong>（A = B）",
+            "b": "限定前面名詞（是哪一個）"
+          },
+          {
+            "item": "子句完整性",
+            "a": "<strong>完整</strong>（不缺主詞或受詞）",
+            "b": "<strong>不完整</strong>（缺主詞或受詞）"
+          },
+          {
+            "item": "that 能否換 which",
+            "a": "不行（只是連接包裝袋）",
+            "b": "指物時通常可以"
+          },
+          {
+            "item": "常見搭配名詞",
+            "a": "<code>fact, news, claim, rumor, concern, belief, decision</code>",
+            "b": "幾乎所有名詞皆可"
+          }
         ],
         "pairs": [
           {
@@ -1001,12 +1056,33 @@
           "formula": "S + announced the discovery of N, a + adj. + N + built for...",
           "trunk": "<b>Archaeologists announced the discovery of an ancient mudbrick complex.</b>",
           "blocks": [
-            { "role": "時間", "text": "In late December 2026," },
-            { "role": "主詞", "text": "archaeologists", "tone": "core" },
-            { "role": "後位修飾", "text": "working near the Diocese of Dendera in Egypt" },
-            { "role": "動詞＋受詞", "text": "announced the discovery of an ancient mudbrick complex,", "tone": "core" },
-            { "role": "同位語", "text": "a sprawling quarter", "tone": "hl" },
-            { "role": "被動用途", "text": "built for everyday living and local services." }
+            {
+              "role": "時間",
+              "text": "In late December 2026,"
+            },
+            {
+              "role": "主詞",
+              "text": "archaeologists",
+              "tone": "core"
+            },
+            {
+              "role": "後位修飾",
+              "text": "working near the Diocese of Dendera in Egypt"
+            },
+            {
+              "role": "動詞＋受詞",
+              "text": "announced the discovery of an ancient mudbrick complex,",
+              "tone": "core"
+            },
+            {
+              "role": "同位語",
+              "text": "a sprawling quarter",
+              "tone": "hl"
+            },
+            {
+              "role": "被動用途",
+              "text": "built for everyday living and local services."
+            }
           ],
           "steps": [
             "Step 1｜基礎句：Archaeologists announced an ancient mudbrick complex. People built that large quarter for everyday living and local services.",
@@ -1044,9 +1120,20 @@
           "formula": "S + V + O, a + adj. + N + that + V...",
           "trunk": "<b>Storage areas stood beside simple residential rooms.</b>",
           "blocks": [
-            { "role": "主詞＋動詞＋地點", "text": "Storage areas stood beside simple residential rooms,", "tone": "core" },
-            { "role": "同位語", "text": "a practical layout", "tone": "hl" },
-            { "role": "關係子句", "text": "that blurred the line between work and worship." }
+            {
+              "role": "主詞＋動詞＋地點",
+              "text": "Storage areas stood beside simple residential rooms,",
+              "tone": "core"
+            },
+            {
+              "role": "同位語",
+              "text": "a practical layout",
+              "tone": "hl"
+            },
+            {
+              "role": "關係子句",
+              "text": "that blurred the line between work and worship."
+            }
           ],
           "steps": [
             "Step 1｜基礎句：Storage areas stood beside simple residential rooms. This practical layout blurred the line between work and worship.",
@@ -1084,9 +1171,21 @@
           "formula": "The fact [that + S + V] + forces O + to V.",
           "trunk": "<b>The fact forces historians to rethink how the town funded itself.</b>",
           "blocks": [
-            { "role": "主詞外殼", "text": "The fact", "tone": "core" },
-            { "role": "同位語子句", "text": "that ordinary service buildings survived so close to sacred ground", "tone": "hl" },
-            { "role": "動詞＋受詞＋補語", "text": "forces historians to rethink how the town funded itself.", "tone": "core" }
+            {
+              "role": "主詞外殼",
+              "text": "The fact",
+              "tone": "core"
+            },
+            {
+              "role": "同位語子句",
+              "text": "that ordinary service buildings survived so close to sacred ground",
+              "tone": "hl"
+            },
+            {
+              "role": "動詞＋受詞＋補語",
+              "text": "forces historians to rethink how the town funded itself.",
+              "tone": "core"
+            }
           ],
           "steps": [
             "Step 1｜基礎句：Ordinary service buildings survived close to sacred ground. This fact forces historians to rethink the town's economy.",
@@ -1400,10 +1499,25 @@
           "formula": "S + V + O racing to keep + O2 + V-ing.",
           "trunk": "<b>Hardware suppliers enjoyed surging demand from cloud builders.</b>",
           "blocks": [
-            { "role": "主詞", "text": "Hardware suppliers", "tone": "core" },
-            { "role": "後位修飾", "text": "selling essential memory chips" },
-            { "role": "動詞＋受詞", "text": "enjoyed surging demand from cloud builders", "tone": "core" },
-            { "role": "後位修飾｜內含 keep+O+OC", "text": "racing to keep massive server halls running day and night.", "tone": "hl" }
+            {
+              "role": "主詞",
+              "text": "Hardware suppliers",
+              "tone": "core"
+            },
+            {
+              "role": "後位修飾",
+              "text": "selling essential memory chips"
+            },
+            {
+              "role": "動詞＋受詞",
+              "text": "enjoyed surging demand from cloud builders",
+              "tone": "core"
+            },
+            {
+              "role": "後位修飾｜內含 keep+O+OC",
+              "text": "racing to keep massive server halls running day and night.",
+              "tone": "hl"
+            }
           ],
           "steps": [
             "Step 1｜基礎句：Hardware suppliers enjoyed surging demand from cloud builders. Those builders wanted massive server halls to run all day.",
@@ -1441,9 +1555,20 @@
           "formula": "S + left + O + V-ing + from...",
           "trunk": "<b>Massive data-centre expansion left enterprise buyers facing tougher scrutiny.</b>",
           "blocks": [
-            { "role": "轉折＋位置", "text": "Yet further up the stack," },
-            { "role": "主詞＋動詞＋受詞", "text": "massive data-centre expansion left enterprise buyers", "tone": "core" },
-            { "role": "受詞補語", "text": "facing much tougher scrutiny from shareholders.", "tone": "hl" }
+            {
+              "role": "轉折＋位置",
+              "text": "Yet further up the stack,"
+            },
+            {
+              "role": "主詞＋動詞＋受詞",
+              "text": "massive data-centre expansion left enterprise buyers",
+              "tone": "core"
+            },
+            {
+              "role": "受詞補語",
+              "text": "facing much tougher scrutiny from shareholders.",
+              "tone": "hl"
+            }
           ],
           "steps": [
             "Step 1｜基礎句：There was massive data-centre expansion. Because of this, enterprise buyers faced tougher scrutiny.",
@@ -1481,9 +1606,20 @@
           "formula": "S + made + O(N/V-ing) + look + even + adj.-er.",
           "trunk": "<b>Every additional quarter made pausing look even riskier.</b>",
           "blocks": [
-            { "role": "主詞", "text": "Every additional quarter of construction", "tone": "core" },
-            { "role": "使役＋補語", "text": "made pausing look even riskier,", "tone": "hl" },
-            { "role": "原因子句", "text": "since falling behind rivals could lock a firm out of future enterprise cloud deals." }
+            {
+              "role": "主詞",
+              "text": "Every additional quarter of construction",
+              "tone": "core"
+            },
+            {
+              "role": "使役＋補語",
+              "text": "made pausing look even riskier,",
+              "tone": "hl"
+            },
+            {
+              "role": "原因子句",
+              "text": "since falling behind rivals could lock a firm out of future enterprise cloud deals."
+            }
           ],
           "steps": [
             "Step 1｜基礎句：Construction continued for another quarter. Pausing began to look even riskier.",

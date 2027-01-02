@@ -236,68 +236,6 @@ window.DTReading = (() => {
     return data;
   }
 
-  function upgradeLegacyArticleIfNeeded(data) {
-    if (!data || typeof data !== 'object') return data;
-    if ((data.schemaVersion || 1) >= 2) return data;
-    const title = String(data.title || '');
-    if (title.includes('Solo Travel in Japan')) {
-      data.schemaVersion = 2;
-      if (!data.register_tone) {
-        data.register_tone = '📰 深度專題評論 ｜ 半正式書面語（適合 IELTS 寫作借鑑）';
-      }
-      if (!Array.isArray(data.vocab_glossary) || !data.vocab_glossary.length) {
-        data.vocab_glossary = [
-          { word: 'paradox', lemma: 'paradox', pos: 'n.', level: 'C1', zh_def: '矛盾現象、弔詭之處', register_contrast: '書面評論常用，日常口語：irony / contradiction', collocation_chunk: 'the paradox of solo travel' },
-          { word: 'cater effortlessly to', lemma: 'cater to', pos: 'phr. v.', level: 'B2', zh_def: '毫不費力地滿足／迎合需求', register_contrast: '書面／評論用語，日常口語：easily suit / serve', collocation_chunk: 'cater effortlessly to single diners' },
-          { word: 'penalises', lemma: 'penalise', pos: 'v.', level: 'C1', zh_def: '使吃虧、變相懲罰', register_contrast: '偏正式新聞／評論，日常口語：is unfair to / costs extra for', collocation_chunk: 'penalises those travelling alone' },
-          { word: 'hefty', lemma: 'hefty', pos: 'adj.', level: 'C1', zh_def: '（金額／數量）高得驚人的', register_contrast: '新聞／評論高頻字，日常口語：huge / pricey', collocation_chunk: 'pay a hefty supplement' },
-          { word: 'supplement', lemma: 'supplement', pos: 'n.', level: 'B2', zh_def: '額外加收的費用', register_contrast: '旅遊業正式用語，日常口語：extra charge / fee', collocation_chunk: 'single supplement' },
-          { word: 'unscrupulous', lemma: 'unscrupulous', pos: 'adj.', level: 'C1', zh_def: '無良的、不擇手段的', register_contrast: '偏正式評論，日常口語：greedy / shady', collocation_chunk: 'unscrupulous operators' },
-          { word: 'accommodate', lemma: 'accommodate', pos: 'v.', level: 'B2', zh_def: '容納、配合調整', register_contrast: '正式／商務用語，日常口語：fit in / handle', collocation_chunk: 'accommodate solo guests' },
-          { word: 'immerse', lemma: 'immerse', pos: 'v.', level: 'B2', zh_def: '沉浸於、全心投入', register_contrast: '書面散文常用，日常口語：dive into / get into', collocation_chunk: 'immerse yourself in local culture' }
-        ];
-      }
-      if (Array.isArray(data.xray_sentences)) {
-        data.xray_sentences = data.xray_sentences.map((x, idx) => {
-          if (x.sentence_evolution?.basic_version) return x;
-          if (idx === 0) {
-            return {
-              ...x,
-              sentence_evolution: {
-                basic_version: 'Big cities are convenient for solo diners, but rural inns charge solo travellers extra.',
-                upgrade_steps_zh: [
-                  '① 連接詞升級：用句首 While 取代 but，建立高級對比張力。',
-                  '② 高階動詞替換：將 convenient for 升級為 cater effortlessly to；charge extra 升級為 penalises。',
-                  '③ 結構精簡：用分詞片語 those travelling alone 取代冗長的 people who travel alone。'
-                ]
-              },
-              sentence_vocab: [
-                { word: 'cater effortlessly to', lemma: 'cater to', pos: 'phr. v.', level: 'B2', zh_def: '毫不費力地迎合需求', register_contrast: '日常口語平替：easily suit', collocation_chunk: 'cater effortlessly to single diners' },
-                { word: 'penalises', lemma: 'penalise', pos: 'v.', level: 'C1', zh_def: '變相懲罰、使吃虧', register_contrast: '日常口語平替：is unfair to', collocation_chunk: 'penalises those travelling alone' },
-                { word: 'rural inns', lemma: 'rural inn', pos: 'n. phr.', level: 'B2', zh_def: '鄉間傳統旅宿', register_contrast: '日常口語平替：countryside hotels', collocation_chunk: 'traditional rural inns' }
-              ],
-              anti_literal_tip_zh: '❌ While big cities are convenient, but rural inns charge extra. / ✅ 拿掉 but，英文 While 放句首已自帶轉折。'
-            };
-          }
-          return {
-            ...x,
-            sentence_evolution: {
-              basic_version: x.core_trunk_en || 'Solo travellers often face higher costs at traditional inns.',
-              upgrade_steps_zh: [
-                '① 句構升級：以核心主幹搭配精簡修飾語提升密度。',
-                '② 詞彙精準化：選用新聞評論高頻動詞與搭配語塊取代基礎用字。'
-              ]
-            },
-            sentence_vocab: data.vocab_glossary.slice(3, 6),
-            anti_literal_tip_zh: x.anti_literal_tip_zh || '❌ 避免逐字直譯中文「雖然…但是… / 因為…所以…」雙連接詞。 / ✅ 英文每句只需保留一個連接詞。'
-          };
-        });
-      }
-    }
-    return data;
-  }
-
-
   function loadArticle(data, dailyMode = false, skipHistory = false, existingRecId = null) {
     stopReadTimer();
     if (data && !data._examLong && Array.isArray(data.passages) && (data.examType === 'toeic_multi' || data.examType === 'ielts_long')) {
@@ -307,7 +245,7 @@ window.DTReading = (() => {
       }
       if (!data._sentenceNotes) data._sentenceNotes = {};
     }
-    const upgraded = data?._examLong ? data : normalizeCompactArticle(upgradeLegacyArticleIfNeeded(data));
+    const upgraded = data?._examLong ? data : normalizeCompactArticle(data);
     const _pushedRecId = !skipHistory ? C().pushRecentHistory('reading', upgraded) : existingRecId;
     if (Array.isArray(upgraded?.vocab_glossary)) C().cacheVocabGlossary?.(upgraded.vocab_glossary);
     article = upgraded;
@@ -657,18 +595,6 @@ Summarize 5-7 concise, verified facts (each with date, outlet/source name, key e
   }
 
 
-  function hasPreparedToday() {
-    return Boolean(article) || C().hasTodayHistory('reading');
-  }
-
-  async function prepareForToday(extSignal = null) {
-    if (hasPreparedToday()) return { ok: true, skipped: true };
-    aiTrack = C().pickBalancedTrack('reading', ['IELTS', 'TOEIC', 'DAILY']) || 'IELTS';
-    topicPref = 'auto';
-    customKeyword = '';
-    return await generateAIArticle(extSignal);
-  }
-
   async function processCustomArticle() {
     const raw = (document.getElementById('custom-article-input')?.value || '').trim();
     if (raw.length < 40) { C().showToast('請貼上至少一段英文文章（40 字以上）'); return; }
@@ -755,10 +681,6 @@ ${raw}
           res.schemaVersion = 2;
           res._isCustom = true;
           res._customTopic = String(res.title || '貼上外媒文章').trim();
-          if ((!Array.isArray(res.grammar_ids) || !res.grammar_ids.length) && C().classifyGrammarNodesWithDecision2) {
-            const d2Ids = await C().classifyGrammarNodesWithDecision2(raw);
-            if (d2Ids.length) res.grammar_ids = d2Ids;
-          }
           loadArticle(res, true);
           return;
         }
@@ -1647,7 +1569,6 @@ Return pure JSON ONLY:
     canExtendArticle: (...a) => canExtendArticle(...a),
     findLinkedDramaRecord: (...a) => findLinkedDramaRecord(...a),
     findLinkedSpeakingRecord: (...a) => findLinkedSpeakingRecord(...a),
-    upgradeLegacyArticleIfNeeded,
     openSentenceGloss: (...a) => openSentenceGloss(...a),
     getRenderState: () => {
       const rs = _lookup ? _lookup.getReaderState() : { ttsReaderActive: false, ttsReaderPaused: false, ttsReaderIdx: -1, ttsReaderRate: 1.0 };
@@ -1713,8 +1634,6 @@ Return pure JSON ONLY:
     setCustomSimplify,
     setPureReading,
     generateAIArticle,
-    hasPreparedToday,
-    prepareForToday,
     cancelGeneration,
     scrollToHistory,
     processCustomArticle,

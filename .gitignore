@@ -5,3 +5,7 @@ node_modules/
 *.log
 tools/bin/
 evals/review_latest.md
+scripts/raw_pack.json
+scripts/raw_weekend_pack.json
+scripts/today_prompt.md
+scripts/today_seed.json

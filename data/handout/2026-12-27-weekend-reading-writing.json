@@ -10,12 +10,6 @@
     "coreRule": "先鎖定題幹專有名詞與時間點，跨篇串聯兩處線索，避開同句多數字與極端詞誘答。",
     "timeBudgetSec": 180
   },
-  "reviewWordsBanner": [
-    "workload",
-    "ballpark",
-    "shortcut",
-    "turnover"
-  ],
   "grammar": [
     {
       "code": "G08",

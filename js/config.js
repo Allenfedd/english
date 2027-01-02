@@ -115,29 +115,13 @@ window.DTConfig = (() => {
       };
     })(),
 
-    MODULE_REGISTRY: {
-      reading: { enabled: true, placement: 'primary', allowA2Plus: true },
-      listening: { enabled: true, placement: 'primary', allowA2Plus: true },
-      drama: { enabled: true, placement: 'primary', allowA2Plus: true },
-      vocab: { enabled: true, placement: 'primary', allowA2Plus: false },
-      grammar: { enabled: true, placement: 'primary', allowA2Plus: false },
-      writing: { enabled: true, placement: 'primary', allowA2Plus: true },
-      speaking_pro: { enabled: false, placement: 'advanced_drawer', allowA2Plus: true },
-      exam: { enabled: false, placement: 'advanced_drawer', allowA2Plus: true }
-    },
-
     API_TUNING: {
-      enableDecision2: false, // gemini-decision-2:generateContent 目前於 v1beta 回傳 404，預設關閉避免洗紅字
       thinkingLevels: {
         // Reading thinkingLevel single source of truth lives in LEVEL_PROFILES[level].thinkingLevel
         drama: 'medium',
         listening: 'medium',
         lookupLayer4Budget: 0
       },
-      decision2DropThreshold: 0.45,
-      decision2MinKeep: 2,
-      decision2TimeoutMs: 6000,
-      transcribeBlindspotStreak: 2,
       dailyLimits: { newSaved: 12, reviewed: 25 }
     },
 

@@ -38,7 +38,6 @@ window.__DTCoreModules.ai = (deps) => {
   function getSelectedModel() {
     return 'gemini-4-hydrogen';
   }
-  function saveSelectedModel() {}
 
   function getAccentPromptInstruction() {
     return 'Accent strategy: AI Contextual Choice. Pick realistic international accents from ["en-US", "en-GB", "en-AU", "en-CA", "en-IE", "en-IN"] matching the scenario, with matching accent_label (e.g. "🇬🇧 英國") and authentic local expressions.';
@@ -728,106 +727,6 @@ window.__DTCoreModules.ai = (deps) => {
     }
   }
 
-  let _decision2Unavailable = false;
-
-  async function callDecision2(instructions, sharedContext, questions, timeoutMs = 2800) {
-    if (_decision2Unavailable || window.DTConfig?.get('API_TUNING.enableDecision2', false) === false) return null;
-    const key = getApiKey();
-    if (!key || !Array.isArray(questions) || !questions.length) return null;
-    const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), timeoutMs);
-    try {
-      const promptPayload = {
-        instructions: String(instructions || '').trim(),
-        context: String(sharedContext || '').trim(),
-        questions
-      };
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-decision-2:generateContent?key=${encodeURIComponent(key)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: ac.signal,
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: JSON.stringify(promptPayload) }] }]
-          })
-        }
-      );
-      if (resp.status === 404) {
-        _decision2Unavailable = true;
-        return null;
-      }
-      if (!resp.ok) return null;
-      const json = await resp.json();
-      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (rawText) {
-        try { return JSON.parse(rawText); } catch (e) { return null; }
-      }
-      return json;
-    } catch (e) {
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function scrubCoachPicksInBackground(boxId) {
-    const entry = getCoachPicksRegistry()[boxId];
-    if (!entry || entry.scrubbed || entry.doneSummary || !entry.items?.length) return;
-    entry.scrubbed = true;
-    const dropThreshold = window.DTConfig?.get('API_TUNING.decision2DropThreshold', 0.45) ?? 0.45;
-    const minKeep = window.DTConfig?.get('API_TUNING.decision2MinKeep', 2) ?? 2;
-    const timeoutMs = window.DTConfig?.get('API_TUNING.decision2TimeoutMs', 6000) ?? 6000;
-    const questions = entry.items.map(it => ({
-      type: 'binary',
-      text: `Is "${it.expr}" (${it.zh || ''}) a complete, useful English expression or grammar pattern worth saving (NOT a broken fragment like "never gonna travel" or a pure A1 filler like "the very")?`
-    }));
-    const res = await callDecision2(
-      'Evaluate each English learning candidate strictly. Return true only for complete, useful words, idioms, or grammar formulas. Reject broken fragments or A1 filler.',
-      `Module: ${entry.sourceLabel}`,
-      questions,
-      timeoutMs
-    );
-    const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
-    if (!answers || answers.length !== entry.items.length) return;
-    const kept = entry.items.filter((it, idx) => {
-      if (it._interacted) return true;
-      const a = answers[idx];
-      const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === false ? 0 : 1));
-      return prob >= dropThreshold;
-    });
-    if (kept.length >= minKeep && kept.length < entry.items.length && !entry.doneSummary) {
-      entry.items = kept;
-      const el = document.getElementById(`coach-picks-${boxId}`);
-      if (el) el.innerHTML = _buildCoachPicksInnerHtml(boxId);
-    }
-  }
-
-  async function scrubHighlightsWithDecision2(items, contextLabel = '精讀') {
-    if (!Array.isArray(items) || items.length < 3 || !getApiKey()) return items;
-    const dropThreshold = window.DTConfig?.get('API_TUNING.decision2DropThreshold', 0.45) ?? 0.45;
-    const minKeep = window.DTConfig?.get('API_TUNING.decision2MinKeep', 2) ?? 2;
-    const timeoutMs = window.DTConfig?.get('API_TUNING.decision2TimeoutMs', 6000) ?? 6000;
-    const questions = items.map(it => ({
-      type: 'binary',
-      text: `Is "${it.t || it.word || ''}" (${it.zh || ''}) a complete, valid English word or phrase worth saving to SRS (NOT a broken fragment or basic A1 function word)?`
-    }));
-    const res = await callDecision2(
-      'Filter out broken fragments or pure A1 function words from SRS highlight candidates.',
-      `Module: ${contextLabel}`,
-      questions,
-      timeoutMs
-    );
-    const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
-    if (!answers || answers.length !== items.length) return items;
-    const kept = items.filter((it, idx) => {
-      const a = answers[idx];
-      const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === false ? 0 : 1));
-      return prob >= dropThreshold;
-    });
-    return kept.length >= minKeep ? kept : items;
-  }
-
   async function transcribeAudioWithGemini(base64Audio, mimeType = 'audio/mp4') {
     const key = getApiKey();
     if (!key) throw new Error('NO_API_KEY');
@@ -859,31 +758,6 @@ window.__DTCoreModules.ai = (deps) => {
       : '';
   }
 
-  async function classifyGrammarNodesWithDecision2(articleText) {
-    const text = String(articleText || '').trim().slice(0, 2400);
-    if (!text || !getApiKey()) return [];
-    const questions = getGrammarMasterNodes().map(n => ({
-      type: 'binary',
-      text: `Does the passage clearly demonstrate [${n.id}] ${n.title} (${n.formula})?`
-    }));
-    const res = await callDecision2(
-      'Identify which grammar structures clearly appear in the English passage.',
-      text,
-      questions,
-      3200
-    );
-    const answers = Array.isArray(res?.answers) ? res.answers : (Array.isArray(res?.results) ? res.results : null);
-    if (!answers) return [];
-    const hits = [];
-    GRAMMAR_MASTER_NODES.forEach((n, idx) => {
-      const a = answers[idx];
-      const prob = typeof a?.probability === 'number' ? a.probability : (typeof a?.score === 'number' ? a.score : (a?.value === true ? 1 : 0));
-      if (prob >= 0.65) hits.push({ id: n.id, prob });
-    });
-    hits.sort((a, b) => b.prob - a.prob);
-    return hits.slice(0, 4).map(h => h.id);
-  }
-
   function renderFallbackBadge(data) {
     if (!data || data._isFallbackModel !== true) return '';
     const modelLabel = escapeHtml(data._usedModel || '備援模型');
@@ -897,7 +771,6 @@ window.__DTCoreModules.ai = (deps) => {
     getApiKey,
     saveApiKey,
     getSelectedModel,
-    saveSelectedModel,
     getAccentPromptInstruction,
     COACH_MIN_SYSTEM_PROMPT,
     COACH_FEEDBACK_SYSTEM_PROMPT,
@@ -921,11 +794,7 @@ window.__DTCoreModules.ai = (deps) => {
     openActiveGenResult,
     retryActiveGen,
     renderGlobalGenBar,
-    callDecision2,
-    scrubCoachPicksInBackground,
-    scrubHighlightsWithDecision2,
     transcribeAudioWithGemini,
-    classifyGrammarNodesWithDecision2,
     renderFallbackBadge
   };
 };

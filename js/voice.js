@@ -466,8 +466,6 @@ window.DTVoice = (() => {
     document.addEventListener('click', unlockIOSAudio, { passive: true });
   }
 
-  function populateLockedVoiceSelect() {}
-
   // Silent fallback resolution: target locale -> en-GB -> en-US -> any en voice
   // Keep pitch strictly at 1.0 to avoid robotic/static pitch-shift artifacts
   const WEB_FEMALE_RE = /\b(female|woman|samantha|karen|moira|tessa|victoria|kate|serena|martha|allison|ava|susan|zoe|fiona|nicky|jenny|aria|zira|hazel|libby|sonia|natasha|clara|emma|amy|joanna|kimberly|kendra|salli|ivy)\b/i;
@@ -533,11 +531,6 @@ window.DTVoice = (() => {
     if (desiredGender === 'M' || desiredGender === 'F') {
       const anyGender = pickFromPool(allEnglishVoices, hasExcl, true);
       if (anyGender) return { voice: anyGender, pitch: 1.0 };
-    }
-    if (false) {
-      if (true) {
-  return { voice: anyGender, pitch: 1.0 };
-      }
     }
 
     // Fallback chain: en-GB -> en-US -> any English (preferring non-excluded voices first)
@@ -884,8 +877,7 @@ window.DTVoice = (() => {
           if (audioPart) {
             preferredTtsModel = att.model;
             C?.recordTtsUsage?.(att.model, 'ok');
-            window.DTApp?.renderTtsQuotaPanel?.();
-            const wavBuf = ensureWavArrayBuffer(audioPart.inlineData.data, audioPart.inlineData.mimeType || '');
+                  const wavBuf = ensureWavArrayBuffer(audioPart.inlineData.data, audioPart.inlineData.mimeType || '');
             let audioBuf = null;
             const ctx = ensureAudioContext();
             if (ctx) {
@@ -911,7 +903,6 @@ window.DTVoice = (() => {
         geminiTtsCooldownUntil = Date.now() + 5 * 60 * 1000;
       }
 
-      window.DTApp?.renderTtsQuotaPanel?.();
 
       if (lastErr) {
         updateVoiceDiagUI(saw429 ? 'Gemini TTS 配額已滿 (429)，改用系統語音' : `Gemini TTS 退回系統語音 (${lastErr})`);
@@ -1120,8 +1111,7 @@ window.DTVoice = (() => {
             preferredTtsModel = att.model;
             lastTtsError = '';
             C?.recordTtsUsage?.(att.model, 'ok');
-            window.DTApp?.renderTtsQuotaPanel?.();
-            const wavBuf = ensureWavArrayBuffer(audioPart.inlineData.data, audioPart.inlineData.mimeType || '');
+                  const wavBuf = ensureWavArrayBuffer(audioPart.inlineData.data, audioPart.inlineData.mimeType || '');
             let audioBuf = null;
             const ctx = ensureAudioContext();
             if (ctx) {
@@ -1144,7 +1134,6 @@ window.DTVoice = (() => {
         lastErr = '今日所有 TTS 模型皆已達 429 上限';
       }
       if (saw429) geminiTtsCooldownUntil = Date.now() + 5 * 60 * 1000;
-      window.DTApp?.renderTtsQuotaPanel?.();
 
       lastTtsError = lastErr || '真人音檔生成失敗';
       if (lastErr) {
@@ -2064,7 +2053,6 @@ window.DTVoice = (() => {
     accentToStylePrompt,
     normalizeLocale,
     refreshVoices,
-    populateLockedVoiceSelect,
     pickVoiceForAccent,
     getLastVoiceLabel,
     getLastTtsError,
