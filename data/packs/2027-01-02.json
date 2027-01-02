@@ -1,0 +1,2383 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20270102_0_disqualify",
+      "word": "disqualify",
+      "pos": "v.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "正式",
+      "enDef": "To officially stop someone or an entry from taking part in a competition or activity because a rule was broken.",
+      "zhDef": "取消……的資格；使喪失參賽權",
+      "collocation": "disqualify an entry from a contest",
+      "synonyms": "",
+      "exampleEn": "The judges decided to disqualify an entry that broke the contest's originality rule.",
+      "exampleZh": "評審團決定取消一篇違反比賽原創規定的作品資格。",
+      "confusables": [
+        {
+          "word": "eliminate",
+          "diff_zh": "disqualify 是「因違規或不符條件而被判失格」，eliminate 則是「在賽制中被對手打敗淘汰」，兩者原因完全不同。",
+          "wrong_en": "The runner was eliminated after stepping over the lane line twice.",
+          "right_en": "The runner was disqualified after stepping over the lane line twice."
+        }
+      ],
+      "normKey": "disqualify",
+      "addedDate": "2027-01-02",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20270102_1_integrity",
+      "word": "integrity",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "The quality of being honest, fair, and sticking to strong moral principles.",
+      "zhDef": "正直；公信力；完整性",
+      "collocation": "undermine the integrity of a contest",
+      "synonyms": "",
+      "exampleEn": "Unclear disclosure rules can quickly undermine the integrity of a local literary prize.",
+      "exampleZh": "揭露規定若不清楚，很快就會動搖地方文學獎的公信力。",
+      "confusables": [
+        {
+          "word": "honesty",
+          "diff_zh": "honesty 偏指「說實話、不說謊」，integrity 涵蓋更廣，指個人或制度在沒人監督時仍守住原則與公信力。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "normKey": "integrity",
+      "addedDate": "2027-01-02",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20270102_2_precedent",
+      "word": "precedent",
+      "pos": "n.",
+      "level": "B2",
+      "track": "IELTS",
+      "register": "正式",
+      "enDef": "An earlier decision or action that serves as a guide or justification for similar cases in the future.",
+      "zhDef": "先例；前例",
+      "collocation": "set a messy precedent",
+      "synonyms": "",
+      "exampleEn": "Approving one late submission without penalty would set a messy precedent for next year.",
+      "exampleZh": "若無條件放行一件逾期投稿，明年就會立下一個很難收拾的先例。",
+      "confusables": [
+        {
+          "word": "example",
+          "diff_zh": "example 泛指一般例子；precedent 專指「會影響未來規則判準的先例」，固定搭配動詞 set / follow a precedent。",
+          "wrong_en": "That court ruling made a new example for future privacy cases.",
+          "right_en": "That court ruling set a new precedent for future privacy cases."
+        }
+      ],
+      "normKey": "precedent",
+      "addedDate": "2027-01-02",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20270102_3_clearance",
+      "word": "clearance",
+      "pos": "n.",
+      "level": "B1",
+      "track": "IELTS",
+      "register": "通用",
+      "enDef": "The empty space between two objects so that a vehicle or person can pass safely.",
+      "zhDef": "淨空空間；安全通行距離",
+      "collocation": "leave enough clearance for turning",
+      "synonyms": "room",
+      "exampleEn": "Fixed stone planters left barely enough clearance for a fire ladder truck to turn.",
+      "exampleZh": "固定花崗岩花台留下的淨空距離，幾乎不夠消防雲梯車轉彎。",
+      "confusables": [
+        {
+          "word": "gap",
+          "diff_zh": "gap 泛指裂縫、空隙或落差；clearance 特指車輛、門框或機具通過時所需的「安全淨空餘裕」。",
+          "wrong_en": "",
+          "right_en": ""
+        }
+      ],
+      "normKey": "clearance",
+      "addedDate": "2027-01-02",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20270102_4_fragmented",
+      "word": "fragmented",
+      "pos": "adj.",
+      "level": "B2",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "Broken into separate, disconnected pieces rather than forming one continuous whole.",
+      "zhDef": "零碎的；斷斷續續的",
+      "collocation": "fragmented sleep",
+      "synonyms": "broken",
+      "exampleEn": "Frequent nighttime awakenings leave adults with fragmented sleep even when they stay in bed for eight hours.",
+      "exampleZh": "夜間頻繁醒來會讓成年人就算躺在床上八小時，睡眠品質依然零碎。",
+      "upgrade_from": "not continuous",
+      "normKey": "fragmented",
+      "addedDate": "2027-01-02",
+      "status": "unreviewed",
+      "reviews": []
+    },
+    {
+      "type": "word",
+      "batchDay": 1,
+      "sources": [
+        "vocab_daily"
+      ],
+      "id": "w_20270102_5_intact",
+      "word": "intact",
+      "pos": "adj.",
+      "level": "B1",
+      "track": "DAILY",
+      "register": "通用",
+      "enDef": "Complete and not damaged, broken, or weakened in any way.",
+      "zhDef": "完好無損的；保持完整的",
+      "collocation": "keep memory intact",
+      "synonyms": "",
+      "exampleEn": "Regular strength training helps older adults keep both balance and memory intact.",
+      "exampleZh": "規律肌力訓練有助於長者同時維持平衡感與記憶力完好。",
+      "upgrade_from": "not damaged",
+      "normKey": "intact",
+      "addedDate": "2027-01-02",
+      "status": "unreviewed",
+      "reviews": []
+    }
+  ],
+  "grammarDrillsIndex": [
+    {
+      "packId": "pack_2027-01-02",
+      "date": "2027-01-02",
+      "idbKey": "hist_grammar_drills_pack_2027-01-02",
+      "grammarIds": [
+        "G05",
+        "G10",
+        "G19",
+        "G25"
+      ]
+    }
+  ],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_20270102_1",
+        "savedAt": "2027-01-02",
+        "title": "Beyond the Scale: Why Muscle Loss Is Now a Brain-Health Red Flag",
+        "_examLong": false,
+        "track": "DAILY",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20270102_1"
+      },
+      {
+        "id": "reading_20270102_2",
+        "savedAt": "2027-01-02",
+        "title": "Curbside Trade-Offs: The Hidden Geometry Behind Car-Free Streets",
+        "_examLong": false,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_20270102_2"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_20270102_1",
+        "savedAt": "2027-01-02",
+        "title": "Fifteen Minutes Before Lock-In: The Seat-Count Billing Trap",
+        "_examLong": false,
+        "track": "TOEIC",
+        "level": "B1",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "Chicago marketing agency office, 4:45 PM before a 5:00 PM contract auto-renewal cutoff",
+            "relationship": "Anxious senior sales director (45, US) & dry, teasing data analyst (31, UK)",
+            "topic_hook": "芝加哥企業合約五點鎖死前十五分鐘，兩人才發現「活躍席次」含訪客點閱使年費暴增三倍，緊急降級竟誤鎖倫敦團隊。",
+            "tension_engine": "countdown_pressure",
+            "resolution_type": "absurd_twist"
+          },
+          "title": "Fifteen Minutes Before Lock-In: The Seat-Count Billing Trap",
+          "track": "TOEIC",
+          "level": "B1",
+          "est_minutes": 10,
+          "grammar_ids": [
+            "G19"
+          ],
+          "review_hits": [],
+          "speakers": {
+            "A": {
+              "name": "Phoebe",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Maeve",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Maeve, quick heads up — we have fifteen minutes before the MetricPulse contract locks in for another twelve months. I just opened the renewal invoice, and it jumped from eighteen thousand dollars to fifty-four thousand. If we had checked clause nine last week, we wouldn't be panicking right now. Why on earth are they charging us for ninety active seats when our Chicago team only has thirty people?",
+              "zh": "Maeve，先提醒你一下，MetricPulse 合約再過十五分鐘就要鎖死續約十二個月了。我剛打開續約帳單，金額從一萬八千美元飆到五萬四。如果我們上週就看了第九條，現在根本不用這麼慌。我們芝加哥團隊只有三十人，他們到底憑什麼收我們九十個活躍席次？",
+              "cloze_words": [
+                "heads up",
+                "locks in",
+                "active seats"
+              ],
+              "part5_quiz": {
+                "question": "If the Chicago team ___ clause nine earlier, they would not be rushing to cancel the renewal now.",
+                "options": [
+                  "checks",
+                  "checked",
+                  "had checked",
+                  "will check"
+                ],
+                "answerIndex": 2,
+                "explain_zh": "這是混合假設語氣（G19）：條件子句與過去事實相反（earlier）要用過去完成式 had checked，主句則是現在正在發生的結果 would not be rushing。"
+              }
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Ah, brilliant — looks like their billing unit counts any external client who clicked a shared dashboard link even once. I wish legal had flagged that wording before we sent reports to sixty prospects in November. Honestly, I'm not terribly chuffed about paying thirty-six grand for people who spent ten seconds glancing at a chart. Can we still downgrade to the basic tier before five o'clock?",
+              "zh": "喔真棒，看來他們的計費單位把任何點開過一次共用報表連結的外部客戶全算進去了。真希望法務在我們十一月把報表寄給六十個潛在客戶前就先標出那句條文。老實說，要為那些只瞄了十秒圖表的人多付三萬六千塊，我可一點都不開心。五點前我們還能降回基本方案嗎？",
+              "cloze_words": [
+                "billing unit",
+                "flagged that wording",
+                "basic tier"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "I'm on the admin portal right now, and the downgrade button disappears at five sharp Chicago time. Wait — it says switching tiers strips out custom export templates, so our Monday pitch deck won't auto-update. Still, I'd rather rebuild three slides by hand than explain a fifty-four-thousand-dollar bill to finance. Keep my warning in mind next quarter: no more open links.",
+              "zh": "我現在就在管理後台，降級按鈕會在芝加哥時間五點整消失。等等，上面寫切換方案會移除自訂匯出範本，我們週一提案簡報就不會自動更新了。但就算要手動重做三頁簡報，我也不想跟財務部解釋一張五萬四千美元的帳單。下季把我的警告聽進去：別再開免登入公開連結了。",
+              "cloze_words": [
+                "five sharp",
+                "strips out",
+                "by hand"
+              ],
+              "part5_quiz": {
+                "question": "Phoebe would rather ___ three slides manually than approve an unexpected charge of fifty-four thousand dollars.",
+                "options": [
+                  "rebuild",
+                  "rebuilding",
+                  "to rebuild",
+                  "rebuilt"
+                ],
+                "answerIndex": 0,
+                "explain_zh": "would rather + 原形動詞 + than + 原形動詞（表「寧願……也不願……」），因此空格必須填原形動詞 rebuild。"
+              }
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Fair enough, I'll take that on board — hit confirm before the clock turns. Wait, Phoebe, stop smiling and look at the confirmation email that just popped up. It says you downgraded the parent holding account, not just our Chicago workspace. You've just locked the entire London finance office out of their shared database in the middle of their quarter-end audit.",
+              "zh": "好啦，這點我記住了——趁時間還沒跳快按下確認。等等，Phoebe，別笑了，快看剛跳出來的確認信。上面寫你降級的是母公司總帳號，不只是我們芝加哥工作區。你剛才把整個倫敦財務辦公室鎖在共用資料庫外面，他們現在正好在跑季末稽核呢。",
+              "cloze_words": [
+                "take that on board",
+                "popped up",
+                "quarter-end audit"
+              ]
+            }
+          ],
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did the renewal invoice triple in price?",
+              "options": [
+                "The Chicago office hired sixty new full-time employees in November.",
+                "The vendor raised its base rate for all North American clients.",
+                "Guest clients who briefly viewed shared links were billed as active seats.",
+                "The finance department missed last month's payment deadline."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "What trade-off does Phoebe accept in order to downgrade before 5:00 PM?",
+              "options": [
+                "Asking the legal department to renegotiate clause nine overnight.",
+                "Paying a small early-cancellation fee to keep external viewer access.",
+                "Delaying the Monday client pitch by one full week.",
+                "Updating part of Monday's presentation manually without custom templates."
+              ],
+              "answerIndex": 3,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What unexpected problem happens at the end of the conversation?",
+              "options": [
+                "The admin portal crashes two minutes before the cutoff.",
+                "The downgrade cuts off the London office's database access during an audit.",
+                "The vendor refuses to honor the basic tier price in Chicago.",
+                "Maeve accidentally deletes sixty prospect dashboards."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "signpost",
+              "exact_quote": "If we had checked clause nine last week, we wouldn't be panicking right now.",
+              "note_zh": "標準混合假設語氣（G19）：過去沒做（had checked）導致現在受苦（wouldn't be panicking），多益與日常職場檢討失誤都很常見。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "not terribly chuffed",
+              "note_zh": "英式口語反話低調吐槽（understatement）：chuffed 是英式俚語「超開心」，not terribly chuffed 表面說「不太開心」，其實就是「超不爽」。"
+            },
+            {
+              "seg_id": "s4",
+              "type": "trap",
+              "exact_quote": "downgraded the parent holding account, not just our Chicago workspace",
+              "note_zh": "尾段反轉考點！前一段聽起來像順利降級止損，直到這裡才爆出降錯層級、波及倫敦辦公室，聽力題常考這種最後一秒翻盤。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "If we had checked",
+              "sound_hint": "/ɪf wiːd tʃekt/",
+              "tip_zh": "美式口語快念時 we had 常縮成輕讀的 /wiːd/，had 的 /h/ 完全消失，只剩輕微 /d/ 尾音貼在 checked 前，不注意極易聽漏假設語氣。"
+            },
+            {
+              "phrase": "take that on board",
+              "sound_hint": "/teɪk ðæt ɒn bɔːd/",
+              "tip_zh": "英式 en-GB 的 board 不捲舌，母音拉長成 /ɔː/；that 與 on 連音黏在一起，整組是英式職場「把建議聽進去」的常用說法。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "heads up",
+              "meaning_zh": "先提醒一聲",
+              "tone_tag": "美式職場／日常友善預警",
+              "plain_alt": "just to let you know in advance",
+              "prompt_en": "Are we still on for the two o'clock call?",
+              "prompt_zh": "我們兩點的通話還照常嗎？",
+              "reply_en": "Quick heads up — the client asked to push it back fifteen minutes.",
+              "reply_zh": "先跟你說一聲，客戶剛問能不能延後十五分鐘。"
+            },
+            {
+              "phrase": "take it on board",
+              "meaning_zh": "把意見聽進去並納入考量",
+              "tone_tag": "英式職場禮貌接納回饋",
+              "plain_alt": "consider your feedback seriously",
+              "prompt_en": "Our checkout page feels a bit cluttered on mobile.",
+              "prompt_zh": "我們的結帳頁在手機上看起來有點擠。",
+              "reply_en": "Fair point — we'll take that on board before the next release.",
+              "reply_zh": "有道理，下個版本上線前我們會把這點納進去改。"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Wait — it says switching tiers strips out custom export templates",
+              "explanation_zh": "Wait 引出降級的隱藏代價（失去自動匯出範本），逼出 Phoebe 在「手動改簡報」與「付五萬四」間二選一。"
+            },
+            {
+              "signal": "Wait, Phoebe, stop smiling and look at the confirmation email",
+              "explanation_zh": "原本以為驚險過關，這句急煞把情緒瞬間拉回烏龍反轉——降錯母公司總帳號。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "listening_20270102_2",
+        "savedAt": "2027-01-02",
+        "title": "The Afternoon Nap Myth: A Quick Check-In at a Seattle Clinic",
+        "_examLong": false,
+        "track": "CASUAL",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "Outpatient clinic exam room in Seattle during a routine afternoon check-in",
+            "relationship": "Polite but time-pressed senior nurse (40, US) & methodical office-worker patient (32, CA)",
+            "topic_hook": "西雅圖診所問診時，上班族自信靠午睡補回五小時半睡眠，護理師點出新研究警告頻繁午睡反而藏大腦老化代價。",
+            "tension_engine": "invisible_cost",
+            "resolution_type": "partial_damage_control"
+          },
+          "title": "The Afternoon Nap Myth: A Quick Check-In at a Seattle Clinic",
+          "track": "CASUAL",
+          "level": "B2",
+          "est_minutes": 10,
+          "grammar_ids": [
+            "G25"
+          ],
+          "review_hits": [],
+          "speakers": {
+            "A": {
+              "name": "Toby",
+              "accent": "en-US",
+              "accent_label": "🇺🇸 美國"
+            },
+            "B": {
+              "name": "Liam",
+              "accent": "en-CA",
+              "accent_label": "🇨🇦 加拿大"
+            }
+          },
+          "segments": [
+            {
+              "seg_id": "s1",
+              "speaker": "A",
+              "text": "Alright Liam, your blood pressure looks solid, and I've got another patient waiting right behind you, so let's run through your sleep log quickly. You wrote down five and a half hours a night on weekdays. Didn't you mention last visit that you were going to cut back on midnight calls?",
+              "zh": "好，Liam，你的血壓很穩定，後面還有下一位病患在等，所以我們快速看過你的睡眠紀錄。你填平日晚上只睡五個半小時。你上次來看診不是才說打算減少半夜通話嗎？",
+              "cloze_words": [
+                "run through",
+                "cut back on"
+              ]
+            },
+            {
+              "seg_id": "s2",
+              "speaker": "B",
+              "text": "Hang tight, I've got my tracker right here so I can walk you through the numbers. My brother told me that long afternoon naps completely wiped out weekday sleep debt. So whenever I work remotely, I sleep ninety minutes after lunch. Can I run it by you — doesn't seven total hours count the same?",
+              "zh": "稍等一下，我手環紀錄就在這，我一步步跟你對數字。我哥跟我說下午長午睡能完全抵銷平日睡眠債，所以我只要在家上班，午餐後就睡九十分鐘。我想先問問你——加起來滿七小時不算一樣嗎？",
+              "cloze_words": [
+                "Hang tight",
+                "wiped out",
+                "run it by you"
+              ]
+            },
+            {
+              "seg_id": "s3",
+              "speaker": "A",
+              "text": "Not quite, and that's the catch people miss. A University of Arizona study from December 2026 reported that sleeping under seven hours at night, frequent daytime napping, and trouble falling asleep were all linked to larger volumes of white matter lesions in the brain. Snoring wasn't the culprit after they adjusted for blood pressure — fragmented sleep was.",
+              "zh": "老實說不太一樣，這就是大家常忽略的陷阱。亞利桑那大學 2026 年 12 月的研究指出，夜間睡不滿七小時、頻繁白天午睡跟入睡困難，都跟腦部白質病變增加有關。他們校正血壓因素後發現打呼反而不是主因，真正藏代價的是零碎睡眠。",
+              "cloze_words": [
+                "the catch",
+                "linked to",
+                "fragmented sleep"
+              ]
+            },
+            {
+              "seg_id": "s4",
+              "speaker": "B",
+              "text": "Whoa, okay — I definitely wasn't expecting that. Look, I can't drop my Asia-Pacific check-ins before March, so I'll cap my naps at twenty minutes and start logging my bedtime for two weeks. That won't fix everything, and I know you'll still have to squeeze me in for a follow-up next month, right?",
+              "zh": "哇，好吧，這我真的沒想到。但我三月前沒辦法推掉亞太區那邊的連線，所以我先把午睡壓在二十分鐘內，然後記兩週上床時間。這沒辦法一次解決全部問題，我知道你下個月還是得幫我硬擠一個回診名額，對吧？",
+              "cloze_words": [
+                "cap my naps",
+                "squeeze me in"
+              ]
+            }
+          ],
+          "ielts_notes": {
+            "topic_heading": "Seattle Clinic Sleep Check-In Notes",
+            "bullets": [
+              {
+                "b_id": "B1",
+                "prefix": "Liam currently gets ",
+                "blank_answer": "five and a half",
+                "accepted_variants": [
+                  "5.5",
+                  "five and a half hours"
+                ],
+                "suffix": " hours of nighttime sleep on weekdays.",
+                "answer_seg_id": "s1"
+              },
+              {
+                "b_id": "B2",
+                "prefix": "Liam's brother claimed long afternoon naps erased weekday ",
+                "blank_answer": "sleep debt",
+                "accepted_variants": [
+                  "the sleep debt"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s2"
+              },
+              {
+                "b_id": "B3",
+                "prefix": "The December 2026 study linked frequent daytime napping to larger volumes of ",
+                "blank_answer": "white matter lesions",
+                "accepted_variants": [
+                  "brain lesions"
+                ],
+                "suffix": ".",
+                "answer_seg_id": "s3"
+              },
+              {
+                "b_id": "B4",
+                "prefix": "As a short-term step, Liam agrees to limit daytime naps to ",
+                "blank_answer": "twenty minutes",
+                "accepted_variants": [
+                  "20 minutes",
+                  "20 min"
+                ],
+                "suffix": " and track his bedtime.",
+                "answer_seg_id": "s4"
+              }
+            ]
+          },
+          "toeic_questions": [
+            {
+              "q_id": "Q1",
+              "question": "Why did Liam think his 90-minute afternoon naps were harmless?",
+              "options": [
+                "His clinic nurse recommended them during his previous appointment.",
+                "His brother told him long naps completely canceled out weekday sleep debt.",
+                "His fitness tracker showed his blood pressure dropped after every nap.",
+                "He read a December 2026 study praising remote-work nap schedules."
+              ],
+              "answerIndex": 1,
+              "answer_seg_id": "s2"
+            },
+            {
+              "q_id": "Q2",
+              "question": "According to Toby, which factor was NOT tied to higher lesion volume once blood pressure was accounted for?",
+              "options": [
+                "Sleeping fewer than seven hours at night.",
+                "Frequent daytime napping.",
+                "Snoring.",
+                "Difficulty falling asleep."
+              ],
+              "answerIndex": 2,
+              "answer_seg_id": "s3"
+            },
+            {
+              "q_id": "Q3",
+              "question": "What does Liam agree to do before his follow-up next month?",
+              "options": [
+                "Start taking sleep medication prescribed by Toby.",
+                "Cancel all Asia-Pacific midnight calls starting this Monday.",
+                "Stop working remotely until his sleep tracker reaches eight hours.",
+                "Cap his naps at twenty minutes and log his bedtime for two weeks."
+              ],
+              "answerIndex": 3,
+              "answer_seg_id": "s4"
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s2",
+              "type": "signpost",
+              "exact_quote": "My brother told me that long afternoon naps completely wiped out weekday sleep debt.",
+              "note_zh": "標準間接引語時態一致（G25）：主句動詞用過去式 told，that 子句內的動詞跟著往後退一格成過去式 wiped out，轉述別人講過的話時必留意。"
+            },
+            {
+              "seg_id": "s2",
+              "type": "paraphrase",
+              "exact_quote": "run it by you",
+              "note_zh": "北美（含加拿大 en-CA）高頻口語片語，意思是「先跟你確認／丟個想法給你聽看看」，語氣比 ask for your opinion 輕鬆自然許多。"
+            },
+            {
+              "seg_id": "s3",
+              "type": "trap",
+              "exact_quote": "Snoring wasn't the culprit after they adjusted for blood pressure",
+              "note_zh": "聽力常見排除陷阱：前面一口氣列出三個風險因子，這句反手把 snoring 剔除，考題常拿這個被排除的選項來當誘答。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "run it by you",
+              "sound_hint": "/ˈrʌnɪt baɪ juː/",
+              "tip_zh": "加拿大與美式口語都會把 run 的 /n/ 直接連到 it，it 尾音 /t/ 幾乎吞掉不爆破，聽起來像 run-ni-by-you，不熟連音容易誤聽成一個怪字。"
+            },
+            {
+              "phrase": "cut back on",
+              "sound_hint": "/kʌt ˈbæk ɒn/",
+              "tip_zh": "美式口語中 cut 的 /t/ 採喉塞音不送氣，back 的 /k/ 順滑連到 on，整組唸起來重心全落在 back 上，意指「減少、縮減」。"
+            }
+          ],
+          "real_life_uses": [
+            {
+              "phrase": "Hang tight",
+              "meaning_zh": "稍等一下、別掛斷／別走開",
+              "tone_tag": "北美日常親切口語",
+              "plain_alt": "please wait a moment",
+              "prompt_en": "Do you have the confirmation number handy?",
+              "prompt_zh": "你手邊有確認編號嗎？",
+              "reply_en": "Hang tight, I'm pulling up the email on my phone right now.",
+              "reply_zh": "等我一下，我正用手機把那封信叫出來。"
+            },
+            {
+              "phrase": "squeeze me in",
+              "meaning_zh": "幫我硬擠出一個空檔",
+              "tone_tag": "預約診所／行程超實用",
+              "plain_alt": "find a short time slot for me",
+              "prompt_en": "Our dentist is pretty booked up this week.",
+              "prompt_zh": "我們牙醫這週幾乎都約滿了。",
+              "reply_en": "Is there any chance you could squeeze me in before Friday?",
+              "reply_zh": "有沒有機會在週五前幫我硬擠一個空檔？"
+            }
+          ],
+          "turning_points": [
+            {
+              "signal": "Not quite, and that's the catch people miss.",
+              "explanation_zh": "Toby 用 that's the catch 直接打斷 Liam「湊滿七小時就沒事」的直覺假設，切入反直覺研究機制。"
+            },
+            {
+              "signal": "Look, I can't drop my Asia-Pacific check-ins before March, so...",
+              "explanation_zh": "Liam 沒有硬裝乖承諾立刻早睡，而是亮出工作限制、只做二十分鐘午睡上限的務實止血。"
+            }
+          ]
+        }
+      }
+    ],
+    "drama": [
+      {
+        "id": "drama_20270102_1",
+        "savedAt": "2027-01-02",
+        "title": "Authored or Assisted: A Community Anthology Dispute in Mumbai",
+        "_examLong": false,
+        "track": "無標準答案的社會／倫理兩難",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "_scene_card": {
+            "setting": "Community cultural center print desk in Mumbai, two hours before sending the annual neighborhood anthology to press",
+            "roles": "Role A: Ruby (68, polite senior community volunteer, en-IN) vs. Role B: Mateo (28, blunt young events coordinator, en-GB)",
+            "topic_hook": "孟買社區文集送印前兩小時，年輕企劃抓出首獎散文有AI潤稿要取消資格，老志工反亮出作者中風手稿讓局勢翻盤。",
+            "tension_engine": "status_reversal",
+            "resolution_type": "unresolved_dilemma"
+          },
+          "title": "Authored or Assisted: A Community Anthology Dispute in Mumbai",
+          "level": "B2",
+          "est_minutes": 8,
+          "grammar_ids": [
+            "G05"
+          ],
+          "review_hits": [],
+          "target_words": [
+            "disqualify",
+            "integrity",
+            "precedent"
+          ],
+          "core_idiom": "draw the line",
+          "bonus_idioms": [
+            {
+              "phrase": "fair enough",
+              "zh": "好吧，這點算你有理（英式讓步口語）"
+            },
+            {
+              "phrase": "sort out",
+              "zh": "把棘手問題理清解決（英式高頻口語）"
+            },
+            {
+              "phrase": "prepone",
+              "zh": "提前（印度英語 en-IN 慣用法，通用英語作 move up）"
+            }
+          ],
+          "roles": {
+            "A": {
+              "name": "Ruby",
+              "accent": "en-IN",
+              "accent_label": "🇮🇳 印度"
+            },
+            "B": {
+              "name": "Mateo",
+              "accent": "en-GB",
+              "accent_label": "🇬🇧 英國"
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Mateo, the printer asked if we could prepone the final upload to five o'clock. Kindly confirm the anthology cover is ready.",
+              "zh": "Mateo，印刷廠問我們能不能把最終完稿上傳提前到五點。麻煩確認一下文集封面都準備好了。",
+              "emotion_zh": "從容禮貌地催促確認",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Hold on, Ruby. I'm pulling Mr. Kulkarni's winning essay. Our scanner flagged heavy AI rewriting, so I have to disqualify an entry that breaks our human-only rule.",
+              "zh": "等等，Ruby。我要把 Kulkarni 先生的首獎散文撤下來。我們的檢測工具抓出大量 AI 改寫痕跡，所以我必須取消一篇違反純人類創作規定的作品資格。",
+              "emotion_zh": "理直氣壯且語氣果斷",
+              "acting_cue_zh": "語速偏快，重音落 pulling 與 disqualify，態度強硬。",
+              "l2_anti_literal_hint": "別把「撤下作品」直譯成 take down the article！出版與活動現場母語者直接說 pull an essay，後面順接 that breaks our rule（G05 關係子句）更顯專業俐落。"
+            },
+            {
+              "speaker": "A",
+              "en": "That seems quite abrupt, Mateo. Did you speak with him before making that decision?",
+              "zh": "這決定似乎太倉促了，Mateo。你下決定前有先跟他談過嗎？",
+              "emotion_zh": "語氣溫和但暗藏不贊同",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "There isn't much to discuss. People who submit polished AI drafts undermine the integrity of the whole contest, and we have to draw the line somewhere.",
+              "zh": "沒什麼好談的。交出 AI 潤飾稿件的人會破壞整場比賽的公信力，我們總得在某個地方劃下底線。",
+              "emotion_zh": "自認站穩道德高地",
+              "acting_cue_zh": "integrity 與 draw the line 放慢加重，語氣篤定。",
+              "l2_anti_literal_hint": "台灣人想說「必須劃清底線」常直譯成 set a bottom line，但 bottom line 在英文多指「底價／最終盈虧」；表達原則底線母語者一律用 draw the line。"
+            },
+            {
+              "speaker": "A",
+              "en": "I brought his spiral notebook from home. He suffered a stroke last monsoon and used voice-to-text plus an AI grammar tool purely to type up his own handwritten memories.",
+              "zh": "我從他家帶了這本活頁筆記本過來。他去年雨季中風後，只用語音輸入加 AI 文法工具，單純把自己的手寫回憶整理打字出來而已。",
+              "emotion_zh": "平靜攤出關鍵證據、氣場反轉",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "Right... fair enough, I didn't know about the stroke. Still, publishing an essay which relied on AI software without a note sets a messy precedent we can't sort out next year.",
+              "zh": "好吧……這點算我沒搞清楚，我不知道他中風了。但就算如此，刊登一篇依賴 AI 軟體卻沒加註的作品，會立下一個明年我們收拾不了的棘手先例。",
+              "emotion_zh": "氣勢受挫但仍死守原則",
+              "acting_cue_zh": "Right... 停頓顯錯愕，fair enough 放軟再咬緊 precedent。",
+              "l2_anti_literal_hint": "別把「立下壞先例」直譯成 make a bad first example！英文固定搭配是 set a precedent（加上 messy 表示後患無窮），搭配英式口語 fair enough 讓步再反擊極度自然。"
+            },
+            {
+              "speaker": "A",
+              "en": "Slapping an AI disclaimer onto a seventy-year-old's memoir will make neighbors assume he cheated. I cannot sign off on that.",
+              "zh": "在一位七十歲長輩的回憶錄上硬貼一張 AI 警語，鄰居只會以為他作弊。這我簽不下去。",
+              "emotion_zh": "溫和卻寸步不讓",
+              "acting_cue_zh": "",
+              "l2_anti_literal_hint": ""
+            },
+            {
+              "speaker": "B",
+              "en": "And I can't send it to print pretending no tool touched the text. Looks like five o'clock is going to pass without an upload.",
+              "zh": "而我也沒辦法假裝沒有工具動過這篇文章就送印。看來五點這班上傳是確定趕不上了。",
+              "emotion_zh": "無奈攤手、停在僵局",
+              "acting_cue_zh": "語調轉冷靜低沉，咬字 pretending，乾脆停在僵局。",
+              "l2_anti_literal_hint": "英式口語用 Looks like... 收尾帶點冷靜自嘲與無奈，比 I think we will miss the deadline 更貼近真實職場陷入僵局的語感。"
+            }
+          ],
+          "episode_summary": "孟買社區文集送印前，企劃 Mateo 想以 AI 痕跡取消首獎資格，老志工 Ruby 亮出作者中風後的手寫筆記翻盤，雙方對是否加註警語各不退讓陷入僵局。",
+          "bonus_improv_line": {
+            "speaker": "A",
+            "en": "Then let us call the printer and tell them the committee needs twenty-four hours to decide what counts as human.",
+            "zh": "那我們就打給印刷廠，說委員會需要二十四小時，先搞清楚什麼才算「人類寫的」。"
+          }
+        }
+      }
+    ],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_20270102_1": {
+      "_angle_card": {
+        "tension": "物理治療師夾在只想減重看體重計數字的會員，與要求強化肌力防失智的醫學新知之間。",
+        "tone": "crisp editorial nonfiction with dry humor",
+        "topic_hook": "2026年底研究指老化肌少症與失智風險增42%有關，診所治療師夾在迷信體重計的客戶與老年科醫囑之間左右為難。",
+        "tension_engine": "third_party_squeeze",
+        "resolution_type": "dry_humor_open"
+      },
+      "title": "Beyond the Scale: Why Muscle Loss Is Now a Brain-Health Red Flag",
+      "track": "DAILY",
+      "level": "B2",
+      "est_minutes": 12,
+      "register_tone": "科普專欄／冷靜幽默",
+      "grammar_ids": [
+        "G05"
+      ],
+      "review_hits": [],
+      "input_suggestion": {
+        "source_id": "sciencedaily",
+        "search_keywords": "sarcopenia muscle loss dementia risk 42 percent",
+        "why_zh": "延續 2026 年底 Curtin 與 Burapha 大學肌少症研究，練習閱讀健康科普裡的統計與條件句。"
+      },
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Every January,",
+            "clinic physiotherapist Hannah Brooks meets middle-aged clients",
+            "who step onto the waiting-room scale",
+            "and judge their entire health",
+            "by a single number."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "每年一月 / 診所物理治療師 Hannah Brooks 都會遇到中年客戶 / 他們踏上候診室的體重計 / 並評斷自己的整體健康 / 只靠單一數字。",
+          "nat_zh": "每年一月，診所物理治療師 Hannah Brooks 都會遇到一群中年客戶，他們站上候診室體重計，光憑一個數字就斷定自己的健康狀況。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Most of them ask for light treadmill routines",
+            "that burn calories quickly",
+            "and promise a lower Monday weigh-in",
+            "without making their arms or legs sore."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "他們大多要求輕量跑步機課表 / 能快速燃燒熱量的 / 並保證週一量體重數字更低 / 而不會讓手臂或雙腿痠痛。",
+          "nat_zh": "他們多半只想排輕鬆的跑步機課表，希望快速燒熱量、讓週一量體重變輕，又不想練到手腳痠痛。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Yet the geriatric specialists",
+            "who refer those same patients to her clinic",
+            "have started sending a very different request."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "然而老年醫學專科醫師 / 把同一批病患轉診到她診所的 / 已經開始送出截然不同的要求。",
+          "nat_zh": "然而，把這批病患轉診過來的老年科醫師，最近開出的處方卻完全相反。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "Instead of trimming body weight,",
+            "the doctors want clients to protect the skeletal muscle",
+            "that keeps both balance and memory intact."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "與其減輕體重 / 醫師希望客戶保住骨骼肌 / 那種能同時維持平衡與記憶完整的肌肉。",
+          "nat_zh": "醫師不再只盯著減重，而是要求客戶保住能同時守護平衡感與記憶力的骨骼肌。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "That clinical shift accelerated sharply",
+            "after a December 2026 review",
+            "which brought together aging and nutrition researchers",
+            "from Curtin University and Burapha University."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "這波臨床轉向大幅加速 / 在 2026 年 12 月的一份綜述之後 / 它匯集了老化與營養研究人員 / 來自科廷大學與布拉帕大學。",
+          "nat_zh": "這波觀念轉向，在 2026 年 12 月由科廷大學與布拉帕大學合作發表的綜述研究後明顯加速。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Their analysis linked sarcopenia,",
+            "a gradual age-related drop in muscle mass and strength,",
+            "to a 42 percent higher risk of developing dementia."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "他們的分析將肌少症 / 一種隨年齡漸進下降的肌肉量與肌力 / 連結到高出 42% 的失智風險。",
+          "nat_zh": "研究指出，隨年齡漸進流失肌肉量與肌力的「肌少症」，與失智風險高出 42% 密切相關。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Lead researcher Dr. Uraiporn Booranasuksakul noted",
+            "that the scale alone hides critical changes",
+            "which appear in muscle function years before cognitive decline."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "首席研究員 Uraiporn Booranasuksakul 博士指出 / 光看體重計會掩蓋關鍵變化 / 這些變化早在認知退化前幾年就出現在肌肉功能上。",
+          "nat_zh": "首席研究員指出，只看體重數字會漏掉關鍵警訊——肌肉功能衰退往往比認知退化早好幾年出現。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Interestingly, while midlife obesity raised dementia risk,",
+            "the link between body weight and brain decline shifted in later life,",
+            "and the four studies on combined muscle loss and excess fat",
+            "still showed no conclusive pattern."
+          ],
+          "core_idx": [
+            1,
+            3
+          ],
+          "lit_zh": "有趣的是，雖然中年肥胖提高失智風險 / 但體重與腦部退化的關聯在晚年有所改變 / 而四篇探討肌少型肥胖的研究 / 仍未顯示出定論模式。",
+          "nat_zh": "耐人尋味的是，中年肥胖雖會拉高失智風險，晚年體重與失智的關係卻出現反轉；至於同時少肌又多脂的四篇研究，目前也還沒有統計定論。",
+          "g": [
+            "G06"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Separate neuroscience findings from McGill University",
+            "published in December 2026",
+            "added another twist to the clinic debate."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "麥吉爾大學的另一項神經科學發現 / 發表於 2026 年 12 月 / 為診所的爭論添了新轉折。",
+          "nat_zh": "2026 年 12 月麥吉爾大學發表的另一項神經科學研究，更讓診所裡的拉鋸添了變數。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Researchers reported that a single 20-minute workout",
+            "can match a 90-minute nap",
+            "in protecting memory after a poor night of sleep."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "研究人員回報單次 20 分鐘的運動 / 可以媲美 90 分鐘的午睡 / 在保護熬夜後的記憶方面。",
+          "nat_zh": "研究發現，睡不好之後只要運動 20 分鐘，保護記憶力的效果就能媲美午睡 90 分鐘。",
+          "g": [
+            "G25"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "For Hannah, however,",
+            "translating those papers into a Tuesday afternoon session",
+            "leaves her squeezed between two stubborn camps."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "然而對 Hannah 來說 / 把那些論文轉化為週二下午的課程 / 讓她夾在兩個固執陣營之間。",
+          "nat_zh": "但對 Hannah 而言，把這些論文落實到週二下午的復健課，反而讓她夾在兩派人馬中間進退兩難。",
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "When she hands resistance bands to clients",
+            "who paid to drop five kilograms,",
+            "they complain that lifting weights makes the scale stall;",
+            "when she yields and extends their treadmill slot,",
+            "the referring doctors send crisp follow-up memos",
+            "asking why grip strength has not improved."
+          ],
+          "core_idx": [
+            2,
+            4
+          ],
+          "lit_zh": "當她把彈力帶交給客戶 / 那些花錢想減掉五公斤的人 / 他們抱怨重訓讓體重停滯 / 當她讓步延長跑步機時間 / 轉診醫師又會寄來措辭冷峻的追蹤備忘錄 / 問為何握力毫無起色。",
+          "nat_zh": "遞給想瘦五公斤的客戶彈力帶，對方嫌重訓讓體重卡關；妥協多排跑步機，轉診醫師立刻寄信追問為何握力沒進步。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Last week, after another morning of polite pushback,",
+            "Hannah stopped arguing with either side",
+            "and quietly rearranged the layout of her small rehab studio."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "上週，又經歷一整個早上的禮貌推託後 / Hannah 不再跟任何一邊爭辯 / 並悄悄重新調整了她小型復健工作室的擺設。",
+          "nat_zh": "上週 Hannah 乾脆誰也不辯了，默默調整了工作室的動線擺設。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "The sleek digital scale",
+            "that used to greet every visitor by the reception desk",
+            "now sits unplugged behind a potted fern."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "那台俐落的電子體重計 / 過去總是擺在櫃檯旁迎接每位訪客的 / 現在拔掉插頭放在盆栽蕨類後面。",
+          "nat_zh": "原本擺在櫃檯旁迎接每位客人的俐落電子體重計，如今拔了插頭躲在蕨類盆栽後面。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Meanwhile, the chipped six-kilogram kettlebells",
+            "that nobody even glanced at in November",
+            "suddenly have a handwritten sign-up sheet",
+            "taped neatly above the iron rack."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "同時，那些掉漆的六公斤壺鈴 / 十一月根本沒人多看一眼的 / 突然有了一張手寫預約登記表 / 整齊貼在鐵架上方。",
+          "nat_zh": "與此同時，十一月還乏人問津的掉漆六公斤壺鈴，架子上方倒突然貼出了一張預約登記表。",
+          "g": [
+            "G05"
+          ]
+        }
+      ],
+      "summary_zh": "2026年底研究將肌少症與失智風險增42%連結後，診所治療師夾在只看體重計的客戶與要求練肌力的醫師之間，最後默默收起體重計、把壺鈴搬上檯面。",
+      "highlights": [
+        {
+          "expr": "refer",
+          "lemma": "refer",
+          "pos": "v.",
+          "zh": "轉診；將（病患／案子）轉介給",
+          "collocation": "refer patients to a clinic",
+          "casual_alt": "send patients over to",
+          "reason_badge": "醫療與商務高頻動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人常把「轉診／轉介」直譯成 transfer a patient，但 transfer 偏向住院病房或檔案移轉；醫師開單請專科或物理治療師接手，母語者一律用 refer + 人 + to + 機構，職場跨部門轉案也通用。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "intact",
+          "lemma": "intact",
+          "pos": "adj.",
+          "zh": "完好無損的；維持完整的",
+          "collocation": "keep memory intact",
+          "casual_alt": "working properly",
+          "reason_badge": "比 undamaged 更精準",
+          "grammar_node_id": null,
+          "why_used_zh": "中文說「讓記憶力維持完好」常硬翻成 keep memory not broken，既不自然又囉嗦；英文用 keep + 受詞 + intact，一個字就精準交代「沒受損、沒散掉」，新聞與科普文章極常見。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "gradual",
+          "lemma": "gradual",
+          "pos": "adj.",
+          "zh": "漸進的；緩慢發生的",
+          "collocation": "a gradual decline in strength",
+          "casual_alt": "slow and steady",
+          "reason_badge": "描述趨勢必備形容詞",
+          "grammar_node_id": null,
+          "why_used_zh": "描述老化或數據慢慢下滑時，別一直重複 slow；gradual 強調「一步步累積、當下不容易察覺的變化」，常與 decline、drop、shift 搭配，在雅思圖表題與科普閱讀都非常管用。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "conclusive",
+          "lemma": "conclusive",
+          "pos": "adj.",
+          "zh": "確鑿的；具決定性的",
+          "collocation": "no conclusive pattern",
+          "casual_alt": "clear proof",
+          "reason_badge": "科普研究限定語",
+          "grammar_node_id": null,
+          "why_used_zh": "中文講「還沒有定論」若直譯成 no final result 容易顯得太口語；學術與新聞寫作習慣用 no conclusive evidence/pattern，精準表達「現有樣本還不足以下結論」，避免把話說死。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "squeezed between",
+          "lemma": "squeeze",
+          "pos": "phr.",
+          "zh": "夾在……之間左右為難",
+          "collocation": "leave someone squeezed between two camps",
+          "casual_alt": "stuck in the middle of",
+          "reason_badge": "畫面感極強的職場／生活片語",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人想表達「夾在中間兩邊受氣」常寫 in the middle of two sides，語氣太平面；用 leave + 人 + squeezed between 瞬間帶出「兩頭擠壓、退無可退」的張力，評論與日常都好用。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        },
+        {
+          "expr": "who step onto the waiting-room scale",
+          "lemma": "who",
+          "pos": "clause",
+          "zh": "踏上候診室體重計的（客戶）",
+          "collocation": "clients who step onto the scale",
+          "casual_alt": "clients stepping onto the scale",
+          "reason_badge": "G05 基本關係子句示範",
+          "grammar_node_id": "G05",
+          "why_used_zh": "中文習慣把長修飾語全塞在名詞前面（「踏上體重計的中年客戶」），英文則先拋出主角 clients，再用 who 子句往後補充特徵，讀寫時先抓名詞主幹再接關代最不容易語序打結。",
+          "roles": [
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果要跟朋友聊這篇研究，你會怎麼說「健康不能只看體重計數字，保住肌力其實也跟大腦有關」？",
+      "read_to_speak_starter": "Honestly, I used to think [以前對健康的想法], but [關鍵研究發現] made me realize [現在的看法].",
+      "read_to_speak_anti_literal_zh": "別把「不要只看體重計數字」直譯成 don't only look at the weight machine number！母語者直接說 look beyond the scale 或 stop obsessing over the number on the scale，俐落又地道。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "I used to only check my weight on the scale. Turns out keeping muscle matters just as much for my brain.",
+          "moves": [
+            "直覺反應",
+            "觀念翻轉"
+          ]
+        },
+        "exam": {
+          "en": "While many adults still focus exclusively on losing weight, recent research suggests that preserving muscle strength is equally vital. Since gradual muscle loss is linked to higher dementia risk, clinics increasingly encourage resistance training to keep both mobility and memory intact.",
+          "used_collocations": [
+            "keep both mobility and memory intact",
+            "gradual muscle loss"
+          ],
+          "moves": [
+            "讓步",
+            "核心觀點",
+            "機制與影響"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "MC",
+          "question": "What caused the conflict Hannah Brooks faces in her clinic?",
+          "options": [
+            "Her clinic ran out of treadmills during the January rush.",
+            "Clients want weight-loss cardio while referring doctors want strength gains.",
+            "Insurance companies stopped covering resistance training for older adults.",
+            "Researchers disagreed on whether walking burns enough calories."
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 11,
+          "evidence_quote": "they complain that lifting weights makes the scale stall; when she yields and extends their treadmill slot, the referring doctors send crisp follow-up memos asking why grip strength has not improved.",
+          "logic_explanation_zh": "第三段明確指出 Hannah 夾在兩邊之間：客戶付錢只想減重怕重訓卡體重，轉診醫師卻追問握力為何沒進步，因此選 B。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "MC",
+          "question": "According to the December 2026 Curtin–Burapha review, what remains uncertain?",
+          "options": [
+            "Whether combining low muscle mass with excess body fat significantly raises dementia risk.",
+            "Whether sarcopenia involves a decline in muscle strength during older adulthood.",
+            "Whether midlife obesity has any connection to dementia risk.",
+            "Whether doctors have begun referring patients for grip-strength training."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p2",
+          "evidence_sentence_idx": 7,
+          "evidence_quote": "and the four studies on combined muscle loss and excess fat still showed no conclusive pattern.",
+          "logic_explanation_zh": "第二段末句交代「同時少肌又多脂（肌少型肥胖）」只有四篇研究、尚無定論，對應選項 A。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What does the final paragraph imply about Hannah's approach to the debate?",
+          "options": [
+            "She quit working with geriatric specialists to please her clients.",
+            "She banned all cardio equipment from her studio.",
+            "She bought newer digital scales that measure muscle mass automatically.",
+            "She nudged clients toward strength training by changing the room setup rather than arguing."
+          ],
+          "answerIndex": 3,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 12,
+          "evidence_quote": "Hannah stopped arguing with either side and quietly rearranged the layout of her small rehab studio.",
+          "logic_explanation_zh": "末段描寫她不再爭辯，而是把體重計拔插頭藏到盆栽後、替壺鈴貼上預約表，用環境設計引導客戶，對應選項 D。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 2,
+          "grammar_tag": "#G05基本關係子句",
+          "formula": "Subject + who + relative clause + main verb",
+          "core_trunk_en": "the geriatric specialists have started sending a very different request",
+          "core_trunk_zh": "老年醫學專科醫師已經開始送出截然不同的要求",
+          "sentence_evolution": {
+            "basic_version": "The geriatric specialists refer those patients. They have started sending a different request.",
+            "mid_version": "The geriatric specialists who refer those patients have started sending a different request.",
+            "upgrade_steps_zh": [
+              "① 用關係代名詞 who 將兩句合併，緊貼在主詞 geriatric specialists 後方說明身分。",
+              "② 補上 to her clinic 與 very 強調前後對比，讓主詞修飾與語氣都更精準。"
+            ],
+            "word_order_restore_zh": "中文會把「把同一批病患轉診到她診所的」放在醫師前面；英文先把主角說出來，再用 who 往後掛。"
+          },
+          "chunks": [
+            {
+              "en": "Yet the geriatric specialists",
+              "zh": "然而老年科醫師",
+              "role": "core"
+            },
+            {
+              "en": "who refer those same patients to her clinic",
+              "zh": "把這批病患轉診到她診所的",
+              "role": "modifier"
+            },
+            {
+              "en": "have started sending a very different request.",
+              "zh": "已經開始送出截然不同的要求。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "先亮出主角 geriatric specialists，立刻用 who 子句鎖定「就是轉診這批客人的同一群醫師」，製造前後立場反差的張力，比拆成兩句平鋪直敘更有力。",
+          "anti_literal_tip_zh": "台灣人寫這類句型常把主詞跟動詞分太開而漏掉動詞，或誤寫成 specialists they refer；記得 who 已經兼任子句主詞，後面直接接動詞 refer，子句結束立刻回主句動詞 have started。",
+          "grammar_tip_zh": "主詞 geriatric specialists 是複數，因此後面的主句動詞必須用複數 have started，不要被靠近動詞的單數名詞 clinic 騙去。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "The coach who runs our Saturday class has added ten minutes of stretching.",
+              "zh": "帶我們週六課的教練多加了十分鐘伸展。"
+            }
+          ]
+        },
+        {
+          "p_id": "p2",
+          "sentence_idx": 6,
+          "grammar_tag": "#G05基本關係子句",
+          "formula": "Noun + which / that + relative clause",
+          "core_trunk_en": "Dr. Uraiporn Booranasuksakul noted that the scale alone hides critical changes",
+          "core_trunk_zh": "首席研究員指出光看體重計會掩蓋關鍵變化",
+          "sentence_evolution": {
+            "basic_version": "The scale hides changes. These changes appear in muscle function early.",
+            "mid_version": "The scale alone hides critical changes which appear in muscle function early.",
+            "upgrade_steps_zh": [
+              "① 用 which 合併第二句，讓「肌肉功能的早期變化」緊黏在 critical changes 後面。",
+              "② 外層加上 Lead researcher noted that 引出研究觀點，並把 early 具體化成 years before cognitive decline。"
+            ],
+            "word_order_restore_zh": "英文先說「掩蓋了關鍵變化」，再用 which 交代這些變化發生的時間與部位。"
+          },
+          "chunks": [
+            {
+              "en": "Lead researcher Dr. Uraiporn Booranasuksakul noted",
+              "zh": "首席研究員指出",
+              "role": "core"
+            },
+            {
+              "en": "that the scale alone hides critical changes",
+              "zh": "光看體重計會掩蓋關鍵變化",
+              "role": "core"
+            },
+            {
+              "en": "which appear in muscle function years before cognitive decline.",
+              "zh": "這些變化早在認知退化前幾年就出現在肌肉功能上。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "用 hides critical changes 帶出「體重計會騙人」的畫面，再接 which 子句補上時間差，把科普研究的重點壓在一句裡講完。",
+          "anti_literal_tip_zh": "中文「光看體重計」常直譯成 only looking at the scale，英文直接用名詞片語 the scale alone 當主詞配動詞 hides，既簡潔又有英文評論的俐落感。",
+          "grammar_tip_zh": "which 指代複數名詞 changes，因此後面接複數動詞 appear（不加 s）。",
+          "portable_examples": [
+            {
+              "scene": "健康",
+              "en": "A routine blood test can miss subtle shifts which develop months before symptoms appear.",
+              "zh": "例行抽血有時會漏掉早在症狀出現前幾個月就發生的細微變化。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 13,
+          "grammar_tag": "#G05基本關係子句",
+          "formula": "Subject + that + relative clause + main verb",
+          "core_trunk_en": "The sleek digital scale now sits unplugged behind a potted fern",
+          "core_trunk_zh": "那台俐落的電子體重計現在拔掉插頭放在盆栽蕨類後面",
+          "sentence_evolution": {
+            "basic_version": "The digital scale was by the reception desk. Now it sits behind a fern.",
+            "mid_version": "The digital scale that used to sit by the reception desk now sits behind a fern.",
+            "upgrade_steps_zh": [
+              "① 用 that used to 合併兩句，把過去擺放位置收成關係子句，跟 now sits 形成強烈對比。",
+              "② 將 sit 換成擬人動詞 greet every visitor，並補上 sleek 與 unplugged，冷幽默畫面瞬間立體。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "The sleek digital scale",
+              "zh": "那台俐落的電子體重計",
+              "role": "core"
+            },
+            {
+              "en": "that used to greet every visitor by the reception desk",
+              "zh": "過去總在櫃檯旁迎接每位訪客的",
+              "role": "modifier"
+            },
+            {
+              "en": "now sits unplugged behind a potted fern.",
+              "zh": "現在拔了插頭躲在蕨類盆栽後面。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "用 that used to 與 now sits 製造今昔對比，不需要任何說教，讀者一看就懂治療師的無聲抗議。",
+          "anti_literal_tip_zh": "中文說「拔掉插頭放在後面」常翻成 put behind without power，母語者直接用動詞 sits + 過去分詞 unplugged，把物品被冷落的靜止畫面一次寫活。",
+          "grammar_tip_zh": "used to + 原形動詞表「過去習慣如此、現在已不再」，與後段 now sits 呼應極為自然。",
+          "portable_examples": [
+            {
+              "scene": "生活",
+              "en": "The espresso machine that used to dominate our kitchen counter now sits untouched in the pantry.",
+              "zh": "以前霸佔流理台的義式咖啡機，現在原封不動收在儲藏櫃裡。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 2,
+          "prompt_zh": "然而，把這批病患轉診過來的老年科醫師，最近開出的處方卻完全相反。",
+          "scaffold_en": "Yet ___ who ___ to her clinic have started sending ___.",
+          "answer_en": "Yet the geriatric specialists who refer those same patients to her clinic have started sending a very different request.",
+          "key_chunks": [
+            "the geriatric specialists",
+            "refer those same patients",
+            "a very different request"
+          ],
+          "grammar_id": "G05",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 6,
+          "prompt_zh": "首席研究員指出，只看體重數字會漏掉關鍵警訊——肌肉功能衰退往往比認知退化早好幾年出現。",
+          "scaffold_en": "Lead researcher Dr. Uraiporn Booranasuksakul noted that ___ hides ___ which appear in muscle function ___.",
+          "answer_en": "Lead researcher Dr. Uraiporn Booranasuksakul noted that the scale alone hides critical changes which appear in muscle function years before cognitive decline.",
+          "key_chunks": [
+            "the scale alone",
+            "critical changes",
+            "years before cognitive decline"
+          ],
+          "grammar_id": "G05",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 13,
+          "prompt_zh": "原本擺在櫃檯旁迎接每位客人的俐落電子體重計，如今拔了插頭躲在蕨類盆栽後面。",
+          "scaffold_en": null,
+          "answer_en": "The sleek digital scale that used to greet every visitor by the reception desk now sits unplugged behind a potted fern.",
+          "key_chunks": [
+            "that used to greet",
+            "sits unplugged",
+            "behind a potted fern"
+          ],
+          "grammar_id": "G05",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "strategy_flash": {
+        "strategy_card_id": "I-R-01",
+        "items": [
+          {
+            "q_id": "F1",
+            "stem": "Statement: The Curtin–Burapha review proved that having both low muscle mass and excess body fat significantly raises dementia risk.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 1,
+            "trap_type": "opposite",
+            "explain_zh": "原文第二段明確寫四篇肌少型肥胖研究「still showed no conclusive pattern」，題幹說 proved significantly raises 與原文直接相反，所以選 FALSE。"
+          },
+          {
+            "q_id": "F2",
+            "stem": "Statement: McGill University researchers compared 20-minute resistance workouts against 20-minute treadmill runs.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 2,
+            "trap_type": "not_given_overreach",
+            "explain_zh": "原文只說 McGill 研究把 20 分鐘運動拿去跟 90 分鐘午睡比較，完全沒提重訓與跑步機之間的對比，屬於原文未提及的推論，選 NOT GIVEN。"
+          },
+          {
+            "q_id": "F3",
+            "stem": "Statement: Changes in muscle function can emerge well before noticeable memory decline.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 0,
+            "trap_type": "paraphrase",
+            "explain_zh": "原文寫 appear years before cognitive decline，題幹同義改寫為 emerge well before memory decline，完全吻合選 TRUE。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Every January, clinic physiotherapist Hannah Brooks meets middle-aged clients who step onto the waiting-room scale and judge their entire health by a single number. Most of them ask for light treadmill routines that burn calories quickly and promise a lower Monday weigh-in without making their arms or legs sore. Yet the geriatric specialists who refer those same patients to her clinic have started sending a very different request. Instead of trimming body weight, the doctors want clients to protect the skeletal muscle that keeps both balance and memory intact.",
+          "zh": "每年一月，診所物理治療師 Hannah Brooks 都會遇到一群中年客戶，他們站上候診室體重計，光憑一個數字就斷定自己的健康狀況。他們多半只想排輕鬆的跑步機課表，希望快速燒熱量、讓週一量體重變輕，又不想練到手腳痠痛。然而，把這批病患轉診過來的老年科醫師，最近開出的處方卻完全相反。醫師不再只盯著減重，而是要求客戶保住能同時守護平衡感與記憶力的骨骼肌。"
+        },
+        {
+          "p_id": "p2",
+          "text": "That clinical shift accelerated sharply after a December 2026 review which brought together aging and nutrition researchers from Curtin University and Burapha University. Their analysis linked sarcopenia, a gradual age-related drop in muscle mass and strength, to a 42 percent higher risk of developing dementia. Lead researcher Dr. Uraiporn Booranasuksakul noted that the scale alone hides critical changes which appear in muscle function years before cognitive decline. Interestingly, while midlife obesity raised dementia risk, the link between body weight and brain decline shifted in later life, and the four studies on combined muscle loss and excess fat still showed no conclusive pattern.",
+          "zh": "這波觀念轉向，在 2026 年 12 月由科廷大學與布拉帕大學合作發表的綜述研究後明顯加速。研究指出，隨年齡漸進流失肌肉量與肌力的「肌少症」，與失智風險高出 42% 密切相關。首席研究員指出，只看體重數字會漏掉關鍵警訊——肌肉功能衰退往往比認知退化早好幾年出現。耐人尋味的是，中年肥胖雖會拉高失智風險，晚年體重與失智的關係卻出現反轉；至於同時少肌又多脂的四篇研究，目前也還沒有統計定論。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Separate neuroscience findings from McGill University published in December 2026 added another twist to the clinic debate. Researchers reported that a single 20-minute workout can match a 90-minute nap in protecting memory after a poor night of sleep. For Hannah, however, translating those papers into a Tuesday afternoon session leaves her squeezed between two stubborn camps. When she hands resistance bands to clients who paid to drop five kilograms, they complain that lifting weights makes the scale stall; when she yields and extends their treadmill slot, the referring doctors send crisp follow-up memos asking why grip strength has not improved.",
+          "zh": "2026 年 12 月麥吉爾大學發表的另一項神經科學研究，更讓診所裡的拉鋸添了變數。研究發現，睡不好之後只要運動 20 分鐘，保護記憶力的效果就能媲美午睡 90 分鐘。但對 Hannah 而言，把這些論文落實到週二下午的復健課，反而讓她夾在兩派人馬中間進退兩難。遞給想瘦五公斤的客戶彈力帶，對方嫌重訓讓體重卡關；妥協多排跑步機，轉診醫師立刻寄信追問為何握力沒進步。"
+        },
+        {
+          "p_id": "p4",
+          "text": "Last week, after another morning of polite pushback, Hannah stopped arguing with either side and quietly rearranged the layout of her small rehab studio. The sleek digital scale that used to greet every visitor by the reception desk now sits unplugged behind a potted fern. Meanwhile, the chipped six-kilogram kettlebells that nobody even glanced at in November suddenly have a handwritten sign-up sheet taped neatly above the iron rack.",
+          "zh": "上週 Hannah 乾脆誰也不辯了，默默調整了工作室的動線擺設。原本擺在櫃檯旁迎接每位客人的俐落電子體重計，如今拔了插頭躲在蕨類盆栽後面。與此同時，十一月還乏人問津的掉漆六公斤壺鈴，架子上方倒突然貼出了一張預約登記表。"
+        }
+      ],
+      "word_count": 360,
+      "vocab_glossary": [
+        {
+          "t": "refer",
+          "l": "refer",
+          "pos": "v.",
+          "zh": "轉診；將（病患／案子）轉介給",
+          "hl": 1
+        },
+        {
+          "t": "intact",
+          "l": "intact",
+          "pos": "adj.",
+          "zh": "完好無損的；維持完整的",
+          "hl": 1
+        },
+        {
+          "t": "gradual",
+          "l": "gradual",
+          "pos": "adj.",
+          "zh": "漸進的；緩慢發生的",
+          "hl": 1
+        },
+        {
+          "t": "conclusive",
+          "l": "conclusive",
+          "pos": "adj.",
+          "zh": "確鑿的；具決定性的",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_reading_reading_20270102_2": {
+      "_angle_card": {
+        "tension": "把車道讓給行人與單車，必然壓縮貨運卸貨與消防轉彎淨空；想兩頭討好只會搞出兩邊都動彈不得的災難。",
+        "tone": "analytical IELTS academic editorial",
+        "topic_hook": "巴黎步行比例躍升、私家車占比降至4.3%，但一處外圍廣場試辦把花台鎖死車道，八個月後被迫打掉重做吞下虧損。",
+        "tension_engine": "forced_choice",
+        "resolution_type": "botched_lesson"
+      },
+      "title": "Curbside Trade-Offs: The Hidden Geometry Behind Car-Free Streets",
+      "track": "IELTS",
+      "level": "B2",
+      "est_minutes": 14,
+      "register_tone": "雅思學術評論／冷靜剖析",
+      "grammar_ids": [
+        "G10"
+      ],
+      "review_hits": [],
+      "input_suggestion": {
+        "source_id": "the_guardian",
+        "search_keywords": "Paris walking city transformation traffic decline 2027",
+        "why_zh": "搭配 2027 年初巴黎步行化專題，拆解城市空間改造背後的基礎設施零和取捨。"
+      },
+      "sentences": [
+        {
+          "p": "p1",
+          "chunks": [
+            "Recent transport figures from Paris",
+            "have turned the densely populated French capital",
+            "into a closely watched showcase for pedestrian urban planning."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "來自巴黎的最新交通數據 / 已經把這座人口稠密的法國首都 / 變成備受矚目的步行城市規劃典範。",
+          "nat_zh": "巴黎最新公布的交通數據，讓這座人口稠密的法國首都成了備受矚目的步行城市規劃典範。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "The share of trips made on foot",
+            "has climbed ten percentage points in recent years,",
+            "edging past compact Barcelona at 55 percent",
+            "and far outpacing Amsterdam at 30 percent",
+            "and central Tokyo at 24 percent."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "步行出行的比例 / 近年攀升了十個百分點 / 略微超過緊湊的巴塞隆納（55%） / 並遠超阿姆斯特丹（30%） / 與東京都心（24%）。",
+          "nat_zh": "近年巴黎的步行出行比例上升了十個百分點，微幅領先巴塞隆納的 55%，更遠高於阿姆斯特丹的 30% 與東京都心的 24%。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p1",
+          "chunks": [
+            "With 72 percent of households owning no car and cycle lanes expanding sixfold,",
+            "private vehicles now account for just 4.3 percent of intracity journeys,",
+            "while overall motor traffic has fallen 40 percent over the past decade",
+            "and 60 percent since 2002."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "隨著 72% 家庭不擁車且單車道擴增六倍 / 私家車現在僅佔市內行程的 4.3% / 而整體機動車流量過去十年下降 40% / 自 2002 年以來下降 60%。",
+          "nat_zh": "在 72% 家庭不擁車的背景下，私家車如今只佔市內行程的 4.3%，整體車流量比十年前少了四成、比 2002 年大減六成。",
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Yet those glowing headline numbers",
+            "drawn from a city packing 2.1 million residents into historic quarters",
+            "conceal a blunt geometric constraint",
+            "that every dense metropolis eventually hits."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "然而那些亮眼的頭條數字 / 出自一座把 210 萬居民塞進歷史街區的城市 / 掩蓋了一個直白的幾何限制 / 每座高密度大城終究會撞上的。",
+          "nat_zh": "不過，亮眼數據背後藏著一個每座高密度城市終究躲不掉的空間硬限制。",
+          "g": [
+            "G05"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Between building facades laid out in the nineteenth century,",
+            "the total width of a street corridor",
+            "remains fixed to the centimeter."
+          ],
+          "core_idx": [
+            1,
+            2
+          ],
+          "lit_zh": "在十九世紀定下的建築立面之間 / 一條街廓走廊的總寬度 / 依然精確固定到公分。",
+          "nat_zh": "十九世紀就定型的兩側建築立面之間，街廓總寬度一公分也變不出來。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "Expanding sidewalks, planting shade trees, and carving out protected bike lanes",
+            "along narrow historic avenues",
+            "inevitably removes clearance",
+            "from delivery bays, refuse trucks, and fire-ladder turning zones."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "拓寬人行道、種植遮蔭樹與劃出保護型單車道 / 在狹窄歷史大道沿線 / 必然削去淨空空間 / 從卸貨區、垃圾車與消防雲梯車轉彎區。",
+          "nat_zh": "拓寬人行道、種行道樹又劃設獨立單車道，勢必直接吃掉卸貨區、垃圾車與消防雲梯車的轉彎淨空。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p2",
+          "chunks": [
+            "In other words,",
+            "street redesign is rarely a win-win upgrade;",
+            "giving permanent room to pedestrians",
+            "means taking usable clearance away from logistics and emergency access."
+          ],
+          "core_idx": [
+            1,
+            2,
+            3
+          ],
+          "lit_zh": "換句話說 / 街道改造很少是雙贏升級 / 把永久空間交給行人 / 就意味著從物流與急救通道抽走可用淨空。",
+          "nat_zh": "換句話說，街道改造很少能兩全其美——把空間永久留給行人，就註定得從物流與救災通道裡扣。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Nowhere is that zero-sum choice clearer",
+            "than in a recent outer-district plaza trial",
+            "that planners hurried to finish before summer tourism peaked."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "沒有哪裡更能看清那種零和選擇 / 比最近一項外圍區廣場試辦案 / 規劃團隊趕在夏季觀光高峰前搶著完工的。",
+          "nat_zh": "最近一處外圍區廣場的試辦案，最赤裸地揭露了這種零和取捨——當時規劃團隊趕在夏季觀光旺季前搶著完工。",
+          "g": [
+            "G18"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "A row of heavy granite planters",
+            "bolted along the former loading strip",
+            "was meant to stop vans from parking on the new flagstones."
+          ],
+          "core_idx": [
+            0,
+            2
+          ],
+          "lit_zh": "一排沉重的花崗岩花台 / 鎖在舊卸貨帶上的 / 原本是為了阻止廂型車停在新石板上。",
+          "nat_zh": "沿著舊卸貨帶鎖死的一排沉重花崗岩花台，原本打算防止貨車開上新鋪石板。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p3",
+          "chunks": [
+            "Within three weeks,",
+            "morning bakery trucks blocked the single remaining bus lane,",
+            "and a ladder truck conducting a routine drill",
+            "could not clear the corner turn without scraping a planter."
+          ],
+          "core_idx": [
+            1,
+            2,
+            3
+          ],
+          "lit_zh": "不到三週 / 清晨麵包貨車堵住了僅存的單一公車道 / 而一輛進行例行演練的雲梯車 / 不擦撞花台就轉不過轉角。",
+          "nat_zh": "不到三個禮拜，清晨送貨的麵包車就卡死僅存的公車道，連例行演練的消防雲梯車不擦撞花台都轉不過去。",
+          "g": [
+            "G08"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "By month eight, after repeated complaints from transit operators,",
+            "the borough had spent nearly a quarter of its annual street-maintenance budget",
+            "ripping out the bolted stone blocks",
+            "and relaying cracked paving slabs along the corner."
+          ],
+          "core_idx": [
+            1
+          ],
+          "lit_zh": "到了第八個月，在運輸業者一再抗議後 / 該行政區已花掉近四分之一年度道路維護預算 / 拆除鎖死的石塊 / 並重鋪轉角破裂的石板。",
+          "nat_zh": "撐到第八個月，該區公所被迫砸下近四分之一年度道路維護預算，把鎖死的花台整排撬掉、重鋪壓裂的石板。",
+          "g": [
+            "G02"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "The combination of rushed political deadlines and unmovable street furniture",
+            "left the square uglier than before",
+            "and wiped out funding",
+            "for two quieter school-zone crossings nearby."
+          ],
+          "core_idx": [
+            0,
+            1
+          ],
+          "lit_zh": "倉促政治死線與不可移動街道家具的組合 / 讓廣場比以前更難看 / 並燒光了經費 / 原本要給附近兩處較安靜學區路口的。",
+          "nat_zh": "倉促的政治死線加上搬不動的固定花台，不只讓廣場比改造前更凌亂，還連帶吃掉了附近兩處學區通學路口的改造經費。",
+          "g": [
+            "G10"
+          ]
+        },
+        {
+          "p": "p4",
+          "chunks": [
+            "Walkable cities work over the long haul",
+            "only when engineers and councilors choose openly",
+            "which service vehicles lose curb access",
+            "before the concrete ever dries."
+          ],
+          "core_idx": [
+            0
+          ],
+          "lit_zh": "步行城市想長久行得通 / 只有在工程師與議員公開抉擇 / 哪些勤務車輛失去路邊通行權 / 在混凝土乾掉之前。",
+          "nat_zh": "步行城市想走得通，工程團隊就得在灌漿前攤開來決定要犧牲哪些車的通行權。",
+          "g": [
+            "G06"
+          ]
+        }
+      ],
+      "summary_zh": "巴黎步行比例大增、私家車占比降至4.3%，但街廓寬度固定不變；一處廣場試辦用固定花台堵車，反卡死公車與消防動線，八個月後被迫打掉重做並排擠學區經費。",
+      "highlights": [
+        {
+          "expr": "outpacing",
+          "lemma": "outpace",
+          "pos": "v.",
+          "zh": "超越；增速或表現遠勝過",
+          "collocation": "far outpacing other capitals",
+          "casual_alt": "moving way ahead of",
+          "reason_badge": "數據比較高級動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "雅思圖表或新聞比較數據時，別老是寫 higher than；outpace 一字同時帶出「速度或比例把對手甩在後頭」的動態感，搭配 far outpacing 非常自然。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "conceal",
+          "lemma": "conceal",
+          "pos": "v.",
+          "zh": "掩蓋；隱藏（問題或真相）",
+          "collocation": "conceal a blunt constraint",
+          "casual_alt": "hide",
+          "reason_badge": "正式評論替換 hide",
+          "grammar_node_id": null,
+          "why_used_zh": "中文「掩蓋背後的問題」用 hide 略嫌平淡，在雅思閱讀與評論裡常見 conceal，語氣更客觀正式，特別適合搭配數字、表面現象當主詞（numbers conceal a flaw）。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "clearance",
+          "lemma": "clearance",
+          "pos": "n.",
+          "zh": "淨空距離；通行所需的空間餘裕",
+          "collocation": "remove usable clearance",
+          "casual_alt": "room to pass through",
+          "reason_badge": "工程與交通精準名詞",
+          "grammar_node_id": null,
+          "why_used_zh": "台灣人講「車子過不去的空間」常直譯成 empty space，但工程與交通語境一律用 clearance（淨空、車身與障礙物間的餘裕），搭飛機或地下室限高牌也常看到這個字。",
+          "roles": [
+            "blocker",
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "inevitably",
+          "lemma": "inevitably",
+          "pos": "adv.",
+          "zh": "不可避免地；勢必",
+          "collocation": "inevitably removes clearance",
+          "casual_alt": "is bound to",
+          "reason_badge": "論說文因果強化副詞",
+          "grammar_node_id": null,
+          "why_used_zh": "表達「只要做 A 就一定會導致 B」時，用 inevitably 比 certainly 更能強調「結構上躲不掉的必然代價」，非常適合分析零和取捨。",
+          "roles": [
+            "glossary",
+            "curated"
+          ]
+        },
+        {
+          "expr": "A row of heavy granite planters bolted along the former loading strip was meant to",
+          "lemma": "row",
+          "pos": "phr.",
+          "zh": "鎖在舊卸貨帶上的一排沉重花崗岩花台原本是為了……",
+          "collocation": "a row of + plural noun + singular verb",
+          "casual_alt": "heavy stone planters were supposed to",
+          "reason_badge": "G10 長主詞一致經典考點",
+          "grammar_node_id": "G10",
+          "why_used_zh": "核心主詞是單數 A row，後面串了 of planters 與 bolted along... 兩層修飾，很容易眼花配成 were；先鎖定介系詞 of 前面的真正主詞，動詞就穩穩用 was。",
+          "roles": [
+            "curated"
+          ]
+        },
+        {
+          "expr": "wiped out",
+          "lemma": "wipe out",
+          "pos": "phr. v.",
+          "zh": "耗盡；徹底清空（預算／成果）",
+          "collocation": "wipe out funding for",
+          "casual_alt": "used up all the money for",
+          "reason_badge": "評論常見高張力片語動詞",
+          "grammar_node_id": null,
+          "why_used_zh": "中文「把經費全燒光」若直譯成 spent all the money 太溫和；wipe out 帶出「原本好好的預算被一次清零」的衝擊感，新聞報導財務損失與災害都極常用。",
+          "roles": [
+            "collocation",
+            "curated"
+          ]
+        }
+      ],
+      "read_to_speak_prompt_zh": "如果有人稱讚城市人行道越寬越好，你會怎麼從「空間取捨」的角度回應，提醒大家要考慮貨運跟消防車？",
+      "read_to_speak_starter": "I love walkable streets too, though [空間上的現實限制] means cities have to [必須提前決定的取捨].",
+      "read_to_speak_anti_literal_zh": "別把「兩邊不能兼得」直譯成 cannot have both sides good！英文直接說 it's a trade-off 或 you can't widen sidewalks without taking space from somewhere else，自然又精準。",
+      "read_to_speak_models": {
+        "casual": {
+          "en": "Wider sidewalks feel great, sure. Just don't forget delivery vans and fire trucks still need room to turn.",
+          "moves": [
+            "先表認同",
+            "點出盲點"
+          ]
+        },
+        "exam": {
+          "en": "Although expanding pedestrian zones clearly cuts private car traffic, fixed street widths create an unavoidable trade-off. If planners install permanent obstacles without preserving usable clearance for delivery and emergency vehicles, costly redesigns can wipe out funding for other essential upgrades.",
+          "used_collocations": [
+            "usable clearance",
+            "wipe out funding"
+          ],
+          "moves": [
+            "讓步",
+            "幾何限制",
+            "代價與後果"
+          ]
+        }
+      },
+      "questions": [
+        {
+          "q_id": "Q1",
+          "type": "TFNG",
+          "question": "Private cars currently make up more than one-fifth of journeys inside Paris.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "evidence_p_id": "p1",
+          "evidence_sentence_idx": 2,
+          "evidence_quote": "private vehicles now account for just 4.3 percent of intracity journeys",
+          "logic_explanation_zh": "第一段明寫私家車僅佔市內行程的 4.3%，遠低於題幹所說的「超過五分之一（20%）」，與原文矛盾，選 FALSE。"
+        },
+        {
+          "q_id": "Q2",
+          "type": "TFNG",
+          "question": "Local bakery owners were formally consulted before the granite planters were bolted into the loading strip.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "evidence_p_id": "p3",
+          "evidence_sentence_idx": 9,
+          "evidence_quote": "Within three weeks, morning bakery trucks blocked the single remaining bus lane",
+          "logic_explanation_zh": "第三段只提到麵包貨車在三週內堵住公車道，完全沒說明事前是否有正式諮詢麵包店老闆，屬未提及資訊，選 NOT GIVEN。"
+        },
+        {
+          "q_id": "Q3",
+          "type": "MC",
+          "question": "What indirect cost did the failed outer-district plaza trial trigger?",
+          "options": [
+            "It forced the borough to cancel upgrades planned for two nearby school-zone crossings.",
+            "It doubled daily bus fares along the corridor.",
+            "It led Paris to reverse its citywide bike-lane expansion.",
+            "It caused emergency crews to relocate their nearest fire station."
+          ],
+          "answerIndex": 0,
+          "evidence_p_id": "p4",
+          "evidence_sentence_idx": 11,
+          "evidence_quote": "and wiped out funding for two quieter school-zone crossings nearby.",
+          "logic_explanation_zh": "末段點出拆除花台與重鋪石板吃掉預算，連帶燒光附近兩處學區路口的改造經費，對應選項 A。"
+        }
+      ],
+      "xray_sentences": [
+        {
+          "p_id": "p1",
+          "sentence_idx": 1,
+          "grammar_tag": "#G10長主詞一致",
+          "formula": "The share of + plural noun + singular verb (has climbed)",
+          "core_trunk_en": "The share has climbed ten percentage points",
+          "core_trunk_zh": "該比例攀升了十個百分點",
+          "sentence_evolution": {
+            "basic_version": "More people walk in Paris now. It is higher than Barcelona and Tokyo.",
+            "mid_version": "The share of trips made on foot has climbed ten percentage points, passing Barcelona and Tokyo.",
+            "upgrade_steps_zh": [
+              "① 改以抽象名詞 The share of trips made on foot 當主詞，動詞精準鎖定單數 has climbed。",
+              "② 用現在分詞 edging past 與 far outpacing 串接三座城市的具體百分比，節奏俐落不重複。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "The share of trips made on foot",
+              "zh": "步行出行的比例",
+              "role": "core"
+            },
+            {
+              "en": "has climbed ten percentage points in recent years,",
+              "zh": "近年攀升了十個百分點，",
+              "role": "core"
+            },
+            {
+              "en": "edging past compact Barcelona at 55 percent",
+              "zh": "微幅超越緊湊的巴塞隆納（55%）",
+              "role": "modifier"
+            },
+            {
+              "en": "and far outpacing Amsterdam at 30 percent and central Tokyo at 24 percent.",
+              "zh": "並遠超阿姆斯特丹（30%）與東京都心（24%）。",
+              "role": "modifier"
+            }
+          ],
+          "why_used_zh": "把四座城市的數據壓進單一比較句，先給出升幅（ten percentage points），再用 edging past（微幅超車）跟 far outpacing（大幅甩開）分出差距層次。",
+          "anti_literal_tip_zh": "台灣人看到複數名詞 trips 常反射寫成 have climbed；記得介系詞 of 後面只是修飾語，真正主詞是單數 The share，動詞一定要用單數 has。",
+          "grammar_tip_zh": "percentage points（百分點）與 percent（百分比）不同，比例從 45% 升到 55% 是上升 10 percentage points。",
+          "portable_examples": [
+            {
+              "scene": "商業",
+              "en": "The proportion of orders placed on mobile devices has risen twelve percentage points since last year.",
+              "zh": "透過手機下單的比例自去年以來上升了十二個百分點。"
+            }
+          ]
+        },
+        {
+          "p_id": "p3",
+          "sentence_idx": 8,
+          "grammar_tag": "#G10長主詞一致",
+          "formula": "A row of + plural noun + past-participle modifier + singular verb (was)",
+          "core_trunk_en": "A row of heavy granite planters was meant to stop vans",
+          "core_trunk_zh": "一排沉重花崗岩花台原本是為了阻止廂型車",
+          "sentence_evolution": {
+            "basic_version": "They put granite planters on the loading strip. The planters stopped vans.",
+            "mid_version": "A row of granite planters bolted along the strip was meant to stop vans.",
+            "upgrade_steps_zh": [
+              "① 以 A row of planters 為核心主詞，並用過去分詞 bolted along... 精簡地點與固定方式。",
+              "② 用 was meant to 取代原本的實際結果，預先埋下「原本想這樣、結果卻搞砸」的伏筆。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "A row of heavy granite planters",
+              "zh": "一排沉重的花崗岩花台",
+              "role": "core"
+            },
+            {
+              "en": "bolted along the former loading strip",
+              "zh": "鎖在舊卸貨帶上的",
+              "role": "modifier"
+            },
+            {
+              "en": "was meant to stop vans from parking on the new flagstones.",
+              "zh": "原本是為了阻止廂型車停在新石板上。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "was meant to（原本用意是……）是評論中極好用的轉折信號，暗示下一句就要揭穿設計初衷如何踢到鐵板。",
+          "anti_literal_tip_zh": "中文「原本打算用來阻止」常翻成 originally wanted to stop，但花台沒有意志不能當 want 的主詞；英文用 be meant to 就能自然以物為主詞交代設計意圖。",
+          "grammar_tip_zh": "A row of + 複數名詞，核心是單數「一排（row）」，因此配單數動詞 was。",
+          "portable_examples": [
+            {
+              "scene": "職場",
+              "en": "A checklist of twelve approval steps attached to the form was meant to prevent billing mistakes.",
+              "zh": "附在表單上的十二道審核清單原本是為了防止帳務出錯。"
+            }
+          ]
+        },
+        {
+          "p_id": "p4",
+          "sentence_idx": 11,
+          "grammar_tag": "#G10長主詞一致",
+          "formula": "The combination of A and B + verb + object + complement",
+          "core_trunk_en": "The combination left the square uglier and wiped out funding",
+          "core_trunk_zh": "這種組合讓廣場更難看並燒光了經費",
+          "sentence_evolution": {
+            "basic_version": "Rushed deadlines and fixed blocks made the square ugly. They also used up the money.",
+            "mid_version": "The combination of rushed deadlines and fixed blocks left the square uglier and used up the money.",
+            "upgrade_steps_zh": [
+              "① 用 The combination of A and B 把兩個原因打包成單一抽象主詞，句構立刻升級為雅思論說文語氣。",
+              "② 動詞改用 left the square uglier 與 wiped out funding，把結果的狼狽與代價一次定調。"
+            ]
+          },
+          "chunks": [
+            {
+              "en": "The combination of rushed political deadlines and unmovable street furniture",
+              "zh": "倉促政治死線與搬不動的街道設施加在一起",
+              "role": "core"
+            },
+            {
+              "en": "left the square uglier than before",
+              "zh": "讓廣場比改造前更難看",
+              "role": "core"
+            },
+            {
+              "en": "and wiped out funding for two quieter school-zone crossings nearby.",
+              "zh": "還連帶燒光附近兩處學區路口的改造經費。",
+              "role": "core"
+            }
+          ],
+          "why_used_zh": "收尾前不責怪單一單位，而是用 The combination of A and B 冷靜點出「雙重失策疊加」才是真兇。",
+          "anti_literal_tip_zh": "注意 The combination of A and B 在現在式時配單數動詞（leaves / wipes），別因為看到 and 就直覺用複數；本句雖為過去式，但結構概念一致。",
+          "grammar_tip_zh": "leave + 受詞 + 形容詞比較級（uglier）表示「事後留下……的狀態」，比 make 更具「結果已造成」的畫面感。",
+          "portable_examples": [
+            {
+              "scene": "日常",
+              "en": "The combination of wet leaves and worn tires makes that downhill bend surprisingly slick.",
+              "zh": "濕落葉加上磨平的輪胎，讓那個下坡彎道意外地滑。"
+            }
+          ]
+        }
+      ],
+      "recall_drills": [
+        {
+          "r_id": "R1",
+          "sentence_idx": 1,
+          "prompt_zh": "近年巴黎的步行出行比例上升了十個百分點，微幅領先巴塞隆納的 55%，更遠高於阿姆斯特丹的 30% 與東京都心的 24%。",
+          "scaffold_en": "___ made on foot ___ ten percentage points in recent years, ___ compact Barcelona at 55 percent and far outpacing Amsterdam at 30 percent and central Tokyo at 24 percent.",
+          "answer_en": "The share of trips made on foot has climbed ten percentage points in recent years, edging past compact Barcelona at 55 percent and far outpacing Amsterdam at 30 percent and central Tokyo at 24 percent.",
+          "key_chunks": [
+            "The share of trips",
+            "has climbed",
+            "edging past"
+          ],
+          "grammar_id": "G10",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R2",
+          "sentence_idx": 8,
+          "prompt_zh": "沿著舊卸貨帶鎖死的一排沉重花崗岩花台，原本打算防止貨車開上新鋪石板。",
+          "scaffold_en": "___ heavy granite planters bolted along the former loading strip ___ stop vans from ___.",
+          "answer_en": "A row of heavy granite planters bolted along the former loading strip was meant to stop vans from parking on the new flagstones.",
+          "key_chunks": [
+            "A row of",
+            "was meant to",
+            "parking on the new flagstones"
+          ],
+          "grammar_id": "G10",
+          "source": "bank",
+          "e_ref": null
+        },
+        {
+          "r_id": "R3",
+          "sentence_idx": 4,
+          "prompt_zh": "十九世紀就定型的兩側建築立面之間，街廓總寬度一公分也變不出來。",
+          "scaffold_en": null,
+          "answer_en": "Between building facades laid out in the nineteenth century, the total width of a street corridor remains fixed to the centimeter.",
+          "key_chunks": [
+            "the total width",
+            "remains fixed",
+            "to the centimeter"
+          ],
+          "grammar_id": "G10",
+          "source": "bank",
+          "e_ref": null
+        }
+      ],
+      "paragraphs": [
+        {
+          "p_id": "p1",
+          "text": "Recent transport figures from Paris have turned the densely populated French capital into a closely watched showcase for pedestrian urban planning. The share of trips made on foot has climbed ten percentage points in recent years, edging past compact Barcelona at 55 percent and far outpacing Amsterdam at 30 percent and central Tokyo at 24 percent. With 72 percent of households owning no car and cycle lanes expanding sixfold, private vehicles now account for just 4.3 percent of intracity journeys, while overall motor traffic has fallen 40 percent over the past decade and 60 percent since 2002.",
+          "zh": "巴黎最新公布的交通數據，讓這座人口稠密的法國首都成了備受矚目的步行城市規劃典範。近年巴黎的步行出行比例上升了十個百分點，微幅領先巴塞隆納的 55%，更遠高於阿姆斯特丹的 30% 與東京都心的 24%。在 72% 家庭不擁車的背景下，私家車如今只佔市內行程的 4.3%，整體車流量比十年前少了四成、比 2002 年大減六成。"
+        },
+        {
+          "p_id": "p2",
+          "text": "Yet those glowing headline numbers drawn from a city packing 2.1 million residents into historic quarters conceal a blunt geometric constraint that every dense metropolis eventually hits. Between building facades laid out in the nineteenth century, the total width of a street corridor remains fixed to the centimeter. Expanding sidewalks, planting shade trees, and carving out protected bike lanes along narrow historic avenues inevitably removes clearance from delivery bays, refuse trucks, and fire-ladder turning zones. In other words, street redesign is rarely a win-win upgrade; giving permanent room to pedestrians means taking usable clearance away from logistics and emergency access.",
+          "zh": "不過，亮眼數據背後藏著一個每座高密度城市終究躲不掉的空間硬限制。十九世紀就定型的兩側建築立面之間，街廓總寬度一公分也變不出來。拓寬人行道、種行道樹又劃設獨立單車道，勢必直接吃掉卸貨區、垃圾車與消防雲梯車的轉彎淨空。換句話說，街道改造很少能兩全其美——把空間永久留給行人，就註定得從物流與救災通道裡扣。"
+        },
+        {
+          "p_id": "p3",
+          "text": "Nowhere is that zero-sum choice clearer than in a recent outer-district plaza trial that planners hurried to finish before summer tourism peaked. A row of heavy granite planters bolted along the former loading strip was meant to stop vans from parking on the new flagstones. Within three weeks, morning bakery trucks blocked the single remaining bus lane, and a ladder truck conducting a routine drill could not clear the corner turn without scraping a planter.",
+          "zh": "最近一處外圍區廣場的試辦案，最赤裸地揭露了這種零和取捨——當時規劃團隊趕在夏季觀光旺季前搶著完工。沿著舊卸貨帶鎖死的一排沉重花崗岩花台，原本打算防止貨車開上新鋪石板。不到三個禮拜，清晨送貨的麵包車就卡死僅存的公車道，連例行演練的消防雲梯車不擦撞花台都轉不過去。"
+        },
+        {
+          "p_id": "p4",
+          "text": "By month eight, after repeated complaints from transit operators, the borough had spent nearly a quarter of its annual street-maintenance budget ripping out the bolted stone blocks and relaying cracked paving slabs along the corner. The combination of rushed political deadlines and unmovable street furniture left the square uglier than before and wiped out funding for two quieter school-zone crossings nearby. Walkable cities work over the long haul only when engineers and councilors choose openly which service vehicles lose curb access before the concrete ever dries.",
+          "zh": "撐到第八個月，該區公所被迫砸下近四分之一年度道路維護預算，把鎖死的花台整排撬掉、重鋪壓裂的石板。倉促的政治死線加上搬不動的固定花台，不只讓廣場比改造前更凌亂，還連帶吃掉了附近兩處學區通學路口的改造經費。步行城市想走得通，工程團隊就得在灌漿前攤開來決定要犧牲哪些車的通行權。"
+        }
+      ],
+      "word_count": 358,
+      "vocab_glossary": [
+        {
+          "t": "outpacing",
+          "l": "outpace",
+          "pos": "v.",
+          "zh": "超越；增速或表現遠勝過",
+          "hl": 1
+        },
+        {
+          "t": "conceal",
+          "l": "conceal",
+          "pos": "v.",
+          "zh": "掩蓋；隱藏（問題或真相）",
+          "hl": 1
+        },
+        {
+          "t": "clearance",
+          "l": "clearance",
+          "pos": "n.",
+          "zh": "淨空距離；通行所需的空間餘裕",
+          "hl": 1
+        },
+        {
+          "t": "inevitably",
+          "l": "inevitably",
+          "pos": "adv.",
+          "zh": "不可避免地；勢必",
+          "hl": 1
+        }
+      ],
+      "schemaVersion": 2
+    },
+    "hist_grammar_drills_pack_2027-01-02": [
+      {
+        "grammar_id": "G05",
+        "logic_zh": "英文關係子句採「先主幹、後補充」邏輯：先說出人或物，再以 who / which / that 緊貼名詞往後修飾，避免像中文把一整串形容詞全塞在名詞前面。",
+        "mnemonic_zh": "先丟主角再掛關代，動詞緊盯先行詞",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 0,
+            "sentence_idx": 2
+          },
+          {
+            "module": "drama",
+            "index": 0,
+            "sentence_idx": 3
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The physiotherapist met two clients which wanted to drop five kilograms before March.",
+            "error_span": "which wanted",
+            "correct_en": "The physiotherapist met two clients who wanted to drop five kilograms before March.",
+            "why_zh": "先行詞 clients 是「人」，關係代名詞不能用 which，應改為 who 或 that，這是中文沒有人／物關代區分造成的常見盲點。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "The clinic replaced the digital scale ___ used to sit right beside the front desk.",
+            "options": [
+              "who",
+              "that",
+              "where",
+              "what"
+            ],
+            "answerIndex": 1,
+            "why_zh": "空格在子句中當主詞（後接動詞 used to sit）且先行詞 scale 是物，須用主格關係代名詞 that 或 which；where 是副詞不能當主詞。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "We interviewed a retired teacher. He wrote the winning essay by hand.",
+            "target_pattern": "用 who 合併為單一關係子句",
+            "answer_en": "We interviewed a retired teacher who wrote the winning essay by hand.",
+            "why_zh": "把重複主詞 He 換成 who 緊接在 a retired teacher 後面，就能省去斷句感、符合英文後位修飾習慣。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G10",
+        "logic_zh": "英文主詞若夾帶介系詞片語或分詞修飾，動詞只聽「核心主詞」指揮，絕不被最靠近動詞的名詞帶偏；先劃掉 of / between 等修飾語最保險。",
+        "mnemonic_zh": "劃掉介系詞尾巴，只看主角定單複",
+        "linked_refs": [
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "reading",
+            "index": 1,
+            "sentence_idx": 8
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "The share of daily commuters riding bicycles to work have climbed sharply since 2020.",
+            "error_span": "have climbed",
+            "correct_en": "The share of daily commuters riding bicycles to work has climbed sharply since 2020.",
+            "why_zh": "真正主詞是單數 The share，of daily commuters... 只是修飾語，受鄰近複數名詞干擾誤用 have 是最常見的主動一致陷阱。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "A row of heavy stone planters along the corner curb ___ delivery vans from turning cleanly.",
+            "options": [
+              "block",
+              "blocking",
+              "blocks",
+              "were blocking"
+            ],
+            "answerIndex": 2,
+            "why_zh": "核心主詞為單數名詞 A row（一整排），而非複數 planters，現在式動詞須加 s 選 blocks。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "Rushed deadlines and fixed street blocks make the plaza harder to maintain.",
+            "target_pattern": "以 The combination of ... 為單數主詞改寫",
+            "answer_en": "The combination of rushed deadlines and fixed street blocks makes the plaza harder to maintain.",
+            "why_zh": "改成 The combination of A and B 後，核心主詞變成單數 combination，動詞必須同步調整為單數 makes。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G19",
+        "logic_zh": "非真實假設靠「時態往後退一格」告訴聽者這件事沒發生：與過去事實相反用 had + p.p.，若影響延伸到現在則主句改用 would + V / would be V-ing。",
+        "mnemonic_zh": "過去遺憾退成 had，現在後果配 would",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 0,
+            "sentence_idx": 0
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "I wish our legal team flagged that billing clause before we signed the contract last autumn.",
+            "error_span": "flagged",
+            "correct_en": "I wish our legal team had flagged that billing clause before we signed the contract last autumn.",
+            "why_zh": "last autumn 明指對「過去」的遺憾，I wish 後面必須退一格用過去完成式 had flagged，單用過去式 flagged 只表對現在的願望。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "If the vendor ___ the guest-viewer fee clearly, we would not be disputing the invoice today.",
+            "options": [
+              "explains",
+              "explained",
+              "would explain",
+              "had explained"
+            ],
+            "answerIndex": 3,
+            "why_zh": "過去沒說清楚（had explained）造成今天還在爭執（would not be disputing today），屬混合假設語氣，條件句必用過去完成式。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "We didn't check the account tier, so we locked out the London office.",
+            "target_pattern": "用 If we had ... 改寫為與過去事實相反假設句",
+            "answer_en": "If we had checked the account tier, we wouldn't have locked out the London office.",
+            "why_zh": "把過去事實翻轉為假設：條件句用 had checked，結果句用 wouldn't have locked out，完整呈現悔恨與因果。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      },
+      {
+        "grammar_id": "G25",
+        "logic_zh": "用過去式動詞（told / reported / mentioned）轉述他人說法時，子句動詞通常跟著往後退一格，標示這是「對方當時的說法」而非說話者當下背書。",
+        "mnemonic_zh": "主句過去轉述話，子句時態退一格",
+        "linked_refs": [
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 1
+          },
+          {
+            "module": "listening",
+            "index": 1,
+            "sentence_idx": 2
+          }
+        ],
+        "items": [
+          {
+            "type": "fix",
+            "wrong_en": "Liam mentioned during his last visit that he is going to cut back on midnight calls.",
+            "error_span": "is going to",
+            "correct_en": "Liam mentioned during his last visit that he was going to cut back on midnight calls.",
+            "why_zh": "主句 mentioned 與 last visit 皆為過去時間點，轉述當時的計畫須配合時態一致改為 was going to。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "choose",
+            "stem_en": "The Arizona researchers reported that frequent daytime napping ___ linked to larger white matter lesions.",
+            "options": [
+              "was",
+              "will be",
+              "has",
+              "were"
+            ],
+            "answerIndex": 0,
+            "why_zh": "主句 reported 為過去式，主詞 frequent daytime napping 為動名詞單數，因此間接引語子句配過去單數動詞 was。",
+            "source": "bank",
+            "e_ref": null
+          },
+          {
+            "type": "rewrite",
+            "source_en": "My brother said, \"Long naps wipe out weekday sleep debt.\"",
+            "target_pattern": "改寫為間接引語（My brother told me that ...）",
+            "answer_en": "My brother told me that long naps wiped out weekday sleep debt.",
+            "why_zh": "拿掉引號改由 told me that 引導，原本現在式 wipe out 隨主句過去式退一格成 wiped out。",
+            "source": "bank",
+            "e_ref": null
+          }
+        ]
+      }
+    ]
+  }
+}

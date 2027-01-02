@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 2,
+  "kind": "speaking",
+  "isWeekend": true,
+  "date": "2027-01-02",
+  "title": "週末長篇聽說實戰講義",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本回週末聽說聚焦 TOEIC Part 3 三幕連續對話〈Curbside Countdown in Melbourne〉（澳洲口音 Maya／Mateo × 加拿大口音 Sienna）：拆解臨時改航廈、錯過登機門與超重行李費的交涉流程，演練 G23 進階關係詞（which means / in which case / whereby）與高情商退讓說法。",
+  "topWeapons": [
+    {
+      "label": "連鎖後果推演 (G23)",
+      "content": "Your airline rebooked you onto its budget partner, <mark>which means</mark> you're flying out of Terminal 4.",
+      "tip": "逗號加 which 指代前面整件事，一口氣把突發異動與實際後果接成流暢長句。"
+    },
+    {
+      "label": "制度條件承接 (G23)",
+      "content": "Normally, I have to charge the rebooking difference—<mark>in which case</mark> my supervisor reviews any waiver.",
+      "tip": "職場或櫃檯交涉說明「若觸發前述條件，就會進入哪套程序」時，用 in which case 俐落交代規則。"
+    },
+    {
+      "label": "條款門檻說明 (G23)",
+      "content": "We have a policy <mark>whereby</mark> we only issue vouchers when a carrier change pushes you past three hours.",
+      "tip": "policy / rule / system 後接 whereby，用來精準說明「該制度如何運作或何時核發補償」。"
+    }
+  ],
+  "dailyRoute": "週末 35 分鐘聽說線：PART 01 先練 3 組 G23 危機交涉骨架 → PART 02 跟讀 8 段澳／加口音現場對戲 → PART 03 演練表達升級與 2 張獨白任務卡 → PART 04 追問接招與附錄 9 題聽力實測。",
+  "strategyFocus": {
+    "cardId": "T-P34-01",
+    "title": "跨段追訊與轉折減免定位（Transfer & Exception Tracking）",
+    "coreRule": "TOEIC Part 3 連續三組對話常先拋出「標準規定與罰金」（如 80 澳幣罰單、90 澳幣行李費），再由 though / since 帶出例外減免；聽時先記金額歸屬，再鎖定最後定案的自付項目。",
+    "timeBudgetSec": 450
+  },
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "suss out",
+        "soundHint": "/sʌs aʊt/ (AU)",
+        "explanation": "澳洲 en-AU 發音把 out 的母音拉得偏扁亮，suss 尾音 /s/ 直接黏進 out，連起來聽像 su-sout。",
+        "example": "Let me suss out that alert on your phone."
+      },
+      {
+        "name": "grab a bite",
+        "soundHint": "/ɡræb ə baɪt/ (CA)",
+        "explanation": "加拿大 en-CA 口語中 grab 的 /b/ 輕滑連到弱讀 /ə/，尾音 bite 的 /t/ 喉塞收住不爆破，整組節奏明快。",
+        "example": "At least I've got time to grab a bite before boarding."
+      }
+    ]
+  },
+  "patternLab": [
+    {
+      "tag": "連鎖後果推演 (G23)",
+      "name": "..., which means (that) + 後果子句",
+      "whenToUse": "突發狀況發生時，想立刻向對方點出「這代表我們接下來必須怎麼辦」。",
+      "formula": "突發事實完整句, which means + S + V",
+      "logic": "逗號後的 which 指代「前面整件事」，動詞固定用單數 means，避免重複主詞或硬塞兩句短句。",
+      "avoid": "✗ Your airline switched terminals, that means we must drive further. → ✓ Your airline switched terminals, which means we must drive further.（非限定關係子句修飾整句時，逗號後不可用 that，必須用 which）",
+      "soundTip": "逗號處微停半拍，弱讀 which，把重音壓在 **MEANS** 與後面的關鍵名詞（如 **TERMINAL FOUR**）。",
+      "survival": "Our flight moved, which means we need Terminal 4.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "The last express train just left, <mark>which means</mark> we'll have to share a cab home.",
+          "zh": "末班快車剛開走，這代表我們得共乘計程車回家了。"
+        },
+        {
+          "scene": "職場",
+          "en": "The supplier delayed shipment by two days, <mark>which means</mark> our launch window shifts to Friday.",
+          "zh": "供應商延後出貨兩天，這代表我們的上線窗口要挪到週五。"
+        },
+        {
+          "scene": "考試",
+          "en": "Coastal ferries stop running during high winds, <mark>which means</mark> travelers should build buffer time into their itineraries.",
+          "zh": "海岸渡輪強風期間會停駛，這代表旅客行程應預留緩衝時間。"
+        }
+      ]
+    },
+    {
+      "tag": "制度條件承接 (G23)",
+      "name": "..., in which case + 後續程序",
+      "whenToUse": "說明規則、風險預案或危機處理流程，承接「萬一發生上述情況，就會如何處理」。",
+      "formula": "前提／假設條件句—in which case + S + V",
+      "logic": "in which case 等於「and in that case」，把條件與對應程序接成一句高凝聚力句子，語氣冷靜專業。",
+      "avoid": "✗ If you miss boarding, in that case my supervisor reviews the waiver. → ✓ If you miss boarding, I have to charge the difference, in which case my supervisor reviews any waiver.（逗號不能直接接獨立子句 in that case，須改用關係詞 in which case 連接）",
+      "soundTip": "in which 輕快連讀成 /ɪn wɪtʃ/，重音落在 **CASE** 與後面的 **SUPERVISOR**。",
+      "survival": "You may miss boarding, in which case fees apply.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "The café might close early for a private event, <mark>in which case</mark> we can meet at the bakery next door.",
+          "zh": "那家咖啡廳可能因包場提早打烊，如果是那樣我們就改約隔壁烘焙坊。"
+        },
+        {
+          "scene": "職場",
+          "en": "The client may ask for a revised quote, <mark>in which case</mark> finance must sign off before noon.",
+          "zh": "客戶可能會要求新版報價，在這種情況下財務部門須在中午前簽核。"
+        },
+        {
+          "scene": "考試",
+          "en": "A carrier may consolidate underbooked flights, <mark>in which case</mark> affected passengers are entitled to free rebooking.",
+          "zh": "航空公司可能併班載客率不足的航班，在此情況下受影響旅客有權免費改簽。"
+        }
+      ]
+    },
+    {
+      "tag": "條款門檻說明 (G23)",
+      "name": "a policy / system whereby + 運作規則",
+      "whenToUse": "在客服櫃檯、職場簡報或雅思口說 Part 3 解釋公司規定、補償機制或公共制度的觸發條件。",
+      "formula": "名詞（policy / rule / scheme / process）+ whereby + 完整子句",
+      "logic": "whereby 意為「藉由該制度／依該規定」，後面必須接「主詞＋動詞」完整子句，比口語重複說 where / that 更精準正式。",
+      "avoid": "✗ We have a policy whereby issuing vouchers after three hours. → ✓ We have a policy whereby we only issue vouchers after three hours.（whereby 是關係副詞，後面必須接完整主詞與動詞，不可直接接 V-ing）",
+      "soundTip": "policy 的重音在第一音節 **PO**-licy，**WHEREBY** 第二音節微抬，接著平穩帶出條件句。",
+      "survival": "We have a policy whereby delays earn meal vouchers.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "My gym introduced a rule <mark>whereby</mark> members who cancel within two hours lose their class credit.",
+          "zh": "我的健身房新訂了一條規定，兩小時內臨時取消的會員會扣掉堂數。"
+        },
+        {
+          "scene": "職場",
+          "en": "Our department follows a review process <mark>whereby</mark> two engineers inspect every security patch before release.",
+          "zh": "我們部門採用一套審查流程，每個資安修補釋出前須經兩位工程師檢視。"
+        },
+        {
+          "scene": "考試",
+          "en": "Several airports operate a scheme <mark>whereby</mark> transit passengers with long delays receive automated meal credits.",
+          "zh": "多座機場推行一項機制，讓長時延誤的轉機旅客自動獲得餐飲抵用金。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "LL1",
+      "kind": "listening",
+      "track": "長篇精聽",
+      "level": "B2",
+      "shortTitle": "墨爾本機場改航廈交涉",
+      "title": "Curbside Countdown in Melbourne: A Budget-Flight Transfer Squeeze",
+      "setting": "墨爾本機場第一航廈路邊下車區 → 第四航廈廉航服務櫃檯（TOEIC Part 3 三幕連續對話）",
+      "speakers": [
+        {
+          "name": "Maya",
+          "role": "Melbourne Taxi Driver (52)",
+          "accent": "en-AU"
+        },
+        {
+          "name": "Sienna",
+          "role": "Retired First-Time Solo Traveler (68)",
+          "accent": "en-CA"
+        },
+        {
+          "name": "Mateo",
+          "role": "Airline Ground Coordinator (36)",
+          "accent": "en-AU"
+        }
+      ],
+      "lines": [
+        {
+          "segId": "s1",
+          "speaker": "Maya",
+          "en": "Alright, we're pulling up to Terminal 1 now—hang on, let me suss out that alert on your phone before I pop the boot. Wait a second. Your airline rebooked you onto its budget partner to Hobart, which means you're actually flying out of Terminal 4 down the far end. The airport marshals here fine drivers eighty bucks if we sit at the kerb more than two minutes, so we can't unpack here.",
+          "zh": "好，我們現在靠向第一航廈——等一下，我開後車廂前先幫你瞄一眼你手機剛跳的通知。等等，你原本的航空把你改簽到飛荷巴特的廉航合作業者了，所以你其實得去最尾端的第四航廈搭機。機場交管只要看到計程車在路邊停超過兩分鐘就開八十澳幣罰單，我們不能在這裡卸行李。",
+          "phonetic": "suss out /sʌs aʊt/ (AU) ｜ pop the boot /pɒp ðə buːt/ (AU) ｜ kerb /kɜːb/ (AU)",
+          "tutorPoint": "Maya 用澳式口語 suss out（瞄清楚）與 pop the boot（開後車廂）展現老練司機的俐落；再用 , which means 立刻把「改簽」推演到「得去第四航廈」的現場後果。",
+          "avoid": "✗ Your airline rebooked you, that means you fly from Terminal 4. → ✓ Your airline rebooked you, which means you're actually flying out of Terminal 4.（逗號後接非限定關係子句指代整件事須用 which，不可用 that）",
+          "toneNote": "語氣急促但熱心，重音壓在 **WAIT A SECOND**、**TERMINAL FOUR** 與 **EIGHTY BUCKS**。"
+        },
+        {
+          "segId": "s2",
+          "speaker": "Sienna",
+          "en": "Oh dear, I'm so sorry for the muddle—it's my first trip abroad on my own, and the email saying they'd switched terminals only landed while we were on the freeway. Could you possibly loop around to Terminal 4? Hang tight while I grab my coat, and I'll happily cover the extra loop on the meter so you don't get a ticket.",
+          "zh": "天哪，真抱歉搞成一團亂——這是我第一次自己出國，他們通知改航廈的信剛才上高速公路時才寄到。能不能麻煩你繞去第四航廈？稍等我抓一下外套，多繞一圈跳表的錢我都很樂意付，別讓你吃罰單。",
+          "phonetic": "muddle /ˈmʌdəl/ (CA) ｜ loop around /luːp əˈraʊnd/ (CA) ｜ hang tight /hæŋ taɪt/ (CA)",
+          "tutorPoint": "Sienna 先致歉再主動表態 I'll happily cover the extra loop，這是高情商求助範本：先替對方著想（不害司機吃罰單），請求繞道就更容易被接受。",
+          "avoid": "✗ I'm sorry for the muddle, could you loop around? → ✓ I'm so sorry for the muddle. Could you possibly loop around to Terminal 4?（兩句獨立子句不可只用逗號黏連，且請求用 Could you possibly 更得體）",
+          "toneNote": "語調客氣略帶慌張，在 **SO SORRY**、**ONLY LANDED** 與 **HAPPILY COVER** 放柔加重。"
+        },
+        {
+          "segId": "s3",
+          "speaker": "Maya",
+          "en": "No worries on the fare, love, I'll swing around right now—though the Terminal 4 lane is bumper-to-bumper because two regional carriers shifted schedules this morning. Once we get there, I'll have to drop your rolling suitcase and tote straight onto the kerb and roll off fast before the marshal waves his tablet at me.",
+          "zh": "車資小事啦，我馬上繞過去——不過第四航廈車道現在塞得動彈不得，因為今早有兩家區域航空同時改班表。一開過去我就得把你的登機箱跟手提袋直接放上人行道馬上開走，免得交管拿平板朝我開單。",
+          "phonetic": "No worries /noʊ ˈwʌriz/ (AU) ｜ bumper-to-bumper /ˈbʌmpə tə ˈbʌmpə/ (AU) ｜ roll off /roʊl ɒf/ (AU)",
+          "tutorPoint": "No worries, love 是典型澳洲親切口吻；接著用 though 立刻打預防針（第四航廈車道大塞車、放下行李就得開走），這也是 Q3 正解落點。",
+          "avoid": "✗ Once we will get there, I'll drop your suitcase. → ✓ Once we get there, I'll have to drop your rolling suitcase.（時間副詞子句 once 引導未來動作時，用現在簡單式取代 will）",
+          "toneNote": "前句輕鬆爽快，唸到 **BUMPER-TO-BUMPER** 與 **ROLL OFF FAST** 時節奏加快。"
+        },
+        {
+          "segId": "s4",
+          "speaker": "Mateo",
+          "en": "Good morning—I'm Mateo. I can see you're booked on the 10:15 to Hobart, whose boarding gate actually closed four minutes ago, and operations have already finalised the manifest, so I can't get them to reopen it. On top of that, your rolling carry-on weighs eleven kilos, whereas our partner aircraft caps cabin bags at seven.",
+          "zh": "早安，我是 Mateo。我看您訂的是 10:15 飛荷巴特的班機，但登機門四分鐘前已經關了，航務那邊也已完成艙單封關，我沒辦法請他們重開。除此之外，您的登機箱重十一公斤，而合作機型的手提行李上限是七公斤。",
+          "phonetic": "manifest /ˈmænɪfest/ (AU) ｜ finalised /ˈfaɪnəlaɪzd/ (AU) ｜ whereas /weərˈæz/ (AU)",
+          "tutorPoint": "whose 在這裡指「班機的登機門」（G23 所有格關係詞指物），比 the boarding gate of which 自然俐落；On top of that 串起第二個壞消息（超重 4 公斤）。",
+          "avoid": "✗ You're booked on the 10:15, which boarding gate closed four minutes ago. → ✓ You're booked on the 10:15 to Hobart, whose boarding gate actually closed four minutes ago.（表「該班機的登機門」所有格須用 whose，不可用 which）",
+          "toneNote": "櫃檯專業冷靜語氣，重音落在 **CLOSED FOUR MINUTES AGO**、**ELEVEN KILOS** 與 **SEVEN**。"
+        },
+        {
+          "segId": "s5",
+          "speaker": "Sienna",
+          "en": "Oh, I see—and I don't want to make your morning any harder, Mateo. It's just that I booked a coastal shuttle in Hobart for one o'clock, and I only arrived late because the terminal switch email came through twenty minutes ago. Is there any way to move me onto the next flight without charging the ninety-dollar bag penalty?",
+          "zh": "喔，我明白，我也不想讓你早上更難做，Mateo。只是我在荷巴特訂了一點的海岸接駁車，而我遲到真的是因為改航廈通知二十分鐘前才寄來。有沒有辦法幫我改簽下一班，然後免掉九十澳幣的行李罰金？",
+          "phonetic": "coastal shuttle /ˈkoʊstəl ˈʃʌtəl/ (CA) ｜ came through /keɪm θruː/ (CA) ｜ penalty /ˈpenəlti/ (CA)",
+          "tutorPoint": "先同理對方（I don't want to make your morning any harder）再擺出客觀事實（20 分鐘前才收到信），最後用 Is there any way to... 提出具體請求，避免情緒化對立。",
+          "avoid": "✗ Is there any way to move me without charge the penalty? → ✓ Is there any way to move me onto the next flight without charging the ninety-dollar bag penalty?（介係詞 without 後面接動詞須用動名詞 V-ing）",
+          "toneNote": "語氣誠懇不卑不亢，重音壓在 **ANY HARDER**、**TWENTY MINUTES AGO** 與 **WITHOUT CHARGING**。"
+        },
+        {
+          "segId": "s6",
+          "speaker": "Mateo",
+          "en": "Normally, if a passenger misses boarding at this terminal, I have to charge the rebooking difference—in which case my supervisor reviews any waiver. Since our own late alert caused the terminal mix-up, though, I can waive both the fare difference and the checked-bag fee and put you on the 1:40 departure. You'll still miss that one o'clock shuttle, I'm afraid, and have to rebook the afternoon transfer yourself.",
+          "zh": "照理說，如果旅客在這座航廈錯過登機，我得收改票差額——而在這種情況下，任何費用減免都得經主管覆核。不過既然是我們自己太晚發通知害你跑錯航廈，我可以幫你把改票差額跟託運行李費一併免掉，安排你搭 1:40 的班機。只是恐怕你還是趕不上一點的接駁車，得自己改訂下午那班接駁了。",
+          "phonetic": "in which case /ɪn wɪtʃ keɪs/ (AU) ｜ waiver /ˈweɪvə/ (AU) ｜ departure /dɪˈpɑːtʃə/ (AU)",
+          "tutorPoint": "先立規矩（Normally... in which case...）再用 Since... though 給出破例免收，最後補上誠實界線（I'm afraid 接駁車得自理），完整示範「有原則又有溫度」的客服應對。",
+          "avoid": "✗ I can waive both the fare difference or the checked-bag fee. → ✓ I can waive both the fare difference and the checked-bag fee.（both... and... 為固定搭配，不可混用 or）",
+          "toneNote": "前半段平穩說明原則，轉折處加重 **OUR OWN LATE ALERT** 與 **WAIVE BOTH**，尾句放軟帶出 **I'M AFRAID**。"
+        },
+        {
+          "segId": "s7",
+          "speaker": "Mateo",
+          "en": "Here's your new boarding pass for Gate 12, plus a fifteen-dollar meal voucher—not huge, I know, since we have a policy whereby we only issue vouchers when a carrier change pushes you past three hours. Your rolling suitcase is checked in for Hobart, which saves you hauling it across the concourse.",
+          "zh": "這是您 12 號登機門的新登機證，還有一張十五澳幣餐券——我知道不多，因為我們公司規定只有在航空公司異動讓您延誤超過三小時的情況下才能開券。您的登機箱已經辦好託運直飛荷巴特，省得您拖著穿越大廳。",
+          "phonetic": "voucher /ˈvaʊtʃə/ (AU) ｜ whereby /weəˈbaɪ/ (AU) ｜ concourse /ˈkɒŋkɔːs/ (AU)",
+          "tutorPoint": "一句收齊兩個 G23 亮點：policy whereby 解釋三小時餐券門檻，尾句 , which saves you hauling it 用整句先行詞點出託運的貼心好處。",
+          "avoid": "✗ Your suitcase is checked in, which save you to haul it. → ✓ Your rolling suitcase is checked in for Hobart, which saves you hauling it across the concourse.（which 指代整件事動詞須加 s，且 save sb (from) V-ing 不接不定詞 to V）",
+          "toneNote": "親切收尾語氣，清楚報出 **GATE TWELVE**、**FIFTEEN-DOLLAR** 與 **PAST THREE HOURS**。"
+        },
+        {
+          "segId": "s8",
+          "speaker": "Sienna",
+          "en": "Sounds solid, Mateo—thank you for meeting me halfway. I just texted the shuttle company in Hobart, and they can bump me to the four-thirty van for a twenty-dollar change fee. Not how I pictured my first morning in Australia, but at least I've got time to grab a bite before boarding.",
+          "zh": "聽起來很穩當，Mateo，謝謝你各退一步幫忙。我剛傳訊給荷巴特接駁公司，付二十澳幣改期費就能改搭四點半那班車。雖然跟我原本想像的澳洲第一個早上不太一樣，但至少登機前還有時間吃點東西。",
+          "phonetic": "Sounds solid /saʊndz ˈsɑːlɪd/ (CA) ｜ bump me /bʌmp mi/ (CA) ｜ grab a bite /ɡræb ə baɪt/ (CA)",
+          "tutorPoint": "Sounds solid 與 grab a bite 是北美自然口語；thank you for meeting me halfway 肯定對方居中折衷，讓整場危機交涉在彼此舒心的氣氛下畫下句點。",
+          "avoid": "✗ Thank you for meet me halfway. → ✓ Thank you for meeting me halfway.（介係詞 for 後面接動詞必須用動名詞 meeting）",
+          "toneNote": "鬆一口氣的輕快語調，重音放在 **SOUNDS SOLID**、**HALFWAY** 與 **GRAB A BITE**。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "Let me quickly check and understand that message on your phone.",
+      "better": "Let me <mark>suss out</mark> that alert on your phone before I pop the boot.",
+      "phonetic": "suss out /sʌs aʊt/ (AU)",
+      "register": "澳／英日常口語",
+      "note": "澳紐與英國日常高頻片語，比 check 更帶「快速瞄一眼搞懂來龍去脈」的現場感。",
+      "pitfall": "✗ Let me suss that alert. → ✓ Let me suss out that alert.（片語動詞不可漏掉副詞 out）"
+    },
+    {
+      "plain": "They can move my booking to the later four-thirty shuttle.",
+      "better": "They can <mark>bump me to</mark> the four-thirty van for a twenty-dollar change fee.",
+      "phonetic": "bump me to /bʌmp mi tuː/ (CA)",
+      "register": "北美旅遊／客服口語",
+      "note": "交通班次、訂位或會議時段被「順延／改排到下一檔」時，用 bump + 人 + to 非常精簡。",
+      "pitfall": "✗ They can bump me the four-thirty van. → ✓ They can bump me to the four-thirty van.（須加介係詞 to 引出新時段）"
+    },
+    {
+      "plain": "I can let you not pay the extra ticket price and baggage charge.",
+      "better": "I can <mark>waive both the fare difference and the checked-bag fee</mark>.",
+      "phonetic": "waive /weɪv/ (AU/US)",
+      "register": "職場／客服交涉",
+      "note": "waive 專指「正式免除費用、罰金或條件限制」，是商務與客服場景的精準動詞。",
+      "pitfall": "✗ I can cancel your bag penalty fee free. → ✓ I can waive the checked-bag fee.（免收費用直接用 waive + 費用名詞，不需贅字 free）"
+    },
+    {
+      "plain": "Thank you for trying to find a compromise with me.",
+      "better": "Sounds solid—thank you for <mark>meeting me halfway</mark>.",
+      "phonetic": "meet halfway /miːt ˌhæfˈweɪ/ (CA)",
+      "register": "協商／日常通用",
+      "note": "雙方各退一步達成折衷方案時，用 meet someone halfway 既肯定對方彈性又不顯得卑微。",
+      "pitfall": "✗ Thank you for meeting with me halfway. → ✓ Thank you for meeting me halfway.（此慣用語不加介係詞 with）"
+    },
+    {
+      "plain": "At least I have enough time to eat a quick meal before the flight.",
+      "better": "At least I've got time to <mark>grab a bite</mark> before boarding.",
+      "phonetic": "grab a bite /ɡræb ə baɪt/ (CA)",
+      "register": "日常口語",
+      "note": "轉機或開會空檔隨手吃點輕食時，grab a bite 比 eat a quick meal 自然輕盈許多。",
+      "pitfall": "✗ I have time to grab bite before boarding. → ✓ I've got time to grab a bite before boarding.（可數名詞 bite 前不可漏掉不定冠詞 a）"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "機場櫃檯危機交涉｜因通知延遲錯過登機門",
+      "context": "航空公司太晚通知改航廈，想爭取免費改簽與免除行李罰金",
+      "timeLimit": "25–30 秒核心骨幹",
+      "scenario": "你剛趕到新航廈卻被告知登機門已關閉，而且登機箱超重，請冷靜說明原因並爭取折衷方案。",
+      "mustUse": ["which means", "waive", "meet halfway"],
+      "prepKeywords": ["late alert", "terminal switch", "fee waiver", "next departure"],
+      "ideaPrompts": [
+        { "step": "① 先同理降溫", "cue": "表明不想為難櫃檯人員" },
+        { "step": "② 交代客觀延誤", "cue": "20 分鐘前才收到改航廈信，導致趕不上" },
+        { "step": "③ 提出折衷請求", "cue": "詢問能否改簽下一班並免除超重託運費" }
+      ],
+      "connectors": ["I don't want to make your morning harder,", "which means", "Is there any way to"],
+      "buyTimeLine": "Let me pull up the timestamp on that terminal alert for a second.",
+      "steps": [
+        "Step 1｜The terminal email arrived late, so I missed boarding.",
+        "Step 2｜The alert only landed twenty minutes ago, <mark>which means</mark> I couldn't reach Terminal 4 in time to make the gate.",
+        "Step 3｜I don't want to make your morning any harder, Mateo. The terminal switch email only came through twenty minutes ago, <mark>which means</mark> I missed boarding through no fault of my own. Is there any way to put me on the next departure and <mark>waive</mark> the bag fee? I'm happy to <mark>meet you halfway</mark> and rebook my shuttle myself."
+      ],
+      "stepNotes": [
+        "9 字保底句：先清楚交代延誤主因。",
+        "用 which means 把「太晚收信」與「趕不上登機門」串成單一因果句。",
+        "約 62 字（25–30 秒核心骨幹）：完整走完「同理→事實→請求減免→展現退讓」四拍交涉。"
+      ],
+      "upgradeSteps": [
+        "① 先降溫再談條件，比直接抱怨更能打開對方裁量空間。",
+        "② 主動說出自己願意承擔的部分（自行改接駁車），大幅提高免收費用成功率。"
+      ]
+    },
+    {
+      "title": "職場／考場說明規則｜如何處理臨時異動與補償門檻",
+      "context": "TOEIC 口說回應顧客投訴或 IELTS Part 3 討論服務業補償機制",
+      "timeLimit": "25–30 秒核心骨幹",
+      "scenario": "對方問你：公司遇到排程異動時，通常怎麼平衡標準規定與個案彈性？",
+      "mustUse": ["in which case", "whereby", "waive"],
+      "prepKeywords": ["standard rule", "supervisor review", "delay threshold", "meal voucher"],
+      "ideaPrompts": [
+        { "step": "① 說明標準流程", "cue": "一般錯過須收差額並由主管審核減免" },
+        { "step": "② 點出破例依據", "cue": "若是公司通知延遲造成的疏失，可直接免收" },
+        { "step": "③ 補上補償門檻", "cue": "說明延誤超過三小時即核發餐券的規定" }
+      ],
+      "connectors": ["Normally,", "in which case", "Since our own"],
+      "buyTimeLine": "That really depends on whether the delay came from our side.",
+      "steps": [
+        "Step 1｜We follow clear rules, but we adjust for delays.",
+        "Step 2｜Normally we charge a rebooking fee, <mark>in which case</mark> a supervisor must review any exception.",
+        "Step 3｜Normally, if a traveler misses boarding, we charge the fare difference, <mark>in which case</mark> a supervisor reviews any exception. When our own late alert causes the mix-up, however, staff can <mark>waive</mark> the fee right away. We also maintain a policy <mark>whereby</mark> delays over three hours automatically qualify for a meal voucher."
+      ],
+      "stepNotes": [
+        "9 字保底句：點出「有原則、看情況調整」。",
+        "用 in which case 俐落銜接標準程序的下一步。",
+        "約 57 字（25–30 秒核心骨幹）：一次整合 in which case、waive 與 policy whereby，呈現條理分明的規則說明。"
+      ],
+      "upgradeSteps": [
+        "① 先講常態原則再講例外條件，聽起來公平而不隨意。",
+        "② 用 policy whereby 交代明確數字門檻（三小時），讓回答更具說服力。"
+      ]
+    }
+  ],
+  "followUpDrills": [
+    {
+      "context": "櫃檯人員堅持系統已關門、按規定要收超重罰金",
+      "pushback_en": "Our system already locked the 10:15 manifest, and the bag is four kilos over the cabin limit.",
+      "pushback_zh": "我們系統已經鎖定 10:15 班機艙單了，而且你的手提箱超過客艙上限四公斤。",
+      "safeReply": "I understand the gate is closed, so can we check the next flight?",
+      "upgradeReply": "I completely understand you can't reopen the manifest, <mark>in which case</mark> could we look at the next departure and <mark>waive</mark> the checked-bag fee given the late terminal notice?",
+      "coachTip": "不要跟地勤爭論已經關門的事實，直接順著對方說法切入「改簽＋免行李費」的務實選項。"
+    },
+    {
+      "context": "計程車司機擔心停太久會被機場交管開罰單",
+      "pushback_en": "If I pull over at Terminal 4 for more than two minutes, the marshals will fine me eighty bucks.",
+      "pushback_zh": "如果我在第四航廈停超過兩分鐘，交管會開我八十澳幣罰單。",
+      "safeReply": "Don't worry, I'll get out quickly as soon as we stop.",
+      "upgradeReply": "No problem at all—I'll have my coat and fare ready before we pull up, <mark>which means</mark> you can drop my bags on the curb and <mark>roll off right away</mark>.",
+      "coachTip": "給對方明確的行動承諾（先準備好外套與車資），消除司機吃罰單的焦慮。"
+    },
+    {
+      "context": "旅客抱怨 15 澳幣餐券在機場根本買不到什麼",
+      "pushback_en": "Fifteen dollars barely covers a sandwich and a coffee in this terminal!",
+      "pushback_zh": "十五澳幣在這座航廈連三明治配咖啡都勉強才夠吧！",
+      "safeReply": "I know it's small, but that's our standard company limit.",
+      "upgradeReply": "I know it isn't huge, and I appreciate your patience—we operate under a policy <mark>whereby</mark> three-hour carrier delays trigger a fixed fifteen-dollar credit, though I've already <mark>waived</mark> both your fare difference and bag fee.",
+      "coachTip": "先承認金額不大、肯定對方耐心，再把餐券門檻與已免除的較大筆費用一起呈現，語氣不僵硬。"
+    }
+  ],
+  "registerShifts": [
+    {
+      "intent": "提醒對方改航廈導致連鎖後果",
+      "casual": "They moved your gate to T4, so we've got to drive all the way down there.",
+      "workplace": "Your carrier switched terminals, which means we need to loop over to Terminal 4.",
+      "exam": "The late carrier reassignment moved departure to Terminal 4, which means passengers face a tight transfer window.",
+      "note": "從生活口語的 so 逐步升級為 G23 非限定關係子句 , which means。"
+    },
+    {
+      "intent": "說明公司補償或減免規定",
+      "casual": "If you wait over three hours, they hand you a food voucher.",
+      "workplace": "When a carrier change delays you past three hours, we issue a fifteen-dollar meal voucher.",
+      "exam": "The airline enforces a policy whereby carrier-induced delays exceeding three hours qualify for meal vouchers.",
+      "note": "把口語 if 條件句升級為名詞 policy + whereby 的正式條款結構。"
+    },
+    {
+      "intent": "表達願意各退一步接受折衷",
+      "casual": "Fair enough, thanks for cutting me some slack.",
+      "workplace": "Sounds solid—thank you for meeting me halfway on the bag fee.",
+      "exam": "That compromise works well, and I appreciate your willingness to waive the surcharge under these circumstances.",
+      "note": "日常用 cut someone some slack，商務與客服互動用 meet someone halfway 最得體。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "航空公司幫你改簽到廉航合作業者，這代表你得去第四航廈搭機。",
+        "en": "Your airline rebooked you onto its budget partner, <mark>which means</mark> you're flying out of Terminal 4.",
+        "hint": "用 G23 , which means 承接整句後果"
+      },
+      {
+        "zh": "你訂的是 10:15 的班機，但它的登機門四分鐘前就關了。",
+        "en": "You're booked on the 10:15 flight, <mark>whose boarding gate</mark> closed four minutes ago.",
+        "hint": "用 whose 指代班機的登機門"
+      },
+      {
+        "zh": "照理說錯過登機我得收差額，而在這種情況下主管會覆核所有減免。",
+        "en": "Normally I charge the rebooking difference, <mark>in which case</mark> my supervisor reviews any waiver.",
+        "hint": "用 in which case 帶出標準程序"
+      },
+      {
+        "zh": "我們公司有一項規定，只有在航空公司異動延誤超過三小時才發餐券。",
+        "en": "We have a policy <mark>whereby</mark> we only issue vouchers when a carrier change pushes you past three hours.",
+        "hint": "用 policy whereby 接完整子句"
+      },
+      {
+        "zh": "你的登機箱已經直掛荷巴特，省得你拖著穿越大廳。",
+        "en": "Your rolling suitcase is checked in for Hobart, <mark>which saves you hauling</mark> it across the concourse.",
+        "hint": "用 , which saves you + V-ing"
+      },
+      {
+        "zh": "聽起來很穩當，謝謝你各退一步幫忙。",
+        "en": "<mark>Sounds solid</mark>—thank you for <mark>meeting me halfway</mark>.",
+        "hint": "北美口語肯定＋折衷致謝"
+      }
+    ],
+    "rapidReplies": [
+      {
+        "prompt_en": "Your flight actually leaves from Terminal 4 down the far end.",
+        "prompt_zh": "你的班機其實是在最尾端的第四航廈起飛。",
+        "reply_en": "Could you possibly <mark>loop around</mark> to Terminal 4? I'll happily cover the extra meter.",
+        "reply_zh": "能不能麻煩你繞去第四航廈？多跳表的錢我很樂意付。",
+        "hint": "先禮貌請求繞道，再主動承擔跳表費消除對方顧慮"
+      },
+      {
+        "prompt_en": "I'm afraid the boarding gate closed four minutes ago.",
+        "prompt_zh": "恐怕登機門四分鐘前已經關了。",
+        "reply_en": "I see—is there any way to move me onto the next departure without <mark>charging the bag penalty</mark>?",
+        "reply_zh": "我明白，有沒有辦法幫我改簽下一班且免收行李罰金？",
+        "hint": "不糾結已關閉的登機門，直接轉向詢問下一班與免罰方案"
+      },
+      {
+        "prompt_en": "I can waive both the fare difference and the checked-bag fee.",
+        "prompt_zh": "我可以幫你免除改票差額跟託運行李費。",
+        "reply_en": "<mark>Sounds solid</mark>—thank you for <mark>meeting me halfway</mark> on this.",
+        "reply_zh": "聽起來很穩當，謝謝你各退一步幫忙。",
+        "hint": "快速確認定案並致謝，展現高配合度"
+      },
+      {
+        "prompt_en": "We can bump you to the four-thirty shuttle for twenty dollars.",
+        "prompt_zh": "付二十澳幣就能幫你改搭四點半那班接駁車。",
+        "reply_en": "That works for me—go ahead and lock in the four-thirty van, so I can <mark>grab a bite</mark> first.",
+        "reply_zh": "這樣可以，請直接幫我鎖定四點半那班車，我先去吃點東西。",
+        "hint": "收到合理改期方案時，乾脆確認並請對方鎖定班次"
+      }
+    ],
+    "shadowingChecklist": [
+      "雙口音切換：分辨 Maya／Mateo 的澳式非捲舌尾音（kerb /kɜːb/、waiver /ˈweɪvə/）與 Sienna 的加拿大捲舌口音（freeway、shuttle）。",
+      "G23 停頓節奏：在 , which means、—in which case、policy whereby 前微停半拍，讓長句聽起來有層次不趕火車。",
+      "連音收尾：把 suss out (/sʌs aʊt/)、grab a bite (/ɡræb ə baɪt/) 與 bumper-to-bumper 唸成流暢語塊。",
+      "實戰輸出：不看稿在 30 秒內演練 1 張獨白任務卡，完整帶出至少 2 個必用表達。"
+    ],
+    "qaBank": [
+      {
+        "question": "How should travelers handle a sudden gate or terminal change at an unfamiliar airport?",
+        "angle": "先核對通知時間 → 保持冷靜並主動詢問折衷方案",
+        "starter": "The best first step is to stay calm and verify [key detail], which means you can explain the timeline clearly.",
+        "dailySample": "Don't panic—check the email time right away and ask the staff nicely what the next option is.",
+        "examSample": "Travelers should first verify when the alert arrived, <mark>which means</mark> they can present clear facts at the desk and politely ask staff to <mark>waive</mark> penalties caused by late notifications.",
+        "avoid": "避免用命令口氣寫 tell the staff to give me free ticket（改用 politely ask staff to waive penalties）"
+      },
+      {
+        "question": "When should airlines make exceptions to strict baggage or rebooking rules?",
+        "angle": "區分責任歸屬 → 航空公司因素應當場彈性處理",
+        "starter": "Strict rules keep operations fair, but exceptions make sense whenever [company-side factor] disrupts a trip.",
+        "dailySample": "If the airline sent a late update and made someone miss their flight, they shouldn't charge extra fees.",
+        "examSample": "Normally, carriers enforce standard surcharges, <mark>in which case</mark> passengers cover their own changes; however, when a late carrier alert triggers the delay, staff should <mark>waive</mark> rebooking and baggage fees on the spot.",
+        "avoid": "避免混用 both... or... 或漏掉 waived 後面的費用名詞"
+      },
+      {
+        "question": "Do you think fixed meal-voucher policies are fair to delayed passengers?",
+        "angle": "肯定透明標準 → 提醒金額應反映機場物價",
+        "starter": "Clear thresholds prevent arguments at the gate, although [practical limitation] can still frustrate travelers.",
+        "dailySample": "Having a clear rule is good, though fifteen dollars barely buys lunch at most airports.",
+        "examSample": "Operating a transparent policy <mark>whereby</mark> three-hour delays trigger automatic meal vouchers reduces disputes, yet carriers should update voucher amounts to match real terminal prices.",
+        "avoid": "避免在 whereby 後接 V-ing（如 policy whereby giving vouchers），須接完整子句"
+      },
+      {
+        "question": "Why does staying polite often produce better results during travel disruptions?",
+        "angle": "同理第一線壓力 → 換取裁量彈性",
+        "starter": "Front-line staff face constant pressure, so keeping a calm tone makes them far more willing to [helpful action].",
+        "dailySample": "If you yell at the counter agent, they'll just stick to the strictest rules and won't help you.",
+        "examSample": "Because ground staff have limited discretion, acknowledging their workload and <mark>meeting them halfway</mark> encourages them to explore waivers rather than strictly enforcing every penalty.",
+        "avoid": "避免寫 meet with them halfway（不加 with）"
+      }
+    ],
+    "listeningQuiz": [
+      {
+        "q": "Why does Maya refuse to unload Sienna's luggage at Terminal 1?",
+        "options": [
+          "The taxi meter malfunctioned on the freeway.",
+          "Terminal 1 is temporarily closed for runway maintenance.",
+          "Sienna's rebooked flight now departs from Terminal 4, and idling risks a fine.",
+          "Sienna forgot her boarding pass inside the hotel lobby."
+        ],
+        "answer": "Sienna's rebooked flight now departs from Terminal 4, and idling risks a fine.",
+        "explain": "Maya 在 s1 看登機證發現飛荷巴特航班已併班改至第四航廈，且路邊停超過兩分鐘會被罰 80 澳幣，因此選 C。"
+      },
+      {
+        "q": "When did Sienna receive the email about the terminal switch?",
+        "options": [
+          "While they were already driving along the freeway.",
+          "Right after checking in at the Terminal 1 counter.",
+          "While she was packing at her hotel the night before.",
+          "Two days earlier when she booked her Tasmania ferry."
+        ],
+        "answer": "While they were already driving along the freeway.",
+        "explain": "Sienna 在 s2 明說 the email saying they'd switched terminals only landed while we were on the freeway，對應正解。"
+      },
+      {
+        "q": "What does Maya say she will have to do upon reaching Terminal 4?",
+        "options": [
+          "Escort Sienna inside to speak with the airline supervisor.",
+          "Park in the short-term garage for thirty minutes.",
+          "Wait at the curb until Sienna clears security.",
+          "Set the suitcase and tote on the curb and drive away immediately."
+        ],
+        "answer": "Set the suitcase and tote on the curb and drive away immediately.",
+        "explain": "s3 尾句 Maya 說會把兩件行李直接放上人行道就立刻開走免得被開單，對應選項 D。"
+      },
+      {
+        "q": "What are the two issues Mateo points out at the service desk?",
+        "options": [
+          "Sienna's passport expired, and the Hobart airport is fogged in.",
+          "The 10:15 gate has already closed, and Sienna's carry-on exceeds the 7-kilo limit.",
+          "The 1:40 flight is sold out, and the bag scale is out of service.",
+          "Sienna paid in Canadian dollars, and her seat assignment was canceled."
+        ],
+        "answer": "The 10:15 gate has already closed, and Sienna's carry-on exceeds the 7-kilo limit.",
+        "explain": "s4 中 Mateo 指出兩件事：10:15 登機門已關閉四分鐘，且手提箱 11 公斤超過 7 公斤上限，選 B。"
+      },
+      {
+        "q": "Why does Mateo agree to waive the checked-bag fee?",
+        "options": [
+          "Sienna holds top-tier frequent-flyer status with the airline.",
+          "The 1:40 aircraft allows up to eleven kilos in the overhead bin.",
+          "His supervisor happened to be away from the desk that morning.",
+          "The airline's own late terminal-change notice contributed to her delay."
+        ],
+        "answer": "The airline's own late terminal-change notice contributed to her delay.",
+        "explain": "Mateo 在 s6 說由於航空公司自己的延遲通知造成跑錯航廈，所以破例免除託運行李費，選 D。"
+      },
+      {
+        "q": "What cost or inconvenience will Sienna still have to handle on her own?",
+        "options": [
+          "Rescheduling her coastal shuttle in Hobart for a later time.",
+          "Taking a taxi back to Terminal 1 to collect a second suitcase.",
+          "Paying the ninety-dollar bag penalty at the boarding gate.",
+          "Staying overnight at an airport hotel in Melbourne."
+        ],
+        "answer": "Rescheduling her coastal shuttle in Hobart for a later time.",
+        "explain": "s6 尾句明講她會錯過 1 點接駁車，必須自行改訂下午的接駁（rebook the afternoon transfer yourself），選 A。"
+      },
+      {
+        "q": "Why was Mateo able to give Sienna a fifteen-dollar meal voucher?",
+        "options": [
+          "Every passenger using Gate 12 receives a complimentary lunch voucher.",
+          "She paid an extra twenty dollars at the counter for lounge access.",
+          "The airline schedule change delayed her departure by more than three hours.",
+          "She requested a refund for her original morning coffee."
+        ],
+        "answer": "The airline schedule change delayed her departure by more than three hours.",
+        "explain": "Mateo 在 s7 解釋公司規定只要因航空公司變動延誤超過三小時就能核發 15 澳幣餐券（10:15 改到 1:40 超過三小時），選 C。"
+      },
+      {
+        "q": "How much does the Hobart shuttle company charge Sienna to switch to the 4:30 van?",
+        "options": [
+          "Fifteen dollars.",
+          "Twenty dollars.",
+          "Eighty dollars.",
+          "Ninety dollars."
+        ],
+        "answer": "Twenty dollars.",
+        "explain": "s8 清楚提到 they can bump me to the four-thirty van for a twenty-dollar change fee，選 B。"
+      },
+      {
+        "q": "What does Sienna plan to do next before her 1:40 flight?",
+        "options": [
+          "Call Maya to ask for a receipt for the airport loop.",
+          "Wait at the baggage claim to collect her checked suitcase.",
+          "Get something to eat in the terminal before boarding.",
+          "Walk back to Terminal 1 to file a formal complaint."
+        ],
+        "answer": "Get something to eat in the terminal before boarding.",
+        "explain": "s8 尾句 Sienna 說 at least I've got time to grab a bite before boarding（抓緊時間吃點東西），對應選 C。"
+      }
+    ],
+    "ieltsNotes": [
+      "TOEIC Part 3 連續三組對話常串接同一個危機事件，聽力時先分清四個金額歸屬（$80 違停罰單、$90 行李罰金、$15 餐券、$20 接駁改期費），就能避開數字混淆誘答。",
+      "口說描述突發行程變動時，善用 G23 三組關係詞（which means / in which case / whereby）能讓回答從零散短句升級為高連貫論述。"
+    ],
+    "paraphraseMap": [
+      {
+        "audioQuote": "drop your rolling suitcase and tote straight onto the kerb and roll off fast",
+        "questionParaphrase": "Set the suitcase and tote on the curb and drive away immediately",
+        "trapType": "paraphrase",
+        "note": "澳式 kerb 對應美式 curb；roll off fast 改寫為 drive away immediately。"
+      },
+      {
+        "audioQuote": "weighs eleven kilos, whereas our partner aircraft caps cabin bags at seven",
+        "questionParaphrase": "carry-on exceeds the 7-kilo limit",
+        "trapType": "paraphrase",
+        "note": "11 公斤對照上限 7 公斤，精簡改寫為 exceeds the 7-kilo limit。"
+      },
+      {
+        "audioQuote": "when a carrier change pushes you past three hours",
+        "questionParaphrase": "delayed her departure by more than three hours",
+        "trapType": "paraphrase",
+        "note": "pushes you past three hours 對應 delayed by more than three hours。"
+      },
+      {
+        "audioQuote": "grab a bite before boarding",
+        "questionParaphrase": "Get something to eat in the terminal before boarding",
+        "trapType": "paraphrase",
+        "note": "口語片語 grab a bite 還原為平實說法 get something to eat。"
+      }
+    ]
+  }
+}

@@ -1,8 +1,52 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T06:20:00.456Z",
-  "count": 22,
+  "updatedAt": "2027-01-02T11:37:48.968Z",
+  "count": 26,
   "items": [
+    {
+      "id": "2027-01-02-reading-writing",
+      "date": "2027-01-02",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": false,
+      "label": "讀寫講義",
+      "title": "英文讀寫講義",
+      "file": "2027-01-02-reading-writing.json",
+      "legacyHtml": null
+    },
+    {
+      "id": "2027-01-02-weekend-reading-writing",
+      "date": "2027-01-02",
+      "seq": 1,
+      "kind": "rw",
+      "isWeekend": true,
+      "label": "週末讀寫講義",
+      "title": "週末長篇讀寫講義",
+      "file": "2027-01-02-weekend-reading-writing.json",
+      "legacyHtml": null
+    },
+    {
+      "id": "2027-01-02-speaking",
+      "date": "2027-01-02",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": false,
+      "label": "口說講義",
+      "title": "英文口說講義",
+      "file": "2027-01-02-speaking.json",
+      "legacyHtml": null
+    },
+    {
+      "id": "2027-01-02-weekend-speaking",
+      "date": "2027-01-02",
+      "seq": 1,
+      "kind": "speaking",
+      "isWeekend": true,
+      "label": "週末口說講義",
+      "title": "週末長篇聽說實戰講義",
+      "file": "2027-01-02-weekend-speaking.json",
+      "legacyHtml": null
+    },
     {
       "id": "2027-01-01-reading-writing",
       "date": "2027-01-01",

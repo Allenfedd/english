@@ -1,0 +1,1436 @@
+{
+  "title": "週末長篇讀寫講義",
+  "date": "2027-01-02",
+  "isWeekend": true,
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "本週末深度讀寫包聚焦「AI 語音時鐘與健康政策兩難」（IELTS 學術長篇精讀，約 694 字），搭配週末精聽的航空改簽實戰句型。核心語法鎖定 G27「插入語與語氣限定」與 G23「進階關係詞與長句銜接」，幫助你在長文閱讀快速抓出作者保留態度，並在寫作與職場溝通中合法銜接長句。",
+  "topWeapons": [
+    {
+      "label": "語氣緩衝 (G27)",
+      "content": "Early detection, <mark>in principle</mark>, offers the best chance to slow decline.",
+      "tip": "在主詞與動詞之間以成對逗號安插 in principle / arguably / to some extent，精準控管論述分寸且不可重複主詞。"
+    },
+    {
+      "label": "機制銜接 (G23)",
+      "content": "a policy <mark>whereby</mark> we only issue vouchers when delays exceed three hours",
+      "tip": "whereby（= by which）與 in which case 專接完整子句，用來說明制度規定或條件後果，避免逗號黏連。"
+    },
+    {
+      "label": "TFNG 極端詞定位 (I-R-01)",
+      "content": "<mark>only</mark> on language tests ↔ extended <mark>well beyond</mark> verbal fluency",
+      "tip": "遇到 TRUE / FALSE / NOT GIVEN 先圈出 only、already 等限定詞，區分「直接相反（FALSE）」與「未提及（NOT GIVEN）」。"
+    }
+  ],
+  "dailyRoute": "文法先看 G27 插入語與 G23 進階關係詞（6 分）→ 精讀 AI 語音時鐘長文，先盲讀抓 5 段主旨再開視讀斷句掃長難句（16 分）→ 寫作微輸出練 Step 1 兩難整合句（8 分）；其餘附錄題庫當作自測練習。",
+  "strategyFocus": {
+    "cardId": "I-R-01",
+    "title": "是非未提及判讀（TRUE / FALSE / NOT GIVEN）",
+    "coreRule": "先圈出題幹的限定詞（如 only、already completed、all major languages）與動作核心，再回原文比對：原文明確說出相反事實或未來條件才判 FALSE；原文僅談大方向、未交代特定細節（例如是否獲愛爾蘭公立醫院核准試點）則一律判 NOT GIVEN，切忌自行腦補推論。",
+    "timeBudgetSec": 1200
+  },
+  "grammar": [
+    {
+      "code": "G27",
+      "name": "插入語與語氣限定",
+      "tier": "IELTS｜偏書面",
+      "level": "Lv.3 雅思高分",
+      "formula": "S, while well-intentioned / to a large extent / difficult if not impossible, + V",
+      "core": "插入語像在主幹句裡放一顆<strong>分寸鏡頭</strong>：不另開新句就補上讓步或範圍限定。結構守則只有兩條：<strong>成對隔離</strong>、<strong>不重複主詞</strong>。",
+      "coreBullets": [
+        "<strong>成對逗號隔離讓步</strong>：跳過插入語後主詞直接接動詞，如 <em>The subsidy, though modest, eased utility bills for seniors.</em>",
+        "<strong>程度與遞進限定</strong>：用 <code>to a large extent / adj., if not + 進階詞</code> 展現精準修辭，如 <em>The timeline, ambitious if not unrealistic, leaves little margin for error.</em>"
+      ],
+      "whenToUse": "評論政策、平衡兩面觀點與 IELTS Writing Task 2 主體段核心句。",
+      "formulas": [
+        "S, while / though + adj./p.p., + V（中置讓步插入語）",
+        "S, to a large extent / in practical terms / adj., if not + 強形容詞, + V（程度與遞進限定）"
+      ],
+      "forms": [
+        {
+          "label": "類型 A",
+          "title": "雙逗號插入語（緩衝與轉折）",
+          "punct": "S, arguably / in principle / however, + V",
+          "how": "將語氣副詞或短片語置於主詞後，用成對逗號夾住，使焦點先落在主詞身上再微調立場。",
+          "en": "Even the study's senior authors, <mark>however</mark>, stress that speech clocks are nowhere near ready for routine medical deployment.",
+          "note": "however 移到主詞後，能強化「就連資深作者本人都如此強調」的反差張力。"
+        },
+        {
+          "label": "類型 B",
+          "title": "雙破折號插入語（定義與舉例）",
+          "punct": "S — 補充說明／同位解釋 — + V",
+          "how": "當插入內容本身較長或內部已有逗號時，改用成對破折號（— ... —）隔離，避免整句逗號過多造成閱讀混淆。",
+          "en": "Chronic financial stress, unequal access to healthcare, and limited educational opportunities—<mark>factors researchers often group under the social exposome</mark>—appeared to leave detectable traces.",
+          "note": "成對破折號清楚包住同位名詞片語，跳過去讀主詞與動詞 appeared 依然完整無縫。"
+        }
+      ],
+      "contrast": {
+        "title": "parenthetical comma pair vs. repeated pronoun 對照",
+        "headers": [
+          "寫法類型",
+          "結構與標點檢查",
+          "例句"
+        ],
+        "rows": [
+          {
+            "item": "parenthetical comma pair（正確成對逗號插入）",
+            "a": "雙逗號隔離，後方直接接主句動詞",
+            "b": "The proposal, in practical terms, saves three hours."
+          },
+          {
+            "item": "repeated pronoun（常見錯誤）",
+            "a": "漏逗號且多補代名詞 it 導致雙主詞",
+            "b": "✗ The proposal in practical terms it saves three hours."
+          }
+        ]
+      },
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "That coffee shop is small, so it gets crowded on weekends.",
+          "en": "That coffee shop, <mark>though tiny</mark>, still draws a steady weekend crowd.",
+          "zh": "日常口語常用 though 簡短插話，比整句寫得很正式更自然流暢。"
+        },
+        {
+          "scene": "職場",
+          "plain": "The new onboarding workflow saves time in theory, but managers still need training.",
+          "en": "The new onboarding workflow, <mark>in principle</mark>, cuts processing time in half.",
+          "zh": "職場報告在主詞後插入 in principle，能先交代理想效益，同時替後續實務限制留伏筆。"
+        },
+        {
+          "scene": "學術",
+          "plain": "Voice screening reflects biological aging and social stress to some degree.",
+          "en": "Human speech, <mark>to some extent</mark>, reflects both biological aging and lifelong social stress.",
+          "zh": "學術論說文加上 to some extent 界定論點範圍，避免過度武斷的推論。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "重複主詞代名詞",
+          "ref": "主詞＋插入語後直接接動詞，不可多補 it / they",
+          "wrong": "Early detection, in principle, it offers the best chance to slow cognitive decline.",
+          "right": "Early detection, in principle, offers the best chance to slow cognitive decline.",
+          "blindspot": "中文習慣先提主題再補「它」，英文插入語拿掉後主詞 Early detection 必須直接對上動詞 offers。"
+        },
+        {
+          "tag": "缺少配對逗號",
+          "ref": "句中插入語必須左右成對加上逗號",
+          "wrong": "The pilot program, while promising failed to pass the safety audit.",
+          "right": "The pilot program, while promising, failed to pass the safety audit.",
+          "blindspot": "只打前逗號、漏打後逗號會讓讀者誤以為 promising 是後面動詞的修飾語，切斷主詞與動詞的連線。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "插入語不影響主詞動詞單複數一致",
+          "explain": "介係詞片語或插入語（如 as well as... / arguably）都不改變主詞的單複數，動詞仍須與最前面的真正主詞對齊。",
+          "wrong": "The senior researcher, along with two lab assistants, are reviewing the voice samples.",
+          "right": "The senior researcher, along with two lab assistants, is reviewing the voice samples.",
+          "note": "跳過雙逗號內的 along with two lab assistants，真正主詞為單數 The senior researcher，故配單數動詞 is。"
+        },
+        {
+          "ref": "固定介係詞搭配不可混用",
+          "explain": "程度限定片語 to some extent / to a large extent 固定用介係詞 to，不可與 in principle 或 in practical terms 的 in 混淆。",
+          "wrong": "Acoustic pacing, in a large extent, mirrors changes in processing speed.",
+          "right": "Acoustic pacing, to a large extent, mirrors changes in processing speed.",
+          "note": "記住兩組常見搭配：to a large / some extent（在某種程度上）、in principle / in practical terms（原則上／實務上）。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "長文掃讀先跳過插入語抓主幹",
+        "readingDesc": "IELTS 長難句常在主詞與動詞之間夾入雙逗號或雙破折號，先跨過插入內容把主詞連上動詞，再回頭補讀作者的語氣限定。",
+        "readingEn": "Early detection, <span class=\"g-dim\">in principle,</span> offers the best chance to slow progressive cognitive decline.",
+        "speakingTitle": "口說轉折不必死背長公式",
+        "speakingDesc": "口說表達保留態度時，可把書面的 to a large extent 換成 in theory 或 up to a point，節奏更自然。",
+        "formalLabel": "書面",
+        "formalEn": "Voice screening, in principle, widens access to preventive care.",
+        "casualLabel": "口語",
+        "casualEn": "In theory, voice screening makes checkups way easier to access."
+      },
+      "compareWith": "Passage A 第二段（What makes the finding scientifically striking, arguably, is...）、第三段（human speech, to some extent, reflects...）、第四段（Even the study's senior authors, however, stress...）、第五段（Early detection, in principle, offers...）。"
+    },
+    {
+      "code": "G23",
+      "name": "進階關係詞與長句銜接",
+      "tier": "IELTS｜偏書面",
+      "level": "Lv.3 雅思高分",
+      "formula": "whereby / in which + 完整句 ｜ 數量詞 + of which / of whom",
+      "core": "想在一句裡補充「其中的大多數／運作機制」，必須用<strong>關係詞</strong>架橋，才能用逗號合法連接兩個子句。",
+      "coreBullets": [
+        "<strong>whereby / in which 銜接機制</strong>：<code>whereby</code> 相當於 <code>by which</code>，專接完整句說明制度如何運作，如 <em>They set up a voucher scheme whereby residents earn transit credits.</em>",
+        "<strong>數量詞 + of which / of whom</strong>：取代逗號後的 <code>of them</code> 避免 Comma Splice，如 <em>We interviewed 20 nurses, half of whom worked night shifts.</em>"
+      ],
+      "whenToUse": "IELTS Task 1/2 描述政策機制與子集合統計數據，徹底消滅逗號黏連。",
+      "formulas": [
+        "制度／流程名詞, whereby / in which + 完整子句（藉此機制）",
+        "主句, most / half / several + of which（物）/ of whom（人）+ V"
+      ],
+      "forms": [
+        {
+          "label": "類型 A",
+          "title": "制度機制關係副詞（whereby）",
+          "punct": "policy / system / scheme + whereby + 完整子句",
+          "how": "先行詞為政策、條款、流程或機制時，用 whereby 引導完整子句說明具體運作條件。",
+          "en": "We have a policy <mark>whereby</mark> we only issue vouchers when a carrier change pushes you past three hours.",
+          "note": "whereby 後面必須接主詞與動詞齊全的完整子句，不可再多加介係詞 by。"
+        },
+        {
+          "label": "類型 B",
+          "title": "條件承接片語（in which case）與物主所有格（whose）",
+          "punct": "條件句 — in which case + 完整子句 ｜ 物體名詞, whose + N + V",
+          "how": "in which case 指代前句整個條件情境（「在這種情況下」）；whose 除了指人，也可指班機、機構或測驗的所屬項目。",
+          "en": "I have to charge the rebooking difference—<mark>in which case</mark> my supervisor reviews any waiver.",
+          "note": "比起寫成 and in that case，in which case 與 , whose 能讓長句更緊湊流暢。"
+        }
+      ],
+      "contrast": {
+        "title": "of which / of whom vs. of them 合法標點對照",
+        "headers": [
+          "寫法",
+          "標點與連接條件",
+          "正確例句"
+        ],
+        "rows": [
+          {
+            "item": ", most of which / whom",
+            "a": "關代自帶連接功能，逗號直接銜接",
+            "b": "The studio tested six mics, two of which failed."
+          },
+          {
+            "item": ", and most of them / ; most of them",
+            "a": "them 不是連接詞，必須加對等連接詞或分號",
+            "b": "The studio tested six mics, and two of them failed."
+          }
+        ]
+      },
+      "extraExamples": [
+        {
+          "scene": "日常",
+          "plain": "Our airline moved us to another terminal, and that means we have to hurry.",
+          "en": "Our airline rebooked us onto a partner flight, <mark>which means</mark> we have to rush to Terminal 4.",
+          "zh": "日常與旅遊對話中，用逗號加 which means 承接整件狀況，自然交代後續影響。"
+        },
+        {
+          "scene": "職場",
+          "plain": "We reviewed twelve vendor bids, and three of them met our privacy standards.",
+          "en": "We reviewed twelve vendor bids, <mark>three of which</mark> met our privacy standards.",
+          "zh": "職場報告彙整篩選結果時，用數量詞加 of which 一次交代母群體與入選子集合。"
+        },
+        {
+          "scene": "學術",
+          "plain": "The clinic adopted a protocol, and through this protocol patients record brief voice notes at home.",
+          "en": "The clinic adopted a screening protocol <mark>whereby</mark> patients record brief voice notes at home.",
+          "zh": "學術文章說明研究流程或政策規範時，whereby 能精準取代囉嗦的 through this protocol。"
+        }
+      ],
+      "wrongRightPairs": [
+        {
+          "tag": "逗號黏連（Comma Splice）",
+          "ref": "逗號後不可直接接 most of them + V，須改用關係代名詞 which / whom",
+          "wrong": "The researchers evaluated nearly 3,000 recordings, many of them came from older adults.",
+          "right": "The researchers evaluated nearly 3,000 recordings, many of which came from older adults.",
+          "blindspot": "them 只是代名詞而非連接詞，沒有 and 或分號時無法單靠逗號連接兩個完整動詞子句。"
+        },
+        {
+          "tag": "介係詞後誤接 that",
+          "ref": "介係詞（in / of / by）後方只接 which 或 whom，嚴禁接 that",
+          "wrong": "The agency proposed a framework in that insurers cannot access vocal health scores.",
+          "right": "The agency proposed a framework in which insurers cannot access vocal health scores.",
+          "blindspot": "雖然 that 常替代 which，但一旦前面出現介係詞，文法上只能使用 which 或 whom。"
+        }
+      ],
+      "detailChecks": [
+        {
+          "ref": "whose 可指無生命名詞的所屬關係",
+          "explain": "許多學習者誤以為 whose 只能接人；實際上英文慣用名詞＋whose＋名詞來表達班機、測驗或制度的屬性。",
+          "wrong": "You are booked on the 10:15 flight, which boarding gate closed four minutes ago.",
+          "right": "You are booked on the 10:15 flight, whose boarding gate closed four minutes ago.",
+          "note": "boarding gate 屬於 flight，需要所有格關係詞 whose，不可直接用 which 接名詞。"
+        },
+        {
+          "ref": "whereby 後方須為完整子句，不可重複加介係詞",
+          "explain": "whereby 本身已包含 by which 的介係詞意義，子句尾端不可再多寫一個 by。",
+          "wrong": "The airline enforces a rule whereby passengers qualify for meals by.",
+          "right": "The airline enforces a rule whereby passengers qualify for meals.",
+          "note": "寫完 whereby 後把後續當作獨立完整句檢查，確認主詞、動詞與受詞齊全且無多餘介係詞。"
+        }
+      ],
+      "usageNotes": {
+        "readingTitle": "看到 whereby 與 in which case 先劃出條件與機制",
+        "readingDesc": "閱讀長句或聽力規則說明時，whereby 後面必然是制度的運作條件，in which case 後面必然是觸發條件後的標準流程。",
+        "readingEn": "We have a policy <span class=\"g-dim\">whereby</span> we only issue vouchers when a carrier change pushes you past three hours.",
+        "speakingTitle": "口說可用 which means 替代正式的 whereby",
+        "speakingDesc": "面試或簡報口說想串接因果時，用 , which means... 或 in that case 會比生硬套用 whereby 更自然。",
+        "formalLabel": "書面",
+        "formalEn": "The regulator introduced a rule whereby apps must disclose error rates.",
+        "casualLabel": "口語",
+        "casualEn": "Under the new rule, apps have to show their error rates up front."
+      },
+      "compareWith": "Passage A 第一段（participants whose speech sounded older...）、第三段（standard memory quizzes, which patients can artificially improve on...）；週末精聽 Set 1–3（...to Hobart, which means... / ...to Hobart, whose boarding gate... / —in which case my supervisor reviews any waiver / a policy whereby we only issue vouchers...）。"
+    }
+  ],
+  "vocab": [
+    {
+      "track": "IELTS｜學術與公衛核心詞彙",
+      "words": [
+        {
+          "word": "chronological",
+          "tier": "IELTS",
+          "meta": "adj. · C1 · 學術／正式",
+          "sourceTag": "Passage A · P1",
+          "zh": "按時間順序的；實際出生年齡的",
+          "def": "arranged in the order in which events happened, or referring to a person's actual age measured in years since birth",
+          "colloc": "chronological age / chronological order / in chronological sequence",
+          "syn": "sequential / calendar-based / time-ordered",
+          "family": [
+            "chronology (n.) 年表；時間順序",
+            "chronologically (adv.) 按時間順序地"
+          ],
+          "ex": "Participants whose speech sounded older than their <mark>chronological</mark> age tended to show signs of accelerated biological aging.",
+          "exZh": "語音聽起來比實際出生年齡更老的受試者，往往呈現生理加速老化的跡象。",
+          "upgradeFrom": "actual age",
+          "confusables": [
+            {
+              "word": "chronic",
+              "diff_zh": "chronological 指「按時間先後的／實際年齡的」；chronic 指「慢性的、長期持續的（如慢性壓力或疾病）」，兩者皆源自字根 chron-（時間）但詞義完全不同。",
+              "wrong_en": "Please list your previous jobs in chronic order.",
+              "right_en": "Please list your previous jobs in chronological order."
+            }
+          ]
+        },
+        {
+          "word": "biomarker",
+          "tier": "IELTS",
+          "meta": "n. · C1 · 醫學／學術",
+          "sourceTag": "Passage A · P2",
+          "zh": "生物標記；生理指標",
+          "def": "a measurable biological substance, structure, or signal in the body that indicates a normal process, aging, or disease",
+          "colloc": "digital biomarker / clinical biomarker / reliable biomarker of decline",
+          "syn": "biological indicator / physiological marker / clinical signal",
+          "family": [
+            "biomarker panel (n.) 生物標記檢測組",
+            "vocal biomarker (n.) 語音生物標記"
+          ],
+          "ex": "Vocal age gaps aligned closely with far more expensive <mark>biomarkers</mark> traditionally reserved for specialist centers.",
+          "exZh": "語音年齡落差與過去僅限專科中心使用、昂貴許多的生物標記高度吻合。"
+        },
+        {
+          "word": "longitudinal",
+          "tier": "IELTS",
+          "meta": "adj. · C1 · 研究方法／學術",
+          "sourceTag": "Passage A · P4",
+          "zh": "縱向追蹤的；長期觀察的",
+          "def": "involving the repeated observation or testing of the same people or variables over a long period of time",
+          "colloc": "longitudinal study / longitudinal validation / longitudinal cohort data",
+          "syn": "long-term / multi-year / follow-up",
+          "family": [
+            "longitudinally (adv.) 縱向地；長期追蹤地",
+            "longitudinal trial (n.) 長期追蹤試驗"
+          ],
+          "ex": "Clinicians insist that voice models require <mark>longitudinal</mark> validation before they can enter routine screening.",
+          "exZh": "臨床醫師堅持，語音模型在進入例行篩檢前必須經過長期縱向追蹤驗證。",
+          "upgradeFrom": "long-time study"
+        },
+        {
+          "word": "forfeit",
+          "tier": "IELTS",
+          "meta": "v. · C1 · 正式／政策論述",
+          "sourceTag": "Passage A · P5",
+          "zh": "喪失；錯失；因違規或延誤而失去（權利、機會或押金）",
+          "def": "to lose a right, opportunity, or deposit as a consequence of a delay, choice, or broken rule",
+          "colloc": "forfeit an opportunity / forfeit a deposit / forfeit the intervention window",
+          "syn": "give up / sacrifice / lose access to",
+          "family": [
+            "forfeiture (n.) 喪失；沒收",
+            "forfeited (adj.) 已喪失的"
+          ],
+          "ex": "Waiting a decade for flawless trials could mean <mark>forfeiting</mark> a narrow intervention window for millions of older adults.",
+          "exZh": "若為了完美試驗苦等十年，可能意味著讓數百萬長者錯失那道狹窄的介入窗口。",
+          "upgradeFrom": "lose the chance",
+          "confusables": [
+            {
+              "word": "abandon",
+              "diff_zh": "abandon 強調「主動放棄、棄置」；forfeit 強調「因某個決定、延誤或違規而被迫付出代價、失去原本享有的權利或機會」。",
+              "wrong_en": "Passengers who miss the check-in cutoff will abandon their seat.",
+              "right_en": "Passengers who miss the check-in cutoff will forfeit their seat."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "學術文章中 biological age（生理年齡）與 chronological age（實際出生年齡）常成對出現，解讀研究結論時務必分清兩者方向。"
+      ],
+      "nuances": [
+        "longitudinal（追蹤同一批人多年）常與 cross-sectional（單一時間點比較不同族群）形成研究設計對比，雅思科學類文章常以此考驗細節判讀。"
+      ]
+    },
+    {
+      "track": "TOEIC｜職場與旅遊實務詞彙",
+      "words": [
+        {
+          "word": "waiver",
+          "tier": "TOEIC",
+          "meta": "n. · B2+ · 商務／航空法務",
+          "sourceTag": "週末精聽 · Set 2",
+          "zh": "豁免；費用減免；棄權聲明",
+          "def": "an official decision to cancel a fee, penalty, or rule requirement in a specific case",
+          "colloc": "fee waiver / approve a waiver / sign a liability waiver",
+          "syn": "exemption / fee cancellation / special allowance",
+          "family": [
+            "waive (v.) 免除；放棄（權利或費用）",
+            "waived fee (n.) 已免除的費用"
+          ],
+          "ex": "When a passenger misses boarding, a supervisor normally reviews any fee <mark>waiver</mark> before the counter agent approves it.",
+          "exZh": "當旅客錯過登機時，通常須由主管覆核任何費用減免，地勤人員才能核准。",
+          "upgradeFrom": "free pass",
+          "confusables": [
+            {
+              "word": "waver",
+              "diff_zh": "waive / waiver（有 i）指「免除費用／豁免」；waver（無 i）指「動搖、猶豫不決」，兩字發音相同但拼法與意義截然不同。",
+              "wrong_en": "The airline granted a bag fee waver after the late gate change.",
+              "right_en": "The airline granted a bag fee waiver after the late gate change."
+            }
+          ]
+        },
+        {
+          "word": "concourse",
+          "tier": "TOEIC",
+          "meta": "n. · B2 · 交通／機場設施",
+          "sourceTag": "週末精聽 · Set 3",
+          "zh": "（機場或車站的）中央大廳；候機穿堂",
+          "def": "a large open area inside an airport terminal or train station where passengers walk between gates, shops, and counters",
+          "colloc": "walk across the concourse / main concourse / departure concourse",
+          "syn": "terminal hall / passenger corridor / central lobby",
+          "family": [
+            "concourse level (n.) 大廳樓層",
+            "south concourse (n.) 南側大廳"
+          ],
+          "ex": "Checking your rolling suitcase through to Hobart saves you from hauling it across the entire <mark>concourse</mark>.",
+          "exZh": "將您的登機箱直掛託運至荷巴特，能省去您拖著它穿越整座機場大廳的麻煩。"
+        },
+        {
+          "word": "manifest",
+          "tier": "TOEIC",
+          "meta": "n. · B2+ · 航空／物流營運",
+          "sourceTag": "週末精聽 · Set 2",
+          "zh": "旅客名單；載貨艙單",
+          "def": "an official list of all passengers or cargo aboard a flight or ship before departure",
+          "colloc": "finalize the manifest / passenger manifest / cargo manifest",
+          "syn": "passenger roster / flight log / cargo list",
+          "family": [
+            "manifest (v.) 顯現；表現出",
+            "manifestation (n.) 具體表現"
+          ],
+          "ex": "Once operations finalize the passenger <mark>manifest</mark>, gate agents cannot reopen the flight for late arrivals.",
+          "exZh": "一旦航務人員完成旅客艙單封關，登機門地勤就無法替遲到旅客重新開艙。"
+        },
+        {
+          "word": "voucher",
+          "tier": "TOEIC",
+          "meta": "n. · B2 · 客服／消費旅遊",
+          "sourceTag": "週末精聽 · Set 3",
+          "zh": "抵用券；餐券；兌換憑證",
+          "def": "a printed or digital coupon that can be exchanged for meals, travel services, or a fixed discount",
+          "colloc": "meal voucher / travel voucher / issue a voucher / redeem a voucher",
+          "syn": "coupon / credit slip / meal pass",
+          "family": [
+            "voucher scheme (n.) 補助券制度",
+            "gift voucher (n.) 禮券"
+          ],
+          "ex": "The ground coordinator issued a fifteen-dollar meal <mark>voucher</mark> because the carrier change delayed departure past three hours.",
+          "exZh": "由於航空公司異動使起飛延誤超過三小時，地勤協調員核發了一張十五澳幣餐券。"
+        }
+      ],
+      "pitfalls": [
+        "TOEIC 機場與差旅情境常同時出現多種金額與費用名詞（fare difference 改票差額、bag penalty 行李罰金、change fee 改期費、meal voucher 餐券），作答時務必把金額與對應項目綁定。"
+      ],
+      "nuances": []
+    }
+  ],
+  "reading": [
+    {
+      "id": "LR1",
+      "isExamLong": true,
+      "title": "Listening for Age: The Promise and Dilemma of AI Speech Clocks",
+      "meta": [
+        "IELTS Academic 長篇精讀 · B2–C1",
+        "單篇 5 段 · 約 694 字 · 建議限時 20 分鐘",
+        "策略焦點：I-R-01 TFNG 是非未提及",
+        "文法：G27 插入語與語氣限定 ＋ G23 進階關係詞"
+      ],
+      "structureFormula": "技術突破（P1 語音時鐘替代侵入檢查）→ 科學驗證（P2 吻合生物標記與非語言認知）→ 社會延伸（P3 反映社會處境與無侵入優勢）→ 技術警訊（P4 跨語言與環境干擾限制）→ 倫理兩難（P5 早推恐歧視 vs. 晚推失良機）",
+      "documents": [
+        {
+          "label": "Passage A · Science & Health Policy",
+          "paragraphs": [
+            {
+              "p_id": "p1_1",
+              "zh": "數十年來，衡量人體老化的速度需要侵入性抽血、昂貴的腦部掃描，或耗時數小時的認知測驗，而多數基層診所一年幾乎連排一次都很勉強。然而在 2026 年 12 月，一支與都柏林三一學院相關的研究團隊發表了一種極為精巧的替代方案：AI 驅動的語音時鐘。研究人員分析來自不同年齡層近三千名受試者的語音錄音，訓練模型從聲學模式、說話節奏、微小停頓與細微音色變化來估算說話者的生理年齡。關鍵在於，語音聽起來比實際出生年齡更老的受試者，在多項臨床指標上也往往呈現加速老化跡象，顯示日常說話或許正悄悄記錄著數十年的生理磨損。與只能捕捉單一時間點的實驗室檢驗不同，簡短的語音樣本可以在不需要針頭、專業醫護或醫院預約的情況下反覆採集。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "For decades,",
+                    "measuring how rapidly a human body ages",
+                    "has required invasive blood draws, costly brain scans, or multi-hour cognitive exams",
+                    "that most primary-care clinics can barely schedule once a year."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "In December 2026, however,",
+                    "a research team linked to Trinity College Dublin",
+                    "reported a remarkably compact alternative:",
+                    "an AI-powered speech clock."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "By analyzing voice recordings from nearly 3,000 participants across varied age brackets,",
+                    "the researchers trained models to estimate a speaker's biological age",
+                    "from acoustic patterns, speech rhythm, micro-pauses, and subtle vocal shifts."
+                  ],
+                  "core_idx": [
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Crucially,",
+                    "participants whose speech sounded older than their chronological age",
+                    "also tended to display signs of accelerated aging across multiple clinical measures,",
+                    "suggesting that everyday talking may quietly archive decades of physiological wear."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Unlike laboratory panels that capture a single moment in time,",
+                    "brief vocal samples can be collected repeatedly",
+                    "without needles, specialized staff, or hospital appointments."
+                  ],
+                  "core_idx": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p1_2",
+              "zh": "這項發現從科學上來說最引人注目的地方，或許在於這些語音年齡落差與傳統上僅限專科中心使用、昂貴許多的生物標記竟如此廣泛吻合。研究團隊將語音推估的年齡與結構性及功能性腦部影像，以及三套獨立的 DNA 甲基化時鐘進行比對，後者專門追蹤與分子老化相關的 DNA 化學修飾。語音特徵顯老的個體，在執行功能、日常獨立生活能力與多種記憶測驗上的表現普遍較差。更重要的是，這些關聯遠遠超出了語言流暢度；語音年齡也對應視覺規劃與處理速度等非語言認知任務的表現，意味著發聲仰賴分散於全腦的神經網路，而非單一孤立的語言中樞。就實務層面而言，這種重疊暗示咬字與語速的細微變化，反映的可能是全身性老化，而不僅僅是聲帶磨損。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "What makes the finding scientifically striking, arguably,",
+                    "is how broadly those vocal age gaps aligned",
+                    "with far more expensive biomarkers traditionally reserved for specialist centers."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "The team compared speech-derived age estimates",
+                    "against structural and functional brain imaging",
+                    "as well as three independent DNA methylation clocks,",
+                    "which track chemical modifications on DNA associated with molecular aging."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Individuals with older-sounding speech profiles",
+                    "generally performed worse",
+                    "on tests of executive function, everyday independence, and several forms of memory."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "More importantly, these correlations extended well beyond verbal fluency;",
+                    "speech age also tracked performance on non-language cognitive tasks",
+                    "such as visual planning and processing speed,",
+                    "implying that vocal production relies on distributed neural networks rather than an isolated language center."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "In practical terms,",
+                    "that overlap hints that subtle changes in articulation and pacing",
+                    "may reflect whole-body aging rather than merely wear on the vocal cords."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p1_3",
+              "zh": "同樣耐人尋味的是研究中的另一項觀察：人類語音某種程度上不只反映生理，也承載著終生社會處境艱辛的累積重量。長期財務壓力、醫療資源取得不均與受教機會受限——研究人員常將這些因素歸類在「社會暴露體」之下——似乎早在正式症狀浮現前，便在語音老化模式中留下可偵測的痕跡。由於說話是一種不需要專科門診或實驗室設備的日常行為，支持者將語音分析視為高齡人口具擴展性的監測工具。與標準記憶測驗不同——病患在多次回診後可能僅靠背熟題型就人為拉高分數——自然對話可以在沒有嚴格時限或考場壓力的情況下無干擾地採樣。因此，公衛研究人員將語音數據視為連結臨床神經科學，以及悄悄左右人們老化速度之日常不平等的難得橋樑。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Equally intriguing is the study's observation",
+                    "that human speech, to some extent,",
+                    "reflects not only biology",
+                    "but also the cumulative weight of lifelong social hardships."
+                  ],
+                  "core_idx": [
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Chronic financial stress, unequal access to healthcare, and limited educational opportunities",
+                    "—factors researchers often group under the social exposome—",
+                    "appeared to leave detectable traces in vocal aging patterns",
+                    "long before formal symptoms emerged."
+                  ],
+                  "core_idx": [
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Because speaking is a routine behavior that requires no specialized clinic visit or laboratory equipment,",
+                    "proponents envision speech analysis",
+                    "as a scalable monitoring tool for aging populations."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Unlike standard memory quizzes,",
+                    "which patients can artificially improve on simply by memorizing the test format over repeated visits,",
+                    "natural conversation can be sampled unobtrusively",
+                    "without strict time limits or test-room pressure."
+                  ],
+                  "core_idx": [
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "As a result,",
+                    "public-health researchers see voice data as a rare bridge",
+                    "between clinical neuroscience and the everyday inequalities that quietly shape how fast people age."
+                  ],
+                  "core_idx": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p1_4",
+              "zh": "然而，就連這項研究的資深作者也強調，語音時鐘距離例行醫療部署仍遠得很。Agustín Ibáñez 教授與同僚提醒，在臨床醫師能仰賴語音篩檢之前，模型必須經過縱向追蹤驗證——也就是多年持續追蹤同一批說話者——並跨足多元語言、地區口音與嘈雜的日常環境進行測試。在安靜實驗室透過校準麥克風錄下的聲音，與在擁擠廚房或強風通勤月台匆忙通話的聲音表現大不相同。此外，劇烈疲勞、久未痊癒的感冒或短暫焦慮都可能暫時拉平音高並放慢語速，一旦自動化應用程式把糟糕的一週解讀成神經退化，就會提高誤報風險。評論者警告，若缺乏涵蓋雙語家庭與舊款智慧型手機的透明基準，商業模型恐只對少數都會測試族群可靠。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Even the study's senior authors, however,",
+                    "stress that speech clocks are nowhere near ready",
+                    "for routine medical deployment."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Professor Agustín Ibáñez and colleagues caution",
+                    "that before clinicians can rely on voice-based screening,",
+                    "the models must be validated longitudinally—tracking the same speakers over many years—",
+                    "and tested across diverse languages, regional accents, and noisy everyday environments."
+                  ],
+                  "core_idx": [
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "A voice recorded through a calibrated microphone in a quiet laboratory",
+                    "behaves quite differently",
+                    "from a hurried phone call in a crowded kitchen or on a windy commuter platform."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Furthermore, acute fatigue, a lingering cold, or momentary anxiety",
+                    "can temporarily flatten vocal pitch and slow delivery,",
+                    "raising the risk of false alarms if automated apps interpret a bad week as neurological decline."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Without transparent benchmarks across bilingual households and older smartphones,",
+                    "critics warn,",
+                    "commercial models risk performing reliably only for narrow urban test groups."
+                  ],
+                  "core_idx": [
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "p_id": "p1_5",
+              "zh": "在這些技術門檻之下，隱藏著更尖銳且醫療體系難以輕易化解的倫理權衡。原則上，早期偵測提供了透過生活型態調整、精準復健或新興療法延緩漸進式認知退化的最佳機會；但若為了完美的跨國試驗苦等十年，可能意味著讓數百萬長者錯失那道狹窄的介入窗口。反過來說，將未經充分驗證的語音時鐘應用程式推入消費型手機或保險核保流程，會讓健康民眾暴露在令人焦慮且可能失準的預測之下——更糟的是，對目前尚無根治方法的疾病遭受就業或投保上的隱性歧視。對監管機關與醫師而言，在過早開放與長期謹慎之間抉擇仍是懸而未決的政策兩難。在衛生機構把篩檢工具與明確隱私保護及可負擔的後續照護配套整合之前，即使準確的語音判讀也可能帶來多於寬慰的恐懼。",
+              "sentences": [
+                {
+                  "chunks": [
+                    "Beneath those technical hurdles",
+                    "lies a sharper ethical trade-off",
+                    "that health systems cannot easily resolve."
+                  ],
+                  "core_idx": [
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Early detection, in principle,",
+                    "offers the best chance to slow progressive cognitive decline",
+                    "through lifestyle changes, targeted rehabilitation, or emerging therapies;",
+                    "waiting a decade for flawless multi-country trials",
+                    "could mean forfeiting that narrow intervention window for millions of older adults."
+                  ],
+                  "core_idx": [
+                    0,
+                    1,
+                    3
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Conversely, rolling out unverified speech-clock apps into consumer phones or insurance underwriting",
+                    "would expose healthy people to distressing, potentially inaccurate predictions",
+                    "—and, worse still, to silent discrimination in employment or coverage—",
+                    "for conditions that currently have no definitive cure."
+                  ],
+                  "core_idx": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "chunks": [
+                    "For regulators and physicians alike,",
+                    "choosing between premature access and prolonged caution",
+                    "remains an unresolved policy dilemma."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "chunks": [
+                    "Until health agencies pair screening tools with clear privacy protections and affordable follow-up care,",
+                    "even an accurate vocal readout",
+                    "could generate more fear than relief."
+                  ],
+                  "core_idx": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "blockerGloss": [
+        {
+          "p": "p1_1",
+          "word": "invasive",
+          "pos": "adj.",
+          "cefr": "B2+",
+          "zh": "侵入性的（需穿刺或進入體內的醫療檢查）",
+          "why": "卡句：對比傳統抽血檢查與無針語音採樣的核心差異"
+        },
+        {
+          "p": "p1_2",
+          "word": "methylation",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "甲基化（一種衡量分子老化的 DNA 化學修飾）",
+          "why": "卡句：Q1 段落標題題將其改寫為 molecular markers"
+        },
+        {
+          "p": "p1_2",
+          "word": "articulation",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "咬字；發音清晰度",
+          "why": "卡句：說明語音細節反映全腦神經網路而不只是聲帶磨損"
+        },
+        {
+          "p": "p1_3",
+          "word": "exposome",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "暴露體（一生累積的環境與社會壓力總和）",
+          "why": "卡句：第三段破折號內專有名詞，概括經濟、醫療與教育處境"
+        },
+        {
+          "p": "p1_3",
+          "word": "unobtrusively",
+          "pos": "adv.",
+          "cefr": "C1",
+          "zh": "無干擾地；不引人注意地",
+          "why": "卡句：凸顯自然對話採樣相較傳統考場記憶測驗的優勢"
+        },
+        {
+          "p": "p1_4",
+          "word": "calibrated",
+          "pos": "adj.",
+          "cefr": "C1",
+          "zh": "經精準校準的",
+          "why": "卡句：對比實驗室專業麥克風與日常手機環境的錄音落差"
+        },
+        {
+          "p": "p1_4",
+          "word": "lingering",
+          "pos": "adj.",
+          "cefr": "B2+",
+          "zh": "久未痊癒的；拖延不散的",
+          "why": "卡句：Q5 判斷暫時身心狀態（如未癒感冒）是否導致誤報"
+        },
+        {
+          "p": "p1_5",
+          "word": "underwriting",
+          "pos": "n.",
+          "cefr": "C1",
+          "zh": "（保險）核保審查",
+          "why": "卡句：點出商業語音 App 進入保險業恐衍生隱性歧視風險"
+        }
+      ],
+      "microXray": [
+        {
+          "p_id": "p1_1",
+          "tag": "所有格關係子句（同 G23）＋分詞補充",
+          "sentence": "Crucially, participants whose speech sounded older than their chronological age also tended to display signs of accelerated aging across multiple clinical measures, suggesting that everyday talking may quietly archive decades of physiological wear.",
+          "trunk": "<b>participants tended to display signs of accelerated aging</b>",
+          "layers": [
+            {
+              "step": "Step 1｜先抓受試者與主要趨勢",
+              "en": "participants ... also tended to display signs of accelerated aging",
+              "note": "先跨過 whose 子句確認主詞與核心結果。"
+            },
+            {
+              "step": "Step 2｜看懂分詞推論",
+              "en": "suggesting that everyday talking may quietly archive decades of physiological wear",
+              "note": "逗號後接 V-ing 總結前文現象背後的科學意涵。"
+            }
+          ],
+          "tutorNote": "💡 遇到主詞後緊接長關係子句時，先找真正的主動詞 tended，再把 suggesting 引導的推論當第二層吸收。",
+          "zh": "關鍵在於，語音聽起來比實際出生年齡更老的受試者，在多項臨床指標上也往往呈現加速老化跡象，顯示日常說話或許正悄悄記錄著數十年的生理磨損。"
+        },
+        {
+          "p_id": "p1_3",
+          "tag": "對比前綴＋非限定關係子句（Q3 考點）",
+          "sentence": "Unlike standard memory quizzes, which patients can artificially improve on simply by memorizing the test format over repeated visits, natural conversation can be sampled unobtrusively without strict time limits or test-room pressure.",
+          "trunk": "<b>natural conversation can be sampled unobtrusively</b>",
+          "layers": [
+            {
+              "step": "Step 1｜跨過對比與補充說明",
+              "en": "Unlike standard memory quizzes, which patients can artificially improve on...",
+              "note": "先辨識這裡是在揭露傳統記憶測驗的練習效應缺點（對應 Q3）。"
+            },
+            {
+              "step": "Step 2｜落回本句主角",
+              "en": "natural conversation can be sampled unobtrusively without strict time limits",
+              "note": "真正的主句在後半段，點出自然對話無干擾採樣的優勢。"
+            }
+          ],
+          "tutorNote": "💡 Unlike A, which..., B 結構裡，A 的缺點常直接變成 TFNG 考題的同義改寫來源。",
+          "zh": "與標準記憶測驗不同——病患在多次回診後可能僅靠背熟題型就人為拉高分數——自然對話可以在沒有嚴格時限或考場壓力的情況下無干擾地採樣。"
+        },
+        {
+          "p_id": "p1_5",
+          "tag": "動名詞主詞＋破折號遞進（同 G27）",
+          "sentence": "Conversely, rolling out unverified speech-clock apps into consumer phones or insurance underwriting would expose healthy people to distressing, potentially inaccurate predictions—and, worse still, to silent discrimination in employment or coverage—for conditions that currently have no definitive cure.",
+          "trunk": "<b>rolling out unverified apps would expose healthy people to distressing predictions</b>",
+          "layers": [
+            {
+              "step": "Step 1｜鎖定 expose A to B 骨架",
+              "en": "rolling out unverified speech-clock apps ... would expose healthy people to distressing, potentially inaccurate predictions",
+              "note": "動名詞片語當主詞，搭配 expose... to... 呈現政策風險。"
+            },
+            {
+              "step": "Step 2｜拆解破折號遞進層",
+              "en": "—and, worse still, to silent discrimination in employment or coverage—",
+              "note": "用成對破折號加上 worse still 把風險從心理焦慮升級到職場與保險歧視。"
+            }
+          ],
+          "tutorNote": "💡 遇到超長風險句，先抓 expose A to B 與介係詞 to 的平行結構，就能一眼看穿兩層負面後果。",
+          "zh": "反過來說，將未經充分驗證的語音時鐘應用程式推入消費型手機或保險核保流程，會讓健康民眾暴露在令人焦慮且可能失準的預測之下——更糟的是，對目前尚無根治方法的疾病遭受就業或投保上的隱性歧視。"
+        }
+      ],
+      "xray": [
+        {
+          "p_id": "p1_2",
+          "sentence": "What makes the finding scientifically striking, arguably, is how broadly those vocal age gaps aligned with far more expensive biomarkers traditionally reserved for specialist centers.",
+          "formula": "What makes X + adj., arguably, is how + S + V",
+          "trunk": "<b>What makes the finding striking is how broadly those gaps aligned with biomarkers</b>",
+          "blocks": [
+            {
+              "role": "What 名詞子句主詞",
+              "text": "What makes the finding scientifically striking,",
+              "tone": "core"
+            },
+            {
+              "role": "G27 語氣插入語",
+              "text": "arguably,",
+              "tone": "hl"
+            },
+            {
+              "role": "主句動詞＋核心表語",
+              "text": "is how broadly those vocal age gaps aligned with far more expensive biomarkers",
+              "tone": "core"
+            },
+            {
+              "role": "後位分詞修飾",
+              "text": "traditionally reserved for specialist centers.",
+              "tone": "muted"
+            }
+          ],
+          "steps": [
+            "Step 1｜基礎句：This finding is striking because the voice results matched expensive hospital tests.",
+            "Step 2｜進階句：What makes the finding striking, <mark>arguably</mark>, is <mark>how closely those vocal results aligned</mark> with expensive biomarkers.",
+            "Step 3｜高階完整版：What makes the finding scientifically striking, <mark>arguably</mark>, is how broadly those vocal age gaps aligned with far more expensive biomarkers <mark>traditionally reserved for specialist centers</mark>."
+          ],
+          "stepNotes": [
+            "用簡單原因句先說清「發現很驚人，因為結果吻合昂貴檢查」。",
+            "改用 What 名詞子句主詞聚焦亮點，並插入 arguably 展現客觀學術分寸。",
+            "補上副詞 broadly 與過去分詞片語 traditionally reserved for... 完整收斂資訊密度。"
+          ],
+          "avoidPair": {
+            "tag": "插入語漏配逗號與多主詞",
+            "wrong": "What makes the finding striking arguably it is how broadly the gaps aligned.",
+            "right": "What makes the finding striking, arguably, is how broadly the gaps aligned.",
+            "note": "arguably 須用雙逗號隔離，且 What 子句本身就是主詞，後面直接接 is，不可再補 it。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "What makes this policy shift unusual, <mark>arguably</mark>, is how quickly regional hospitals adopted the shared screening protocol.",
+              "zh": "這項政策轉向或許最不尋常之處，在於區域醫院如此迅速地採用了共享篩檢規範。"
+            },
+            {
+              "tag": "補充｜職場",
+              "en": "What makes the vendor's proposal attractive, <mark>arguably</mark>, is how smoothly it integrates with legacy databases.",
+              "zh": "這家供應商提案最吸引人的地方，或許在於它與舊式資料庫整合得相當順暢。"
+            }
+          ]
+        },
+        {
+          "p_id": "p1_3",
+          "sentence": "Equally intriguing is the study's observation that human speech, to some extent, reflects not only biology but also the cumulative weight of lifelong social hardships.",
+          "formula": "Equally + adj. + is + S that + S', to some extent, + V",
+          "trunk": "<b>Equally intriguing is the observation that human speech reflects biology and social hardships</b>",
+          "blocks": [
+            {
+              "role": "形容詞倒裝焦點",
+              "text": "Equally intriguing is the study's observation",
+              "tone": "core"
+            },
+            {
+              "role": "同位語子句＋G27 限定",
+              "text": "that human speech, to some extent,",
+              "tone": "hl"
+            },
+            {
+              "role": "雙重對等核心",
+              "text": "reflects not only biology but also the cumulative weight of lifelong social hardships.",
+              "tone": "core"
+            }
+          ],
+          "avoidPair": {
+            "tag": "倒裝句誤留多餘主詞",
+            "wrong": "Equally intriguing it is the study's observation that speech reflects social stress.",
+            "right": "Equally intriguing is the study's observation that speech reflects social stress.",
+            "note": "形容詞放句首倒裝時，結構為 Adj. + be + 主詞，不可在 be 動詞前多加 it。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Equally concerning is the report's finding that housing costs, <mark>to some extent</mark>, affect not only savings but also preventive healthcare.",
+              "zh": "同樣令人憂心的是報告中的發現：居住成本某種程度上不只影響儲蓄，也衝擊預防性醫療。"
+            }
+          ]
+        },
+        {
+          "p_id": "p1_4",
+          "sentence": "Even the study's senior authors, however, stress that speech clocks are nowhere near ready for routine medical deployment.",
+          "formula": "Even + S, however, + V that + 子句",
+          "trunk": "<b>Even the senior authors stress that speech clocks are nowhere near ready</b>",
+          "blocks": [
+            {
+              "role": "讓步強化主詞",
+              "text": "Even the study's senior authors,",
+              "tone": "core"
+            },
+            {
+              "role": "G27 句中轉折插入語",
+              "text": "however,",
+              "tone": "hl"
+            },
+            {
+              "role": "立場動詞＋明確否定",
+              "text": "stress that speech clocks are nowhere near ready for routine medical deployment.",
+              "tone": "core"
+            }
+          ],
+          "avoidPair": {
+            "tag": "however 誤當對等連接詞",
+            "wrong": "The tool shows promise, however, clinicians stress that it is not ready.",
+            "right": "The tool shows promise; even its creators, however, stress that it is not ready.",
+            "note": "however 是副詞而非連接詞，不可用雙逗號硬黏兩句完整子句，須改用分號或另起新句。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Even the project's main sponsors, <mark>however</mark>, caution that full deployment remains several years away.",
+              "zh": "然而，就連這項計畫的主要贊助方也提醒，全面部署仍需數年時間。"
+            }
+          ]
+        },
+        {
+          "p_id": "p1_5",
+          "sentence": "Early detection, in principle, offers the best chance to slow progressive cognitive decline through lifestyle changes, targeted rehabilitation, or emerging therapies; waiting a decade for flawless multi-country trials could mean forfeiting that narrow intervention window for millions of older adults.",
+          "formula": "S, in principle, + V; V-ing + could mean + V-ing",
+          "trunk": "<b>Early detection offers the best chance; waiting a decade could mean forfeiting that window</b>",
+          "blocks": [
+            {
+              "role": "主詞＋G27 插入語",
+              "text": "Early detection, in principle,",
+              "tone": "hl"
+            },
+            {
+              "role": "理想效益主幹",
+              "text": "offers the best chance to slow progressive cognitive decline through lifestyle changes, targeted rehabilitation, or emerging therapies;",
+              "tone": "core"
+            },
+            {
+              "role": "分號後實務代價",
+              "text": "waiting a decade for flawless multi-country trials could mean forfeiting that narrow intervention window for millions of older adults.",
+              "tone": "muted"
+            }
+          ],
+          "avoidPair": {
+            "tag": "mean 表「意味著」誤接不定詞",
+            "wrong": "Waiting a decade could mean to forfeit that narrow intervention window.",
+            "right": "Waiting a decade could mean forfeiting that narrow intervention window.",
+            "note": "mean + V-ing 表示「意味著某種後果」；mean + to V 則表示「打算做某事」，兩者語意不同。"
+          },
+          "examples": [
+            {
+              "tag": "原文仿寫",
+              "en": "Automated triage, <mark>in principle</mark>, speeds up patient intake; delaying oversight rules, however, could mean <mark>forfeiting</mark> public trust.",
+              "zh": "原則上，自動化檢傷能加快病患分流；但延遲監管規範，可能意味著喪失公眾信任。"
+            }
+          ]
+        }
+      ],
+      "paraphrases": [
+        {
+          "source": "three independent DNA methylation clocks ... associated with molecular aging",
+          "target": "molecular and broad cognitive markers",
+          "note": "Q1 標題題將具體實驗工具（DNA 甲基化時鐘）抽象概括為 molecular markers。"
+        },
+        {
+          "source": "artificially improve on simply by memorizing the test format over repeated visits",
+          "target": "score higher simply because they become familiar with the format",
+          "note": "Q3 TFNG 把 artificially improve on 改寫為 score higher，memorizing 改寫為 become familiar with。"
+        },
+        {
+          "source": "raising the risk of false alarms",
+          "target": "trigger inaccurate warnings",
+          "note": "Q5 將常見名詞片語 false alarms 替換為動詞片語 trigger inaccurate warnings。"
+        },
+        {
+          "source": "choosing between premature access and prolonged caution",
+          "target": "Both rushing deployment and waiting for long-term proof carry serious, unavoidable downsides",
+          "note": "Q7 選項將抽象名詞組（premature access / prolonged caution）展開為具體動名詞結構。"
+        }
+      ],
+      "upgrades": [
+        {
+          "plain": "can happen in everyday life without bothering people",
+          "better": "can be sampled unobtrusively",
+          "note": "副詞 unobtrusively 一字精準交代「不打擾受試者、不造成壓力」的採樣方式。",
+          "colloc": "sample unobtrusively / monitor unobtrusively",
+          "why": "避開平淡口語的 without bothering people。"
+        },
+        {
+          "plain": "is far from ready for hospital use",
+          "better": "are nowhere near ready for routine medical deployment",
+          "note": "nowhere near ready 語氣比 far from ready 更俐落，deployment 精準對應臨床正式導入。",
+          "colloc": "nowhere near ready / routine medical deployment",
+          "why": "展現高階閱讀與寫作的精準語域。"
+        },
+        {
+          "plain": "make healthy people face scary wrong results",
+          "better": "expose healthy people to distressing, potentially inaccurate predictions",
+          "note": "expose A to B 搭配 distressing 精準刻畫錯誤醫療預測造成的心理衝擊。",
+          "colloc": "expose someone to distressing predictions",
+          "why": "取代基礎動詞 make + face 與口語形容詞 scary。"
+        }
+      ],
+      "writingTask": {
+        "mission": "政策兩難整合寫作（2 句）：結合 Passage A 第四段（跨語言與環境驗證限制）與第五段（早推恐釀歧視 vs. 晚推錯失介入窗口），並運用至少 1 組 G27 插入語（in principle / arguably / to some extent）與 1 組 G23 關係詞（whereby / in which）。",
+        "b1": "AI voice clocks can help doctors find cognitive decline early, which is good for older people. However, the apps are not tested in many languages yet, so releasing them too fast could cause wrong warnings and unfair treatment.",
+        "c1": "AI speech clocks, <mark>in principle</mark>, offer a scalable way to catch cognitive decline early, yet rushing unverified apps into daily use could mean <mark>forfeiting</mark> public trust through false alarms and silent discrimination. Regulators should therefore establish a phased framework <mark>whereby</mark> clinics pilot voice screening alongside strict privacy rules while researchers complete <mark>longitudinal</mark> validation across diverse languages.",
+        "upgradeTip": "第一句用 G27 插入語 in principle 帶出理想價值，再以 yet + forfeiting 轉出代價；第二句用 G23 關係副詞 whereby 直接提出「配套試點＋長期驗證」的平衡解方。"
+      },
+      "prompt": {
+        "question": "Should health agencies allow consumers to use early AI health-screening apps before multi-year clinical trials are complete?",
+        "starter": "Early screening tools, in principle, can help [早期好處], yet deploying them without [關鍵保障] risks [具體後果].",
+        "dailySample": "I think it is fine to test these apps in clinics with doctors watching, but putting them on normal phones too early would just freak people out over a simple cold.",
+        "examSample": "Early voice-screening tools, <mark>in principle</mark>, could widen preventive care for aging populations, yet releasing them before <mark>longitudinal</mark> validation risks triggering false alarms and silent insurance discrimination. A safer compromise is a regulated pilot <mark>whereby</mark> clinicians review any vocal readout alongside standard assessments.",
+        "avoid": "避免直譯 I think AI voice apps are very useful, however, they have many problems so government should be careful.（改用 in principle 控管立場，並以 whereby 具體說出監管條件）"
+      }
+    }
+  ],
+  "appendix": {
+    "grammar": [
+      {
+        "q": "The new vocal screening tool, _____ promising in lab trials, still requires multi-year validation across noisy everyday settings.",
+        "options": [
+          "while",
+          "which",
+          "despite",
+          "during"
+        ],
+        "answer": "while",
+        "explain": "G27 中置讓步插入語結構為 S, while / though + adj., + V。despite 與 during 為介係詞後接名詞，不可直接接形容詞 promising。"
+      },
+      {
+        "q": "Early intervention, _____ a large extent, depends on pairing accurate screening with affordable follow-up care.",
+        "options": [
+          "in",
+          "to",
+          "on",
+          "at"
+        ],
+        "answer": "to",
+        "explain": "G27 固定程度限定片語為 to a large extent（在很大程度上），介係詞固定用 to。"
+      },
+      {
+        "q": "The airline operates a compensation policy _____ passengers receive meal vouchers whenever a schedule change causes a delay of more than three hours.",
+        "options": [
+          "whereby",
+          "which",
+          "whom",
+          "whose"
+        ],
+        "answer": "whereby",
+        "explain": "G23 制度運作機制關係副詞 whereby（= by which）後接完整子句，說明 policy 的具體執行條件。"
+      },
+      {
+        "q": "The research team collected nearly 3,000 voice samples, more than half _____ came from adults over sixty.",
+        "options": [
+          "of them",
+          "of which",
+          "of whom",
+          "of that"
+        ],
+        "answer": "of which",
+        "explain": "G23 逗號後須用關係代名詞銜接避免逗號黏連；先行詞為無生命名詞 voice samples，故選 of which（不可選 of them 或 of that）。"
+      }
+    ],
+    "vocabCloze": [
+      {
+        "sentence": "Researchers compared each speaker's biological age estimate against their actual _____ age.",
+        "answer": "chronological",
+        "hint": "實際出生年齡的；按時間順序的（adj.）"
+      },
+      {
+        "sentence": "Brain imaging and DNA methylation clocks are expensive _____ normally limited to specialist hospitals.",
+        "answer": "biomarkers",
+        "hint": "生物標記（n. 複數）"
+      },
+      {
+        "sentence": "Before routine clinical use, voice models need _____ trials that track the same speakers over many years.",
+        "answer": "longitudinal",
+        "hint": "縱向追蹤的；長期觀察的（adj.）"
+      },
+      {
+        "sentence": "Waiting ten years for flawless data could mean having to _____ an early intervention window for older adults.",
+        "answer": "forfeit",
+        "hint": "錯失；喪失（v. 原形）"
+      },
+      {
+        "sentence": "Because the airline sent the terminal-change alert late, the agent approved a fee _____ for the checked suitcase.",
+        "answer": "waiver",
+        "hint": "費用減免；豁免（n.）"
+      },
+      {
+        "sentence": "Checking her heavy bag at the desk saved Sienna from dragging it across the crowded terminal _____.",
+        "answer": "concourse",
+        "hint": "機場大廳；候機穿堂（n.）"
+      },
+      {
+        "sentence": "Once flight operations finalize the passenger _____, gate agents can no longer board late travelers.",
+        "answer": "manifest",
+        "hint": "旅客名單；載貨艙單（n.）"
+      },
+      {
+        "sentence": "Mateo handed Sienna a fifteen-dollar meal _____ because the rebooking delayed her departure past three hours.",
+        "answer": "voucher",
+        "hint": "餐券；抵用券（n.）"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Listening for Age: The Promise and Dilemma of AI Speech Clocks",
+        "items": [
+          {
+            "id": "Q1",
+            "q": "Choose the most suitable heading for Paragraph 2.",
+            "options": [
+              "How background noise distorts automated voice screening",
+              "Why traditional memory exams remain cheaper than brain scans",
+              "Evidence linking vocal age to molecular and broad cognitive markers",
+              "Early insurance industry responses to consumer voice apps",
+              "How childhood education determines adult vocal pitch",
+              "The history of blood-based dementia screening since 2000"
+            ],
+            "answerIndex": 2,
+            "answer": "Evidence linking vocal age to molecular and broad cognitive markers",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "three independent DNA methylation clocks, which track chemical modifications on DNA associated with molecular aging",
+              "option_phrase": "molecular and broad cognitive markers"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "干擾項提到環境噪音與語音篩檢，但那是第四段才討論的技術限制，不是第二段主旨。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "第二段雖提到昂貴生物標記，但沒有拿傳統記憶測驗跟腦部掃描比價格。"
+              },
+              {
+                "option_idx": 3,
+                "why_tempting_zh": "保險業風險出現在第五段，並非第二段的重點。"
+              },
+              {
+                "option_idx": 4,
+                "why_tempting_zh": "教育資源出現在第三段的社會環境因素，且原文沒說它決定音高。"
+              },
+              {
+                "option_idx": 5,
+                "why_tempting_zh": "原文第一段只簡略提及抽血，完全沒有回顧 2000 年以來的抽血史。"
+              }
+            ],
+            "evidence": "The team compared speech-derived age estimates against structural and functional brain imaging as well as three independent DNA methylation clocks, which track chemical modifications on DNA associated with molecular aging.",
+            "explain": "第二段核心在於說明語音年齡落差不只跟腦部影像與三套 DNA 甲基化（分子層級）時鐘吻合，更跨出語言能力延伸到非語言認知測驗，因此選 C。"
+          },
+          {
+            "id": "Q2",
+            "q": "People whose voices sounded older than their actual age performed worse only on cognitive tests that measured language ability.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 1,
+            "answer": "FALSE",
+            "trapType": "opposite",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "容易因為研究主角是「語音」，就直覺以為關聯只限於語言測驗，忽略第二段末句的轉折。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文有明確交代非語言認知測驗的表現，因此不是未提及，而是直接矛盾。"
+              }
+            ],
+            "evidence": "More importantly, these correlations extended well beyond verbal fluency; speech age also tracked performance on non-language cognitive tasks",
+            "explain": "第二段明確寫出關聯遠超過語言流暢度，連非語言認知任務表現也與語音年齡相關，與題幹的 only on ... language ability 直接相反，選 FALSE。"
+          },
+          {
+            "id": "Q3",
+            "q": "Repeatedly taking conventional memory tests can allow patients to score higher simply because they become familiar with the format.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 0,
+            "answer": "TRUE",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "which patients can artificially improve on simply by memorizing the test format over repeated visits",
+              "option_phrase": "score higher simply because they become familiar with the format"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "原文用 Unlike standard memory quizzes 帶出對比，若沒讀完後面的關係子句容易誤判成相反。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文雖沒出現 become familiar with 原字，但 memorizing the test format over repeated visits 就是同義改寫。"
+              }
+            ],
+            "evidence": "Unlike standard memory quizzes, which patients can artificially improve on simply by memorizing the test format over repeated visits, natural conversation can be sampled unobtrusively without strict time limits.",
+            "explain": "第三段明確指出傳統記憶測驗在多次回診後，病患可能僅因背熟題型就人為拉高分數，與題幹同義改寫完全一致，選 TRUE。"
+          },
+          {
+            "id": "Q4",
+            "q": "The Trinity College Dublin team has already secured regulatory approval to pilot its speech clock in Irish public hospitals.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 2,
+            "answer": "NOT GIVEN",
+            "trapType": "not_given_overreach",
+            "ngReason": "原文只說明研究團隊與都柏林三一學院相關且目前尚未準備好用於例行醫療部署，完全沒提到是否申請或取得愛爾蘭公立醫院的試點核准。",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "看到第一段出現 Trinity College Dublin 就容易自行腦補已經在愛爾蘭公立醫院獲准試點。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "第四段雖說離例行臨床部署還很遠，但並未明確說「沒有獲得愛爾蘭公立醫院試點核准」，兩者概念不同。"
+              }
+            ],
+            "evidence": "",
+            "explain": "原文從未提及愛爾蘭公立醫院的試點計畫或主管機關核准進度，屬未提及資訊，選 NOT GIVEN。"
+          },
+          {
+            "id": "Q5",
+            "q": "Temporary physical or emotional states, such as a cold or stress, could trigger inaccurate warnings in consumer voice apps.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 0,
+            "answer": "TRUE",
+            "trapType": "paraphrase",
+            "paraphrasePair": {
+              "text_quote": "acute fatigue, a lingering cold, or momentary anxiety can temporarily flatten vocal pitch and slow delivery, raising the risk of false alarms",
+              "option_phrase": "trigger inaccurate warnings"
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "若誤以為 AI 模型已能自動排除感冒干擾，就會錯選 FALSE。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "第四段末句具體點名 fatigue、cold 與 anxiety，皆對應題幹的暫時身心狀態。"
+              }
+            ],
+            "evidence": "Furthermore, acute fatigue, a lingering cold, or momentary anxiety can temporarily flatten vocal pitch and slow delivery, raising the risk of false alarms if automated apps interpret a bad week as neurological decline.",
+            "explain": "第四段末句說明疲勞、未癒感冒或短暫焦慮會暫時改變音高與語速，若自動化 App 把糟糕的一週解讀成神經退化，就會引發誤報（false alarms），選 TRUE。"
+          },
+          {
+            "id": "Q6",
+            "q": "Researchers have already completed multi-year longitudinal validation of speech clocks across all major world languages.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answerIndex": 1,
+            "answer": "FALSE",
+            "trapType": "extreme_word",
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "容易把「分析近三千人」誤當成「已完成多年跨語言追蹤」。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "第四段明確寫出 must be validated longitudinally and tested across diverse languages，代表尚未完成，直接與 already completed 矛盾。"
+              }
+            ],
+            "evidence": "the models must be validated longitudinally—tracking the same speakers over many years—and tested across diverse languages, regional accents, and noisy everyday environments.",
+            "explain": "第四段指出在臨床採用前「必須先進行」長期追蹤與跨語言驗證，表示目前尚未完成，與題幹 already completed 直接矛盾，選 FALSE。"
+          },
+          {
+            "id": "Q7",
+            "q": "According to the final paragraph, what makes the policy debate around speech clocks particularly difficult to settle?",
+            "options": [
+              "Patients generally refuse to allow doctors to record their voices during clinic visits.",
+              "Older adults prefer paying for DNA methylation tests rather than using phone apps.",
+              "Speech-clock developers have stopped sharing their findings with public health agencies.",
+              "Both rushing deployment and waiting for long-term proof carry serious, unavoidable downsides."
+            ],
+            "answerIndex": 3,
+            "answer": "Both rushing deployment and waiting for long-term proof carry serious, unavoidable downsides.",
+            "trapType": "partial_match",
+            "paraphrasePair": {
+              "text_quote": "choosing between premature access and prolonged caution remains an unresolved policy dilemma",
+              "option_phrase": "Both rushing deployment and waiting for long-term proof carry serious, unavoidable downsides."
+            },
+            "distractorRationale": [
+              {
+                "option_idx": 0,
+                "why_tempting_zh": "第五段提到隱私與歧視風險，但並未說病患普遍拒絕在診間錄音。"
+              },
+              {
+                "option_idx": 1,
+                "why_tempting_zh": "原文第二段才提到 DNA 甲基化時鐘，並未比較高齡者付費偏好。"
+              },
+              {
+                "option_idx": 2,
+                "why_tempting_zh": "原文完全沒說開發團隊停止跟公衛機構分享數據。"
+              }
+            ],
+            "evidence": "For regulators and physicians alike, choosing between premature access and prolonged caution remains an unresolved policy dilemma.",
+            "explain": "第五段拆解兩難核心：太早推出會帶來誤報焦慮與保險歧視，等十年驗證完備又會錯過早期介入黃金期，兩邊各有無法迴避的代價，選 D。"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 2,
+  "kind": "speaking",
+  "isWeekend": false,
+  "date": "2027-01-02",
+  "title": "英文口說講義",
+  "target": "TOEIC 900+ / IELTS 8.0",
+  "intro": "今日口說涵蓋三大實戰場景：合約鎖死前十五分鐘的緊急止損（L1 混合假設語氣 G19）、西雅圖診所拆解長午睡迷思（L2 間接引語 G25），以及孟買文集評審的 AI 輔助倫理爭議（D1 限定關係子句 G05）。重點練習「事前預警」、「禮貌讓步後劃清底線」與「精準轉述他人說法」。",
+  "dailyRoute": "PART 01 先練 1 組萬用口說骨架 → PART 02 跟讀兩篇精聽與微短劇腳本 3 遍 → PART 03 做表達升級並挑 1 張任務卡開口錄音 → PART 04 練追問接招與語氣切換，最後用附錄 3 秒中翻英與聽力題庫收口。",
+  "topWeapons": [
+    {
+      "label": "劃清原則底線",
+      "content": "We have to <mark>draw the line</mark> somewhere.",
+      "tip": "在職場或倫理爭議中表明必須設立原則界線，避免中式直譯 bottom line。"
+    },
+    {
+      "label": "聽進去並採納",
+      "content": "Fair enough, I'll <mark>take that on board</mark>.",
+      "tip": "英式職場禮貌接納回饋的慣用語，先緩和氣氛再推進後續決定。"
+    },
+    {
+      "label": "跨模組 G19",
+      "content": "<mark>If we had checked</mark> clause nine, we <mark>wouldn't be panicking</mark> right now.",
+      "tip": "過去沒做某事導致現在陷入困境，用混合假設語氣一次點出因果（同今日讀寫 G19）。"
+    }
+  ],
+  "pronunciationLab": {
+    "rules": [
+      {
+        "name": "If we had checked",
+        "soundHint": "/ɪf wiːd tʃekt/",
+        "explanation": "美式口語快念時 we had 常縮成輕讀的 /wiːd/，had 的 /h/ 完全消失，只剩輕微 /d/ 尾音貼在 checked 前，不注意極易聽漏假設語氣。",
+        "example": "If we had checked"
+      },
+      {
+        "name": "take that on board",
+        "soundHint": "/teɪk ðæt ɒn bɔːd/",
+        "explanation": "英式 en-GB 的 board 不捲舌，母音拉長成 /ɔː/；that 與 on 連音黏在一起，整組是英式職場「把建議聽進去」的常用說法。",
+        "example": "take that on board"
+      },
+      {
+        "name": "run it by you",
+        "soundHint": "/ˈrʌnɪt baɪ juː/",
+        "explanation": "加拿大與美式口語都會把 run 的 /n/ 直接連到 it，it 尾音 /t/ 幾乎吞掉不爆破，聽起來像 run-ni-by-you，不熟連音容易誤聽成一個怪字。",
+        "example": "run it by you"
+      },
+      {
+        "name": "cut back on",
+        "soundHint": "/kʌt ˈbæk ɒn/",
+        "explanation": "美式口語中 cut 的 /t/ 採喉塞音不送氣，back 的 /k/ 順滑連到 on，整組唸起來重心全落在 back 上，意指「減少、縮減」。",
+        "example": "cut back on"
+      }
+    ]
+  },
+  "accentRadar": [],
+  "patternLab": [
+    {
+      "tag": "懊悔止損 · 同今日讀寫 G19",
+      "name": "過去疏漏導致現在受苦（混合假設語氣）",
+      "whenToUse": "復盤專案疏漏、預算超支或臨時救火時，把「當初沒做」與「現在處境」扣在同一句。",
+      "formula": "If + S + had + V-pp, S + wouldn't be + V-ing / adj. right now",
+      "logic": "條件子句鎖定過去（had + V-pp），結果子句拉回當下進行狀態（wouldn't be + V-ing），語氣比單純抱怨更具體。",
+      "avoid": "✗ If we checked clause nine last week, we wouldn't be panicking right now. → ✓ If we had checked clause nine last week, we wouldn't be panicking right now.（與過去事實相反的條件子句須用 had + V-pp，不可用簡單過去式）",
+      "soundTip": "美式口語常將 we had 縮讀為 /wiːd/，重音落在 **checked** 與 **panicking**，語調在逗號前略微上揚。",
+      "survival": "If we had checked earlier, we'd be fine now.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>If I had booked</mark> the train ticket yesterday, I <mark>wouldn't be standing</mark> in this long line right now.",
+          "zh": "如果我昨天就訂好火車票，現在就不用排這條長隊了。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>If we had reviewed</mark> the vendor terms in November, we <mark>wouldn't be scrambling</mark> to downgrade today.",
+          "zh": "如果我們十一月就審過供應商條款，今天就不必手忙腳亂地降級方案。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>If cities had invested</mark> in public transit earlier, commuters <mark>wouldn't be facing</mark> such severe gridlock today.",
+          "zh": "如果城市當初早點投資大眾運輸，通勤族今天就不必面臨這麼嚴重的塞車。"
+        }
+      ]
+    },
+    {
+      "tag": "讓步轉折 · 職場談判",
+      "name": "先承認對方有理，再穩住立場",
+      "whenToUse": "對方提出新證據或合理觀點，你想展現聽進去的風度，但核心風險仍不能妥協時使用。",
+      "formula": "Fair enough, [承認點]. Still, [核心風險或立場].",
+      "logic": "Fair enough 用來迅速降溫，避免硬碰硬；緊接著一個短停頓再用 Still 翻回自己的底線，顯得冷靜且有條理。",
+      "avoid": "✗ Fair enough, but still we can't allow it. → ✓ Fair enough. Still, we can't allow it.（Still 置於句首本身已具轉折力，不需與 but 疊用）",
+      "soundTip": "Fair enough 唸作 /ˌfer ɪˈnʌf/ (US) 或 /ˌfeər ɪˈnʌf/ (UK)，說完停半拍再咬重 **Still**。",
+      "survival": "Fair enough, though we still need clear rules.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Fair enough</mark>, you were stuck in traffic. <mark>Still</mark>, a quick text would have helped.",
+          "zh": "好吧，你確實塞在路上了。但就算如此，傳個簡訊說一聲也好。"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Fair enough</mark>, the client wants a faster launch. <mark>Still</mark>, skipping security checks puts our data at risk.",
+          "zh": "好吧，客戶確實想提早上線。但跳過資安檢查會讓我們的資料冒險。"
+        },
+        {
+          "scene": "考試",
+          "en": "<mark>Fair enough</mark>, AI tools help writers polish drafts. <mark>Still</mark>, contests need transparent rules to protect trust.",
+          "zh": "誠然，AI 工具能幫作者潤飾草稿。但比賽仍需要透明規範來維護信任。"
+        }
+      ]
+    },
+    {
+      "tag": "委婉確認 · 診所／團隊溝通",
+      "name": "先探口風、請對方過目確認",
+      "whenToUse": "想把自己的想法、草稿或疑問拿給專業人士、主管或同事確認，又不希望聽起來太生硬時使用。",
+      "formula": "Can I run [it / this idea] by you — [具體問題或想法]?",
+      "logic": "run something by someone 在北美職場與日常極常用，帶有「快速過目、聽聽你意見」的輕鬆專業感。",
+      "avoid": "✗ Can I run this idea to you? → ✓ Can I run this idea by you?（固定搭配介系詞為 by，不可改用 to）",
+      "soundTip": "run it 連音成 /ˈrʌnɪt/ (US/CA)，it 的 /t/ 輕觸不爆破，重音放在 **run** 與後面的疑問焦點。",
+      "survival": "Can I run a quick idea by you?",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "<mark>Can I run</mark> our weekend itinerary <mark>by you</mark> before I reserve the car?",
+          "zh": "在我租車之前，可以先跟你過目一下週末行程嗎？"
+        },
+        {
+          "scene": "職場",
+          "en": "<mark>Can I run</mark> this revised pricing table <mark>by you</mark> before we email the client?",
+          "zh": "寄給客戶之前，我可以先拿這份修改後的報價表給你確認一下嗎？"
+        },
+        {
+          "scene": "考試",
+          "en": "Patients often feel more comfortable when they <mark>can run</mark> lifestyle myths <mark>by</mark> a doctor directly.",
+          "zh": "病患若能直接向醫師求證生活迷思，通常會安心許多。"
+        }
+      ]
+    },
+    {
+      "tag": "堅定表態 · 原則底線",
+      "name": "表明必須劃下原則界線",
+      "whenToUse": "討論規則、工時、費用或倫理標準，需要明確說出「不能再退讓」的底線時使用。",
+      "formula": "We have to draw the line [somewhere / at + V-ing / at + N]",
+      "logic": "draw the line 是英語表達原則界線的核心片語；泛指立場用 somewhere，指具體紅線則接 at + 動名詞或名詞。",
+      "avoid": "✗ We have to set a bottom line somewhere. → ✓ We have to draw the line somewhere.（bottom line 指最終盈虧或底價，表達原則底線須用 draw the line）",
+      "soundTip": "美式唸作 /drɔː ðə laɪn/ (US)，英式 /drɔː ðə laɪn/ (UK)，將語氣重心穩穩落在 **draw** 與 **line**。",
+      "survival": "We have to draw the line right here.",
+      "drills": [
+        {
+          "scene": "日常",
+          "en": "I don't mind answering quick messages, but I <mark>draw the line at</mark> taking calls after midnight.",
+          "zh": "我不介意回幾個簡短訊息，但半夜接電話就是我的底線。"
+        },
+        {
+          "scene": "職場",
+          "en": "We can adjust the layout once more, yet we <mark>have to draw the line at</mark> rewriting the whole report.",
+          "zh": "我們可以再微調一次版面，但整份報告重寫這件事必須劃清界線。"
+        },
+        {
+          "scene": "考試",
+          "en": "While digital tools expand access, publishers still <mark>have to draw the line</mark> on undisclosed automation.",
+          "zh": "雖然數位工具擴大了參與門檻，出版方在未揭露的自動化生成上仍須劃清底線。"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "L1",
+      "kind": "listening",
+      "track": "TOEIC",
+      "level": "B1",
+      "title": "Fifteen Minutes Before Lock-In: The Seat-Count Billing Trap",
+      "speakers": {
+        "A": {
+          "name": "Phoebe",
+          "accent": "en-US",
+          "accent_label": "🇺🇸 美國"
+        },
+        "B": {
+          "name": "Maeve",
+          "accent": "en-GB",
+          "accent_label": "🇬🇧 英國"
+        }
+      },
+      "lines": [
+        {
+          "segId": "s1",
+          "speaker": "A",
+          "role": "A",
+          "en": "Maeve, quick heads up — we have fifteen minutes before the MetricPulse contract locks in for another twelve months. I just opened the renewal invoice, and it jumped from eighteen thousand dollars to fifty-four thousand. If we had checked clause nine last week, we wouldn't be panicking right now. Why on earth are they charging us for ninety active seats when our Chicago team only has thirty people?",
+          "zh": "Maeve，先提醒你一下，MetricPulse 合約再過十五分鐘就要鎖死續約十二個月了。我剛打開續約帳單，金額從一萬八千美元飆到五萬四。如果我們上週就看了第九條，現在根本不用這麼慌。我們芝加哥團隊只有三十人，他們到底憑什麼收我們九十個活躍席次？",
+          "phonetic": "heads up /ˌhedz ˈʌp/ (US) ｜ locks in /ˌlɑːks ˈɪn/ (US) ｜ we had checked /wiːd tʃekt/ (US)",
+          "tutorPoint": "quick heads up 在緊急狀況先搶走對方注意力；Why on earth 加重困惑與不滿，比單純問 Why 更有職場臨場張力。",
+          "avoid": "✗ If we checked clause nine last week, we wouldn't panic right now. → ✓ If we had checked clause nine last week, we wouldn't be panicking right now.（混合假設須以 had + V-pp 接過去疏漏，主句用 wouldn't be + V-ing 表當下狀態）",
+          "toneNote": "語速偏快帶緊迫感，重音落在 **fifteen minutes**、**fifty-four thousand** 與 **ninety active seats**。"
+        },
+        {
+          "segId": "s2",
+          "speaker": "B",
+          "role": "B",
+          "en": "Ah, brilliant — looks like their billing unit counts any external client who clicked a shared dashboard link even once. I wish legal had flagged that wording before we sent reports to sixty prospects in November. Honestly, I'm not terribly chuffed about paying thirty-six grand for people who spent ten seconds glancing at a chart. Can we still downgrade to the basic tier before five o'clock?",
+          "zh": "喔真棒，看來他們的計費單位把任何點開過一次共用報表連結的外部客戶全算進去了。真希望法務在我們十一月把報表寄給六十個潛在客戶前就先標出那句條文。老實說，要為那些只瞄了十秒圖表的人多付三萬六千塊，我可一點都不開心。五點前我們還能降回基本方案嗎？",
+          "phonetic": "brilliant /ˈbrɪljənt/ (UK) ｜ chuffed /tʃʌft/ (UK) ｜ thirty-six grand /ˌθɜːti sɪks ˈɡrænd/ (UK)",
+          "tutorPoint": "Ah, brilliant 是典型英式反諷，實為無奈；not terribly chuffed about 以委婉低調的英式說法表達「非常不爽」，grand 口語指「千元」。",
+          "avoid": "✗ I wish legal flagged that wording before we sent reports. → ✓ I wish legal had flagged that wording before we sent reports.（wish 表對過去的遺憾，子句須退一步用過去完成式 had + V-pp）",
+          "toneNote": "開頭 **brilliant** 拖長微降調顯反諷，**not terribly chuffed** 咬字克制卻帶火氣，結尾疑問句上揚。"
+        },
+        {
+          "segId": "s3",
+          "speaker": "A",
+          "role": "A",
+          "en": "I'm on the admin portal right now, and the downgrade button disappears at five sharp Chicago time. Wait — it says switching tiers strips out custom export templates, so our Monday pitch deck won't auto-update. Still, I'd rather rebuild three slides by hand than explain a fifty-four-thousand-dollar bill to finance. Keep my warning in mind next quarter: no more open links.",
+          "zh": "我現在就在管理後台，降級按鈕會在芝加哥時間五點整消失。等等，上面寫切換方案會移除自訂匯出範本，我們週一提案簡報就不會自動更新了。但就算要手動重做三頁簡報，我也不想跟財務部解釋一張五萬四千美元的帳單。下季把我的警告聽進去：別再開免登入公開連結了。",
+          "phonetic": "five sharp /faɪv ʃɑːrp/ (US) ｜ strips out /strɪps aʊt/ (US) ｜ by hand /baɪ hænd/ (US)",
+          "tutorPoint": "strips out 生動呈現系統「直接拿掉某功能」；I'd rather A than B 一句講清權衡取捨，是職場決策常用的俐落句型。",
+          "avoid": "✗ I would rather to rebuild three slides than to explain the bill. → ✓ I would rather rebuild three slides than explain the bill.（would rather 與 than 後方皆直接接原形動詞，不可加 to）",
+          "toneNote": "看到警語時 **Wait** 急停，權衡時重音落在 **rebuild three slides** 與 **fifty-four-thousand-dollar bill**，最後 **no more open links** 斬釘截鐵。"
+        },
+        {
+          "segId": "s4",
+          "speaker": "B",
+          "role": "B",
+          "en": "Fair enough, I'll take that on board — hit confirm before the clock turns. Wait, Phoebe, stop smiling and look at the confirmation email that just popped up. It says you downgraded the parent holding account, not just our Chicago workspace. You've just locked the entire London finance office out of their shared database in the middle of their quarter-end audit.",
+          "zh": "好啦，這點我記住了——趁時間還沒跳快按下確認。等等，Phoebe，別笑了，快看剛跳出來的確認信。上面寫你降級的是母公司總帳號，不只是我們芝加哥工作區。你剛才把整個倫敦財務辦公室鎖在共用資料庫外面，他們現在正好在跑季末稽核呢。",
+          "phonetic": "on board /ɒn bɔːd/ (UK) ｜ parent holding /ˈpeərənt ˈhəʊldɪŋ/ (UK) ｜ audit /ˈɔːdɪt/ (UK)",
+          "tutorPoint": "take that on board 先禮貌收下提醒；後半段從輕鬆瞬間翻臉，locked ... out of 精準描述權限被切斷的慘況。",
+          "avoid": "✗ You locked the London office outside of the database. → ✓ You locked the London office out of the database.（表「鎖在門外／切斷權限」固定搭配為 lock someone out of，不加 side）",
+          "toneNote": "前半句輕快催促 **hit confirm**，看到信後 **stop smiling** 語速驟降，重音死咬 **parent holding account** 與 **quarter-end audit**。"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "listening",
+      "track": "CASUAL",
+      "level": "B2",
+      "title": "The Afternoon Nap Myth: A Quick Check-In at a Seattle Clinic",
+      "speakers": {
+        "A": {
+          "name": "Toby",
+          "accent": "en-US",
+          "accent_label": "🇺🇸 美國"
+        },
+        "B": {
+          "name": "Liam",
+          "accent": "en-CA",
+          "accent_label": "🇨🇦 加拿大"
+        }
+      },
+      "lines": [
+        {
+          "segId": "s1",
+          "speaker": "A",
+          "role": "A",
+          "en": "Alright Liam, your blood pressure looks solid, and I've got another patient waiting right behind you, so let's run through your sleep log quickly. You wrote down five and a half hours a night on weekdays. Didn't you mention last visit that you were going to cut back on midnight calls?",
+          "zh": "好，Liam，你的血壓很穩定，後面還有下一位病患在等，所以我們快速看過你的睡眠紀錄。你填平日晚上只睡五個半小時。你上次來看診不是才說打算減少半夜通話嗎？",
+          "phonetic": "run through /rʌn θruː/ (US) ｜ cut back on /kʌt ˈbæk ɒn/ (US) ｜ midnight /ˈmɪdnaɪt/ (US)",
+          "tutorPoint": "looks solid 口語表「數值很穩定、沒問題」；Didn't you mention... that you were going to... 結合否定疑問與間接引語（G25），溫和提醒對方跳票。",
+          "avoid": "✗ Didn't you mention that you will cut back on midnight calls? → ✓ Didn't you mention that you were going to cut back on midnight calls?（主句 mention 為過去動作，轉述當時的打算須時態後移為 were going to）",
+          "toneNote": "醫師語調親切但節奏明快，重音落在 **looks solid**、**five and a half hours** 與 **cut back on**。"
+        },
+        {
+          "segId": "s2",
+          "speaker": "B",
+          "role": "B",
+          "en": "Hang tight, I've got my tracker right here so I can walk you through the numbers. My brother told me that long afternoon naps completely wiped out weekday sleep debt. So whenever I work remotely, I sleep ninety minutes after lunch. Can I run it by you — doesn't seven total hours count the same?",
+          "zh": "稍等一下，我手環紀錄就在這，我一步步跟你對數字。我哥跟我說下午長午睡能完全抵銷平日睡眠債，所以我只要在家上班，午餐後就睡九十分鐘。我想先問問你——加起來滿七小時不算一樣嗎？",
+          "phonetic": "Hang tight /hæŋ taɪt/ (CA) ｜ walk you through /wɔːk juː θruː/ (CA) ｜ run it by you /ˈrʌnɪt baɪ juː/ (CA)",
+          "tutorPoint": "Hang tight 與 walk you through 都是北美極自然的口語；轉述哥哥的話用 told me that ... wiped out（G25 時態後移），最後用 Can I run it by you 禮貌求證。",
+          "avoid": "✗ My brother told me that long naps wipe out sleep debt completely, so I trusted him. → ✓ My brother told me that long afternoon naps completely wiped out weekday sleep debt.（引述個人未經證實的舊說法而非公認真理時，told 後常隨主句退成過去式 wiped out）",
+          "toneNote": "語氣帶點急著解釋的熱切，重音落在 **Hang tight**、**ninety minutes** 與 **seven total hours**。"
+        },
+        {
+          "segId": "s3",
+          "speaker": "A",
+          "role": "A",
+          "en": "Not quite, and that's the catch people miss. A University of Arizona study from December 2026 reported that sleeping under seven hours at night, frequent daytime napping, and trouble falling asleep were all linked to larger volumes of white matter lesions in the brain. Snoring wasn't the culprit after they adjusted for blood pressure — fragmented sleep was.",
+          "zh": "老實說不太一樣，這就是大家常忽略的陷阱。亞利桑那大學 2026 年 12 月的研究指出，夜間睡不滿七小時、頻繁白天午睡跟入睡困難，都跟腦部白質病變增加有關。他們校正血壓因素後發現打呼反而不是主因，真正藏代價的是零碎睡眠。",
+          "phonetic": "catch /kætʃ/ (US) ｜ lesions /ˈliːʒənz/ (US) ｜ culprit /ˈkʌlprɪt/ (US)",
+          "tutorPoint": "Not quite 比直接說 Wrong 禮貌得多；that's the catch 點出「隱藏盲點」，結尾用破折號對比 Snoring 與 fragmented sleep，說服力強。",
+          "avoid": "✗ The study reported that those habits are all linking to brain lesions. → ✓ The study reported that those habits were all linked to brain lesions.（表達「與某結果有關聯」須用被動語態 be linked to，不可用主動進行式）",
+          "toneNote": "**Not quite** 溫和降調，列舉三個風險時語速放穩，最後破折號停頓後重咬 **fragmented sleep**。"
+        },
+        {
+          "segId": "s4",
+          "speaker": "B",
+          "role": "B",
+          "en": "Whoa, okay — I definitely wasn't expecting that. Look, I can't drop my Asia-Pacific check-ins before March, so I'll cap my naps at twenty minutes and start logging my bedtime for two weeks. That won't fix everything, and I know you'll still have to squeeze me in for a follow-up next month, right?",
+          "zh": "哇，好吧，這我真的沒想到。但我三月前沒辦法推掉亞太區那邊的連線，所以我先把午睡壓在二十分鐘內，然後記兩週上床時間。這沒辦法一次解決全部問題，我知道你下個月還是得幫我硬擠一個回診名額，對吧？",
+          "phonetic": "cap my naps /kæp maɪ næps/ (CA) ｜ logging /ˈlɒɡɪŋ/ (CA) ｜ squeeze me in /skwiːz miː ɪn/ (CA)",
+          "tutorPoint": "cap something at 表示「把上限壓在某數字」，比 limit 更簡潔口語；squeeze me in 是預約診所或會議最實用的片語。",
+          "avoid": "✗ I'll cap my naps in twenty minutes. → ✓ I'll cap my naps at twenty minutes.（動詞 cap 表「設定上限於某數值」固定搭配介系詞 at，不可用 in）",
+          "toneNote": "開頭 **Whoa, okay** 顯出驚訝，說到對策時 **cap my naps at twenty minutes** 語氣轉堅定，結尾 **right?** 輕輕上揚求確認。"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "kind": "drama",
+      "track": "無標準答案的社會／倫理兩難",
+      "level": "B2",
+      "title": "Authored or Assisted: A Community Anthology Dispute in Mumbai",
+      "speakers": {
+        "A": {
+          "name": "Ruby",
+          "accent": "en-IN",
+          "accent_label": "🇮🇳 印度"
+        },
+        "B": {
+          "name": "Mateo",
+          "accent": "en-GB",
+          "accent_label": "🇬🇧 英國"
+        }
+      },
+      "lines": [
+        {
+          "segId": "t1",
+          "turn": 1,
+          "speaker": "A",
+          "role": "A",
+          "en": "Mateo, the printer asked if we could prepone the final upload to five o'clock. Kindly confirm the anthology cover is ready.",
+          "zh": "Mateo，印刷廠問我們能不能把最終完稿上傳提前到五點。麻煩確認一下文集封面都準備好了。",
+          "phonetic": "prepone /ˌpriːˈpəʊn/ (IN) ｜ Kindly /ˈkaɪndli/ (IN) ｜ anthology /ænˈθɒlədʒi/ (IN)",
+          "tutorPoint": "prepone（提前）與 Kindly confirm 是印度英語職場高頻特徵，語氣禮貌而正式；通用美式英語通常說 move up 與 Please confirm。",
+          "avoid": "✗ The printer asked if could we move up the upload. → ✓ The printer asked if we could prepone the final upload.（間接問句須用直述語序 we could，不可倒裝成 could we）",
+          "toneNote": "從容禮貌地催促確認，重音落在 **prepone** 與 **five o'clock**，尾音平穩。"
+        },
+        {
+          "segId": "t2",
+          "turn": 2,
+          "speaker": "B",
+          "role": "B",
+          "en": "Hold on, Ruby. I'm pulling Mr. Kulkarni's winning essay. Our scanner flagged heavy AI rewriting, so I have to disqualify an entry that breaks our human-only rule.",
+          "zh": "等等，Ruby。我要把 Kulkarni 先生的首獎散文撤下來。我們的檢測工具抓出大量 AI 改寫痕跡，所以我必須取消一篇違反純人類創作規定的作品資格。",
+          "phonetic": "pulling /ˈpʊlɪŋ/ (UK) ｜ flagged /flæɡd/ (UK) ｜ disqualify /dɪsˈkwɒlɪfaɪ/ (UK)",
+          "tutorPoint": "出版與媒體現場撤稿直接說 pull an essay；後半用限定關係子句 that breaks our human-only rule（G05）俐落點出違規依據。",
+          "avoid": "✗ I have to disqualify an entry what breaks our rule. → ✓ I have to disqualify an entry that breaks our human-only rule.（先行詞為 an entry 時，關係代名詞須用 that 或 which，不可用 what）",
+          "toneNote": "語速偏快且態度強硬，重音明顯落在 **pulling**、**heavy AI rewriting** 與 **disqualify**。"
+        },
+        {
+          "segId": "t3",
+          "turn": 3,
+          "speaker": "A",
+          "role": "A",
+          "en": "That seems quite abrupt, Mateo. Did you speak with him before making that decision?",
+          "zh": "這決定似乎太倉促了，Mateo。你下決定前有先跟他談過嗎？",
+          "phonetic": "abrupt /əˈbrʌpt/ (IN) ｜ decision /dɪˈsɪʒən/ (IN)",
+          "tutorPoint": "That seems quite abrupt 用緩和副詞 quite 包裝反對意見，展現資深編輯不失禮卻暗藏質疑的壓迫感。",
+          "avoid": "✗ Did you speak with him before make that decision? → ✓ Did you speak with him before making that decision?（介系詞 before 後接動作須用動名詞 making，不可接原形動詞）",
+          "toneNote": "語氣溫和卻暗藏不贊同，放慢並加重 **quite abrupt**，問句結尾微微上揚施壓。"
+        },
+        {
+          "segId": "t4",
+          "turn": 4,
+          "speaker": "B",
+          "role": "B",
+          "en": "There isn't much to discuss. People who submit polished AI drafts undermine the integrity of the whole contest, and we have to draw the line somewhere.",
+          "zh": "沒什麼好談的。交出 AI 潤飾稿件的人會破壞整場比賽的公信力，我們總得在某個地方劃下底線。",
+          "phonetic": "undermine /ˌʌndəˈmaɪn/ (UK) ｜ integrity /ɪnˈteɡrəti/ (UK) ｜ draw the line /drɔː ðə laɪn/ (UK)",
+          "tutorPoint": "People who submit...（G05 關係子句）直接定義違規對象；undermine the integrity 與 draw the line 連發，立場極為篤定。",
+          "avoid": "✗ We have to set a bottom line somewhere. → ✓ We have to draw the line somewhere.（bottom line 在英文多指底價或最終盈虧，表達原則底線一律用 draw the line）",
+          "toneNote": "語氣篤定不留餘地，**integrity** 與 **draw the line** 刻意放慢加重。"
+        },
+        {
+          "segId": "t5",
+          "turn": 5,
+          "speaker": "A",
+          "role": "A",
+          "en": "I brought his spiral notebook from home. He suffered a stroke last monsoon and used voice-to-text plus an AI grammar tool purely to type up his own handwritten memories.",
+          "zh": "我從他家帶了這本活頁筆記本過來。他去年雨季中風後，只用語音輸入加 AI 文法工具，單純把自己的手寫回憶整理打字出來而已。",
+          "phonetic": "spiral /ˈspaɪrəl/ (IN) ｜ monsoon /mɒnˈsuːn/ (IN) ｜ handwritten /ˌhændˈrɪtən/ (IN)",
+          "tutorPoint": "suffered a stroke 是「中風」的標準動詞搭配；purely to type up 精準界定工具僅用於轉錄打字，一舉翻轉整場對話氣場。",
+          "avoid": "✗ He got a stroke last monsoon and used AI to write up his memory. → ✓ He suffered a stroke last monsoon and used an AI grammar tool purely to type up his own handwritten memories.（中風正式搭配為 suffer a stroke，把稿件打成電子檔用 type up）",
+          "toneNote": "平靜攤出關鍵證據、氣場反轉，重音落在 **spiral notebook**、**suffered a stroke** 與 **handwritten memories**。"
+        },
+        {
+          "segId": "t6",
+          "turn": 6,
+          "speaker": "B",
+          "role": "B",
+          "en": "Right... fair enough, I didn't know about the stroke. Still, publishing an essay which relied on AI software without a note sets a messy precedent we can't sort out next year.",
+          "zh": "好吧……這點算我沒搞清楚，我不知道他中風了。但就算如此，刊登一篇依賴 AI 軟體卻沒加註的作品，會立下一個明年我們收拾不了的棘手先例。",
+          "phonetic": "fair enough /ˌfeər ɪˈnʌf/ (UK) ｜ precedent /ˈpresɪdənt/ (UK) ｜ sort out /sɔːt aʊt/ (UK)",
+          "tutorPoint": "Right... fair enough 展現英式口語先停頓讓步的真實反應，再以 Still 拉回制度風險；set a messy precedent 與 sort out 搭配自然。",
+          "avoid": "✗ Publishing it makes a bad first example we can't fix. → ✓ Publishing it sets a messy precedent we can't sort out next year.（「立下先例」固定搭配為 set a precedent，不可直譯為 make a first example）",
+          "toneNote": "**Right...** 停頓顯錯愕，**fair enough** 放軟語氣，接著轉折咬緊 **messy precedent**。"
+        },
+        {
+          "segId": "t7",
+          "turn": 7,
+          "speaker": "A",
+          "role": "A",
+          "en": "Slapping an AI disclaimer onto a seventy-year-old's memoir will make neighbors assume he cheated. I cannot sign off on that.",
+          "zh": "在一位七十歲長輩的回憶錄上硬貼一張 AI 警語，鄰居只會以為他作弊。這我簽不下去。",
+          "phonetic": "Slapping /ˈslæpɪŋ/ (IN) ｜ disclaimer /dɪsˈkleɪmə/ (IN) ｜ sign off on /saɪn ɒf ɒn/ (IN)",
+          "tutorPoint": "slap ... onto 帶有「草率硬貼上去」的畫面感；I cannot sign off on that 是跨國職場表明「我無法核准／背書」的正式拒絕句。",
+          "avoid": "✗ I cannot sign off that decision. → ✓ I cannot sign off on that.（sign off 表「核准、拍板同意」時須接介系詞 on 再接受詞）",
+          "toneNote": "語調溫和卻寸步不讓，重音落在 **Slapping**、**assume he cheated** 與 **cannot sign off**。"
+        },
+        {
+          "segId": "t8",
+          "turn": 8,
+          "speaker": "B",
+          "role": "B",
+          "en": "And I can't send it to print pretending no tool touched the text. Looks like five o'clock is going to pass without an upload.",
+          "zh": "而我也沒辦法假裝沒有工具動過這篇文章就送印。看來五點這班上傳是確定趕不上了。",
+          "phonetic": "pretending /prɪˈtendɪŋ/ (UK) ｜ pass /pɑːs/ (UK) ｜ upload /ˈʌpləʊd/ (UK)",
+          "tutorPoint": "send it to print 為出版業固定說法；英式口語用 Looks like... 收尾帶出冷靜無奈，真實呈現雙方各自守住原則的僵局。",
+          "avoid": "✗ I can't send it to print and pretend no tool touching the text. → ✓ I can't send it to print pretending no tool touched the text.（pretend 後方子句須用限定動詞 touched，不可用分詞 touching 充當述語）",
+          "toneNote": "語調轉冷靜低沉，加重 **pretending**，最後 **without an upload** 平緩收在僵局。"
+        }
+      ]
+    }
+  ],
+  "speakingUpgrades": [
+    {
+      "plain": "I want to tell you in advance that our contract renews soon.",
+      "better": "<mark>Quick heads up</mark> — our contract locks in fifteen minutes from now.",
+      "phonetic": "/kwɪk ˌhedz ˈʌp/ (US)",
+      "register": "職場／即時預警",
+      "note": "比 tell you in advance 俐落許多，適合開會前、傳訊息或發現突發狀況時先提醒同事。",
+      "pitfall": "✗ Give you a head up about the renewal. → ✓ Quick heads up about the renewal.（片語固定用複數 heads，不可寫成單數 head）"
+    },
+    {
+      "plain": "I am really unhappy about paying extra for guest clicks.",
+      "better": "Honestly, I'm <mark>not terribly chuffed about</mark> paying extra for guest clicks.",
+      "phonetic": "/nɒt ˈterəbli tʃʌft əˈbaʊt/ (UK)",
+      "register": "英式職場／克制表達不滿",
+      "note": "英式口語常以「不太開心」的低調說法表達強烈不滿，聽起來冷靜有風度又立場鮮明。",
+      "pitfall": "✗ I'm not chuffed for paying extra. → ✓ I'm not terribly chuffed about paying extra.（chuffed 後面接事件固定搭配 about 或 with，不可用 for）"
+    },
+    {
+      "plain": "I prefer fixing three slides myself instead of explaining this bill.",
+      "better": "I'd <mark>rather rebuild three slides by hand than</mark> explain this bill to finance.",
+      "phonetic": "/ˈræðər ˌriːˈbɪld ... baɪ hænd/ (US)",
+      "register": "職場／明確權衡取捨",
+      "note": "would rather A than B 一句對比兩個代價，by hand 點出「純手動」，讓取捨更有畫面感。",
+      "pitfall": "✗ I'd rather rebuilding three slides than explaining this bill. → ✓ I'd rather rebuild three slides than explain this bill.（would rather ... than 兩側皆須接原形動詞，不可用 V-ing）"
+    },
+    {
+      "plain": "Wait a second, let me show you my sleep numbers.",
+      "better": "<mark>Hang tight</mark>, let me <mark>walk you through</mark> my sleep numbers.",
+      "phonetic": "/hæŋ taɪt/ · /wɔːk juː θruː/ (US/CA)",
+      "register": "日常與職場／引導對方看資料",
+      "note": "Hang tight 比 Wait a second 更親切自然；walk someone through 強調「一步步帶你看懂」。",
+      "pitfall": "✗ Let me walk you to the numbers. → ✓ Let me walk you through the numbers.（表「逐步解說」固定搭配為 through，不可改用 to）"
+    },
+    {
+      "plain": "Could you find a short appointment slot for me next month?",
+      "better": "Could you <mark>squeeze me in</mark> for a follow-up next month?",
+      "phonetic": "/skwiːz miː ɪn/ (US/CA)",
+      "register": "日常預約／拜託挪出空檔",
+      "note": "看診、剪髮或請忙碌主管挪出十分鐘時極實用，語氣帶點體諒對方行程很滿的客氣。",
+      "pitfall": "✗ Could you squeeze in me next month? → ✓ Could you squeeze me in next month?（受詞為代名詞 me 時，必須夾在動詞 squeeze 與副詞 in 中間）"
+    },
+    {
+      "plain": "Publishing that essay creates a bad example we cannot fix next year.",
+      "better": "Publishing that essay <mark>sets a messy precedent</mark> we can't <mark>sort out</mark> next year.",
+      "phonetic": "/sets ə ˈmesi ˈpresɪdənt/ (US/UK)",
+      "register": "職場與考試／論述制度風險",
+      "note": "set a precedent 是法律、評審與政策討論的核心搭配，sort out 則口語自然地表達「理清收拾」。",
+      "pitfall": "✗ That decision makes a messy precedent. → ✓ That decision sets a messy precedent.（「立下先例」固定搭配動詞為 set，不用 make）"
+    }
+  ],
+  "adaptationCards": [
+    {
+      "title": "任務卡 01｜合約鎖死前的緊急風險通報",
+      "context": "職場／向主管或同事緊急回報帳單異常",
+      "timeLimit": "20–25 秒核心骨幹",
+      "scenario": "你在系統合約自動續約前十五分鐘，發現帳單金額因外部訪客點擊暴增三倍。向同事快速通報狀況、點出疏漏並說明你的止損決定。",
+      "mustUse": [
+        "quick heads up",
+        "if we had checked",
+        "take that on board"
+      ],
+      "prepKeywords": [
+        "renewal invoice",
+        "clause nine",
+        "basic tier",
+        "open links"
+      ],
+      "ideaPrompts": [
+        {
+          "step": "① 搶先預警數字",
+          "cue": "再十五分鐘合約鎖死，帳單暴增三倍"
+        },
+        {
+          "step": "② 簡短歸因止損",
+          "cue": "上週若先看第九條就不會這麼慌，現在必須先降級"
+        },
+        {
+          "step": "③ 收下教訓防呆",
+          "cue": "下季把教訓聽進去，不再開公開連結"
+        }
+      ],
+      "connectors": [
+        "Quick heads up —",
+        "If we had checked...,",
+        "Still, I'd rather..."
+      ],
+      "buyTimeLine": "Hold on, let me pull up the exact numbers from the billing portal.",
+      "steps": [
+        "Step 1｜核心立場：Quick heads up — our renewal bill just tripled.",
+        "Step 2｜加上理由與細節：<mark>Quick heads up</mark> — our renewal invoice jumped to fifty-four thousand. <mark>If we had checked</mark> clause nine last week, we wouldn't be scrambling right now.",
+        "Step 3｜20–25 秒核心骨幹：<mark>Quick heads up</mark> — we have fifteen minutes before our contract locks in, and the invoice tripled because guest clicks counted as active seats. <mark>If we had checked</mark> clause nine earlier, we wouldn't be panicking now. Let's downgrade to the basic tier and <mark>take that on board</mark> next quarter: no more open links."
+      ],
+      "stepNotes": [
+        "8 字保底短句，先把最緊急的異常丟出來。",
+        "補上具體金額與混合假設語氣（G19），一句點出因果。",
+        "完整收齊 3 個 mustUse 語塊，全文約 53 字（約 20–25 秒核心骨幹）；若要撐滿 60 秒可再補一項降級後的代價與權限確認。"
+      ],
+      "upgradeSteps": [
+        "① 開口先用 Quick heads up 定調緊急度，不要繞遠路鋪陳背景。",
+        "② 檢討疏漏後立刻接行動方案（downgrade）與下季防呆，展現解題感。"
+      ],
+      "examples": [
+        {
+          "tag": "帳單異常",
+          "en": "<mark>Quick heads up</mark> — our cloud bill spiked overnight because a test server stayed on.",
+          "zh": "先提醒一聲，因為一台測試伺服器沒關，我們的雲端帳單一夕暴增。"
+        },
+        {
+          "tag": "復盤止損",
+          "en": "<mark>If we had checked</mark> the seat limit in advance, we wouldn't be rushing this downgrade today.",
+          "zh": "如果我們事先確認過席次上限，今天就不必倉促降級。"
+        },
+        {
+          "tag": "收下教訓",
+          "en": "We'll <mark>take that on board</mark> and require login access for every client dashboard.",
+          "zh": "我們會把這點記下來，之後每個客戶儀表板都要求登入存取。"
+        }
+      ]
+    },
+    {
+      "title": "任務卡 02｜回應 AI 輔助創作的公平性兩難",
+      "context": "IELTS Part 3／職場評審會議表態",
+      "timeLimit": "20–25 秒核心骨幹",
+      "scenario": "一位中風長輩用手寫回憶錄搭配語音輸入與 AI 文法工具完稿參賽。評審團爭論是否該取消資格或加註警語，請提出你兼顧同理與規則的立場。",
+      "mustUse": [
+        "fair enough",
+        "sets a messy precedent",
+        "draw the line"
+      ],
+      "prepKeywords": [
+        "spiral notebook",
+        "accessibility tool",
+        "AI disclaimer",
+        "clear rule"
+      ],
+      "ideaPrompts": [
+        {
+          "step": "① 先同理處境",
+          "cue": "承認工具對中風長輩是無障礙輔助，非作弊"
+        },
+        {
+          "step": "② 點出制度難題",
+          "cue": "但完全不設規則會立下明年難以收拾的先例"
+        },
+        {
+          "step": "③ 劃清務實底線",
+          "cue": "允許轉錄與校對，把底線劃在不可由 AI 代寫內容"
+        }
+      ],
+      "connectors": [
+        "Fair enough,",
+        "Still,",
+        "That's why we have to..."
+      ],
+      "buyTimeLine": "That's a tricky balance between fairness and accessibility — let me break down where I stand.",
+      "steps": [
+        "Step 1｜核心立場：We need clear rules that protect both fairness and access.",
+        "Step 2｜加上理由與細節：<mark>Fair enough</mark>, he only used AI to type up his own memories. Still, ignoring the rule <mark>sets a messy precedent</mark> for next year.",
+        "Step 3｜20–25 秒核心骨幹：<mark>Fair enough</mark>, an AI grammar tool helped a stroke survivor turn his spiral notebook into clean text. Still, publishing entries without transparent guidelines <mark>sets a messy precedent</mark> we can't sort out later. Instead of shaming him with a harsh disclaimer, we should <mark>draw the line</mark> between assistive editing and AI-generated ideas."
+      ],
+      "stepNotes": [
+        "10 字保底立場句，先定調「公平與無障礙都要兼顧」。",
+        "用 Fair enough 與 Still 做出漂亮轉折，點出制度風險。",
+        "完整收齊 3 個 mustUse 語塊，全文約 51 字（約 20–25 秒核心骨幹）；考場若需講滿 60 秒可再舉一個未來報名表增設輔助工具勾選欄的例子。"
+      ],
+      "upgradeSteps": [
+        "① 面對兩難題切忌選邊站死磕，用 Fair enough ... Still 呈現多維度思考。",
+        "② 最後用 draw the line between A and B 給出可落地的折衷標準，論點立刻升格。"
+      ],
+      "examples": [
+        {
+          "tag": "先肯定善意",
+          "en": "<mark>Fair enough</mark>, voice tools make writing possible for seniors with mobility limits.",
+          "zh": "誠然，語音工具讓行動受限的長輩也能順利寫作。"
+        },
+        {
+          "tag": "制度先例",
+          "en": "Making informal exceptions <mark>sets a messy precedent</mark> for every future contest.",
+          "zh": "私下開特例會為往後每場比賽立下難以收拾的先例。"
+        },
+        {
+          "tag": "務實劃界",
+          "en": "Editors should <mark>draw the line</mark> between basic proofreading and automated storytelling.",
+          "zh": "編輯應該在基礎校對與自動化生成故事之間劃清界線。"
+        }
+      ]
+    }
+  ],
+  "followUpDrills": [
+    {
+      "context": "財務主管追問為何沒有提早檢查續約條款",
+      "pushback_en": "Why didn't anyone catch clause nine before the invoice arrived? That's a thirty-six-thousand-dollar mistake.",
+      "pushback_zh": "為什麼在帳單寄來前沒人發現第九條？那是三萬六千美元的失誤耶。",
+      "safeReply": "You're right, we missed it, and we're fixing the tier right now.",
+      "upgradeReply": "<mark>Fair enough</mark>, we should have flagged that wording in November. <mark>If we had checked</mark> clause nine earlier, we wouldn't be rushing this downgrade now. We've locked down open links and set a thirty-day renewal alert so it doesn't happen again.",
+      "coachTip": "面對追責別找藉口，先用 Fair enough 承擔，再用混合假設簡短復盤，立刻轉向具體防呆機制。"
+    },
+    {
+      "context": "同事反駁說「下午睡久一點就能補回睡眠」",
+      "pushback_en": "Come on, if I sleep five hours at night and nap for two hours after lunch, that's still seven hours total, right?",
+      "pushback_zh": "拜託，我晚上睡五小時、午飯後睡兩小時，加起來還不是七小時，對吧？",
+      "safeReply": "Not really, doctors say broken sleep isn't as healthy as sleeping at night.",
+      "upgradeReply": "<mark>Not quite</mark>, and <mark>that's the catch</mark> most people miss. Recent research reported that short nighttime sleep and long daytime naps were linked to higher brain-health risks. Capping naps at twenty minutes works much better than chasing sleep debt after lunch.",
+      "coachTip": "用 Not quite 溫和糾正，再借間接引語（research reported that ... were linked to）引出科學依據，比硬吵更有說服力。"
+    },
+    {
+      "context": "評審追問「如果不加 AI 警語，明年怎麼管？」",
+      "pushback_en": "If we let this essay pass without a disclaimer, how do we stop ten people from submitting full AI drafts next year?",
+      "pushback_zh": "如果這篇不加警語就放行，明年有十個人交整篇 AI 稿件我們怎麼擋？",
+      "safeReply": "We can update the rules next year so everyone knows what tools are okay.",
+      "upgradeReply": "I hear you — we can't <mark>set a messy precedent</mark>. Instead of labeling a stroke survivor's memoir as AI-written, let's verify his handwritten notebook this year and publish a clear accessibility guideline so everyone knows where we <mark>draw the line</mark> next season.",
+      "coachTip": "先認同對方擔心的制度風險（I hear you），再把今年個案查核與明年制度明文化分開處理。"
+    }
+  ],
+  "registerShifts": [
+    {
+      "intent": "緊急提醒對方注意突發狀況",
+      "casual": "Hey, just so you know, the bill jumped way higher than we thought.",
+      "workplace": "<mark>Quick heads up</mark> — our renewal invoice tripled and locks in at five sharp.",
+      "exam": "Organizations should implement <mark>early-warning alerts</mark> before automatic contract renewals take effect.",
+      "note": "日常用 just so you know；職場用 Quick heads up 兼顧禮貌與速度；考試口說或寫作拉高為 early-warning alerts。"
+    },
+    {
+      "intent": "委婉指出對方的觀念有誤",
+      "casual": "Nah, that's not really how sleep works.",
+      "workplace": "<mark>Not quite</mark>, and <mark>that's the catch</mark> people often overlook in the data.",
+      "exam": "While that assumption sounds intuitive, <mark>empirical studies suggest</mark> fragmented sleep carries distinct risks.",
+      "note": "日常直接說 Nah；職場與專業對話用 Not quite, and that's the catch 保留顏面；考試轉為 empirical studies suggest。"
+    },
+    {
+      "intent": "在爭議中表態無法核准或妥協",
+      "casual": "No way, I'm not okay with putting that label on his story.",
+      "workplace": "I <mark>cannot sign off on</mark> slapping an AI disclaimer onto his memoir.",
+      "exam": "Review committees must <mark>establish clear boundaries</mark> between assistive technology and automated authorship.",
+      "note": "職場表態不背書用 cannot sign off on；考試討論抽象原則時改用 establish clear boundaries。"
+    }
+  ],
+  "appendix": {
+    "quickDrills": [
+      {
+        "zh": "先提醒你一聲，合約再十五分鐘就要自動鎖死了。",
+        "en": "<mark>Quick heads up</mark> — the contract locks in fifteen minutes from now.",
+        "hint": "職場即時預警"
+      },
+      {
+        "zh": "如果我們上週就看了第九條，現在根本不用慌。",
+        "en": "<mark>If we had checked</mark> clause nine last week, we <mark>wouldn't be panicking</mark> right now.",
+        "hint": "混合假設語氣（G19）"
+      },
+      {
+        "zh": "你上次不是說打算減少半夜的連線通話嗎？",
+        "en": "Didn't you mention last visit that you were going to <mark>cut back on</mark> midnight calls?",
+        "hint": "減少、縮減"
+      },
+      {
+        "zh": "我可以先拿這份想法給你過目確認一下嗎？",
+        "en": "Can I <mark>run this idea by you</mark> before we send it out?",
+        "hint": "探口風、請對方確認"
+      },
+      {
+        "zh": "我們總得在某個地方劃清原則底線。",
+        "en": "We have to <mark>draw the line</mark> somewhere.",
+        "hint": "原則底線（非 bottom line）"
+      },
+      {
+        "zh": "下個月有沒有機會幫我硬擠一個回診空檔？",
+        "en": "Is there any chance you could <mark>squeeze me in</mark> for a follow-up next month?",
+        "hint": "硬擠出空檔"
+      }
+    ],
+    "rapidReplies": [
+      {
+        "prompt_en": "Are we still on for the two o'clock call?",
+        "prompt_zh": "我們兩點的通話還照常嗎？",
+        "reply_en": "<mark>Quick heads up</mark> — the client asked to push it back fifteen minutes.",
+        "reply_zh": "先跟你說一聲，客戶剛問能不能延後十五分鐘。",
+        "hint": "heads up · 先提醒一聲（L1 實戰）"
+      },
+      {
+        "prompt_en": "Our checkout page feels a bit cluttered on mobile.",
+        "prompt_zh": "我們的結帳頁在手機上看起來有點擠。",
+        "reply_en": "Fair point — we'll <mark>take that on board</mark> before the next release.",
+        "reply_zh": "有道理，下個版本上線前我們會把這點納進去改。",
+        "hint": "take it on board · 聽進去並採納（L1 實戰）"
+      },
+      {
+        "prompt_en": "Do you have the confirmation number handy?",
+        "prompt_zh": "你手邊有確認編號嗎？",
+        "reply_en": "<mark>Hang tight</mark>, I'm pulling up the email on my phone right now.",
+        "reply_zh": "等我一下，我正用手機把那封信叫出來。",
+        "hint": "Hang tight · 稍等一下（L2 實戰）"
+      },
+      {
+        "prompt_en": "Our dentist is pretty booked up this week.",
+        "prompt_zh": "我們牙醫這週幾乎都約滿了。",
+        "reply_en": "Is there any chance you could <mark>squeeze me in</mark> before Friday?",
+        "reply_zh": "有沒有機會在週五前幫我硬擠一個空檔？",
+        "hint": "squeeze me in · 硬擠空檔（L2 實戰）"
+      },
+      {
+        "prompt_en": "He only used the tool because he had trouble typing after his stroke.",
+        "prompt_zh": "他只是因為中風後打字困難才用那個工具的。",
+        "reply_en": "<mark>Fair enough</mark>, I didn't know that. Still, we need a clear rule for next year.",
+        "reply_zh": "好吧，這點我原本不知道。但明年我們還是得訂清楚規範。",
+        "hint": "fair enough · 先讓步再談原則（D1 實戰）"
+      },
+      {
+        "prompt_en": "Should we just add an AI warning banner and send it to print?",
+        "prompt_zh": "我們乾脆加一條 AI 警語就直接送印吧？",
+        "reply_en": "I <mark>cannot sign off on</mark> that — neighbors will assume he cheated.",
+        "reply_zh": "這我簽不下去，鄰居只會以為他作弊。",
+        "hint": "sign off on · 核准、背書（D1 實戰）"
+      }
+    ],
+    "shadowingChecklist": [
+      "第一輪（盲聽抓轉折）：不看逐字稿，聽出三篇的關鍵翻轉點（downgraded the parent holding account / Not quite, and that's the catch / He suffered a stroke last monsoon）。",
+      "第二輪（連音拆解）：刻意模仿 If we had checked（/wiːd/ 弱讀）、take that on board（英式非捲舌）、run it by you（/nɪ/ 連音）與 cut back on。",
+      "第三輪（角色對戲）：切換 Ruby（en-IN 穩重禮貌）與 Mateo（en-GB 俐落果斷），不看中文順暢接完 8 輪微短劇 D1。",
+      "第四輪（任務卡輸出）：挑 1 張任務卡看著 4 個 prepKeywords 開口錄音 20–25 秒，確認自然塞進 3 個 mustUse 語塊。"
+    ],
+    "qaBank": [
+      {
+        "question": "How can companies prevent surprise charges when managing software subscriptions?",
+        "angle": "合約自動續約防呆與權限分級（呼應 L1）",
+        "starter": "To avoid last-minute billing shocks, teams should...",
+        "dailySample": "They should set a calendar reminder a month early and double-check who gets access to shared links.",
+        "examSample": "Companies should schedule mandatory contract audits thirty days before renewal and restrict <mark>open dashboard links</mark> so external viewers never trigger seat-based fees.",
+        "avoid": "✗ Companies should check bills so they won't be surprisedly charged. → ✓ Companies should review renewal clauses so they aren't hit with surprise charges.（英文無 surprisedly 此字，表達意外費用用 surprise charges）"
+      },
+      {
+        "question": "Why do many remote workers struggle to keep a consistent sleep schedule?",
+        "angle": "跨時區會議與零碎午睡的代價（呼應 L2）",
+        "starter": "Working remotely blurs boundaries, especially when...",
+        "dailySample": "Late-night calls make people stay up, and then they take long afternoon naps that mess up their bedtime again.",
+        "examSample": "Cross-timezone meetings often push employees to <mark>cut back on</mark> nighttime rest, leading to long daytime naps and <mark>fragmented sleep</mark> that harms long-term cognitive health.",
+        "avoid": "✗ Remote workers are easy to have broken sleep. → ✓ Remote workers are prone to fragmented sleep.（形容人「容易遭遇某狀況」不可用 be easy to，須用 be prone to 或 tend to）"
+      },
+      {
+        "question": "Should writing contests allow AI tools for grammar and transcription if an author has a disability?",
+        "angle": "無障礙輔助 vs. 創作公平性（呼應 D1）",
+        "starter": "Fair enough, transparency matters, yet...",
+        "dailySample": "Yes, as long as the ideas and story are really theirs, using a tool to type or fix grammar seems fair to me.",
+        "examSample": "Contests should <mark>draw the line</mark> between assistive editing and automated generation, allowing transcription tools for accessibility without <mark>undermining the integrity</mark> of original authorship.",
+        "avoid": "✗ Using AI for typing should be allow for disabled writers. → ✓ Using AI for typing should be allowed for writers with disabilities.（助動詞 be 後方須接過去分詞 allowed 構成被動語態）"
+      },
+      {
+        "question": "Have you ever noticed regional English words like prepone or chuffed causing confusion at work?",
+        "angle": "國際職場口音與用字差異（呼應 L1 & D1）",
+        "starter": "Regional expressions definitely pop up in global teams, for instance...",
+        "dailySample": "Yes, the first time a colleague said prepone, I had to pause and realize they meant moving a meeting earlier.",
+        "examSample": "Recognizing regional vocabulary such as Indian English <mark>prepone</mark> or British <mark>take it on board</mark> prevents misunderstandings and keeps international collaboration smooth.",
+        "avoid": "✗ Regional words can happen misunderstandings at work. → ✓ Regional words can cause misunderstandings at work.（happen 為不及物動詞不可接受詞，表「引起誤會」須用 cause）"
+      }
+    ],
+    "listeningQuiz": [
+      {
+        "q": "Why did the renewal invoice triple in price?",
+        "options": [
+          "The Chicago office hired sixty new full-time employees in November.",
+          "The vendor raised its base rate for all North American clients.",
+          "Guest clients who briefly viewed shared links were billed as active seats.",
+          "The finance department missed last month's payment deadline."
+        ],
+        "answer": "Guest clients who briefly viewed shared links were billed as active seats.",
+        "explain": "[L1 s2] Maeve 指出供應商把任何點開過一次共用報表連結的外部潛在客戶（60 人）全算成活躍席次，導致帳單從 1.8 萬美元暴增到 5.4 萬美元。"
+      },
+      {
+        "q": "What trade-off does Phoebe accept in order to downgrade before 5:00 PM?",
+        "options": [
+          "Asking the legal department to renegotiate clause nine overnight.",
+          "Paying a small early-cancellation fee to keep external viewer access.",
+          "Delaying the Monday client pitch by one full week.",
+          "Updating part of Monday's presentation manually without custom templates."
+        ],
+        "answer": "Updating part of Monday's presentation manually without custom templates.",
+        "explain": "[L1 s3] Phoebe 表示切換至基本方案會移除自訂匯出範本，但她寧願手動重做週一簡報的三頁投影片，也不想向財務部解釋五萬四千美元帳單。"
+      },
+      {
+        "q": "What unexpected problem happens at the end of the conversation?",
+        "options": [
+          "The admin portal crashes two minutes before the cutoff.",
+          "The downgrade cuts off the London office's database access during an audit.",
+          "The vendor refuses to honor the basic tier price in Chicago.",
+          "Maeve accidentally deletes sixty prospect dashboards."
+        ],
+        "answer": "The downgrade cuts off the London office's database access during an audit.",
+        "explain": "[L1 s4] 確認信顯示 Phoebe 降級的是母公司總帳號而非僅芝加哥工作區，導致正在進行季末稽核的倫敦財務辦公室被鎖在共用資料庫外。"
+      },
+      {
+        "q": "Why did Liam think his 90-minute afternoon naps were harmless?",
+        "options": [
+          "His clinic nurse recommended them during his previous appointment.",
+          "His brother told him long naps completely canceled out weekday sleep debt.",
+          "His fitness tracker showed his blood pressure dropped after every nap.",
+          "He read a December 2026 study praising remote-work nap schedules."
+        ],
+        "answer": "His brother told him long naps completely canceled out weekday sleep debt.",
+        "explain": "[L2 s2] Liam 提到他哥哥告訴他下午長午睡能完全抵銷平日睡眠債，因此他以為夜間五個半小時加上午睡九十分鐘就算補滿七小時。"
+      },
+      {
+        "q": "According to Toby, which factor was NOT tied to higher lesion volume once blood pressure was accounted for?",
+        "options": [
+          "Sleeping fewer than seven hours at night.",
+          "Frequent daytime napping.",
+          "Snoring.",
+          "Difficulty falling asleep."
+        ],
+        "answer": "Snoring.",
+        "explain": "[L2 s3] Toby 說明研究校正血壓因素後發現打呼（Snoring）並不是主因，真正與腦部白質病變體積增加有關的是夜間睡眠不足、頻繁白天午睡與入睡困難。"
+      },
+      {
+        "q": "What does Liam agree to do before his follow-up next month?",
+        "options": [
+          "Start taking sleep medication prescribed by Toby.",
+          "Cancel all Asia-Pacific midnight calls starting this Monday.",
+          "Stop working remotely until his sleep tracker reaches eight hours.",
+          "Cap his naps at twenty minutes and log his bedtime for two weeks."
+        ],
+        "answer": "Cap his naps at twenty minutes and log his bedtime for two weeks.",
+        "explain": "[L2 s4] Liam 表示三月前無法推掉亞太區連線，因此答應先把午睡壓在二十分鐘內，並連續記錄兩週上床時間。"
+      }
+    ],
+    "ieltsNotes": [
+      "B1: [L2] Liam currently gets _____ (five and a half) hours of nighttime sleep on weekdays. [L2 s1]",
+      "B2: [L2] Liam's brother claimed long afternoon naps erased weekday _____ (sleep debt). [L2 s2]",
+      "B3: [L2] The December 2026 study linked frequent daytime napping to larger volumes of _____ (white matter lesions). [L2 s3]",
+      "B4: [L2] As a short-term step, Liam agrees to limit daytime naps to _____ (twenty minutes) and track his bedtime. [L2 s4]"
+    ]
+  }
+}

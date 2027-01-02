@@ -1,0 +1,788 @@
+{
+  "_backupFormat": "dt_english_os_v6",
+  "mode": "merge",
+  "hasAudio": false,
+  "customMission": null,
+  "words": [],
+  "recentHistory": {
+    "reading": [
+      {
+        "id": "reading_wk_20270102_1",
+        "savedAt": "2027-01-02",
+        "title": "Listening for Age: The Promise and Dilemma of AI Speech Clocks",
+        "_examLong": true,
+        "track": "IELTS",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "idbKey": "hist_reading_reading_wk_20270102_1"
+      }
+    ],
+    "listening": [
+      {
+        "id": "listening_wk_20270102_1",
+        "savedAt": "2027-01-02",
+        "title": "Curbside Countdown in Melbourne: A Budget-Flight Transfer Squeeze",
+        "_examLong": true,
+        "track": "TOEIC",
+        "level": "B2",
+        "pinned": false,
+        "hasAudio": false,
+        "data": {
+          "title": "Curbside Countdown in Melbourne: A Budget-Flight Transfer Squeeze",
+          "examType": "toeic_sets",
+          "level": "B2",
+          "est_minutes": 20,
+          "weekReviewWords": [],
+          "sets": [
+            {
+              "setIndex": 1,
+              "contextLabel": "Part 3 · Airport Drop-Off Zone at Melbourne Tullamarine",
+              "speakers": [
+                {
+                  "name": "Maya",
+                  "role": "Melbourne Taxi Driver (52)",
+                  "accent": "en-AU"
+                },
+                {
+                  "name": "Sienna",
+                  "role": "Retired First-Time Solo Traveler (68)",
+                  "accent": "en-CA"
+                }
+              ],
+              "segments": [
+                {
+                  "seg_id": "s1",
+                  "speaker": "Maya",
+                  "text": "Alright, we're pulling up to Terminal 1 now—hang on, let me suss out that alert on your phone before I pop the boot. Wait a second. Your airline rebooked you onto its budget partner to Hobart, which means you're actually flying out of Terminal 4 down the far end. The airport marshals here fine drivers eighty bucks if we sit at the kerb more than two minutes, so we can't unpack here.",
+                  "zh": "好，我們現在靠向第一航廈——等一下，我開後車廂前先幫你瞄一眼你手機剛跳的通知。等等，你原本的航空把你改簽到飛荷巴特的廉航夥伴了，所以你其實得去最尾端的第四航廈搭機。機場交管只要看到計程車在路邊停超過兩分鐘就開八十澳幣罰單，我們不能在這裡卸行李。",
+                  "zh_short": "Maya 發現 Sienna 班機併班改到第四航廈，且路邊停超兩分鐘會被罰款。"
+                },
+                {
+                  "seg_id": "s2",
+                  "speaker": "Sienna",
+                  "text": "Oh dear, I'm so sorry for the muddle—it's my first trip abroad on my own, and the email saying they'd switched terminals only landed while we were on the freeway. Could you possibly loop around to Terminal 4? Hang tight while I grab my coat, and I'll happily cover the extra loop on the meter so you don't get a ticket.",
+                  "zh": "天哪，真抱歉搞成一團亂——這是我第一次自己出國，他們通知改登機門的信剛才上高速公路時才寄到。能不能麻煩你繞去第四航廈？稍等我抓一下外套，多繞一圈跳表的錢我都很樂意付，別讓你吃罰單。",
+                  "zh_short": "Sienna 道歉並願意多付跳表費請 Maya 繞去第四航廈。"
+                },
+                {
+                  "seg_id": "s3",
+                  "speaker": "Maya",
+                  "text": "No worries on the fare, love, I'll swing around right now—though the Terminal 4 lane is bumper-to-bumper because two regional carriers shifted schedules this morning. Once we get there, I'll have to drop your rolling suitcase and tote straight onto the kerb and roll off fast before the marshal waves his tablet at me.",
+                  "zh": "車資小事啦，我馬上繞過去——不過第四航廈車道現在塞得動彈不得，因為今早有兩家區域航空同時改班表。一開過去我就得把你的登機箱跟手提袋直接放上人行道馬上開走，免得交管拿平板朝我開單。",
+                  "zh_short": "Maya 同意繞道，但提醒第四航廈大塞車，只能放下行李立刻駛離。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "Q1",
+                  "type": "mcq",
+                  "prompt": "Why does Maya refuse to unload Sienna's luggage at Terminal 1?",
+                  "options": [
+                    "The taxi meter malfunctioned on the freeway.",
+                    "Terminal 1 is temporarily closed for runway maintenance.",
+                    "Sienna's rebooked flight now departs from Terminal 4, and idling risks a fine.",
+                    "Sienna forgot her boarding pass inside the hotel lobby."
+                  ],
+                  "answerIndex": 2,
+                  "strategy_card_id": "T-P34-01",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "對話有提到 freeway 與 meter，但沒說跳表故障。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "第四航廈是因為班表調整塞車，第一航廈並未關閉。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "Maya 正是看了 Sienna 手上的登機證才發現改航廈。"
+                    }
+                  ],
+                  "explanationZh": "Maya 在 s1 看登機證發現飛荷巴特航班已併班改至第四航廈，且路邊停超過兩分鐘會被罰 80 澳幣，因此選 C。"
+                },
+                {
+                  "id": "Q2",
+                  "type": "mcq",
+                  "prompt": "When did Sienna receive the email about the terminal switch?",
+                  "options": [
+                    "While they were already driving along the freeway.",
+                    "Right after checking in at the Terminal 1 counter.",
+                    "While she was packing at her hotel the night before.",
+                    "Two days earlier when she booked her Tasmania ferry."
+                  ],
+                  "answerIndex": 0,
+                  "strategy_card_id": "T-P34-01",
+                  "trap_type": "wrong_time",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "兩人還在車上準備下車，還沒進航廈報到。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "時間誘答：信件不是前一晚寄到，而是出發後才收到。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "原文完全未提及塔斯馬尼亞渡輪，第二組只提到荷巴特的海岸接駁車（coastal shuttle），屬捏造細節誘答。"
+                    }
+                  ],
+                  "explanationZh": "Sienna 在 s2 明說 the email saying they'd switched terminals only landed while we were on the freeway，對應正解。"
+                },
+                {
+                  "id": "Q3",
+                  "type": "mcq",
+                  "prompt": "What does Maya say she will have to do upon reaching Terminal 4?",
+                  "options": [
+                    "Escort Sienna inside to speak with the airline supervisor.",
+                    "Park in the short-term garage for thirty minutes.",
+                    "Wait at the curb until Sienna clears security.",
+                    "Set the suitcase and tote on the curb and drive away immediately."
+                  ],
+                  "answerIndex": 3,
+                  "strategy_card_id": "T-P34-03",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "Maya 怕被交管開單，根本不能離車陪進去。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "對話完全未提及開進短期停車場。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "與她說的 roll off fast（立刻開走）正好相反。"
+                    }
+                  ],
+                  "explanationZh": "s3 尾句 Maya 說會把兩件行李直接放上人行道就立刻開走免得被開單，對應選項 D。"
+                }
+              ]
+            },
+            {
+              "setIndex": 2,
+              "contextLabel": "Part 3 · Terminal 4 Service Desk Squeeze",
+              "speakers": [
+                {
+                  "name": "Sienna",
+                  "role": "Retired First-Time Solo Traveler (68)",
+                  "accent": "en-CA"
+                },
+                {
+                  "name": "Mateo",
+                  "role": "Airline Ground Coordinator (36)",
+                  "accent": "en-AU"
+                }
+              ],
+              "segments": [
+                {
+                  "seg_id": "s4",
+                  "speaker": "Mateo",
+                  "text": "Good morning—I'm Mateo. I can see you're booked on the 10:15 to Hobart, whose boarding gate actually closed four minutes ago, and operations have already finalised the manifest, so I can't get them to reopen it. On top of that, your rolling carry-on weighs eleven kilos, whereas our partner aircraft caps cabin bags at seven.",
+                  "zh": "早安，我是 Mateo。我看您訂的是 10:15 飛荷巴特的班機，但登機門四分鐘前已經關了，航務那邊也已完成艙單封關，我沒辦法請他們重開。除此之外，您的登機箱重十一公斤，而合作機型的手提行李上限是七公斤。",
+                  "zh_short": "Mateo 告知 10:15 班機已關門且登機箱超重四公斤，無法重開登機門。"
+                },
+                {
+                  "seg_id": "s5",
+                  "speaker": "Sienna",
+                  "text": "Oh, I see—and I don't want to make your morning any harder, Mateo. It's just that I booked a coastal shuttle in Hobart for one o'clock, and I only arrived late because the terminal switch email came through twenty minutes ago. Is there any way to move me onto the next flight without charging the ninety-dollar bag penalty?",
+                  "zh": "喔，我明白，我也不想讓你早上更難做，Mateo。只是我在荷巴特訂了一點的海岸接駁車，而我遲到真的是因為改航廈通知二十分鐘前才寄來。有沒有辦法幫我改簽下一班，然後免掉九十澳幣的行李罰金？",
+                  "zh_short": "Sienna 體諒 Mateo 並請求改簽下一班且免除 90 澳幣行李罰金。"
+                },
+                {
+                  "seg_id": "s6",
+                  "speaker": "Mateo",
+                  "text": "Normally, if a passenger misses boarding at this terminal, I have to charge the rebooking difference—in which case my supervisor reviews any waiver. Since our own late alert caused the terminal mix-up, though, I can waive both the fare difference and the checked-bag fee and put you on the 1:40 departure. You'll still miss that one o'clock shuttle, I'm afraid, and have to rebook the afternoon transfer yourself.",
+                  "zh": "照理說，如果旅客在這座航廈錯過登機，我得收改票差額——而在這種情況下，任何費用減免都得經主管覆核。不過既然是我們自己太晚發通知害你跑錯航廈，我可以幫你把改票差額跟託運行李費一併免掉，安排你搭 1:40 的班機。只是恐怕你還是趕不上一點的接駁車，得自己改訂下午那班接駁了。",
+                  "zh_short": "Mateo 同意免行李費並改簽 1:40 班機，但 Sienna 仍會錯過原訂接駁車。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "Q4",
+                  "type": "mcq",
+                  "prompt": "What are the two issues Mateo points out at the service desk?",
+                  "options": [
+                    "Sienna's passport expired, and the Hobart airport is fogged in.",
+                    "The 10:15 gate has already closed, and Sienna's carry-on exceeds the 7-kilo limit.",
+                    "The 1:40 flight is sold out, and the bag scale is out of service.",
+                    "Sienna paid in Canadian dollars, and her seat assignment was canceled."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "T-P34-01",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "國內線未提及護照過期或起霧。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "1:40 班機還有空位，最後正是改簽這班。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "對話沒有提到加幣付款問題。"
+                    }
+                  ],
+                  "explanationZh": "s4 中 Mateo 指出兩件事：10:15 登機門已關閉四分鐘，且手提箱 11 公斤超過 7 公斤上限，選 B。"
+                },
+                {
+                  "id": "Q5",
+                  "type": "mcq",
+                  "prompt": "Why does Mateo agree to waive the checked-bag fee?",
+                  "options": [
+                    "Sienna holds top-tier frequent-flyer status with the airline.",
+                    "The 1:40 aircraft allows up to eleven kilos in the overhead bin.",
+                    "His supervisor happened to be away from the desk that morning.",
+                    "The airline's own late terminal-change notice contributed to her delay."
+                  ],
+                  "answerIndex": 3,
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "self_correction",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "她是第一次獨旅，並非高階常客。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "他是免除託運費（checked-bag fee），沒說放寬手提上限。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "正好相反，他說主管盯著每一筆減免。"
+                    }
+                  ],
+                  "explanationZh": "Mateo 在 s6 說由於航空公司自己的延遲通知造成跑錯航廈，所以破例免除託運行李費，選 D。"
+                },
+                {
+                  "id": "Q6",
+                  "type": "mcq",
+                  "prompt": "What cost or inconvenience will Sienna still have to handle on her own?",
+                  "options": [
+                    "Rescheduling her coastal shuttle in Hobart for a later time.",
+                    "Taking a taxi back to Terminal 1 to collect a second suitcase.",
+                    "Paying the ninety-dollar bag penalty at the boarding gate.",
+                    "Staying overnight at an airport hotel in Melbourne."
+                  ],
+                  "answerIndex": 0,
+                  "strategy_card_id": "T-P34-03",
+                  "trap_type": "partial_match",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "行李已經一起帶到第四航廈。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "90 澳幣行李費已被 Mateo 免除。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "她是改搭當天下午 1:40 班機，不需過夜。"
+                    }
+                  ],
+                  "explanationZh": "s6 尾句明講她會錯過 1 點接駁車，必須自行改訂下午的接駁（rebook the afternoon transfer yourself），選 A。"
+                }
+              ]
+            },
+            {
+              "setIndex": 3,
+              "contextLabel": "Part 3 · Boarding Update & Gate-Side Wrap-Up",
+              "speakers": [
+                {
+                  "name": "Mateo",
+                  "role": "Airline Ground Coordinator (36)",
+                  "accent": "en-AU"
+                },
+                {
+                  "name": "Sienna",
+                  "role": "Retired First-Time Solo Traveler (68)",
+                  "accent": "en-CA"
+                }
+              ],
+              "segments": [
+                {
+                  "seg_id": "s7",
+                  "speaker": "Mateo",
+                  "text": "Here's your new boarding pass for Gate 12, plus a fifteen-dollar meal voucher—not huge, I know, since we have a policy whereby we only issue vouchers when a carrier change pushes you past three hours. Your rolling suitcase is checked in for Hobart, which saves you hauling it across the concourse.",
+                  "zh": "這是您 12 號登機門的新登機證，還有一張十五澳幣餐券——我知道不多，因為我們公司規定只有在航空公司異動讓您延誤超過三小時的情況下才能開券。您的登機箱已經辦好託運直飛荷巴特，省得您拖著穿越大廳。",
+                  "zh_short": "Mateo 遞上 42 號門登機證與 15 澳幣餐券，行李已直掛荷巴特。"
+                },
+                {
+                  "seg_id": "s8",
+                  "speaker": "Sienna",
+                  "text": "Sounds solid, Mateo—thank you for meeting me halfway. I just texted the shuttle company in Hobart, and they can bump me to the four-thirty van for a twenty-dollar change fee. Not how I pictured my first morning in Australia, but at least I've got time to grab a bite before boarding.",
+                  "zh": "聽起來很穩當，Mateo，謝謝你各退一步幫忙。我剛傳訊給荷巴特接駁公司，付二十澳幣改期費就能改搭四點半那班車。雖然跟我原本想像的澳洲第一個早上不太一樣，但至少登機前還有時間吃點東西。",
+                  "zh_short": "Sienna 付 20 澳幣改好四點半接駁車，打算登機前先吃點東西。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "Q7",
+                  "type": "mcq",
+                  "prompt": "Why was Mateo able to give Sienna a fifteen-dollar meal voucher?",
+                  "options": [
+                    "Every passenger using Gate 12 receives a complimentary lunch voucher.",
+                    "She paid an extra twenty dollars at the counter for lounge access.",
+                    "The airline schedule change delayed her departure by more than three hours.",
+                    "She requested a refund for her original morning coffee."
+                  ],
+                  "answerIndex": 2,
+                  "strategy_card_id": "T-P34-01",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "不是 42 號門全體旅客都有，而是有延誤時數門檻。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "20 澳幣是付給荷巴特接駁公司的改期費，不是貴賓室費。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "原文未提及早餐咖啡退費。"
+                    }
+                  ],
+                  "explanationZh": "Mateo 在 s7 解釋公司規定只要因航空公司變動延誤超過三小時就能核發 15 澳幣餐券（10:15 改到 1:40 超過三小時），選 C。"
+                },
+                {
+                  "id": "Q8",
+                  "type": "mcq",
+                  "prompt": "How much does the Hobart shuttle company charge Sienna to switch to the 4:30 van?",
+                  "options": [
+                    "Fifteen dollars.",
+                    "Twenty dollars.",
+                    "Eighty dollars.",
+                    "Ninety dollars."
+                  ],
+                  "answerIndex": 1,
+                  "strategy_card_id": "I-L-01",
+                  "trap_type": "similar_sound",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "15 澳幣是航空餐券金額，屬數字混淆誘答。"
+                    },
+                    {
+                      "option_idx": 2,
+                      "why_tempting_zh": "80 澳幣是第一組計程車違停罰單金額。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "90 澳幣是原本超重行李罰金金額。"
+                    }
+                  ],
+                  "explanationZh": "s8 清楚提到 they can bump me to the four-thirty van for a twenty-dollar change fee，選 B。"
+                },
+                {
+                  "id": "Q9",
+                  "type": "mcq",
+                  "prompt": "What does Sienna plan to do next before her 1:40 flight?",
+                  "options": [
+                    "Call Maya to ask for a receipt for the airport loop.",
+                    "Wait at the baggage claim to collect her checked suitcase.",
+                    "Get something to eat in the terminal before boarding.",
+                    "Walk back to Terminal 1 to file a formal complaint."
+                  ],
+                  "answerIndex": 2,
+                  "strategy_card_id": "T-P34-03",
+                  "trap_type": "paraphrase",
+                  "time_budget_sec": 70,
+                  "distractor_rationale": [
+                    {
+                      "option_idx": 0,
+                      "why_tempting_zh": "並未提及回頭找計程車司機 Maya 拿收據。"
+                    },
+                    {
+                      "option_idx": 1,
+                      "why_tempting_zh": "行李已直掛荷巴特，不需要去領。"
+                    },
+                    {
+                      "option_idx": 3,
+                      "why_tempting_zh": "她對折衷結果表示感謝，沒打算回第一航廈申訴。"
+                    }
+                  ],
+                  "explanationZh": "s8 尾句 Sienna 說 at least I've got time to grab a bite before boarding（抓緊時間吃點東西），對應選 C。"
+                }
+              ]
+            }
+          ],
+          "xray_highlights": [
+            {
+              "seg_id": "s1",
+              "type": "paraphrase",
+              "exact_quote": "suss out",
+              "note_zh": "澳洲／英聯邦口語（en-AU）高頻片語，意指「快速查看搞清楚狀況」，搭配同句的 pop the boot（開後車廂，澳／英用法）極具現場感。"
+            },
+            {
+              "seg_id": "s6",
+              "type": "trap",
+              "exact_quote": "in which case my supervisor reviews any waiver",
+              "note_zh": "G23 進階關係詞 in which case（在這種情況下）指代前句錯過登機的條件；下句再用 Since... though 帶出破例免收差額與行李費的轉折。"
+            },
+            {
+              "seg_id": "s7",
+              "type": "signpost",
+              "exact_quote": "a policy whereby we only issue vouchers when a carrier change pushes you past three hours",
+              "note_zh": "進階關係副詞 whereby（G23）專接 policy / system / rule 等正式制度名詞，意為「藉由該規定……」，清楚交代核發餐券的門檻。"
+            },
+            {
+              "seg_id": "s8",
+              "type": "paraphrase",
+              "exact_quote": "Sounds solid",
+              "note_zh": "加拿大與北美口語（en-CA）常用「聽起來很靠譜／妥當」，搭配後面的 grab a bite（隨手吃點東西）展現自然口語語感。"
+            }
+          ],
+          "connected_speech": [
+            {
+              "phrase": "suss out",
+              "sound_hint": "/sʌs aʊt/",
+              "tip_zh": "澳洲 en-AU 發音把 out 的母音拉得偏扁亮，suss 尾音 /s/ 直接黏進 out，連起來聽像 su-sout。"
+            },
+            {
+              "phrase": "grab a bite",
+              "sound_hint": "/ɡræb ə baɪt/",
+              "tip_zh": "加拿大 en-CA 口語中 grab 的 /b/ 輕滑連到弱讀 /ə/，尾音 bite 的 /t/ 喉塞收住不爆破，整組節奏明快。"
+            }
+          ],
+          "keySentences": [
+            {
+              "sentence": "Your airline rebooked you onto its budget partner to Hobart, which means you're actually flying out of Terminal 4 down the far end.",
+              "zh": "你原本的航空把你改簽到飛荷巴特的廉航夥伴了，也就是說你其實得去最尾端的第四航廈搭機。",
+              "grammar": "G23 非限定關係子句（, which means ...）",
+              "tip": "逗號加 which 指代前面「整個事件」，一口氣把原因跟後果串成流暢長句，口說與簡報都極實用。"
+            },
+            {
+              "sentence": "I can see you're booked on the 10:15 to Hobart, whose boarding gate actually closed four minutes ago, and operations have already finalised the manifest, so I can't get them to reopen it.",
+              "zh": "我看您訂的是 10:15 飛荷巴特的班機，但它的登機門四分鐘前已經關了，航務也已完成艙單封關，我沒辦法請他們重開。",
+              "grammar": "G23 所有格關係詞（whose 指物）",
+              "tip": "台灣學習者常以為 whose 只能指人；其實英文裡 whose 也能指「班機的登機門／公司的政策」，比 the boarding gate of which 自然得多。"
+            },
+            {
+              "sentence": "Normally, if a passenger misses boarding at this terminal, I have to charge the rebooking difference—in which case my supervisor reviews any waiver.",
+              "zh": "照理說，如果旅客在這座航廈錯過登機，我得收改票差額——而在這種情況下，任何費用減免都得經主管覆核。",
+              "grammar": "G23 介系詞＋關係詞（in which case）",
+              "tip": "in which case 把前一句的假設條件接成後續程序（「在這種情況下」），專門用來在職場溝通裡鋪陳標準作業規定。"
+            }
+          ],
+          "_examLong": true,
+          "track": "長篇精聽",
+          "_sentenceNotes": {}
+        }
+      }
+    ],
+    "drama": [],
+    "speaking": []
+  },
+  "_idbBlobs": {
+    "hist_reading_reading_wk_20270102_1": {
+      "title": "Listening for Age: The Promise and Dilemma of AI Speech Clocks",
+      "examType": "ielts_long",
+      "level": "B2",
+      "time_limit_min": 20,
+      "est_minutes": 25,
+      "weekReviewWords": [],
+      "passages": [
+        {
+          "label": "Passage A · Science & Health Policy",
+          "paragraphs": [
+            "For decades, measuring how rapidly a human body ages has required invasive blood draws, costly brain scans, or multi-hour cognitive exams that most primary-care clinics can barely schedule once a year. In December 2026, however, a research team linked to Trinity College Dublin reported a remarkably compact alternative: an AI-powered speech clock. By analyzing voice recordings from nearly 3,000 participants across varied age brackets, the researchers trained models to estimate a speaker's biological age from acoustic patterns, speech rhythm, micro-pauses, and subtle vocal shifts. Crucially, participants whose speech sounded older than their chronological age also tended to display signs of accelerated aging across multiple clinical measures, suggesting that everyday talking may quietly archive decades of physiological wear. Unlike laboratory panels that capture a single moment in time, brief vocal samples can be collected repeatedly without needles, specialized staff, or hospital appointments.",
+            "What makes the finding scientifically striking, arguably, is how broadly those vocal age gaps aligned with far more expensive biomarkers traditionally reserved for specialist centers. The team compared speech-derived age estimates against structural and functional brain imaging as well as three independent DNA methylation clocks, which track chemical modifications on DNA associated with molecular aging. Individuals with older-sounding speech profiles generally performed worse on tests of executive function, everyday independence, and several forms of memory. More importantly, these correlations extended well beyond verbal fluency; speech age also tracked performance on non-language cognitive tasks such as visual planning and processing speed, implying that vocal production relies on distributed neural networks rather than an isolated language center. In practical terms, that overlap hints that subtle changes in articulation and pacing may reflect whole-body aging rather than merely wear on the vocal cords.",
+            "Equally intriguing is the study's observation that human speech, to some extent, reflects not only biology but also the cumulative weight of lifelong social hardships. Chronic financial stress, unequal access to healthcare, and limited educational opportunities—factors researchers often group under the social exposome—appeared to leave detectable traces in vocal aging patterns long before formal symptoms emerged. Because speaking is a routine behavior that requires no specialized clinic visit or laboratory equipment, proponents envision speech analysis as a scalable monitoring tool for aging populations. Unlike standard memory quizzes, which patients can artificially improve on simply by memorizing the test format over repeated visits, natural conversation can be sampled unobtrusively without strict time limits or test-room pressure. As a result, public-health researchers see voice data as a rare bridge between clinical neuroscience and the everyday inequalities that quietly shape how fast people age.",
+            "Even the study's senior authors, however, stress that speech clocks are nowhere near ready for routine medical deployment. Professor Agustín Ibáñez and colleagues caution that before clinicians can rely on voice-based screening, the models must be validated longitudinally—tracking the same speakers over many years—and tested across diverse languages, regional accents, and noisy everyday environments. A voice recorded through a calibrated microphone in a quiet laboratory behaves quite differently from a hurried phone call in a crowded kitchen or on a windy commuter platform. Furthermore, acute fatigue, a lingering cold, or momentary anxiety can temporarily flatten vocal pitch and slow delivery, raising the risk of false alarms if automated apps interpret a bad week as neurological decline. Without transparent benchmarks across bilingual households and older smartphones, critics warn, commercial models risk performing reliably only for narrow urban test groups.",
+            "Beneath those technical hurdles lies a sharper ethical trade-off that health systems cannot easily resolve. Early detection, in principle, offers the best chance to slow progressive cognitive decline through lifestyle changes, targeted rehabilitation, or emerging therapies; waiting a decade for flawless multi-country trials could mean forfeiting that narrow intervention window for millions of older adults. Conversely, rolling out unverified speech-clock apps into consumer phones or insurance underwriting would expose healthy people to distressing, potentially inaccurate predictions—and, worse still, to silent discrimination in employment or coverage—for conditions that currently have no definitive cure. For regulators and physicians alike, choosing between premature access and prolonged caution remains an unresolved policy dilemma. Until health agencies pair screening tools with clear privacy protections and affordable follow-up care, even an accurate vocal readout could generate more fear than relief."
+          ]
+        }
+      ],
+      "paragraphGistsZh": [
+        "2026 年底都柏林三一學院相關團隊分析近三千人語音，開發出 AI 語音時鐘，發現語音顯老者往往伴隨多項生理加速老化指標。",
+        "語音年齡落差與昂貴的腦部影像及三套 DNA 甲基化時鐘高度呼應，且關聯跨出語言能力，延伸到非語言認知表現。",
+        "語音不只反映生理，也留下終生社會處境壓力痕跡；相較傳統記憶測驗易產生練習效應，日常對話可重複且無侵入性採樣。",
+        "研究團隊提醒此技術離臨床應用仍遠，尚須跨語言、跨文化與長期追蹤驗證，且疲勞、感冒或緊張都可能導致日常 App 誤報。",
+        "技術之外更卡在無解倫理兩難：早推出恐釀焦慮與保險歧視，等十年驗證完備又可能錯過高齡者的早期介入黃金期。"
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "type": "match_heading",
+          "prompt": "Choose the most suitable heading for Paragraph 2.",
+          "options": [
+            "How background noise distorts automated voice screening",
+            "Why traditional memory exams remain cheaper than brain scans",
+            "Evidence linking vocal age to molecular and broad cognitive markers",
+            "Early insurance industry responses to consumer voice apps",
+            "How childhood education determines adult vocal pitch",
+            "The history of blood-based dementia screening since 2000"
+          ],
+          "headingPool": [
+            "How background noise distorts automated voice screening",
+            "Why traditional memory exams remain cheaper than brain scans",
+            "Evidence linking vocal age to molecular and broad cognitive markers",
+            "Early insurance industry responses to consumer voice apps",
+            "How childhood education determines adult vocal pitch",
+            "The history of blood-based dementia screening since 2000"
+          ],
+          "targetParagraphIdx": 1,
+          "answerIndex": 2,
+          "strategy_card_id": "I-R-02",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 200,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "干擾項提到環境噪音與語音篩檢，但那是第四段才討論的技術限制，不是第二段主旨。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "第二段雖提到昂貴生物標記，但沒有拿傳統記憶測驗跟腦部掃描比價格。"
+            },
+            {
+              "option_idx": 3,
+              "why_tempting_zh": "保險業風險出現在第五段，並非第二段的重點。"
+            },
+            {
+              "option_idx": 4,
+              "why_tempting_zh": "教育資源出現在第三段的社會環境因素，且原文沒說它決定音高。"
+            },
+            {
+              "option_idx": 5,
+              "why_tempting_zh": "原文第一段只簡略提及抽血，完全沒有回顧 2000 年以來的抽血史。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "three independent DNA methylation clocks, which track chemical modifications on DNA associated with molecular aging",
+            "option_phrase": "molecular and broad cognitive markers"
+          },
+          "evidenceQuote": "The team compared speech-derived age estimates against structural and functional brain imaging as well as three independent DNA methylation clocks, which track chemical modifications on DNA associated with molecular aging.",
+          "explanationZh": "第二段核心在於說明語音年齡落差不只跟腦部影像與三套 DNA 甲基化（分子層級）時鐘吻合，更跨出語言能力延伸到非語言認知測驗，因此選 C。",
+          "evidenceBreakdown": "先掃描第二段首尾句：首句點出 broadly aligned with far more expensive biomarkers，末句點出 extended well beyond verbal fluency，完美對應 molecular and broad cognitive markers。"
+        },
+        {
+          "id": "Q2",
+          "type": "tfng",
+          "prompt": "People whose voices sounded older than their actual age performed worse only on cognitive tests that measured language ability.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "opposite",
+          "time_budget_sec": 160,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "容易因為研究主角是「語音」，就直覺以為關聯只限於語言測驗，忽略第二段末句的轉折。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文有明確交代非語言認知測驗的表現，因此不是未提及，而是直接矛盾。"
+            }
+          ],
+          "evidenceQuote": "More importantly, these correlations extended well beyond verbal fluency; speech age also tracked performance on non-language cognitive tasks",
+          "explanationZh": "第二段明確寫出關聯遠超過語言流暢度，連非語言認知任務表現也與語音年齡相關，與題幹的 only on ... language ability 直接相反，選 FALSE。",
+          "evidenceBreakdown": "抓題幹極端限定詞 only，回原文定位 non-language cognitive tasks 即可秒判 FALSE。"
+        },
+        {
+          "id": "Q3",
+          "type": "tfng",
+          "prompt": "Repeatedly taking conventional memory tests can allow patients to score higher simply because they become familiar with the format.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 0,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 160,
+          "distractor_rationale": [
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "原文用 Unlike standard memory quizzes 帶出對比，若沒讀完後面的關係子句容易誤判成相反。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文雖沒出現 become familiar with 原字，但 memorizing the test format over repeated visits 就是同義改寫。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "which patients can artificially improve on simply by memorizing the test format over repeated visits",
+            "option_phrase": "score higher simply because they become familiar with the format"
+          },
+          "evidenceQuote": "Unlike standard memory quizzes, which patients can artificially improve on simply by memorizing the test format over repeated visits, natural conversation can be sampled unobtrusively without strict time limits.",
+          "explanationZh": "第三段明確指出傳統記憶測驗在多次回診後，病患可能僅因背熟題型就人為拉高分數，與題幹同義改寫完全一致，選 TRUE。",
+          "evidenceBreakdown": "conventional memory tests 對應 standard memory quizzes；score higher 對應 artificially improve on。"
+        },
+        {
+          "id": "Q4",
+          "type": "tfng",
+          "prompt": "The Trinity College Dublin team has already secured regulatory approval to pilot its speech clock in Irish public hospitals.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 2,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "not_given_overreach",
+          "time_budget_sec": 160,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "看到第一段出現 Trinity College Dublin 就容易自行腦補已經在愛爾蘭公立醫院獲准試點。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "第四段雖說離例行臨床部署還很遠，但並未明確說「沒有獲得愛爾蘭公立醫院試點核准」，兩者概念不同。"
+            }
+          ],
+          "ng_reason_zh": "原文只說明研究團隊與都柏林三一學院相關且目前尚未準備好用於例行醫療部署，完全沒提到是否申請或取得愛爾蘭公立醫院的試點核准。",
+          "evidenceQuote": "",
+          "explanationZh": "原文從未提及愛爾蘭公立醫院的試點計畫或主管機關核准進度，屬未提及資訊，選 NOT GIVEN。",
+          "evidenceBreakdown": "切勿把「離例行部署尚遠」過度推論成「已遭愛爾蘭醫院否決」，無直接對立證據一律判 NOT GIVEN。"
+        },
+        {
+          "id": "Q5",
+          "type": "tfng",
+          "prompt": "Temporary physical or emotional states, such as a cold or stress, could trigger inaccurate warnings in consumer voice apps.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 0,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "paraphrase",
+          "time_budget_sec": 160,
+          "distractor_rationale": [
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "若誤以為 AI 模型已能自動排除感冒干擾，就會錯選 FALSE。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "第四段末句具體點名 fatigue、cold 與 anxiety，皆對應題幹的暫時身心狀態。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "acute fatigue, a lingering cold, or momentary anxiety can temporarily flatten vocal pitch and slow delivery, raising the risk of false alarms",
+            "option_phrase": "trigger inaccurate warnings"
+          },
+          "evidenceQuote": "Furthermore, acute fatigue, a lingering cold, or momentary anxiety can temporarily flatten vocal pitch and slow delivery, raising the risk of false alarms if automated apps interpret a bad week as neurological decline.",
+          "explanationZh": "第四段末句說明疲勞、未癒感冒或短暫焦慮會暫時改變音高與語速，若自動化 App 把糟糕的一週解讀成神經退化，就會引發誤報（false alarms），選 TRUE。",
+          "evidenceBreakdown": "inaccurate warnings 精準改寫原文 false alarms；cold or stress 對應 lingering cold 與 momentary anxiety。"
+        },
+        {
+          "id": "Q6",
+          "type": "tfng",
+          "prompt": "Researchers have already completed multi-year longitudinal validation of speech clocks across all major world languages.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answerIndex": 1,
+          "strategy_card_id": "I-R-01",
+          "trap_type": "extreme_word",
+          "time_budget_sec": 160,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "容易把「分析近三千人」誤當成「已完成多年跨語言追蹤」。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "第四段明確寫出 must be validated longitudinally and tested across diverse languages，代表尚未完成，直接與 already completed 矛盾。"
+            }
+          ],
+          "evidenceQuote": "the models must be validated longitudinally—tracking the same speakers over many years—and tested across diverse languages, regional accents, and noisy everyday environments.",
+          "explanationZh": "第四段指出在臨床採用前「必須先進行」長期追蹤與跨語言驗證，表示目前尚未完成，與題幹 already completed 直接矛盾，選 FALSE。",
+          "evidenceBreakdown": "看到 must be validated（未來必做條件）就能直接推翻題幹的 already completed。"
+        },
+        {
+          "id": "Q7",
+          "type": "mcq",
+          "prompt": "According to the final paragraph, what makes the policy debate around speech clocks particularly difficult to settle?",
+          "options": [
+            "Patients generally refuse to allow doctors to record their voices during clinic visits.",
+            "Older adults prefer paying for DNA methylation tests rather than using phone apps.",
+            "Speech-clock developers have stopped sharing their findings with public health agencies.",
+            "Both rushing deployment and waiting for long-term proof carry serious, unavoidable downsides."
+          ],
+          "answerIndex": 3,
+          "strategy_card_id": "I-R-04",
+          "trap_type": "partial_match",
+          "time_budget_sec": 200,
+          "distractor_rationale": [
+            {
+              "option_idx": 0,
+              "why_tempting_zh": "第五段提到隱私與歧視風險，但並未說病患普遍拒絕在診間錄音。"
+            },
+            {
+              "option_idx": 1,
+              "why_tempting_zh": "原文第二段才提到 DNA 甲基化時鐘，並未比較高齡者付費偏好。"
+            },
+            {
+              "option_idx": 2,
+              "why_tempting_zh": "原文完全沒說開發團隊停止跟公衛機構分享數據。"
+            }
+          ],
+          "paraphrase_pair": {
+            "text_quote": "choosing between premature access and prolonged caution remains an unresolved policy dilemma",
+            "option_phrase": "Both rushing deployment and waiting for long-term proof carry serious, unavoidable downsides."
+          },
+          "evidenceQuote": "For regulators and physicians alike, choosing between premature access and prolonged caution remains an unresolved policy dilemma.",
+          "explanationZh": "第五段拆解兩難核心：太早推出會帶來誤報焦慮與保險歧視，等十年驗證完備又會錯過早期介入黃金期，兩邊各有無法迴避的代價，選 D。",
+          "evidenceBreakdown": "premature access 對應 rushing deployment；prolonged caution 對應 waiting for long-term proof。"
+        }
+      ],
+      "keySentences": [
+        {
+          "sentence": "What makes the finding scientifically striking, arguably, is how broadly those vocal age gaps aligned with far more expensive biomarkers traditionally reserved for specialist centers.",
+          "zh": "這項發現從科學上來說最引人注目的地方，或許在於這些語音年齡落差與昂貴得多的生物標記竟如此廣泛吻合。",
+          "grammar": "G27 插入語與語氣限定（arguably）+ What 名詞子句主詞",
+          "tip": "在主詞（What 名詞子句）與主動詞 is 之間插入 arguably（可以說／某種程度上），是雅思論說文極常用的語氣緩衝手法，避免把評斷講得太武斷。"
+        },
+        {
+          "sentence": "Equally intriguing is the study's observation that human speech, to some extent, reflects not only biology but also the cumulative weight of lifelong social hardships.",
+          "zh": "同樣耐人尋味的是研究中的另一項觀察：人類語音某種程度上不只反映生理，也承載著終生社會處境艱辛的累積重量。",
+          "grammar": "G27 語氣限定（to some extent）+ 形容詞倒裝",
+          "tip": "在 not only biology 後面插入 to some extent，精準界定「並非百分百純生理」，讓學術陳述嚴謹而不誇大。"
+        },
+        {
+          "sentence": "Early detection, in principle, offers the best chance to slow progressive cognitive decline through lifestyle changes, targeted rehabilitation, or emerging therapies; waiting a decade for flawless multi-country trials could mean forfeiting that narrow intervention window for millions of older adults.",
+          "zh": "原則上，早期偵測提供了透過生活調整或新興療法延緩認知退化的最佳機會；但若為了完美的跨國試驗苦等十年，可能意味著讓數百萬長者錯失那道狹窄的介入窗口。",
+          "grammar": "G27 插入語（in principle）+ 分號對比兩難",
+          "tip": "主詞 Early detection 後面用雙逗號夾住 in principle（原則上），馬上預告下一半句就要反轉出實務上的殘酷代價。"
+        },
+        {
+          "sentence": "Even the study's senior authors, however, stress that speech clocks are nowhere near ready for routine medical deployment.",
+          "zh": "然而，就連這項研究的資深作者也強調，語音時鐘距離例行醫療部署仍遠得很。",
+          "grammar": "G27 句中轉折插入語（however）",
+          "tip": "把 however 放在主詞之後而不是句首，能把焦點先鎖在 Even the study's senior authors（連作者本人都……），反差力道比放句首強得多。"
+        }
+      ],
+      "_examLong": true,
+      "track": "長篇精讀",
+      "word_count": 694,
+      "_sentenceNotes": {}
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2027-01-01T06:56:16.559Z",
+  "lastUpdated": "2027-01-02T11:32:17.378Z",
   "normKeys": [
     "salvage",
     "pivotal",
@@ -205,10 +205,48 @@
     "compostable",
     "pigment",
     "latency",
-    "rollback"
+    "rollback",
+    "disqualify",
+    "integrity",
+    "precedent",
+    "clearance",
+    "fragmented",
+    "intact"
   ],
   "recentHistory": {
     "reading": [
+      {
+        "topic": "Listening for Age: The Promise and Dilemma of AI Speech Clocks",
+        "topic_angle": "反直覺科普與感官／認知機制（由 AI 動態生成具體鉤子）",
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G27"
+        ]
+      },
+      {
+        "topic": "Curbside Trade-Offs: The Hidden Geometry Behind Car-Free Streets",
+        "topic_angle": "城市建築、基礎設施與隱藏空間設計（由 AI 動態生成具體鉤子）",
+        "topic_category": "architecture_urban",
+        "ending_variant": "botched_lesson",
+        "tension_engine": "forced_choice",
+        "topic_hook": "巴黎步行比例躍升、私家車占比降至4.3%，但一處外圍廣場試辦把花台鎖死車道，八個月後被迫打掉重做吞下虧損。",
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G10"
+        ]
+      },
+      {
+        "topic": "Beyond the Scale: Why Muscle Loss Is Now a Brain-Health Red Flag",
+        "topic_angle": "身體機制、耐力運動與飲食生理（由 AI 動態生成具體鉤子）",
+        "topic_category": "body_fitness",
+        "ending_variant": "dry_humor_open",
+        "tension_engine": "third_party_squeeze",
+        "topic_hook": "2026年底研究指老化肌少症與失智風險增42%有關，診所治療師夾在迷信體重計的客戶與老年科醫囑之間左右為難。",
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G05"
+        ]
+      },
       {
         "topic": "Raising the Vents: Flood-Gate Retrofits at Harborline Station",
         "topic_angle": "城市建築、基礎設施與隱藏空間設計（由 AI 動態生成具體鉤子）",
@@ -400,33 +438,84 @@
         "grammar_ids": [
           "G07"
         ]
-      },
-      {
-        "topic": "Japan Year-End Blizzard Disruption: Airline Cancellations, Rail Halts, and Transfer Dispatch",
-        "topic_angle": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大",
-        "savedAt": "2026-12-27",
-        "grammar_ids": [
-          "G08"
-        ]
-      },
-      {
-        "topic": "Cheaper Models, Cautious Firms: The Paradox Behind Slow AI Adoption",
-        "topic_angle": "團隊例會前快速對齊下週出差班表與投影設備清單",
-        "savedAt": "2026-12-27",
-        "grammar_ids": [
-          "G01"
-        ]
-      },
-      {
-        "topic": "Slow Aisles, Full Baskets: The Quiet Trade-Off of Weekend Markets and Local Libraries",
-        "topic_angle": "在地週末農夫市集與社區圖書館的慢步調觀察",
-        "savedAt": "2026-12-27",
-        "grammar_ids": [
-          "G27"
-        ]
       }
     ],
     "listening": [
+      {
+        "topic": "Curbside Countdown in Melbourne: A Budget-Flight Transfer Squeeze",
+        "topic_angle": "海外旅遊突發危機與現場攻防（由 AI 動態生成具體鉤子）",
+        "accent_pair": "au_ca",
+        "setting_city": "Melbourne",
+        "persona_dynamic": "計程車司機（45–58歲）（實事求是直說） vs. 第一次自己出國的退休族（65–72歲）（傾向緩和氣氛）",
+        "vibe": "",
+        "characters": [
+          "Maya",
+          "Sienna",
+          "Mateo"
+        ],
+        "regional_idioms": [
+          "sounds solid (en-CA)",
+          "grab a bite (en-CA)",
+          "suss out (en-AU)",
+          "hang tight (en-CA)"
+        ],
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G23"
+        ]
+      },
+      {
+        "topic": "The Afternoon Nap Myth: A Quick Check-In at a Seattle Clinic",
+        "topic_angle": "反直覺科普與感官／認知機制（由 AI 動態生成具體鉤子）",
+        "topic_category": "science_curiosity",
+        "ending_variant": "partial_damage_control",
+        "tension_engine": "invisible_cost",
+        "topic_hook": "西雅圖診所問診時，上班族自信靠午睡補回五小時半睡眠，護理師點出新研究警告頻繁午睡反而藏大腦老化代價。",
+        "accent_pair": "us_ca",
+        "setting_city": "Seattle",
+        "persona_dynamic": "診所資深護理師（35–45歲）（趕時間但保持禮貌） vs. 上班族病患（28–38歲）（不疾不徐照步驟來）",
+        "vibe": "",
+        "characters": [
+          "Toby",
+          "Liam"
+        ],
+        "regional_idioms": [
+          "hang tight (en-CA)",
+          "grab a bite (en-CA)",
+          "run it by you (en-CA)",
+          "line up (en-CA)"
+        ],
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G25"
+        ]
+      },
+      {
+        "topic": "Fifteen Minutes Before Lock-In: The Seat-Count Billing Trap",
+        "topic_angle": "訂閱帳單與費用談判（由 AI 動態生成具體鉤子）",
+        "topic_category": "billing_subscription",
+        "ending_variant": "absurd_twist",
+        "tension_engine": "countdown_pressure",
+        "topic_hook": "芝加哥企業合約五點鎖死前十五分鐘，兩人才發現「活躍席次」含訪客點閱使年費暴增三倍，緊急降級竟誤鎖倫敦團隊。",
+        "accent_pair": "gb_us",
+        "setting_city": "Chicago",
+        "persona_dynamic": "資深業務總監（45歲左右）（比較容易緊張） vs. 數據分析師（27–35歲）（愛開玩笑吐槽）",
+        "vibe": "",
+        "characters": [
+          "Phoebe",
+          "Maeve"
+        ],
+        "regional_idioms": [
+          "heads up (en-US)",
+          "call it a day (en-US)",
+          "chuffed (en-GB)",
+          "take it on board (en-GB)"
+        ],
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G19"
+        ]
+      },
       {
         "topic": "The Hidden Collaboration Tax: Rethinking Hybrid Meetings and Team Overload",
         "topic_angle": "辦公室專案、簡報與跨部門協作（由 AI 動態生成具體鉤子）",
@@ -845,69 +934,32 @@
         "grammar_ids": [
           "G20"
         ]
-      },
-      {
-        "topic": "Winter Gridlock in Japan: Aviation Recovery and Hub Transfers After 200+ Snow Cancellations",
-        "topic_angle": "日本暴雪衝擊航空疏運：受暴雪影響，日航與全日空傳出取消逾 200 個航班，年底旅遊與轉機調度壓力大",
-        "accent_pair": "us_ca",
-        "setting_city": "",
-        "persona_dynamic": "",
-        "vibe": "",
-        "characters": [
-          "Finn"
-        ],
-        "regional_idioms": [],
-        "savedAt": "2026-12-27",
-        "grammar_ids": [
-          "G22"
-        ]
-      },
-      {
-        "topic": "Aisle Five Triage in Brisbane: Dinner Deals Before the Counter Closes",
-        "topic_angle": "週末一起逛超市比價、討論今晚要煮什麼的日常閒聊",
-        "accent_pair": "au_ca",
-        "setting_city": "Brisbane",
-        "persona_dynamic": "外送／快遞員（22–45歲）（比較容易緊張） vs. 愛逛公園／早泳會的退休長輩（65–74歲）（愛開玩笑吐槽）",
-        "vibe": "英式冷幽默 (Dry Humor)",
-        "characters": [
-          "Chloe",
-          "Julian"
-        ],
-        "regional_idioms": [
-          "grab a bite (en-CA)",
-          "hang tight (en-CA)",
-          "sounds solid (en-CA)",
-          "line up (en-CA)"
-        ],
-        "savedAt": "2026-12-27",
-        "grammar_ids": [
-          "G18"
-        ]
-      },
-      {
-        "topic": "Last-Minute Pivot in Portland: Triage Before Tomorrow's Deck",
-        "topic_angle": "跨部門簡報前一天突然改方向的分工協調",
-        "accent_pair": "us_gb",
-        "setting_city": "Portland",
-        "persona_dynamic": "資深業務總監（45歲左右）（愛開玩笑吐槽） vs. 資深設計師（32–40歲）（比較容易緊張）",
-        "vibe": "突發緊急 (Urgent Triage)",
-        "characters": [
-          "Sora",
-          "Connor"
-        ],
-        "regional_idioms": [
-          "call it a day (en-US)",
-          "touch base (en-US)",
-          "on the same page (en-US)",
-          "sorted (en-GB)"
-        ],
-        "savedAt": "2026-12-27",
-        "grammar_ids": [
-          "G22"
-        ]
       }
     ],
     "drama": [
+      {
+        "topic": "Authored or Assisted: A Community Anthology Dispute in Mumbai",
+        "topic_angle": "無標準答案的社會／倫理兩難（由 AI 動態生成具體鉤子）",
+        "topic_category": "social_dilemma",
+        "ending_variant": "unresolved_dilemma",
+        "tension_engine": "status_reversal",
+        "topic_hook": "孟買社區文集送印前兩小時，年輕企劃抓出首獎散文有AI潤稿要取消資格，老志工反亮出作者中風手稿讓局勢翻盤。",
+        "accent_pair": "in_gb",
+        "setting_city": "Mumbai",
+        "persona_dynamic": "社區銀髮志工（65–72歲）（比較禮貌委婉） vs. 社區活動年輕企劃（24–32歲）（講話直接不繞彎）",
+        "vibe": "",
+        "characters": [],
+        "regional_idioms": [
+          "prepone (en-IN)",
+          "on priority (en-IN)",
+          "do the needful (en-IN)",
+          "kindly confirm (en-IN)"
+        ],
+        "savedAt": "2027-01-02",
+        "grammar_ids": [
+          "G05"
+        ]
+      },
       {
         "topic": "Green in Staging, Crawl in Live: Three Days on One Forgotten Switch",
         "topic_angle": "真實商業、工程或營運翻車案例（由 AI 動態生成具體鉤子）",
@@ -1325,39 +1377,11 @@
   },
   "grammarMapState": {},
   "grammarStats": {},
-  "plannedQueue": [
-    {
-      "unitId": "u_20261229_4",
-      "unitIdx": 3,
-      "r1Level": "B2",
-      "r2Level": "B2",
-      "l1Level": "B1",
-      "l2Level": "B2",
-      "d1Level": "B2",
-      "grammarIds": [
-        "G05",
-        "G10",
-        "G19",
-        "G25"
-      ],
-      "dramaDomain": "culture",
-      "l1AccentId": "gb_us",
-      "l2AccentId": "us_ca",
-      "dramaAccentId": "in_gb",
-      "recycleWords": [
-        "itemized",
-        "mitigate",
-        "alienate",
-        "retention",
-        "fare",
-        "radiator",
-        "disengage"
-      ]
-    }
-  ],
+  "plannedQueue": [],
   "strategyFlashLog": [
     "2026-12-26",
-    "2026-12-28"
+    "2026-12-28",
+    "2027-01-02"
   ],
   "wordRegisters": {
     "overlook": "口語",
@@ -1539,6 +1563,12 @@
     "absorb": "通用",
     "delegation": "正式",
     "quota": "通用",
-    "slosh": "口語"
+    "slosh": "口語",
+    "gratuity": "正式",
+    "asymmetry": "正式",
+    "compostable": "通用",
+    "pigment": "通用",
+    "latency": "通用",
+    "rollback": "通用"
   }
 }

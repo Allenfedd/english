@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T06:56:16.556Z",
+  "updatedAt": "2027-01-02T11:32:17.377Z",
   "packs": [
     {
       "id": "pack_2026-12-20_weekend",
@@ -235,6 +235,30 @@
       "date": "2027-01-01",
       "type": "weekend",
       "file": "2027-01-01-weekend.json",
+      "counts": {
+        "words": 0,
+        "reading": 1,
+        "listening": 1,
+        "drama": 0
+      }
+    },
+    {
+      "id": "pack_2027-01-02",
+      "date": "2027-01-02",
+      "seq": 1,
+      "file": "2027-01-02.json",
+      "counts": {
+        "words": 6,
+        "reading": 2,
+        "listening": 2,
+        "drama": 1
+      }
+    },
+    {
+      "id": "pack_2027-01-02_weekend",
+      "date": "2027-01-02",
+      "type": "weekend",
+      "file": "2027-01-02-weekend.json",
       "counts": {
         "words": 0,
         "reading": 1,
