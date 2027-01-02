@@ -15,6 +15,7 @@ window.DTApp = (() => {
     if (window.DTListening?.clearAllTimers) window.DTListening.clearAllTimers();
     if (window.DTDrama?.stopPlayback) window.DTDrama.stopPlayback();
     if (window.DTReading?.stopSystemReader) window.DTReading.stopSystemReader();
+    if (window.DTSpeaking?.stopTimers) window.DTSpeaking.stopTimers();
   }
 
   function switchTab(tab) {

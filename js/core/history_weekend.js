@@ -130,6 +130,11 @@ window.__DTCoreModules.historyWeekend = function createCoreHistoryWeekend(deps) 
   async function loadRecentHistoryData(kind, id) {
     const rec = getRecentHistory(kind).find(x => x.id === id);
     if (!rec) return null;
+    const today = getTodayStr();
+    if (rec.lastOpenedAt !== today) {
+      rec.lastOpenedAt = today;
+      saveState();
+    }
     if (rec.data) return rec.data;
     if (rec.idbKey) return await storageAdapter.getBlob(rec.idbKey);
     return null;
@@ -198,8 +203,9 @@ window.__DTCoreModules.historyWeekend = function createCoreHistoryWeekend(deps) 
         };
       },
       async open(id) {
+        const rec = getRecentHistory(kind).find(x => x.id === id) || null;
         const data = await loadRecentHistoryData(kind, id);
-        if (data && typeof onOpen === 'function') return onOpen(data, id);
+        if (data && typeof onOpen === 'function') return onOpen(data, id, rec);
         return null;
       },
       togglePin(id) {

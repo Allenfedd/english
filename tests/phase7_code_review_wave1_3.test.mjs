@@ -354,10 +354,16 @@ test('Wave 1 & 2 (listening.js, drama.js, reading.js): A2+ MC questions normaliz
   assert.ok(stage3Html.includes('禮貌請求同事代班的道地起手式'), 'Expected canonical note_zh to render in Stage 3 insight');
 
   // 2. Drama static contract checks: togglePausePlayback() in mediaSession & no .slice(0, 2) target-word truncation
-  const dramaSrc = fs.readFileSync(path.join(ROOT, 'js/drama.js'), 'utf8');
-  assert.ok(!dramaSrc.includes('togglePause();'), 'js/drama.js must not call undefined togglePause()');
-  assert.ok(dramaSrc.includes('togglePausePlayback();'), 'js/drama.js mediaSession handlers should call togglePausePlayback()');
-  assert.ok(!dramaSrc.includes('pickTargetWords(selectedLevel).slice(0, 2)'), 'js/drama.js must not hard-truncate target words with .slice(0, 2)');
+  const dramaSrc = [
+    'js/drama.js',
+    'js/drama/gen.js',
+    'js/drama/broadcast.js',
+    'js/drama/acting.js',
+    'js/drama/render.js'
+  ].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+  assert.ok(!dramaSrc.includes('togglePause();'), 'Drama modules must not call undefined togglePause()');
+  assert.ok(dramaSrc.includes('togglePausePlayback();'), 'Drama mediaSession handlers should call togglePausePlayback()');
+  assert.ok(!dramaSrc.includes('pickTargetWords(selectedLevel).slice(0, 2)'), 'Drama modules must not hard-truncate target words with .slice(0, 2)');
 
   // 3. Reading Stage 3 X-Ray card reconnects interactive sentence imitation UI (xray-imit-input-0 & submitXrayImitation)
   const sampleArticle = {
